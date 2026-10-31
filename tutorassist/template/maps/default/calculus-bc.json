@@ -1,0 +1,873 @@
+{
+  "id": "calculus-bc",
+  "name": "Calculus BC",
+  "kind": "default",
+  "subjects": [
+    "AP Calculus BC",
+    "Calculus BC",
+    "Calc BC",
+    "AP Calc BC",
+    "Calculus II",
+    "Calculus 2",
+    "Calc 2",
+    "Calc II"
+  ],
+  "description": "AP Calculus BC: every AB topic plus the BC-only topics in AP CED order (units 1–10), then single-variable topics from Demana-Calc and Stewart-ET that AP doesn't test.",
+  "books": [
+    "Demana-Calc",
+    "Stewart-ET",
+    "Larson-PWL",
+    "Blitzer-PC"
+  ],
+  "units": [
+    {
+      "title": "Limits and Continuity",
+      "note": "AP CED Unit 1",
+      "topics": [
+        "CA.1.1",
+        "CA.1.2",
+        "CA.1.3",
+        "CA.1.4",
+        "CA.1.5",
+        "CA.1.6",
+        "CA.1.7",
+        "CA.1.8",
+        "CA.1.9",
+        "CA.1.10",
+        "CA.1.11",
+        "CA.1.12"
+      ]
+    },
+    {
+      "title": "Differentiation: Definition and Basic Rules",
+      "note": "AP CED Unit 2",
+      "topics": [
+        "CA.2.1",
+        "CA.2.2",
+        "CA.2.3",
+        "CA.2.4",
+        "CA.2.5",
+        "CA.2.6",
+        "CA.2.7",
+        "CA.2.8",
+        "CA.2.9",
+        "CA.2.10"
+      ]
+    },
+    {
+      "title": "Differentiation: Composite, Implicit and Inverse Functions",
+      "note": "AP CED Unit 3",
+      "topics": [
+        "CA.3.1",
+        "CA.3.2",
+        "CA.3.3",
+        "CA.3.4",
+        "CA.3.5",
+        "CA.3.6",
+        "CA.3.7"
+      ]
+    },
+    {
+      "title": "Contextual Applications of Differentiation",
+      "note": "AP CED Unit 4",
+      "topics": [
+        "CA.4.1",
+        "CA.4.2",
+        "CA.4.3",
+        "CA.4.4",
+        "CA.4.5",
+        "CA.4.6"
+      ]
+    },
+    {
+      "title": "Analytical Applications of Differentiation",
+      "note": "AP CED Unit 5",
+      "topics": [
+        "CA.5.1",
+        "CA.5.2",
+        "CA.5.3",
+        "CA.5.4",
+        "CA.5.5",
+        "CA.5.6",
+        "CA.5.7",
+        "CA.5.8",
+        "CA.5.9",
+        "CA.5.10",
+        "CA.5.11"
+      ]
+    },
+    {
+      "title": "Integration and Accumulation of Change",
+      "note": "AP CED Unit 6; BC topics at CED positions",
+      "topics": [
+        "CA.6.1",
+        "CA.6.2",
+        "CA.6.3",
+        "CA.6.4",
+        "CA.6.5",
+        "CA.6.6",
+        "CA.6.7",
+        "CA.6.8",
+        "CA.6.9",
+        "CA.6.10",
+        "CA.6.11",
+        "CA.6.12",
+        {
+          "id": "CA.6.13",
+          "title": "Integration by Parts",
+          "summary": "∫u dv = uv − ∫v du; choosing u (LIATE), repeated and tabular parts, and cyclic integrals like ∫eˣ sin x dx.",
+          "prereqs": [
+            "CA.6.10",
+            "CA.2.8"
+          ],
+          "aliases": [
+            "integration by parts",
+            "antidifferentiation by parts",
+            "tabular integration",
+            "LIATE"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.6.14",
+          "title": "Integration Using Linear Partial Fractions",
+          "summary": "Decompose rational functions with distinct linear factors in the denominator and integrate; repeated/quadratic factors are CA.11.10.",
+          "prereqs": [
+            "CA.6.12"
+          ],
+          "aliases": [
+            "partial fractions",
+            "partial fraction decomposition",
+            "integration of rational functions"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.6.15",
+          "title": "Improper Integrals",
+          "summary": "Integrals with infinite limits or infinite discontinuities as limits; decide convergence or divergence and evaluate.",
+          "prereqs": [
+            "CA.6.9",
+            "CA.1.11"
+          ],
+          "aliases": [
+            "improper integrals",
+            "convergent and divergent integrals",
+            "infinite limits of integration"
+          ],
+          "course": "BC"
+        },
+        "CA.6.16"
+      ]
+    },
+    {
+      "title": "Differential Equations",
+      "note": "AP CED Unit 7",
+      "topics": [
+        "CA.7.1",
+        "CA.7.2",
+        {
+          "id": "CA.7.3",
+          "title": "Euler's Method",
+          "summary": "Approximate a solution of dy/dx = f(x, y) step by step from an initial condition; over/under estimates.",
+          "prereqs": [
+            "CA.7.2",
+            "CA.4.5"
+          ],
+          "aliases": [
+            "Euler's method",
+            "numerical solutions of differential equations"
+          ],
+          "course": "BC"
+        },
+        "CA.7.4",
+        "CA.7.5",
+        "CA.7.6",
+        {
+          "id": "CA.7.7",
+          "title": "Logistic Growth Models",
+          "summary": "dP/dt = kP(1 − P/L): carrying capacity, maximum growth rate at P = L/2, solving and interpreting logistic models.",
+          "prereqs": [
+            "CA.7.6",
+            "CA.6.14"
+          ],
+          "aliases": [
+            "logistic growth",
+            "logistic differential equation",
+            "carrying capacity",
+            "models for population growth"
+          ],
+          "course": "BC"
+        }
+      ]
+    },
+    {
+      "title": "Applications of Integration",
+      "note": "AP CED Unit 8",
+      "topics": [
+        "CA.8.1",
+        "CA.8.2",
+        "CA.8.3",
+        "CA.8.4",
+        "CA.8.5",
+        "CA.8.6",
+        "CA.8.7",
+        "CA.8.8",
+        "CA.8.9",
+        "CA.8.10",
+        "CA.8.11",
+        {
+          "id": "CA.8.12",
+          "title": "Arc Length of a Curve",
+          "summary": "Arc length ∫√(1 + (f′(x))²) dx of a smooth curve (also in y); setting up and evaluating or approximating.",
+          "prereqs": [
+            "CA.6.11"
+          ],
+          "aliases": [
+            "arc length",
+            "lengths of curves",
+            "length of a smooth planar curve"
+          ],
+          "course": "BC"
+        }
+      ]
+    },
+    {
+      "title": "Parametric Equations, Polar Coordinates and Vector-Valued Functions",
+      "note": "AP CED Unit 9 (BC only)",
+      "topics": [
+        {
+          "id": "CA.9.1",
+          "title": "Derivatives of Parametric Equations",
+          "summary": "dy/dx = (dy/dt)/(dx/dt) and d²y/dx²; tangent lines and horizontal/vertical tangents of parametric curves.",
+          "prereqs": [
+            "CA.3.7",
+            "PC.8.1"
+          ],
+          "aliases": [
+            "parametric derivatives",
+            "dy/dx parametric",
+            "second derivative of parametric equations",
+            "calculus with parametric curves"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.9.2",
+          "title": "Arc Length of Parametric Curves",
+          "summary": "Arc length ∫√((dx/dt)² + (dy/dt)²) dt of a parametric curve.",
+          "prereqs": [
+            "CA.9.1",
+            "CA.8.12"
+          ],
+          "aliases": [
+            "parametric arc length"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.9.3",
+          "title": "Vector-Valued Functions and Their Derivatives",
+          "summary": "Position vectors ⟨x(t), y(t)⟩; velocity and acceleration vectors as derivatives; speed as the magnitude of velocity.",
+          "prereqs": [
+            "CA.9.1",
+            "PC.6.5"
+          ],
+          "aliases": [
+            "vector-valued functions",
+            "velocity vector",
+            "differentiating vector-valued functions"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.9.4",
+          "title": "Integrating Vector-Valued Functions",
+          "summary": "Integrate component-wise; recover position from velocity (and velocity from acceleration) with initial conditions.",
+          "prereqs": [
+            "CA.9.3"
+          ],
+          "aliases": [
+            "integrating vector functions"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.9.5",
+          "title": "Planar Motion with Parametric and Vector Functions",
+          "summary": "Particle motion in the plane: speed, displacement, total distance traveled, position at a time, direction of motion.",
+          "prereqs": [
+            "CA.9.4",
+            "CA.9.2"
+          ],
+          "aliases": [
+            "motion in the plane",
+            "parametric motion",
+            "vector motion problems"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.9.6",
+          "title": "Derivatives of Polar Curves",
+          "summary": "Convert r = f(θ) to parametric form; dy/dx, horizontal/vertical tangents, and dr/dθ interpretation for polar curves.",
+          "prereqs": [
+            "CA.9.1",
+            "PC.7.3"
+          ],
+          "aliases": [
+            "polar derivatives",
+            "slope of a polar curve",
+            "differentiating in polar form"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.9.7",
+          "title": "Area of a Polar Region",
+          "summary": "Area bounded by a single polar curve, A = ½∫r² dθ, including one petal or loop.",
+          "prereqs": [
+            "CA.9.6",
+            "CA.6.9"
+          ],
+          "aliases": [
+            "polar area",
+            "area bounded by a polar curve"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.9.8",
+          "title": "Area Between Two Polar Curves",
+          "summary": "Area inside one polar curve and outside another (or shared by both); finding intersection angles.",
+          "prereqs": [
+            "CA.9.7"
+          ],
+          "aliases": [
+            "area between polar curves",
+            "area of the region bounded by two polar curves"
+          ],
+          "course": "BC"
+        }
+      ]
+    },
+    {
+      "title": "Infinite Sequences and Series",
+      "note": "AP CED Unit 10 (BC only)",
+      "topics": [
+        {
+          "id": "CA.10.1",
+          "title": "Sequences",
+          "summary": "Sequences given explicitly and recursively; limits of sequences; convergent vs. divergent sequences.",
+          "prereqs": [
+            "CA.1.11",
+            "A2.9.1"
+          ],
+          "aliases": [
+            "sequences",
+            "limit of a sequence",
+            "convergent sequences"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.10.2",
+          "title": "Infinite Series and the nth-Term Test",
+          "summary": "Series as limits of partial sums; convergence and divergence; the nth-term test for divergence.",
+          "prereqs": [
+            "CA.10.1"
+          ],
+          "aliases": [
+            "infinite series",
+            "partial sums",
+            "nth term test",
+            "divergence test"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.10.3",
+          "title": "Geometric Series",
+          "summary": "Convergence of geometric series for |r| < 1 and the sum a/(1 − r); repeating decimals and telescoping-style applications.",
+          "prereqs": [
+            "CA.10.2"
+          ],
+          "aliases": [
+            "geometric series",
+            "sum of a geometric series"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.10.4",
+          "title": "The Integral Test",
+          "summary": "Use the integral test (positive, continuous, decreasing terms) to decide convergence of a series.",
+          "prereqs": [
+            "CA.10.2",
+            "CA.6.15"
+          ],
+          "aliases": [
+            "integral test"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.10.5",
+          "title": "Harmonic Series and p-Series",
+          "summary": "Divergence of the harmonic series; convergence of p-series for p > 1.",
+          "prereqs": [
+            "CA.10.4"
+          ],
+          "aliases": [
+            "p-series",
+            "harmonic series"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.10.6",
+          "title": "Comparison Tests",
+          "summary": "Direct comparison and limit comparison tests against geometric and p-series.",
+          "prereqs": [
+            "CA.10.5",
+            "CA.10.3"
+          ],
+          "aliases": [
+            "direct comparison test",
+            "limit comparison test",
+            "comparison tests"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.10.7",
+          "title": "The Alternating Series Test",
+          "summary": "Convergence of alternating series whose terms decrease to 0.",
+          "prereqs": [
+            "CA.10.2"
+          ],
+          "aliases": [
+            "alternating series test",
+            "Leibniz test",
+            "alternating harmonic series"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.10.8",
+          "title": "The Ratio Test",
+          "summary": "Use lim |aₙ₊₁/aₙ| to decide convergence; when the ratio test is inconclusive.",
+          "prereqs": [
+            "CA.10.3"
+          ],
+          "aliases": [
+            "ratio test"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.10.9",
+          "title": "Absolute and Conditional Convergence",
+          "summary": "Classify series as absolutely convergent, conditionally convergent or divergent.",
+          "prereqs": [
+            "CA.10.7",
+            "CA.10.6"
+          ],
+          "aliases": [
+            "absolute convergence",
+            "conditional convergence"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.10.10",
+          "title": "Choosing a Convergence Test",
+          "summary": "Mixed practice: pick the right test for a series (nth-term, geometric, p-series, integral, comparison, alternating, ratio) and justify it.",
+          "prereqs": [
+            "CA.10.9",
+            "CA.10.8"
+          ],
+          "aliases": [
+            "strategy for testing series",
+            "which convergence test"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.10.11",
+          "title": "The Alternating Series Error Bound",
+          "summary": "Bound the error of a partial sum of an alternating series by the first omitted term.",
+          "prereqs": [
+            "CA.10.7"
+          ],
+          "aliases": [
+            "alternating series remainder",
+            "alternating series estimation theorem"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.10.12",
+          "title": "Taylor Polynomials",
+          "summary": "Build Taylor and Maclaurin polynomials of degree n from derivatives at a point and use them to approximate values.",
+          "prereqs": [
+            "CA.3.7",
+            "CA.10.2"
+          ],
+          "aliases": [
+            "Taylor polynomial approximation",
+            "Maclaurin polynomials",
+            "applications of Taylor polynomials"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.10.13",
+          "title": "The Lagrange Error Bound",
+          "summary": "Bound the error of a Taylor polynomial approximation with the Lagrange form of the remainder (Taylor's Theorem).",
+          "prereqs": [
+            "CA.10.12",
+            "CA.10.11"
+          ],
+          "aliases": [
+            "Lagrange error bound",
+            "Taylor's theorem",
+            "remainder estimation"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.10.14",
+          "title": "Radius and Interval of Convergence",
+          "summary": "Power series centered at a; radius of convergence by the ratio test; test the endpoints to find the interval of convergence.",
+          "prereqs": [
+            "CA.10.8",
+            "CA.10.9"
+          ],
+          "aliases": [
+            "power series",
+            "radius of convergence",
+            "interval of convergence",
+            "testing convergence at endpoints"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.10.15",
+          "title": "Taylor and Maclaurin Series",
+          "summary": "Taylor series of a function; the standard Maclaurin series for eˣ, sin x, cos x, 1/(1 − x), ln(1 + x) and their intervals.",
+          "prereqs": [
+            "CA.10.14"
+          ],
+          "aliases": [
+            "Taylor series",
+            "Maclaurin series",
+            "common Maclaurin series"
+          ],
+          "course": "BC"
+        },
+        {
+          "id": "CA.10.16",
+          "title": "Representing Functions as Power Series",
+          "summary": "New series from known ones by substitution, multiplication, and term-by-term differentiation and integration; effect on convergence.",
+          "prereqs": [
+            "CA.10.15"
+          ],
+          "aliases": [
+            "manipulating power series",
+            "term-by-term differentiation and integration",
+            "representations of functions as power series"
+          ],
+          "course": "BC"
+        }
+      ]
+    },
+    {
+      "title": "Beyond AP",
+      "note": "Single-variable topics the books teach that the AP exam doesn't test",
+      "topics": [
+        {
+          "id": "CA.11.1",
+          "title": "The Precise Definition of a Limit",
+          "summary": "ε–δ definition of a limit (and of infinite limits); proving simple limits from the definition.",
+          "prereqs": [
+            "CA.1.3"
+          ],
+          "aliases": [
+            "epsilon-delta definition",
+            "ε–δ proofs",
+            "formal definition of a limit"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.2",
+          "title": "Logarithmic Differentiation",
+          "summary": "Take ln of both sides to differentiate products, quotients, and variable powers such as xˣ.",
+          "prereqs": [
+            "CA.3.2",
+            "CA.3.3"
+          ],
+          "aliases": [
+            "logarithmic differentiation",
+            "derivative of x^x"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.3",
+          "title": "Hyperbolic Functions",
+          "summary": "sinh, cosh, tanh: definitions, identities, graphs, derivatives and integrals; inverse hyperbolic functions.",
+          "prereqs": [
+            "CA.3.2",
+            "CA.6.8"
+          ],
+          "aliases": [
+            "hyperbolic functions",
+            "sinh and cosh",
+            "inverse hyperbolic functions"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.4",
+          "title": "Differentials and Error Estimation",
+          "summary": "dy = f′(x) dx; estimating change and propagated, relative and percentage error with differentials.",
+          "prereqs": [
+            "CA.4.5"
+          ],
+          "aliases": [
+            "differentials",
+            "propagated error",
+            "linearization and differentials"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.5",
+          "title": "Newton's Method",
+          "summary": "Approximate roots iteratively with xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ); when the method fails.",
+          "prereqs": [
+            "CA.4.5"
+          ],
+          "aliases": [
+            "Newton's method",
+            "Newton-Raphson method"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.6",
+          "title": "Other Indeterminate Forms",
+          "summary": "Rewrite 0·∞, ∞ − ∞, 1^∞, 0⁰ and ∞⁰ forms (using logarithms where needed) so L'Hôpital's Rule applies.",
+          "prereqs": [
+            "CA.4.6",
+            "CA.3.2"
+          ],
+          "aliases": [
+            "indeterminate products and differences",
+            "indeterminate powers",
+            "1^∞ form"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.7",
+          "title": "Relative Rates of Growth",
+          "summary": "Compare how fast functions grow as x → ∞ (faster, slower, same rate) using limits of ratios; ranking logs, powers, exponentials.",
+          "prereqs": [
+            "CA.4.6"
+          ],
+          "aliases": [
+            "relative rates of growth",
+            "growth rates of functions",
+            "dominance of functions"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.8",
+          "title": "Volumes by Cylindrical Shells",
+          "summary": "Volume of a solid of revolution with shells, V = 2π∫(radius)(height) dx, and choosing shells vs. washers.",
+          "prereqs": [
+            "CA.8.11"
+          ],
+          "aliases": [
+            "shell method",
+            "cylindrical shells"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.9",
+          "title": "Work",
+          "summary": "Work as ∫F(x) dx: springs (Hooke's law), lifting cables and chains, pumping liquid out of tanks.",
+          "prereqs": [
+            "CA.8.6"
+          ],
+          "aliases": [
+            "work",
+            "Hooke's law",
+            "pumping problems"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.10",
+          "title": "Hydrostatic Force and Centers of Mass",
+          "summary": "Fluid pressure and force on submerged plates; moments and centroids of plane regions.",
+          "prereqs": [
+            "CA.8.4",
+            "CA.11.9"
+          ],
+          "aliases": [
+            "fluid force",
+            "hydrostatic pressure",
+            "moments and center of mass",
+            "centroids",
+            "applications to physics and engineering"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.11",
+          "title": "Area of a Surface of Revolution",
+          "summary": "Surface area S = 2π∫ r √(1 + (f′)²) dx of a curve revolved about an axis.",
+          "prereqs": [
+            "CA.8.12"
+          ],
+          "aliases": [
+            "surface area of revolution",
+            "surface area"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.12",
+          "title": "Integrals in Economics, Biology and Probability",
+          "summary": "Consumer surplus, blood flow and cardiac output; probability density functions, mean, and the normal distribution as integrals.",
+          "prereqs": [
+            "CA.6.15",
+            "CA.8.3"
+          ],
+          "aliases": [
+            "consumer surplus",
+            "probability density function",
+            "applications from science and statistics",
+            "applications to economics and biology"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.13",
+          "title": "Trigonometric Integrals",
+          "summary": "Integrate powers and products of sin/cos and tan/sec using identities and substitution.",
+          "prereqs": [
+            "CA.6.13",
+            "PC.5.7"
+          ],
+          "aliases": [
+            "trigonometric integrals",
+            "powers of sine and cosine",
+            "integrals of tan and sec"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.14",
+          "title": "Trigonometric Substitution",
+          "summary": "Integrals with √(a² − x²), √(a² + x²), √(x² − a²) via x = a sin θ, a tan θ, a sec θ.",
+          "prereqs": [
+            "CA.11.13"
+          ],
+          "aliases": [
+            "trig substitution",
+            "trigonometric substitution"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.15",
+          "title": "Partial Fractions with Repeated and Quadratic Factors",
+          "summary": "Partial fraction decomposition with repeated linear and irreducible quadratic factors, and integrating the pieces.",
+          "prereqs": [
+            "CA.6.14",
+            "CA.6.12"
+          ],
+          "aliases": [
+            "partial fractions repeated factors",
+            "irreducible quadratic factors"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.16",
+          "title": "Simpson's Rule and Error Bounds",
+          "summary": "Simpson's Rule; error bounds for the midpoint, trapezoidal and Simpson's approximations.",
+          "prereqs": [
+            "CA.6.3"
+          ],
+          "aliases": [
+            "Simpson's rule",
+            "approximate integration",
+            "numerical integration error bounds"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.17",
+          "title": "Comparison Test for Improper Integrals",
+          "summary": "Decide convergence of an improper integral by comparing it with a known convergent or divergent integral.",
+          "prereqs": [
+            "CA.6.15"
+          ],
+          "aliases": [
+            "comparison theorem for improper integrals"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.18",
+          "title": "Linear First-Order Differential Equations",
+          "summary": "Solve y′ + P(x)y = Q(x) with an integrating factor; mixing and circuit applications.",
+          "prereqs": [
+            "CA.7.5",
+            "CA.6.13"
+          ],
+          "aliases": [
+            "linear differential equations",
+            "integrating factor"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.19",
+          "title": "Predator–Prey Systems",
+          "summary": "Lotka–Volterra systems of differential equations: equilibria, phase trajectories and interpretation.",
+          "prereqs": [
+            "CA.7.7"
+          ],
+          "aliases": [
+            "Lotka-Volterra equations",
+            "predator-prey models",
+            "systems of differential equations"
+          ],
+          "course": "beyond"
+        },
+        {
+          "id": "CA.11.20",
+          "title": "The Binomial Series",
+          "summary": "Maclaurin series of (1 + x)ᵏ for any real k and its interval of convergence; using it to approximate roots.",
+          "prereqs": [
+            "CA.10.15"
+          ],
+          "aliases": [
+            "binomial series",
+            "binomial theorem for any exponent"
+          ],
+          "course": "beyond"
+        }
+      ]
+    }
+  ]
+}

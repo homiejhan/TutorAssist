@@ -19,7 +19,7 @@ from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import __version__, books, calendar_ics, doctor, documents, roster, scheduler, studio, workspace
+from . import __version__, books, calendar_ics, doctor, documents, maps, roster, scheduler, studio, workspace
 from .config import AppState, WorkspaceConfig
 from .runs import RunManager
 
@@ -484,6 +484,137 @@ def create_app(ws: Path) -> FastAPI:
             raise HTTPException(404, "That source doesn't exist.")
         res = await asyncio.to_thread(studio.build_source, ws, p)
         return {**res.to_dict(), "message": res.message()}
+
+    # ------------------------------------------------------------------ subject maps
+    def catalog() -> maps.Catalog:
+        return maps.load(ws)
+
+    def pdf_for(cat: maps.Catalog) -> dict[str, str]:
+        """book key -> the textbook PDF on disk whose name starts with the book's filePrefix."""
+        tb = ws / "uploads" / "textbooks"
+        files = sorted(p.name for p in tb.glob("*.pdf")) if tb.is_dir() else []
+        mine = {b.get("key"): (b.get("filePrefix") or "").strip() for b in books.load(ws).get("books", [])}
+        out = {}
+        for key, b in cat.books.items():
+            prefix = mine.get(key) or (b.get("filePrefix") or "").strip()  # the tutor's books.json wins
+            hit = next((f for f in files if prefix and f.startswith(prefix)), None)
+            if hit:
+                out[key] = f"uploads/textbooks/{hit}"
+        return out
+
+    def find_student(name: str) -> dict:
+        for s in _roster_or_empty().get("students", []):
+            if s.get("name", "").strip().lower() == name.strip().lower():
+                return s
+        raise HTTPException(404, f"No student named {name}.")
+
+    @app.get("/api/maps")
+    async def list_maps():
+        cat = catalog()
+        errors, _ = maps.lint(cat)
+        return {"maps": maps.summary(cat), "errors": errors[:20]}
+
+    @app.get("/api/maps/{map_id}")
+    async def get_map(map_id: str):
+        cat = catalog()
+        if map_id not in cat.maps:
+            raise HTTPException(404, "No such map.")
+        view = maps.map_view(cat, map_id)
+        pdfs = pdf_for(cat)
+        for u in view["units"]:
+            for t in u["topics"]:
+                for sec in t["sections"]:
+                    if sec["book"] in pdfs:
+                        sec["pdf"] = pdfs[sec["book"]]
+        return view
+
+    @app.get("/api/students/{name}/maps")
+    async def student_maps(name: str):
+        cat = catalog()
+        s = find_student(name)
+        chosen = [m for m in s.get("maps", []) or [] if m in cat.maps]
+        nxt = maps.next_topics(cat, s, 5)
+        book = (s.get("textbook") or "").split()[0] if s.get("textbook") else None
+        return {"student": s["name"], "auto": not chosen, "maps": maps.progress(cat, s),
+                "covered": s.get("covered", []),
+                "unknownCovered": [t for t in s.get("covered", []) or [] if t not in cat.topics],
+                "next": [{"id": t, "title": cat.topics[t].title, "entry": maps.entry_for(cat, t, book)} for t in nxt],
+                "available": [m for m in maps.summary(cat)]}
+
+    def _guard_busy():
+        if runs.busy():
+            raise HTTPException(409, "The agent is working right now — try again when the run finishes.")
+
+    @app.put("/api/students/{name}/covered")
+    async def put_covered(name: str, body: dict):
+        _guard_busy()
+        ids = body.get("covered")
+        if not isinstance(ids, list):
+            raise HTTPException(400, "Send covered: a list of topic ids.")
+        cat = catalog()
+        bad = [i for i in ids if i not in cat.topics and i not in (find_student(name).get("covered") or [])]
+        if bad:
+            raise HTTPException(400, f"Unknown topic id(s): {', '.join(bad[:5])}")
+        try:
+            roster.set_ids(ws, name, "covered", ids)
+        except roster.RosterError as e:
+            raise HTTPException(400, str(e)) from e
+        return await student_maps(name)
+
+    @app.put("/api/students/{name}/maps")
+    async def put_student_maps(name: str, body: dict):
+        _guard_busy()
+        ids = body.get("maps")
+        if not isinstance(ids, list):
+            raise HTTPException(400, "Send maps: a list of map ids (empty = pick from the subject).")
+        cat = catalog()
+        bad = [i for i in ids if i not in cat.maps]
+        if bad:
+            raise HTTPException(400, f"Unknown map(s): {', '.join(bad)}")
+        try:
+            roster.set_ids(ws, name, "maps", ids)
+        except roster.RosterError as e:
+            raise HTTPException(400, str(e)) from e
+        return await student_maps(name)
+
+    @app.post("/api/maps/syllabus")
+    async def map_from_syllabus(body: dict):
+        """Start an agent run that reads a syllabus and writes maps/custom/<id>.json."""
+        files = [a for a in body.get("attachments", []) if isinstance(a, str) and a.startswith(".work/inbox/")]
+        text = (body.get("text") or "").strip()
+        if not files and not text:
+            raise HTTPException(400, "Attach the syllabus (or paste its text).")
+        name = (body.get("name") or "").strip() or "Syllabus map"
+        parts = [f"Build a subject map from a class syllabus (CLAUDE.md, Workflow C). Map name: \"{name}\"."]
+        if (body.get("subject") or "").strip():
+            parts.append(f"Subject: {body['subject'].strip()}.")
+        if (body.get("student") or "").strip():
+            parts.append(f"It's for {body['student'].strip()}: when the map passes lint, set their roster `maps` "
+                         "to this map's id first (keep any other maps after it).")
+        if files:
+            parts.append("Syllabus file(s) (read them):\n" + "\n".join(f"- {f}" for f in files))
+        if text:
+            parts.append("Syllabus text from the tutor:\n" + text)
+        prompt = "\n\n".join(parts)
+        run = runs.start(kind="syllabus", prompt=prompt, title=f"Map: {name}", attachments=files,
+                         student=(body.get("student") or "").strip() or None)
+        return {"run": run.public(), "conversation": runs.conversations[run.conversationId]}
+
+    @app.delete("/api/maps/custom/{map_id}")
+    async def delete_custom_map(map_id: str):
+        _guard_busy()
+        cat = catalog()
+        m = cat.maps.get(map_id)
+        if not m or m.kind == "default" or not m.path.startswith("custom/"):
+            raise HTTPException(400, "Only your own maps can be removed.")
+        users = [s["name"] for s in _roster_or_empty().get("students", []) if map_id in (s.get("maps") or [])]
+        if users:
+            raise HTTPException(409, f"{', '.join(users)} still use this map — pick another map for them first.")
+        src = ws / "maps" / m.path
+        dest = _unique(ws / ".work" / "other" / "removed-maps" / src.name)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(src), dest)
+        return {"ok": True, "movedTo": str(dest.relative_to(ws))}
 
     # ------------------------------------------------------------------ library
     @app.get("/api/library")

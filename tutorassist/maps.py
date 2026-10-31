@@ -1,0 +1,580 @@
+#!/usr/bin/env python3
+"""Subject maps: every topic a course teaches, in teaching order, with textbook links.
+
+Standard library only. The app imports this module, and the same file is copied into
+the workspace as ``.claude/skills/subject-maps/scripts/maplib.py`` so the agent can run
+it with any python3.
+
+Workspace layout::
+
+    maps/default/*.json   maps that ship with the app (refreshed on every update)
+    maps/books/*.json     textbook section lists, each section linked to map topics
+    maps/custom/*.json    the tutor's own maps (e.g. built from a class syllabus)
+
+A map file::
+
+    {"id": "algebra-1", "name": "Algebra I", "kind": "default",
+     "subjects": ["Algebra I", "Algebra 1"],          # roster subjects that pick this map
+     "description": "...",
+     "books": ["Holt-A1", "Jacobs-EA"],               # preferred textbooks for this map's topics, in order
+     "units": [{"title": "Linear Equations", "note": "",
+                "topics": [{"id": "A1.2.1", "title": "...", "summary": "...",
+                            "prereqs": ["A1.1.4"], "aliases": [], "course": "AB"},
+                           "GE.1.2"]}]}               # a bare string re-uses a topic defined elsewhere
+
+Topic IDs are permanent: a student's ``covered`` list stores them. A topic is defined
+once (in one map) and any number of maps may list it, so progress carries across maps.
+
+Roster fields this module reads: ``maps`` (map ids, first = main map; empty → picked
+from ``subject``) and ``covered`` (topic ids already taught). "Not covered yet" is never
+stored: it is the map minus ``covered``.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ID_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:\.[a-z0-9-]+)?(?:\.\d+)+$")  # A1.2.5, CA.6.11, X.ahs-alg1.3.2
+LEADING_ID_RE = re.compile(r"^\s*([A-Z][A-Z0-9]*(?:\.[a-z0-9-]+)?(?:\.\d+)+)\b")
+CITE_RE = re.compile(r"^\s*([A-Za-z][\w-]*)\s+(.+?)\s*(?::\s*(.*))?$")
+
+
+# --------------------------------------------------------------------------- model
+@dataclass
+class Topic:
+    id: str
+    title: str
+    summary: str = ""
+    prereqs: list[str] = field(default_factory=list)
+    aliases: list[str] = field(default_factory=list)
+    course: str = ""
+    home: str = ""  # map that defines it
+
+    def public(self) -> dict:
+        d = {"id": self.id, "title": self.title, "summary": self.summary, "prereqs": self.prereqs,
+             "aliases": self.aliases, "home": self.home}
+        if self.course:
+            d["course"] = self.course
+        return d
+
+
+@dataclass
+class Map:
+    id: str
+    name: str
+    kind: str
+    subjects: list[str]
+    description: str
+    units: list[dict]  # [{"title", "note", "topics": [ids]}]
+    books: list[str] = field(default_factory=list)  # preferred book keys for the topics it defines
+    path: str = ""
+    source: dict = field(default_factory=dict)
+
+    def topic_ids(self) -> list[str]:
+        return [t for u in self.units for t in u["topics"]]
+
+
+@dataclass
+class Catalog:
+    maps: dict[str, Map] = field(default_factory=dict)
+    topics: dict[str, Topic] = field(default_factory=dict)
+    books: dict[str, dict] = field(default_factory=dict)  # key -> book file (sections with "topics")
+    problems: list[str] = field(default_factory=list)      # load-time errors
+
+    # topic id -> [(book key, section dict)], the topic's preferred books first
+    def sections_for(self, tid: str, prefer: list[str] | None = None) -> list[tuple[str, dict]]:
+        out = []
+        for key, b in self.books.items():
+            for s in b.get("sections", []):
+                if tid in s.get("topics", []):
+                    out.append((key, s))
+        t = self.topics.get(tid)
+        home = self.maps.get(t.home) if t else None
+        order = [*(prefer or []), *(home.books if home else [])]
+        rank = {k: i for i, k in reversed(list(enumerate(order)))}
+        # stable: preferred books first, then the rest; inside a book, sections whose main topic is this one first
+        out.sort(key=lambda x: (rank.get(x[0], len(order)), 0 if x[1].get("topics", [None])[0] == tid else 1))
+        return out
+
+    def maps_with(self, tid: str) -> list[str]:
+        return [m.id for m in self.maps.values() if tid in m.topic_ids()]
+
+    def leads_to(self, tid: str) -> list[str]:
+        return [t.id for t in self.topics.values() if tid in t.prereqs]
+
+
+# --------------------------------------------------------------------------- loading
+def maps_dir(ws: Path) -> Path:
+    return Path(ws) / "maps"
+
+
+def _read(p: Path, problems: list[str]) -> dict | None:
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        problems.append(f"{p.name}: not valid JSON ({e})")
+        return None
+
+
+def load(ws: Path) -> Catalog:
+    root = maps_dir(ws)
+    cat = Catalog()
+    files = sorted((root / "default").glob("*.json")) + sorted((root / "custom").glob("*.json"))
+    raw_maps = []
+    for p in files:
+        d = _read(p, cat.problems)
+        if d is None:
+            continue
+        mid = str(d.get("id") or p.stem)
+        if mid in cat.maps:
+            cat.problems.append(f"{p.name}: map id {mid!r} is already used by {cat.maps[mid].path}")
+            continue
+        units = []
+        for u in d.get("units", []):
+            ids = []
+            for t in u.get("topics", []):
+                if isinstance(t, str):
+                    ids.append(t)
+                elif isinstance(t, dict) and t.get("id"):
+                    tid = t["id"]
+                    if tid in cat.topics:
+                        cat.problems.append(f"{mid}: topic {tid} is defined twice (also in {cat.topics[tid].home})")
+                    else:
+                        cat.topics[tid] = Topic(
+                            id=tid, title=str(t.get("title", "")).strip(), summary=str(t.get("summary", "")).strip(),
+                            prereqs=[str(x) for x in t.get("prereqs", [])], aliases=[str(x) for x in t.get("aliases", [])],
+                            course=str(t.get("course", "")), home=mid)
+                    ids.append(tid)
+                else:
+                    cat.problems.append(f"{mid}: a topic in unit {u.get('title')!r} has no id")
+            units.append({"title": str(u.get("title", "")), "note": str(u.get("note", "")), "topics": ids})
+        m = Map(id=mid, name=str(d.get("name", mid)), kind=str(d.get("kind", "custom")),
+                subjects=[str(s) for s in d.get("subjects", [])], description=str(d.get("description", "")),
+                units=units, books=[str(b) for b in d.get("books", [])], path=str(p.relative_to(root)),
+                source=d.get("source") or {})
+        cat.maps[mid] = m
+        raw_maps.append(m)
+    for p in sorted((root / "books").glob("*.json")):
+        d = _read(p, cat.problems)
+        if d is not None and d.get("key"):
+            cat.books[d["key"]] = d
+    return cat
+
+
+# --------------------------------------------------------------------------- lint
+def lint(cat: Catalog) -> tuple[list[str], list[str]]:
+    """(errors, warnings). Errors break the app or the agent; warnings are worth a look."""
+    errors = list(cat.problems)
+    warnings: list[str] = []
+    for tid, t in cat.topics.items():
+        if not ID_RE.match(tid):
+            errors.append(f"{tid}: topic id should look like A1.2.5")
+        if not t.title:
+            errors.append(f"{tid}: no title")
+        for p in t.prereqs:
+            if p.startswith("@"):
+                warnings.append(f"{tid}: unresolved prerequisite placeholder {p!r}")
+            elif p not in cat.topics:
+                errors.append(f"{tid}: prerequisite {p} doesn't exist")
+            elif p == tid:
+                errors.append(f"{tid}: lists itself as a prerequisite")
+    for m in cat.maps.values():
+        seen: dict[str, int] = {}
+        order = m.topic_ids()
+        for i, tid in enumerate(order):
+            if tid not in cat.topics:
+                errors.append(f"{m.id}: lists {tid}, which no map defines")
+            if tid in seen:
+                errors.append(f"{m.id}: lists {tid} twice")
+            seen.setdefault(tid, i)
+        for tid in order:
+            t = cat.topics.get(tid)
+            if not t:
+                continue
+            for p in t.prereqs:
+                if p in seen and seen[p] > seen[tid]:
+                    warnings.append(f"{m.id}: {tid} comes before its prerequisite {p}")
+        if not m.units or not order:
+            errors.append(f"{m.id}: has no topics")
+    # cycles
+    state: dict[str, int] = {}
+
+    def visit(n: str, stack: list[str]) -> None:
+        state[n] = 1
+        for p in cat.topics[n].prereqs:
+            if p not in cat.topics:
+                continue
+            if state.get(p) == 1:
+                errors.append("prerequisite cycle: " + " → ".join(stack[stack.index(p):] + [n, p]) if p in stack
+                              else f"prerequisite cycle through {n} and {p}")
+            elif not state.get(p):
+                visit(p, stack + [n])
+        state[n] = 2
+
+    for n in cat.topics:
+        if not state.get(n):
+            visit(n, [])
+    for key, b in cat.books.items():
+        cites = set()
+        for s in b.get("sections", []):
+            if s.get("cite") in cites:
+                errors.append(f"books/{key}: duplicate cite {s.get('cite')}")
+            cites.add(s.get("cite"))
+            for tid in s.get("topics", []):
+                if tid not in cat.topics:
+                    errors.append(f"books/{key}: {s.get('cite')} links to {tid}, which doesn't exist")
+    return errors, warnings
+
+
+# --------------------------------------------------------------------------- text helpers
+_STOP = {"a", "an", "the", "and", "of", "to", "in", "on", "with", "for", "by", "using", "its", "their", "is", "as"}
+
+
+def _norm(s: str) -> str:
+    s = s.lower().replace("²", "^2").replace("³", "^3").replace("–", "-").replace("—", "-")
+    s = re.sub(r"[‘’'`]", "", s)
+    return re.sub(r"[^a-z0-9^§.\- ]+", " ", s)
+
+
+def _words(s: str) -> list[str]:
+    out = []
+    for w in _norm(s).replace("-", " ").split():
+        w = w.strip(".")
+        if not w or w in _STOP:
+            continue
+        if len(w) > 3 and w.endswith("ies"):
+            w = w[:-3] + "y"
+        elif len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+            w = w[:-1]
+        out.append(w)
+    return out
+
+
+def _cite_key(s: str) -> str:
+    """'Holt-A1 §1-5' and 'holt-a1 §1-5: Solving…' → 'holt-a1 §1-5'; 'Jacobs-Geo Ch. 3 L. 6' kept whole."""
+    s = s.split(":")[0]
+    return re.sub(r"\s+", " ", s.strip().lower().replace("lesson", "l.").replace("chapter", "ch."))
+
+
+def search(cat: Catalog, query: str, limit: int = 8, map_id: str | None = None) -> list[tuple[float, str]]:
+    q = _words(query)
+    if not q:
+        return []
+    pool = cat.maps[map_id].topic_ids() if map_id and map_id in cat.maps else list(cat.topics)
+    scored = []
+    qs = set(q)
+    for tid in pool:
+        t = cat.topics.get(tid)
+        if not t:
+            continue
+        title = set(_words(t.title))
+        alias = set(w for a in t.aliases for w in _words(a))
+        body = set(_words(t.summary))
+        score = 3 * len(qs & title) + 2 * len(qs & alias) + 1 * len(qs & body)
+        if _norm(query).strip() == _norm(t.title).strip():
+            score += 10
+        if score:
+            scored.append((score / (len(qs) + 0.5 * len(title)), tid))
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    return scored[:limit]
+
+
+def resolve(cat: Catalog, text: str) -> list[str]:
+    """A roster entry → topic ids.
+
+    Accepts the map form ("A1.2.5: Title (Holt-A1 §2-3)"), a bare id, or a legacy
+    textbook cite ("Holt-A1 §1-5: Solving Equations…", "Jacobs-Geo Ch. 3 L. 6: …").
+    Returns [] when nothing matches confidently.
+    """
+    text = text.strip()
+    m = LEADING_ID_RE.match(text)
+    if m and m.group(1) in cat.topics:
+        return [m.group(1)]
+    key = _cite_key(text)
+    for b in cat.books.values():
+        for s in b.get("sections", []):
+            if _cite_key(s.get("cite", "")) == key and s.get("topics"):
+                return list(s["topics"])
+    # chapter-only cite, e.g. "Jacobs-Geo Ch. 15: Geometric Solids" → that chapter's topics
+    cm = re.match(r"^([\w-]+)\s+ch\.\s*(\w+)$", key)
+    if cm:
+        for b in cat.books.values():
+            if b.get("key", "").lower() == cm.group(1):
+                ids: list[str] = []
+                for s in b.get("sections", []):
+                    if str(s.get("chapter", "")).lower() == cm.group(2).lower():
+                        ids += [t for t in s.get("topics", []) if t not in ids]
+                if ids:
+                    return ids
+    title = text.split(":", 1)[1] if ":" in text else text
+    hits = search(cat, re.sub(r"\(.*?\)", "", title), limit=2)
+    if hits and hits[0][0] >= 1.2 and (len(hits) == 1 or hits[0][0] > hits[1][0] * 1.25):
+        return [hits[0][1]]
+    return []
+
+
+# --------------------------------------------------------------------------- students
+def maps_for_student(cat: Catalog, student: dict) -> list[str]:
+    """The student's maps: roster `maps` if set, else the default maps their subject names."""
+    chosen = [m for m in student.get("maps", []) or [] if m in cat.maps]
+    if chosen:
+        return chosen
+    cands = sorted(((len(_norm(s).strip()), m.id, _norm(s).strip()) for m in cat.maps.values()
+                    if m.kind == "default" for s in m.subjects), reverse=True)  # longest first: "calculus bc" beats "calculus"
+    whole = _norm(student.get("subject", "")).strip()
+    for _, mid, ns in cands:  # the whole subject is a listed name ("Algebra 2/Trig")
+        if ns == whole:
+            return [mid]
+    found: list[str] = []
+    for part in re.split(r"[/,+&]| and ", student.get("subject", "")):  # "SAT Math / Algebra II"
+        part = _norm(part).strip()
+        for _, mid, ns in cands:
+            if ns and (part == ns or re.search(rf"(?<![\w-]){re.escape(ns)}(?![\w-])", part)):
+                if mid not in found:
+                    found.append(mid)
+                break
+    return found
+
+
+def progress(cat: Catalog, student: dict, map_id: str | None = None) -> list[dict]:
+    covered = set(student.get("covered", []) or [])
+    queued: set[str] = set()
+    for e in student.get("coverNextSession", []) or []:
+        queued.update(resolve(cat, e))
+    out = []
+    for mid in ([map_id] if map_id else maps_for_student(cat, student)):
+        m = cat.maps.get(mid)
+        if not m:
+            continue
+        units = []
+        for u in m.units:
+            ts = [{"id": t, "title": cat.topics[t].title if t in cat.topics else t,
+                   "covered": t in covered, "queued": t in queued} for t in u["topics"]]
+            units.append({"title": u["title"], "note": u["note"], "topics": ts,
+                          "done": sum(x["covered"] for x in ts), "total": len(ts)})
+        total = sum(u["total"] for u in units)
+        done = sum(u["done"] for u in units)
+        out.append({"id": m.id, "name": m.name, "kind": m.kind, "done": done, "total": total, "units": units})
+    return out
+
+
+def next_topics(cat: Catalog, student: dict, n: int = 5, skip: set[str] | None = None) -> list[str]:
+    """The first topics of the student's maps (main map first) not covered yet, in map order."""
+    covered = set(student.get("covered", []) or []) | (skip or set())
+    out: list[str] = []
+    for mid in maps_for_student(cat, student):
+        for tid in cat.maps[mid].topic_ids():
+            if tid not in covered and tid not in out and tid in cat.topics:
+                out.append(tid)
+                if len(out) >= n:
+                    return out
+    return out
+
+
+def up_to(cat: Catalog, map_id: str, tid: str) -> list[str]:
+    """Every topic in the map up to and including tid (for 'covered up to here')."""
+    ids = cat.maps[map_id].topic_ids()
+    return ids[: ids.index(tid) + 1] if tid in ids else []
+
+
+def entry_for(cat: Catalog, tid: str, book_key: str | None = None) -> str:
+    """The roster form of a topic: 'A1.2.5: Title (Holt-A1 §2-3)'.
+
+    Cites the student's own book (book_key) when it teaches the topic, else the topic's
+    map's preferred book that does, else any linked book.
+    """
+    t = cat.topics[tid]
+    secs = cat.sections_for(tid, [book_key] if book_key else None)
+    cite = f" ({secs[0][1]['cite']})" if secs else ""
+    return f"{tid}: {t.title}{cite}"
+
+
+def topic_info(cat: Catalog, tid: str) -> dict:
+    t = cat.topics[tid]
+    d = t.public()
+    d["maps"] = cat.maps_with(tid)
+    d["leadsTo"] = cat.leads_to(tid)
+    d["sections"] = [{"book": k, "cite": s["cite"], "title": s.get("title", ""), "pdfPage": s.get("pdfPage")}
+                     for k, s in cat.sections_for(tid)]
+    return d
+
+
+def summary(cat: Catalog) -> list[dict]:
+    return [{"id": m.id, "name": m.name, "kind": m.kind, "description": m.description, "subjects": m.subjects,
+             "units": len(m.units), "topics": len(m.topic_ids()), "path": m.path, "source": m.source}
+            for m in cat.maps.values()]
+
+
+def map_view(cat: Catalog, map_id: str) -> dict:
+    m = cat.maps[map_id]
+    units = []
+    for u in m.units:
+        ts = []
+        for tid in u["topics"]:
+            t = cat.topics.get(tid)
+            if not t:
+                continue
+            d = t.public()
+            d["sections"] = [{"book": k, "cite": s["cite"], "title": s.get("title", ""), "pdfPage": s.get("pdfPage")}
+                             for k, s in cat.sections_for(tid)]
+            ts.append(d)
+        units.append({"title": u["title"], "note": u["note"], "topics": ts})
+    return {"id": m.id, "name": m.name, "kind": m.kind, "description": m.description, "subjects": m.subjects,
+            "source": m.source, "path": m.path, "units": units}
+
+
+# --------------------------------------------------------------------------- roster edits (CLI)
+def _roster(ws: Path) -> dict:
+    return json.loads((Path(ws) / "roster.json").read_text(encoding="utf-8"))
+
+
+def _student(data: dict, name: str) -> dict:
+    hits = [s for s in data.get("students", []) if s.get("name", "").strip().lower() == name.strip().lower()]
+    if len(hits) != 1:
+        raise SystemExit(f"no single student named {name!r} in roster.json")
+    return hits[0]
+
+
+def _save_roster(ws: Path, data: dict) -> None:
+    import datetime as _dt
+    import os
+    data["lastUpdated"] = _dt.date.today().isoformat()
+    p = Path(ws) / "roster.json"
+    tmp = p.with_name(f".{p.name}.tmp-{os.getpid()}")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(tmp, p)
+
+
+# --------------------------------------------------------------------------- CLI
+def _find_ws(start: Path) -> Path:
+    for p in [start, *start.parents]:
+        if (p / "maps").is_dir() and (p / "roster.json").exists():
+            return p
+    return start
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="maplib.py", description="Subject maps: topics in teaching order.")
+    ap.add_argument("--ws", default=None, help="workspace folder (default: found from the current folder)")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("list", help="all maps")
+    p = sub.add_parser("outline", help="a map's units and topics");  p.add_argument("map")
+    p = sub.add_parser("topic", help="one or more topics in full"); p.add_argument("ids", nargs="+")
+    p = sub.add_parser("resolve", help="roster entry → topic id(s)"); p.add_argument("text", nargs="+")
+    p = sub.add_parser("search", help="find topics by words"); p.add_argument("query"); p.add_argument("--map")
+    p = sub.add_parser("student", help="a student's maps, progress and next topics"); p.add_argument("name")
+    p = sub.add_parser("next", help="next uncovered topics for a student"); p.add_argument("name")
+    p.add_argument("-n", type=int, default=5); p.add_argument("--book", help="book key to cite (default: student's textbook)")
+    p.add_argument("--skip", nargs="*", default=[], help="topic ids to leave out (e.g. ones already queued)")
+    p = sub.add_parser("cover", help="mark topics covered for a student"); p.add_argument("name"); p.add_argument("ids", nargs="+")
+    p = sub.add_parser("uncover", help="unmark topics"); p.add_argument("name"); p.add_argument("ids", nargs="+")
+    p = sub.add_parser("use", help="set a student's maps (first = main); no ids = back to their subject's map")
+    p.add_argument("name"); p.add_argument("ids", nargs="*")
+    p.add_argument("--keep", action="store_true", help="keep the maps they follow now (incl. ones from their subject) after these")
+    sub.add_parser("lint", help="check every map and book link")
+    a = ap.parse_args(argv)
+    ws = Path(a.ws).expanduser() if a.ws else _find_ws(Path.cwd())
+    cat = load(ws)
+
+    if a.cmd == "list":
+        for s in summary(cat):
+            print(f"{s['id']:<22} {s['kind']:<8} {s['topics']:>3} topics  {s['name']}  (subjects: {', '.join(s['subjects']) or '—'})")
+    elif a.cmd == "outline":
+        if a.map not in cat.maps:
+            raise SystemExit(f"no map {a.map!r}; try: {', '.join(cat.maps)}")
+        m = cat.maps[a.map]
+        print(f"# {m.name} ({m.id})")
+        for i, u in enumerate(m.units, 1):
+            print(f"\n## {i}. {u['title']}" + (f" — {u['note']}" if u["note"] else ""))
+            for tid in u["topics"]:
+                t = cat.topics.get(tid)
+                print(f"  {tid:<14} {t.title if t else '??'}" + (f" [{t.course}]" if t and t.course else ""))
+    elif a.cmd == "topic":
+        for tid in a.ids:
+            if tid not in cat.topics:
+                print(f"{tid}: no such topic"); continue
+            d = topic_info(cat, tid)
+            print(f"{tid}: {d['title']}" + (f"  [{d['course']}]" if d.get("course") else ""))
+            if d["summary"]:
+                print(f"  teaches: {d['summary']}")
+            print(f"  maps: {', '.join(d['maps'])}")
+            print(f"  prereqs: {', '.join(f'{p} {cat.topics[p].title}' if p in cat.topics else p for p in d['prereqs']) or '—'}")
+            print(f"  leads to: {', '.join(d['leadsTo']) or '—'}")
+            for s in d["sections"]:
+                print(f"  book: {s['cite']}: {s['title']} (PDF p. {s['pdfPage']})")
+            print()
+    elif a.cmd == "resolve":
+        for text in a.text:
+            ids = resolve(cat, text)
+            print(f"{text}\n  → " + (", ".join(f"{i} {cat.topics[i].title}" for i in ids) if ids else "NO MATCH — search by topic words"))
+    elif a.cmd == "search":
+        for score, tid in search(cat, a.query, map_id=a.map):
+            print(f"{score:5.2f}  {tid:<14} {cat.topics[tid].title}  ({cat.topics[tid].home})")
+    elif a.cmd in ("student", "next"):
+        s = _student(_roster(ws), a.name)
+        mids = maps_for_student(cat, s)
+        if not mids:
+            raise SystemExit(f"{s['name']}: no map — set `maps` in roster.json or use a subject a map lists")
+        if a.cmd == "student":
+            for p in progress(cat, s):
+                print(f"{p['name']} ({p['id']}): {p['done']}/{p['total']} covered")
+                for u in p["units"]:
+                    marks = "".join("•" if t["queued"] else ("✓" if t["covered"] else "·") for t in u["topics"])
+                    print(f"  {u['done']:>2}/{u['total']:<2} {marks:<14} {u['title']}")
+            print("\n(✓ covered, • in Cover Next Session (covered or not), · not yet)")
+            print("Next uncovered: " + ", ".join(next_topics(cat, s, 5)))
+        else:
+            book = a.book
+            if not book and s.get("textbook"):
+                book = s["textbook"].split()[0]
+            for tid in next_topics(cat, s, a.n, set(a.skip)):
+                print(entry_for(cat, tid, book))
+    elif a.cmd in ("cover", "uncover"):
+        data = _roster(ws)
+        s = _student(data, a.name)
+        bad = [i for i in a.ids if i not in cat.topics]
+        if bad:
+            raise SystemExit(f"unknown topic id(s): {', '.join(bad)}")
+        cov = list(s.get("covered", []) or [])
+        if a.cmd == "cover":
+            cov += [i for i in a.ids if i not in cov]
+        else:
+            cov = [i for i in cov if i not in a.ids]
+        if cov:
+            s["covered"] = cov
+        else:
+            s.pop("covered", None)
+        _save_roster(ws, data)
+        print(f"{s['name']}: {len(cov)} topics covered")
+    elif a.cmd == "use":
+        data = _roster(ws)
+        s = _student(data, a.name)
+        bad = [i for i in a.ids if i not in cat.maps]
+        if bad:
+            raise SystemExit(f"unknown map(s): {', '.join(bad)}; try: {', '.join(cat.maps)}")
+        if a.ids:
+            s["maps"] = list(dict.fromkeys([*a.ids, *(maps_for_student(cat, s) if a.keep else [])]))
+        else:
+            s.pop("maps", None)
+        _save_roster(ws, data)
+        print(f"{s['name']}: maps = {', '.join(maps_for_student(cat, s)) or 'none'}")
+    elif a.cmd == "lint":
+        errors, warnings = lint(cat)
+        for w in warnings:
+            print("warning:", w)
+        for e in errors:
+            print("ERROR:", e)
+        n = sum(len(b.get("sections", [])) for b in cat.books.values())
+        linked = sum(1 for b in cat.books.values() for s in b.get("sections", []) if s.get("topics"))
+        print(f"{len(cat.maps)} maps, {len(cat.topics)} topics, {len(cat.books)} books ({linked}/{n} sections linked); "
+              f"{len(errors)} errors, {len(warnings)} warnings")
+        return 1 if errors else 0
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

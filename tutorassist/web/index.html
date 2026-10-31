@@ -18,6 +18,7 @@
       <span class="nav-hl" aria-hidden="true"></span>
       <button data-view="desk" class="active">Desk</button>
       <button data-view="students">Students</button>
+      <button data-view="maps">Maps</button>
       <button data-view="materials">Documents</button>
       <button data-view="library">Library</button>
       <button data-view="questions" id="tab-questions" hidden>Questions <span class="count" id="oq-count" hidden></span></button>
@@ -122,6 +123,18 @@
         <ul class="student-list" id="student-list"></ul>
       </aside>
       <div class="student-editor" id="student-editor"></div>
+    </section>
+
+    <!-- Maps ------------------------------------------------------------ -->
+    <section class="view maps" data-view="maps">
+      <aside class="list-side scroll">
+        <div class="side-head">
+          <h2>Maps</h2>
+          <button class="link" id="btn-new-map">From a syllabus</button>
+        </div>
+        <div id="map-list"></div>
+      </aside>
+      <div class="map-main" id="map-main"><div class="empty">Pick a map.</div></div>
     </section>
 
     <!-- Materials ------------------------------------------------------- -->

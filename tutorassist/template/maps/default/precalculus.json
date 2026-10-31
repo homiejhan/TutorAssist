@@ -1,0 +1,1242 @@
+{
+  "id": "precalculus",
+  "name": "Precalculus",
+  "kind": "default",
+  "subjects": [
+    "Precalculus",
+    "Pre-Calculus",
+    "Precalc",
+    "Pre-Calc",
+    "Pre-Cal",
+    "Precal",
+    "AP Precalculus",
+    "AP Precalc",
+    "AP Pre-Calculus",
+    "Precalculus Honors",
+    "Pre-Calculus Honors",
+    "Pre-AP Precalculus",
+    "Trigonometry",
+    "Trig"
+  ],
+  "description": "Precalculus as the AP Precalculus course (units 1–4) plus the rest of a standard precalculus book (full trigonometry, vectors, polar and complex, conics, induction, 3D), following Larson-PWL, Blitzer-PC and Stewart-PC; builds directly on the Algebra II map.",
+  "books": [
+    "Larson-PWL",
+    "Blitzer-PC",
+    "Stewart-PC",
+    "Foerster-AT",
+    "Gelfand-Trig",
+    "Dolciani-AT2"
+  ],
+  "units": [
+    {
+      "title": "Functions and Rates of Change",
+      "note": "AP Precalculus Unit 1A. Parent functions, transformations, composition and inverses are Algebra II.",
+      "topics": [
+        {
+          "id": "PC.1.1",
+          "title": "Increasing, Decreasing, and Concavity",
+          "summary": "Describe how outputs change with inputs from graphs and tables: increasing/decreasing intervals, relative and absolute extrema, concavity, points of inflection.",
+          "prereqs": [
+            "A2.1.2"
+          ],
+          "aliases": [
+            "change in tandem",
+            "relative extrema",
+            "concave up and concave down",
+            "points of inflection",
+            "getting information from the graph of a function"
+          ]
+        },
+        {
+          "id": "PC.1.2",
+          "title": "Average Rate of Change",
+          "summary": "AROC = (f(b) − f(a))/(b − a) as the slope of a secant line, with units; interpret its sign; compare rates over intervals; estimate a rate at a point.",
+          "prereqs": [
+            "PC.1.1",
+            "A1.5.3"
+          ],
+          "aliases": [
+            "average rate of change",
+            "secant line",
+            "rate of change over an interval"
+          ]
+        },
+        {
+          "id": "PC.1.3",
+          "title": "The Difference Quotient",
+          "summary": "Evaluate f(x + h), then form and simplify (f(x + h) − f(x))/h for polynomial, rational and radical functions (rationalizing as needed).",
+          "prereqs": [
+            "PC.1.2",
+            "A1.10.3",
+            "A1.14.5"
+          ],
+          "aliases": [
+            "difference quotient",
+            "f(x + h)",
+            "simplifying difference quotients"
+          ]
+        },
+        {
+          "id": "PC.1.4",
+          "title": "Rates of Change in Linear and Quadratic Functions",
+          "summary": "Over equal input steps linear functions have constant first differences and quadratics constant second differences; a quadratic's AROC changes at a constant rate.",
+          "prereqs": [
+            "PC.1.2",
+            "A2.3.1"
+          ],
+          "aliases": [
+            "first and second differences",
+            "constant rate of change",
+            "rate of change of quadratic functions"
+          ]
+        },
+        {
+          "id": "PC.1.5",
+          "title": "Even and Odd Functions",
+          "summary": "Test f(−x) = f(x) (y-axis symmetry) and f(−x) = −f(x) (origin symmetry) algebraically and graphically; recognize functions that are neither.",
+          "prereqs": [
+            "A2.1.4"
+          ],
+          "aliases": [
+            "symmetry of functions",
+            "even functions",
+            "odd functions",
+            "origin symmetry",
+            "y-axis symmetry"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Polynomial and Rational Functions",
+      "note": "AP Precalculus Unit 1B. Division, zeros and basic graphs of polynomial and rational functions are Algebra II.",
+      "topics": [
+        {
+          "id": "PC.2.1",
+          "title": "Polynomial Functions and Rates of Change",
+          "summary": "Relate a polynomial's zeros, turning points (at most n − 1), local extrema, concavity and inflection points to where its rate of change changes sign.",
+          "prereqs": [
+            "PC.1.1",
+            "PC.1.4",
+            "A2.4.8"
+          ],
+          "aliases": [
+            "polynomial functions of higher degree",
+            "local maximum and minimum",
+            "turning points",
+            "polynomial behavior"
+          ]
+        },
+        {
+          "id": "PC.2.2",
+          "title": "End Behavior and Limit Notation",
+          "summary": "Describe end behavior of polynomial and rational functions with lim x→±∞; compare degrees for horizontal asymptotes; find slant asymptotes by long division.",
+          "prereqs": [
+            "PC.2.1",
+            "A2.7.3",
+            "A1.8.6"
+          ],
+          "aliases": [
+            "end behavior",
+            "slant asymptotes",
+            "oblique asymptotes",
+            "horizontal asymptotes",
+            "limits at infinity notation"
+          ]
+        },
+        {
+          "id": "PC.2.3",
+          "title": "Rational Functions Near Vertical Asymptotes and Holes",
+          "summary": "Use sign analysis and one-sided limit notation to describe behavior near vertical asymptotes and holes; graph complete rational functions incl. slant asymptotes.",
+          "prereqs": [
+            "PC.2.2",
+            "A2.7.4"
+          ],
+          "aliases": [
+            "vertical asymptotes",
+            "removable discontinuities",
+            "rational functions and their graphs",
+            "one-sided behavior"
+          ]
+        },
+        {
+          "id": "PC.2.4",
+          "title": "Polynomial and Rational Inequalities",
+          "summary": "Solve higher-degree polynomial and rational inequalities with critical numbers and sign charts; interval-notation answers; applications.",
+          "prereqs": [
+            "A2.3.7",
+            "A2.7.4",
+            "A2.4.8"
+          ],
+          "aliases": [
+            "sign chart",
+            "nonlinear inequalities",
+            "rational inequalities",
+            "polynomial inequalities"
+          ]
+        },
+        {
+          "id": "PC.2.5",
+          "title": "Equivalent Forms of Polynomial and Rational Expressions",
+          "summary": "Choose standard, factored, or quotient-plus-remainder form to reveal zeros, intercepts, end behavior or asymptotes; use the Binomial Theorem to expand.",
+          "prereqs": [
+            "PC.2.2",
+            "A2.9.6"
+          ],
+          "aliases": [
+            "equivalent representations",
+            "rewriting rational expressions",
+            "polynomial division form"
+          ]
+        },
+        {
+          "id": "PC.2.6",
+          "title": "Writing Functions from Verbal Descriptions",
+          "summary": "Translate a geometric or applied description into a function of one variable (area, volume, cost, distance) with a sensible domain; optimize graphically.",
+          "prereqs": [
+            "A1.4.3",
+            "A2.1.2"
+          ],
+          "aliases": [
+            "modeling with functions",
+            "building functions",
+            "applied optimization with graphs"
+          ]
+        },
+        {
+          "id": "PC.2.7",
+          "title": "Selecting and Building Function Models",
+          "summary": "Choose linear, quadratic, polynomial, rational or piecewise models from context or data; fit by regression; state assumptions and domain limits; interpret predictions.",
+          "prereqs": [
+            "PC.2.6",
+            "PC.2.1",
+            "A2.3.2"
+          ],
+          "aliases": [
+            "function model selection",
+            "function model construction",
+            "regression models",
+            "model assumptions"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Exponential and Logarithmic Functions",
+      "note": "AP Precalculus Unit 2. Definitions, graphs, properties and equations of exponentials and logs are Algebra II.",
+      "topics": [
+        {
+          "id": "PC.3.1",
+          "title": "Linear and Exponential Change",
+          "summary": "Arithmetic sequences and linear functions add a constant over equal input steps; geometric sequences and exponentials multiply by one; logs do the reverse.",
+          "prereqs": [
+            "PC.1.4",
+            "A2.9.3",
+            "A2.9.4",
+            "A2.6.4"
+          ],
+          "aliases": [
+            "arithmetic and geometric sequences as functions",
+            "additive vs. multiplicative change",
+            "add-multiply property",
+            "constant ratio"
+          ]
+        },
+        {
+          "id": "PC.3.2",
+          "title": "Rewriting Exponential Expressions",
+          "summary": "Use exponent rules to show a horizontal shift is a vertical dilation, convert growth rates between time periods (annual ↔ monthly), and rewrite e^(kt) as bᵗ.",
+          "prereqs": [
+            "PC.3.1",
+            "A2.6.2"
+          ],
+          "aliases": [
+            "exponential function manipulation",
+            "equivalent exponential forms",
+            "effective rate",
+            "growth factor per period"
+          ]
+        },
+        {
+          "id": "PC.3.3",
+          "title": "Exponential Models from Data",
+          "summary": "Construct y = abˣ from two points or a constant-ratio pattern, fit exponential regression, and interpret a and b in context.",
+          "prereqs": [
+            "PC.3.2",
+            "A2.6.8"
+          ],
+          "aliases": [
+            "exponential modeling",
+            "exponential regression",
+            "exponential function context and data modeling"
+          ]
+        },
+        {
+          "id": "PC.3.4",
+          "title": "Comparing Models with Residuals",
+          "summary": "Compute residuals and read residual plots to decide whether a linear, quadratic or exponential model fits; judge prediction error.",
+          "prereqs": [
+            "PC.3.3",
+            "PC.2.7"
+          ],
+          "aliases": [
+            "residual plots",
+            "competing model validation",
+            "model fit",
+            "nonlinear models"
+          ]
+        },
+        {
+          "id": "PC.3.5",
+          "title": "Semi-Log Plots and Linearizing Data",
+          "summary": "Plot (x, log y) to linearize exponential data and recover y = abˣ from the line; log–log plots for power models.",
+          "prereqs": [
+            "PC.3.3",
+            "A2.6.5"
+          ],
+          "aliases": [
+            "semi-log plots",
+            "linearizing data",
+            "log-log plots",
+            "logarithmic transformations of data"
+          ]
+        },
+        {
+          "id": "PC.3.6",
+          "title": "Logarithmic Scales",
+          "summary": "Use pH, decibel, Richter and other logarithmic scales; compare magnitudes by differences of logs; read log-scaled axes.",
+          "prereqs": [
+            "A2.6.5"
+          ],
+          "aliases": [
+            "logarithmic scales",
+            "decibels",
+            "Richter scale",
+            "pH"
+          ]
+        },
+        {
+          "id": "PC.3.7",
+          "title": "Exponential and Logarithmic Inequalities",
+          "summary": "Solve inequalities with exponentials and logarithms using monotonicity (reversing for 0 < b < 1) and domain restrictions.",
+          "prereqs": [
+            "A2.6.6",
+            "A2.6.7"
+          ],
+          "aliases": [
+            "exponential inequalities",
+            "logarithmic inequalities"
+          ]
+        },
+        {
+          "id": "PC.3.8",
+          "title": "Logistic Functions and Models",
+          "summary": "Interpret y = c/(1 + ae^(−bx)): carrying capacity, initial value, inflection point; fit and use logistic models (the differential-equation form is Calculus).",
+          "prereqs": [
+            "PC.3.3",
+            "A2.6.2"
+          ],
+          "aliases": [
+            "logistic growth models",
+            "carrying capacity",
+            "S-curve",
+            "logistic regression"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Trigonometric Functions",
+      "note": "AP Precalculus Unit 3A. Degree angles, the six ratios and general-angle values are Algebra II.",
+      "topics": [
+        {
+          "id": "PC.4.1",
+          "title": "Periodic Phenomena",
+          "summary": "Identify periodic behavior in graphs and data; period, cycle, amplitude and midline informally; use periodicity to predict values.",
+          "prereqs": [
+            "PC.1.1"
+          ],
+          "aliases": [
+            "periodic functions",
+            "period",
+            "cycles",
+            "introduction to periodic functions"
+          ]
+        },
+        {
+          "id": "PC.4.2",
+          "title": "Radian Measure, Arc Length, and Sector Area",
+          "summary": "Define radians; convert degrees ↔ radians; arc length s = rθ and sector area A = ½r²θ; linear and angular speed.",
+          "prereqs": [
+            "A2.12.1",
+            "GE.13.3"
+          ],
+          "aliases": [
+            "radians",
+            "arc length",
+            "sector area",
+            "angular speed",
+            "measurement of arcs and rotation"
+          ]
+        },
+        {
+          "id": "PC.4.3",
+          "title": "The Unit Circle",
+          "summary": "Define cosine and sine as the coordinates of the point at angle θ (radians) on the unit circle; exact values at multiples of π/6 and π/4; trig functions of real numbers.",
+          "prereqs": [
+            "PC.4.2",
+            "A2.12.3"
+          ],
+          "aliases": [
+            "unit circle",
+            "circular functions",
+            "trigonometric functions of real numbers",
+            "terminal point"
+          ]
+        },
+        {
+          "id": "PC.4.4",
+          "title": "Properties of the Circular Functions",
+          "summary": "Domain, range and period of the six functions; even/odd behavior; use periodicity and reference angles to evaluate at any real number.",
+          "prereqs": [
+            "PC.4.3",
+            "PC.1.5"
+          ],
+          "aliases": [
+            "periodicity and symmetry",
+            "period of trigonometric functions",
+            "even and odd trigonometric functions"
+          ]
+        },
+        {
+          "id": "PC.4.5",
+          "title": "Graphs of Sine and Cosine",
+          "summary": "Graph y = sin x and y = cos x from the unit circle; key points, period, amplitude and midline; y = a sin bx and y = a cos bx.",
+          "prereqs": [
+            "PC.4.4",
+            "PC.4.1"
+          ],
+          "aliases": [
+            "sine curve",
+            "cosine curve",
+            "amplitude and period",
+            "sinusoids"
+          ]
+        },
+        {
+          "id": "PC.4.6",
+          "title": "Sinusoidal Transformations",
+          "summary": "Graph y = a sin(b(x − h)) + k with amplitude, period, phase shift and midline; write the equation of a sinusoid from its graph.",
+          "prereqs": [
+            "PC.4.5",
+            "A2.1.5"
+          ],
+          "aliases": [
+            "phase shift",
+            "general sinusoidal graphs",
+            "equations of sinusoids from their graphs",
+            "vertical shift",
+            "midline"
+          ]
+        },
+        {
+          "id": "PC.4.7",
+          "title": "Sinusoidal Models",
+          "summary": "Build sinusoidal models from data or context (tides, Ferris wheels, daylight, simple harmonic motion) and use them to predict.",
+          "prereqs": [
+            "PC.4.6"
+          ],
+          "aliases": [
+            "sinusoidal functions as mathematical models",
+            "simple harmonic motion",
+            "modeling periodic data",
+            "sinusoidal regression"
+          ]
+        },
+        {
+          "id": "PC.4.8",
+          "title": "Graphs of Tangent and Cotangent",
+          "summary": "Graph y = tan x and y = cot x: period π, vertical asymptotes and zeros; transformations a tan(b(x − h)) + k; tangent as slope of the terminal ray.",
+          "prereqs": [
+            "PC.4.5"
+          ],
+          "aliases": [
+            "tangent function",
+            "cotangent graph",
+            "graphs of other trigonometric functions"
+          ]
+        },
+        {
+          "id": "PC.4.9",
+          "title": "Graphs of Secant and Cosecant",
+          "summary": "Graph y = sec x and y = csc x as reciprocals of cosine and sine; asymptotes, local extrema and transformations.",
+          "prereqs": [
+            "PC.4.5"
+          ],
+          "aliases": [
+            "secant graph",
+            "cosecant graph",
+            "reciprocal trig graphs"
+          ]
+        },
+        {
+          "id": "PC.4.10",
+          "title": "Inverse Trigonometric Functions",
+          "summary": "arcsin, arccos and arctan with restricted domains and ranges; exact and calculator values; graphs of the inverse functions.",
+          "prereqs": [
+            "PC.4.8",
+            "A2.5.5"
+          ],
+          "aliases": [
+            "arcsin",
+            "arccos",
+            "arctan",
+            "inverse circular functions",
+            "sin⁻¹ x"
+          ]
+        },
+        {
+          "id": "PC.4.11",
+          "title": "Compositions with Inverse Trigonometric Functions",
+          "summary": "Evaluate compositions like sin(arccos x) with right-triangle sketches; rewrite as algebraic expressions; when f(f⁻¹(x)) = x holds.",
+          "prereqs": [
+            "PC.4.10"
+          ],
+          "aliases": [
+            "evaluation of inverse relations",
+            "inverse trig compositions",
+            "sin(cos⁻¹ x)"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Analytic Trigonometry",
+      "note": "Identities and equations.",
+      "topics": [
+        {
+          "id": "PC.5.1",
+          "title": "Fundamental Trigonometric Identities",
+          "summary": "Reciprocal, quotient, Pythagorean, cofunction and even/odd identities; use them to evaluate and simplify trigonometric expressions.",
+          "prereqs": [
+            "PC.4.4"
+          ],
+          "aliases": [
+            "Pythagorean identities",
+            "reciprocal identities",
+            "quotient identities",
+            "using fundamental identities",
+            "simplification of trigonometric expressions"
+          ]
+        },
+        {
+          "id": "PC.5.2",
+          "title": "Verifying Trigonometric Identities",
+          "summary": "Prove identities by transforming one side: rewrite in sines and cosines, factor, combine fractions, multiply by conjugates.",
+          "prereqs": [
+            "PC.5.1"
+          ],
+          "aliases": [
+            "proving identities",
+            "trigonometric identities",
+            "establishing identities"
+          ]
+        },
+        {
+          "id": "PC.5.3",
+          "title": "Solving Basic Trigonometric Equations and Inequalities",
+          "summary": "Solve equations like 2 sin x = 1 on [0, 2π) and for all solutions using periodicity; solve simple trig inequalities from the unit circle or graph.",
+          "prereqs": [
+            "PC.4.10"
+          ],
+          "aliases": [
+            "trigonometric equations",
+            "general solution",
+            "solutions on an interval",
+            "trigonometric inequalities"
+          ]
+        },
+        {
+          "id": "PC.5.4",
+          "title": "Solving Trigonometric Equations by Factoring and Identities",
+          "summary": "Solve quadratic-type trig equations, factor, use identities to get a single function, and handle multiple angles such as sin 3x = ½.",
+          "prereqs": [
+            "PC.5.3",
+            "PC.5.1"
+          ],
+          "aliases": [
+            "quadratic trig equations",
+            "multiple-angle equations",
+            "more trigonometric equations"
+          ]
+        },
+        {
+          "id": "PC.5.5",
+          "title": "Sum and Difference Formulas",
+          "summary": "Formulas for sin(α ± β), cos(α ± β) and tan(α ± β); exact values such as sin 15°; evaluate, verify identities and solve equations with them.",
+          "prereqs": [
+            "PC.5.2"
+          ],
+          "aliases": [
+            "addition formulas",
+            "angle sum identities",
+            "properties involving functions of more than one argument",
+            "trigonometric addition formulas"
+          ]
+        },
+        {
+          "id": "PC.5.6",
+          "title": "Double-Angle Formulas",
+          "summary": "sin 2θ, cos 2θ (three forms) and tan 2θ; evaluate, simplify, verify identities and solve equations with them.",
+          "prereqs": [
+            "PC.5.5"
+          ],
+          "aliases": [
+            "double-angle identities",
+            "multiple-argument properties",
+            "double the angle"
+          ]
+        },
+        {
+          "id": "PC.5.7",
+          "title": "Power-Reducing and Half-Angle Formulas",
+          "summary": "Rewrite sin²θ and cos²θ in first powers; half-angle formulas for sine, cosine and tangent with the sign chosen by quadrant.",
+          "prereqs": [
+            "PC.5.6"
+          ],
+          "aliases": [
+            "half-angle identities",
+            "power-reducing formulas",
+            "half-argument properties"
+          ]
+        },
+        {
+          "id": "PC.5.8",
+          "title": "Product-to-Sum and Sum-to-Product Formulas",
+          "summary": "Convert products of sines and cosines to sums and back; use them to evaluate expressions and solve equations.",
+          "prereqs": [
+            "PC.5.5"
+          ],
+          "aliases": [
+            "product-to-sum",
+            "sum-to-product",
+            "sum and product properties"
+          ]
+        },
+        {
+          "id": "PC.5.9",
+          "title": "Linear Combinations of Sine and Cosine",
+          "summary": "Rewrite a cos x + b sin x as R cos(x − φ) to find amplitude and phase; graph and solve equations of this form.",
+          "prereqs": [
+            "PC.5.5",
+            "PC.4.6"
+          ],
+          "aliases": [
+            "a sin x + b cos x",
+            "harmonic addition",
+            "linear combination of cosine and sine",
+            "R cos(x − φ)"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Oblique Triangles and Vectors",
+      "note": "The Law of Sines (AAS/ASA), the Law of Cosines and Area = ½ab sin C are Geometry.",
+      "topics": [
+        {
+          "id": "PC.6.1",
+          "title": "The Ambiguous Case (SSA)",
+          "summary": "Decide whether SSA data give zero, one or two triangles (height test, sines of supplementary angles), solve each case, and pick a method for any three given parts.",
+          "prereqs": [
+            "GE.10.7",
+            "A2.12.3"
+          ],
+          "aliases": [
+            "SSA case",
+            "ambiguous case of the law of sines",
+            "two-triangle case",
+            "general solution of triangles",
+            "solving general triangles"
+          ]
+        },
+        {
+          "id": "PC.6.2",
+          "title": "Heron's Formula",
+          "summary": "Find a triangle's area from its three sides with Heron's formula; choose between Heron and ½ab sin C (Geometry); areas of polygons split into triangles.",
+          "prereqs": [
+            "GE.10.8"
+          ],
+          "aliases": [
+            "area of a triangle from three sides",
+            "Heron's area formula",
+            "areas of oblique triangles",
+            "area of a triangle"
+          ]
+        },
+        {
+          "id": "PC.6.3",
+          "title": "Triangle Applications: Bearings and Navigation",
+          "summary": "Interpret compass and true bearings; solve navigation, surveying and triangulation problems with right and oblique triangles.",
+          "prereqs": [
+            "PC.6.1",
+            "GE.10.8"
+          ],
+          "aliases": [
+            "bearings",
+            "navigation problems",
+            "real-world triangle problems",
+            "surveying",
+            "directional bearing"
+          ]
+        },
+        {
+          "id": "PC.6.4",
+          "title": "Vectors and Their Geometric Representation",
+          "summary": "Vectors as directed segments: magnitude, direction, equal vectors, scalar multiples, head-to-tail and parallelogram addition, resultants.",
+          "prereqs": [
+            "GE.10.8",
+            "A2.12.3"
+          ],
+          "aliases": [
+            "vector operations",
+            "resultant vector",
+            "magnitude and direction",
+            "directed line segments"
+          ]
+        },
+        {
+          "id": "PC.6.5",
+          "title": "Vectors in Component Form",
+          "summary": "Component form ⟨a, b⟩ and i, j notation; magnitude, direction angle and unit vectors; resolve a vector into components; add and scale algebraically.",
+          "prereqs": [
+            "PC.6.4",
+            "PC.4.3"
+          ],
+          "aliases": [
+            "vectors in the plane",
+            "resolution into components",
+            "unit vectors",
+            "i and j notation",
+            "component form"
+          ]
+        },
+        {
+          "id": "PC.6.6",
+          "title": "Vector Applications: Forces and Velocities",
+          "summary": "Resultant force, equilibrium, airplane–wind and boat–current problems using components and the laws of sines and cosines.",
+          "prereqs": [
+            "PC.6.5",
+            "PC.6.3"
+          ],
+          "aliases": [
+            "vector applications",
+            "resultant force",
+            "wind and current problems",
+            "equilibrium"
+          ]
+        },
+        {
+          "id": "PC.6.7",
+          "title": "The Dot Product and the Angle Between Vectors",
+          "summary": "Compute u·v and use its properties, cos θ = u·v/(|u||v|), and test for orthogonal and parallel vectors.",
+          "prereqs": [
+            "PC.6.5"
+          ],
+          "aliases": [
+            "dot product",
+            "scalar product",
+            "orthogonal vectors",
+            "angle between vectors"
+          ]
+        },
+        {
+          "id": "PC.6.8",
+          "title": "Vector Projections and Work",
+          "summary": "Find proj_v u and decompose u into components parallel and orthogonal to v; work W = F·d.",
+          "prereqs": [
+            "PC.6.7"
+          ],
+          "aliases": [
+            "vector projection",
+            "orthogonal components",
+            "work",
+            "scalar projection"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Polar Coordinates and Complex Numbers",
+      "note": "AP Precalculus Unit 3B. Complex arithmetic in a + bi form is Algebra II.",
+      "topics": [
+        {
+          "id": "PC.7.1",
+          "title": "Polar Coordinates",
+          "summary": "Plot points (r, θ) incl. negative r and multiple representations of one point; convert points between polar and rectangular coordinates.",
+          "prereqs": [
+            "PC.4.3"
+          ],
+          "aliases": [
+            "polar plane",
+            "plotting polar points",
+            "polar to rectangular conversion"
+          ]
+        },
+        {
+          "id": "PC.7.2",
+          "title": "Converting Equations Between Polar and Rectangular Form",
+          "summary": "Use x = r cos θ, y = r sin θ, r² = x² + y² and tan θ = y/x to rewrite equations of lines, circles and other curves.",
+          "prereqs": [
+            "PC.7.1",
+            "PC.5.1"
+          ],
+          "aliases": [
+            "polar equations",
+            "rectangular equations",
+            "converting polar equations"
+          ]
+        },
+        {
+          "id": "PC.7.3",
+          "title": "Graphs of Polar Equations",
+          "summary": "Graph circles, roses, limaçons, cardioids, lemniscates and spirals using tables and symmetry tests; read r as a function of θ.",
+          "prereqs": [
+            "PC.7.2",
+            "PC.4.6"
+          ],
+          "aliases": [
+            "rose curves",
+            "limaçons",
+            "cardioids",
+            "lemniscates",
+            "polar function graphs"
+          ]
+        },
+        {
+          "id": "PC.7.4",
+          "title": "Rates of Change in Polar Functions",
+          "summary": "Relate r increasing/decreasing and positive/negative to distance from the pole; average rate of change of r over a θ-interval; extreme values of r.",
+          "prereqs": [
+            "PC.7.3",
+            "PC.1.2"
+          ],
+          "aliases": [
+            "polar rates of change",
+            "distance from the pole",
+            "average rate of change of polar functions"
+          ]
+        },
+        {
+          "id": "PC.7.5",
+          "title": "Complex Numbers in Trigonometric Form",
+          "summary": "Plot a + bi in the complex plane; modulus and argument; convert between rectangular form and r(cos θ + i sin θ).",
+          "prereqs": [
+            "PC.7.1",
+            "A2.3.4"
+          ],
+          "aliases": [
+            "complex plane",
+            "polar form of a complex number",
+            "trigonometric form",
+            "modulus and argument",
+            "the geometry of complex numbers"
+          ]
+        },
+        {
+          "id": "PC.7.6",
+          "title": "Multiplying and Dividing Complex Numbers in Trigonometric Form",
+          "summary": "Multiply by multiplying moduli and adding arguments, divide by dividing moduli and subtracting; geometric meaning as rotation and dilation.",
+          "prereqs": [
+            "PC.7.5",
+            "PC.5.5"
+          ],
+          "aliases": [
+            "products of complex numbers in polar form",
+            "quotients in polar form",
+            "cis notation"
+          ]
+        },
+        {
+          "id": "PC.7.7",
+          "title": "De Moivre's Theorem and Powers of Complex Numbers",
+          "summary": "[r(cos θ + i sin θ)]ⁿ = rⁿ(cos nθ + i sin nθ); compute large powers of complex numbers.",
+          "prereqs": [
+            "PC.7.6"
+          ],
+          "aliases": [
+            "DeMoivre's theorem",
+            "powers of complex numbers"
+          ]
+        },
+        {
+          "id": "PC.7.8",
+          "title": "nth Roots of Complex Numbers",
+          "summary": "Find all n nth roots of a complex number, place them evenly on a circle, and solve xⁿ = c, incl. the roots of unity.",
+          "prereqs": [
+            "PC.7.7"
+          ],
+          "aliases": [
+            "roots of unity",
+            "complex roots",
+            "nth roots of a complex number"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Parametric Equations and Vector-Valued Functions",
+      "note": "AP Precalculus Unit 4A.",
+      "topics": [
+        {
+          "id": "PC.8.1",
+          "title": "Parametric Equations",
+          "summary": "Graph curves from x(t), y(t) with tables and orientation; eliminate the parameter to get a rectangular equation; restricted parameter intervals.",
+          "prereqs": [
+            "PC.1.1",
+            "PC.5.1"
+          ],
+          "aliases": [
+            "parametric functions",
+            "eliminating the parameter",
+            "plane curves",
+            "orientation of a curve"
+          ]
+        },
+        {
+          "id": "PC.8.2",
+          "title": "Parametric Equations for Planar Motion",
+          "summary": "Model motion with x(t), y(t) incl. projectiles x = v₀t cos θ, y = h + v₀t sin θ − 16t²; find positions, direction and when or where events happen.",
+          "prereqs": [
+            "PC.8.1",
+            "PC.6.5"
+          ],
+          "aliases": [
+            "projectile motion",
+            "parametric functions modeling planar motion",
+            "position as a function of time"
+          ]
+        },
+        {
+          "id": "PC.8.3",
+          "title": "Rates of Change for Parametric Functions",
+          "summary": "Average rates of change of x(t) and y(t), the curve's slope as Δy/Δx over a t-interval, and when the particle moves left, right, up or down.",
+          "prereqs": [
+            "PC.8.2",
+            "PC.1.2"
+          ],
+          "aliases": [
+            "parametric rates of change",
+            "horizontal and vertical motion"
+          ]
+        },
+        {
+          "id": "PC.8.4",
+          "title": "Parametrizing Lines, Circles, and Curves",
+          "summary": "Write parametric equations for line segments, circles (x = h + r cos t, y = k + r sin t), graphs y = f(x) and implicit curves; control direction and speed.",
+          "prereqs": [
+            "PC.8.1",
+            "PC.4.3"
+          ],
+          "aliases": [
+            "parametrically defined circles and lines",
+            "parametrization",
+            "parametrization of implicitly defined functions"
+          ]
+        },
+        {
+          "id": "PC.8.5",
+          "title": "Vector-Valued Functions",
+          "summary": "Position vector p(t) = ⟨x(t), y(t)⟩; displacement and average velocity vectors; connection to parametric motion.",
+          "prereqs": [
+            "PC.8.3",
+            "PC.6.5"
+          ],
+          "aliases": [
+            "vector-valued functions",
+            "position vector",
+            "velocity vector"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Conic Sections in Depth",
+      "note": "Builds on Algebra II's parabolas and origin-centered ellipses and hyperbolas, and Geometry's circles.",
+      "topics": [
+        {
+          "id": "PC.9.1",
+          "title": "Implicitly Defined Relations",
+          "summary": "Graph and analyze relations such as x² + y² = 25 or xy = 4 that are not functions; solve for y in pieces; find points where the curve is horizontal or vertical.",
+          "prereqs": [
+            "GE.11.7"
+          ],
+          "aliases": [
+            "implicitly defined functions",
+            "relations that are not functions",
+            "implicit equations"
+          ]
+        },
+        {
+          "id": "PC.9.2",
+          "title": "Ellipses with Center (h, k)",
+          "summary": "Write and graph (x − h)²/a² + (y − k)²/b² = 1 from its features or general form; foci and eccentricity e = c/a; reflective and orbit applications.",
+          "prereqs": [
+            "PC.9.1",
+            "A2.8.2"
+          ],
+          "aliases": [
+            "translated ellipses",
+            "shifted conics",
+            "eccentricity of an ellipse",
+            "ellipses"
+          ]
+        },
+        {
+          "id": "PC.9.3",
+          "title": "Hyperbolas with Center (h, k)",
+          "summary": "Write and graph translated hyperbolas from their features or general form; asymptotes, foci and eccentricity; applications such as LORAN.",
+          "prereqs": [
+            "PC.9.2",
+            "A2.8.3"
+          ],
+          "aliases": [
+            "translated hyperbolas",
+            "asymptotes",
+            "eccentricity of a hyperbola",
+            "hyperbolas"
+          ]
+        },
+        {
+          "id": "PC.9.4",
+          "title": "Classifying Conics from the General Equation",
+          "summary": "Identify a circle, ellipse, parabola, hyperbola or degenerate case from Ax² + Cy² + Dx + Ey + F = 0 and complete the square to graph it.",
+          "prereqs": [
+            "PC.9.3",
+            "A2.8.1"
+          ],
+          "aliases": [
+            "general second-degree equation",
+            "identifying conic sections",
+            "degenerate conics",
+            "introduction to quadratic relations"
+          ]
+        },
+        {
+          "id": "PC.9.5",
+          "title": "Rotation of Axes",
+          "summary": "Eliminate the xy-term using cot 2θ = (A − C)/B; classify conics by the discriminant B² − 4AC; graph rotated conics.",
+          "prereqs": [
+            "PC.9.4",
+            "PC.5.7"
+          ],
+          "aliases": [
+            "rotation of conics",
+            "xy-term",
+            "quadratic relations with an xy-term",
+            "discriminant B² − 4AC"
+          ]
+        },
+        {
+          "id": "PC.9.6",
+          "title": "Parametric Equations of Conic Sections",
+          "summary": "Parametrize ellipses (x = h + a cos t, y = k + b sin t), hyperbolas (sec t, tan t) and parabolas; convert back with Pythagorean identities.",
+          "prereqs": [
+            "PC.8.4",
+            "PC.9.3"
+          ],
+          "aliases": [
+            "parametric conics",
+            "parametrizing an ellipse",
+            "conic sections parametrically"
+          ]
+        },
+        {
+          "id": "PC.9.7",
+          "title": "Polar Equations of Conics",
+          "summary": "Focus–directrix definition with eccentricity e; r = ed/(1 ± e cos θ) or ed/(1 ± e sin θ); identify and graph; orbit applications.",
+          "prereqs": [
+            "PC.9.4",
+            "PC.7.3"
+          ],
+          "aliases": [
+            "eccentricity",
+            "conics in polar coordinates",
+            "focus-directrix definition of conics"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Systems, Matrices, and Linear Transformations",
+      "note": "AP Precalculus Unit 4B. Matrix operations, determinants, inverses and Cramer's rule are Algebra II.",
+      "topics": [
+        {
+          "id": "PC.10.1",
+          "title": "Partial Fraction Decomposition",
+          "summary": "Decompose P(x)/Q(x) with distinct and repeated linear factors and irreducible quadratic factors; set up and solve for the constants.",
+          "prereqs": [
+            "A1.14.4",
+            "A2.2.1",
+            "A1.8.6"
+          ],
+          "aliases": [
+            "partial fractions",
+            "decomposing rational expressions"
+          ]
+        },
+        {
+          "id": "PC.10.2",
+          "title": "Systems of Nonlinear Inequalities",
+          "summary": "Graph systems involving quadratic, circular and other nonlinear inequalities; describe the solution region and its corner points.",
+          "prereqs": [
+            "A2.8.4",
+            "A2.2.2"
+          ],
+          "aliases": [
+            "systems of inequalities",
+            "nonlinear inequalities in two variables",
+            "graphing systems of inequalities"
+          ]
+        },
+        {
+          "id": "PC.10.3",
+          "title": "Matrices as Linear Transformations",
+          "summary": "A 2×2 matrix maps vectors ⟨x, y⟩; matrices for rotations, reflections, dilations and shears; |det A| as the area scale factor.",
+          "prereqs": [
+            "A2.2.4",
+            "A2.2.6",
+            "PC.6.5"
+          ],
+          "aliases": [
+            "linear transformations",
+            "transformation matrices",
+            "rotation matrix",
+            "determinant as area"
+          ]
+        },
+        {
+          "id": "PC.10.4",
+          "title": "Composition and Inverses of Linear Transformations",
+          "summary": "Composing transformations = multiplying their matrices (order matters); the inverse matrix undoes a transformation; singular matrices collapse the plane.",
+          "prereqs": [
+            "PC.10.3",
+            "A2.2.8"
+          ],
+          "aliases": [
+            "matrices as functions",
+            "composition of transformations",
+            "inverse transformation"
+          ]
+        },
+        {
+          "id": "PC.10.5",
+          "title": "Transition Matrices and Markov Chains",
+          "summary": "Model changes between states with a transition matrix; predict future and past states with matrix powers and inverses; steady-state vectors.",
+          "prereqs": [
+            "PC.10.4"
+          ],
+          "aliases": [
+            "Markov chains",
+            "transition matrices",
+            "matrices modeling contexts",
+            "steady state"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Sequences and Mathematical Induction",
+      "note": "Sequences, series and the Binomial Theorem are Algebra II.",
+      "topics": [
+        {
+          "id": "PC.11.1",
+          "title": "Mathematical Induction",
+          "summary": "Prove statements about all positive integers (sum formulas, divisibility, inequalities) with a base case and an inductive step.",
+          "prereqs": [
+            "A2.9.2"
+          ],
+          "aliases": [
+            "proof by induction",
+            "inductive step",
+            "principle of mathematical induction"
+          ]
+        },
+        {
+          "id": "PC.11.2",
+          "title": "Summation Formulas and Finite Differences",
+          "summary": "Use the formulas for Σk, Σk² and Σk³ to evaluate sums; find a polynomial model for a sequence from constant finite differences.",
+          "prereqs": [
+            "PC.11.1",
+            "PC.1.4"
+          ],
+          "aliases": [
+            "sums of powers of integers",
+            "finite differences",
+            "summation formulas"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Three-Dimensional Analytic Geometry",
+      "note": "",
+      "topics": [
+        {
+          "id": "PC.12.1",
+          "title": "The Three-Dimensional Coordinate System",
+          "summary": "Plot points in xyz-space; distance and midpoint formulas in 3D; the equation of a sphere; traces in the coordinate planes.",
+          "prereqs": [
+            "GE.1.4"
+          ],
+          "aliases": [
+            "3D coordinates",
+            "xyz-space",
+            "equation of a sphere"
+          ]
+        },
+        {
+          "id": "PC.12.2",
+          "title": "Vectors in Space",
+          "summary": "Component form ⟨a, b, c⟩, magnitude, unit vectors, operations and the dot product in three dimensions; parallel and orthogonal vectors.",
+          "prereqs": [
+            "PC.12.1",
+            "PC.6.7"
+          ],
+          "aliases": [
+            "3D vectors",
+            "vectors in three dimensions"
+          ]
+        },
+        {
+          "id": "PC.12.3",
+          "title": "The Cross Product",
+          "summary": "Compute u × v with a determinant; orthogonality, area of a parallelogram or triangle, and the triple scalar product for volume.",
+          "prereqs": [
+            "PC.12.2",
+            "A2.2.6"
+          ],
+          "aliases": [
+            "cross product",
+            "vector product",
+            "triple scalar product"
+          ]
+        },
+        {
+          "id": "PC.12.4",
+          "title": "Equations of Lines and Planes in Space",
+          "summary": "Parametric and symmetric equations of lines; the equation of a plane from a point and a normal vector; angle between planes; point-to-plane distance.",
+          "prereqs": [
+            "PC.12.3",
+            "PC.8.1"
+          ],
+          "aliases": [
+            "equations of lines in space",
+            "equations of planes",
+            "normal vector"
+          ]
+        }
+      ]
+    }
+  ]
+}

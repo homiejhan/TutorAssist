@@ -1,0 +1,169 @@
+"""Subject maps: the shipped maps, the engine, the roster fields, the API and the agent's script."""
+import json
+import subprocess
+import sys
+
+import pytest
+from fastapi.testclient import TestClient
+
+from tutorassist import maps, roster, workspace
+
+
+@pytest.fixture()
+def ws(tmp_path):
+    w = tmp_path / "ws"
+    workspace.create(w)
+    return w
+
+
+def test_shipped_maps_are_clean(ws):
+    cat = maps.load(ws)
+    errors, warnings = maps.lint(cat)
+    assert errors == [] and warnings == []
+    ids = {m.id for m in cat.maps.values()}
+    assert {"pre-algebra", "algebra-1", "geometry", "algebra-2", "precalculus", "calculus-ab", "calculus-bc",
+            "sat-math"} <= ids
+    # every topic of AB is on BC, and BC adds its own BC topics
+    ab, bc = cat.maps["calculus-ab"].topic_ids(), cat.maps["calculus-bc"].topic_ids()
+    assert set(ab) <= set(bc)
+    assert {cat.topics[t].course for t in ab} == {"AB"}
+    assert {"BC", "beyond"} <= {cat.topics[t].course for t in bc}
+    # the agent gets the engine as the subject-maps skill script
+    assert (ws / ".claude/skills/subject-maps/scripts/maplib.py").read_text() == open(maps.__file__).read()
+    assert (ws / ".claude/skills/subject-maps/SKILL.md").exists()
+
+
+def test_subject_picks_the_map(ws):
+    cat = maps.load(ws)
+    pick = lambda subj: maps.maps_for_student(cat, {"subject": subj})  # noqa: E731
+    assert pick("Algebra I") == ["algebra-1"]
+    assert pick("Pre-Calculus") == ["precalculus"]
+    assert pick("AP Calculus BC") == ["calculus-bc"]
+    assert pick("Calculus") == ["calculus-ab"]
+    assert pick("SAT Math / Algebra II") == ["sat-math", "algebra-2"]
+    assert pick("Algebra 2/Trig") == ["algebra-2"]
+    assert pick("5th Grade Math") == ["pre-algebra"]
+    assert pick("Underwater basket weaving") == []
+    # an explicit `maps` wins over the subject
+    assert maps.maps_for_student(cat, {"subject": "Algebra I", "maps": ["geometry"]}) == ["geometry"]
+
+
+def test_legacy_textbook_cites_resolve(ws):
+    cat = maps.load(ws)
+    # cites copied from real roster entries written before maps existed
+    for cite in ["Holt-A1 §5-2: Solving Systems by Substitution", "Foerster-AT §8-4: Radical Equations",
+                 "Jacobs-Geo Ch. 3 L. 6: Linear Pairs and Vertical Angles", "Larson-PWL §1.4: Shifting, Reflecting, and Stretching Graphs",
+                 "Blakely-ACA §4.2: Factoring by Grouping", "Jacobs-Geo Ch. 15: Geometric Solids"]:
+        assert maps.resolve(cat, cite), cite
+    tid = maps.resolve(cat, "Holt-A1 §5-2: Solving Systems by Substitution")[0]
+    assert maps.resolve(cat, maps.entry_for(cat, tid, "Holt-A1")) == [tid]
+    assert maps.entry_for(cat, tid, "Holt-A1").endswith("(Holt-A1 §5-2)")
+    assert maps.resolve(cat, "Something no map teaches at all") == []
+    # without a student book, an Algebra I topic cites the Algebra I map's own book first
+    assert maps.entry_for(cat, "A1.9.4") == "A1.9.4: Factoring ax² + bx + c (Holt-A1 §7-4)"
+    assert maps.entry_for(cat, "A1.9.4", "Blakely-ACA").endswith("(Blakely-ACA §4.4)")
+    assert maps.entry_for(cat, "A1.9.4", "Stewart-ET").endswith("(Holt-A1 §7-4)")  # book lacks it
+
+
+def test_next_topics_and_progress(ws):
+    cat = maps.load(ws)
+    order = cat.maps["algebra-1"].topic_ids()
+    s = {"name": "Jo", "subject": "Algebra I", "covered": order[:3]}
+    assert maps.next_topics(cat, s, 2) == order[3:5]
+    assert maps.next_topics(cat, s, 2, skip={order[3]}) == order[4:6]
+    p = maps.progress(cat, {**s, "coverNextSession": [maps.entry_for(cat, order[3])]})[0]
+    assert (p["done"], p["total"]) == (3, len(order))
+    first = [t for u in p["units"] for t in u["topics"]]
+    assert first[3]["queued"] and not first[3]["covered"] and first[0]["covered"]
+    assert maps.up_to(cat, "algebra-1", order[4]) == order[:5]
+    # SAT topics are subject topics, so SAT progress counts on the subject map too
+    sat = cat.maps["sat-math"].topic_ids()
+    shared = [t for t in sat if t in order][:2]
+    pa = maps.progress(cat, {"subject": "Algebra I", "covered": shared})[0]
+    assert pa["done"] == 2
+
+
+def test_roster_keeps_map_fields(ws):
+    roster.upsert_student(ws, {"name": "Jo", "subject": "Algebra I", "covered": ["A1.1.1", "A1.1.1", " "], "maps": ["algebra-1"]})
+    s = roster.load(ws)["students"][0]
+    assert s["covered"] == ["A1.1.1"] and s["maps"] == ["algebra-1"]
+    # the student form doesn't send them: saving it keeps the ticks
+    roster.upsert_student(ws, {"name": "Jo", "subject": "Algebra I", "strengths": ["x"]}, "Jo")
+    s = roster.load(ws)["students"][0]
+    assert s["covered"] == ["A1.1.1"] and s["strengths"] == ["x"]
+    roster.set_ids(ws, "Jo", "covered", [])
+    assert "covered" not in roster.load(ws)["students"][0]
+    assert roster.validate({"students": [{"name": "A", "status": "active", "covered": "A1.1.1"}]})
+
+
+def test_agent_script(ws):
+    roster.upsert_student(ws, {"name": "Jo", "subject": "Geometry"})
+    script = ws / ".claude/skills/subject-maps/scripts/maplib.py"
+    run = lambda *a: subprocess.run([sys.executable, str(script), *a], cwd=ws, capture_output=True, text=True)  # noqa: E731
+    first = maps.load(ws).maps["geometry"].topic_ids()[:2]
+    assert run("cover", "Jo", *first).returncode == 0
+    assert roster.load(ws)["students"][0]["covered"] == first
+    out = run("next", "Jo", "-n", "1").stdout.strip()
+    assert out.startswith(maps.load(ws).maps["geometry"].topic_ids()[2] + ": ")
+    assert run("cover", "Jo", "NOPE.1.1").returncode != 0
+    assert run("use", "Jo", "sat-math").returncode == 0
+    assert roster.load(ws)["students"][0]["maps"] == ["sat-math"]
+    assert run("use", "Jo").returncode == 0 and "maps" not in roster.load(ws)["students"][0]
+    # --keep puts the new map first and keeps the ones picked from the subject
+    assert run("use", "Jo", "algebra-1", "--keep").returncode == 0
+    assert roster.load(ws)["students"][0]["maps"] == ["algebra-1", "geometry"]
+    assert "GE." in run("topic", first[0]).stdout and "book:" in run("topic", first[0]).stdout
+    assert run("lint").returncode == 0
+
+
+def test_custom_map_reuses_topics(ws):
+    custom = {"id": "lincoln-geo", "name": "Lincoln Geometry", "kind": "syllabus", "subjects": [],
+              "units": [{"title": "Unit 1", "topics": ["GE.1.1", {"id": "X.lincoln-geo.1.1", "title": "Class Project",
+                                                                     "summary": "s", "prereqs": ["GE.1.1"]}]}]}
+    (ws / "maps/custom/lincoln-geo.json").write_text(json.dumps(custom))
+    cat = maps.load(ws)
+    assert maps.lint(cat)[0] == []
+    s = {"subject": "Geometry", "maps": ["lincoln-geo"], "covered": ["GE.1.1"]}
+    assert maps.next_topics(cat, s, 5) == ["X.lincoln-geo.1.1"]
+    # an update re-installs the shipped maps but leaves the tutor's own alone
+    workspace.sync_maps(ws)
+    assert (ws / "maps/custom/lincoln-geo.json").exists()
+    bad = {**custom, "id": "bad", "units": [{"title": "U", "topics": ["GE.99.99", {"id": "GE.1.1", "title": "dup"}]}]}
+    (ws / "maps/custom/bad.json").write_text(json.dumps(bad))
+    errs = maps.lint(maps.load(ws))[0]
+    assert any("GE.99.99" in e for e in errs) and any("defined twice" in e for e in errs)
+
+
+@pytest.fixture()
+def client(tmp_path, monkeypatch):
+    monkeypatch.setenv("TUTORASSIST_HOME", str(tmp_path / "home"))
+    w = tmp_path / "ws"
+    workspace.create(w)
+    roster.upsert_student(w, {"name": "Ana", "subject": "Algebra I", "hw": True})
+    from tutorassist.server import create_app
+    with TestClient(create_app(w), base_url="http://127.0.0.1:8787") as c:
+        c.headers["x-tutor-token"] = c.get("/").text.split('name="tutor-token" content="')[1].split('"')[0]
+        c.ws = w
+        yield c
+
+
+def test_maps_api(client):
+    ms = client.get("/api/maps").json()
+    assert ms["errors"] == [] and any(m["id"] == "algebra-1" for m in ms["maps"])
+    v = client.get("/api/maps/algebra-1").json()
+    assert v["units"][0]["topics"][0]["sections"]
+    assert client.get("/api/maps/nope").status_code == 404
+    r = client.get("/api/students/Ana/maps").json()
+    assert r["auto"] and r["maps"][0]["id"] == "algebra-1" and r["next"][0]["id"] == "A1.1.1"
+    first = client.get("/api/maps/algebra-1").json()["units"][0]["topics"]
+    r = client.put("/api/students/Ana/covered", json={"covered": [first[0]["id"]]}).json()
+    assert r["maps"][0]["done"] == 1 and r["next"][0]["id"] == first[1]["id"]
+    assert client.put("/api/students/Ana/covered", json={"covered": ["NOPE.1"]}).status_code == 400
+    r = client.put("/api/students/Ana/maps", json={"maps": ["sat-math", "algebra-1"]}).json()
+    assert not r["auto"] and [m["id"] for m in r["maps"]] == ["sat-math", "algebra-1"]
+    assert client.put("/api/students/Ana/maps", json={"maps": ["nope"]}).status_code == 400
+    # saving the student form doesn't drop the map fields
+    client.put("/api/roster/student", json={"student": {"name": "Ana", "subject": "Algebra I"}, "originalName": "Ana"})
+    s = client.get("/api/roster").json()["students"][0]
+    assert s["maps"] == ["sat-math", "algebra-1"] and s["covered"] == [first[0]["id"]]
+    assert client.delete("/api/maps/custom/algebra-1").status_code == 400

@@ -15,6 +15,9 @@ Layout of a workspace (the agent's working directory)::
     .work/inbox/         files the tutor attaches to requests
     .work/scratch/       the agent's temporary files (cleared daily)
     .work/other/         anything else that ended up in material/ (shown in the app)
+    maps/default/        subject maps that ship with the app (refreshed on update)
+    maps/books/          textbook section lists linked to map topics (refreshed on update)
+    maps/custom/         the tutor's own maps, e.g. built from a class syllabus
     .textbook_index/     cached textbook indexes
     .tutor/              app state (config, runs, conversations) — agent never reads it
 """
@@ -31,7 +34,7 @@ from pathlib import Path
 from . import TEMPLATE_VERSION, books, documents
 from .config import WorkspaceConfig, write_json_atomic
 
-DIRS = ["uploads/textbooks", "material", ".work/sources", ".work/inbox", ".work/scratch", ".work/other",
+DIRS = ["uploads/textbooks", "material", "maps/custom", ".work/sources", ".work/inbox", ".work/scratch", ".work/other",
         ".textbook_index", ".tutor/runs"]
 SEED_FILES = ["roster.json", "books.json", "open-questions.md"]  # copied once, then tutor-owned
 
@@ -134,6 +137,11 @@ def sync_managed(ws: Path, force_spec: bool = False) -> list[str]:
         shutil.copytree(skill, dst, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "worksheet_gen.py",
                                                                   "render_png.py"))
     shutil.copy2(tpl / "claude_dir" / "settings.json", ws / ".claude" / "settings.json")
+    # The map engine: the app's own module, handed to the agent as the subject-maps skill's script.
+    maplib = skills_dst / "subject-maps" / "scripts" / "maplib.py"
+    maplib.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(Path(__file__).with_name("maps.py"), maplib)
+    notes += sync_maps(ws)
 
     # Shipped as agent-spec.md so Claude Code doesn't load it while you develop the app.
     spec, new_spec = ws / "CLAUDE.md", tpl / "agent-spec.md"
@@ -161,14 +169,26 @@ def sync_managed(ws: Path, force_spec: bool = False) -> list[str]:
     return notes
 
 
+def sync_maps(ws: Path) -> list[str]:
+    """Install the shipped maps and book links. maps/custom/ is the tutor's and never touched."""
+    src, dst = template_root() / "maps", ws / "maps"
+    (dst / "custom").mkdir(parents=True, exist_ok=True)
+    for part in ("default", "books"):
+        if (dst / part).exists():
+            shutil.rmtree(dst / part)
+        shutil.copytree(src / part, dst / part)
+    return []
+
+
 def template_hash() -> str:
     """Fingerprint of everything sync_managed installs, so any app update that
     changes a skill, the permissions, or the spec gets synced on next start."""
     h = hashlib.sha256()
     tpl = template_root()
-    for p in sorted([tpl / "agent-spec.md", *(tpl / "claude_dir").rglob("*")]):
+    for p in sorted([tpl / "agent-spec.md", *(tpl / "claude_dir").rglob("*"), *(tpl / "maps").rglob("*"),
+                     Path(__file__).with_name("maps.py")]):
         if p.is_file() and "__pycache__" not in p.parts:
-            h.update(str(p.relative_to(tpl)).encode())
+            h.update(p.name.encode() if p.name == "maps.py" else str(p.relative_to(tpl)).encode())
             h.update(p.read_bytes())
     return h.hexdigest()
 

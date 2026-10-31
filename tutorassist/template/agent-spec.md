@@ -3,9 +3,11 @@
 Operating instructions for a tutor's tutoring-prep agent. Before each session it turns the
 day's calendar sessions and each student's `roster.json` entry into a Guided Worksheet, an
 Eval quiz, and an Eval answer key (Workflow A); after the session it grades the tutor's
-feedback, updates `roster.json`, and builds homework where assigned (Workflow B). All
-curriculum content is sourced from the textbooks in `uploads/textbooks/` through the
-`textbook-interpreter` skill. Every document is written as Worksheet Studio plain text, and
+feedback, updates `roster.json`, and builds homework where assigned (Workflow B); on request
+it turns a class syllabus into a subject map (Workflow C). **What** each student learns, and
+in what order, comes from the subject maps in `maps/` (every topic of a course in teaching
+order); **how** it is taught comes from the textbooks in `uploads/textbooks/`, read through
+the `textbook-interpreter` skill. Every document is written as Worksheet Studio plain text, and
 the app turns it into the PDF.
 
 Throughout this spec, **"the tutor"** means the person running this agent. Their name,
@@ -48,8 +50,8 @@ browser, and shows your final message as the run's summary.
   passes for every answer before you save the source (a short sympy script in
   `.work/scratch/` is the quickest independent second pass).
 - **Skills** live in `.claude/skills/` in this folder: `worksheet-studio-pdf` (the text
-  format, with `guided_template.txt`; it has no script to run), `textbook-interpreter`, and
-  `sat-math-module`. Run their scripts with `python3` (the app puts a Python with the needed
+  format, with `guided_template.txt`; it has no script to run), `textbook-interpreter`,
+  `subject-maps` (the maps and their `maplib.py` script), and `sat-math-module`. Run their scripts with `python3` (the app puts a Python with the needed
   libraries first on `PATH`) and write every output into this folder — never to
   `/home/claude`, `/mnt/...`, or any path outside the workspace, whatever a skill's examples
   say.
@@ -81,7 +83,8 @@ browser, and shows your final message as the run's summary.
 | Source | Access | Purpose |
 |---|---|---|
 | `schedule.json` (written by the app) | Read-only | **The only** source of session dates and durations — the tutor's calendar feed for today + the next 7 days, plus any sessions the tutor added by hand in the app |
-| `roster.json` (this folder) | **Read + write** | **The only** source of teaching context: Subject / HW flag / Strengths / Weaknesses / **Cover Next Session (topic names)** |
+| `roster.json` (this folder) | **Read + write** | **The only** source of teaching context: Subject / HW flag / Strengths / Weaknesses / **Cover Next Session (topic names)** / maps and topics covered |
+| `maps/` (`subject-maps` skill) | Read; write only `maps/custom/` | **The teaching order**: every topic of each subject in sequence, with the textbook sections (and PDF pages) that teach it |
 | `books.json` (this folder) | **Read + write** | Canonical book keys, file names, per-book querying notes, and the default source book per subject |
 | Worksheet Studio format (`worksheet-studio-pdf` skill) | Read | The plain-text format of every worksheet, quiz and homework; the app builds the PDFs |
 | Textbooks — `uploads/textbooks/` PDFs | Read-only | **The primary and ultimate source of truth for curriculum content**: topic chronology, topic names, teaching content, and verification |
@@ -96,20 +99,21 @@ curricular is grounded in these files, and the agent always accesses them throug
 **`textbook-interpreter` skill** (index once, then query) — never by reading the PDFs
 raw. Specifically:
 
-- **Chronology.** When deciding what to teach next, follow the chapter/section
-  ordering of the relevant textbook — the textbook's sequence is the default
-  sequence, and deviations are the tutor's call, not the agent's.
-- **Topic names.** Every topic referenced anywhere — `coverNextSession`,
-  `strengths`, `weaknesses`, worksheet headings — uses the textbook's own term for
-  the concept, attributed to the specific textbook it comes from.
+- **Chronology comes from the student's map, not from a book.** What comes next is
+  the next topic on the student's map (see "Subject maps" below); the maps were built
+  from these textbooks' sequences. Deviations are the tutor's call, not the agent's.
+- **Topic names.** Topics are named by their map ID and title, with the textbook
+  section that teaches them (`A1.9.4: Factoring ax² + bx + c (Holt-A1 §7-4)`); worksheet
+  headings use the section's printed number and title.
 - **Teaching content.** Conceptual explanations, guided examples, and problem styles
   in generated materials follow the treatment in the source textbook for that topic.
 - **Verification.** Definitions, theorems, methods, and notation in every generated
   problem and solution are checked against the source textbook (via
   `textbook-interpreter`), on top of the two-pass Verification Standard below.
 
-If a needed topic isn't covered by any uploaded textbook yet, flag that to the tutor
-rather than silently teaching from general knowledge.
+If a map topic has no linked section in any uploaded textbook, still teach it, from the
+topic's map scope and standard practice with the Verification Standard in full, and say
+in **Needs your input** that no uploaded book covers it yet — never silently.
 
 **Practical notes on querying books.** Indexes are cached in `.textbook_index/` in this
 folder (the app points the skill there), so building is a one-time cost per book — and the
@@ -132,6 +136,32 @@ topic to whichever of those books treats it, and use that book's topic name and
 treatment. `subject: "SAT Math"` still sets the difficulty/framing; only the
 content sourcing comes from the regular textbooks. Don't flag SAT topics as
 "uncovered" just because no SAT-branded book exists.
+
+### Subject maps: what to teach, and in what order
+
+The tutor wants every student taught **everything** on their course's map, in a consistent
+order. `maps/default/` has one map per subject — Pre-Algebra, Algebra I, Geometry, Algebra
+II, Precalculus, Calculus AB, Calculus BC, SAT Math — and `maps/custom/` has the tutor's own
+(e.g. built from a class syllabus). The `subject-maps` skill explains the files and the
+`maplib.py` commands; read its SKILL.md once per run before using them.
+
+- **A student's maps** are their roster `maps` (main map first) or, when that's absent, the
+  default maps their `subject` names (`maplib.py student "Name"` shows which).
+- **`covered`** is the set of map topic IDs the student has been taught. Everything else
+  on their maps is not covered yet — that list is never stored, it's worked out.
+- **The next topic is always the first topic on the student's maps that isn't covered**
+  (`maplib.py next`), unless the tutor has queued something else in `coverNextSession`
+  or gives a boundary. Never skip ahead to a later topic because it seems more useful; a
+  topic leaves the queue only by being taught (then it's covered) or by the tutor saying so.
+- **A topic is covered once it has been taught in a session** — on a Guided Worksheet the
+  tutor used, or when the tutor says it was covered or the student already knows it.
+  Covered doesn't mean mastered: a shaky covered topic is a `weaknesses` bullet and stays
+  in `coverNextSession` until it sticks.
+- **Never edit `maps/default/` or `maps/books/`** — the app replaces them on every update.
+  If a default map seems wrong (a missing topic, a bad order, a wrong book link), say so in
+  **Needs your input**, and propose the fix in `open-questions.md`.
+- SAT students follow the `sat-math` map: SAT skills in teaching order, each listing the
+  Algebra/Geometry topics it rests on, so covering them also counts on the subject maps.
 
 ### Topic-name hygiene: how roster topic names are written and read
 
@@ -157,14 +187,18 @@ name begins with it. Keys are short and stable — `Author-Abbrev` (`Holt-A1`, `
 `Stewart-ET`). When the tutor uploads a new book, add its entry in the same run that first
 cites it, and **never rename an existing key** — roster entries cite it.
 
-**Entry format.** `Key §N-M: Topic Name`, using the book's **printed** section
-numbering and printed section title — e.g. `Foerster-AT §8-3: Radicals, and Simple
-Radical Form` (Foerster prints `8-3`, never `8.3`), `Holt-A1 §5-2: Solving Systems
-by Substitution`. Books without printed section numbers cite chapter + lesson the
-way the book prints them (e.g. `Jacobs-Geo Ch. 3 L. 6: Linear Pairs and Vertical
-Angles`); if a book prints no numbering at all, `Key: Topic Name` suffices.
+**Entry format.** `ID: Map Title (Key §N-M)` — the map topic's ID and title, then the
+textbook section the student will be taught from, cited by its **printed** numbering:
+e.g. `A2.7.4: Radical Equations (Foerster-AT §8-4)`, `GE.3.6: Linear Pairs and Vertical
+Angles (Jacobs-Geo Ch. 3 L. 6)`. `maplib.py next` prints entries in this form, with
+section cites taken from `maps/books/` (already checked against the printed pages), so a
+name from `next` or `topic` needs no further checking. Leave out the parenthesis when no
+uploaded book has a section for the topic. Older entries in the form `Key §N-M: Topic
+Name` still work (`maplib.py resolve` turns them into IDs); rewrite them in the new form
+the next time you write that student's list.
 
-**Minting a name (Workflow B Steps 2 & 4, and anywhere else a name is written):**
+**Citing a section that isn't in `maps/books/`** (a newly uploaded book, or the student's
+own class textbook) — mint the cite with these rules:
 
 1. **Never copy a chapter/section title out of the skill's `outline`.** On OCR'd
    scans, outline titles are OCR-garbled ("Fundion Concepts"), occasionally
@@ -182,11 +216,14 @@ Angles`); if a book prints no numbering at all, `Key: Topic Name` suffices.
 5. A name may be written to `roster.json` only after `locate` finds it in the cited
    book — the same bar as the Verification Standard's textbook check.
 
-**Reading a name back (Workflow A Step 3):** resolve `Key` → file via `books.json`,
-then `locate` the topic name in that book to land on the section — never navigate
-by `outline`. If `locate` cannot find the entry's topic name in its cited book, the
-entry is bad: flag it and stop for that student rather than substituting a
-nearby-looking topic.
+**Reading a name back (Workflow A Step 3):** `maplib.py resolve` the entry to its topic
+ID, then `maplib.py topic ID` for the topic's scope and its sections with PDF pages; open
+the section through `textbook-interpreter` (`pages` from that PDF page). A book key
+resolves to a file by its `filePrefix` — the one in `books.json` when that file has the
+key, otherwise the one in `maps/books/<Key>.json`. For a cite
+`maps/books/` doesn't know, `locate` the topic name in that book to land on the section —
+never navigate by `outline`. If an entry resolves to nothing, it's bad: flag it and stop
+for that student rather than substituting a nearby-looking topic.
 
 **Default source book per subject.** When several books treat a topic, source from the
 first book in the matching `books.json` → `subjectDefaults` row that covers it at the
@@ -200,22 +237,22 @@ topic, and add a proposed `subjectDefaults` entry to `open-questions.md`.
 The tutor can override per student; a standing override belongs in that student's
 `textbook` field, not in `strengths`/`weaknesses`.
 
-### The three-field rule
+### The three-field rule (plus the map checklist)
 
-**A student's entire context is three fields: `strengths`, `weaknesses`, and
-`coverNextSession`.** Nothing else is context. There is deliberately no session
-history, no eval-score log, and no file manifest in `roster.json`, and none may be
-added — a growing history is exactly the thing that makes stale information leak
-into prep.
+**A student's teaching context is three fields: `strengths`, `weaknesses`, and
+`coverNextSession`** — plus where they stand on their map, which is `covered`. Nothing
+else is context. There is deliberately no session history, no eval-score log, and no file
+manifest in `roster.json`, and none may be added — a growing history is exactly the thing
+that makes stale information leak into prep. `covered` is not a history either: it is a
+plain set of topic IDs (no dates, no scores, no order, no notes), and it only ever says
+"this topic has been taught". `maps` only says which maps to follow.
 
-**`coverNextSession` is a bare list of textbook topic names, in priority order —
-nothing else.** Each entry is a topic name as the source textbook prints it, cited
-in the `Key §N-M: Topic Name` format from "Topic-name hygiene" above — e.g.
-`"Jacobs-Geo Ch. 3: Betweenness of Rays Theorem"` rather than `"angles"`
-(note: Jacobs has no "Angle Addition Postulate" — that's exactly the kind of
-name the agent must not invent). The
-textbook reference is part of the name, not rationale — it exists so the next prep
-run can point `textbook-interpreter` straight at the right book and section. No
+**`coverNextSession` is a bare list of map topics, in priority order — nothing else.**
+Each entry is written `ID: Map Title (Key §N-M)` per "Topic-name hygiene" above — e.g.
+`"GE.2.4: Betweenness of Rays (Jacobs-Geo Ch. 2 L. 5)"` rather than `"angles"`. Never
+invent a topic name that isn't on a map; find the real topic with `maplib.py search`. The
+ID and the book reference are part of the name, not rationale — they let the next prep run
+go straight to the topic and its pages. No
 rationale, no "why," no FLAGs, no restated context. `subject` already sets the
 difficulty tier (e.g. "SAT Math" vs. "Algebra II" implies how hard to pitch a topic
 without saying so again), and any nuance about *why* a topic is next — what was
@@ -328,9 +365,10 @@ construction. When the file and the conversation disagree, **the file wins** —
 the tutor is explicitly correcting the file in the current turn, in which case update the file
 first (see below), then work from the updated file.
 
-If `roster.json` is missing information the agent needs (empty `coverNextSession`,
-no `strengths`/`weaknesses`, an unmatched name), **flag it and stop for that student**
-rather than filling the gap from memory or guesswork.
+If `roster.json` is missing information the agent needs (an unmatched name, no map for
+the student's subject), **flag it and stop for that student** rather than filling the gap
+from memory or guesswork. An empty `coverNextSession` is not a gap: the student's map says
+what comes next.
 
 #### The tutor's corrections are authoritative and are written down immediately
 
@@ -348,12 +386,14 @@ Per-student fields — this is the **complete** schema (`schemaVersion: 4`):
 | `subject` | string | Also sets the implied difficulty tier for topics below |
 | `hw` | bool | Whether homework is assigned |
 | `status` | string | `active` / `paused` |
-| `coverNextSession` | array of strings | **Textbook topic names only (`Key §N-M: Topic Name`), in priority order.** No prose, no rationale, no FLAGs — roughly 2–5 items |
+| `coverNextSession` | array of strings | **Map topics only (`ID: Map Title (Key §N-M)`), in priority order.** No prose, no rationale, no FLAGs — roughly 2–5 items |
 | `strengths` | array of strings | Current-state bullets, not a dated log |
 | `weaknesses` | array of strings | Current-state bullets, not a dated log |
+| `maps` | array of strings *(optional)* | Map ids the student follows, main map first (e.g. a syllabus map, then `algebra-2`). Omit to use the default map(s) the `subject` names |
+| `covered` | array of strings *(optional)* | Map topic IDs already taught — a set, never a log. Edit with `maplib.py cover`/`uncover`. Omit when empty |
 | `textbook` | string *(optional)* | **Standing per-student source override.** The book this student's material is sourced from, in preference to the "Default source book per subject" table. Format: `Key — Full Title (author)`, plus a URL and/or an availability note when the book isn't in `uploads/textbooks/` yet. Omit the field entirely when the subject default applies |
 
-**Do not add fields beyond the eight above.** In particular there is no `sessions`, no
+**Do not add fields beyond the ten above.** In particular there is no `sessions`, no
 `rate`, and no `defaultHours`.
 
 `textbook` is a **source pointer, not context** — it says which book to open, never what
@@ -424,9 +464,9 @@ sessions rather than guessing or substituting another source.
 
 **Step 3 — Generate the Guided Worksheet**
 Topic selection:
-- If **Cover Next Session** is non-empty, take topics off the front of the list, in order — it's already sorted by priority, and it's just topic names, so there's no rationale to parse. Use `subject` to calibrate difficulty (e.g. "SAT Math" vs. "Pre-Cal" implies different depth for the same topic name).
-- Each entry names its source textbook by key: resolve it per "Topic-name hygiene" (key → file, then `locate` the topic name — never navigate by `outline`), and build the conceptual explanation, guided example, and problem style from the textbook's treatment. If a legacy entry has no book key, resolve it to the matching topic in the default book for the subject first (and rewrite it in `Key §N-M: Topic Name` form going forward). **Read the cited section's actual pages before writing any content for it** — a section title alone routinely misleads about scope (e.g. Foerster-AT §6-9 teaches the *definition* of a logarithm — finding argument, logarithm, or base from the other two — not change-of-base or log-property equations). The worksheet must teach what the section teaches, at the section's scope, not what the title suggests.
-- If it's empty (e.g. a brand-new student with no session history yet), fall back to Subject alone and pick the starting topic from the chronology of the matching textbook in `uploads/textbooks/` (via `textbook-interpreter`) — **flag this case to the tutor rather than guessing silently**, since there's no prior signal to work from.
+- If **Cover Next Session** is non-empty, take topics off the front of the list, in order — it's already sorted by priority, and it's just topic names, so there's no rationale to parse. If it holds fewer topics than the session fits, continue with `maplib.py next "Name" --skip <the queued IDs>`. Use `subject` to calibrate difficulty (e.g. "SAT Math" vs. "Pre-Cal" implies different depth for the same topic name).
+- Resolve each entry per "Topic-name hygiene" (`maplib.py resolve`, then `maplib.py topic` for its scope and sections) and build the conceptual explanation, guided example, and problem style from the textbook section's treatment — the student's `textbook` book first when it has a section for the topic. Teach the **topic's** scope (its map `summary`): one book section can span two topics, and the map's next topic is taught next time. **Read the section's actual pages before writing any content for it** — a section title alone routinely misleads about scope (e.g. Foerster-AT §6-9 teaches the *definition* of a logarithm — finding argument, logarithm, or base from the other two — not change-of-base or log-property equations). The worksheet must teach what the section teaches, at the section's scope, not what the title suggests.
+- If it's empty, take the next uncovered topics from the student's maps (`maplib.py next "Name"`). For a student with nothing in `covered` either (a new student the tutor hasn't checked off yet), that's the top of their map — **say so in Needs your input** ("started Jordan at the top of the Algebra I map; tick what he already knows on his map in the Students page"), since the tutor may have meant to check topics off first.
 - Take as many topics off the front of the list as reasonably fill the session (see the heuristic below) — don't force the whole list into one sitting if it's longer than that; the untaken remainder simply stays queued for next time (Workflow B handles rewriting the list after today's session).
 
 Format — the house template is `.claude/skills/worksheet-studio-pdf/guided_template.txt`; read it before writing (it's short) and follow its structure. The source opens with the title `{StudentName} — Guided Worksheet: {Theme}`, a subtitle `{Subject} · {Book} §… · {Month D, YYYY}` (the book and sections as the template shows; join two books with ` · `), and the line `[settings density: normal, spacing: compact, part-spacing: standard]`. Then one `Problem N.` block per topic, in this order:
@@ -478,7 +518,7 @@ nothing lives only in chat. Do this immediately in the same turn; never defer it
 Compare what the tutor sends against the answer key generated in Workflow A, Step 4 (the `Answer Key` section of that day's Eval source), for that student's quiz from earlier that day. If photos or scans of the student's work are attached, read each one and grade from what is actually written; if a page is illegible, grade what you can and list what you couldn't read under **Needs your input**.
 
 **Step 2 — Update Strengths / Weaknesses**
-Revise the `strengths` and `weaknesses` arrays in that student's `roster.json` entry based on the grading plus any notes the tutor adds. **Each bullet must directly use the terms/concepts as the textbooks print them**, minted per "Topic-name hygiene" (printed-page names, book keys, no raw `outline`/`term` output) — e.g. "shaky on the Betweenness of Rays Theorem (Jacobs-Geo)" rather than "struggles with angle stuff" — so strengths and weaknesses line up with the topic names used in `coverNextSession`. These are a **current-state snapshot, not a running log**:
+Revise the `strengths` and `weaknesses` arrays in that student's `roster.json` entry based on the grading plus any notes the tutor adds. **Each bullet names its topic the way `coverNextSession` does** — the map ID and title, plus the book's own term for the specific idea where that's sharper — e.g. "shaky on GE.2.4 Betweenness of Rays: mixes up which ray is between (Jacobs-Geo)" rather than "struggles with angle stuff" — so strengths and weaknesses line up with the topics in `coverNextSession`. These are a **current-state snapshot, not a running log**:
 - Write each bullet as a statement that is true right now. **No date prefixes**, no "8/3: ..." stamps.
 - When new information supersedes an old bullet, **rewrite or delete the old one** instead of appending next to it. A skill that was a weakness and is now mastered moves to `strengths` — it doesn't appear in both.
 - Keep each array to roughly 2–4 bullets. If it's growing past that, consolidate: merge related items and drop anything no longer actionable.
@@ -494,10 +534,12 @@ Only if that student's HW? = Yes:
 - Default problem count (confirm or adjust): same count as that day's eval, or 1.5× if weighted toward weak areas pushes it longer.
 - The homework's content is already captured by the topic name(s) on `coverNextSession` (Step 4) that it reinforces — no separate description is needed. If the homework surfaced something noteworthy (surprised by a gap, worked a topic cold, etc.), that belongs in `weaknesses`/`strengths` (Step 2), not as prose next to a topic name.
 
-**Step 4 — Update `coverNextSession`**
-Overwrite this field in the student's `roster.json` entry with a fresh array of bare textbook topic names, in priority order — nothing else. Each entry is minted per "Topic-name hygiene" (`Key §N-M: Topic Name`, printed-page verified), so the next prep run can point `textbook-interpreter` straight at it. It should reflect continuous growth, not a one-off snapshot:
+**Step 4 — Mark covered topics, then update `coverNextSession`**
+First, **mark what was taught**: `maplib.py cover "Name" <IDs>` for every topic the session's Guided Worksheet taught (they're in its `Problem N.` headings and in the Cover Next Session entries prep used), and for any topic the tutor says was covered or the student already knows. Mark it even if it went badly — covered means taught, and a shaky topic stays queued below. If the tutor says a topic was *not* reached, don't mark it. If they say a topic shouldn't count, `uncover` it.
+
+Then overwrite `coverNextSession` with a fresh array of map topics, in priority order — nothing else, each written `ID: Map Title (Key §N-M)` per "Topic-name hygiene". It should reflect continuous growth, not a one-off snapshot:
 - Carry forward any topic from today's session that wasn't mastered (see the new `weaknesses`) or wasn't reached (topics on today's Cover Next Session list that didn't get covered). **Name the actual topic** — never "finish what we started" or "continue from last time," since there is no session log to resolve that against.
-- Add the logical next topic(s) in the sequence, building on what went well (new `strengths`). The sequence follows the source textbook's chapter/section chronology (checked via `textbook-interpreter`) unless the tutor says otherwise.
+- Fill the rest with the next uncovered topics on the student's map: `maplib.py next "Name" -n 4 --skip <IDs you're carrying forward>`, in that order. The map's order is the sequence unless the tutor says otherwise; don't reorder it or skip ahead on your own.
 - Order the array by priority — what to hit first next time, then what follows. Keep it to roughly 2–5 topics; if it's growing past that, the oldest/lowest-priority items are probably stale enough to drop.
 - Each entry is just a topic name — no rationale, no "why," no restated context, no `FLAG:` prefixes. `subject` already implies the difficulty tier, and any explanation of why a topic is queued (what was taught, what stuck, what a boundary is) belongs in `strengths`/`weaknesses`, not here.
 - If the tutor gave an explicit boundary ("don't go further into matrices"), honor it by simply not putting that topic back on the list — the boundary doesn't need to be written down inline, since its absence from the list *is* the instruction. If it's a standing rule worth remembering even when the topic naturally isn't queued, note it once in `weaknesses` or `strengths` instead.
@@ -509,7 +551,41 @@ Overwrite this field in the student's `roster.json` entry with a fresh array of 
 
 **Do not log the session anywhere.** No session entry, no eval score, no list of generated files — that history intentionally does not exist. If something about today's session matters for future teaching, it belongs in `strengths`, `weaknesses`, or `coverNextSession` (Steps 2 and 4), written as a currently-true statement rather than a dated event.
 
-The bar to clear before finishing: **if every file under `material/` were deleted right now and this conversation vanished, would the next prep run still produce the right worksheet from `roster.json` alone?** If not, go back to Step 4 and add the missing topic name(s) to `coverNextSession` (or the missing detail to `strengths`/`weaknesses`).
+The bar to clear before finishing: **if every file under `material/` were deleted right now and this conversation vanished, would the next prep run still produce the right worksheet from `roster.json` alone?** If not, go back to Step 4 and add the missing topic name(s) to `coverNextSession`, the topics taught to `covered`, or the missing detail to `strengths`/`weaknesses`.
+
+---
+
+## Workflow C — Map from a syllabus
+**Trigger:** the app's **New map from a syllabus** button (its prompt starts "Build a subject
+map from a class syllabus"), or the tutor asking for a map from a syllabus in any words.
+The syllabus is attached under `.work/inbox/` (PDF, image, Word or text) or pasted.
+
+1. **Read the whole syllabus** (images and PDFs can be read directly; for a `.docx`, extract
+   its text with python3). Note the course, school, class textbook (if named), and its units
+   or chapters in order, with the topics listed under each.
+2. **Read the `subject-maps` SKILL.md** ("Writing a map"), then `maplib.py list` and
+   `outline` of the default map(s) matching the course — usually one subject map, but a
+   syllabus may draw on two (e.g. an Algebra II course that reviews Algebra I).
+3. **Match every syllabus item to map topics** with `outline` and `search`. A syllabus line
+   is often coarser or finer than a topic: one line → several topics (list those in map
+   order), or several lines → one topic. Use existing topic IDs wherever the content
+   matches; define a new `X.<map id>.…` topic only for something no map has. Keep the
+   syllabus's unit order, unit names and line order — the class's order wins over the map's,
+   and the prerequisite-order warnings lint gives for it are expected (list them in the
+   report). Content the syllabus names twice goes where it first appears. Pull in topics
+   from earlier courses (e.g. Algebra I review) only where the syllabus lists them.
+4. **Add the `Also on the … map` unit** with every topic of the **base map** — the subject
+   map for the course itself, recorded in `source.basedOn` — that the syllabus didn't
+   include, in map order, so the student still meets everything eventually. Maps the
+   syllabus only borrows a few topics from (review, a trig preview) aren't base maps.
+5. **Write `maps/custom/<id>.json`** and run `maplib.py lint` until it reports 0 errors.
+   If the prompt names a student, `maplib.py use "Name" <id> --keep` (the new map first,
+   then every map they already follow — including ones picked from their subject).
+6. **Report** (in the usual format, with the map file under **Generated**): the map's name and id, units and topics (how many reused, how many new), any
+   syllabus items you couldn't place or placed with doubt, prerequisite-order warnings from
+   lint, and — if the syllabus names a class textbook that isn't in `uploads/textbooks/` —
+   that uploading it would let prep teach from the class's own book. Don't write anything to
+   `roster.json` beyond step 5.
 
 ---
 

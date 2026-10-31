@@ -21,6 +21,9 @@ const S = {
   layout: { side: true, top: true },  // desk sidebar and header shown (kept in localStorage)
   library: null,
   oq: "",
+  maps: { list: null, sel: null, view: null, q: "" },  // the Maps tab
+  smap: null,             // /api/students/{name}/maps for the student open in Students
+  smapFilter: "all",
 };
 
 /* ------------------------------------------------------------------ utils */
@@ -236,6 +239,7 @@ function connectEvents() {
     const ev = JSON.parse(m.data);
     if (ev.t === "run") {
       softRefresh();
+      if (S.view === "maps" && !["queued", "running"].includes(ev.run.status)) loadMaps();
       if (S.focus && !["queued", "running"].includes(ev.run.status)) { loadDocs(); reloadIfChanged(ev.run); }
       if (ev.run.conversationId === S.convId) {
         const known = S.conv?.runs?.some((r) => r.run.id === ev.run.id);
@@ -275,6 +279,7 @@ function show(view) {
   moveNavHl();
   $$(".view").forEach((v) => v.classList.toggle("active", v.dataset.view === view));
   if (view === "students") renderStudents();
+  if (view === "maps") loadMaps();
   if (view === "materials") loadMaterials();
   if (view === "library") loadLibrary();
   if (view === "questions") loadQuestions();
@@ -1113,8 +1118,8 @@ function studentSelect(selected, { activeOnly = true, allowEmpty = false } = {})
     list.map((s) => h("option", { value: s.name, selected: s.name === selected ? true : undefined }, s.name)));
 }
 
-function dropzone(onFiles, label) {
-  const input = h("input", { type: "file", multiple: true, accept: "image/*,application/pdf", hidden: true });
+function dropzone(onFiles, label, accept = "image/*,application/pdf") {
+  const input = h("input", { type: "file", multiple: true, accept, hidden: true });
   const dz = h("div", { class: "dropzone", tabindex: "0", role: "button" }, label);
   dz.addEventListener("click", () => input.click());
   dz.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } });
@@ -1289,22 +1294,31 @@ function paintEditor() {
       h("div", { class: "field" }, h("span", { class: "lbl" }, "Homework"), h("label", { class: "toggle" }, hw, "After each session")),
       h("div", { class: "field wide" }, h("label", {}, "Textbook"), input("textbook", { placeholder: "The subject's default book" })),
       h("div", { class: "field full" }, h("span", { class: "lbl" }, "Cover next session"),
-        h("p", { class: "help" }, "Prep teaches from the top."),
-        listEditor("coverNextSession", { queue: true, placeholder: "Add a topic, like Holt-A1 §4-3: Slope" })),
+        h("p", { class: "help" }, "Prep teaches from the top, then continues down the map."),
+        listEditor("coverNextSession", { queue: true, placeholder: "Add a topic, like A1.5.3: Rate of Change and Slope (Holt-A1 §4-3)" })),
       h("div", { class: "field full" }, h("span", { class: "lbl" }, "Strengths"), listEditor("strengths", { placeholder: "Add a strength" })),
-      h("div", { class: "field full" }, h("span", { class: "lbl" }, "Weaknesses"), listEditor("weaknesses", { placeholder: "Add a weakness" }))),
+      h("div", { class: "field full" }, h("span", { class: "lbl" }, "Weaknesses"), listEditor("weaknesses", { placeholder: "Add a weakness" })),
+      d.__new ? h("div", { class: "field full" }, h("span", { class: "lbl" }, "Map"), h("p", { class: "help" }, "Add the student first, then tick off what they already know on their map."))
+        : h("div", { class: "field full smap", id: "student-map" }, h("p", { class: "muted small" }, "Loading map…"))),
     h("div", { class: "editor-actions" },
       h("button", { class: "btn primary", id: "save-student", disabled: (!S.dirty || busy) ? true : undefined, onclick: saveStudent }, d.__new ? "Add student" : "Save changes"),
       S.dirty ? h("button", { class: "btn", onclick: () => { S.draft = null; S.dirty = false; renderStudents(); } }, "Discard") : null,
       busy ? h("span", { class: "muted small" }, "You can save once the agent finishes.") : null,
       h("span", { class: "spacer" }),
       d.__new ? null : h("button", { class: "btn ghost danger", onclick: deleteStudent }, "Delete student"))));
+  if (!d.__new) {
+    if (S.smap?.student === d.name) paintStudentMap();
+    loadStudentMap(d.name);
+  }
 }
 
 async function saveStudent() {
   const d = S.draft;
   const payload = { ...d };
   delete payload.__new;
+  delete payload.maps;     // the map checklist saves these itself; leaving them out keeps
+  delete payload.covered;  // ticks made while the form was open
+
   for (const k of ["coverNextSession", "strengths", "weaknesses"]) payload[k] = (payload[k] || []).map((s) => s.trim()).filter(Boolean);
   try {
     const r = await api("PUT", "/api/roster/student", { student: payload, originalName: d.__new ? null : S.student });
@@ -1325,6 +1339,215 @@ async function deleteStudent() {
     await loadState();
     renderStudents();
   } catch (e) { fail(e); }
+}
+
+/* ------------------------------------------------------------------ maps */
+const COURSE_LABEL = { AB: "AB", BC: "BC", beyond: "Beyond AP" };
+
+async function loadMaps() {
+  try {
+    const r = await api("GET", "/api/maps");
+    S.maps.list = r.maps;
+    S.maps.errors = r.errors;
+  } catch (e) { return fail(e); }
+  if (!S.maps.sel || !S.maps.list.some((m) => m.id === S.maps.sel)) S.maps.sel = S.maps.list[0]?.id || null;
+  paintMapList();
+  if (S.maps.sel) openMap(S.maps.sel); else fill($("#map-main"), h("div", { class: "empty" }, "No maps yet."));
+}
+
+function paintMapList() {
+  const list = S.maps.list || [];
+  const group = (label, ms, empty) => [
+    h("p", { class: "map-group" }, label),
+    ms.length
+      ? h("ul", { class: "student-list" }, ms.map((m) => h("li", {},
+          h("button", { class: m.id === S.maps.sel ? "active" : "", onclick: () => openMap(m.id) },
+            h("span", { class: "sn" }, m.name),
+            h("span", { class: "ss" }, `${m.topics} topics · ${m.units} units`)))))
+      : h("p", { class: "muted small" }, empty)];
+  fill($("#map-list"),
+    group("Subjects", list.filter((m) => m.kind === "default"), "None."),
+    group("Yours", list.filter((m) => m.kind !== "default"), "None yet. Make one from a class syllabus."),
+    S.maps.errors?.length ? h("p", { class: "small map-err" }, `Map problem: ${S.maps.errors[0]}`) : null);
+}
+
+async function openMap(id) {
+  S.maps.sel = id;
+  paintMapList();
+  try { S.maps.view = await api("GET", `/api/maps/${encodeURIComponent(id)}`); } catch (e) { return fail(e); }
+  paintMap();
+}
+
+function citeChip(sec) {
+  if (sec.pdf) return h("a", { class: "cite", href: `${fileUrl(sec.pdf)}#page=${sec.pdfPage}`, target: "_blank", rel: "noopener", title: sec.title }, sec.cite);
+  return h("span", { class: "cite off", title: `${sec.title} (this book isn't in your Library)` }, sec.cite);
+}
+
+function paintMap() {
+  const v = S.maps.view;
+  const search = h("input", { type: "text", class: "map-search", placeholder: "Find a topic", "aria-label": "Find a topic" });
+  search.value = S.maps.q || "";
+  const units = h("div", { class: "map-units" });
+  const paintUnits = () => {
+    const q = (S.maps.q || "").toLowerCase().trim();
+    let n = 0;
+    fill(units, v.units.map((u, ui) => {
+      const ts = u.topics.filter((t) => !q || [t.id, t.title, t.summary, ...(t.aliases || [])].join(" ").toLowerCase().includes(q));
+      if (q && !ts.length) return null;
+      const start = n;
+      n += u.topics.length;
+      return h("details", { class: "map-unit", open: q || ui === 0 ? true : undefined },
+        h("summary", {}, h("span", { class: "un" }, u.title), h("span", { class: "uc" }, `${u.topics.length}`)),
+        u.note ? h("p", { class: "unote" }, u.note) : null,
+        h("ol", { class: "map-topics" + (q ? " filtered" : ""), start: start + 1 }, ts.map((t) => h("li", {},
+          h("div", { class: "mt-head" },
+            h("code", { class: "tid" }, t.id),
+            h("span", { class: "tt" }, t.title),
+            t.course ? h("span", { class: "pill" }, COURSE_LABEL[t.course] || t.course) : null,
+            t.home !== v.id ? h("span", { class: "pill soft", title: `Defined on the ${t.home} map; covering it counts there too` }, "shared") : null),
+          t.summary ? h("p", { class: "ts" }, t.summary) : null,
+          h("div", { class: "tsec" }, t.sections.length ? t.sections.map(citeChip) : h("span", { class: "cite none" }, "No textbook section"))))));
+    }), q && !units.childElementCount ? h("p", { class: "muted" }, "No topic matches.") : null);
+  };
+  search.addEventListener("input", () => { S.maps.q = search.value; paintUnits(); });
+  const src = v.source || {};
+  const srcLine = [src.course, src.school, src.textbook ? `Book: ${src.textbook}` : ""].filter(Boolean).join(" · ");
+  const custom = v.kind !== "default";
+  fill($("#map-main"), h("div", { class: "map-inner" },
+    h("div", { class: "page-head" },
+      h("div", {},
+        h("h1", {}, v.name),
+        v.description ? h("p", { class: "lede" }, v.description) : null,
+        srcLine ? h("p", { class: "muted small" }, srcLine) : null,
+        !custom && v.subjects.length ? h("p", { class: "muted small" }, `Students whose subject is ${v.subjects.slice(0, 3).join(", ")}${v.subjects.length > 3 ? "…" : ""} follow this map.`) : null),
+      custom ? h("button", { class: "btn ghost danger small", onclick: () => removeMap(v) }, "Remove") : null),
+    h("div", { class: "map-tools" }, search,
+      h("button", { class: "btn small", onclick: () => $$(".map-unit", units).forEach((d) => (d.open = true)) }, "Expand all"),
+      h("button", { class: "btn small", onclick: () => $$(".map-unit", units).forEach((d) => (d.open = false)) }, "Collapse")),
+    units));
+  paintUnits();
+}
+
+async function removeMap(v) {
+  if (!confirm(`Remove the map “${v.name}”? Students' ticks stay; the file moves to your hidden .work folder.`)) return;
+  try { await api("DELETE", `/api/maps/custom/${encodeURIComponent(v.id)}`); S.maps.sel = null; toast("Removed"); loadMaps(); } catch (e) { fail(e); }
+}
+
+function openSyllabus(student) {
+  const name = h("input", { type: "text", placeholder: "e.g. Lincoln Algebra II" });
+  const subject = h("input", { type: "text", placeholder: "e.g. Algebra II" });
+  const who = studentSelect(student || "", { allowEmpty: true });
+  const text = h("textarea", { class: "plain", rows: 4, placeholder: "Or paste the syllabus text" });
+  const files = [];
+  const fileList = h("div", { class: "attachments", style: "margin-left:0;margin-top:8px" });
+  const paint = () => fill(fileList, ...files.map((p, i) => h("span", { class: "att-chip" }, p.split("/").pop(),
+    h("button", { type: "button", onclick: () => { files.splice(i, 1); paint(); } }, "×"))));
+  const dz = dropzone(async (fs) => {
+    try { const r = await upload("/api/inbox", fs); files.push(...r.paths); paint(); } catch (e) { fail(e); }
+  }, "Add the syllabus (PDF, photo, Word or text)", "image/*,application/pdf,.doc,.docx,.txt,.md");
+  const go = h("button", { class: "btn primary", onclick: async () => {
+    if (!files.length && !text.value.trim()) return toast("Add the syllabus file or paste its text.", true);
+    go.disabled = true;
+    try {
+      const r = await api("POST", "/api/maps/syllabus", { name: name.value, subject: subject.value, student: who.value,
+        attachments: files, text: text.value });
+      closeDialog();
+      show("desk");
+      await openConversation(r.conversation.id);
+      softRefresh();
+    } catch (e) { fail(e); go.disabled = false; }
+  } }, "Make the map");
+  openDialog([
+    h("h2", {}, "Map from a syllabus"),
+    h("p", { class: "sub" }, "Follows the class's order, using the subject map's topics. Anything the class skips goes in a last unit, so nothing gets left out."),
+    h("div", { class: "fields" },
+      h("div", { class: "field wide" }, h("label", {}, "Map name"), name),
+      h("div", { class: "field wide" }, h("label", {}, "Subject"), subject),
+      h("div", { class: "field full" }, h("label", {}, "For a student (optional)"), who),
+      h("div", { class: "field full" }, dz, fileList),
+      h("div", { class: "field full" }, text)),
+    h("div", { class: "dialog-actions" }, h("button", { class: "btn", onclick: closeDialog }, "Cancel"), go),
+  ]);
+}
+
+/* the map checklist in the student editor */
+async function loadStudentMap(name) {
+  const box = $("#student-map");
+  if (!box) return;
+  try {
+    const r = await api("GET", `/api/students/${encodeURIComponent(name)}/maps`);
+    if (S.student !== name || !$("#student-map")) return;
+    S.smap = r;
+    paintStudentMap();
+  } catch (e) { fill(box, h("p", { class: "muted small" }, e.message)); }
+}
+
+function paintStudentMap() {
+  const r = S.smap;
+  const box = $("#student-map");
+  if (!box || !r) return;
+  const busy = S.state.busy;
+  const enc = encodeURIComponent(r.student);
+  const covered = new Set(r.covered);
+  const save = async (ids) => {
+    try { S.smap = await api("PUT", `/api/students/${enc}/covered`, { covered: [...ids] }); paintStudentMap(); toast("Saved"); }
+    catch (e) { fail(e); paintStudentMap(); }
+  };
+  const setMaps = async (ids) => {
+    try { S.smap = await api("PUT", `/api/students/${enc}/maps`, { maps: ids }); paintStudentMap(); toast("Saved"); } catch (e) { fail(e); }
+  };
+  const mine = r.maps.map((m) => m.id);
+  const addable = r.available.filter((m) => !mine.includes(m.id));
+  const adder = h("select", { "aria-label": "Add a map", disabled: busy ? true : undefined, onchange: (e) => e.target.value && setMaps([...(r.auto ? [] : mine), e.target.value].filter((x, i, a) => a.indexOf(x) === i)) },
+    h("option", { value: "" }, r.maps.length ? (r.auto ? "Use another map…" : "Add a map…") : "Pick a map…"),
+    addable.map((m) => h("option", { value: m.id }, m.name)));
+  const filter = S.smapFilter || "all";
+  const seg = h("div", { class: "seg", role: "group", "aria-label": "Show" },
+    [["all", "All"], ["todo", "Not yet"], ["done", "Covered"]].map(([k, label]) =>
+      h("button", { type: "button", "aria-pressed": filter === k ? "true" : "false", onclick: () => { S.smapFilter = k; paintStudentMap(); } }, label)));
+  const mapBlock = (m) => {
+    const order = m.units.flatMap((u) => u.topics.map((t) => t.id));
+    const firstOpen = m.units.findIndex((u) => u.done < u.total);
+    return h("div", { class: "smap-map" },
+      h("div", { class: "smap-head" },
+        h("h3", {}, m.name),
+        h("span", { class: "smap-count" }, `${m.done} of ${m.total} covered`),
+        h("span", { class: "bar", "aria-hidden": "true" }, h("span", { style: `width:${m.total ? (100 * m.done / m.total).toFixed(1) : 0}%` })),
+        !r.auto ? h("button", { class: "icon-btn", title: `Stop following ${m.name}`, "aria-label": `Remove ${m.name}`, disabled: busy ? true : undefined, onclick: () => setMaps(mine.filter((x) => x !== m.id)) }, icon("x")) : null),
+      m.units.map((u, ui) => {
+        const ts = u.topics.filter((t) => filter === "all" || (filter === "done" ? t.covered : !t.covered));
+        if (!ts.length) return null;
+        const all = h("input", { type: "checkbox", "aria-label": `All of ${u.title}`, disabled: busy ? true : undefined, checked: u.done === u.total ? true : undefined,
+          onclick: (e) => e.stopPropagation(),
+          onchange: (e) => { const ids = u.topics.map((t) => t.id); const next = new Set(covered); ids.forEach((i) => (e.target.checked ? next.add(i) : next.delete(i))); save(next); } });
+        if (u.done && u.done < u.total) all.indeterminate = true;
+        return h("details", { class: "smap-unit" + (u.done === u.total ? " done" : ""), open: ui === firstOpen || filter !== "all" ? true : undefined },
+          h("summary", {}, all, h("span", { class: "un" }, u.title), h("span", { class: "uc" }, `${u.done}/${u.total}`)),
+          h("ul", {}, ts.map((t) => h("li", { class: t.covered ? "on" : "" },
+            h("label", {},
+              h("input", { type: "checkbox", checked: t.covered ? true : undefined, disabled: busy ? true : undefined,
+                onchange: (e) => { const next = new Set(covered); e.target.checked ? next.add(t.id) : next.delete(t.id); save(next); } }),
+              h("code", { class: "tid" }, t.id), h("span", { class: "tt" }, t.title)),
+            t.queued ? h("span", { class: "pill hl", title: "In Cover next session" }, "queued") : null,
+            !t.covered && !busy ? h("button", { class: "link upto", title: "Tick every topic on this map up to here", onclick: () => {
+              save(new Set([...covered, ...order.slice(0, order.indexOf(t.id) + 1)]));
+            } }, "Covered up to here") : null))));
+      }));
+  };
+  fill(box,
+    h("div", { class: "smap-top" },
+      h("span", { class: "lbl" }, "Map"),
+      h("span", { class: "smap-tools" }, r.maps.length ? seg : null, adder,
+        !r.auto ? h("button", { class: "link", disabled: busy ? true : undefined, onclick: () => setMaps([]) }, "Use the subject's map") : null,
+        covered.size ? h("button", { class: "link", disabled: busy ? true : undefined, onclick: () => confirm(`Untick every topic for ${r.student}?`) && save(new Set()) }, "Start over") : null,
+        h("button", { class: "link", disabled: busy ? true : undefined, onclick: () => openSyllabus(r.student) }, "From a syllabus"))),
+    h("p", { class: "help" }, r.maps.length
+      ? (r.auto ? `From their subject. ` : "") + "Tick what they already know; prep teaches the first unticked topic."
+      : `No map matches “${S.draft?.subject || "their subject"}”. Pick one, or make one from a syllabus.`),
+    r.next.length ? h("p", { class: "smap-next" }, h("strong", {}, "Up next: "), r.next.slice(0, 3).map((n) => `${n.id} ${n.title}`).join(" · ")) : null,
+    busy ? h("p", { class: "muted small" }, "You can tick topics once the agent finishes.") : null,
+    r.unknownCovered.length ? h("p", { class: "muted small" }, `${r.unknownCovered.length} ticked topic(s) aren't on any map anymore: ${r.unknownCovered.join(", ")}`) : null,
+    r.maps.map(mapBlock));
 }
 
 /* ------------------------------------------------------------------ materials */
@@ -1737,6 +1960,7 @@ function wire() {
   $("#btn-new-conv").addEventListener("click", () => newConversation());
   $("#viewer-close").addEventListener("click", closeViewer);
   $("#btn-add-student").addEventListener("click", newStudent);
+  $("#btn-new-map").addEventListener("click", () => openSyllabus());
   $("#btn-edit-oq").addEventListener("click", editQuestions);
   $("#mat-filter").addEventListener("change", loadMaterials);
   $("#tb-input").addEventListener("change", async (e) => {
@@ -1779,6 +2003,6 @@ function wire() {
   checkHealth();
   api("GET", "/api/library").then((r) => (S.library = r)).catch(() => {});
   const initial = location.hash.slice(1);
-  if (["students", "materials", "library", "questions", "settings"].includes(initial)) show(initial);
+  if (["students", "maps", "materials", "library", "questions", "settings"].includes(initial)) show(initial);
   setInterval(() => { if (S.view === "desk") renderSchedule(); }, 60000);
 })();

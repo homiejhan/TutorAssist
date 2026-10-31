@@ -1,9 +1,11 @@
 """roster.json (schemaVersion 4) — load, validate, edit.
 
 The agent reads and writes this file during runs; the web UI edits it between
-runs. Validation mirrors the schema in CLAUDE.md: exactly eight per-student
-fields, three of which (coverNextSession / strengths / weaknesses) are the
-student's entire teaching context.
+runs. Validation mirrors the schema in CLAUDE.md: ten per-student fields. Three
+(coverNextSession / strengths / weaknesses) are the student's teaching context;
+two point at the subject maps: ``maps`` (map ids, first = main; empty = picked
+from the subject) and ``covered`` (map topic ids already taught — a set, never
+a log: no dates, no scores, no order of teaching).
 """
 from __future__ import annotations
 
@@ -14,8 +16,10 @@ from typing import Any
 
 from .config import write_json_atomic
 
-STUDENT_FIELDS = ["name", "subject", "hw", "status", "coverNextSession", "strengths", "weaknesses", "textbook"]
+STUDENT_FIELDS = ["name", "subject", "hw", "status", "coverNextSession", "strengths", "weaknesses", "textbook",
+                  "maps", "covered"]
 LIST_FIELDS = ("coverNextSession", "strengths", "weaknesses")
+ID_FIELDS = ("maps", "covered")  # lists of ids; omitted when empty
 STATUSES = ("active", "paused")
 
 
@@ -63,6 +67,14 @@ def normalize_student(raw: dict[str, Any]) -> dict:
     tb = str(raw.get("textbook") or "").strip()
     if tb:
         s["textbook"] = tb
+    for f in ID_FIELDS:
+        ids: list[str] = []
+        for x in raw.get(f) or []:
+            x = str(x).strip()
+            if x and x not in ids:
+                ids.append(x)
+        if ids:
+            s[f] = ids
     return s
 
 
@@ -83,7 +95,7 @@ def validate(data: dict) -> list[str]:
         extra = set(s) - set(STUDENT_FIELDS)
         if extra:
             errs.append(f"{label}: unknown field(s) {sorted(extra)} — the schema allows only {STUDENT_FIELDS}")
-        for f in LIST_FIELDS:
+        for f in LIST_FIELDS + ID_FIELDS:
             if f in s and not (isinstance(s[f], list) and all(isinstance(x, str) for x in s[f])):
                 errs.append(f"{label}: {f} must be a list of strings")
         if s.get("status") not in STATUSES:
@@ -99,12 +111,36 @@ def upsert_student(ws: Path, student: dict, original_name: str | None = None) ->
     target = (original_name or s["name"]).strip().lower()
     for i, existing in enumerate(data["students"]):
         if existing.get("name", "").strip().lower() == target:
+            for f in ID_FIELDS:  # an editor that doesn't send these keeps what's there
+                if f not in student and existing.get(f):
+                    s[f] = existing[f]
             data["students"][i] = s
             break
     else:
         data["students"].append(s)
     save(ws, data)
     return s
+
+
+def set_ids(ws: Path, name: str, field: str, ids: list[str]) -> dict:
+    """Replace a student's `maps` or `covered` list (the map checklist saves through this)."""
+    if field not in ID_FIELDS:
+        raise RosterError(f"can't set {field}")
+    data = load(ws)
+    for s in data["students"]:
+        if s.get("name", "").strip().lower() == name.strip().lower():
+            clean: list[str] = []
+            for x in ids:
+                x = str(x).strip()
+                if x and x not in clean:
+                    clean.append(x)
+            if clean:
+                s[field] = clean
+            else:
+                s.pop(field, None)
+            save(ws, data)
+            return s
+    raise RosterError(f"no student named {name!r}")
 
 
 def delete_student(ws: Path, name: str) -> None:

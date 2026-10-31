@@ -1,0 +1,1166 @@
+{
+  "id": "calculus-ab",
+  "name": "Calculus AB",
+  "kind": "default",
+  "subjects": [
+    "AP Calculus AB",
+    "Calculus AB",
+    "Calc AB",
+    "AP Calc AB",
+    "Calculus",
+    "AP Calculus",
+    "Calc",
+    "AP Calc",
+    "Calculus I",
+    "Calculus 1",
+    "Calc 1",
+    "Calc I"
+  ],
+  "description": "AP Calculus AB (limits through applications of integration), following the AP Calculus CED units 1–8 in order, with Demana-Calc and Stewart-ET as the textbook sources.",
+  "books": [
+    "Demana-Calc",
+    "Stewart-ET",
+    "Larson-PWL",
+    "Blitzer-PC"
+  ],
+  "units": [
+    {
+      "title": "Limits and Continuity",
+      "note": "AP CED Unit 1",
+      "topics": [
+        {
+          "id": "CA.1.1",
+          "title": "Introduction to Limits",
+          "summary": "Why calculus needs limits (speed at an instant from average speeds); meaning of lim f(x) = L and limit notation; limit vs. function value.",
+          "prereqs": [
+            "A2.1.2"
+          ],
+          "aliases": [
+            "what is a limit",
+            "limit notation",
+            "rates of change and limits",
+            "the tangent and velocity problems"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.1.2",
+          "title": "Estimating Limits from Graphs and Tables",
+          "summary": "Read two-sided and one-sided limits off graphs and numerical tables; decide when a limit does not exist (jump, unbounded, oscillating).",
+          "prereqs": [
+            "CA.1.1"
+          ],
+          "aliases": [
+            "one-sided limits",
+            "left-hand and right-hand limits",
+            "limits that do not exist",
+            "numerical limits"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.1.3",
+          "title": "Limit Laws and Direct Substitution",
+          "summary": "Sum, product, quotient, power and composition limit laws; limits of polynomial, rational, root and piecewise functions by direct substitution.",
+          "prereqs": [
+            "CA.1.2"
+          ],
+          "aliases": [
+            "properties of limits",
+            "limit laws",
+            "evaluating limits algebraically"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.1.4",
+          "title": "Limits by Algebraic Manipulation",
+          "summary": "Resolve 0/0 forms by factoring and canceling, rationalizing with conjugates, simplifying complex fractions, and using trig identities.",
+          "prereqs": [
+            "CA.1.3",
+            "A1.9.6"
+          ],
+          "aliases": [
+            "indeterminate form 0/0",
+            "factor and cancel",
+            "rationalizing limits",
+            "conjugate method"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.1.5",
+          "title": "The Squeeze Theorem",
+          "summary": "Bound a function between two with a common limit; prove lim sin x / x = 1 and lim (1 − cos x)/x = 0 and use them in trig limits.",
+          "prereqs": [
+            "CA.1.4",
+            "PC.4.5"
+          ],
+          "aliases": [
+            "sandwich theorem",
+            "pinching theorem",
+            "lim sin x/x",
+            "special trig limits"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.1.6",
+          "title": "Choosing a Limit Strategy",
+          "summary": "Mixed practice: pick direct substitution, algebra, squeeze, graph or table for a given limit and connect the graphical, numerical and analytic answers.",
+          "prereqs": [
+            "CA.1.5"
+          ],
+          "aliases": [
+            "selecting procedures for determining limits",
+            "multiple representations of limits"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.1.7",
+          "title": "Types of Discontinuities",
+          "summary": "Recognize removable (hole), jump and infinite discontinuities on graphs and in formulas, including piecewise and rational functions.",
+          "prereqs": [
+            "CA.1.2"
+          ],
+          "aliases": [
+            "removable discontinuity",
+            "jump discontinuity",
+            "infinite discontinuity",
+            "point discontinuity"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.1.8",
+          "title": "Continuity at a Point and over an Interval",
+          "summary": "Three-part definition of continuity at x = a; one-sided continuity at endpoints; continuity of standard functions on their domains.",
+          "prereqs": [
+            "CA.1.7",
+            "CA.1.3"
+          ],
+          "aliases": [
+            "definition of continuity",
+            "continuous functions",
+            "continuity on a closed interval"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.1.9",
+          "title": "Removing Discontinuities",
+          "summary": "Redefine a function at a removable discontinuity (continuous extension) and solve for constants that make a piecewise function continuous.",
+          "prereqs": [
+            "CA.1.8",
+            "CA.1.4"
+          ],
+          "aliases": [
+            "continuous extension",
+            "making a piecewise function continuous",
+            "removable discontinuities"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.1.10",
+          "title": "Infinite Limits and Vertical Asymptotes",
+          "summary": "Limits that grow without bound from the left or right; sign analysis near zeros of a denominator; vertical asymptotes of rational and log/trig functions.",
+          "prereqs": [
+            "CA.1.2"
+          ],
+          "aliases": [
+            "infinite limits",
+            "vertical asymptotes",
+            "unbounded behavior"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.1.11",
+          "title": "Limits at Infinity and Horizontal Asymptotes",
+          "summary": "Limits as x → ±∞ of rational, radical and exponential functions by comparing degrees/dominant terms; horizontal asymptotes; end behavior models.",
+          "prereqs": [
+            "CA.1.3"
+          ],
+          "aliases": [
+            "limits at infinity",
+            "horizontal asymptotes",
+            "end behavior",
+            "limits involving infinity"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.1.12",
+          "title": "The Intermediate Value Theorem",
+          "summary": "State the IVT, check its continuity hypothesis, and use it to justify that a value or root exists on an interval.",
+          "prereqs": [
+            "CA.1.8"
+          ],
+          "aliases": [
+            "IVT",
+            "intermediate value property",
+            "existence of roots"
+          ],
+          "course": "AB"
+        }
+      ]
+    },
+    {
+      "title": "Differentiation: Definition and Basic Rules",
+      "note": "AP CED Unit 2",
+      "topics": [
+        {
+          "id": "CA.2.1",
+          "title": "Average and Instantaneous Rates of Change",
+          "summary": "Secant-line slope as average rate of change; the difference quotient; instantaneous rate as the limit of secant slopes (tangent slope).",
+          "prereqs": [
+            "CA.1.4",
+            "A1.5.3"
+          ],
+          "aliases": [
+            "average rate of change",
+            "difference quotient",
+            "secant and tangent lines",
+            "instantaneous rate of change"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.2.2",
+          "title": "The Derivative at a Point",
+          "summary": "Limit definition of f′(a) in both forms; equation of the tangent (and normal) line at a point; recognizing a limit as a derivative.",
+          "prereqs": [
+            "CA.2.1"
+          ],
+          "aliases": [
+            "definition of the derivative",
+            "tangent line equation",
+            "normal line",
+            "derivative at a point"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.2.3",
+          "title": "The Derivative as a Function",
+          "summary": "Find f′(x) from the limit definition; notations f′, y′, dy/dx, d/dx; sketch the graph of f′ from the graph of f.",
+          "prereqs": [
+            "CA.2.2"
+          ],
+          "aliases": [
+            "derivative function",
+            "Leibniz notation",
+            "graphing the derivative",
+            "derivative of a function"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.2.4",
+          "title": "Estimating Derivatives from Tables and Graphs",
+          "summary": "Approximate f′(a) from data tables and graphs with difference quotients (incl. symmetric); use a calculator's numerical derivative.",
+          "prereqs": [
+            "CA.2.2"
+          ],
+          "aliases": [
+            "estimating derivatives",
+            "numerical derivative",
+            "symmetric difference quotient"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.2.5",
+          "title": "Differentiability and Continuity",
+          "summary": "Where a derivative fails (corners, cusps, vertical tangents, discontinuities); differentiable implies continuous; differentiability of piecewise functions.",
+          "prereqs": [
+            "CA.2.3",
+            "CA.1.8"
+          ],
+          "aliases": [
+            "differentiability",
+            "corners and cusps",
+            "vertical tangent",
+            "differentiable implies continuous"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.2.6",
+          "title": "The Power Rule and Basic Derivative Rules",
+          "summary": "Constant, power (any real exponent), constant-multiple, sum and difference rules; rewriting radicals and reciprocals as powers before differentiating.",
+          "prereqs": [
+            "CA.2.3",
+            "A2.5.1"
+          ],
+          "aliases": [
+            "power rule",
+            "constant multiple rule",
+            "sum and difference rules",
+            "rules for differentiation"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.2.7",
+          "title": "Derivatives of sin x, cos x, eˣ and ln x",
+          "summary": "Derivatives of sine, cosine, the natural exponential and the natural log, and their use with the basic rules; other bases come in CA.3.2.",
+          "prereqs": [
+            "CA.2.6",
+            "CA.1.5"
+          ],
+          "aliases": [
+            "derivatives of trigonometric functions",
+            "derivative of e^x",
+            "derivative of ln x"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.2.8",
+          "title": "The Product Rule",
+          "summary": "Differentiate products (fg)′ = f′g + fg′, including from tables of values and with trig, exponential and log factors.",
+          "prereqs": [
+            "CA.2.7"
+          ],
+          "aliases": [
+            "product rule"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.2.9",
+          "title": "The Quotient Rule",
+          "summary": "Differentiate quotients (f/g)′ = (f′g − fg′)/g², including from tables; decide when rewriting beats the quotient rule.",
+          "prereqs": [
+            "CA.2.8"
+          ],
+          "aliases": [
+            "quotient rule"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.2.10",
+          "title": "Derivatives of tan x, cot x, sec x and csc x",
+          "summary": "Derive and use the derivatives of the other four trig functions with the quotient rule.",
+          "prereqs": [
+            "CA.2.9"
+          ],
+          "aliases": [
+            "derivatives of tangent, cotangent, secant, cosecant",
+            "derivatives of trigonometric functions"
+          ],
+          "course": "AB"
+        }
+      ]
+    },
+    {
+      "title": "Differentiation: Composite, Implicit and Inverse Functions",
+      "note": "AP CED Unit 3",
+      "topics": [
+        {
+          "id": "CA.3.1",
+          "title": "The Chain Rule",
+          "summary": "Differentiate compositions f(g(x)) in both notations, including nested chains, powers of functions, and values from tables and graphs.",
+          "prereqs": [
+            "CA.2.10",
+            "A2.5.4"
+          ],
+          "aliases": [
+            "chain rule",
+            "composite functions",
+            "outside-inside rule"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.3.2",
+          "title": "Derivatives of aˣ and logₐ x",
+          "summary": "Derivatives of exponential and logarithmic functions with any base, and of e^u and ln u via the chain rule; logarithmic differentiation is CA.11.2.",
+          "prereqs": [
+            "CA.3.1",
+            "A2.6.5"
+          ],
+          "aliases": [
+            "derivatives of exponential and logarithmic functions",
+            "derivative of a^x",
+            "derivative of log base a"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.3.3",
+          "title": "Implicit Differentiation",
+          "summary": "Differentiate both sides of an equation in x and y with respect to x and solve for dy/dx; slopes and tangent lines of implicit curves.",
+          "prereqs": [
+            "CA.3.1"
+          ],
+          "aliases": [
+            "implicit differentiation",
+            "implicitly defined functions"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.3.4",
+          "title": "Derivatives of Inverse Functions",
+          "summary": "Use (f⁻¹)′(a) = 1/f′(f⁻¹(a)) with formulas, tables and graphs; the reciprocal-slope relationship of inverse functions.",
+          "prereqs": [
+            "CA.3.1",
+            "A2.5.5"
+          ],
+          "aliases": [
+            "differentiating inverse functions",
+            "inverse function derivative"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.3.5",
+          "title": "Derivatives of Inverse Trigonometric Functions",
+          "summary": "Derivatives of arcsin, arccos, arctan (and arccot, arcsec, arccsc) and their compositions via the chain rule.",
+          "prereqs": [
+            "CA.3.4",
+            "PC.4.10"
+          ],
+          "aliases": [
+            "derivative of arcsin",
+            "derivative of arctan",
+            "inverse trig derivatives"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.3.6",
+          "title": "Choosing a Differentiation Strategy",
+          "summary": "Mixed practice: decide which rules apply and in what order (rewrite, product, quotient, chain, implicit, inverse) for any given function.",
+          "prereqs": [
+            "CA.3.2",
+            "CA.3.3",
+            "CA.3.5"
+          ],
+          "aliases": [
+            "selecting procedures for calculating derivatives",
+            "mixed derivative practice"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.3.7",
+          "title": "Higher-Order Derivatives",
+          "summary": "Second and higher derivatives and their notation, including second derivatives of implicitly defined relations.",
+          "prereqs": [
+            "CA.3.3"
+          ],
+          "aliases": [
+            "second derivative",
+            "higher derivatives",
+            "d²y/dx²",
+            "implicit second derivative"
+          ],
+          "course": "AB"
+        }
+      ]
+    },
+    {
+      "title": "Contextual Applications of Differentiation",
+      "note": "AP CED Unit 4",
+      "topics": [
+        {
+          "id": "CA.4.1",
+          "title": "Interpreting the Derivative in Context",
+          "summary": "State the meaning of f′(a) with units in applied settings (marginal cost, population, temperature); rates in science and economics; motion is CA.4.2.",
+          "prereqs": [
+            "CA.2.3"
+          ],
+          "aliases": [
+            "derivative in context",
+            "rates of change in applied contexts",
+            "marginal cost and revenue",
+            "units of the derivative"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.4.2",
+          "title": "Straight-Line Motion: Position, Velocity and Acceleration",
+          "summary": "v = s′, a = v′ = s″; speed; when a particle moves left/right, is at rest, changes direction, or speeds up/slows down.",
+          "prereqs": [
+            "CA.4.1",
+            "CA.3.7"
+          ],
+          "aliases": [
+            "particle motion",
+            "rectilinear motion",
+            "velocity and acceleration",
+            "speeding up or slowing down"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.4.3",
+          "title": "Introduction to Related Rates",
+          "summary": "Differentiate an equation relating quantities with respect to time and interpret the related rates; implicit differentiation in t.",
+          "prereqs": [
+            "CA.3.3",
+            "CA.4.1"
+          ],
+          "aliases": [
+            "related rates",
+            "differentiating with respect to time"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.4.4",
+          "title": "Solving Related Rates Problems",
+          "summary": "Full related-rates problems: sketch, relate variables (Pythagorean, similar triangles, volume, trig), differentiate, substitute the instant's values.",
+          "prereqs": [
+            "CA.4.3",
+            "GE.9.3"
+          ],
+          "aliases": [
+            "related rates problems",
+            "ladder problem",
+            "cone filling problem",
+            "shadow problem"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.4.5",
+          "title": "Local Linearity and Linearization",
+          "summary": "Tangent-line approximation L(x) = f(a) + f′(a)(x − a); estimate values; use concavity to tell over- vs. underestimates.",
+          "prereqs": [
+            "CA.2.2",
+            "CA.3.7"
+          ],
+          "aliases": [
+            "linear approximation",
+            "tangent line approximation",
+            "linearization",
+            "local linearity"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.4.6",
+          "title": "L'Hôpital's Rule",
+          "summary": "Evaluate limits of 0/0 and ∞/∞ forms with L'Hôpital's Rule, checking the hypotheses; other indeterminate forms are CA.11.6.",
+          "prereqs": [
+            "CA.3.6",
+            "CA.1.11"
+          ],
+          "aliases": [
+            "L'Hospital's rule",
+            "indeterminate forms",
+            "0/0 and ∞/∞"
+          ],
+          "course": "AB"
+        }
+      ]
+    },
+    {
+      "title": "Analytical Applications of Differentiation",
+      "note": "AP CED Unit 5",
+      "topics": [
+        {
+          "id": "CA.5.1",
+          "title": "The Mean Value Theorem",
+          "summary": "State and apply the MVT and Rolle's Theorem, verifying hypotheses; find c; consequences (f′ = 0 ⇒ f constant).",
+          "prereqs": [
+            "CA.2.5",
+            "CA.1.12"
+          ],
+          "aliases": [
+            "MVT",
+            "Rolle's theorem",
+            "mean value theorem for derivatives"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.5.2",
+          "title": "Extreme Values and Critical Points",
+          "summary": "Extreme Value Theorem; absolute vs. relative extrema; critical points where f′ = 0 or f′ is undefined.",
+          "prereqs": [
+            "CA.3.6"
+          ],
+          "aliases": [
+            "extreme value theorem",
+            "critical points",
+            "local and global extrema",
+            "absolute and relative extrema"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.5.3",
+          "title": "Increasing and Decreasing Functions",
+          "summary": "Use the sign of f′ (sign chart) to find intervals of increase and decrease, with written justification.",
+          "prereqs": [
+            "CA.5.2",
+            "CA.5.1"
+          ],
+          "aliases": [
+            "increasing and decreasing intervals",
+            "sign chart of f′",
+            "monotonic functions"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.5.4",
+          "title": "The First Derivative Test",
+          "summary": "Classify critical points as relative maxima, minima or neither from sign changes of f′.",
+          "prereqs": [
+            "CA.5.3"
+          ],
+          "aliases": [
+            "first derivative test",
+            "relative extrema"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.5.5",
+          "title": "The Candidates Test for Absolute Extrema",
+          "summary": "Find absolute extrema on a closed interval by checking critical points and endpoints (closed interval method).",
+          "prereqs": [
+            "CA.5.2"
+          ],
+          "aliases": [
+            "candidates test",
+            "closed interval method",
+            "absolute extrema on a closed interval"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.5.6",
+          "title": "Concavity and Points of Inflection",
+          "summary": "Concave up/down from the sign of f″ (or f′ increasing/decreasing); find and justify points of inflection.",
+          "prereqs": [
+            "CA.5.3",
+            "CA.3.7"
+          ],
+          "aliases": [
+            "concavity",
+            "inflection points",
+            "second derivative and concavity"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.5.7",
+          "title": "The Second Derivative Test",
+          "summary": "Classify critical points with f″; when the test is inconclusive and the first derivative test is needed.",
+          "prereqs": [
+            "CA.5.6",
+            "CA.5.4"
+          ],
+          "aliases": [
+            "second derivative test"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.5.8",
+          "title": "Sketching Graphs of Functions and Their Derivatives",
+          "summary": "Sketch f from information about f′ and f″ (and f′ from f); full curve sketching with intercepts, asymptotes, extrema, concavity.",
+          "prereqs": [
+            "CA.5.7",
+            "CA.1.11"
+          ],
+          "aliases": [
+            "curve sketching",
+            "graphing with derivatives",
+            "summary of curve sketching"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.5.9",
+          "title": "Connecting f, f′ and f″",
+          "summary": "Read and justify the behavior of f from a given graph or table of f′ or f″; match graphs of f, f′, f″.",
+          "prereqs": [
+            "CA.5.8"
+          ],
+          "aliases": [
+            "connecting f′ and f″ with the graph of f",
+            "what derivatives tell us about the shape of a graph"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.5.10",
+          "title": "Optimization Problems",
+          "summary": "Model a quantity to maximize or minimize (area, volume, cost, distance, profit), reduce to one variable, find and justify the absolute extremum.",
+          "prereqs": [
+            "CA.5.5",
+            "CA.5.4"
+          ],
+          "aliases": [
+            "optimization",
+            "modeling and optimization",
+            "max/min word problems"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.5.11",
+          "title": "Behaviors of Implicit Relations",
+          "summary": "Horizontal and vertical tangents, extrema and concavity for implicitly defined curves using dy/dx and d²y/dx².",
+          "prereqs": [
+            "CA.3.7",
+            "CA.5.7"
+          ],
+          "aliases": [
+            "horizontal and vertical tangents of implicit curves",
+            "exploring behaviors of implicit relations"
+          ],
+          "course": "AB"
+        }
+      ]
+    },
+    {
+      "title": "Integration and Accumulation of Change",
+      "note": "AP CED Unit 6",
+      "topics": [
+        {
+          "id": "CA.6.1",
+          "title": "Accumulation of Change",
+          "summary": "Area under a rate graph as accumulated (net) change; distance from a velocity graph; units of the area; signed area.",
+          "prereqs": [
+            "CA.4.1"
+          ],
+          "aliases": [
+            "exploring accumulations of change",
+            "area under a rate curve",
+            "net change from a graph"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.6.2",
+          "title": "Riemann Sums: Left, Right and Midpoint",
+          "summary": "Approximate area with left, right and midpoint rectangles from formulas, graphs and tables (incl. unequal widths); over/under estimates.",
+          "prereqs": [
+            "CA.6.1"
+          ],
+          "aliases": [
+            "Riemann sums",
+            "LRAM RRAM MRAM",
+            "estimating with finite sums",
+            "rectangle approximation"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.6.3",
+          "title": "The Trapezoidal Rule",
+          "summary": "Approximate a definite integral with trapezoidal sums from formulas and tables; compare with Riemann sums; over/under via concavity.",
+          "prereqs": [
+            "CA.6.2"
+          ],
+          "aliases": [
+            "trapezoidal sums",
+            "trapezoid rule",
+            "approximating area with trapezoids"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.6.4",
+          "title": "Riemann Sums, Summation Notation and the Definite Integral",
+          "summary": "Sigma notation; the definite integral as the limit of Riemann sums; converting between a limit of sums and integral notation.",
+          "prereqs": [
+            "CA.6.2",
+            "A2.9.2"
+          ],
+          "aliases": [
+            "definite integral definition",
+            "limit of Riemann sums",
+            "sigma notation",
+            "definite integrals"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.6.5",
+          "title": "Properties of Definite Integrals",
+          "summary": "Evaluate integrals with geometry (areas of shapes); additivity over intervals, reversing limits, constant multiple, sums; integrals of piecewise functions.",
+          "prereqs": [
+            "CA.6.4"
+          ],
+          "aliases": [
+            "properties of definite integrals",
+            "integrals as areas",
+            "integrals using geometry"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.6.6",
+          "title": "The Fundamental Theorem of Calculus and Accumulation Functions",
+          "summary": "FTC Part 1: d/dx ∫ₐˣ f(t) dt = f(x), including variable limits g(x) with the chain rule.",
+          "prereqs": [
+            "CA.6.5",
+            "CA.3.1"
+          ],
+          "aliases": [
+            "FTC part 1",
+            "accumulation functions",
+            "derivative of an integral"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.6.7",
+          "title": "Behavior of Accumulation Functions",
+          "summary": "Analyze g(x) = ∫ₐˣ f(t) dt from the graph of f: values, increasing/decreasing, extrema, concavity and inflection points of g.",
+          "prereqs": [
+            "CA.6.6",
+            "CA.5.9"
+          ],
+          "aliases": [
+            "interpreting accumulation functions",
+            "graph of an accumulation function"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.6.8",
+          "title": "Antiderivatives and Indefinite Integrals",
+          "summary": "Basic antiderivative rules (power, trig, eˣ, 1/x, inverse-trig forms); ∫ notation and +C; find a particular antiderivative from an initial condition.",
+          "prereqs": [
+            "CA.3.5"
+          ],
+          "aliases": [
+            "antiderivatives",
+            "indefinite integrals",
+            "basic integration rules",
+            "antidifferentiation"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.6.9",
+          "title": "Evaluating Definite Integrals with the Fundamental Theorem",
+          "summary": "FTC Part 2: ∫ₐᵇ f(x) dx = F(b) − F(a); evaluate definite integrals with antiderivatives; net change theorem.",
+          "prereqs": [
+            "CA.6.8",
+            "CA.6.5"
+          ],
+          "aliases": [
+            "FTC part 2",
+            "evaluation theorem",
+            "net change theorem",
+            "definite integrals and antiderivatives"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.6.10",
+          "title": "Integration by Substitution",
+          "summary": "u-substitution for indefinite integrals: choosing u, rewriting du, adjusting constants, back-substituting.",
+          "prereqs": [
+            "CA.6.8",
+            "CA.3.1"
+          ],
+          "aliases": [
+            "u-substitution",
+            "substitution rule",
+            "antidifferentiation by substitution",
+            "change of variables"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.6.11",
+          "title": "Substitution in Definite Integrals",
+          "summary": "u-substitution with definite integrals: changing the limits of integration (or back-substituting) and evaluating.",
+          "prereqs": [
+            "CA.6.10",
+            "CA.6.9"
+          ],
+          "aliases": [
+            "changing limits of integration",
+            "definite integral substitution"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.6.12",
+          "title": "Integrating with Long Division and Completing the Square",
+          "summary": "Rewrite rational integrands by polynomial long division or completing the square to get ln and arctan forms.",
+          "prereqs": [
+            "CA.6.10",
+            "A1.8.6"
+          ],
+          "aliases": [
+            "integrals requiring long division",
+            "completing the square in integrals",
+            "arctan integrals"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.6.16",
+          "title": "Choosing an Integration Technique",
+          "summary": "Mixed practice: recognize which method fits an integral (basic rule, rewriting, substitution, long division, completing the square, and BC methods).",
+          "prereqs": [
+            "CA.6.12"
+          ],
+          "aliases": [
+            "selecting techniques for antidifferentiation",
+            "strategy for integration",
+            "mixed integration practice"
+          ],
+          "course": "AB"
+        }
+      ]
+    },
+    {
+      "title": "Differential Equations",
+      "note": "AP CED Unit 7",
+      "topics": [
+        {
+          "id": "CA.7.1",
+          "title": "Writing and Verifying Differential Equations",
+          "summary": "Translate verbal rate statements into differential equations; verify that a function solves a DE; general vs. particular solutions.",
+          "prereqs": [
+            "CA.4.1",
+            "CA.3.7"
+          ],
+          "aliases": [
+            "modeling situations with differential equations",
+            "verifying solutions",
+            "differential equations"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.7.2",
+          "title": "Slope Fields",
+          "summary": "Sketch slope fields from dy/dx, match fields to equations, and sketch and reason about solution curves through given points.",
+          "prereqs": [
+            "CA.7.1"
+          ],
+          "aliases": [
+            "slope fields",
+            "direction fields",
+            "sketching slope fields",
+            "reasoning using slope fields"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.7.4",
+          "title": "Separation of Variables: General Solutions",
+          "summary": "Solve separable differential equations by separating, integrating both sides and solving for y; the general solution.",
+          "prereqs": [
+            "CA.7.1",
+            "CA.6.10"
+          ],
+          "aliases": [
+            "separable differential equations",
+            "separation of variables",
+            "general solution"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.7.5",
+          "title": "Particular Solutions with Initial Conditions",
+          "summary": "Use an initial condition to find the particular solution of a separable DE and state the domain on which it is valid.",
+          "prereqs": [
+            "CA.7.4"
+          ],
+          "aliases": [
+            "initial value problems",
+            "particular solutions",
+            "finding particular solutions"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.7.6",
+          "title": "Exponential Growth and Decay Models",
+          "summary": "dy/dt = ky ⇒ y = y₀e^(kt); growth/decay, half-life, doubling time, Newton's law of cooling, continuous compounding.",
+          "prereqs": [
+            "CA.7.5",
+            "A2.6.8"
+          ],
+          "aliases": [
+            "exponential growth and decay",
+            "dy/dt = ky",
+            "half-life",
+            "Newton's law of cooling"
+          ],
+          "course": "AB"
+        }
+      ]
+    },
+    {
+      "title": "Applications of Integration",
+      "note": "AP CED Unit 8",
+      "topics": [
+        {
+          "id": "CA.8.1",
+          "title": "Average Value of a Function",
+          "summary": "f_avg = (1/(b − a)) ∫ₐᵇ f(x) dx from formulas, graphs and tables; the Mean Value Theorem for Integrals.",
+          "prereqs": [
+            "CA.6.9"
+          ],
+          "aliases": [
+            "average value",
+            "mean value theorem for integrals"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.8.2",
+          "title": "Motion Problems with Integrals",
+          "summary": "From velocity to position: displacement vs. total distance traveled, position from an initial condition, velocity from acceleration.",
+          "prereqs": [
+            "CA.6.9",
+            "CA.4.2"
+          ],
+          "aliases": [
+            "position velocity acceleration with integrals",
+            "total distance traveled",
+            "displacement",
+            "particle motion"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.8.3",
+          "title": "Accumulation in Applied Contexts",
+          "summary": "Amount = initial value + ∫ rate; net change of quantities from rate functions and tables (rates in − rates out), with units.",
+          "prereqs": [
+            "CA.8.2"
+          ],
+          "aliases": [
+            "integral as net change",
+            "accumulation problems",
+            "rate in rate out"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.8.4",
+          "title": "Area Between Curves (Functions of x)",
+          "summary": "∫(top − bottom) dx; find intersection points; split the integral where curves cross more than once (∫|f − g| dx).",
+          "prereqs": [
+            "CA.6.9"
+          ],
+          "aliases": [
+            "area between curves",
+            "areas in the plane",
+            "curves that intersect more than twice"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.8.5",
+          "title": "Area Between Curves (Functions of y)",
+          "summary": "∫(right − left) dy; choose between integrating in x and in y.",
+          "prereqs": [
+            "CA.8.4"
+          ],
+          "aliases": [
+            "integrating with respect to y",
+            "area between curves in y"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.8.6",
+          "title": "Volumes with Square and Rectangle Cross Sections",
+          "summary": "V = ∫A(x) dx for solids whose cross sections perpendicular to an axis are squares or rectangles.",
+          "prereqs": [
+            "CA.8.4"
+          ],
+          "aliases": [
+            "volumes with known cross sections",
+            "cross-sectional volume",
+            "volume by slicing"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.8.7",
+          "title": "Volumes with Triangle and Semicircle Cross Sections",
+          "summary": "Known-cross-section volumes with equilateral/right isosceles triangles and semicircles, perpendicular to the x- or y-axis.",
+          "prereqs": [
+            "CA.8.6",
+            "CA.8.5"
+          ],
+          "aliases": [
+            "triangular cross sections",
+            "semicircular cross sections"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.8.8",
+          "title": "The Disc Method About the x- or y-Axis",
+          "summary": "Volume of a solid of revolution with discs, V = π∫R² dx (or dy), revolving about a coordinate axis.",
+          "prereqs": [
+            "CA.8.6"
+          ],
+          "aliases": [
+            "disc method",
+            "disk method",
+            "solids of revolution"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.8.9",
+          "title": "The Disc Method About Other Axes",
+          "summary": "Discs when revolving about a horizontal or vertical line other than an axis; finding the radius as a distance.",
+          "prereqs": [
+            "CA.8.8"
+          ],
+          "aliases": [
+            "revolving about other lines",
+            "disc method other axes"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.8.10",
+          "title": "The Washer Method About the x- or y-Axis",
+          "summary": "V = π∫(R² − r²) dx (or dy) for regions between two curves revolved about a coordinate axis.",
+          "prereqs": [
+            "CA.8.8"
+          ],
+          "aliases": [
+            "washer method",
+            "volumes with holes"
+          ],
+          "course": "AB"
+        },
+        {
+          "id": "CA.8.11",
+          "title": "The Washer Method About Other Axes",
+          "summary": "Washers when revolving about a line other than an axis; outer and inner radii as distances to the axis.",
+          "prereqs": [
+            "CA.8.10",
+            "CA.8.9"
+          ],
+          "aliases": [
+            "washer method other axes"
+          ],
+          "course": "AB"
+        }
+      ]
+    }
+  ]
+}
