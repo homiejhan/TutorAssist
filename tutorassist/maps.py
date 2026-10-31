@@ -403,10 +403,16 @@ def topic_info(cat: Catalog, tid: str) -> dict:
     return d
 
 
+COURSE_ORDER = ["pre-algebra", "algebra-1", "geometry", "algebra-2", "precalculus", "calculus-ab", "calculus-bc",
+                "sat-math", "physics-1"]
+
+
 def summary(cat: Catalog) -> list[dict]:
+    """Every map, in course order (unknown and custom maps after, by name)."""
+    rank = lambda m: (COURSE_ORDER.index(m.id) if m.id in COURSE_ORDER else len(COURSE_ORDER), m.name.lower())  # noqa: E731
     return [{"id": m.id, "name": m.name, "kind": m.kind, "description": m.description, "subjects": m.subjects,
              "units": len(m.units), "topics": len(m.topic_ids()), "path": m.path, "source": m.source}
-            for m in cat.maps.values()]
+            for m in sorted(cat.maps.values(), key=rank)]
 
 
 def map_view(cat: Catalog, map_id: str) -> dict:

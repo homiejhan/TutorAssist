@@ -113,7 +113,8 @@ raw. Specifically:
 
 If a map topic has no linked section in any uploaded textbook, still teach it, from the
 topic's map scope and standard practice with the Verification Standard in full, and say
-in **Needs your input** that no uploaded book covers it yet — never silently.
+in **Needs your input** (one line per run, listing those topics) that no uploaded book covers
+them yet — never silently.
 
 **Practical notes on querying books.** Indexes are cached in `.textbook_index/` in this
 folder (the app points the skill there), so building is a one-time cost per book — and the
@@ -141,7 +142,7 @@ content sourcing comes from the regular textbooks. Don't flag SAT topics as
 
 The tutor wants every student taught **everything** on their course's map, in a consistent
 order. `maps/default/` has one map per subject — Pre-Algebra, Algebra I, Geometry, Algebra
-II, Precalculus, Calculus AB, Calculus BC, SAT Math — and `maps/custom/` has the tutor's own
+II, Precalculus, Calculus AB, Calculus BC, SAT Math, AP Physics 1 — and `maps/custom/` has the tutor's own
 (e.g. built from a class syllabus). The `subject-maps` skill explains the files and the
 `maplib.py` commands; read its SKILL.md once per run before using them.
 

@@ -22,7 +22,10 @@ def test_shipped_maps_are_clean(ws):
     assert errors == [] and warnings == []
     ids = {m.id for m in cat.maps.values()}
     assert {"pre-algebra", "algebra-1", "geometry", "algebra-2", "precalculus", "calculus-ab", "calculus-bc",
-            "sat-math"} <= ids
+            "sat-math", "physics-1"} <= ids
+    # physics topics build on the math maps (no book is linked yet)
+    p1 = cat.maps["physics-1"].topic_ids()
+    assert len(p1) >= 50 and any(p.startswith(("GE.", "A1.", "PC.")) for t in p1 for p in cat.topics[t].prereqs)
     # every topic of AB is on BC, and BC adds its own BC topics
     ab, bc = cat.maps["calculus-ab"].topic_ids(), cat.maps["calculus-bc"].topic_ids()
     assert set(ab) <= set(bc)
@@ -43,6 +46,7 @@ def test_subject_picks_the_map(ws):
     assert pick("SAT Math / Algebra II") == ["sat-math", "algebra-2"]
     assert pick("Algebra 2/Trig") == ["algebra-2"]
     assert pick("5th Grade Math") == ["pre-algebra"]
+    assert pick("AP Physics 1") == ["physics-1"] and pick("AP Physics 2") == []
     assert pick("Underwater basket weaving") == []
     # an explicit `maps` wins over the subject
     assert maps.maps_for_student(cat, {"subject": "Algebra I", "maps": ["geometry"]}) == ["geometry"]

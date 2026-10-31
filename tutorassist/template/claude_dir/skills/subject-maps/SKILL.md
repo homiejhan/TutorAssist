@@ -1,6 +1,6 @@
 ---
 name: subject-maps
-description: The tutor's subject maps — every topic of Pre-Algebra, Algebra I, Geometry, Algebra II, Precalculus, Calculus AB/BC and SAT Math in teaching order, each linked to the textbook sections that teach it, plus the tutor's own syllabus maps. Use it to pick what a student learns next, to turn a roster topic into its textbook pages, to mark topics covered after a session, and to build a new map from a class syllabus.
+description: The tutor's subject maps — every topic of Pre-Algebra, Algebra I, Geometry, Algebra II, Precalculus, Calculus AB/BC, SAT Math and AP Physics 1 in teaching order, each linked to the textbook sections that teach it, plus the tutor's own syllabus maps. Use it to pick what a student learns next, to turn a roster topic into its textbook pages, to mark topics covered after a session, and to build a new map from a class syllabus.
 ---
 
 # Subject maps
@@ -67,9 +67,10 @@ skill (`pages` from the listed PDF page) before writing — and teach at the **t
 (its `summary`), since one book section can span two topics.
 
 A topic with **no** linked section in any uploaded book (e.g. pre-algebra arithmetic topics,
-AP-only Precalculus topics) is still taught: write from the topic's `summary` and standard
-practice, apply the Verification Standard in full, and say in **Needs your input** that no
-uploaded textbook covers that topic yet (so the tutor can upload one).
+AP-only Precalculus topics, all of AP Physics 1 for now) is still taught: write from the
+topic's `summary` and standard practice, apply the Verification Standard in full, and say in
+**Needs your input** — one line per run, listing those topics — that no uploaded textbook
+covers them yet (so the tutor can upload one).
 
 ## Writing a map (syllabus maps — Workflow C)
 

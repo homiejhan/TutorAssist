@@ -130,7 +130,7 @@ to ones from your own books.
 | Log how a session went | **Log feedback** (top right): the student's eval answers, notes, photos of their work |
 | Edit a student | **Students**, or **⋯ → Edit student** on the desk |
 | Start a new student where they are | **Students** → their map: tick what they already know (or **Covered up to here** on the last topic they know). Prep teaches the first unticked topic |
-| See everything a course covers | **Maps**: one map per subject (Pre-Algebra, Algebra I, Geometry, Algebra II, Precalculus, Calculus AB, Calculus BC, SAT Math), in teaching order, with the textbook sections for each topic |
+| See everything a course covers | **Maps**: one map per subject (Pre-Algebra, Algebra I, Geometry, Algebra II, Precalculus, Calculus AB, Calculus BC, SAT Math, AP Physics 1), in teaching order, with the textbook sections for each topic |
 | Follow a class's own order | **Maps → From a syllabus**: attach the syllabus. The agent builds a map in the class's order from the subject map's topics, and puts anything the class skips in a last unit |
 | Answer the agent's questions | **Questions** (the tab appears when the agent has one) |
 

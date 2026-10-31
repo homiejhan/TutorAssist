@@ -1,0 +1,857 @@
+{
+  "id": "physics-1",
+  "name": "AP Physics 1",
+  "kind": "default",
+  "subjects": [
+    "AP Physics 1",
+    "AP Physics I",
+    "Physics 1",
+    "Physics I",
+    "AP Physics 1: Algebra-Based",
+    "Algebra-Based Physics"
+  ],
+  "description": "AP Physics 1 (algebra-based mechanics and fluids) in the order of the College Board's 2024 course framework, units 1–8, after a short toolkit unit. No textbook is linked yet.",
+  "books": [],
+  "units": [
+    {
+      "title": "Physics Toolkit",
+      "note": "Math and lab skills the whole course uses; teach up front or as each first comes up.",
+      "topics": [
+        {
+          "id": "P1.0.1",
+          "title": "Units, SI Prefixes, and Unit Conversion",
+          "summary": "SI base units, prefixes (n, μ, m, k, M), converting with unit factors, checking an answer's units (dimensional analysis), and sensible significant figures.",
+          "prereqs": [
+            "PA.5.5",
+            "PA.10.3"
+          ],
+          "aliases": [
+            "dimensional analysis",
+            "SI units",
+            "significant figures"
+          ]
+        },
+        {
+          "id": "P1.0.2",
+          "title": "Rearranging Equations and Proportional Reasoning",
+          "summary": "Solve a physics equation for any variable, then reason with it: if r doubles, how does F change? Direct, inverse, square and inverse-square relationships.",
+          "prereqs": [
+            "A1.2.4",
+            "A1.5.5",
+            "A1.14.1"
+          ],
+          "aliases": [
+            "proportional reasoning",
+            "scaling",
+            "symbolic manipulation"
+          ]
+        },
+        {
+          "id": "P1.0.3",
+          "title": "Graphs, Slope, Area, and Linearizing Data",
+          "summary": "Read meaning from a graph's slope and the area under it; choose axes that make data linear (e.g. y vs x², T² vs L) and get a constant from the best-fit slope.",
+          "prereqs": [
+            "A1.5.3",
+            "A1.4.5"
+          ],
+          "aliases": [
+            "linearization",
+            "best-fit line",
+            "graphical analysis"
+          ]
+        },
+        {
+          "id": "P1.0.4",
+          "title": "Experimental Design and Measurement Uncertainty",
+          "summary": "Independent, dependent and controlled variables; a procedure that tests a claim; measurement uncertainty and reducing it with repeated trials — the AP lab-design free-response task.",
+          "prereqs": [],
+          "aliases": [
+            "lab design",
+            "uncertainty",
+            "experimental design FRQ"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Kinematics",
+      "note": "AP Unit 1 (10–15% of the exam).",
+      "topics": [
+        {
+          "id": "P1.1.1",
+          "title": "Position, Distance, and Displacement",
+          "summary": "Scalars vs vectors in one dimension; a coordinate system and sign convention; distance vs displacement.",
+          "prereqs": [
+            "P1.0.1"
+          ],
+          "aliases": [
+            "scalars and vectors in one dimension",
+            "displacement"
+          ]
+        },
+        {
+          "id": "P1.1.2",
+          "title": "Velocity and Speed",
+          "summary": "Average velocity vs average speed; instantaneous velocity; reading velocity from a position–time graph's slope.",
+          "prereqs": [
+            "P1.1.1",
+            "P1.0.3"
+          ],
+          "aliases": [
+            "average velocity",
+            "instantaneous velocity"
+          ]
+        },
+        {
+          "id": "P1.1.3",
+          "title": "Acceleration",
+          "summary": "Average acceleration as change in velocity over time; what its sign means; speeding up vs slowing down.",
+          "prereqs": [
+            "P1.1.2"
+          ],
+          "aliases": [
+            "acceleration",
+            "speeding up and slowing down"
+          ]
+        },
+        {
+          "id": "P1.1.4",
+          "title": "Motion Graphs: Position, Velocity, and Acceleration",
+          "summary": "Translate between x–t, v–t and a–t graphs using slope and area; describe motion from a graph and sketch the graph from a description.",
+          "prereqs": [
+            "P1.1.3",
+            "P1.0.3"
+          ],
+          "aliases": [
+            "representing motion",
+            "x-t graph",
+            "v-t graph"
+          ]
+        },
+        {
+          "id": "P1.1.5",
+          "title": "Constant-Acceleration Equations",
+          "summary": "The kinematic equations for constant acceleration, which one to use when, and solving multi-step 1-D problems.",
+          "prereqs": [
+            "P1.1.4",
+            "P1.0.2",
+            "A1.12.5"
+          ],
+          "aliases": [
+            "kinematic equations",
+            "SUVAT",
+            "big four equations"
+          ]
+        },
+        {
+          "id": "P1.1.6",
+          "title": "Free Fall",
+          "summary": "Motion with acceleration g only: objects dropped and thrown up, symmetry of up and down, time in the air.",
+          "prereqs": [
+            "P1.1.5"
+          ],
+          "aliases": [
+            "freely falling objects",
+            "acceleration due to gravity"
+          ]
+        },
+        {
+          "id": "P1.1.7",
+          "title": "Vector Components and Vector Addition",
+          "summary": "Resolve a vector into x and y components with sine and cosine; add vectors by components; magnitude and direction of the resultant.",
+          "prereqs": [
+            "GE.10.5",
+            "GE.10.4",
+            "PA.14.1"
+          ],
+          "aliases": [
+            "vectors in two dimensions",
+            "resolving vectors",
+            "vector components"
+          ]
+        },
+        {
+          "id": "P1.1.8",
+          "title": "Reference Frames and Relative Motion",
+          "summary": "Velocity depends on the observer; relative velocity in one dimension and simple two-dimensional cases (river crossing, wind).",
+          "prereqs": [
+            "P1.1.2",
+            "P1.1.7"
+          ],
+          "aliases": [
+            "relative velocity",
+            "reference frames"
+          ]
+        },
+        {
+          "id": "P1.1.9",
+          "title": "Projectile Motion: Horizontal Launch",
+          "summary": "Horizontal and vertical motion are independent: constant horizontal velocity, free fall vertically; time of flight and range for a horizontal launch.",
+          "prereqs": [
+            "P1.1.6",
+            "P1.1.7"
+          ],
+          "aliases": [
+            "horizontally launched projectile",
+            "motion in two dimensions"
+          ]
+        },
+        {
+          "id": "P1.1.10",
+          "title": "Projectile Motion: Launch at an Angle",
+          "summary": "Split the launch velocity into components; maximum height, time of flight, range; the 45° and complementary-angle results.",
+          "prereqs": [
+            "P1.1.9"
+          ],
+          "aliases": [
+            "angled projectile",
+            "range of a projectile"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Force and Translational Dynamics",
+      "note": "AP Unit 2 (18–23% of the exam), the backbone of the course.",
+      "topics": [
+        {
+          "id": "P1.2.1",
+          "title": "Systems and Center of Mass",
+          "summary": "Choose a system; internal vs external forces; treat a system as one object at its center of mass and locate the center of mass.",
+          "prereqs": [
+            "P1.1.1"
+          ],
+          "aliases": [
+            "center of mass",
+            "system",
+            "internal and external forces"
+          ]
+        },
+        {
+          "id": "P1.2.2",
+          "title": "Forces and Free-Body Diagrams",
+          "summary": "Forces as interactions; gravity, normal, tension, friction and spring forces; drawing a correct free-body diagram and finding net force.",
+          "prereqs": [
+            "P1.2.1",
+            "P1.1.7"
+          ],
+          "aliases": [
+            "free-body diagram",
+            "FBD",
+            "net force",
+            "contact forces"
+          ]
+        },
+        {
+          "id": "P1.2.3",
+          "title": "Newton's Third Law",
+          "summary": "Force pairs: equal and opposite, on different objects, same type; why third-law pairs never cancel on one free-body diagram.",
+          "prereqs": [
+            "P1.2.2"
+          ],
+          "aliases": [
+            "action-reaction pairs",
+            "third law"
+          ]
+        },
+        {
+          "id": "P1.2.4",
+          "title": "Newton's First Law and Equilibrium",
+          "summary": "Inertia; zero net force means constant velocity; solving equilibrium problems, including ropes at angles.",
+          "prereqs": [
+            "P1.2.2"
+          ],
+          "aliases": [
+            "translational equilibrium",
+            "inertia",
+            "first law"
+          ]
+        },
+        {
+          "id": "P1.2.5",
+          "title": "Newton's Second Law",
+          "summary": "a = F_net/m for one object: set up ΣF in each direction from the free-body diagram and solve; apparent weight in an elevator.",
+          "prereqs": [
+            "P1.2.4",
+            "P1.1.5"
+          ],
+          "aliases": [
+            "F = ma",
+            "second law",
+            "apparent weight"
+          ]
+        },
+        {
+          "id": "P1.2.6",
+          "title": "Connected Objects and Systems",
+          "summary": "Objects joined by strings or in contact: treat the whole system, then one object; Atwood machines, blocks pushed together, a block pulled over a table edge.",
+          "prereqs": [
+            "P1.2.5",
+            "P1.2.3",
+            "A1.6.2"
+          ],
+          "aliases": [
+            "Atwood machine",
+            "connected masses",
+            "tension in a system"
+          ]
+        },
+        {
+          "id": "P1.2.7",
+          "title": "Inclined Planes",
+          "summary": "Tilt the axes along the slope; components of gravity mg sin θ and mg cos θ; objects sliding, held, or pushed on ramps.",
+          "prereqs": [
+            "P1.2.5"
+          ],
+          "aliases": [
+            "ramp",
+            "incline problems"
+          ]
+        },
+        {
+          "id": "P1.2.8",
+          "title": "Universal Gravitation",
+          "summary": "F = Gm₁m₂/r²; inverse-square reasoning; gravitational force between planets, moons and objects.",
+          "prereqs": [
+            "P1.2.5",
+            "P1.0.2"
+          ],
+          "aliases": [
+            "Newton's law of gravitation",
+            "gravitational force"
+          ]
+        },
+        {
+          "id": "P1.2.9",
+          "title": "Gravitational Field and Weight",
+          "summary": "g = GM/r² as the gravitational field; weight as mg; how g changes with height and from planet to planet; inertial vs gravitational mass.",
+          "prereqs": [
+            "P1.2.8"
+          ],
+          "aliases": [
+            "gravitational field strength",
+            "weight"
+          ]
+        },
+        {
+          "id": "P1.2.10",
+          "title": "Kinetic and Static Friction",
+          "summary": "Kinetic friction μₖN; static friction up to μₛN and why it only matches what's needed; friction on flat ground and inclines.",
+          "prereqs": [
+            "P1.2.5",
+            "P1.2.7"
+          ],
+          "aliases": [
+            "coefficient of friction",
+            "static friction",
+            "kinetic friction"
+          ]
+        },
+        {
+          "id": "P1.2.11",
+          "title": "Spring Forces and Hooke's Law",
+          "summary": "F = kΔx; spring constant from a force–stretch graph; springs in a free-body diagram.",
+          "prereqs": [
+            "P1.2.2",
+            "P1.0.3"
+          ],
+          "aliases": [
+            "Hooke's law",
+            "spring constant"
+          ]
+        },
+        {
+          "id": "P1.2.12",
+          "title": "Uniform Circular Motion",
+          "summary": "Centripetal acceleration v²/r toward the center; period and speed; net inward force from real forces (no 'centrifugal force').",
+          "prereqs": [
+            "P1.2.5",
+            "PA.12.4"
+          ],
+          "aliases": [
+            "centripetal acceleration",
+            "centripetal force"
+          ]
+        },
+        {
+          "id": "P1.2.13",
+          "title": "Circular Motion Applications",
+          "summary": "Flat and banked curves, vertical circles and loops (minimum speed at the top), and circular orbits with Kepler's third law.",
+          "prereqs": [
+            "P1.2.12",
+            "P1.2.10",
+            "P1.2.9"
+          ],
+          "aliases": [
+            "banked curve",
+            "vertical loop",
+            "Kepler's third law"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Work, Energy, and Power",
+      "note": "AP Unit 3 (18–23% of the exam).",
+      "topics": [
+        {
+          "id": "P1.3.1",
+          "title": "Translational Kinetic Energy",
+          "summary": "K = ½mv²; kinetic energy as a scalar; how K scales with speed and mass.",
+          "prereqs": [
+            "P1.1.5",
+            "P1.0.2"
+          ],
+          "aliases": [
+            "kinetic energy"
+          ]
+        },
+        {
+          "id": "P1.3.2",
+          "title": "Work",
+          "summary": "Work by a constant force W = Fd cos θ; positive, negative and zero work; work as area under a force–displacement graph.",
+          "prereqs": [
+            "P1.3.1",
+            "P1.1.7",
+            "P1.0.3"
+          ],
+          "aliases": [
+            "work done by a force"
+          ]
+        },
+        {
+          "id": "P1.3.3",
+          "title": "The Work–Energy Theorem",
+          "summary": "Net work equals the change in kinetic energy; solving force-and-distance problems with energy instead of kinematics.",
+          "prereqs": [
+            "P1.3.2"
+          ],
+          "aliases": [
+            "work-energy theorem"
+          ]
+        },
+        {
+          "id": "P1.3.4",
+          "title": "Potential Energy",
+          "summary": "Potential energy of a system: gravitational mgh near Earth and −Gm₁m₂/r in general, spring ½kx²; choosing the zero level.",
+          "prereqs": [
+            "P1.3.3",
+            "P1.2.11",
+            "P1.2.8"
+          ],
+          "aliases": [
+            "gravitational potential energy",
+            "elastic potential energy"
+          ]
+        },
+        {
+          "id": "P1.3.5",
+          "title": "Conservation of Mechanical Energy",
+          "summary": "In a closed system with no nonconservative work, K + U stays constant; energy bar charts; pendulums, roller coasters, springs launching objects.",
+          "prereqs": [
+            "P1.3.4"
+          ],
+          "aliases": [
+            "conservation of energy",
+            "energy bar chart"
+          ]
+        },
+        {
+          "id": "P1.3.6",
+          "title": "Energy with Friction and External Work",
+          "summary": "Work by friction and outside forces changes a system's mechanical energy; thermal energy; open vs closed systems.",
+          "prereqs": [
+            "P1.3.5",
+            "P1.2.10"
+          ],
+          "aliases": [
+            "nonconservative forces",
+            "energy dissipation"
+          ]
+        },
+        {
+          "id": "P1.3.7",
+          "title": "Power",
+          "summary": "Power as the rate of energy transfer, P = W/t and P = Fv; watts and efficiency.",
+          "prereqs": [
+            "P1.3.2"
+          ],
+          "aliases": [
+            "power",
+            "watt"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Linear Momentum",
+      "note": "AP Unit 4 (10–15% of the exam).",
+      "topics": [
+        {
+          "id": "P1.4.1",
+          "title": "Linear Momentum",
+          "summary": "p = mv as a vector; momentum of a system and velocity of its center of mass.",
+          "prereqs": [
+            "P1.3.1",
+            "P1.2.1"
+          ],
+          "aliases": [
+            "momentum"
+          ]
+        },
+        {
+          "id": "P1.4.2",
+          "title": "Impulse and Change in Momentum",
+          "summary": "Impulse J = FΔt = Δp; impulse as area under a force–time graph; why padding and follow-through change the force.",
+          "prereqs": [
+            "P1.4.1",
+            "P1.2.5",
+            "P1.0.3"
+          ],
+          "aliases": [
+            "impulse",
+            "impulse-momentum theorem"
+          ]
+        },
+        {
+          "id": "P1.4.3",
+          "title": "Conservation of Linear Momentum",
+          "summary": "In an isolated system total momentum is constant; explosions and recoil; choosing the system.",
+          "prereqs": [
+            "P1.4.2",
+            "P1.2.3"
+          ],
+          "aliases": [
+            "conservation of momentum",
+            "recoil"
+          ]
+        },
+        {
+          "id": "P1.4.4",
+          "title": "Elastic and Inelastic Collisions",
+          "summary": "Momentum is conserved in every collision; kinetic energy is conserved only in elastic ones; perfectly inelastic (stick-together) collisions.",
+          "prereqs": [
+            "P1.4.3",
+            "P1.3.1"
+          ],
+          "aliases": [
+            "elastic collision",
+            "inelastic collision"
+          ]
+        },
+        {
+          "id": "P1.4.5",
+          "title": "Collisions in Two Dimensions",
+          "summary": "Conserve momentum separately in x and y; glancing collisions.",
+          "prereqs": [
+            "P1.4.4",
+            "P1.1.7"
+          ],
+          "aliases": [
+            "2D collisions",
+            "glancing collision"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Torque and Rotational Dynamics",
+      "note": "AP Unit 5 (10–15% of the exam).",
+      "topics": [
+        {
+          "id": "P1.5.1",
+          "title": "Rotational Kinematics",
+          "summary": "Angular displacement, angular velocity and angular acceleration in radians; the rotational kinematic equations.",
+          "prereqs": [
+            "P1.1.5",
+            "PC.4.2"
+          ],
+          "aliases": [
+            "angular velocity",
+            "angular acceleration"
+          ]
+        },
+        {
+          "id": "P1.5.2",
+          "title": "Connecting Linear and Rotational Motion",
+          "summary": "s = rθ, v = rω, aₜ = rα; points at different radii on a rotating object.",
+          "prereqs": [
+            "P1.5.1",
+            "P1.2.12"
+          ],
+          "aliases": [
+            "tangential velocity",
+            "tangential acceleration"
+          ]
+        },
+        {
+          "id": "P1.5.3",
+          "title": "Torque",
+          "summary": "τ = rF sin θ; lever arm; sign of a torque; adding torques about a chosen axis.",
+          "prereqs": [
+            "P1.2.2",
+            "P1.1.7"
+          ],
+          "aliases": [
+            "moment of force",
+            "lever arm"
+          ]
+        },
+        {
+          "id": "P1.5.4",
+          "title": "Rotational Inertia",
+          "summary": "I = Σmr² for point masses; how mass distribution changes I; standard shapes; the parallel-axis theorem.",
+          "prereqs": [
+            "P1.5.2"
+          ],
+          "aliases": [
+            "moment of inertia",
+            "parallel-axis theorem"
+          ]
+        },
+        {
+          "id": "P1.5.5",
+          "title": "Rotational Equilibrium",
+          "summary": "Static equilibrium needs ΣF = 0 and Στ = 0; beams, see-saws, ladders and signs; choosing the pivot.",
+          "prereqs": [
+            "P1.5.3",
+            "P1.2.4"
+          ],
+          "aliases": [
+            "static equilibrium",
+            "Newton's first law in rotational form"
+          ]
+        },
+        {
+          "id": "P1.5.6",
+          "title": "Newton's Second Law in Rotational Form",
+          "summary": "α = τ_net/I; pulleys with mass; problems that combine linear and rotational second laws.",
+          "prereqs": [
+            "P1.5.5",
+            "P1.5.4",
+            "P1.2.6"
+          ],
+          "aliases": [
+            "τ = Iα",
+            "rotational dynamics"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Energy and Momentum of Rotating Systems",
+      "note": "AP Unit 6 (5–8% of the exam).",
+      "topics": [
+        {
+          "id": "P1.6.1",
+          "title": "Rotational Kinetic Energy",
+          "summary": "K = ½Iω²; total kinetic energy of objects that spin and move.",
+          "prereqs": [
+            "P1.5.4",
+            "P1.3.1"
+          ],
+          "aliases": [
+            "rotational kinetic energy"
+          ]
+        },
+        {
+          "id": "P1.6.2",
+          "title": "Torque and Work",
+          "summary": "Work done by a torque W = τΔθ; the rotational work–energy theorem.",
+          "prereqs": [
+            "P1.6.1",
+            "P1.5.3",
+            "P1.3.3"
+          ],
+          "aliases": [
+            "rotational work"
+          ]
+        },
+        {
+          "id": "P1.6.3",
+          "title": "Angular Momentum and Angular Impulse",
+          "summary": "L = Iω for a rotating object and L = mvr⊥ for a moving point; angular impulse τΔt = ΔL.",
+          "prereqs": [
+            "P1.5.6",
+            "P1.4.2"
+          ],
+          "aliases": [
+            "angular momentum",
+            "angular impulse"
+          ]
+        },
+        {
+          "id": "P1.6.4",
+          "title": "Conservation of Angular Momentum",
+          "summary": "With no net external torque L is constant; spinning skaters, collisions with rotating objects.",
+          "prereqs": [
+            "P1.6.3"
+          ],
+          "aliases": [
+            "conservation of angular momentum"
+          ]
+        },
+        {
+          "id": "P1.6.5",
+          "title": "Rolling",
+          "summary": "Rolling without slipping (v = rω); kinetic energy of rolling objects; which shape wins a race down a ramp; rolling with slipping.",
+          "prereqs": [
+            "P1.6.1",
+            "P1.3.5",
+            "P1.5.2"
+          ],
+          "aliases": [
+            "rolling without slipping"
+          ]
+        },
+        {
+          "id": "P1.6.6",
+          "title": "Motion of Orbiting Satellites",
+          "summary": "Circular and elliptical orbits using conservation of energy and angular momentum; speed at different points in an orbit; escape speed.",
+          "prereqs": [
+            "P1.6.4",
+            "P1.2.13",
+            "P1.3.4"
+          ],
+          "aliases": [
+            "satellite orbits",
+            "escape velocity"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Oscillations",
+      "note": "AP Unit 7 (5–8% of the exam).",
+      "topics": [
+        {
+          "id": "P1.7.1",
+          "title": "Simple Harmonic Motion",
+          "summary": "Restoring force proportional to displacement; equilibrium position, amplitude; which systems are simple harmonic.",
+          "prereqs": [
+            "P1.2.11",
+            "P1.2.5"
+          ],
+          "aliases": [
+            "SHM",
+            "restoring force"
+          ]
+        },
+        {
+          "id": "P1.7.2",
+          "title": "Period and Frequency of Oscillators",
+          "summary": "T = 2π√(m/k) for a mass on a spring and T = 2π√(L/g) for a pendulum; what the period does and doesn't depend on.",
+          "prereqs": [
+            "P1.7.1",
+            "P1.0.2"
+          ],
+          "aliases": [
+            "period of a pendulum",
+            "period of a spring"
+          ]
+        },
+        {
+          "id": "P1.7.3",
+          "title": "Representing and Analyzing SHM",
+          "summary": "x(t) = A cos(2πft); position, velocity and acceleration graphs over a cycle; where speed and acceleration are greatest.",
+          "prereqs": [
+            "P1.7.2",
+            "P1.1.4",
+            "PC.4.5"
+          ],
+          "aliases": [
+            "sinusoidal motion",
+            "SHM graphs"
+          ]
+        },
+        {
+          "id": "P1.7.4",
+          "title": "Energy of Simple Harmonic Oscillators",
+          "summary": "Energy shifting between ½kx² and ½mv²; maximum speed from amplitude; energy bar charts for oscillators.",
+          "prereqs": [
+            "P1.7.3",
+            "P1.3.5"
+          ],
+          "aliases": [
+            "energy in SHM"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fluids",
+      "note": "AP Unit 8 (10–15% of the exam), moved from AP Physics 2 in 2024–25.",
+      "topics": [
+        {
+          "id": "P1.8.1",
+          "title": "Density and the Ideal Fluid",
+          "summary": "ρ = m/V; what makes a fluid ideal (incompressible, no viscosity) and why the model is used.",
+          "prereqs": [
+            "P1.0.1",
+            "PA.13.1"
+          ],
+          "aliases": [
+            "density",
+            "internal structure of fluids"
+          ]
+        },
+        {
+          "id": "P1.8.2",
+          "title": "Pressure and Pressure with Depth",
+          "summary": "P = F/A; pressure grows with depth P = P₀ + ρgh; absolute vs gauge pressure; Pascal's principle and hydraulic lifts.",
+          "prereqs": [
+            "P1.8.1",
+            "P1.2.4"
+          ],
+          "aliases": [
+            "hydrostatic pressure",
+            "gauge pressure",
+            "Pascal's principle"
+          ]
+        },
+        {
+          "id": "P1.8.3",
+          "title": "Buoyancy and Archimedes' Principle",
+          "summary": "Buoyant force equals the weight of fluid displaced; floating, sinking and apparent weight underwater.",
+          "prereqs": [
+            "P1.8.2",
+            "P1.2.5"
+          ],
+          "aliases": [
+            "buoyant force",
+            "Archimedes' principle",
+            "fluids and Newton's laws"
+          ]
+        },
+        {
+          "id": "P1.8.4",
+          "title": "The Continuity Equation",
+          "summary": "Volume flow rate; A₁v₁ = A₂v₂ for an ideal fluid in a pipe.",
+          "prereqs": [
+            "P1.8.1",
+            "PA.12.5"
+          ],
+          "aliases": [
+            "flow rate",
+            "equation of continuity"
+          ]
+        },
+        {
+          "id": "P1.8.5",
+          "title": "Bernoulli's Equation",
+          "summary": "Bernoulli's equation as energy conservation for a fluid; faster flow means lower pressure; Torricelli's theorem.",
+          "prereqs": [
+            "P1.8.4",
+            "P1.8.2",
+            "P1.3.5"
+          ],
+          "aliases": [
+            "Bernoulli's principle",
+            "Torricelli's theorem",
+            "fluids and conservation laws"
+          ]
+        }
+      ]
+    }
+  ]
+}
