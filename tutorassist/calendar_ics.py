@@ -20,6 +20,7 @@ import uuid
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from . import maps
 from .config import WorkspaceConfig, write_json_atomic
 
 USER_AGENT = "TutorAssist/0.2 (+calendar sync)"
@@ -144,12 +145,15 @@ def save_manual(ws: Path, items: list[dict]) -> None:
     write_json_atomic(manual_path(ws), items)
 
 
-def add_manual(ws: Path, student: str, date: str, start: str, end: str) -> dict:
+def add_manual(ws: Path, student: str, date: str, start: str, end: str, subjects: list[str] | None = None) -> dict:
     dt.date.fromisoformat(date)
     for t in (start, end):
         if not re.fullmatch(r"\d{1,2}:\d{2}", t):
             raise ValueError("times must be HH:MM")
     item = {"id": uuid.uuid4().hex[:10], "student": student.strip(), "date": date, "start": start, "end": end}
+    subjects = [str(x).strip() for x in subjects or [] if str(x).strip()]
+    if subjects:
+        item["subjects"] = subjects  # which of the student's subjects this session teaches
     items = load_manual(ws)
     items.append(item)
     save_manual(ws, items)
@@ -175,17 +179,72 @@ def manual_events(ws: Path, tz: ZoneInfo, start: dt.date, end: dt.date) -> list[
         e = dt.datetime.combine(d, dt.time(eh, em), tz)
         if e <= s:
             e += dt.timedelta(days=1)
-        out.append({
+        ev = {
             "id": f"manual:{m['id']}", "summary": m["student"], "student": m["student"],
             "source": "manual", "start": {"dateTime": s.isoformat()}, "end": {"dateTime": e.isoformat()},
-        })
+        }
+        if m.get("subjects"):
+            ev["chosenSubjects"] = list(m["subjects"])
+        out.append(ev)
     return out
 
 
+SUBJECT_NOTES = {
+    "chosen": "picked when the session was added",
+    "title": "named in the calendar title",
+    "day": "taught on this weekday",
+    "no-day": "no subject is set for this weekday, so all of them",
+    "together": "taught together",
+}
+
+
+def annotate_subjects(ws: Path, events: list[dict], students: list[dict], tz: ZoneInfo) -> None:
+    """For students with several subjects, record which ones each session teaches."""
+    multi = {s.get("name", "").strip().lower(): s for s in students if isinstance(s, dict) and s.get("subjects")}
+    if not multi:
+        for ev in events:
+            ev.pop("chosenSubjects", None)
+        return
+    cat = maps.load(ws)
+    for ev in events:
+        chosen = ev.pop("chosenSubjects", None)
+        st = multi.get((ev.get("student") or "").strip().lower())
+        if not st:
+            continue
+        subs, how = maps.session_subjects(cat, st, ev.get("summary", ""), event_start(ev, tz).weekday(), chosen)
+        if subs:
+            ev["subjects"] = subs
+            ev["subjectsBy"] = how
+
+
 # --------------------------------------------------------------------------- refresh
-def refresh(ws: Path, cfg: WorkspaceConfig, roster_names: list[str], now: dt.datetime | None = None,
+def reannotate(ws: Path, students: list[dict], tz: ZoneInfo) -> None:
+    """Redo the session subjects in schedule.json after the roster changed — no calendar fetch."""
+    p = schedule_path(ws)
+    try:
+        doc = json.loads(p.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return
+    chosen = {f"manual:{m.get('id')}": m.get("subjects") for m in load_manual(ws) if m.get("subjects")}
+    events = doc.get("events", [])
+    for ev in events:
+        ev.pop("subjects", None)
+        ev.pop("subjectsBy", None)
+        if ev.get("id") in chosen:
+            ev["chosenSubjects"] = list(chosen[ev["id"]])
+    annotate_subjects(ws, events, students, tz)
+    write_json_atomic(p, doc)
+
+
+def refresh(ws: Path, cfg: WorkspaceConfig, roster_names: list, now: dt.datetime | None = None,
             fetcher=fetch_ics) -> dict:
-    """Rebuild schedule.json. Never raises: problems are recorded in the file."""
+    """Rebuild schedule.json. Never raises: problems are recorded in the file.
+
+    `roster_names` is the roster's student names, or the student dicts themselves —
+    those also let each session of a student with several subjects say which it teaches.
+    """
+    students = [x for x in roster_names if isinstance(x, dict)]
+    roster_names = [x.get("name", "") if isinstance(x, dict) else x for x in roster_names]
     tz = ZoneInfo(cfg.timezone or "UTC")
     now = (now or dt.datetime.now(tz)).astimezone(tz)
     today = now.date()
@@ -234,6 +293,10 @@ def refresh(ws: Path, cfg: WorkspaceConfig, roster_names: list[str], now: dt.dat
         if mins is not None:
             ev["minutes"] = mins
     events.sort(key=lambda e: event_start(e, tz))
+    try:
+        annotate_subjects(ws, events, students, tz)
+    except Exception as e:  # noqa: BLE001 — a bad map file must not stop the calendar
+        doc["warning"] = (doc.get("warning", "") + f" Couldn't work out session subjects: {e}").strip()
     doc["events"] = events
     write_json_atomic(schedule_path(ws), doc)
     return doc

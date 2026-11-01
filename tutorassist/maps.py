@@ -28,6 +28,12 @@ once (in one map) and any number of maps may list it, so progress carries across
 Roster fields this module reads: ``maps`` (map ids, first = main map; empty → picked
 from ``subject``) and ``covered`` (topic ids already taught). "Not covered yet" is never
 stored: it is the map minus ``covered``.
+
+A student with several subjects has ``subjects`` instead of ``subject`` / ``maps`` /
+``coverNextSession``: one entry per subject, each with its own ``maps`` and
+``coverNextSession`` plus the weekdays (``days``) it's taught on — no days on any
+subject means they're taught together. ``covered`` stays one set for the student, so a
+topic two maps share counts on both; each map still shows its own progress.
 """
 from __future__ import annotations
 
@@ -318,19 +324,58 @@ def resolve(cat: Catalog, text: str) -> list[str]:
 
 
 # --------------------------------------------------------------------------- students
-def maps_for_student(cat: Catalog, student: dict) -> list[str]:
-    """The student's maps: roster `maps` if set, else the default maps their subject names."""
-    chosen = [m for m in student.get("maps", []) or [] if m in cat.maps]
+WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+
+def subject_entries(student: dict) -> list[dict]:
+    """The student's subjects, one dict each: subject, days, maps, coverNextSession.
+
+    A one-subject student keeps them in the top-level fields (``subject``, ``maps``,
+    ``coverNextSession``); a student with several has a ``subjects`` list instead.
+    """
+    subs = [e for e in student.get("subjects") or [] if isinstance(e, dict) and str(e.get("subject", "")).strip()]
+    if subs:
+        return [{"subject": str(e["subject"]).strip(),
+                 "days": [d for d in WEEKDAYS if d in (e.get("days") or [])],
+                 "maps": [str(m) for m in e.get("maps") or []],
+                 "coverNextSession": [str(x) for x in e.get("coverNextSession") or []]} for e in subs]
+    return [{"subject": str(student.get("subject", "")).strip(), "days": [],
+             "maps": [str(m) for m in student.get("maps") or []],
+             "coverNextSession": [str(x) for x in student.get("coverNextSession") or []]}]
+
+
+def subject_label(student: dict) -> str:
+    return ", ".join(e["subject"] for e in subject_entries(student) if e["subject"])
+
+
+def find_subject(cat: Catalog, student: dict, key: str) -> dict:
+    """The student's subject entry named by `key` (its subject, or a map id it follows)."""
+    k = _norm(key).strip()
+    ents = subject_entries(student)
+    for e in ents:
+        if _norm(e["subject"]).strip() == k:
+            return e
+    for e in ents:
+        if key in maps_for_subject(cat, e):
+            return e
+    names = ", ".join(e["subject"] for e in ents)
+    raise KeyError(f"{student.get('name', '?')} has no subject {key!r} (their subjects: {names})")
+
+
+def maps_for_subject(cat: Catalog, entry: dict) -> list[str]:
+    """One subject's maps: its `maps` if set, else the default maps its subject names."""
+    chosen = [m for m in entry.get("maps", []) or [] if m in cat.maps]
     if chosen:
         return chosen
+    subject = entry.get("subject", "") or ""
     cands = sorted(((len(_norm(s).strip()), m.id, _norm(s).strip()) for m in cat.maps.values()
                     if m.kind == "default" for s in m.subjects), reverse=True)  # longest first: "calculus bc" beats "calculus"
-    whole = _norm(student.get("subject", "")).strip()
+    whole = _norm(subject).strip()
     for _, mid, ns in cands:  # the whole subject is a listed name ("Algebra 2/Trig")
         if ns == whole:
             return [mid]
     found: list[str] = []
-    for part in re.split(r"[/,+&]| and ", student.get("subject", "")):  # "SAT Math / Algebra II"
+    for part in re.split(r"[/,+&]| and ", subject):  # "SAT Math / Algebra II"
         part = _norm(part).strip()
         for _, mid, ns in cands:
             if ns and (part == ns or re.search(rf"(?<![\w-]){re.escape(ns)}(?![\w-])", part)):
@@ -340,11 +385,91 @@ def maps_for_student(cat: Catalog, student: dict) -> list[str]:
     return found
 
 
+def maps_for_student(cat: Catalog, student: dict) -> list[str]:
+    """All of the student's maps, subject by subject (each subject's main map first)."""
+    out: list[str] = []
+    for e in subject_entries(student):
+        out += [m for m in maps_for_subject(cat, e) if m not in out]
+    return out
+
+
+def subject_names(cat: Catalog) -> list[str]:
+    """The subjects a student can be given: each default map's own name for its course, in course order."""
+    out = []
+    for m in summary(cat):
+        if m["kind"] == "default" and m["subjects"] and m["subjects"][0] not in out:
+            out.append(m["subjects"][0])
+    return out
+
+
+_GENERIC = {"ap", "honors", "math", "mathematics", "pre", "i", "ii", "iii", "1", "2", "3", "ab", "bc", "course",
+            "advanced", "intro", "introduction", "high", "school", "grade", "th"}
+
+
+def _title_words(cat: Catalog, entry: dict) -> list[str]:
+    """Phrases that, in a calendar title, mean this subject: its name, its maps' subject names,
+    and the name's distinctive word ("physics" in "AP Physics 1")."""
+    phrases = [entry["subject"]]
+    for mid in maps_for_subject(cat, entry):
+        phrases += cat.maps[mid].subjects
+    words = [w for w in _norm(entry["subject"]).replace("-", " ").split() if w not in _GENERIC and not w.isdigit()]
+    phrases += words[:1]
+    out = []
+    for p in phrases:
+        p = _norm(p).strip()
+        if p and p not in out:
+            out.append(p)
+    return out
+
+
+def session_subjects(cat: Catalog, student: dict, title: str = "", weekday: int | None = None,
+                     chosen: list[str] | None = None) -> tuple[list[str], str]:
+    """Which of a student's subjects one session teaches, and why.
+
+    In order: subjects picked for the session by hand (`chosen`, from a session added in
+    the app) → the calendar title naming some of them ("Riley – Physics") → the weekdays
+    set on the subjects → all of them (taught together). Returns (subjects, how) with how
+    in only / chosen / title / day / no-day / together; "no-day" means the subjects have
+    weekdays but none is this session's day, so all are taught and prep should say so.
+    """
+    ents = subject_entries(student)
+    names = [e["subject"] for e in ents if e["subject"]]
+    if len(names) < 2:
+        return names, "only"
+    if chosen:
+        want = {_norm(c).strip() for c in chosen}
+        pick = [n for n in names if _norm(n).strip() in want]
+        if pick:
+            return pick, "chosen"
+    rest = _norm(title)
+    nm = _norm(student.get("name", "")).strip()
+    if nm:
+        rest = re.sub(rf"(?<![\w-]){re.escape(nm)}(?![\w-])", " ", rest)
+    hits = [e["subject"] for e in ents
+            if any(re.search(rf"(?<![\w-]){re.escape(p)}(?![\w-])", rest) for p in _title_words(cat, e))]
+    if hits and len(hits) < len(names):
+        return hits, "title"
+    if any(e["days"] for e in ents):
+        if weekday is not None:
+            day = WEEKDAYS[weekday]
+            on = [e["subject"] for e in ents if day in e["days"]]
+            if on:
+                return on, "day"
+        return names, "no-day"
+    return names, "together"
+
+
+def _queued(cat: Catalog, entries: list[dict]) -> set[str]:
+    queued: set[str] = set()
+    for ent in entries:
+        for e in ent["coverNextSession"]:
+            queued.update(resolve(cat, e))
+    return queued
+
+
 def progress(cat: Catalog, student: dict, map_id: str | None = None) -> list[dict]:
     covered = set(student.get("covered", []) or [])
-    queued: set[str] = set()
-    for e in student.get("coverNextSession", []) or []:
-        queued.update(resolve(cat, e))
+    queued = _queued(cat, subject_entries(student))
     out = []
     for mid in ([map_id] if map_id else maps_for_student(cat, student)):
         m = cat.maps.get(mid)
@@ -362,11 +487,28 @@ def progress(cat: Catalog, student: dict, map_id: str | None = None) -> list[dic
     return out
 
 
-def next_topics(cat: Catalog, student: dict, n: int = 5, skip: set[str] | None = None) -> list[str]:
-    """The first topics of the student's maps (main map first) not covered yet, in map order."""
+def progress_by_subject(cat: Catalog, student: dict, n_next: int = 5) -> list[dict]:
+    """Per subject: its weekdays, its maps' progress, and its next uncovered topics."""
+    out = []
+    for e in subject_entries(student):
+        chosen = [m for m in e["maps"] if m in cat.maps]
+        maps_ = [p for mid in maps_for_subject(cat, e) for p in progress(cat, student, mid)]
+        out.append({"subject": e["subject"], "days": e["days"], "auto": not chosen, "maps": maps_,
+                    "coverNextSession": e["coverNextSession"],
+                    "next": next_topics(cat, student, n_next, subject=e["subject"]) if e["subject"] or chosen else []})
+    return out
+
+
+def next_topics(cat: Catalog, student: dict, n: int = 5, skip: set[str] | None = None,
+                subject: str | None = None) -> list[str]:
+    """The first topics of the student's maps (main map first) not covered yet, in map order.
+
+    With `subject`, only that subject's maps (for a student with several subjects).
+    """
     covered = set(student.get("covered", []) or []) | (skip or set())
     out: list[str] = []
-    for mid in maps_for_student(cat, student):
+    mids = maps_for_subject(cat, find_subject(cat, student, subject)) if subject else maps_for_student(cat, student)
+    for mid in mids:
         for tid in cat.maps[mid].topic_ids():
             if tid not in covered and tid not in out and tid in cat.topics:
                 out.append(tid)
@@ -476,11 +618,13 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("next", help="next uncovered topics for a student"); p.add_argument("name")
     p.add_argument("-n", type=int, default=5); p.add_argument("--book", help="book key to cite (default: student's textbook)")
     p.add_argument("--skip", nargs="*", default=[], help="topic ids to leave out (e.g. ones already queued)")
+    p.add_argument("--subject", help="only this subject's maps (a student with several subjects)")
     p = sub.add_parser("cover", help="mark topics covered for a student"); p.add_argument("name"); p.add_argument("ids", nargs="+")
     p = sub.add_parser("uncover", help="unmark topics"); p.add_argument("name"); p.add_argument("ids", nargs="+")
     p = sub.add_parser("use", help="set a student's maps (first = main); no ids = back to their subject's map")
     p.add_argument("name"); p.add_argument("ids", nargs="*")
     p.add_argument("--keep", action="store_true", help="keep the maps they follow now (incl. ones from their subject) after these")
+    p.add_argument("--subject", help="which subject's maps (required for a student with several subjects)")
     sub.add_parser("lint", help="check every map and book link")
     a = ap.parse_args(argv)
     ws = Path(a.ws).expanduser() if a.ws else _find_ws(Path.cwd())
@@ -525,19 +669,37 @@ def main(argv: list[str] | None = None) -> int:
         mids = maps_for_student(cat, s)
         if not mids:
             raise SystemExit(f"{s['name']}: no map — set `maps` in roster.json or use a subject a map lists")
+        ents = subject_entries(s)
         if a.cmd == "student":
-            for p in progress(cat, s):
-                print(f"{p['name']} ({p['id']}): {p['done']}/{p['total']} covered")
-                for u in p["units"]:
-                    marks = "".join("•" if t["queued"] else ("✓" if t["covered"] else "·") for t in u["topics"])
-                    print(f"  {u['done']:>2}/{u['total']:<2} {marks:<14} {u['title']}")
-            print("\n(✓ covered, • in Cover Next Session (covered or not), · not yet)")
-            print("Next uncovered: " + ", ".join(next_topics(cat, s, 5)))
+            for sub_ in progress_by_subject(cat, s):
+                if len(ents) > 1:
+                    when = "on " + ", ".join(sub_["days"]) if sub_["days"] else "no set days"
+                    print(f"=== {sub_['subject']} ({when})")
+                for p in sub_["maps"]:
+                    print(f"{p['name']} ({p['id']}): {p['done']}/{p['total']} covered")
+                    for u in p["units"]:
+                        marks = "".join("•" if t["queued"] else ("✓" if t["covered"] else "·") for t in u["topics"])
+                        print(f"  {u['done']:>2}/{u['total']:<2} {marks:<14} {u['title']}")
+                print("Next uncovered: " + (", ".join(sub_["next"]) or "—"))
+                if len(ents) > 1:
+                    print("Cover Next Session: " + ("; ".join(sub_["coverNextSession"]) or "(empty)") + "\n")
+            if len(ents) > 1:
+                print("Several subjects: each has its own Cover Next Session in `subjects`; "
+                      "use --subject with next/use. Teach " +
+                      ("by weekday (schedule.json gives each session's subjects)." if any(e["days"] for e in ents)
+                       else "them together in each session."))
+            print("\n(✓ covered, • in a Cover Next Session (covered or not), · not yet)")
         else:
+            if len(ents) > 1 and not a.subject:
+                raise SystemExit(f"{s['name']} has several subjects ({subject_label(s)}): add --subject \"…\"")
             book = a.book
             if not book and s.get("textbook"):
                 book = s["textbook"].split()[0]
-            for tid in next_topics(cat, s, a.n, set(a.skip)):
+            try:
+                ids = next_topics(cat, s, a.n, set(a.skip), subject=a.subject)
+            except KeyError as e:
+                raise SystemExit(str(e.args[0])) from None
+            for tid in ids:
                 print(entry_for(cat, tid, book))
     elif a.cmd in ("cover", "uncover"):
         data = _roster(ws)
@@ -562,12 +724,24 @@ def main(argv: list[str] | None = None) -> int:
         bad = [i for i in a.ids if i not in cat.maps]
         if bad:
             raise SystemExit(f"unknown map(s): {', '.join(bad)}; try: {', '.join(cat.maps)}")
-        if a.ids:
-            s["maps"] = list(dict.fromkeys([*a.ids, *(maps_for_student(cat, s) if a.keep else [])]))
+        if s.get("subjects"):
+            if not a.subject:
+                raise SystemExit(f"{s['name']} has several subjects ({subject_label(s)}): add --subject \"…\"")
+            try:
+                want = find_subject(cat, s, a.subject)["subject"]
+            except KeyError as e:
+                raise SystemExit(str(e.args[0])) from None
+            target = next(e for e in s["subjects"] if str(e.get("subject", "")).strip() == want)
+            label = f"{s['name']} ({want})"
         else:
-            s.pop("maps", None)
+            target, label = s, s["name"]
+        if a.ids:
+            keep = maps_for_subject(cat, {"subject": target.get("subject", ""), "maps": target.get("maps", [])}) if a.keep else []
+            target["maps"] = list(dict.fromkeys([*a.ids, *keep]))
+        else:
+            target.pop("maps", None)
         _save_roster(ws, data)
-        print(f"{s['name']}: maps = {', '.join(maps_for_student(cat, s)) or 'none'}")
+        print(f"{label}: maps = {', '.join(maps_for_subject(cat, target)) or 'none'}")
     elif a.cmd == "lint":
         errors, warnings = lint(cat)
         for w in warnings:

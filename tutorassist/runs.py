@@ -212,7 +212,7 @@ class RunManager:
 
         # 1. Fresh schedule.json for the agent.
         try:
-            names = [s.get("name", "") for s in roster.load(self.ws).get("students", [])]
+            names = list(roster.load(self.ws).get("students", []))
         except roster.RosterError:
             names = []
         sched = await asyncio.to_thread(calendar_ics.refresh, self.ws, cfg, names)
@@ -312,7 +312,18 @@ class RunManager:
             ".work/other/" + p.split("/", 1)[1] for p, m in _snapshot(self.ws / ".work" / "other").items()
             if work_before.get(p) != m)
         try:
-            run.rosterChanges = roster.diff_students(roster_before, roster.load(self.ws))
+            after_roster = roster.load(self.ws)
+            run.rosterChanges = roster.diff_students(roster_before, after_roster)
+            if run.rosterChanges:
+                problems = roster.validate(after_roster)
+                if problems:
+                    self._emit(run, {"t": "error", "text": "roster.json doesn't match its schema after this run: "
+                                     + "; ".join(problems[:4]) + " — ask the agent to fix it."})
+                try:  # the session subjects on the desk follow the roster's subjects and days
+                    await asyncio.to_thread(calendar_ics.reannotate, self.ws, after_roster.get("students", []),
+                                            ZoneInfo(cfg.timezone or "UTC"))
+                except Exception:  # noqa: BLE001 — the next calendar refresh redoes it anyway
+                    pass
         except roster.RosterError as e:
             run.rosterChanges = []
             self._emit(run, {"t": "error", "text": f"roster.json is no longer valid JSON after this run: {e}"})

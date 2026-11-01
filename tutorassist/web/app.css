@@ -727,3 +727,29 @@ a.cite:hover { background: var(--hl-soft); }
   .smap-unit li .pill + .upto { margin-left: 0; }
   .smap-head .bar { max-width: none; }
   .map-main { padding: 24px 16px 80px; } .map-tools { top: -24px; } .map-topics { padding-left: 40px; } }
+
+/* subjects: a student can have several, each with its own map and Cover next session */
+.subj-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 38px; }
+.subj-picker select { width: auto; min-width: 170px; }
+.subj-chip { display: inline-flex; align-items: center; gap: 4px; padding: 5px 6px 5px 12px; border-radius: 999px;
+  background: var(--ink-soft); color: var(--ink); font-size: 14px; font-weight: 550; animation: popIn .22s var(--ease); }
+.subj-chip .x { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1;
+  width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; }
+.subj-chip .x:hover { background: var(--surface); color: var(--pen); }
+.subj-other { display: inline-flex; gap: 6px; align-items: center; }
+.subj-other input { width: 180px; }
+.teach-row { margin: 2px 0 6px; }
+.subj-block { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 10px; background: var(--surface); }
+.subj-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+.subj-head h3 { margin: 0; font-family: var(--serif); font-size: 17px; flex: 1; }
+.days { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.days button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted); border-radius: 8px;
+  padding: 3px 8px; font-size: 12.5px; cursor: pointer; transition: background-color .15s, color .15s, transform .1s; }
+.days button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); font-weight: 600; }
+.days button:active { transform: scale(.94); }
+.checks { display: flex; gap: 16px; flex-wrap: wrap; margin: 4px 0; }
+.smap-subject + .smap-subject { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); }
+.smap-subject-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 2px; }
+.smap-subject-head h3 { margin: 0; font-family: var(--serif); font-size: 18px; }
+.smap-head h4 { margin: 0; font-size: 14.5px; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .subj-chip { animation: none; } }

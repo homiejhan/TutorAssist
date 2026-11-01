@@ -96,7 +96,8 @@ def _rel(ws: Path, p: Path) -> str:
 def student_sessions(ws: Path, name: str, scheduled: list[dict] | None = None) -> list[dict]:
     """Every session date that has (or will have) documents for this student, newest first.
 
-    `scheduled` is a list of {"date", "time", "minutes"} for the student's calendar sessions.
+    `scheduled` is a list of {"date", "time", "minutes", "subjects"} for the student's calendar sessions
+    ("subjects": which of their subjects a session teaches, for a student with several).
     """
     key = name.strip().lower()
     days: dict[str, dict] = {}
@@ -136,6 +137,8 @@ def student_sessions(ws: Path, name: str, scheduled: list[dict] | None = None) -
                 day(p.parent.name)["other"].append({"name": p.name, "path": _rel(ws, p)})
     for s in scheduled or []:
         day(s["date"])["session"] = {"time": s.get("time", ""), "minutes": s.get("minutes")}
+        if s.get("subjects"):
+            day(s["date"])["session"]["subjects"] = s["subjects"]
     # One Eval / Homework source makes both PDFs: the student copy and the answers.
     for d in days.values():
         for base in ("Eval", "Homework"):

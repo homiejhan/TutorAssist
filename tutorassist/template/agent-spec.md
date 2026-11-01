@@ -163,6 +163,14 @@ II, Precalculus, Calculus AB, Calculus BC, SAT Math, AP Physics 1 — and `maps/
   **Needs your input**, and propose the fix in `open-questions.md`.
 - SAT students follow the `sat-math` map: SAT skills in teaching order, each listing the
   Algebra/Geometry topics it rests on, so covering them also counts on the subject maps.
+- **A student with several subjects** (e.g. AP Calculus AB and AP Physics 1) has a
+  `subjects` list in place of `subject`, `maps` and `coverNextSession`. Each subject has its
+  own map(s) and its own Cover Next Session, and each map's progress is its own: work one
+  subject at a time with `--subject` (`maplib.py next "Name" --subject "AP Physics 1"`),
+  and never put one subject's topic in another subject's list. `covered` stays one set for
+  the student (a topic two maps share counts on both). A subject's `days` are the weekdays
+  it's taught on; when no subject has days, every session teaches them together.
+  `schedule.json` already says which subject(s) each of their sessions teaches.
 
 ### Topic-name hygiene: how roster topic names are written and read
 
@@ -394,7 +402,9 @@ Per-student fields — this is the **complete** schema (`schemaVersion: 4`):
 | `covered` | array of strings *(optional)* | Map topic IDs already taught — a set, never a log. Edit with `maplib.py cover`/`uncover`. Omit when empty |
 | `textbook` | string *(optional)* | **Standing per-student source override.** The book this student's material is sourced from, in preference to the "Default source book per subject" table. Format: `Key — Full Title (author)`, plus a URL and/or an availability note when the book isn't in `uploads/textbooks/` yet. Omit the field entirely when the subject default applies |
 
-**Do not add fields beyond the ten above.** In particular there is no `sessions`, no
+| `subjects` | array of objects *(optional)* | **Only for a student taught two or more subjects**, replacing `subject`, `maps` and `coverNextSession` at the top level. Each entry: `subject` (string), `maps` *(optional)*, `coverNextSession` (that subject's own queue, same rules as above), `days` *(optional, e.g. `["Tue"]`: weekdays it's taught; none on any subject = taught together)*. One subject is never written this way |
+
+**Do not add fields beyond the eleven above**, and a `subjects` entry has only those four. In particular there is no `sessions`, no
 `rate`, and no `defaultHours`.
 
 `textbook` is a **source pointer, not context** — it says which book to open, never what
@@ -450,6 +460,7 @@ timezone (the Run context gives both). If the prompt restricts the run to certai
 students, keep only their events. For each event, extract:
 - Student name — the event's `student` field when the app filled it in (its whole-word
   match of a roster name in the event title), otherwise the event title
+- For a student with several subjects, the event's `subjects` — **the subject(s) this session teaches**, worked out by the app from (in order) the subject picked when the tutor added the session, a subject named in the calendar title ("Riley – Physics"), the weekdays set on the subjects, or else all of them together. `subjectsBy` says which; `"no-day"` means the subjects have weekdays but none is this session's day, so teach all of them and say so in **Needs your input**. Never second-guess it from the weekday yourself.
 - Session duration — **computed from the event's actual start/end timestamps.** The calendar is the only source of timing; `roster.json` holds no schedule data. If an event is an all-day/no-time block, try parsing a duration from the title, and if that fails, flag it rather than assuming a default length.
 
 If the tutor states a session directly in the prompt ("session with Jordan 3–4:30pm"),
@@ -461,13 +472,14 @@ sessions rather than guessing or substituting another source.
 **Step 2 — Match each student to their `roster.json` entry**
 - Match on exact student name (case-insensitive, whitespace-trimmed) against the `students` array in `roster.json`.
 - If a name from the calendar has no match, or matches more than one row, **flag it and stop for that student** rather than guessing — don't auto-generate materials for an unmatched name.
-- For each matched student, retrieve: Subject, HW? flag, current Strengths/Weaknesses, and **Cover Next Session** (this is the primary input for what today's Guided Worksheet teaches).
+- For each matched student, retrieve: Subject, HW? flag, current Strengths/Weaknesses, and **Cover Next Session** (this is the primary input for what today's Guided Worksheet teaches). For a student with several subjects, that's the `subjects` entries for this session's subjects — each with its own Cover Next Session.
 
 **Step 3 — Generate the Guided Worksheet**
 Topic selection:
 - If **Cover Next Session** is non-empty, take topics off the front of the list, in order — it's already sorted by priority, and it's just topic names, so there's no rationale to parse. If it holds fewer topics than the session fits, continue with `maplib.py next "Name" --skip <the queued IDs>`. Use `subject` to calibrate difficulty (e.g. "SAT Math" vs. "Pre-Cal" implies different depth for the same topic name).
 - Resolve each entry per "Topic-name hygiene" (`maplib.py resolve`, then `maplib.py topic` for its scope and sections) and build the conceptual explanation, guided example, and problem style from the textbook section's treatment — the student's `textbook` book first when it has a section for the topic. Teach the **topic's** scope (its map `summary`): one book section can span two topics, and the map's next topic is taught next time. **Read the section's actual pages before writing any content for it** — a section title alone routinely misleads about scope (e.g. Foerster-AT §6-9 teaches the *definition* of a logarithm — finding argument, logarithm, or base from the other two — not change-of-base or log-property equations). The worksheet must teach what the section teaches, at the section's scope, not what the title suggests.
-- If it's empty, take the next uncovered topics from the student's maps (`maplib.py next "Name"`). For a student with nothing in `covered` either (a new student the tutor hasn't checked off yet), that's the top of their map — **say so in Needs your input** ("started Jordan at the top of the Algebra I map; tick what he already knows on his map in the Students page"), since the tutor may have meant to check topics off first.
+- **Several subjects in one session** (taught together): split the session's topics across them — at least one topic per subject, alternating in roster order, each subject's topics from its own Cover Next Session and then `maplib.py next "Name" --subject "…"`. Pitch each topic at its own subject's level; the worksheet's theme and subtitle name every subject taught. **One subject of several** (a by-day session): take topics from that subject only, exactly as for a one-subject student but with `--subject`.
+- If it's empty, take the next uncovered topics from the student's maps (`maplib.py next "Name"`, with `--subject` for a student with several subjects). For a student with nothing in `covered` either (a new student the tutor hasn't checked off yet), that's the top of their map — **say so in Needs your input** ("started Jordan at the top of the Algebra I map; tick what he already knows on his map in the Students page"), since the tutor may have meant to check topics off first.
 - Take as many topics off the front of the list as reasonably fill the session (see the heuristic below) — don't force the whole list into one sitting if it's longer than that; the untaken remainder simply stays queued for next time (Workflow B handles rewriting the list after today's session).
 
 Format — the house template is `.claude/skills/worksheet-studio-pdf/guided_template.txt`; read it before writing (it's short) and follow its structure. The source opens with the title `{StudentName} — Guided Worksheet: {Theme}`, a subtitle `{Subject} · {Book} §… · {Month D, YYYY}` (the book and sections as the template shows; join two books with ` · `), and the line `[settings density: normal, spacing: compact, part-spacing: standard]`. Then one `Problem N.` block per topic, in this order:
@@ -519,7 +531,7 @@ nothing lives only in chat. Do this immediately in the same turn; never defer it
 Compare what the tutor sends against the answer key generated in Workflow A, Step 4 (the `Answer Key` section of that day's Eval source), for that student's quiz from earlier that day. If photos or scans of the student's work are attached, read each one and grade from what is actually written; if a page is illegible, grade what you can and list what you couldn't read under **Needs your input**.
 
 **Step 2 — Update Strengths / Weaknesses**
-Revise the `strengths` and `weaknesses` arrays in that student's `roster.json` entry based on the grading plus any notes the tutor adds. **Each bullet names its topic the way `coverNextSession` does** — the map ID and title, plus the book's own term for the specific idea where that's sharper — e.g. "shaky on GE.2.4 Betweenness of Rays: mixes up which ray is between (Jacobs-Geo)" rather than "struggles with angle stuff" — so strengths and weaknesses line up with the topics in `coverNextSession`. These are a **current-state snapshot, not a running log**:
+Revise the `strengths` and `weaknesses` arrays in that student's `roster.json` entry based on the grading plus any notes the tutor adds. **Each bullet names its topic the way `coverNextSession` does** — the map ID and title, plus the book's own term for the specific idea where that's sharper — e.g. "shaky on GE.2.4 Betweenness of Rays: mixes up which ray is between (Jacobs-Geo)" rather than "struggles with angle stuff" — so strengths and weaknesses line up with the topics in `coverNextSession`. For a student with several subjects the two arrays stay shared: start a bullet with its subject ("AP Physics 1: …") unless it holds for all of them. These are a **current-state snapshot, not a running log**:
 - Write each bullet as a statement that is true right now. **No date prefixes**, no "8/3: ..." stamps.
 - When new information supersedes an old bullet, **rewrite or delete the old one** instead of appending next to it. A skill that was a weakness and is now mastered moves to `strengths` — it doesn't appear in both.
 - Keep each array to roughly 2–4 bullets. If it's growing past that, consolidate: merge related items and drop anything no longer actionable.
@@ -538,7 +550,7 @@ Only if that student's HW? = Yes:
 **Step 4 — Mark covered topics, then update `coverNextSession`**
 First, **mark what was taught**: `maplib.py cover "Name" <IDs>` for every topic the session's Guided Worksheet taught (they're in its `Problem N.` headings and in the Cover Next Session entries prep used), and for any topic the tutor says was covered or the student already knows. Mark it even if it went badly — covered means taught, and a shaky topic stays queued below. If the tutor says a topic was *not* reached, don't mark it. If they say a topic shouldn't count, `uncover` it.
 
-Then overwrite `coverNextSession` with a fresh array of map topics, in priority order — nothing else, each written `ID: Map Title (Key §N-M)` per "Topic-name hygiene". It should reflect continuous growth, not a one-off snapshot:
+Then overwrite `coverNextSession` with a fresh array of map topics, in priority order — nothing else, each written `ID: Map Title (Key §N-M)` per "Topic-name hygiene". For a student with several subjects, do this for **each subject the session taught**, in that subject's own `coverNextSession` (and with `--subject` below); leave the other subjects' lists alone unless the tutor's feedback is about them. It should reflect continuous growth, not a one-off snapshot:
 - Carry forward any topic from today's session that wasn't mastered (see the new `weaknesses`) or wasn't reached (topics on today's Cover Next Session list that didn't get covered). **Name the actual topic** — never "finish what we started" or "continue from last time," since there is no session log to resolve that against.
 - Fill the rest with the next uncovered topics on the student's map: `maplib.py next "Name" -n 4 --skip <IDs you're carrying forward>`, in that order. The map's order is the sequence unless the tutor says otherwise; don't reorder it or skip ahead on your own.
 - Order the array by priority — what to hit first next time, then what follows. Keep it to roughly 2–5 topics; if it's growing past that, the oldest/lowest-priority items are probably stale enough to drop.
@@ -581,7 +593,9 @@ The syllabus is attached under `.work/inbox/` (PDF, image, Word or text) or past
    syllabus only borrows a few topics from (review, a trig preview) aren't base maps.
 5. **Write `maps/custom/<id>.json`** and run `maplib.py lint` until it reports 0 errors.
    If the prompt names a student, `maplib.py use "Name" <id> --keep` (the new map first,
-   then every map they already follow — including ones picked from their subject).
+   then every map they already follow — including ones picked from their subject). For a
+   student with several subjects, add `--subject "…"` for the subject the syllabus is for (the
+   prompt names it; ask if it doesn't).
 6. **Report** (in the usual format, with the map file under **Generated**): the map's name and id, units and topics (how many reused, how many new), any
    syllabus items you couldn't place or placed with doubt, prerequisite-order warnings from
    lint, and — if the syllabus names a class textbook that isn't in `uploads/textbooks/` —

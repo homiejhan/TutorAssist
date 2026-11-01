@@ -184,7 +184,33 @@ def create_app(ws: Path) -> FastAPI:
             "busy": runs.busy(),
             "specUpdate": (ws / "CLAUDE.md.new").exists(),
             "suggestedName": _os_full_name(),
+            "subjectNames": _subject_names(),
         }
+
+    def _subject_names() -> list[str]:
+        try:
+            return maps.subject_names(maps.load(ws))
+        except Exception:  # noqa: BLE001 — a broken map file shows up on the Maps page instead
+            return []
+
+    def session_note(student: str, date: str) -> str:
+        """For a student with several subjects: which ones that day's session teaches."""
+        st = next((s for s in _roster_or_empty().get("students", [])
+                   if s.get("name", "").strip().lower() == student.strip().lower()), None)
+        if not st or not st.get("subjects"):
+            return ""
+        z = tz()
+        for ev in calendar_ics.load_schedule(ws).get("events", []):
+            if (ev.get("student") or "").lower() == student.lower() and \
+                    calendar_ics.event_start(ev, z).date().isoformat() == date and ev.get("subjects"):
+                why = calendar_ics.SUBJECT_NOTES.get(ev.get("subjectsBy", ""), "")
+                return f" That session teaches {' and '.join(ev['subjects'])}" + (f" ({why})." if why else ".")
+        try:  # not on the calendar any more (an older session): the weekdays still say
+            subs, how = maps.session_subjects(maps.load(ws), st, "", dt.date.fromisoformat(date).weekday())
+        except ValueError:
+            return ""
+        why = calendar_ics.SUBJECT_NOTES.get(how, "")
+        return f" That session teaches {' and '.join(subs)}" + (f" ({why})." if why else ".")
 
     @app.get("/api/events")
     async def app_events(request: Request):
@@ -228,7 +254,15 @@ def create_app(ws: Path) -> FastAPI:
             s = roster.upsert_student(ws, body.get("student", {}), body.get("originalName"))
         except roster.RosterError as e:
             raise HTTPException(400, str(e)) from e
+        await asyncio.to_thread(reannotate)
         return {"student": s}
+
+    def reannotate() -> None:
+        """Session subjects on the desk follow the roster at once (no calendar fetch)."""
+        try:
+            calendar_ics.reannotate(ws, _roster_or_empty().get("students", []), tz())
+        except Exception:  # noqa: BLE001 — the next calendar refresh redoes it
+            log.exception("couldn't update session subjects")
 
     @app.delete("/api/roster/student/{name}")
     async def del_student(name: str):
@@ -247,14 +281,14 @@ def create_app(ws: Path) -> FastAPI:
 
     @app.post("/api/schedule/refresh")
     async def refresh_schedule():
-        names = [s.get("name", "") for s in _roster_or_empty().get("students", [])]
+        names = list(_roster_or_empty().get("students", []))
         await asyncio.to_thread(calendar_ics.refresh, ws, cfg(), names)
         return schedule_view()
 
     @app.post("/api/schedule/manual")
     async def add_manual(body: dict):
         try:
-            calendar_ics.add_manual(ws, body["student"], body["date"], body["start"], body["end"])
+            calendar_ics.add_manual(ws, body["student"], body["date"], body["start"], body["end"], body.get("subjects"))
         except (KeyError, ValueError) as e:
             raise HTTPException(400, f"Need student, date (YYYY-MM-DD), start and end (HH:MM): {e}") from e
         return await refresh_schedule()
@@ -296,7 +330,7 @@ def create_app(ws: Path) -> FastAPI:
             raise HTTPException(400, f"Unknown timezone {new.timezone!r}") from e
         new.save(ws)
         if "calendar" in body:
-            names = [s.get("name", "") for s in _roster_or_empty().get("students", [])]
+            names = list(_roster_or_empty().get("students", []))
             await asyncio.to_thread(calendar_ics.refresh, ws, new, names)
         return new.to_dict()
 
@@ -325,7 +359,7 @@ def create_app(ws: Path) -> FastAPI:
             if not student:
                 raise HTTPException(400, "Pick a student.")
             date = body.get("date") or today().isoformat()
-            parts = [f"Post-session feedback for {student} (session on {date})."]
+            parts = [f"Post-session feedback for {student} (session on {date}).{session_note(student, date)}"]
             if (body.get("answers") or "").strip():
                 parts.append("Eval answers, in question order:\n" + body["answers"].strip())
             else:
@@ -350,7 +384,8 @@ def create_app(ws: Path) -> FastAPI:
                 if OPEN_DOC_RE.match(doc) and ".." not in doc and (ws / doc).is_file():
                     seen = f" They have {doc} open on screen, so \"this sheet\" or \"problem 3\" means that document."
                 agent_prompt = (f"[The tutor has {student} selected in the app; this message is about "
-                                f"{student} and {when} unless it says otherwise.{seen}]\n\n{prompt}{att_text}")
+                                f"{student} and {when} unless it says otherwise.{seen}{session_note(student, date)}]"
+                                f"\n\n{prompt}{att_text}")
         run = runs.start(kind=kind, prompt=prompt + att_text, agent_prompt=agent_prompt, title=title,
                          conversation_id=conv, attachments=attachments, student=student)
         return {"run": run.public(), "conversation": runs.conversations[run.conversationId]}
@@ -450,7 +485,7 @@ def create_app(ws: Path) -> FastAPI:
                 st = calendar_ics.event_start(ev, z)
                 scheduled.append({"date": st.date().isoformat(),
                                   "time": st.strftime("%H:%M") if "dateTime" in ev["start"] else "",
-                                  "minutes": ev.get("minutes")})
+                                  "minutes": ev.get("minutes"), "subjects": ev.get("subjects") or []})
         return {"student": name, "today": today().isoformat(),
                 "sessions": documents.student_sessions(ws, name, scheduled)}
 
@@ -535,10 +570,13 @@ def create_app(ws: Path) -> FastAPI:
         chosen = [m for m in s.get("maps", []) or [] if m in cat.maps]
         nxt = maps.next_topics(cat, s, 5)
         book = (s.get("textbook") or "").split()[0] if s.get("textbook") else None
+        nx = lambda ids: [{"id": t, "title": cat.topics[t].title, "entry": maps.entry_for(cat, t, book)} for t in ids]  # noqa: E731
+        subjects = [{**sub, "next": nx(sub["next"])} for sub in maps.progress_by_subject(cat, s)]
         return {"student": s["name"], "auto": not chosen, "maps": maps.progress(cat, s),
+                "subjects": subjects, "multi": bool(s.get("subjects")),
                 "covered": s.get("covered", []),
                 "unknownCovered": [t for t in s.get("covered", []) or [] if t not in cat.topics],
-                "next": [{"id": t, "title": cat.topics[t].title, "entry": maps.entry_for(cat, t, book)} for t in nxt],
+                "next": nx(nxt),
                 "available": [m for m in maps.summary(cat)]}
 
     def _guard_busy():
@@ -572,7 +610,7 @@ def create_app(ws: Path) -> FastAPI:
         if bad:
             raise HTTPException(400, f"Unknown map(s): {', '.join(bad)}")
         try:
-            roster.set_ids(ws, name, "maps", ids)
+            roster.set_subject_maps(ws, name, (body.get("subject") or "").strip() or None, ids)
         except roster.RosterError as e:
             raise HTTPException(400, str(e)) from e
         return await student_maps(name)
@@ -589,8 +627,19 @@ def create_app(ws: Path) -> FastAPI:
         if (body.get("subject") or "").strip():
             parts.append(f"Subject: {body['subject'].strip()}.")
         if (body.get("student") or "").strip():
-            parts.append(f"It's for {body['student'].strip()}: when the map passes lint, set their roster `maps` "
-                         "to this map's id first (keep any other maps after it).")
+            who = body["student"].strip()
+            st = next((x for x in _roster_or_empty().get("students", []) if x.get("name", "").lower() == who.lower()), {})
+            subj = (body.get("subject") or "").strip()
+            if st.get("subjects"):
+                names = [e.get("subject", "") for e in st["subjects"]]
+                pick = next((n for n in names if n.lower() == subj.lower()), None)
+                which = (f"their {pick} subject (`--subject \"{pick}\"`)" if pick else
+                         f"the subject this syllabus is for — they have {', '.join(names)}; use `--subject`")
+                parts.append(f"It's for {who}: when the map passes lint, put this map first in the maps of {which}, "
+                             "keeping that subject's other maps after it.")
+            else:
+                parts.append(f"It's for {who}: when the map passes lint, set their roster `maps` "
+                             "to this map's id first (keep any other maps after it).")
         if files:
             parts.append("Syllabus file(s) (read them):\n" + "\n".join(f"- {f}" for f in files))
         if text:

@@ -33,9 +33,10 @@ def save_state(ws: Path, st: dict) -> None:
     write_json_atomic(_state_path(ws), st)
 
 
-def roster_names(ws: Path) -> list[str]:
+def roster_names(ws: Path) -> list[dict]:
+    """The roster's students (calendar_ics.refresh takes them for names and subjects)."""
     try:
-        return [s.get("name", "") for s in roster.load(ws).get("students", [])]
+        return list(roster.load(ws).get("students", []))
     except roster.RosterError:
         return []
 

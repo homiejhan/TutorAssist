@@ -48,6 +48,19 @@ python3 .claude/skills/subject-maps/scripts/maplib.py <command> …
 `cover`, `uncover` and `use` edit `roster.json` themselves (and bump `lastUpdated`); don't
 also hand-edit those two fields in the same run.
 
+**A student with several subjects** has a `subjects` list instead of `subject` / `maps` /
+`coverNextSession`, one entry per subject (`subject`, optional `maps`, its own
+`coverNextSession`, optional `days`). `student` shows each subject's maps, days and queue;
+`next` and `use` need `--subject "AP Physics 1"` (the subject's name or one of its map ids):
+
+```
+python3 .claude/skills/subject-maps/scripts/maplib.py next "Riley" --subject "AP Physics 1" -n 3
+python3 .claude/skills/subject-maps/scripts/maplib.py use "Riley" lincoln-physics --keep --subject "AP Physics 1"
+```
+
+`cover`/`uncover` need no subject: `covered` is one set for the student, and each map counts
+the topics on it.
+
 ## Roster entries for topics
 
 `coverNextSession` entries are written `ID: Title (Book cite)` — e.g.

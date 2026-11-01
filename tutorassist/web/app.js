@@ -211,7 +211,7 @@ function minutes(m) {
   const hrs = Math.floor(m / 60), mins = m % 60;
   return hrs ? `${hrs} h${mins ? ` ${mins} min` : ""}` : `${mins} min`;
 }
-const FIELD_NAMES = { coverNextSession: "cover next", strengths: "strengths", weaknesses: "weaknesses",
+const FIELD_NAMES = { coverNextSession: "cover next", subjects: "subjects", strengths: "strengths", weaknesses: "weaknesses",
   subject: "subject", hw: "homework", status: "status", textbook: "textbook", name: "name" };
 
 function students() {
@@ -322,7 +322,7 @@ function renderSchedule() {
               let next = false;
               if (!past && !nextMarked) { next = true; nextMarked = true; }
               const who = ev.student || ev.summary;
-              const meta = ev.known ? minutes(ev.minutes) : "Not on your roster";
+              const meta = ev.known ? [minutes(ev.minutes), (ev.subjects || []).join(" + ")].filter(Boolean).join(" · ") : "Not on your roster";
               const selected = S.focus && ev.known && S.focus.student === ev.student && S.focus.date === d.date;
               const open = () => selectStudent(ev.student, d.date);
               return h("div", {
@@ -779,7 +779,7 @@ function paintFocus() {
   const date = cur.date;
 
   $("#focus-name").textContent = st.name;
-  const bits = [st.subject];
+  const bits = [cur.session?.subjects?.length ? cur.session.subjects.join(" + ") : subjectLabel(st)];
   if (cur.session?.time) {
     const c = clock(cur.session.time);
     bits.push(`${when(date)} at ${c.t} ${c.ap}` + (cur.session.minutes ? `, ${minutes(cur.session.minutes)}` : ""));
@@ -1176,6 +1176,20 @@ function openAddSession() {
   const date = h("input", { type: "date", value: todayISO() });
   const start = h("input", { type: "time", value: "16:00" });
   const end = h("input", { type: "time", value: "17:00" });
+  const subjBox = h("div", { class: "field full", hidden: true });
+  let picked = new Set();
+  const paintSubj = () => {
+    const st = students().find((x) => x.name.toLowerCase() === who.value.trim().toLowerCase());
+    const subs = st?.subjects?.length ? st.subjects.map((e) => e.subject) : [];
+    subjBox.hidden = !subs.length;
+    picked = new Set([...picked].filter((x) => subs.includes(x)));
+    fill(subjBox, h("span", { class: "lbl" }, "Teaches"),
+      h("div", { class: "checks" }, subs.map((n) => h("label", { class: "toggle" },
+        h("input", { type: "checkbox", checked: picked.has(n) ? true : undefined, onchange: (e) => { e.target.checked ? picked.add(n) : picked.delete(n); } }), n))),
+      h("p", { class: "help" }, "Leave these blank to follow the days set on the student."));
+  };
+  who.addEventListener("input", paintSubj);
+  paintSubj();
   openDialog([
     h("h2", {}, "Add a session"),
     h("div", { class: "fields" },
@@ -1183,17 +1197,34 @@ function openAddSession() {
       h("div", { class: "field" }, h("label", {}, "Date"), date),
       h("div", { class: "field" }),
       h("div", { class: "field" }, h("label", {}, "Starts"), start),
-      h("div", { class: "field" }, h("label", {}, "Ends"), end)),
+      h("div", { class: "field" }, h("label", {}, "Ends"), end),
+      subjBox),
     h("div", { class: "dialog-actions" },
       h("button", { class: "btn", onclick: closeDialog }, "Cancel"),
       h("button", { class: "btn primary", onclick: async () => {
         try {
-          S.state.schedule = await api("POST", "/api/schedule/manual", { student: who.value, date: date.value, start: start.value, end: end.value });
+          S.state.schedule = await api("POST", "/api/schedule/manual", { student: who.value, date: date.value, start: start.value, end: end.value, subjects: [...picked] });
           closeDialog();
           renderSchedule();
         } catch (e) { fail(e); }
       } }, "Add session")),
   ]);
+}
+
+/* ------------------------------------------------------------------ subjects */
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+// One subject lives in the flat fields; a student with several has `subjects`.
+const subjectsOf = (st) => st?.subjects?.length ? st.subjects
+  : [{ subject: st?.subject || "", days: [], coverNextSession: st?.coverNextSession || [] }];
+const subjectLabel = (st) => subjectsOf(st).map((e) => e.subject).filter(Boolean).join(", ");
+
+function toDraft(st) {
+  const d = JSON.parse(JSON.stringify(st));
+  d.subjects = subjectsOf(d).map((e) => ({ subject: e.subject || "", days: [...(e.days || [])], coverNextSession: [...(e.coverNextSession || [])] }));
+  delete d.subject;
+  delete d.coverNextSession;
+  d.__teach = d.subjects.some((e) => e.days.length) ? "days" : "together";
+  return d;
 }
 
 /* ------------------------------------------------------------------ students */
@@ -1205,11 +1236,11 @@ function renderStudents() {
   fill($("#student-list"), ...list.map((s) =>
     h("li", { class: s.status }, h("button", { class: s.name === S.student && !S.draft?.__new ? "active" : "", onclick: () => pickRosterStudent(s.name) },
       h("span", { class: "sn" }, s.name),
-      h("span", { class: "ss" }, [s.subject, s.status === "paused" ? "paused" : ""].filter(Boolean).join(", "))))),
+      h("span", { class: "ss" }, [subjectLabel(s), s.status === "paused" ? "paused" : ""].filter(Boolean).join(", "))))),
     list.length ? null : h("li", { class: "muted small" }, "No students yet."));
   if (S.draft?.__new || S.dirty) return paintEditor();
   const cur = list.find((s) => s.name === S.student);
-  S.draft = cur ? JSON.parse(JSON.stringify(cur)) : null;
+  S.draft = cur ? toDraft(cur) : null;
   S.dirty = false;
   paintEditor();
 }
@@ -1224,18 +1255,19 @@ function pickRosterStudent(name) {
 
 function newStudent() {
   if (S.dirty && !confirm("Discard unsaved changes?")) return;
-  S.draft = { __new: true, name: "", subject: "", hw: true, status: "active", coverNextSession: [], strengths: [], weaknesses: [] };
+  S.draft = { __new: true, name: "", subjects: [{ subject: "", days: [], coverNextSession: [] }], __teach: "together",
+    hw: true, status: "active", strengths: [], weaknesses: [] };
   S.dirty = false;
   renderStudents();
 }
 
-function listEditor(key, { queue = false, placeholder = "" } = {}) {
-  const items = S.draft[key] || (S.draft[key] = []);
+function listEditor(obj, key, { queue = false, placeholder = "", label = key } = {}) {
+  const items = obj[key] || (obj[key] = []);
   const wrap = h("div", { class: "listedit" + (queue ? " queue" : "") });
   const paint = () => {
     fill(wrap, 
       h(queue ? "ol" : "ul", {}, items.map((txt, i) => {
-        const ta = h("textarea", { rows: 1, "aria-label": `${key} item ${i + 1}` });
+        const ta = h("textarea", { rows: 1, "aria-label": `${label} item ${i + 1}` });
         ta.value = txt;
         const fit = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
         ta.addEventListener("input", () => { items[i] = ta.value; markDirty(); fit(); });
@@ -1275,7 +1307,6 @@ function paintEditor() {
     el.addEventListener("input", () => { d[key] = el.value; markDirty(); });
     return el;
   };
-  const subjects = [...new Set([...students().map((s) => s.subject), ...(S.library?.books?.subjectDefaults || []).map((r) => r.subject)].filter(Boolean))];
   const status = h("select", { onchange: (e) => { d.status = e.target.value; markDirty(); } },
     ["active", "paused"].map((v) => h("option", { value: v, selected: d.status === v ? true : undefined }, v === "active" ? "Active" : "Paused")));
   const hw = h("input", { type: "checkbox", checked: d.hw ? true : undefined, onchange: (e) => { d.hw = e.target.checked; markDirty(); } });
@@ -1288,16 +1319,13 @@ function paintEditor() {
         h("button", { class: "btn small", onclick: () => openFeedback(d.name) }, "Log feedback"))),
     h("div", { class: "fields" },
       h("div", { class: "field wide" }, h("label", {}, "Name"), input("name", { placeholder: "As it appears on your calendar" })),
-      h("div", { class: "field wide" }, h("label", {}, "Subject"),
-        input("subject", { list: "dl-subjects", placeholder: "e.g. SAT Math" }), h("datalist", { id: "dl-subjects" }, subjects.map((s) => h("option", { value: s })))),
+      h("div", { class: "field wide" }, h("span", { class: "lbl", id: "subj-lbl" }, "Subjects"), subjectPicker(d)),
       h("div", { class: "field" }, h("label", {}, "Status"), status),
       h("div", { class: "field" }, h("span", { class: "lbl" }, "Homework"), h("label", { class: "toggle" }, hw, "After each session")),
       h("div", { class: "field wide" }, h("label", {}, "Textbook"), input("textbook", { placeholder: "The subject's default book" })),
-      h("div", { class: "field full" }, h("span", { class: "lbl" }, "Cover next session"),
-        h("p", { class: "help" }, "Prep teaches from the top, then continues down the map."),
-        listEditor("coverNextSession", { queue: true, placeholder: "Add a topic, like A1.5.3: Rate of Change and Slope (Holt-A1 §4-3)" })),
-      h("div", { class: "field full" }, h("span", { class: "lbl" }, "Strengths"), listEditor("strengths", { placeholder: "Add a strength" })),
-      h("div", { class: "field full" }, h("span", { class: "lbl" }, "Weaknesses"), listEditor("weaknesses", { placeholder: "Add a weakness" })),
+      ...subjectFields(d),
+      h("div", { class: "field full" }, h("span", { class: "lbl" }, "Strengths"), listEditor(d, "strengths", { placeholder: "Add a strength" })),
+      h("div", { class: "field full" }, h("span", { class: "lbl" }, "Weaknesses"), listEditor(d, "weaknesses", { placeholder: "Add a weakness" })),
       d.__new ? h("div", { class: "field full" }, h("span", { class: "lbl" }, "Map"), h("p", { class: "help" }, "Add the student first, then tick off what they already know on their map."))
         : h("div", { class: "field full smap", id: "student-map" }, h("p", { class: "muted small" }, "Loading map…"))),
     h("div", { class: "editor-actions" },
@@ -1312,14 +1340,106 @@ function paintEditor() {
   }
 }
 
+function subjectPicker(d) {
+  const chosen = d.subjects.map((e) => e.subject.trim()).filter(Boolean);
+  const has = (n) => chosen.some((c) => c.toLowerCase() === n.trim().toLowerCase());
+  const add = (name) => {
+    name = name.trim();
+    if (!name || has(name)) return;
+    const blank = d.subjects.find((e) => !e.subject.trim());
+    if (blank) blank.subject = name;
+    else d.subjects.push({ subject: name, days: [], coverNextSession: [] });
+    markDirty();
+    paintEditor();
+  };
+  const remove = (i) => {
+    const e = d.subjects[i];
+    if (d.subjects.length > 1 && e.coverNextSession.length && !confirm(`Remove ${e.subject}? Its Cover next session list goes with it (ticked topics stay ticked).`)) return;
+    if (d.subjects.length === 1) e.subject = "";
+    else d.subjects.splice(i, 1);
+    if (d.subjects.length < 2) d.__teach = "together";
+    markDirty();
+    paintEditor();
+  };
+  const options = (S.state.subjectNames || []).filter((n) => !has(n));
+  const wrap = h("div", { class: "subj-picker", role: "group", "aria-labelledby": "subj-lbl" });
+  const other = () => {
+    const box = h("input", { type: "text", placeholder: "Subject name", "aria-label": "Other subject",
+      onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); add(box.value); } if (e.key === "Escape") paintEditor(); } });
+    sel.replaceWith(h("span", { class: "subj-other" }, box, h("button", { class: "btn small", onclick: () => add(box.value) }, "Add")));
+    box.focus();
+  };
+  const sel = h("select", { "aria-label": chosen.length ? "Add another subject" : "Pick a subject",
+    onchange: (e) => { const v = e.target.value; e.target.value = ""; v === "__other" ? other() : add(v); } },
+    h("option", { value: "" }, chosen.length ? "Add a subject…" : "Pick a subject…"),
+    options.map((n) => h("option", { value: n }, n)),
+    h("option", { value: "__other" }, "Other…"));
+  fill(wrap, ...d.subjects.map((e, i) => e.subject.trim()
+    ? h("span", { class: "subj-chip" }, e.subject,
+        h("button", { class: "x", type: "button", title: `Remove ${e.subject}`, "aria-label": `Remove ${e.subject}`, onclick: () => remove(i) }, "×"))
+    : null), sel);
+  return wrap;
+}
+
+function subjectFields(d) {
+  const named = d.subjects.filter((e) => e.subject.trim());
+  const queueHelp = "Prep teaches from the top, then continues down the map.";
+  const ph = "Add a topic, like A1.5.3: Rate of Change and Slope (Holt-A1 §4-3)";
+  if (named.length < 2) {
+    const e = named[0] || d.subjects[0];
+    return [h("div", { class: "field full" }, h("span", { class: "lbl" }, "Cover next session"),
+      h("p", { class: "help" }, queueHelp),
+      listEditor(e, "coverNextSession", { queue: true, placeholder: ph, label: "Cover next session" }))];
+  }
+  const byDay = d.__teach === "days";
+  const setTeach = (v) => {
+    d.__teach = v;
+    if (v === "together") d.subjects.forEach((e) => (e.days = []));
+    markDirty();
+    paintEditor();
+  };
+  const teach = h("div", { class: "seg", role: "group", "aria-label": "How the subjects are taught" },
+    [["together", "Together"], ["days", "On set days"]].map(([k, label]) =>
+      h("button", { type: "button", "aria-pressed": d.__teach === k ? "true" : "false", onclick: () => setTeach(k) }, label)));
+  const dayPicker = (e) => h("div", { class: "days", role: "group", "aria-label": `Days for ${e.subject}` },
+    WEEKDAYS.map((w) => h("button", { type: "button", "aria-pressed": e.days.includes(w) ? "true" : "false",
+      onclick: () => { e.days = e.days.includes(w) ? e.days.filter((x) => x !== w) : WEEKDAYS.filter((x) => x === w || e.days.includes(x)); markDirty(); paintEditor(); } }, w)));
+  const unset = byDay ? WEEKDAYS.filter((w) => !named.some((e) => e.days.includes(w))) : [];
+  return [
+    h("div", { class: "field full" }, h("span", { class: "lbl" }, "Teach"),
+      h("div", { class: "teach-row" }, teach),
+      h("p", { class: "help" }, byDay
+        ? "Each session teaches the subjects set for its weekday. A calendar title that names a subject (like “" + (d.name || "Name") + " – " + named[1].subject + "”) wins."
+        : "Every session covers all of them, splitting its time across the subjects.")),
+    ...named.map((e) => h("div", { class: "field full subj-block" },
+      h("div", { class: "subj-head" }, h("h3", {}, e.subject), byDay ? dayPicker(e) : null),
+      h("span", { class: "lbl" }, "Cover next session"),
+      listEditor(e, "coverNextSession", { queue: true, placeholder: ph, label: `${e.subject} cover next session` }))),
+    byDay ? h("div", { class: "field full" }, h("p", { class: "help" }, unset.length === 7
+      ? "Tick the days each subject is taught. Until then, sessions teach all of them."
+      : unset.length ? `A session on ${unset.join(", ")} teaches all of them.` : "")) : null,
+  ].filter(Boolean);
+}
+
 async function saveStudent() {
   const d = S.draft;
   const payload = { ...d };
   delete payload.__new;
+  delete payload.__teach;
   delete payload.maps;     // the map checklist saves these itself; leaving them out keeps
   delete payload.covered;  // ticks made while the form was open
-
-  for (const k of ["coverNextSession", "strengths", "weaknesses"]) payload[k] = (payload[k] || []).map((s) => s.trim()).filter(Boolean);
+  const clean = (xs) => (xs || []).map((s) => s.trim()).filter(Boolean);
+  const named = d.subjects.filter((e) => e.subject.trim());
+  if (named.length >= 2) {
+    payload.subjects = named.map((e) => ({ subject: e.subject.trim(), coverNextSession: clean(e.coverNextSession),
+      ...(d.__teach === "days" && e.days.length ? { days: e.days } : {}) }));
+  } else {
+    const e = named[0] || d.subjects[0];
+    delete payload.subjects;
+    payload.subject = e.subject.trim();
+    payload.coverNextSession = clean(e.coverNextSession);
+  }
+  for (const k of ["strengths", "weaknesses"]) payload[k] = clean(payload[k]);
   try {
     const r = await api("PUT", "/api/roster/student", { student: payload, originalName: d.__new ? null : S.student });
     S.student = r.student.name;
@@ -1493,27 +1613,24 @@ function paintStudentMap() {
     try { S.smap = await api("PUT", `/api/students/${enc}/covered`, { covered: [...ids] }); paintStudentMap(); toast("Saved"); }
     catch (e) { fail(e); paintStudentMap(); }
   };
-  const setMaps = async (ids) => {
-    try { S.smap = await api("PUT", `/api/students/${enc}/maps`, { maps: ids }); paintStudentMap(); toast("Saved"); } catch (e) { fail(e); }
+  const setMaps = async (sub, ids) => {
+    try { S.smap = await api("PUT", `/api/students/${enc}/maps`, { maps: ids, subject: r.multi ? sub.subject : null }); paintStudentMap(); toast("Saved"); }
+    catch (e) { fail(e); }
   };
-  const mine = r.maps.map((m) => m.id);
-  const addable = r.available.filter((m) => !mine.includes(m.id));
-  const adder = h("select", { "aria-label": "Add a map", disabled: busy ? true : undefined, onchange: (e) => e.target.value && setMaps([...(r.auto ? [] : mine), e.target.value].filter((x, i, a) => a.indexOf(x) === i)) },
-    h("option", { value: "" }, r.maps.length ? (r.auto ? "Use another map…" : "Add a map…") : "Pick a map…"),
-    addable.map((m) => h("option", { value: m.id }, m.name)));
   const filter = S.smapFilter || "all";
   const seg = h("div", { class: "seg", role: "group", "aria-label": "Show" },
     [["all", "All"], ["todo", "Not yet"], ["done", "Covered"]].map(([k, label]) =>
       h("button", { type: "button", "aria-pressed": filter === k ? "true" : "false", onclick: () => { S.smapFilter = k; paintStudentMap(); } }, label)));
-  const mapBlock = (m) => {
+  const mapBlock = (sub, m) => {
+    const mine = sub.maps.map((x) => x.id);
     const order = m.units.flatMap((u) => u.topics.map((t) => t.id));
     const firstOpen = m.units.findIndex((u) => u.done < u.total);
     return h("div", { class: "smap-map" },
       h("div", { class: "smap-head" },
-        h("h3", {}, m.name),
+        h(r.multi ? "h4" : "h3", {}, m.name),
         h("span", { class: "smap-count" }, `${m.done} of ${m.total} covered`),
         h("span", { class: "bar", "aria-hidden": "true" }, h("span", { style: `width:${m.total ? (100 * m.done / m.total).toFixed(1) : 0}%` })),
-        !r.auto ? h("button", { class: "icon-btn", title: `Stop following ${m.name}`, "aria-label": `Remove ${m.name}`, disabled: busy ? true : undefined, onclick: () => setMaps(mine.filter((x) => x !== m.id)) }, icon("x")) : null),
+        !sub.auto ? h("button", { class: "icon-btn", title: `Stop following ${m.name}`, "aria-label": `Remove ${m.name}`, disabled: busy ? true : undefined, onclick: () => setMaps(sub, mine.filter((x) => x !== m.id)) }, icon("x")) : null),
       m.units.map((u, ui) => {
         const ts = u.topics.filter((t) => filter === "all" || (filter === "done" ? t.covered : !t.covered));
         if (!ts.length) return null;
@@ -1534,20 +1651,49 @@ function paintStudentMap() {
             } }, "Covered up to here") : null))));
       }));
   };
+  // A subject's map tools: add/switch a map, back to the subject's map, start over.
+  const toolsFor = (sub) => {
+    const mine = sub.maps.map((x) => x.id);
+    const addable = r.available.filter((m) => !mine.includes(m.id));
+    const subTopics = new Set(sub.maps.flatMap((m) => m.units.flatMap((u) => u.topics.map((t) => t.id))));
+    const ticked = [...covered].filter((t) => subTopics.has(t));
+    const adder = h("select", { "aria-label": r.multi ? `Add a map for ${sub.subject}` : "Add a map", disabled: busy ? true : undefined,
+      onchange: (e) => e.target.value && setMaps(sub, [...(sub.auto ? [] : mine), e.target.value].filter((x, i, a) => a.indexOf(x) === i)) },
+      h("option", { value: "" }, sub.maps.length ? (sub.auto ? "Use another map…" : "Add a map…") : "Pick a map…"),
+      addable.map((m) => h("option", { value: m.id }, m.name)));
+    const tools = [adder,
+      !sub.auto ? h("button", { class: "link", disabled: busy ? true : undefined, onclick: () => setMaps(sub, []) }, "Use the subject's map") : null,
+      (r.multi ? ticked.length : covered.size) ? h("button", { class: "link", disabled: busy ? true : undefined, onclick: () => {
+        const what = r.multi ? `${sub.subject} topic` : "topic";
+        if (!confirm(`Untick every ${what} for ${r.student}?`)) return;
+        save(r.multi ? new Set([...covered].filter((t) => !subTopics.has(t))) : new Set());
+      } }, "Start over") : null];
+    return tools;
+  };
+  // One block per subject: its maps, a way to change them, and what comes next.
+  const subjectBlock = (sub) => {
+    const days = sub.days?.length ? sub.days.join(", ") : "";
+    return h("div", { class: r.multi ? "smap-subject" : "" },
+      r.multi ? h("div", { class: "smap-subject-head" },
+        h("h3", {}, sub.subject), days ? h("span", { class: "pill soft", title: "Taught on" }, days) : null,
+        h("span", { class: "smap-tools" }, ...toolsFor(sub))) : null,
+      h("p", { class: "help" }, sub.maps.length
+        ? (sub.auto ? `From ${r.multi ? "the" : "their"} subject. ` : "") + "Tick what they already know; prep teaches the first unticked topic."
+        : `No map matches “${sub.subject || "their subject"}”. Pick one, or make one from a syllabus.`),
+      sub.next.length ? h("p", { class: "smap-next" }, h("strong", {}, "Up next: "), sub.next.slice(0, 3).map((n) => `${n.id} ${n.title}`).join(" · ")) : null,
+      sub.maps.map((m) => mapBlock(sub, m)));
+  };
+  const single = !r.multi ? r.subjects[0] : null;
+  const anyMaps = r.subjects.some((x) => x.maps.length);
   fill(box,
     h("div", { class: "smap-top" },
-      h("span", { class: "lbl" }, "Map"),
-      h("span", { class: "smap-tools" }, r.maps.length ? seg : null, adder,
-        !r.auto ? h("button", { class: "link", disabled: busy ? true : undefined, onclick: () => setMaps([]) }, "Use the subject's map") : null,
-        covered.size ? h("button", { class: "link", disabled: busy ? true : undefined, onclick: () => confirm(`Untick every topic for ${r.student}?`) && save(new Set()) }, "Start over") : null,
+      h("span", { class: "lbl" }, r.multi ? "Maps" : "Map"),
+      h("span", { class: "smap-tools" }, anyMaps ? seg : null,
+        ...(single ? toolsFor(single) : []),
         h("button", { class: "link", disabled: busy ? true : undefined, onclick: () => openSyllabus(r.student) }, "From a syllabus"))),
-    h("p", { class: "help" }, r.maps.length
-      ? (r.auto ? `From their subject. ` : "") + "Tick what they already know; prep teaches the first unticked topic."
-      : `No map matches “${S.draft?.subject || "their subject"}”. Pick one, or make one from a syllabus.`),
-    r.next.length ? h("p", { class: "smap-next" }, h("strong", {}, "Up next: "), r.next.slice(0, 3).map((n) => `${n.id} ${n.title}`).join(" · ")) : null,
     busy ? h("p", { class: "muted small" }, "You can tick topics once the agent finishes.") : null,
     r.unknownCovered.length ? h("p", { class: "muted small" }, `${r.unknownCovered.length} ticked topic(s) aren't on any map anymore: ${r.unknownCovered.join(", ")}`) : null,
-    r.maps.map(mapBlock));
+    r.subjects.map(subjectBlock));
 }
 
 /* ------------------------------------------------------------------ materials */
