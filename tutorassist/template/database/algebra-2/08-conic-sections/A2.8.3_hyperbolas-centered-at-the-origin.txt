@@ -1,0 +1,140 @@
+A2.8.3 — Hyperbolas Centered at the Origin
+Algebra II · Unit 8: Conic Sections · Foerster-AT §9-4 · Stewart-PC §10.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.8.3, map: algebra-2, unit: 8, title: Hyperbolas Centered at the Origin, sources: Foerster-AT §9-4 (pp. 477–483); Stewart-PC §10.3 (pp. 785–786), standards: AP Precalculus 4.6, prereqs: A2.8.2, next: A2.8.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+When the $x^2$ and $y^2$ terms of a quadratic relation have **opposite** signs, the graph is a **hyperbola** (Foerster): a non-closed curve with two disconnected **branches**, each approaching a pair of **diagonal asymptotes** — lines the branches get closer and closer to as $|x|$ grows. Its **geometrical definition** (Foerster): *a hyperbola is a set of points in a plane; for each point, the difference between its distances from two fixed **foci** is a constant.* The midpoint of the foci is the **center**. The axis that goes *across* the hyperbola from **vertex** to vertex is the **transverse axis**; the perpendicular axis through the center is the **conjugate axis**. Half of each is the **semi-transverse axis** $a$ and the **semi-conjugate axis** $b$; the distance from the center to a focus is the **focal radius** $c$ (Foerster). The rectangle centered at the origin that crosses one axis at $\pm a$ and the other at $\pm b$ is the **central box** (Stewart); the asymptotes are its extended diagonals. Two hyperbolas whose equations differ only in which sign is positive are **conjugates** (Foerster): same asymptotes, same box, opening in perpendicular directions.
+[/box]
+
+[box: Key idea]
+With the center at the origin, the standard forms are (Stewart's *Hyperbola with Center at the Origin*; Foerster writes the same with the $x$- and $y$-radii)
+$$\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1 \ \ (\text{opens left and right}) \qquad\qquad \frac{y^2}{a^2} - \frac{x^2}{b^2} = 1 \ \ (\text{opens up and down})$$
+The hyperbola **opens in the direction of the squared term with the plus sign** (Foerster), and $a^2$ is the denominator under that positive term — *not* necessarily the larger denominator. **Horizontal:** vertices $(\pm a, 0)$, foci $(\pm c, 0)$, asymptotes $y = \pm\dfrac{b}{a}x$. **Vertical:** vertices $(0, \pm a)$, foci $(0, \pm c)$, asymptotes $y = \pm\dfrac{a}{b}x$. In both,
+$$c^2 = a^2 + b^2 \qquad \text{and} \qquad |d_1 - d_2| = 2a = \text{length of the transverse axis}.$$
+Why the asymptotes (Foerster, Stewart): solving $\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1$ for $y$ gives $y = \pm\dfrac{b}{a}\sqrt{x^2 - a^2}$; there is no real $y$ for $-a < x < a$ (that is the gap between the branches), and as $|x|$ grows $\sqrt{x^2 - a^2}$ becomes indistinguishable from $|x|$, so $y \approx \pm\dfrac{b}{a}x$. Why $c^2 = a^2 + b^2$: the focal radius is the hypotenuse of the right triangle with legs $a$ and $b$ drawn from the center to a corner of the central box (Foerster's Figure 9-4e) — the corner is exactly $c$ from the center.
+**To sketch** (Stewart's *How to Sketch a Hyperbola*):
+(1) Divide so the right side is $1$; read $a^2$ (under the positive term) and $b^2$.
+(2) Draw the central box through $(\pm a, 0)$ and $(0, \pm b)$ — or $(0, \pm a)$ and $(\pm b, 0)$ for the vertical case.
+(3) Extend the box's diagonals: those are the asymptotes, slope $\pm$ (the $y$-extent of the box) over (its $x$-extent).
+(4) Plot the vertices on the transverse axis, then draw each branch starting at a vertex and bending out toward the asymptotes. Mark the foci $c = \sqrt{a^2 + b^2}$ from the center.
+[/box]
+
+[box gold: Plus sign, not bigger number]
+In $\dfrac{y^2}{9} - \dfrac{x^2}{25} = 1$ the positive term is $y^2$, so the hyperbola opens up and down with $a = 3$, $b = 5$ — even though $25 > 9$. The vertices are $(0, \pm 3)$ and the asymptotes have slope $\pm\dfrac{a}{b} = \pm\dfrac35$ (rise $a$ over run $b$: always the box's height over its width). And the foci are *outside* the vertices: $c = \sqrt{9 + 25} = \sqrt{34} > 3$.
+[/box]
+
+[box gray: Connections]
+Builds on A2.8.2 Ellipses Centered at the Origin — same cast ($a$, $b$, $c$, foci, vertices), with a difference of distances instead of a sum and $c^2 = a^2 + b^2$ instead of $a^2 - b^2$ — and on A2.7.2's idea of an asymptote. Leads to A2.8.4 Solving Nonlinear Systems and, in Precalculus, to hyperbolas with center $(h, k)$; the navigation problem in the practice is the LORAN principle.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (horizontal transverse axis).** Find the vertices, foci and asymptotes of $25x^2 - 144y^2 = 3600$, and sketch it.
+- **Divide by 3600:** $\dfrac{x^2}{144} - \dfrac{y^2}{25} = 1$. The $x^2$ term is positive: opens left and right, $a = 12$, $b = 5$.
+- **Vertices:** $(\pm 12, 0)$. **Central box:** corners $(\pm 12, \pm 5)$.
+- **Asymptotes:** $y = \pm\dfrac{b}{a}x = \pm\dfrac{5}{12}x$.
+- **Foci:** $c^2 = 144 + 25 = 169$, $c = 13$: foci $(\pm 13, 0)$.
+- **Check:** the box corner $(12, 5)$ is $\sqrt{144 + 25} = 13 = c$ from the center $\checkmark$; and at $x = 13$ the curve has $y^2 = 25\left(\tfrac{169}{144} - 1\right) = \tfrac{625}{144}$, $y = \pm\tfrac{25}{12} \approx \pm 2.08$ — inside the asymptote value $\tfrac{5}{12}(13) \approx 5.42$, as a branch must be $\checkmark$
+
+**Example B (vertical transverse axis).** Sketch $4y^2 - 9x^2 = 36$ and find its foci and asymptotes.
+- **Divide by 36:** $\dfrac{y^2}{9} - \dfrac{x^2}{4} = 1$. Positive term $y^2$: opens up and down, $a = 3$, $b = 2$.
+- **Vertices:** $(0, \pm 3)$. **Box:** corners $(\pm 2, \pm 3)$; **asymptotes** $y = \pm\dfrac{a}{b}x = \pm\dfrac32 x$.
+- **Foci:** $c^2 = 9 + 4 = 13$, $c = \sqrt{13} \approx 3.61$: foci $(0, \pm\sqrt{13})$.
+- **Check:** $(0, 3)$ satisfies $4(9) - 0 = 36 \checkmark$; by the definition its distances to the foci are $\sqrt{13} - 3$ and $\sqrt{13} + 3$, whose difference is $6 = 2a \checkmark$
+
+[graph]
+title: A)
+x: -20 to 20
+y: -12 to 12
+step: 4
+size: small
+y = 5/12 x [gray, dashed]
+y = -5/12 x [gray, dashed]
+y = 5 sqrt(x^2/144 - 1)
+y = -5 sqrt(x^2/144 - 1)
+point (12, 0)
+point (-12, 0)
+point (13, 0)
+point (-13, 0)
+[/graph]
+
+[graph]
+title: B)
+x: -6 to 6
+y: -6 to 6
+step: 2
+size: small
+y = 3/2 x [gray, dashed]
+y = -3/2 x [gray, dashed]
+y = 3 sqrt(1 + x^2/4)
+y = -3 sqrt(1 + x^2/4)
+point (0, 3)
+point (0, -3)
+point (0, 3.606)
+point (0, -3.606)
+[/graph]
+
+**Example C (equation from vertices and asymptotes).** Write the equation of the hyperbola with vertices $(0, \pm 2)$ and asymptotes $y = \pm\dfrac25 x$, and find its foci.
+- **Orientation:** vertices on the $y$-axis, so $\dfrac{y^2}{a^2} - \dfrac{x^2}{b^2} = 1$ with $a = 2$.
+- **Use the slope:** for a vertical hyperbola the slope is $\dfrac ab = \dfrac25$, so $b = 5$.
+- **Answer:** $\dfrac{y^2}{4} - \dfrac{x^2}{25} = 1$; $c^2 = 4 + 25 = 29$, foci $(0, \pm\sqrt{29})$.
+- **Check:** the box is $10$ wide and $4$ tall, so its diagonals have slope $\pm\dfrac{4}{10} = \pm\dfrac25 \checkmark$
+
+**Example D (equation from the definition).** A hyperbola has foci $(\pm 5, 0)$ and passes through $\left(5, \tfrac{16}{3}\right)$. Find its equation.
+- **Distances to the foci:** $d_1 = \tfrac{16}{3}$ (straight up from the focus $(5, 0)$); $d_2 = \sqrt{10^2 + \left(\tfrac{16}{3}\right)^2} = \sqrt{100 + \tfrac{256}{9}} = \sqrt{\tfrac{1156}{9}} = \tfrac{34}{3}$.
+- **Use $|d_1 - d_2| = 2a$:** $\tfrac{34}{3} - \tfrac{16}{3} = 6$, so $a = 3$.
+- **Find $b$:** $b^2 = c^2 - a^2 = 25 - 9 = 16$.
+- **Answer:** $\dfrac{x^2}{9} - \dfrac{y^2}{16} = 1$ (foci on the $x$-axis: horizontal).
+- **Check:** $\dfrac{25}{9} - \dfrac{256/9}{16} = \dfrac{25}{9} - \dfrac{16}{9} = 1 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Choosing $a$ as the larger denominator.** That rule is for ellipses. For a hyperbola $a^2$ is under the *positive* term, whichever is larger.
+- **Subtracting to find $c$.** $c^2 = a^2 + b^2$: the foci lie beyond the vertices. If your $c$ came out smaller than $a$, you used the ellipse formula.
+- **Flipping the asymptote slope.** The slope is always (box height)/(box width): $\dfrac ba$ for a horizontal hyperbola, $\dfrac ab$ for a vertical one. Draw the box and you cannot get it wrong.
+- **Letting a branch cross an asymptote or close up.** Each branch starts at its vertex, bends outward, and approaches the asymptotes without touching; the two branches never meet.
+- **Dropping the absolute value in the definition.** $|d_1 - d_2| = 2a$: the point on the right branch is closer to the right focus, and the point on the left branch is closer to the left one, so the difference flips sign between branches.
+[/box]
+
+Section 4. **Practice**
+
+Give exact values; for each hyperbola give the vertices, foci and asymptotes unless the question says otherwise.
+(a) $\dfrac{x^2}{49} - \dfrac{y^2}{36} = 1$
+(b) $\dfrac{y^2}{25} - \dfrac{x^2}{144} = 1$
+(c) Sketch $4x^2 - y^2 = 16$, showing the central box, the asymptotes, the vertices and the foci.
+(d) Write the equation of the hyperbola with vertices $(\pm 6, 0)$ and foci $(\pm 10, 0)$.
+(e) Write the equation of the hyperbola with vertices $(0, \pm 1)$ and asymptotes $y = \pm\dfrac13 x$, and give its foci.
+(f) A hyperbola has foci $(0, \pm 13)$, and for every point on it the difference of the distances to the foci is $24$. Write its equation.
+(g) Write the equation of the conjugate of $\dfrac{x^2}{9} - \dfrac{y^2}{4} = 1$, and state two things the two hyperbolas have in common.
+(h) Two listening posts are at $A(-5, 0)$ and $B(5, 0)$, in kilometers. An explosion is heard at $B$ about $23.5$ seconds before it is heard at $A$. Sound travels $0.34$ km/s. Write the equation of the curve on which the explosion must lie, say which branch it is on, and — if the explosion was also known to be due north of $B$ — find its position.
+
+Answer Key
+
+4. (a) Positive $x^2$: horizontal, $a = 7$, $b = 6$, $c = \sqrt{49 + 36} = \sqrt{85}$. **Answer:** vertices $(\pm 7, 0)$; foci $(\pm\sqrt{85}, 0)$; asymptotes $y = \pm\dfrac67 x$
+  (b) Positive $y^2$: vertical, $a = 5$, $b = 12$, $c = 13$. **Answer:** vertices $(0, \pm 5)$; foci $(0, \pm 13)$; asymptotes $y = \pm\dfrac{5}{12}x$
+  (c) $\dfrac{x^2}{4} - \dfrac{y^2}{16} = 1$: $a = 2$, $b = 4$, $c = \sqrt{20} = 2\sqrt5 \approx 4.47$. Box corners $(\pm 2, \pm 4)$, asymptotes $y = \pm 2x$. **Answer:** vertices $(\pm 2, 0)$, foci $(\pm 2\sqrt5, 0)$, asymptotes $y = \pm 2x$ (sketch below)
+  (d) $a = 6$, $c = 10$, $b^2 = 100 - 36 = 64$. **Answer:** $\dfrac{x^2}{36} - \dfrac{y^2}{64} = 1$
+  (e) Vertical with $a = 1$; slope $\dfrac ab = \dfrac13$ gives $b = 3$; $c^2 = 1 + 9 = 10$. **Answer:** $y^2 - \dfrac{x^2}{9} = 1$; foci $(0, \pm\sqrt{10})$
+  (f) $2a = 24$, $a = 12$; $c = 13$; $b^2 = 169 - 144 = 25$; foci on the $y$-axis. **Answer:** $\dfrac{y^2}{144} - \dfrac{x^2}{25} = 1$
+  (g) Swap the signs: **Answer:** $\dfrac{y^2}{4} - \dfrac{x^2}{9} = 1$. Both have the central box with corners $(\pm 3, \pm 2)$, the same asymptotes $y = \pm\dfrac23 x$, and the same focal radius $c = \sqrt{13}$ (the first has foci $(\pm\sqrt{13}, 0)$, the second $(0, \pm\sqrt{13})$)
+  (h) The explosion is $0.34 \times 23.5 \approx 8$ km closer to $B$ than to $A$: $|d_1 - d_2| = 8 = 2a$, so $a = 4$; $c = 5$; $b^2 = 25 - 16 = 9$. It is closer to $B$, so it lies on the right branch. Due north of $B$ means $x = 5$: $\dfrac{25}{16} - \dfrac{y^2}{9} = 1$, $\dfrac{y^2}{9} = \dfrac{9}{16}$, $y = \dfrac94$. **Answer:** $\dfrac{x^2}{16} - \dfrac{y^2}{9} = 1$, right branch; the explosion was at $(5, 2.25)$, i.e. $2.25$ km north of $B$. Check: distances $2.25$ and $\sqrt{100 + 5.0625} = 10.25$, difference $8 \checkmark$
+  Sketch for (c):
+
+[graph]
+x: -6 to 6
+y: -8 to 8
+step: 2
+size: 1.4in
+y = 2x [gray, dashed]
+y = -2x [gray, dashed]
+y = 4 sqrt(x^2/4 - 1)
+y = -4 sqrt(x^2/4 - 1)
+point (2, 0)
+point (-2, 0)
+point (4.472, 0)
+point (-4.472, 0)
+[/graph]

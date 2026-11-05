@@ -1,0 +1,117 @@
+PC.3.7 — Exponential and Logarithmic Inequalities
+Precalculus · Unit 3: Exponential and Logarithmic Functions · CED 2.13 (no uploaded book section)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.3.7, map: precalculus, unit: 3, title: Exponential and Logarithmic Inequalities, sources: none uploaded; CED 2.13, standards: AP Precalculus 2.13, prereqs: A2.6.6; A2.6.7, next: PC.3.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **exponential inequality** has the variable in an exponent, such as $3^{2x-1} > 27$; a **logarithmic inequality** has the variable inside a logarithm, such as $\log_2(x - 3) \le 4$.
+
+Its **solution set** is every real number that makes it true, written as an inequality ($3 < x \le 19$) or in **interval notation** ($(3, 19]$; a parenthesis excludes an endpoint, a bracket includes it).
+
+A function is **increasing** if bigger inputs always give bigger outputs, and **decreasing** if bigger inputs always give smaller outputs. A function that is always increasing or always decreasing is **monotonic** (one-to-one).
+
+The **domain** of $\log_b u$ is $u > 0$: a logarithm is defined only for positive arguments.
+[/box]
+
+[box: Key idea]
+Exponential and logarithmic functions never turn around, so an inequality between outputs becomes an inequality between inputs — keeping or reversing the sign according to the base.
+
+**Monotonicity rules** (for $b > 0$, $b \ne 1$):
+- $b > 1$: $b^x$ and $\log_b x$ are **increasing**, so $b^u < b^v \iff u < v$ and $\log_b u < \log_b v \iff u < v$ (with $u > 0$). **Keep** the sign.
+- $0 < b < 1$: $b^x$ and $\log_b x$ are **decreasing**, so $b^u < b^v \iff u > v$ and $\log_b u < \log_b v \iff u > v$ (with $v > 0$). **Reverse** the sign.
+
+**To solve an exponential inequality:**
+(1) Isolate the power ($c \cdot b^{f(x)} > d$ becomes $b^{f(x)} > \frac{d}{c}$, with $c > 0$).
+(2) If both sides are powers of one base, compare exponents by the rule above. Otherwise take $\ln$ (or $\log$) of both sides; both sides are positive and $\ln$ is increasing, so the sign stays.
+(3) Bring the exponent down: $f(x)\ln b > \ln\frac{d}{c}$. Divide by $\ln b$ — and **reverse the sign if $\ln b < 0$**, that is, if $0 < b < 1$.
+
+**To solve a logarithmic inequality:**
+(1) Write down the domain: every argument $> 0$.
+(2) Combine logs into one (product and quotient properties) and isolate it: $\log_b u < c$.
+(3) Exponentiate: for $b > 1$, $\log_b u < c \iff 0 < u < b^{c}$; for $0 < b < 1$, $\log_b u < c \iff u > b^{c}$.
+(4) Solve, then **intersect with the domain** from step (1).
+[/box]
+
+[box gold: Two places the sign flips]
+The sign reverses when you drop a base between $0$ and $1$, and when you divide by a negative number such as $\ln 0.85 \approx -0.163$. It never reverses just because you took $\ln$ of both sides.
+[/box]
+
+[box gray: Connections]
+Builds on A2.6.6 Solving Exponential Equations and A2.6.7 Solving Logarithmic Equations: the equation gives the boundary, monotonicity gives the side. Leads to PC.3.8 Logistic Functions and Models and to every "when is the amount above (or below) a level?" question in modeling, including PC.3.6's logarithmic scales.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (same base on both sides).** Solve (i) $3^{2x-1} > 27$ and (ii) $\left(\frac{1}{2}\right)^{x+1} \ge 8$.
+- **(i) Rewrite with base 3:** $3^{2x-1} > 3^{3}$. The base $3 > 1$, so keep the sign: $2x - 1 > 3$, so $x > 2$.
+- **(ii) Rewrite with base $\frac{1}{2}$:** $8 = 2^3 = \left(\frac{1}{2}\right)^{-3}$, so $\left(\frac{1}{2}\right)^{x+1} \ge \left(\frac{1}{2}\right)^{-3}$. The base is less than $1$, so reverse: $x + 1 \le -3$, so $x \le -4$.
+- **Answer:** (i) $(2, \infty)$; (ii) $(-\infty, -4]$.
+- **Check:** (ii) $x = -5$: $\left(\frac{1}{2}\right)^{-4} = 16 \ge 8$ ✓; $x = 0$: $\frac{1}{2} \ge 8$ is false ✓ — the solution is on the correct side.
+
+**Example B (taking logs; a decreasing model in context).** A medicine's level in the blood is $200(0.85)^t$ mg after $t$ hours. When is it below $50$ mg? Also solve $5(1.08)^t > 12$.
+- **Isolate the power:** $200(0.85)^t < 50$ gives $0.85^t < 0.25$.
+- **Take $\ln$ of both sides (sign stays):** $t\ln 0.85 < \ln 0.25$.
+- **Divide by $\ln 0.85 \approx -0.1625 < 0$ (sign flips):** $t > \dfrac{\ln 0.25}{\ln 0.85} \approx 8.53$. The level is below $50$ mg after about $8.53$ hours.
+- **Growth case:** $1.08^t > 2.4$; $t\ln 1.08 > \ln 2.4$; $\ln 1.08 > 0$, so $t > \dfrac{\ln 2.4}{\ln 1.08} \approx 11.38$.
+- **Check:** $200(0.85)^8 \approx 54.5 > 50$ and $200(0.85)^9 \approx 46.3 < 50$ ✓; $5(1.08)^{11} \approx 11.66 < 12$ and $5(1.08)^{12} \approx 12.59 > 12$ ✓
+
+The graph shows $y = 200(0.85)^t$ dropping below the line $y = 50$ at $t \approx 8.53$; the solution is the part of the $t$-axis to the right of that crossing.
+
+[graph]
+x: 0 to 16
+y: 0 to 220
+xstep: 2
+ystep: 20
+xlabel: t
+y = 200(0.85)^x [label: $200(0.85)^t$]
+y = 50 [red, dashed, label: $y = 50$]
+point (8.53, 50)
+[/graph]
+
+**Example C (logarithmic inequalities with the domain).** Solve (i) $\log_2(x - 3) \le 4$ and (ii) $\log_{1/3}(2x + 1) > -2$.
+- **(i) Domain:** $x - 3 > 0$, so $x > 3$. **Exponentiate** (base $2 > 1$, keep): $x - 3 \le 2^4 = 16$, so $x \le 19$. **Intersect:** $3 < x \le 19$.
+- **(ii) Domain:** $2x + 1 > 0$, so $x > -\frac{1}{2}$. **Exponentiate** (base $\frac{1}{3} < 1$, reverse): $2x + 1 < \left(\frac{1}{3}\right)^{-2} = 9$, so $x < 4$. **Intersect:** $-\frac{1}{2} < x < 4$.
+- **Answer:** (i) $(3, 19]$; (ii) $\left(-\frac{1}{2}, 4\right)$.
+- **Check:** (i) $x = 19$: $\log_2 16 = 4 \le 4$ ✓ (ii) $x = 1$: $\log_{1/3} 3 = -1 > -2$ ✓ and $x = 5$: $\log_{1/3} 11 \approx -2.18$, not $> -2$ ✓
+
+**Example D (two logs — the domain removes solutions).** Solve $\log x + \log(x - 3) < 1$.
+- **Domain:** $x > 0$ and $x - 3 > 0$, so $x > 3$.
+- **Combine and exponentiate:** $\log\left[x(x - 3)\right] < 1$, so $x^2 - 3x < 10$ (base $10 > 1$, keep).
+- **Solve the quadratic inequality:** $x^2 - 3x - 10 < 0$, $(x - 5)(x + 2) < 0$, so $-2 < x < 5$.
+- **Intersect with the domain:** $3 < x < 5$. (The values $-2 < x \le 3$ solve the quadratic but make a logarithm undefined.)
+- **Check:** $x = 4$: $\log 4 + \log 1 = 0.602 < 1$ ✓; $x = 6$: $\log 18 \approx 1.26$, not $< 1$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Keeping the sign with a base less than 1.** $\left(\frac{1}{2}\right)^{x+1} \ge \left(\frac{1}{2}\right)^{-3}$ means $x + 1 \le -3$: a decreasing function reverses the order.
+- **Forgetting to flip when dividing by a negative log.** $t\ln 0.85 < \ln 0.25$ becomes $t > \frac{\ln 0.25}{\ln 0.85}$, because $\ln 0.85 < 0$.
+- **Dropping the domain.** In $\log_2(x - 3) \le 4$, the answer is $3 < x \le 19$, not $x \le 19$: for $x \le 3$ the log does not exist.
+- **Taking logs before isolating the power.** $\ln(200 \cdot 0.85^t) \ne 200\,t\ln 0.85$. Divide by $200$ first (or use $\ln 200 + t\ln 0.85$).
+- **Reporting only the boundary.** $t = 8.53$ solves the *equation*; the inequality's answer is the whole interval $t > 8.53$.
+[/box]
+
+Section 4. **Practice**
+
+Solve each inequality. Give exact answers when the bases match and decimal answers to two places otherwise; write each solution set as an inequality.
+(a) $2^{x+3} \le 32$
+(b) $\left(\frac{1}{3}\right)^{2x} > 81$
+(c) $7(1.05)^t \ge 10$
+(d) $2^x > 3^{x-1}$
+(e) $\log_3(2x - 1) < 2$
+(f) $\log_{0.5}(x + 4) \ge -3$
+(g) $\ln x + \ln(x + 4) \le \ln 12$
+(h) A car bought for \$28,000 loses $15\%$ of its value each year, so its value is $28{,}000(0.85)^t$ dollars after $t$ years. For which $t$ is it worth less than \$10,000? Which is the first whole year in which it is worth less than \$10,000?
+
+Answer Key
+
+4. (a) $2^{x+3} \le 2^5$; base $2 > 1$, keep: $x + 3 \le 5$. **Answer:** $x \le 2$. Check: $x = 2$ gives $32 \le 32$ ✓
+  (b) $81 = 3^4 = \left(\frac{1}{3}\right)^{-4}$, so $\left(\frac{1}{3}\right)^{2x} > \left(\frac{1}{3}\right)^{-4}$; base $< 1$, reverse: $2x < -4$. **Answer:** $x < -2$. Check: $x = -3$ gives $\left(\frac{1}{3}\right)^{-6} = 729 > 81$ ✓
+  (c) $1.05^t \ge \frac{10}{7}$; $t\ln 1.05 \ge \ln\frac{10}{7}$; $\ln 1.05 > 0$, so $t \ge \dfrac{\ln(10/7)}{\ln 1.05} \approx 7.31$. **Answer:** $t \ge 7.31$
+  (d) Take $\ln$: $x\ln 2 > (x - 1)\ln 3$, so $x\ln 2 - x\ln 3 > -\ln 3$, i.e. $x(\ln 2 - \ln 3) > -\ln 3$. Since $\ln 2 - \ln 3 < 0$, dividing reverses the sign: $x < \dfrac{-\ln 3}{\ln 2 - \ln 3} = \dfrac{\ln 3}{\ln 3 - \ln 2} \approx 2.71$. **Answer:** $x < 2.71$. Check: $x = 0$: $1 > \frac{1}{3}$ ✓; $x = 3$: $8 > 9$ is false ✓
+  (e) Domain $2x - 1 > 0$, $x > \frac{1}{2}$. Base $3 > 1$: $2x - 1 < 3^2 = 9$, so $x < 5$. **Answer:** $\frac{1}{2} < x < 5$
+  (f) Domain $x > -4$. Base $0.5 < 1$, reverse: $x + 4 \le 0.5^{-3} = 8$, so $x \le 4$. **Answer:** $-4 < x \le 4$. Check: $x = 4$: $\log_{0.5} 8 = -3 \ge -3$ ✓
+  (g) Domain $x > 0$ (then $x + 4 > 0$ too). $\ln[x(x + 4)] \le \ln 12$; $\ln$ is increasing: $x^2 + 4x - 12 \le 0$, $(x + 6)(x - 2) \le 0$, $-6 \le x \le 2$. Intersect with $x > 0$. **Answer:** $0 < x \le 2$
+  (h) $28000(0.85)^t < 10000 \Rightarrow 0.85^t < \frac{10}{28} \Rightarrow t\ln 0.85 < \ln\frac{10}{28} \Rightarrow t > \dfrac{\ln(10/28)}{\ln 0.85} \approx 6.34$ (sign flipped: $\ln 0.85 < 0$). Check: $t = 6$: \$10,560.19; $t = 7$: \$8976.16 ✓ **Answer:** $t > 6.34$ years; the first whole year is $t = 7$.

@@ -1,0 +1,102 @@
+PC.2.5 — Equivalent Forms of Polynomial and Rational Expressions
+Precalculus · Unit 2: Polynomial and Rational Functions · no section linked · Stewart-PC §3.3 · Blitzer-PC §10.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.2.5, map: precalculus, unit: 2, title: Equivalent Forms of Polynomial and Rational Expressions, sources: none uploaded; CED 1.11; Division Algorithm from Stewart-PC §3.3 (p. 275); Binomial Theorem from Blitzer-PC §10.5 (pp. 1087–1089), standards: AP Precalculus 1.11, prereqs: PC.2.2; A2.9.6, next: PC.2.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Two expressions are **equivalent** if they give the same output for every input in their common domain; an **equivalent form** is a rewriting of the same function. For a polynomial, **standard form** lists terms in descending powers, $a_n x^n + \dots + a_1 x + a_0$; **factored form** writes it as a product of linear and irreducible quadratic factors, like $2(x + 1)^2(x - 3)$. For a rational function, standard form has both numerator and denominator expanded, and factored form has both factored. The **Division Algorithm** (Stewart): for polynomials $P$ and $D \ne 0$ there are unique polynomials $Q$ (the **quotient**) and $R$ (the **remainder**, $0$ or of lower degree than $D$) with
+$$P(x) = D(x)\,Q(x) + R(x), \qquad\text{that is}\qquad \frac{P(x)}{D(x)} = Q(x) + \frac{R(x)}{D(x)}$$
+The right-hand version is the **quotient-plus-remainder form**. The **Binomial Theorem** expands $(a + b)^n$; its coefficients $\dbinom{n}{k}$ are the rows of **Pascal's triangle** (A2.9.6).
+[/box]
+
+[box: Key idea]
+No single form shows everything. Pick the form whose structure answers the question, and convert when you need another one.
+
+| Form | What it shows at a glance |
+|:---|:---|
+| Polynomial, standard | degree and leading term (end behavior), constant term ($y$-intercept) |
+| Polynomial, factored | real zeros and their multiplicities ($x$-intercepts, cross or touch) |
+| Polynomial, $a(x - h)^n + k$ | a transformation of $y = x^n$; the point $(h, k)$ |
+| Rational, factored | zeros, holes (common factors), vertical asymptotes |
+| Rational, standard | leading terms (horizontal asymptote), $y$-intercept (ratio of constant terms) |
+| Rational, quotient + remainder | slant asymptote or end-behavior polynomial $Q(x)$; where the graph meets a horizontal asymptote ($R(x) = 0$); for $\dfrac{c}{x - h} + k$, a transformation of $\dfrac1x$ |
+
+To move between forms:
+(1) **Factored → standard:** multiply out; use the Binomial Theorem for a power such as $(x - 2)^4$.
+(2) **Standard → factored:** GCF, grouping, special products, the Rational Root Theorem and synthetic division (Algebra II).
+(3) **Rational → quotient + remainder:** long division of numerator by denominator; keep dividing until the remainder's degree is below the divisor's.
+(4) **Check** every conversion by substituting one convenient $x$ into both forms.
+[/box]
+
+[box gold: The remainder tells you where the graph meets its asymptote]
+In $r(x) = Q(x) + \dfrac{R(x)}{D(x)}$, the graph is on its asymptote $y = Q(x)$ exactly where $R(x) = 0$, above it where $\dfrac{R(x)}{D(x)} > 0$, and below it where that fraction is negative.
+[/box]
+
+[box gray: Connections]
+Builds on PC.2.2 End Behavior and Limit Notation (slant asymptotes by division) and A2.9.6 The Binomial Theorem. Leads to PC.2.6 Writing Functions from Verbal Descriptions and PC.2.7 Selecting and Building Function Models, and to partial fractions and limits in Calculus.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a polynomial in two forms).** For $P(x) = 2(x + 1)^2(x - 3)$, read what the factored form shows, then convert to standard form and read the rest.
+- **Factored form shows:** zeros $-1$ (multiplicity $2$: touches) and $3$ (multiplicity $1$: crosses).
+- **Convert:** $(x + 1)^2(x - 3) = (x^2 + 2x + 1)(x - 3) = x^3 - x^2 - 5x - 3$, so
+  $$P(x) = 2x^3 - 2x^2 - 10x - 6$$
+- **Standard form shows:** leading term $2x^3$, so $\lim_{x \to -\infty} P(x) = -\infty$ and $\lim_{x \to \infty} P(x) = \infty$; $y$-intercept $-6$.
+- **Check** ($x = 1$): $2(4)(-2) = -16$ and $2 - 2 - 10 - 6 = -16$ $\checkmark$
+
+**Example B (a rational function in three forms).** Let $r(x) = \dfrac{2x^2 + x - 6}{x^2 - x - 2}$.
+- **Factored:** $r(x) = \dfrac{(2x - 3)(x + 2)}{(x - 2)(x + 1)}$ — zeros $\tfrac32$ and $-2$; vertical asymptotes $x = 2$ and $x = -1$; no common factor, so no holes.
+- **Standard (as given):** leading terms $\dfrac{2x^2}{x^2}$ give the horizontal asymptote $y = 2$; constant terms give $r(0) = \dfrac{-6}{-2} = 3$.
+- **Quotient + remainder:** $2(x^2 - x - 2) = 2x^2 - 2x - 4$, and $(2x^2 + x - 6) - (2x^2 - 2x - 4) = 3x - 2$, so
+  $$r(x) = 2 + \frac{3x - 2}{x^2 - x - 2}$$
+  The graph meets $y = 2$ only where $3x - 2 = 0$: at $x = \tfrac23$.
+- **Check:** $r\left(\tfrac23\right) = \dfrac{\tfrac89 + \tfrac23 - 6}{\tfrac49 - \tfrac23 - 2} = \dfrac{-40/9}{-20/9} = 2$ $\checkmark$
+
+**Example C (quotient form as a transformation).** Rewrite $r(x) = \dfrac{3x - 1}{x - 2}$ to show it is a transformation of $y = \dfrac1x$.
+- **Divide:** $3x - 1 = 3(x - 2) + 5$, so $r(x) = 3 + \dfrac{5}{x - 2}$.
+- **Read it:** the graph of $y = \dfrac5x$ (a vertical stretch of $\dfrac1x$ by $5$) shifted $2$ right and $3$ up: vertical asymptote $x = 2$, horizontal asymptote $y = 3$.
+- **Check** ($x = 3$): $\dfrac{8}{1} = 8$ and $3 + \dfrac51 = 8$ $\checkmark$
+
+**Example D (the Binomial Theorem between forms).** Write $P(x) = (x - 2)^4 - 16$ in standard and factored form, and say what each form shows.
+- **Transformed form shows:** $y = x^4$ shifted $2$ right and $16$ down, so the lowest point is $(2, -16)$.
+- **Standard form** (Pascal's row $1, 4, 6, 4, 1$):
+  $$(x - 2)^4 = x^4 - 4(2)x^3 + 6(4)x^2 - 4(8)x + 16$$
+  so $P(x) = x^4 - 8x^3 + 24x^2 - 32x$: the constant term is $0$, so the graph passes through the origin.
+- **Factored form** (difference of squares in $(x - 2)^2$): $P(x) = \left[(x - 2)^2 - 4\right]\left[(x - 2)^2 + 4\right] = x(x - 4)(x^2 - 4x + 8)$. The real zeros are $0$ and $4$; the quadratic factor has discriminant $16 - 32 < 0$, so no others.
+- **Check** ($x = 1$): $(-1)^4 - 16 = -15$; $1 - 8 + 24 - 32 = -15$; $1(-3)(5) = -15$ $\checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading zeros from standard form or end behavior from factored form.** Use the form built for the question — or convert first.
+- **Expanding $(x - 2)^4$ as $x^4 - 16$.** A power of a sum has middle terms; use Pascal's triangle and keep the signs alternating for $(x - 2)^n$.
+- **Stopping the division too early.** In quotient-plus-remainder form the remainder's degree must be less than the divisor's.
+- **Canceling terms instead of factors.** $\dfrac{2x^2 + x - 6}{x^2 - x - 2}$ is not $\dfrac{x - 6}{-x - 2}$; only common *factors* cancel, and only after factoring.
+- **Losing a hole when converting.** Canceling a common factor changes the formula but not the domain; note the excluded value.
+[/box]
+
+Section 4. **Practice**
+
+Show the form you use and what it reveals.
+(a) Write $P(x) = -(x - 1)(x + 2)^2$ in standard form. Give its zeros, $y$-intercept and end behavior.
+(b) Write $P(x) = x^3 - 2x^2 - 9x + 18$ in factored form and give its zeros.
+(c) Write $r(x) = \dfrac{4x + 7}{x + 1}$ in quotient-plus-remainder form and describe it as a transformation of $y = \dfrac1x$.
+(d) Use factored form to find the zeros, holes and vertical asymptotes of $r(x) = \dfrac{x^2 + 3x - 4}{x^2 - 16}$.
+(e) Write $r(x) = \dfrac{x^3 - 2x^2 + 5}{x - 1}$ in quotient-plus-remainder form. What polynomial does the graph follow at its ends?
+(f) Where does the graph of $r(x) = \dfrac{2x^2 - 3x + 5}{x^2 + 1}$ cross its horizontal asymptote?
+(g) Without expanding fully, find the coefficient of $x^3$ and the $y$-intercept of $y = (2x - 1)^5$.
+(h) Three forms of one function are $f(x) = \dfrac{x^2 - 4}{x - 1} = \dfrac{(x - 2)(x + 2)}{x - 1} = x + 1 - \dfrac{3}{x - 1}$. Which form shows the zeros, which the slant asymptote, and which the $y$-intercept? Give each.
+
+Answer Key
+
+4. (a) $(x + 2)^2 = x^2 + 4x + 4$; $(x - 1)(x^2 + 4x + 4) = x^3 + 3x^2 - 4$. **Answer:** $P(x) = -x^3 - 3x^2 + 4$; zeros $1$ and $-2$ (double); $y$-intercept $4$; $\lim_{x \to -\infty} P(x) = \infty$, $\lim_{x \to \infty} P(x) = -\infty$.
+  (b) Group: $x^2(x - 2) - 9(x - 2) = (x - 2)(x^2 - 9)$. **Answer:** $P(x) = (x - 2)(x - 3)(x + 3)$; zeros $2, 3, -3$.
+  (c) $4x + 7 = 4(x + 1) + 3$. **Answer:** $r(x) = 4 + \dfrac{3}{x + 1}$: $y = \dfrac3x$ shifted $1$ left and $4$ up; asymptotes $x = -1$ and $y = 4$.
+  (d) $\dfrac{(x + 4)(x - 1)}{(x - 4)(x + 4)} = \dfrac{x - 1}{x - 4}$ for $x \ne -4$. **Answer:** zero $1$; hole at $\left(-4, \tfrac58\right)$ (since $\tfrac{-5}{-8} = \tfrac58$); vertical asymptote $x = 4$.
+  (e) Long division: $x^3 - 2x^2 + 5 = (x - 1)(x^2 - x - 1) + 4$. **Answer:** $r(x) = x^2 - x - 1 + \dfrac{4}{x - 1}$; the ends follow the parabola $y = x^2 - x - 1$. Check ($x = 2$): $\tfrac{8 - 8 + 5}{1} = 5$ and $4 - 2 - 1 + 4 = 5$ ✓
+  (f) $2x^2 - 3x + 5 = 2(x^2 + 1) + (3 - 3x)$, so $r(x) = 2 + \dfrac{3 - 3x}{x^2 + 1}$. The asymptote is $y = 2$, met where $3 - 3x = 0$. **Answer:** at $x = 1$, the point $(1, 2)$. Check: $r(1) = \tfrac{4}{2} = 2$ ✓
+  (g) The $x^3$ term is $\dbinom52(2x)^3(-1)^2 = 10 \cdot 8x^3 = 80x^3$; the constant term is $(-1)^5 = -1$. **Answer:** coefficient $80$; $y$-intercept $-1$.
+  (h) Factored form: zeros $2$ and $-2$. Quotient-plus-remainder form: slant asymptote $y = x + 1$. Standard form: $f(0) = \dfrac{-4}{-1} = 4$. **Answer:** zeros $\pm 2$ (factored); slant asymptote $y = x + 1$ (quotient + remainder); $y$-intercept $4$ (standard).

@@ -1,0 +1,191 @@
+A2.12.1 — Angles in Standard Position and Coterminal Angles
+Algebra II · Unit 12: Introduction to Trigonometry · Foerster-AT §13-2 · Blitzer-PC §4.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.12.1, map: algebra-2, unit: 12, title: Angles in Standard Position and Coterminal Angles, sources: Foerster-AT §13-2 (pp. 711–715: degrees and rotation only); Blitzer-PC §4.1 (pp. 518–520: vocabulary and minutes-seconds), standards: AP Precalculus 3.2 Sine Cosine and Tangent; TEKS P.2A, prereqs: GE.1.5, next: A2.12.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In trigonometry an angle is a **rotation**: a ray turns about its endpoint, the **vertex**, from a starting position, the **initial side**, to a final position, the **terminal side**. The turning is measured in **degrees**: one full revolution is $360°$, so $1°$ is $\tfrac{1}{360}$ of a revolution. Angles are usually named by Greek letters — $\theta$ (theta), $\alpha$, $\beta$, $\phi$.
+An angle is in **standard position** when its vertex is at the origin and its initial side lies along the positive $x$-axis. (Foerster labels the axes $u$ and $v$, saving $x$ and $y$ for later; the picture is the same.) A **positive** angle is measured **counterclockwise** from the initial side, a **negative** angle **clockwise**.
+An angle **lies in a quadrant** when its terminal side does; if the terminal side falls on an axis, the angle is **quadrantal** (Blitzer's term) and lies in no quadrant.
+Two angles in standard position are **coterminal** when their terminal sides coincide ("terminate at the same place").
+A fraction of a degree can be written in **minutes** and **seconds**: $1' = \tfrac{1}{60}°$ and $1'' = \tfrac{1}{60}' = \tfrac{1}{3600}°$. The notation $31°47'12''$ is read "31 degrees, 47 minutes, 12 seconds."
+[/box]
+
+[box: Key idea]
+Because an angle is a rotation, its measure is not limited to $0°$–$180°$ as in geometry. A ray can turn more than once ($493°$ is one revolution and $133°$ more) or turn backward ($-227°$ is $227°$ clockwise). All three of $133°$, $493°$ and $-227°$ end at the same terminal side: they are coterminal — different angles (a third of a turn is not a turn and a third) that *point* the same way, so everything that depends on the terminal side (the trigonometric functions, next lessons) is the same for all three. Coterminal angles differ by a whole number of revolutions, so (Foerster)
+$$\phi \text{ and } \theta \text{ are coterminal} \iff \phi = \theta + 360n° \text{ for some integer } n.$$
+To sketch an angle and name its quadrant:
+(1) If $\theta$ is $360°$ or more, or negative, add or subtract multiples of $360°$ until the result lies in $0° \le \theta_c < 360°$. This coterminal angle $\theta_c$ ends at the same place (for a large angle, divide by $360$: the remainder is $\theta_c$).
+(2) Locate $\theta_c$: between $0°$ and $90°$ is Quadrant I, $90°$–$180°$ Quadrant II, $180°$–$270°$ Quadrant III, $270°$–$360°$ Quadrant IV. Exactly $0°$, $90°$, $180°$ or $270°$ is quadrantal: the terminal side is the positive $x$-, positive $y$-, negative $x$- or negative $y$-axis.
+(3) Draw the terminal side from the origin and mark the rotation with an arrow from the positive $x$-axis — counterclockwise for a positive angle, clockwise for a negative one, with extra loops for extra revolutions.
+**Minutes and seconds.** To convert $D°M'S''$ to decimal degrees, add $D + \dfrac{M}{60} + \dfrac{S}{3600}$. To go the other way, the whole part is $D$; multiply the fraction by $60$ to get minutes, and the new fraction by $60$ to get seconds.
+[/box]
+
+The three coterminal angles $133°$, $-227°$ and $493°$ (Foerster's Figure 13-2c):
+
+[figure]
+size: small
+labels: off
+point O (0,0) [hidden]
+point X1 (-3,0) [hidden]
+point X2 (3,0) [hidden]
+point Y1 (0,-3) [hidden]
+point Y2 (0,3) [hidden]
+line X1 X2 [gray]
+line Y1 Y2 [gray]
+point P from O 2.6 at 133 [hidden]
+ray O P [navy, thick]
+arc O radius 0.9 from 0 to 133 [navy, nocenter]
+text (0.6, 1.3) $133°$
+text (3.3, -0.3) $x$
+text (0.3, 3.3) $y$
+[/figure]
+
+[figure]
+size: small
+labels: off
+point O (0,0) [hidden]
+point X1 (-3,0) [hidden]
+point X2 (3,0) [hidden]
+point Y1 (0,-3) [hidden]
+point Y2 (0,3) [hidden]
+line X1 X2 [gray]
+line Y1 Y2 [gray]
+point P from O 2.6 at 133 [hidden]
+ray O P [navy, thick]
+arc O radius 0.9 from 133 to 360 [red, nocenter]
+text (1.0, -1.3) $-227°$
+[/figure]
+
+[figure]
+size: small
+labels: off
+point O (0,0) [hidden]
+point X1 (-3,0) [hidden]
+point X2 (3,0) [hidden]
+point Y1 (0,-3) [hidden]
+point Y2 (0,3) [hidden]
+line X1 X2 [gray]
+line Y1 Y2 [gray]
+point P from O 2.6 at 133 [hidden]
+ray O P [navy, thick]
+arc O radius 0.7 from 0 to 360 [green, nocenter]
+arc O radius 1.1 from 0 to 133 [green, nocenter]
+text (0.9, 1.6) $493°$
+[/figure]
+
+
+[box gray: Connections]
+Builds on GE.1.5 Measuring and Classifying Angles (degrees, acute to straight). Leads to A2.12.3 Trigonometric Functions of General Angles, which uses the quadrant and a reference angle of $\theta$, and to PC.4.2 Radian Measure, where Foerster's arc length $x = 2\pi n$ replaces $360n°$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (sketching; naming the quadrant).** Sketch in standard position and name the quadrant: (i) $150°$; (ii) $-60°$; (iii) $405°$.
+
+[figure]
+size: small
+labels: off
+point O (0,0) [hidden]
+point X1 (-3,0) [hidden]
+point X2 (3,0) [hidden]
+point Y1 (0,-3) [hidden]
+point Y2 (0,3) [hidden]
+line X1 X2 [gray]
+line Y1 Y2 [gray]
+point P from O 2.6 at 150 [hidden]
+ray O P [navy, thick]
+arc O radius 0.9 from 0 to 150 [navy, nocenter]
+text (0.5, 1.3) $150°$
+text (-2.4, 2.6) (i)
+[/figure]
+
+[figure]
+size: small
+labels: off
+point O (0,0) [hidden]
+point X1 (-3,0) [hidden]
+point X2 (3,0) [hidden]
+point Y1 (0,-3) [hidden]
+point Y2 (0,3) [hidden]
+line X1 X2 [gray]
+line Y1 Y2 [gray]
+point P from O 2.6 at 300 [hidden]
+ray O P [navy, thick]
+arc O radius 0.9 from 300 to 360 [red, nocenter]
+text (1.9, -0.75) $-60°$
+text (-2.4, 2.6) (ii)
+[/figure]
+
+[figure]
+size: small
+labels: off
+point O (0,0) [hidden]
+point X1 (-3,0) [hidden]
+point X2 (3,0) [hidden]
+point Y1 (0,-3) [hidden]
+point Y2 (0,3) [hidden]
+line X1 X2 [gray]
+line Y1 Y2 [gray]
+point P from O 2.6 at 45 [hidden]
+ray O P [navy, thick]
+arc O radius 0.7 from 0 to 360 [green, nocenter]
+arc O radius 1.1 from 0 to 45 [green, nocenter]
+text (1.9, 0.6) $405°$
+text (-2.4, 2.6) (iii)
+[/figure]
+
+- **(i)** $150°$ is between $90°$ and $180°$: counterclockwise past the positive $y$-axis, $30°$ short of the negative $x$-axis — **Quadrant II.**
+- **(ii)** Negative: turn clockwise $60°$ from the positive $x$-axis, ending below it. Coterminal with $-60° + 360° = 300°$ — **Quadrant IV.**
+- **(iii)** $405° = 360° + 45°$: one full turn, then $45°$ more — draw a loop and end $45°$ above the positive $x$-axis. **Quadrant I.**
+- **Check:** each coterminal angle in $[0°, 360°)$ — $150°$, $300°$, $45°$ — falls in the quadrant named ✓
+
+**Example B (finding coterminal angles).** (i) Find a positive and a negative angle coterminal with $215°$. (ii) Find the angle between $0°$ and $360°$ coterminal with $1130°$, and with $-500°$.
+- **(i) Add and subtract one revolution:** $215° + 360° = 575°$ and $215° - 360° = -145°$. (Any $215° + 360n°$ works.)
+- **(ii) Divide out full turns:** $1130 \div 360 = 3$ remainder $50$, so $1130° = 3(360°) + 50°$: the coterminal angle is $50°$. For $-500°$ add revolutions until the result is positive: $-500° + 360° = -140°$, then $-140° + 360° = 220°$.
+- **Check:** $575 - 215 = 360$; $215 - (-145) = 360$; $1130 - 50 = 3 \cdot 360$; $220 - (-500) = 2 \cdot 360$ ✓
+
+**Example C (large and negative angles; quadrantal angles).** Name the quadrant of (i) $-1000°$; (ii) $540°$; (iii) $-990°$.
+- **(i)** $-1000° + 3(360°) = -1000° + 1080° = 80°$: **Quadrant I.**
+- **(ii)** $540° - 360° = 180°$: the terminal side is the negative $x$-axis. **Quadrantal**, in no quadrant.
+- **(iii)** $-990° + 3(360°) = 90°$: the terminal side is the positive $y$-axis. **Quadrantal.**
+- **Check:** each result is in $[0°, 360°)$ and differs from the original by a multiple of $360°$ ✓
+
+**Example D (minutes and seconds).** Write (i) $31°47'12''$ in decimal degrees; (ii) $24.65°$ in degrees, minutes and seconds.
+- **(i) Add the parts:** $31 + \dfrac{47}{60} + \dfrac{12}{3600} = 31 + 0.78333 + 0.00333 = 31.7867°$.
+- **(ii) Peel off the whole degrees:** $24°$ with $0.65°$ left; $0.65 \times 60 = 39'$ exactly, so the seconds are $0''$: $24°39'$.
+- **Check:** (ii) $24 + 39/60 = 24.65$ ✓; (i) $0.7867 \times 60 = 47.2'$ and $0.2' \times 60 = 12''$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Negative means clockwise.** $-60°$ turns clockwise, into Quadrant IV — not counterclockwise.
+- **Reducing by $180°$.** Coterminal angles differ by multiples of $360°$: $540°$ matches $180°$, not $0°$.
+- **Stopping at a negative remainder.** $-500° + 360° = -140°$; add $360°$ again to get $220°$.
+- **Treating minutes as decimals.** $31°47'$ is $31 + 47/60 = 31.78°$, not $31.47°$.
+[/box]
+
+Section 4. **Practice**
+
+Show the multiple of $360°$ you add or subtract.
+(a) Sketch in standard position and name the quadrant: $200°$, $-120°$, $390°$.
+(b) Find a positive angle and a negative angle coterminal with $70°$.
+(c) Find the angle between $0°$ and $360°$ coterminal with $870°$ and with $-225°$.
+(d) Name the quadrant of $1234°$ and of $-800°$.
+(e) Which of $300°$, $-90°$, $720°$, $135°$ are quadrantal? Name the axis for each one that is.
+(f) Write $52°15'36''$ in decimal degrees.
+(g) Write $118.425°$ in degrees, minutes and seconds.
+(h) A wheel turns $2.25$ revolutions clockwise. Through how many degrees has a spoke turned? Where does it end?
+
+Answer Key
+
+4. (a) $200°$: Quadrant III ($20°$ past the negative $x$-axis). $-120°$: clockwise; coterminal with $240°$, Quadrant III. $390° = 360° + 30°$: Quadrant I.
+  (b) $70° + 360° = 430°$; $70° - 360° = -290°$.
+  (c) $870° - 2(360°) = 150°$. $-225° + 360° = 135°$.
+  (d) $1234 - 3(360) = 1234 - 1080 = 154°$: Quadrant II. $-800 + 3(360) = 280°$: Quadrant IV.
+  (e) $-90°$ (coterminal with $270°$): negative $y$-axis. $720° = 2(360°)$: positive $x$-axis. $300°$ (QIV) and $135°$ (QII) are not quadrantal.
+  (f) $52 + \dfrac{15}{60} + \dfrac{36}{3600} = 52 + 0.25 + 0.01 = 52.26°$.
+  (g) $118°$; $0.425 \times 60 = 25.5'$, so $25'$; $0.5 \times 60 = 30''$. **Answer:** $118°25'30''$.
+  (h) Clockwise is negative: $-2.25 \times 360° = -810°$. $-810° + 3(360°) = 270°$, so the spoke ends on the negative $y$-axis (straight down) — a quadrantal position.

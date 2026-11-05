@@ -1,0 +1,136 @@
+PC.8.4 — Parametrizing Lines, Circles, and Curves
+Precalculus · Unit 8: Parametric Equations and Vector-Valued Functions · Larson-PWL §9.4 · Blitzer-PC §9.5 · Stewart-PC §8.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.8.4, map: precalculus, unit: 8, title: Parametrizing Lines Circles and Curves, sources: Larson-PWL §9.4 (p. 154: finding parametric equations for a graph); Blitzer-PC §9.5 (pp. 1016–1017: parametric equations for y = f(x); the domain caution; p. 1017 ellipse example); Stewart-PC §8.4 (pp. 628–630: reversing and speeding up a parametrization; the unit circle; line of slope 3), standards: AP Precalculus 4.4 Parametrically Defined Circles and Lines; AP Precalculus 4.7 Parametrization of Implicitly Defined Functions, prereqs: PC.8.1; PC.4.3, next: PC.8.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+To **parametrize** a curve is to write parametric equations $x = f(t)$, $y = g(t)$ whose plane curve is that curve. The equations are a **parametrization**. A curve has infinitely many (Blitzer); they differ in where the point starts, which way it goes (the **orientation**) and how fast.
+
+A **line segment** from the **initial point** $P(x_1, y_1)$ to the **terminal point** $Q(x_2, y_2)$ is the part of the line between them.
+
+A **circle** with center $(h, k)$ and radius $r$ is every point $r$ units from $(h, k)$: $(x - h)^2 + (y - k)^2 = r^2$.
+
+A relation in $x$ and $y$ that is not solved for $y$, such as $x = y^2 - 4y$ or an ellipse, defines a curve **implicitly** (AP Precalculus: an **implicitly defined function**).
+[/box]
+
+[box: Key idea]
+Build each parametrization from a picture: a starting point plus a way of moving.
+
+**Line segment from $(x_1, y_1)$ to $(x_2, y_2)$:** start at $P$ and add a fraction $t$ of the trip:
+$$x = x_1 + (x_2 - x_1)t, \qquad y = y_1 + (y_2 - y_1)t, \qquad 0 \le t \le 1$$
+$t = 0$ gives $P$, $t = 1$ gives $Q$, $t = \frac{1}{2}$ the midpoint. Letting $t$ be any real number gives the whole line. **Line through $(x_0, y_0)$ with slope $m$** (Stewart): every $1$ unit right means $m$ units up, so $x = x_0 + t$, $y = y_0 + mt$.
+
+**Circle with center $(h, k)$ and radius $r$:** the unit circle point $(\cos t, \sin t)$ (PC.4.3), stretched by $r$ and moved to $(h, k)$:
+$$x = h + r\cos t, \qquad y = k + r\sin t, \qquad 0 \le t \le 2\pi$$
+It starts at $(h + r, k)$ and goes once around **counterclockwise**; $t$ is the angle at the center (Stewart).
+
+**Graph of $y = f(x)$** (Blitzer): $x = t$, $y = f(t)$, with $t$ in the domain of $f$. For $x = g(y)$, use $y = t$, $x = g(t)$. An **ellipse** $\frac{(x - h)^2}{a^2} + \frac{(y - k)^2}{b^2} = 1$: $x = h + a\cos t$, $y = k + b\sin t$ (check: $\cos^2 t + \sin^2 t = 1$).
+
+**Controlling direction and speed:**
+- **Reverse the direction:** replace $t$ with $-t$ (and flip the interval), or start from the other end: from $Q$ to $P$ is $x = x_2 + (x_1 - x_2)t$, $y = y_2 + (y_1 - y_2)t$. For a circle, $x = h + r\cos t$, $y = k - r\sin t$ goes **clockwise**.
+- **Change the starting point:** shift the angle — $x = h + r\cos(t + \alpha)$, $y = k + r\sin(t + \alpha)$ starts at angle $\alpha$.
+- **Change the speed:** replace $t$ with $\omega t$. Then a circle takes $\frac{2\pi}{\omega}$ time units per lap, and a segment traced over $0 \le t \le T$ uses $\frac{t}{T}$ in place of $t$.
+[/box]
+
+[box gold: The substitution must reach every $x$]
+Blitzer's caution: for $y = 9 - x^2$, the choice $x = t^2$ gives only $x \ge 0$ — half the parabola. Whatever you use for $x$, it must take every value in the domain of the curve. $x = t$ always does.
+[/box]
+
+[box gray: Connections]
+Builds on PC.8.1 Parametric Equations and PC.4.3 The Unit Circle. Leads to PC.8.5 Vector-Valued Functions, PC.9.6 Parametric Equations of Conic Sections and CA.9.2 Arc Length of Parametric Curves.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a line segment: direction and timing).** Parametrize the segment from $P(-2, 5)$ to $Q(4, 1)$. Then (i) reverse it; (ii) make the trip from $P$ to $Q$ take $3$ seconds.
+
+[graph]
+x: -3 to 5
+y: 0 to 6
+size: 1.6in
+parametric x = -2 + 6t, y = 5 - 4t for 0 <= t <= 1 [arrows, dots]
+point (1, 3) [label: $t = 0.5$]
+text (-2, 5.6) $P$
+text (4.3, 1.5) $Q$
+[/graph]
+- **Change from $P$ to $Q$:** $\Delta x = 4 - (-2) = 6$ and $\Delta y = 1 - 5 = -4$.
+- **Parametrization:** $x = -2 + 6t$, $y = 5 - 4t$, $0 \le t \le 1$.
+- **(i) Reverse (start at $Q$):** $x = 4 - 6t$, $y = 1 + 4t$, $0 \le t \le 1$.
+- **(ii) Three seconds:** replace $t$ with $\frac{t}{3}$: $x = -2 + 2t$, $y = 5 - \frac{4}{3}t$, $0 \le t \le 3$.
+- **Check:** $t = 0$ gives $(-2, 5)$, $t = 1$ gives $(4, 1)$, and $t = 0.5$ gives the midpoint $(1, 3) = \left(\frac{-2 + 4}{2}, \frac{5 + 1}{2}\right)$ ✓.
+
+**Example B (a circle: start, direction and speed).** For the circle with center $(3, -1)$ and radius $2$, write (i) the standard counterclockwise parametrization; (ii) one that starts at the top, goes clockwise, and takes $4$ seconds per lap.
+
+[graph]
+x: 0 to 6
+y: -4 to 2
+size: 1.6in
+title: (i)
+parametric x = 3 + 2cos(t), y = -1 + 2sin(t) for 0 <= t <= 2pi [arrows: 3, dots]
+[/graph]
+
+[graph]
+x: 0 to 6
+y: -4 to 2
+size: 1.6in
+title: (ii)
+parametric x = 3 + 2sin(pi t/2), y = -1 + 2cos(pi t/2) for 0 <= t <= 4 [red, arrows: 3, dots]
+[/graph]
+- **(i):** $x = 3 + 2\cos t$, $y = -1 + 2\sin t$, $0 \le t \le 2\pi$ — starts at $(5, -1)$ on the right.
+- **(ii) Start at the top, clockwise:** swap the roles of sine and cosine: $x = 3 + 2\sin s$, $y = -1 + 2\cos s$ starts at $(3, 1)$ when $s = 0$ and next reaches $(5, -1)$ — to the right and down, so clockwise.
+- **(ii) Speed:** one lap means $s$ runs from $0$ to $2\pi$ while $t$ runs from $0$ to $4$, so $s = \frac{2\pi}{4}t = \frac{\pi t}{2}$:
+  $$x = 3 + 2\sin\frac{\pi t}{2}, \qquad y = -1 + 2\cos\frac{\pi t}{2}, \qquad 0 \le t \le 4$$
+- **Check:** $(x - 3)^2 + (y + 1)^2 = 4\sin^2\frac{\pi t}{2} + 4\cos^2\frac{\pi t}{2} = 4$ ✓; $t = 1$ gives $(5, -1)$, a quarter-lap clockwise from the top ✓.
+
+**Example C (graphs and relations).** Parametrize (i) $y = x^3 - 2x$ for $-1 \le x \le 2$, traced left to right and then right to left; (ii) $x = y^2 - 4y$.
+- **(i) Left to right:** $x = t$, $y = t^3 - 2t$, $-1 \le t \le 2$.
+- **(i) Right to left:** $x = -t$, $y = (-t)^3 - 2(-t) = -t^3 + 2t$, $-2 \le t \le 1$ (so that $x = -t$ runs from $2$ down to $-1$).
+- **(ii) The relation is solved for $x$,** so let $y$ be the parameter: $y = t$, $x = t^2 - 4t$, all real $t$.
+
+[graph]
+x: -5 to 3
+y: -2 to 6
+size: 1.6in
+parametric x = t^2 - 4t, y = t for -1 <= t <= 5 [arrows]
+[/graph]
+- **Check:** (ii) is a parabola opening right with vertex at $t = 2$: $(-4, 2)$; and $x = (2)^2 - 4(2) = -4$ ✓. For (i), $t = -2$ in the second form gives $x = 2$ and $y = -(-2)^3 + 2(-2) = 8 - 4 = 4$, which matches $2^3 - 2(2) = 4$ ✓.
+
+**Example D (an implicitly defined ellipse).** Parametrize $\dfrac{(x - 1)^2}{9} + \dfrac{(y + 2)^2}{4} = 1$.
+- **Match the identity:** let $\frac{x - 1}{3} = \cos t$ and $\frac{y + 2}{2} = \sin t$, so their squares add to $1$.
+- **Solve:** $x = 1 + 3\cos t$, $y = -2 + 2\sin t$, $0 \le t \le 2\pi$ (counterclockwise from $(4, -2)$).
+- **Check:** $t = \frac{\pi}{2}$ gives $(1, 0)$, and $\frac{0}{9} + \frac{4}{4} = 1$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the endpoints' coordinates instead of the change.** The segment from $(-2, 5)$ to $(4, 1)$ is $x = -2 + 6t$, not $x = -2 + 4t$. Multiply $t$ by $x_2 - x_1$.
+- **Forgetting the interval.** Without $0 \le t \le 1$, the segment becomes a whole line; without $0 \le t \le 2\pi$, the circle is traced forever.
+- **Mixing up the radius and the center.** $x = h + r\cos t$: the center is added, the radius multiplies.
+- **Wrong direction.** Check two values of $t$: from $t = 0$ to a small $t$, does the point move the way the problem asks?
+- **A parameter that misses part of the curve.** $x = t^2$ for $y = 9 - x^2$ gives only half the parabola (Blitzer).
+[/box]
+
+Section 4. **Practice**
+
+Give the interval for $t$ in every answer.
+(a) Parametrize the segment from $(1, -3)$ to $(7, 0)$. Where is the point at $t = \frac{1}{3}$?
+(b) Parametrize the line through $(-1, 4)$ with slope $-2$, and give its slope-intercept equation.
+(c) Parametrize the circle with center $(-2, 1)$ and radius $5$, counterclockwise once, starting at $(3, 1)$.
+(d) Parametrize $x^2 + y^2 = 9$ starting at $(0, 3)$, moving clockwise, one lap in $6$ seconds. Where is the point at $t = 1$?
+(e) Parametrize $y = 2 - x^2$ for $-1 \le x \le 3$, (i) left to right; (ii) right to left.
+(f) Parametrize the relation $x = y^2 + 2y$.
+(g) Parametrize the ellipse $\dfrac{x^2}{16} + \dfrac{(y - 3)^2}{25} = 1$.
+(h) A Ferris wheel of radius $20$ m has its center $22$ m above the ground and turns counterclockwise once every $4$ minutes. A rider boards at the bottom at $t = 0$. With the origin on the ground directly below the center, write the rider's position $(x(t), y(t))$ in meters, $t$ in minutes, and find the rider's position at $t = 1.5$.
+
+Answer Key
+
+4. (a) $\Delta x = 6$, $\Delta y = 3$: $x = 1 + 6t$, $y = -3 + 3t$, $0 \le t \le 1$. At $t = \frac{1}{3}$: $(3, -2)$.
+  (b) $x = -1 + t$, $y = 4 - 2t$, all real $t$. Eliminate: $t = x + 1$, so $y = 4 - 2(x + 1) = -2x + 2$.
+  (c) $x = -2 + 5\cos t$, $y = 1 + 5\sin t$, $0 \le t \le 2\pi$ ($t = 0$ gives $(3, 1)$ ✓).
+  (d) Start at the top and go clockwise: $x = 3\sin s$, $y = 3\cos s$; one lap in $6$ s means $s = \frac{2\pi}{6}t = \frac{\pi t}{3}$. **Answer:** $x = 3\sin\frac{\pi t}{3}$, $y = 3\cos\frac{\pi t}{3}$, $0 \le t \le 6$. At $t = 1$: $\left(3 \cdot \frac{\sqrt{3}}{2}, 3 \cdot \frac{1}{2}\right) = \left(\frac{3\sqrt{3}}{2}, \frac{3}{2}\right)$, a sixth of a lap clockwise.
+  (e) (i) $x = t$, $y = 2 - t^2$, $-1 \le t \le 3$. (ii) $x = -t$, $y = 2 - t^2$, $-3 \le t \le 1$ (since $(-t)^2 = t^2$).
+  (f) $y = t$, $x = t^2 + 2t$, all real $t$.
+  (g) $\frac{x}{4} = \cos t$, $\frac{y - 3}{5} = \sin t$: $x = 4\cos t$, $y = 3 + 5\sin t$, $0 \le t \le 2\pi$.
+  (h) The center is $(0, 22)$. The bottom is at angle $-\frac{\pi}{2}$, and one lap per $4$ min means the angle is $\frac{\pi t}{2} - \frac{\pi}{2}$: $x = 20\cos\left(\frac{\pi t}{2} - \frac{\pi}{2}\right) = 20\sin\frac{\pi t}{2}$ and $y = 22 + 20\sin\left(\frac{\pi t}{2} - \frac{\pi}{2}\right) = 22 - 20\cos\frac{\pi t}{2}$, $0 \le t \le 4$. Check: $t = 0$ gives $(0, 2)$, the bottom ✓; $t = 1$ gives $(20, 22)$, a quarter-turn counterclockwise ✓. At $t = 1.5$: $x = 20\sin\frac{3\pi}{4} \approx 14.14$, $y = 22 - 20\cos\frac{3\pi}{4} \approx 36.14$. **Answer:** about $(14.14, 36.14)$.

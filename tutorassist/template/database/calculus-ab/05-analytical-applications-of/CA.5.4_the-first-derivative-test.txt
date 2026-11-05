@@ -1,0 +1,138 @@
+CA.5.4 — The First Derivative Test
+Calculus AB · Unit 5: Analytical Applications of Differentiation · Demana-Calc §5.3 · Stewart-ET §4.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.5.4, map: calculus-ab, unit: 5, title: The First Derivative Test, sources: Demana-Calc §5.3 (pp. 209–211 Theorem 4 and Example 1); Stewart-ET §4.3 (pp. 298–299), standards: AP Calculus AB 5.4, prereqs: CA.5.3, next: CA.5.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **critical point** $c$ is an interior point of the domain where $f'(c) = 0$ or $f'(c)$ does not exist (CA.5.2).
+$f(c)$ is a **local** (or **relative**) **maximum value** if no nearby value of $f$ is larger, and a **local minimum value** if no nearby value is smaller. The **value** is $f(c)$; the **location** is $x = c$.
+**$f'$ changes sign from positive to negative at $c$** means $f' > 0$ just to the left of $c$ and $f' < 0$ just to the right; "negative to positive" is the reverse.
+A critical point where $f' = 0$ but $f'$ keeps its sign is what Demana calls a **shelf point**: the graph levels off for an instant and keeps going the same way.
+[/box]
+
+[box: Key idea]
+Walk along the graph from left to right. If you climb ($f' > 0$) and then descend ($f' < 0$), the point where you turned was a peak. If you descend and then climb, it was a valley. If you keep climbing, or keep descending, there was no turn.
+**Theorem 4 — First Derivative Test for Local Extrema** (Demana). The following test applies to a continuous function $f(x)$. At a critical point $c$:
+(1) If $f'$ changes sign from positive to negative at $c$ ($f' > 0$ for $x < c$ and $f' < 0$ for $x > c$), then $f$ has a local maximum value at $c$.
+(2) If $f'$ changes sign from negative to positive at $c$ ($f' < 0$ for $x < c$ and $f' > 0$ for $x > c$), then $f$ has a local minimum value at $c$.
+(3) If $f'$ does not change sign at $c$ ($f'$ has the same sign on both sides of $c$), then $f$ has no local extreme value at $c$.
+The test works the same whether $f'(c) = 0$ (a smooth turn) or $f'(c)$ is undefined (a corner or cusp). Stewart states the same test for "a critical number of a continuous function." (Demana also applies it at endpoints: if $f' < 0$ just right of a left endpoint $a$, then $f(a)$ is a local maximum; Stewart does not count endpoints as local extrema.)
+To use the test:
+(1) **Find the critical points** of $f$ (zeros of $f'$ and points where $f'$ is undefined but $f$ is defined).
+(2) **Make a sign chart of $f'$**, including any points not in the domain.
+(3) **Read each critical point:** $+ \to -$ is a maximum, $- \to +$ a minimum, no change is neither.
+(4) **Find the values** $f(c)$ if they are asked for.
+(5) **Justify in words:** "$f$ has a relative maximum at $x = c$ because $f'$ changes from positive to negative at $x = c$."
+[/box]
+
+[box gold: The sign change must happen at a point of the domain]
+$f(x) = \frac{1}{x^2}$ has $f'(x) = -\frac{2}{x^3}$, which changes from positive to negative at $x = 0$ — but $f$ is not defined at $0$, so there is no maximum there (the graph shoots up to an asymptote). Test only critical points, where $f$ is defined and continuous.
+[/box]
+
+[box gray: Connections]
+Builds on CA.5.3 Increasing and Decreasing Functions (sign charts of $f'$). Leads to CA.5.5 The Candidates Test for Absolute Extrema, CA.5.7 The Second Derivative Test (a second way to classify a critical point), and CA.5.10 Optimization Problems, where a single critical point found by the First Derivative Test gives an absolute extremum.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a minimum, and a shelf point).** Find the local extreme values of $f(x) = x^4 + 4x^3 - 5$.
+- **Critical points:** $f'(x) = 4x^3 + 12x^2 = 4x^2(x + 3)$, defined everywhere; $f' = 0$ at $x = -3$ and $x = 0$.
+- **Sign chart:** $4x^2 \ge 0$, so the sign of $f'$ is the sign of $x + 3$.
+
+| Interval | $(-\infty, -3)$ | $(-3, 0)$ | $(0, \infty)$ |
+|:---:|:---:|:---:|:---:|
+| Test value | $f'(-4) = -64$ | $f'(-1) = 8$ | $f'(1) = 16$ |
+| Sign of $f'$ | $-$ | $+$ | $+$ |
+
+- **Read the chart:** at $x = -3$ the sign changes from $-$ to $+$: a local minimum. At $x = 0$ it does not change ($+$ to $+$): no extremum (a shelf point).
+- **Value:** $f(-3) = 81 - 108 - 5 = -32$. **Answer:** local minimum value $-32$ at $x = -3$; no local maximum.
+- **Check:** $f(-3.1) = 92.3521 - 119.164 - 5 = -31.8119$ and $f(-2.9) = 70.7281 - 97.556 - 5 = -31.8279$, both above $-32$ ✓
+
+**Example B (a cusp: $f'$ undefined).** Find the local extrema of $f(x) = 3x^{2/3} - 2x$.
+- **Critical points:** $f'(x) = 2x^{-1/3} - 2 = \dfrac{2(1 - x^{1/3})}{x^{1/3}}$. Zero where $x^{1/3} = 1$, at $x = 1$; undefined at $x = 0$, where $f(0) = 0$ is defined.
+- **Signs of the factors:** for $x < 0$: numerator $+$, denominator $-$, so $f' < 0$. For $0 < x < 1$: numerator $+$, denominator $+$, so $f' > 0$. For $x > 1$: numerator $-$, denominator $+$, so $f' < 0$.
+- **Read:** $- \to +$ at $x = 0$: local minimum $f(0) = 0$ (a cusp). $+ \to -$ at $x = 1$: local maximum $f(1) = 3 - 2 = 1$.
+
+[graph]
+x: -2 to 4
+y: -2 to 6
+size: small
+y = 3cbrt(x^2) - 2x [navy]
+point (0, 0)
+point (1, 1)
+[/graph]
+
+- **Check:** $f'(-1) = 2(-1) - 2 = -4 < 0$ ✓, $f'(\frac{1}{8}) = 2(2) - 2 = 2 > 0$ ✓, $f'(8) = 2(\frac{1}{2}) - 2 = -1 < 0$ ✓
+
+**Example C (a trigonometric function).** Find the local extreme values of $g(x) = 2\cos x + x$ on the open interval $(0, 2\pi)$.
+- **Critical points:** $g'(x) = 1 - 2\sin x = 0$ when $\sin x = \frac{1}{2}$: $x = \frac{\pi}{6}$ and $x = \frac{5\pi}{6}$.
+- **Sign chart:** $g'(\frac{\pi}{12}) = 1 - 2(0.259) > 0$; $g'(\frac{\pi}{2}) = 1 - 2 = -1 < 0$; $g'(\frac{3\pi}{2}) = 1 + 2 = 3 > 0$. So $+$, $-$, $+$.
+- **Read:** local maximum at $x = \frac{\pi}{6}$ ($+ \to -$), local minimum at $x = \frac{5\pi}{6}$ ($- \to +$).
+- **Values:** $g(\frac{\pi}{6}) = 2 \cdot \frac{\sqrt{3}}{2} + \frac{\pi}{6} = \sqrt{3} + \frac{\pi}{6} \approx 2.256$; $g(\frac{5\pi}{6}) = -\sqrt{3} + \frac{5\pi}{6} \approx 0.886$.
+- **Check:** $g(0.4) \approx 2.242$ and $g(0.65) \approx 2.242$, on either side of $\frac{\pi}{6} \approx 0.524$, are both below $2.256$ ✓
+
+**Example D (reading the graph of $f'$).** The graph of $f'$, the *derivative* of a continuous function $f$, is shown on $[-4, 5]$. At which $x$ does $f$ have a local maximum or minimum? Justify.
+
+[graph]
+x: -4 to 5
+y: -3 to 3
+size: small
+ylabel: $f'$
+y = 2x + 6 for -4 <= x <= -2
+y = -x for -2 <= x <= 1
+y = x - 2 for 1 <= x <= 2
+y = -2(x - 2) for 2 <= x <= 3
+y = 2x - 8 for 3 <= x <= 5
+[/graph]
+
+- **Zeros of $f'$** (where the graph meets the $x$-axis): $x = -3$, $0$, $2$ and $4$.
+- **Read the signs** (above the axis $= +$, below $= -$): at $x = -3$, $-$ to $+$; at $x = 0$, $+$ to $-$; at $x = 2$, $-$ to $-$ (the graph only touches the axis); at $x = 4$, $-$ to $+$.
+- **Answer:** local minima at $x = -3$ and $x = 4$ because $f'$ changes from negative to positive there; a local maximum at $x = 0$ because $f'$ changes from positive to negative; no extremum at $x = 2$ because $f'$ does not change sign.
+- **Check:** we answer with $x$-values only — the graph of $f'$ does not give the values of $f$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading the graph of $f'$ as if it were $f$.** On a graph of $f'$, a maximum of $f$ is where $f'$ *crosses* the axis from above to below — not where the graph of $f'$ has a peak.
+- **Calling every critical point an extremum.** A critical point with no sign change (Example A at $x = 0$; Example D at $x = 2$) is neither. Always check both sides.
+- **Testing at a point not in the domain.** A sign change of $f'$ at an asymptote is not an extremum (the gold box).
+- **Justifying with "$f'(c) = 0$."** That only says $c$ is a critical point. The justification is the *sign change* of $f'$.
+- **Giving the location when the value is asked (or the reverse).** "The local maximum value is $1$" ($f(1)$) is different from "the local maximum occurs at $x = 1$."
+[/box]
+
+Section 4. **Practice**
+
+Use the First Derivative Test. Give each local extreme value and where it occurs, and justify.
+(a) $f(x) = x^3 - 6x^2 + 9x + 1$
+(b) $f(x) = x^5 - 5x^4$
+(c) $f(x) = x + \dfrac{1}{x}$
+(d) $f(x) = x^{1/3}(x - 4)$
+(e) $f(x) = xe^{-x^2}$
+(f) $f(x) = \sin^2 x$ on $(0, 2\pi)$
+(g) The graph of $f'$ is shown. Find the $x$-coordinates of the local extrema of $f$ on $(-3, 4)$ and justify.
+
+[graph]
+x: -3 to 4
+y: -3 to 3
+size: small
+ylabel: $f'$
+y = -2x - 4 for -3 <= x <= -1
+y = x - 1 for -1 <= x <= 1
+y = -(x - 1)/2 for 1 <= x <= 3
+y = 2x - 7 for 3 <= x <= 4
+[/graph]
+
+(h) The temperature $T(t)$ of a chemical reaction, in °C, changes at the rate $T'(t) = (t - 2)(8 - t)e^{-t/4}$ degrees per minute for $0 < t < 12$. At what times does the temperature reach a local minimum and a local maximum? Justify.
+
+Answer Key
+
+4. (a) $f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)$: signs $+$, $-$, $+$. Local maximum $f(1) = 1 - 6 + 9 + 1 = 5$ at $x = 1$ ($+ \to -$); local minimum $f(3) = 27 - 54 + 27 + 1 = 1$ at $x = 3$ ($- \to +$).
+  (b) $f'(x) = 5x^4 - 20x^3 = 5x^3(x - 4)$. For $x < 0$: $(-)(-) = +$; $0 < x < 4$: $(+)(-) = -$; $x > 4$: $+$. Local maximum $f(0) = 0$ at $x = 0$; local minimum $f(4) = 1024 - 1280 = -256$ at $x = 4$. (The factor $x^3$ has odd power, so the sign does change at $0$.)
+  (c) Domain $x \ne 0$. $f'(x) = 1 - \frac{1}{x^2} = \frac{x^2 - 1}{x^2}$; critical points $\pm 1$. Signs: $+$ on $(-\infty, -1)$, $-$ on $(-1, 0)$, $-$ on $(0, 1)$, $+$ on $(1, \infty)$. Local maximum $f(-1) = -2$ at $x = -1$; local minimum $f(1) = 2$ at $x = 1$. (The local maximum is *below* the local minimum.)
+  (d) $f(x) = x^{4/3} - 4x^{1/3}$, $f'(x) = \frac{4}{3}x^{1/3} - \frac{4}{3}x^{-2/3} = \frac{4(x - 1)}{3x^{2/3}}$. Critical points $0$ ($f'$ undefined) and $1$. Since $x^{2/3} > 0$ for $x \ne 0$, the sign is that of $x - 1$: $-$, $-$, $+$. **Answer:** no extremum at $x = 0$ (no sign change; a vertical tangent); local minimum $f(1) = 1 \cdot (-3) = -3$ at $x = 1$.
+  (e) $f'(x) = e^{-x^2} - 2x^2e^{-x^2} = e^{-x^2}(1 - 2x^2)$; zeros $x = \pm\frac{1}{\sqrt{2}}$. Signs: $-$, $+$, $-$. Local minimum $f(-\frac{1}{\sqrt{2}}) = -\frac{1}{\sqrt{2}}e^{-1/2} \approx -0.429$; local maximum $f(\frac{1}{\sqrt{2}}) = \frac{1}{\sqrt{2}}e^{-1/2} \approx 0.429$.
+  (f) $f'(x) = 2\sin x\cos x = \sin 2x$; zeros in $(0, 2\pi)$: $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$. Signs on the four pieces: $+$, $-$, $+$, $-$. **Answer:** local maxima $f(\frac{\pi}{2}) = f(\frac{3\pi}{2}) = 1$; local minimum $f(\pi) = 0$.
+  (g) Zeros of $f'$: $x = -2$, $1$ and $3.5$. At $x = -2$, $f'$ goes from $+$ to $-$: local maximum. At $x = 1$, $f'$ is $-$ on both sides (the graph touches the axis): no extremum. At $x = 3.5$, $f'$ goes from $-$ to $+$: local minimum.
+  (h) $e^{-t/4} > 0$, so the sign of $T'$ is that of $(t - 2)(8 - t)$: $-$ on $(0, 2)$, $+$ on $(2, 8)$, $-$ on $(8, 12)$. **Answer:** local minimum at $t = 2$ min ($T'$ changes from negative to positive); local maximum at $t = 8$ min ($T'$ changes from positive to negative).

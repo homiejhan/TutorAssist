@@ -1,0 +1,141 @@
+A2.1.6 — Absolute Value Functions and Their Graphs
+Algebra II · Unit 1: Functions and Transformations · Foerster-AT §1-3 · Foerster-AT §1-5 · Blakely-ACA §9.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.1.6, map: algebra-2, unit: 1, title: Absolute Value Functions and Their Graphs, sources: Foerster-AT §1-3 (p. 12 definition); Foerster-AT §1-5 (p. 23); Blakely-ACA §9.3 (p. 423); Gelfand-FG Ch. 3 linked but has no text layer, standards: TEKS 2A.2A; TEKS 2A.6C; SAT Advanced Math, prereqs: A2.1.5; A1.5.11; A1.2.5, next: A2.1.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **absolute value** of a number is its distance from $0$ on the number line: Foerster's definition is $|x| = x$ if $x$ is positive or $0$, and $|x| = -x$ if $x$ is negative. The **absolute value function** is $y = |x|$, and an **absolute value function** in general is any $y = a|b(x - h)| + k$. Its graph is a **V**: the corner is the **vertex**, the vertical line through the vertex is the **axis of symmetry** (the two halves are mirror images across it), and the two half-lines are the **arms**. Each arm is a ray, so it has a **slope**. An **absolute value equation** is one in which the variable sits inside absolute value bars, such as $|x - 3| - 1 = 2$. To **solve an equation graphically** means to graph each side as a function and read the $x$-coordinates of the points where the graphs cross.
+[/box]
+
+[box: Key idea]
+Because $|b(x - h)| = |b| \cdot |x - h|$, every absolute value function can be rewritten with nothing but a number in front:
+$$y = a|b(x - h)| + k = A|x - h| + k, \qquad A = a|b|.$$
+So its graph is the parent V moved to the vertex $(h, k)$ and stretched by $|A|$ (flipped if $A < 0$). Reading from $y = A|x - h| + k$:
+(1) **Vertex** $(h, k)$; **axis of symmetry** $x = h$.
+(2) **Arms:** the right arm has slope $A$, the left arm has slope $-A$ — because for $x \ge h$ the rule is $y = A(x - h) + k$ and for $x < h$ it is $y = -A(x - h) + k$ (Foerster's definition applied to $x - h$).
+(3) **Opens up** if $A > 0$ (the vertex is the lowest point, range $[k, \infty)$); **opens down** if $A < 0$ (highest point, range $(-\infty, k]$). Domain: all reals.
+To **graph**: plot the vertex, step $1$ right and $A$ up (down if $A$ is negative) for a second point, mirror it across the axis, and draw the two rays. To **write the rule** from a graph: the vertex gives $h$ and $k$; the slope of the right arm (rise over run between the vertex and another point on it) gives $A$.
+To **solve $|{\rm expression}| = c$ graphically**: graph $y = $ the left side and the horizontal line $y = c$; the solutions are the $x$-coordinates of their crossings. A V opening up meets a horizontal line in $2$ points above the vertex, $1$ point at the vertex, and $0$ points below it. Algebraically (Foerster): there are just two numbers whose absolute value is $c > 0$, so the expression inside equals $c$ or $-c$; if $c < 0$ there is no solution.
+[/box]
+
+[box gold: Turn the inside factor into a slope]
+$y = |2x + 6| - 1$ is $|2(x + 3)| - 1 = 2|x + 3| - 1$: vertex $(-3, -1)$, arms of slope $\pm 2$. Factor the inside first, then pull $|b|$ out — a negative $b$ disappears, since $|{-2}(x - 1)| = 2|x - 1|$.
+[/box]
+
+[box gray: Connections]
+Builds on A2.1.5 Combining Transformations ($a$, $b$, $h$, $k$), A1.5.11 Absolute Value Equations and A1.2.5 Absolute Value. Leads to A2.1.7 Piecewise-Defined Functions, where the V is written as two linear pieces, and to absolute value inequalities solved from the same picture.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (graph from the rule).** Graph $y = -2|x - 1| + 4$ and give the vertex, the arm slopes, the intercepts and the range.
+- **Read the form:** $A = -2$, $h = 1$, $k = 4$. Vertex $(1, 4)$; axis $x = 1$; right arm slope $-2$, left arm slope $2$; opens down.
+- **Second point and its mirror:** from $(1, 4)$ go right $1$ and down $2$ to $(2, 2)$; the mirror is $(0, 2)$.
+- **Intercepts:** $y$-intercept at $x = 0$: $-2|{-1}| + 4 = 2$, so $(0, 2)$. $x$-intercepts: $-2|x - 1| + 4 = 0$ gives $|x - 1| = 2$, so $x - 1 = 2$ or $x - 1 = -2$: $(3, 0)$ and $(-1, 0)$.
+
+[graph]
+x: -3 to 5
+y: -3 to 5
+size: small
+y = -2|x - 1| + 4 [navy]
+point (1, 4)
+[/graph]
+
+- **Range:** the vertex is the highest point: $(-\infty, 4]$.
+- **Check:** $x = 3$ gives $-2(2) + 4 = 0$ ✓ and $x = -1$ gives $-2(2) + 4 = 0$ ✓; the points $(-1, 0)$, $(0, 2)$, $(1, 4)$ have slope $2$, as the left arm should.
+
+**Example B (a factor inside the bars).** Graph $y = |2x + 6| - 1$.
+
+[graph]
+x: -6 to 1
+y: -2 to 6
+size: small
+y = |2x + 6| - 1 [navy]
+point (-3, -1)
+point (-2, 1)
+point (-4, 1)
+[/graph]
+
+- **Factor and pull out $|b|$:** $|2x + 6| - 1 = |2(x + 3)| - 1 = 2|x + 3| - 1$, so $A = 2$, $h = -3$, $k = -1$.
+- **Vertex and arms:** vertex $(-3, -1)$, axis $x = -3$, slopes $\pm 2$, opens up. Points: $(-2, 1)$ and its mirror $(-4, 1)$.
+- **Range:** $[-1, \infty)$.
+- **Check:** the original rule at $x = -2$: $|{-4} + 6| - 1 = 1$ ✓; at $x = -3$: $|0| - 1 = -1$ ✓
+
+**Example C (rule from a graph).** Write the rule of the V shown, which has vertex $(-1, -2)$ and passes through $(1, 4)$.
+
+[graph]
+x: -5 to 4
+y: -3 to 6
+size: small
+y = 3|x + 1| - 2 [navy]
+point (-1, -2)
+point (1, 4)
+[/graph]
+
+- **Vertex:** $h = -1$, $k = -2$, so $y = A|x + 1| - 2$.
+- **Slope of the right arm:** from $(-1, -2)$ to $(1, 4)$: rise $6$ over run $2$, so $A = 3$.
+- **Rule:** $y = 3|x + 1| - 2$.
+- **Check with the mirror point:** $(-3, 4)$ should be on the graph: $3|{-3} + 1| - 2 = 6 - 2 = 4$ ✓
+
+**Example D (solving an equation graphically).** Solve $|x - 3| - 1 = 2$ by graphing. Then explain why $|x - 3| - 1 = -2$ has no solution.
+- **Graph both sides:** $y = |x - 3| - 1$ is a V with vertex $(3, -1)$ and slopes $\pm 1$; $y = 2$ is a horizontal line.
+- **Read the crossings:** the line sits $3$ units above the vertex, and the arms have slope $\pm 1$, so they reach height $2$ at $x = 3 \pm 3$: the solutions are $x = 0$ and $x = 6$.
+
+[graph]
+x: -2 to 8
+y: -3 to 4
+size: small
+y = |x - 3| - 1 [navy]
+y = 2 [red]
+y = -2 [gray, dashed]
+point (0, 2)
+point (6, 2)
+[/graph]
+
+- **No solution:** the line $y = -2$ (dashed) lies below the vertex $(3, -1)$, so the V never reaches it. Algebraically, $|x - 3| = -1$ asks for a distance to be negative.
+- **Check:** $|0 - 3| - 1 = 2$ ✓ and $|6 - 3| - 1 = 2$ ✓; algebraically $|x - 3| = 3$ gives $x - 3 = \pm 3$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading the vertex's $x$-coordinate with the wrong sign.** $y = |x + 5|$ has its vertex at $x = -5$ (where the inside is $0$), not $5$.
+- **Leaving $b$ inside.** The arms of $y = |3x - 6|$ have slope $\pm 3$, not $\pm 1$, and the vertex is at $x = 2$, not $6$: $|3x - 6| = 3|x - 2|$.
+- **Giving one solution to an absolute value equation.** $|x - 3| = 3$ has two: $x - 3 = 3$ *or* $x - 3 = -3$. The picture shows two crossings.
+- **Dropping the "no solution" case.** $|x + 2| + 4 = 1$ means $|x + 2| = -3$ — impossible, since the V opening up from $(-2, 4)$ never dips to $y = 1$.
+- **Mixing up the arm slopes.** Slope $A$ belongs to the right arm; the left arm has slope $-A$. For $A < 0$ the V opens down and the *left* arm rises.
+[/box]
+
+Section 4. **Practice**
+
+Give vertices as ordered pairs and ranges in interval notation.
+(a) For $y = 3|x + 2| - 9$, give the vertex, the axis of symmetry, the arm slopes, the range, and all intercepts.
+(b) Write $y = |{-4x} + 12| + 2$ in the form $y = A|x - h| + k$, then give its vertex and arm slopes.
+(c) Write the rule of the V shown, which has vertex $(3, 1)$ and passes through $(0, -5)$.
+
+[graph]
+x: -2 to 7
+y: -6 to 3
+size: small
+y = -2|x - 3| + 1 [navy]
+point (3, 1)
+point (0, -5)
+[/graph]
+
+(d) Write the rule of the V that opens upward, has vertex $(-4, 0)$, and passes through $(2, 9)$.
+(e) Sketch $y = |x + 1|$ and $y = 4$ on the same axes, read off the solutions of $|x + 1| = 4$, and confirm them algebraically.
+(f) How many solutions does $-|x - 2| + 5 = c$ have when $c = 7$? when $c = 5$? when $c = 1$? Explain using the graph of $y = -|x - 2| + 5$.
+(g) Solve $2|x - 1| - 3 = 5$ graphically, and check each solution in the equation.
+(h) A cart rolls along a straight track past a sensor. Its distance from the sensor, in meters, $t$ seconds after the clock starts is $d(t) = 2|t - 5| + 1$. When is the cart closest to the sensor, and how close does it get? How fast is the cart moving? At what times is the cart $7$ m from the sensor?
+
+Answer Key
+
+4. (a) $A = 3$, $h = -2$, $k = -9$. Vertex $(-2, -9)$; axis $x = -2$; right arm slope $3$, left arm slope $-3$; opens up, so the range is $[-9, \infty)$. $y$-intercept: $3|2| - 9 = -3$, so $(0, -3)$. $x$-intercepts: $3|x + 2| = 9$ gives $|x + 2| = 3$, so $x = 1$ or $x = -5$: $(1, 0)$ and $(-5, 0)$.
+  (b) $|{-4x} + 12| = |{-4}(x - 3)| = 4|x - 3|$, so $y = 4|x - 3| + 2$. Vertex $(3, 2)$; arm slopes $\pm 4$. Check: the original at $x = 4$ is $|{-16} + 12| + 2 = 6$ and $4|1| + 2 = 6$ ✓
+  (c) Vertex gives $y = A|x - 3| + 1$. The graph falls from the vertex: from $(3, 1)$ to $(0, -5)$ the left arm has slope $\frac{-5 - 1}{0 - 3} = 2$, so the right arm has slope $A = -2$. **Answer:** $y = -2|x - 3| + 1$. Check: $-2|0 - 3| + 1 = -5$ ✓
+  (d) $y = A|x + 4|$ with $9 = A|2 + 4| = 6A$, so $A = \frac{3}{2}$. **Answer:** $y = \frac{3}{2}|x + 4|$. Check: $\frac{3}{2}(6) = 9$ ✓
+  (e) The V has vertex $(-1, 0)$ and slopes $\pm 1$; the line $y = 4$ is $4$ units above the vertex, so the crossings are at $x = -1 \pm 4$: $x = 3$ and $x = -5$. Algebra: $x + 1 = 4$ or $x + 1 = -4$ ✓
+  (f) The V opens down from its vertex $(2, 5)$, so $5$ is its greatest value. $c = 7$ is above the vertex: **no solution**. $c = 5$ touches the vertex: **one solution** ($x = 2$). $c = 1$ is below the vertex: **two solutions** ($|x - 2| = 4$, so $x = 6$ or $x = -2$).
+  (g) $y = 2|x - 1| - 3$ has vertex $(1, -3)$ and slopes $\pm 2$; the line $y = 5$ is $8$ above the vertex, so the arms reach it $\frac{8}{2} = 4$ units left and right of $x = 1$: $x = 5$ and $x = -3$. Check: $2|5 - 1| - 3 = 5$ ✓ and $2|{-3} - 1| - 3 = 5$ ✓
+  (h) $d(t) = 2|t - 5| + 1$ has vertex $(5, 1)$: the cart is closest at $t = 5$ s, at $1$ m from the sensor. The arms have slopes $\pm 2$, so the distance changes by $2$ m every second: the cart moves at $2$ m/s (toward the sensor before $t = 5$, away after). $d(t) = 7$: $2|t - 5| = 6$, $|t - 5| = 3$, so $t = 2$ s and $t = 8$ s. Check: $d(2) = 2(3) + 1 = 7$ ✓ and $d(8) = 7$ ✓

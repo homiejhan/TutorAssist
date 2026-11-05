@@ -1,0 +1,163 @@
+P1.1.7 — Vector Components and Vector Addition
+AP Physics 1 · Unit 2: Kinematics · no uploaded textbook (AP CED 1.5)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.1.7, map: physics-1, unit: 2, title: Vector Components and Vector Addition, sources: none uploaded; CED 1.5, standards: AP Physics 1 CED 1.5 Vectors and Motion in Two Dimensions, prereqs: GE.10.5; GE.10.4; PA.14.1, next: P1.1.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A vector in a plane is an arrow with a **magnitude** (its length, written $A$ or $|\vec A|$) and a **direction**, given as an angle — either measured counterclockwise from the $+x$ axis, or as a compass bearing such as "$30^\circ$ north of east" (start facing east, turn $30^\circ$ toward north).
+
+Any vector can be replaced by two perpendicular vectors along the axes that add up to it. Their signed lengths are the vector's **components**, $A_x$ and $A_y$. Finding them is called **resolving** the vector. A component's sign tells its direction along that axis.
+
+The **resultant** $\vec R = \vec A + \vec B$ is the single vector with the same effect as $\vec A$ followed by $\vec B$. Drawn **tip to tail** — the tail of $\vec B$ at the tip of $\vec A$ — it runs from the first tail to the last tip.
+[/box]
+
+[box: Key idea]
+A vector and its two components form a right triangle with the vector as the hypotenuse (GE.10.5). With the angle $\theta$ measured from the $+x$ axis:
+$$A_x = A\cos\theta \qquad A_y = A\sin\theta \qquad A = \sqrt{A_x^2 + A_y^2} \qquad \tan\theta = \frac{A_y}{A_x}$$
+Vectors are hard to add as arrows but easy to add as components, because components along the same axis are just signed numbers:
+(1) Draw each vector from the origin and mark its angle.
+(2) Resolve each one. Use the side *next to* the given angle for cosine, and give each component the sign of its direction.
+(3) Add the $x$-components: $R_x = A_x + B_x + \dots$; add the $y$-components: $R_y = A_y + B_y + \dots$
+(4) Magnitude: $R = \sqrt{R_x^2 + R_y^2}$.
+(5) Direction: find the reference angle $\tan^{-1}\left|R_y / R_x\right|$, then use the signs of $R_x$ and $R_y$ to say which way it points ("$41^\circ$ north of east").
+[/box]
+
+[box gold: Cosine goes with the side next to the angle]
+$A\cos\theta$ is the $x$-component only when $\theta$ is measured from the $x$-axis. For "$30^\circ$ west of south," the angle starts at south, so the southward component is $A\cos 30^\circ$ and the westward one is $A\sin 30^\circ$.
+[/box]
+
+[box gray: Connections]
+Builds on GE.10.5 The Sine and Cosine Ratios, GE.10.4 The Tangent Ratio and PA.14.1 The Pythagorean Theorem.
+Leads to P1.1.8 Reference Frames and Relative Motion, P1.1.9 and P1.1.10 Projectile Motion, and P1.2.7 Inclined Planes, where forces are resolved along a slope.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (resolve a vector).** A hiker's displacement is $\vec A$, $5.0$ km at $37^\circ$ north of east. Find its components (east $= +x$, north $= +y$).
+
+[graph]
+x: 0 to 5
+y: 0 to 4
+xlabel: East in km
+ylabel: North in km
+size: 1.9in
+vector (0, 0) to (3.99, 3.01) [navy, thick, label: $\vec A$]
+vector (0, 0) to (3.99, 0) [red, dashed, label: $A_x$]
+vector (3.99, 0) to (3.99, 3.01) [red, dashed, label: $A_y$]
+text (1.2, 0.35) $37^\circ$
+[/graph]
+
+- **Angle from the $+x$ axis:** $37^\circ$ north of east is $\theta = 37^\circ$.
+- **Components:** $A_x = 5.0\cos 37^\circ = 4.0$ km; $A_y = 5.0\sin 37^\circ = 3.0$ km.
+- **Check:** $\sqrt{4.0^2 + 3.0^2} = 5.0$ km ✓, and $\tan^{-1}(3.0/4.0) = 37^\circ$ ✓.
+
+**Example B (an angle from another axis).** A ball's velocity is $12$ m/s at $30^\circ$ west of south. Find $v_x$ and $v_y$ (east and north positive).
+- **Where the angle starts:** at south, turning toward west. The side next to the angle points south.
+- **Southward part:** $12\cos 30^\circ = 10.4$ m/s, so $v_y = -10.4$ m/s.
+- **Westward part:** $12\sin 30^\circ = 6.0$ m/s, so $v_x = -6.0$ m/s.
+- **Check:** $\sqrt{6.0^2 + 10.4^2} = 12$ m/s ✓; both components negative puts the vector between west and south ✓.
+
+**Example C (add two vectors by components).** A boat sails $\vec A = 6.0$ km due east, then $\vec B = 4.0$ km at $60^\circ$ north of west. Find the resultant displacement.
+
+[graph]
+x: -1 to 7
+y: -1 to 5
+xlabel: East in km
+ylabel: North in km
+size: 2.0in
+vector (0, 0) to (6, 0) [navy, thick, label: $\vec A$]
+vector (6, 0) to (4, 3.46) [green, thick, label: $\vec B$]
+vector (0, 0) to (4, 3.46) [red, thick, label: $\vec R$]
+[/graph]
+
+- **Components of $\vec A$:** $A_x = 6.0$, $A_y = 0$.
+- **Components of $\vec B$** ($60^\circ$ north of west is $\theta = 120^\circ$): $B_x = 4.0\cos 120^\circ = -2.0$ km, $B_y = 4.0\sin 120^\circ = 3.46$ km.
+- **Add:** $R_x = 6.0 - 2.0 = 4.0$ km; $R_y = 0 + 3.46 = 3.46$ km.
+- **Magnitude and direction:** $R = \sqrt{4.0^2 + 3.46^2} = 5.3$ km; $\tan^{-1}(3.46/4.0) = 41^\circ$. Both components are positive, so $\vec R$ is $5.3$ km at $41^\circ$ north of east.
+- **Check:** in the triangle the angle between $\vec A$ and $\vec B$ at the joint is $60^\circ$, and the law of cosines gives $R^2 = 6^2 + 4^2 - 2(6)(4)\cos 60^\circ = 28$, $R = 5.3$ km ✓.
+
+**Example D (a velocity vector from motion graphs).** A drone flies in a straight line. Its east position $x$ and north position $y$ are graphed against time. Find its velocity.
+
+[graph]
+x: 0 to 5
+y: 0 to 20
+ystep: 4
+xlabel: Time t in s
+ylabel: East x in m
+size: small
+title: x versus t
+y = 3x for 0 <= x <= 4
+[/graph]
+
+[graph]
+x: 0 to 5
+y: 0 to 20
+ystep: 4
+xlabel: Time t in s
+ylabel: North y in m
+size: small
+title: y versus t
+y = 4x for 0 <= x <= 4
+[/graph]
+
+- **Slopes are the components:** $v_x = 12\ \text{m}/4\ \text{s} = 3.0$ m/s; $v_y = 16\ \text{m}/4\ \text{s} = 4.0$ m/s.
+- **Combine:** $v = \sqrt{3.0^2 + 4.0^2} = 5.0$ m/s at $\tan^{-1}(4.0/3.0) = 53^\circ$ north of east.
+- **Check:** in $4$ s it moves $\sqrt{12^2 + 16^2} = 20$ m, and $20/4 = 5.0$ m/s ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding magnitudes.** $3$ m plus $4$ m at right angles is $5$ m, not $7$ m. Add components, never lengths, unless the vectors point the same way.
+- **Cos for $x$ no matter what.** If the angle is measured from the $y$-axis (or from south, or from a slope), cosine gives the component along *that* direction.
+- **Losing the signs.** A vector pointing west or south has a negative component. Check each sign against your sketch.
+- **Trusting the calculator's $\tan^{-1}$ blindly.** It returns angles only between $-90^\circ$ and $90^\circ$. Use the reference angle and the signs of $R_x$ and $R_y$ to place the vector.
+- **Calculator in radians.** $\cos 37 = 0.77$ in radians; in degrees it is $0.80$. Check the mode.
+[/box]
+
+Section 4. **Practice**
+
+Take east (or right) as $+x$ and north (or up) as $+y$. Give a resultant's magnitude and direction.
+(a) A ball is kicked at $25$ m/s at $40^\circ$ above the horizontal. Find the horizontal and vertical components of its velocity.
+(b) A runner's displacement is $150$ m at $30^\circ$ south of west. Find its components.
+(c) A puck's velocity has components $v_x = -6.0$ m/s and $v_y = +8.0$ m/s. Find its speed and the direction it moves.
+(d) Add $\vec A = 10$ m at $30^\circ$ above the $+x$ axis and $\vec B = 6.0$ m at $135^\circ$ from the $+x$ axis.
+(e) A robot crosses a floor in a straight line; its $x$–$t$ and $y$–$t$ graphs are shown. Find its velocity (magnitude and direction).
+
+[graph]
+x: 0 to 5
+y: -8 to 4
+ystep: 2
+xlabel: Time t in s
+ylabel: x in m
+size: small
+title: x versus t
+y = 2 - 2x for 0 <= x <= 4
+[/graph]
+
+[graph]
+x: 0 to 5
+y: 0 to 8
+ystep: 2
+xlabel: Time t in s
+ylabel: y in m
+size: small
+title: y versus t
+y = 1.5x for 0 <= x <= 4
+[/graph]
+
+(f) A student adds a $5.0$ m displacement and a $12.0$ m displacement and says the resultant must be $17.0$ m. Do you agree? Justify your answer.
+(g) Every component of a vector is doubled. By what factor does its magnitude change, and does its direction change?
+(h) A small plane flies $300$ km at $30^\circ$ north of east, then $200$ km due north. How far is it from its starting point, and in what direction?
+
+Answer Key
+
+4. (a) $v_x = 25\cos 40^\circ = 19$ m/s; $v_y = 25\sin 40^\circ = 16$ m/s. **Answer:** $19$ m/s horizontal, $16$ m/s vertical. Check: $\sqrt{19.15^2 + 16.07^2} = 25$ ✓.
+  (b) The angle starts at west and turns toward south: westward $150\cos 30^\circ = 130$ m, southward $150\sin 30^\circ = 75$ m. **Answer:** $x = -130$ m, $y = -75$ m.
+  (c) $v = \sqrt{6.0^2 + 8.0^2} = 10$ m/s. Reference angle $\tan^{-1}(8.0/6.0) = 53^\circ$; $v_x < 0$, $v_y > 0$. **Answer:** $10$ m/s at $53^\circ$ north of west ($127^\circ$ from $+x$).
+  (d) $A_x = 10\cos 30^\circ = 8.66$, $A_y = 10\sin 30^\circ = 5.00$; $B_x = 6.0\cos 135^\circ = -4.24$, $B_y = 6.0\sin 135^\circ = 4.24$. $R_x = 4.42$ m, $R_y = 9.24$ m. $R = \sqrt{4.42^2 + 9.24^2} = 10.2$ m; $\tan^{-1}(9.24/4.42) = 64^\circ$. **Answer:** $10$ m at $64^\circ$ above the $+x$ axis.
+  (e) Slopes: $v_x = (-6 - 2)/4 = -2.0$ m/s; $v_y = (6 - 0)/4 = 1.5$ m/s. $v = \sqrt{2.0^2 + 1.5^2} = 2.5$ m/s; reference angle $\tan^{-1}(1.5/2.0) = 37^\circ$, with $v_x < 0$, $v_y > 0$. **Answer:** $2.5$ m/s at $37^\circ$ above the $-x$ direction ($143^\circ$ from $+x$).
+  (f) **Claim:** no — $17.0$ m is only the largest possible resultant. **Evidence:** pointing the same way gives $5.0 + 12.0 = 17.0$ m; opposite ways, $12.0 - 5.0 = 7.0$ m; at right angles, $\sqrt{5.0^2 + 12.0^2} = 13.0$ m. **Reasoning:** displacements are vectors, so the resultant depends on their directions; adding components (not lengths) gives anything from $7.0$ m to $17.0$ m.
+  (g) $R' = \sqrt{(2A_x)^2 + (2A_y)^2} = 2\sqrt{A_x^2 + A_y^2}$: the magnitude doubles. $\tan\theta' = 2A_y/(2A_x) = A_y/A_x$: the direction is unchanged.
+  (h) Leg 1: $300\cos 30^\circ = 259.8$ km east, $300\sin 30^\circ = 150$ km north. Leg 2: $0$ east, $200$ north. $R_x = 259.8$ km, $R_y = 350$ km. $R = \sqrt{259.8^2 + 350^2} = 436$ km; $\tan^{-1}(350/259.8) = 53^\circ$. **Answer:** $436$ km at $53^\circ$ north of east.

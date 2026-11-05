@@ -1,0 +1,139 @@
+P1.2.1 — Systems and Center of Mass
+AP Physics 1 · Unit 3: Force and Translational Dynamics · no textbook section (AP CED 2.1)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.2.1, map: physics-1, unit: 3, title: Systems and Center of Mass, sources: none uploaded; CED 2.1, standards: AP Physics 1 CED 2.1 Systems and Center of Mass, prereqs: P1.1.1, next: P1.2.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **system** is the object or group of objects you choose to study. Everything outside it is the **environment**. \\
+An **interaction** is a push or pull between two objects. Each interaction produces a pair of forces, one on each object (P1.2.3). \\
+An **internal force** is exerted by one part of the system on another part of the same system. An **external force** is exerted on the system by something in the environment. \\
+The **center of mass** (cm) of a system is its mass-weighted average position — the one point that moves as if all of the system's mass were there and every external force acted there. \\
+An object is **uniform** when its mass is spread evenly. A uniform, **symmetric** object has its center of mass at its geometric center (a uniform rod: its midpoint). \\
+**Object model:** when a system's internal structure doesn't matter to the question, the AP course treats the system as a single object located at its center of mass.
+[/box]
+
+[box: Key idea]
+Where you draw the boundary of the system decides which forces count. A force between two things inside the boundary is internal. Internal forces come in equal and opposite pairs, so for the system as a whole they cancel and cannot change how its center of mass moves — only external forces can. That is why a whole system can be modeled as one object at its center of mass.
+To locate the center of mass of pieces along a line, use the AP equation-sheet formula:
+$$x_{cm} = \frac{\sum m_i x_i}{\sum m_i} = \frac{m_1 x_1 + m_2 x_2 + \cdots}{m_1 + m_2 + \cdots}$$
+(1) Choose an origin and a positive direction, and mark them on a sketch.
+(2) For each piece, record its mass and the position of its own center of mass.
+(3) Multiply each mass by its position, add the products, and divide by the total mass — every piece, including any rod or frame.
+(4) In two dimensions, repeat with the $y$-coordinates: $y_{cm} = \sum m_i y_i / \sum m_i$.
+(5) Check: the center of mass lies between the outermost pieces and closer to the heavier ones.
+[/box]
+
+[box gold: Internal forces cannot move the center of mass]
+If the net external force on a system is zero, its center of mass keeps the same velocity. A system at rest keeps its center of mass at rest, however its parts push on each other. You cannot move a car by pushing on its dashboard: the push that moves a car must come from outside it — the road.
+[/box]
+
+[box gray: Connections]
+Builds on P1.1.1 Position, Distance, and Displacement (positions on an axis with a sign convention).
+Leads to P1.2.2 Forces and Free-Body Diagrams (a system's diagram shows only external forces), P1.2.6 Connected Objects and Systems, P1.4.1 Linear Momentum (the velocity of the center of mass) and P1.5.5 Rotational Equilibrium (gravity acts at the center of mass).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (choosing the system).** A pickup truck tows a trailer along a level road. Sort the forces on the system *truck + trailer* into internal and external. Then do the same for the system *trailer alone*.
+
+[diagram]
+size: 3.2in
+ground
+cart B on ground at x = 0 [width 1.6 height 0.9] [label: trailer]
+cart A on ground at x = 2.6 [width 1.8 height 1.1] [label: truck]
+rope B to A
+velocity on A right length 1 label $\vec v$ [from edge]
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.6in
+dot S at (0, 0) [nolabel]
+force on S up length 1.5 label $F_N$
+force on S down length 1.5 label $F_g$
+force on S right length 1.2 label $F_{\text{road}}$
+force on S left length 0.8 label $F_{\text{drag}}$
+[/diagram]
+
+- **System truck + trailer:** external — Earth's gravitational force on both ($F_g$), the road's normal forces on all the tires ($F_N$), the road's forward friction on the truck's drive tires ($F_{\text{road}}$), and air and rolling resistance ($F_{\text{drag}}$). Internal — the hitch pulls the trailer forward and the trailer pulls the hitch backward.
+- **System trailer alone:** the hitch's pull is now external — it is the force that speeds the trailer up. The truck's tires and the road's push on them are now in the environment.
+- **Check:** every external force has an agent outside the boundary (Earth, road, air; for the trailer alone, also the truck). The free-body diagram of truck + trailer (right) shows only the four external forces — the hitch forces do not appear.
+
+**Example B (center of mass along a line).** A uniform $1.20$ m rod of mass $2.0$ kg has a $1.0$ kg ball fixed at its left end and a $4.0$ kg ball at its right end. Locate the center of mass of the system.
+- **Origin:** $x = 0$ at the left end, $+x$ to the right.
+- **Positions:** left ball at $x = 0$; the rod's own center at its midpoint, $x = 0.60$ m; right ball at $x = 1.20$ m.
+- **Weighted average:**
+  $$x_{cm} = \frac{(1.0)(0) + (2.0)(0.60) + (4.0)(1.20)}{1.0 + 2.0 + 4.0} = \frac{6.0\ \text{kg}\cdot\text{m}}{7.0\ \text{kg}} = 0.857\ \text{m}$$
+- **Check:** the units reduce to meters ✓; $0.857$ m lies between $0$ and $1.20$ m and closer to the $4.0$ kg ball ✓.
+
+**Example C (two dimensions — a center of mass off the object).** A uniform L-shaped plate is a $40$ cm by $10$ cm strip along the bottom with a $10$ cm by $30$ cm strip standing on its left end. Locate its center of mass.
+
+[figure]
+size: 1.8in
+point A (0, 0) [hidden]
+point B (40, 0) [hidden]
+point C (40, 10) [hidden]
+point D (10, 10) [hidden]
+point E (10, 40) [hidden]
+point F (0, 40) [hidden]
+polygon ABCDEF [fill]
+side AB 40 cm
+side AF 40 cm
+side BC 10 cm
+side EF 10 cm
+point H (0, 10) [hidden]
+segment D H [dashed]
+point P1 (20, 5) [label: $C_1$]
+point P2 (5, 25) [label: $C_2$]
+segment P1 P2 [dotted]
+point M (13.57, 13.57) [nolabel]
+text (21, 16) cm
+[/figure]
+
+- **Split into rectangles:** for a uniform plate, mass is proportional to area. Bottom strip: area $400$ cm², center $C_1 = (20, 5)$ cm. Upright strip: area $300$ cm², center $C_2 = (5, 25)$ cm.
+- **x-coordinate:** $x_{cm} = \dfrac{400(20) + 300(5)}{400 + 300} = \dfrac{9500}{700} = 13.6$ cm
+- **y-coordinate:** $y_{cm} = \dfrac{400(5) + 300(25)}{700} = \dfrac{9500}{700} = 13.6$ cm
+- **Check:** the point $(13.6, 13.6)$ cm lies on the line from $C_1$ to $C_2$, closer to $C_1$ (the larger strip) ✓ — and it falls in the empty corner, not on the metal. A center of mass need not be on the object.
+
+**Example D (only internal forces act).** A $60$ kg person stands at the left end of a $3.0$ m uniform raft of mass $40$ kg floating at rest on still water. She walks to the right end. Ignoring the water's horizontal drag, how far does the raft move, and which way?
+- **Choose the system:** person + raft. Her feet push the raft and the raft pushes her feet — internal forces. Gravity and the water's upward push are vertical, so no horizontal external force acts and $x_{cm}$ cannot change.
+- **Before:** origin at the raft's left end: $x_{cm} = \dfrac{60(0) + 40(1.5)}{100} = 0.60$ m.
+- **After:** let the raft shift by $s$. She is at $3.0 + s$ and the raft's center at $1.5 + s$:
+  $$x_{cm} = \frac{60(3.0 + s) + 40(1.5 + s)}{100} = 2.4 + s$$
+- **Solve:** $2.4 + s = 0.60$, so $s = -1.8$ m. **Answer:** the raft moves $1.8$ m to the left while she moves $3.0 - 1.8 = 1.2$ m to the right relative to the water.
+- **Check:** $60(1.2) = 72$ and $40(1.8) = 72$ — mass times distance moved balances on the two sides, so the center of mass stays put ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Mixing origins.** Every position in one center-of-mass sum must be measured from the same origin with the same sign convention. Negative positions are fine.
+- **Placing a piece's mass at its end.** A uniform rod or block counts at its own center, not at the end where it touches something else.
+- **Dropping a piece from the total.** The denominator is the mass of everything in the system, including the rod, the frame or the container.
+- **Treating internal forces as causes of motion.** A force between two parts of your system cannot accelerate the system's center of mass. Look for the external forces.
+- **Assuming the center of mass is on the material.** For a ring, a horseshoe or an L-shape it sits in empty space.
+[/box]
+
+Section 4. **Practice**
+
+Use the origin and positive direction given in each part. Give answers to three significant figures.
+(a) A book rests on a table, and the table stands on the floor. Take the system to be book + table. Name two external forces on the system and one pair of internal forces.
+(b) A $3.0$ kg mass sits at $x = 0.20$ m and a $1.0$ kg mass at $x = 1.40$ m. Find $x_{cm}$.
+(c) Three small blocks lie on the $x$-axis: $2.0$ kg at $x = -1.0$ m, $4.0$ kg at $x = 0.50$ m and $2.0$ kg at $x = 3.0$ m. Find $x_{cm}$.
+(d) Three particles: $1.0$ kg at $(0, 0)$, $1.0$ kg at $(2.0\ \text{m}, 0)$ and $2.0$ kg at $(1.0\ \text{m}, 3.0\ \text{m})$. Find the center of mass $(x_{cm}, y_{cm})$.
+(e) A $2.0$ kg mass is at $x = 0$. Where on the $+x$-axis must a $6.0$ kg mass be placed so that the center of mass of the pair is at $x = 0.45$ m?
+(f) Two identical $1.5$ kg balls are joined by a light rod $0.60$ m long. One ball is replaced by a ball with twice the mass. How far does the center of mass move, and toward which ball?
+(g) An astronaut floats at rest in deep space, far from any planet, holding a wrench. She throws the wrench away from her. Does the center of mass of the astronaut–wrench system move? Justify your answer.
+(h) A $50$ kg student sits at the left end of a $4.0$ m uniform canoe of mass $30$ kg, at rest on still water. She moves to the right end. Ignoring the water's horizontal drag, how far does the canoe move, and in which direction?
+
+Answer Key
+
+4. (a) External: Earth's gravitational force on the book and on the table, and the floor's upward normal force on the table legs. Internal pair: the table pushes up on the book and the book pushes down on the table — both objects are inside the boundary.
+  (b) $x_{cm} = \dfrac{3.0(0.20) + 1.0(1.40)}{4.0} = \dfrac{2.0}{4.0} = 0.500$ m — closer to the $3.0$ kg mass ✓.
+  (c) $x_{cm} = \dfrac{2.0(-1.0) + 4.0(0.50) + 2.0(3.0)}{8.0} = \dfrac{6.0}{8.0} = 0.750$ m.
+  (d) $x_{cm} = \dfrac{1.0(0) + 1.0(2.0) + 2.0(1.0)}{4.0} = 1.00$ m and $y_{cm} = \dfrac{0 + 0 + 2.0(3.0)}{4.0} = 1.50$ m. **Answer:** $(1.00\ \text{m}, 1.50\ \text{m})$.
+  (e) $0.45 = \dfrac{2.0(0) + 6.0x}{8.0}$, so $6.0x = 3.6$ and $x = 0.600$ m.
+  (f) Before: the center of mass is at the midpoint, $0.30$ m from each ball. After (origin at the unchanged $1.5$ kg ball): $x_{cm} = \dfrac{1.5(0) + 3.0(0.60)}{4.5} = 0.400$ m. **Answer:** it moves $0.100$ m toward the heavier ball. Its distances to the balls, $0.40$ m and $0.20$ m, are in the ratio $2 : 1$ — the inverse of the mass ratio $1.5 : 3.0$.
+  (g) **Claim:** no — the center of mass stays at rest where it was. **Evidence:** the throwing forces (hand on wrench, wrench on hand) both act between parts of the astronaut–wrench system, and far from any planet no significant external force acts. **Reasoning:** only a net external force can change the velocity of a system's center of mass, so it stays at rest; she drifts backward as the wrench moves forward, with $m_a \Delta x_a + m_w \Delta x_w = 0$.
+  (h) System student + canoe: no horizontal external force, so $x_{cm}$ is fixed. Origin at the canoe's left end: before, $x_{cm} = \dfrac{50(0) + 30(2.0)}{80} = 0.75$ m. After a shift $s$: $\dfrac{50(4.0 + s) + 30(2.0 + s)}{80} = 3.25 + s$. Setting $3.25 + s = 0.75$ gives $s = -2.50$ m. **Answer:** the canoe moves $2.50$ m to the left; she moves $1.50$ m to the right relative to the water (check: $50(1.50) = 30(2.50) = 75$ ✓).

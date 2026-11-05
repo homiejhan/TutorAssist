@@ -1,0 +1,88 @@
+PA.1.5 — Order of Operations
+Pre-Algebra · Unit 1: Whole Numbers and Operations · Jacobs-EA Ch. 1 L. 7–8 · Blakely-ACA §1.3 · Gelfand-Alg §10 (no text layer)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.1.5, map: pre-algebra, unit: 1, title: Order of Operations, sources: Jacobs-EA Ch. 1 L. 7 (pp. 39–45); Jacobs-EA Ch. 1 L. 8 (pp. 46–52); Blakely-ACA §1.3 (pp. 17–20); Gelfand-Alg §10 linked but unreadable (no text layer), standards: TEKS 5.4F; TEKS 6.7A; CCSS 5.OA.A.1; CCSS 6.EE.A.1, prereqs: PA.1.3; PA.1.4, next: PA.2.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **numerical expression** is a string of numbers joined by operation signs, like $2 \times 5 + 3 \times 4$; to **evaluate** it is to work it down to a single number, its **value**. The agreed rules for which operation comes first are the **order of operations**. **Grouping symbols** override that order: **parentheses** $(\ )$, **brackets** $[\ ]$, and — Jacobs points out — the **fraction bar**, which groups everything above it and everything below it. Parentheses inside other grouping symbols are **nested**. The memory aid **PEMDAS** (or **GEMDAS**, with G for grouping symbols) lists the order: Parentheses, Exponents, Multiplication and Division, Addition and Subtraction.
+[/box]
+
+[box: Key idea]
+Jacobs opens with a shopping bill to show why rules are needed. Two \$5 items and three \$4 items cost $2 \times 5 + 3 \times 4$: multiply first, then add, and the bill is \$22. But "two five-packs plus three singles, at \$4 per item" would need the sum first, $13 \times 4 = 52$. The same string of symbols cannot carry both meanings, so mathematicians agreed on one order and use parentheses for the other: $(2 \times 5 + 3) \times 4$.
+(1) **Grouping symbols first.** Work out what is inside parentheses, brackets, or above and below a fraction bar — "the operations enclosed within them are to be done before anything else" (Jacobs). With nested symbols, work from the inside out (Blakely).
+(2) **Powers next.** "Figure out the powers if there are any."
+(3) **Multiplications and divisions**, in order from left to right.
+(4) **Additions and subtractions**, in order from left to right.
+A fraction bar is a grouping symbol that also divides: finish the top and the bottom separately, then divide.
+$$\frac{8 + 10}{7 - 4} = \frac{18}{3} = 6$$
+Write one step per line, copying everything you have not yet used, so nothing is lost.
+[/box]
+
+[box gold: Left to right — multiplication is not ahead of division]
+PEMDAS lists M before D and A before S, but they are ties: $20 \div 4 \times 5$ is $5 \times 5 = 25$, not $20 \div 20 = 1$, and $12 - 5 + 3$ is $7 + 3 = 10$, not $12 - 8 = 4$. Within a tie, go left to right.
+[/box]
+
+[box gray: Connections]
+Builds on PA.1.3 Dividing Whole Numbers and PA.1.4 Powers and Exponents (every operation in the list). Leads to PA.2.1 Factors, Multiples, and Divisibility Rules, to PA.8.2 Evaluating Algebraic Expressions, where the same order is used after substituting for a variable, and to PA.8.4 The Distributive Property.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (no grouping symbols).** Evaluate $7 + 3 \cdot 2^3 - 10 \div 5$.
+- **Powers:** $2^3 = 8$, so the expression is $7 + 3 \cdot 8 - 10 \div 5$. (Jacobs: the $2$ is cubed *before* it is multiplied by $3$.)
+- **Multiply and divide, left to right:** $3 \cdot 8 = 24$ and $10 \div 5 = 2$, giving $7 + 24 - 2$.
+- **Add and subtract, left to right:** $7 + 24 = 31$, then $31 - 2 = 29$.
+- **Check:** write the implied grouping out and re-evaluate: $7 + (3 \cdot 2^3) - (10 \div 5) = 7 + 24 - 2 = 29$ ✓ (Working straight across the line instead, $7 + 3 = 10$ first, would give a different number — the order matters.)
+
+**Example B (parentheses, and a power of a parenthesis).** Evaluate $5 \cdot (14 - 2^2) + (3 + 1)^2$.
+- **Inside each parenthesis:** $14 - 2^2 = 14 - 4 = 10$ (the power comes first even inside), and $3 + 1 = 4$. Now the expression is $5 \cdot 10 + 4^2$.
+- **Powers:** $4^2 = 16$, giving $5 \cdot 10 + 16$.
+- **Multiply:** $5 \cdot 10 = 50$, then **add:** $50 + 16 = 66$.
+- **Check:** $(3 + 1)^2$ squares the whole sum, $16$, not $3 + 1^2 = 4$ — the parentheses say so ✓
+
+**Example C (nested grouping symbols).** Evaluate $3[40 - 2(7 - 3)^2]$.
+- **Innermost first:** $7 - 3 = 4$, so we have $3[40 - 2 \cdot 4^2]$.
+- **Inside the brackets:** power first, $4^2 = 16$; then multiply, $2 \cdot 16 = 32$; then subtract, $40 - 32 = 8$. Now the expression is $3[8]$.
+- **Multiply:** $3 \cdot 8 = 24$.
+- **Check:** the exponent applies only to the item right before it, the $(7 - 3)$, not to $2(7 - 3)$ (Blakely); $2 \cdot 4^2 = 32$, whereas $(2 \cdot 4)^2$ would be $64$ ✓
+
+**Example D (a fraction bar).** Evaluate $\dfrac{6^2 - 4 \cdot 3}{2 \cdot 5 + 2} + 9$.
+- **Top and bottom separately:** top: $6^2 - 4 \cdot 3 = 36 - 12 = 24$; bottom: $2 \cdot 5 + 2 = 10 + 2 = 12$.
+- **Divide:** $\dfrac{24}{12} = 2$.
+- **Finish:** $2 + 9 = 11$.
+- **Check:** the bar acts as parentheses, $(6^2 - 4 \cdot 3) \div (2 \cdot 5 + 2) + 9 = 24 \div 12 + 9 = 11$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Multiplying before dividing when the division comes first.** $20 \div 4 \times 5 = 25$. Multiplication and division are equals; take them left to right.
+- **Adding before subtracting out of order.** $12 - 5 + 3 = 10$, not $4$; the $5$ is subtracted first because it comes first.
+- **Squaring the wrong thing.** $2 \cdot 3^2 = 2 \cdot 9 = 18$ (only the $3$ is squared), while $(2 \cdot 3)^2 = 36$. An exponent belongs to the one item right before it.
+- **Dividing too early with a fraction bar.** $\frac{8 + 10}{7 - 4}$ is $\frac{18}{3} = 6$, not $8 + \frac{10}{7} - 4$. Finish the top and the bottom before you divide.
+- **Dropping part of the expression between steps.** Copy every unused number and sign onto the next line; most wrong answers come from a term that quietly disappeared.
+[/box]
+
+Section 4. **Practice**
+
+Evaluate each expression, one step per line.
+(a) $18 - 12 \div 3 \cdot 2$
+(b) $4 + 6 \cdot 5 - 3^2$
+(c) $(4 + 6) \cdot 5 - 3^2$
+(d) $2^4 - (9 - 5)^2 \div 8$
+(e) $50 - 3[2 + (6 - 4)^3]$
+(f) $\dfrac{3 \cdot 8 + 6}{5^2 - 15}$
+(g) Insert one pair of parentheses to make $3 + 5 \cdot 2 - 1 = 15$ a true statement.
+(h) A family buys $2$ adult tickets at \$12 each and $3$ child tickets at \$8 each, and pays with a \$100 bill. Write a single expression for the change and evaluate it.
+
+Answer Key
+
+4. (a) Left to right among $\div$ and $\cdot$: $12 \div 3 = 4$, then $4 \cdot 2 = 8$; so $18 - 8 = 10$. **Answer:** $10$
+  (b) Power: $3^2 = 9$; multiply: $6 \cdot 5 = 30$; then $4 + 30 - 9 = 34 - 9 = 25$. **Answer:** $25$
+  (c) Parentheses: $4 + 6 = 10$; power: $9$; multiply: $10 \cdot 5 = 50$; then $50 - 9 = 41$. **Answer:** $41$ (the parentheses changed (b)'s $25$ to $41$)
+  (d) Parentheses: $9 - 5 = 4$; powers: $2^4 = 16$ and $4^2 = 16$; divide: $16 \div 8 = 2$; then $16 - 2 = 14$. **Answer:** $14$
+  (e) Innermost: $6 - 4 = 2$; power: $2^3 = 8$; inside the brackets: $2 + 8 = 10$; multiply: $3 \cdot 10 = 30$; then $50 - 30 = 20$. **Answer:** $20$
+  (f) Top: $3 \cdot 8 + 6 = 24 + 6 = 30$; bottom: $5^2 - 15 = 25 - 15 = 10$; divide: $30 \div 10 = 3$. **Answer:** $3$
+  (g) Without parentheses the value is $3 + 10 - 1 = 12$. Try $(3 + 5) \cdot 2 - 1 = 8 \cdot 2 - 1 = 16 - 1 = 15$ ✓. (The other placements give $12$ or $3 + 5 \cdot 1 = 8$.) **Answer:** $(3 + 5) \cdot 2 - 1 = 15$
+  (h) Change $= 100 - (2 \cdot 12 + 3 \cdot 8)$. Inside: $24 + 24 = 48$; then $100 - 48 = 52$. **Answer:** $100 - (2 \cdot 12 + 3 \cdot 8) = 52$, so the change is \$52. Check: $48 + 52 = 100$ ✓

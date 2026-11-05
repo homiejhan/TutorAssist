@@ -1,0 +1,161 @@
+GE.9.5 — Dilations
+Geometry · Unit 9: Similarity · Jacobs-Geo Ch. 10 L. 5 · Jacobs-Geo Ch. 10 L. 2 · Kiselev-II Ch. 2 Sec. 3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.9.5, map: geometry, unit: 9, title: Dilations, sources: Jacobs-Geo Ch. 10 L. 5 (pp. 407–413: Theorem 46; dilation on a grid); Jacobs-Geo Ch. 10 L. 2 (p. 387: center and magnitude of a dilation); Kiselev-II Ch. 2 Sec. 3 (pp. 51–53: homothety and its lemma), standards: TEKS G.3A; TEKS G.3B; TEKS G.7A; TEKS G.2A, prereqs: GE.9.1; GE.7.4; GE.9.2, next: GE.9.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **dilation** with **center** $O$ and **scale factor** $r > 0$ sends each point $P$ to the point $P'$ on ray $OP$ with $OP' = r \cdot OP$. The center stays where it is. (Jacobs calls $r$ the **magnitude** of the dilation; Kiselev calls a dilation a **homothety** and $r$ its coefficient.)
+$P'$ is the **image** of $P$; the original figure is the **preimage**.
+If $r > 1$ the dilation is an **enlargement**; if $0 < r < 1$ it is a **reduction**; if $r = 1$ every point stays put.
+An **isometry** (reflection, rotation, translation, or a composite of them) keeps every distance the same (GE.7.4). A **similarity transformation** is a dilation followed by an isometry.
+A **directed segment** $\overline{AB}$ goes from $A$ to $B$. To **partition** it in the ratio $m : n$ is to find the point $P$ on it with $AP : PB = m : n$.
+[/box]
+
+[box: Key idea]
+A dilation works like a projector: light from the bulb $O$ passes through each point of the slide and lands $r$ times as far away. Every length in the picture is multiplied by $r$, and no angle changes. Jacobs proves the part about heights:
+
+**Theorem 46.** Corresponding altitudes of similar triangles have the same ratio as that of the corresponding sides.
+
+As Jacobs puts it, when a figure is enlarged or reduced, the distances between all pairs of corresponding points are changed in the same ratio. So:
+(1) A dilation with scale factor $r$ multiplies every length by $r$: $A'B' = r \cdot AB$. Angles are unchanged.
+(2) The image of a line that does not pass through the center is a **parallel** line; a line through the center is its own image (Kiselev: the image of a plane is a parallel plane).
+(3) A figure and its dilation image are similar. Two figures are similar exactly when one can be carried onto the other by a dilation followed by an isometry (Kiselev's lemma: two dilations with the same $r$ but different centers give congruent images).
+
+**On the coordinate plane.** With the center at the origin,
+$$(x, y) \to (rx, ry).$$
+With the center at $C(a, b)$, dilate the *offset* from $C$: $(x, y) \to \big(a + r(x - a),\ b + r(y - b)\big)$.
+
+**Partitioning a segment.** The point $P$ that divides directed segment $\overline{AB}$ in the ratio $m : n$ is the image of $B$ under the dilation with center $A$ and scale factor $\frac{m}{m + n}$:
+$$P = \Big(x_A + \tfrac{m}{m+n}(x_B - x_A),\ \ y_A + \tfrac{m}{m+n}(y_B - y_A)\Big)$$
+[/box]
+
+The figure shows a dilation with center $O$ and $r = 2$: $OA' = 2 \cdot OA$, $OB' = 2 \cdot OB$, $OC' = 2 \cdot OC$; each side of $\triangle A'B'C'$ is parallel to and twice as long as its preimage, and the altitude $B'H'$ is twice $BH$ (Theorem 46).
+
+[figure]
+size: 2.4in
+point O (0, 0)
+point A (1, 1.5)
+point B (2.2, 2)
+point C (2, 0.5)
+point A' (2, 3)
+point B' (4.4, 4)
+point C' (4, 1)
+polygon ABC [fill]
+polygon A'B'C' [fill, blue]
+segment O A' [dashed]
+segment O B' [dashed]
+segment O C' [dashed]
+point H foot B A C [nolabel]
+point H' foot B' A' C' [nolabel]
+segment B H [dotted]
+segment B' H' [dotted]
+side AB [parallel: 1]
+side A'B' [parallel: 1]
+[/figure]
+
+[box gold: Measure from the center, not from the origin]
+$(x, y) \to (rx, ry)$ works only when the center is $(0, 0)$. For any other center, subtract the center, multiply by $r$, then add the center back.
+[/box]
+
+[box gray: Connections]
+Builds on GE.9.1 Ratios, Proportions, and Similar Polygons (scale factor), GE.7.4 Isometries and Congruence and GE.9.2 The Side-Splitter Theorem (the parallel image lines).
+Leads to GE.9.6 Perimeters and Areas of Similar Figures (lengths scale by $r$, areas by $r^2$) and to GE.15.9 Similar Solids, where volumes scale by $r^3$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (an enlargement about the origin).** Dilate $\triangle ABC$ with $A(-2, 2)$, $B(2, 4)$ and $C(4, -2)$ by scale factor $1.5$ about the origin.
+
+[graph]
+x: -4 to 7
+y: -4 to 7
+size: 2.4in
+polygon A(-2, 2) B(2, 4) C(4, -2)
+polygon A'(-3, 3) B'(3, 6) C'(6, -3) [red]
+segment (0, 0) to (3, 6) [gray, dashed]
+segment (0, 0) to (6, -3) [gray, dashed]
+segment (0, 0) to (-3, 3) [gray, dashed]
+[/graph]
+- **Multiply each coordinate by $1.5$:** $A'(-3, 3)$, $B'(3, 6)$, $C'(6, -3)$.
+- **Lengths:** $AB = \sqrt{4^2 + 2^2} = \sqrt{20}$ and $A'B' = \sqrt{6^2 + 3^2} = \sqrt{45} = 1.5\sqrt{20}$.
+- **Check:** slope of $\overline{AB} = \frac{2}{4} = \frac{1}{2}$ and slope of $\overline{A'B'} = \frac{3}{6} = \frac{1}{2}$, so the image side is parallel ✓; and $A'B' = 1.5 \cdot AB$ ✓. Since $1.5 > 1$ it is an enlargement.
+
+**Example B (a reduction about a center that is not the origin).** Dilate $\triangle DEF$ with $D(7, 8)$, $E(9, 2)$ and $F(3, 5)$ by scale factor $\frac{1}{2}$ about the center $C(1, 2)$.
+[graph]
+x: 0 to 10
+y: 0 to 9
+size: 2.2in
+polygon D(7, 8) E(9, 2) F(3, 5)
+polygon D'(4, 5) E'(5, 2) F'(2, 3.5) [red]
+point C (1, 2)
+segment (1, 2) to (7, 8) [gray, dashed]
+segment (1, 2) to (9, 2) [gray, dashed]
+segment (1, 2) to (3, 5) [gray, dashed]
+[/graph]
+- **Offsets from $C$:** $D - C = (6, 6)$, $E - C = (8, 0)$, $F - C = (2, 3)$.
+- **Halve them and add $C$ back:** $D' = (1 + 3, 2 + 3) = (4, 5)$, $E' = (1 + 4, 2 + 0) = (5, 2)$, $F' = (1 + 1, 2 + 1.5) = (2, 3.5)$.
+- **Check:** $D'$ lies on ray $CD$ halfway out: $CD = \sqrt{72} = 6\sqrt{2}$ and $CD' = \sqrt{3^2 + 3^2} = 3\sqrt{2}$ ✓. (Halving the coordinates instead would give $(3.5, 4)$ — the wrong point.)
+
+**Example C (find the center and the scale factor).** A dilation sends $A(1, 1)$ to $A'(3, 4)$ and $B(3, 1)$ to $B'(7, 4)$. Find the scale factor and the center.
+
+[graph]
+x: -2 to 8
+y: -3 to 5
+size: 2.4in
+segment A(1, 1) to B(3, 1)
+segment A'(3, 4) to B'(7, 4) [red]
+line (1, 1) (3, 4) [gray, dashed]
+line (3, 1) (7, 4) [gray, dashed]
+point O (-1, -2)
+[/graph]
+- **Scale factor:** $A'B' = 7 - 3 = 4$ and $AB = 3 - 1 = 2$, so $r = \frac{4}{2} = 2$.
+- **Center:** it lies on line $AA'$ and on line $BB'$. Line $AA'$: $y - 1 = \frac{3}{2}(x - 1)$; line $BB'$: $y - 1 = \frac{3}{4}(x - 3)$. Setting them equal: $\frac{3}{2}(x - 1) = \frac{3}{4}(x - 3)$, so $2x - 2 = x - 3$ and $x = -1$, $y = -2$. The center is $O(-1, -2)$.
+- **Check:** $A' = O + 2(A - O) = (-1 + 2 \cdot 2, -2 + 2 \cdot 3) = (3, 4)$ ✓ and $B' = (-1 + 2 \cdot 4, -2 + 2 \cdot 3) = (7, 4)$ ✓.
+
+**Example D (partition a segment).** Find the point $P$ on the directed segment from $A(-3, 1)$ to $B(9, 7)$ with $AP : PB = 1 : 2$.
+
+[graph]
+x: -4 to 10
+y: -1 to 8
+size: 2.4in
+segment A(-3, 1) to B(9, 7)
+point P (1, 3)
+[/graph]
+- **Fraction of the way:** $\frac{m}{m + n} = \frac{1}{1 + 2} = \frac{1}{3}$.
+- **Move $\frac{1}{3}$ of the change:** $B - A = (12, 6)$, so $P = (-3 + 4, 1 + 2) = (1, 3)$.
+- **Check:** $AP = \sqrt{4^2 + 2^2} = \sqrt{20}$ and $PB = \sqrt{8^2 + 4^2} = \sqrt{80} = 2\sqrt{20}$, so $AP : PB = 1 : 2$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Multiplying coordinates when the center is not the origin.** In Example B, $\frac{1}{2}(7, 8) = (3.5, 4)$ is wrong; dilate the offset from $C$, then add $C$ back.
+- **Using $\frac{m}{n}$ instead of $\frac{m}{m + n}$.** For $AP : PB = 1 : 2$, $P$ is $\frac{1}{3}$ of the way from $A$, not $\frac{1}{2}$.
+- **Going the wrong direction on a directed segment.** "From $A$ to $B$" means start at $A$. The point $\frac{1}{3}$ of the way from $B$ is a different point.
+- **Expecting angles or slopes to change.** A dilation keeps every angle; each image side is parallel to its preimage. Only the lengths change, all by the same factor $r$.
+- **Reading the scale factor upside down.** $r = \frac{\text{image length}}{\text{preimage length}}$. A reduction has $r < 1$.
+[/box]
+
+Section 4. **Practice**
+
+Use coordinates; give each answer as an ordered pair or a number.
+(a) Dilate $P(-4, 6)$ by $\frac{1}{2}$ and $Q(3, -5)$ by $3$, both about the origin.
+(b) Rectangle $JKLM$ has $J(1, 1)$, $K(4, 1)$, $L(4, 3)$ and $M(1, 3)$. Dilate it by $2$ about the origin. Is this an enlargement or a reduction? Compare the perimeters.
+(c) A dilation about the origin sends $A(2, 6)$ to $A'(1, 3)$. Find the scale factor and the image of $B(-8, 4)$.
+(d) Dilate $P(4, 2)$ by scale factor $3$ about the center $C(2, 1)$.
+(e) Line $\ell$ is $y = 3x + 2$. Find an equation of its image under the dilation about the origin with scale factor $2$, and tell how the two lines are related.
+(f) Find the point $P$ on the directed segment from $A(-2, -1)$ to $B(10, 8)$ with $AP : PB = 2 : 1$.
+(g) $\triangle ABC$ has $A(1, 1)$, $B(3, 1)$, $C(1, 2)$, and $\triangle DEF$ has $D(-3, 3)$, $E(-9, 3)$, $F(-3, 6)$. Describe a dilation followed by an isometry that maps $\triangle ABC$ onto $\triangle DEF$.
+(h) A slide projector acts as a dilation whose center is its lens. The lens is $12$ cm from the slide and $4.8$ m from the screen. Find the scale factor, and the height on the screen of a figure $2.5$ cm tall on the slide.
+
+Answer Key
+
+4. (a) $P' = (\frac{1}{2} \cdot (-4), \frac{1}{2} \cdot 6) = (-2, 3)$ and $Q' = (3 \cdot 3, 3 \cdot (-5)) = (9, -15)$.
+  (b) $J'(2, 2)$, $K'(8, 2)$, $L'(8, 6)$, $M'(2, 6)$ — an enlargement ($2 > 1$). The perimeters are $2(3 + 2) = 10$ and $2(6 + 4) = 20$, so the image's perimeter is $2$ times as large.
+  (c) $r = \frac{1}{2}$ (each coordinate is halved: $2 \to 1$, $6 \to 3$). $B' = (-4, 2)$.
+  (d) Offset $P - C = (2, 1)$; times $3$ is $(6, 3)$; add $C$: $P' = (8, 4)$. Check: $CP' = \sqrt{45} = 3\sqrt{5} = 3 \cdot CP$ ✓
+  (e) $(0, 2)$ and $(1, 5)$ are on $\ell$; their images are $(0, 4)$ and $(2, 10)$, so the image line has slope $\frac{10 - 4}{2 - 0} = 3$ and $y$-intercept $4$: $y = 3x + 4$. **Answer:** $y = 3x + 4$, parallel to $\ell$ (same slope; $\ell$ does not pass through the center).
+  (f) $\frac{m}{m + n} = \frac{2}{3}$ and $B - A = (12, 9)$, so $P = (-2 + 8, -1 + 6) = (6, 5)$. Check: $AP = \sqrt{8^2 + 6^2} = 10$ and $PB = \sqrt{4^2 + 3^2} = 5$, ratio $2 : 1$ ✓
+  (g) Dilate by $3$ about the origin: $(3, 3)$, $(9, 3)$, $(3, 6)$. Then reflect across the $y$-axis, $(x, y) \to (-x, y)$: $(-3, 3)$, $(-9, 3)$, $(-3, 6)$ — exactly $D$, $E$, $F$. **Answer:** a dilation with scale factor $3$ about the origin, then a reflection in the $y$-axis (so the triangles are similar).
+  (h) $r = \frac{480 \text{ cm}}{12 \text{ cm}} = 40$. The figure is $2.5 \cdot 40 = 100$ cm $= 1$ m tall on the screen.

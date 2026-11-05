@@ -1,0 +1,108 @@
+PC.5.4 — Solving Trigonometric Equations by Factoring and Identities
+Precalculus · Unit 5: Analytic Trigonometry · Larson-PWL §5.3 · Blitzer-PC §5.5 · Stewart-PC §7.4 · Stewart-PC §7.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.5.4, map: precalculus, unit: 5, title: Solving Trigonometric Equations by Factoring and Identities, sources: Larson-PWL §5.3 (pp. 85–86); Blitzer-PC §5.5 (pp. 695–702); Stewart-PC §7.4 (pp. 583–584); Stewart-PC §7.5 (pp. 586–590), standards: AP Precalculus 3.10 Trigonometric Equations and Inequalities, prereqs: PC.5.3; PC.5.1, next: PC.5.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **basic trigonometric equation** $T(x) = c$ has one function equal to a constant; PC.5.3 solved it on $[0, 2\pi)$ and for all solutions. Every method below ends by solving one or more basic equations. \\
+An equation is **quadratic in form** (Blitzer) or **of quadratic type** (Larson, Stewart) if it reads $au^2 + bu + c = 0$ with $u$ a trigonometric function, such as $2\cos^2 x + 3\cos x + 1 = 0$ with $u = \cos x$. \\
+The **Zero-Product Property**: if $AB = 0$, then $A = 0$ or $B = 0$. \\
+A **multiple angle** is an argument $kx$ with $k \ne 1$, as in $\sin 3x$ or $\cos \tfrac{x}{2}$. \\
+An **extraneous solution** is a value produced by a step such as squaring both sides that does not satisfy the original equation.
+[/box]
+
+[box: Key idea]
+The goal is always to reach **one trigonometric function of one angle**, then solve basic equations. Four tools get you there:
+(1) **Quadratic in form.** Let $u$ stand for the function, solve $au^2 + bu + c = 0$ by factoring (or the square-root property or the quadratic formula), then solve each basic equation $T(x) = u$. A value outside the range, such as $\cos x = -2$, gives no solution.
+(2) **Two different functions that factor.** Move every term to one side so the other side is $0$, factor out the common function, and set each factor equal to $0$ (Blitzer).
+(3) **Identities to get one function.** If the functions cannot be separated by factoring, use a fundamental identity (PC.5.1) to replace one: $\cos^2 x = 1 - \sin^2 x$, $\sec^2 x = 1 + \tan^2 x$, $\csc^2 x = 1 + \cot^2 x$. If you must square both sides to make an identity usable, check every answer in the original equation — squaring can add extraneous solutions (Blitzer, Stewart).
+(4) **Multiple angles.** Solve for the angle $kx$ first, write *all* its solutions with $+\,2n\pi$ (or $+\,n\pi$ for tangent), and only then divide by $k$ (Stewart):
+$$kx = \theta + 2n\pi \quad \Longrightarrow \quad x = \frac{\theta}{k} + \frac{2n\pi}{k}$$
+Then let $n = 0, 1, 2, \ldots$ until $x$ leaves $[0, 2\pi)$. The period of $\sin kx$ is $\tfrac{2\pi}{k}$, so (for a whole number $k$) $[0, 2\pi)$ holds $k$ periods and $k$ times as many solutions. (Equivalently: if $0 \le x < 2\pi$, then $0 \le kx < 2k\pi$.)
+[/box]
+
+[box gold: Never divide by a trigonometric function]
+Dividing both sides of $2\sin x \cos x = \sqrt{2}\sin x$ by $\sin x$ throws away every solution of $\sin x = 0$. Move terms to one side and **factor** instead (Blitzer).
+[/box]
+
+[box gray: Connections]
+Builds on PC.5.3 Solving Basic Trigonometric Equations (one period, then all solutions) and PC.5.1 Fundamental Trigonometric Identities.
+Leads to PC.5.5 Sum and Difference Formulas and PC.5.6 Double-Angle Formulas, which turn equations like $\sin 2x = \cos x$ into ones these methods solve, and to PC.5.9 Linear Combinations of Sine and Cosine.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (quadratic in form).** Solve $2\cos^2 x + 3\cos x + 1 = 0$ on $[0, 2\pi)$.
+- **Substitute** $u = \cos x$: $2u^2 + 3u + 1 = 0$ factors as $(2u + 1)(u + 1) = 0$.
+- **Zero-Product Property:** $2\cos x + 1 = 0$ or $\cos x + 1 = 0$, so $\cos x = -\tfrac{1}{2}$ or $\cos x = -1$.
+- **Solve each basic equation:** $\cos x = -\tfrac{1}{2}$ has reference angle $\tfrac{\pi}{3}$ in II and III: $x = \tfrac{2\pi}{3}$, $\tfrac{4\pi}{3}$. $\cos x = -1$ gives $x = \pi$.
+- **Answer:** $x = \dfrac{2\pi}{3}$, $\pi$, $\dfrac{4\pi}{3}$.
+- **Check** $x = \pi$: $2(-1)^2 + 3(-1) + 1 = 0$ ✓; $x = \tfrac{2\pi}{3}$: $2 \cdot \tfrac{1}{4} - \tfrac{3}{2} + 1 = 0$ ✓
+
+**Example B (factor to separate two functions).** Solve $2\sin x \cos x = \sqrt{2}\sin x$ on $[0, 2\pi)$.
+- **One side zero:** $2\sin x \cos x - \sqrt{2}\sin x = 0$.
+- **Factor out $\sin x$:** $\sin x\,(2\cos x - \sqrt{2}) = 0$.
+- **Each factor:** $\sin x = 0$ gives $x = 0$, $\pi$. $\cos x = \tfrac{\sqrt{2}}{2}$ gives $x = \tfrac{\pi}{4}$, $\tfrac{7\pi}{4}$.
+- **Answer:** $x = 0$, $\dfrac{\pi}{4}$, $\pi$, $\dfrac{7\pi}{4}$. (Dividing by $\sin x$ would have lost $0$ and $\pi$.)
+- **Check** $x = \tfrac{\pi}{4}$: $2 \cdot \tfrac{\sqrt{2}}{2} \cdot \tfrac{\sqrt{2}}{2} = 1$ and $\sqrt{2} \cdot \tfrac{\sqrt{2}}{2} = 1$ ✓; $x = \pi$: $0 = 0$ ✓
+
+**Example C (a Pythagorean identity, then a calculator).** Solve $\sec^2 x - 2\tan x = 4$ on $[0, 2\pi)$. Give exact values where possible, otherwise four decimal places.
+- **One function:** replace $\sec^2 x$ by $1 + \tan^2 x$: $1 + \tan^2 x - 2\tan x - 4 = 0$, so $\tan^2 x - 2\tan x - 3 = 0$.
+- **Factor:** $(\tan x - 3)(\tan x + 1) = 0$, so $\tan x = 3$ or $\tan x = -1$.
+- **$\tan x = -1$:** reference angle $\tfrac{\pi}{4}$, tangent negative in II and IV: $x = \tfrac{3\pi}{4}$, $\tfrac{7\pi}{4}$.
+- **$\tan x = 3$:** $u = \tan^{-1} 3 \approx 1.2490$ (Quadrant I), and tangent repeats every $\pi$: $x \approx 1.2490$ and $x \approx \pi + 1.2490 \approx 4.3906$.
+- **Answer:** $x \approx 1.2490$, $\dfrac{3\pi}{4}$, $4.3906$, $\dfrac{7\pi}{4}$.
+- **Check** $x = \tfrac{3\pi}{4}$: $\sec^2 = 2$, $\tan = -1$, so $2 - 2(-1) = 4$ ✓; $x = 1.2490$: $\tan x \approx 3.000$, $\sec^2 x = 1 + 9 = 10$, and $10 - 6 = 4$ ✓
+
+**Example D (a multiple angle).** Solve $2\sin 3x + \sqrt{3} = 0$ on $[0, 2\pi)$.
+- **Isolate:** $\sin 3x = -\tfrac{\sqrt{3}}{2}$.
+- **Solve for the angle $3x$:** reference angle $\tfrac{\pi}{3}$, sine negative in III and IV, so $3x = \tfrac{4\pi}{3} + 2n\pi$ or $3x = \tfrac{5\pi}{3} + 2n\pi$.
+- **Divide by 3:** $x = \dfrac{4\pi}{9} + \dfrac{2n\pi}{3}$ or $x = \dfrac{5\pi}{9} + \dfrac{2n\pi}{3}$.
+- **List $n = 0, 1, 2$** (each step adds $\tfrac{2\pi}{3} = \tfrac{6\pi}{9}$; $n = 3$ passes $2\pi$):
+  $$x = \frac{4\pi}{9},\ \frac{5\pi}{9},\ \frac{10\pi}{9},\ \frac{11\pi}{9},\ \frac{16\pi}{9},\ \frac{17\pi}{9}$$
+- **Check:** six solutions — two in each of the three periods of $\sin 3x$ — matching the six crossings below; at $x = \tfrac{10\pi}{9}$, $3x = \tfrac{10\pi}{3}$, coterminal with $\tfrac{4\pi}{3}$, and $\sin \tfrac{4\pi}{3} = -\tfrac{\sqrt{3}}{2}$ ✓
+
+[graph]
+x: 0 to 2pi
+y: -1.5 to 1.5
+xstep: pi/3
+ystep: 1
+size: 3in
+y = sin(3x)
+y = -sqrt(3)/2 [red, dashed]
+[/graph]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dividing by a function.** $\sin x \cos x = \sin x$ divided by $\sin x$ loses $x = 0$ and $\pi$. Factor: $\sin x\,(\cos x - 1) = 0$.
+- **Keeping an impossible factor.** $\cos x = -2$ or $\sin x = 3$ has no solution; say so and move on.
+- **Dividing by $k$ too early.** For $\sin 3x = -\tfrac{\sqrt{3}}{2}$, writing $x = \tfrac{4\pi}{9}$, $\tfrac{5\pi}{9}$ and stopping finds two of six solutions. Add $2n\pi$ to $3x$ *before* dividing.
+- **Not checking after squaring.** Squaring both sides can introduce extraneous solutions; substitute each one into the original equation.
+- **Factoring only part of the equation.** Get $0$ on one side first; $\sin x\,(2\cos x) = \sqrt{2}\sin x$ is not yet in factored-equals-zero form.
+[/box]
+
+Section 4. **Practice**
+
+Solve on $[0, 2\pi)$ unless the part says otherwise. Give exact values where possible, otherwise four decimal places.
+(a) $3\tan^2 x - 1 = 0$
+(b) $2\sin^2 x + 3\sin x + 1 = 0$
+(c) $\sec x \sin x = 2\sin x$
+(d) $2\cos^2 x + \sin x - 1 = 0$
+(e) $\csc^2 x = \cot x + 3$
+(f) $2\cos 2x - 1 = 0$. Give all solutions, then those in $[0, 2\pi)$.
+(g) $\cos \dfrac{x}{2} = -\dfrac{\sqrt{2}}{2}$
+(h) A point on a paddle wheel is $h(t) = 2 + 3\sin\left(\dfrac{\pi t}{4}\right)$ feet above the water after $t$ seconds. Find every time $t$ in $[0, 8)$ when the point is $3.5$ feet above the water.
+
+Answer Key
+
+4. (a) $\tan^2 x = \tfrac{1}{3}$, so $\tan x = \pm\tfrac{\sqrt{3}}{3}$ (square-root property). Reference angle $\tfrac{\pi}{6}$ in all four quadrants. **Answer:** $x = \dfrac{\pi}{6}$, $\dfrac{5\pi}{6}$, $\dfrac{7\pi}{6}$, $\dfrac{11\pi}{6}$.
+  (b) $(2\sin x + 1)(\sin x + 1) = 0$. $\sin x = -\tfrac{1}{2}$: $x = \tfrac{7\pi}{6}$, $\tfrac{11\pi}{6}$. $\sin x = -1$: $x = \tfrac{3\pi}{2}$. **Answer:** $x = \dfrac{7\pi}{6}$, $\dfrac{3\pi}{2}$, $\dfrac{11\pi}{6}$.
+  (c) $\sec x \sin x - 2\sin x = 0$, so $\sin x\,(\sec x - 2) = 0$. $\sin x = 0$: $x = 0$, $\pi$. $\sec x = 2$, so $\cos x = \tfrac{1}{2}$: $x = \tfrac{\pi}{3}$, $\tfrac{5\pi}{3}$. **Answer:** $x = 0$, $\dfrac{\pi}{3}$, $\pi$, $\dfrac{5\pi}{3}$.
+  (d) $2(1 - \sin^2 x) + \sin x - 1 = 0$ gives $-2\sin^2 x + \sin x + 1 = 0$, or $2\sin^2 x - \sin x - 1 = 0$: $(2\sin x + 1)(\sin x - 1) = 0$. $\sin x = -\tfrac{1}{2}$: $\tfrac{7\pi}{6}$, $\tfrac{11\pi}{6}$; $\sin x = 1$: $\tfrac{\pi}{2}$. **Answer:** $x = \dfrac{\pi}{2}$, $\dfrac{7\pi}{6}$, $\dfrac{11\pi}{6}$.
+  (e) $1 + \cot^2 x = \cot x + 3$, so $\cot^2 x - \cot x - 2 = 0$ and $(\cot x - 2)(\cot x + 1) = 0$. $\cot x = -1$: $x = \tfrac{3\pi}{4}$, $\tfrac{7\pi}{4}$. $\cot x = 2$ means $\tan x = \tfrac{1}{2}$: $x \approx \tan^{-1} 0.5 \approx 0.4636$ and $\pi + 0.4636 \approx 3.6052$. **Answer:** $x \approx 0.4636$, $\dfrac{3\pi}{4}$, $3.6052$, $\dfrac{7\pi}{4}$.
+  (f) $\cos 2x = \tfrac{1}{2}$, so $2x = \tfrac{\pi}{3} + 2n\pi$ or $2x = \tfrac{5\pi}{3} + 2n\pi$. All solutions: $x = \dfrac{\pi}{6} + n\pi$ or $x = \dfrac{5\pi}{6} + n\pi$. **Answer** in $[0, 2\pi)$: $x = \dfrac{\pi}{6}$, $\dfrac{5\pi}{6}$, $\dfrac{7\pi}{6}$, $\dfrac{11\pi}{6}$.
+  (g) For $0 \le x < 2\pi$, the angle $\tfrac{x}{2}$ is in $[0, \pi)$. There $\cos \tfrac{x}{2} = -\tfrac{\sqrt{2}}{2}$ only at $\tfrac{x}{2} = \tfrac{3\pi}{4}$ (the Quadrant III angle $\tfrac{5\pi}{4}$ is out of range). **Answer:** $x = \dfrac{3\pi}{2}$ — just one solution, since $\cos \tfrac{x}{2}$ has period $4\pi$.
+  (h) $2 + 3\sin\left(\tfrac{\pi t}{4}\right) = 3.5$ gives $\sin\left(\tfrac{\pi t}{4}\right) = \tfrac{1}{2}$. For $0 \le t < 8$, the angle $\tfrac{\pi t}{4}$ is in $[0, 2\pi)$, so $\tfrac{\pi t}{4} = \tfrac{\pi}{6}$ or $\tfrac{5\pi}{6}$. Multiply by $\tfrac{4}{\pi}$: **Answer:** $t = \dfrac{2}{3}$ s and $t = \dfrac{10}{3}$ s. Check: $h\left(\tfrac{2}{3}\right) = 2 + 3\sin\tfrac{\pi}{6} = 3.5$ ✓

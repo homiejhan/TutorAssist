@@ -1,0 +1,98 @@
+CA.9.1 — Derivatives of Parametric Equations
+Calculus BC · Unit 9: Parametric Equations, Polar Coordinates and Vector-Valued Functions · Demana-Calc §11.1 · Stewart-ET §10.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.9.1, map: calculus-bc, unit: 9, title: Derivatives of Parametric Equations, sources: Demana-Calc §11.1 Slope and Concavity (pp. 537–538); Demana-Calc §4.1 Slopes of Parametrized Curves (p. 156); Stewart-ET §10.2 Tangents (pp. 673–675), standards: AP Calculus BC CED 9.1 Defining and Differentiating Parametric Equations; AP Calculus BC CED 9.2 Second Derivatives of Parametric Equations, prereqs: CA.3.7; PC.8.1, next: CA.9.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In **parametric equations** $x = x(t)$, $y = y(t)$, both coordinates are functions of a third variable $t$, the **parameter**. As $t$ increases, the point $(x(t), y(t))$ traces a **parametric curve** in a definite direction (its **orientation**). The curve need not pass the vertical line test: it can loop or cross itself (PC.8.1).
+A **horizontal tangent** is a point where the tangent line has slope $0$; a **vertical tangent** is a point where the tangent line is vertical (slope undefined).
+[/box]
+
+[box: Key idea]
+**Slope without eliminating $t$.** The slope of the curve is still $\dfrac{dy}{dx}$. By the Chain Rule, $\dfrac{dy}{dt} = \dfrac{dy}{dx}\cdot\dfrac{dx}{dt}$, so we can divide by $\dfrac{dx}{dt}$.
+**Parametric Differentiation Formulas** (Demana): *If $x$ and $y$ are both differentiable functions of $t$ and if $dx/dt \ne 0$, then*
+  $$\frac{dy}{dx} = \frac{dy/dt}{dx/dt}.$$
+*If $y' = dy/dx$ is also a differentiable function of $t$, then*
+  $$\frac{d^2y}{dx^2} = \frac{d}{dx}(y') = \frac{dy'/dt}{dx/dt}.$$
+To use them:
+(1) **Tangent line at $t = t_0$:** find the point $(x(t_0), y(t_0))$ and the slope $\frac{dy}{dx}$ at $t_0$; then $y - y_0 = m(x - x_0)$.
+(2) **Horizontal tangent:** $\dfrac{dy}{dt} = 0$ while $\dfrac{dx}{dt} \ne 0$. **Vertical tangent:** $\dfrac{dx}{dt} = 0$ while $\dfrac{dy}{dt} \ne 0$. If both are $0$, the formulas say nothing; Stewart: "we would need to use other methods" (a limit of $\frac{dy}{dx}$ as $t \to t_0$).
+(3) **Concavity:** differentiate $\frac{dy}{dx}$ *with respect to $t$*, then divide by $\frac{dx}{dt}$. The curve is concave up where $\frac{d^2y}{dx^2} > 0$ and concave down where it is $< 0$.
+[/box]
+
+[box gold: $\dfrac{d^2y}{dx^2}$ is not $\dfrac{d^2y/dt^2}{d^2x/dt^2}$]
+Stewart warns: $\dfrac{d^2y}{dx^2} \ne \dfrac{d^2y/dt^2}{d^2x/dt^2}$. Take the $t$-derivative of the *slope* $\frac{dy}{dx}$, and divide by $\frac{dx}{dt}$ — the first derivative of $x$, not the second.
+[/box]
+
+[box gray: Connections]
+Builds on CA.3.7 Higher-Order Derivatives and PC.8.1 Parametric Equations (graphing and eliminating the parameter).
+Leads to CA.9.2 Arc Length of Parametric Curves, CA.9.3 Vector-Valued Functions and Their Derivatives (where $\frac{dx}{dt}$ and $\frac{dy}{dt}$ become the components of velocity) and CA.9.6 Derivatives of Polar Curves.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (slope and tangent line).** Find the line tangent to $x = t^2 - 3$, $y = t^3 - 2t$ at $t = 2$.
+- **Point:** $x(2) = 1$, $y(2) = 8 - 4 = 4$, so $(1, 4)$.
+- **Derivatives:** $\dfrac{dx}{dt} = 2t = 4$ and $\dfrac{dy}{dt} = 3t^2 - 2 = 10$ at $t = 2$.
+- **Slope:** $\dfrac{dy}{dx} = \dfrac{10}{4} = \dfrac{5}{2}$
+- **Answer:** $y - 4 = \tfrac{5}{2}(x - 1)$
+- **Check (eliminate the parameter):** for $t > 0$, $t = \sqrt{x + 3}$, so $y = (x + 3)^{3/2} - 2(x + 3)^{1/2}$ and $\frac{dy}{dx} = \tfrac{3}{2}(x + 3)^{1/2} - (x + 3)^{-1/2}$; at $x = 1$ this is $3 - \tfrac{1}{2} = \tfrac{5}{2}$ ✓
+
+**Example B (horizontal and vertical tangents).** For $x = 2\cos t$, $y = \sin 2t$, $0 \le t < 2\pi$, find every point with a horizontal or vertical tangent.
+- **Horizontal:** $\dfrac{dy}{dt} = 2\cos 2t = 0$ at $t = \tfrac{\pi}{4}, \tfrac{3\pi}{4}, \tfrac{5\pi}{4}, \tfrac{7\pi}{4}$, where $\frac{dx}{dt} = -2\sin t \ne 0$. Points: $(\sqrt{2}, 1)$, $(-\sqrt{2}, -1)$, $(-\sqrt{2}, 1)$, $(\sqrt{2}, -1)$.
+- **Vertical:** $\dfrac{dx}{dt} = -2\sin t = 0$ at $t = 0, \pi$, where $\frac{dy}{dt} = 2\cos 2t = 2 \ne 0$. Points: $(2, 0)$ and $(-2, 0)$.
+- **Bonus — the crossing at the origin:** the curve passes through $(0, 0)$ at $t = \frac{\pi}{2}$ and $t = \frac{3\pi}{2}$, with slopes $\frac{2\cos\pi}{-2\sin(\pi/2)} = 1$ and $\frac{2\cos 3\pi}{-2\sin(3\pi/2)} = -1$: two tangent lines at one point.
+- **Check:** the graph (arrows show the direction of increasing $t$) has its top and bottom points at $x = \pm\sqrt{2}$ and its leftmost and rightmost points at $(\pm 2, 0)$ ✓
+
+[graph]
+x: -2.5 to 2.5
+y: -1.5 to 1.5
+size: medium
+parametric x = 2cos(t), y = sin(2t) for 0 <= t <= 2pi [navy, arrows: 4]
+point (1.414, 1)
+point (-1.414, -1)
+point (-1.414, 1)
+point (1.414, -1)
+point (2, 0) [red]
+point (-2, 0) [red]
+[/graph]
+
+**Example C (second derivative and concavity).** For the curve in Example A, find $\dfrac{d^2y}{dx^2}$ and decide the concavity at $t = 2$.
+- **First derivative as a function of $t$:** $y' = \dfrac{3t^2 - 2}{2t} = \dfrac{3}{2}t - \dfrac{1}{t}$
+- **Differentiate $y'$ with respect to $t$:** $\dfrac{dy'}{dt} = \dfrac{3}{2} + \dfrac{1}{t^2}$
+- **Divide by $dx/dt = 2t$:**
+  $$\frac{d^2y}{dx^2} = \frac{\tfrac{3}{2} + \tfrac{1}{t^2}}{2t} = \frac{3t^2 + 2}{4t^3}$$
+- **At $t = 2$:** $\dfrac{14}{32} = \dfrac{7}{16} > 0$, so the curve is **concave up** there.
+- **Check:** the "wrong" quotient $\frac{d^2y/dt^2}{d^2x/dt^2} = \frac{6t}{2} = 6$ at $t = 2$ — a different number, so the warning in the gold box matters; differentiating the eliminated form from Example A twice gives $\frac{7}{16}$ at $x = 1$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dividing the wrong way.** $\dfrac{dy}{dx} = \dfrac{dy/dt}{dx/dt}$: the $y$-derivative goes on top.
+- **The wrong second derivative.** $\dfrac{d^2y}{dx^2} = \dfrac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{dx/dt}$, never $\dfrac{d^2y/dt^2}{d^2x/dt^2}$ and never just $\frac{d}{dt}\left(\frac{dy}{dx}\right)$.
+- **Mixing up horizontal and vertical.** Horizontal tangent: the *top* $\frac{dy}{dt}$ is $0$. Vertical tangent: the *bottom* $\frac{dx}{dt}$ is $0$. Always check that the other derivative is not also $0$.
+- **Giving $t$ instead of the point.** "Find the point" means $(x(t_0), y(t_0))$, not the parameter value.
+- **Forgetting that one point can have two slopes.** A curve that crosses itself has a tangent line for each pass (Example B).
+[/box]
+
+Section 4. **Practice**
+
+(a) Find the line tangent to $x = 3t - 1$, $y = t^2 + 2$ at $t = 3$.
+(b) Find the line tangent to $x = \sin t$, $y = \cos 2t$ at $t = \frac{\pi}{6}$, and check by eliminating the parameter.
+(c) Find all points on $x = t^3 - 3t$, $y = t^2 - 4$ where the tangent is horizontal or vertical.
+(d) For $x = t^2$, $y = \ln t$ ($t > 0$), find $\dfrac{d^2y}{dx^2}$. Where is the curve concave up?
+(e) For the ellipse $x = 2\cos t$, $y = 3\sin t$, find $\dfrac{d^2y}{dx^2}$ at $t = \frac{\pi}{4}$.
+(f) A curve is given by differentiable functions $x(t)$ and $y(t)$ with $x(2) = 1$, $y(2) = 4$, $x'(2) = -3$ and $y'(2) = 6$. Write the tangent line at $t = 2$ and use it to approximate $y$ when $x = 0.7$.
+(g) For $x = t^2$, $y = t^3$, both $\frac{dx}{dt}$ and $\frac{dy}{dt}$ are $0$ at $t = 0$. Find $\displaystyle\lim_{t \to 0}\frac{dy}{dx}$ and describe the tangent at the origin.
+
+Answer Key
+
+4. (a) Point $(8, 11)$; $\frac{dy}{dx} = \frac{2t}{3} = 2$ at $t = 3$. **Answer:** $y - 11 = 2(x - 8)$
+  (b) Point $\left(\tfrac{1}{2}, \cos\tfrac{\pi}{3}\right) = \left(\tfrac{1}{2}, \tfrac{1}{2}\right)$. $\frac{dx}{dt} = \cos t = \frac{\sqrt{3}}{2}$, $\frac{dy}{dt} = -2\sin 2t = -\sqrt{3}$, slope $-2$. Check: $y = 1 - 2\sin^2 t = 1 - 2x^2$, $y' = -4x = -2$ at $x = \tfrac{1}{2}$ ✓. **Answer:** $y - \tfrac{1}{2} = -2\left(x - \tfrac{1}{2}\right)$
+  (c) $\frac{dy}{dt} = 2t = 0$ at $t = 0$ (there $\frac{dx}{dt} = -3 \ne 0$): horizontal tangent at $(0, -4)$. $\frac{dx}{dt} = 3t^2 - 3 = 0$ at $t = \pm 1$ (there $\frac{dy}{dt} = \pm 2 \ne 0$): vertical tangents at $t = 1$, $(-2, -3)$, and $t = -1$, $(2, -3)$. **Answer:** horizontal at $(0, -4)$; vertical at $(-2, -3)$ and $(2, -3)$
+  (d) $\frac{dy}{dx} = \frac{1/t}{2t} = \frac{1}{2t^2}$; $\frac{d}{dt}\left(\frac{1}{2t^2}\right) = -\frac{1}{t^3}$; divide by $2t$: $\frac{d^2y}{dx^2} = -\frac{1}{2t^4}$. **Answer:** $-\dfrac{1}{2t^4} < 0$ for every $t > 0$, so the curve is never concave up (always concave down).
+  (e) $\frac{dy}{dx} = \frac{3\cos t}{-2\sin t} = -\tfrac{3}{2}\cot t$; $\frac{d}{dt} = \tfrac{3}{2}\csc^2 t$; divide by $-2\sin t$: $-\tfrac{3}{4}\csc^3 t$. At $t = \frac{\pi}{4}$, $\csc^3 t = 2\sqrt{2}$. **Answer:** $-\dfrac{3\sqrt{2}}{2} \approx -2.121$ (concave down, on the top half)
+  (f) Slope $\frac{6}{-3} = -2$; tangent $y - 4 = -2(x - 1)$. At $x = 0.7$: $y \approx 4 - 2(-0.3)$. **Answer:** $y \approx 4.6$
+  (g) For $t \ne 0$, $\frac{dy}{dx} = \frac{3t^2}{2t} = \frac{3t}{2} \to 0$. **Answer:** the limit is $0$: both halves of the curve ($y = \pm x^{3/2}$) come into the origin flat, so the tangent there is horizontal (the $x$-axis), at a cusp.

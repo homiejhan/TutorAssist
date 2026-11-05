@@ -1,0 +1,155 @@
+GE.10.8 — The Law of Cosines
+Geometry · Unit 10: Right Triangles and Trigonometry · Jacobs-Geo Ch. 11 L. 7 · Gelfand-Trig Ch. 3 §9
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.10.8, map: geometry, unit: 10, title: The Law of Cosines, sources: Jacobs-Geo Ch. 11 L. 7 (pp. 469–470: Theorem 55 with its proof and examples); Gelfand-Trig Ch. 3 §9 (pp. 78–80: the law as a generalization of the Pythagorean theorem; the cosine of an obtuse angle), standards: CCSS G-SRT.10; CCSS G-SRT.11, prereqs: GE.10.7; GE.10.2, next: GE.11.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+As before, side $a$ is opposite $\angle A$, $b$ opposite $\angle B$ and $c$ opposite $\angle C$. **SAS** means two sides and the included angle are known; **SSS** means all three sides are known.
+
+The cosine was defined for acute angles. Gelfand extends it to the other angles a triangle can have:
+
+**Definition.** $\cos 90° = 0$, and **the cosine of an obtuse angle is the cosine of its supplement, multiplied by $-1$**: $\cos \theta = -\cos(180° - \theta)$. For example $\cos 120° = -\cos 60° = -\frac{1}{2}$. So the cosine is positive for an acute angle, zero for a right angle and negative for an obtuse angle; a calculator gives the same values.
+[/box]
+
+[box: Key idea]
+In SAS and SSS no side is known together with its opposite angle, so the Law of Sines has nowhere to start. A second law relates the three sides to one angle.
+
+**Theorem 55 (The Law of Cosines).** If the sides opposite $\angle A$, $\angle B$ and $\angle C$ of $\triangle ABC$ have lengths $a$, $b$ and $c$, then
+$$c^2 = a^2 + b^2 - 2ab \cos C$$
+The same law for the other angles: $a^2 = b^2 + c^2 - 2bc \cos A$ and $b^2 = a^2 + c^2 - 2ac \cos B$. The side on the left is always the one opposite the angle on the right.
+
+*Why (Jacobs):* draw altitude $BD$ to side $b$ and let $CD = x$, so $DA = b - x$ (figure). The Pythagorean Theorem in the two right triangles gives $BD^2 = a^2 - x^2$ and $BD^2 = c^2 - (b - x)^2$. Setting them equal and expanding, $c^2 - b^2 + 2bx - x^2 = a^2 - x^2$, so $c^2 = a^2 + b^2 - 2bx$. In right $\triangle CBD$, $\cos C = \frac{x}{a}$, so $x = a \cos C$, and $c^2 = a^2 + b^2 - 2ab \cos C$.
+
+**A generalization of the Pythagorean Theorem.** If $C = 90°$, then $\cos C = 0$ and the law becomes $c^2 = a^2 + b^2$. If $C$ is acute, $\cos C > 0$ and $c^2 < a^2 + b^2$; if $C$ is obtuse, $\cos C < 0$ and $c^2 > a^2 + b^2$ — the classification of GE.10.2.
+
+**SAS** (two sides and the included angle):
+(1) Find the third side with the Law of Cosines.
+(2) Find the smaller of the two remaining angles (opposite the shorter given side) with the Law of Sines — the smaller angle must be acute, so $\sin^{-1}$ gives it correctly.
+(3) Find the last angle from the angle sum, $180°$.
+
+**SSS** (three sides):
+(1) Find the largest angle (opposite the longest side) with the law solved for the cosine:
+$$\cos C = \frac{a^2 + b^2 - c^2}{2ab}$$
+(2) Find a second angle with the Law of Sines (it is acute) or the Law of Cosines again.
+(3) Find the last angle from the angle sum.
+[/box]
+
+[figure]
+size: 2.6in
+triangle C(0,0) A(7,0) B(2.6496,4.2402)
+point D (2.6496, 0)
+segment B D [dashed]
+right angle BDA
+side CB $a$
+side AB $c$
+side BD $h$
+side CD $x$
+side DA $b - x$
+angle C $C$
+[/figure]
+
+Jacobs' proof figure: $CA = b$ is split by the foot $D$ of the altitude into $x = a \cos C$ and $b - x$.
+
+[box gold: The cosine settles obtuse angles; the sine cannot]
+$\cos^{-1}$ of a negative number is an obtuse angle, so the Law of Cosines always finds the right angle. $\sin^{-1}$ only returns angles up to $90°$, which is why step (1) of SSS finds the largest angle — the only one that can be obtuse — with the cosine.
+[/box]
+
+[box gray: Connections]
+Builds on GE.10.7 The Law of Sines and GE.10.2 The Converse of the Pythagorean Theorem.
+
+Leads to GE.11.1 Circles, Radii, and Chords (chord lengths from central angles), PC.6.2 Heron's Formula and PC.6.3 Triangle Applications: Bearings and Navigation.
+[/box]
+
+Section 2. **Worked examples**
+
+Round lengths and angles to the nearest tenth; keep unrounded values between steps.
+
+**Example A (SAS).** Solve $\triangle ABC$ with $a = 8$, $b = 11$ and $C = 37°$.
+
+[figure]
+size: small
+triangle CBA CB=8 CA=11 angle C=37
+side CB 8
+side CA 11
+side AB $c$
+angle C 37°
+[/figure]
+
+- **Third side:**
+  $$c^2 = 8^2 + 11^2 - 2(8)(11) \cos 37° \approx 185 - 140.56 = 44.44, \quad c \approx 6.7$$
+- **Smaller remaining angle:** $A$ (opposite $8$, the shorter given side). $\sin A = \frac{8 \sin 37°}{6.666} \approx 0.722$, so $A \approx 46.2°$.
+- **Last angle:** $B \approx 180° - 37° - 46.2° = 96.8°$.
+- **Check:** the Law of Cosines for $B$ directly: $\cos B = \frac{8^2 + 6.666^2 - 11^2}{2(8)(6.666)} \approx -0.118$, so $B \approx 96.8°$ ✓ — obtuse, which $\sin^{-1}$ could never have shown.
+
+**Example B (SSS).** A triangle has sides $7$, $9$ and $13$. Find its angles.
+- **Largest angle first** (opposite $13$):
+  $$\cos C = \frac{7^2 + 9^2 - 13^2}{2(7)(9)} = \frac{-39}{126} \approx -0.3095, \quad C \approx 108.0°$$
+- **Second angle (Law of Sines):** $\sin A = \frac{7 \sin 108.03°}{13} \approx 0.512$, so $A \approx 30.8°$ (opposite $7$).
+- **Last angle:** $B \approx 180° - 108.0° - 30.8° = 41.2°$.
+- **Check:** $13^2 = 169 > 7^2 + 9^2 = 130$, so GE.10.2 already said "obtuse" ✓; and $\cos B = \frac{7^2 + 13^2 - 9^2}{2(7)(13)} = \frac{137}{182}$ gives $B \approx 41.2°$ ✓.
+
+**Example C (an obtuse included angle).** Find $\cos 120°$ exactly, then side $c$ when $a = 5$, $b = 8$ and $C = 120°$.
+
+[figure]
+size: small
+triangle CBA CB=5 CA=8 angle C=120
+side CB 5
+side CA 8
+side AB $c$
+angle C 120°
+[/figure]
+
+- **Cosine of the obtuse angle:** $\cos 120° = -\cos 60° = -\frac{1}{2}$.
+- **Third side:** $c^2 = 25 + 64 - 2(5)(8)\left(-\frac{1}{2}\right) = 89 + 40 = 129$, so $c = \sqrt{129} \approx 11.4$.
+- **Check:** the negative cosine *adds* $40$, so $c^2 = 129 > 25 + 64 = 89$, as it must opposite an obtuse angle ✓.
+
+**Example D (application).** To plan a tunnel through a hill, a surveyor stands at a point $P$ from which she can see both ends $A$ and $B$. She measures $PA = 420$ m, $PB = 365$ m and $\angle APB = 72°$. How long is the tunnel?
+
+[figure]
+size: small
+triangle PAB PA=420 PB=365 angle P=72
+side PA 420 m
+side PB 365 m
+side AB $t$
+angle P 72°
+[/figure]
+
+- **SAS, so the Law of Cosines:**
+  $$t^2 = 420^2 + 365^2 - 2(420)(365) \cos 72° \approx 309\,625 - 94\,746 = 214\,879$$
+- **Answer:** $t \approx 463.6$ m.
+- **Check:** $72° < 90°$, so $t^2$ must be less than $420^2 + 365^2 = 309\,625$ ✓, and $t$ is the longest side because $72°$ is the largest angle (the other two are about $48.5°$ and $59.5°$) ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Mismatching the side and the angle.** In $c^2 = a^2 + b^2 - 2ab \cos C$, the side on the left is *opposite* the angle in the cosine; the other two sides are the ones that form the angle.
+- **Subtracting before multiplying.** $185 - 176 \cos 37°$ is not $9 \cos 37°$. Multiply $2ab \cos C$ first, then subtract.
+- **Losing the sign of an obtuse cosine.** $\cos 120° = -\frac{1}{2}$, so $-2ab\cos C$ becomes $+40$ in Example C. A calculator does this for you; by hand, apply Gelfand's definition.
+- **Using $\sin^{-1}$ for the largest angle.** In Example A, $\sin B = \frac{11 \sin 37°}{6.666} \approx 0.993$ gives $83.2°$, the wrong (acute) answer. Find the largest angle with the cosine.
+- **Forgetting the square root.** The law gives $c^2$; in Example A $c \approx 6.7$, not $44.4$.
+[/box]
+
+Section 4. **Practice**
+
+Round lengths and angles to the nearest tenth unless an exact answer is asked for.
+(a) Find the exact values of $\cos 135°$, $\cos 150°$ and $\cos 90°$.
+(b) In $\triangle ABC$, $a = 6$, $b = 10$ and $C = 50°$. Find $c$.
+(c) In $\triangle ABC$, $b = 4$, $c = 9$ and $A = 128°$. Find $a$.
+(d) A triangle has sides $5$, $7$ and $8$. Find the exact measure of the angle opposite the side $7$.
+(e) A triangle has sides $4$, $6$ and $9$. Find its largest angle.
+(f) Solve $\triangle ABC$ with $a = 12$, $c = 15$ and $B = 64°$.
+(g) A triangle has sides $10$, $11$ and $15$. Without finding the angle, use the Law of Cosines to decide whether its largest angle is acute, right or obtuse.
+(h) A robot arm has an upper segment $40$ cm long and a lower segment $30$ cm long, joined at the elbow. When the elbow angle between the segments is $115°$, how far is the end of the arm from the shoulder?
+
+Answer Key
+
+4. (a) $\cos 135° = -\cos 45° = -\frac{\sqrt{2}}{2}$; $\cos 150° = -\cos 30° = -\frac{\sqrt{3}}{2}$; $\cos 90° = 0$.
+  (b) $c^2 = 36 + 100 - 120 \cos 50° \approx 136 - 77.13 = 58.87$, so $c \approx 7.7$.
+  (c) $a^2 = 16 + 81 - 72 \cos 128° \approx 97 + 44.33 = 141.33$, so $a \approx 11.9$.
+  (d) $\cos \theta = \frac{5^2 + 8^2 - 7^2}{2(5)(8)} = \frac{40}{80} = \frac{1}{2}$, so $\theta = 60°$.
+  (e) Opposite $9$: $\cos \theta = \frac{16 + 36 - 81}{2(4)(6)} = -\frac{29}{48} \approx -0.604$, so $\theta \approx 127.2°$.
+  (f) $b^2 = 144 + 225 - 360 \cos 64° \approx 211.19$, so $b \approx 14.5$. The smaller remaining angle is $A$ (opposite $12$): $\sin A = \frac{12 \sin 64°}{14.532} \approx 0.742$, so $A \approx 47.9°$. Then $C \approx 180° - 64° - 47.9° = 68.1°$. **Answer:** $b \approx 14.5$, $A \approx 47.9°$, $C \approx 68.1°$.
+  (g) For the angle $\theta$ opposite $15$: $225 = 100 + 121 - 220 \cos \theta$, so $\cos \theta = \frac{221 - 225}{220} = -\frac{4}{220} < 0$. A negative cosine means the angle is **obtuse** (only just: about $91.0°$). Same verdict from GE.10.2: $225 > 221$.
+  (h) SAS with the elbow as the included angle: $d^2 = 40^2 + 30^2 - 2(40)(30) \cos 115° \approx 2500 + 1014.3 = 3514.3$, so $d \approx 59.3$ cm.

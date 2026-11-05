@@ -1,0 +1,136 @@
+CA.11.18 — Linear First-Order Differential Equations
+Calculus BC · Unit 11: Beyond AP · Stewart-ET §9.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.11.18, map: calculus-bc, unit: 11, title: Linear First-Order Differential Equations, sources: Stewart-ET §9.5 (pp. 641–647), standards: —, prereqs: CA.7.5; CA.6.13, next: CA.11.19, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **first-order linear differential equation** is one that can be put in the **standard form**
+  $$\frac{dy}{dx} + P(x)\,y = Q(x)$$
+where $P$ and $Q$ are continuous on an interval. "Linear" means $y$ and $y'$ appear only to the first power, multiplied by functions of $x$ alone ($xy' + y = 2x$ is linear; $y' + y^2 = x$ is not).
+An **integrating factor** $I(x)$ is a function that, multiplied through the equation, turns the left side into the derivative of one product, $\big(I(x)\,y\big)'$.
+The **general solution** contains an arbitrary constant $C$; an **initial-value problem** gives $y(x_0) = y_0$ to fix $C$ (CA.7.5).
+In a series **electric circuit** with resistance $R$ ohms ($\Omega$), inductance $L$ henries (H) and a voltage source $E(t)$ volts, Kirchhoff's law gives $L\dfrac{dI}{dt} + RI = E(t)$ for the current $I(t)$ in amperes.
+In a **mixing problem** a solution flows into and out of a stirred tank; if $y(t)$ is the amount of dissolved substance, then $\dfrac{dy}{dt} = (\text{rate in}) - (\text{rate out})$.
+[/box]
+
+[box: Key idea]
+**Why it works.** Stewart's model: $xy' + y = 2x$ is not separable, but its left side is exactly $(xy)'$ by the Product Rule. Then $(xy)' = 2x$, so $xy = x^2 + C$. In general we look for $I(x)$ with $I(y' + Py) = (Iy)' = Iy' + I'y$. That needs $I' = IP$, a separable equation whose solution (taking the constant $1$) is
+  $$I(x) = e^{\int P(x)\,dx}$$
+**The method** (Stewart: *multiply both sides by the integrating factor and then integrate both sides*):
+(1) **Write the standard form** — divide by the coefficient of $y'$.
+(2) **Find the integrating factor** $I = e^{\int P\,dx}$ (no $+C$ needed; simplify $e^{\ln}$).
+(3) **Multiply through**: the left side becomes $(Iy)'$, so $(Iy)' = IQ$.
+(4) **Integrate both sides**: $Iy = \int IQ\,dx + C$ — the $+C$ goes in here.
+(5) **Solve for $y$** by dividing by $I$; then use an initial condition if one is given.
+**Mixing with unequal flow rates.** If $V(t)$ liters are in the tank and the mixture leaves at $r_{\text{out}}$ L/min, the substance leaves at $\dfrac{y}{V(t)}\,r_{\text{out}}$; with inflow concentration $c$ and rate $r_{\text{in}}$,
+  $$\frac{dy}{dt} = c\,r_{\text{in}} - \frac{r_{\text{out}}}{V(t)}\,y, \qquad V(t) = V_0 + (r_{\text{in}} - r_{\text{out}})t$$
+This is linear (and not separable when $V$ changes).
+[/box]
+
+[box gold: Standard form first, and $+C$ before you divide]
+$P(x)$ is the coefficient of $y$ **after** the coefficient of $y'$ has been made $1$. And the constant must be added when you integrate, before dividing by $I$: $y = \dfrac{1}{I}\left[\int IQ\,dx + C\right]$, so $C$ ends up multiplied by $\dfrac{1}{I}$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.7.5 Particular Solutions with Initial Conditions and CA.6.13 Integration by Parts (many $\int IQ\,dx$ need it).
+Leads to CA.11.19 Predator–Prey Systems, where two differential equations are coupled; the logistic model of CA.7.7 also becomes linear under the substitution $z = 1/P$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the method, step by step).** Solve $\dfrac{dy}{dx} + 2y = 6e^x$.
+- **Standard form:** already; $P(x) = 2$, $Q(x) = 6e^x$.
+- **Integrating factor:** $I = e^{\int 2\,dx} = e^{2x}$.
+- **Multiply through:** $e^{2x}y' + 2e^{2x}y = 6e^{3x}$, that is, $\left(e^{2x}y\right)' = 6e^{3x}$.
+- **Integrate:** $e^{2x}y = 2e^{3x} + C$.
+- **Answer:** $y = 2e^x + Ce^{-2x}$
+- **Check:** $y' = 2e^x - 2Ce^{-2x}$, so $y' + 2y = 2e^x - 2Ce^{-2x} + 4e^x + 2Ce^{-2x} = 6e^x \checkmark$
+
+**Example B (divide first; an initial-value problem).** Solve $xy' - 2y = x^3\cos x$, $x > 0$, with $y(\pi) = 2\pi^2$.
+- **Standard form:** divide by $x$: $y' - \dfrac{2}{x}y = x^2\cos x$, so $P(x) = -\dfrac{2}{x}$.
+- **Integrating factor:** $I = e^{\int -2/x\,dx} = e^{-2\ln x} = x^{-2}$.
+- **Multiply and integrate:** $\left(x^{-2}y\right)' = \cos x$, so $x^{-2}y = \sin x + C$ and $y = x^2\sin x + Cx^2$.
+- **Initial condition:** $2\pi^2 = \pi^2\sin\pi + C\pi^2 = C\pi^2$, so $C = 2$.
+- **Answer:** $y = x^2(\sin x + 2)$
+- **Check:** $y' = 2x(\sin x + 2) + x^2\cos x$, so $xy' - 2y = 2x^2(\sin x + 2) + x^3\cos x - 2x^2(\sin x + 2) = x^3\cos x$ ✓, and $y(\pi) = \pi^2(0 + 2)$ ✓.
+
+**Example C (an electric circuit).** A circuit has $R = 8\ \Omega$, $L = 2$ H and a $24$-V battery; the switch closes at $t = 0$, so $I(0) = 0$. Find $I(t)$, the current after $0.5$ s, and the limiting current.
+- **Equation:** $2\dfrac{dI}{dt} + 8I = 24$, standard form $\dfrac{dI}{dt} + 4I = 12$.
+- **Solve:** $I = e^{4t}$ as integrating factor: $\left(e^{4t}I\right)' = 12e^{4t}$, so $e^{4t}I = 3e^{4t} + C$ and $I(t) = 3 + Ce^{-4t}$.
+- **Initial condition:** $0 = 3 + C$, so $I(t) = 3\left(1 - e^{-4t}\right)$.
+- **Values:** $I(0.5) = 3(1 - e^{-2}) \approx 2.59$ A; $\lim_{t \to \infty} I(t) = 3$ A.
+
+[graph]
+x: 0 to 2
+y: 0 to 3.5
+size: small
+xlabel: $t$
+ylabel: $I$
+y = 3(1 - exp(-4x)) for x >= 0
+y = 3 [red, dashed]
+[/graph]
+
+- **Check:** the limit is $E/R = 24/8 = 3$ A — Ohm's law once the current stops changing ✓.
+
+> **Figure (to add):** the series RL circuit — battery $E$, resistor $R$, inductor $L$ and a switch in one loop (Stewart Figure 4).
+
+**Example D (mixing with a changing volume).** A tank holds $100$ L of pure water. Brine with $0.2$ kg of salt per liter flows in at $4$ L/min, and the stirred mixture drains at $2$ L/min. Find the salt $y(t)$ and the amount after $50$ minutes.
+
+[diagram]
+size: medium
+fluid tank width 4 height 3 level 2
+vector (-1.8, 3.5) to (0.9, 2.4) [blue]
+text (-1.6, 4.0) in: 4 L/min of 0.2 kg/L brine
+vector (4, 0.4) to (6.4, 0.4) [blue]
+text (5.3, 0.9) out: 2 L/min
+text (2, 1.1) $y(t)$ kg of salt
+[/diagram]
+
+- **Volume:** $V(t) = 100 + (4 - 2)t = 100 + 2t$.
+- **Rates:** in $= 0.2(4) = 0.8$ kg/min; out $= \dfrac{y}{100 + 2t}(2) = \dfrac{y}{50 + t}$ kg/min. So $\dfrac{dy}{dt} + \dfrac{1}{50 + t}y = 0.8$, $y(0) = 0$.
+- **Integrating factor:** $e^{\int dt/(50 + t)} = e^{\ln(50 + t)} = 50 + t$.
+- **Solve:** $\big((50 + t)y\big)' = 0.8(50 + t)$, so $(50 + t)y = 0.4(50 + t)^2 + C$. At $t = 0$: $0 = 1000 + C$, $C = -1000$.
+  $$y(t) = 0.4(50 + t) - \frac{1000}{50 + t}$$
+- **Answer:** $y(50) = 0.4(100) - 10 = 30$ kg (in $200$ L, a concentration of $0.15$ kg/L).
+- **Check:** the concentration $\dfrac{y}{V} = \dfrac{0.4(50 + t)^2 - 1000}{2(50 + t)^2} \to 0.2$ as $t \to \infty$ — the tank approaches the incoming brine's concentration ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading $P$ before dividing.** In $xy' - 2y = x^3\cos x$, $P$ is $-\tfrac{2}{x}$, not $-2$. Divide by the coefficient of $y'$ first.
+- **Losing the sign of $P$.** $y' - \tfrac{2}{x}y$ has $P = -\tfrac{2}{x}$, so $I = x^{-2}$, not $x^2$.
+- **Adding $C$ too late.** $y = \frac{1}{I}\int IQ\,dx + C$ is wrong; the constant must be divided by $I$ too: $y = 2e^x + Ce^{-2x}$, not $2e^x + C$.
+- **Multiplying only the left side by $I$.** The right side becomes $I(x)Q(x)$; forgetting it gives $(Iy)' = Q$.
+- **Using a constant volume in a mixing problem.** When inflow and outflow rates differ, the concentration leaving is $\dfrac{y}{V(t)}$ with $V(t) = V_0 + (r_{\text{in}} - r_{\text{out}})t$.
+[/box]
+
+Section 4. **Practice**
+
+Solve each differential equation or initial-value problem.
+(a) $y' - y = e^{2x}$
+(b) $y' + \dfrac{1}{x}y = 3x$, $x > 0$, $y(1) = 2$
+(c) $y' + 2xy = 4x$
+(d) $xy' + 3y = \dfrac{\sin x}{x}$, $x > 0$
+(e) $(\cos x)\,y' + (\sin x)\,y = 1$, $-\tfrac{\pi}{2} < x < \tfrac{\pi}{2}$, $y(0) = 3$
+(f) A circuit has $R = 3\ \Omega$, $L = 1$ H and a source $E(t) = 10e^{-t}$ volts, with $I(0) = 0$. Find $I(t)$ and the largest current.
+(g) A $40$-L tank starts with $20$ L of pure water. Brine with $0.1$ kg/L of salt enters at $3$ L/min and the mixture drains at $2$ L/min. How much salt is in the tank when it is full?
+(h) Which of these are linear? Write each linear one in standard form. (i) $y' + x^2y = e^x$ (ii) $y' + \sqrt{y} = x^2$ (iii) $xy' = y + x^3$ (iv) $yy' = x$
+
+Answer Key
+
+4. (a) $P = -1$, $I = e^{-x}$: $\left(e^{-x}y\right)' = e^x$, so $e^{-x}y = e^x + C$. **Answer:** $y = e^{2x} + Ce^x$
+  (b) $I = e^{\ln x} = x$: $(xy)' = 3x^2$, so $xy = x^3 + C$ and $y = x^2 + \dfrac{C}{x}$. $y(1) = 1 + C = 2$, $C = 1$. **Answer:** $y = x^2 + \dfrac{1}{x}$
+  (c) $I = e^{x^2}$: $\left(e^{x^2}y\right)' = 4xe^{x^2}$, so $e^{x^2}y = 2e^{x^2} + C$. **Answer:** $y = 2 + Ce^{-x^2}$
+  (d) Standard form $y' + \dfrac{3}{x}y = \dfrac{\sin x}{x^2}$; $I = e^{3\ln x} = x^3$: $\left(x^3y\right)' = x\sin x$. By parts, $\int x\sin x\,dx = \sin x - x\cos x + C$.
+  **Answer:** $y = \dfrac{\sin x - x\cos x + C}{x^3}$
+  (e) Divide by $\cos x$: $y' + (\tan x)y = \sec x$. $I = e^{\int\tan x\,dx} = e^{\ln\sec x} = \sec x$: $(y\sec x)' = \sec^2 x$, so $y\sec x = \tan x + C$ and $y = \sin x + C\cos x$. $y(0) = C = 3$.
+  **Answer:** $y = \sin x + 3\cos x$
+  (f) $I' + 3I = 10e^{-t}$; factor $e^{3t}$: $\left(e^{3t}I\right)' = 10e^{2t}$, so $e^{3t}I = 5e^{2t} + C$ and $I = 5e^{-t} + Ce^{-3t}$; $I(0) = 0$ gives $C = -5$.
+  $I'(t) = -5e^{-t} + 15e^{-3t} = 0$ when $e^{2t} = 3$, $t = \tfrac{1}{2}\ln 3 \approx 0.549$ s; there $I = 5\left(3^{-1/2} - 3^{-3/2}\right) = \dfrac{10}{3\sqrt{3}}$.
+  **Answer:** $I(t) = 5\left(e^{-t} - e^{-3t}\right)$; largest current $\dfrac{10}{3\sqrt{3}} \approx 1.92$ A at $t \approx 0.55$ s.
+  (g) $V = 20 + t$ (full at $t = 20$). $\dfrac{dy}{dt} = 0.3 - \dfrac{2y}{20 + t}$, so $P = \dfrac{2}{20 + t}$ and $I = e^{2\ln(20 + t)} = (20 + t)^2$.
+  $\left((20 + t)^2y\right)' = 0.3(20 + t)^2$, so $(20 + t)^2y = 0.1(20 + t)^3 + C$; $y(0) = 0$ gives $C = -800$, and $y = 0.1(20 + t) - \dfrac{800}{(20 + t)^2}$.
+  **Answer:** $y(20) = 4 - \dfrac{800}{1600} = 3.5$ kg of salt.
+  (h) (i) Linear, already standard: $P = x^2$, $Q = e^x$. (ii) Not linear ($\sqrt{y}$ is not $y$ to the first power). (iii) Linear: $y' - \dfrac{1}{x}y = x^2$ ($x \ne 0$). (iv) Not linear ($y$ multiplies $y'$).

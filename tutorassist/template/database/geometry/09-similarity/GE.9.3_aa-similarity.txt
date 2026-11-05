@@ -1,0 +1,244 @@
+GE.9.3 — AA Similarity
+Geometry · Unit 9: Similarity · Jacobs-Geo Ch. 10 L. 4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.9.3, map: geometry, unit: 9, title: AA Similarity, sources: Jacobs-Geo Ch. 10 L. 4 (pp. 399–406: Theorem 45 the AA Theorem and its corollary; Thales's shadow method); Jacobs-Geo Ch. 4 L. 7 (p. 172 Light Reflection exercises: Euclid's rule for light reflected from a mirror), standards: SAT S17 Lines angles and triangles; TEKS G.7B, prereqs: GE.9.2; GE.5.4, next: GE.9.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Two triangles are **similar** iff there is a correspondence between their vertices such that their corresponding sides are proportional and their corresponding angles are equal (GE.9.1).
+**Vertical angles** are the opposite angles formed by two intersecting lines; they are equal. When a transversal cuts two parallel lines, **corresponding angles** are equal and **alternate interior angles** are equal.
+**Indirect measurement** finds a length that is hard to reach (a tree, a pyramid) from similar triangles whose other sides can be measured.
+Because the sun is so far away, its **rays** at a given moment are treated as parallel (Thales's assumption), so objects and their shadows form triangles with equal angles.
+Euclid's rule for a mirror: the **angle of incidence** is equal to the **angle of reflection**. Measured from the mirror's surface, the incoming ray and the reflected ray make equal angles with the ground.
+[/box]
+
+[box: Key idea]
+To prove triangles similar from the definition you would need three pairs of equal angles *and* three proportional pairs of sides. Two angles are enough: the third pair of angles is then equal too (the angles of a triangle add to $180°$), and Jacobs shows the sides must be proportional. His proof copies the smaller triangle into a corner of the larger one; the copy's third side $GH$ is parallel to $DF$ (equal corresponding angles), so the Corollary to the Side-Splitter Theorem makes the sides proportional.
+
+**Theorem 45. The AA Theorem.** If two angles of one triangle are equal to two angles of another triangle, the triangles are similar.
+
+**Corollary to the AA Theorem.** Two triangles similar to a third triangle are similar to each other.
+
+**Where equal angles come from:** a shared angle; vertical angles; parallel lines (corresponding or alternate interior angles); two right angles; parallel sun rays; a mirror's equal angles.
+
+**To use AA:**
+(1) Find two pairs of equal angles, and give a reason for each.
+(2) Write the similarity with the vertices in corresponding order (equal angles in the same positions).
+(3) Write a proportion of corresponding sides and solve it.
+[/box]
+
+The first figure shows Theorem 45: $\angle A = \angle D$ and $\angle B = \angle E$, so $\triangle ABC \sim \triangle DEF$. The second is Jacobs's proof idea: $\triangle GEH$ is a copy of $\triangle ABC$ placed in the corner $E$, and $\overline{GH} \parallel \overline{DF}$. The third shows the corollary: $\triangle ABC \sim \triangle GHI$ and $\triangle DEF \sim \triangle GHI$, so $\triangle ABC \sim \triangle DEF$.
+
+[figure]
+size: 1.9in
+title: Theorem 45
+triangle ABC AB=4 angle A=50 angle B=60
+triangle DEF DE=6 angle D=50 angle E=60 at (6.5, 0)
+angle A [arcs: 1]
+angle B [arcs: 2]
+angle D [arcs: 1]
+angle E [arcs: 2]
+[/figure]
+
+[figure]
+size: 1.4in
+title: Proof idea
+triangle DEF DE=6 angle D=50 angle E=60
+point G on E D 0.6666667
+point H on E F 0.6666667
+segment G H
+side GH [parallel: 1]
+side DF [parallel: 1]
+angle E [arcs: 2]
+[/figure]
+
+[figure]
+size: 2.3in
+title: Corollary
+triangle ABC AB=2.4 angle A=50 angle B=60
+triangle DEF DE=3.4 angle D=50 angle E=60 at (4.9, 0)
+triangle GHI GH=4.6 angle G=50 angle H=60 at (11.1, 0)
+angle A [arcs: 1]
+angle B [arcs: 2]
+angle D [arcs: 1]
+angle E [arcs: 2]
+angle G [arcs: 1]
+angle H [arcs: 2]
+[/figure]
+
+[box gold: Order the letters by the equal angles]
+Write $\triangle ADE \sim \triangle ABC$ only after you have matched $\angle A$ with $\angle A$, $\angle D$ with $\angle B$, $\angle E$ with $\angle C$. Then the proportion writes itself: $\frac{AD}{AB} = \frac{DE}{BC} = \frac{AE}{AC}$.
+[/box]
+
+[box gray: Connections]
+Builds on GE.9.2 The Side-Splitter Theorem (used in the proof) and GE.5.4 The Triangle Angle Sum Theorem (the third angles are equal).
+Leads to GE.9.4 SAS and SSS Similarity, GE.9.6 Perimeters and Areas of Similar Figures, GE.10.1 Similarity in Right Triangles and the trigonometric ratios of GE.10.4, which exist because right triangles with an equal acute angle are similar.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a parallel line cuts off a similar triangle).** In $\triangle ABC$, $\overline{DE} \parallel \overline{BC}$ with $D$ on $\overline{AB}$ and $E$ on $\overline{AC}$. $AD = 6$, $AB = 15$ and $DE = 8$. Find $BC$.
+
+[figure]
+size: 1.6in
+triangle ABC AB=15 BC=20 CA=18
+point D on A B 0.4
+point E on A C 0.4
+segment D E
+side DE 8 [flip]
+side BC $x$
+side AD 6
+side DB 9
+angle ADE [arcs: 1]
+angle B [arcs: 1]
+[/figure]
+- **Two pairs of equal angles:** $\angle A = \angle A$ (shared), and $\angle ADE = \angle B$ (corresponding angles, $\overline{DE} \parallel \overline{BC}$).
+- **AA Theorem:** $\triangle ADE \sim \triangle ABC$.
+- **Proportion:** $\dfrac{DE}{BC} = \dfrac{AD}{AB}$, so $\dfrac{8}{x} = \dfrac{6}{15}$ and $6x = 120$, $x = 20$.
+- **Check:** the scale factor from $\triangle ADE$ to $\triangle ABC$ is $\frac{15}{6} = 2.5$, and $8 \cdot 2.5 = 20$ ✓. (Using $\frac{AD}{DB} = \frac{6}{9}$ here would give $12$ — wrong, because $DE$ goes with the whole side $AB$.)
+
+**Example B (vertical angles — the "bowtie").** $\overline{AB} \parallel \overline{DC}$, and $\overline{AD}$ and $\overline{BC}$ meet at $E$. $AE = 9$, $ED = 6$ and $AB = 12$. Find $DC$.
+
+[figure]
+size: 1.7in
+point E (0, 0)
+point A (-8.062258, 4)
+point B (3.937742, 4)
+point C (-2.625162, -2.666667)
+point D (5.374838, -2.666667)
+segment A D
+segment B C
+side AB 12
+side DC $x$
+side AB [parallel: 1]
+side DC [parallel: 1]
+side AE 9
+side ED 6
+angle BAE [arcs: 1]
+angle CDE [arcs: 1]
+[/figure]
+- **Two pairs of equal angles:** $\angle AEB = \angle DEC$ (vertical angles), and $\angle A = \angle D$ (alternate interior angles, $\overline{AB} \parallel \overline{DC}$ with transversal $AD$).
+- **Correspondence:** $A \leftrightarrow D$, $E \leftrightarrow E$, $B \leftrightarrow C$, so $\triangle AEB \sim \triangle DEC$.
+- **Proportion:** $\dfrac{DC}{AB} = \dfrac{DE}{AE}$, so $\dfrac{x}{12} = \dfrac{6}{9}$ and $x = 8$.
+- **Check:** scale factor $\frac{6}{9} = \frac{2}{3}$ and $12 \cdot \frac{2}{3} = 8$ ✓.
+
+**Example C (indirect measurement with shadows).** At the same moment, a $1.8$-m-tall student casts a $2.4$-m shadow and a tree casts a $14$-m shadow. How tall is the tree?
+
+[figure]
+size: 2.3in
+labels: off
+point T (0, 0)
+point U (0, 10.5)
+point S (14, 0)
+point P (16, 0)
+point Q (16, 1.8)
+point R (18.4, 0)
+segment T S
+segment P R
+segment T U [thick]
+segment P Q [thick]
+segment U S [dashed]
+segment Q R [dashed]
+right angle UTS
+right angle QPR
+side TU $h$ [flip]
+side TS 14 m
+text (14.75, 1.0) 1.8 m
+side PR 2.4 m
+[/figure]
+- **Equal angles:** each object stands vertically, so both triangles have a right angle at the ground; the sun's rays are parallel, so they meet the ground at equal angles. By AA the triangles are similar.
+- **Proportion (height to shadow):** $\dfrac{h}{14} = \dfrac{1.8}{2.4}$, so $2.4h = 25.2$ and $h = 10.5$ m.
+- **Check:** each height is $\frac{3}{4}$ of its shadow: $\frac{1.8}{2.4} = 0.75$ and $\frac{10.5}{14} = 0.75$ ✓.
+
+**Example D (indirect measurement with a mirror).** A student puts a mirror flat on the ground $12$ m from the base of a flagpole, then backs up until she sees the top of the pole in the mirror. Her feet are $3$ m from the mirror and her eyes are $1.5$ m above the ground. How tall is the pole?
+
+[figure]
+size: 2.3in
+point F (0, 0)
+point E (0, 1.5)
+point M (3, 0)
+point B (15, 0)
+point T (15, 6)
+segment F B
+segment F E [thick]
+segment B T [thick]
+segment E M [dashed]
+segment M T [dashed]
+right angle EFM
+right angle TBM
+angle EMF [arcs: 1]
+angle TMB [arcs: 1]
+side FE 1.5 m
+side FM 3 m
+side MB 12 m
+side BT $h$ [flip]
+[/figure]
+- **Equal angles:** $\angle F = \angle B = 90°$, and $\angle EMF = \angle TMB$ (the angle of incidence equals the angle of reflection). By AA, $\triangle EFM \sim \triangle TBM$.
+- **Proportion:** $\dfrac{TB}{EF} = \dfrac{BM}{FM}$, so $\dfrac{h}{1.5} = \dfrac{12}{3}$ and $h = 6$ m.
+- **Check:** the pole's triangle is $4$ times the student's: $3 \cdot 4 = 12$ and $1.5 \cdot 4 = 6$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Writing the vertices in the wrong order.** In Example B, $\triangle AEB \sim \triangle CED$ is wrong: $\angle A$ equals $\angle D$, not $\angle C$. Match the equal angles first, then write the letters.
+- **Using the side-splitter pieces for a third side.** $\frac{DE}{BC} = \frac{AD}{AB}$ (whole side), not $\frac{AD}{DB}$.
+- **Calling triangles similar with only one pair of equal angles.** AA needs two. For right triangles, the right angles are one pair — you still need an equal acute angle.
+- **Mixing up the ratios in indirect measurement.** Keep the same order in both ratios — height over shadow, or person over tree — never height over shadow on one side and shadow over height on the other.
+- **Assuming angles are equal because they look equal.** Every pair needs a reason: shared, vertical, parallel lines, right angles, the sun's rays or a mirror.
+[/box]
+
+Section 4. **Practice**
+
+Give a reason for each pair of equal angles you use.
+(a) One triangle has angles $40°$ and $75°$; another has angles $65°$ and $40°$. Must the triangles be similar? Explain.
+(b) In $\triangle PQR$, $\angle P = 52°$ and $\angle Q = 71°$. In $\triangle XYZ$, $\angle X = 52°$ and $\angle Z = 67°$. Are the triangles similar?
+(c) $\overline{DE} \parallel \overline{BC}$, with $D$ on $\overline{AB}$ and $E$ on $\overline{AC}$. $AD = 4$, $DB = 6$ and $DE = 5$. Find $BC$.
+(d) $\overline{AB} \parallel \overline{DC}$, and $\overline{AC}$ and $\overline{BD}$ meet at $E$. Find $AB$ and $DE$.
+[figure]
+size: 1.8in
+point E (0, 0)
+point A (-6.0333, 7.9749)
+point B (8.9667, 7.9749)
+point C (2.4133, -3.19)
+point D (-3.5867, -3.19)
+segment A C
+segment B D
+segment A B
+side AB [parallel: 1]
+side DC [parallel: 1]
+side AE 10
+side EC 4 [flip]
+side BE 12
+side DC 6
+side DE $y$ [flip]
+[/figure]
+(e) Right triangles $ABC$ and $DEF$ have right angles at $C$ and $F$, and $\angle A = \angle D$. $AC = 8$, $BC = 5.6$ and $DF = 12$. Find $EF$.
+(f) In $\triangle ABC$, $D$ is on $\overline{AB}$ and $E$ is on $\overline{AC}$ with $\angle AED = \angle ABC$. Prove that $\triangle AED \sim \triangle ABC$, then find $AC$ when $AE = 4$, $AD = 5$ and $AB = 10$.
+[figure]
+size: 1.6in
+point A (0, 0)
+point B (10, 0)
+point C (8.034845, 9.575556)
+point D (5, 0)
+point E (2.571150, 3.064178)
+segment A B
+segment B C
+segment C A
+segment D E
+angle AED [arcs: 1]
+angle ABC [arcs: 1]
+[/figure]
+(g) A $5$-ft fence post casts a $3.5$-ft shadow at the same moment that a building casts a $42$-ft shadow. How tall is the building?
+(h) To measure a tree, a hiker lays a mirror on level ground $9$ m from the tree's base. Standing $1.2$ m from the mirror, he sees the treetop in it. His eyes are $1.6$ m above the ground. How tall is the tree?
+
+Answer Key
+
+4. (a) Yes. The first triangle's third angle is $180 - 40 - 75 = 65°$, so both triangles have angles $40°$, $65°$ and $75°$. Two pairs are equal, so they are similar by the AA Theorem.
+  (b) $\angle R = 180 - 52 - 71 = 57°$ and $\angle Y = 180 - 52 - 67 = 61°$. The angles are $52°, 71°, 57°$ and $52°, 61°, 67°$: only one pair matches, so **not similar**.
+  (c) $\angle A$ is shared and $\angle ADE = \angle B$ (corresponding angles), so $\triangle ADE \sim \triangle ABC$. $AB = 4 + 6 = 10$, and $\frac{BC}{5} = \frac{10}{4}$, so $BC = 12.5$. Check: scale factor $2.5$, $5 \cdot 2.5 = 12.5$ ✓
+  (d) $\angle AEB = \angle CED$ (vertical angles) and $\angle BAE = \angle DCE$ (alternate interior angles), so $\triangle AEB \sim \triangle CED$ with scale factor $\frac{CE}{AE} = \frac{4}{10} = 0.4$. Then $\frac{DC}{AB} = 0.4$ gives $AB = \frac{6}{0.4} = 15$, and $\frac{DE}{BE} = 0.4$ gives $DE = 0.4 \cdot 12 = 4.8$. **Answer:** $AB = 15$, $DE = 4.8$
+  (e) $\angle C = \angle F = 90°$ and $\angle A = \angle D$, so $\triangle ABC \sim \triangle DEF$. $\frac{EF}{BC} = \frac{DF}{AC} = \frac{12}{8} = 1.5$, so $EF = 1.5 \cdot 5.6 = 8.4$.
+  (f) **Proof.** $\angle A = \angle A$ (shared) and $\angle AED = \angle ABC$ (given), so $\triangle AED \sim \triangle ABC$ by the AA Theorem (with $A \leftrightarrow A$, $E \leftrightarrow B$, $D \leftrightarrow C$). Then $\frac{AE}{AB} = \frac{AD}{AC}$, so $\frac{4}{10} = \frac{5}{AC}$ and $AC = 12.5$. Check: the means–extremes products are $4 \cdot 12.5 = 50 = 10 \cdot 5$ ✓
+  (g) Similar right triangles (parallel sun rays): $\frac{h}{42} = \frac{5}{3.5}$, so $h = 60$ ft.
+  (h) Similar right triangles (equal mirror angles): $\frac{h}{1.6} = \frac{9}{1.2}$, so $h = 12$ m.

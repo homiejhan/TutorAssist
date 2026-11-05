@@ -1,0 +1,99 @@
+CA.6.16 — Choosing an Integration Technique
+Calculus AB · Unit 6: Integration and Accumulation of Change · Stewart-ET §7.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.6.16, map: calculus-ab, unit: 6, title: Choosing an Integration Technique, sources: Stewart-ET §7.5 (pp. 517–519 Table of Integration Formulas; Guidelines for Integration steps 1–4), standards: AP Calculus AB 6.14, prereqs: CA.6.12, next: CA.7.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An integral is in **basic form** when it matches a formula in the table of CA.6.8 exactly.
+To **simplify the integrand** is to rewrite it with algebra or a trigonometric identity (expand, divide each term, $\tan^2 x = \sec^2 x - 1$) without integrating yet.
+**Substitution** (CA.6.10) fits when some inner function $u$ appears *together with* its derivative $du$, up to a constant factor.
+**Long division** and **completing the square** (CA.6.12) rewrite rational integrands into polynomial, logarithm and inverse-tangent pieces.
+Two methods are for BC only: **integration by parts** (CA.6.13), for a product such as $x e^x$, and **partial fractions** (CA.6.14), for a fraction whose denominator factors into distinct linear factors.
+[/box]
+
+[box: Key idea]
+Differentiation is mechanical; integration is a matter of *recognizing* a form. Stewart's guidelines, in order:
+(1) **Simplify the integrand if possible.** Expand products, split fractions over their numerators, rewrite roots as powers, use identities.
+(2) **Look for an obvious substitution.** Find a $u$ whose derivative also occurs, apart from a constant factor.
+(3) **Classify the integrand by its form.** A rational function: divide if improper, then logarithm (top $=$ derivative of bottom), inverse tangent (irreducible quadratic), or — BC — partial fractions (factorable bottom). A product of a polynomial and $e^x$, $\sin x$, $\cos x$ or $\ln x$ with no substitution in sight: BC integration by parts. A root of a linear expression: substitute $u = ax + b$.
+(4) **Try again.** Another substitution, another rewriting; and check every answer by differentiating.
+
+| If you see … | try … |
+|:---|:---|
+| a sum of powers, roots, a polynomial over a monomial | simplify, then the power rule |
+| $f(g(x))\,g'(x)$, up to a constant factor | substitution $u = g(x)$ |
+| the bottom's derivative over the bottom, $g'(x)/g(x)$ | $\ln\lvert g(x)\rvert$ |
+| degree of top $\ge$ degree of bottom | long division first |
+| a constant over an irreducible quadratic | complete the square, then $\tan^{-1}$ |
+| $1/\sqrt{a^2 - x^2}$ | $\sin^{-1}(x/a)$ |
+| BC: polynomial $\times$ $e^x$, $\sin x$, $\ln x$, … | integration by parts |
+| BC: proper fraction, bottom factors into distinct linear factors | partial fractions |
+[/box]
+
+[box gold: Look-alikes need different methods]
+$\displaystyle\int \frac{x}{x^2 + 9}\,dx$, $\displaystyle\int \frac{1}{x^2 + 9}\,dx$ and $\displaystyle\int \frac{x^2}{x^2 + 9}\,dx$ differ by one power of $x$ — and give a logarithm, an inverse tangent, and a long division (Example B). Check what the numerator is before choosing.
+[/box]
+
+[box gray: Connections]
+Builds on CA.6.12 Integrating with Long Division and Completing the Square, and on CA.6.8–CA.6.11. Leads to CA.7.1 Writing and Verifying Differential Equations and CA.7.4 Separation of Variables, where each side must be integrated by whatever method fits. BC students add CA.6.13 Integration by Parts and CA.6.14 Integration Using Linear Partial Fractions to the list.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (simplify first).** Find $\displaystyle\int \frac{(x + 1)^2}{\sqrt{x}}\,dx$.
+- **Classify:** no inner function has its derivative nearby; but the denominator is a single term, so expanding and dividing will work.
+- **Simplify:** $\frac{x^2 + 2x + 1}{x^{1/2}} = x^{3/2} + 2x^{1/2} + x^{-1/2}$.
+- **Power rule:** $\frac{2}{5}x^{5/2} + \frac{4}{3}x^{3/2} + 2x^{1/2} + C$.
+- **Check:** $\frac{d}{dx}$ gives $x^{3/2} + 2x^{1/2} + x^{-1/2}$ ✓
+
+**Example B (three look-alikes).** Find (i) $\displaystyle\int \frac{x}{x^2 + 9}\,dx$, (ii) $\displaystyle\int \frac{dx}{x^2 + 9}$, (iii) $\displaystyle\int \frac{x^2}{x^2 + 9}\,dx$.
+- **(i) Substitution** — the top is half the bottom's derivative: $u = x^2 + 9$, $x\,dx = \frac{1}{2}\,du$, so the integral is $\frac{1}{2}\ln(x^2 + 9) + C$.
+- **(ii) Inverse tangent** — constant over $x^2 + 3^2$: $\frac{1}{3}\tan^{-1}\frac{x}{3} + C$.
+- **(iii) Long division** — degrees are equal: $\frac{x^2}{x^2 + 9} = 1 - \frac{9}{x^2 + 9}$, so the integral is $x - 9\cdot\frac{1}{3}\tan^{-1}\frac{x}{3} = x - 3\tan^{-1}\frac{x}{3} + C$.
+- **Check (iii):** $\frac{d}{dx}\left(x - 3\tan^{-1}\frac{x}{3}\right) = 1 - \frac{3 \cdot \frac{1}{3}}{1 + \frac{x^2}{9}} = 1 - \frac{9}{9 + x^2} = \frac{x^2}{x^2 + 9}$ ✓
+
+**Example C (an identity, then basic forms).** Find $\displaystyle\int \tan^2 x\,dx$.
+- **Classify:** $\tan^2 x$ is not in the table, and $u = \tan x$ needs a $\sec^2 x$ that is not there.
+- **Identity:** $\tan^2 x = \sec^2 x - 1$, so the integral is $\int (\sec^2 x - 1)\,dx = \tan x - x + C$.
+- **Check:** $\frac{d}{dx}(\tan x - x) = \sec^2 x - 1 = \tan^2 x$ ✓
+
+**Example D (recognizing when an AB method fails — BC).** Which of $\displaystyle\int \frac{x}{x^2 - 1}\,dx$, $\displaystyle\int \frac{dx}{x^2 - 1}$ and $\displaystyle\int xe^x\,dx$ can be done with AB methods?
+- **$\int \frac{x}{x^2 - 1}\,dx$ — AB, substitution:** $u = x^2 - 1$ gives $\frac{1}{2}\ln|x^2 - 1| + C$.
+- **$\int \frac{dx}{x^2 - 1}$ — BC, partial fractions:** the bottom factors as $(x - 1)(x + 1)$, so it is not an inverse-tangent form, and there is no $x$ on top for a substitution. Partial fractions give $\frac{1}{x^2 - 1} = \frac{1/2}{x - 1} - \frac{1/2}{x + 1}$, so the integral is $\frac{1}{2}\ln\left|\frac{x - 1}{x + 1}\right| + C$.
+- **$\int xe^x\,dx$ — BC, integration by parts:** no choice of $u$ has its $du$ present. Parts gives $xe^x - e^x + C$.
+- **Check:** $\frac{d}{dx}(xe^x - e^x) = e^x + xe^x - e^x = xe^x$ ✓, and $\frac{d}{dx}\frac{1}{2}\ln\left|\frac{x - 1}{x + 1}\right| = \frac{1}{2}\left(\frac{1}{x - 1} - \frac{1}{x + 1}\right) = \frac{1}{x^2 - 1}$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reaching for a big method first.** Stewart's step 1 is *simplify*: $\int \frac{(x + 1)^2}{\sqrt{x}}\,dx$ needs only algebra.
+- **A logarithm for every fraction.** $\int \frac{dx}{x^2 + 9}$ is not $\ln(x^2 + 9)$; the logarithm needs the bottom's derivative on top.
+- **Forcing a substitution with a missing variable factor.** $u = x^2 - 1$ fails in $\int \frac{dx}{x^2 - 1}$ because $du = 2x\,dx$ and there is no $x$ to supply.
+- **Inverse tangent for a factorable denominator.** $x^2 - 1$ and $x^2 + 1$ look alike but $x^2 - 1 = (x - 1)(x + 1)$ is not irreducible.
+- **Skipping the check.** Differentiating takes a minute and confirms the method as well as the arithmetic.
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(g), choose a method and find the integral.
+(a) $\displaystyle\int \frac{3x^2 - 2}{x}\,dx$
+(b) $\displaystyle\int x^2e^{x^3}\,dx$
+(c) $\displaystyle\int \frac{x + 2}{x^2 + 4x + 7}\,dx$
+(d) $\displaystyle\int \frac{dx}{x^2 + 4x + 7}$
+(e) $\displaystyle\int \frac{x^2 + 2}{x + 1}\,dx$
+(f) $\displaystyle\int \frac{\cos\sqrt{x}}{\sqrt{x}}\,dx$
+(g) $\displaystyle\int \frac{dx}{\sqrt{9 - x^2}}$
+(h) Name the method that each integral needs, without evaluating it: (i) $\int x\cos x\,dx$; (ii) $\int x\cos(x^2)\,dx$; (iii) $\int \frac{x + 5}{(x - 1)(x + 2)}\,dx$; (iv) $\int \frac{x^3 + 1}{x^2 + 1}\,dx$.
+
+Answer Key
+
+4. (a) Simplify: $3x - \frac{2}{x}$. **Answer:** $\frac{3}{2}x^2 - 2\ln|x| + C$.
+  (b) Substitution $u = x^3$, $x^2\,dx = \frac{1}{3}\,du$: $\frac{1}{3}\int e^u\,du$. **Answer:** $\frac{1}{3}e^{x^3} + C$.
+  (c) The bottom's derivative is $2x + 4 = 2(x + 2)$, so $u = x^2 + 4x + 7$ and $(x + 2)\,dx = \frac{1}{2}\,du$. **Answer:** $\frac{1}{2}\ln(x^2 + 4x + 7) + C$ (the quadratic is always positive).
+  (d) Complete the square: $x^2 + 4x + 7 = (x + 2)^2 + 3$, so $a = \sqrt{3}$. **Answer:** $\frac{1}{\sqrt{3}}\tan^{-1}\frac{x + 2}{\sqrt{3}} + C$.
+  (e) Long division: $x^2 + 2 = (x + 1)(x - 1) + 3$, so the integrand is $x - 1 + \frac{3}{x + 1}$. **Answer:** $\frac{x^2}{2} - x + 3\ln|x + 1| + C$.
+  (f) Substitution $u = \sqrt{x}$, $du = \frac{dx}{2\sqrt{x}}$, so $\frac{dx}{\sqrt{x}} = 2\,du$: $2\int \cos u\,du$. **Answer:** $2\sin\sqrt{x} + C$.
+  (g) Rewrite $\frac{1}{\sqrt{9 - x^2}} = \frac{1}{3}\cdot\frac{1}{\sqrt{1 - (x/3)^2}}$ and let $u = \frac{x}{3}$, $dx = 3\,du$: $\int \frac{du}{\sqrt{1 - u^2}}$. **Answer:** $\sin^{-1}\frac{x}{3} + C$.
+  (h) (i) a polynomial times $\cos x$ with no substitution: integration by parts (BC); (ii) $u = x^2$ with $du = 2x\,dx$ present: substitution; (iii) a proper fraction whose bottom has distinct linear factors: partial fractions (BC); (iv) improper: long division ($x - \frac{x - 1}{x^2 + 1}$), then a logarithm and an inverse tangent. **Answer:** parts (BC); substitution; partial fractions (BC); long division.

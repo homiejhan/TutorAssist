@@ -1,0 +1,110 @@
+CA.5.11 — Behaviors of Implicit Relations
+Calculus AB · Unit 5: Analytical Applications of Differentiation · no uploaded section (AP CED 5.12) · method from Demana-Calc §4.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.5.11, map: calculus-ab, unit: 5, title: Behaviors of Implicit Relations, sources: none uploaded; CED 5.12; implicit second derivative as in Demana-Calc §4.2 (p. 165 Example 5), standards: AP Calculus AB 5.12, prereqs: CA.3.7; CA.5.7, next: CA.6.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **implicit relation** is an equation in $x$ and $y$ that is not solved for $y$, such as $4x^2 + 2xy + y^2 = 12$. Its graph is a **curve**, which may pass a vertical line more than once.
+**Implicit differentiation** (CA.3.3) differentiates both sides with respect to $x$, treating $y$ as a function of $x$ (so $\frac{d}{dx}y^2 = 2y\frac{dy}{dx}$), and solves for $\frac{dy}{dx}$. The result usually involves both $x$ and $y$; write it as one fraction $\dfrac{dy}{dx} = \dfrac{N}{D}$ (numerator $N$, denominator $D$).
+A **horizontal tangent** is a tangent line with slope $0$; a **vertical tangent** is a tangent line that is vertical — its slope is undefined because $D = 0$ while $N \ne 0$.
+The **second derivative** $\frac{d^2y}{dx^2}$ of an implicit relation is found by differentiating $\frac{dy}{dx}$ again and then replacing every $\frac{dy}{dx}$ by its formula (Demana's Example 5 in §4.2).
+[/box]
+
+[box: Key idea]
+Everything from this unit still works on a curve — slope zero, slope undefined, concavity — but every condition is now about a *point* $(x, y)$, so it must be solved together with the curve's own equation.
+(1) **Find $\frac{dy}{dx} = \frac{N}{D}$** by implicit differentiation.
+(2) **Horizontal tangents:** solve $N = 0$ *together with the original equation*; keep the points where $D \ne 0$.
+(3) **Vertical tangents:** solve $D = 0$ together with the original equation; keep the points where $N \ne 0$.
+(4) **If $N = 0$ and $D = 0$ at the same point,** the slope formula gives $\frac{0}{0}$, which decides nothing; such a point is neither test's answer (often the curve crosses itself or has a cusp).
+(5) **Concavity at a point:** find $\frac{d^2y}{dx^2}$, substitute $\frac{dy}{dx}$, simplify with the original equation when possible, then evaluate at the point: positive means concave up, negative means concave down.
+(6) **Highest or lowest point (a relative extremum of $y$):** at a point with a horizontal tangent, apply the Second Derivative Test — $\frac{d^2y}{dx^2} < 0$ gives a relative maximum of $y$, $\frac{d^2y}{dx^2} > 0$ a relative minimum.
+**A shortcut at a horizontal tangent:** there $\frac{dy}{dx} = 0$, so substitute $0$ for $\frac{dy}{dx}$ in the second-derivative expression before simplifying.
+[/box]
+
+[box gold: A tangent point must be on the curve]
+$N = 0$ alone is the equation of a line or curve of candidate points, not an answer. Substitute it into the original equation to find the actual points, then check the other part of the fraction.
+[/box]
+
+[box gray: Connections]
+Builds on CA.3.7 Higher-Order Derivatives (with CA.3.3 Implicit Differentiation) and CA.5.7 The Second Derivative Test. Leads to CA.6.1 Accumulation of Change and the start of integration; the same slope formulas in $x$ and $y$ return in slope fields and separable differential equations (CA.7.2, CA.7.4).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (horizontal and vertical tangents).** Find all points on the curve $4x^2 + 2xy + y^2 = 12$ where the tangent line is horizontal or vertical.
+- **Differentiate:** $8x + \left(2y + 2x\frac{dy}{dx}\right) + 2y\frac{dy}{dx} = 0$, so
+  $$\frac{dy}{dx} = -\frac{8x + 2y}{2x + 2y} = -\frac{4x + y}{x + y}.$$
+- **Horizontal:** $N = 0$ means $y = -4x$. Substitute: $4x^2 - 8x^2 + 16x^2 = 12x^2 = 12$, so $x = \pm 1$: the points $(1, -4)$ and $(-1, 4)$. There $D = x + y = -3 \ne 0$ (and $3$ at the other point) ✓
+- **Vertical:** $D = 0$ means $y = -x$. Substitute: $4x^2 - 2x^2 + x^2 = 3x^2 = 12$, so $x = \pm 2$: the points $(2, -2)$ and $(-2, 2)$. There $N = 4x + y = 6 \ne 0$ (and $-6$) ✓
+- The curve is a tilted ellipse; the graph marks the four points.
+
+[graph]
+x: -3 to 3
+y: -5 to 5
+size: small
+y = -x + sqrt(12 - 3x^2) [navy]
+y = -x - sqrt(12 - 3x^2) [navy]
+points (1, -4) (-1, 4) (2, -2) (-2, 2)
+[/graph]
+
+- **Check:** $(1, -4)$ is on the curve: $4 - 8 + 16 = 12$ ✓; $(2, -2)$: $16 - 8 + 4 = 12$ ✓
+
+**Example B (concavity at a point).** For the curve $x^3 + 2y^3 = 10$, find $\frac{d^2y}{dx^2}$ and decide whether the curve is concave up or down at $(2, 1)$.
+- **First derivative:** $3x^2 + 6y^2\frac{dy}{dx} = 0$, so $\dfrac{dy}{dx} = -\dfrac{x^2}{2y^2}$.
+- **Second derivative** (Quotient Rule, then substitute $\frac{dy}{dx}$):
+  $$\frac{d^2y}{dx^2} = -\frac{2x \cdot 2y^2 - x^2 \cdot 4y\frac{dy}{dx}}{4y^4} = -\frac{4xy^2 + \frac{2x^4}{y}}{4y^4} = -\frac{x(2y^3 + x^3)}{2y^5}.$$
+- **Simplify with the curve:** $x^3 + 2y^3 = 10$, so $\dfrac{d^2y}{dx^2} = -\dfrac{10x}{2y^5} = -\dfrac{5x}{y^5}$.
+- **At $(2, 1)$:** $\frac{dy}{dx} = -2$ and $\frac{d^2y}{dx^2} = -10 < 0$: the curve is **concave down** there (and falling, with slope $-2$).
+- **Check:** $(2, 1)$ is on the curve: $8 + 2 = 10$ ✓. Solving for $y = \sqrt[3]{(10 - x^3)/2}$ and differentiating directly gives the same $y''(2) = -10$.
+
+**Example C (the highest and lowest points).** The curve $y^2 - 2xy + 2x^2 = 4$ is an ellipse. Find its highest and lowest points, and justify.
+- **First derivative:** $2y\frac{dy}{dx} - 2y - 2x\frac{dy}{dx} + 4x = 0$, so $\dfrac{dy}{dx} = \dfrac{y - 2x}{y - x}$.
+- **Horizontal tangents:** $y = 2x$; substitute: $4x^2 - 4x^2 + 2x^2 = 4$, so $x = \pm\sqrt{2}$: the points $(\sqrt{2}, 2\sqrt{2})$ and $(-\sqrt{2}, -2\sqrt{2})$, where $D = y - x = \pm\sqrt{2} \ne 0$.
+- **Second derivative** (Quotient Rule):
+  $$\frac{d^2y}{dx^2} = \frac{\left(\frac{dy}{dx} - 2\right)(y - x) - (y - 2x)\left(\frac{dy}{dx} - 1\right)}{(y - x)^2}.$$
+- **Shortcut at the horizontal tangents:** $\frac{dy}{dx} = 0$ and $y - 2x = 0$, so $\dfrac{d^2y}{dx^2} = \dfrac{-2(y - x)}{(y - x)^2} = \dfrac{-2}{y - x}$.
+- **Classify:** at $(\sqrt{2}, 2\sqrt{2})$, $\frac{d^2y}{dx^2} = -\frac{2}{\sqrt{2}} = -\sqrt{2} < 0$: a relative maximum — the **highest point**, $y = 2\sqrt{2} \approx 2.83$. At $(-\sqrt{2}, -2\sqrt{2})$, $\frac{d^2y}{dx^2} = \sqrt{2} > 0$: the **lowest point**, $y = -2\sqrt{2}$.
+
+[graph]
+x: -3 to 3
+y: -3 to 3
+size: small
+y = x + sqrt(4 - x^2) [navy]
+y = x - sqrt(4 - x^2) [navy]
+points (1.414, 2.828) (-1.414, -2.828)
+[/graph]
+
+- **Check:** the equation is $(y - x)^2 + x^2 = 4$, so $y = x \pm \sqrt{4 - x^2}$; the top half $x + \sqrt{4 - x^2}$ has derivative $1 - \frac{x}{\sqrt{4 - x^2}} = 0$ at $x = \sqrt{2}$, where $y = \sqrt{2} + \sqrt{2} = 2\sqrt{2}$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Stopping at $N = 0$.** "$y = -4x$" is not an answer; substitute into the curve's equation to get the points (the gold box).
+- **Forgetting to check the other part of the fraction.** A horizontal tangent needs $D \ne 0$; a vertical tangent needs $N \ne 0$. Where both are $0$, neither conclusion holds: on $y^2 = x^3$, $\frac{dy}{dx} = \frac{3x^2}{2y}$ is $\frac{0}{0}$ at the origin, which is a cusp.
+- **Dropping the Chain Rule.** $\frac{d}{dx}(y^3) = 3y^2\frac{dy}{dx}$, and $\frac{d}{dx}(xy) = y + x\frac{dy}{dx}$ by the Product Rule.
+- **Leaving $\frac{dy}{dx}$ inside $\frac{d^2y}{dx^2}$.** Substitute its formula (or its value at the point) before you read off a sign.
+- **Swapping the conditions.** Numerator zero: horizontal. Denominator zero: vertical.
+[/box]
+
+Section 4. **Practice**
+
+Use implicit differentiation, and give every point as $(x, y)$.
+(a) Find the points on $x^2 - 2xy + 4y^2 = 12$ where the tangent line is horizontal.
+(b) Find the points on the same curve, $x^2 - 2xy + 4y^2 = 12$, where the tangent line is vertical.
+(c) For $y^2 - x^2 = 4$, show that $\frac{d^2y}{dx^2} = \frac{4}{y^3}$, and decide the concavity of the curve at $(0, 2)$ and at $(0, -2)$.
+(d) For the curve $xy^2 = 4$, find the slope and the concavity at the point $(1, 2)$. Does the tangent line at $(1, 2)$ lie above or below the curve near that point?
+(e) Find the highest and lowest points of the curve $y^2 - 4xy + 5x^2 = 5$, and justify with the second derivative.
+(f) For the curve $y^2 = x^3 + x^2$, $\frac{dy}{dx} = \frac{3x^2 + 2x}{2y}$. Find the points with a horizontal tangent and the points with a vertical tangent. What can you say at the origin?
+(g) For the ellipse $x^2 + 3y^2 = 12$, find $\frac{d^2y}{dx^2}$ in terms of $y$ only, and decide the concavity at $(3, 1)$.
+
+Answer Key
+
+4. (a) $2x - 2y - 2x\frac{dy}{dx} + 8y\frac{dy}{dx} = 0$, so $\frac{dy}{dx} = \frac{2y - 2x}{8y - 2x} = \frac{y - x}{4y - x}$. $N = 0$: $y = x$; then $x^2 - 2x^2 + 4x^2 = 3x^2 = 12$, $x = \pm 2$. $D = 4y - x = 3x = \pm 6 \ne 0$. **Answer:** $(2, 2)$ and $(-2, -2)$.
+  (b) $D = 0$: $x = 4y$; then $16y^2 - 8y^2 + 4y^2 = 12y^2 = 12$, $y = \pm 1$. $N = y - x = -3y = \mp 3 \ne 0$. **Answer:** $(4, 1)$ and $(-4, -1)$.
+  (c) $2y\frac{dy}{dx} - 2x = 0$, so $\frac{dy}{dx} = \frac{x}{y}$. $\frac{d^2y}{dx^2} = \frac{y - x\frac{dy}{dx}}{y^2} = \frac{y - \frac{x^2}{y}}{y^2} = \frac{y^2 - x^2}{y^3} = \frac{4}{y^3}$, using the curve. **Answer:** at $(0, 2)$, $\frac{4}{8} = \frac{1}{2} > 0$: concave up; at $(0, -2)$, $-\frac{1}{2} < 0$: concave down.
+  (d) $y^2 + 2xy\frac{dy}{dx} = 0$, so $\frac{dy}{dx} = -\frac{y}{2x}$; at $(1, 2)$ the slope is $-1$. $\frac{d^2y}{dx^2} = -\frac{2x\frac{dy}{dx} - 2y}{4x^2}$; at $(1, 2)$: $-\frac{2(-1) - 4}{4} = \frac{3}{2} > 0$. **Answer:** slope $-1$, concave up, so the tangent line $y = -x + 3$ lies **below** the curve near $(1, 2)$.
+  (e) $2y\frac{dy}{dx} - 4y - 4x\frac{dy}{dx} + 10x = 0$, so $\frac{dy}{dx} = \frac{2y - 5x}{y - 2x}$. $N = 0$: $y = \frac{5x}{2}$; then $\left(\frac{5x}{2}\right)^2 - 10x^2 + 5x^2 = \frac{5x^2}{4} = 5$, $x = \pm 2$: points $(2, 5)$ and $(-2, -5)$, where $D = y - 2x = \pm 1 \ne 0$. At a horizontal tangent ($\frac{dy}{dx} = 0$, $2y - 5x = 0$) the Quotient Rule gives $\frac{d^2y}{dx^2} = \frac{-5(y - 2x)}{(y - 2x)^2} = \frac{-5}{y - 2x}$: $-5 < 0$ at $(2, 5)$ and $5 > 0$ at $(-2, -5)$. **Answer:** highest point $(2, 5)$, lowest point $(-2, -5)$.
+  (f) Horizontal: $3x^2 + 2x = 0$ gives $x = 0$ or $x = -\frac{2}{3}$. At $x = -\frac{2}{3}$: $y^2 = -\frac{8}{27} + \frac{4}{9} = \frac{4}{27}$, $y = \pm\frac{2}{3\sqrt{3}} = \pm\frac{2\sqrt{3}}{9}$, and $2y \ne 0$: horizontal tangents at $\left(-\frac{2}{3}, \pm\frac{2\sqrt{3}}{9}\right)$. Vertical: $2y = 0$ gives $x^3 + x^2 = 0$, $x = 0$ or $x = -1$; at $(-1, 0)$, $N = 3 - 2 = 1 \ne 0$: a vertical tangent at $(-1, 0)$. **At the origin** both $N$ and $D$ are $0$ ($\frac{0}{0}$): neither test applies (the curve crosses itself there).
+  (g) $2x + 6y\frac{dy}{dx} = 0$, so $\frac{dy}{dx} = -\frac{x}{3y}$. $\frac{d^2y}{dx^2} = -\frac{3y - 3x\frac{dy}{dx}}{9y^2} = -\frac{3y^2 + x^2}{9y^3} = -\frac{12}{9y^3} = -\frac{4}{3y^3}$, using $x^2 + 3y^2 = 12$. **Answer:** at $(3, 1)$ (on the curve: $9 + 3 = 12$), $\frac{d^2y}{dx^2} = -\frac{4}{3} < 0$: concave down.

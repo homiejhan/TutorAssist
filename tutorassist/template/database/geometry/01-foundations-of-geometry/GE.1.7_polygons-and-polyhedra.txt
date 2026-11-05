@@ -1,0 +1,199 @@
+GE.1.7 — Polygons and Polyhedra
+Geometry · Unit 1: Foundations of Geometry · Jacobs-Geo Ch. 1 L. 3 · Ch. 4 L. 2 · Ch. 4 L. 5 · Ch. 7 L. 1 · Kiselev-II §51
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.1.7, map: geometry, unit: 1, title: Polygons and Polyhedra, sources: Jacobs-Geo Ch. 1 L. 3 (pp. 18–20); Ch. 4 L. 2 (pp. 139 and 143: polygon; convex and concave); Ch. 4 L. 5 (pp. 157–158: classifying triangles); Ch. 7 L. 1 (pp. 258–259: convex; diagonal); Ch. 14 L. 1 (p. 572: regular polygon); Ch. 15 L. 2 (p. 628: polyhedron); Kiselev-II Ch. 2 §51 (p. 29: faces edges vertices), standards: —, prereqs: GE.1.1, next: GE.2.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Definition (Jacobs).** A **polygon** is a connected set of at least three line segments in the same plane such that each segment intersects exactly two others, one at each endpoint. The segments are its **sides** and their endpoints its **vertices** (one vertex, two vertices). A polygon with $n$ sides is an **$n$-gon**.
+Two vertices at the ends of one side are **consecutive**. A **diagonal** of a polygon is a line segment that connects any two nonconsecutive vertices.
+A polygon is **convex** if, for each pair of points inside it, the segment connecting them lies entirely inside it; otherwise it is **concave** (it has a "dent").
+A polygon is **equilateral** if all its sides are equal, **equiangular** if all its angles are equal, and **regular** if it is a convex polygon that is both equilateral and equiangular.
+The **perimeter** of a polygon is the sum of the lengths of its sides.
+A **polyhedron** (plural *polyhedra*) is a solid bounded by polygons. The polygons are its **faces**; a side shared by two faces is an **edge**; a corner where faces meet is a **vertex** of the polyhedron.
+[/box]
+
+[box: Key idea]
+**Dimensions.** A segment is one-dimensional, a polygon (bounded by segments, lying in a plane) is two-dimensional, and a polyhedron (bounded by polygons, in space) is three-dimensional.
+**Names by number of sides:**
+
+| Sides | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 12 | $n$ |
+|:-----:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Name | triangle | quadrilateral | pentagon | hexagon | heptagon | octagon | nonagon | decagon | dodecagon | $n$-gon |
+
+**Classifying triangles (Jacobs's definitions).** By sides, a triangle is **scalene** iff it has no equal sides, **isosceles** iff it has at least two equal sides, **equilateral** iff all of its sides are equal. By angles, it is **obtuse** iff it has an obtuse angle, **right** iff it has a right angle, **acute** iff all of its angles are acute, **equiangular** iff all of its angles are equal.
+**Counting diagonals.** From one vertex of an $n$-gon you can draw a diagonal to every vertex except itself and its two neighbors: $n - 3$ diagonals. Doing this at all $n$ vertices counts each diagonal twice, so the total is
+$$\frac{n(n - 3)}{2}$$
+**Counting a polyhedron.** Count faces by type; then every edge belongs to exactly two faces, so (total sides of all faces) $\div 2$ = number of edges.
+[/box]
+
+[box gold: Equilateral alone is not regular]
+A rhombus with $60°$ angles has four equal sides but unequal angles; a $6 \times 3$ rectangle has four equal angles but unequal sides. A regular polygon needs *both* — every side equal and every angle equal.
+[/box]
+
+[box gray: Connections]
+Builds on GE.1.1 Points, Lines, and Planes (segments, planes) and GE.1.5 (acute, right and obtuse angles).
+Leads to GE.2.1 Inductive Reasoning and Conjectures, GE.3.1 Congruent Polygons, GE.3.4 Isosceles and Equilateral Triangles, GE.6.1 Polygon Angle Sums, and GE.15.1 Solids, Nets, and Cross Sections (Euler's formula $V - E + F = 2$).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (naming, diagonals, convex or concave).**
+
+[figure]
+size: small
+title: Hexagon
+polygon A(0, 0) B(4, -0.5) C(6, 1.5) D(5.5, 4) E(2, 4.5) F(-0.8, 2.5)
+segment A C [dashed]
+segment A D [dashed]
+segment A E [dashed]
+[/figure]
+
+[figure]
+size: small
+title: Pentagon
+polygon P(0, 0) Q(5, 0) R(5, 4) S(2.5, 1.8) T(0, 4)
+point U (0.8, 0.3) [hidden]
+segment S U [dashed, gray, nodots]
+[/figure]
+
+- **Name the hexagon:** go around in order: $ABCDEF$ (or $AFEDCB$, $BCDEFA$, …). $ACBDEF$ is wrong — it skips around.
+- **Diagonals from $A$:** every vertex except $A$, $B$ and $F$: $\overline{AC}$, $\overline{AD}$, $\overline{AE}$ — that is $6 - 3 = 3$.
+- **All diagonals:** $\dfrac{6(6 - 3)}{2} = 9$.
+- **Convex or concave?** The hexagon is convex. The pentagon $PQRST$ is concave: side $\overline{RS}$, extended past $S$ (dashed), runs through the inside of the pentagon, and the segment from a point near $R$ to a point near $T$ leaves the polygon at the dent $S$.
+- **Check:** in the hexagon the 3 diagonals from $A$ cut it into $6 - 2 = 4$ triangles, as the picture shows ✓.
+
+**Example B (classifying triangles).** Classify each triangle by its sides and by its angles.
+
+[figure]
+size: 1.9in
+title: (i)
+triangle ABC AB=6 angle A=35 angle B=35
+side AC [ticks: 1]
+side BC [ticks: 1]
+angle A 35°
+angle B 35°
+angle C 110°
+[/figure]
+
+[figure]
+size: small
+title: (ii)
+right triangle DEF legs 3 4
+right angle DEF
+side DE 3
+side EF 4
+side DF 5
+[/figure]
+
+[figure]
+size: small
+title: (iii)
+triangle GHI sides 4 4 4
+side GH [ticks: 1]
+side HI [ticks: 1]
+side IG [ticks: 1]
+[/figure]
+
+- **(i):** two equal sides (tick marks), so **isosceles**; a $110°$ angle, so **obtuse**.
+- **(ii):** sides $3$, $4$, $5$ are all different, so **scalene**; it has a right angle, so **right**.
+- **(iii):** all three sides equal, so **equilateral**; its angles are all $60°$, so it is also **acute** and **equiangular**.
+- **Check (i):** $35 + 35 + 110 = 180$ ✓, as the angles of every triangle must total (GE.5.4).
+
+**Example C (faces, edges and vertices).** Count the faces, edges and vertices of a square pyramid and of a triangular prism.
+
+[solid]
+size: small
+title: Square pyramid
+pyramid base square 4 height 4
+[/solid]
+
+[solid]
+size: small
+title: Triangular prism
+prism base triangle 3 4 5 height 5
+[/solid]
+
+- **Square pyramid:** faces: $1$ square $+ 4$ triangles $= 5$; vertices: $4$ on the base $+ 1$ apex $= 5$; edges: $4$ on the base $+ 4$ up to the apex $= 8$.
+- **Triangular prism:** faces: $2$ triangles $+ 3$ rectangles $= 5$; vertices: $3 + 3 = 6$; edges: $3$ on each base $+ 3$ joining them $= 9$.
+- **Check (edges from faces):** pyramid $\dfrac{4 + 4(3)}{2} = 8$ ✓; prism $\dfrac{2(3) + 3(4)}{2} = 9$ ✓.
+
+**Example D (is it regular?).** A stop sign is a regular octagon with sides $12.5$ in. Find its perimeter. Is a square regular? A rhombus?
+- **Perimeter:** a regular octagon has $8$ equal sides: $8 \times 12.5 = 100$ in.
+- **Square:** convex, $4$ equal sides and $4$ right angles — regular.
+- **Rhombus (not a square):** equilateral but not equiangular — not regular.
+- **Check:** $12.5 + 12.5 + \dots$ (eight times) $= 100$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Naming vertices out of order.** A polygon's name lists the vertices in the order you meet them going around.
+- **Counting sides as diagonals.** $\overline{AB}$ joins consecutive vertices; it is a side, not a diagonal. That is why only $n - 3$ diagonals leave each vertex.
+- **Forgetting to halve.** $n(n - 3)$ counts every diagonal twice (once from each end).
+- **"Isosceles means exactly two equal sides."** Jacobs says *at least* two, so every equilateral triangle is also isosceles.
+- **Counting an edge once per face.** In a polyhedron each edge is shared by two faces; divide the face-side total by $2$.
+[/box]
+
+Section 4. **Practice**
+
+Use the figures where they are shown.
+(a) Name a polygon with $7$ sides, one with $10$ sides, and one with $12$ sides.
+(b) How many diagonals can be drawn from one vertex of an octagon? How many diagonals does an octagon have in all?
+(c) A polygon has $14$ diagonals in all. How many sides does it have, and what is it called?
+(d) Classify each triangle by its sides and by its angles.
+
+[figure]
+size: small
+title: (i)
+triangle KLJ KL=4 angle K=70 angle L=70
+side JK [ticks: 1]
+side JL [ticks: 1]
+angle K 70°
+angle L 70°
+angle J 40°
+[/figure]
+
+[figure]
+size: 2.3in
+title: (ii)
+triangle MNO MN=6 angle M=25 angle N=45
+angle M 25°
+angle N 45°
+angle O 110°
+[/figure]
+
+(e) Is each polygon convex or concave? Explain.
+
+[figure]
+size: small
+title: A)
+polygon W(0, 0) X(3, 1.4) Y(6, 0) Z(3, 4)
+[/figure]
+
+[figure]
+size: small
+title: B)
+regular ABCDE side 3
+[/figure]
+
+(f) Count the faces, edges and vertices of a hexagonal prism.
+
+[solid]
+size: small
+prism base regular 6 side 2 height 4
+[/solid]
+
+(g) Count the faces, edges and vertices of a pentagonal pyramid (a pentagon base with a triangle on each side meeting at a top point).
+(h) A floor tile is a regular hexagon with perimeter $27$ cm. How long is each side? Then answer true or false, with an example: "Every equiangular quadrilateral is regular."
+
+Answer Key
+
+4. (a) Heptagon; decagon; dodecagon.
+  (b) From one vertex: $8 - 3 = 5$. In all: $\dfrac{8(8 - 3)}{2} = 20$.
+  (c) $\dfrac{n(n - 3)}{2} = 14$, so $n^2 - 3n - 28 = 0$, $(n - 7)(n + 4) = 0$, and $n = 7$ (a side count cannot be negative). **Answer:** $7$ sides, a heptagon. Check: $\frac{7 \cdot 4}{2} = 14$ ✓
+  (d) (i) Two equal sides: **isosceles**; angles $40°$, $70°$, $70°$ are all less than $90°$: **acute**. (ii) Three different angles, so no two sides are equal: **scalene**; a $110°$ angle: **obtuse**.
+  (e) A) **Concave**: vertex $X$ points inward, and a segment joining an inside point near $W$ to an inside point near $Y$ passes below $X$, outside the polygon. B) **Convex**: it is a regular pentagon, and a segment between any two inside points stays inside.
+  (f) Faces: $2$ hexagons $+ 6$ rectangles $= 8$. Vertices: $6 + 6 = 12$. Edges: $6 + 6 + 6 = 18$. Check: $\frac{2(6) + 6(4)}{2} = 18$ ✓
+  (g) Faces: $1$ pentagon $+ 5$ triangles $= 6$. Vertices: $5 + 1 = 6$. Edges: $5 + 5 = 10$. Check: $\frac{5 + 5(3)}{2} = 10$ ✓
+  (h) Each side: $27 \div 6 = 4.5$ cm. The statement is false: a $6 \times 3$ rectangle has four $90°$ angles (equiangular) but unequal sides, so it is not regular.

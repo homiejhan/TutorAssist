@@ -1,0 +1,110 @@
+PC.10.3 — Matrices as Linear Transformations
+Precalculus · Unit 10: Systems, Matrices, and Linear Transformations · AP Precalculus 4.12 · Blitzer-PC §8.3 (Transformations of an Image)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.10.3, map: precalculus, unit: 10, title: Matrices as Linear Transformations, sources: none uploaded; CED 4.12; vertex matrix of a figure and a reflection matrix from Blitzer-PC §8.3 (pp. 915–916: Example 9 Transformations of an Image), standards: AP Precalculus 4.12 Linear Transformations and Matrices, prereqs: A2.2.4; A2.2.6; PC.6.5, next: PC.10.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A vector $\langle x, y \rangle$ (PC.6.5) can be written as a **column vector** $\begin{bmatrix} x \\ y \end{bmatrix}$, so a $2 \times 2$ matrix can multiply it (A2.2.4).
+
+A **linear transformation** $L$ of the plane is a function that takes each vector $\langle x, y \rangle$ to a vector of the form
+$$L(\langle x, y \rangle) = \langle ax + by,\; cx + dy \rangle.$$
+The output is the **image** of the input. The matrix $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ is the **matrix associated with** $L$, and $L(\mathbf{v}) = A\mathbf{v}$.
+
+The **standard unit vectors** are $\mathbf{i} = \langle 1, 0 \rangle$ and $\mathbf{j} = \langle 0, 1 \rangle$. The **determinant** of $A$ is $\det A = ad - bc$ (A2.2.6).
+
+Four families have names: a **rotation** turns every vector through the same angle about the origin; a **reflection** flips the plane across a line through the origin; a **dilation** multiplies every vector by a scale factor $k$; a **shear** slides points parallel to an axis by an amount proportional to their distance from that axis.
+[/box]
+
+[box: Key idea]
+Multiplying by a matrix moves every point of the plane at once. Because $A\begin{bmatrix} 1 \\ 0 \end{bmatrix}$ is the first column and $A\begin{bmatrix} 0 \\ 1 \end{bmatrix}$ the second, **the columns of $A$ are $L(\mathbf{i})$ and $L(\mathbf{j})$**. So:
+(1) **To apply $L$:** multiply, $A\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} ax + by \\ cx + dy \end{bmatrix}$.
+(2) **To find the matrix of $L$:** find where $\mathbf{i}$ and $\mathbf{j}$ go, and use those images as the columns.
+(3) **To transform a figure:** write its vertices as the columns of a matrix (Blitzer's vertex matrix) and multiply on the left by $A$; each column of the product is an image vertex. Segments go to segments, so connect the image vertices in the same order.
+
+**Standard matrices:**
+$$\text{rotation by } \theta \text{ (counterclockwise)}: \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix} \qquad \text{dilation by } k: \begin{bmatrix} k & 0 \\ 0 & k \end{bmatrix}$$
+$$\text{reflection across the } x\text{-axis}: \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix} \quad y\text{-axis}: \begin{bmatrix} -1 & 0 \\ 0 & 1 \end{bmatrix} \quad y = x: \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$$
+$$\text{horizontal shear}: \begin{bmatrix} 1 & k \\ 0 & 1 \end{bmatrix} \; (x \mapsto x + ky) \qquad \text{vertical shear}: \begin{bmatrix} 1 & 0 \\ k & 1 \end{bmatrix} \; (y \mapsto y + kx)$$
+
+**The determinant measures area.** $L$ maps the unit square to the parallelogram with sides $L(\mathbf{i})$ and $L(\mathbf{j})$, whose area is $|\det A|$. Every region's area is multiplied by the same factor:
+$$\text{area of image} = |\det A| \times \text{area of original}.$$
+If $\det A < 0$, the transformation also reverses orientation (it includes a flip): vertices listed counterclockwise come out clockwise.
+[/box]
+
+[box gold: Linear means the origin stays put]
+$A\mathbf{0} = \mathbf{0}$ for every matrix, so a translation ("move $4$ right") is not a linear transformation; Blitzer does it with matrix *addition* instead.
+[/box]
+
+[box gray: Connections]
+Builds on A2.2.4 Matrix Multiplication, A2.2.6 Determinants of $2 \times 2$ and $3 \times 3$ Matrices and PC.6.5 Vectors in Component Form; the rotation matrix is PC.9.5's rotation formulas. Leads to PC.10.4 Composition and Inverses of Linear Transformations and PC.10.5 Transition Matrices and Markov Chains.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (from a formula to a matrix).** $L(\langle x, y \rangle) = \langle 2x - y,\; x + 3y \rangle$. Find the matrix of $L$, the images of $\mathbf{i}$ and $\mathbf{j}$, and $L(\langle 4, -2 \rangle)$.
+- **Matrix:** read the coefficients row by row: $A = \begin{bmatrix} 2 & -1 \\ 1 & 3 \end{bmatrix}$.
+- **Columns:** $L(\mathbf{i}) = \langle 2, 1 \rangle$ and $L(\mathbf{j}) = \langle -1, 3 \rangle$, the columns of $A$.
+- **Image:**
+  $$\begin{bmatrix} 2 & -1 \\ 1 & 3 \end{bmatrix}\begin{bmatrix} 4 \\ -2 \end{bmatrix} = \begin{bmatrix} 8 + 2 \\ 4 - 6 \end{bmatrix} = \begin{bmatrix} 10 \\ -2 \end{bmatrix}$$
+- **Check (linearity):** $\langle 4, -2 \rangle = 4\mathbf{i} - 2\mathbf{j}$, so $L$ gives $4\langle 2, 1 \rangle - 2\langle -1, 3 \rangle = \langle 10, -2 \rangle$ ✓.
+
+**Example B (rotation matrices).** Find the image of $\langle 2, 4 \rangle$ under a $90°$ rotation and of $\langle 2, 0 \rangle$ under a $30°$ rotation.
+- **$90°$:** $\cos 90° = 0$, $\sin 90° = 1$: $\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} 2 \\ 4 \end{bmatrix} = \begin{bmatrix} -4 \\ 2 \end{bmatrix}$.
+- **$30°$:** $\begin{bmatrix} \frac{\sqrt{3}}{2} & -\frac{1}{2} \\ \frac{1}{2} & \frac{\sqrt{3}}{2} \end{bmatrix}\begin{bmatrix} 2 \\ 0 \end{bmatrix} = \begin{bmatrix} \sqrt{3} \\ 1 \end{bmatrix}$.
+- **Check:** $\langle 2, 4 \rangle \cdot \langle -4, 2 \rangle = 0$, so they are perpendicular, and both have length $\sqrt{20}$ ✓. $\langle \sqrt{3}, 1 \rangle$ has length $2$ and direction $\tan^{-1}\frac{1}{\sqrt{3}} = 30°$ ✓.
+
+**Example C (transforming a figure with a shear).** Apply $S = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}$ to the triangle with vertices $P(-3, 2)$, $Q(-1, 2)$, $R(-2, 4)$. Compare the areas.
+
+[graph]
+x: -4 to 7
+y: -1 to 5
+size: small
+polygon P(-3, 2) Q(-1, 2) R(-2, 4)
+polygon P'(1, 2) Q'(3, 2) R'(6, 4) [red]
+[/graph]
+- **Vertex matrix:** columns $P$, $Q$, $R$:
+  $$\begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} -3 & -1 & -2 \\ 2 & 2 & 4 \end{bmatrix} = \begin{bmatrix} 1 & 3 & 6 \\ 2 & 2 & 4 \end{bmatrix}$$
+- **Image:** $P'(1, 2)$, $Q'(3, 2)$, $R'(6, 4)$ (red). Each point slides right by twice its $y$-value: a horizontal shear.
+- **Areas:** original $\frac{1}{2}(2)(2) = 2$; image $\frac{1}{2}(2)(2) = 2$. $\det S = 1 - 0 = 1$ predicts the same area.
+- **Check:** base $P'Q'$ still has length $2$ and the height is still $2$ ✓.
+
+**Example D (determinant as area scale factor).** For $A = \begin{bmatrix} 3 & 1 \\ 1 & -2 \end{bmatrix}$, find the area of the image of the unit square, and of a circle of radius $2$. Does $A$ flip the plane?
+- **Determinant:** $\det A = 3(-2) - 1(1) = -7$, so areas are multiplied by $|-7| = 7$.
+- **Unit square:** image area $7$. **Circle:** area $4\pi$ becomes $28\pi$ (the image is an ellipse).
+- **Orientation:** $\det A < 0$: yes, the transformation reverses orientation.
+- **Check (shoelace):** the square's corners go to $(0, 0)$, $(3, 1)$, $(4, -1)$, $(1, -2)$; the shoelace sum is $(3 \cdot -1 - 4 \cdot 1) + (4 \cdot -2 - 1 \cdot -1) = -7 - 7 = -14$, so the area is $\frac{14}{2} = 7$, and the negative sign shows the clockwise order ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Putting the images in rows.** $L(\mathbf{i})$ and $L(\mathbf{j})$ are the *columns* of $A$. Writing them as rows gives the transpose, a different transformation.
+- **Multiplying in the wrong order.** The vector goes on the right: $A\mathbf{v}$. The product $\mathbf{v}A$ is not even defined for a column vector.
+- **Sign errors in the rotation matrix.** The $-\sin\theta$ is in the top right. Check with $\theta = 90°$: $\mathbf{i}$ must go to $\mathbf{j}$.
+- **Using $\det A$ itself as the area.** Area scales by $|\det A|$; a negative determinant signals a flip, not a negative area.
+- **Treating a translation as a matrix product.** No $2 \times 2$ matrix moves the origin; translations are not linear.
+[/box]
+
+Section 4. **Practice**
+
+Use exact values.
+(a) Write the matrix of $L(\langle x, y \rangle) = \langle x + 4y,\; -3x + 2y \rangle$ and find $L(\langle 2, -1 \rangle)$.
+(b) A linear transformation maps $\mathbf{i}$ to $\langle 3, -1 \rangle$ and $\mathbf{j}$ to $\langle 2, 5 \rangle$. Find its matrix and the image of $\langle -2, 3 \rangle$.
+(c) Write the matrix for a $135°$ counterclockwise rotation, and find the images of $\langle 4, 0 \rangle$ and $\langle 2, 2 \rangle$.
+(d) Write the matrix for the reflection across $y = x$, and use a vertex matrix to reflect the triangle with vertices $(1, 0)$, $(4, 1)$, $(2, 3)$.
+(e) Describe each transformation in words: (i) $\begin{bmatrix} 1 & 0 \\ -3 & 1 \end{bmatrix}$ (ii) $\begin{bmatrix} -2 & 0 \\ 0 & -2 \end{bmatrix}$ (iii) $\begin{bmatrix} 3 & 0 \\ 0 & 1 \end{bmatrix}$
+(f) A triangle has area $6$. Find the area of its image under $\begin{bmatrix} 2 & -1 \\ 3 & 1 \end{bmatrix}$, and the area of the image of the unit square under $\begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$.
+(g) A linear transformation maps $\langle 1, 1 \rangle$ to $\langle 3, 5 \rangle$ and $\langle 1, -1 \rangle$ to $\langle 1, -1 \rangle$. Find its matrix.
+(h) A designer's logo covers $12$ cm². She applies $M = \begin{bmatrix} 2 & 1 \\ -1 & 1 \end{bmatrix}$. What is the new area, is the logo flipped into a mirror image, and where does the corner at $\langle 3, 1 \rangle$ go?
+
+Answer Key
+
+4. (a) $A = \begin{bmatrix} 1 & 4 \\ -3 & 2 \end{bmatrix}$; $A\begin{bmatrix} 2 \\ -1 \end{bmatrix} = \begin{bmatrix} 2 - 4 \\ -6 - 2 \end{bmatrix}$. **Answer:** $\langle -2, -8 \rangle$.
+  (b) The images are the columns: $A = \begin{bmatrix} 3 & 2 \\ -1 & 5 \end{bmatrix}$. $A\begin{bmatrix} -2 \\ 3 \end{bmatrix} = \begin{bmatrix} -6 + 6 \\ 2 + 15 \end{bmatrix}$. **Answer:** $\langle 0, 17 \rangle$.
+  (c) $\cos 135° = -\frac{\sqrt{2}}{2}$, $\sin 135° = \frac{\sqrt{2}}{2}$: $R = \begin{bmatrix} -\frac{\sqrt{2}}{2} & -\frac{\sqrt{2}}{2} \\ \frac{\sqrt{2}}{2} & -\frac{\sqrt{2}}{2} \end{bmatrix}$. **Answer:** $\langle 4, 0 \rangle \mapsto \langle -2\sqrt{2}, 2\sqrt{2} \rangle$; $\langle 2, 2 \rangle \mapsto \langle -2\sqrt{2}, 0 \rangle$ (length $2\sqrt{2}$ kept ✓).
+  (d) $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} 1 & 4 & 2 \\ 0 & 1 & 3 \end{bmatrix} = \begin{bmatrix} 0 & 1 & 3 \\ 1 & 4 & 2 \end{bmatrix}$. **Answer:** $(0, 1)$, $(1, 4)$, $(3, 2)$ — each point's coordinates are swapped.
+  (e) (i) A vertical shear: $(x, y) \mapsto (x, y - 3x)$. (ii) A dilation by $-2$: every vector doubles in length and points the opposite way (a dilation by $2$ combined with a $180°$ rotation). (iii) A horizontal stretch by a factor of $3$; $y$ is unchanged.
+  (f) $\det = 2 + 3 = 5$, so the triangle's image has area $5 \cdot 6 = 30$. $\det = 12 - 2 = 10$. **Answer:** $30$ and $10$.
+  (g) By linearity, $L(\mathbf{i}) = \frac{1}{2}[L(\langle 1, 1 \rangle) + L(\langle 1, -1 \rangle)] = \langle 2, 2 \rangle$ and $L(\mathbf{j}) = \frac{1}{2}[L(\langle 1, 1 \rangle) - L(\langle 1, -1 \rangle)] = \langle 1, 3 \rangle$. **Answer:** $\begin{bmatrix} 2 & 1 \\ 2 & 3 \end{bmatrix}$. Check: $\langle 2 + 1, 2 + 3 \rangle = \langle 3, 5 \rangle$ ✓ and $\langle 2 - 1, 2 - 3 \rangle = \langle 1, -1 \rangle$ ✓.
+  (h) $\det M = 2 + 1 = 3 > 0$. **Answer:** new area $3 \cdot 12 = 36$ cm²; not flipped (positive determinant); $M\begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} 7 \\ -2 \end{bmatrix}$, so the corner goes to $\langle 7, -2 \rangle$.

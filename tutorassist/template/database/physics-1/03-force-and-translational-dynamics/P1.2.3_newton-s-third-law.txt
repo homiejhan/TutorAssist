@@ -1,0 +1,131 @@
+P1.2.3 — Newton's Third Law
+AP Physics 1 · Unit 3: Force and Translational Dynamics · no textbook section (AP CED 2.3)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.2.3, map: physics-1, unit: 3, title: Newton's Third Law, sources: none uploaded; CED 2.3, standards: AP Physics 1 CED 2.3 Newton's Third Law, prereqs: P1.2.2, next: P1.2.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **interaction** between two objects A and B always produces two forces: one exerted by A on B and one exerted by B on A. \\
+The notation $F_{\text{A on B}}$ names the agent first and the object it acts on second. \\
+**Newton's third law:** if object A exerts a force on object B, then object B exerts a force on object A that is equal in magnitude and opposite in direction. \\
+The two forces of one interaction form a **third-law pair** (also called an action–reaction pair). They act at the same time, are the same type of force (both gravitational, both normal, both friction …), and act on *different* objects.
+[/box]
+
+[box: Key idea]
+A force is an interaction, and an interaction has two ends — so forces always come in pairs:
+$$\vec F_{\text{A on B}} = -\vec F_{\text{B on A}}$$
+To find the partner of any force:
+(1) Say the force as a sentence — *Earth* exerts a *gravitational* force on *the ball*, downward.
+(2) Swap the two objects and reverse the direction — *the ball* exerts a *gravitational* force on *Earth*, upward. Same type, same size.
+(3) Put the two forces on two different free-body diagrams — one on each object.
+Two forces on the same free-body diagram are never a third-law pair. So a pair can never cancel: forces cancel only when they act on the same object.
+Equal forces do not mean equal effects. The same size force changes the velocity of a light object far more than that of a heavy one (P1.2.5 makes this precise: $a = F_{net}/m$).
+[/box]
+
+[box gold: $F_N$ and $F_g$ on a resting book are not a pair]
+Both act on the book, and they are different types (contact vs gravitational). They are equal only because the book is in equilibrium (P1.2.4) — press down on the book and $F_N$ grows while $F_g$ does not. The partner of $F_g$ is the book's pull on Earth; the partner of $F_N$ is the book's push on the table.
+[/box]
+
+[box gray: Connections]
+Builds on P1.2.2 Forces and Free-Body Diagrams (forces as interactions with agents).
+Leads to P1.2.4 Newton's First Law and Equilibrium, P1.2.6 Connected Objects and Systems (the forces between connected objects are third-law pairs that cancel for the whole system), P1.2.8 Universal Gravitation (two bodies pull each other equally) and P1.4.3 Conservation of Linear Momentum.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (naming the pairs).** A book rests on a table that stands on the floor. List every force on the book and on the table, and match each with its third-law partner.
+
+| Force | Acts on | Third-law partner |
+|:------|:-------:|:------------------|
+| Earth's gravity, down | book | book's gravity on Earth, up |
+| table's normal force, up | book | book's push on the table, down |
+| Earth's gravity, down | table | table's gravity on Earth, up |
+| book's push, down | table | table's normal force on the book, up |
+| floor's normal force, up | table | table's push on the floor, down |
+
+- **Read the table:** the book's diagram has two forces and the table's has three. The book–table contact forces are a pair — one on each diagram — while two partners (on Earth and on the floor) do not appear on either diagram.
+- **Check:** in every row the partner is the same type with the two objects swapped, and no pair has both forces on the same object ✓.
+
+**Example B (linking two free-body diagrams).** A $4.0$ kg book rests on a $2.0$ kg box on the floor. Find the force the book exerts on the box and the force the floor exerts on the box.
+
+[diagram]
+size: 1.6in
+ground
+block B on ground at x = 0 [width 1.6 height 0.8] [label: box]
+block A at (0, 0.8) [width 1.0 height 0.3] [label: book]
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.04in
+title: Book
+dot A at (0, 0) [nolabel]
+force on A up length 0.8 label $F_{\text{box}}$
+force on A down length 0.8 label $F_g$
+[/diagram]
+
+[diagram]
+size: 1.3in
+title: Box
+dot B at (0, 0) [nolabel]
+vector (0, 0) to (0, 1.2) [navy]
+vector (-0.09, 0) to (-0.09, -0.4) [navy]
+vector (0.09, 0) to (0.09, -0.8) [navy]
+text (0.42, 1.1) $F_{\text{floor}}$
+text (-0.36, -0.42) $F_g$
+text (0.45, -0.8) $F_{\text{book}}$
+[/diagram]
+
+- **Book (at rest, forces balance):** $F_{\text{box on book}} = F_g = (4.0\ \text{kg})(9.8\ \text{m/s}^2) = 39.2$ N, up.
+- **Third law:** $F_{\text{book on box}} = 39.2$ N, down — the same interaction, now on the box's diagram.
+- **Box (at rest):** up, the floor; down, its own weight $(2.0)(9.8) = 19.6$ N and the book's push $39.2$ N. So $F_{\text{floor on box}} = 19.6 + 39.2 = 58.8$ N, up.
+- **Check:** the floor ends up supporting both objects, $(4.0 + 2.0)(9.8) = 58.8$ N ✓. Arrow lengths in the diagrams are in the ratio $39.2 : 19.6 : 58.8 = 2 : 1 : 3$.
+
+**Example C (equal forces, unequal effects).** A $2000$ kg truck and a $1000$ kg car collide head-on. During the collision the truck exerts a $3.0 \times 10^4$ N force on the car. (i) What force does the car exert on the truck? (ii) Which vehicle's velocity changes faster?
+
+[diagram]
+size: 3in
+ground
+cart T on ground at x = 0 [width 1.8 height 1.0] [label: truck]
+cart C on ground at x = 1.6 [width 1.2 height 0.7] [label: car]
+force on C right length 1 label $F_{\text{truck on car}}$ [red]
+force on T left length 1 label $F_{\text{car on truck}}$
+[/diagram]
+
+- **(i) Third law:** $F_{\text{car on truck}} = 3.0 \times 10^4$ N, opposite in direction (backward on the truck). The forces are equal however big or fast either vehicle is.
+- **(ii) Effects:** the same force on half the mass gives twice the acceleration (preview of P1.2.5, $a = F/m$): car $\dfrac{3.0 \times 10^4}{1000} = 30$ m/s², truck $\dfrac{3.0 \times 10^4}{2000} = 15$ m/s². **Answer:** equal forces; the car's velocity changes twice as fast.
+- **Check:** the acceleration ratio $30 : 15 = 2 : 1$ is the inverse of the mass ratio $1000 : 2000$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Pairing $F_N$ with $F_g$.** They act on the same object and are different types; they are equal only in equilibrium.
+- **"The bigger (or faster) object pushes harder."** In every interaction the two forces are equal in size, whatever the masses or speeds.
+- **Cancelling a pair.** "If the cart pulls back on the horse as hard as the horse pulls forward, nothing can move." The two forces act on different objects. Whether the cart speeds up depends only on the forces *on the cart* — the horse's pull versus the ground's friction.
+- **Changing the type.** The partner of a gravitational force is gravitational; the partner of a friction force is friction.
+- **Forgetting the partner exists.** Every force on a diagram has a partner acting on its agent — Earth, the floor, the rope — even when that object isn't drawn.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8$ m/s². Strings are ideal (massless).
+(a) Name the third-law partner of each force — agent, object, type and direction: (i) Earth pulls a falling apple down; (ii) a rope pulls a sled forward; (iii) the floor pushes up on your feet; (iv) the road's friction pushes a car's tires forward.
+(b) A $0.50$ kg ball falls toward the ground. What force does the ball exert on Earth?
+(c) A $6.0$ kg crate sits on top of a $10$ kg crate on the floor. Find the force the top crate exerts on the bottom crate, the force the floor exerts on the bottom crate, and the force the bottom crate exerts on the floor.
+(d) A $3.0$ kg block hangs from a string tied to the bottom of a $1.0$ kg block, which hangs from the ceiling by a second string. Find the tension in each string. What is the third-law partner of the lower string's pull on the upper block?
+(e) A $60$ kg skater and a $30$ kg skater stand on frictionless ice and push off each other. The force on the $30$ kg skater is $90$ N. What is the force on the $60$ kg skater? Which skater has the greater acceleration, and by what factor?
+(f) A bug splatters on the windshield of a moving bus. Which exerts the larger force on the other, the bug or the bus? Which has the larger acceleration? Justify your answer.
+(g) A student says, "The normal force on my book and its weight are an action–reaction pair, because they are equal and opposite." Give two reasons the student is wrong.
+(h) A tow truck pulls a car with a rope, and both speed up. The car pulls back on the truck as hard as the truck pulls forward on the car. Explain how the car can still speed up, naming the forces you compare.
+
+Answer Key
+
+4. (a) (i) The apple pulls Earth up (gravitational). (ii) The sled pulls the rope backward (tension). (iii) Your feet push down on the floor (normal force). (iv) The tires push the road backward (friction).
+  (b) Earth pulls the ball down with $(0.50)(9.8) = 4.90$ N, so the ball pulls Earth up with $4.90$ N.
+  (c) Top crate at rest: the bottom crate pushes it up with $(6.0)(9.8) = 58.8$ N, so the top crate pushes down on the bottom crate with $58.8$ N. Bottom crate at rest: $F_{\text{floor}} = (10)(9.8) + 58.8 = 98 + 58.8 = 157$ N, up. Third law: the bottom crate pushes down on the floor with $157$ N.
+  (d) Lower block at rest: $F_{T,\text{lower}} = (3.0)(9.8) = 29.4$ N. Upper block at rest: $F_{T,\text{upper}} = (1.0)(9.8) + 29.4 = 39.2$ N. The lower string pulls the upper block down with $29.4$ N; its partner is the upper block pulling up on the lower string with $29.4$ N.
+  (e) $90$ N, opposite in direction (third law). Accelerations: $90/30 = 3.0$ m/s² and $90/60 = 1.5$ m/s². **Answer:** the $30$ kg skater's acceleration is greater by a factor of $2$ — the inverse of the mass ratio.
+  (f) **Claim:** the forces are equal in size; the bug has by far the larger acceleration. **Evidence:** the bug and the bus exert their forces on each other in one interaction. **Reasoning:** Newton's third law makes the two forces equal and opposite; the same force acting on the bug's tiny mass gives a huge acceleration, while the bus's enormous mass makes its acceleration negligible.
+  (g) Both forces act on the same object (the book), while third-law partners act on different objects; and they are different types (contact vs gravitational). Also, they are equal only in equilibrium — push down on the book and $F_N$ changes while $F_g$ does not.
+  (h) Look only at the forces *on the car*: the rope pulls it forward with $F_T$ and the road's friction and air resistance push it backward. When $F_T$ is the larger, the net force on the car is forward and it speeds up. The car's backward pull acts on the truck, so it belongs on the truck's diagram; the truck speeds up because the road pushes its drive tires forward harder than the rope pulls it back.

@@ -1,0 +1,166 @@
+GE.9.1 — Ratios, Proportions, and Similar Polygons
+Geometry · Unit 9: Similarity · Jacobs-Geo Ch. 10 L. 1 · Jacobs-Geo Ch. 10 L. 2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.9.1, map: geometry, unit: 9, title: Ratios Proportions and Similar Polygons, sources: Jacobs-Geo Ch. 10 L. 1 (pp. 378–384: ratio and proportion; means and extremes; Geometric Proportions exercises); Jacobs-Geo Ch. 10 L. 2 (pp. 385–391: definition of similar triangles; similar rectangles), standards: SAT S17 Lines angles and triangles; TEKS G.7A, prereqs: GE.3.1; A1.2.6, next: GE.9.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **ratio** of the number $a$ to the number $b$ is the number $\frac{a}{b}$ ($b \ne 0$), also written $a : b$.
+A **proportion** is an equality between two ratios: $\frac{a}{b} = \frac{c}{d}$. The numbers $a$, $b$, $c$ and $d$ are its first, second, third and fourth **terms**. The second and third terms, $b$ and $c$, are the **means**; the first and fourth, $a$ and $d$, are the **extremes**.
+An **extended proportion** sets three or more ratios equal: $\frac{a}{x} = \frac{b}{y} = \frac{c}{z}$. An **extended ratio** $a : b : c$ compares three numbers at once; $3 : 4 : 5$ means the numbers are $3x$, $4x$ and $5x$ for some $x$.
+Figures that have the same shape are **similar** (symbol $\sim$). As with congruence, a similarity statement lists the vertices in **corresponding** order: $\triangle ABC \sim \triangle DEF$ matches $A$ with $D$, $B$ with $E$ and $C$ with $F$.
+The **scale factor** from one similar figure to another is the ratio of a length in the second figure to the corresponding length in the first. Jacobs calls it the ratio of the corresponding lengths, and for a dilation (GE.9.5) its **magnitude** $r$.
+[/box]
+
+[box: Key idea]
+**Proportions.** A proportion says two fractions are equal, so you can clear both denominators at once. Jacobs proves the rule by multiplying both sides of $\frac{a}{b} = \frac{c}{d}$ by $bd$:
+
+**Means–extremes property.** In a proportion, the product of the means is equal to the product of the extremes: if $\frac{a}{b} = \frac{c}{d}$, then $ad = bc$.
+
+Doing the same kind of algebra gives other true forms of the same proportion (Jacobs's Geometric Proportions exercises). If $\frac{a}{b} = \frac{c}{d}$, then
+(1) $\frac{a}{c} = \frac{b}{d}$ (exchange the means);
+(2) $\frac{b}{a} = \frac{d}{c}$ (take reciprocals);
+(3) $\frac{a + b}{b} = \frac{c + d}{d}$ (add $1$ to each side).
+
+**Similar figures.** A photo and its enlargement have the same shape: every angle stays the same and every length is multiplied by the same number. Jacobs defines it for triangles:
+
+**Definition.** Two triangles are similar iff there is a correspondence between their vertices such that their corresponding sides are proportional and their corresponding angles are equal.
+
+Polygons with more sides are similar under the same two conditions — *both* are needed. For $\triangle ABC \sim \triangle DEF$:
+$$\frac{DE}{AB} = \frac{EF}{BC} = \frac{FD}{CA} = k, \qquad \angle D = \angle A, \ \angle E = \angle B, \ \angle F = \angle C$$
+
+**To find a missing side of similar polygons:**
+(1) Write the similarity with the vertices in corresponding order.
+(2) Find the scale factor $k$ from one pair of corresponding sides that are both known.
+(3) Write a proportion for the missing side and solve it with the means–extremes property.
+[/box]
+
+The first figure shows $\triangle ABC \sim \triangle DEF$ with scale factor $1.5$ (matching arcs mark the equal angles). The other two pairs are *not* similar: a square and a rhombus with equal sides have proportional sides but unequal angles, and a square and a rectangle have equal angles but sides that are not proportional.
+
+[figure]
+size: 2.4in
+title: Similar
+triangle ABC sides 4 6 5
+triangle DEF sides 6 9 7.5 at (7, 0)
+side AB 4
+side BC 6
+side CA 5
+side DE 6
+side EF 9
+side FD 7.5
+angle A [arcs: 1]
+angle B [arcs: 2]
+angle C [arcs: 3]
+angle D [arcs: 1]
+angle E [arcs: 2]
+angle F [arcs: 3]
+[/figure]
+
+[figure]
+size: 1.6in
+title: Not similar: angles differ
+labels: off
+square ABCD side 2
+rhombus EFGH side 2 angle 60 at (3, 0)
+[/figure]
+
+[figure]
+size: 1.6in
+title: Not similar: sides not proportional
+labels: off
+square ABCD side 2
+rectangle EFGH width 3.5 height 2 at (3, 0)
+[/figure]
+
+[box gold: Match the order of the letters, not the look of the picture]
+In $\triangle JKL \sim \triangle RST$, side $JK$ goes with $RS$ (the first two letters), $KL$ with $ST$ and $LJ$ with $TR$ — even if the figures are turned or flipped.
+[/box]
+
+[box gray: Connections]
+Builds on GE.3.1 Congruent Polygons and Corresponding Parts (correspondence statements) and A1.2.6 Rates, Ratios, and Proportions.
+Leads to GE.9.2 The Side-Splitter Theorem and GE.9.3 AA Similarity, where proportions come from parallel lines and angles; GE.9.5 Dilations; GE.9.6 Perimeters and Areas of Similar Figures; and the geometric mean of GE.10.1.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (solving a proportion).** Solve $\dfrac{x + 2}{6} = \dfrac{2x - 1}{9}$.
+- **Means–extremes:** $9(x + 2) = 6(2x - 1)$.
+- **Distribute and solve:** $9x + 18 = 12x - 6$, so $24 = 3x$ and $x = 8$.
+- **Check:** $\frac{8 + 2}{6} = \frac{10}{6} = \frac{5}{3}$ and $\frac{2(8) - 1}{9} = \frac{15}{9} = \frac{5}{3}$ ✓.
+
+**Example B (missing sides of similar polygons).** Quadrilateral $ABCD \sim PQRS$, with $AB = 12$, $BC = 9$, $CD = 6$, $DA = 10$ and $PQ = 8$. Find the scale factor from $ABCD$ to $PQRS$ and the other sides of $PQRS$.
+
+[figure]
+size: 3in
+polygon A(0,0) B(12,0) C(7.338231,7.698566) D(1.736482,9.848078)
+polygon P(15,0) Q(23,0) R(19.8922,5.1324) S(16.1577,6.5654)
+side AB 12
+side BC 9
+side CD 6
+side DA 10
+side PQ 8
+side QR $x$
+side RS $y$
+side SP $z$
+[/figure]
+- **Correspondence:** $A \leftrightarrow P$, $B \leftrightarrow Q$, $C \leftrightarrow R$, $D \leftrightarrow S$, so $PQ$ matches $AB$.
+- **Scale factor:** $k = \frac{PQ}{AB} = \frac{8}{12} = \frac{2}{3}$.
+- **Each missing side:** $\frac{x}{9} = \frac{2}{3}$ gives $3x = 18$, $x = 6$; $\frac{y}{6} = \frac{2}{3}$ gives $y = 4$; $\frac{z}{10} = \frac{2}{3}$ gives $z = \frac{20}{3} \approx 6.67$.
+- **Check:** every ratio is the same: $\frac{8}{12} = \frac{6}{9} = \frac{4}{6} = \frac{20/3}{10} = \frac{2}{3}$ ✓.
+
+**Example C (an extended ratio).** The sides of a triangle are in the extended ratio $4 : 5 : 7$, and its perimeter is $64$ cm. Find the three sides.
+- **Name the sides:** $4x$, $5x$ and $7x$.
+- **Use the perimeter:** $4x + 5x + 7x = 16x = 64$, so $x = 4$.
+- **Sides:** $16$ cm, $20$ cm and $28$ cm.
+- **Check:** $16 + 20 + 28 = 64$ ✓, and $16 : 20 : 28 = 4 : 5 : 7$ (divide each by $4$) ✓.
+
+**Example D (is it similar? test both conditions).** A $4$-in by $6$-in photo is enlarged to fit an $8$-in by $10$-in frame exactly. Is the enlargement similar to the photo? What about a $10$-in by $15$-in print?
+- **Angles:** all are right angles, so the angle condition always holds for rectangles.
+- **Sides, $8$ by $10$:** $\frac{8}{4} = 2$ but $\frac{10}{6} \approx 1.67$. The ratios differ, so it is **not** similar — part of the photo would be cropped or stretched.
+- **Sides, $10$ by $15$:** $\frac{10}{4} = 2.5$ and $\frac{15}{6} = 2.5$, so it **is** similar with scale factor $2.5$.
+- **Check (the means–extremes property):** $\frac{4}{6} = \frac{10}{15}$ because $4 \cdot 15 = 60 = 6 \cdot 10$ ✓; $\frac{4}{6} \ne \frac{8}{10}$ because $4 \cdot 10 = 40 \ne 48 = 6 \cdot 8$.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Matching sides by position in the picture.** Use the order of the letters in the similarity statement. In Example B, $QR$ matches $BC$ because both are the second and third letters.
+- **Flipping one ratio but not the other.** Keep the same figure on top in every ratio: $\frac{PQ}{AB} = \frac{QR}{BC}$, not $\frac{PQ}{AB} = \frac{BC}{QR}$.
+- **Checking only one condition.** Equal angles alone (square vs. rectangle) or proportional sides alone (square vs. rhombus) do not make polygons similar.
+- **Mixing up the scale factor's direction.** From $ABCD$ to $PQRS$ the factor is $\frac{2}{3}$; from $PQRS$ back to $ABCD$ it is $\frac{3}{2}$. Say which figure is the image.
+- **Distributing only to the first term.** In Example A, $6(2x - 1) = 12x - 6$, not $12x - 1$.
+[/box]
+
+Section 4. **Practice**
+
+Solve, and show the proportion you used.
+(a) Solve $\dfrac{7}{x} = \dfrac{21}{12}$.
+(b) Solve $\dfrac{x - 2}{4} = \dfrac{x + 4}{10}$.
+(c) Given $5a = 8b$ (with $a$ and $b$ positive), find $\frac{a}{b}$, and complete the proportion $\frac{a}{8} = \frac{?}{5}$.
+(d) The angles of a triangle are in the extended ratio $2 : 3 : 7$. Find their measures.
+(e) $\triangle JKL \sim \triangle RST$ with $JK = 15$, $KL = 12$, $LJ = 9$ and $RS = 10$. Find the scale factor from $\triangle JKL$ to $\triangle RST$, and find $ST$ and $TR$.
+(f) Quadrilateral $ABCD \sim EFGH$. Find $x$ and $y$.
+[figure]
+size: 2.8in
+polygon A(0,0) B(6,0) C(3.9294,7.7274) D(-1.0515,8.1632)
+polygon E(10,0) F(19,0) G(15.8942,11.5911) H(8.4227,12.2448)
+side AB 6
+side BC 8
+side EF 9
+side FG $x + 4$
+angle C 110°
+angle G $(2y + 10)°$
+[/figure]
+(g) Decide whether each pair must be similar, and say why: (i) any two squares; (ii) a square with sides $3$ and a rhombus with sides $3$ and a $70°$ angle; (iii) a $5$-by-$8$ rectangle and a $10$-by-$13$ rectangle.
+(h) A $1 : 24$ scale model of a pickup truck is $9.5$ in long and $3.25$ in wide. Find the real truck's length and width in feet.
+
+Answer Key
+
+4. (a) $7 \cdot 12 = 21x$, so $84 = 21x$ and $x = 4$. Check: $\frac{7}{4} = 1.75 = \frac{21}{12}$ ✓
+  (b) $10(x - 2) = 4(x + 4)$, so $10x - 20 = 4x + 16$, $6x = 36$ and $x = 6$. Check: $\frac{4}{4} = 1 = \frac{10}{10}$ ✓
+  (c) Divide both sides of $5a = 8b$ by $5b$: $\frac{a}{b} = \frac{8}{5}$. Divide both sides by $40$ instead: $\frac{a}{8} = \frac{b}{5}$ (exchange the means of $\frac{a}{b} = \frac{8}{5}$). Check: the means–extremes product of $\frac{a}{8} = \frac{b}{5}$ is $5a = 8b$ ✓
+  (d) $2x + 3x + 7x = 180$, so $12x = 180$ and $x = 15$. **Answer:** $30°$, $45°$, $105°$. Check: $30 + 45 + 105 = 180$ ✓
+  (e) $k = \frac{RS}{JK} = \frac{10}{15} = \frac{2}{3}$. $\frac{ST}{12} = \frac{2}{3}$ gives $ST = 8$; $\frac{TR}{9} = \frac{2}{3}$ gives $TR = 6$. Check: $\frac{8}{12} = \frac{6}{9} = \frac{2}{3}$ ✓
+  (f) Sides: $\frac{EF}{AB} = \frac{9}{6} = \frac{3}{2}$, so $\frac{x + 4}{8} = \frac{3}{2}$, $2(x + 4) = 24$ and $x = 8$. Angles: corresponding angles are equal, so $2y + 10 = 110$ and $y = 50$. **Answer:** $x = 8$, $y = 50$
+  (g) (i) Similar: every angle is $90°$, and if the sides are $s$ and $t$, every ratio of sides is $\frac{t}{s}$. (ii) Not similar: the sides are proportional (ratio $1$), but $70° \ne 90°$. (iii) Not similar: the angles are equal, but $\frac{10}{5} = 2$ and $\frac{13}{8} = 1.625$.
+  (h) Real lengths are $24$ times the model's: $9.5 \cdot 24 = 228$ in $= 19$ ft long and $3.25 \cdot 24 = 78$ in $= 6.5$ ft wide.

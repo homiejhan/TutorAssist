@@ -1,0 +1,152 @@
+GE.12.5 — Ceva's Theorem
+Geometry · Unit 12: Concurrence Theorems · Jacobs-Geo Ch. 13 L. 5 · Kiselev-II Ch. 4 Sec. 2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.12.5, map: geometry, unit: 12, title: Ceva's Theorem, sources: Jacobs-Geo Ch. 13 L. 5 (pp. 554–560); Kiselev-II Ch. 4 Sec. 2 §130 (p. 122), standards: TEKS G.5A; TEKS G.8A, prereqs: GE.12.4; GE.9.2, next: GE.12.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **cevian** of a triangle is a line segment that joins a vertex of the triangle to a point on the opposite side (pronounced "chay-vee-an," after Giovanni Ceva). Medians, angle bisectors and altitudes that land on the opposite side are all cevians. In $\triangle ABC$ we name three cevians $\overline{AY}$, $\overline{BZ}$ and $\overline{CX}$, with $X$ on $\overline{AB}$, $Y$ on $\overline{BC}$ and $Z$ on $\overline{CA}$; they cut the sides into six segments $AX$, $XB$, $BY$, $YC$, $CZ$, $ZA$. Lines (or segments) are **concurrent** if they contain the same point.
+[/box]
+
+To scale: three concurrent cevians of $\triangle ABC$ meet at $P$. Here $\frac{AX}{XB} \cdot \frac{BY}{YC} \cdot \frac{CZ}{ZA} = \frac{3}{2} \cdot \frac{4}{3} \cdot \frac{1}{2} = 1$. Right: the figure for the proof, with lines through $B$ and $C$ parallel to $\overline{AY}$.
+
+[figure]
+size: 2.4in
+triangle ABC A(0,0) B(10,0) C(3.5,7)
+point X (6, 0)
+point Y (6.2857, 4)
+point Z (2.3333, 4.6667)
+point P (4.8889, 3.1111)
+segment A Y [blue]
+segment B Z [blue]
+segment C X [blue]
+[/figure]
+
+[figure]
+size: 2.4in
+triangle ABC A(0,0) B(10,0) C(3.5,7)
+point X (6, 0)
+point Y (6.2857, 4)
+point Z (2.3333, 4.6667)
+point P (4.8889, 3.1111)
+point D (6.7407, -2.0741)
+point E (1.0556, 5.4444)
+side AY [blue, parallel: 1]
+segment B Z [blue]
+segment C X [blue]
+segment X D [blue, dashed]
+segment Z E [blue, dashed]
+side BD [red, parallel: 1]
+side CE [red, parallel: 1]
+[/figure]
+
+[box: Key idea]
+Three cevians usually do *not* meet at one point — they form a little triangle. Ceva found the exact test: multiply the ratios in which the cevians cut the sides, going around the triangle.
+
+**Theorem 73. Ceva's Theorem.** Three cevians, $\overline{AY}$, $\overline{BZ}$ and $\overline{CX}$, of $\triangle ABC$ are concurrent iff
+$$\frac{AX}{XB} \cdot \frac{BY}{YC} \cdot \frac{CZ}{ZA} = 1.$$
+**Why (Jacobs's proof).** Through $B$ and $C$ draw lines parallel to $\overline{AY}$, meeting line $CX$ at $D$ and line $BZ$ at $E$. Equal vertical angles and equal alternate interior angles give $\triangle AXP \sim \triangle BXD$ and $\triangle CZE \sim \triangle AZP$; a common angle and equal corresponding angles give $\triangle BYP \sim \triangle BCE$ and $\triangle BCD \sim \triangle YCP$. Their proportions are
+$$\frac{AX}{XB} = \frac{AP}{BD}, \quad \frac{CZ}{ZA} = \frac{CE}{AP}, \quad \frac{BY}{BC} = \frac{YP}{CE}, \quad \frac{BC}{YC} = \frac{BD}{YP}.$$
+Multiplying the four, everything on the right cancels to $1$, and $\frac{BY}{BC} \cdot \frac{BC}{YC} = \frac{BY}{YC}$. The converse: if the product is $1$, let $\overline{BZ}$ and $\overline{CX}$ meet at $P$ and let ray $AP$ meet $\overline{BC}$ at $Y'$. The first part gives $\frac{BY'}{Y'C} = \frac{BY}{YC}$, so $Y'$ and $Y$ are the same point (Ruler Postulate) and all three cevians pass through $P$.
+
+**Writing the product.** Start at a vertex and walk around the triangle: $A \to X \to B \to Y \to C \to Z \to A$. Each ratio is "first piece over second piece" in that walk.
+
+**Masses (Kiselev's view).** The cevians are concurrent iff we can put masses at $A$, $B$, $C$ so that each foot is the balance point of its side: $m_A \cdot AX = m_B \cdot XB$, $m_B \cdot BY = m_C \cdot YC$, $m_C \cdot CZ = m_A \cdot ZA$. This gives a second, independent way to check an answer.
+[/box]
+
+[box gold: Use it to prove concurrence]
+To show three special cevians are concurrent, compute the three ratios and show their product is $1$. For medians each ratio is $1$ (a new proof of Theorem 71). For the cevians to the points where the incircle touches the sides, the tangent segments from each vertex are equal (Theorem 66), so the six segments pair up and cancel — these meet at the **Gergonne point**.
+[/box]
+
+[box gray: Connections]
+Builds on GE.12.4 Medians, Altitudes, Centroid, and Orthocenter and GE.9.2 The Side-Splitter Theorem (similar-triangle proportions and the Triangle Angle Bisector Theorem). Leads to GE.12.6 The Euler Line and Napoleon's Theorem, and to vector and mass-point proofs (Kiselev-II Ch. 4).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (find a missing segment).** In $\triangle ABC$ the cevians $\overline{AY}$, $\overline{BZ}$, $\overline{CX}$ are concurrent, with $AX = 3$, $XB = 5$, $BY = 6$, $YC = 3$ and $ZA = 6$. Find $CZ$.
+- **Write Ceva's equation around the triangle:**
+  $$\frac{3}{5} \cdot \frac{6}{3} \cdot \frac{CZ}{6} = 1$$
+- **Solve:** $\frac{18}{15} \cdot \frac{CZ}{6} = 1$, so $\frac{CZ}{5} = 1$ and $CZ = 5$.
+- **Check with masses:** take $m_A = 5$, $m_B = 3$ (then $5 \cdot 3 = 3 \cdot 5$ balances $X$). For $Y$: $3 \cdot 6 = m_C \cdot 3$, so $m_C = 6$. For $Z$: $6 \cdot CZ = 5 \cdot 6$, so $CZ = 5$ ✓. The figure is drawn with these lengths, and the three cevians do meet.
+
+[figure]
+size: 2.0in
+triangle ABC sides 8 9 11
+point X on A B 0.375
+point Y on B C 0.66667
+point Z on C A 0.45455
+segment A Y [blue]
+segment B Z [blue]
+segment C X [blue]
+side AX 3
+side XB 5
+side BY 6
+side YC 3
+side CZ $x$
+side ZA 6
+[/figure]
+
+**Example B (concurrent or not?).** Decide whether the cevians are concurrent: (i) $AX = 2$, $XB = 6$, $BY = 3$, $YC = 4$, $CZ = 8$, $ZA = 2$; (ii) $AX = 5$, $XB = 4$, $BY = 6$, $YC = 6$, $CZ = 5$, $ZA = 4$.
+- **(i):** $\frac{2}{6} \cdot \frac{3}{4} \cdot \frac{8}{2} = \frac{1}{3} \cdot \frac{3}{4} \cdot 4 = 1$, so the cevians **are concurrent**.
+- **(ii):** $\frac{5}{4} \cdot \frac{6}{6} \cdot \frac{5}{4} = \frac{25}{16} \ne 1$, so they are **not** concurrent; they form a small triangle.
+- **Check:** both triangles are drawn to scale below (sides $8, 7, 10$ and $9, 12, 9$) — the left cevians meet in a point, the right ones visibly do not.
+
+[figure]
+size: 1.7in
+title: (i)
+triangle ABC sides 8 7 10
+point X on A B 0.25
+point Y on B C 0.42857
+point Z on C A 0.8
+segment A Y [blue]
+segment B Z [blue]
+segment C X [blue]
+[/figure]
+
+[figure]
+size: 1.7in
+title: (ii)
+triangle ABC sides 9 12 9
+point X on A B 0.55556
+point Y on B C 0.5
+point Z on C A 0.55556
+segment A Y [red]
+segment B Z [red]
+segment C X [red]
+[/figure]
+
+**Example C (a proof: the angle bisectors are concurrent).** Use Ceva's Theorem to prove that the three angle bisectors of $\triangle ABC$ are concurrent. Let $a = BC$, $b = CA$, $c = AB$.
+- **Triangle Angle Bisector Theorem** (GE.9.2): a bisector divides the opposite side in the ratio of the two sides that form the angle. So the bisector from $C$ gives $\frac{AX}{XB} = \frac{b}{a}$, from $A$ gives $\frac{BY}{YC} = \frac{c}{b}$, and from $B$ gives $\frac{CZ}{ZA} = \frac{a}{c}$.
+- **Multiply:** $\frac{b}{a} \cdot \frac{c}{b} \cdot \frac{a}{c} = 1$.
+- **Conclude:** by Ceva's Theorem the bisectors are concurrent — a second proof of the Corollary to Theorem 70 (their common point is the incenter).
+- **Check with numbers:** for sides $c = 12$, $a = 10$, $b = 8$ the ratios are $\frac{8}{10}$, $\frac{12}{8}$, $\frac{10}{12}$, and $\frac{8 \cdot 12 \cdot 10}{10 \cdot 8 \cdot 12} = 1$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Breaking the walk around the triangle.** $\frac{AX}{XB} \cdot \frac{YC}{BY} \cdot \frac{CZ}{ZA}$ is wrong: the middle ratio runs backward. Every numerator must begin where the previous denominator ended ($A \to X \to B \to Y \to C \to Z \to A$). (Flipping *all three* ratios is fine — that is the same walk taken the other way around.)
+- **Using whole sides.** The ratios use the two *pieces* of each side, not the full side: $\frac{AX}{XB}$, not $\frac{AX}{AB}$.
+- **Trusting the picture.** Three cevians can look concurrent and miss by a hair. Only the product decides.
+- **Forgetting it is an "iff."** A product of $1$ proves concurrence; a product other than $1$ proves the cevians are *not* concurrent.
+[/box]
+
+Section 4. **Practice**
+
+In each part the cevians of $\triangle ABC$ are $\overline{AY}$, $\overline{BZ}$ and $\overline{CX}$, with $X$ on $\overline{AB}$, $Y$ on $\overline{BC}$ and $Z$ on $\overline{CA}$.
+(a) The cevians are concurrent, with $AX = 8$, $XB = 4$, $BY = 3$, $CZ = 5$ and $ZA = 6$. Find $YC$.
+(b) Are the cevians concurrent if $AX = 6$, $XB = 3$, $BY = 4$, $YC = 5$, $CZ = 5$ and $ZA = 8$? Explain.
+(c) The cevians are concurrent with $\frac{AX}{XB} = \frac{2}{3}$ and $\frac{BY}{YC} = \frac{5}{4}$. Find $\frac{CZ}{ZA}$; then, if $CA = 22$, find $CZ$ and $ZA$.
+(d) Use Ceva's Theorem to prove that the medians of a triangle are concurrent.
+(e) In $\triangle ABC$, $AB = 12$, $BC = 10$ and $CA = 8$. Use the Triangle Angle Bisector Theorem to find $AX$, $XB$, $BY$, $YC$, $CZ$ and $ZA$ for the three angle bisectors, and confirm that Ceva's product is $1$.
+(f) A triangular park has fences $AB = 120$ m, $BC = 100$ m and $CA = 80$ m, and a circular pond touches all three fences. Straight paths run from each corner to the point where the pond touches the opposite fence. Find where each path meets its fence, and use Ceva's Theorem to show the three paths cross at one point.
+
+Answer Key
+
+4. (a) $\frac{8}{4} \cdot \frac{3}{YC} \cdot \frac{5}{6} = 1$, so $\frac{120}{24\,YC} = 1$ and $YC = 5$. Check: $\frac{8}{4} \cdot \frac{3}{5} \cdot \frac{5}{6} = 1$ ✓. **Answer:** $YC = 5$.
+  (b) $\frac{6}{3} \cdot \frac{4}{5} \cdot \frac{5}{8} = 2 \cdot \frac{1}{2} = 1$, so **yes**, they are concurrent (by the converse part of Ceva's Theorem).
+  (c) $\frac{2}{3} \cdot \frac{5}{4} \cdot \frac{CZ}{ZA} = 1$, so $\frac{CZ}{ZA} = \frac{12}{10} = \frac{6}{5}$. Splitting $22$ in the ratio $6 : 5$: one part is $2$, so $CZ = 12$ and $ZA = 10$.
+  (d) For medians, $X$, $Y$, $Z$ are midpoints, so $AX = XB$, $BY = YC$, $CZ = ZA$. Each ratio is $1$ and the product is $1 \cdot 1 \cdot 1 = 1$, so by Ceva's Theorem the medians are concurrent.
+  (e) Bisector from $C$: $\frac{AX}{XB} = \frac{CA}{CB} = \frac{8}{10}$, and $AX + XB = 12$, so $AX = \frac{16}{3}$, $XB = \frac{20}{3}$. Bisector from $A$: $\frac{BY}{YC} = \frac{AB}{AC} = \frac{12}{8}$, $BY + YC = 10$, so $BY = 6$, $YC = 4$. Bisector from $B$: $\frac{CZ}{ZA} = \frac{BC}{BA} = \frac{10}{12}$, $CZ + ZA = 8$, so $CZ = \frac{40}{11}$, $ZA = \frac{48}{11}$. Product: $\frac{16}{20} \cdot \frac{6}{4} \cdot \frac{40}{48} = \frac{4}{5} \cdot \frac{3}{2} \cdot \frac{5}{6} = 1$ ✓.
+  (f) The pond is the incircle. $s = \frac{120 + 100 + 80}{2} = 150$, and the tangent segments are $s - BC = 50$ from $A$, $s - CA = 70$ from $B$ and $s - AB = 30$ from $C$. So $AX = 50$, $XB = 70$; $BY = 70$, $YC = 30$; $CZ = 30$, $ZA = 50$. Ceva: $\frac{50}{70} \cdot \frac{70}{30} \cdot \frac{30}{50} = 1$, so the paths are concurrent (at the Gergonne point).

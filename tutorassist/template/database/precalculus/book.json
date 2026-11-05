@@ -1,0 +1,3537 @@
+{
+ "id": "precalculus",
+ "name": "Precalculus",
+ "description": "Precalculus as the AP Precalculus course (units 1–4) plus the rest of a standard precalculus book (full trigonometry, vectors, polar and complex, conics, induction, 3D), following Larson-PWL, Blitzer-PC and Stewart-PC; builds directly on the Algebra II map.",
+ "map": "maps/default/precalculus.json",
+ "books": [
+  "Larson-PWL",
+  "Blitzer-PC",
+  "Stewart-PC",
+  "Foerster-AT",
+  "Gelfand-Trig",
+  "Dolciani-AT2"
+ ],
+ "cedFile": "tools/ced/precalculus.json",
+ "units": [
+  {
+   "n": 1,
+   "title": "Functions and Rates of Change",
+   "note": "AP Precalculus Unit 1A. Parent functions, transformations, composition and inverses are Algebra II.",
+   "folder": "precalculus/01-functions-and-rates-of-change",
+   "topics": [
+    {
+     "id": "PC.1.1",
+     "title": "Increasing, Decreasing, and Concavity",
+     "summary": "Describe how outputs change with inputs from graphs and tables: increasing/decreasing intervals, relative and absolute extrema, concavity, points of inflection.",
+     "prereqs": [
+      "A2.1.2"
+     ],
+     "aliases": [
+      "change in tandem",
+      "relative extrema",
+      "concave up and concave down",
+      "points of inflection",
+      "getting information from the graph of a function"
+     ],
+     "file": "precalculus/01-functions-and-rates-of-change/PC.1.1_increasing-decreasing-and-concavity.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.1 Change in Tandem"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §1.3",
+       "title": "More on Functions and Their Graphs",
+       "pdfPage": 206
+      },
+      {
+       "cite": "Larson-PWL §1.3",
+       "title": "Graphs of Functions",
+       "pdfPage": 15
+      },
+      {
+       "cite": "Stewart-ET §1.1",
+       "title": "Four Ways to Represent a Function",
+       "pdfPage": 43
+      },
+      {
+       "cite": "Stewart-PC §2.3",
+       "title": "Getting Information from the Graph of a Function",
+       "pdfPage": 203
+      }
+     ]
+    },
+    {
+     "id": "PC.1.2",
+     "title": "Average Rate of Change",
+     "summary": "AROC = (f(b) − f(a))/(b − a) as the slope of a secant line, with units; interpret its sign; compare rates over intervals; estimate a rate at a point.",
+     "prereqs": [
+      "PC.1.1",
+      "A1.5.3"
+     ],
+     "aliases": [
+      "average rate of change",
+      "secant line",
+      "rate of change over an interval"
+     ],
+     "file": "precalculus/01-functions-and-rates-of-change/PC.1.2_average-rate-of-change.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.2 Rates of Change"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §1.5",
+       "title": "More on Slope",
+       "pdfPage": 242
+      },
+      {
+       "cite": "Stewart-PC §2.4",
+       "title": "Average Rate of Change of a Function",
+       "pdfPage": 216
+      }
+     ]
+    },
+    {
+     "id": "PC.1.3",
+     "title": "The Difference Quotient",
+     "summary": "Evaluate f(x + h), then form and simplify (f(x + h) − f(x))/h for polynomial, rational and radical functions (rationalizing as needed).",
+     "prereqs": [
+      "PC.1.2",
+      "A1.10.3",
+      "A1.14.5"
+     ],
+     "aliases": [
+      "difference quotient",
+      "f(x + h)",
+      "simplifying difference quotients"
+     ],
+     "file": "precalculus/01-functions-and-rates-of-change/PC.1.3_the-difference-quotient.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.2 Rates of Change"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §1.3",
+       "title": "More on Functions and Their Graphs",
+       "pdfPage": 206
+      },
+      {
+       "cite": "Larson-PWL §1.2",
+       "title": "Functions",
+       "pdfPage": 11
+      },
+      {
+       "cite": "Stewart-PC §2.4",
+       "title": "Average Rate of Change of a Function",
+       "pdfPage": 216
+      }
+     ]
+    },
+    {
+     "id": "PC.1.4",
+     "title": "Rates of Change in Linear and Quadratic Functions",
+     "summary": "Over equal input steps linear functions have constant first differences and quadratics constant second differences; a quadratic's AROC changes at a constant rate.",
+     "prereqs": [
+      "PC.1.2",
+      "A2.3.1"
+     ],
+     "aliases": [
+      "first and second differences",
+      "constant rate of change",
+      "rate of change of quadratic functions"
+     ],
+     "file": "precalculus/01-functions-and-rates-of-change/PC.1.4_rates-of-change-in-linear-and-quadratic.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.3 Rates of Change in Linear and Quadratic Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Stewart-PC §2.5",
+       "title": "Linear Functions and Models",
+       "pdfPage": 224
+      }
+     ]
+    },
+    {
+     "id": "PC.1.5",
+     "title": "Even and Odd Functions",
+     "summary": "Test f(−x) = f(x) (y-axis symmetry) and f(−x) = −f(x) (origin symmetry) algebraically and graphically; recognize functions that are neither.",
+     "prereqs": [
+      "A2.1.4"
+     ],
+     "aliases": [
+      "symmetry of functions",
+      "even functions",
+      "odd functions",
+      "origin symmetry",
+      "y-axis symmetry"
+     ],
+     "file": "precalculus/01-functions-and-rates-of-change/PC.1.5_even-and-odd-functions.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §1.3",
+       "title": "More on Functions and Their Graphs",
+       "pdfPage": 206
+      },
+      {
+       "cite": "Demana-Calc §1.2",
+       "title": "Functions and Graphs",
+       "pdfPage": 39
+      },
+      {
+       "cite": "Dolciani-AT2 §13-3",
+       "title": "Periodicity and Symmetry",
+       "pdfPage": 637
+      },
+      {
+       "cite": "Gelfand-FG Ch. 1",
+       "title": "Examples",
+       "pdfPage": 21
+      },
+      {
+       "cite": "Gelfand-FG Ch. 6",
+       "title": "Power Functions",
+       "pdfPage": 78
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 4 §5",
+       "title": "Odd and even functions",
+       "pdfPage": 108
+      },
+      {
+       "cite": "Larson-PWL §1.3",
+       "title": "Graphs of Functions",
+       "pdfPage": 15
+      },
+      {
+       "cite": "Stewart-ET §1.1",
+       "title": "Four Ways to Represent a Function",
+       "pdfPage": 43
+      },
+      {
+       "cite": "Stewart-PC §2.6",
+       "title": "Transformations of Functions",
+       "pdfPage": 232
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Polynomial and Rational Functions",
+   "note": "AP Precalculus Unit 1B. Division, zeros and basic graphs of polynomial and rational functions are Algebra II.",
+   "folder": "precalculus/02-polynomial-and-rational-functions",
+   "topics": [
+    {
+     "id": "PC.2.1",
+     "title": "Polynomial Functions and Rates of Change",
+     "summary": "Relate a polynomial's zeros, turning points (at most n − 1), local extrema, concavity and inflection points to where its rate of change changes sign.",
+     "prereqs": [
+      "PC.1.1",
+      "PC.1.4",
+      "A2.4.8"
+     ],
+     "aliases": [
+      "polynomial functions of higher degree",
+      "local maximum and minimum",
+      "turning points",
+      "polynomial behavior"
+     ],
+     "file": "precalculus/02-polynomial-and-rational-functions/PC.2.1_polynomial-functions-and-rates-of-change.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.4 Polynomial Functions and Rates of Change"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §2.3",
+       "title": "Polynomial Functions and Their Graphs",
+       "pdfPage": 360
+      },
+      {
+       "cite": "Stewart-PC §3.2",
+       "title": "Polynomial Functions and Their Graphs",
+       "pdfPage": 291
+      }
+     ]
+    },
+    {
+     "id": "PC.2.2",
+     "title": "End Behavior and Limit Notation",
+     "summary": "Describe end behavior of polynomial and rational functions with lim x→±∞; compare degrees for horizontal asymptotes; find slant asymptotes by long division.",
+     "prereqs": [
+      "PC.2.1",
+      "A2.7.3",
+      "A1.8.6"
+     ],
+     "aliases": [
+      "end behavior",
+      "slant asymptotes",
+      "oblique asymptotes",
+      "horizontal asymptotes",
+      "limits at infinity notation"
+     ],
+     "file": "precalculus/02-polynomial-and-rational-functions/PC.2.2_end-behavior-and-limit-notation.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.6 Polynomial Functions and End Behavior",
+      "AP Precalculus 1.7 Rational Functions and End Behavior"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §2.6",
+       "title": "Rational Functions and Their Graphs",
+       "pdfPage": 407
+      },
+      {
+       "cite": "Larson-PWL §2.2",
+       "title": "Polynomial Functions of Higher Degree",
+       "pdfPage": 31
+      },
+      {
+       "cite": "Larson-PWL §2.7",
+       "title": "Graphs of Rational Functions",
+       "pdfPage": 43
+      },
+      {
+       "cite": "Stewart-PC §3.2",
+       "title": "Polynomial Functions and Their Graphs",
+       "pdfPage": 291
+      },
+      {
+       "cite": "Stewart-PC §3.6",
+       "title": "Rational Functions",
+       "pdfPage": 332
+      }
+     ]
+    },
+    {
+     "id": "PC.2.3",
+     "title": "Rational Functions Near Vertical Asymptotes and Holes",
+     "summary": "Use sign analysis and one-sided limit notation to describe behavior near vertical asymptotes and holes; graph complete rational functions incl. slant asymptotes.",
+     "prereqs": [
+      "PC.2.2",
+      "A2.7.4"
+     ],
+     "aliases": [
+      "vertical asymptotes",
+      "removable discontinuities",
+      "rational functions and their graphs",
+      "one-sided behavior"
+     ],
+     "file": "precalculus/02-polynomial-and-rational-functions/PC.2.3_rational-functions-near-vertical-asymptotes-and.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.9 Rational Functions and Vertical Asymptotes",
+      "AP Precalculus 1.10 Rational Functions and Holes"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §2.6",
+       "title": "Rational Functions and Their Graphs",
+       "pdfPage": 407
+      },
+      {
+       "cite": "Larson-PWL §2.6",
+       "title": "Rational Functions and Asymptotes",
+       "pdfPage": 41
+      },
+      {
+       "cite": "Stewart-PC §3.6",
+       "title": "Rational Functions",
+       "pdfPage": 332
+      }
+     ]
+    },
+    {
+     "id": "PC.2.4",
+     "title": "Polynomial and Rational Inequalities",
+     "summary": "Solve higher-degree polynomial and rational inequalities with critical numbers and sign charts; interval-notation answers; applications.",
+     "prereqs": [
+      "A2.3.7",
+      "A2.7.4",
+      "A2.4.8"
+     ],
+     "aliases": [
+      "sign chart",
+      "nonlinear inequalities",
+      "rational inequalities",
+      "polynomial inequalities"
+     ],
+     "file": "precalculus/02-polynomial-and-rational-functions/PC.2.4_polynomial-and-rational-inequalities.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §10.7",
+       "title": "Polynomial and Rational Inequalities",
+       "pdfPage": 532
+      },
+      {
+       "cite": "Blitzer-PC §2.7",
+       "title": "Polynomial and Rational Inequalities",
+       "pdfPage": 428
+      },
+      {
+       "cite": "Dolciani-AT2 §4-9",
+       "title": "Solving Polynomial Inequalities",
+       "pdfPage": 220
+      },
+      {
+       "cite": "Larson-PWL §C.4",
+       "title": "Solving Inequalities Algebraically and Graphically",
+       "pdfPage": 201
+      },
+      {
+       "cite": "Stewart-PC §1.8",
+       "title": "Inequalities",
+       "pdfPage": 112
+      },
+      {
+       "cite": "Stewart-PC §3.7",
+       "title": "Polynomial and Rational Inequalities",
+       "pdfPage": 349
+      }
+     ]
+    },
+    {
+     "id": "PC.2.5",
+     "title": "Equivalent Forms of Polynomial and Rational Expressions",
+     "summary": "Choose standard, factored, or quotient-plus-remainder form to reveal zeros, intercepts, end behavior or asymptotes; use the Binomial Theorem to expand.",
+     "prereqs": [
+      "PC.2.2",
+      "A2.9.6"
+     ],
+     "aliases": [
+      "equivalent representations",
+      "rewriting rational expressions",
+      "polynomial division form"
+     ],
+     "file": "precalculus/02-polynomial-and-rational-functions/PC.2.5_equivalent-forms-of-polynomial-and-rational.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.11 Equivalent Representations of Polynomial and Rational Expressions"
+     ],
+     "sections": []
+    },
+    {
+     "id": "PC.2.6",
+     "title": "Writing Functions from Verbal Descriptions",
+     "summary": "Translate a geometric or applied description into a function of one variable (area, volume, cost, distance) with a sensible domain; optimize graphically.",
+     "prereqs": [
+      "A1.4.3",
+      "A2.1.2"
+     ],
+     "aliases": [
+      "modeling with functions",
+      "building functions",
+      "applied optimization with graphs"
+     ],
+     "file": "precalculus/02-polynomial-and-rational-functions/PC.2.6_writing-functions-from-verbal-descriptions.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.14 Function Model Construction and Application"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §9.8",
+       "title": "Applications of Functions",
+       "pdfPage": 465
+      },
+      {
+       "cite": "Blitzer-PC §1.10",
+       "title": "Modeling with Functions",
+       "pdfPage": 307
+      }
+     ]
+    },
+    {
+     "id": "PC.2.7",
+     "title": "Selecting and Building Function Models",
+     "summary": "Choose linear, quadratic, polynomial, rational or piecewise models from context or data; fit by regression; state assumptions and domain limits; interpret predictions.",
+     "prereqs": [
+      "PC.2.6",
+      "PC.2.1",
+      "A2.3.2"
+     ],
+     "aliases": [
+      "function model selection",
+      "function model construction",
+      "regression models",
+      "model assumptions"
+     ],
+     "file": "precalculus/02-polynomial-and-rational-functions/PC.2.7_selecting-and-building-function-models.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.13 Function Model Selection and Assumption Articulation",
+      "AP Precalculus 1.14 Function Model Construction and Application"
+     ],
+     "sections": [
+      {
+       "cite": "Larson-PWL §3.6",
+       "title": "Nonlinear Models",
+       "pdfPage": 59
+      },
+      {
+       "cite": "Stewart-ET §1.2",
+       "title": "Mathematical Models: A Catalog of Essential Functions",
+       "pdfPage": 56
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Exponential and Logarithmic Functions",
+   "note": "AP Precalculus Unit 2. Definitions, graphs, properties and equations of exponentials and logs are Algebra II.",
+   "folder": "precalculus/03-exponential-and-logarithmic-functions",
+   "topics": [
+    {
+     "id": "PC.3.1",
+     "title": "Linear and Exponential Change",
+     "summary": "Arithmetic sequences and linear functions add a constant over equal input steps; geometric sequences and exponentials multiply by one; logs do the reverse.",
+     "prereqs": [
+      "PC.1.4",
+      "A2.9.3",
+      "A2.9.4",
+      "A2.6.4"
+     ],
+     "aliases": [
+      "arithmetic and geometric sequences as functions",
+      "additive vs. multiplicative change",
+      "add-multiply property",
+      "constant ratio"
+     ],
+     "file": "precalculus/03-exponential-and-logarithmic-functions/PC.3.1_linear-and-exponential-change.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.1 Change in Arithmetic and Geometric Sequences",
+      "AP Precalculus 2.2 Change in Linear and Exponential Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Foerster-AT §6-13",
+       "title": "The Add-Multiply Property of Exponential Functions",
+       "pdfPage": 313
+      }
+     ]
+    },
+    {
+     "id": "PC.3.2",
+     "title": "Rewriting Exponential Expressions",
+     "summary": "Use exponent rules to show a horizontal shift is a vertical dilation, convert growth rates between time periods (annual ↔ monthly), and rewrite e^(kt) as bᵗ.",
+     "prereqs": [
+      "PC.3.1",
+      "A2.6.2"
+     ],
+     "aliases": [
+      "exponential function manipulation",
+      "equivalent exponential forms",
+      "effective rate",
+      "growth factor per period"
+     ],
+     "file": "precalculus/03-exponential-and-logarithmic-functions/PC.3.2_rewriting-exponential-expressions.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.4 Exponential Function Manipulation"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §3.5",
+       "title": "Exponential Growth and Decay; Modeling Data",
+       "pdfPage": 518
+      }
+     ]
+    },
+    {
+     "id": "PC.3.3",
+     "title": "Exponential Models from Data",
+     "summary": "Construct y = abˣ from two points or a constant-ratio pattern, fit exponential regression, and interpret a and b in context.",
+     "prereqs": [
+      "PC.3.2",
+      "A2.6.8"
+     ],
+     "aliases": [
+      "exponential modeling",
+      "exponential regression",
+      "exponential function context and data modeling"
+     ],
+     "file": "precalculus/03-exponential-and-logarithmic-functions/PC.3.3_exponential-models-from-data.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.5 Exponential Function Context and Data Modeling"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §3.5",
+       "title": "Exponential Growth and Decay; Modeling Data",
+       "pdfPage": 518
+      },
+      {
+       "cite": "Foerster-AT §6-14",
+       "title": "Exponential and Other Functions as Mathematical Models",
+       "pdfPage": 318
+      },
+      {
+       "cite": "Larson-PWL §3.6",
+       "title": "Nonlinear Models",
+       "pdfPage": 59
+      },
+      {
+       "cite": "Stewart-PC §4.6",
+       "title": "Modeling with Exponential Functions",
+       "pdfPage": 410
+      }
+     ]
+    },
+    {
+     "id": "PC.3.4",
+     "title": "Comparing Models with Residuals",
+     "summary": "Compute residuals and read residual plots to decide whether a linear, quadratic or exponential model fits; judge prediction error.",
+     "prereqs": [
+      "PC.3.3",
+      "PC.2.7"
+     ],
+     "aliases": [
+      "residual plots",
+      "competing model validation",
+      "model fit",
+      "nonlinear models"
+     ],
+     "file": "precalculus/03-exponential-and-logarithmic-functions/PC.3.4_comparing-models-with-residuals.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.6 Competing Function Model Validation"
+     ],
+     "sections": []
+    },
+    {
+     "id": "PC.3.5",
+     "title": "Semi-Log Plots and Linearizing Data",
+     "summary": "Plot (x, log y) to linearize exponential data and recover y = abˣ from the line; log–log plots for power models.",
+     "prereqs": [
+      "PC.3.3",
+      "A2.6.5"
+     ],
+     "aliases": [
+      "semi-log plots",
+      "linearizing data",
+      "log-log plots",
+      "logarithmic transformations of data"
+     ],
+     "file": "precalculus/03-exponential-and-logarithmic-functions/PC.3.5_semi-log-plots-and-linearizing-data.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.15 Semi-log Plots"
+     ],
+     "sections": []
+    },
+    {
+     "id": "PC.3.6",
+     "title": "Logarithmic Scales",
+     "summary": "Use pH, decibel, Richter and other logarithmic scales; compare magnitudes by differences of logs; read log-scaled axes.",
+     "prereqs": [
+      "A2.6.5"
+     ],
+     "aliases": [
+      "logarithmic scales",
+      "decibels",
+      "Richter scale",
+      "pH"
+     ],
+     "file": "precalculus/03-exponential-and-logarithmic-functions/PC.3.6_logarithmic-scales.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.14 Logarithmic Function Context and Data Modeling"
+     ],
+     "sections": [
+      {
+       "cite": "Stewart-PC §4.7",
+       "title": "Logarithmic Scales",
+       "pdfPage": 422
+      }
+     ]
+    },
+    {
+     "id": "PC.3.7",
+     "title": "Exponential and Logarithmic Inequalities",
+     "summary": "Solve inequalities with exponentials and logarithms using monotonicity (reversing for 0 < b < 1) and domain restrictions.",
+     "prereqs": [
+      "A2.6.6",
+      "A2.6.7"
+     ],
+     "aliases": [
+      "exponential inequalities",
+      "logarithmic inequalities"
+     ],
+     "file": "precalculus/03-exponential-and-logarithmic-functions/PC.3.7_exponential-and-logarithmic-inequalities.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.13 Exponential and Logarithmic Equations and Inequalities"
+     ],
+     "sections": []
+    },
+    {
+     "id": "PC.3.8",
+     "title": "Logistic Functions and Models",
+     "summary": "Interpret y = c/(1 + ae^(−bx)): carrying capacity, initial value, inflection point; fit and use logistic models (the differential-equation form is Calculus).",
+     "prereqs": [
+      "PC.3.3",
+      "A2.6.2"
+     ],
+     "aliases": [
+      "logistic growth models",
+      "carrying capacity",
+      "S-curve",
+      "logistic regression"
+     ],
+     "file": "precalculus/03-exponential-and-logarithmic-functions/PC.3.8_logistic-functions-and-models.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §3.5",
+       "title": "Exponential Growth and Decay; Modeling Data",
+       "pdfPage": 518
+      },
+      {
+       "cite": "Larson-PWL §3.5",
+       "title": "Exponential and Logarithmic Models",
+       "pdfPage": 57
+      },
+      {
+       "cite": "Stewart-PC §4.6",
+       "title": "Modeling with Exponential Functions",
+       "pdfPage": 410
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Trigonometric Functions",
+   "note": "AP Precalculus Unit 3A. Degree angles, the six ratios and general-angle values are Algebra II.",
+   "folder": "precalculus/04-trigonometric-functions",
+   "topics": [
+    {
+     "id": "PC.4.1",
+     "title": "Periodic Phenomena",
+     "summary": "Identify periodic behavior in graphs and data; period, cycle, amplitude and midline informally; use periodicity to predict values.",
+     "prereqs": [
+      "PC.1.1"
+     ],
+     "aliases": [
+      "periodic functions",
+      "period",
+      "cycles",
+      "introduction to periodic functions"
+     ],
+     "file": "precalculus/04-trigonometric-functions/PC.4.1_periodic-phenomena.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.1 Periodic Phenomena"
+     ],
+     "sections": [
+      {
+       "cite": "Foerster-AT §13-1",
+       "title": "Introduction to Periodic Functions",
+       "pdfPage": 728
+      }
+     ]
+    },
+    {
+     "id": "PC.4.2",
+     "title": "Radian Measure, Arc Length, and Sector Area",
+     "summary": "Define radians; convert degrees ↔ radians; arc length s = rθ and sector area A = ½r²θ; linear and angular speed.",
+     "prereqs": [
+      "A2.12.1",
+      "GE.13.3"
+     ],
+     "aliases": [
+      "radians",
+      "arc length",
+      "sector area",
+      "angular speed",
+      "measurement of arcs and rotation"
+     ],
+     "file": "precalculus/04-trigonometric-functions/PC.4.2_radian-measure-arc-length-and-sector-area.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.2 Sine, Cosine, and Tangent",
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.1",
+       "title": "Angles and Radian Measure",
+       "pdfPage": 543
+      },
+      {
+       "cite": "Demana-Calc §1.6",
+       "title": "Trigonometric Functions",
+       "pdfPage": 72
+      },
+      {
+       "cite": "Dolciani-AT2 §13-1",
+       "title": "Radian Measure",
+       "pdfPage": 625
+      },
+      {
+       "cite": "Foerster-AT §13-2",
+       "title": "Measurement of Arcs and Rotation",
+       "pdfPage": 729
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 5 §1",
+       "title": "Radian measure for angles and rotations",
+       "pdfPage": 110
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 5 §2",
+       "title": "Radian measure and distance",
+       "pdfPage": 116
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 5 §3",
+       "title": "Interlude: How to explain radian measure to your brother and sister",
+       "pdfPage": 120
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 5 §4",
+       "title": "Radian measure and calculators",
+       "pdfPage": 121
+      },
+      {
+       "cite": "Larson-PWL §4.1",
+       "title": "Radian and Degree Measure",
+       "pdfPage": 61
+      },
+      {
+       "cite": "Stewart-PC §6.1",
+       "title": "Angle Measure",
+       "pdfPage": 517
+      }
+     ]
+    },
+    {
+     "id": "PC.4.3",
+     "title": "The Unit Circle",
+     "summary": "Define cosine and sine as the coordinates of the point at angle θ (radians) on the unit circle; exact values at multiples of π/6 and π/4; trig functions of real numbers.",
+     "prereqs": [
+      "PC.4.2",
+      "A2.12.3"
+     ],
+     "aliases": [
+      "unit circle",
+      "circular functions",
+      "trigonometric functions of real numbers",
+      "terminal point"
+     ],
+     "file": "precalculus/04-trigonometric-functions/PC.4.3_the-unit-circle.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.3 Sine and Cosine Function Values",
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.2",
+       "title": "Trigonometric Functions: The Unit Circle",
+       "pdfPage": 560
+      },
+      {
+       "cite": "Dolciani-AT2 §13-2",
+       "title": "Circular Functions",
+       "pdfPage": 631
+      },
+      {
+       "cite": "Foerster-AT §13-3",
+       "title": "Definitions of Trigonometric and Circular Functions",
+       "pdfPage": 735
+      },
+      {
+       "cite": "Foerster-AT §13-4",
+       "title": "Approximate Values of Trigonometric and Circular Functions",
+       "pdfPage": 747
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 4 §3",
+       "title": "Trigonometric functions for all angles",
+       "pdfPage": 101
+      },
+      {
+       "cite": "Larson-PWL §4.2",
+       "title": "Trigonometric Functions: The Unit Circle",
+       "pdfPage": 65
+      },
+      {
+       "cite": "Stewart-PC §5.1",
+       "title": "The Unit Circle",
+       "pdfPage": 441
+      },
+      {
+       "cite": "Stewart-PC §5.2",
+       "title": "Trigonometric Functions of Real Numbers",
+       "pdfPage": 448
+      }
+     ]
+    },
+    {
+     "id": "PC.4.4",
+     "title": "Properties of the Circular Functions",
+     "summary": "Domain, range and period of the six functions; even/odd behavior; use periodicity and reference angles to evaluate at any real number.",
+     "prereqs": [
+      "PC.4.3",
+      "PC.1.5"
+     ],
+     "aliases": [
+      "periodicity and symmetry",
+      "period of trigonometric functions",
+      "even and odd trigonometric functions"
+     ],
+     "file": "precalculus/04-trigonometric-functions/PC.4.4_properties-of-the-circular-functions.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.2",
+       "title": "Trigonometric Functions: The Unit Circle",
+       "pdfPage": 560
+      },
+      {
+       "cite": "Dolciani-AT2 §13-3",
+       "title": "Periodicity and Symmetry",
+       "pdfPage": 637
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 4 §5",
+       "title": "Odd and even functions",
+       "pdfPage": 108
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 8 §7",
+       "title": "Some special shifts: Half-periods",
+       "pdfPage": 188
+      },
+      {
+       "cite": "Larson-PWL §4.2",
+       "title": "Trigonometric Functions: The Unit Circle",
+       "pdfPage": 65
+      },
+      {
+       "cite": "Stewart-PC §5.2",
+       "title": "Trigonometric Functions of Real Numbers",
+       "pdfPage": 448
+      }
+     ]
+    },
+    {
+     "id": "PC.4.5",
+     "title": "Graphs of Sine and Cosine",
+     "summary": "Graph y = sin x and y = cos x from the unit circle; key points, period, amplitude and midline; y = a sin bx and y = a cos bx.",
+     "prereqs": [
+      "PC.4.4",
+      "PC.4.1"
+     ],
+     "aliases": [
+      "sine curve",
+      "cosine curve",
+      "amplitude and period",
+      "sinusoids"
+     ],
+     "file": "precalculus/04-trigonometric-functions/PC.4.5_graphs-of-sine-and-cosine.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.4 Sine and Cosine Function Graphs",
+      "AP Precalculus 3.5 Sinusoidal Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.5",
+       "title": "Graphs of Sine and Cosine Functions",
+       "pdfPage": 603
+      },
+      {
+       "cite": "Demana-Calc §1.6",
+       "title": "Trigonometric Functions",
+       "pdfPage": 72
+      },
+      {
+       "cite": "Dolciani-AT2 §13-4",
+       "title": "Graphs of the Sine and Cosine",
+       "pdfPage": 642
+      },
+      {
+       "cite": "Foerster-AT §13-5",
+       "title": "Graphs of Trigonometric and Circular Functions",
+       "pdfPage": 753
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 5 §5",
+       "title": "An important graph",
+       "pdfPage": 122
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 5 §6",
+       "title": "Two small miracles",
+       "pdfPage": 124
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 8 §1",
+       "title": "Graphing the basic sine curve",
+       "pdfPage": 178
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 8 §2",
+       "title": "The period of the function y = sin x",
+       "pdfPage": 180
+      },
+      {
+       "cite": "Larson-PWL §4.5",
+       "title": "Graphs of Sine and Cosine Functions",
+       "pdfPage": 75
+      },
+      {
+       "cite": "Stewart-PC §5.3",
+       "title": "Trigonometric Graphs",
+       "pdfPage": 458
+      }
+     ]
+    },
+    {
+     "id": "PC.4.6",
+     "title": "Sinusoidal Transformations",
+     "summary": "Graph y = a sin(b(x − h)) + k with amplitude, period, phase shift and midline; write the equation of a sinusoid from its graph.",
+     "prereqs": [
+      "PC.4.5",
+      "A2.1.5"
+     ],
+     "aliases": [
+      "phase shift",
+      "general sinusoidal graphs",
+      "equations of sinusoids from their graphs",
+      "vertical shift",
+      "midline"
+     ],
+     "file": "precalculus/04-trigonometric-functions/PC.4.6_sinusoidal-transformations.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.5 Sinusoidal Functions",
+      "AP Precalculus 3.6 Sinusoidal Function Transformations"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.5",
+       "title": "Graphs of Sine and Cosine Functions",
+       "pdfPage": 603
+      },
+      {
+       "cite": "Demana-Calc §1.6",
+       "title": "Trigonometric Functions",
+       "pdfPage": 72
+      },
+      {
+       "cite": "Dolciani-AT2 §13-4",
+       "title": "Graphs of the Sine and Cosine",
+       "pdfPage": 642
+      },
+      {
+       "cite": "Foerster-AT §13-6",
+       "title": "General Sinusoidal Graphs",
+       "pdfPage": 760
+      },
+      {
+       "cite": "Foerster-AT §13-7",
+       "title": "Equations of Sinusoids from Their Graphs",
+       "pdfPage": 768
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 8 §3",
+       "title": "Periods of other sinusoidal curves",
+       "pdfPage": 181
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 8 §4",
+       "title": "The amplitude of a sinusoidal curve",
+       "pdfPage": 183
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 8 §5",
+       "title": "Shifting the sine",
+       "pdfPage": 184
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 8 §6",
+       "title": "Shifting and stretching",
+       "pdfPage": 187
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 8 §7",
+       "title": "Some special shifts: Half-periods",
+       "pdfPage": 188
+      },
+      {
+       "cite": "Larson-PWL §4.5",
+       "title": "Graphs of Sine and Cosine Functions",
+       "pdfPage": 75
+      },
+      {
+       "cite": "Stewart-PC §5.3",
+       "title": "Trigonometric Graphs",
+       "pdfPage": 458
+      }
+     ]
+    },
+    {
+     "id": "PC.4.7",
+     "title": "Sinusoidal Models",
+     "summary": "Build sinusoidal models from data or context (tides, Ferris wheels, daylight, simple harmonic motion) and use them to predict.",
+     "prereqs": [
+      "PC.4.6"
+     ],
+     "aliases": [
+      "sinusoidal functions as mathematical models",
+      "simple harmonic motion",
+      "modeling periodic data",
+      "sinusoidal regression"
+     ],
+     "file": "precalculus/04-trigonometric-functions/PC.4.7_sinusoidal-models.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.7 Sinusoidal Function Context and Data Modeling"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.5",
+       "title": "Graphs of Sine and Cosine Functions",
+       "pdfPage": 603
+      },
+      {
+       "cite": "Blitzer-PC §4.8",
+       "title": "Applications of Trigonometric Functions",
+       "pdfPage": 654
+      },
+      {
+       "cite": "Foerster-AT §13-8",
+       "title": "Sinusoidal Functions as Mathematical Models",
+       "pdfPage": 774
+      },
+      {
+       "cite": "Foerster-AT §13-11",
+       "title": "Inverse Circular Relations as Mathematical Models",
+       "pdfPage": 804
+      },
+      {
+       "cite": "Larson-PWL §4.8",
+       "title": "Applications and Models",
+       "pdfPage": 85
+      },
+      {
+       "cite": "Stewart-PC §5.6",
+       "title": "Modeling Harmonic Motion",
+       "pdfPage": 489
+      }
+     ]
+    },
+    {
+     "id": "PC.4.8",
+     "title": "Graphs of Tangent and Cotangent",
+     "summary": "Graph y = tan x and y = cot x: period π, vertical asymptotes and zeros; transformations a tan(b(x − h)) + k; tangent as slope of the terminal ray.",
+     "prereqs": [
+      "PC.4.5"
+     ],
+     "aliases": [
+      "tangent function",
+      "cotangent graph",
+      "graphs of other trigonometric functions"
+     ],
+     "file": "precalculus/04-trigonometric-functions/PC.4.8_graphs-of-tangent-and-cotangent.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.8 The Tangent Function"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.6",
+       "title": "Graphs of Other Trigonometric Functions",
+       "pdfPage": 624
+      },
+      {
+       "cite": "Dolciani-AT2 §13-5",
+       "title": "Graphs of the Other Functions",
+       "pdfPage": 648
+      },
+      {
+       "cite": "Foerster-AT §13-5",
+       "title": "Graphs of Trigonometric and Circular Functions",
+       "pdfPage": 753
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 8 §8",
+       "title": "Graphing the tangent and cotangent functions",
+       "pdfPage": 192
+      },
+      {
+       "cite": "Larson-PWL §4.6",
+       "title": "Graphs of Other Trigonometric Functions",
+       "pdfPage": 79
+      },
+      {
+       "cite": "Stewart-PC §5.4",
+       "title": "More Trigonometric Graphs",
+       "pdfPage": 473
+      }
+     ]
+    },
+    {
+     "id": "PC.4.9",
+     "title": "Graphs of Secant and Cosecant",
+     "summary": "Graph y = sec x and y = csc x as reciprocals of cosine and sine; asymptotes, local extrema and transformations.",
+     "prereqs": [
+      "PC.4.5"
+     ],
+     "aliases": [
+      "secant graph",
+      "cosecant graph",
+      "reciprocal trig graphs"
+     ],
+     "file": "precalculus/04-trigonometric-functions/PC.4.9_graphs-of-secant-and-cosecant.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.11 The Secant, Cosecant, and Cotangent Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.6",
+       "title": "Graphs of Other Trigonometric Functions",
+       "pdfPage": 624
+      },
+      {
+       "cite": "Dolciani-AT2 §13-5",
+       "title": "Graphs of the Other Functions",
+       "pdfPage": 648
+      },
+      {
+       "cite": "Foerster-AT §13-5",
+       "title": "Graphs of Trigonometric and Circular Functions",
+       "pdfPage": 753
+      },
+      {
+       "cite": "Larson-PWL §4.6",
+       "title": "Graphs of Other Trigonometric Functions",
+       "pdfPage": 79
+      },
+      {
+       "cite": "Stewart-PC §5.4",
+       "title": "More Trigonometric Graphs",
+       "pdfPage": 473
+      }
+     ]
+    },
+    {
+     "id": "PC.4.10",
+     "title": "Inverse Trigonometric Functions",
+     "summary": "arcsin, arccos and arctan with restricted domains and ranges; exact and calculator values; graphs of the inverse functions.",
+     "prereqs": [
+      "PC.4.8",
+      "A2.5.5"
+     ],
+     "aliases": [
+      "arcsin",
+      "arccos",
+      "arctan",
+      "inverse circular functions",
+      "sin⁻¹ x"
+     ],
+     "file": "precalculus/04-trigonometric-functions/PC.4.10_inverse-trigonometric-functions.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.9 Inverse Trigonometric Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.7",
+       "title": "Inverse Trigonometric Functions",
+       "pdfPage": 638
+      },
+      {
+       "cite": "Demana-Calc §1.6",
+       "title": "Trigonometric Functions",
+       "pdfPage": 72
+      },
+      {
+       "cite": "Dolciani-AT2 §14-6",
+       "title": "The Inverse Cosine and Inverse Sine",
+       "pdfPage": 707
+      },
+      {
+       "cite": "Dolciani-AT2 §14-7",
+       "title": "Other Inverse Functions",
+       "pdfPage": 711
+      },
+      {
+       "cite": "Foerster-AT §13-9",
+       "title": "Inverse Circular Functions",
+       "pdfPage": 785
+      },
+      {
+       "cite": "Foerster-AT §13-10",
+       "title": "Evaluation of Inverse Relations",
+       "pdfPage": 799
+      },
+      {
+       "cite": "Foerster-AT §13-11",
+       "title": "Inverse Circular Relations as Mathematical Models",
+       "pdfPage": 804
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 9 §2",
+       "title": "Arcsin: The inverse function to sin",
+       "pdfPage": 214
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 9 §3",
+       "title": "Graphing inverse functions",
+       "pdfPage": 219
+      },
+      {
+       "cite": "Larson-PWL §4.7",
+       "title": "Inverse Trigonometric Functions",
+       "pdfPage": 83
+      },
+      {
+       "cite": "Stewart-ET §1.5",
+       "title": "Inverse Functions and Logarithms",
+       "pdfPage": 89
+      },
+      {
+       "cite": "Stewart-PC §5.5",
+       "title": "Inverse Trigonometric Functions and Their Graphs",
+       "pdfPage": 482
+      },
+      {
+       "cite": "Stewart-PC §6.4",
+       "title": "Inverse Trigonometric Functions and Right Triangles",
+       "pdfPage": 547
+      }
+     ]
+    },
+    {
+     "id": "PC.4.11",
+     "title": "Compositions with Inverse Trigonometric Functions",
+     "summary": "Evaluate compositions like sin(arccos x) with right-triangle sketches; rewrite as algebraic expressions; when f(f⁻¹(x)) = x holds.",
+     "prereqs": [
+      "PC.4.10"
+     ],
+     "aliases": [
+      "evaluation of inverse relations",
+      "inverse trig compositions",
+      "sin(cos⁻¹ x)"
+     ],
+     "file": "precalculus/04-trigonometric-functions/PC.4.11_compositions-with-inverse-trigonometric.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.9 Inverse Trigonometric Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.7",
+       "title": "Inverse Trigonometric Functions",
+       "pdfPage": 638
+      },
+      {
+       "cite": "Dolciani-AT2 §14-7",
+       "title": "Other Inverse Functions",
+       "pdfPage": 711
+      },
+      {
+       "cite": "Larson-PWL §4.7",
+       "title": "Inverse Trigonometric Functions",
+       "pdfPage": 83
+      },
+      {
+       "cite": "Stewart-PC §6.4",
+       "title": "Inverse Trigonometric Functions and Right Triangles",
+       "pdfPage": 547
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Analytic Trigonometry",
+   "note": "Identities and equations.",
+   "folder": "precalculus/05-analytic-trigonometry",
+   "topics": [
+    {
+     "id": "PC.5.1",
+     "title": "Fundamental Trigonometric Identities",
+     "summary": "Reciprocal, quotient, Pythagorean, cofunction and even/odd identities; use them to evaluate and simplify trigonometric expressions.",
+     "prereqs": [
+      "PC.4.4"
+     ],
+     "aliases": [
+      "Pythagorean identities",
+      "reciprocal identities",
+      "quotient identities",
+      "using fundamental identities",
+      "simplification of trigonometric expressions"
+     ],
+     "file": "precalculus/05-analytic-trigonometry/PC.5.1_fundamental-trigonometric-identities.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.12 Equivalent Representations of Trigonometric Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §5.1",
+       "title": "Verifying Trigonometric Identities",
+       "pdfPage": 675
+      },
+      {
+       "cite": "Dolciani-AT2 §13-6",
+       "title": "The Fundamental Identities",
+       "pdfPage": 654
+      },
+      {
+       "cite": "Foerster-AT §14-1",
+       "title": "Three Properties of Trigonometric Functions",
+       "pdfPage": 818
+      },
+      {
+       "cite": "Foerster-AT §14-8",
+       "title": "Simplification of Trigonometric Expressions",
+       "pdfPage": 863
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §2",
+       "title": "Algebra or geometry?",
+       "pdfPage": 51
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §4",
+       "title": "An identity crisis?",
+       "pdfPage": 53
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §5",
+       "title": "Identities with secant and cosecant",
+       "pdfPage": 55
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §6",
+       "title": "A lemma",
+       "pdfPage": 57
+      },
+      {
+       "cite": "Larson-PWL §5.1",
+       "title": "Using Fundamental Identities",
+       "pdfPage": 87
+      },
+      {
+       "cite": "Stewart-PC §5.2",
+       "title": "Trigonometric Functions of Real Numbers",
+       "pdfPage": 448
+      },
+      {
+       "cite": "Stewart-PC §7.1",
+       "title": "Trigonometric Identities",
+       "pdfPage": 585
+      }
+     ]
+    },
+    {
+     "id": "PC.5.2",
+     "title": "Verifying Trigonometric Identities",
+     "summary": "Prove identities by transforming one side: rewrite in sines and cosines, factor, combine fractions, multiply by conjugates.",
+     "prereqs": [
+      "PC.5.1"
+     ],
+     "aliases": [
+      "proving identities",
+      "trigonometric identities",
+      "establishing identities"
+     ],
+     "file": "precalculus/05-analytic-trigonometry/PC.5.2_verifying-trigonometric-identities.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.12 Equivalent Representations of Trigonometric Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §5.1",
+       "title": "Verifying Trigonometric Identities",
+       "pdfPage": 675
+      },
+      {
+       "cite": "Dolciani-AT2 §13-6",
+       "title": "The Fundamental Identities",
+       "pdfPage": 654
+      },
+      {
+       "cite": "Foerster-AT §14-2",
+       "title": "Trigonometric Identities",
+       "pdfPage": 825
+      },
+      {
+       "cite": "Foerster-AT §14-8",
+       "title": "Simplification of Trigonometric Expressions",
+       "pdfPage": 863
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §4",
+       "title": "An identity crisis?",
+       "pdfPage": 53
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §5",
+       "title": "Identities with secant and cosecant",
+       "pdfPage": 55
+      },
+      {
+       "cite": "Larson-PWL §5.2",
+       "title": "Verifying Trigonometric Identities",
+       "pdfPage": 89
+      },
+      {
+       "cite": "Stewart-PC §7.1",
+       "title": "Trigonometric Identities",
+       "pdfPage": 585
+      }
+     ]
+    },
+    {
+     "id": "PC.5.3",
+     "title": "Solving Basic Trigonometric Equations and Inequalities",
+     "summary": "Solve equations like 2 sin x = 1 on [0, 2π) and for all solutions using periodicity; solve simple trig inequalities from the unit circle or graph.",
+     "prereqs": [
+      "PC.4.10"
+     ],
+     "aliases": [
+      "trigonometric equations",
+      "general solution",
+      "solutions on an interval",
+      "trigonometric inequalities"
+     ],
+     "file": "precalculus/05-analytic-trigonometry/PC.5.3_solving-basic-trigonometric-equations-and.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.10 Trigonometric Equations and Inequalities"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §5.5",
+       "title": "Trigonometric Equations",
+       "pdfPage": 718
+      },
+      {
+       "cite": "Dolciani-AT2 §14-8",
+       "title": "Trigonometric Equations",
+       "pdfPage": 715
+      },
+      {
+       "cite": "Foerster-AT §13-10",
+       "title": "Evaluation of Inverse Relations",
+       "pdfPage": 799
+      },
+      {
+       "cite": "Foerster-AT §14-9",
+       "title": "Trigonometric Equations",
+       "pdfPage": 868
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 9 §4",
+       "title": "Trigonometric equations",
+       "pdfPage": 222
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 9 §5",
+       "title": "A more general trigonometric equation",
+       "pdfPage": 225
+      },
+      {
+       "cite": "Larson-PWL §5.3",
+       "title": "Solving Trigonometric Equations",
+       "pdfPage": 91
+      },
+      {
+       "cite": "Stewart-PC §7.4",
+       "title": "Basic Trigonometric Equations",
+       "pdfPage": 611
+      }
+     ]
+    },
+    {
+     "id": "PC.5.4",
+     "title": "Solving Trigonometric Equations by Factoring and Identities",
+     "summary": "Solve quadratic-type trig equations, factor, use identities to get a single function, and handle multiple angles such as sin 3x = ½.",
+     "prereqs": [
+      "PC.5.3",
+      "PC.5.1"
+     ],
+     "aliases": [
+      "quadratic trig equations",
+      "multiple-angle equations",
+      "more trigonometric equations"
+     ],
+     "file": "precalculus/05-analytic-trigonometry/PC.5.4_solving-trigonometric-equations-by-factoring.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.10 Trigonometric Equations and Inequalities"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §5.5",
+       "title": "Trigonometric Equations",
+       "pdfPage": 718
+      },
+      {
+       "cite": "Dolciani-AT2 §14-8",
+       "title": "Trigonometric Equations",
+       "pdfPage": 715
+      },
+      {
+       "cite": "Foerster-AT §14-9",
+       "title": "Trigonometric Equations",
+       "pdfPage": 868
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 9 §6",
+       "title": "More complicated trigonometric equations",
+       "pdfPage": 227
+      },
+      {
+       "cite": "Larson-PWL §5.3",
+       "title": "Solving Trigonometric Equations",
+       "pdfPage": 91
+      },
+      {
+       "cite": "Stewart-PC §7.5",
+       "title": "More Trigonometric Equations",
+       "pdfPage": 617
+      }
+     ]
+    },
+    {
+     "id": "PC.5.5",
+     "title": "Sum and Difference Formulas",
+     "summary": "Formulas for sin(α ± β), cos(α ± β) and tan(α ± β); exact values such as sin 15°; evaluate, verify identities and solve equations with them.",
+     "prereqs": [
+      "PC.5.2"
+     ],
+     "aliases": [
+      "addition formulas",
+      "angle sum identities",
+      "properties involving functions of more than one argument",
+      "trigonometric addition formulas"
+     ],
+     "file": "precalculus/05-analytic-trigonometry/PC.5.5_sum-and-difference-formulas.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.12 Equivalent Representations of Trigonometric Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §5.2",
+       "title": "Sum and Difference Formulas",
+       "pdfPage": 686
+      },
+      {
+       "cite": "Dolciani-AT2 §13-7",
+       "title": "Trigonometric Addition Formulas",
+       "pdfPage": 659
+      },
+      {
+       "cite": "Dolciani-AT2 §13-9",
+       "title": "Formulas for the Tangent",
+       "pdfPage": 668
+      },
+      {
+       "cite": "Foerster-AT §14-3",
+       "title": "Properties Involving Functions of More Than One Argument",
+       "pdfPage": 832
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 6 §1",
+       "title": "More identities",
+       "pdfPage": 130
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 6 §2",
+       "title": "The addition formulas",
+       "pdfPage": 132
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 6 §3",
+       "title": "Proofs of the addition formulas",
+       "pdfPage": 133
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 6 §4",
+       "title": "A first beautiful proof",
+       "pdfPage": 134
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 6 §5",
+       "title": "A second beautiful proof",
+       "pdfPage": 137
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 7 §1",
+       "title": "Extending the identities",
+       "pdfPage": 145
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 7 §2",
+       "title": "The Principle of Analytic Continuation: Higher mathematics to the rescue",
+       "pdfPage": 145
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 7 §3",
+       "title": "Back to our identities",
+       "pdfPage": 147
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 7 §4",
+       "title": "A formula for tan (α + β)",
+       "pdfPage": 149
+      },
+      {
+       "cite": "Larson-PWL §5.4",
+       "title": "Sum and Difference Formulas",
+       "pdfPage": 93
+      },
+      {
+       "cite": "Stewart-PC §7.2",
+       "title": "Addition and Subtraction Formulas",
+       "pdfPage": 592
+      }
+     ]
+    },
+    {
+     "id": "PC.5.6",
+     "title": "Double-Angle Formulas",
+     "summary": "sin 2θ, cos 2θ (three forms) and tan 2θ; evaluate, simplify, verify identities and solve equations with them.",
+     "prereqs": [
+      "PC.5.5"
+     ],
+     "aliases": [
+      "double-angle identities",
+      "multiple-argument properties",
+      "double the angle"
+     ],
+     "file": "precalculus/05-analytic-trigonometry/PC.5.6_double-angle-formulas.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.12 Equivalent Representations of Trigonometric Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §5.3",
+       "title": "Double-Angle, Power-Reducing, and Half-Angle Formulas",
+       "pdfPage": 697
+      },
+      {
+       "cite": "Dolciani-AT2 §13-8",
+       "title": "Double-Angle and Half-Angle Formulas",
+       "pdfPage": 664
+      },
+      {
+       "cite": "Dolciani-AT2 §13-9",
+       "title": "Formulas for the Tangent",
+       "pdfPage": 668
+      },
+      {
+       "cite": "Foerster-AT §14-4",
+       "title": "Multiple-Argument Properties",
+       "pdfPage": 843
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 7 §5",
+       "title": "Double the angle",
+       "pdfPage": 151
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 7 §6",
+       "title": "Triple the angle",
+       "pdfPage": 154
+      },
+      {
+       "cite": "Larson-PWL §5.5",
+       "title": "Multiple-Angle and Product-to-Sum Formulas",
+       "pdfPage": 95
+      },
+      {
+       "cite": "Stewart-PC §7.3",
+       "title": "Double-Angle, Half-Angle, and Product-Sum Formulas",
+       "pdfPage": 601
+      }
+     ]
+    },
+    {
+     "id": "PC.5.7",
+     "title": "Power-Reducing and Half-Angle Formulas",
+     "summary": "Rewrite sin²θ and cos²θ in first powers; half-angle formulas for sine, cosine and tangent with the sign chosen by quadrant.",
+     "prereqs": [
+      "PC.5.6"
+     ],
+     "aliases": [
+      "half-angle identities",
+      "power-reducing formulas",
+      "half-argument properties"
+     ],
+     "file": "precalculus/05-analytic-trigonometry/PC.5.7_power-reducing-and-half-angle-formulas.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §5.3",
+       "title": "Double-Angle, Power-Reducing, and Half-Angle Formulas",
+       "pdfPage": 697
+      },
+      {
+       "cite": "Dolciani-AT2 §13-8",
+       "title": "Double-Angle and Half-Angle Formulas",
+       "pdfPage": 664
+      },
+      {
+       "cite": "Dolciani-AT2 §13-9",
+       "title": "Formulas for the Tangent",
+       "pdfPage": 668
+      },
+      {
+       "cite": "Foerster-AT §14-5",
+       "title": "Half-Argument Properties",
+       "pdfPage": 849
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 7 §7",
+       "title": "Derivation of the formulas for sin α/2 and cos α/2",
+       "pdfPage": 155
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 7 §8",
+       "title": "Another formula for tan α/2",
+       "pdfPage": 157
+      },
+      {
+       "cite": "Larson-PWL §5.5",
+       "title": "Multiple-Angle and Product-to-Sum Formulas",
+       "pdfPage": 95
+      },
+      {
+       "cite": "Stewart-PC §7.3",
+       "title": "Double-Angle, Half-Angle, and Product-Sum Formulas",
+       "pdfPage": 601
+      }
+     ]
+    },
+    {
+     "id": "PC.5.8",
+     "title": "Product-to-Sum and Sum-to-Product Formulas",
+     "summary": "Convert products of sines and cosines to sums and back; use them to evaluate expressions and solve equations.",
+     "prereqs": [
+      "PC.5.5"
+     ],
+     "aliases": [
+      "product-to-sum",
+      "sum-to-product",
+      "sum and product properties"
+     ],
+     "file": "precalculus/05-analytic-trigonometry/PC.5.8_product-to-sum-and-sum-to-product-formulas.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §5.4",
+       "title": "Product-to-Sum and Sum-to-Product Formulas",
+       "pdfPage": 709
+      },
+      {
+       "cite": "Foerster-AT §14-6",
+       "title": "Sum and Product Properties",
+       "pdfPage": 855
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 7 §9",
+       "title": "Products to sums",
+       "pdfPage": 158
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 7 §10",
+       "title": "Sums to products",
+       "pdfPage": 160
+      },
+      {
+       "cite": "Larson-PWL §5.5",
+       "title": "Multiple-Angle and Product-to-Sum Formulas",
+       "pdfPage": 95
+      },
+      {
+       "cite": "Stewart-PC §7.3",
+       "title": "Double-Angle, Half-Angle, and Product-Sum Formulas",
+       "pdfPage": 601
+      }
+     ]
+    },
+    {
+     "id": "PC.5.9",
+     "title": "Linear Combinations of Sine and Cosine",
+     "summary": "Rewrite a cos x + b sin x as R cos(x − φ) to find amplitude and phase; graph and solve equations of this form.",
+     "prereqs": [
+      "PC.5.5",
+      "PC.4.6"
+     ],
+     "aliases": [
+      "a sin x + b cos x",
+      "harmonic addition",
+      "linear combination of cosine and sine",
+      "R cos(x − φ)"
+     ],
+     "file": "precalculus/05-analytic-trigonometry/PC.5.9_linear-combinations-of-sine-and-cosine.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Foerster-AT §14-7",
+       "title": "Linear Combination of Cosine and Sine with Equal Arguments",
+       "pdfPage": 859
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 8 §9",
+       "title": "An important question about sums of sinusoidal functions",
+       "pdfPage": 193
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 8 §10",
+       "title": "Linear combinations of sines and cosines",
+       "pdfPage": 194
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 8 §11",
+       "title": "Linear combinations of sinusoidal curves with the same frequency",
+       "pdfPage": 197
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 8 §12",
+       "title": "Linear combinations of functions with different frequencies",
+       "pdfPage": 199
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 8 §13",
+       "title": "Finding the period of a sum of sinusoidal curves with different periods",
+       "pdfPage": 201
+      },
+      {
+       "cite": "Stewart-PC §7.2",
+       "title": "Addition and Subtraction Formulas",
+       "pdfPage": 592
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Oblique Triangles and Vectors",
+   "note": "The Law of Sines (AAS/ASA), the Law of Cosines and Area = ½ab sin C are Geometry.",
+   "folder": "precalculus/06-oblique-triangles-and-vectors",
+   "topics": [
+    {
+     "id": "PC.6.1",
+     "title": "The Ambiguous Case (SSA)",
+     "summary": "Decide whether SSA data give zero, one or two triangles (height test, sines of supplementary angles), solve each case, and pick a method for any three given parts.",
+     "prereqs": [
+      "GE.10.7",
+      "A2.12.3"
+     ],
+     "aliases": [
+      "SSA case",
+      "ambiguous case of the law of sines",
+      "two-triangle case",
+      "general solution of triangles",
+      "solving general triangles"
+     ],
+     "file": "precalculus/06-oblique-triangles-and-vectors/PC.6.1_the-ambiguous-case-ssa.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §6.1",
+       "title": "The Law of Sines",
+       "pdfPage": 737
+      },
+      {
+       "cite": "Dolciani-AT2 §12-7",
+       "title": "The Law of Sines",
+       "pdfPage": 604
+      },
+      {
+       "cite": "Dolciani-AT2 §12-8",
+       "title": "Solving General Triangles",
+       "pdfPage": 609
+      },
+      {
+       "cite": "Foerster-AT §15-5",
+       "title": "The Ambiguous Case",
+       "pdfPage": 906
+      },
+      {
+       "cite": "Foerster-AT §15-6",
+       "title": "General Solution of Triangles",
+       "pdfPage": 912
+      },
+      {
+       "cite": "Larson-PWL §6.1",
+       "title": "Law of Sines",
+       "pdfPage": 99
+      },
+      {
+       "cite": "Stewart-PC §6.5",
+       "title": "The Law of Sines",
+       "pdfPage": 555
+      }
+     ]
+    },
+    {
+     "id": "PC.6.2",
+     "title": "Heron's Formula",
+     "summary": "Find a triangle's area from its three sides with Heron's formula; choose between Heron and ½ab sin C (Geometry); areas of polygons split into triangles.",
+     "prereqs": [
+      "GE.10.8"
+     ],
+     "aliases": [
+      "area of a triangle from three sides",
+      "Heron's area formula",
+      "areas of oblique triangles",
+      "area of a triangle"
+     ],
+     "file": "precalculus/06-oblique-triangles-and-vectors/PC.6.2_heron-s-formula.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §6.2",
+       "title": "The Law of Cosines",
+       "pdfPage": 749
+      },
+      {
+       "cite": "Dolciani-AT2 §12-9",
+       "title": "Areas of Triangles",
+       "pdfPage": 615
+      },
+      {
+       "cite": "Foerster-AT §15-3",
+       "title": "Area of a Triangle",
+       "pdfPage": 898
+      },
+      {
+       "cite": "Larson-PWL §6.2",
+       "title": "Law of Cosines",
+       "pdfPage": 101
+      },
+      {
+       "cite": "Stewart-PC §6.6",
+       "title": "The Law of Cosines",
+       "pdfPage": 563
+      }
+     ]
+    },
+    {
+     "id": "PC.6.3",
+     "title": "Triangle Applications: Bearings and Navigation",
+     "summary": "Interpret compass and true bearings; solve navigation, surveying and triangulation problems with right and oblique triangles.",
+     "prereqs": [
+      "PC.6.1",
+      "GE.10.8"
+     ],
+     "aliases": [
+      "bearings",
+      "navigation problems",
+      "real-world triangle problems",
+      "surveying",
+      "directional bearing"
+     ],
+     "file": "precalculus/06-oblique-triangles-and-vectors/PC.6.3_triangle-applications-bearings-and-navigation.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.8",
+       "title": "Applications of Trigonometric Functions",
+       "pdfPage": 654
+      },
+      {
+       "cite": "Dolciani-AT2 §12-8",
+       "title": "Solving General Triangles",
+       "pdfPage": 609
+      },
+      {
+       "cite": "Foerster-AT §15-9",
+       "title": "Real-World Triangle Problems",
+       "pdfPage": 933
+      },
+      {
+       "cite": "Larson-PWL §4.8",
+       "title": "Applications and Models",
+       "pdfPage": 85
+      },
+      {
+       "cite": "Stewart-PC §6.6",
+       "title": "The Law of Cosines",
+       "pdfPage": 563
+      }
+     ]
+    },
+    {
+     "id": "PC.6.4",
+     "title": "Vectors and Their Geometric Representation",
+     "summary": "Vectors as directed segments: magnitude, direction, equal vectors, scalar multiples, head-to-tail and parallelogram addition, resultants.",
+     "prereqs": [
+      "GE.10.8",
+      "A2.12.3"
+     ],
+     "aliases": [
+      "vector operations",
+      "resultant vector",
+      "magnitude and direction",
+      "directed line segments"
+     ],
+     "file": "precalculus/06-oblique-triangles-and-vectors/PC.6.4_vectors-and-their-geometric-representation.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.8 Vectors"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §6.6",
+       "title": "Vectors",
+       "pdfPage": 795
+      },
+      {
+       "cite": "Dolciani-AT2 §14-1",
+       "title": "Vector Operations",
+       "pdfPage": 677
+      },
+      {
+       "cite": "Foerster-AT §15-7",
+       "title": "Vectors",
+       "pdfPage": 916
+      },
+      {
+       "cite": "Kiselev-II Ch. 4 Sec. 1",
+       "title": "Algebraic Operations with Vectors",
+       "pdfPage": 112
+      },
+      {
+       "cite": "Larson-PWL §6.3",
+       "title": "Vectors in the Plane",
+       "pdfPage": 103
+      },
+      {
+       "cite": "Stewart-PC §8.5",
+       "title": "Vectors",
+       "pdfPage": 668
+      }
+     ]
+    },
+    {
+     "id": "PC.6.5",
+     "title": "Vectors in Component Form",
+     "summary": "Component form ⟨a, b⟩ and i, j notation; magnitude, direction angle and unit vectors; resolve a vector into components; add and scale algebraically.",
+     "prereqs": [
+      "PC.6.4",
+      "PC.4.3"
+     ],
+     "aliases": [
+      "vectors in the plane",
+      "resolution into components",
+      "unit vectors",
+      "i and j notation",
+      "component form"
+     ],
+     "file": "precalculus/06-oblique-triangles-and-vectors/PC.6.5_vectors-in-component-form.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.8 Vectors"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §6.6",
+       "title": "Vectors",
+       "pdfPage": 795
+      },
+      {
+       "cite": "Demana-Calc §11.2",
+       "title": "Vectors in the Plane",
+       "pdfPage": 568
+      },
+      {
+       "cite": "Dolciani-AT2 §14-2",
+       "title": "Vectors in the Plane",
+       "pdfPage": 684
+      },
+      {
+       "cite": "Foerster-AT §15-8",
+       "title": "Vectors — Resolution into Components",
+       "pdfPage": 924
+      },
+      {
+       "cite": "Kiselev-II Ch. 4 Sec. 1",
+       "title": "Algebraic Operations with Vectors",
+       "pdfPage": 112
+      },
+      {
+       "cite": "Larson-PWL §6.3",
+       "title": "Vectors in the Plane",
+       "pdfPage": 103
+      },
+      {
+       "cite": "Stewart-ET §12.2",
+       "title": "Vectors",
+       "pdfPage": 871
+      },
+      {
+       "cite": "Stewart-PC §8.5",
+       "title": "Vectors",
+       "pdfPage": 668
+      }
+     ]
+    },
+    {
+     "id": "PC.6.6",
+     "title": "Vector Applications: Forces and Velocities",
+     "summary": "Resultant force, equilibrium, airplane–wind and boat–current problems using components and the laws of sines and cosines.",
+     "prereqs": [
+      "PC.6.5",
+      "PC.6.3"
+     ],
+     "aliases": [
+      "vector applications",
+      "resultant force",
+      "wind and current problems",
+      "equilibrium"
+     ],
+     "file": "precalculus/06-oblique-triangles-and-vectors/PC.6.6_vector-applications-forces-and-velocities.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §6.6",
+       "title": "Vectors",
+       "pdfPage": 795
+      },
+      {
+       "cite": "Dolciani-AT2 §14-1",
+       "title": "Vector Operations",
+       "pdfPage": 677
+      },
+      {
+       "cite": "Foerster-AT §15-8",
+       "title": "Vectors — Resolution into Components",
+       "pdfPage": 924
+      },
+      {
+       "cite": "Foerster-AT §15-9",
+       "title": "Real-World Triangle Problems",
+       "pdfPage": 933
+      },
+      {
+       "cite": "Larson-PWL §6.3",
+       "title": "Vectors in the Plane",
+       "pdfPage": 103
+      },
+      {
+       "cite": "Stewart-PC §8.5",
+       "title": "Vectors",
+       "pdfPage": 668
+      }
+     ]
+    },
+    {
+     "id": "PC.6.7",
+     "title": "The Dot Product and the Angle Between Vectors",
+     "summary": "Compute u·v and use its properties, cos θ = u·v/(|u||v|), and test for orthogonal and parallel vectors.",
+     "prereqs": [
+      "PC.6.5"
+     ],
+     "aliases": [
+      "dot product",
+      "scalar product",
+      "orthogonal vectors",
+      "angle between vectors"
+     ],
+     "file": "precalculus/06-oblique-triangles-and-vectors/PC.6.7_the-dot-product-and-the-angle-between-vectors.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.8 Vectors"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §6.7",
+       "title": "The Dot Product",
+       "pdfPage": 810
+      },
+      {
+       "cite": "Dolciani-AT2 §14-2",
+       "title": "Vectors in the Plane",
+       "pdfPage": 684
+      },
+      {
+       "cite": "Kiselev-II Ch. 4 Sec. 1",
+       "title": "Algebraic Operations with Vectors",
+       "pdfPage": 112
+      },
+      {
+       "cite": "Kiselev-II Ch. 4 Sec. 2",
+       "title": "Applications of Vectors to Geometry",
+       "pdfPage": 122
+      },
+      {
+       "cite": "Larson-PWL §6.4",
+       "title": "Vectors and Dot Products",
+       "pdfPage": 107
+      },
+      {
+       "cite": "Stewart-ET §12.3",
+       "title": "The Dot Product",
+       "pdfPage": 882
+      },
+      {
+       "cite": "Stewart-PC §8.6",
+       "title": "The Dot Product",
+       "pdfPage": 678
+      }
+     ]
+    },
+    {
+     "id": "PC.6.8",
+     "title": "Vector Projections and Work",
+     "summary": "Find proj_v u and decompose u into components parallel and orthogonal to v; work W = F·d.",
+     "prereqs": [
+      "PC.6.7"
+     ],
+     "aliases": [
+      "vector projection",
+      "orthogonal components",
+      "work",
+      "scalar projection"
+     ],
+     "file": "precalculus/06-oblique-triangles-and-vectors/PC.6.8_vector-projections-and-work.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §6.7",
+       "title": "The Dot Product",
+       "pdfPage": 810
+      },
+      {
+       "cite": "Larson-PWL §6.4",
+       "title": "Vectors and Dot Products",
+       "pdfPage": 107
+      },
+      {
+       "cite": "Stewart-ET §12.3",
+       "title": "The Dot Product",
+       "pdfPage": 882
+      },
+      {
+       "cite": "Stewart-PC §8.6",
+       "title": "The Dot Product",
+       "pdfPage": 678
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Polar Coordinates and Complex Numbers",
+   "note": "AP Precalculus Unit 3B. Complex arithmetic in a + bi form is Algebra II.",
+   "folder": "precalculus/07-polar-coordinates-and-complex-numbers",
+   "topics": [
+    {
+     "id": "PC.7.1",
+     "title": "Polar Coordinates",
+     "summary": "Plot points (r, θ) incl. negative r and multiple representations of one point; convert points between polar and rectangular coordinates.",
+     "prereqs": [
+      "PC.4.3"
+     ],
+     "aliases": [
+      "polar plane",
+      "plotting polar points",
+      "polar to rectangular conversion"
+     ],
+     "file": "precalculus/07-polar-coordinates-and-complex-numbers/PC.7.1_polar-coordinates.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.13 Trigonometry and Polar Coordinates"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §6.3",
+       "title": "Polar Coordinates",
+       "pdfPage": 758
+      },
+      {
+       "cite": "Demana-Calc §11.3",
+       "title": "Polar Functions",
+       "pdfPage": 579
+      },
+      {
+       "cite": "Dolciani-AT2 §14-3",
+       "title": "Polar Coordinates",
+       "pdfPage": 693
+      },
+      {
+       "cite": "Larson-PWL §9.5",
+       "title": "Polar Coordinates",
+       "pdfPage": 161
+      },
+      {
+       "cite": "Stewart-ET §10.3",
+       "title": "Polar Coordinates",
+       "pdfPage": 719
+      },
+      {
+       "cite": "Stewart-PC §8.1",
+       "title": "Polar Coordinates",
+       "pdfPage": 635
+      }
+     ]
+    },
+    {
+     "id": "PC.7.2",
+     "title": "Converting Equations Between Polar and Rectangular Form",
+     "summary": "Use x = r cos θ, y = r sin θ, r² = x² + y² and tan θ = y/x to rewrite equations of lines, circles and other curves.",
+     "prereqs": [
+      "PC.7.1",
+      "PC.5.1"
+     ],
+     "aliases": [
+      "polar equations",
+      "rectangular equations",
+      "converting polar equations"
+     ],
+     "file": "precalculus/07-polar-coordinates-and-complex-numbers/PC.7.2_converting-equations-between-polar-and.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.13 Trigonometry and Polar Coordinates"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §6.3",
+       "title": "Polar Coordinates",
+       "pdfPage": 758
+      },
+      {
+       "cite": "Dolciani-AT2 §14-3",
+       "title": "Polar Coordinates",
+       "pdfPage": 693
+      },
+      {
+       "cite": "Larson-PWL §9.5",
+       "title": "Polar Coordinates",
+       "pdfPage": 161
+      },
+      {
+       "cite": "Stewart-ET §10.3",
+       "title": "Polar Coordinates",
+       "pdfPage": 719
+      },
+      {
+       "cite": "Stewart-PC §8.1",
+       "title": "Polar Coordinates",
+       "pdfPage": 635
+      }
+     ]
+    },
+    {
+     "id": "PC.7.3",
+     "title": "Graphs of Polar Equations",
+     "summary": "Graph circles, roses, limaçons, cardioids, lemniscates and spirals using tables and symmetry tests; read r as a function of θ.",
+     "prereqs": [
+      "PC.7.2",
+      "PC.4.6"
+     ],
+     "aliases": [
+      "rose curves",
+      "limaçons",
+      "cardioids",
+      "lemniscates",
+      "polar function graphs"
+     ],
+     "file": "precalculus/07-polar-coordinates-and-complex-numbers/PC.7.3_graphs-of-polar-equations.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.14 Polar Function Graphs"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §6.4",
+       "title": "Graphs of Polar Equations",
+       "pdfPage": 770
+      },
+      {
+       "cite": "Larson-PWL §9.6",
+       "title": "Graphs of Polar Equations",
+       "pdfPage": 163
+      },
+      {
+       "cite": "Stewart-ET §10.3",
+       "title": "Polar Coordinates",
+       "pdfPage": 719
+      },
+      {
+       "cite": "Stewart-PC §8.2",
+       "title": "Graphs of Polar Equations",
+       "pdfPage": 641
+      }
+     ]
+    },
+    {
+     "id": "PC.7.4",
+     "title": "Rates of Change in Polar Functions",
+     "summary": "Relate r increasing/decreasing and positive/negative to distance from the pole; average rate of change of r over a θ-interval; extreme values of r.",
+     "prereqs": [
+      "PC.7.3",
+      "PC.1.2"
+     ],
+     "aliases": [
+      "polar rates of change",
+      "distance from the pole",
+      "average rate of change of polar functions"
+     ],
+     "file": "precalculus/07-polar-coordinates-and-complex-numbers/PC.7.4_rates-of-change-in-polar-functions.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.15 Rates of Change in Polar Functions"
+     ],
+     "sections": []
+    },
+    {
+     "id": "PC.7.5",
+     "title": "Complex Numbers in Trigonometric Form",
+     "summary": "Plot a + bi in the complex plane; modulus and argument; convert between rectangular form and r(cos θ + i sin θ).",
+     "prereqs": [
+      "PC.7.1",
+      "A2.3.4"
+     ],
+     "aliases": [
+      "complex plane",
+      "polar form of a complex number",
+      "trigonometric form",
+      "modulus and argument",
+      "the geometry of complex numbers"
+     ],
+     "file": "precalculus/07-polar-coordinates-and-complex-numbers/PC.7.5_complex-numbers-in-trigonometric-form.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §6.5",
+       "title": "Complex Numbers in Polar Form; DeMoivre’s Theorem",
+       "pdfPage": 782
+      },
+      {
+       "cite": "Dolciani-AT2 §14-4",
+       "title": "The Geometry of Complex Numbers",
+       "pdfPage": 698
+      },
+      {
+       "cite": "Larson-PWL §6.5",
+       "title": "Trigonometric Form of a Complex Number",
+       "pdfPage": 109
+      },
+      {
+       "cite": "Stewart-PC §8.3",
+       "title": "Polar Form of Complex Numbers; De Moivre’s Theorem",
+       "pdfPage": 649
+      }
+     ]
+    },
+    {
+     "id": "PC.7.6",
+     "title": "Multiplying and Dividing Complex Numbers in Trigonometric Form",
+     "summary": "Multiply by multiplying moduli and adding arguments, divide by dividing moduli and subtracting; geometric meaning as rotation and dilation.",
+     "prereqs": [
+      "PC.7.5",
+      "PC.5.5"
+     ],
+     "aliases": [
+      "products of complex numbers in polar form",
+      "quotients in polar form",
+      "cis notation"
+     ],
+     "file": "precalculus/07-polar-coordinates-and-complex-numbers/PC.7.6_multiplying-and-dividing-complex-numbers-in.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §6.5",
+       "title": "Complex Numbers in Polar Form; DeMoivre’s Theorem",
+       "pdfPage": 782
+      },
+      {
+       "cite": "Dolciani-AT2 §14-4",
+       "title": "The Geometry of Complex Numbers",
+       "pdfPage": 698
+      },
+      {
+       "cite": "Larson-PWL §6.5",
+       "title": "Trigonometric Form of a Complex Number",
+       "pdfPage": 109
+      },
+      {
+       "cite": "Stewart-PC §8.3",
+       "title": "Polar Form of Complex Numbers; De Moivre’s Theorem",
+       "pdfPage": 649
+      }
+     ]
+    },
+    {
+     "id": "PC.7.7",
+     "title": "De Moivre's Theorem and Powers of Complex Numbers",
+     "summary": "[r(cos θ + i sin θ)]ⁿ = rⁿ(cos nθ + i sin nθ); compute large powers of complex numbers.",
+     "prereqs": [
+      "PC.7.6"
+     ],
+     "aliases": [
+      "DeMoivre's theorem",
+      "powers of complex numbers"
+     ],
+     "file": "precalculus/07-polar-coordinates-and-complex-numbers/PC.7.7_de-moivre-s-theorem-and-powers-of-complex.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §6.5",
+       "title": "Complex Numbers in Polar Form; DeMoivre’s Theorem",
+       "pdfPage": 782
+      },
+      {
+       "cite": "Dolciani-AT2 §14-5",
+       "title": "De Moivre's Theorem",
+       "pdfPage": 703
+      },
+      {
+       "cite": "Larson-PWL §6.5",
+       "title": "Trigonometric Form of a Complex Number",
+       "pdfPage": 109
+      },
+      {
+       "cite": "Stewart-PC §8.3",
+       "title": "Polar Form of Complex Numbers; De Moivre’s Theorem",
+       "pdfPage": 649
+      }
+     ]
+    },
+    {
+     "id": "PC.7.8",
+     "title": "nth Roots of Complex Numbers",
+     "summary": "Find all n nth roots of a complex number, place them evenly on a circle, and solve xⁿ = c, incl. the roots of unity.",
+     "prereqs": [
+      "PC.7.7"
+     ],
+     "aliases": [
+      "roots of unity",
+      "complex roots",
+      "nth roots of a complex number"
+     ],
+     "file": "precalculus/07-polar-coordinates-and-complex-numbers/PC.7.8_nth-roots-of-complex-numbers.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §6.5",
+       "title": "Complex Numbers in Polar Form; DeMoivre’s Theorem",
+       "pdfPage": 782
+      },
+      {
+       "cite": "Dolciani-AT2 §14-5",
+       "title": "De Moivre's Theorem",
+       "pdfPage": 703
+      },
+      {
+       "cite": "Larson-PWL §6.5",
+       "title": "Trigonometric Form of a Complex Number",
+       "pdfPage": 109
+      },
+      {
+       "cite": "Stewart-PC §8.3",
+       "title": "Polar Form of Complex Numbers; De Moivre’s Theorem",
+       "pdfPage": 649
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Parametric Equations and Vector-Valued Functions",
+   "note": "AP Precalculus Unit 4A.",
+   "folder": "precalculus/08-parametric-equations-and-vector-valued",
+   "topics": [
+    {
+     "id": "PC.8.1",
+     "title": "Parametric Equations",
+     "summary": "Graph curves from x(t), y(t) with tables and orientation; eliminate the parameter to get a rectangular equation; restricted parameter intervals.",
+     "prereqs": [
+      "PC.1.1",
+      "PC.5.1"
+     ],
+     "aliases": [
+      "parametric functions",
+      "eliminating the parameter",
+      "plane curves",
+      "orientation of a curve"
+     ],
+     "file": "precalculus/08-parametric-equations-and-vector-valued/PC.8.1_parametric-equations.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.1 Parametric Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §9.5",
+       "title": "Parametric Equations",
+       "pdfPage": 1037
+      },
+      {
+       "cite": "Demana-Calc §1.4",
+       "title": "Parametric Equations",
+       "pdfPage": 56
+      },
+      {
+       "cite": "Larson-PWL §9.4",
+       "title": "Parametric Equations",
+       "pdfPage": 159
+      },
+      {
+       "cite": "Stewart-ET §10.1",
+       "title": "Curves Defined by Parametric Equations",
+       "pdfPage": 697
+      },
+      {
+       "cite": "Stewart-PC §8.4",
+       "title": "Plane Curves and Parametric Equations",
+       "pdfPage": 659
+      }
+     ]
+    },
+    {
+     "id": "PC.8.2",
+     "title": "Parametric Equations for Planar Motion",
+     "summary": "Model motion with x(t), y(t) incl. projectiles x = v₀t cos θ, y = h + v₀t sin θ − 16t²; find positions, direction and when or where events happen.",
+     "prereqs": [
+      "PC.8.1",
+      "PC.6.5"
+     ],
+     "aliases": [
+      "projectile motion",
+      "parametric functions modeling planar motion",
+      "position as a function of time"
+     ],
+     "file": "precalculus/08-parametric-equations-and-vector-valued/PC.8.2_parametric-equations-for-planar-motion.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.2 Parametric Functions Modeling Planar Motion"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §9.5",
+       "title": "Parametric Equations",
+       "pdfPage": 1037
+      }
+     ]
+    },
+    {
+     "id": "PC.8.3",
+     "title": "Rates of Change for Parametric Functions",
+     "summary": "Average rates of change of x(t) and y(t), the curve's slope as Δy/Δx over a t-interval, and when the particle moves left, right, up or down.",
+     "prereqs": [
+      "PC.8.2",
+      "PC.1.2"
+     ],
+     "aliases": [
+      "parametric rates of change",
+      "horizontal and vertical motion"
+     ],
+     "file": "precalculus/08-parametric-equations-and-vector-valued/PC.8.3_rates-of-change-for-parametric-functions.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.3 Parametric Functions and Rates of Change"
+     ],
+     "sections": []
+    },
+    {
+     "id": "PC.8.4",
+     "title": "Parametrizing Lines, Circles, and Curves",
+     "summary": "Write parametric equations for line segments, circles (x = h + r cos t, y = k + r sin t), graphs y = f(x) and implicit curves; control direction and speed.",
+     "prereqs": [
+      "PC.8.1",
+      "PC.4.3"
+     ],
+     "aliases": [
+      "parametrically defined circles and lines",
+      "parametrization",
+      "parametrization of implicitly defined functions"
+     ],
+     "file": "precalculus/08-parametric-equations-and-vector-valued/PC.8.4_parametrizing-lines-circles-and-curves.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.4 Parametrically Defined Circles and Lines",
+      "AP Precalculus 4.7 Parametrization of Implicitly Defined Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §9.5",
+       "title": "Parametric Equations",
+       "pdfPage": 1037
+      },
+      {
+       "cite": "Demana-Calc §1.4",
+       "title": "Parametric Equations",
+       "pdfPage": 56
+      },
+      {
+       "cite": "Larson-PWL §9.4",
+       "title": "Parametric Equations",
+       "pdfPage": 159
+      },
+      {
+       "cite": "Stewart-ET §10.1",
+       "title": "Curves Defined by Parametric Equations",
+       "pdfPage": 697
+      },
+      {
+       "cite": "Stewart-PC §8.4",
+       "title": "Plane Curves and Parametric Equations",
+       "pdfPage": 659
+      }
+     ]
+    },
+    {
+     "id": "PC.8.5",
+     "title": "Vector-Valued Functions",
+     "summary": "Position vector p(t) = ⟨x(t), y(t)⟩; displacement and average velocity vectors; connection to parametric motion.",
+     "prereqs": [
+      "PC.8.3",
+      "PC.6.5"
+     ],
+     "aliases": [
+      "vector-valued functions",
+      "position vector",
+      "velocity vector"
+     ],
+     "file": "precalculus/08-parametric-equations-and-vector-valued/PC.8.5_vector-valued-functions.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.9 Vector-Valued Functions"
+     ],
+     "sections": []
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Conic Sections in Depth",
+   "note": "Builds on Algebra II's parabolas and origin-centered ellipses and hyperbolas, and Geometry's circles.",
+   "folder": "precalculus/09-conic-sections-in-depth",
+   "topics": [
+    {
+     "id": "PC.9.1",
+     "title": "Implicitly Defined Relations",
+     "summary": "Graph and analyze relations such as x² + y² = 25 or xy = 4 that are not functions; solve for y in pieces; find points where the curve is horizontal or vertical.",
+     "prereqs": [
+      "GE.11.7"
+     ],
+     "aliases": [
+      "implicitly defined functions",
+      "relations that are not functions",
+      "implicit equations"
+     ],
+     "file": "precalculus/09-conic-sections-in-depth/PC.9.1_implicitly-defined-relations.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.5 Implicitly Defined Functions"
+     ],
+     "sections": []
+    },
+    {
+     "id": "PC.9.2",
+     "title": "Ellipses with Center (h, k)",
+     "summary": "Write and graph (x − h)²/a² + (y − k)²/b² = 1 from its features or general form; foci and eccentricity e = c/a; reflective and orbit applications.",
+     "prereqs": [
+      "PC.9.1",
+      "A2.8.2"
+     ],
+     "aliases": [
+      "translated ellipses",
+      "shifted conics",
+      "eccentricity of an ellipse",
+      "ellipses"
+     ],
+     "file": "precalculus/09-conic-sections-in-depth/PC.9.2_ellipses-with-center-h-k.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.6 Conic Sections"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §12.4",
+       "title": "The Ellipse",
+       "pdfPage": 603
+      },
+      {
+       "cite": "Blitzer-PC §9.1",
+       "title": "The Ellipse",
+       "pdfPage": 979
+      },
+      {
+       "cite": "Dolciani-AT2 §9-6",
+       "title": "More on Central Conics",
+       "pdfPage": 450
+      },
+      {
+       "cite": "Foerster-AT §9-3",
+       "title": "Ellipses",
+       "pdfPage": 486
+      },
+      {
+       "cite": "Larson-PWL §9.2",
+       "title": "Ellipses",
+       "pdfPage": 153
+      },
+      {
+       "cite": "Stewart-ET §10.5",
+       "title": "Conic Sections",
+       "pdfPage": 737
+      },
+      {
+       "cite": "Stewart-PC §10.4",
+       "title": "Shifted Conics",
+       "pdfPage": 823
+      }
+     ]
+    },
+    {
+     "id": "PC.9.3",
+     "title": "Hyperbolas with Center (h, k)",
+     "summary": "Write and graph translated hyperbolas from their features or general form; asymptotes, foci and eccentricity; applications such as LORAN.",
+     "prereqs": [
+      "PC.9.2",
+      "A2.8.3"
+     ],
+     "aliases": [
+      "translated hyperbolas",
+      "asymptotes",
+      "eccentricity of a hyperbola",
+      "hyperbolas"
+     ],
+     "file": "precalculus/09-conic-sections-in-depth/PC.9.3_hyperbolas-with-center-h-k.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.6 Conic Sections"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §12.5",
+       "title": "The Hyperbola",
+       "pdfPage": 609
+      },
+      {
+       "cite": "Blitzer-PC §9.2",
+       "title": "The Hyperbola",
+       "pdfPage": 994
+      },
+      {
+       "cite": "Dolciani-AT2 §9-6",
+       "title": "More on Central Conics",
+       "pdfPage": 450
+      },
+      {
+       "cite": "Foerster-AT §9-4",
+       "title": "Hyperbolas",
+       "pdfPage": 495
+      },
+      {
+       "cite": "Larson-PWL §9.3",
+       "title": "Hyperbolas and Rotation of Conics",
+       "pdfPage": 155
+      },
+      {
+       "cite": "Stewart-ET §10.5",
+       "title": "Conic Sections",
+       "pdfPage": 737
+      },
+      {
+       "cite": "Stewart-PC §10.4",
+       "title": "Shifted Conics",
+       "pdfPage": 823
+      }
+     ]
+    },
+    {
+     "id": "PC.9.4",
+     "title": "Classifying Conics from the General Equation",
+     "summary": "Identify a circle, ellipse, parabola, hyperbola or degenerate case from Ax² + Cy² + Dx + Ey + F = 0 and complete the square to graph it.",
+     "prereqs": [
+      "PC.9.3",
+      "A2.8.1"
+     ],
+     "aliases": [
+      "general second-degree equation",
+      "identifying conic sections",
+      "degenerate conics",
+      "introduction to quadratic relations"
+     ],
+     "file": "precalculus/09-conic-sections-in-depth/PC.9.4_classifying-conics-from-the-general-equation.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Dolciani-AT2 §9-6",
+       "title": "More on Central Conics",
+       "pdfPage": 450
+      },
+      {
+       "cite": "Foerster-AT §9-1",
+       "title": "Introduction to Quadratic Relations",
+       "pdfPage": 479
+      },
+      {
+       "cite": "Larson-PWL §9.3",
+       "title": "Hyperbolas and Rotation of Conics",
+       "pdfPage": 155
+      },
+      {
+       "cite": "Stewart-PC §10.4",
+       "title": "Shifted Conics",
+       "pdfPage": 823
+      }
+     ]
+    },
+    {
+     "id": "PC.9.5",
+     "title": "Rotation of Axes",
+     "summary": "Eliminate the xy-term using cot 2θ = (A − C)/B; classify conics by the discriminant B² − 4AC; graph rotated conics.",
+     "prereqs": [
+      "PC.9.4",
+      "PC.5.7"
+     ],
+     "aliases": [
+      "rotation of conics",
+      "xy-term",
+      "quadratic relations with an xy-term",
+      "discriminant B² − 4AC"
+     ],
+     "file": "precalculus/09-conic-sections-in-depth/PC.9.5_rotation-of-axes.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §9.4",
+       "title": "Rotation of Axes",
+       "pdfPage": 1026
+      },
+      {
+       "cite": "Foerster-AT §9-7",
+       "title": "Quadratic Relations — xy-Term",
+       "pdfPage": 513
+      },
+      {
+       "cite": "Larson-PWL §9.3",
+       "title": "Hyperbolas and Rotation of Conics",
+       "pdfPage": 155
+      },
+      {
+       "cite": "Stewart-PC §10.5",
+       "title": "Rotation of Axes",
+       "pdfPage": 833
+      }
+     ]
+    },
+    {
+     "id": "PC.9.6",
+     "title": "Parametric Equations of Conic Sections",
+     "summary": "Parametrize ellipses (x = h + a cos t, y = k + b sin t), hyperbolas (sec t, tan t) and parabolas; convert back with Pythagorean identities.",
+     "prereqs": [
+      "PC.8.4",
+      "PC.9.3"
+     ],
+     "aliases": [
+      "parametric conics",
+      "parametrizing an ellipse",
+      "conic sections parametrically"
+     ],
+     "file": "precalculus/09-conic-sections-in-depth/PC.9.6_parametric-equations-of-conic-sections.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.7 Parametrization of Implicitly Defined Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §1.4",
+       "title": "Parametric Equations",
+       "pdfPage": 56
+      }
+     ]
+    },
+    {
+     "id": "PC.9.7",
+     "title": "Polar Equations of Conics",
+     "summary": "Focus–directrix definition with eccentricity e; r = ed/(1 ± e cos θ) or ed/(1 ± e sin θ); identify and graph; orbit applications.",
+     "prereqs": [
+      "PC.9.4",
+      "PC.7.3"
+     ],
+     "aliases": [
+      "eccentricity",
+      "conics in polar coordinates",
+      "focus-directrix definition of conics"
+     ],
+     "file": "precalculus/09-conic-sections-in-depth/PC.9.7_polar-equations-of-conics.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §9.6",
+       "title": "Conic Sections in Polar Coordinates",
+       "pdfPage": 1047
+      },
+      {
+       "cite": "Larson-PWL §9.7",
+       "title": "Polar Equations of Conics",
+       "pdfPage": 165
+      },
+      {
+       "cite": "Stewart-ET §10.6",
+       "title": "Conic Sections in Polar Coordinates",
+       "pdfPage": 746
+      },
+      {
+       "cite": "Stewart-PC §10.6",
+       "title": "Polar Equations of Conics",
+       "pdfPage": 841
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Systems, Matrices, and Linear Transformations",
+   "note": "AP Precalculus Unit 4B. Matrix operations, determinants, inverses and Cramer's rule are Algebra II.",
+   "folder": "precalculus/10-systems-matrices-and-linear",
+   "topics": [
+    {
+     "id": "PC.10.1",
+     "title": "Partial Fraction Decomposition",
+     "summary": "Decompose P(x)/Q(x) with distinct and repeated linear factors and irreducible quadratic factors; set up and solve for the constants.",
+     "prereqs": [
+      "A1.14.4",
+      "A2.2.1",
+      "A1.8.6"
+     ],
+     "aliases": [
+      "partial fractions",
+      "decomposing rational expressions"
+     ],
+     "file": "precalculus/10-systems-matrices-and-linear/PC.10.1_partial-fraction-decomposition.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §7.3",
+       "title": "Partial Fractions",
+       "pdfPage": 857
+      },
+      {
+       "cite": "Stewart-PC §9.7",
+       "title": "Partial Fractions",
+       "pdfPage": 760
+      }
+     ]
+    },
+    {
+     "id": "PC.10.2",
+     "title": "Systems of Nonlinear Inequalities",
+     "summary": "Graph systems involving quadratic, circular and other nonlinear inequalities; describe the solution region and its corner points.",
+     "prereqs": [
+      "A2.8.4",
+      "A2.2.2"
+     ],
+     "aliases": [
+      "systems of inequalities",
+      "nonlinear inequalities in two variables",
+      "graphing systems of inequalities"
+     ],
+     "file": "precalculus/10-systems-matrices-and-linear/PC.10.2_systems-of-nonlinear-inequalities.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §13.5",
+       "title": "Inequalities of Two Variables",
+       "pdfPage": 676
+      },
+      {
+       "cite": "Blakely-ACA §13.6",
+       "title": "Systems of Inequalities in Two Variables",
+       "pdfPage": 682
+      },
+      {
+       "cite": "Blitzer-PC §7.5",
+       "title": "Systems of Inequalities",
+       "pdfPage": 879
+      },
+      {
+       "cite": "Stewart-PC §9.9",
+       "title": "Systems of Inequalities",
+       "pdfPage": 771
+      }
+     ]
+    },
+    {
+     "id": "PC.10.3",
+     "title": "Matrices as Linear Transformations",
+     "summary": "A 2×2 matrix maps vectors ⟨x, y⟩; matrices for rotations, reflections, dilations and shears; |det A| as the area scale factor.",
+     "prereqs": [
+      "A2.2.4",
+      "A2.2.6",
+      "PC.6.5"
+     ],
+     "aliases": [
+      "linear transformations",
+      "transformation matrices",
+      "rotation matrix",
+      "determinant as area"
+     ],
+     "file": "precalculus/10-systems-matrices-and-linear/PC.10.3_matrices-as-linear-transformations.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.12 Linear Transformations and Matrices"
+     ],
+     "sections": []
+    },
+    {
+     "id": "PC.10.4",
+     "title": "Composition and Inverses of Linear Transformations",
+     "summary": "Composing transformations = multiplying their matrices (order matters); the inverse matrix undoes a transformation; singular matrices collapse the plane.",
+     "prereqs": [
+      "PC.10.3",
+      "A2.2.8"
+     ],
+     "aliases": [
+      "matrices as functions",
+      "composition of transformations",
+      "inverse transformation"
+     ],
+     "file": "precalculus/10-systems-matrices-and-linear/PC.10.4_composition-and-inverses-of-linear.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.13 Matrices as Functions"
+     ],
+     "sections": []
+    },
+    {
+     "id": "PC.10.5",
+     "title": "Transition Matrices and Markov Chains",
+     "summary": "Model changes between states with a transition matrix; predict future and past states with matrix powers and inverses; steady-state vectors.",
+     "prereqs": [
+      "PC.10.4"
+     ],
+     "aliases": [
+      "Markov chains",
+      "transition matrices",
+      "matrices modeling contexts",
+      "steady state"
+     ],
+     "file": "precalculus/10-systems-matrices-and-linear/PC.10.5_transition-matrices-and-markov-chains.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.14 Matrices Modeling Contexts"
+     ],
+     "sections": []
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Sequences and Mathematical Induction",
+   "note": "Sequences, series and the Binomial Theorem are Algebra II.",
+   "folder": "precalculus/11-sequences-and-mathematical-induction",
+   "topics": [
+    {
+     "id": "PC.11.1",
+     "title": "Mathematical Induction",
+     "summary": "Prove statements about all positive integers (sum formulas, divisibility, inequalities) with a base case and an inductive step.",
+     "prereqs": [
+      "A2.9.2"
+     ],
+     "aliases": [
+      "proof by induction",
+      "inductive step",
+      "principle of mathematical induction"
+     ],
+     "file": "precalculus/11-sequences-and-mathematical-induction/PC.11.1_mathematical-induction.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §10.4",
+       "title": "Mathematical Induction",
+       "pdfPage": 1103
+      },
+      {
+       "cite": "Stewart-PC §11.4",
+       "title": "Mathematical Induction",
+       "pdfPage": 884
+      }
+     ]
+    },
+    {
+     "id": "PC.11.2",
+     "title": "Summation Formulas and Finite Differences",
+     "summary": "Use the formulas for Σk, Σk² and Σk³ to evaluate sums; find a polynomial model for a sequence from constant finite differences.",
+     "prereqs": [
+      "PC.11.1",
+      "PC.1.4"
+     ],
+     "aliases": [
+      "sums of powers of integers",
+      "finite differences",
+      "summation formulas"
+     ],
+     "file": "precalculus/11-sequences-and-mathematical-induction/PC.11.2_summation-formulas-and-finite-differences.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Gelfand-Alg §38",
+       "title": "Values of Polynomials, and Interpolation",
+       "pdfPage": 77
+      },
+      {
+       "cite": "Larson-PWL §11.5",
+       "title": "The Area Problem",
+       "pdfPage": 185
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Three-Dimensional Analytic Geometry",
+   "note": "",
+   "folder": "precalculus/12-three-dimensional-analytic-geometry",
+   "topics": [
+    {
+     "id": "PC.12.1",
+     "title": "The Three-Dimensional Coordinate System",
+     "summary": "Plot points in xyz-space; distance and midpoint formulas in 3D; the equation of a sphere; traces in the coordinate planes.",
+     "prereqs": [
+      "GE.1.4"
+     ],
+     "aliases": [
+      "3D coordinates",
+      "xyz-space",
+      "equation of a sphere"
+     ],
+     "file": "precalculus/12-three-dimensional-analytic-geometry/PC.12.1_the-three-dimensional-coordinate-system.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Larson-PWL §10.1",
+       "title": "The Three-Dimensional Coordinate System",
+       "pdfPage": 167
+      },
+      {
+       "cite": "Stewart-ET §12.1",
+       "title": "Three-Dimensional Coordinate Systems",
+       "pdfPage": 865
+      }
+     ]
+    },
+    {
+     "id": "PC.12.2",
+     "title": "Vectors in Space",
+     "summary": "Component form ⟨a, b, c⟩, magnitude, unit vectors, operations and the dot product in three dimensions; parallel and orthogonal vectors.",
+     "prereqs": [
+      "PC.12.1",
+      "PC.6.7"
+     ],
+     "aliases": [
+      "3D vectors",
+      "vectors in three dimensions"
+     ],
+     "file": "precalculus/12-three-dimensional-analytic-geometry/PC.12.2_vectors-in-space.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Larson-PWL §10.2",
+       "title": "Vectors in Space",
+       "pdfPage": 169
+      },
+      {
+       "cite": "Stewart-ET §12.2",
+       "title": "Vectors",
+       "pdfPage": 871
+      }
+     ]
+    },
+    {
+     "id": "PC.12.3",
+     "title": "The Cross Product",
+     "summary": "Compute u × v with a determinant; orthogonality, area of a parallelogram or triangle, and the triple scalar product for volume.",
+     "prereqs": [
+      "PC.12.2",
+      "A2.2.6"
+     ],
+     "aliases": [
+      "cross product",
+      "vector product",
+      "triple scalar product"
+     ],
+     "file": "precalculus/12-three-dimensional-analytic-geometry/PC.12.3_the-cross-product.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Larson-PWL §10.3",
+       "title": "The Cross Product of Two Vectors",
+       "pdfPage": 171
+      },
+      {
+       "cite": "Stewart-ET §12.4",
+       "title": "The Cross Product",
+       "pdfPage": 890
+      }
+     ]
+    },
+    {
+     "id": "PC.12.4",
+     "title": "Equations of Lines and Planes in Space",
+     "summary": "Parametric and symmetric equations of lines; the equation of a plane from a point and a normal vector; angle between planes; point-to-plane distance.",
+     "prereqs": [
+      "PC.12.3",
+      "PC.8.1"
+     ],
+     "aliases": [
+      "equations of lines in space",
+      "equations of planes",
+      "normal vector"
+     ],
+     "file": "precalculus/12-three-dimensional-analytic-geometry/PC.12.4_equations-of-lines-and-planes-in-space.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Larson-PWL §10.4",
+       "title": "Lines and Planes in Space",
+       "pdfPage": 173
+      },
+      {
+       "cite": "Stewart-ET §12.5",
+       "title": "Equations of Lines and Planes",
+       "pdfPage": 899
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

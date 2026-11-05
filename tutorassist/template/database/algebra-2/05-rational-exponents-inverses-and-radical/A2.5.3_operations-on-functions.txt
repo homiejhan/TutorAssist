@@ -1,0 +1,115 @@
+A2.5.3 — Operations on Functions
+Algebra II · Unit 5: Rational Exponents, Inverses, and Radical Functions · Blakely-ACA §9.6 · Larson-PWL §1.5 · Stewart-PC §2.7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.5.3, map: algebra-2, unit: 5, title: Operations on Functions, sources: Blakely-ACA §9.6; Larson-PWL §1.5 (p. 17); Stewart-PC §2.7, standards: TEKS 2A.7I; SAT S8 Nonlinear functions, prereqs: A2.1.2, next: A2.5.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **function** $f$ assigns to each input $x$ in its **domain** exactly one output $f(x)$. Two functions can be combined the way two numbers can (Blakely calls this the **algebra of functions**; Larson, *arithmetic combinations*): the **sum** $f + g$, the **difference** $f - g$, the **product** $fg$, and the **quotient** $f/g$ are new functions whose outputs are computed **pointwise** — at each $x$, operate on the two numbers $f(x)$ and $g(x)$. The domain of a combination is the set of $x$ **common to both domains** (the *intersection* of the domains, Stewart), with one more restriction for a quotient. Adding two graphs by adding their heights at each $x$ is **graphical addition** (Stewart).
+[/box]
+
+[box: Key idea]
+If $f$ and $g$ are functions and $x$ is in the domain of each, then (Blakely's *Operations on Functions*):
+$$(f + g)(x) = f(x) + g(x) \qquad (f - g)(x) = f(x) - g(x)$$
+$$(fg)(x) = f(x)\,g(x) \qquad \left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)},\; g(x) \ne 0$$
+The symbol $(f + g)(3)$ means "the function $f + g$, evaluated at $3$" — that is, $f(3) + g(3)$. Blakely's preferred route is to find the rule for $(f + g)(x)$ once, then substitute; the same answer comes from evaluating $f(3)$ and $g(3)$ separately and adding.
+To combine two functions:
+(1) **Find each function's own domain** (where a radicand is $\ge 0$, where a denominator is $\ne 0$).
+(2) **Form the new rule** by adding, subtracting, multiplying or dividing the expressions, and simplify.
+(3) **State the domain** of the result: every $x$ in *both* original domains — and for a quotient, also throw out every $x$ where the denominator function is $0$.
+From a **table**, operate on the two outputs listed for the same $x$; the combination exists only at $x$-values that appear in both tables. From a **graph**, read $f(x)$ and $g(x)$ off the picture at that $x$ and combine the numbers.
+[/box]
+
+[box gold: The domain comes from the originals, not from the simplified rule]
+$\left(\dfrac{f}{g}\right)(x) = \dfrac{x^2 - 4}{x - 2}$ simplifies to $x + 2$, but $2$ is still **not** in the domain, because $g(2) = 0$. Decide the domain in step (1) and step (3), *before* you simplify — once the expression is simplified, the evidence is gone.
+[/box]
+
+[box gray: Connections]
+Builds on A2.1.2 Parent Functions and Their Characteristics (domains of $\sqrt{x}$ and $1/x$) and on evaluating functions from tables and graphs. Leads to A2.5.4 Composition of Functions, a fifth way to combine functions that is *not* pointwise, and to A2.7.3 Rational Functions, where the quotient of two polynomials gets a graph of its own.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (from rules).** Let $f(x) = x^2 - 3x$ and $g(x) = 2x + 5$. Find $(f + g)(x)$, $(f - g)(x)$, $(fg)(x)$, and $(f - g)(-2)$.
+- **Sum:** $(f + g)(x) = (x^2 - 3x) + (2x + 5) = x^2 - x + 5$.
+- **Difference — subtract the whole of $g$:** $(f - g)(x) = (x^2 - 3x) - (2x + 5) = x^2 - 5x - 5$.
+- **Product:** $(fg)(x) = (x^2 - 3x)(2x + 5) = 2x^3 + 5x^2 - 6x^2 - 15x = 2x^3 - x^2 - 15x$.
+- **Evaluate:** $(f - g)(-2) = (-2)^2 - 5(-2) - 5 = 4 + 10 - 5 = 9$.
+- **Domain:** both are polynomials, defined for every real $x$, so each combination has domain all real numbers.
+- **Check:** compute the other way: $f(-2) = 4 + 6 = 10$ and $g(-2) = 1$, so $f(-2) - g(-2) = 9 \checkmark$; and $(fg)(1) = f(1)g(1) = (-2)(7) = -14$ while $2 - 1 - 15 = -14 \checkmark$
+
+**Example B (domains that shrink).** Let $f(x) = \sqrt{x + 3}$ and $g(x) = \dfrac{1}{x - 1}$. Find $(f + g)(x)$, $\left(\dfrac{f}{g}\right)(x)$ and $\left(\dfrac{g}{f}\right)(x)$, each with its domain.
+- **Own domains first:** $f$ needs $x + 3 \ge 0$, so $x \ge -3$; $g$ needs $x \ne 1$.
+- **Sum:** $(f + g)(x) = \sqrt{x + 3} + \dfrac{1}{x - 1}$, domain $x \ge -3$ and $x \ne 1$ — the overlap of the two domains.
+- **Quotient $f/g$:** dividing by $\frac{1}{x - 1}$ is multiplying by $x - 1$: $\left(\dfrac{f}{g}\right)(x) = (x - 1)\sqrt{x + 3}$. The simplified rule looks fine at $x = 1$, but $g$ itself is undefined there, so the domain is still $x \ge -3$, $x \ne 1$. ($g$ is never $0$, so nothing else is removed.)
+- **Quotient $g/f$:** $\left(\dfrac{g}{f}\right)(x) = \dfrac{1}{(x - 1)\sqrt{x + 3}}$. Now the denominator function $f$ is $0$ at $x = -3$, so remove it: domain $x > -3$, $x \ne 1$.
+- **Check:** $x = 6$ is in every domain: $(f + g)(6) = 3 + \frac{1}{5} = \frac{16}{5}$, $(f/g)(6) = 5 \cdot 3 = 15 = \dfrac{3}{1/5} \checkmark$, $(g/f)(6) = \frac{1}{15} \checkmark$
+
+**Example C (from a table).** Use the table to find $(f + g)(2)$, $(fg)(-1)$, $(g - f)(3)$ and $\left(\dfrac{f}{g}\right)(1)$.
+
+| $x$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $f(x)$ | $4$ | $1$ | $0$ | $1$ | $4$ |
+| $g(x)$ | $2$ | $3$ | $0$ | $-1$ | $5$ |
+
+- **Read, then operate:** $(f + g)(2) = f(2) + g(2) = 1 + (-1) = 0$.
+- **Product:** $(fg)(-1) = f(-1)\,g(-1) = 4 \cdot 2 = 8$.
+- **Difference, in the order written:** $(g - f)(3) = g(3) - f(3) = 5 - 4 = 1$.
+- **Quotient:** $\left(\dfrac{f}{g}\right)(1) = \dfrac{f(1)}{g(1)} = \dfrac{0}{0}$ — undefined; $1$ is not in the domain of $f/g$ because $g(1) = 0$.
+- **Check:** the table's $f$ is $f(x) = (x - 1)^2$: $(2 - 1)^2 = 1$ and $(-1 - 1)^2 = 4$ agree with the entries used $\checkmark$
+
+**Example D (from a graph).** The graphs of $f$ and $g$ are shown. Find $(f + g)(1)$, $(fg)(2)$ and $\left(\dfrac{f}{g}\right)(3)$, then describe the graph of $f + g$.
+
+[graph]
+x: -2 to 5
+y: -3 to 5
+size: small
+y = x - 1 [navy, label: $f$]
+y = -x + 3 [red, label: $g$]
+[/graph]
+
+- **Read the heights at $x = 1$:** $f(1) = 0$ (the navy line crosses the $x$-axis there) and $g(1) = 2$. So $(f + g)(1) = 0 + 2 = 2$.
+- **At $x = 2$:** the lines cross at $(2, 1)$, so $f(2) = g(2) = 1$ and $(fg)(2) = 1$.
+- **At $x = 3$:** $f(3) = 2$ but $g(3) = 0$, so $\left(\dfrac{f}{g}\right)(3)$ is undefined — $3$ is not in the domain of $f/g$.
+- **Graphical addition:** the lines are $f(x) = x - 1$ and $g(x) = -x + 3$, so $(f + g)(x) = 2$ for every $x$: adding the heights always gives $2$. The graph of $f + g$ is the horizontal line $y = 2$.
+- **Check:** at $x = -1$, $f(-1) = -2$ and $g(-1) = 4$; the heights sum to $2 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Taking the domain from the simplified rule.** $\left(\dfrac{f}{g}\right)(x) = \dfrac{x^2 - 1}{x - 1}$ becomes $x + 1$, but $x = 1$ is excluded. Record the domain before you cancel.
+- **Forgetting the quotient's extra exclusion — in both directions.** $f/g$ drops the zeros of $g$; $g/f$ drops the zeros of $f$. In Example B, $g/f$ loses $x = -3$ even though $f + g$ keeps it.
+- **Subtracting only the first term.** $(f - g)(x)$ with $g(x) = 2x + 5$ is $f(x) - 2x - 5$, not $f(x) - 2x + 5$. Put $g(x)$ in parentheses and distribute the minus sign.
+- **Reading $(f + g)(3)$ as $f(3 + g)$.** The $3$ goes into *both* functions: $(f + g)(3) = f(3) + g(3)$. The same for $(fg)(3) = f(3) \cdot g(3)$.
+- **Confusing the product $(fg)(x)$ with the composition $f(g(x))$.** The product multiplies two outputs; $f(g(x))$ feeds one output into the other function (A2.5.4). $(fg)(2)$ in Example D is $1 \cdot 1 = 1$, while $f(g(2)) = f(1) = 0$.
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(d), let $f(x) = 3x - 2$ and $g(x) = x^2 + 1$. For (e)–(f), let $h(x) = \sqrt{x - 2}$ and $k(x) = x - 4$. State the domain where asked.
+(a) Find $(f + g)(x)$ and $(f + g)(-1)$.
+(b) Find $(g - f)(x)$ and $(g - f)(2)$.
+(c) Find $(fg)(x)$ and $(fg)(2)$.
+(d) Find $\left(\dfrac{f}{g}\right)(x)$ and its domain.
+(e) Find $(h + k)(x)$ and $\left(\dfrac{h}{k}\right)(x)$, each with its domain.
+(f) Find $\left(\dfrac{k}{h}\right)(x)$ and its domain.
+(g) From the table, find $(p + q)(2)$, $(pq)(0)$, $(q - p)(3)$, and $\left(\dfrac{p}{q}\right)(1)$.
+
+| $x$ | $0$ | $1$ | $2$ | $3$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $p(x)$ | $5$ | $2$ | $-1$ | $0$ |
+| $q(x)$ | $-2$ | $0$ | $3$ | $4$ |
+
+(h) A club sells $x$ T-shirts. Its revenue is $R(x) = 18x$ dollars and its cost is $C(x) = 7x + 330$ dollars. Write the profit function $P = R - C$, find $P(50)$, and find the number of shirts at which the club breaks even ($P(x) = 0$).
+
+Answer Key
+
+4. (a) $(f + g)(x) = 3x - 2 + x^2 + 1 = x^2 + 3x - 1$; $(f + g)(-1) = 1 - 3 - 1 = -3$. Check: $f(-1) + g(-1) = -5 + 2 = -3 \checkmark$ **Answer:** $x^2 + 3x - 1$; $-3$
+  (b) $(g - f)(x) = x^2 + 1 - (3x - 2) = x^2 - 3x + 3$; $(g - f)(2) = 4 - 6 + 3 = 1$. Check: $g(2) - f(2) = 5 - 4 = 1 \checkmark$ **Answer:** $x^2 - 3x + 3$; $1$
+  (c) $(fg)(x) = (3x - 2)(x^2 + 1) = 3x^3 - 2x^2 + 3x - 2$; $(fg)(2) = 24 - 8 + 6 - 2 = 20$. Check: $f(2)g(2) = 4 \cdot 5 = 20 \checkmark$ **Answer:** $3x^3 - 2x^2 + 3x - 2$; $20$
+  (d) $\left(\dfrac{f}{g}\right)(x) = \dfrac{3x - 2}{x^2 + 1}$. Both domains are all reals and $x^2 + 1 \ge 1$ is never $0$. **Answer:** domain all real numbers
+  (e) Domain of $h$: $x \ge 2$; of $k$: all reals. $(h + k)(x) = \sqrt{x - 2} + x - 4$, domain $x \ge 2$. $\left(\dfrac{h}{k}\right)(x) = \dfrac{\sqrt{x - 2}}{x - 4}$, domain $x \ge 2$ and $x \ne 4$ (since $k(4) = 0$). **Answer:** $[2, \infty)$; $[2, 4) \cup (4, \infty)$
+  (f) $\left(\dfrac{k}{h}\right)(x) = \dfrac{x - 4}{\sqrt{x - 2}}$; the denominator $h$ is $0$ at $x = 2$, so the domain is $x > 2$. **Answer:** $(2, \infty)$
+  (g) $(p + q)(2) = -1 + 3 = 2$; $(pq)(0) = 5(-2) = -10$; $(q - p)(3) = 4 - 0 = 4$; $\left(\dfrac{p}{q}\right)(1) = \dfrac{2}{0}$ is undefined ($q(1) = 0$, so $1$ is not in the domain of $p/q$). **Answer:** $2$; $-10$; $4$; undefined
+  (h) $P(x) = R(x) - C(x) = 18x - (7x + 330) = 11x - 330$. $P(50) = 550 - 330 = 220$ dollars. Break-even: $11x - 330 = 0 \Rightarrow x = 30$ shirts. Check: $R(30) = 540 = C(30) = 210 + 330 \checkmark$ **Answer:** $P(x) = 11x - 330$; $P(50) = \$220$; $30$ shirts

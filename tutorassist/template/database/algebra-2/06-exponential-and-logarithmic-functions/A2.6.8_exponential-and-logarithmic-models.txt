@@ -1,0 +1,96 @@
+A2.6.8 — Exponential and Logarithmic Models
+Algebra II · Unit 6: Exponential and Logarithmic Functions · Foerster-AT §6-14 · Blakely-ACA §11.6 · Blitzer-PC §3.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.6.8, map: algebra-2, unit: 6, title: Exponential and Logarithmic Models, sources: Foerster-AT §6-14 (pp. 300–322; Example and Problems 15 and 21); Blakely-ACA §11.6; Blitzer-PC §3.5 (exponential regression); Larson-PWL §3.5, standards: AP Precalculus 2.5; TEKS 2A.5B; TEKS 2A.5D; TEKS 2A.8A; TEKS 2A.8B; TEKS 2A.8C, prereqs: A2.6.6; A2.6.7, next: A2.7.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **mathematical model** is a function chosen to describe a real-world relationship; its **particular equation** (Foerster) is the general form with the constants found from the given data. Exponential functions model situations with the **add-multiply property** — add a constant to $t$ and $y$ is *multiplied* by a constant (Foerster §6-13). Two equivalent forms: Foerster's $y = a \cdot b^t$ and Blakely's **exponential growth and decay model** $y = Ce^{kt}$ ($C$ the original amount, $k$ the continuous rate; $b = e^k$). The **doubling time** of a growing quantity is the time for it to double; the **half-life** of a decaying one is the time for half of it to remain. **Newton's Law of Cooling**: the *difference* between an object's temperature and the surrounding temperature decreases exponentially, $T = T_s + D_0 e^{-kt}$ (Blakely), where $T_s$ is the surroundings and $D_0$ the initial difference. The **pH** of a solution is $\text{pH} = -\log[\text{H}^+]$, with $[\text{H}^+]$ the hydrogen-ion concentration in moles per liter. **Exponential regression** is a calculator's least-squares fit of $y = a \cdot b^x$ to a data set (Blitzer); the closer its **correlation coefficient** $r$ is to $\pm 1$, the better the fit.
+[/box]
+
+[box: Key idea]
+Every model in this lesson is handled with the same four moves (Foerster's Bacteria Problem):
+(1) **Name the variables** and write the general equation, $y = a \cdot b^t$ (or $y = Ce^{kt}$), with $t = 0$ at the first data point.
+(2) **Find the particular equation** from two ordered pairs: $(0, a)$ gives $a$ directly; the second pair gives $b^t = \frac{y}{a}$, and raising to the $\frac{1}{t}$ power gives $b$. (For $Ce^{kt}$, take $\ln$ instead: $k = \frac{1}{t}\ln\frac{y}{C}$.) Store $b$ unrounded.
+(3) **Predict $y$ from $t$:** substitute. **Predict $t$ from $y$:** divide by $a$, then take the log of each member (A2.6.6).
+(4) **Check** that the prediction is reasonable — between the data points if $t$ is, past them in the right direction if not.
+**The standard models** (Blakely §11.6):
+- *Compound interest:* $A = P\left(1 + \frac{r}{n}\right)^{nt}$ or $A = Pe^{rt}$. **Doubling time:** set $A = 2P$; $P$ cancels, so the time does not depend on the amount: continuous compounding gives $t = \frac{\ln 2}{r}$.
+- *Half-life $h$:* after every $h$ units of time the amount halves, so $y = C\left(\frac{1}{2}\right)^{t/h}$ — the base is $\frac{1}{2}$ and the exponent counts how many half-lives have passed.
+- *Newton's Law of Cooling:* model the **difference** $D = T - T_s$ as $D = D_0 e^{-kt}$; find $k$ from one later reading; add $T_s$ back at the end (Foerster: "Don't forget to add room temperature").
+- *pH:* $\text{pH} = -\log[\text{H}^+]$, so $[\text{H}^+] = 10^{-\text{pH}}$; one pH unit is a factor of $10$ in concentration.
+**Fitting data.** With more than two data points, no single exponential passes through all of them. Enter the data in the calculator's statistics lists and choose **ExpReg**: it returns $a$ and $b$ for the best-fitting $y = a \cdot b^x$ (it fits a line to $(x, \ln y)$), plus $r$. Use the model to predict, and judge it by $r$ and by how closely it reproduces the table.
+[/box]
+
+[box gold: Which "rate" is it?]
+$y = 2000(1.5)^t$ grows $50\%$ per unit time; $y = 2000e^{0.405t}$ is the same function ($e^{0.405} = 1.5$) with a *continuous* rate of $40.5\%$. And a half-life of $8$ days does **not** mean $\frac{1}{16}$ is lost per day: after $4$ days $\left(\frac{1}{2}\right)^{4/8} \approx 0.707$ remains, not $0.75$. Read the base and the exponent, not the words.
+[/box]
+
+[box gray: Connections]
+Builds on A2.6.6 Solving Exponential Equations (every "when?" question), A2.6.7 Solving Logarithmic Equations (pH, decibels) and A2.6.2 The Natural Base $e$ (continuous compounding). Leads to A2.7.1 and the rational models that follow, to A2.11's regression work, and to the differential equation $y' = ky$ in calculus, which explains why $Ce^{kt}$ appears everywhere.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (particular equation from two points; predicting both ways).** A bacteria culture has $1500$ cells per mL when first counted and $2400$ two hours later. Assuming exponential growth, find the particular equation, predict the count after $5$ hours, and find when the count reaches $10{,}000$.
+- **Variables and general equation:** $B = a \cdot b^t$, $t$ in hours since the first count; data $(0, 1500)$ and $(2, 2400)$.
+- **Find $a$ and $b$:** $a = 1500$. Then $2400 = 1500\,b^2$, so $b^2 = 1.6$ and $b = 1.6^{1/2} \approx 1.26491$ (store it). Equation: $B = 1500(1.26491)^t$.
+- **Predict $B$ at $t = 5$:** $1500(1.26491)^5 \approx 4857$ cells per mL.
+- **Predict $t$ for $B = 10{,}000$:** $1.26491^t = \frac{10000}{1500} = 6.6667$; $t\ln 1.26491 = \ln 6.6667$; $t = \dfrac{\ln 6.6667}{\ln 1.26491} \approx 8.07$ hours.
+- **Check:** the count multiplies by $1.6$ every $2$ hours: $1500 \to 2400 \to 3840 \to 6144 \to 9830$ at $t = 8$, so $10{,}000$ just after $8$ hours is right $\checkmark$
+
+**Example B (doubling time).** \$3000 is invested at $4.5\%$ per year. How long until it doubles if compounded (i) monthly, (ii) continuously?
+- **(i) Set $A = 2P$:** $2(3000) = 3000\left(1 + \frac{0.045}{12}\right)^{12t}$, so $2 = (1.00375)^{12t}$ — the \$3000 cancels.
+- **Log both sides:** $\ln 2 = 12t\ln 1.00375$, so $t = \dfrac{\ln 2}{12\ln 1.00375} \approx 15.43$ years.
+- **(ii) Continuous:** $2 = e^{0.045t}$, so $t = \dfrac{\ln 2}{0.045} \approx 15.40$ years.
+- **Check:** the "rule of 70": $70 \div 4.5 \approx 15.6$ years — close $\checkmark$. Continuous compounding is slightly faster, as it should be.
+
+**Example C (half-life).** Iodine-131 has a half-life of $8$ days. A sample contains $50$ mg. How much remains after $20$ days, and when will only $5$ mg remain?
+- **Model:** $y = 50\left(\frac{1}{2}\right)^{t/8}$, $t$ in days.
+- **After 20 days:** $t/8 = 2.5$ half-lives: $y = 50(0.5)^{2.5} \approx 50(0.17678) \approx 8.84$ mg.
+- **When $y = 5$:** $\left(\frac{1}{2}\right)^{t/8} = 0.1$; $\dfrac{t}{8}\ln 0.5 = \ln 0.1$; $t = \dfrac{8\ln 0.1}{\ln 0.5} \approx 8(3.3219) \approx 26.6$ days.
+- **Check:** $20$ days is between $2$ half-lives ($12.5$ mg) and $3$ ($6.25$ mg), and $8.84$ is between them $\checkmark$; $5$ mg is a bit less than $6.25$, so a bit more than $24$ days $\checkmark$
+
+**Example D (Newton's Law of Cooling).** Tea at $90°$C is left in a $22°$C room; after $5$ minutes it is $70°$C. Find the cooling model and the time when the tea reaches $50°$C.
+- **Model the difference:** $D_0 = 90 - 22 = 68$; after $5$ min, $D = 70 - 22 = 48$. So $48 = 68e^{-5k}$.
+- **Find $k$:** $e^{-5k} = \frac{48}{68}$; $-5k = \ln\frac{48}{68}$; $k = -\frac{1}{5}\ln\frac{48}{68} \approx 0.06966$. Model: $T = 22 + 68e^{-0.06966t}$.
+- **When $T = 50$:** $D = 28$: $28 = 68e^{-0.06966t}$; $t = \dfrac{\ln(68/28)}{0.06966} \approx 12.7$ minutes.
+- **Check:** at $t = 10$ the model gives $22 + 68e^{-0.6966} \approx 55.9°$C — between $70°$ (at $5$ min) and $50°$ (at $12.7$ min) $\checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Modeling the temperature instead of the difference.** In Newton's law the exponential decays toward the room temperature, not toward $0$. Work with $D = T - T_s$, then add $T_s$ back.
+- **Using the half-life as the time unit in the wrong place.** The exponent is $\frac{t}{h}$ — the *number* of half-lives — so after $20$ days with $h = 8$ the exponent is $2.5$, not $20$ and not $\frac{8}{20}$.
+- **Rounding $b$ (or $k$) early.** $b = 1.26491\ldots$ rounded to $1.26$ gives $4764$ instead of $4857$ in Example A. Store the full value (Foerster: "store it, without round-off").
+- **Solving for $t$ before isolating the power.** In $10000 = 1500(1.26491)^t$, divide by $1500$ *first*, then take logs; $\log(1500 \cdot 1.26491^t)$ is not $1500\,t\log 1.26491$.
+- **Treating a regression model as exact.** ExpReg's $y = 11.9(1.50)^x$ does not pass through every data point; report $r$ and the fit, and don't extrapolate far beyond the data.
+[/box]
+
+Section 4. **Practice**
+
+Round money to the cent, times to the nearest tenth, and other answers to three significant figures unless told otherwise.
+(a) A town had $8200$ people in a census and $9700$ four years later. Assuming exponential growth, find the particular equation $P = a \cdot b^t$ ($t$ in years since the first census), predict the population after $10$ years, and find when it reaches $15{,}000$.
+(b) How long does money take to double at $6\%$ compounded quarterly? How long to triple at $5\%$ compounded continuously?
+(c) Carbon-14 has a half-life of $5730$ years. A bone fragment has $35\%$ of its original carbon-14. How old is it?
+(d) A radioactive sample decays from $80$ mg to $20$ mg in $60$ years. Find its half-life, then the amount left after $100$ years.
+(e) Soup at $95°$C sits in a $21°$C kitchen; after $8$ minutes it is $71°$C. Find $k$ in $T = 21 + 74e^{-kt}$ and the time for the soup to reach $45°$C.
+(f) Find the hydrogen-ion concentration of vinegar, pH $2.9$; then find the pH of a solution with $[\text{H}^+] = 4.0 \times 10^{-8}$ moles per liter, and say whether it is acidic (pH below 7) or basic.
+(g) Lemon juice has pH about $2$ and black coffee about $5$. By what factor is the hydrogen-ion concentration of lemon juice greater than that of coffee?
+(h) The table gives the number of users of an app (thousands) $t$ months after launch. Use exponential regression to find a model $y = a \cdot b^t$ (three significant figures), report $r$, and predict the number of users at $t = 6$.
+
+| $t$ (months) | $0$ | $1$ | $2$ | $3$ | $4$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| users (thousands) | $12$ | $18$ | $26$ | $40$ | $61$ |
+
+Answer Key
+
+4. (a) $a = 8200$; $9700 = 8200\,b^4 \Rightarrow b = \left(\frac{9700}{8200}\right)^{1/4} \approx 1.04289$ (about $4.29\%$ growth per year). $P(10) = 8200(1.04289)^{10} \approx 12{,}480$. $15000 = 8200\,b^t \Rightarrow t = \dfrac{\ln(15000/8200)}{\ln 1.04289} \approx 14.4$ years. Check: $8200 \times 1.1829^{2.5} \approx 12{,}480$ at $t = 10$ ($2.5$ four-year periods) $\checkmark$ **Answer:** $P = 8200(1.0429)^t$; about $12{,}480$; about $14.4$ years
+  (b) Double: $2 = (1.015)^{4t} \Rightarrow t = \dfrac{\ln 2}{4\ln 1.015} \approx 11.6$ years. Triple: $3 = e^{0.05t} \Rightarrow t = \dfrac{\ln 3}{0.05} \approx 22.0$ years. Check: rule of 70 gives $70/6 \approx 11.7$ $\checkmark$ **Answer:** $11.6$ years; $22.0$ years
+  (c) $0.35 = \left(\frac{1}{2}\right)^{t/5730} \Rightarrow \dfrac{t}{5730} = \dfrac{\ln 0.35}{\ln 0.5} \approx 1.515 \Rightarrow t \approx 8680$ years. Check: $1.5$ half-lives leaves $0.5^{1.5} \approx 0.354 \checkmark$ **Answer:** about $8680$ years
+  (d) $80 \to 20$ is two halvings in $60$ years, so the half-life is $30$ years. After $100$ years: $80\left(\frac{1}{2}\right)^{100/30} = 80(0.5)^{3.333} \approx 7.94$ mg. Check: $3$ half-lives ($90$ yr) leave $10$ mg; $100$ yr leaves a little less $\checkmark$ **Answer:** $h = 30$ years; about $7.94$ mg
+  (e) $D_0 = 74$; at $t = 8$, $D = 50$: $50 = 74e^{-8k} \Rightarrow k = -\frac{1}{8}\ln\frac{50}{74} \approx 0.0490$. For $T = 45$, $D = 24$: $t = \dfrac{\ln(74/24)}{0.0490} \approx 23.0$ minutes. Check: at $t = 16$, $T = 21 + 74(50/74)^2 \approx 54.8°$, between $71°$ and $45°$ $\checkmark$ **Answer:** $k \approx 0.0490$; about $23.0$ minutes
+  (f) $[\text{H}^+] = 10^{-2.9} \approx 1.26 \times 10^{-3}$ mol/L. $\text{pH} = -\log(4.0 \times 10^{-8}) = -(\log 4.0 - 8) \approx 7.40$: basic (above 7). **Answer:** $1.26 \times 10^{-3}$ mol/L; pH $7.40$, basic
+  (g) $[\text{H}^+] = 10^{-\text{pH}}$: $\dfrac{10^{-2}}{10^{-5}} = 10^{3} = 1000$. Each pH unit is a factor of $10$. **Answer:** $1000$ times
+  (h) ExpReg on the five points gives $a \approx 11.9$, $b \approx 1.50$, $r \approx 0.9996$: $y \approx 11.9(1.50)^t$ — about $50\%$ growth per month. At $t = 6$: $11.9(1.50)^6 \approx 135$ thousand users. Check: the model reproduces the table closely ($t = 4$: $11.9(1.5)^4 \approx 60.2$ versus $61$) $\checkmark$ **Answer:** $y \approx 11.9(1.50)^t$; $r \approx 0.9996$; about $135{,}000$ users

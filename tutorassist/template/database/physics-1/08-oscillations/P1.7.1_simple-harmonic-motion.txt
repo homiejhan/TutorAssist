@@ -1,0 +1,151 @@
+P1.7.1 — Simple Harmonic Motion
+AP Physics 1 · Unit 8: Oscillations · no textbook uploaded (College Board CED 7.1)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.7.1, map: physics-1, unit: 8, title: Simple Harmonic Motion, sources: none uploaded; CED 7.1, standards: CED 7.1, prereqs: P1.2.11; P1.2.5, next: P1.7.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Periodic motion** is motion that repeats itself, the same way, over and over in equal time intervals. One complete repeat is a **cycle** (an **oscillation**).
+The **equilibrium position** is the location where the net force on the object is zero. We put the origin there, so $x = 0$ means "at equilibrium."
+The **displacement from equilibrium**, $\Delta x$ (written simply $x$ once equilibrium is the origin), says how far the object is from equilibrium and which way: positive on one side, negative on the other.
+A **restoring force** is a force that always points back toward the equilibrium position, opposite to the displacement.
+**Simple harmonic motion (SHM)** is the periodic motion produced when the restoring force has a magnitude **proportional** to the displacement: twice as far from equilibrium means twice the restoring force.
+The **amplitude** $A$ is the maximum displacement from equilibrium. It is a distance, so it is always positive; the object moves between $x = +A$ and $x = -A$. These two ends are the **turning points**.
+An **ideal spring** has negligible mass and obeys Hooke's law, $|F_s| = k|\Delta x|$, with **spring constant** $k$ in N/m (from P1.2.11). A **simple pendulum** is a small, heavy **bob** on a light string of length $\ell$.
+[/box]
+
+[box: Key idea]
+Pull an object away from a stable equilibrium and let go. A restoring force pulls it back; it speeds up, overshoots, and is pulled back again from the other side. That back-and-forth is an oscillation. When the restoring force grows in exact proportion to the displacement, the oscillation is simple harmonic:
+$$F_s = -k\,\Delta x$$
+The minus sign is the word "restoring": the force is opposite to the displacement. Newton's second law then gives the acceleration, which is also proportional to $\Delta x$ and opposite to it:
+$$a = \frac{F_{\text{net}}}{m} = -\frac{k}{m}\,\Delta x$$
+So the force and the acceleration are **largest** (magnitude $kA$ and $kA/m$) at the turning points and **zero** at equilibrium. To decide whether a system is simple harmonic:
+(1) Find the equilibrium position, where $\Sigma F = 0$.
+(2) Displace the object a distance $\Delta x$ and find the net force on it.
+(3) If $F_{\text{net}} = -(\text{constant}) \cdot \Delta x$ for every small displacement, the motion is SHM, and the constant plays the role of $k$. If the force is constant in size, or grows faster or slower than $\Delta x$, the motion may still be periodic, but it is **not** simple harmonic.
+[/box]
+
+[box: The pendulum and the small-angle rule]
+For a bob pulled aside by an angle $\theta$, the string force $F_T$ has no component along the arc, and the component of gravity along the arc is $F_g \sin\theta = mg\sin\theta$, pointing back toward the bottom. For **small angles** (about $15^\circ$ or less), $\sin\theta \approx \theta$ with $\theta$ in radians, and the arc displacement is $s = \ell\theta$, so
+$$F_{\text{restoring}} \approx -\frac{mg}{\ell}\,s$$
+— proportional to the displacement, with $mg/\ell$ in the role of $k$. A pendulum is simple harmonic only for small swings.
+[/box]
+
+[diagram]
+size: small
+pendulum B from (0, 4) length 3 angle 20 [label: $\theta$, swing]
+force on B down length 1.2 label $F_g$
+force on B toward pivot length 1.1 label $F_T$
+force on B dir 200 length 0.9 label $F_g\sin\theta$ [red, dashed]
+[/diagram]
+
+[diagram]
+size: medium
+wall at x = 0
+ground
+block A [width 0.08 height 0.06] at (0.42, 0) [label: $m$]
+spring A to wall [label: $k$]
+segment (0.30, 0.075) to (0.30, 0.11) [dashed]
+segment (0.42, 0.075) to (0.42, 0.11) [dashed]
+text (0.30, 0.13) $x = 0$
+text (0.42, 0.13) $x = +A$
+[/diagram]
+
+[box gold: Where the force is biggest]
+At a turning point the object is momentarily at rest, but the restoring force is at its **maximum**, $kA$. At equilibrium the object moves fastest, but the force is **zero**. Speed and force are not "big together."
+[/box]
+
+[box gray: Connections]
+Builds on P1.2.11 Spring Forces and Hooke's Law ($|F_s| = k|\Delta x|$) and P1.2.5 Newton's Second Law ($a = F_{\text{net}}/m$).
+Leads to P1.7.2 Period and Frequency of Oscillators, P1.7.3 Representing and Analyzing SHM (graphs of $x$, $v$, $a$) and P1.7.4 Energy of Simple Harmonic Oscillators.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a block on a horizontal spring).** A $0.40$ kg block on a frictionless floor is attached to a spring with $k = 50$ N/m (the picture above). It is pulled $0.12$ m to the right of equilibrium and released. Take right as positive. Find the amplitude, and the force and acceleration at release, at $x = -0.050$ m, and at equilibrium.
+- **Amplitude:** it is released from rest at $0.12$ m, so it turns around there: $A = 0.12$ m.
+- **At release ($x = +0.12$ m):**
+  $$F_s = -kx = -(50)(0.12) = -6.0 \text{ N}, \qquad a = \frac{F_s}{m} = \frac{-6.0}{0.40} = -15 \text{ m/s}^2$$
+  The force is $6.0$ N to the left and the acceleration is $15$ m/s² to the left, back toward equilibrium. Vertically, $F_N = F_g = mg = 3.9$ N cancel.
+- **At $x = -0.050$ m:** $F_s = -(50)(-0.050) = +2.5$ N (right) and $a = 2.5/0.40 = +6.25 \approx 6.3$ m/s² (right).
+- **At $x = 0$:** $F_s = 0$ and $a = 0$, even though this is where the block moves fastest.
+- **Check:** for SHM, $a/x = -k/m = -125$ s⁻² at every position: $-15/0.12 = -125$ ✓ and $6.25/(-0.050) = -125$ ✓.
+
+The free-body diagram at release (arrows to scale):
+
+[diagram]
+fbd: on
+size: small
+ground
+block A on ground at x = 3
+force on A left length 1.5 label $F_s = 6.0$ N
+force on A up length 0.98 label $F_N$
+force on A down length 0.98 label $F_g$
+[/diagram]
+
+**Example B (is it simple harmonic?).** Each table gives the net horizontal force on an object at several displacements from its equilibrium position. Which system is simple harmonic?
+
+| $x$ (m) | $0.02$ | $0.04$ | $0.06$ | $0.08$ |
+|:---:|:---:|:---:|:---:|:---:|
+| System 1: $F_{\text{net}}$ (N) | $-0.30$ | $-0.60$ | $-0.90$ | $-1.20$ |
+| System 2: $F_{\text{net}}$ (N) | $-0.50$ | $-0.50$ | $-0.50$ | $-0.50$ |
+
+- **System 1:** the ratio $F/x$ is $-0.30/0.02 = -15$ N/m in every column. The force is restoring and proportional to $x$, with $k = 15$ N/m. **SHM.**
+- **System 2:** the force is restoring (negative for positive $x$) but the same size at every displacement, like a ball rolling back and forth in a V-shaped trough. It is periodic but **not** SHM.
+- **Check:** doubling $x$ from $0.02$ to $0.04$ m doubles System 1's force ✓ but leaves System 2's unchanged.
+
+**Example C (a vertical spring: equilibrium is not the natural length).** A $0.25$ kg mass hangs at rest from a spring with $k = 20$ N/m. It is then pulled down $0.050$ m and released.
+- **Find equilibrium:** at rest, $\Sigma F = 0$, so the spring is stretched $d$ with $kd = mg$:
+  $$d = \frac{mg}{k} = \frac{(0.25)(9.8)}{20} = 0.1225 \approx 0.12 \text{ m}$$
+- **Amplitude:** displacements are measured from this stretched equilibrium, so $A = 0.050$ m.
+- **Net force at the lowest point:** the spring is stretched $d + 0.050 = 0.1725$ m, so it pulls up with $(20)(0.1725) = 3.45$ N, while $F_g = 2.45$ N pulls down. $F_{\text{net}} = 3.45 - 2.45 = 1.0$ N, upward.
+- **Check:** $k \cdot (0.050 \text{ m}) = 1.0$ N ✓. Measured from the new equilibrium, the net force is still $-k\,\Delta y$, so a vertical spring is simple harmonic with the same $k$; gravity only moves the center of the motion.
+
+**Example D (a pendulum: small vs large angles).** A $0.50$ kg bob hangs on a $1.2$ m string. Compare the true restoring force $mg\sin\theta$ with the SHM value $mg\theta$ at $8^\circ$ and at $45^\circ$.
+- **At $8^\circ$:** $\theta = 8 \cdot \pi/180 = 0.1396$ rad. $mg\sin\theta = (4.9)(0.1392) = 0.682$ N and $mg\theta = (4.9)(0.1396) = 0.684$ N — within $0.4\%$.
+- **At $45^\circ$:** $\theta = 0.785$ rad. $mg\sin\theta = 3.46$ N but $mg\theta = 3.85$ N — about $11\%$ apart.
+- **Conclusion:** at $8^\circ$ the force is proportional to displacement (SHM, with $k_{\text{eff}} = mg/\ell = 4.08$ N/m); at $45^\circ$ it is not.
+- **Check:** at $8^\circ$, $s = \ell\theta = 0.168$ m and $k_{\text{eff}}s = (4.08)(0.168) = 0.684$ N ✓, the same as $mg\theta$.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Measuring displacement from the wrong place.** $\Delta x$ is measured from equilibrium — not from the wall, the floor, or (for a hanging spring) the spring's natural length. Find equilibrium first.
+- **"It's at rest, so the force is zero."** At a turning point $v = 0$ but the restoring force and acceleration are at their maximum. Zero velocity is not zero acceleration.
+- **Calling every oscillation SHM.** Periodic is not enough: the restoring force must be proportional to the displacement. A ball bouncing on a floor, a V-shaped track and a wide-swinging pendulum are periodic but not simple harmonic.
+- **Dropping the minus sign.** A positive displacement gives a negative force and a negative acceleration. Keep the sign, or state the direction in words.
+- **Using degrees in $\sin\theta \approx \theta$.** The small-angle rule works only with $\theta$ in radians.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8$ m/s² and take right (or up) as positive. Show your reasoning.
+(a) A $2.0$ kg cart on a frictionless track is attached to a spring with $k = 80$ N/m. It is pulled $0.15$ m to the left of equilibrium and released. Find the amplitude, and the force and acceleration of the cart at release (size and direction).
+(b) For the cart in (a), find the force and acceleration when the cart is $0.060$ m to the right of equilibrium, and when it passes through equilibrium.
+(c) Draw a free-body diagram of the cart in (a) at the instant it is released.
+(d) A device's net force is measured at four displacements: $x = -0.10, -0.05, 0.05, 0.10$ m give $F = 0.80, 0.40, -0.40, -0.80$ N. Is its motion simple harmonic? If so, what is its effective spring constant?
+(e) A $0.30$ kg mass hangs at rest from a spring with $k = 12$ N/m. Find how far the spring is stretched. The mass is then lifted $0.040$ m above equilibrium and released. Find the amplitude and the net force on the mass at release.
+(f) A block on a spring is released from $x = +A$. **(i)** If the displacement is tripled, by what factor does the restoring force change? **(ii)** At the same displacement, a block with twice the mass is attached to the same spring. By what factor does the acceleration change?
+(g) Which of these move in simple harmonic motion: **(i)** a mass bobbing on a vertical spring; **(ii)** a pendulum swinging through $5^\circ$; **(iii)** a ball bouncing elastically on a hard floor; **(iv)** a ball rolling back and forth in a V-shaped trough?
+(h) A student claims that a pendulum released from $60^\circ$ moves in simple harmonic motion because it swings back and forth with a steady rhythm. Do you agree? Justify your answer by comparing the restoring force with the SHM model at $60^\circ$.
+
+Answer Key
+
+4. (a) Released from rest $0.15$ m from equilibrium, so $A = 0.15$ m. At release $x = -0.15$ m: $F_s = -kx = -(80)(-0.15) = +12$ N and $a = 12/2.0 = +6.0$ m/s². **Answer:** $A = 0.15$ m; $F = 12$ N to the right; $a = 6.0$ m/s² to the right (toward equilibrium).
+  (b) At $x = +0.060$ m: $F_s = -(80)(0.060) = -4.8$ N and $a = -4.8/2.0 = -2.4$ m/s² (both to the left). At equilibrium: $F_s = 0$ and $a = 0$. Check: $a/x = -k/m = -40$ s⁻² in both (a) and (b) ✓.
+  (c) Three forces: the spring force $12$ N to the right (toward equilibrium), the normal force up and gravity $F_g = mg = 19.6$ N down, equal in size. Arrows to scale:
+[diagram]
+fbd: on
+size: small
+ground
+block A on ground at x = 3
+force on A right length 0.6 label $F_s = 12$ N
+force on A up length 0.98 label $F_N$
+force on A down length 0.98 label $F_g$
+[/diagram]
+  (d) The force is opposite the displacement in every case, and $F/x = 0.80/(-0.10) = 0.40/(-0.05) = -0.40/0.05 = -0.80/0.10 = -8.0$ N/m. **Answer:** yes, SHM, with $k = 8.0$ N/m.
+  (e) Equilibrium stretch $d = mg/k = (0.30)(9.8)/12 = 0.245$ m $\approx 0.25$ m. Released from rest $0.040$ m from equilibrium, so $A = 0.040$ m. At release the spring is stretched $0.245 - 0.040 = 0.205$ m and pulls up with $(12)(0.205) = 2.46$ N; gravity pulls down with $2.94$ N. **Answer:** $F_{\text{net}} = 2.94 - 2.46 = 0.48$ N downward, toward equilibrium ($= k \cdot 0.040$ m ✓).
+  (f) (i) $F_s = -kx$ is proportional to $x$: tripling $x$ **triples** the force. (ii) The force is the same ($k$ and $x$ unchanged) but $a = F/m$: doubling $m$ **halves** the acceleration.
+  (g) **(i) and (ii).** The vertical spring is SHM about its stretched equilibrium (Example C), and $5^\circ$ is a small angle. The bouncing ball feels gravity, a constant force, between bounces; the V-trough gives a restoring force of constant size. Both are periodic but not SHM.
+  (h) Disagree. At $60^\circ$, $\theta = 1.047$ rad, so the true restoring force is $mg\sin 60^\circ = 0.866\,mg$ while the SHM model predicts $mg\theta = 1.047\,mg$ — about $21\%$ too large. The restoring force is not proportional to the displacement at this angle, so the motion is periodic but not simple harmonic. A pendulum is simple harmonic only for small angles, where $\sin\theta \approx \theta$.

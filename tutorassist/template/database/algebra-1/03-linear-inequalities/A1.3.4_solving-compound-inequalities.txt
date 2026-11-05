@@ -1,0 +1,405 @@
+A1.3.4 — Solving Compound Inequalities
+Algebra I · Unit 3: Linear Inequalities · Holt-A1 §2-6 · Blakely-ACA §2.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.3.4, map: algebra-1, unit: 3, title: Solving Compound Inequalities, sources: Holt-A1 §2-6 (pp. 134–138); Blakely-ACA §2.4 (pdf pp. 67 and 70), standards: SAT S5 Linear inequalities in one or two variables; TEKS A.5B, prereqs: A1.3.3, next: A1.3.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The inequalities so far have been **simple inequalities** — one sign, one condition. A **compound inequality** joins two simple inequalities into one statement with the word **AND** or the word **OR**. The solutions of an AND inequality satisfy *both* parts; on a graph they are the overlap of the two graphs, called the **intersection**. The solutions of an OR inequality satisfy *either* part; the combined regions are called the **union**. An AND inequality that traps $x$ between two numbers can be written without the word AND, as a **double inequality**: $x > 2$ AND $x < 6$ is $2 < x < 6$. In interval notation an AND solution is one **bounded interval**, such as $(2, 6)$ or $[-2, 3)$; an OR solution joins two intervals with the **union symbol** $\cup$: $(-\infty, 2) \cup (6, \infty)$ means "in the first interval or the second."
+[/box]
+
+[box: Key idea]
+Read the joining word first: it decides what a solution has to do and what the graph looks like.
+
+[figure]
+size: 3.1in
+title: $x > 2$ AND $x < 6$
+vector (1.84, 0) to (-0.6, 0)
+segment (2.16, 0) to (5.84, 0) [nodots]
+vector (6.16, 0) to (8.6, 0)
+segment (0, -0.17) to (0, 0.17) [nodots]
+text (0, -0.62) $0$
+segment (1, -0.17) to (1, 0.17) [nodots]
+text (1, -0.62) $1$
+text (2, -0.62) $2$
+segment (3, -0.17) to (3, 0.17) [nodots]
+text (3, -0.62) $3$
+segment (4, -0.17) to (4, 0.17) [nodots]
+text (4, -0.62) $4$
+segment (5, -0.17) to (5, 0.17) [nodots]
+text (5, -0.62) $5$
+text (6, -0.62) $6$
+segment (7, -0.17) to (7, 0.17) [nodots]
+text (7, -0.62) $7$
+segment (8, -0.17) to (8, 0.17) [nodots]
+text (8, -0.62) $8$
+segment (2.16, 0) to (5.84, 0) [navy, thick, nodots]
+point O1 (2, 0) [hidden]
+circle O1 radius 0.16 [nocenter, navy, thick]
+point O2 (6, 0) [hidden]
+circle O2 radius 0.16 [nocenter, navy, thick]
+[/figure]
+
+[figure]
+size: 3.1in
+title: $x < 2$ OR $x > 6$
+vector (1.84, 0) to (-0.6, 0)
+segment (2.16, 0) to (5.84, 0) [nodots]
+vector (6.16, 0) to (8.6, 0)
+segment (0, -0.17) to (0, 0.17) [nodots]
+text (0, -0.62) $0$
+segment (1, -0.17) to (1, 0.17) [nodots]
+text (1, -0.62) $1$
+text (2, -0.62) $2$
+segment (3, -0.17) to (3, 0.17) [nodots]
+text (3, -0.62) $3$
+segment (4, -0.17) to (4, 0.17) [nodots]
+text (4, -0.62) $4$
+segment (5, -0.17) to (5, 0.17) [nodots]
+text (5, -0.62) $5$
+text (6, -0.62) $6$
+segment (7, -0.17) to (7, 0.17) [nodots]
+text (7, -0.62) $7$
+segment (8, -0.17) to (8, 0.17) [nodots]
+text (8, -0.62) $8$
+vector (1.84, 0) to (-0.6, 0) [navy, thick]
+vector (6.16, 0) to (8.6, 0) [navy, thick]
+point O1 (2, 0) [hidden]
+circle O1 radius 0.16 [nocenter, navy, thick]
+point O2 (6, 0) [hidden]
+circle O2 radius 0.16 [nocenter, navy, thick]
+[/figure]
+
+**AND** — a number must pass *both* tests, so the graph is where the two shaded regions overlap: one segment between two endpoints. To solve a double inequality, do the same thing to *all three parts*: for $-5 \le 2x + 3 < 9$, subtract 3 from each part, then divide each part by 2. (Or split it into two simple inequalities joined by AND and solve each.)
+
+**OR** — a number must pass *at least one* test, so the graph is both shaded regions together, usually two rays pointing away from each other. Solve each simple inequality on its own and keep both answers, joined by OR.
+
+**Special cases.** If the parts of an AND inequality do not overlap ($x > 3$ AND $x < 1$), there are **no solutions**. If the parts of an OR inequality overlap, the union may be one ray or **all real numbers** ($x < 5$ OR $x > 2$).
+[/box]
+
+[box gold: Reading a graph back into symbols]
+Shading *between* two circles means AND (write it as a double inequality, smaller endpoint on the left). Shading that runs off *both ends* of the line with a gap in the middle means OR. Then read each circle as in A1.3.1: solid for $\le$ or $\ge$, empty for $<$ or $>$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.3.3 Solving Inequalities with Variables on Both Sides (every solving step used here) and A1.3.1 Inequalities and Interval Notation (bounded intervals). Leads to A1.3.5 Solving Absolute-Value Inequalities, where $|ax + b| < c$ becomes an AND inequality and $|ax + b| > c$ becomes an OR inequality.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a double inequality — AND).** Solve $-7 \le 3x - 1 < 8$ and graph the solutions.
+- **Undo the subtraction in all three parts:** add 1 to each part: $-6 \le 3x < 9$.
+- **Undo the multiplication in all three parts:** divide each part by 3: $-2 \le x < 3$.
+- **Graph the intersection:** solid circle at $-2$, empty circle at 3, shaded between. Interval: $[-2, 3)$.
+[figure]
+size: 3.5in
+vector (2.84, 0) to (-5.6, 0)
+vector (3.16, 0) to (5.6, 0)
+segment (-5, -0.17) to (-5, 0.17) [nodots]
+text (-5, -0.62) $-5$
+segment (-4, -0.17) to (-4, 0.17) [nodots]
+text (-4, -0.62) $-4$
+segment (-3, -0.17) to (-3, 0.17) [nodots]
+text (-3, -0.62) $-3$
+segment (-2, -0.17) to (-2, 0.17) [nodots]
+text (-2, -0.62) $-2$
+segment (-1, -0.17) to (-1, 0.17) [nodots]
+text (-1, -0.62) $-1$
+segment (0, -0.17) to (0, 0.17) [nodots]
+text (0, -0.62) $0$
+segment (1, -0.17) to (1, 0.17) [nodots]
+text (1, -0.62) $1$
+segment (2, -0.17) to (2, 0.17) [nodots]
+text (2, -0.62) $2$
+text (3, -0.62) $3$
+segment (4, -0.17) to (4, 0.17) [nodots]
+text (4, -0.62) $4$
+segment (5, -0.17) to (5, 0.17) [nodots]
+text (5, -0.62) $5$
+segment (-2, 0) to (2.84, 0) [navy, thick, nodots]
+point O1 (3, 0) [hidden]
+circle O1 radius 0.16 [nocenter, navy, thick]
+point O2 (-2, 0) [nolabel]
+circle O2 radius 0.128 [nocenter, navy, thick, fill]
+[/figure]
+- **Check:** $x = -2$ gives $3(-2) - 1 = -7$, and $-7 \le -7$ ✓ (included). $x = 3$ gives $8$, and $8 < 8$ is false ✓ (excluded). $x = 0$ gives $-1$, and $-7 \le -1 < 8$ ✓.
+
+**Example B (two inequalities joined by OR).** Solve $2y + 5 < 1$ OR $y - 3 \ge 2$ and graph the solutions.
+- **Solve each simple inequality:** $2y + 5 < 1$ gives $2y < -4$, so $y < -2$. $y - 3 \ge 2$ gives $y \ge 5$.
+- **Keep both, joined by OR:** $y < -2$ OR $y \ge 5$.
+- **Graph the union:** a ray to the left of an empty circle at $-2$, and a ray to the right of a solid circle at 5. Interval: $(-\infty, -2) \cup [5, \infty)$.
+[figure]
+size: 3.5in
+vector (-2.16, 0) to (-5.6, 0)
+vector (-1.84, 0) to (7.6, 0)
+segment (-5, -0.17) to (-5, 0.17) [nodots]
+text (-5, -0.62) $-5$
+segment (-4, -0.17) to (-4, 0.17) [nodots]
+text (-4, -0.62) $-4$
+segment (-3, -0.17) to (-3, 0.17) [nodots]
+text (-3, -0.62) $-3$
+text (-2, -0.62) $-2$
+segment (-1, -0.17) to (-1, 0.17) [nodots]
+text (-1, -0.62) $-1$
+segment (0, -0.17) to (0, 0.17) [nodots]
+text (0, -0.62) $0$
+segment (1, -0.17) to (1, 0.17) [nodots]
+text (1, -0.62) $1$
+segment (2, -0.17) to (2, 0.17) [nodots]
+text (2, -0.62) $2$
+segment (3, -0.17) to (3, 0.17) [nodots]
+text (3, -0.62) $3$
+segment (4, -0.17) to (4, 0.17) [nodots]
+text (4, -0.62) $4$
+segment (5, -0.17) to (5, 0.17) [nodots]
+text (5, -0.62) $5$
+segment (6, -0.17) to (6, 0.17) [nodots]
+text (6, -0.62) $6$
+segment (7, -0.17) to (7, 0.17) [nodots]
+text (7, -0.62) $7$
+vector (-2.16, 0) to (-5.6, 0) [navy, thick]
+vector (5, 0) to (7.6, 0) [navy, thick]
+point O1 (-2, 0) [hidden]
+circle O1 radius 0.16 [nocenter, navy, thick]
+point O2 (5, 0) [nolabel]
+circle O2 radius 0.128 [nocenter, navy, thick, fill]
+[/figure]
+- **Check:** $y = -3$: $2(-3) + 5 = -1 < 1$ ✓ (first part). $y = 6$: $6 - 3 = 3 \ge 2$ ✓ (second part). $y = 0$: $5 < 1$ is false and $-3 \ge 2$ is false, so 0 is not a solution ✓ — it sits in the gap.
+
+**Example C (a range in words).** A courier charges its standard rate for a package that weighs more than 2 pounds but at most 10 pounds. Write a compound inequality for the weights that get the standard rate, graph it, and write the interval.
+- **Translate each phrase:** let $w$ be the weight in pounds. "More than 2" is $w > 2$; "at most 10" is $w \le 10$. Both must hold, so the joining word is AND, and as a double inequality: $2 < w \le 10$.
+- **Graph:** empty circle at 2, solid circle at 10, shaded between. Interval: $(2, 10]$.
+[figure]
+size: 3.5in
+vector (1.68, 0) to (-1.2, 0)
+vector (2.32, 0) to (13.2, 0)
+segment (0, -0.34) to (0, 0.34) [nodots]
+text (0, -1.24) $0$
+text (2, -1.24) $2$
+segment (4, -0.34) to (4, 0.34) [nodots]
+text (4, -1.24) $4$
+segment (6, -0.34) to (6, 0.34) [nodots]
+text (6, -1.24) $6$
+segment (8, -0.34) to (8, 0.34) [nodots]
+text (8, -1.24) $8$
+segment (10, -0.34) to (10, 0.34) [nodots]
+text (10, -1.24) $10$
+segment (12, -0.34) to (12, 0.34) [nodots]
+text (12, -1.24) $12$
+segment (2.32, 0) to (10, 0) [navy, thick, nodots]
+point O1 (2, 0) [hidden]
+circle O1 radius 0.32 [nocenter, navy, thick]
+point O2 (10, 0) [nolabel]
+circle O2 radius 0.256 [nocenter, navy, thick, fill]
+[/figure]
+- **Check:** a 2-pound package is *not* "more than 2 pounds" (empty circle ✓); a 10-pound package is "at most 10" (solid circle ✓); 6 pounds is between ✓.
+
+**Example D (from a graph to a compound inequality).** Write the compound inequality shown by the graph, and write its solution set in interval notation.
+[figure]
+size: 3.5in
+vector (3.84, 0) to (-5.6, 0)
+vector (4.16, 0) to (7.6, 0)
+segment (-5, -0.17) to (-5, 0.17) [nodots]
+text (-5, -0.62) $-5$
+segment (-4, -0.17) to (-4, 0.17) [nodots]
+text (-4, -0.62) $-4$
+segment (-3, -0.17) to (-3, 0.17) [nodots]
+text (-3, -0.62) $-3$
+segment (-2, -0.17) to (-2, 0.17) [nodots]
+text (-2, -0.62) $-2$
+segment (-1, -0.17) to (-1, 0.17) [nodots]
+text (-1, -0.62) $-1$
+segment (0, -0.17) to (0, 0.17) [nodots]
+text (0, -0.62) $0$
+segment (1, -0.17) to (1, 0.17) [nodots]
+text (1, -0.62) $1$
+segment (2, -0.17) to (2, 0.17) [nodots]
+text (2, -0.62) $2$
+segment (3, -0.17) to (3, 0.17) [nodots]
+text (3, -0.62) $3$
+text (4, -0.62) $4$
+segment (5, -0.17) to (5, 0.17) [nodots]
+text (5, -0.62) $5$
+segment (6, -0.17) to (6, 0.17) [nodots]
+text (6, -0.62) $6$
+segment (7, -0.17) to (7, 0.17) [nodots]
+text (7, -0.62) $7$
+vector (-1, 0) to (-5.6, 0) [navy, thick]
+vector (4.16, 0) to (7.6, 0) [navy, thick]
+point O1 (4, 0) [hidden]
+circle O1 radius 0.16 [nocenter, navy, thick]
+point O2 (-1, 0) [nolabel]
+circle O2 radius 0.128 [nocenter, navy, thick, fill]
+[/figure]
+- **Which joining word?** The shading runs off both ends with a gap in the middle, so it is OR.
+- **Read each piece:** left piece — arrow left, solid circle at $-1$: $x \le -1$. Right piece — arrow right, empty circle at 4: $x > 4$.
+- **Answer:** $x \le -1$ OR $x > 4$; interval $(-\infty, -1] \cup (4, \infty)$.
+- **Check:** $-1$ is shaded and $-1 \le -1$ ✓; 4 is unshaded and $4 > 4$ is false ✓; 0 is in the gap and fails both ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Doing a step to two of the three parts.** In $-7 \le 3x - 1 < 8$, the $+1$ and the $\div 3$ must hit the left number, the middle, *and* the right number. Skipping one end shifts the whole interval.
+- **Writing an OR answer as a double inequality.** $y < -2$ OR $y \ge 5$ is not "$5 \le y < -2$" — no number is both at least 5 and below $-2$. Keep the word OR, or use $\cup$.
+- **Reversing only one sign of a double inequality.** Dividing $-6 \le -2x < 4$ by $-2$ reverses *both* signs: $3 \ge x > -2$, that is, $-2 < x \le 3$ with the ends in order.
+- **Forgetting the special cases.** $x > 3$ AND $x < 1$ has no solutions; $x < 5$ OR $x > 2$ is every real number. Sketch both parts before you answer.
+[/box]
+
+Section 4. **Practice**
+
+Solve each compound inequality and write the solution set in interval notation; graph (a) and (c).
+(a) $1 < n + 4 \le 7$
+(b) $-11 \le 4x + 1 < 9$
+(c) $3t - 2 \ge 10$ OR $t + 6 < 1$
+(d) $\dfrac{m}{2} > 3$ OR $-2m > 6$
+(e) Write the compound inequality shown by each graph, and its interval.
+[figure]
+size: 3.1in
+title: (i)
+vector (4.84, 0) to (-3.6, 0)
+vector (5.16, 0) to (7.6, 0)
+segment (-3, -0.17) to (-3, 0.17) [nodots]
+text (-3, -0.62) $-3$
+segment (-2, -0.17) to (-2, 0.17) [nodots]
+text (-2, -0.62) $-2$
+segment (-1, -0.17) to (-1, 0.17) [nodots]
+text (-1, -0.62) $-1$
+segment (0, -0.17) to (0, 0.17) [nodots]
+text (0, -0.62) $0$
+segment (1, -0.17) to (1, 0.17) [nodots]
+text (1, -0.62) $1$
+segment (2, -0.17) to (2, 0.17) [nodots]
+text (2, -0.62) $2$
+segment (3, -0.17) to (3, 0.17) [nodots]
+text (3, -0.62) $3$
+segment (4, -0.17) to (4, 0.17) [nodots]
+text (4, -0.62) $4$
+text (5, -0.62) $5$
+segment (6, -0.17) to (6, 0.17) [nodots]
+text (6, -0.62) $6$
+segment (7, -0.17) to (7, 0.17) [nodots]
+text (7, -0.62) $7$
+segment (0, 0) to (4.84, 0) [navy, thick, nodots]
+point O1 (5, 0) [hidden]
+circle O1 radius 0.16 [nocenter, navy, thick]
+point O2 (0, 0) [nolabel]
+circle O2 radius 0.128 [nocenter, navy, thick, fill]
+[/figure]
+
+[figure]
+size: 3.1in
+title: (ii)
+vector (-2.16, 0) to (-5.6, 0)
+vector (-1.84, 0) to (5.6, 0)
+segment (-5, -0.17) to (-5, 0.17) [nodots]
+text (-5, -0.62) $-5$
+segment (-4, -0.17) to (-4, 0.17) [nodots]
+text (-4, -0.62) $-4$
+segment (-3, -0.17) to (-3, 0.17) [nodots]
+text (-3, -0.62) $-3$
+text (-2, -0.62) $-2$
+segment (-1, -0.17) to (-1, 0.17) [nodots]
+text (-1, -0.62) $-1$
+segment (0, -0.17) to (0, 0.17) [nodots]
+text (0, -0.62) $0$
+segment (1, -0.17) to (1, 0.17) [nodots]
+text (1, -0.62) $1$
+segment (2, -0.17) to (2, 0.17) [nodots]
+text (2, -0.62) $2$
+segment (3, -0.17) to (3, 0.17) [nodots]
+text (3, -0.62) $3$
+segment (4, -0.17) to (4, 0.17) [nodots]
+text (4, -0.62) $4$
+segment (5, -0.17) to (5, 0.17) [nodots]
+text (5, -0.62) $5$
+vector (-2.16, 0) to (-5.6, 0) [navy, thick]
+vector (3, 0) to (5.6, 0) [navy, thick]
+point O1 (-2, 0) [hidden]
+circle O1 radius 0.16 [nocenter, navy, thick]
+point O2 (3, 0) [nolabel]
+circle O2 radius 0.128 [nocenter, navy, thick, fill]
+[/figure]
+(f) A theater's fire code allows an audience of at least 50 people but no more than 240. Write a compound inequality for the allowed audience sizes and write the interval.
+(g) Solve $x + 3 > 7$ AND $x - 1 < 2$. Explain what happens.
+
+Answer Key
+
+4. (a) Subtract 4 from all three parts: $-3 < n \le 3$. Interval: $(-3, 3]$. Empty circle at $-3$, solid circle at 3, shaded between. Check: $n = 3$ gives $7 \le 7$ ✓; $n = -3$ gives $1 < 1$, false ✓; $n = 0$ gives $1 < 4 \le 7$ ✓.
+[figure]
+size: 3.3in
+vector (-3.16, 0) to (-5.6, 0)
+vector (-2.84, 0) to (5.6, 0)
+segment (-5, -0.17) to (-5, 0.17) [nodots]
+text (-5, -0.62) $-5$
+segment (-4, -0.17) to (-4, 0.17) [nodots]
+text (-4, -0.62) $-4$
+text (-3, -0.62) $-3$
+segment (-2, -0.17) to (-2, 0.17) [nodots]
+text (-2, -0.62) $-2$
+segment (-1, -0.17) to (-1, 0.17) [nodots]
+text (-1, -0.62) $-1$
+segment (0, -0.17) to (0, 0.17) [nodots]
+text (0, -0.62) $0$
+segment (1, -0.17) to (1, 0.17) [nodots]
+text (1, -0.62) $1$
+segment (2, -0.17) to (2, 0.17) [nodots]
+text (2, -0.62) $2$
+segment (3, -0.17) to (3, 0.17) [nodots]
+text (3, -0.62) $3$
+segment (4, -0.17) to (4, 0.17) [nodots]
+text (4, -0.62) $4$
+segment (5, -0.17) to (5, 0.17) [nodots]
+text (5, -0.62) $5$
+segment (-2.84, 0) to (3, 0) [navy, thick, nodots]
+point O1 (-3, 0) [hidden]
+circle O1 radius 0.16 [nocenter, navy, thick]
+point O2 (3, 0) [nolabel]
+circle O2 radius 0.128 [nocenter, navy, thick, fill]
+[/figure]
+  (b) Subtract 1 from all three parts: $-12 \le 4x < 8$. Divide each part by 4: $-3 \le x < 2$. Interval: $[-3, 2)$. Check: $x = -3$ gives $-11 \le -11$ ✓; $x = 2$ gives $9 < 9$, false ✓.
+  (c) $3t - 2 \ge 10$ gives $3t \ge 12$, so $t \ge 4$; $t + 6 < 1$ gives $t < -5$. **Answer:** $t < -5$ OR $t \ge 4$; interval $(-\infty, -5) \cup [4, \infty)$. Check: $t = -6$ gives $0 < 1$ ✓; $t = 4$ gives $10 \ge 10$ ✓; $t = 0$ fails both ✓.
+[figure]
+size: 4in
+vector (-5.16, 0) to (-7.6, 0)
+vector (-4.84, 0) to (7.6, 0)
+segment (-7, -0.17) to (-7, 0.17) [nodots]
+text (-7, -0.62) $-7$
+segment (-6, -0.17) to (-6, 0.17) [nodots]
+text (-6, -0.62) $-6$
+text (-5, -0.62) $-5$
+segment (-4, -0.17) to (-4, 0.17) [nodots]
+text (-4, -0.62) $-4$
+segment (-3, -0.17) to (-3, 0.17) [nodots]
+text (-3, -0.62) $-3$
+segment (-2, -0.17) to (-2, 0.17) [nodots]
+text (-2, -0.62) $-2$
+segment (-1, -0.17) to (-1, 0.17) [nodots]
+text (-1, -0.62) $-1$
+segment (0, -0.17) to (0, 0.17) [nodots]
+text (0, -0.62) $0$
+segment (1, -0.17) to (1, 0.17) [nodots]
+text (1, -0.62) $1$
+segment (2, -0.17) to (2, 0.17) [nodots]
+text (2, -0.62) $2$
+segment (3, -0.17) to (3, 0.17) [nodots]
+text (3, -0.62) $3$
+segment (4, -0.17) to (4, 0.17) [nodots]
+text (4, -0.62) $4$
+segment (5, -0.17) to (5, 0.17) [nodots]
+text (5, -0.62) $5$
+segment (6, -0.17) to (6, 0.17) [nodots]
+text (6, -0.62) $6$
+segment (7, -0.17) to (7, 0.17) [nodots]
+text (7, -0.62) $7$
+vector (-5.16, 0) to (-7.6, 0) [navy, thick]
+vector (4, 0) to (7.6, 0) [navy, thick]
+point O1 (-5, 0) [hidden]
+circle O1 radius 0.16 [nocenter, navy, thick]
+point O2 (4, 0) [nolabel]
+circle O2 radius 0.128 [nocenter, navy, thick, fill]
+[/figure]
+  (d) $\frac{m}{2} > 3$ gives $m > 6$; $-2m > 6$, divided by $-2$ with the sign reversed, gives $m < -3$. **Answer:** $m < -3$ OR $m > 6$; interval $(-\infty, -3) \cup (6, \infty)$. Check: $m = -4$ gives $8 > 6$ ✓; $m = 8$ gives $4 > 3$ ✓; $m = 0$ fails both ✓.
+  (e) (i) Shaded between: AND. Solid circle at 0 ($x \ge 0$), empty circle at 5 ($x < 5$): $0 \le x < 5$; interval $[0, 5)$. (ii) Shading runs off both ends: OR. Empty circle at $-2$ with the arrow left: $x < -2$; solid circle at 3 with the arrow right: $x \ge 3$. So $x < -2$ OR $x \ge 3$; interval $(-\infty, -2) \cup [3, \infty)$.
+  (f) Let $a$ be the audience size. "At least 50" is $a \ge 50$; "no more than 240" is $a \le 240$; both hold, so $50 \le a \le 240$. Interval: $[50, 240]$.
+  (g) $x + 3 > 7$ gives $x > 4$; $x - 1 < 2$ gives $x < 3$. A solution would have to be greater than 4 *and* less than 3 at the same time; the two graphs do not overlap. **Answer:** no solutions.

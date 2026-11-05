@@ -1,0 +1,301 @@
+AP Physics 1 — Unit 1: Kinematics
+A complete topic-by-topic study guide · scalars and vectors · velocity and acceleration · motion graphs · relative motion · projectiles · Unit 1 of 8 · 10–15% of the exam · worked examples, try-it-yourself problems, and an answer key
+[settings density: normal, spacing: none, part-spacing: none, nameline: off, keep: off]
+[meta course: AP Physics 1, ced unit: 1, map unit: 2, topics: 1.1; 1.2; 1.3; 1.4; 1.5, lessons: P1.1.1–P1.1.10, version: 1]
+
+Section 1. **1.1 Scalars and Vectors in One Dimension**
+
+[box: Core idea]
+To describe motion, treat the object as a single point (the **object model**) and lay a number line along its path: an **origin** (the zero point), a **positive direction**, and a unit (meters). Choosing which way is positive is the **sign convention**.
+
+A **scalar** has a size only: distance, time, mass, speed. A **vector** has a size *and* a direction: displacement, velocity, acceleration, force. In one dimension a vector's direction is carried by its sign, called its **component**: $-5$ m means "5 m in the negative direction." The size alone, $5$ m, is the vector's **magnitude**, and a magnitude is never negative.
+[/box]
+
+[box gold: Key definitions]
+**Position** $x$: where the object is, measured from the origin, with a sign. \\
+**Displacement** (a vector): final position minus initial position, $\Delta x = x - x_0$. \\
+**Distance** $d$ (a scalar): the total length of the path, never negative. \\
+$|\Delta x| \le d$, and the two are equal only if the object never turns around.
+[/box]
+
+**Worked Example.** A cat starts at $x = +2$ m, walks to $x = +7$ m, then turns and walks to $x = -3$ m. East is positive. Find the cat's displacement and the distance it walks.
+
+[figure]
+numberline from -4 to 8
+closed point 2 [label: start]
+closed point -3 [red, label: end]
+point 7 [label: turn]
+vector (2, 0.8) to (7, 0.8) [label: leg 1]
+vector (7, 2.0) to (-3, 2.0) [red, label: leg 2]
+[/figure]
+
+- **Leg 1:** $\Delta x_1 = 7 - 2 = +5$ m (5 m east).
+- **Leg 2:** $\Delta x_2 = -3 - 7 = -10$ m (10 m west).
+- **Whole trip:** $\Delta x = x - x_0 = -3 - 2 = -5$ m: the cat ends 5 m west of where it started.
+- **Distance:** split the trip at the turnaround and add the leg lengths: $d = 5 + 10 = 15$ m.
+- **Check:** the legs add to the total, $+5 + (-10) = -5$ m ✓, and $|\Delta x| = 5$ m is less than $d = 15$ m because the cat turned around ✓.
+
+**Try It Yourself.** A delivery robot rolls along a straight hallway; north is positive. It starts at $x = +4.0$ m, rolls to $x = -8.0$ m, then rolls back to $x = -2.0$ m.
+(a) Sort into scalars and vectors: the robot's displacement, the distance it travels, the time the trip takes, and its velocity.
+(b) Find the robot's displacement (size and direction) and the distance it travels.
+(c) If south were chosen as positive instead, which answer in (b) would change, and how?
+
+Section 2. **1.2 Displacement, Velocity, and Acceleration**
+
+[box: Core idea]
+**Velocity** tells how fast the position changes, and which way. **Average velocity** compares only the two ends of a time interval: displacement divided by time, a vector. **Average speed** is distance divided by time, a scalar. **Instantaneous velocity** is the velocity at one instant: the average velocity over a very short interval.
+
+**Acceleration** tells how fast the velocity changes. Its sign is the direction of the *change* in velocity, not the direction of motion: when $v$ and $a$ have the **same sign** the object speeds up; when they have **opposite signs** it slows down.
+
+When the acceleration is constant, five quantities describe a stretch of the motion ($\Delta x$, $v_0$, $v$, $a$, $t$), and each kinematic equation leaves one of them out. **Free fall** (gravity alone, air resistance ignored) is constant acceleration with $a_y = -g$ when up is positive, for the whole flight: on the way up, at the top, and on the way down.
+[/box]
+
+[box gold: Key equations]
+$$v_\text{avg} = \frac{\Delta x}{\Delta t} \qquad \text{average speed} = \frac{d}{\Delta t} \qquad a_\text{avg} = \frac{\Delta v}{\Delta t}$$
+$$v_x = v_{x0} + a_x t \qquad x = x_0 + v_{x0}t + \tfrac12 a_x t^2 \qquad v_x^2 = v_{x0}^2 + 2a_x(x - x_0)$$
+Free fall: $a_y = -g$ with $g = 9.8\ \text{m/s}^2$. Choose the equation that leaves out the quantity you neither know nor want.
+[/box]
+
+**Worked Example.** A ball is thrown straight up at $8.0$ m/s from the edge of a roof $12$ m above the ground, and misses the roof on the way down. Find (a) how high above the roof it rises, (b) when it hits the ground, and (c) its velocity just before it lands. Its motion graphs are shown.
+
+[graph]
+x: 0 to 3
+xstep: 0.5
+y: -20 to 10
+ystep: 5
+xlabel: Time t in s
+ylabel: Velocity in m/s
+size: small
+title: v versus t
+y = 8 - 9.8x for 0 <= x <= 2.58
+point (0.816, 0) [label: top]
+[/graph]
+
+[graph]
+x: 0 to 3
+xstep: 0.5
+y: 0 to 18
+ystep: 3
+xlabel: Time t in s
+ylabel: Height in m
+size: small
+title: y versus t (above the ground)
+y = 12 + 8x - 4.9x^2 for 0 <= x <= 2.58 [red]
+[/graph]
+
+- **Knowns** (up positive, origin at the roof): $v_{y0} = +8.0$ m/s, $a_y = -9.8\ \text{m/s}^2$; the ground is at $\Delta y = -12$ m.
+- **(a) Top** ($v_y = 0$; no time needed): $0 = 8.0^2 - 2(9.8)\Delta y$, so $\Delta y = \dfrac{64}{19.6} = 3.27$ m above the roof.
+- **(b) Landing** (no final velocity needed): $-12 = 8.0t - 4.9t^2$, so $4.9t^2 - 8.0t - 12 = 0$:
+  $$t = \frac{8.0 + \sqrt{8.0^2 + 4(4.9)(12)}}{2(4.9)} = \frac{8.0 + 17.3}{9.8} = 2.58\ \text{s}$$
+- **(c) Velocity:** $v_y = 8.0 - 9.8(2.58) = -17.3$ m/s, that is, $17.3$ m/s downward.
+- **Check:** $v_y^2 = 8.0^2 + 2(9.8)(12) = 299$ and $\sqrt{299} = 17.3$ m/s ✓. The other root, $-0.95$ s, is before the throw ✓. The $v$–$t$ line crosses zero at $8.0/9.8 = 0.82$ s, exactly where the height peaks ✓.
+
+**Try It Yourself.** A car moving at $+18$ m/s brakes with a constant acceleration and stops in $27$ m.
+(a) Find its acceleration. Is the car speeding up or slowing down, and how do the signs of $v$ and $a$ show it?
+(b) How long does it take to stop?
+(c) What is its average velocity while braking?
+
+Section 3. **1.3 Representing Motion**
+
+[box: Core idea]
+One motion can be shown in words, in equations, in a **motion diagram** (dots marking the position at equal time intervals: spreading dots mean speeding up, crowding dots mean slowing down), and in three graphs: position–time ($x$–$t$), velocity–time ($v$–$t$) and acceleration–time ($a$–$t$).
+
+The graphs are linked. The **slope** (steepness) of one graph is the *height* of the next graph down the chain. The **area** between a graph and the time axis (counted negative below the axis) is the *change* in the quantity one step up. For constant acceleration the $a$–$t$ graph is flat, the $v$–$t$ graph is a straight line with slope $a$, and the $x$–$t$ graph is a parabola: **concave up** (bending like a cup) when $a > 0$, **concave down** when $a < 0$. Where $v$ crosses zero the object turns around, and the $x$–$t$ graph has a flat top or bottom.
+[/box]
+
+A motion diagram of a cart that is speeding up, one dot per second:
+
+[figure]
+numberline from 0 to 12 numbers off
+closed point 0 [label: $0$ s]
+closed point 1.5 [label: $1$ s]
+closed point 4 [label: $2$ s]
+closed point 7.5 [label: $3$ s]
+closed point 12 [label: $4$ s]
+[/figure]
+
+[box gold: Key definitions]
+$$x \xrightarrow{\ \text{slope}\ } v \xrightarrow{\ \text{slope}\ } a \qquad\qquad a \xrightarrow{\ \text{area}\ } \Delta v \qquad v \xrightarrow{\ \text{area}\ } \Delta x$$
+Area gives the *change*, not the value: $x = x_0 + (\text{area under } v\text{–}t)$ and $v = v_0 + (\text{area under } a\text{–}t)$. Position and velocity never jump; only the acceleration can switch suddenly.
+[/box]
+
+**Worked Example.** A scooter's $v$–$t$ graph is shown on the left; it starts at $x_0 = 3$ m. Find its acceleration in each interval and its position at $t = 2$, $5$ and $7$ s, and sketch its $a$–$t$ and $x$–$t$ graphs.
+
+[graph]
+x: 0 to 8
+y: 0 to 5
+xlabel: $t$ (s)
+ylabel: $v$ (m/s)
+size: 1.55in
+title: Given: v versus t
+y = 2x for 0 <= x <= 2
+y = 4 for 2 <= x <= 5
+y = 4 - 2(x - 5) for 5 <= x <= 7
+[/graph]
+
+[graph]
+x: 0 to 8
+y: -3 to 3
+xlabel: $t$ (s)
+ylabel: $a$ (m/s²)
+size: 1.55in
+title: Derived: a versus t
+y = 2 for 0 <= x < 2 [red]
+y = 0 for 2 < x < 5 [red]
+y = -2 for 5 < x <= 7 [red]
+[/graph]
+
+[graph]
+x: 0 to 8
+y: 0 to 25
+ystep: 5
+xlabel: $t$ (s)
+ylabel: $x$ (m)
+size: 1.55in
+title: Derived: x versus t
+y = 3 + x^2 for 0 <= x <= 2 [green]
+y = 7 + 4(x - 2) for 2 <= x <= 5 [green]
+y = 19 + 4(x - 5) - (x - 5)^2 for 5 <= x <= 7 [green]
+[/graph]
+
+- **Slopes give $a$:** $0$–$2$ s: $4/2 = +2\ \text{m/s}^2$; $2$–$5$ s: $0$; $5$–$7$ s: $-4/2 = -2\ \text{m/s}^2$. These are the flat pieces of the $a$–$t$ graph.
+- **Areas give $\Delta x$:** triangle $\tfrac12(2)(4) = 4$ m; rectangle $(3)(4) = 12$ m; triangle $\tfrac12(2)(4) = 4$ m.
+- **Positions:** $x(2) = 3 + 4 = 7$ m; $x(5) = 7 + 12 = 19$ m; $x(7) = 19 + 4 = 23$ m.
+- **Shape of $x$–$t$:** concave up while speeding up, straight while cruising, concave down while slowing, and flat at $t = 7$ s, where $v = 0$.
+- **Check:** the area under the $a$–$t$ graph is $2(2) + 0 - 2(2) = 0$, and indeed $v$ starts and ends at $0$ ✓.
+
+**Try It Yourself.** The $v$–$t$ graph of a cart moving along a track is shown. The cart is at $x_0 = 5$ m at $t = 0$.
+
+[graph]
+x: 0 to 7
+y: -6 to 6
+ystep: 2
+xlabel: Time t in s
+ylabel: Velocity in m/s
+size: 2.2in
+y = -4 + 2x for 0 <= x <= 4
+y = 4 for 4 <= x <= 6
+[/graph]
+
+(a) Find the cart's acceleration from $0$ to $4$ s and from $4$ to $6$ s.
+(b) When does the cart turn around, and where is it then?
+(c) Find its position at $t = 6$ s.
+(d) During which time interval is the cart slowing down? Justify your answer with the signs of $v$ and $a$.
+
+Section 4. **1.4 Reference Frames and Relative Motion**
+
+[box: Core idea]
+A **reference frame** is the point of view of an observer, with a coordinate system that moves along with that observer. Velocity depends on the frame: a passenger sitting in a train is at rest in the train's frame but moving at the train's speed in the ground's frame. The velocity of A **relative to** B, written $\vec v_{AB}$, is A's velocity as measured by someone moving with B; swapping the roles flips the sign, $\vec v_{BA} = -\vec v_{AB}$.
+
+An **inertial frame** is one that is not accelerating: at rest, or moving at constant velocity. Two inertial frames differ by a constant velocity, which cancels out of every change in velocity, so all inertial observers measure the **same acceleration**.
+[/box]
+
+[box gold: Key equations]
+$$\vec v_{AC} = \vec v_{AB} + \vec v_{BC} \qquad\qquad \vec v_{BA} = -\vec v_{AB}$$
+Chain the subscripts: the inner letters (the two B's) must match. In one dimension, add signed numbers; in two dimensions, add components (for perpendicular vectors, use the Pythagorean theorem). A crossing time is the width divided by the velocity component that crosses it.
+[/box]
+
+**Worked Example.** A boat crosses a river $120$ m wide. Relative to the water it heads straight across at $4.0$ m/s, and the water flows downstream at $3.0$ m/s relative to the bank. Find the boat's velocity relative to the bank, the crossing time, and how far downstream it lands.
+
+[graph]
+x: -1 to 5
+y: -1 to 5
+xlabel: Downstream in m/s
+ylabel: Across in m/s
+size: 1.8in
+vector (0, 0) to (0, 4) [navy, thick, label: $v_{BW}$]
+vector (0, 4) to (3, 4) [green, thick, label: $v_{WG}$]
+vector (0, 0) to (3, 4) [red, thick, label: $v_{BG}$]
+[/graph]
+
+- **Subscripts:** B = boat, W = water, G = ground (bank): $\vec v_{BG} = \vec v_{BW} + \vec v_{WG}$, with $4.0$ m/s across and $3.0$ m/s downstream, at right angles.
+- **Velocity relative to the bank:** $v_{BG} = \sqrt{4.0^2 + 3.0^2} = 5.0$ m/s, at $\tan^{-1}(3.0/4.0) = 37^\circ$ downstream of straight across.
+- **Crossing time:** only the across component carries the boat across: $t = \dfrac{120\ \text{m}}{4.0\ \text{m/s}} = 30$ s.
+- **Drift:** $(3.0\ \text{m/s})(30\ \text{s}) = 90$ m downstream.
+- **Check:** the path is $\sqrt{120^2 + 90^2} = 150$ m long, and $150/30 = 5.0$ m/s, the boat's speed relative to the bank ✓.
+
+**Try It Yourself.** On a straight highway, car A moves east at $30$ m/s and car B moves west at $25$ m/s, both relative to the ground.
+(a) Find the velocity of car B relative to car A.
+(b) At $t = 0$ the cars are $440$ m apart and approaching each other. When do they pass each other?
+(c) A passenger in car A, which moves at constant velocity, drops a coin. What acceleration does the passenger measure for the coin? What does a person standing beside the road measure? Explain.
+
+Section 5. **1.5 Vectors and Motion in Two Dimensions**
+
+[box: Core idea]
+A vector in a plane has a magnitude and a direction (an angle). It can be replaced by two perpendicular **components** along the axes, $A_x$ and $A_y$, whose signs give their directions; vectors are added by adding their components.
+
+A **projectile** is an object moving under gravity alone. Its horizontal and vertical motions are **independent** and share one clock $t$: horizontally $a_x = 0$, so $v_x$ never changes; vertically $a_y = -g$, exactly like free fall. In a **horizontal launch** $v_{y0} = 0$. For a launch at angle $\theta$ above the horizontal, $v_{x0} = v_0\cos\theta$ and $v_{y0} = v_0\sin\theta$. At the top of the path (the **apex**) $v_y = 0$ but $v_x$ is not, and the acceleration is still $g$ downward.
+[/box]
+
+[box gold: Key equations]
+$$A_x = A\cos\theta \qquad A_y = A\sin\theta \qquad A = \sqrt{A_x^2 + A_y^2} \qquad \tan\theta = \frac{A_y}{A_x}$$
+$$x = x_0 + v_{x0}t \qquad v_y = v_{y0} - gt \qquad y = y_0 + v_{y0}t - \tfrac12 g t^2$$
+Same launch and landing height:
+$$T = \frac{2v_0\sin\theta}{g} \qquad H = \frac{(v_0\sin\theta)^2}{2g} \qquad R = \frac{v_0^2\sin 2\theta}{g}$$
+The range is greatest at $45^\circ$, and complementary angles ($30^\circ$ and $60^\circ$) give equal ranges. The height of the drop sets the time; the horizontal speed sets the distance.
+[/box]
+
+**Worked Example.** A ball is kicked from level ground at $20$ m/s at $30^\circ$ above the horizontal. Find its velocity components, its time to the apex, its maximum height, its time of flight and its range.
+
+[diagram]
+size: large
+ground
+projectile v0 20 angle 30 steps 8 velocity at t = 0, 1.02, 2.04 [components, range, height, vscale: 0.22, vlabels: $\vec v_0$ | | $\vec v$]
+[/diagram]
+
+- **Components:** $v_{x0} = 20\cos 30^\circ = 17.3$ m/s; $v_{y0} = 20\sin 30^\circ = 10.0$ m/s.
+- **Apex** ($v_y = 0$): $t_\text{up} = \dfrac{10.0}{9.8} = 1.02$ s; $H = \dfrac{(10.0)^2}{2(9.8)} = 5.10$ m.
+- **Flight and range:** $T = 2(1.02) = 2.04$ s; $R = v_x T = 17.3(2.04) = 35.3$ m.
+- **Check:** $R = \dfrac{v_0^2\sin 2\theta}{g} = \dfrac{400\sin 60^\circ}{9.8} = 35.3$ m ✓. In the picture $v_x$ (dashed) is the same at launch, apex and landing, while $v_y$ goes from $+10$ to $0$ to $-10$ m/s ✓.
+
+**Try It Yourself.** A stone is thrown horizontally at $8.0$ m/s from a bridge $11.0$ m above a river. Ignore air resistance.
+(a) How long is the stone in the air?
+(b) How far from the point directly below the throw does it hit the water?
+(c) Find its speed and direction just before it hits the water.
+(d) A second stone is dropped from rest at the same instant, from the same height. Which stone hits the water first? Justify your answer.
+
+Section 6. **Unit summary**
+
+| Quantity | Symbol | Equation | Units |
+|:---|:---:|:---:|:---:|
+| Displacement | $\Delta x$ | $\Delta x = x - x_0$ | m |
+| Average velocity | $v_\text{avg}$ | $v_\text{avg} = \Delta x / \Delta t$ | m/s |
+| Average acceleration | $a_\text{avg}$ | $a_\text{avg} = \Delta v / \Delta t$ | m/s² |
+| Velocity (constant $a$) | $v_x$ | $v_x = v_{x0} + a_x t$ | m/s |
+| Position (constant $a$) | $x$ | $x = x_0 + v_{x0}t + \tfrac12 a_x t^2$ | m |
+| Velocity and position (constant $a$) | $v_x$ | $v_x^2 = v_{x0}^2 + 2a_x(x - x_0)$ | m/s |
+| Free-fall acceleration | $g$ | $a_y = -g$, $g = 9.8\ \text{m/s}^2$ | m/s² |
+| Vector components | $A_x$, $A_y$ | $A_x = A\cos\theta$, $A_y = A\sin\theta$ | as $A$ |
+| Vector magnitude | $A$ | $A = \sqrt{A_x^2 + A_y^2}$ | as $A$ |
+| Relative velocity | $\vec v_{AC}$ | $\vec v_{AC} = \vec v_{AB} + \vec v_{BC}$ | m/s |
+| Projectile, horizontal | $v_x$ | $v_x = v_0\cos\theta$, constant | m/s |
+| Projectile, vertical | $v_y$ | $v_y = v_0\sin\theta - gt$ | m/s |
+
+> **Exam tips.**
+> - **Translate between representations.** Given one of the $x$–$t$, $v$–$t$, $a$–$t$ graphs, a motion diagram or a description, sketch the others using slope and area, and point to the feature (slope, area, crossing) that justifies each part.
+> - **State a sign convention and keep it.** With up positive, $a_y = -g$ for the whole flight, including the instant at the top where $v_y = 0$.
+> - **Split two-dimensional motion into $x$ and $y$ columns** that share only the time $t$; the height of a drop sets the time of flight.
+> - **Derive in symbols, then scale.** For "if $v_0$ doubles" questions, write the expression first ($H \propto v_0^2$, $T \propto v_0$, $R \propto v_0^2$) before plugging in.
+> - **Justify with claim, evidence and reasoning:** name the equation or principle (independence of $x$ and $y$; same acceleration in every inertial frame) that connects the evidence to the claim.
+
+Answer Key
+
+1. (a) **Vectors:** displacement and velocity (each has a direction). **Scalars:** distance and time (size only).
+  (b) $\Delta x = x - x_0 = -2.0 - 4.0 = -6.0$ m, so the robot ends $6.0$ m south of its start. Distance: leg 1 is $|-8.0 - 4.0| = 12.0$ m and leg 2 is $|-2.0 - (-8.0)| = 6.0$ m, so $d = 12.0 + 6.0 = 18.0$ m. **Answer:** $6.0$ m south; $18.0$ m.
+  (c) Only the sign of the displacement changes: with south positive, $\Delta x = +6.0$ m, still $6.0$ m south. The distance, a scalar, stays $18.0$ m.
+2. (a) Knowns: $v_0 = +18$ m/s, $v = 0$, $\Delta x = 27$ m; no time is given, so use $v^2 = v_0^2 + 2a\Delta x$:
+  $$a = \frac{v^2 - v_0^2}{2\Delta x} = \frac{0 - 18^2}{2(27)} = \frac{-324}{54} = -6.0\ \text{m/s}^2$$
+  $v$ is positive and $a$ is negative (opposite signs), so the car is slowing down.
+  (b) $t = \dfrac{v - v_0}{a} = \dfrac{0 - 18}{-6.0} = 3.0$ s.
+  (c) $v_\text{avg} = \dfrac{\Delta x}{\Delta t} = \dfrac{27\ \text{m}}{3.0\ \text{s}} = +9.0$ m/s. Check: for constant acceleration it equals $\tfrac12(v_0 + v) = \tfrac12(18 + 0) = 9.0$ m/s ✓.
+3. (a) $0$–$4$ s: slope $= \dfrac{4 - (-4)}{4 - 0} = +2.0\ \text{m/s}^2$. $4$–$6$ s: the line is flat, so $a = 0$.
+  (b) It turns around where $v = 0$: $-4 + 2t = 0$ at $t = 2.0$ s. The area from $0$ to $2$ s is $\tfrac12(2)(-4) = -4$ m, so $x(2) = 5 - 4 = 1$ m.
+  (c) Area from $2$ to $4$ s: $\tfrac12(2)(4) = +4$ m; from $4$ to $6$ s: $(2)(4) = +8$ m. So $x(6) = 1 + 4 + 8 = 13$ m. Check: total area $-4 + 4 + 8 = 8$ m and $5 + 8 = 13$ m ✓.
+  (d) From $0$ to $2$ s: $v < 0$ and $a > 0$ have opposite signs, so the cart slows down. (From $2$ to $4$ s both are positive and it speeds up; from $4$ to $6$ s, $a = 0$ and the velocity is constant.)
+4. (a) B = car B, A = car A, G = ground; east is positive. $v_{BA} = v_{BG} + v_{GA} = v_{BG} - v_{AG} = -25 - 30 = -55$ m/s. **Answer:** $55$ m/s west.
+  (b) In car A's frame, car B closes the $440$ m gap at $55$ m/s: $t = \dfrac{440}{55} = 8.0$ s. Check in the ground frame: $x_A = 30t$ and $x_B = 440 - 25t$ are equal when $55t = 440$, $t = 8.0$ s ✓.
+  (c) Both measure $9.8\ \text{m/s}^2$ downward. Car A moves at constant velocity, so its frame is inertial; the two frames differ by the constant velocity $30$ m/s, which adds the same amount to every velocity of the coin and cancels out of $\Delta v$. They see different paths (straight down versus a curve) but the same acceleration.
+5. (a) Vertically, $v_{y0} = 0$ and the drop is $11.0$ m: $t = \sqrt{\dfrac{2h}{g}} = \sqrt{\dfrac{2(11.0)}{9.8}} = 1.50$ s.
+  (b) Horizontally, $v_x = 8.0$ m/s stays constant: $x = (8.0)(1.50) = 12.0$ m.
+  (c) $v_x = 8.0$ m/s and $v_y = -(9.8)(1.50) = -14.7$ m/s. Speed $= \sqrt{8.0^2 + 14.7^2} = 16.7$ m/s, at $\tan^{-1}(14.7/8.0) = 61^\circ$ below the horizontal. Check: $v_y^2 = 2gh = 2(9.8)(11.0) = 216$, and $\sqrt{216} = 14.7$ m/s ✓.
+  (d) **Claim:** they hit at the same time. **Evidence:** both start with $v_{y0} = 0$ at the same height, with $a_y = -9.8\ \text{m/s}^2$. **Reasoning:** horizontal and vertical motions are independent, so the thrown stone's $8.0$ m/s sideways does not change its fall; both take $t = \sqrt{2h/g} = 1.50$ s.

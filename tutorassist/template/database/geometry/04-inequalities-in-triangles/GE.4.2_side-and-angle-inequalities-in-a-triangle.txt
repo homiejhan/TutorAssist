@@ -1,0 +1,181 @@
+GE.4.2 — Side and Angle Inequalities in a Triangle
+Geometry · Unit 4: Inequalities in Triangles · Jacobs-Geo Ch. 5 L. 3 · Gelfand-Trig Ch. 2 §7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.4.2, map: geometry, unit: 4, title: Side and Angle Inequalities in a Triangle, sources: Jacobs-Geo Ch. 5 L. 3 (pp. 195–199); Gelfand-Trig Ch. 2 §7 (p. 51: the hypotenuse is the largest side), standards: TEKS G.5D, prereqs: GE.4.1; GE.3.4, next: GE.4.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In a triangle each side is **opposite** the angle whose vertex it does not touch: in $\triangle ABC$, $BC$ is opposite $\angle A$.
+Two sides are **unequal in the same order** as the angles opposite them when the longer side is opposite the larger angle.
+In a **right triangle** the side opposite the right angle is the **hypotenuse**; the other two sides are the **legs**.
+If $PX$ is perpendicular to line $\ell$ at $X$, then $X$ is the **foot** of the perpendicular, and the length $PX$ is the **distance from the point $P$ to the line $\ell$**.
+An **indirect proof** assumes the conclusion is false and reasons to a contradiction.
+[/box]
+
+[box: Key idea]
+Push one vertex of a triangle farther away and two things grow together: the side across from the vertex you moved toward, and the angle across from it. Theorem 9 said *equal* sides go with *equal* angles; these theorems say *unequal* sides go with *unequal* angles, in the same order: \\
+**Theorem 13.** If two sides of a triangle are unequal, the angles opposite them are unequal in the same order. \\
+**Theorem 14.** If two angles of a triangle are unequal, the sides opposite them are unequal in the same order.
+
+**Why Theorem 13 is true** (Euclid's proof). Given $BC > AC$, copy $AC$ along $CB$ as $CD$ and draw $AD$. Then $\angle 1 = \angle 2$ (Theorem 9), $\angle CAB > \angle 1$ (whole greater than part), and $\angle 2 > \angle B$ (exterior angle of $\triangle ABD$). So $\angle CAB > \angle B$ (transitive). **Theorem 14** follows indirectly: if $BC$ were not longer than $AC$, then $BC = AC$ (Theorem 9 gives equal angles) or $BC < AC$ (Theorem 13 gives $\angle A < \angle B$) — either way a contradiction of $\angle A > \angle B$.
+
+Two consequences:
+(1) **The perpendicular is the shortest segment from a point to a line.** If $PX \perp \ell$ and $Y$ is any other point of $\ell$, the right angle $\angle PXY$ is greater than $\angle PYX$ (both are less than the exterior angle $\angle PXA = 90°$, by Theorem 12), so $PY > PX$ by Theorem 14.
+(2) **The hypotenuse is the longest side of a right triangle** (Gelfand: "since it is opposite the largest angle").
+**To order the parts of a triangle:** the largest angle is opposite the longest side and the smallest angle is opposite the shortest side.
+[/box]
+
+Left: the proof of Theorem 13 ($BC > AC$; $CD = CA$). Right: the shortest segment from $P$ to $\ell$ is the perpendicular $PX$.
+
+[figure]
+size: 2.5in
+point C (0, 0)
+point B (7, 0)
+point A (2, 3.4641)
+point D (4, 0)
+polygon ABC
+segment A D [red]
+side CA [ticks: 1]
+side CD [ticks: 1]
+angle CAD $1$ [noarc]
+angle CDA $2$ [noarc]
+[/figure]
+
+[figure]
+size: 2.5in
+point A (-3, 0)
+point X (0, 0)
+point Y (5, 0)
+point Z (7, 0) [hidden]
+point P (0, 3.5)
+line A Z [label: $\ell$]
+segment P X
+segment P Y [dashed]
+right angle PXY
+[/figure]
+
+[box gray: Connections]
+Builds on GE.4.1 The Exterior Angle Inequality Theorem and GE.3.4 Isosceles and Equilateral Triangles. Leads to GE.4.3 The Triangle Inequality Theorem (proved from Theorem 14), GE.4.4 Inequalities in Two Triangles, and the distance from a point to a line in GE.5.1 and GE.11.2 Tangents.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (order the angles from the sides).** In $\triangle ABC$, $AB = 9$, $BC = 5$ and $AC = 7$. List the angles from smallest to largest.
+
+[figure]
+size: 2.2in
+triangle ABC AB=9 BC=5 CA=7
+side AB 9
+side BC 5
+side CA 7
+[/figure]
+
+- **Match each side to its opposite angle:** $BC = 5$ is opposite $\angle A$; $AC = 7$ is opposite $\angle B$; $AB = 9$ is opposite $\angle C$.
+- **Same order (Theorem 13):** $5 < 7 < 9$, so $\angle A < \angle B < \angle C$.
+- **Check:** measured on the to-scale figure, $\angle A \approx 34°$, $\angle B \approx 51°$, $\angle C \approx 96°$ ✓.
+
+**Example B (order the sides from the angles).** In $\triangle JKL$, $\angle J = 38°$, $\angle K = 84°$ and $\angle L = 58°$. List the sides from shortest to longest.
+
+[figure]
+size: 2.2in
+triangle JKL JK=6 angle J=38 angle K=84
+angle J 38°
+angle K 84°
+angle L 58°
+[/figure]
+
+- **Opposite sides:** $\angle J$ is opposite $KL$, $\angle L$ is opposite $JK$, $\angle K$ is opposite $JL$.
+- **Same order (Theorem 14):** $38° < 58° < 84°$, so $KL < JK < JL$.
+- **Check:** in the figure (drawn with $JK = 6$), $KL \approx 4.4$, $JK = 6$, $JL \approx 7.0$ ✓.
+
+**Example C (the perpendicular is shortest).** Given: $PX \perp \ell$ at $X$; $Y$ is another point of $\ell$; $A$ is on $\ell$ with $A$-$X$-$Y$ (figure above). Prove: $PY > PX$.
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $\angle PXA$ and $\angle PXY$ are right angles. | Perpendicular lines form right angles. |
+| 2. $\angle PXA > \angle PYX$. | The Exterior Angle Theorem ($\angle PXA$ is an exterior angle of $\triangle PXY$). |
+| 3. $\angle PXY = \angle PXA$. | All right angles are equal. |
+| 4. $\angle PXY > \angle PYX$. | Substitution. |
+| 5. $PY > PX$. | Theorem 14 ($PY$ is opposite $\angle PXY$; $PX$ is opposite $\angle PYX$). |
+
+- **Check:** in the figure $PX = 3.5$ and $PY = \sqrt{5^2 + 3.5^2} \approx 6.1$ ✓.
+
+**Example D (combining theorems).** In the figure, $AB = AC$ and $D$ is on ray $BC$ beyond $C$. Which is longer, $AD$ or $AC$?
+
+[figure]
+size: 2.4in
+point B (0, 0)
+point C (6, 0)
+point A (3, 4)
+point D (9, 0)
+polygon ABC
+segment C D
+segment A D
+side AB [ticks: 1]
+side AC [ticks: 1]
+[/figure]
+
+- **Compare the opposite angles in $\triangle ACD$:** $AD$ is opposite $\angle ACD$ and $AC$ is opposite $\angle ADC$.
+- **$\angle ACD$ is large:** it is an exterior angle of $\triangle ABC$, so $\angle ACD > \angle B$; and $\angle B = \angle ACB$ (Theorem 9).
+- **$\angle ADC$ is small:** $\angle ACB$ is an exterior angle of $\triangle ACD$, so $\angle ACB > \angle ADC$.
+- **Answer:** $\angle ACD > \angle ACB > \angle ADC$, so $AD > AC$ (Theorem 14).
+- **Check:** in the figure $AC = 5$ and $AD = \sqrt{6^2 + 4^2} \approx 7.2$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Pairing a side with an angle at its end.** The angle that goes with side $BC$ is $\angle A$, the one across from it — not $\angle B$ or $\angle C$.
+- **Comparing parts of two different triangles.** Theorems 13 and 14 compare sides and angles of *one* triangle. In two triangles you need GE.4.4.
+- **Reading inequality as proportion.** A side twice as long does not face an angle twice as large; only the *order* is guaranteed.
+- **Thinking "distance to a line" means any segment.** The distance from a point to a line is the length of the perpendicular segment; every other segment to the line is longer.
+[/box]
+
+Section 4. **Practice**
+
+Give the theorem that justifies each conclusion.
+(a) In $\triangle DEF$, $DE = 11$, $EF = 6$ and $DF = 8$. Which angle is largest? Which is smallest?
+(b) In $\triangle XYZ$, $\angle X = 64°$, $\angle Y = 71°$ and $\angle Z = 45°$. List the sides from shortest to longest.
+(c) In $\triangle ABC$, $AB = 2x + 1$, $BC = x + 7$ and $AC = 3x - 2$. If $x = 4$, list the angles from smallest to largest.
+(d) In right $\triangle RST$ the right angle is at $S$. Which side is longest? Explain without using the angle sum.
+(e) The figure gives the angles of $\triangle ABD$ and $\triangle CBD$. Which of the five segments is longest? Can you tell which is shortest?
+[space 0.05in]
+[figure]
+size: 2.2in
+point B (0, 0)
+point D (6, 0)
+point A (2.4456, 4.2359)
+point C (3.2885, -4.6965)
+polygon ABCD
+segment B D
+angle DAB 70°
+angle ABD 60°
+angle ADB 50°
+angle DBC 55°
+angle BCD 65°
+angle BDC 60°
+[/figure]
+(f) Given: in $\triangle ABC$, $AD$ bisects $\angle BAC$, with $D$ on $BC$. Prove: $AB > BD$.
+[space 0.05in]
+[figure]
+size: 2.2in
+point B (0, 0)
+point C (7, 0)
+point A (1.8, 3.6)
+point D (2.7223, 0)
+polygon ABC
+segment A D
+angle BAD [arcs: 1]
+angle DAC [arcs: 1]
+[/figure]
+(g) A sprinkler head $P$ is $12$ ft from a straight sidewalk, measured along $PX$ perpendicular to the sidewalk. Explain why a pipe from $P$ to any other point $Y$ of the sidewalk must be longer than $12$ ft.
+
+Answer Key
+
+4. (a) Opposite sides: $EF = 6$ faces $\angle D$, $DF = 8$ faces $\angle E$, $DE = 11$ faces $\angle F$. By Theorem 13, $\angle D < \angle E < \angle F$. **Answer:** largest $\angle F$, smallest $\angle D$.
+  (b) $\angle Z = 45°$ faces $XY$, $\angle X = 64°$ faces $YZ$, $\angle Y = 71°$ faces $XZ$. **Answer:** $XY < YZ < XZ$ (Theorem 14).
+  (c) $AB = 9$, $BC = 11$, $AC = 10$. $AB$ faces $\angle C$, $AC$ faces $\angle B$, $BC$ faces $\angle A$. **Answer:** $\angle C < \angle B < \angle A$ (Theorem 13).
+  (d) The exterior angle at $S$ forms a linear pair with the right angle, so it is $90°$; by Theorem 12 it is greater than $\angle R$ and $\angle T$. So $\angle S = 90°$ is the largest angle, and the side opposite it is longest (Theorem 14). **Answer:** the hypotenuse $RT$.
+  (e) In $\triangle ABD$: $50° < 60° < 70°$, so $AB < AD < BD$. In $\triangle CBD$: $55° < 60° < 65°$, so $CD < BC < BD$. **Answer:** $BD$ is the longest of all five. The shortest is $AB$ or $CD$, but Theorem 14 compares sides only within one triangle, so it cannot decide between them.
+  (f) 1. $\angle BAD = \angle DAC$ (definition of angle bisector). 2. $\angle ADB > \angle DAC$ (The Exterior Angle Theorem: $\angle ADB$ is an exterior angle of $\triangle ADC$). 3. $\angle ADB > \angle BAD$ (substitution). 4. $AB > BD$ (Theorem 14: in $\triangle ABD$, $AB$ is opposite $\angle ADB$ and $BD$ is opposite $\angle BAD$).
+  (g) $\angle PXY$ is a right angle and is greater than $\angle PYX$ (as in Example C: $\angle PYX$ is less than the exterior right angle at $X$). In $\triangle PXY$ the side $PY$ is opposite the larger angle, so $PY > PX = 12$ ft (Theorem 14). **Answer:** the perpendicular pipe is the shortest; every other one is longer than $12$ ft.

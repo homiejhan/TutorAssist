@@ -1,0 +1,102 @@
+CA.11.2 — Logarithmic Differentiation
+Calculus BC · Unit 11: Beyond AP · Stewart-ET §3.6 · Demana-Calc §4.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.11.2, map: calculus-bc, unit: 11, title: Logarithmic Differentiation, sources: Stewart-ET §3.6 (pp. 220–221); Demana-Calc §4.4 (p. 182), standards: — beyond AP (no CED topic), prereqs: CA.3.2; CA.3.3, next: CA.11.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **natural logarithm** $\ln x$ is the logarithm with base $e$; it is defined for $x > 0$, and $\dfrac{d}{dx} \ln x = \dfrac{1}{x}$.
+The **Laws of Logarithms** turn products, quotients and powers into sums, differences and multiples (for positive $A$, $B$):
+  $$\ln(AB) = \ln A + \ln B \qquad \ln\frac{A}{B} = \ln A - \ln B \qquad \ln A^r = r \ln A$$
+**Implicit differentiation** (CA.3.3) differentiates both sides of an equation in $x$ and $y$, treating $y$ as a function of $x$. By the Chain Rule, $\dfrac{d}{dx} \ln y = \dfrac{1}{y}\dfrac{dy}{dx}$.
+**Logarithmic differentiation** (Stewart's and Demana's name) is the method of taking logarithms of both sides of $y = f(x)$ before differentiating.
+A **variable base** is a base that contains $x$ (as in $x^3$); a **variable exponent** is an exponent that contains $x$ (as in $2^x$).
+[/box]
+
+[box: Key idea]
+A long product or quotient is hard to differentiate, but its logarithm is a *sum*, and sums are easy. Stewart: "The calculation of derivatives of complicated functions involving products, quotients, or powers can often be simplified by taking logarithms."
+**Steps in Logarithmic Differentiation** (Stewart):
+(1) Take natural logarithms of both sides of an equation $y = f(x)$ and use the Laws of Logarithms to expand the expression.
+(2) Differentiate implicitly with respect to $x$. The left side becomes $\dfrac{1}{y}\dfrac{dy}{dx}$.
+(3) Solve the resulting equation for $y'$ (multiply both sides by $y$) and replace $y$ by $f(x)$.
+**The four cases for bases and exponents** (Stewart):
+(1) Constant base, constant exponent: $\dfrac{d}{dx}(b^n) = 0$.
+(2) Variable base, constant exponent: $\dfrac{d}{dx}[f(x)]^n = n[f(x)]^{n-1} f'(x)$ (Power Rule).
+(3) Constant base, variable exponent: $\dfrac{d}{dx}\left[b^{g(x)}\right] = b^{g(x)} (\ln b)\, g'(x)$.
+(4) Variable base, variable exponent: to find $\dfrac{d}{dx}[f(x)]^{g(x)}$, use logarithmic differentiation — or write $[f(x)]^{g(x)} = e^{g(x)\ln f(x)}$ and use the Chain Rule; both give the same answer.
+If $f(x) < 0$ for some $x$, $\ln f(x)$ is undefined; take $\ln|y|$ instead. The derivative is unchanged, because $\dfrac{d}{dx} \ln|x| = \dfrac{1}{x}$.
+[/box]
+
+[box gold: $x^x$ is case (4): neither rule alone works]
+$\dfrac{d}{dx}\, x^x$ is **not** $x \cdot x^{x-1}$ (that treats the exponent as constant) and **not** $x^x \ln x$ (that treats the base as constant). Logarithmic differentiation gives $x^x(\ln x + 1)$ — Demana's Example 7.
+[/box]
+
+[box gray: Connections]
+Builds on CA.3.2 Derivatives of $a^x$ and $\log_a x$ (the derivative of $\ln x$) and CA.3.3 Implicit Differentiation.
+Leads to CA.11.3 Hyperbolic Functions (next on the map), CA.11.6 Other Indeterminate Forms (the same "take $\ln$ first" idea for limits of $1^\infty$, $0^0$ and $\infty^0$), and Stewart's proof of the Power Rule for every real exponent.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a product and quotient).** Differentiate $y = \dfrac{x^3 \sqrt{2x + 1}}{(x^2 + 4)^2}$, $x > 0$.
+- **Take $\ln$ and expand:** $\ln y = 3\ln x + \tfrac{1}{2}\ln(2x + 1) - 2\ln(x^2 + 4)$
+- **Differentiate implicitly:** each $\ln(u)$ gives $\dfrac{u'}{u}$:
+  $$\frac{1}{y}\frac{dy}{dx} = \frac{3}{x} + \frac{1}{2} \cdot \frac{2}{2x + 1} - 2 \cdot \frac{2x}{x^2 + 4} = \frac{3}{x} + \frac{1}{2x + 1} - \frac{4x}{x^2 + 4}$$
+- **Solve for $y'$ and replace $y$:**
+  $$\frac{dy}{dx} = \frac{x^3 \sqrt{2x + 1}}{(x^2 + 4)^2}\left(\frac{3}{x} + \frac{1}{2x + 1} - \frac{4x}{x^2 + 4}\right)$$
+- **Check (at $x = 1$):** $y(1) = \dfrac{\sqrt{3}}{25}$ and the bracket is $3 + \tfrac{1}{3} - \tfrac{4}{5} = \tfrac{38}{15}$, so $y'(1) = \dfrac{38\sqrt{3}}{375} \approx 0.1755$. The Product and Quotient Rules give the same value ✓ — with far more algebra.
+
+**Example B (variable base and variable exponent).** Differentiate $y = x^{\sin x}$, $x > 0$.
+- **Take $\ln$:** $\ln y = \ln x^{\sin x} = \sin x \ln x$
+- **Differentiate (Product Rule on the right):** $\dfrac{1}{y}\dfrac{dy}{dx} = \cos x \ln x + \sin x \cdot \dfrac{1}{x}$
+- **Solve for $y'$:**
+  $$\frac{dy}{dx} = x^{\sin x}\left(\cos x \ln x + \frac{\sin x}{x}\right)$$
+- **Check (the exponential form):** $x^{\sin x} = e^{\sin x \ln x}$, so $y' = e^{\sin x \ln x}\left(\cos x \ln x + \dfrac{\sin x}{x}\right)$ — the same ✓. At $x = \tfrac{\pi}{2}$: $y' = \tfrac{\pi}{2}\left(0 + \dfrac{1}{\pi/2}\right) = 1$.
+
+**Example C (a tangent line).** Find the tangent line to $y = (x^2 + 1)^x$ at $x = 1$.
+- **Point:** $y(1) = 2^1 = 2$
+- **Take $\ln$ and differentiate:** $\ln y = x\ln(x^2 + 1)$, so $\dfrac{y'}{y} = \ln(x^2 + 1) + x \cdot \dfrac{2x}{x^2 + 1}$.
+- **Slope at $x = 1$:** $y'(1) = 2\left(\ln 2 + \dfrac{2}{2}\right) = 2 + 2\ln 2 \approx 3.386$
+- **Tangent line:** $y = 2 + (2 + 2\ln 2)(x - 1)$
+- **Check (numerically):** $\dfrac{y(1.001) - y(0.999)}{0.002} \approx 3.386$ ✓
+
+**Example D (negative values: use $\ln|y|$).** Differentiate $y = \dfrac{(x - 1)^2 (x + 3)^5}{x^2 + 1}$.
+- **Why absolute values:** $y < 0$ when $x < -3$, so $\ln y$ is not always defined. Take $\ln|y|$:
+  $$\ln|y| = 2\ln|x - 1| + 5\ln|x + 3| - \ln(x^2 + 1)$$
+- **Differentiate** (using $\tfrac{d}{dx}\ln|u| = \tfrac{u'}{u}$): $\dfrac{y'}{y} = \dfrac{2}{x - 1} + \dfrac{5}{x + 3} - \dfrac{2x}{x^2 + 1}$
+- **Answer:** $y' = \dfrac{(x - 1)^2 (x + 3)^5}{x^2 + 1}\left(\dfrac{2}{x - 1} + \dfrac{5}{x + 3} - \dfrac{2x}{x^2 + 1}\right)$, valid wherever $y \ne 0$.
+- **Check (at $x = -4$, where $y < 0$):** $y(-4) = -\tfrac{25}{17}$ and the bracket is $-\tfrac{2}{5} - 5 + \tfrac{8}{17} = -\tfrac{419}{85}$, so $y'(-4) = \tfrac{2095}{289} \approx 7.249$; differentiating the quotient directly gives the same ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the Power Rule or the exponential rule on $f(x)^{g(x)}$.** When both base and exponent vary, neither rule applies; take logarithms (case 4).
+- **Stopping at $\dfrac{y'}{y}$.** Step 2 gives $\dfrac{1}{y}\dfrac{dy}{dx}$; you must multiply by $y$, then replace $y$ by $f(x)$ so the answer is in terms of $x$ only.
+- **Splitting the log of a sum.** $\ln(x^2 + 4)$ is *not* $\ln x^2 + \ln 4$. The laws split only products, quotients and powers.
+- **Dropping the Chain Rule.** $\dfrac{d}{dx}\ln(x^2 + 4) = \dfrac{2x}{x^2 + 4}$, not $\dfrac{1}{x^2 + 4}$.
+- **Taking $\ln$ of a negative quantity.** If $f(x)$ can be negative, write $\ln|y|$; the formula for $y'$ is the same.
+[/box]
+
+Section 4. **Practice**
+
+Use logarithmic differentiation unless the part says otherwise. Leave answers in terms of $x$.
+(a) $y = \sqrt[3]{x^2 + 1}\,(2x - 3)^4$, $x > \tfrac{3}{2}$
+(b) $y = \dfrac{(x + 2)^5}{(3x - 1)^2 \sqrt{x}}$, $x > \tfrac{1}{3}$
+(c) $y = x^{x^2}$, $x > 0$
+(d) $y = (\ln x)^x$, $x > 1$
+(e) $y = (\cos x)^x$, $0 < x < \tfrac{\pi}{2}$
+(f) For $y = x^{1/x}$, $x > 0$, find $y'$. At what $x$ is the tangent line horizontal, and what is $y$ there?
+(g) Find an equation of the tangent line to $f(x) = (x^2 + 1)^{2x}$ at $x = 1$.
+(h) Name the case (1)–(4) of each function and differentiate it: $x^e$, $e^x$, $e^e$, $x^x$.
+
+Answer Key
+
+4. (a) $\ln y = \tfrac{1}{3}\ln(x^2 + 1) + 4\ln(2x - 3)$, so $\dfrac{y'}{y} = \dfrac{2x}{3(x^2 + 1)} + \dfrac{8}{2x - 3}$. **Answer:** $y' = \sqrt[3]{x^2 + 1}\,(2x - 3)^4\left(\dfrac{2x}{3(x^2 + 1)} + \dfrac{8}{2x - 3}\right)$
+  (b) $\ln y = 5\ln(x + 2) - 2\ln(3x - 1) - \tfrac{1}{2}\ln x$, so $\dfrac{y'}{y} = \dfrac{5}{x + 2} - \dfrac{6}{3x - 1} - \dfrac{1}{2x}$. **Answer:** $y' = \dfrac{(x + 2)^5}{(3x - 1)^2\sqrt{x}}\left(\dfrac{5}{x + 2} - \dfrac{6}{3x - 1} - \dfrac{1}{2x}\right)$
+  (c) $\ln y = x^2 \ln x$, so $\dfrac{y'}{y} = 2x\ln x + x^2 \cdot \dfrac{1}{x} = 2x\ln x + x$. **Answer:** $y' = x^{x^2}(2x\ln x + x) = x^{x^2 + 1}(2\ln x + 1)$
+  (d) $\ln y = x\ln(\ln x)$, so $\dfrac{y'}{y} = \ln(\ln x) + x \cdot \dfrac{1/x}{\ln x} = \ln(\ln x) + \dfrac{1}{\ln x}$. **Answer:** $y' = (\ln x)^x\left(\ln(\ln x) + \dfrac{1}{\ln x}\right)$
+  (e) $\ln y = x\ln(\cos x)$, so $\dfrac{y'}{y} = \ln(\cos x) + x \cdot \dfrac{-\sin x}{\cos x}$. **Answer:** $y' = (\cos x)^x\left(\ln(\cos x) - x\tan x\right)$
+  (f) $\ln y = \dfrac{\ln x}{x}$, so $\dfrac{y'}{y} = \dfrac{x \cdot \frac{1}{x} - \ln x}{x^2} = \dfrac{1 - \ln x}{x^2}$ and $y' = x^{1/x}\,\dfrac{1 - \ln x}{x^2}$. Since $x^{1/x} > 0$, $y' = 0$ only when $\ln x = 1$. **Answer:** horizontal tangent at $x = e$, where $y = e^{1/e} \approx 1.445$
+  (g) $f(1) = 2^2 = 4$. $\ln f = 2x\ln(x^2 + 1)$, so $\dfrac{f'}{f} = 2\ln(x^2 + 1) + \dfrac{4x^2}{x^2 + 1}$; at $x = 1$ this is $2\ln 2 + 2$, so $f'(1) = 4(2 + 2\ln 2) = 8 + 8\ln 2 \approx 13.545$. **Answer:** $y = 4 + (8 + 8\ln 2)(x - 1)$
+  (h) $x^e$: case (2), variable base and constant exponent, so $(x^e)' = e\,x^{e - 1}$. $e^x$: case (3), so $(e^x)' = e^x \ln e = e^x$. $e^e$: case (1), a constant, so its derivative is $0$. $x^x$: case (4); $\ln y = x\ln x$ gives $(x^x)' = x^x(\ln x + 1)$.

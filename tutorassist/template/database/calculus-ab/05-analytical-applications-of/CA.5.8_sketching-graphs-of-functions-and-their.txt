@@ -1,0 +1,214 @@
+CA.5.8 — Sketching Graphs of Functions and Their Derivatives
+Calculus AB · Unit 5: Analytical Applications of Differentiation · Stewart-ET §4.5 · Demana-Calc §5.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.5.8, map: calculus-ab, unit: 5, title: Sketching Graphs of Functions and Their Derivatives, sources: Stewart-ET §4.5 (pp. 320–323 Guidelines for Sketching a Curve); Demana-Calc §5.3 (pp. 216–217 Example 8), standards: AP Calculus AB 5.8, prereqs: CA.5.7; CA.1.11, next: CA.5.9, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **intercepts** are where the graph meets the axes: the $y$-intercept is $f(0)$; the $x$-intercepts solve $f(x) = 0$.
+$f$ is **even** if $f(-x) = f(x)$ (the graph is symmetric about the $y$-axis) and **odd** if $f(-x) = -f(x)$ (symmetric about the origin).
+A **vertical asymptote** $x = a$ is a line the graph runs up or down along: $f(x) \to \pm\infty$ as $x \to a^{+}$ or $a^{-}$. A **horizontal asymptote** $y = L$ is a level the graph approaches as $x \to \infty$ or $x \to -\infty$ (CA.1.10–1.11).
+The **shape** of a graph on an interval is the pair (rising or falling, concave up or concave down), read from the signs of $f'$ and $f''$. The **key points** are the intercepts, local extrema and inflection points.
+[/box]
+
+[box: Key idea]
+Every tool of this unit answers one question about the picture: $f'$ says rising or falling, $f''$ says which way it bends, limits say where it heads. Put the answers in one table, then draw.
+**Guidelines for Sketching a Curve** (Stewart; not every item applies to every function):
+(1) **Domain** — where $f$ is defined.
+(2) **Intercepts** — $f(0)$, and the solutions of $f(x) = 0$ when they can be found.
+(3) **Symmetry** — even, odd, or periodic, so half the work can be reflected.
+(4) **Asymptotes** — horizontal ($\lim_{x \to \pm\infty} f(x)$) and vertical (where $f \to \pm\infty$), with the side each branch takes.
+(5) **Increase and decrease** — the sign chart of $f'$ (I/D Test).
+(6) **Local maxima and minima** — at the critical points, by the First (or Second) Derivative Test.
+(7) **Concavity and points of inflection** — the sign chart of $f''$.
+(8) **Sketch** — asymptotes as dashed lines, plot the key points, then join them with the shape each interval calls for.
+The four shapes:
+
+| | concave up ($f'' > 0$) | concave down ($f'' < 0$) |
+|:---:|:---:|:---:|
+| rising ($f' > 0$) | rising, bending up — slope growing | rising, bending down — slope shrinking |
+| falling ($f' < 0$) | falling, bending up — leveling off | falling, bending down — getting steeper |
+
+**Going the other way — sketching $f'$ from the graph of $f$:** $f'$ is $0$ at each horizontal tangent of $f$, positive where $f$ rises, negative where $f$ falls, and has its own maximum or minimum at each inflection point of $f$ (where the slope of $f$ is steepest).
+[/box]
+
+[box gold: One combined chart before the sketch]
+Merge the partition points of $f'$ and of $f''$ (and any asymptotes) into one row of intervals, and write the shape of each. Drawing straight from two separate charts is where curves get bent the wrong way.
+[/box]
+
+[box gray: Connections]
+Builds on CA.5.7 The Second Derivative Test (and everything from CA.5.3 to CA.5.6) and CA.1.11 Limits at Infinity and Horizontal Asymptotes. Leads to CA.5.9 Connecting $f$, $f'$ and $f''$, where the graphs are given and read, and to CA.6.7 Behavior of Accumulation Functions, which are sketched from the graph of their derivative.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a full sketch of a polynomial).** Sketch $f(x) = x^3 - 3x^2 - 9x + 27$.
+- **Domain and intercepts:** all reals; $f(0) = 27$; $f(x) = x^2(x - 3) - 9(x - 3) = (x - 3)^2(x + 3)$, so the $x$-intercepts are $-3$ and $3$. No symmetry and no asymptotes ($f \to \pm\infty$ as $x \to \pm\infty$).
+- **First derivative:** $f'(x) = 3x^2 - 6x - 9 = 3(x - 3)(x + 1)$: local maximum $f(-1) = -1 - 3 + 9 + 27 = 32$, local minimum $f(3) = 0$.
+- **Second derivative:** $f''(x) = 6x - 6$: concave down for $x < 1$, up for $x > 1$; inflection point $(1, f(1)) = (1, 16)$.
+- **Combined chart:**
+
+| Interval | $(-\infty, -1)$ | $(-1, 1)$ | $(1, 3)$ | $(3, \infty)$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $f'$ | $+$ | $-$ | $-$ | $+$ |
+| $f''$ | $-$ | $-$ | $+$ | $+$ |
+| Shape | rising, CD | falling, CD | falling, CU | rising, CU |
+
+- **Sketch** through $(-3, 0)$, $(-1, 32)$, $(0, 27)$, $(1, 16)$ and $(3, 0)$:
+
+[graph]
+x: -4 to 5
+y: -10 to 40
+size: small
+y = x^3 - 3x^2 - 9x + 27 [navy]
+points (-3, 0) (-1, 32) (0, 27) (1, 16) (3, 0)
+[/graph]
+
+- **Check:** the minimum $(3, 0)$ touches the $x$-axis, matching the double root $(x - 3)^2$; and the inflection point $(1, 16)$ is halfway between the extrema, $\frac{32 + 0}{2} = 16$, as it is for every cubic ✓
+
+**Example B (asymptotes and symmetry).** Sketch $g(x) = \dfrac{4x}{x^2 - 4}$.
+- **Domain, intercepts, symmetry:** $x \ne \pm 2$; the only intercept is $(0, 0)$; $g(-x) = -g(x)$, so $g$ is odd (symmetric about the origin).
+- **Asymptotes:** $\lim_{x \to \pm\infty} \frac{4x}{x^2 - 4} = 0$, so $y = 0$ is a horizontal asymptote. Vertical asymptotes $x = \pm 2$: as $x \to 2^{+}$, $g \to +\infty$; as $x \to 2^{-}$, $g \to -\infty$ (and the mirror image at $x = -2$).
+- **First derivative:** $g'(x) = \dfrac{4(x^2 - 4) - 4x(2x)}{(x^2 - 4)^2} = \dfrac{-4(x^2 + 4)}{(x^2 - 4)^2} < 0$ everywhere: $g$ is decreasing on each of its three intervals, with no extrema.
+- **Second derivative:** $g''(x) = \dfrac{8x(x^2 + 12)}{(x^2 - 4)^3}$. Signs: $-$ on $(-\infty, -2)$, $+$ on $(-2, 0)$, $-$ on $(0, 2)$, $+$ on $(2, \infty)$. Inflection point at $(0, 0)$ only ($\pm 2$ are not in the domain).
+
+[graph]
+x: -6 to 6
+y: -6 to 6
+size: small
+y = 4x/(x^2 - 4) [navy]
+x = 2 [gray, dashed]
+x = -2 [gray, dashed]
+[/graph]
+
+- **Check:** $g(3) = \frac{12}{5} > 0$ and $g(1) = -\frac{4}{3} < 0$, matching the branches on either side of $x = 2$ ✓
+
+**Example C (from information only, AP style).** Sketch a continuous function $f$ with $f(-2) = 3$, $f(0) = 1$, $f(2) = -1$; $f'(x) > 0$ for $|x| > 2$, $f'(x) < 0$ for $|x| < 2$; $f''(x) < 0$ for $x < 0$ and $f''(x) > 0$ for $x > 0$.
+- **Read the conditions:** rising, then falling, then rising: a local maximum at $(-2, 3)$ and a local minimum at $(2, -1)$; concave down, then up: an inflection point at $(0, 1)$. So $(-\infty, -2)$ is rising CD, $(-2, 0)$ falling CD, $(0, 2)$ falling CU, $(2, \infty)$ rising CU.
+- **One possible sketch** (any curve with this chart is correct; this one is $y = \frac{1}{8}(x^3 - 12x) + 1$):
+
+[graph]
+x: -5 to 5
+y: -4 to 6
+size: small
+y = (x^3 - 12x)/8 + 1 [navy]
+points (-2, 3) (0, 1) (2, -1)
+[/graph]
+
+- **Check:** the sketch rises into $(-2, 3)$ with a cap, falls through $(0, 1)$ where the bend flips, and turns up at $(2, -1)$ in a cup ✓
+
+**Example D (sketching $f'$ from the graph of $f$).** The graph of $f$ (left) has a local minimum at $x = -1$, a local maximum at $x = 3$, and an inflection point at $x = 1$. Sketch $f'$.
+- **Zeros of $f'$:** at the horizontal tangents, $x = -1$ and $x = 3$.
+- **Signs of $f'$:** $f$ falls on $(-\infty, -1)$, rises on $(-1, 3)$, falls on $(3, \infty)$: so $f'$ is $-$, $+$, $-$.
+- **Peak of $f'$:** $f$ is steepest upward at its inflection point $x = 1$, so $f'$ has its maximum there; reading the slope of $f$ at $x = 1$ gives about $4$.
+
+[graph]
+x: -3 to 5
+y: -3 to 10
+size: small
+title: graph of f
+y = -x^3/3 + x^2 + 3x [navy]
+[/graph]
+
+[graph]
+x: -3 to 5
+y: -13 to 5
+size: small
+title: sketch of f'
+y = -x^2 + 2x + 3 [red]
+[/graph]
+
+- **Check:** here $f(x) = -\frac{x^3}{3} + x^2 + 3x$, so $f'(x) = -x^2 + 2x + 3 = -(x + 1)(x - 3)$, with zeros $-1$, $3$ and vertex $(1, 4)$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Drawing the wrong bend.** Falling and concave up means *leveling off* (like the right half of a valley), not plunging. Use the four-shape table.
+- **Drawing across an asymptote.** A branch never crosses a vertical asymptote, and inflection points cannot sit at $x$-values outside the domain (Example B at $x = \pm 2$).
+- **Sketching $f'$ with the shape of $f$.** The graph of $f'$ crosses zero where $f$ has a horizontal tangent; its peaks and valleys line up with the *inflection points* of $f$, not its extrema.
+- **Corners where there should be none.** If $f'$ exists at a point, the sketch must be smooth there; a cusp belongs only where $f'$ is undefined.
+- **Skipping limits.** End behavior and the side each branch takes at an asymptote decide how the sketch starts and ends.
+[/box]
+
+Section 4. **Practice**
+
+For (a) and (b), find the intercepts, symmetry, asymptotes, intervals of increase and decrease, local extrema, concavity and inflection points; then sketch the graph.
+(a) $f(x) = x^4 - 10x^2 + 16$
+(b) $f(x) = \dfrac{8}{x^2 + 4}$
+(c) Sketch a continuous function with $f(1) = -2$; $f'(x) < 0$ for $x < 1$ and $f'(x) > 0$ for $x > 1$; $f'(1)$ undefined; and $f''(x) < 0$ for every $x \ne 1$.
+(d) The derivative of $f$ is $f'(x) = x(x - 2)^2$, and $f(0) = 0$. Find the intervals of increase and decrease, the local extrema, and the intervals of concavity of $f$, and sketch a possible graph.
+(e) The graph of $f$ is shown, with horizontal tangents at $x = -1$ and $x = 3$ and an inflection point at $x = 1$. Sketch the graph of $f'$.
+
+[graph]
+x: -3 to 5
+y: -4 to 2
+size: small
+y = (x^3 - 3x^2 - 9x)/9 [navy]
+[/graph]
+
+(f) A town's population $P(t)$ is increasing for all $t \ge 0$; it is concave up for $0 < t < 5$ and concave down for $t > 5$; $P(0) = 100$ and $\lim_{t \to \infty} P(t) = 1000$. Sketch a possible graph of $P$, and say what is special about $t = 5$.
+
+Answer Key
+
+4. (a) Even (symmetric about the $y$-axis); $f(0) = 16$; $f(x) = (x^2 - 2)(x^2 - 8)$, so the $x$-intercepts are $\pm\sqrt{2}$ and $\pm 2\sqrt{2}$; no asymptotes. $f'(x) = 4x(x^2 - 5)$: $-$, $+$, $-$, $+$, so decreasing on $(-\infty, -\sqrt{5}]$ and $[0, \sqrt{5}]$, increasing on $[-\sqrt{5}, 0]$ and $[\sqrt{5}, \infty)$; local minima $f(\pm\sqrt{5}) = 25 - 50 + 16 = -9$, local maximum $f(0) = 16$. $f''(x) = 12x^2 - 20$: concave up for $|x| > \sqrt{5/3}$, down for $|x| < \sqrt{5/3}$; inflection points $\left(\pm\sqrt{5/3}, \frac{19}{9}\right) \approx (\pm 1.29, 2.11)$.
+  (b) Even; $y$-intercept $(0, 2)$, no $x$-intercepts; horizontal asymptote $y = 0$; no vertical asymptotes. $f'(x) = -\frac{16x}{(x^2 + 4)^2}$: increasing on $(-\infty, 0]$, decreasing on $[0, \infty)$; local (and absolute) maximum $f(0) = 2$. $f''(x) = \frac{16(3x^2 - 4)}{(x^2 + 4)^3}$: concave up for $|x| > \frac{2}{\sqrt{3}}$, down for $|x| < \frac{2}{\sqrt{3}}$; inflection points $\left(\pm\frac{2}{\sqrt{3}}, \frac{3}{2}\right) \approx (\pm 1.15, 1.5)$.
+  (c) Falling and concave down into $x = 1$, then rising and concave down out of it: a cusp pointing down at the minimum $(1, -2)$. One possible graph is $y = 2\sqrt[3]{(x - 1)^2} - 2$.
+  (d) $f'$: $-$ on $(-\infty, 0)$, $+$ on $(0, 2)$, $+$ on $(2, \infty)$: decreasing on $(-\infty, 0]$, increasing on $[0, \infty)$; local minimum $f(0) = 0$; no extremum at $x = 2$ (a shelf point). $f''(x) = (x - 2)^2 + 2x(x - 2) = (x - 2)(3x - 2)$: concave up on $(-\infty, \frac{2}{3})$ and $(2, \infty)$, down on $(\frac{2}{3}, 2)$; inflection points at $x = \frac{2}{3}$ and $x = 2$. A possible graph is $f(x) = \frac{x^4}{4} - \frac{4x^3}{3} + 2x^2$.
+  (e) $f'$ is $0$ at $x = -1$ and $x = 3$; $f$ rises, falls, rises, so $f'$ is $+$, $-$, $+$; $f$ is steepest downward at its inflection point $x = 1$, so $f'$ has its minimum there. (This graph is $f(x) = \frac{x^3 - 3x^2 - 9x}{9}$, so $f'(x) = \frac{(x + 1)(x - 3)}{3}$ with minimum $f'(1) = -\frac{4}{3}$.)
+  (f) Start at $(0, 100)$, rise with a cup (slope growing) until $t = 5$, then rise with a cap (slope shrinking), leveling off toward the dashed line $P = 1000$ — an S-shaped (logistic) curve. At $t = 5$ the concavity changes: it is an inflection point, where the population is growing **fastest** ($P'$ is largest). One possible graph is $P = \frac{1000}{1 + 9e^{-0.44t}}$, whose inflection is at $t = \frac{\ln 9}{0.44} \approx 5$.
+  Sketches of (a)–(f), in order:
+
+[graph]
+title: a
+x: -3.5 to 3.5
+y: -10 to 17
+size: 1.5in
+y = x^4 - 10x^2 + 16 [navy]
+[/graph]
+
+[graph]
+title: b
+x: -6 to 6
+y: -0.5 to 2.5
+size: 1.5in
+y = 8/(x^2 + 4) [navy]
+[/graph]
+
+[graph]
+title: c
+x: -3 to 5
+y: -3 to 3
+size: 1.5in
+y = 2cbrt((x - 1)^2) - 2 [navy]
+point (1, -2)
+[/graph]
+
+[graph]
+title: d
+x: -1.5 to 3.5
+y: -0.5 to 3
+size: 1.5in
+y = x^4/4 - 4x^3/3 + 2x^2 [navy]
+point (0, 0)
+[/graph]
+
+[graph]
+title: e
+x: -3 to 5
+y: -2 to 4
+size: 1.5in
+y = (x + 1)(x - 3)/3 [red]
+[/graph]
+
+[graph]
+title: f
+x: 0 to 14
+y: 0 to 1100
+size: 1.5in
+xlabel: $t$
+ylabel: $P$
+y = 1000/(1 + 9e^(-0.44x)) [navy]
+y = 1000 [gray, dashed]
+point (5, 500)
+[/graph]

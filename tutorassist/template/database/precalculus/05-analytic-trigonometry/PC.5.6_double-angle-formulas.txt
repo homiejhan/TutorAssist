@@ -1,0 +1,96 @@
+PC.5.6 — Double-Angle Formulas
+Precalculus · Unit 5: Analytic Trigonometry · Larson-PWL §5.5 · Blitzer-PC §5.3 · Stewart-PC §7.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.5.6, map: precalculus, unit: 5, title: Double-Angle Formulas, sources: Larson-PWL §5.5 (p. 89); Blitzer-PC §5.3 (pp. 672–675); Stewart-PC §7.3 (pp. 570–571); Blitzer-PC §5.5 (pp. 699–700: equations); Stewart-PC §7.5 (p. 587: equations), standards: AP Precalculus 3.12 Equivalent Representations of Trigonometric Functions, prereqs: PC.5.5, next: PC.5.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **double angle** is $2\theta$, twice a given angle $\theta$. The **double-angle formulas** give $\sin 2\theta$, $\cos 2\theta$ and $\tan 2\theta$ in terms of functions of $\theta$. \\
+Larson groups them with the **multiple-angle formulas**, which do the same for $3\theta$, $4\theta$, …; a formula for $3\theta$ is a **triple-angle formula**. \\
+A **form** of a formula is an equivalent way of writing it; $\cos 2\theta$ has three forms, one with both functions, one with only cosine and one with only sine.
+[/box]
+
+[box: Key idea]
+Put $\beta = \alpha = \theta$ in the sum formulas of PC.5.5 (Blitzer, Stewart):
+$$\sin 2\theta = \sin(\theta + \theta) = \sin\theta\cos\theta + \cos\theta\sin\theta = 2\sin\theta\cos\theta$$
+$$\cos 2\theta = \cos\theta\cos\theta - \sin\theta\sin\theta = \cos^2\theta - \sin^2\theta \qquad \tan 2\theta = \frac{2\tan\theta}{1 - \tan^2\theta}$$
+Replacing $\sin^2\theta$ by $1 - \cos^2\theta$, or $\cos^2\theta$ by $1 - \sin^2\theta$, gives the **three forms of $\cos 2\theta$**:
+$$\cos 2\theta = \cos^2\theta - \sin^2\theta = 2\cos^2\theta - 1 = 1 - 2\sin^2\theta$$
+**Choosing a form.** Pick the form whose functions match the rest of the problem: $1 - 2\sin^2\theta$ when everything else is in sines, $2\cos^2\theta - 1$ when it is in cosines.
+**Uses:**
+(1) **Exact values of $2\theta$ from one value of $\theta$.** Find $\sin\theta$ and $\cos\theta$ with signs from the quadrant (PC.5.1), then substitute. The quadrant of $2\theta$ comes from the signs of $\sin 2\theta$ and $\cos 2\theta$.
+(2) **Condense** a right side, e.g. $2\sin 15° \cos 15° = \sin 30°$.
+(3) **Verify identities and build multiple-angle formulas**: write $3\theta = 2\theta + \theta$, use a sum formula, then the double-angle formulas (Blitzer, Stewart).
+(4) **Solve equations** with $\sin 2x$ or $\cos 2x$ next to functions of $x$: rewrite with a double-angle formula so every term is a function of $x$, then factor (PC.5.4).
+[/box]
+
+[box gold: The 2 does not come out front]
+$\sin 2\theta \ne 2\sin\theta$ and $\cos 2\theta \ne 2\cos\theta$. At $\theta = 30°$: $\sin 60° = \tfrac{\sqrt{3}}{2} \approx 0.87$, but $2\sin 30° = 1$ (Blitzer).
+[/box]
+
+[box gray: Connections]
+Builds on PC.5.5 Sum and Difference Formulas (this is the case $\alpha = \beta$).
+Leads to PC.5.7 Power-Reducing and Half-Angle Formulas (solve $\cos 2\theta = 1 - 2\sin^2\theta$ for $\sin^2\theta$), to PC.5.4-style equations with $\sin 2x$, and to calculus, where $2\sin x\cos x$ and $\cos^2 x - \sin^2 x$ appear constantly.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (all three from one value).** $\tan\theta = -2$ and $\theta$ is in Quadrant IV. Find $\sin 2\theta$, $\cos 2\theta$ and $\tan 2\theta$, and the quadrant of $2\theta$.
+- **Sine and cosine of $\theta$:** $\sec^2\theta = 1 + \tan^2\theta = 5$; in IV $\cos\theta > 0$, so $\cos\theta = \tfrac{1}{\sqrt{5}}$, and $\sin\theta = \tan\theta\cos\theta = -\tfrac{2}{\sqrt{5}}$.
+- **Sine:** $\sin 2\theta = 2\sin\theta\cos\theta = 2\left(-\tfrac{2}{\sqrt{5}}\right)\left(\tfrac{1}{\sqrt{5}}\right) = -\tfrac{4}{5}$
+- **Cosine:** $\cos 2\theta = \cos^2\theta - \sin^2\theta = \tfrac{1}{5} - \tfrac{4}{5} = -\tfrac{3}{5}$
+- **Tangent:** $\tan 2\theta = \dfrac{2(-2)}{1 - (-2)^2} = \dfrac{-4}{-3} = \dfrac{4}{3}$
+- **Quadrant:** $\sin 2\theta < 0$ and $\cos 2\theta < 0$, so $2\theta$ is in **Quadrant III**.
+- **Check:** $\dfrac{\sin 2\theta}{\cos 2\theta} = \dfrac{-4/5}{-3/5} = \dfrac{4}{3}$ ✓ and $\tfrac{16}{25} + \tfrac{9}{25} = 1$ ✓
+
+**Example B (a formula read backward).** Find the exact value of (i) $1 - 2\sin^2\dfrac{\pi}{8}$; (ii) $\dfrac{2\tan 75°}{1 - \tan^2 75°}$.
+- **(i)** This is the form $1 - 2\sin^2\theta = \cos 2\theta$ with $\theta = \tfrac{\pi}{8}$: the value is $\cos\dfrac{\pi}{4} = \dfrac{\sqrt{2}}{2}$.
+- **(ii)** This is $\tan 2\theta$ with $\theta = 75°$: $\tan 150° = -\tan 30° = -\dfrac{\sqrt{3}}{3}$.
+- **Check:** $\sin\tfrac{\pi}{8} \approx 0.3827$, so $1 - 2(0.1464) \approx 0.7071$ ✓; $\tan 75° \approx 3.732$ gives $\dfrac{7.464}{1 - 13.928} \approx -0.5774$ ✓
+
+**Example C (a triple-angle formula).** Verify $\sin 3x = 3\sin x - 4\sin^3 x$.
+- **Split the angle:** $\sin 3x = \sin(2x + x) = \sin 2x\cos x + \cos 2x\sin x$
+- **Double-angle formulas** — the goal has only sines, so use $\cos 2x = 1 - 2\sin^2 x$:
+  $$= (2\sin x\cos x)\cos x + (1 - 2\sin^2 x)\sin x = 2\sin x\cos^2 x + \sin x - 2\sin^3 x$$
+- **One function:** $\cos^2 x = 1 - \sin^2 x$ gives $2\sin x - 2\sin^3 x + \sin x - 2\sin^3 x = 3\sin x - 4\sin^3 x =$ RHS ✓
+- **Check** at $x = \tfrac{\pi}{6}$: $\sin\tfrac{\pi}{2} = 1$ and $3 \cdot \tfrac{1}{2} - 4 \cdot \tfrac{1}{8} = 1$ ✓
+
+**Example D (an equation).** Solve $\cos 2x = \cos x$ on $[0, 2\pi)$.
+- **One angle:** the other term is in cosines, so use $\cos 2x = 2\cos^2 x - 1$: $2\cos^2 x - 1 = \cos x$.
+- **Quadratic in form:** $2\cos^2 x - \cos x - 1 = 0$ factors as $(2\cos x + 1)(\cos x - 1) = 0$.
+- **Basic equations:** $\cos x = -\tfrac{1}{2}$ gives $x = \tfrac{2\pi}{3}$, $\tfrac{4\pi}{3}$; $\cos x = 1$ gives $x = 0$.
+- **Answer:** $x = 0$, $\dfrac{2\pi}{3}$, $\dfrac{4\pi}{3}$.
+- **Check** $x = \tfrac{2\pi}{3}$: $\cos\tfrac{4\pi}{3} = -\tfrac{1}{2} = \cos\tfrac{2\pi}{3}$ ✓; $x = 0$: $1 = 1$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Pulling the 2 out.** $\sin 2x = 2\sin x\cos x$, not $2\sin x$. Likewise $\tan 2x \ne 2\tan x$.
+- **Using the wrong form of $\cos 2\theta$.** In $\cos 2x - \sin x = 0$ use $1 - 2\sin^2 x$, so that only sines remain; $\cos^2 x - \sin^2 x$ leaves two functions.
+- **Signs of $\sin\theta$ and $\cos\theta$.** They come from the quadrant of $\theta$; the quadrant of $2\theta$ is decided afterwards, by the signs of the answers.
+- **Dividing by $\sin x$ in $\sin 2x = \sin x$.** Factor: $\sin x\,(2\cos x - 1) = 0$, keeping $x = 0$ and $\pi$.
+[/box]
+
+Section 4. **Practice**
+
+Give exact values with rationalized denominators.
+(a) $\tan\theta = \tfrac{3}{4}$ and $\theta$ is in Quadrant III. Find $\sin 2\theta$, $\cos 2\theta$ and $\tan 2\theta$.
+(b) $\sec\theta = -3$ and $\theta$ is in Quadrant II. Find $\sin 2\theta$, $\cos 2\theta$ and $\tan 2\theta$.
+(c) Find the exact values of $\cos^2\dfrac{\pi}{12} - \sin^2\dfrac{\pi}{12}$ and of $4\sin 22.5° \cos 22.5°$.
+(d) Simplify $\dfrac{\sin 2x}{1 + \cos 2x}$ to a single trigonometric function.
+(e) Verify $(\sin x + \cos x)^2 = 1 + \sin 2x$.
+(f) Verify $\cos^4 x - \sin^4 x = \cos 2x$.
+(g) Solve $\sin 2x + \sqrt{3}\cos x = 0$ on $[0, 2\pi)$.
+(h) A ball kicked from the ground at $14$ m/s at an angle $\theta$ above the horizontal lands $d = 40\sin\theta\cos\theta$ meters away (ignoring air resistance). Rewrite $d$ with a double-angle formula. Which angle gives the longest kick, and how long is it? At which two angles does the ball land $10$ m away?
+
+Answer Key
+
+4. (a) In III, $\sin\theta = -\tfrac{3}{5}$, $\cos\theta = -\tfrac{4}{5}$. $\sin 2\theta = 2\left(-\tfrac{3}{5}\right)\left(-\tfrac{4}{5}\right) = \tfrac{24}{25}$; $\cos 2\theta = \tfrac{16}{25} - \tfrac{9}{25} = \tfrac{7}{25}$; $\tan 2\theta = \dfrac{2 \cdot \frac{3}{4}}{1 - \frac{9}{16}} = \dfrac{3/2}{7/16} = \dfrac{24}{7}$. **Answer:** $\dfrac{24}{25}$, $\dfrac{7}{25}$, $\dfrac{24}{7}$.
+  (b) $\cos\theta = -\tfrac{1}{3}$; in II $\sin\theta = \sqrt{1 - \tfrac{1}{9}} = \tfrac{2\sqrt{2}}{3}$. $\sin 2\theta = 2 \cdot \tfrac{2\sqrt{2}}{3} \cdot \left(-\tfrac{1}{3}\right) = -\tfrac{4\sqrt{2}}{9}$; $\cos 2\theta = 2 \cdot \tfrac{1}{9} - 1 = -\tfrac{7}{9}$; $\tan 2\theta = \dfrac{-4\sqrt{2}/9}{-7/9} = \dfrac{4\sqrt{2}}{7}$. **Answer:** $-\dfrac{4\sqrt{2}}{9}$, $-\dfrac{7}{9}$, $\dfrac{4\sqrt{2}}{7}$.
+  (c) $\cos^2\tfrac{\pi}{12} - \sin^2\tfrac{\pi}{12} = \cos\tfrac{\pi}{6} = \dfrac{\sqrt{3}}{2}$. $4\sin 22.5° \cos 22.5° = 2(2\sin 22.5° \cos 22.5°) = 2\sin 45° = \sqrt{2}$.
+  (d) $1 + \cos 2x = 1 + (2\cos^2 x - 1) = 2\cos^2 x$, so $\dfrac{2\sin x\cos x}{2\cos^2 x} = \dfrac{\sin x}{\cos x}$. **Answer:** $\tan x$
+  (e) LHS $= \sin^2 x + 2\sin x\cos x + \cos^2 x = (\sin^2 x + \cos^2 x) + 2\sin x\cos x = 1 + \sin 2x =$ RHS ✓
+  (f) LHS $= (\cos^2 x - \sin^2 x)(\cos^2 x + \sin^2 x) = (\cos^2 x - \sin^2 x)(1) = \cos 2x =$ RHS ✓
+  (g) $2\sin x\cos x + \sqrt{3}\cos x = 0$, so $\cos x\,(2\sin x + \sqrt{3}) = 0$. $\cos x = 0$: $x = \tfrac{\pi}{2}$, $\tfrac{3\pi}{2}$. $\sin x = -\tfrac{\sqrt{3}}{2}$: $x = \tfrac{4\pi}{3}$, $\tfrac{5\pi}{3}$. **Answer:** $x = \dfrac{\pi}{2}$, $\dfrac{4\pi}{3}$, $\dfrac{3\pi}{2}$, $\dfrac{5\pi}{3}$.
+  (h) $d = 20(2\sin\theta\cos\theta) = 20\sin 2\theta$. The largest value of $\sin 2\theta$ is $1$, at $2\theta = 90°$: the longest kick is $20$ m at $\theta = 45°$. For $d = 10$: $\sin 2\theta = \tfrac{1}{2}$, so $2\theta = 30°$ or $150°$ (with $0° < \theta < 90°$). **Answer:** $d = 20\sin 2\theta$; $45°$ gives $20$ m; $\theta = 15°$ or $75°$ give $10$ m.

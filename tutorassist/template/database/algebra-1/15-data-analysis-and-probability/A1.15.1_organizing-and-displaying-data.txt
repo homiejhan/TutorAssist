@@ -1,0 +1,241 @@
+A1.15.1 — Organizing and Displaying Data
+Algebra I · Unit 15: Data Analysis and Probability · Holt-A1 §10-1 · Holt-A1 §10-2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.15.1, map: algebra-1, unit: 15, title: Organizing and Displaying Data, sources: Holt-A1 §10-1 (pp. 686–693); Holt-A1 §10-2 (p. 695) for stem-and-leaf plots; two-way tables: none uploaded, standards: SAT S11 One-variable data; SAT S12 Two-variable data (two-way tables); CCSS S.ID.1; S.ID.5, prereqs: PA.15.2, next: A1.15.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Data** are the numbers or facts you collect. A **graph** turns a table of data into a picture so values can be compared at a glance.
+A **bar graph** shows data with bars; each bar is one **category** and its length is the value. A **double-bar graph** puts two bars side by side per category to compare two data sets; its **key** (legend) says which color is which set.
+A **line graph** joins plotted points with line segments; it shows data that changes over time. A **double-line graph** compares two data sets over time.
+A **circle graph** shows parts of a whole: the whole circle is 100% and each **sector** (slice) is one category's percent of the total.
+A **stem-and-leaf plot** splits each value into a **stem** (all digits but the last) and a **leaf** (the last digit), so every value stays visible; its **key** shows how to read a value (6 | 3 means 63).
+A **two-way frequency table** counts data sorted by *two* categories at once. Each inside cell is a **joint frequency**; the row and column totals are **marginal frequencies**.
+[/box]
+
+[box: Key idea]
+Choose the display from what the reader should see:
+(1) **Compare categories** → bar graph (two data sets → double-bar graph).
+(2) **Show change over time** → line graph; time goes on the horizontal axis because it is the independent quantity.
+(3) **Compare each part to the whole** → circle graph.
+(4) **Keep every data value visible** → stem-and-leaf plot.
+(5) **Sort data by two categories** → two-way frequency table.
+**Bar or line graph:** choose a **scale** that starts at 0 and includes every value, split into equal **intervals**; draw bars of equal width that do not touch (or plot the points and connect them); title the graph and label both axes.
+**Circle graph:** find each category's percent of the total, turn each percent into a central angle, draw the sectors with a protractor, title the graph and label each sector.
+$$\text{percent} = \frac{\text{part}}{\text{total}}, \qquad \text{sector angle} = \text{percent} \times 360^\circ$$
+**Stem-and-leaf plot:** list every stem from least to greatest (a stem with no leaves still gets a row), write each leaf on its stem's row in order, add a title and a key.
+**Two-way table:** a question about "all students" divides by the grand total; "the 10th graders" by that row's total; "those who chose morning" by that column's total.
+[/box]
+
+[box gold: Reading a graph means reading its scale]
+Before comparing two bars or two points, read the numbers on the axis — the picture only means what the scale says. In a circle graph the sectors must add to 100%, so a missing percent is 100% minus the rest.
+[/box]
+
+[box gray: Connections]
+Builds on PA.15.2 Displaying Data: Dot Plots, Stem-and-Leaf Plots, and Histograms. Leads to A1.15.2 Frequency and Histograms (bar graphs of grouped data), A1.15.4 Misleading Graphs and Statistics (how a scale distorts a graph), and A1.15.5 Experimental and Theoretical Probability (two-way tables as a source of probabilities).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (reading a double-bar graph and a line graph).** The double-bar graph shows the hours of community service four clubs completed in the fall and in the spring. The line graph shows the height of a bean seedling at the end of each week.
+
+[graph]
+x: 0 to 9
+y: 0 to 60
+ystep: 10
+xstep: 1
+numbers: off
+size: 2.5in
+xlabel: none
+ylabel: none
+title: Community Service Hours
+polygon (0.55,0) (0.95,0) (0.95,20) (0.55,20) [navy]
+polygon (1.05,0) (1.45,0) (1.45,30) (1.05,30) [orange]
+polygon (2.55,0) (2.95,0) (2.95,15) (2.55,15) [navy]
+polygon (3.05,0) (3.45,0) (3.45,15) (3.05,15) [orange]
+polygon (4.55,0) (4.95,0) (4.95,35) (4.55,35) [navy]
+polygon (5.05,0) (5.45,0) (5.45,25) (5.05,25) [orange]
+polygon (6.55,0) (6.95,0) (6.95,40) (6.55,40) [navy]
+polygon (7.05,0) (7.45,0) (7.45,50) (7.05,50) [orange]
+text (1, -4) Art
+text (3, -4) Chess
+text (5, -4) Drama
+text (7, -4) Robotics
+text (-0.7, 10) 10
+text (-0.7, 20) 20
+text (-0.7, 30) 30
+text (-0.7, 40) 40
+text (-0.7, 50) 50
+text (-0.7, 60) 60
+text (8.5, 58) Fall [navy]
+text (8.5, 52) Spring [orange]
+[/graph]
+
+[graph]
+x: 0 to 7
+y: 0 to 25
+ystep: 5
+xstep: 1
+size: 2.5in
+xlabel: Week
+ylabel: cm
+title: Seedling Height
+segment (1, 2) to (2, 5) [navy]
+segment (2, 5) to (3, 11) [navy]
+segment (3, 11) to (4, 14) [navy]
+segment (4, 14) to (5, 16) [navy]
+segment (5, 16) to (6, 21) [navy]
+[/graph]
+
+- **Which club did the most service in all?** Add each club's two bars: Art $20 + 30 = 50$, Chess $15 + 15 = 30$, Drama $35 + 25 = 60$, Robotics $40 + 50 = 90$. Robotics, with 90 hours.
+- **How many more hours did Drama do in the fall than in the spring?** $35 - 25 = 10$ hours. (Chess is the club whose two bars are equal.)
+- **What percent of the spring hours were Art's?** Spring total $= 30 + 15 + 25 + 50 = 120$, so $\frac{30}{120} = \frac{1}{4} = 25\%$.
+- **In which week did the seedling grow the most?** Growth is the rise of each segment: weeks 1–2: $5 - 2 = 3$; weeks 2–3: $11 - 5 = 6$; weeks 3–4: $3$; weeks 4–5: $2$; weeks 5–6: $5$. The steepest segment runs from week 2 to week 3: a gain of 6 cm.
+- **Check:** the club totals add to $50 + 30 + 60 + 90 = 230$, the same as fall $110$ plus spring $120$ ✓; the weekly gains add to $3 + 6 + 3 + 2 + 5 = 19 = 21 - 2$ ✓.
+
+**Example B (making a circle graph).** A class of 40 students was asked how they get to school: bus 16, car 12, walk 6, bike 4, other 2. Make a circle graph.
+- **Why a circle graph:** the question is how each way of getting to school compares to the whole class.
+- **Percents:** bus $\frac{16}{40} = 40\%$, car $\frac{12}{40} = 30\%$, walk $\frac{6}{40} = 15\%$, bike $\frac{4}{40} = 10\%$, other $\frac{2}{40} = 5\%$.
+- **Central angles** (percent $\times 360^\circ$): bus $0.40 \times 360^\circ = 144^\circ$, car $108^\circ$, walk $54^\circ$, bike $36^\circ$, other $18^\circ$.
+- **Draw:** a circle, one radius, then each central angle in turn with a protractor; title the graph and label each sector.
+
+[figure]
+size: 2.1in
+sector O radius 3 from 0 to 144 [navy, nocenter]
+sector O radius 3 from 144 to 252 [gold, nocenter]
+sector O radius 3 from 252 to 306 [green, nocenter]
+sector O radius 3 from 306 to 342 [red, nocenter]
+sector O radius 3 from 342 to 360 [purple, nocenter]
+text (0.56, 1.71) Bus 40%
+text (-1.71, -0.56) Car 30%
+text (0.58, -3.65) Walk 15%
+text (3.1, -2.3) Bike 10%
+text (3.9, -0.5) Other 5%
+[/figure]
+
+- **Check:** the percents add to $40 + 30 + 15 + 10 + 5 = 100\%$ and the angles to $144 + 108 + 54 + 36 + 18 = 360^\circ$ ✓.
+
+**Example C (making and reading a stem-and-leaf plot).** A basketball team scored 58, 63, 71, 49, 66, 63, 55, 72, 60, 68, 57, 63 points in its first twelve games. Make a stem-and-leaf plot, then find the mode and the median.
+- **Stems:** the tens digits run from 4 to 7, so the stems are 4, 5, 6, 7.
+- **Leaves:** put each ones digit on its stem's row, then order each row.
+
+| Stem | Leaves |
+|:----:|:-------|
+| 4 | 9 |
+| 5 | 5 7 8 |
+| 6 | 0 3 3 3 6 8 |
+| 7 | 1 2 |
+
+Key: 6 | 3 means 63 points.
+- **Read it:** the leaf 3 appears three times on the 6-stem, so the mode is 63. There are 12 values; counting leaves along the rows, the 6th and 7th values (49, 55, 57, 58, 60, **63**, **63**, …) are both 63, so the median is 63.
+- **Check:** the rows hold $1 + 3 + 6 + 2 = 12$ leaves, one per game ✓.
+
+**Example D (a two-way frequency table).** Fifty students on a team were asked whether they prefer morning or afternoon practice. Of the 28 ninth graders, 12 chose morning. Of the 22 tenth graders, 14 chose morning. Organize the data and answer the questions.
+- **Fill the cells:** 9th graders who chose afternoon: $28 - 12 = 16$; 10th graders who chose afternoon: $22 - 14 = 8$. Column totals: morning $12 + 14 = 26$, afternoon $16 + 8 = 24$.
+
+| | Morning | Afternoon | Total |
+|:---|:---:|:---:|:---:|
+| 9th grade | 12 | 16 | 28 |
+| 10th grade | 14 | 8 | 22 |
+| Total | 26 | 24 | 50 |
+
+- **What percent of all students prefer afternoon?** Use the grand total: $\frac{24}{50} = 48\%$.
+- **What fraction of the tenth graders prefer morning?** Use the 10th-grade row total: $\frac{14}{22} = \frac{7}{11}$.
+- **Of the students who prefer morning, what fraction are ninth graders?** Use the Morning column total: $\frac{12}{26} = \frac{6}{13}$.
+- **Check:** row totals $28 + 22 = 50$ and column totals $26 + 24 = 50$ agree ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Comparing bar heights without reading the scale.** A bar that looks twice as tall is only twice as big if the axis starts at 0 with equal intervals. Read the numbers, then compare.
+- **Circle-graph sectors that do not add to 100%.** If your percents sum to 97% or 103%, a category was dropped or a fraction was rounded badly; recompute before finding the angles.
+- **Unordered or missing stems.** Leaves must be in order within each row, and every stem between the least and greatest must appear — a stem with no leaves still gets a row, or the plot's shape lies.
+- **Using the wrong total in a two-way table.** "What fraction of the tenth graders…" divides by the 10th-grade row total (22), not the grand total (50). Find the group the question names first, then its total.
+[/box]
+
+Section 4. **Practice**
+
+The bar graph shows the medals four schools won at a meet; the line graph shows the noon temperature on seven days. Show the arithmetic behind each answer.
+
+[graph]
+x: 0 to 50
+y: 0 to 30
+ystep: 5
+xstep: 10
+numbers: off
+size: 2.0in
+xlabel: none
+ylabel: none
+title: Medals Won
+polygon (6,0) (14,0) (14,18) (6,18) [navy]
+polygon (16,0) (24,0) (24,12) (16,12) [navy]
+polygon (26,0) (34,0) (34,24) (26,24) [navy]
+polygon (36,0) (44,0) (44,6) (36,6) [navy]
+text (10, -2.5) North
+text (20, -2.5) South
+text (30, -2.5) East
+text (40, -2.5) West
+text (-4, 10) 10
+text (-4, 20) 20
+text (-4, 30) 30
+[/graph]
+
+[graph]
+x: 0 to 8
+y: 50 to 75
+ystep: 5
+xstep: 1
+size: 1.9in
+xlabel: Day
+ylabel: °F
+title: Noon Temperature
+segment (1, 54) to (2, 58) [navy]
+segment (2, 58) to (3, 65) [navy]
+segment (3, 65) to (4, 61) [navy]
+segment (4, 61) to (5, 70) [navy]
+segment (5, 70) to (6, 72) [navy]
+segment (6, 72) to (7, 66) [navy]
+[/graph]
+
+(a) (i) How many medals were won in all, and what percent of them did East win? (ii) Between which two consecutive days did the temperature rise the most, and by how much did it change from day 1 to day 7?
+(b) A circle graph of 300 people's favorite lunch shows pizza 40%, burgers 25%, salad 20%, and pasta the rest. How many people chose salad, and how many more chose pizza than pasta?
+(c) A 60-minute workout is 6 minutes of warm-up, 24 minutes of cardio, 21 minutes of strength, and 9 minutes of stretching. Find the percent and the central angle for each part of a circle graph of the workout.
+(d) Eleven students scored 78, 85, 92, 67, 88, 74, 85, 90, 81, 79, 85 on a quiz. Make a stem-and-leaf plot with a key. Then give the mode, the median, and the number of students who scored 80 or more.
+(e) In a school of 120 students, 30 play an instrument and sing in the choir, 45 play an instrument but do not sing, and 15 sing but do not play an instrument. Complete a two-way frequency table (instrument: yes/no; choir: yes/no) with totals. What percent of the students who play an instrument also sing in the choir?
+(f) Name the best display (bar, line, circle, or stem-and-leaf) for each: (i) the percent of a city's budget spent by each department; (ii) a patient's temperature taken every hour for 12 hours; (iii) the number of members in each of five clubs; (iv) the exact scores of 20 students on a test, every value visible.
+(g) The two-way table shows how 150 students get to school. (i) What fraction of the 11th graders ride the bus? (ii) Of the students who come by car, what percent are 9th graders?
+
+| | Bus | Car | Walk | Total |
+|:---|:---:|:---:|:---:|:---:|
+| 9th grade | 30 | 15 | 10 | 55 |
+| 10th grade | 25 | 20 | 5 | 50 |
+| 11th grade | 15 | 25 | 5 | 45 |
+| Total | 70 | 60 | 20 | 150 |
+
+Answer Key
+
+4. (a) (i) Read the bars: North 18, South 12, East 24, West 6. Total $= 18 + 12 + 24 + 6 = 60$ medals; East's share $\frac{24}{60} = \frac{2}{5} = 40\%$. (ii) Day-to-day changes: $58 - 54 = +4$, $65 - 58 = +7$, $61 - 65 = -4$, $70 - 61 = +9$, $72 - 70 = +2$, $66 - 72 = -6$; the largest rise is $+9°$F from day 4 to day 5. Day 1 to day 7: $66 - 54 = +12°$F. **Answer:** (i) 60 medals, East 40%; (ii) days 4 to 5, up 9°F; up 12°F overall.
+  (b) Pasta is the rest: $100 - (40 + 25 + 20) = 15\%$. Salad: $0.20 \times 300 = 60$ people. Pizza $0.40 \times 300 = 120$ and pasta $0.15 \times 300 = 45$, so $120 - 45 = 75$ more chose pizza. **Answer:** 60 chose salad; 75 more chose pizza than pasta.
+  (c) Percents of 60 minutes: warm-up $\frac{6}{60} = 10\%$, cardio $\frac{24}{60} = 40\%$, strength $\frac{21}{60} = 35\%$, stretching $\frac{9}{60} = 15\%$ (sum 100% ✓). Angles: $0.10 \times 360° = 36°$, $0.40 \times 360° = 144°$, $0.35 \times 360° = 126°$, $0.15 \times 360° = 54°$ (sum 360° ✓). **Answer:** 10%/36°, 40%/144°, 35%/126°, 15%/54°.
+  (d) Stems 6–9; ordered leaves:
+
+| Stem | Leaves |
+|:----:|:-------|
+| 6 | 7 |
+| 7 | 4 8 9 |
+| 8 | 1 5 5 5 8 |
+| 9 | 0 2 |
+
+  Key: 8 | 1 means 81. ($1 + 3 + 5 + 2 = 11$ leaves ✓.) Mode: 85 (three leaves of 5 on stem 8). Median: the 6th of 11 ordered values — 67, 74, 78, 79, 81, **85**, … — is 85. Scored 80 or more: the 8- and 9-stems hold $5 + 2 = 7$ students. **Answer:** mode 85; median 85; 7 students.
+  (e) Neither instrument nor choir: $120 - (30 + 45 + 15) = 30$.
+
+| | Choir: yes | Choir: no | Total |
+|:---|:---:|:---:|:---:|
+| Instrument: yes | 30 | 45 | 75 |
+| Instrument: no | 15 | 30 | 45 |
+| Total | 45 | 75 | 120 |
+
+  Of the 75 who play an instrument, 30 also sing: $\frac{30}{75} = \frac{2}{5} = 40\%$. **Answer:** 40%.
+  (f) (i) circle graph (parts of a whole budget); (ii) line graph (change over time); (iii) bar graph (comparing categories); (iv) stem-and-leaf plot (every value stays visible).
+  (g) (i) The 11th-grade row: $\frac{15}{45} = \frac{1}{3}$. (ii) The Car column total is 60, of whom 15 are 9th graders: $\frac{15}{60} = \frac{1}{4} = 25\%$. **Answer:** (i) $\frac{1}{3}$; (ii) 25%.

@@ -1,0 +1,159 @@
+A1.12.1 — Solving Quadratic Equations by Graphing
+Algebra I · Unit 12: Solving Quadratic Equations · Holt-A1 §8-5 · Jacobs-EA Ch. 13 L. 3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.12.1, map: algebra-1, unit: 12, title: Solving Quadratic Equations by Graphing, sources: Holt-A1 §8-5 (pp. 554–558); Jacobs-EA Ch. 13 L. 3, standards: SAT S7 Nonlinear equations in one variable; TEKS A.7A, prereqs: A1.11.3, next: A1.12.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **quadratic equation** is an equation that can be written in the **standard form** $ax^2 + bx + c = 0$, where $a$, $b$ and $c$ are real numbers and $a \ne 0$. Every quadratic equation has a **related quadratic function**, $y = ax^2 + bx + c$ — the same expression with $0$ replaced by $y$. A **solution** (or **root**, Jacobs's word) of the equation is a value of $x$ that makes it true. The **zeros** of a function are the $x$-values where $y = 0$, which are the $x$-intercepts of its graph (A1.11.2). A **real-number solution** is a solution that is a real number; in this course an equation with no real solutions is simply said to have **no real solutions**.
+[/box]
+
+[box: Key idea]
+Where the graph of $y = ax^2 + bx + c$ crosses the $x$-axis, $y = 0$ — and that is exactly where $ax^2 + bx + c = 0$. So **the solutions of a quadratic equation are the zeros of its related function**, and you can read them off a graph:
+(1) **Write the related function.** First put the equation in standard form (every term on one side, $0$ on the other), then replace $0$ with $y$.
+(2) **Graph the related function** — axis of symmetry, vertex, $y$-intercept, a point or two, reflections (A1.11.3).
+(3) **Find the zeros** — the $x$-intercepts. These are the solutions. If a zero is not at a grid point, estimate it (a graphing calculator's table or *zero* feature makes the estimate sharp).
+(4) **Check** each solution by substituting it into the original equation.
+A parabola can cross the $x$-axis twice, touch it once at the vertex, or miss it entirely, so a quadratic equation has **two, one, or no real solutions** — and the picture tells you which: compare the vertex with the $x$-axis and the direction of opening.
+[/box]
+
+[box gold: Standard form first]
+$x^2 + 5 = 4x$ is not $y = x^2 + 5$ and $y = 4x$. Move everything to one side — $x^2 - 4x + 5 = 0$ — and graph the single related function $y = x^2 - 4x + 5$. Its zeros (here there are none) are the solutions.
+[/box]
+
+[box gray: Connections]
+Builds on A1.11.3 Graphing Quadratic Functions. Leads to A1.12.2 Solving Quadratic Equations by Factoring and A1.12.5 The Quadratic Formula, which find the same zeros exactly, and to A1.12.6 The Discriminant, which predicts how many there are without a graph.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (two solutions).** Solve $x^2 - 2x - 8 = 0$ by graphing the related function.
+- **Related function:** $y = x^2 - 2x - 8$.
+- **Graph it:** axis $x = -\dfrac{-2}{2(1)} = 1$; vertex $(1, 1 - 2 - 8) = (1, -9)$; $y$-intercept $(0, -8)$; another point $(-1, 1 + 2 - 8) = (-1, -5)$; reflections $(2, -8)$ and $(3, -5)$.
+- **Zeros:** the graph crosses the $x$-axis at $x = -2$ and $x = 4$. The solutions are $-2$ and $4$.
+- **Check:** $(-2)^2 - 2(-2) - 8 = 4 + 4 - 8 = 0$ ✓ and $4^2 - 2(4) - 8 = 16 - 8 - 8 = 0$ ✓.
+
+[graph]
+size: 1.1in
+x: -4 to 6
+y: -10 to 4
+ystep: 2
+y = x^2 - 2x - 8
+points (-2, 0) (4, 0)
+[/graph]
+
+**Example B (one solution, and none).** Solve by graphing: (i) $x^2 + 6x + 9 = 0$; (ii) $x^2 + 3 = 2x$.
+- **(i) Related function** $y = x^2 + 6x + 9$: axis $x = -3$; vertex $(-3, 0)$; $y$-intercept $9$; point $(-2, 1)$ and its reflection $(-4, 1)$.
+- **(i) Zeros:** the vertex sits *on* the $x$-axis and the graph touches it only there. The only solution is $-3$. Check: $9 - 18 + 9 = 0$ ✓.
+- **(ii) Standard form first:** $x^2 - 2x + 3 = 0$, so the related function is $y = x^2 - 2x + 3$: axis $x = 1$; vertex $(1, 2)$; $y$-intercept $3$; point $(2, 3)$.
+- **(ii) Zeros:** the vertex is above the $x$-axis and the parabola opens upward, so it never reaches the axis. The equation has **no real solutions**. Check: a table of values ($x = -1, 0, 1, 2, 3$ gives $y = 6, 3, 2, 3, 6$) shows $y$ never reaches $0$ and never changes sign ✓.
+
+[graph]
+size: 1.0in
+title: (i)
+x: -6 to 2
+y: -1 to 7
+y = x^2 + 6x + 9
+point (-3, 0)
+[/graph]
+
+[graph]
+size: 1.0in
+title: (ii)
+x: -3 to 5
+y: -1 to 7
+y = x^2 - 2x + 3
+[/graph]
+
+**Example C (application).** A grasshopper's jump is modeled by $y = -16x^2 + 24x$, where $y$ is its height in feet after $x$ seconds. How long is the grasshopper in the air?
+
+[graph]
+size: 1.0in
+x: 0 to 2
+y: 0 to 10
+xstep: 0.5
+ystep: 2
+xlabel: Time (s)
+ylabel: Height (ft)
+y = -16x^2 + 24x for 0 <= x <= 1.5
+points (0, 0) (1.5, 0)
+[/graph]
+
+- **Set up:** its height is $0$ when it leaves the ground and when it lands, so solve $0 = -16x^2 + 24x$.
+- **Related function and graph:** $y = -16x^2 + 24x$: axis $x = -\dfrac{24}{2(-16)} = 0.75$; vertex $(0.75, 9)$; $y$-intercept $0$; point $(0.5, 8)$; reflections $(1, 8)$ and $(1.5, 0)$.
+- **Zeros:** $0$ and $1.5$. It leaves the ground at $0$ s and lands at $1.5$ s, so it is in the air for $1.5$ seconds.
+- **Check:** $-16(1.5)^2 + 24(1.5) = -36 + 36 = 0$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Graphing both sides separately.** For $x^2 + 3 = 2x$ do not compare $y = x^2 + 3$ with $y = 2x$; write $x^2 - 2x + 3 = 0$ and graph its one related function.
+- **Reporting the vertex as the solution.** The solutions are the $x$-intercepts, not the vertex — unless the vertex *is* on the $x$-axis, as in Example B(i).
+- **Giving the solutions as points.** The solutions of $x^2 - 2x - 8 = 0$ are the numbers $-2$ and $4$, not the points $(-2, 0)$ and $(4, 0)$.
+- **Trusting a rough sketch for a non-integer zero.** If the crossing is between grid lines, say "about $1.25$" and confirm with a table or by substituting; never round a zero you have not checked.
+- **Calling "no zeros" a mistake in the graph.** A parabola that misses the $x$-axis is a correct graph of an equation with no real solutions.
+[/box]
+
+Section 4. **Practice**
+
+Solve each equation in (a)–(e) by graphing its related function; show the axis, vertex and points you used, and check your solutions.
+(a) $x^2 - 9 = 0$
+(b) $x^2 - 4x + 4 = 0$
+(c) $-x^2 + 2x + 3 = 0$
+(d) $x^2 + 2x + 5 = 0$
+(e) $x^2 = 6x - 8$
+(f) Tell whether each statement is always, sometimes, or never true: (i) if the related function's graph opens downward and its vertex is above the $x$-axis, the equation has two real solutions; (ii) if the vertex is below the $x$-axis, the equation has no real solutions; (iii) a quadratic equation has three real solutions.
+(g) A toy rocket's height in feet after $x$ seconds is $y = -16x^2 + 40x$. Use a graph to find how long the rocket is in the air.
+
+Answer Key
+
+4. (a) $y = x^2 - 9$: axis $x = 0$, vertex $(0, -9)$, points $(\pm 1, -8)$, $(\pm 2, -5)$, $(\pm 3, 0)$. Zeros $-3$ and $3$. Check: $9 - 9 = 0$ ✓. **Solutions:** $-3$, $3$
+  (b) $y = x^2 - 4x + 4$: axis $x = 2$, vertex $(2, 0)$ on the axis, $y$-intercept $4$, points $(1, 1)$, $(3, 1)$. One zero. Check: $4 - 8 + 4 = 0$ ✓. **Solution:** $2$
+  (c) $y = -x^2 + 2x + 3$: axis $x = 1$, vertex $(1, 4)$, $y$-intercept $3$, points $(2, 3)$, $(-1, 0)$, $(3, 0)$. Zeros $-1$ and $3$. Check: $-1 - 2 + 3 = 0$ ✓, $-9 + 6 + 3 = 0$ ✓. **Solutions:** $-1$, $3$
+  (d) $y = x^2 + 2x + 5$: axis $x = -1$, vertex $(-1, 4)$, $y$-intercept $5$, point $(-2, 5)$. The vertex is above the axis and the parabola opens upward, so there are no zeros. **No real solutions.**
+  (e) Standard form $x^2 - 6x + 8 = 0$; $y = x^2 - 6x + 8$: axis $x = 3$, vertex $(3, -1)$, $y$-intercept $8$, points $(2, 0)$, $(4, 0)$. Zeros $2$ and $4$. Check: $4 = 12 - 8$ ✓, $16 = 24 - 8$ ✓. **Solutions:** $2$, $4$
+
+[graph]
+size: 1.0in
+title: (a)
+x: -4 to 4
+y: -10 to 2
+ystep: 2
+y = x^2 - 9
+[/graph]
+
+[graph]
+size: 1.0in
+title: (b)
+x: -1 to 5
+y: -1 to 5
+y = x^2 - 4x + 4
+[/graph]
+
+[graph]
+size: 1.0in
+title: (c)
+x: -3 to 5
+y: -3 to 5
+y = -x^2 + 2x + 3
+[/graph]
+
+[graph]
+size: 1.0in
+title: (d)
+x: -4 to 2
+y: -1 to 7
+y = x^2 + 2x + 5
+[/graph]
+
+[graph]
+size: 1.0in
+title: (e)
+x: -1 to 7
+y: -2 to 8
+y = x^2 - 6x + 8
+[/graph]
+
+  (f) (i) **Always** — opening downward from a vertex above the axis, the parabola must cross the axis twice. (ii) **Sometimes** — true if the parabola opens downward (it never comes up to the axis), false if it opens upward (two zeros). (iii) **Never** — a parabola can cross a line at most twice.
+  (g) Solve $0 = -16x^2 + 40x$. Related function $y = -16x^2 + 40x$: axis $x = -\dfrac{40}{-32} = 1.25$, vertex $(1.25, 25)$, $y$-intercept $0$; by symmetry the other zero is $2.5$. **Answer:** $2.5$ seconds. Check: $-16(2.5)^2 + 40(2.5) = -100 + 100 = 0$ ✓

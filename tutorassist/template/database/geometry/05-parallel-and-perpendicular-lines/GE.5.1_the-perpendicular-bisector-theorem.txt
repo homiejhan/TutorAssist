@@ -1,0 +1,231 @@
+GE.5.1 — The Perpendicular Bisector Theorem
+Geometry · Unit 5: Parallel and Perpendicular Lines · Jacobs-Geo Ch. 6 L. 1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.5.1, map: geometry, unit: 5, title: The Perpendicular Bisector Theorem, sources: Jacobs-Geo Ch. 6 L. 1 (pp. 212–215), standards: TEKS G.6A; TEKS G.5B, prereqs: GE.3.5; GE.3.6, next: GE.5.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **perpendicular bisector** of a segment is the line perpendicular to it at its midpoint. A point is **equidistant** from two points when its distances to them are equal.
+Jacobs's definition: two points are **symmetric with respect to a line** iff the line is the perpendicular bisector of the segment connecting them. Fold the paper along the line and the two points land on each other; a point *on* the line lands on itself.
+The line is then a **line of symmetry** of the pair (and of any figure made of such pairs).
+[/box]
+
+[box: Key idea]
+Fold a sheet so that $A$ lands on $B$. The crease is the perpendicular bisector of $AB$, and any point $P$ on the crease is the same distance from $A$ as from $B$ — the fold carries $PA$ onto $PB$. Conversely, two points that are each equidistant from $A$ and $B$ pin down the crease: \\
+**Theorem 16.** In a plane, two points each equidistant from the endpoints of a line segment determine the perpendicular bisector of the line segment.
+*Proof* (Given $CA = CB$, $DA = DB$; $CD$ meets $AB$ at $E$): $\triangle ACD \cong \triangle BCD$ (SSS), so $\angle ACE = \angle BCE$; then $\triangle ACE \cong \triangle BCE$ (SAS), so $AE = BE$ and $\angle AEC = \angle BEC$. Those equal angles form a linear pair, so $CD \perp AB$ (Theorem 8). The proof is the same whether $C$ and $D$ are on opposite sides of $AB$ or on the same side.
+
+The two directions of "equidistant" together make the **Perpendicular Bisector Theorem** and its converse:
+(1) If a point is on the perpendicular bisector of a segment, then it is equidistant from the segment's endpoints.
+(2) If a point is equidistant from the endpoints of a segment, then it is on the segment's perpendicular bisector. (Apply Theorem 16 to the point and the midpoint, which is equidistant too.)
+So the perpendicular bisector of $AB$ is exactly the set of points equidistant from $A$ and $B$.
+[/box]
+
+Left: $A$ and $B$ are symmetric with respect to $\ell$; $C$ on $\ell$ has $CA = CB$. Middle and right: Theorem 16 with $C$ and $D$ on opposite sides, and on the same side.
+
+[figure]
+size: 1.7in
+point A (-3, 1)
+point B (3, 1)
+point M (0, 1) [nolabel]
+point L1 (0, -1) [hidden]
+point L2 (0, 4.5) [hidden]
+line L1 L2
+text (0.45, 4.6) $\ell$
+point C (0, 3.5)
+segment A B
+segment C A [dashed]
+segment C B [dashed]
+right angle BML2
+side AM [ticks: 1]
+side MB [ticks: 1]
+[/figure]
+
+[figure]
+size: 1.6in
+point A (0, 0)
+point B (6, 0)
+point C (3, 3)
+point D (3, -2)
+point E (3, 0)
+segment A B
+line C D
+segment C A
+segment C B
+segment D A
+segment D B
+side CA [ticks: 1]
+side CB [ticks: 1]
+side DA [ticks: 2]
+side DB [ticks: 2]
+[/figure]
+
+[figure]
+size: 1.6in
+point A (0, 0)
+point B (6, 0)
+point C (3, 4)
+point D (3, 1.5)
+point E (3, 0)
+segment A B
+line E C
+segment C A
+segment C B
+segment D A
+segment D B
+side CA [ticks: 1]
+side CB [ticks: 1]
+side DA [ticks: 2]
+side DB [ticks: 2]
+[/figure]
+
+**Construction 6. To construct a line perpendicular to a given line through a given point.** It works the same whether $P$ is on $\ell$ or not:
+(1) With $P$ as center, draw an arc crossing $\ell$ at $A$ and $B$. Now $P$ is equidistant from $A$ and $B$.
+(2) Using equal arcs from $A$ and $B$, find another point $C$ equidistant from $A$ and $B$.
+(3) Draw line $PC$. By Theorem 16 it is the perpendicular bisector of $AB$, so $PC \perp \ell$.
+
+[figure]
+size: 2.2in
+point A (-0.6458, 0)
+point B (4.6458, 0)
+point L1 (-2, 0) [hidden]
+point L2 (6, 0) [hidden]
+line L1 L2
+text (6.2, 0.45) $\ell$
+point P (2, 3)
+arc P radius 4 from 210 to 330 [gray]
+arc A radius 4 from -60 to -30 [gray]
+arc B radius 4 from 210 to 240 [gray]
+point C (2, -3)
+line P C [red]
+[/figure]
+
+[box gray: Connections]
+Builds on GE.3.5 SSS Congruence and GE.3.6 Basic Constructions (Construction 1 is Theorem 16 in action). Leads to GE.5.2 Proving Lines Parallel (Construction 7), GE.7.2 Reflections (a reflection maps each point to its symmetric point) and GE.12.1 Perpendicular Bisectors and the Circumcenter.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a point on the perpendicular bisector).** Line $\ell$ is the perpendicular bisector of $AB$, and $P$ is on $\ell$ with $PA = 3x + 4$ and $PB = 5x - 6$. Find $x$ and $PA$.
+
+[figure]
+size: 1.9in
+point A (0, 0)
+point B (20, 0)
+point M (10, 0) [nolabel]
+point P (10, 16.1555)
+point L1 (10, -3) [hidden]
+line L1 P [label: $\ell$]
+segment A B
+segment P A
+segment P B
+right angle PMB
+side AM [ticks: 1]
+side MB [ticks: 1]
+side PA $3x + 4$
+side PB $5x - 6$
+[/figure]
+
+- **Theorem:** $P$ is on the perpendicular bisector, so $PA = PB$.
+- **Solve:** $3x + 4 = 5x - 6$, so $10 = 2x$ and $x = 5$.
+- **Answer:** $PA = 3(5) + 4 = 19$.
+- **Check:** $PB = 5(5) - 6 = 19$ ✓.
+
+**Example B (two equidistant points — Theorem 16).** $PA = PB = 7.5$ and $QA = QB = 10$, with $P$ and $Q$ on opposite sides of $AB$, and $AB = 12$. Line $PQ$ meets $AB$ at $M$. Find $AM$ and $\angle PMA$.
+
+[figure]
+size: 1.7in
+point A (0, 0)
+point B (12, 0)
+point P (6, 4.5)
+point Q (6, -8)
+point M (6, 0)
+segment A B
+line P Q
+segment P A
+segment P B
+segment Q A
+segment Q B
+side PA 7.5
+side PB 7.5
+side QA 10
+side QB 10
+[/figure]
+
+- **Theorem 16:** $P$ and $Q$ are each equidistant from $A$ and $B$, so line $PQ$ is the perpendicular bisector of $AB$.
+- **Answer:** $M$ is the midpoint, so $AM = 12 \div 2 = 6$, and $PQ \perp AB$, so $\angle PMA = 90°$.
+- **Check:** with $AM = 6$ and a right angle at $M$, $PA = \sqrt{6^2 + 4.5^2} = 7.5$ and $QA = \sqrt{6^2 + 8^2} = 10$ ✓.
+
+**Example C (proving the Perpendicular Bisector Theorem).** Given: $\ell \perp AB$ at its midpoint $M$, and $P$ is on $\ell$. Prove: $PA = PB$. (Figure: Example A.)
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $AM = MB$. | The midpoint of a line segment divides it into two equal segments. |
+| 2. $\angle PMA$ and $\angle PMB$ are right angles. | Perpendicular lines form right angles. |
+| 3. $\angle PMA = \angle PMB$. | All right angles are equal. |
+| 4. $PM = PM$. | Reflexive. |
+| 5. $\triangle PMA \cong \triangle PMB$. | SAS. |
+| 6. $PA = PB$. | Corresponding parts of congruent triangles are equal. |
+
+- **Check:** if $P = M$, then $PA = MA = MB = PB$ directly, so the theorem holds for every point of $\ell$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **One equidistant point is not a line.** Knowing only $PA = PB$ puts $P$ on the bisector, but to *draw* the bisector you need two such points (Theorem 16).
+- **A line through the midpoint need not be perpendicular.** A line through $M$ at a slant is a bisector of $AB$ but not *the perpendicular* bisector; its points other than $M$ are not equidistant from $A$ and $B$.
+- **A perpendicular need not bisect.** A line perpendicular to $AB$ at a point other than the midpoint has no points equidistant from $A$ and $B$.
+- **Changing the radius in Construction 6.** The arcs from $A$ and $B$ that locate $C$ must have the same radius, or $C$ is not equidistant from them.
+[/box]
+
+Section 4. **Practice**
+
+Give the theorem or construction you use.
+(a) Line $\ell$ is the perpendicular bisector of $JK$, and $P$ is on $\ell$ with $PJ = 2y + 9$ and $PK = 4y - 3$. Find $y$ and $PJ$.
+(b) In the figure, $CA = CB$ and $DA = DB$; line $CD$ meets $AB$ at $E$, and $AB = 10$. Find $AE$ and $\angle CEA$.
+[space 0.05in]
+[figure]
+size: 1.7in
+point A (0, 0)
+point B (10, 0)
+point C (5, 6)
+point D (5, 2.5)
+point E (5, 0)
+segment A B
+line E C
+segment C A
+segment C B
+segment D A
+segment D B
+side CA [ticks: 1]
+side CB [ticks: 1]
+side DA [ticks: 2]
+side DB [ticks: 2]
+[/figure]
+(c) $A(1, 2)$ and $B(7, 2)$ are symmetric with respect to a line. Name the line, and find the point symmetric to $(2, 5)$ with respect to it.
+(d) $P$ is $6$ cm from $A$ and $6$ cm from $B$: must $P$ be on the perpendicular bisector of $AB$? $Q$ is on a line through the midpoint $M$ of $AB$, with $QA = 5$ and $QB = 7$: is line $QM$ perpendicular to $AB$?
+(e) Given: $M$ is the midpoint of $AB$ and $PA = PB$. Prove: $PM \perp AB$.
+(f) Describe Construction 6 when the given point $P$ is *on* line $\ell$, and explain why the line you draw is perpendicular to $\ell$.
+(g) Towns $A(0, 0)$ and $B(8, 4)$ want a water tower on the straight highway $y = -2$, the same distance from both towns. An engineer proposes $T(6, -2)$. Use the distance formula to check it. Why is there only one such point on the highway?
+[space 0.05in]
+[graph]
+x: -1 to 9
+y: -3 to 5
+size: 2.4in
+y = -2 [gray]
+text (2, -2.5) highway
+point A (0, 0)
+point B (8, 4)
+point T (6, -2)
+[/graph]
+
+Answer Key
+
+4. (a) $P$ is on the perpendicular bisector, so $PJ = PK$ (Perpendicular Bisector Theorem): $2y + 9 = 4y - 3$, $y = 6$. **Answer:** $y = 6$, $PJ = 21$ (check: $4(6) - 3 = 21$ ✓).
+  (b) $C$ and $D$ are each equidistant from $A$ and $B$, so line $CD$ is the perpendicular bisector of $AB$ (Theorem 16 — same-side case). **Answer:** $AE = 5$, $\angle CEA = 90°$.
+  (c) The line of symmetry is the perpendicular bisector of $AB$: the midpoint is $(4, 2)$ and $AB$ is horizontal, so the bisector is the vertical line $x = 4$. **Answer:** $x = 4$; the point symmetric to $(2, 5)$ is $(6, 5)$ (same height, $2$ units on the other side of $x = 4$).
+  (d) Yes — a point equidistant from $A$ and $B$ is on the perpendicular bisector (converse). No — if $QM$ were the perpendicular bisector, every point on it would be equidistant from $A$ and $B$, but $QA \ne QB$.
+  (e) 1. $AM = BM$ (midpoint). 2. $PA = PB$ (Given). 3. $PM = PM$ (Reflexive). 4. $\triangle PMA \cong \triangle PMB$ (SSS). 5. $\angle PMA = \angle PMB$ (Corresponding parts of congruent triangles are equal). 6. $\angle PMA$ and $\angle PMB$ form a linear pair, so $PM \perp AB$ (Theorem 8: if the angles in a linear pair are equal, their sides are perpendicular).
+  (f) With center $P$ draw an arc crossing $\ell$ at $A$ and $B$, so $PA = PB$. With centers $A$ and $B$ and one radius larger than $PA$, draw arcs meeting at $C$ off the line, so $CA = CB$. Draw $PC$. $P$ and $C$ are each equidistant from $A$ and $B$, so $PC$ is the perpendicular bisector of $AB$ (Theorem 16); in particular $PC \perp \ell$ at $P$.
+  (g) $TA = \sqrt{(6 - 0)^2 + (-2 - 0)^2} = \sqrt{40}$ and $TB = \sqrt{(6 - 8)^2 + (-2 - 4)^2} = \sqrt{40}$, so $TA = TB$ ✓. Every point equidistant from $A$ and $B$ lies on the perpendicular bisector of $AB$, which is one line; it crosses the straight highway at only one point. **Answer:** $T(6, -2)$ works, and it is the only such point.

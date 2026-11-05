@@ -1,0 +1,157 @@
+GE.13.3 — Circumference and Arc Length
+Geometry · Unit 13: Regular Polygons and Circle Measurement · Jacobs-Geo Ch. 14 L. 4 · Jacobs-Geo Ch. 14 L. 6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.13.3, map: geometry, unit: 13, title: Circumference and Arc Length, sources: Jacobs-Geo Ch. 14 L. 4 (pp. 591–597); Jacobs-Geo Ch. 14 L. 6 (pp. 605–608), standards: SAT S19 Circles; TEKS G.12B; TEKS G.12D, prereqs: GE.13.2; GE.11.3, next: GE.13.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **circumference** of a circle is the distance around it (defined below). **$\pi$** ("pi") is the ratio of a circle's circumference to its diameter; it is irrational, $\pi \approx 3.1415927$. An **arc** is a part of a circle between two of its points; its **measure** $m^\circ$ is the measure of its central angle, in degrees (GE.11.3). The **arc length** is how long the arc is, in units of length — a different thing from its measure. A **radian** is the measure of a central angle that intercepts an arc equal in length to the radius of the circle.
+[/box]
+
+Left: an inscribed hexagon (blue) and dodecagon (red) — each doubling brings the perimeter closer to the circle. Middle: an arc of $m^\circ$ in a circle of radius $r$ (red) is $\frac{m}{360}$ of the circumference. Right: one radian — the arc is as long as the radius. All to scale.
+
+[figure]
+size: 1.7in
+point O (0, 0) [hidden]
+circle O radius 3
+point P1 from O 3 at 0 [hidden]
+point P2 from O 3 at 30 [hidden]
+point P3 from O 3 at 60 [hidden]
+point P4 from O 3 at 90 [hidden]
+point P5 from O 3 at 120 [hidden]
+point P6 from O 3 at 150 [hidden]
+point P7 from O 3 at 180 [hidden]
+point P8 from O 3 at 210 [hidden]
+point P9 from O 3 at 240 [hidden]
+point P10 from O 3 at 270 [hidden]
+point P11 from O 3 at 300 [hidden]
+point P12 from O 3 at 330 [hidden]
+polygon P1P2P3P4P5P6P7P8P9P10P11P12 [red, noshade]
+polygon P1P3P5P7P9P11 [blue, noshade]
+[/figure]
+
+[figure]
+size: 1.7in
+point O (0, 0)
+point A from O 3 at 20
+point B from O 3 at 120
+circle O radius 3 [gray]
+arc O radius 3 from 20 to 120 [red, thick]
+segment O A
+segment O B
+side OA $r$
+angle AOB $m^\circ$
+[/figure]
+
+[figure]
+size: 1.7in
+point O (0, 0)
+point A from O 3 at 0
+point B from O 3 at 57.2958
+circle O radius 3 [gray]
+arc O radius 3 from 0 to 57.2958 [red, thick]
+segment O A
+segment O B
+side OA $r$
+side OB $r$ [flip]
+text (3.25, 1.55) $r$
+angle AOB 1 rad
+[/figure]
+
+[box: Key idea]
+A circle has no sides, so "the distance around it" needs a definition. Inscribe regular polygons with more and more sides: each time the number of sides doubles, every chord is replaced by two chords that are together longer (Triangle Inequality Theorem), so the perimeters keep growing — but they stay inside the circle. By Theorem 75 each perimeter is $2Nr$ with $N = n\sin\frac{180^\circ}{n}$, and $N$ closes in on one number:
+
+| $n$ (sides) | $6$ | $12$ | $24$ | $48$ | $96$ |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| $N = n\sin\frac{180^\circ}{n}$ | $3$ | $3.1058285$ | $3.1326286$ | $3.1393502$ | $3.1410320$ |
+
+That limit is $\pi$.
+
+**Definition.** The circumference of a circle is the limit of the perimeters of the inscribed regular polygons.
+
+**Theorem 77.** If the radius of a circle is $r$, its circumference is $2\pi r$.
+
+**Corollary to Theorem 77.** If the diameter of a circle is $d$, its circumference is $\pi d$. (So $\pi = \frac{c}{d}$.)
+
+**Arc length.** If an arc is a certain fraction of a circle, its length is the same fraction of the circumference. An arc of $m^\circ$ is $\frac{m}{360}$ of the circle, so
+$$\text{arc length} = \frac{m}{360} \cdot 2\pi r.$$
+**Radian measure.** Dividing an arc's length by the radius measures its central angle in radians: $\theta = \frac{\text{arc length}}{r}$. An arc as long as the radius makes $1$ radian (a little more than $57^\circ$), and the whole circle is $\frac{2\pi r}{r} = 2\pi$ radians.
+[/box]
+
+[box gold: Measure is not length]
+Two arcs can have the same *measure* and different *lengths*: a $60^\circ$ arc on a bicycle wheel is much shorter than a $60^\circ$ arc on a Ferris wheel. Degrees tell you the fraction of the circle; the radius tells you how big the circle is. You need both to get a length.
+[/box]
+
+[box gray: Connections]
+Builds on GE.13.2 Perimeter and Area of Regular Polygons (Theorem 75) and GE.11.3 Central Angles and Arcs. Leads to GE.13.4 Areas of Circles and Sectors, and to radian measure and the unit circle in Precalculus, where converting between degrees and radians is taught.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (circumference both ways).** (i) Find the circumference of a circle with diameter $14$ cm. (ii) A circle has circumference $50$ cm; find its radius.
+- **(i):** $c = \pi d = 14\pi \approx 43.98$ cm.
+- **(ii):** $2\pi r = 50$, so $r = \frac{50}{2\pi} = \frac{25}{\pi} \approx 7.96$ cm.
+- **Check:** $2\pi(7.96) \approx 50.0$ ✓; and $c \approx 3.14 \times 14 \approx 44$ ✓.
+
+**Example B (arc length).** In a circle of radius $9$ cm, find the length of an arc of $80^\circ$.
+- **Fraction of the circle:** $\frac{80}{360} = \frac{2}{9}$.
+- **Same fraction of the circumference:** $\frac{2}{9} \cdot 2\pi(9) = 4\pi \approx 12.57$ cm.
+- **Check:** $80^\circ$ is a bit less than a quarter-turn, and a quarter of $18\pi \approx 56.5$ is about $14.1$; $12.57$ is a bit less ✓.
+
+**Example C (working backward).** (i) A $120^\circ$ arc has length $10\pi$. Find the radius. (ii) An arc of length $6$ m lies on a circle of radius $4$ m. Find its central angle in radians, and its degree measure.
+- **(i):** $120^\circ$ is $\frac{1}{3}$ of the circle, so the circumference is $3(10\pi) = 30\pi = 2\pi r$, and $r = 15$.
+- **(ii) radians:** $\theta = \frac{6}{4} = 1.5$ radians.
+- **(ii) degrees:** the arc is $\frac{6}{2\pi(4)} = \frac{3}{4\pi}$ of the circle, so $m = \frac{3}{4\pi} \cdot 360 = \frac{270}{\pi} \approx 85.94^\circ$.
+- **Check:** $\frac{85.94}{360} \cdot 2\pi(4) \approx 6.00$ ✓.
+
+**Example D (an application: turning wheels).** A wheel has diameter $0.7$ m. About how many full turns does it make in rolling $1$ km?
+- **One turn** rolls the wheel forward one circumference: $\pi(0.7) \approx 2.199$ m.
+- **Turns:** $\frac{1000}{0.7\pi} \approx 454.7$, so about $454$ full turns (the $455$th is not finished).
+- **Check:** $454 \times 2.199 \approx 998$ m and $455 \times 2.199 \approx 1001$ m, which bracket $1000$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the diameter in $2\pi r$.** $2\pi r = \pi d$: if you are given $d$, use $\pi d$ (or halve it first).
+- **Answering with the arc's measure.** "Find the length of a $60^\circ$ arc" wants a length in units, not $60^\circ$.
+- **Using the wrong arc.** A major arc is $360^\circ$ minus the minor arc; use the arc the problem names.
+- **Rounding $\pi$ too early.** Keep $\pi$ until the last step ($4\pi$, then $\approx 12.57$); $3.14$ partway through causes drift.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers in terms of $\pi$, and decimals to the nearest hundredth.
+(a) Find the circumference of a circle of radius $7.5$ in.
+(b) A circle has circumference $36\pi$ cm. Find its diameter and radius.
+(c) Find the length of a $150^\circ$ arc in a circle of radius $12$ m.
+(d) A $45^\circ$ arc has length $3\pi$ ft. Find the radius of the circle.
+(e) An arc of length $15$ cm lies on a circle of radius $6$ cm. Find its central angle in radians and in degrees.
+(f) A running track has two straight sides of $100$ m joined by two semicircular ends, each of diameter $64$ m (measured along the inside lane). How long is one lap of the inside lane?
+[figure]
+size: 2.6in
+point P (0, 0) [hidden]
+point Q (100, 0) [hidden]
+point R (100, 64) [hidden]
+point S (0, 64) [hidden]
+point C1 (100, 32) [hidden]
+point C2 (0, 32) [hidden]
+segment P Q [nodots]
+segment S R [nodots]
+arc C1 radius 32 from -90 to 90 [nocenter]
+arc C2 radius 32 from 90 to 270 [nocenter]
+side PQ 100 m
+segment S P [dashed, nodots]
+text (15, 32) $64$ m
+[/figure]
+(g) The minute hand of a clock is $15$ cm long. How far does its tip travel from 4:00 to 4:20?
+
+Answer Key
+
+4. (a) $c = 2\pi(7.5) = 15\pi \approx 47.12$ in.
+  (b) $\pi d = 36\pi$, so $d = 36$ cm and $r = 18$ cm.
+  (c) $\frac{150}{360} \cdot 2\pi(12) = \frac{5}{12} \cdot 24\pi = 10\pi \approx 31.42$ m.
+  (d) $45^\circ$ is $\frac{1}{8}$ of the circle, so the circumference is $8(3\pi) = 24\pi = 2\pi r$: $r = 12$ ft.
+  (e) $\theta = \frac{15}{6} = 2.5$ radians. The arc is $\frac{15}{12\pi}$ of the circle, so $m = \frac{15}{12\pi} \cdot 360 = \frac{450}{\pi} \approx 143.24^\circ$. Check: $\frac{143.24}{360} \cdot 12\pi \approx 15.00$ ✓.
+  (f) The two semicircles make one full circle of diameter $64$: $64\pi \approx 201.06$ m. Lap $= 2(100) + 64\pi \approx 401.06$ m.
+  (g) In $20$ minutes the hand turns $\frac{20}{60} = \frac{1}{3}$ of a full turn ($120^\circ$). Distance $= \frac{1}{3} \cdot 2\pi(15) = 10\pi \approx 31.42$ cm.

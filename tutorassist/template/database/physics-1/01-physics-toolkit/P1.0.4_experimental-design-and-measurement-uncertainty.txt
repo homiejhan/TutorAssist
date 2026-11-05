@@ -1,0 +1,124 @@
+P1.0.4 — Experimental Design and Measurement Uncertainty
+AP Physics 1 · Unit 1: Physics Toolkit · no uploaded textbook (AP Science Practices 1 and 3)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.0.4, map: physics-1, unit: 1, title: Experimental Design and Measurement Uncertainty, sources: none uploaded; CED Science Practice 3 Scientific Questioning and Argumentation; CED Science Practice 1 Creating Representations, standards: AP Physics 1 Science Practice 3 Scientific Questioning and Argumentation; AP Physics 1 Science Practice 1 Creating Representations, prereqs: —, next: P1.1.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **claim** is a statement about how the world behaves that an experiment can support or refute ("the period of a pendulum does not depend on its mass").
+
+The **independent variable** (IV) is the quantity you deliberately change. The **dependent variable** (DV) is the quantity you measure to see how it responds. **Controlled variables** are the quantities you keep the same so that they cannot cause the change. A **procedure** is the step-by-step plan, written so someone else could repeat it; one run of the measurement is a **trial**.
+
+No measurement is exact. Its **measurement uncertainty** is the range within which the true value probably lies, written $2.15 \pm 0.06$ s. The **percent uncertainty** is $\dfrac{\text{uncertainty}}{\text{value}} \times 100\%$.
+
+**Random error** scatters repeated readings above and below the true value (reaction time with a stopwatch). **Systematic error** shifts every reading the same way (a scale that reads $0.2$ kg with nothing on it).
+
+Measurements are **precise** when repeated readings agree closely with each other, and **accurate** when they are close to the accepted value.
+[/box]
+
+[box: Key idea]
+An experiment tests a claim by changing one thing, measuring another, and holding everything else fixed. The AP lab-design question asks for exactly these pieces:
+(1) **State what is tested** as a relationship between two measurable quantities.
+(2) **Name the IV, the DV and the controlled variables**, and the tool that measures each (meterstick, stopwatch, motion sensor, balance, force sensor).
+(3) **Write the procedure** in numbered steps: at least five values of the IV over a wide range, several trials at each, the same starting conditions every time.
+(4) **Analyze**: average the trials, graph the DV against the IV (linearized if needed, P1.0.3), and say what the graph should look like if the claim is true.
+(5) **Reduce uncertainty**: repeat trials, measure large quantities (10 swings instead of 1, a longer distance), and remove systematic errors (zero the scale, read the meterstick at eye level).
+**Uncertainty from repeated trials.** Use the mean as the value and half the range as the uncertainty:
+$$\text{value} = \text{mean}, \qquad \text{uncertainty} \approx \frac{\text{largest} - \text{smallest}}{2}$$
+Two results agree when their ranges (value $\pm$ uncertainty) overlap. Averaging more trials shrinks *random* error; it does nothing to a *systematic* error.
+[/box]
+
+[box gold: Measure many, then divide]
+Your reaction time adds about $\pm 0.2$ s to any stopwatch reading. Timing $1$ swing of a pendulum carries that whole $0.2$ s; timing $20$ swings and dividing by $20$ cuts it to $0.01$ s per swing.
+[/box]
+
+[box gray: Connections]
+Builds on P1.0.3 Graphs, Slope, Area, and Linearizing Data (analyzing the data) and P1.0.1 Units, SI Prefixes, and Unit Conversion (significant figures).
+Leads to P1.1.1 Position, Distance, and Displacement and to the lab-design free-response question, which appears with every unit of the course (P1.2.5 Newton's Second Law, P1.7.2 Period and Frequency of Oscillators).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (choose the variables).** A student claims that the time for a ball to roll down a ramp does not depend on the ball's mass. Identify the variables for a test of this claim.
+- **IV (what you change):** the ball's mass — use solid balls of the same size and material type but different mass, measured with a balance.
+- **DV (what you measure):** the time to roll the full length of the ramp, with a stopwatch or a motion sensor.
+- **Controlled variables:** the ramp's angle and length, the release point (from rest at the same mark), the ball's radius, the ramp surface.
+- **Check:** only one quantity changes at a time. If the angle changed too, a change in time could not be blamed on the mass ✓.
+
+**Example B (mean and uncertainty).** A cart is timed five times over a $1.50$ m track: $2.12$, $2.18$, $2.09$, $2.15$, $2.21$ s. Report the time with its uncertainty, then the cart's average speed with its uncertainty.
+- **Mean:** $\dfrac{2.12 + 2.18 + 2.09 + 2.15 + 2.21}{5} = \dfrac{10.75}{5} = 2.15$ s
+- **Uncertainty:** $\dfrac{2.21 - 2.09}{2} = 0.06$ s, so $t = 2.15 \pm 0.06$ s (a percent uncertainty of $0.06 / 2.15 = 2.8\%$).
+- **Speed:** $v = (1.50\ \text{m}) / (2.15\ \text{s}) = 0.698$ m/s. The fastest and slowest trials give $1.50/2.09 = 0.718$ m/s and $1.50/2.21 = 0.679$ m/s, half a range of $0.02$ m/s.
+- **Answer:** $t = 2.15 \pm 0.06$ s and $v = 0.70 \pm 0.02$ m/s.
+- **Check:** the speed's percent uncertainty, $0.02 / 0.70 \approx 3\%$, matches the time's, as it should when $v$ is distance divided by time ✓.
+
+**Example C (a procedure that tests a claim).** Design an experiment to test the claim "the period of a pendulum does not depend on the mass of its bob," and say what result would support it.
+- **Variables:** IV the bob's mass ($0.050$ to $0.250$ kg in five steps, hooked masses); DV the period $T$; controlled the string length ($0.80$ m from the pivot to the middle of the bob), the release angle (about $10^\circ$, set with a protractor), the location.
+(1) Hang a $0.050$ kg bob, pull it to $10^\circ$ and release it from rest.
+(2) Time $10$ full swings with a stopwatch; divide by $10$. Repeat for three trials and average.
+(3) Repeat for $0.100$, $0.150$, $0.200$ and $0.250$ kg, adjusting the string so the length stays $0.80$ m.
+(4) Graph mean $T$ against mass. If the claim is true, the points lie on a horizontal line, all within their uncertainty of one another.
+- **Sample results** (each $\pm 0.02$ s): $1.80$, $1.79$, $1.81$, $1.80$, $1.79$ s. The setup is on the left, the graph of the results on the right.
+
+[diagram]
+size: small
+pendulum B from (0, 3) length 2.4 angle 10 [label: $10^\circ$, swing]
+text (0.55, 1.5) $0.80$ m
+[/diagram]
+
+[graph]
+x: 0 to 0.3
+xstep: 0.05
+y: 1.6 to 2.0
+ystep: 0.1
+xlabel: Bob mass m in kg
+ylabel: Period T in s
+size: 1.9in
+points (0.05, 1.80) (0.10, 1.79) (0.15, 1.81) (0.20, 1.80) (0.25, 1.79)
+y = 1.80 [dashed, gray]
+[/graph]
+
+- **Conclusion:** every result lies within $1.80 \pm 0.02$ s of the others; a fivefold change in mass produced no change larger than the uncertainty. The data support the claim.
+- **Check:** the pendulum formula $T = 2\pi\sqrt{L/g} = 2\pi\sqrt{0.80/9.8} = 1.80$ s has no mass in it, matching the result ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Changing two things at once.** If the mass and the length both change, a change in $T$ cannot be assigned to either. Change only the IV.
+- **One trial per setting.** A single reading has no measured uncertainty. Do several trials and average.
+- **"Repeat to remove all error."** Repeating shrinks random error only. A scale that reads $0.2$ kg too high stays $0.2$ kg too high on average — zero the instrument instead.
+- **A vague procedure.** "Measure the time" is not a procedure. Say *what* is measured, *with what tool*, *from where to where*, and *how many* values and trials.
+- **Calling a difference real when it is inside the uncertainty.** $1.42 \pm 0.03$ s and $1.44 \pm 0.03$ s overlap; they are the same within the experiment's uncertainty.
+[/box]
+
+Section 4. **Practice**
+
+Write procedures in numbered steps. Give every result with its uncertainty.
+(a) A student tests whether the height from which a ball is dropped affects how high it bounces. Identify the independent variable, the dependent variable and two controlled variables.
+(b) The distance a wind-up car travels is measured in five trials: $1.42$, $1.38$, $1.45$, $1.40$, $1.35$ m. Report the distance with its uncertainty and its percent uncertainty.
+(c) Classify each as a random or a systematic error, and say which one averaging more trials would reduce: (i) a meterstick with its first $1.0$ cm worn off, so every length reads $1.0$ cm too long; (ii) varying reaction time when starting and stopping a stopwatch; (iii) a force sensor that was not zeroed and reads $0.3$ N with nothing attached.
+(d) Student P times one swing of a pendulum: $1.6 \pm 0.2$ s. Student Q times $10$ swings of the same pendulum: $16.2 \pm 0.2$ s. Find Q's period with its uncertainty. By what factor is Q's uncertainty in the period smaller than P's?
+(e) Design an experiment to test the claim "the time for a toy car to roll down a ramp from rest decreases as the ramp's angle increases." Name the equipment, the variables, the procedure and the graph you would make.
+(f) A student hangs masses $m$ from a spring and measures each stretch $x$. Which quantities should be graphed so that the slope is the spring constant $k$? Find $k$ ($g = 9.8\ \text{m/s}^2$).
+
+| $m$ (kg) | $0.10$ | $0.20$ | $0.30$ | $0.40$ |
+| $x$ (m) | $0.049$ | $0.101$ | $0.148$ | $0.199$ |
+
+(g) A student measures a pendulum's period with a light bob, $2.05 \pm 0.04$ s, and with a bob three times as heavy, $2.08 \pm 0.04$ s. She claims the heavier bob has a longer period. Do the data support her claim? Justify your answer.
+(h) Two groups measure $g$ three times each. Group 1: $9.52$, $9.55$, $9.53\ \text{m/s}^2$. Group 2: $9.6$, $10.1$, $9.7\ \text{m/s}^2$. Which group is more precise? Which is more accurate? What kind of error does Group 1's result suggest?
+
+Answer Key
+
+4. (a) **IV:** the drop height. **DV:** the bounce height. **Controlled** (any two): the same ball, the same floor surface, released from rest (not thrown), the bounce height read the same way (e.g., to the bottom of the ball).
+  (b) Mean $= 7.00 / 5 = 1.40$ m; uncertainty $= (1.45 - 1.35)/2 = 0.05$ m; percent $= 0.05/1.40 = 3.6\%$. **Answer:** $1.40 \pm 0.05$ m, about $4\%$.
+  (c) (i) **Systematic** — every reading is off by the same $+1.0$ cm. (ii) **Random** — some readings come out long, some short. (iii) **Systematic** — every force reads $0.3$ N high. Only (ii) is reduced by averaging; (i) and (iii) are fixed by correcting or zeroing the instrument.
+  (d) Q: $T = 16.2 / 10 = 1.62$ s and $\Delta T = 0.2 / 10 = 0.02$ s, so $T = 1.62 \pm 0.02$ s. P's uncertainty is $0.2$ s. **Answer:** $1.62 \pm 0.02$ s; Q's uncertainty is $10$ times smaller (the per-swing uncertainty is proportional to $1/N$ for $N$ swings timed together).
+  (e) A sample answer. **Equipment:** ramp, toy car, protractor, meterstick, stopwatch (or motion sensor). **IV:** ramp angle; **DV:** time to reach the bottom; **controlled:** the same car, the same ramp length and surface, release from rest at the same mark.
+  (1) Set the ramp at $10^\circ$; mark a start line $1.00$ m from the bottom.
+  (2) Release the car from rest at the line; time it to the bottom. Do three trials and average.
+  (3) Repeat at $15^\circ$, $20^\circ$, $25^\circ$, $30^\circ$ and $35^\circ$.
+  (4) Graph mean time against angle. The claim is supported if the time falls steadily as the angle grows by more than the uncertainty of each point.
+  (f) The force on the spring is the weight $F = mg$: $0.98$, $1.96$, $2.94$, $3.92$ N. Graph $F$ (vertical) against $x$ (horizontal): $F = kx$ makes the slope $k$. The best-fit line through the origin passes near $(0.199, 3.92)$, so $k \approx 3.92 / 0.199 = 19.7$ N/m. **Answer:** graph $mg$ against $x$; $k \approx 20$ N/m (about $19.7$ N/m).
+  (g) **Claim:** no, the data do not support it. **Evidence:** the ranges are $2.01$ to $2.09$ s and $2.04$ to $2.12$ s. **Reasoning:** the ranges overlap, so the $0.03$ s difference is smaller than the uncertainty of either measurement; within this experiment the two periods are the same, even though the mass changed by a factor of $3$.
+  (h) Group 1 is more precise (its readings agree within $0.03\ \text{m/s}^2$). Group 2 is more accurate (its mean, $29.4/3 = 9.8\ \text{m/s}^2$, matches the accepted value; Group 1's mean is $9.53\ \text{m/s}^2$). Group 1's readings are close together but all low, which points to a **systematic** error — something that shifts every reading the same way, such as a miscalibrated sensor or a length always measured from the wrong mark.

@@ -1,0 +1,218 @@
+GE.1.5 — Measuring and Classifying Angles
+Geometry · Unit 1: Foundations of Geometry · Jacobs-Geo Ch. 1 L. 2 · Ch. 3 L. 3 · Ch. 3 L. 4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.1.5, map: geometry, unit: 1, title: Measuring and Classifying Angles, sources: Jacobs-Geo Ch. 1 L. 2 (p. 13: angles and their names); Ch. 3 L. 3 (pp. 91–93); Ch. 3 L. 4 (pp. 99–100: angle bisectors), standards: TEKS G.4A, prereqs: GE.1.2, next: GE.1.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **ray** is part of a line that starts at an endpoint and goes on forever in one direction (GE.1.1).
+**Definition (Jacobs).** An **angle** is a pair of rays that have the same endpoint. The rays are the **sides** of the angle, and their common endpoint is its **vertex**.
+An angle is named by its vertex ($\angle P$), by a number written inside it ($\angle 1$), or by three letters with the vertex in the middle ($\angle APB$ or $\angle BPA$).
+Angles are measured in **degrees**; a full turn is $360°$. The rays from one point that a semicircular protractor covers form a **half-rotation**.
+The **measure** of an angle is its number of degrees. Jacobs writes it as $\angle AOB = 100°$; many books write $m\angle AOB = 100°$.
+Two angles are **equal**, or **congruent**, when they have the same measure. Matching arcs on a figure show equal angles.
+**Definition (Jacobs).** A line **bisects** an angle iff it divides the angle into two equal angles. The ray from the vertex along that line is the angle's **bisector**.
+[/box]
+
+[box: Key idea]
+A protractor works like a ruler bent into a half-circle: each ray from the center gets one number, its **coordinate**, from $0$ to $180$.
+- **Postulate 4. The Protractor Postulate.** The rays in a half-rotation can be numbered from $0$ to $180$ so that positive number differences measure angles. If $\overrightarrow{OA}$ and $\overrightarrow{OB}$ have coordinates $a$ and $b$, then $\angle AOB = |a - b|$.
+- **Definitions (classifying angles).** An angle is **acute** iff it is less than $90°$; **right** iff it is $90°$; **obtuse** iff it is more than $90°$ but less than $180°$; **straight** iff it is $180°$.
+- **Definition (Betweenness of Rays).** A ray is between two others in the same half-rotation iff its coordinate is between their coordinates (written OA-OB-OC).
+- **Theorem 2. The Betweenness of Rays Theorem.** If OA-OB-OC, then $\angle AOB + \angle BOC = \angle AOC$. (Many books call this the *Angle Addition Postulate*.)
+- **Corollary to the Protractor Postulate.** An angle has exactly one ray that bisects it.
+To find unknown angles, write an equation — part $+$ part $=$ whole (Theorem 2), or half $=$ half (a bisector) — solve it, and substitute back.
+[/box]
+
+[figure]
+size: 1.4in
+title: Acute
+point O (0, 0)
+point A from O 3 at 0
+point B from O 3 at 50
+ray O A
+ray O B
+angle AOB 50°
+[/figure]
+
+[figure]
+size: 1.4in
+title: Right
+point O (0, 0)
+point A from O 3 at 0
+point B from O 3 at 90
+ray O A
+ray O B
+right angle AOB
+[/figure]
+
+[figure]
+size: 1.4in
+title: Obtuse
+point O (0, 0)
+point A from O 3 at 0
+point B from O 3 at 130
+ray O A
+ray O B
+angle AOB 130°
+[/figure]
+
+[figure]
+size: 1.6in
+title: Straight
+point O (0, 0)
+point A from O 3 at 0
+point B from O 3 at 180
+ray O A
+ray O B
+angle AOB 180°
+[/figure]
+
+[figure]
+size: 2in
+title: Theorem 2
+point O (0, 0)
+point A from O 4 at 0
+point B from O 4 at 35
+point C from O 4 at 95
+ray O A
+ray O B
+ray O C
+angle AOB 35°
+angle BOC 60° [arcs: 2]
+[/figure]
+
+Theorem 2 in the last picture: OA-OB-OC, so $\angle AOC = 35° + 60° = 95°$.
+
+[box gold: Three letters, vertex in the middle]
+When several angles share a vertex, a single letter such as $\angle O$ does not say which angle you mean. Use three letters, with the vertex letter in the middle.
+[/box]
+
+[box gray: Connections]
+Builds on GE.1.2 Measuring Segments: the Protractor Postulate, betweenness of rays and Theorem 2 copy the Ruler Postulate, betweenness of points and Theorem 1.
+Leads to GE.1.6 Angle Pair Relationships, GE.2.7 Algebraic Properties and Two-Column Proofs, and GE.3.6 Basic Constructions (bisecting an angle).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (reading coordinates and classifying).** Rays $\overrightarrow{OA}$, $\overrightarrow{OB}$, $\overrightarrow{OC}$ and $\overrightarrow{OD}$ have protractor coordinates $15$, $60$, $105$ and $170$.
+
+[figure]
+size: 3in
+point O (0, 0)
+point A from O 5 at 15
+point B from O 5 at 60
+point C from O 5 at 105
+point D from O 5 at 170
+ray O A
+ray O B
+ray O C
+ray O D
+arc O radius 3 from 0 to 180 [gray, nocenter]
+text (3.45, 1.47) $15$
+text (1.40, 3.48) $60$
+text (-1.47, 3.45) $105$
+text (-3.75, 0.13) $170$
+[/figure]
+
+- **$\angle AOB$:** $60 - 15 = 45°$, acute.
+- **$\angle AOC$:** $105 - 15 = 90°$, right.
+- **$\angle BOD$:** $170 - 60 = 110°$, obtuse.
+- **Bisector:** $\angle AOB = 45°$ and $\angle BOC = 105 - 60 = 45°$, so $\overrightarrow{OB}$ bisects $\angle AOC$.
+- **Check (Theorem 2):** $60$ is between $15$ and $105$, so OA-OB-OC, and $\angle AOB + \angle BOC = 45° + 45° = 90° = \angle AOC$ ✓.
+
+**Example B (part + part = whole).** OA-OB-OC, with $\angle AOB = (3x + 4)°$, $\angle BOC = (5x - 2)°$ and $\angle AOC = 122°$. Find $x$ and both angles.
+
+[figure]
+size: small
+point O (0, 0)
+point A from O 5 at 0
+point B from O 5 at 49
+point C from O 5 at 122
+ray O A
+ray O B
+ray O C
+angle AOB $(3x + 4)°$
+angle BOC $(5x - 2)°$
+[/figure]
+
+- **Theorem 2:** $(3x + 4) + (5x - 2) = 122$.
+- **Solve:** $8x + 2 = 122$, so $8x = 120$ and $x = 15$.
+- **Angles:** $\angle AOB = 3(15) + 4 = 49°$ and $\angle BOC = 5(15) - 2 = 73°$. Both are acute.
+- **Check:** $49° + 73° = 122°$ ✓.
+
+**Example C (an angle bisector).** $\overrightarrow{QS}$ bisects $\angle PQR$, with $\angle PQS = (6y - 7)°$ and $\angle SQR = (4y + 9)°$. Find $y$ and $\angle PQR$, and classify $\angle PQR$.
+
+[figure]
+size: small
+point Q (0, 0)
+point P from Q 5 at 0
+point S from Q 5 at 41
+point R from Q 5 at 82
+ray Q P
+ray Q S
+ray Q R
+angle PQS $(6y - 7)°$
+angle SQR $(4y + 9)°$
+[/figure]
+
+- **Definition of bisector:** the two halves are equal, so $6y - 7 = 4y + 9$.
+- **Solve:** $2y = 16$, so $y = 8$.
+- **Angles:** each half is $6(8) - 7 = 41°$, so $\angle PQR = 41° + 41° = 82°$, which is acute.
+- **Check:** $4(8) + 9 = 41$ ✓, the same as the other half.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading the wrong scale.** A protractor has two scales. An angle that is clearly narrower than a right angle cannot measure $130°$; decide "acute or obtuse?" before you read the number.
+- **Naming with the vertex in the wrong place.** $\angle OAB$ has its vertex at $A$, not $O$. The middle letter is always the vertex.
+- **Calling a $180°$ angle obtuse.** Obtuse means more than $90°$ *but less than* $180°$. Exactly $180°$ is a straight angle.
+- **Using Theorem 2 without betweenness.** $\angle AOB + \angle BOC = \angle AOC$ only when $\overrightarrow{OB}$ is between the other two rays.
+- **Answering with the half.** In Example C, $41°$ is each half; $\angle PQR$ is $82°$.
+[/box]
+
+Section 4. **Practice**
+
+Use the figure for (a)–(c). The numbers are protractor coordinates of the rays.
+
+[figure]
+size: 3in
+point O (0, 0)
+point E from O 5 at 0
+point F from O 5 at 35
+point G from O 5 at 90
+point H from O 5 at 140
+point J from O 5 at 180
+ray O E
+ray O F
+ray O G
+ray O H
+ray O J
+arc O radius 3 from 0 to 180 [gray, nocenter]
+text (3.71, 0.52) $0$
+text (2.74, 2.56) $35$
+text (-0.52, 3.71) $90$
+text (-3.18, 1.99) $140$
+text (-3.71, 0.52) $180$
+[/figure]
+
+(a) Name the vertex and the sides of $\angle FOH$. Give one more name for $\angle FOH$.
+(b) Find $\angle EOF$, $\angle FOH$, $\angle GOJ$, $\angle HOJ$ and $\angle EOJ$. Classify each angle.
+(c) Which ray is between $\overrightarrow{OF}$ and $\overrightarrow{OH}$? Show that Theorem 2 holds for these three rays.
+(d) OX-OY-OZ, with $\angle XOY = (2x + 11)°$, $\angle YOZ = (4x - 5)°$ and $\angle XOZ = 132°$. Find $x$, $\angle XOY$ and $\angle YOZ$.
+(e) $\overrightarrow{KM}$ bisects $\angle JKL$. If $\angle JKM = (5a + 3)°$ and $\angle JKL = (8a + 30)°$, find $a$, $\angle JKM$ and $\angle JKL$. Classify $\angle JKL$.
+(f) In a half-rotation, $\overrightarrow{OP}$ has coordinate $38$ and $\angle POQ = 57°$. Find every possible coordinate of $\overrightarrow{OQ}$ in the same half-rotation.
+(g) A lawn sprinkler's dial is numbered like a protractor. It sweeps from the ray at $25$ to the ray at $160$. What angle does it water, and what kind of angle is it? At what coordinate is the ray that splits the watered angle in half?
+(h) $\angle ABC$ is obtuse and $\overrightarrow{BD}$ bisects it. What kind of angles are $\angle ABD$ and $\angle DBC$? Explain.
+
+Answer Key
+
+4. (a) Vertex $O$; sides $\overrightarrow{OF}$ and $\overrightarrow{OH}$. Another name: $\angle HOF$.
+  (b) $\angle EOF = 35 - 0 = 35°$ (acute); $\;\angle FOH = 140 - 35 = 105°$ (obtuse); $\;\angle GOJ = 180 - 90 = 90°$ (right); $\;\angle HOJ = 180 - 140 = 40°$ (acute); $\;\angle EOJ = 180 - 0 = 180°$ (straight).
+  (c) $\overrightarrow{OG}$, since $35 < 90 < 140$. Theorem 2: $\angle FOG + \angle GOH = (90 - 35) + (140 - 90) = 55° + 50° = 105° = \angle FOH$ ✓
+  (d) $(2x + 11) + (4x - 5) = 132$, so $6x + 6 = 132$ and $x = 21$. $\angle XOY = 53°$ and $\angle YOZ = 79°$. Check: $53 + 79 = 132$ ✓
+  (e) The whole is twice the half: $8a + 30 = 2(5a + 3) = 10a + 6$, so $24 = 2a$ and $a = 12$. $\angle JKM = 5(12) + 3 = 63°$ and $\angle JKL = 8(12) + 30 = 126°$, which is obtuse. Check: $2 \cdot 63 = 126$ ✓
+  (f) $|q - 38| = 57$ gives $q = 95$ or $q = -19$. Coordinates in a half-rotation run from $0$ to $180$, so **$q = 95$** is the only possibility.
+  (g) $160 - 25 = 135°$, an obtuse angle. The bisector is halfway: $\dfrac{25 + 160}{2} = 92.5$. Check: $92.5 - 25 = 67.5 = 160 - 92.5$ ✓
+  (h) Both are **acute**. An obtuse angle is between $90°$ and $180°$, so each half is between $45°$ and $90°$ — less than $90°$.

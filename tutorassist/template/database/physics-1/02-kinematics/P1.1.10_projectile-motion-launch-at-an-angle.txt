@@ -1,0 +1,151 @@
+P1.1.10 — Projectile Motion: Launch at an Angle
+AP Physics 1 · Unit 2: Kinematics · no uploaded textbook (AP CED 1.5)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.1.10, map: physics-1, unit: 2, title: Projectile Motion: Launch at an Angle, sources: none uploaded; CED 1.5, standards: AP Physics 1 CED 1.5 Vectors and Motion in Two Dimensions, prereqs: P1.1.9, next: P1.2.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A projectile launched at **launch speed** $v_0$ and **launch angle** $\theta$ (measured up from the horizontal) starts with velocity components $v_{x0} = v_0\cos\theta$ and $v_{y0} = v_0\sin\theta$ (P1.1.7).
+
+Its **maximum height** $H$ is reached at the top of the path, the **apex**, where the vertical velocity is momentarily zero. The **time of flight** $T$ runs from launch to landing.
+
+When it lands at the same height it was launched from, the horizontal distance it covers is its **range** $R$. Two angles are **complementary** when they add to $90^\circ$, such as $30^\circ$ and $60^\circ$.
+[/box]
+
+[box: Key idea]
+The launch at an angle is the horizontal launch of P1.1.9 with one change: the vertical motion starts with $v_{y0} = v_0\sin\theta$ instead of $0$. The two directions are still independent and share the clock $t$:
+$$\text{horizontal: } v_x = v_0\cos\theta,\ \ x = (v_0\cos\theta)\,t \qquad \text{vertical: } v_y = v_0\sin\theta - gt,\ \ y = (v_0\sin\theta)\,t - \tfrac12 gt^2$$
+(1) Resolve the launch velocity into $v_{x0}$ and $v_{y0}$.
+(2) Use the vertical motion to find the time you need — to the apex ($v_y = 0$) or to landing ($y$ known; a quadratic if the landing height differs).
+(3) Use that time in the horizontal motion.
+(4) Combine $v_x$ and $v_y$ for the velocity at any instant.
+**Same launch and landing height.** Then the flight is symmetric (P1.1.6):
+$$t_\text{up} = \frac{v_0\sin\theta}{g} \qquad H = \frac{(v_0\sin\theta)^2}{2g} \qquad T = \frac{2v_0\sin\theta}{g} \qquad R = v_x T = \frac{v_0^2\sin 2\theta}{g}$$
+(the last step uses $2\sin\theta\cos\theta = \sin 2\theta$). Since $\sin 2\theta$ is largest at $2\theta = 90^\circ$, the **range is greatest at $45^\circ$**; and because $\sin 2\theta = \sin(180^\circ - 2\theta)$, **complementary angles give equal ranges** — the higher one flies longer and higher.
+[/box]
+
+[box gold: At the apex $v_y = 0$ but $v_x$ is not]
+At the top the projectile is still moving sideways at $v_0\cos\theta$; that is its slowest speed, not zero. Its acceleration there is still $g$ downward.
+[/box]
+
+[box gray: Connections]
+Builds on P1.1.9 Projectile Motion: Horizontal Launch.
+Leads to P1.2.1 Systems and Center of Mass (a thrown object's center of mass follows this parabola) and to energy and momentum treatments of launched objects in P1.3.5 Conservation of Mechanical Energy and P1.4.3 Conservation of Linear Momentum.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the full flight on level ground).** A ball is kicked from the ground at $20$ m/s at $30^\circ$ above the horizontal. Find its time to the apex, maximum height, time of flight and range. Its velocity components are graphed below the path.
+
+[diagram]
+size: large
+ground
+projectile v0 20 angle 30 steps 8 velocity at t = 0, 1.02, 2.04 [components, range, height, vscale: 0.12, vlabels: $\vec v_0$ | | $\vec v$]
+[/diagram]
+
+[graph]
+x: 0 to 2.5
+xstep: 0.5
+y: -12 to 20
+ystep: 4
+xlabel: Time t in s
+ylabel: Velocity in m/s
+size: small
+y = 17.3 for 0 <= x <= 2.04
+y = 10 - 9.8x for 0 <= x <= 2.04 [red]
+text (1.8, 14.5) $v_x$
+text (1.8, -3) $v_y$
+[/graph]
+
+- **Components:** $v_{x0} = 20\cos 30^\circ = 17.3$ m/s; $v_{y0} = 20\sin 30^\circ = 10.0$ m/s.
+- **Apex:** $t_\text{up} = 10.0/9.8 = 1.02$ s; $H = (10.0)^2/(2 \cdot 9.8) = 5.1$ m.
+- **Flight and range:** $T = 2(1.02) = 2.04$ s; $R = 17.3(2.04) = 35.3$ m.
+- **Check:** $R = v_0^2\sin 2\theta/g = 400\sin 60^\circ/9.8 = 35.3$ m ✓. On the graph, $v_x$ stays flat while $v_y$ falls from $+10$ to $-10$ m/s, crossing zero at the apex ✓.
+
+**Example B (the 45° and complementary-angle results).** Compare launches at $20$ m/s from level ground at $30^\circ$, $45^\circ$ and $60^\circ$.
+
+[graph]
+x: 0 to 45
+xstep: 5
+y: 0 to 18
+ystep: 3
+xlabel: Horizontal x in m
+ylabel: Height y in m
+size: 3.2in
+parametric x = 17.32t, y = 10t - 4.9t^2 for 0 <= t <= 2.041 [label: $30^\circ$]
+parametric x = 14.14t, y = 14.14t - 4.9t^2 for 0 <= t <= 2.886 [green, label: $45^\circ$]
+parametric x = 10t, y = 17.32t - 4.9t^2 for 0 <= t <= 3.535 [red, label: $60^\circ$]
+[/graph]
+
+| Angle | $v_{y0}$ (m/s) | $T$ (s) | $H$ (m) | $R$ (m) |
+|:-----:|:--------------:|:-------:|:-------:|:-------:|
+| $30^\circ$ | $10.0$ | $2.04$ | $5.1$ | $35.3$ |
+| $45^\circ$ | $14.1$ | $2.89$ | $10.2$ | $40.8$ |
+| $60^\circ$ | $17.3$ | $3.53$ | $15.3$ | $35.3$ |
+
+- **Range:** $R = v_0^2\sin 2\theta/g$ with $\sin 60^\circ = \sin 120^\circ$, so $30^\circ$ and $60^\circ$ tie; $\sin 90^\circ = 1$ makes $45^\circ$ the farthest.
+- **Height and time grow with the angle,** because both depend on $v_{y0} = v_0\sin\theta$.
+- **Check:** the $60^\circ$ ball moves sideways only $10.0$ m/s but stays up $3.53$ s: $10.0(3.53) = 35.3$ m, the same range as the $30^\circ$ ball's $17.3(2.04)$ ✓.
+
+**Example C (landing below the launch point).** A ball is thrown at $15$ m/s at $37^\circ$ above the horizontal from the edge of a cliff $10$ m high. How far from the base of the cliff does it land?
+- **Components:** $v_{x0} = 15\cos 37^\circ = 12.0$ m/s; $v_{y0} = 15\sin 37^\circ = 9.03$ m/s.
+- **Time (vertical, origin at the edge, up positive):** $-10 = 9.03t - 4.9t^2$, so $4.9t^2 - 9.03t - 10 = 0$:
+  $$t = \frac{9.03 + \sqrt{9.03^2 + 4(4.9)(10)}}{2(4.9)} = \frac{9.03 + 16.7}{9.8} = 2.62\ \text{s}$$
+- **Horizontal distance:** $x = 12.0(2.62) = 31.4$ m from the base.
+- **Check:** at landing $v_y = 9.03 - 9.8(2.62) = -16.7$ m/s, and $v_y^2 = 9.03^2 + 2(9.8)(10) = 277$, $\sqrt{277} = 16.7$ ✓. The range formula does not apply here, because the landing height differs ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using $v_0$ in both columns.** The horizontal motion uses $v_0\cos\theta$ and the vertical motion $v_0\sin\theta$ (for an angle measured from the horizontal).
+- **Saying the speed is zero at the top.** Only $v_y$ is zero; the speed there is $v_0\cos\theta$.
+- **Using $R = v_0^2\sin 2\theta/g$ when the landing height differs.** Then solve the vertical quadratic for the time.
+- **"Higher means farther."** A $60^\circ$ launch goes higher than a $30^\circ$ launch but lands at the same distance; $45^\circ$ goes farthest.
+- **Plugging in $\sin 2\theta$ as $2\sin\theta$.** $\sin 60^\circ = 0.866$, not $2\sin 30^\circ = 1$.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8\ \text{m/s}^2$, ignore air resistance, and assume level ground unless told otherwise.
+(a) A soccer ball is kicked at $18$ m/s at $50^\circ$ above the horizontal. Find the components of its launch velocity.
+
+[diagram]
+size: 2.6in
+ground
+projectile v0 18 angle 50 steps 6 [range: $R$, height: $H$]
+[/diagram]
+
+(b) For the ball in (a), find the time to the apex, the maximum height, the time of flight and the range.
+(c) What are the ball's speed and acceleration at the apex?
+(d) A golf ball hit at $25^\circ$ lands $120$ m away. (i) At what other angle, with the same launch speed, would it land at the same spot? Which of the two shots stays in the air longer? (ii) Find the launch speed.
+(e) A ball is thrown at $12$ m/s at $30^\circ$ above the horizontal from a hand $1.8$ m above the ground. How far away does it land?
+(f) Two balls are launched at the same speed from level ground, one at $20^\circ$ and one at $70^\circ$. A student claims the $70^\circ$ ball lands farther away because it goes higher. Do you agree? Justify your answer.
+(g) If the launch speed is doubled at the same angle, by what factor do the maximum height, the time of flight and the range change?
+(h) Sketch $v_x$ against $t$ and $v_y$ against $t$ for the ball in (a). What is the slope of each graph?
+
+Answer Key
+
+4. (a) $v_{x0} = 18\cos 50^\circ = 11.6$ m/s; $v_{y0} = 18\sin 50^\circ = 13.8$ m/s. **Answer:** $11.6$ m/s horizontal; $13.8$ m/s vertical.
+  (b) $t_\text{up} = 13.8/9.8 = 1.41$ s; $H = 13.8^2/(2 \cdot 9.8) = 9.7$ m; $T = 2(1.41) = 2.81$ s; $R = 11.6(2.81) = 32.6$ m. Check: $18^2\sin 100^\circ/9.8 = 32.6$ m ✓. **Answer:** $1.41$ s; $9.7$ m; $2.81$ s; $33$ m.
+  (c) At the apex $v_y = 0$ and $v_x = 11.6$ m/s. **Answer:** speed $11.6$ m/s (horizontal); acceleration $9.8\ \text{m/s}^2$ downward.
+  (d) (i) The complementary angle, $90^\circ - 25^\circ = 65^\circ$. The $65^\circ$ shot has the larger $v_{y0}$, so it stays up longer. (ii) $R = v_0^2\sin 50^\circ/g$, so $v_0 = \sqrt{Rg/\sin 50^\circ} = \sqrt{120(9.8)/0.766} = 39$ m/s. **Answer:** $65^\circ$ (longer flight); $39$ m/s.
+  (e) $v_{x0} = 12\cos 30^\circ = 10.4$ m/s, $v_{y0} = 12\sin 30^\circ = 6.0$ m/s. $-1.8 = 6.0t - 4.9t^2$, so $4.9t^2 - 6.0t - 1.8 = 0$:
+  $$t = \frac{6.0 + \sqrt{6.0^2 + 4(4.9)(1.8)}}{2(4.9)} = \frac{6.0 + 8.44}{9.8} = 1.47\ \text{s}$$
+  $x = 10.4(1.47) = 15.3$ m. **Answer:** about $15$ m away.
+  (f) **Claim:** no; they land at the same distance. **Evidence:** $R = v_0^2\sin 2\theta/g$, and $\sin 40^\circ = \sin 140^\circ = 0.643$. **Reasoning:** the $70^\circ$ ball goes higher and stays up longer, but it moves sideways more slowly ($v_0\cos 70^\circ$ versus $v_0\cos 20^\circ$); the longer time and the slower sideways speed exactly balance for complementary angles.
+  (g) $H \propto v_0^2$: $\times 4$. $T \propto v_0$: $\times 2$. $R \propto v_0^2$: $\times 4$. **Answer:** height $\times 4$, time $\times 2$, range $\times 4$.
+  (h) $v_x$: a horizontal line at $11.6$ m/s from $0$ to $2.81$ s, slope $0$. $v_y$: a straight line from $+13.8$ m/s to $-13.8$ m/s, crossing zero at $1.41$ s, slope $-9.8\ \text{m/s}^2$ (the accelerations $a_x = 0$ and $a_y = -g$).
+[graph]
+x: 0 to 3
+xstep: 0.5
+y: -16 to 16
+ystep: 4
+xlabel: Time t in s
+ylabel: Velocity in m/s
+size: small
+y = 11.6 for 0 <= x <= 2.81
+y = 13.8 - 9.8x for 0 <= x <= 2.81 [red]
+text (2.4, 14) $v_x$
+text (2.4, -7) $v_y$
+[/graph]

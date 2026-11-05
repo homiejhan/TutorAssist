@@ -1,0 +1,143 @@
+GE.9.6 — Perimeters and Areas of Similar Figures
+Geometry · Unit 9: Similarity · Jacobs-Geo Ch. 10 L. 6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.9.6, map: geometry, unit: 9, title: Perimeters and Areas of Similar Figures, sources: Jacobs-Geo Ch. 10 L. 6 (pp. 414–420: Theorems 47 and 48); Jacobs-Geo Ch. 10 L. 5 (p. 408: Theorem 46 used in the proof), standards: SAT S16 Area and volume; TEKS G.10B, prereqs: GE.9.1; GE.8.3, next: GE.10.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **perimeter** of a polygon is the sum of the lengths of its sides. Jacobs writes $\rho$ (the Greek letter rho) for "the perimeter of," just as $\alpha$ means "the area of": $\rho\triangle ABC$ and $\alpha\triangle ABC$.
+For similar polygons, the **scale factor** $r$ (Jacobs's ratio of the corresponding sides) is the ratio of a side of one polygon to the corresponding side of the other: $r = \frac{AB}{A'B'} = \frac{BC}{B'C'} = \cdots$.
+**Corresponding altitudes** of similar triangles are altitudes drawn from corresponding vertices.
+The **ratio of the areas** compares the two areas as a fraction, in the same order as the scale factor.
+A map or plan **scale** such as $1 : 50$ is the scale factor from the drawing to the real object.
+[/box]
+
+[box: Key idea]
+Make every side of a figure $2$ times as long. The perimeter is the sum of the sides, so it doubles too. The area does *not* double: the bigger triangle in the figure holds $4$ copies of the small one, because both its base and its height doubled. In general:
+
+**Theorem 47.** The ratio of the perimeters of two similar polygons is equal to the ratio of the corresponding sides.
+$$\frac{\rho \triangle ABC}{\rho \triangle A'B'C'} = r$$
+(Jacobs's proof: $AB = rA'B'$, $BC = rB'C'$ and $CA = rC'A'$; add the three equations and factor out $r$.)
+
+**Theorem 48.** The ratio of the areas of two similar polygons is equal to the square of the ratio of the corresponding sides.
+$$\frac{\alpha \triangle ABC}{\alpha \triangle A'B'C'} = r^2$$
+(Jacobs's proof: by Theorem 46, corresponding altitudes have the same ratio $r$ as the sides, so $\frac{\frac{1}{2}AB \cdot CD}{\frac{1}{2}A'B' \cdot C'D'} = r \cdot r = r^2$.)
+
+**Using the theorems:**
+(1) Scale factor known: multiply a perimeter by $r$ and an area by $r^2$.
+(2) Ratio of areas known: the scale factor is its square root, $r = \sqrt{\text{ratio of areas}}$.
+(3) Ratio of perimeters known: that *is* the scale factor; square it for the areas.
+[/box]
+
+The figure shows $\triangle ABC \sim \triangle DEF$ with $r = 2$: the perimeter of $\triangle DEF$ is $2$ times as large, and the dotted midsegments cut $\triangle DEF$ into $4 = 2^2$ triangles congruent to $\triangle ABC$.
+
+[figure]
+size: 2.4in
+triangle ABC AB=3 BC=2.6 CA=2.2
+triangle DEF DE=6 EF=5.2 FD=4.4 at (5.5, 0)
+point M midpoint D E [nolabel]
+point N midpoint E F [nolabel]
+point P midpoint F D [nolabel]
+segment M N [dotted]
+segment N P [dotted]
+segment P M [dotted]
+side AB 3
+side DE 6
+[/figure]
+
+[box gold: Lengths scale by $r$; areas scale by $r^2$]
+If the sides triple, the area is $9$ times as large, not $3$ times. And to go from an area ratio back to the scale factor, take the square root.
+[/box]
+
+[box gray: Connections]
+Builds on GE.9.1 Ratios, Proportions, and Similar Polygons (scale factor) and GE.8.3 Areas of Parallelograms, Trapezoids, and Kites (area formulas).
+Leads to GE.10.1 Similarity in Right Triangles, GE.13.4 Areas of Circles and Sectors, and GE.15.9 Similar Solids, where surface areas scale by $r^2$ and volumes by $r^3$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (perimeter and area from the scale factor).** Right $\triangle ABC$ has legs $AB = 6$ and $BC = 8$ and hypotenuse $CA = 10$. $\triangle DEF \sim \triangle ABC$ with $DE = 15$. Find the perimeter and area of $\triangle DEF$.
+
+[figure]
+size: 2in
+right triangle ABC legs 6 8
+right triangle DEF legs 15 20 at (9.5, 0)
+right angle ABC
+right angle DEF
+side AB 6
+side BC 8
+side CA 10
+side DE 15
+[/figure]
+- **Scale factor (big to small):** $r = \frac{DE}{AB} = \frac{15}{6} = 2.5$.
+- **Perimeter (Theorem 47):** $\rho\triangle ABC = 6 + 8 + 10 = 24$, so $\rho\triangle DEF = 2.5 \cdot 24 = 60$.
+- **Area (Theorem 48):** $\alpha\triangle ABC = \frac{1}{2}(6)(8) = 24$, so $\alpha\triangle DEF = 2.5^2 \cdot 24 = 6.25 \cdot 24 = 150$.
+- **Check (from $\triangle DEF$'s own sides):** its sides are $15$, $20$ and $25$, so the perimeter is $60$ ✓ and the area is $\frac{1}{2}(15)(20) = 150$ ✓.
+
+**Example B (scale factor from areas).** Two similar pentagons have areas $48$ cm² and $108$ cm². The smaller one has perimeter $30$ cm. Find the perimeter of the larger one.
+- **Ratio of areas (large to small):** $\frac{108}{48} = \frac{9}{4}$.
+- **Scale factor:** $r = \sqrt{\frac{9}{4}} = \frac{3}{2}$.
+- **Perimeter:** $\frac{3}{2} \cdot 30 = 45$ cm.
+- **Check:** $\left(\frac{3}{2}\right)^2 = \frac{9}{4}$ and $48 \cdot \frac{9}{4} = 108$ ✓.
+
+**Example C (a side from the areas).** Two similar triangles have areas $50$ and $18$. A side of the larger triangle is $15$. Find the corresponding side of the smaller one.
+
+[figure]
+size: 2.3in
+triangle A(0,0) B(15,0) C(5,6.666667)
+triangle D(19,0) E(28,0) F(22,4)
+side AB 15
+side DE $x$
+text (6.7, 2.3) $\alpha = 50$
+text (23, 1.4) $\alpha = 18$
+[/figure]
+- **Ratio of areas (small to large):** $\frac{18}{50} = \frac{9}{25}$.
+- **Scale factor:** $r = \sqrt{\frac{9}{25}} = \frac{3}{5}$.
+- **Side:** $x = \frac{3}{5} \cdot 15 = 9$.
+- **Check:** $\left(\frac{9}{15}\right)^2 = \frac{81}{225} = \frac{9}{25} = \frac{18}{50}$ ✓.
+
+**Example D (a map).** On a map with scale $1$ in : $2$ mi, a lake covers $3.5$ in². What is the real area of the lake?
+- **Scale factor (real to map):** $1$ in on the map is $2$ mi, so lengths scale by $2$ (miles per inch).
+- **Areas scale by the square:** each square inch stands for $2^2 = 4$ square miles, so the lake is $3.5 \cdot 4 = 14$ mi².
+- **Check:** a $1$-in by $3.5$-in rectangle on the map is a $2$-mi by $7$-mi rectangle on the ground, and $2 \cdot 7 = 14$ mi² ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Scaling an area by $r$ instead of $r^2$.** In Example A, $2.5 \cdot 24 = 60$ is the perimeter, not the area; the area is $2.5^2 \cdot 24 = 150$.
+- **Forgetting the square root.** In Example B the area ratio $\frac{9}{4}$ is not the scale factor; $\sqrt{\frac{9}{4}} = \frac{3}{2}$ is. Using $\frac{9}{4}$ would give a perimeter of $67.5$ cm — too big.
+- **Flipping the ratio.** Decide which figure is on top and keep it there: large to small, or small to large, in every ratio.
+- **Using the theorems on figures that are not similar.** Two rectangles with equal perimeters can have very different areas; Theorems 47 and 48 apply only to similar polygons.
+- **Mixing units.** Convert lengths to the same unit before forming $r$; a map scale in inches to miles turns square inches into square miles with $r^2$.
+[/box]
+
+Section 4. **Practice**
+
+Find each perimeter, area or ratio.
+(a) Two similar triangles have scale factor $3$ (large to small). The small triangle has perimeter $14$ and area $10$. Find the perimeter and area of the large one.
+(b) Rectangle $A$ is $5$ by $8$ and rectangle $B$ is $12.5$ by $20$. Find the ratio of their perimeters and the ratio of their areas ($B$ to $A$).
+(c) Two similar triangles have areas $24$ and $54$. Find the ratio of their corresponding sides and of their perimeters (small to large).
+(d) Two similar hexagons have corresponding sides in the ratio $4 : 7$. The smaller has area $80$ cm². Find the area of the larger.
+(e) Two similar polygons have perimeters $36$ and $60$. The smaller has area $72$. Find the area of the larger.
+(f) $D$ and $E$ are the midpoints of $\overline{AB}$ and $\overline{AC}$, and $\alpha\triangle ABC = 52$. Find $\alpha\triangle ADE$ and the area of trapezoid $DBCE$.
+[figure]
+size: 1.6in
+triangle ABC AB=8 BC=7 CA=5.5
+point D midpoint A B
+point E midpoint A C
+segment D E
+[/figure]
+(g) A student says, "If you triple the sides of a triangle, you triple its area." Correct the statement and give an example that shows the correct version.
+(h) A floor plan is drawn at scale $1 : 50$. A rectangular room on the plan is $8$ cm by $6.4$ cm. Find the room's real area in square meters.
+
+Answer Key
+
+4. (a) Perimeter $3 \cdot 14 = 42$; area $3^2 \cdot 10 = 90$.
+  (b) The rectangles are similar: $\frac{12.5}{5} = \frac{20}{8} = 2.5$. Perimeters: $\frac{2(12.5 + 20)}{2(5 + 8)} = \frac{65}{26} = 2.5$. Areas: $\frac{12.5 \cdot 20}{5 \cdot 8} = \frac{250}{40} = 6.25 = 2.5^2$.
+  (c) $\frac{24}{54} = \frac{4}{9}$, so the sides are in the ratio $\sqrt{\frac{4}{9}} = \frac{2}{3}$, and the perimeters are also in the ratio $\frac{2}{3}$.
+  (d) $r = \frac{7}{4}$, so the area is $80 \cdot \frac{49}{16} = 245$ cm².
+  (e) $r = \frac{60}{36} = \frac{5}{3}$ (Theorem 47), so the area is $72 \cdot \frac{25}{9} = 200$.
+  (f) $\overline{DE} \parallel \overline{BC}$ and $\triangle ADE \sim \triangle ABC$ with $r = \frac{AD}{AB} = \frac{1}{2}$. So $\alpha\triangle ADE = \frac{1}{4} \cdot 52 = 13$, and the trapezoid is $52 - 13 = 39$. **Answer:** $13$ and $39$
+  (g) Tripling the sides multiplies the area by $3^2 = 9$. Example: a right triangle with legs $2$ and $4$ has area $\frac{1}{2}(2)(4) = 4$; with legs $6$ and $12$ the area is $\frac{1}{2}(6)(12) = 36 = 9 \cdot 4$.
+  (h) $r = 50$: the room is $8 \cdot 50 = 400$ cm $= 4$ m by $6.4 \cdot 50 = 320$ cm $= 3.2$ m, so its area is $4 \cdot 3.2 = 12.8$ m². Check: plan area $51.2$ cm² $\times 50^2 = 128{,}000$ cm² $= 12.8$ m² ✓

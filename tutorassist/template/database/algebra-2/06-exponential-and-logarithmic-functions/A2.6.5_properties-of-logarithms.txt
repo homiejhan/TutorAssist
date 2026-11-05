@@ -1,0 +1,93 @@
+A2.6.5 — Properties of Logarithms
+Algebra II · Unit 6: Exponential and Logarithmic Functions · Foerster-AT §6-10 · Foerster-AT §6-11 · Blakely-ACA §11.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.6.5, map: algebra-2, unit: 6, title: Properties of Logarithms, sources: Foerster-AT §6-10 (pp. 274–281); Foerster-AT §6-11 (pp. 282–284); Blakely-ACA §11.4; Blakely-ACA §11.2 (change of base), standards: AP Precalculus 2.12; TEKS 2A.5C; TEKS 2A.5D, prereqs: A2.6.3, next: A2.6.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A logarithm is an exponent (A2.6.3), so the rules for exponents become rules for logarithms — Foerster's three **Properties of Logarithms**: the **Logarithm of a Product**, the **Logarithm of a Quotient**, and the **Logarithm of a Power** (Blakely calls them the product, quotient and power rules). To **expand** a logarithm is to rewrite the log of one complicated argument as sums, differences and multiples of logs of simpler arguments; to **condense** is the reverse — write a sum of logs as "a single logarithm of a single argument" (Foerster). The **Change-of-Base Property** rewrites a logarithm in any base as a quotient of logarithms in a base the calculator has ($10$ or $e$).
+[/box]
+
+[box: Key idea]
+Multiplying powers with the same base adds the exponents; dividing subtracts them; raising a power to a power multiplies them. Since logarithms *are* those exponents, each rule has a logarithm twin (Foerster §6-10; proved in §6-11 by letting $r = \log_b x$, $s = \log_b y$, so $b^r b^s = b^{r+s} = xy$). For $x > 0$, $y > 0$, any permissible base $b$, and any real $n$:
+$$\text{(1) Product:}\quad \log_b (xy) = \log_b x + \log_b y \qquad\text{"the log of a product equals the sum of the logs of the two factors"}$$
+$$\text{(2) Quotient:}\quad \log_b \frac{x}{y} = \log_b x - \log_b y \qquad\text{"the log of the numerator minus the log of the denominator"}$$
+$$\text{(3) Power:}\quad \log_b (x^n) = n \log_b x \qquad\text{"the exponent times the log of the base"}$$
+Foerster's warning: (1) "looks almost like a distributive property, but it is not, because the operation changes" — multiplication inside becomes addition outside. Also remember $\log_b 1 = 0$, $\log_b b = 1$, $\log_b b^n = n$ (A2.6.3).
+**To expand:** work from the outside in — split a quotient first (2), then each product (1), then bring down every exponent, including the $\frac{1}{2}$ hidden in a square root (3).
+**To condense** (Foerster: the properties "used backwards"): first turn every coefficient into an exponent (3), then combine added logs into a product (1) and subtracted logs into a quotient (2). All the logs must have the same base.
+**Change of base.** To find $\log_2 45$, let $x = \log_2 45$, so $2^x = 45$; take the base-10 log of each member and use the power property: $x \log 2 = \log 45$, so $x = \dfrac{\log 45}{\log 2} \approx 5.4919$ (Foerster §6-11 Example 1). In general,
+$$\log_b x = \frac{\log_a x}{\log_a b} \qquad\text{— in practice } \log_b x = \frac{\log x}{\log b} = \frac{\ln x}{\ln b}.$$
+The new base $a$ can be anything; $10$ and $e$ are the ones on the calculator (Blakely).
+[/box]
+
+[box gold: What the properties do NOT say]
+There is no rule for the log of a **sum**: $\log(x + y)$ cannot be expanded — it is not $\log x + \log y$ ($\log(2 + 8) = 1$, but $\log 2 + \log 8 \approx 1.204$). And $\dfrac{\log x}{\log y}$ is **not** $\log x - \log y$: the quotient property has the division *inside* the log; a quotient *of* logs is change of base.
+[/box]
+
+[box gray: Connections]
+Builds on A2.6.3 Logarithms and Their Definition and on the exponent properties of A2.5.1. Leads to A2.6.6 Solving Exponential Equations (the power property brings a variable exponent down: $x \log 7 = \log 83$), A2.6.7 Solving Logarithmic Equations (condense first, then convert), and A2.6.8 Models (doubling time, pH, decibels).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (logs from known logs).** Given $\log 2 \approx 0.301$, $\log 3 \approx 0.477$ and $\log 5 \approx 0.699$, find $\log 72$, $\log \frac{2}{5}$ and $\log \sqrt{5}$ without the log key.
+- **Factor $72$ into 2's and 3's:** $72 = 2^3 \cdot 3^2$.
+- **Product, then power:** $\log 72 = \log 2^3 + \log 3^2 = 3\log 2 + 2\log 3 \approx 3(0.301) + 2(0.477) = 0.903 + 0.954 = 1.857$.
+- **Quotient:** $\log \frac{2}{5} = \log 2 - \log 5 \approx 0.301 - 0.699 = -0.398$ (negative, as it should be for an argument less than $1$).
+- **Power with exponent $\frac{1}{2}$:** $\log \sqrt{5} = \log 5^{1/2} = \tfrac{1}{2}\log 5 \approx 0.3495$.
+- **Check by calculator:** $\log 72 = 1.8573$, $\log 0.4 = -0.3979$, $\log \sqrt{5} = 0.3495$ — matching to the rounding of the given values $\checkmark$
+
+**Example B (expanding).** Expand (i) $\log_b \dfrac{x^2\sqrt{y}}{z^3}$ and (ii) $\ln \dfrac{(x + 1)^4}{e\,x}$, assuming all arguments are positive.
+- **(i) Quotient first:** $\log_b (x^2\sqrt{y}) - \log_b z^3$.
+- **Then the product, then the powers:** $\log_b x^2 + \log_b y^{1/2} - \log_b z^3 = 2\log_b x + \tfrac{1}{2}\log_b y - 3\log_b z$.
+- **(ii) Quotient, then product:** $\ln (x + 1)^4 - \ln(e\,x) = \ln(x + 1)^4 - \ln e - \ln x$.
+- **Powers and $\ln e = 1$:** $4\ln(x + 1) - 1 - \ln x$. The factor $(x + 1)$ stays together — a sum inside a log does not split.
+- **Check (i) with $b = 10$, $x = 10$, $y = 100$, $z = 10$:** left side $\log \dfrac{100 \cdot 10}{1000} = \log 1 = 0$; right side $2(1) + \tfrac{1}{2}(2) - 3(1) = 0 \checkmark$
+
+**Example C (condensing).** Write as a single logarithm: (i) $2\log 5 + 3\log 2 - \log 4$; (ii) $\tfrac{1}{2}\ln x - 2\ln y + \ln 3$.
+- **(i) Coefficients become exponents:** $\log 5^2 + \log 2^3 - \log 4 = \log 25 + \log 8 - \log 4$.
+- **Sums become products, differences become quotients:** $\log \dfrac{25 \cdot 8}{4} = \log 50$.
+- **(ii) Exponents first:** $\ln x^{1/2} - \ln y^2 + \ln 3 = \ln \sqrt{x} + \ln 3 - \ln y^2$.
+- **Combine:** $\ln \dfrac{3\sqrt{x}}{y^2}$.
+- **Check (i) by calculator:** $2(0.699) + 3(0.301) - 0.602 = 1.699 = \log 50 \checkmark$ (ii) with $x = 4$, $y = 1$: $\tfrac{1}{2}\ln 4 + \ln 3 = \ln 2 + \ln 3 = \ln 6$, and $\ln \dfrac{3 \cdot 2}{1} = \ln 6 \checkmark$
+
+**Example D (change of base).** Evaluate $\log_5 80$ and $\log_{1/3} 20$ to four decimal places.
+- **Rewrite with natural logs:** $\log_5 80 = \dfrac{\ln 80}{\ln 5} = \dfrac{4.3820}{1.6094} \approx 2.7227$.
+- **Reasonable?** $5^2 = 25 < 80 < 125 = 5^3$, so the answer should be between $2$ and $3$ $\checkmark$
+- **Base less than 1:** $\log_{1/3} 20 = \dfrac{\ln 20}{\ln (1/3)} = \dfrac{2.9957}{-1.0986} \approx -2.7268$. Negative, because a base below $1$ needs a negative exponent to reach a number above $1$.
+- **Check:** $5^{2.7227} \approx 79.999 \checkmark$; $\left(\tfrac{1}{3}\right)^{-2.7268} = 3^{2.7268} \approx 20.0 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Splitting a sum.** $\log(x + 5) \ne \log x + \log 5$. The product property needs a *product* inside the log. $\ln(x + 1)$ in Example B stays as it is.
+- **Turning a quotient of logs into a difference.** $\dfrac{\log 8}{\log 2}$ is $\log_2 8 = 3$ (change of base), not $\log 8 - \log 2 = \log 4$.
+- **Moving an exponent that isn't on the whole argument.** $\log(x^2 y) = 2\log x + \log y$, not $2\log(xy)$. Only an exponent on the *entire* argument comes down.
+- **Confusing $(\log x)^n$ with $\log(x^n)$.** $(\log 100)^3 = 2^3 = 8$, but $\log(100^3) = \log 10^6 = 6$. The power property is about a power *inside* the log.
+- **Condensing logs with different bases.** $\log_2 x + \log_3 y$ cannot be combined; the properties apply only when every log has the same base. Change the base first if you must.
+[/box]
+
+Section 4. **Practice**
+
+Assume all variables are positive. Use $\log 2 \approx 0.301$ and $\log 3 \approx 0.477$ in (a).
+(a) Without the log key, find $\log 18$, $\log 1.5$ and $\log \sqrt[3]{2}$.
+(b) Expand $\log_4 \dfrac{16x^3}{y}$ as far as possible, evaluating any numerical logarithm.
+(c) Expand $\ln \sqrt{\dfrac{x}{y^4 z}}$.
+(d) Condense $3\log_2 x - 4\log_2 y + \log_2 5$.
+(e) Condense $2\ln 6 - \ln 4 + \tfrac{1}{2}\ln 25$ and simplify the argument.
+(f) Use the change-of-base property to evaluate $\log_7 200$ and $\log_{0.5} 10$ to four decimal places.
+(g) True or false; if false, write the correct right-hand side: (i) $\log(x + 5) = \log x + \log 5$; (ii) $\log x^2 = 2\log x$; (iii) $\dfrac{\log 8}{\log 2} = \log 4$; (iv) $(\log x)^3 = 3\log x$.
+(h) The loudness of a sound of intensity $I$ is $L = 10\log\dfrac{I}{I_0}$ decibels, where $I_0$ is a reference intensity. Use the properties of logarithms to show that doubling the intensity of *any* sound raises its loudness by the same number of decibels, and find that number.
+
+Answer Key
+
+4. (a) $\log 18 = \log(2 \cdot 3^2) = \log 2 + 2\log 3 \approx 0.301 + 0.954 = 1.255$. $\log 1.5 = \log \frac{3}{2} = \log 3 - \log 2 \approx 0.176$. $\log \sqrt[3]{2} = \frac{1}{3}\log 2 \approx 0.100$. Check: calculator gives $1.2553$, $0.1761$, $0.1003 \checkmark$ **Answer:** $1.255$; $0.176$; $0.100$
+  (b) $\log_4 16 + \log_4 x^3 - \log_4 y = 2 + 3\log_4 x - \log_4 y$ (since $4^2 = 16$). **Answer:** $2 + 3\log_4 x - \log_4 y$
+  (c) $\ln \left(\dfrac{x}{y^4 z}\right)^{1/2} = \tfrac{1}{2}\left(\ln x - \ln y^4 - \ln z\right) = \tfrac{1}{2}\ln x - 2\ln y - \tfrac{1}{2}\ln z$. Check with $x = y = z = 1$: both sides $0 \checkmark$ **Answer:** $\tfrac{1}{2}\ln x - 2\ln y - \tfrac{1}{2}\ln z$
+  (d) $\log_2 x^3 - \log_2 y^4 + \log_2 5 = \log_2 \dfrac{5x^3}{y^4}$. **Answer:** $\log_2 \dfrac{5x^3}{y^4}$
+  (e) $\ln 36 - \ln 4 + \ln 25^{1/2} = \ln 36 - \ln 4 + \ln 5 = \ln \dfrac{36 \cdot 5}{4} = \ln 45$. Check: $2(1.7918) - 1.3863 + 0.5(3.2189) = 3.8067 = \ln 45 \checkmark$ **Answer:** $\ln 45$
+  (f) $\log_7 200 = \dfrac{\ln 200}{\ln 7} = \dfrac{5.2983}{1.9459} \approx 2.7228$ (between $2$ and $3$ since $49 < 200 < 343$). $\log_{0.5} 10 = \dfrac{\ln 10}{\ln 0.5} = \dfrac{2.3026}{-0.6931} \approx -3.3219$. Check: $0.5^{-3.3219} = 2^{3.3219} \approx 10.0 \checkmark$ **Answer:** $2.7228$; $-3.3219$
+  (g) (i) False — a sum does not split; no simpler form. (ii) True (power property). (iii) False: $\dfrac{\log 8}{\log 2} = \log_2 8 = 3$. (iv) False: $(\log x)^3$ is a cube of a number; $3\log x = \log x^3$ is different. **Answer:** F; T; F ($= 3$); F
+  (h) New loudness: $10\log\dfrac{2I}{I_0} = 10\left(\log 2 + \log\dfrac{I}{I_0}\right) = 10\log 2 + 10\log\dfrac{I}{I_0} = L + 10\log 2$. The increase is $10\log 2 \approx 3.01$ decibels, whatever $I$ was — the product property turns the factor $2$ into an added constant. **Answer:** about $3$ dB (exactly $10\log 2 \approx 3.01$)

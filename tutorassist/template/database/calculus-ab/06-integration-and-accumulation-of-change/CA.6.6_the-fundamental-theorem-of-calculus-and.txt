@@ -1,0 +1,114 @@
+CA.6.6 — The Fundamental Theorem of Calculus and Accumulation Functions
+Calculus AB · Unit 6: Integration and Accumulation of Change · Demana-Calc §6.4 · Stewart-ET §5.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.6.6, map: calculus-ab, unit: 6, title: The Fundamental Theorem of Calculus and Accumulation Functions, sources: Demana-Calc §6.4 (pp. 298–301 Theorem 4 Part 1; Examples 1–4); Demana-Calc §6.3 (p. 293 Exploration 2); Stewart-ET §5.3 (pp. 399–403 FTC1), standards: AP Calculus AB 6.4, prereqs: CA.6.5; CA.3.1, next: CA.6.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **accumulation function** is a function defined by an integral with a variable upper limit, $F(x) = \int_a^x f(t)\,dt$: its value at $x$ is the signed area under $f$ from the fixed number $a$ to $x$. The letter $t$ is the dummy variable (CA.6.4); $x$ is the input of $F$.
+An **antiderivative** of $f$ is a function whose derivative is $f$.
+A **composite function** $F(g(x))$ puts one function inside another; its derivative needs the **Chain Rule**, $\frac{d}{dx}F(g(x)) = F'(g(x))\,g'(x)$ (CA.3.1).
+[/box]
+
+[box: Key idea]
+Picture the shaded area under $f$ from $a$ to $x$ (Demana, §6.3 Exploration 2). Move $x$ a little to the right, by $\Delta x$: the area grows by a thin strip whose height is about $f(x)$, so $\Delta F \approx f(x)\,\Delta x$ and $\frac{\Delta F}{\Delta x} \approx f(x)$. In the limit the rate at which area accumulates equals the height of the graph.
+
+**Theorem 4 — The Fundamental Theorem of Calculus, Part 1** (Demana). If $f$ is continuous on $[a, b]$, then the function $F(x) = \int_a^x f(t)\,dt$ has a derivative at every point $x$ in $[a, b]$, and
+$$\frac{dF}{dx} = \frac{d}{dx}\int_a^x f(t)\,dt = f(x).$$
+So every continuous function has an antiderivative, and differentiation undoes integration. The constant $a$ does not affect the derivative, and $F(a) = 0$.
+(1) **Upper limit $x$:** replace $t$ by $x$ in the integrand.
+(2) **Upper limit $g(x)$:** this is a composite, so multiply by the inner derivative:
+$$\frac{d}{dx}\int_a^{g(x)} f(t)\,dt = f(g(x))\,g'(x).$$
+(3) **Variable lower limit:** flip the limits first (Order of Integration), $\int_x^b f(t)\,dt = -\int_b^x f(t)\,dt$, so the derivative is $-f(x)$.
+(4) **Both limits variable:** split at a constant $c$ (Additivity): $\int_{h(x)}^{g(x)} f(t)\,dt = \int_c^{g(x)} f(t)\,dt - \int_c^{h(x)} f(t)\,dt$, giving $f(g(x))\,g'(x) - f(h(x))\,h'(x)$.
+**Building a function with a given value** (Demana, Example 4): $y = \int_{x_0}^x f(t)\,dt + y_0$ has $y' = f(x)$ and $y(x_0) = y_0$.
+[/box]
+
+[box gold: An upper limit other than $x$ means the Chain Rule]
+$\frac{d}{dx}\int_1^{x^2} \cos t\,dt$ is $\cos(x^2) \cdot 2x$, not $\cos(x^2)$. Ask "what is plugged in for $t$?", then multiply by its derivative.
+[/box]
+
+[box gray: Connections]
+Builds on CA.6.5 Properties of Definite Integrals (flipping and splitting limits) and CA.3.1 The Chain Rule. Leads to CA.6.7 Behavior of Accumulation Functions, where $F' = f$ turns the graph of $f$ into facts about $F$, and CA.6.9, where Part 2 evaluates integrals with antiderivatives.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (an accumulation function you can compute).** Let $F(x) = \int_0^x (1 + t)\,dt$ for $x \ge 0$. Find $F(2)$ and a formula for $F(x)$ by geometry, then check that $F'(x) = 1 + x$.
+
+[graph]
+x: -1 to 3.5
+y: -1 to 4.5
+step: 1
+size: small
+title: area under $f$ from 0 to 2
+y = 1 + x [label: $f$]
+shade y = 1 + x from 0 to 2 [label: $F(2)$]
+[/graph]
+
+[graph]
+x: -1 to 3.5
+y: -1 to 9
+xstep: 1
+ystep: 2
+size: small
+title: $F$ and its tangent at $x = 2$
+y = x + x^2/2 [label: $F$]
+tangent y = x + x^2/2 at x = 2 [red, length: 2]
+[/graph]
+
+- **$F(2)$:** the region is a trapezoid with parallel sides $f(0) = 1$ and $f(2) = 3$ and width $2$: $F(2) = \frac{1}{2}(1 + 3)(2) = 4$.
+- **Formula:** from $0$ to $x$ the trapezoid has sides $1$ and $1 + x$:
+  $$F(x) = \tfrac{1}{2}\big(1 + (1 + x)\big)x = x + \tfrac{1}{2}x^2$$
+- **Derivative:** $F'(x) = 1 + x = f(x)$, just as Part 1 says. At $x = 2$ the slope of $F$ (red tangent) is $3$, the height of $f$ at $2$.
+- **Check:** $F(0) = 0$ ✓ and $F(2) = 2 + 2 = 4$ ✓
+
+**Example B (Part 1 directly).** Find $\dfrac{d}{dx}\displaystyle\int_2^x \sqrt{1 + t^3}\,dt$ and $\dfrac{d}{dx}\displaystyle\int_0^x e^{-t^2}\,dt$.
+- **Replace $t$ by $x$:** $\sqrt{1 + x^3}$ and $e^{-x^2}$.
+- **Note:** neither integrand has an elementary antiderivative you know — Part 1 does not need one.
+- **Check:** the lower limits ($2$ and $0$) do not appear in the answers; changing $a$ shifts $F$ up or down but does not change its slope ✓
+
+**Example C (Part 1 with the Chain Rule).** Find $\dfrac{dy}{dx}$ if $y = \displaystyle\int_1^{x^3} \ln(1 + t^2)\,dt$.
+- **Inside function:** $u = x^3$, $\frac{du}{dx} = 3x^2$, and $y = \int_1^u \ln(1 + t^2)\,dt$.
+- **Chain Rule:** $\dfrac{dy}{dx} = \ln(1 + u^2)\cdot\dfrac{du}{dx} = \ln(1 + x^6)\cdot 3x^2$.
+- **Answer:** $\dfrac{dy}{dx} = 3x^2\ln(1 + x^6)$.
+- **Check:** at $x = 1$, $y = \int_1^1 (\dots) = 0$ and the formula gives slope $3\ln 2 > 0$: the integrand is positive, so $y$ grows as $x$ passes $1$ ✓
+
+**Example D (variable lower limit; both limits).** Find $\dfrac{dy}{dx}$ for (i) $y = \displaystyle\int_x^5 \sin(t^2)\,dt$ and (ii) $y = \displaystyle\int_{2x}^{x^2} \frac{1}{1 + t^4}\,dt$.
+- **(i) Flip:** $y = -\int_5^x \sin(t^2)\,dt$, so $\dfrac{dy}{dx} = -\sin(x^2)$.
+- **(ii) Split at $0$:** $y = \int_0^{x^2} \frac{dt}{1 + t^4} - \int_0^{2x} \frac{dt}{1 + t^4}$.
+  $$\frac{dy}{dx} = \frac{1}{1 + x^8}\cdot 2x - \frac{1}{1 + 16x^4}\cdot 2 = \frac{2x}{1 + x^8} - \frac{2}{1 + 16x^4}$$
+- **Check (ii):** at $x = 2$ both limits are $4$, so $y = 0$ there; the formula gives $\frac{4}{257} - \frac{2}{257} = \frac{2}{257}$, which matches a direct difference quotient ($\approx 0.00778$) ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dropping the inner derivative.** With upper limit $g(x)$ the answer is $f(g(x))\,g'(x)$; forgetting $g'(x)$ is the most common FTC error.
+- **Subtracting $f(a)$.** $\frac{d}{dx}\int_a^x f(t)\,dt$ is $f(x)$, not $f(x) - f(a)$; the constant limit contributes nothing.
+- **Missing the sign for a lower limit.** $\frac{d}{dx}\int_x^5 f(t)\,dt = -f(x)$. Flip the limits before differentiating.
+- **Answering in $t$.** The derivative is a function of $x$: write $\sqrt{1 + x^3}$, not $\sqrt{1 + t^3}$.
+- **Antidifferentiating first when you don't need to.** Part 1 gives the derivative of an integral directly, even when no antiderivative formula exists (Example B).
+[/box]
+
+Section 4. **Practice**
+
+(a) Find $\dfrac{d}{dx}\displaystyle\int_3^x (t^2 - 4t)\,dt$.
+(b) Find $\dfrac{d}{dx}\displaystyle\int_{-1}^{x} \sqrt{5 + t^4}\,dt$.
+(c) Find $\dfrac{dy}{dx}$ if $y = \displaystyle\int_2^{\sqrt{x}} e^{t^2}\,dt$, $x > 0$. Simplify.
+(d) Find $\dfrac{dy}{dx}$ if $y = \displaystyle\int_x^7 \frac{1}{1 + t^2}\,dt$.
+(e) Find $\dfrac{dy}{dx}$ if $y = \displaystyle\int_{3x}^{x^2} \cos t\,dt$.
+(f) Let $F(x) = \displaystyle\int_1^x (t^3 + 1)\,dt$. Find $F(1)$, $F'(1)$ and $F''(2)$.
+(g) Write a function of the form $y = \int_a^x f(t)\,dt + C$ with $\dfrac{dy}{dx} = \sqrt{1 + x^4}$ and $y = 6$ when $x = 2$.
+(h) Let $G(x) = \displaystyle\int_4^x \sqrt{t^2 + 9}\,dt$. Write an equation of the line tangent to the graph of $G$ at $x = 4$.
+
+Answer Key
+
+4. (a) Replace $t$ by $x$. **Answer:** $x^2 - 4x$.
+  (b) **Answer:** $\sqrt{5 + x^4}$.
+  (c) Chain Rule with $u = \sqrt{x}$, $u' = \frac{1}{2\sqrt{x}}$: $e^{(\sqrt{x})^2}\cdot\frac{1}{2\sqrt{x}}$. **Answer:** $\dfrac{e^x}{2\sqrt{x}}$.
+  (d) Flip: $y = -\int_7^x \frac{dt}{1 + t^2}$. **Answer:** $-\dfrac{1}{1 + x^2}$.
+  (e) Split at $0$: $\cos(x^2)\cdot 2x - \cos(3x)\cdot 3$. **Answer:** $2x\cos(x^2) - 3\cos(3x)$.
+  (f) $F(1) = \int_1^1 (\dots) = 0$. $F'(x) = x^3 + 1$, so $F'(1) = 2$. $F''(x) = 3x^2$, so $F''(2) = 12$. **Answer:** $0$, $2$, $12$.
+  (g) Start the integral where the value is known, so that it is $0$ there, and add $6$. **Answer:** $y = \displaystyle\int_2^x \sqrt{1 + t^4}\,dt + 6$. Check: $y' = \sqrt{1 + x^4}$ ✓ and $y(2) = 0 + 6$ ✓
+  (h) $G(4) = \int_4^4 (\dots) = 0$ and $G'(4) = \sqrt{16 + 9} = 5$. **Answer:** $y = 5(x - 4)$.

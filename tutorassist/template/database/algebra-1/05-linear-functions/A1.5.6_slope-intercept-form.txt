@@ -1,0 +1,163 @@
+A1.5.6 — Slope-Intercept Form
+Algebra I · Unit 5: Linear Functions · Holt-A1 §4-6 · Jacobs-EA Ch. 6 L. 6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.5.6, map: algebra-1, unit: 5, title: Slope-Intercept Form, sources: Holt-A1 §4-6 (pp. 268–273); Jacobs-EA Ch. 6 L. 6, standards: SAT S2 Linear functions; TEKS A.2B; TEKS A.2C; TEKS A.3C, prereqs: A1.5.4; A1.2.4, next: A1.5.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **slope** $m$ of a line is its rise over run (A1.5.3–A1.5.4) and the **$y$-intercept** $b$ is the $y$-coordinate where the line crosses the $y$-axis, so the point $(0, b)$ is on the line (A1.5.2). **Slope-intercept form** is the equation $y = mx + b$: the coefficient of $x$ is the slope and the constant is the $y$-intercept. Writing an equation **in slope-intercept form** means solving it for $y$ and simplifying until it looks like $y = mx + b$.
+[/box]
+
+[box: Key idea]
+A line is pinned down by its steepness and one point. If the slope is $m$ and the $y$-intercept is $b$, then $(0, b)$ is on the line, and for any other point $(x, y)$ on it the slope formula gives $m = \dfrac{y - b}{x - 0}$. Multiplying by $x$ and adding $b$:
+$$y = mx + b$$
+**To graph** a line from its slope-intercept form:
+(1) Plot the $y$-intercept, $(0, b)$.
+(2) Write $m$ as a fraction $\dfrac{\text{rise}}{\text{run}}$ (an integer $m$ is $\dfrac{m}{1}$). From $(0, b)$ count the rise up (or down, if negative) and the run to the right, and plot a second point.
+(3) Draw the line through the two points.
+**To write** the equation: with $m$ and $b$ known, substitute them. From a graph, read $b$ where the line crosses the $y$-axis and compute $m$ from two points. With $m$ and one point $(x, y)$ known, substitute all three into $y = mx + b$ and solve for $b$. Any linear equation can be put in this form by solving for $y$; then $m$ and $b$ can be read off at once.
+**In context,** $y = (\text{rate}) \cdot x + (\text{starting value})$: the slope is the rate of change and the $y$-intercept is the value when $x = 0$ (a flat fee, a starting distance).
+[/box]
+
+[box gold: A negative slope still runs to the right]
+$m = -\dfrac{2}{3}$ means rise $-2$, run $3$: from $(0, b)$ go $2$ down and $3$ right. (Going $2$ up and $3$ left lands on the same line.) An integer slope such as $-4$ is $\dfrac{-4}{1}$: $4$ down, $1$ right.
+[/box]
+
+[box gray: Connections]
+Builds on A1.5.4 The Slope Formula and A1.2.4 Solving for a Variable (solving for $y$). Leads to A1.5.7 Point-Slope Form (the same line from any point), A1.5.9 Slopes of Parallel and Perpendicular Lines, and A1.6.1 Solving Systems by Graphing, where two lines in this form are graphed together.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (graph from slope and $y$-intercept).** Graph the line with slope $-\dfrac{3}{2}$ and $y$-intercept $4$.
+- **Step 1 — plot the intercept:** $b = 4$, so plot $(0, 4)$.
+- **Step 2 — use the slope:** $m = \dfrac{-3}{2}$: from $(0, 4)$ count $3$ units down and $2$ units right to $(2, 1)$. Plot it.
+- **Step 3 — draw the line** through $(0, 4)$ and $(2, 1)$.
+
+[graph]
+size: 1.4in
+x: -3 to 5
+y: -2 to 6
+y = -1.5x + 4
+point (0, 4)
+point (2, 1)
+[/graph]
+
+- **Check:** the slope between the two points is $\dfrac{1 - 4}{2 - 0} = -\dfrac{3}{2}$ ✓, and the line falls from left to right as a negative slope should.
+
+**Example B (writing the equation).** Write the equation that describes each line in slope-intercept form.
+- **Slope $\tfrac{2}{5}$, $y$-intercept $-3$:** substitute into $y = mx + b$: $y = \tfrac{2}{5}x - 3$.
+- **Slope $0$, $y$-intercept $7$:** $y = 0x + 7$, so $y = 7$ — a horizontal line.
+- **From a graph** that crosses the $y$-axis at $(0, -1)$ and passes through $(2, 3)$: $b = -1$, and $m = \dfrac{3 - (-1)}{2 - 0} = \dfrac{4}{2} = 2$. The equation is $y = 2x - 1$.
+
+[graph]
+size: 1.4in
+x: -3 to 4
+y: -3 to 5
+y = 2x - 1
+point (0, -1)
+point (2, 3)
+[/graph]
+
+- **Slope $-3$, with $(2, -1)$ on the line:** substitute $m = -3$, $x = 2$, $y = -1$ into $y = mx + b$:
+  $$-1 = -3(2) + b \quad\Longrightarrow\quad -1 = -6 + b \quad\Longrightarrow\quad b = 5$$
+  so the equation is $y = -3x + 5$.
+- **Check:** $(2, -1)$ satisfies $y = -3x + 5$: $-3(2) + 5 = -1$ ✓. For the graph, $(2, 3)$ satisfies $y = 2x - 1$: $2(2) - 1 = 3$ ✓.
+
+**Example C (rewrite, then graph).** Write $5x - 2y = 6$ in slope-intercept form, then graph the line.
+- **Solve for $y$:** subtract $5x$ from both sides: $-2y = 6 - 5x$. Divide both sides by $-2$ — *every* term:
+  $$y = \frac{6 - 5x}{-2} = -3 + \frac{5}{2}x = \frac{5}{2}x - 3$$
+- **Read off:** $m = \dfrac{5}{2}$, $b = -3$.
+- **Graph:** plot $(0, -3)$; count $5$ up and $2$ right to $(2, 2)$; draw the line.
+
+[graph]
+size: 1.4in
+x: -3 to 5
+y: -5 to 4
+y = 2.5x - 3
+point (0, -3)
+point (2, 2)
+[/graph]
+
+- **Check** $(2, 2)$ in the original: $5(2) - 2(2) = 10 - 4 = 6$ ✓.
+
+**Example D (consumer application).** A climbing gym charges a \$25 enrollment fee plus \$12 per class. (a) Write an equation for the total cost $y$ of $x$ classes. (b) Identify the slope and $y$-intercept and describe their meanings. (c) Find the cost of $15$ classes.
+- **(a) Build the equation:** cost is $\$12$ per class times classes, plus $\$25$: $y = 12x + 25$.
+- **(b) Interpret:** the slope $12$ is the rate of change — $\$12$ per class. The $y$-intercept $25$ is the cost for $0$ classes — the enrollment fee.
+- **(c) Substitute $x = 15$:** $y = 12(15) + 25 = 180 + 25 = 205$. Fifteen classes cost $\$205$.
+- **Check:** $15$ classes at $\$12$ is $\$180$; adding the $\$25$ fee gives $\$205$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Swapping $m$ and $b$.** "Slope $3$, $y$-intercept $5$" is $y = 3x + 5$, not $y = 5x + 3$. The slope multiplies $x$.
+- **Stopping before $y$ is alone.** From $2y = 8 - 3x$, dividing only the $8$ gives the wrong line. Divide *both* terms: $y = 4 - \tfrac{3}{2}x$, then reorder to $y = -\tfrac{3}{2}x + 4$ (Holt's Helpful Hint: $\tfrac{1}{2}(8 - 3x) = 4 - \tfrac{3}{2}x$).
+- **Losing a sign when $y$ has a negative coefficient.** $3x - y = 1$ gives $-y = 1 - 3x$, so $y = -1 + 3x = 3x - 1$ — not $y = 1 - 3x$. Dividing by $-1$ changes every sign.
+- **Plotting the $y$-intercept on the $x$-axis.** A $y$-intercept of $4$ is the point $(0, 4)$, on the $y$-axis.
+- **Counting the run first, or the wrong way.** Rise is vertical and comes first; the run goes to the right. For $m = -\tfrac{3}{2}$, go down $3$ then right $2$. Going right $3$ then down $2$ gives slope $-\tfrac{2}{3}$, a different line.
+[/box]
+
+Section 4. **Practice**
+
+Show the points you plot, or the substitution you make, for every part.
+(a) Graph the line with slope $2$ and $y$-intercept $-3$.
+(b) Graph the line with slope $-\dfrac{1}{3}$ and $y$-intercept $2$.
+(c) Write the equation of each line in slope-intercept form: (i) slope $-4$, $y$-intercept $\tfrac{1}{2}$; (ii) slope $0$, $y$-intercept $-6$.
+(d) Write the equation of the line shown in slope-intercept form.
+
+[graph]
+size: 1.4in
+x: -3 to 5
+y: -2 to 5
+y = -(2/3)x + 3
+point (0, 3)
+point (3, 1)
+[/graph]
+
+(e) A line has slope $\dfrac{3}{2}$ and passes through $(4, 2)$. Write its equation in slope-intercept form.
+(f) Write $4x + 3y = 9$ in slope-intercept form, then graph the line.
+(g) Write $x - 5y = 10$ in slope-intercept form and identify the slope and the $y$-intercept.
+(h) A swimming pool already holds $300$ gallons when a hose starts filling it at $20$ gallons per minute. Write an equation for the gallons $y$ in the pool after $x$ minutes, explain what the slope and the $y$-intercept mean, and find the amount after $45$ minutes.
+
+Answer Key
+
+4. (a) Plot $(0, -3)$; slope $\dfrac{2}{1}$: $2$ up, $1$ right to $(1, -1)$; draw the line ($y = 2x - 3$).
+  (b) Plot $(0, 2)$; slope $\dfrac{-1}{3}$: $1$ down, $3$ right to $(3, 1)$; draw the line ($y = -\tfrac{1}{3}x + 2$).
+
+[graph]
+size: 1.4in
+title: (a)
+x: -3 to 4
+y: -5 to 3
+y = 2x - 3
+point (0, -3)
+point (1, -1)
+[/graph]
+
+[graph]
+size: 1.4in
+title: (b)
+x: -3 to 5
+y: -2 to 4
+y = -(1/3)x + 2
+point (0, 2)
+point (3, 1)
+[/graph]
+
+  (c) (i) $y = -4x + \tfrac{1}{2}$. (ii) $y = 0x + (-6)$, so $y = -6$.
+  (d) The line crosses the $y$-axis at $(0, 3)$, so $b = 3$. It also contains $(3, 1)$: $m = \dfrac{1 - 3}{3 - 0} = -\dfrac{2}{3}$. **Answer:** $y = -\tfrac{2}{3}x + 3$. Check: $-\tfrac{2}{3}(3) + 3 = 1$ ✓.
+  (e) $2 = \tfrac{3}{2}(4) + b$, so $2 = 6 + b$ and $b = -4$. **Answer:** $y = \tfrac{3}{2}x - 4$. Check: $\tfrac{3}{2}(4) - 4 = 2$ ✓.
+  (f) Subtract $4x$: $3y = 9 - 4x$. Divide every term by $3$: $y = 3 - \tfrac{4}{3}x = -\tfrac{4}{3}x + 3$. Plot $(0, 3)$; slope $\dfrac{-4}{3}$: $4$ down, $3$ right to $(3, -1)$; draw the line. Check $(3, -1)$ in the original: $4(3) + 3(-1) = 9$ ✓.
+
+[graph]
+size: 1.4in
+x: -3 to 5
+y: -3 to 5
+y = -(4/3)x + 3
+point (0, 3)
+point (3, -1)
+[/graph]
+
+  (g) Subtract $x$: $-5y = 10 - x$. Divide every term by $-5$: $y = -2 + \tfrac{1}{5}x = \tfrac{1}{5}x - 2$. Slope $\tfrac{1}{5}$; $y$-intercept $-2$. Check: $(0, -2)$ gives $0 - 5(-2) = 10$ ✓.
+  (h) $y = 20x + 300$. The slope $20$ is the filling rate, $20$ gallons per minute; the $y$-intercept $300$ is the amount already in the pool when the hose starts ($x = 0$). After $45$ minutes: $y = 20(45) + 300 = 900 + 300 = 1200$ gallons. Check: $45$ minutes at $20$ gal/min adds $900$ gallons to the $300$ already there ✓.

@@ -1,0 +1,125 @@
+PC.5.3 — Solving Basic Trigonometric Equations and Inequalities
+Precalculus · Unit 5: Analytic Trigonometry · Larson-PWL §5.3 · Blitzer-PC §5.5 · Stewart-PC §7.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.5.3, map: precalculus, unit: 5, title: Solving Basic Trigonometric Equations and Inequalities, sources: Larson-PWL §5.3 (pp. 85–86); Blitzer-PC §5.5 (pp. 693–695 and 701–702); Stewart-PC §7.4 (pp. 580–583); inequalities: none uploaded; CED 3.10, standards: AP Precalculus 3.10 Trigonometric Equations and Inequalities, prereqs: PC.4.10, next: PC.5.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **trigonometric equation** contains a trigonometric function of a variable, such as $2\sin x = 1$. Unlike an identity (PC.5.2), it is true only for some values; those values are its **solutions**. \\
+A **basic trigonometric equation** has the form $T(x) = c$: one trigonometric function $T$ equal to a constant (Stewart). \\
+The **period** is how often the function repeats: $2\pi$ for $\sin$, $\cos$, $\csc$, $\sec$; $\pi$ for $\tan$, $\cot$. \\
+**Solutions in an interval** are the ones in a stated interval, usually $[0, 2\pi)$, which means $0 \le x < 2\pi$. **All solutions** (the **general solution**) are written with an integer $n$, as in $x = \tfrac{\pi}{6} + 2n\pi$, "$n$ any integer". \\
+The **reference angle** $u$ is the acute angle with $T(u) = |c|$, $0 \le u \le \tfrac{\pi}{2}$; it is the same reference angle as in PC.4.4. \\
+A **trigonometric inequality**, such as $2\sin x + 1 > 0$, has a **solution set** made of intervals, written in interval notation and joined by $\cup$ ("or").
+[/box]
+
+[box: Key idea]
+The solutions of $\sin x = \tfrac{1}{2}$ are the $x$-coordinates where the graph of $y = \sin x$ crosses the line $y = \tfrac{1}{2}$ (Blitzer). In one period there are two crossings, $\tfrac{\pi}{6}$ and $\tfrac{5\pi}{6}$; every other crossing is one of these plus a whole number of periods. So the plan is: **find the solutions in one period, then add multiples of the period** (Stewart).
+**To solve $T(x) = c$:**
+(1) **Isolate the function** with ordinary algebra: collect the terms with $T(x)$ on one side and the constants on the other.
+(2) **Check the range.** $\sin x$ and $\cos x$ lie between $-1$ and $1$; if $|c| > 1$ there is **no solution** (for $\csc$ and $\sec$, no solution if $|c| < 1$).
+(3) **Find the reference angle** $u$ with $T(u) = |c|$: exactly from the special angles, or with $\sin^{-1}$, $\cos^{-1}$, $\tan^{-1}$ in **radian mode** (PC.4.10).
+(4) **Use the sign of $c$ to pick the quadrants** (All Students Take Calculus), then place the solutions in $[0, 2\pi)$:
+$$\text{QI: } x = u \qquad \text{QII: } x = \pi - u \qquad \text{QIII: } x = \pi + u \qquad \text{QIV: } x = 2\pi - u$$
+(5) **For all solutions**, add $2n\pi$ to each solution in $[0, 2\pi)$ for $\sin$, $\cos$, $\csc$, $\sec$. For $\tan$ and $\cot$ the two solutions in $[0, 2\pi)$ differ by $\pi$, so one formula $x = x_1 + n\pi$ gives them all.
+**To solve an inequality on an interval:**
+(1) Solve the related equation $T(x) = c$ on the interval. Those solutions are the **boundary points**.
+(2) Read the graph (or the unit circle) to see where $T(x)$ is above or below $c$ between boundary points.
+(3) Write the solution set as intervals: a bracket $[\ ]$ for $\le$ or $\ge$, a parenthesis $(\ )$ for $<$ or $>$ — and always a parenthesis at an asymptote or at $2\pi$ when the interval is $[0, 2\pi)$.
+[/box]
+
+[box gold: How many solutions per period?]
+For $-1 < c < 1$, $\sin x = c$ and $\cos x = c$ each have **two** solutions in $[0, 2\pi)$; for $c = \pm 1$, only **one**; for $|c| > 1$, **none**. $\tan x = c$ has one solution in each interval of length $\pi$, so two in $[0, 2\pi)$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.4.10 Inverse Trigonometric Functions ($\sin^{-1}$, $\cos^{-1}$, $\tan^{-1}$ give the reference angle) and PC.4.4 Properties of the Circular Functions (periods, signs by quadrant).
+Leads to PC.5.4 Solving Trigonometric Equations by Factoring and Identities, where a harder equation is reduced to one or more basic equations $T(x) = c$, and to PC.5.9, which solves $a\cos x + b\sin x = c$ the same way.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (isolate, then two quadrants).** Solve $3\cos x + \sqrt{3} = \cos x$ on $[0, 2\pi)$, and then give all solutions.
+- **Isolate $\cos x$:** $3\cos x - \cos x = -\sqrt{3}$, so $2\cos x = -\sqrt{3}$ and $\cos x = -\dfrac{\sqrt{3}}{2}$.
+- **Reference angle:** $\cos u = \dfrac{\sqrt{3}}{2}$ gives $u = \dfrac{\pi}{6}$.
+- **Quadrants:** cosine is negative in II and III: $x = \pi - \dfrac{\pi}{6} = \dfrac{5\pi}{6}$ and $x = \pi + \dfrac{\pi}{6} = \dfrac{7\pi}{6}$.
+- **All solutions:** the period of cosine is $2\pi$: $x = \dfrac{5\pi}{6} + 2n\pi$ or $x = \dfrac{7\pi}{6} + 2n\pi$, $n$ any integer.
+- **Check:** $\cos \dfrac{5\pi}{6} = -\dfrac{\sqrt{3}}{2}$, so $3\left(-\dfrac{\sqrt{3}}{2}\right) + \sqrt{3} = -\dfrac{\sqrt{3}}{2} = \cos \dfrac{5\pi}{6}$ ✓ The graph shows the two crossings in $[0, 2\pi)$:
+
+[graph]
+x: 0 to 2pi
+y: -1.5 to 1.5
+xstep: pi/2
+ystep: 1
+size: 2.4in
+y = cos(x)
+y = -sqrt(3)/2 [red, dashed]
+point (5pi/6, -sqrt(3)/2)
+point (7pi/6, -sqrt(3)/2)
+[/graph]
+
+**Example B (tangent: period $\pi$).** Find all solutions of $\sqrt{3}\tan x - 1 = 0$, and list those in $[0, 2\pi)$.
+- **Isolate:** $\tan x = \dfrac{1}{\sqrt{3}} = \dfrac{\sqrt{3}}{3}$.
+- **Reference angle:** $\tan \dfrac{\pi}{6} = \dfrac{\sqrt{3}}{3}$, and tangent is positive in I and III.
+- **All solutions:** tangent has period $\pi$, so $x = \dfrac{\pi}{6} + n\pi$, $n$ any integer.
+- **In $[0, 2\pi)$:** $n = 0$ and $n = 1$ give $x = \dfrac{\pi}{6}$ and $x = \dfrac{7\pi}{6}$ ($n = 2$ gives $\tfrac{13\pi}{6} > 2\pi$).
+- **Check:** $\tan \dfrac{7\pi}{6} = \tan \dfrac{\pi}{6} = \dfrac{\sqrt{3}}{3}$, and $\sqrt{3} \cdot \dfrac{\sqrt{3}}{3} - 1 = 0$ ✓
+
+**Example C (not a special angle: use a calculator).** Solve $\sin x = -0.38$ on $[0, 2\pi)$, correct to four decimal places.
+- **Reference angle** (radian mode): $u = \sin^{-1}(0.38) \approx 0.3898$. Use the *positive* value $0.38$ so that $u$ is acute.
+- **Quadrants:** sine is negative in III and IV: $x \approx \pi + 0.3898 \approx 3.5314$ and $x \approx 2\pi - 0.3898 \approx 5.8934$.
+- **Check:** $\sin(3.5314) \approx -0.3800$ and $\sin(5.8934) \approx -0.3800$ ✓ (Typing $\sin^{-1}(-0.38)$ gives $-0.3898$, which is outside $[0, 2\pi)$ — that is why we work from the reference angle.)
+
+**Example D (an inequality from the graph).** Solve $2\sin x + 1 > 0$ on $[0, 2\pi)$.
+- **Isolate:** $\sin x > -\dfrac{1}{2}$.
+- **Boundary points:** $\sin x = -\dfrac{1}{2}$ has reference angle $\dfrac{\pi}{6}$ in III and IV: $x = \dfrac{7\pi}{6}$ and $x = \dfrac{11\pi}{6}$.
+- **Read the graph:** $y = \sin x$ is above $y = -\tfrac{1}{2}$ from $0$ up to $\tfrac{7\pi}{6}$ and again from $\tfrac{11\pi}{6}$ to the end of the interval (the red pieces).
+
+[graph]
+x: 0 to 2pi
+y: -1.5 to 1.5
+xstep: pi/2
+ystep: 1
+size: 2.4in
+y = sin(x) [navy]
+y = sin(x) for 0 <= x < 7pi/6 [red, thick]
+y = sin(x) for 11pi/6 < x < 2pi [red, thick]
+y = -1/2 [gray, dashed]
+[/graph]
+
+- **Answer:** $\left[0, \dfrac{7\pi}{6}\right) \cup \left(\dfrac{11\pi}{6}, 2\pi\right)$ — parentheses at the boundary points because the inequality is strict, and at $2\pi$ because it is not in $[0, 2\pi)$.
+- **Check** one point in each piece: $x = \tfrac{\pi}{2}$: $2(1) + 1 = 3 > 0$ ✓; $x = \tfrac{3\pi}{2}$: $2(-1) + 1 = -1$, not $> 0$, and $\tfrac{3\pi}{2}$ is correctly left out ✓; $x = \tfrac{23\pi}{12}$: $\sin \tfrac{23\pi}{12} \approx -0.26 > -0.5$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Stopping at one solution.** $\cos x = -\tfrac{\sqrt{3}}{2}$ has two solutions in $[0, 2\pi)$. Ask "which two quadrants?" every time.
+- **Using $2n\pi$ for tangent.** Adding $2n\pi$ to one tangent solution misses every other solution; tangent's period is $\pi$, so write $x = x_1 + n\pi$.
+- **Using the calculator's negative answer.** $\sin^{-1}(-0.38) \approx -0.3898$ is not in $[0, 2\pi)$. Find the acute reference angle from $|c|$, then place it.
+- **Degree mode.** For $[0, 2\pi)$ the calculator must be in radians (Blitzer).
+- **Brackets in inequalities.** $<$ and $>$ exclude the boundary points; $\le$ and $\ge$ include them. A solution set can be two pieces — check a test point in each.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers unless a decimal is asked for.
+(a) Solve $2\sin x + \sqrt{2} = 0$ on $[0, 2\pi)$.
+(b) Find all solutions of $2\cos x - \sqrt{2} = 0$.
+(c) Find all solutions of $\tan x + 1 = 0$; then list the solutions in $[0, 2\pi)$.
+(d) Solve $3\csc x - 2\sqrt{2} = \csc x$ on $[0, 2\pi)$.
+(e) Solve $3\sin x + 5 = \sin x + 2$ on $[0, 2\pi)$.
+(f) Solve $\cos x = -0.62$ on $[0, 2\pi)$, correct to four decimal places.
+(g) Solve $2\cos x + 1 \le 0$ on $[0, 2\pi)$. Write the answer in interval notation.
+(h) The depth of the water at a dock is $D = 5 + 2\cos t$ meters, where $t$ (in radians, $0 \le t < 2\pi$) measures one tide cycle. A boat needs at least $6$ meters of water. For which values of $t$ can it use the dock?
+
+Answer Key
+
+4. (a) $\sin x = -\tfrac{\sqrt{2}}{2}$; reference angle $\tfrac{\pi}{4}$; sine negative in III and IV: $x = \pi + \tfrac{\pi}{4} = \dfrac{5\pi}{4}$ and $x = 2\pi - \tfrac{\pi}{4} = \dfrac{7\pi}{4}$.
+  (b) $\cos x = \tfrac{\sqrt{2}}{2}$; reference angle $\tfrac{\pi}{4}$; cosine positive in I and IV: $\tfrac{\pi}{4}$ and $\tfrac{7\pi}{4}$. **Answer:** $x = \dfrac{\pi}{4} + 2n\pi$ or $x = \dfrac{7\pi}{4} + 2n\pi$, $n$ any integer.
+  (c) $\tan x = -1$; reference angle $\tfrac{\pi}{4}$; tangent negative in II and IV; one solution is $\tfrac{3\pi}{4}$ and the period is $\pi$. **Answer:** $x = \dfrac{3\pi}{4} + n\pi$; in $[0, 2\pi)$: $\dfrac{3\pi}{4}$ and $\dfrac{7\pi}{4}$.
+  (d) $2\csc x = 2\sqrt{2}$, so $\csc x = \sqrt{2}$ and $\sin x = \tfrac{1}{\sqrt{2}} = \tfrac{\sqrt{2}}{2}$; reference angle $\tfrac{\pi}{4}$; sine positive in I and II: $x = \dfrac{\pi}{4}$ and $x = \dfrac{3\pi}{4}$. Check: $3\sqrt{2} - 2\sqrt{2} = \sqrt{2} = \csc \tfrac{\pi}{4}$ ✓
+  (e) $2\sin x = -3$, so $\sin x = -1.5$. Since $-1 \le \sin x \le 1$, there is **no solution**.
+  (f) Reference angle $u = \cos^{-1}(0.62) \approx 0.9021$; cosine negative in II and III: $x \approx \pi - 0.9021 \approx 2.2395$ and $x \approx \pi + 0.9021 \approx 4.0436$. Check: $\cos(2.2395) \approx -0.6200$ ✓
+  (g) $\cos x \le -\tfrac{1}{2}$. Boundary points: $\cos x = -\tfrac{1}{2}$ at $x = \tfrac{2\pi}{3}$ and $\tfrac{4\pi}{3}$ (reference angle $\tfrac{\pi}{3}$, quadrants II and III). Cosine is at or below $-\tfrac{1}{2}$ between them (test $x = \pi$: $\cos \pi = -1$ ✓). **Answer:** $\left[\dfrac{2\pi}{3}, \dfrac{4\pi}{3}\right]$, brackets because of $\le$.
+  (h) Need $5 + 2\cos t \ge 6$, so $\cos t \ge \tfrac{1}{2}$. Boundary points: reference angle $\tfrac{\pi}{3}$, cosine positive in I and IV: $t = \tfrac{\pi}{3}$ and $\tfrac{5\pi}{3}$. Cosine is at least $\tfrac{1}{2}$ outside them, near $0$ and $2\pi$ (test $t = 0$: $D = 7$ ✓; test $t = \pi$: $D = 3$, too shallow). **Answer:** $\left[0, \dfrac{\pi}{3}\right] \cup \left[\dfrac{5\pi}{3}, 2\pi\right)$ — brackets because of $\ge$, and a parenthesis at $2\pi$, which is not in $[0, 2\pi)$.

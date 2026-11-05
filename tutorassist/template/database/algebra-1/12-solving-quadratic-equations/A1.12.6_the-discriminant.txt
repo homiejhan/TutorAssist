@@ -1,0 +1,107 @@
+A1.12.6 — The Discriminant
+Algebra I · Unit 12: Solving Quadratic Equations · Holt-A1 §8-9 · Jacobs-EA Ch. 13 L. 8
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.12.6, map: algebra-1, unit: 12, title: The Discriminant, sources: Holt-A1 §8-9 (pp. 584–585); Jacobs-EA Ch. 13 L. 8 (pp. 645–648), standards: SAT S7 Nonlinear equations in one variable; TEKS A.8A, prereqs: A1.12.5, next: A1.12.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In the **Quadratic Formula** $x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$ (A1.12.5), the expression under the radical sign, $b^2 - 4ac$, is called the **discriminant** of the equation $ax^2 + bx + c = 0$ — Jacobs's reason for the name is that it *discriminates* among the cases: its nature determines the number of solutions. A **real solution** is a solution that is a real number. The **$x$-intercepts** of the graph of the related function $y = ax^2 + bx + c$ are the **zeros** of the function, and they are the same numbers as the real solutions of the equation (A1.12.1). The equation must be in **standard form** before $a$, $b$ and $c$ are read.
+[/box]
+
+[box: Key idea]
+Watch what the formula does in each case. If $b^2 - 4ac$ is positive, $\pm\sqrt{b^2 - 4ac}$ gives two different numbers, so there are two solutions. If it is $0$, $\pm 0$ adds nothing, and both signs give the same number $-\dfrac{b}{2a}$: one solution. If it is negative, the square root of a negative number is not a real number: no real solutions. So you can count the solutions **without solving**:
+(1) Write the equation in standard form $ax^2 + bx + c = 0$ and identify $a$, $b$, $c$.
+(2) Evaluate $b^2 - 4ac$.
+(3) Read off the count:
+$$b^2 - 4ac > 0 \text{: two real solutions} \qquad b^2 - 4ac = 0 \text{: one real solution} \qquad b^2 - 4ac < 0 \text{: no real solutions}$$
+The graph says the same thing: the parabola $y = ax^2 + bx + c$ has **two $x$-intercepts, one (its vertex sits on the $x$-axis), or none** in the three cases. So the discriminant also tells how many times a graph crosses the $x$-axis — and whether a modeled quantity (a height, a profit) ever reaches a given value: set the function equal to that value, write the result in standard form, and test the discriminant.
+[/box]
+
+[box gold: Standard form, then signs]
+$5x^2 = 2x - 3$ has $a = 5$, $b = -2$, $c = 3$ — read only after everything is on one side. Then $b^2 - 4ac = (-2)^2 - 4(5)(3) = 4 - 60 = -56$. A negative $c$ makes $-4ac$ *positive*; keep the parentheses.
+[/box]
+
+[box gray: Connections]
+Builds on A1.12.5 The Quadratic Formula and A1.12.1 Solving Quadratic Equations by Graphing. Leads to A1.12.7 Nonlinear Systems (how many times a line meets a parabola) and, in Algebra II, to complex solutions when the discriminant is negative.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the three cases).** Find the number of real solutions of each equation using the discriminant: (i) $2x^2 + 7x + 3 = 0$; (ii) $4x^2 - 12x + 9 = 0$; (iii) $x^2 + 3x + 4 = 0$.
+
+[graph]
+size: small
+title: (i)
+x: -5 to 2
+y: -4 to 5
+y = 2x^2 + 7x + 3
+[/graph]
+
+[graph]
+size: small
+title: (ii)
+x: -1 to 4
+y: -1 to 8
+y = 4x^2 - 12x + 9
+[/graph]
+
+[graph]
+size: small
+title: (iii)
+x: -5 to 2
+y: -1 to 8
+y = x^2 + 3x + 4
+[/graph]
+
+- **(i)** $a = 2$, $b = 7$, $c = 3$: $b^2 - 4ac = 49 - 24 = 25 > 0$ → **two real solutions**. The graph crosses the $x$-axis twice (at $-3$ and $-\tfrac{1}{2}$).
+- **(ii)** $a = 4$, $b = -12$, $c = 9$: $144 - 144 = 0$ → **one real solution**. The vertex $\left(\tfrac{3}{2}, 0\right)$ sits on the $x$-axis.
+- **(iii)** $a = 1$, $b = 3$, $c = 4$: $9 - 16 = -7 < 0$ → **no real solutions**. The graph never reaches the $x$-axis.
+- **Check:** (i) the formula gives $x = \dfrac{-7 \pm 5}{4}$, two numbers ✓; (ii) $(2x - 3)^2 = 0$ has the single solution $\tfrac{3}{2}$ ✓.
+
+**Example B (standard form first).** How many real solutions does $3x^2 = 5x - 1$ have? How many $x$-intercepts does the graph of $y = -x^2 + 6x - 10$ have?
+- **Rewrite:** $3x^2 - 5x + 1 = 0$, so $a = 3$, $b = -5$, $c = 1$: $(-5)^2 - 4(3)(1) = 25 - 12 = 13 > 0$ → **two** real solutions (irrational, since $13$ is not a perfect square).
+- **Graph question:** $x$-intercepts are the real solutions of $-x^2 + 6x - 10 = 0$: $a = -1$, $b = 6$, $c = -10$: $36 - 4(-1)(-10) = 36 - 40 = -4 < 0$ → **no** $x$-intercepts.
+- **Check:** the vertex of $y = -x^2 + 6x - 10$ is at $x = 3$, $y = -9 + 18 - 10 = -1$, below the axis, and the parabola opens downward — it never reaches the axis ✓.
+
+**Example C (finding a coefficient).** For what values of $k$ does $x^2 + kx + 16 = 0$ have exactly one real solution?
+- **Set the discriminant to zero:** $a = 1$, $b = k$, $c = 16$: $k^2 - 4(1)(16) = k^2 - 64 = 0$.
+- **Solve:** $k^2 = 64$, so $k = 8$ or $k = -8$.
+- **Check:** $x^2 + 8x + 16 = (x + 4)^2$ and $x^2 - 8x + 16 = (x - 4)^2$ — perfect squares, one solution each ✓.
+
+**Example D (physics).** A ball is tossed upward from a height of $4$ ft at $30$ ft/s, so its height after $t$ seconds is $h = -16t^2 + 30t + 4$. Will it reach a $20$-ft ceiling? Use the discriminant to explain.
+- **Set $h = 20$:** $20 = -16t^2 + 30t + 4$, so $-16t^2 + 30t - 16 = 0$: $a = -16$, $b = 30$, $c = -16$.
+- **Discriminant:** $30^2 - 4(-16)(-16) = 900 - 1024 = -124 < 0$.
+- **Conclude:** there is no real time at which $h = 20$, so the ball **never reaches** the ceiling.
+- **Check:** the maximum height is at $t = -\dfrac{30}{2(-16)} = 0.9375$ s: $h \approx -14.06 + 28.13 + 4 \approx 18.1$ ft, below $20$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Computing before standard form.** For $3x^2 = 5x - 1$ the coefficients are $3$, $-5$, $1$; using $5$ and $-1$ from the right side gives the wrong discriminant.
+- **Sign errors in $-4ac$.** When $a$ and $c$ have the same sign, $-4ac$ is negative; when they differ, it is positive. $-4(-1)(-10) = -40$, not $+40$.
+- **Treating "zero discriminant" as "no solution."** $b^2 - 4ac = 0$ means exactly *one* real solution (a double root at the vertex), not none.
+- **Reporting the discriminant as the solution.** $25$ is not a solution of $2x^2 + 7x + 3 = 0$; it only says there are two. Solve with the formula if the solutions themselves are wanted.
+- **Confusing $x$-intercepts with the $y$-intercept.** Every parabola has one $y$-intercept, $c$; the discriminant counts $x$-intercepts only.
+[/box]
+
+Section 4. **Practice**
+
+Use the discriminant; do not solve the equations unless asked.
+(a) Find the number of real solutions of $x^2 - 8x + 16 = 0$.
+(b) Find the number of real solutions of $2x^2 + 3x - 5 = 0$.
+(c) Find the number of real solutions of $x^2 + 2x + 7 = 0$.
+(d) Find the number of real solutions of $7x^2 = 3x - 2$.
+(e) How many $x$-intercepts does each graph have? (i) $y = 3x^2 - 4x - 2$; (ii) $y = -x^2 + 2x - 1$.
+(f) For what values of $k$ does $x^2 + kx + 25 = 0$ have exactly one real solution?
+(g) A model rocket launched from the ground at $64$ ft/s has height $h = -16t^2 + 64t$ after $t$ seconds. Will it reach $70$ feet? Explain using the discriminant.
+
+Answer Key
+
+4. (a) $a = 1$, $b = -8$, $c = 16$: $64 - 64 = 0$. **One** real solution. (Check: $(x - 4)^2 = 0$, $x = 4$.)
+  (b) $a = 2$, $b = 3$, $c = -5$: $9 - 4(2)(-5) = 9 + 40 = 49 > 0$. **Two** real solutions. (Check: $(2x + 5)(x - 1) = 0$.)
+  (c) $a = 1$, $b = 2$, $c = 7$: $4 - 28 = -24 < 0$. **No** real solutions.
+  (d) Standard form $7x^2 - 3x + 2 = 0$, so $a = 7$, $b = -3$, $c = 2$: $(-3)^2 - 4(7)(2) = 9 - 56 = -47 < 0$. **No** real solutions.
+  (e) (i) $(-4)^2 - 4(3)(-2) = 16 + 24 = 40 > 0$: **two** $x$-intercepts. (ii) $2^2 - 4(-1)(-1) = 4 - 4 = 0$: **one** $x$-intercept (the vertex $(1, 0)$).
+  (f) $k^2 - 4(1)(25) = k^2 - 100 = 0$, so $k^2 = 100$ and $k = 10$ or $k = -10$. Check: $x^2 \pm 10x + 25 = (x \pm 5)^2$ ✓. **Answer:** $k = \pm 10$
+  (g) Set $h = 70$: $70 = -16t^2 + 64t$, so $-16t^2 + 64t - 70 = 0$. Discriminant: $64^2 - 4(-16)(-70) = 4096 - 4480 = -384 < 0$, so there is no real time with $h = 70$. **Answer:** no, the rocket never reaches $70$ ft. Check: its maximum height, at $t = 2$ s, is $-64 + 128 = 64$ ft $< 70$ ✓

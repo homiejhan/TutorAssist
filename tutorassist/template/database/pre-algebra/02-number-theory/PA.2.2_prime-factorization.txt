@@ -1,0 +1,128 @@
+PA.2.2 — Prime Factorization
+Pre-Algebra · Unit 2: Number Theory · Jacobs-EA Ch. 10 L. 1 · Holt-A1 §7-1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.2.2, map: pre-algebra, unit: 2, title: Prime Factorization, sources: Jacobs-EA Ch. 10 L. 1 (pp. 444–449); Holt-A1 §7-1 (pp. 456–459), standards: TEKS 5.4A; TEKS 6.7A; CCSS 4.OA.B.4, prereqs: PA.2.1; PA.1.4, next: PA.2.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Jacobs: "A **prime number** is an integer larger than $1$ that cannot be written as the product of smaller positive integers," and "a **composite number** is an integer larger than $1$ that can be." Holt says it with factors: a prime "has exactly two positive factors, itself and $1$." So $7$ is prime (only $1 \cdot 7$), $6$ is composite ($2 \cdot 3$), and $1$ is **neither** — it has only one factor, and both definitions start at "larger than $1$." Writing a number as a product of primes is its **prime factorization**. Holt finds it with a **factor tree** (split into two factors, and keep splitting until every branch ends in a prime) or a **ladder diagram** (divide by a prime, divide the quotient by a prime, … until the quotient is $1$); Jacobs uses the ladder, dividing "by each prime in succession starting with $2$." Repeated primes are collected with exponents: $2 \cdot 2 \cdot 3 \cdot 5 = 2^2 \cdot 3 \cdot 5$ is **exponent form**.
+[/box]
+
+[box: Key idea]
+Every composite number can be broken into primes, and — the fact that makes the idea useful — "there is only one way (except for order) in which a composite number can be written as the product of primes" (Jacobs). Whatever two factors you start with, the primes at the ends of the branches are the same.
+**To tell prime from composite**, look for a factor other than $1$ and the number: use the divisibility rules for $2$, $3$ and $5$, then try dividing by $7$, $11$, $13$, …. You may stop as soon as the prime you are about to test, squared, is bigger than the number — a composite number always has a prime factor that small. The primes below $50$: $2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47$.
+**To write a prime factorization:**
+(1) **Factor tree:** write the number as a product of any two factors; circle any factor that is prime and keep splitting the others.
+(2) **Ladder (repeated division):** divide by the smallest prime that goes in, divide the quotient by the smallest prime that goes in, and continue until the quotient is $1$. The divisors down the side are the prime factors.
+(3) **Write the answer** with the primes from smallest to largest, using exponents for repeats: $180 = 2^2 \cdot 3^2 \cdot 5$.
+(4) **Check** by multiplying the primes back together.
+[/box]
+
+[box gold: 1 is not prime — and 2 is]
+$1$ has one factor, not two, so it is neither prime nor composite (a factor tree that split $6$ into $1 \cdot 6$ would never end). And $2$ is prime: its only factors are $1$ and $2$. It is the only even prime, since every other even number has $2$ as an extra factor.
+[/box]
+
+[box gray: Connections]
+Builds on PA.2.1 Factors, Multiples, and Divisibility Rules (the rules find small prime factors fast) and PA.1.4 Powers and Exponents (exponent form). Leads to PA.2.3 Greatest Common Factor and PA.2.4 Least Common Multiple, both of which are read straight off prime factorizations, and to PA.3.1 Simplest Form.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (prime, composite, or neither).** Classify $51$, $53$, $1$ and $91$.
+- **$51$:** odd, so not divisible by $2$; digit sum $5 + 1 = 6$, so $3$ goes in: $51 = 3 \cdot 17$. **Composite.**
+- **$53$:** not divisible by $2$ (odd), $3$ (digit sum $8$), or $5$ (ends in $3$); $53 \div 7 = 7$ R $4$. The next prime is $11$, and $11^2 = 121 > 53$, so there is nothing left to test. **Prime.**
+- **$1$:** larger than $1$ is required for both labels. **Neither.**
+- **$91$:** not divisible by $2$, $3$ (digit sum $10$) or $5$; $91 \div 7 = 13$ R $0$, so $91 = 7 \cdot 13$. **Composite** — it only looks prime.
+- **Check:** $3 \cdot 17 = 51$ and $7 \cdot 13 = 91$ ✓; for $53$, the primes $2, 3, 5, 7$ are all those with square at most $53$ ✓
+
+**Example B (factor tree).** Write the prime factorization of $180$ in exponent form.
+
+[figure]
+size: small
+labels: off
+point P1 (-0.24, -0.25) [hidden]
+point P2 (-0.96, -0.75) [hidden]
+segment P1 P2 [nodots]
+point P3 (0.24, -0.25) [hidden]
+point P4 (0.96, -0.75) [hidden]
+segment P3 P4 [nodots]
+point P5 (-1.32, -1.25) [hidden]
+point P6 (-1.68, -1.75) [hidden]
+segment P5 P6 [nodots]
+point P7 (-1.08, -1.25) [hidden]
+point P8 (-0.72, -1.75) [hidden]
+segment P7 P8 [nodots]
+point P9 (1.08, -1.25) [hidden]
+point P10 (0.72, -1.75) [hidden]
+segment P9 P10 [nodots]
+point P11 (1.32, -1.25) [hidden]
+point P12 (1.68, -1.75) [hidden]
+segment P11 P12 [nodots]
+point P13 (1.68, -2.25) [hidden]
+point P14 (1.32, -2.75) [hidden]
+segment P13 P14 [nodots]
+point P15 (1.92, -2.25) [hidden]
+point P16 (2.28, -2.75) [hidden]
+segment P15 P16 [nodots]
+text (0, 0) 180
+text (-1.2, -1) 10
+text (1.2, -1) 18
+text (-1.8, -2) 2
+text (-0.6, -2) 5
+text (0.6, -2) 2
+text (1.8, -2) 9
+text (1.2, -3) 3
+text (2.4, -3) 3
+[/figure]
+
+- **Split:** $180 = 10 \cdot 18$. Split again: $10 = 2 \cdot 5$ and $18 = 2 \cdot 9$; the $2$ and $5$ are prime, so they stop; $9 = 3 \cdot 3$.
+- **Collect the ends of the branches:** $2, 5, 2, 3, 3$. In order, with exponents: $180 = 2^2 \cdot 3^2 \cdot 5$.
+- **Another start gives the same primes:** $180 = 12 \cdot 15 = (2 \cdot 2 \cdot 3)(3 \cdot 5)$ — again two $2$'s, two $3$'s and a $5$, as Jacobs promises.
+- **Check:** $2^2 \cdot 3^2 \cdot 5 = 4 \cdot 9 \cdot 5 = 180$ ✓
+
+**Example C (ladder diagram, Jacobs's repeated division).** Write the prime factorization of $1{,}260$.
+- **Divide by $2$ as long as it goes:** $1{,}260 \div 2 = 630$, $630 \div 2 = 315$; $315$ is odd, so move on.
+- **Then by $3$:** $315 \div 3 = 105$, $105 \div 3 = 35$; digit sum of $35$ is $8$, so move on.
+- **Then by $5$, then $7$:** $35 \div 5 = 7$, and $7 \div 7 = 1$. Stop at $1$.
+  $$\begin{array}{r|l} 2 & 1260 \\ \cline{2-2} 2 & 630 \\ \cline{2-2} 3 & 315 \\ \cline{2-2} 3 & 105 \\ \cline{2-2} 5 & 35 \\ \cline{2-2} 7 & 7 \\ \cline{2-2} & 1 \end{array}$$
+- **Read the divisors down the side:** $1{,}260 = 2 \cdot 2 \cdot 3 \cdot 3 \cdot 5 \cdot 7 = 2^2 \cdot 3^2 \cdot 5 \cdot 7$.
+- **Check:** $4 \cdot 9 = 36$, $36 \cdot 5 = 180$, $180 \cdot 7 = 1{,}260$ ✓
+
+**Example D (reading facts off a factorization).** Write $3{,}920$ in exponent form, then use the factorization to decide whether $3{,}920$ is divisible by $14$ and by $12$.
+- **Ladder:** $3{,}920 \to 1{,}960 \to 980 \to 490 \to 245$ (four divisions by $2$); $245 \div 5 = 49$; $49 \div 7 = 7$; $7 \div 7 = 1$. So $3{,}920 = 2^4 \cdot 5 \cdot 7^2$.
+- **Divisible by $14 = 2 \cdot 7$?** The factorization contains a $2$ and a $7$, so yes: $3{,}920 = 14 \cdot (2^3 \cdot 5 \cdot 7) = 14 \cdot 280$.
+- **Divisible by $12 = 2^2 \cdot 3$?** There is no $3$ among the prime factors, so no — the factorization is unique, so no regrouping can produce one.
+- **Check:** $16 \cdot 5 \cdot 49 = 80 \cdot 49 = 3{,}920$ ✓; $3{,}920 \div 14 = 280$ ✓; $3{,}920 \div 12 = 326$ R $8$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Calling $1$ prime.** A prime has exactly two factors; $1$ has one. Starting a tree with $1 \cdot n$ gets nowhere.
+- **Assuming odd means prime.** $51 = 3 \cdot 17$, $91 = 7 \cdot 13$, $57 = 3 \cdot 19$. Test the small primes before you decide.
+- **Stopping a tree at a composite branch.** $180 = 2 \cdot 9 \cdot 10$ is a factorization but not a *prime* factorization; $9$ and $10$ must be split further.
+- **Writing the product instead of the factorization.** The answer to "factor $180$ into primes" is $2^2 \cdot 3^2 \cdot 5$, not $180$ — and $2^2$ means two factors of $2$, not $2 \cdot 2 = 4$ written as a prime.
+[/box]
+
+Section 4. **Practice**
+
+Classify, factor, or decide as directed; give every factorization in exponent form with primes in increasing order.
+(a) Classify each number as prime, composite, or neither: $1$, $2$, $39$, $47$, $57$, $61$.
+(b) Use a factor tree to find the prime factorization of $72$.
+(c) Use a ladder diagram to find the prime factorization of $450$.
+(d) Find the prime factorization of $196$.
+(e) Find the prime factorization of $1{,}575$.
+(f) Find the prime factorization of $2{,}376$.
+(g) A number's prime factorization is $2^3 \cdot 5 \cdot 11$. What is the number, and is it divisible by $10$?
+(h) What is the smallest number whose prime factorization uses three *different* primes? What is the smallest number whose prime factorization has three prime factors that are *not* all different?
+
+Answer Key
+
+4. (a) $1$: neither. $2$: prime. $39$: digit sum $12$, so $39 = 3 \cdot 13$, composite. $47$: not divisible by $2, 3, 5$ ($47 \div 7 = 6$ R $5$; $7^2 = 49 > 47$), prime. $57$: digit sum $12$, so $57 = 3 \cdot 19$, composite. $61$: not divisible by $2, 3, 5, 7$ ($61 \div 7 = 8$ R $5$; $11^2 > 61$), prime.
+  (b) $72 = 8 \cdot 9$; $8 = 2 \cdot 4 = 2 \cdot 2 \cdot 2$ and $9 = 3 \cdot 3$. **Answer:** $72 = 2^3 \cdot 3^2$. Check: $8 \cdot 9 = 72$ ✓
+  (c) $450 \div 2 = 225$; $225 \div 3 = 75$; $75 \div 3 = 25$; $25 \div 5 = 5$; $5 \div 5 = 1$. **Answer:** $450 = 2 \cdot 3^2 \cdot 5^2$. Check: $2 \cdot 9 \cdot 25 = 450$ ✓
+  (d) $196 \div 2 = 98$; $98 \div 2 = 49$; $49 = 7 \cdot 7$. **Answer:** $196 = 2^2 \cdot 7^2$. Check: $4 \cdot 49 = 196$ ✓
+  (e) Odd; digit sum $18$, so divide by $3$: $1{,}575 \div 3 = 525$; $525 \div 3 = 175$; $175 \div 5 = 35$; $35 \div 5 = 7$; $7 \div 7 = 1$. **Answer:** $1{,}575 = 3^2 \cdot 5^2 \cdot 7$. Check: $9 \cdot 25 = 225$, $225 \cdot 7 = 1{,}575$ ✓
+  (f) $2{,}376 \div 2 = 1{,}188$; $\div 2 = 594$; $\div 2 = 297$; digit sum $18$: $297 \div 3 = 99$; $99 \div 3 = 33$; $33 \div 3 = 11$; $11$ is prime. **Answer:** $2{,}376 = 2^3 \cdot 3^3 \cdot 11$. Check: $8 \cdot 27 = 216$, $216 \cdot 11 = 2{,}376$ ✓
+  (g) $2^3 \cdot 5 \cdot 11 = 8 \cdot 5 \cdot 11 = 440$. It contains $2 \cdot 5 = 10$, so yes: $440 = 10 \cdot 44$. **Answer:** $440$; divisible by $10$
+  (h) Use the three smallest primes: $2 \cdot 3 \cdot 5 = 30$. Three prime factors not all different: the smallest is $2 \cdot 2 \cdot 2 = 2^3 = 8$ (any other choice uses a larger prime, so gives a larger product). **Answer:** $30$ and $8$

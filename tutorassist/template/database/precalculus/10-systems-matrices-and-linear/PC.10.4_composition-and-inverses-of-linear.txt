@@ -1,0 +1,106 @@
+PC.10.4 — Composition and Inverses of Linear Transformations
+Precalculus · Unit 10: Systems, Matrices, and Linear Transformations · AP Precalculus 4.13
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.10.4, map: precalculus, unit: 10, title: Composition and Inverses of Linear Transformations, sources: none uploaded; CED 4.13; inverse of a 2×2 matrix as taught in A2.2.8 from Stewart-PC §9.5, standards: AP Precalculus 4.13 Matrices as Functions, prereqs: PC.10.3; A2.2.8, next: PC.10.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A linear transformation $L$ with matrix $A$ sends $\mathbf{v}$ to $A\mathbf{v}$ (PC.10.3). Doing one transformation and then another is their **composition**: "$L_1$, then $L_2$" is the function $L_2 \circ L_1$, with $(L_2 \circ L_1)(\mathbf{v}) = L_2(L_1(\mathbf{v}))$, read right to left as with composite functions (A2.5.4).
+
+The **identity transformation** leaves every vector alone; its matrix is the **identity matrix** $I = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$.
+
+An **inverse transformation** $L^{-1}$ undoes $L$: $L^{-1}(L(\mathbf{v})) = \mathbf{v}$ for every $\mathbf{v}$. A transformation with an inverse is **invertible**. A matrix with determinant $0$ has no inverse and is called **singular** (A2.2.8).
+[/box]
+
+[box: Key idea]
+Because $B(A\mathbf{v}) = (BA)\mathbf{v}$, composing transformations is multiplying their matrices.
+(1) **Composition.** The matrix of "$A$ first, then $B$" is the product $BA$ — the matrix applied *first* sits on the *right*, next to the vector. Matrix multiplication is not commutative, so in general $BA \ne AB$: **order matters**.
+(2) **Area of a composition.** $\det(BA) = \det B \cdot \det A$: the area scale factors multiply.
+(3) **Rotations add.** Rotating by $\alpha$ and then by $\beta$ is one rotation by $\alpha + \beta$: $R(\beta)R(\alpha) = R(\alpha + \beta)$. (Multiplying the matrices out gives the sum identities for sine and cosine.)
+(4) **Inverse.** If $\det A = ad - bc \ne 0$, the matrix of $L^{-1}$ is
+  $$A^{-1} = \frac{1}{ad - bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}, \qquad A^{-1}A = AA^{-1} = I.$$
+  To find the vector that $L$ sends to $\mathbf{w}$, solve $A\mathbf{v} = \mathbf{w}$: $\mathbf{v} = A^{-1}\mathbf{w}$. The inverse scales areas by $\frac{1}{|\det A|}$.
+(5) **Familiar inverses.** $R(\theta)^{-1} = R(-\theta)$ (rotate back). A reflection is its own inverse. A dilation by $k \ne 0$ is undone by a dilation by $\frac{1}{k}$.
+(6) **Singular matrices collapse the plane.** If $\det A = 0$, the columns of $A$ are parallel, so every image $A\mathbf{v}$ lies on one line through the origin (or is $\mathbf{0}$). Different vectors land on the same image, areas become $0$, and nothing can undo $L$.
+[/box]
+
+[box gold: Undo in the reverse order]
+$(BA)^{-1} = A^{-1}B^{-1}$. If you shear and then rotate, you must rotate back first and then un-shear — like taking off shoes before socks.
+[/box]
+
+[box gray: Connections]
+Builds on PC.10.3 Matrices as Linear Transformations and A2.2.8 Inverse Matrices and Matrix Equations. Leads to PC.10.5 Transition Matrices and Markov Chains, where matrix powers $A^n$ compose a transformation with itself and $A^{-1}$ runs it backward in time.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (order matters).** Let $R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ (rotate $90°$) and $F = \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}$ (reflect across the $x$-axis). Find the matrices of "reflect, then rotate" and "rotate, then reflect," and apply each to $\langle 2, 1 \rangle$.
+
+[graph]
+x: -3 to 3
+y: -3 to 3
+size: small
+vector (0, 0) to (2, 1) [label: $\mathbf{v}$]
+vector (0, 0) to (1, 2) [red, label: $RF\mathbf{v}$]
+vector (0, 0) to (-1, -2) [green, label: $FR\mathbf{v}$]
+[/graph]
+- **Reflect, then rotate ($F$ first, so $RF$):**
+  $$RF = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix} = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$$
+  — the reflection across $y = x$. It sends $\langle 2, 1 \rangle$ to $\langle 1, 2 \rangle$.
+- **Rotate, then reflect ($FR$):**
+  $$FR = \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix} = \begin{bmatrix} 0 & -1 \\ -1 & 0 \end{bmatrix}$$
+  — the reflection across $y = -x$. It sends $\langle 2, 1 \rangle$ to $\langle -1, -2 \rangle$.
+- **Check (one step at a time):** $F\langle 2, 1 \rangle = \langle 2, -1 \rangle$, then $R\langle 2, -1 \rangle = \langle 1, 2 \rangle$ ✓. $R\langle 2, 1 \rangle = \langle -1, 2 \rangle$, then $F\langle -1, 2 \rangle = \langle -1, -2 \rangle$ ✓.
+
+**Example B (rotations add).** Show that rotating by $30°$ and then by $60°$ is a rotation by $90°$.
+- **Multiply:** with $c_1 = \frac{\sqrt{3}}{2}$, $s_1 = \frac{1}{2}$ (for $30°$) and $c_2 = \frac{1}{2}$, $s_2 = \frac{\sqrt{3}}{2}$ (for $60°$),
+  $$R(60°)R(30°) = \begin{bmatrix} \frac{1}{2} & -\frac{\sqrt{3}}{2} \\ \frac{\sqrt{3}}{2} & \frac{1}{2} \end{bmatrix}\begin{bmatrix} \frac{\sqrt{3}}{2} & -\frac{1}{2} \\ \frac{1}{2} & \frac{\sqrt{3}}{2} \end{bmatrix} = \begin{bmatrix} \frac{\sqrt{3}}{4} - \frac{\sqrt{3}}{4} & -\frac{1}{4} - \frac{3}{4} \\ \frac{3}{4} + \frac{1}{4} & -\frac{\sqrt{3}}{4} + \frac{\sqrt{3}}{4} \end{bmatrix} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$$
+- **Read it:** that is $R(90°)$. In general the top-left entry is $\cos\beta\cos\alpha - \sin\beta\sin\alpha = \cos(\alpha + \beta)$.
+- **Check:** $\det R(30°) \cdot \det R(60°) = 1 \cdot 1 = 1 = \det R(90°)$ ✓.
+
+**Example C (an inverse transformation).** $L$ has matrix $A = \begin{bmatrix} 3 & 2 \\ 4 & 3 \end{bmatrix}$. Find $A^{-1}$, and find the vector that $L$ sends to $\langle 1, 2 \rangle$.
+- **Determinant:** $3 \cdot 3 - 2 \cdot 4 = 1 \ne 0$, so $L$ is invertible.
+- **Inverse:** $A^{-1} = \frac{1}{1}\begin{bmatrix} 3 & -2 \\ -4 & 3 \end{bmatrix}$.
+- **Solve $A\mathbf{v} = \langle 1, 2 \rangle$:**
+  $$\mathbf{v} = \begin{bmatrix} 3 & -2 \\ -4 & 3 \end{bmatrix}\begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} -1 \\ 2 \end{bmatrix}$$
+- **Check:** $A\langle -1, 2 \rangle = \langle -3 + 4, -4 + 6 \rangle = \langle 1, 2 \rangle$ ✓, and $AA^{-1} = \begin{bmatrix} 9 - 8 & -6 + 6 \\ 12 - 12 & -8 + 9 \end{bmatrix} = I$ ✓.
+
+**Example D (a singular matrix collapses the plane).** Describe the transformation with matrix $A = \begin{bmatrix} 2 & 4 \\ 1 & 2 \end{bmatrix}$. Can it be undone?
+- **Determinant:** $4 - 4 = 0$: singular.
+- **Images:** $A\langle x, y \rangle = \langle 2x + 4y, x + 2y \rangle = (x + 2y)\langle 2, 1 \rangle$. Every image is a multiple of $\langle 2, 1 \rangle$: the whole plane is flattened onto the line $y = \frac{1}{2}x$, and areas become $0$.
+- **No inverse:** $\langle 2, 0 \rangle$ and $\langle 0, 1 \rangle$ both go to $\langle 4, 2 \rangle$, so from the image $\langle 4, 2 \rangle$ there is no way to tell which vector you started with.
+- **Check:** $A\langle 2, 0 \rangle = \langle 4, 2 \rangle$ and $A\langle 0, 1 \rangle = \langle 4, 2 \rangle$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Multiplying in reading order.** "First $A$, then $B$" is $BA$, not $AB$. The first transformation is next to the vector.
+- **Assuming $AB = BA$.** Example A shows two different results. Only special pairs (two rotations, a dilation with anything) commute.
+- **Forgetting to divide by the determinant.** $A^{-1} = \frac{1}{ad - bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$; swapping and negating alone is correct only when $\det A = 1$.
+- **Undoing in the same order.** $(BA)^{-1} = A^{-1}B^{-1}$: the last transformation done is the first one undone.
+- **Looking for the inverse of a singular matrix.** If $\det A = 0$ the plane collapses; no matrix can restore it.
+[/box]
+
+Section 4. **Practice**
+
+Use exact values.
+(a) $A = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}$ and $B = \begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix}$. Find the matrix of "$A$, then $B$" and of "$B$, then $A$," and the image of $\langle 1, 1 \rangle$ under each.
+(b) Find the single matrix that reflects across the $y$-axis and then rotates $90°$ counterclockwise. Which transformation is it?
+(c) Multiply $R(45°)R(45°)$ and show that the result is $R(90°)$.
+(d) Find the inverse of $\begin{bmatrix} 5 & 3 \\ 3 & 2 \end{bmatrix}$, and the vector this transformation sends to $\langle 4, 3 \rangle$.
+(e) Find the inverse of $\begin{bmatrix} 4 & -2 \\ 1 & 3 \end{bmatrix}$. By what factor does the inverse scale areas?
+(f) For what value of $k$ is $\begin{bmatrix} k & 6 \\ 2 & 3 \end{bmatrix}$ singular? For that $k$, describe the set of all images.
+(g) Write the matrices that undo (i) a $120°$ counterclockwise rotation and (ii) a reflection across $y = x$, and check one of them by multiplying.
+(h) A graphics program shears an image with $H = \begin{bmatrix} 1 & \frac{1}{2} \\ 0 & 1 \end{bmatrix}$ and then dilates it with $D = \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix}$. Find the single matrix for both steps, the point of the original image that ends up at $\langle 3, 4 \rangle$, and the area scale factor.
+
+Answer Key
+
+4. (a) "$A$, then $B$": $BA = \begin{bmatrix} 2 & 4 \\ 0 & 3 \end{bmatrix}$, so $\langle 1, 1 \rangle \mapsto \langle 6, 3 \rangle$. "$B$, then $A$": $AB = \begin{bmatrix} 2 & 6 \\ 0 & 3 \end{bmatrix}$, so $\langle 1, 1 \rangle \mapsto \langle 8, 3 \rangle$. **Answer:** different matrices and different images — order matters.
+  (b) $R(90°)F_y = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} -1 & 0 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 0 & -1 \\ -1 & 0 \end{bmatrix}$. **Answer:** the reflection across the line $y = -x$ (it sends $\langle x, y \rangle$ to $\langle -y, -x \rangle$).
+  (c) $R(45°) = \frac{\sqrt{2}}{2}\begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix}$, so $R(45°)^2 = \frac{1}{2}\begin{bmatrix} 1 - 1 & -1 - 1 \\ 1 + 1 & -1 + 1 \end{bmatrix} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix} = R(90°)$ ✓.
+  (d) $\det = 10 - 9 = 1$; inverse $\begin{bmatrix} 2 & -3 \\ -3 & 5 \end{bmatrix}$. $\mathbf{v} = \begin{bmatrix} 2 & -3 \\ -3 & 5 \end{bmatrix}\begin{bmatrix} 4 \\ 3 \end{bmatrix} = \begin{bmatrix} -1 \\ 3 \end{bmatrix}$. **Answer:** $\langle -1, 3 \rangle$. Check: $\langle -5 + 9, -3 + 6 \rangle = \langle 4, 3 \rangle$ ✓.
+  (e) $\det = 12 + 2 = 14$. **Answer:** $\dfrac{1}{14}\begin{bmatrix} 3 & 2 \\ -1 & 4 \end{bmatrix}$; the inverse scales areas by $\frac{1}{14}$.
+  (f) $\det = 3k - 12 = 0$ gives $k = 4$. Then $\begin{bmatrix} 4 & 6 \\ 2 & 3 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix} = (2x + 3y)\begin{bmatrix} 2 \\ 1 \end{bmatrix}$. **Answer:** $k = 4$; every image lies on the line $y = \frac{1}{2}x$ through the origin.
+  (g) (i) $R(-120°) = \begin{bmatrix} -\frac{1}{2} & \frac{\sqrt{3}}{2} \\ -\frac{\sqrt{3}}{2} & -\frac{1}{2} \end{bmatrix}$. (ii) The reflection itself, $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$. Check (ii): $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}^2 = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = I$ ✓.
+  (h) Shear first, so $DH = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$. $\det(DH) = 4$, $(DH)^{-1} = \frac{1}{4}\begin{bmatrix} 2 & -1 \\ 0 & 2 \end{bmatrix}$, and $(DH)^{-1}\begin{bmatrix} 3 \\ 4 \end{bmatrix} = \frac{1}{4}\begin{bmatrix} 2 \\ 8 \end{bmatrix} = \begin{bmatrix} \frac{1}{2} \\ 2 \end{bmatrix}$. **Answer:** $DH = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$; the original point is $\langle \frac{1}{2}, 2 \rangle$ (check: $\langle 1 + 2, 4 \rangle = \langle 3, 4 \rangle$ ✓); areas are multiplied by $4$.

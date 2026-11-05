@@ -1,0 +1,114 @@
+CA.6.8 — Antiderivatives and Indefinite Integrals
+Calculus AB · Unit 6: Integration and Accumulation of Change · Demana-Calc §7.2 · Stewart-ET §4.9 · Stewart-ET §5.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.6.8, map: calculus-ab, unit: 6, title: Antiderivatives and Indefinite Integrals, sources: Demana-Calc §7.2 (pp. 336–337 Indefinite Integral definition; Properties; Power Trigonometric Exponential and Logarithmic Formulas; Examples 1–2); Stewart-ET §4.9 (pp. 356–359 Theorem 1; Table 2; Examples 2–3); Stewart-ET §5.4 (pp. 409–411 Table of Indefinite Integrals), standards: AP Calculus AB 6.8, prereqs: CA.3.5, next: CA.6.9, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A function $F$ is an **antiderivative** of $f$ on an interval if $F'(x) = f(x)$ for every $x$ in the interval (Stewart). Finding one is **antidifferentiation**.
+The **indefinite integral** of $f$ is the family of *all* antiderivatives of $f$, written $\int f(x)\,dx = F(x) + C$; $C$ is an arbitrary constant, the **constant of integration** (Demana). As in CA.6.4, $f$ is the **integrand** and $x$ the variable of integration.
+A definite integral $\int_a^b f(x)\,dx$ is a *number*; an indefinite integral $\int f(x)\,dx$ is a *family of functions*.
+An **initial condition** such as $f(0) = 4$ picks out one member of the family, a **particular antiderivative**. An equation that involves a derivative, like $\frac{dy}{dx} = x^2$, is a **differential equation**.
+[/box]
+
+[box: Key idea]
+Every derivative formula read backward is an antiderivative formula. Because two functions with the same derivative on an interval differ by a constant (Corollary 3 of the Mean Value Theorem, CA.5.1), one antiderivative $F$ gives them all: $F(x) + C$. Their graphs are vertical shifts of one another.
+**Basic formulas** (Demana §7.2; Stewart's Table of Indefinite Integrals):
+
+| Integral | Result | Integral | Result |
+|:---:|:---:|:---:|:---:|
+| $\int k\,dx$ | $kx + C$ | $\int \cos x\,dx$ | $\sin x + C$ |
+| $\int x^n\,dx$, $n \ne -1$ | $\dfrac{x^{n+1}}{n+1} + C$ | $\int \sin x\,dx$ | $-\cos x + C$ |
+| $\int \dfrac{1}{x}\,dx$ | $\ln\lvert x\rvert + C$ | $\int \sec^2 x\,dx$ | $\tan x + C$ |
+| $\int e^x\,dx$ | $e^x + C$ | $\int \csc^2 x\,dx$ | $-\cot x + C$ |
+| $\int a^x\,dx$ | $\dfrac{a^x}{\ln a} + C$ | $\int \sec x\tan x\,dx$ | $\sec x + C$ |
+| $\int \dfrac{1}{1 + x^2}\,dx$ | $\tan^{-1} x + C$ | $\int \csc x\cot x\,dx$ | $-\csc x + C$ |
+| $\int \dfrac{1}{\sqrt{1 - x^2}}\,dx$ | $\sin^{-1} x + C$ | | |
+
+**Properties:** $\int k f(x)\,dx = k\int f(x)\,dx$ and $\int (f(x) \pm g(x))\,dx = \int f(x)\,dx \pm \int g(x)\,dx$.
+(1) **Rewrite** the integrand as a sum of basic forms: roots as powers, divide each term of a quotient, expand products, use identities.
+(2) **Antidifferentiate** term by term with the table.
+(3) **Add $+ C$** once at the end.
+(4) **Check** by differentiating: you must get the integrand back.
+(5) **Initial condition:** substitute it into $F(x) + C$ and solve for $C$.
+[/box]
+
+[box gold: Use $\ln|x|$ for $x^{-1}$ — the power rule fails there]
+$\frac{x^{n+1}}{n+1}$ divides by $0$ when $n = -1$. $\int \frac{1}{x}\,dx = \ln|x| + C$; the absolute value makes it valid for negative $x$ too (Demana, Example 2).
+[/box]
+
+[box gray: Connections]
+Builds on CA.3.5 Derivatives of Inverse Trigonometric Functions and the other derivative rules of Units 2–3. Leads to CA.6.9 Evaluating Definite Integrals with the Fundamental Theorem, CA.6.10 Integration by Substitution, and CA.7.5 Particular Solutions with Initial Conditions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (power rule after rewriting).** Find $\displaystyle\int \left(6x^2 - \frac{4}{x^3} + 5\sqrt{x}\right) dx$.
+- **Rewrite as powers:** $6x^2 - 4x^{-3} + 5x^{1/2}$.
+- **Power rule, term by term:**
+  $$6\cdot\frac{x^3}{3} - 4\cdot\frac{x^{-2}}{-2} + 5\cdot\frac{x^{3/2}}{3/2} + C = 2x^3 + 2x^{-2} + \frac{10}{3}x^{3/2} + C$$
+- **Answer:** $2x^3 + \dfrac{2}{x^2} + \dfrac{10}{3}x^{3/2} + C$.
+- **Check:** $\frac{d}{dx}\left(2x^3 + 2x^{-2} + \frac{10}{3}x^{3/2}\right) = 6x^2 - 4x^{-3} + 5x^{1/2}$ ✓
+
+**Example B (trig, exponential, logarithm, inverse trig).** Find $\displaystyle\int \left(3\cos x - 2e^x + \frac{4}{x} + \frac{5}{1 + x^2}\right) dx$.
+- **Each term from the table:** $3\sin x - 2e^x + 4\ln|x| + 5\tan^{-1} x + C$.
+- **Check:** $\frac{d}{dx}$ gives $3\cos x - 2e^x + \frac{4}{x} + \frac{5}{1 + x^2}$ ✓
+
+**Example C (rewrite a quotient; use an identity).** Find (i) $\displaystyle\int \frac{(x^2 + 1)^2}{x^2}\,dx$ and (ii) $\displaystyle\int \frac{\sin x}{\cos^2 x}\,dx$.
+- **(i) Expand and divide each term:** $\frac{x^4 + 2x^2 + 1}{x^2} = x^2 + 2 + x^{-2}$, so the integral is $\frac{x^3}{3} + 2x - \frac{1}{x} + C$.
+- **(ii) Identity:** $\frac{\sin x}{\cos^2 x} = \frac{1}{\cos x}\cdot\frac{\sin x}{\cos x} = \sec x\tan x$, so the integral is $\sec x + C$.
+- **Check:** (i) $x^2 + 2 + x^{-2}$ ✓; (ii) $\frac{d}{dx}\sec x = \sec x\tan x$ ✓
+
+**Example D (a particular antiderivative).** Find $f$ if $f'(x) = e^x + \dfrac{2}{\sqrt{1 - x^2}}$ and $f(0) = 4$.
+- **General antiderivative:** $f(x) = e^x + 2\sin^{-1} x + C$.
+- **Use $f(0) = 4$:** $e^0 + 2\sin^{-1} 0 + C = 1 + 0 + C = 4$, so $C = 3$.
+- **Answer:** $f(x) = e^x + 2\sin^{-1} x + 3$ (for $-1 < x < 1$).
+- **Check:** $f'(x) = e^x + \frac{2}{\sqrt{1 - x^2}}$ ✓ and $f(0) = 1 + 3 = 4$ ✓. The graph shows the family for $C = 1, 2, 3, 4, 5$: the members are vertical shifts, and only $C = 3$ (red) passes through $(0, 4)$.
+
+[graph]
+x: -1 to 1
+y: -2 to 11
+size: 2.6in
+xstep: 0.25
+ystep: 1
+y = exp(x) + 2arcsin(x) + 1 [gray]
+y = exp(x) + 2arcsin(x) + 2 [gray]
+y = exp(x) + 2arcsin(x) + 3 [red, thick]
+y = exp(x) + 2arcsin(x) + 4 [gray]
+y = exp(x) + 2arcsin(x) + 5 [gray]
+point (0, 4)
+[/graph]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Forgetting $+ C$.** An indefinite integral is a family; without $C$ the answer names only one member.
+- **Power rule on $x^{-1}$.** $\int x^{-1}\,dx$ is $\ln|x| + C$, never $\frac{x^0}{0}$ (gold box).
+- **Integrating a product or quotient factor by factor.** There is no product or quotient rule for integrals: $\int x\sqrt{x}\,dx$ is $\int x^{3/2}\,dx = \frac{2}{5}x^{5/2} + C$, not $\frac{x^2}{2}\cdot\frac{2}{3}x^{3/2}$. Rewrite first.
+- **Trig sign slips.** $\int \sin x\,dx = -\cos x + C$ and $\int \csc^2 x\,dx = -\cot x + C$. Differentiate your answer to catch the sign.
+- **Treating $\frac{1}{x^2}$ like $\frac{1}{x}$.** $\int x^{-2}\,dx = -x^{-1} + C$; only the exponent $-1$ gives a logarithm.
+[/box]
+
+Section 4. **Practice**
+
+Find each indefinite integral in (a)–(f). Check by differentiating.
+(a) $\displaystyle\int (4x^3 - 6x + 7)\,dx$
+(b) $\displaystyle\int \left(\frac{3}{\sqrt{x}} - \frac{2}{x^4}\right) dx$
+(c) $\displaystyle\int (5\sin x + \sec^2 x)\,dx$
+(d) $\displaystyle\int \frac{2x^3 - 5x}{x^2}\,dx$
+(e) $\displaystyle\int \left(\frac{8}{1 + x^2} - \frac{3}{\sqrt{1 - x^2}}\right) dx$
+(f) $\displaystyle\int (3^x + \csc x\cot x)\,dx$
+(g) Find $f$ if $f'(x) = 4x - 3\cos x$ and $f(0) = 2$.
+(h) A particle moves along a line with acceleration $a(t) = 6t + 4$ m/s². Its velocity at $t = 0$ is $-1$ m/s and its position at $t = 1$ is $3$ m. Find its position $s(t)$.
+
+Answer Key
+
+4. (a) $4\cdot\frac{x^4}{4} - 6\cdot\frac{x^2}{2} + 7x$. **Answer:** $x^4 - 3x^2 + 7x + C$.
+  (b) Rewrite $3x^{-1/2} - 2x^{-4}$: $3\cdot\frac{x^{1/2}}{1/2} - 2\cdot\frac{x^{-3}}{-3}$. **Answer:** $6\sqrt{x} + \dfrac{2}{3x^3} + C$.
+  (c) **Answer:** $-5\cos x + \tan x + C$.
+  (d) Divide each term: $2x - \frac{5}{x}$. **Answer:** $x^2 - 5\ln|x| + C$.
+  (e) **Answer:** $8\tan^{-1} x - 3\sin^{-1} x + C$.
+  (f) $\int 3^x\,dx = \frac{3^x}{\ln 3}$ and $\int \csc x\cot x\,dx = -\csc x$. **Answer:** $\dfrac{3^x}{\ln 3} - \csc x + C$.
+  (g) $f(x) = 2x^2 - 3\sin x + C$; $f(0) = 0 - 0 + C = 2$. **Answer:** $f(x) = 2x^2 - 3\sin x + 2$.
+  (h) $v(t) = \int (6t + 4)\,dt = 3t^2 + 4t + C_1$, and $v(0) = -1$ gives $C_1 = -1$. Then $s(t) = \int (3t^2 + 4t - 1)\,dt = t^3 + 2t^2 - t + C_2$, and $s(1) = 1 + 2 - 1 + C_2 = 3$ gives $C_2 = 1$. **Answer:** $s(t) = t^3 + 2t^2 - t + 1$ m. Check: $s''(t) = 6t + 4$ ✓, $s'(0) = -1$ ✓, $s(1) = 3$ ✓

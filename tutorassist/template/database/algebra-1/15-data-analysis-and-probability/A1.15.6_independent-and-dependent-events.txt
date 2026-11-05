@@ -1,0 +1,142 @@
+A1.15.6 — Independent and Dependent Events
+Algebra I · Unit 15: Data Analysis and Probability · Holt-A1 §10-7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.15.6, map: algebra-1, unit: 15, title: Independent and Dependent Events, sources: Holt-A1 §10-7 (pp. 740–745), standards: SAT S13 Probability and conditional probability; CCSS S.CP.2; S.CP.3, prereqs: A1.15.5, next: —, version: 1]
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **compound event** is two or more simpler events happening together — a coin landing heads *and* a cube showing 6.
+Two events are **independent events** if the occurrence of one does not affect the probability of the other (two separate coins; a marble drawn, put back, and another drawn — **with replacement**). They are **dependent events** if the occurrence of one does affect the probability of the other (two marbles drawn one after the other **without replacement**, so the second draw comes from a smaller bag).
+$P(A \text{ and } B)$ is the probability that both $A$ and $B$ happen. For dependent events, $P(B \text{ after } A)$ is the probability of $B$ computed *after* $A$ has already happened.
+A **tree diagram** draws the outcomes of a multi-stage experiment as branches, one stage per level; a **table** (one stage along the rows, the other along the columns) or a **list** of ordered pairs shows the same sample space.
+[/box]
+
+[box: Key idea]
+For two fair coins, the tree diagram shows four equally likely outcomes — HH, HT, TH, TT — so $P(\text{HH}) = \frac{1}{4}$. That is exactly $\frac{1}{2} \cdot \frac{1}{2}$, the product of the two single-coin probabilities. Multiplying works whenever the first event leaves the second one's chances unchanged (Holt-A1 §10-7):
+**Independent events:**
+$$P(A \text{ and } B) = P(A) \cdot P(B)$$
+When the first event changes what is left for the second — a card kept out of the deck, a name not put back in the hat — multiply by the second probability *as it stands after the first event*:
+**Dependent events:**
+$$P(A \text{ and } B) = P(A) \cdot P(B \text{ after } A)$$
+(1) **Decide** whether the events are independent or dependent: does the first change the sample space of the second? Replacement, separate objects, repeated tosses or spins → independent; "without replacement" or "then another is chosen" → dependent.
+(2) **Find $P(A)$** from the full sample space.
+(3) **Find $P(B)$** — for dependent events, count what remains after $A$ has happened (one fewer in the bag, one fewer of $A$'s kind).
+(4) **Multiply**, and simplify. For three or more independent events, keep multiplying.
+A list, table or tree diagram of the whole sample space gives the same answer by counting — the check on the multiplication.
+[/box]
+
+[box gold: What changes after the first draw]
+Without replacement, *both* numbers in the second fraction can change: the total drops by 1 always; the count of favorable items drops by 1 only if the first draw used one of them. Red then blue from 3 red and 5 blue: $\frac{3}{8} \cdot \frac{5}{7}$ (the blues are untouched). Red then red: $\frac{3}{8} \cdot \frac{2}{7}$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.15.5 Experimental and Theoretical Probability (sample spaces, theoretical probability) and PA.15.6 Compound Events and Sample Spaces. Leads to A2.10.3 Probability Using Permutations and Combinations and A2.10.5 Conditional Probability and Independence, where $P(B \text{ after } A)$ becomes $P(B \mid A)$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (independent or dependent?).** Tell whether each pair of events is independent or dependent, and why. (i) A quarter lands heads up, and a dime lands heads up. (ii) You draw a card from a deck and keep it; your friend then draws a card. (iii) A spinner lands on red; it is spun again and lands on blue. (iv) One raffle ticket is drawn for first prize, then another for second prize.
+- **(i) Independent:** the quarter's result does not change the dime's chances.
+- **(ii) Dependent:** your card is gone, so your friend draws from 51 cards instead of 52 — the sample space changed.
+- **(iii) Independent:** a spin does not change the spinner; the second spin has the same sample space.
+- **(iv) Dependent:** the first ticket is not put back, so the second is drawn from one fewer ticket (and the first winner cannot win again).
+- **Check:** the test is always the same question — does the first event change the sample space of the second? ✓ for (ii) and (iv), not for (i) and (iii).
+
+**Example B (independent events with a tree diagram and a table).** (i) A student guesses on two true–false questions. Find the probability that both guesses are correct. (ii) Two number cubes are rolled. Find $P$(sum is 9) and $P$(both show even numbers).
+
+[figure]
+size: 2.5in
+labels: off
+R1 = (0, 1.5)
+A1 = (1.8, 2.6)
+A2 = (1.8, 0.4)
+B1 = (3.6, 3.2)
+B2 = (3.6, 2.0)
+B3 = (3.6, 1.0)
+B4 = (3.6, -0.2)
+segment R1 A1 [nodots]
+segment R1 A2 [nodots]
+segment A1 B1 [nodots]
+segment A1 B2 [nodots]
+segment A2 B3 [nodots]
+segment A2 B4 [nodots]
+text (-0.4, 1.5) Start
+text (1.8, 3.0) C
+text (1.8, 0.0) W
+text (0.9, 2.5) $\frac{1}{2}$
+text (0.9, 0.5) $\frac{1}{2}$
+text (2.7, 3.2) $\frac{1}{2}$
+text (2.7, 2.1) $\frac{1}{2}$
+text (2.7, 1.0) $\frac{1}{2}$
+text (2.7, -0.1) $\frac{1}{2}$
+text (4.0, 3.2) C
+text (4.0, 2.0) W
+text (4.0, 1.0) C
+text (4.0, -0.2) W
+text (5.2, 3.2) CC $\;\frac{1}{4}$
+text (5.2, 2.0) CW $\;\frac{1}{4}$
+text (5.2, 1.0) WC $\;\frac{1}{4}$
+text (5.2, -0.2) WW $\;\frac{1}{4}$
+text (0, 3.8) 1st guess
+text (3.6, 3.8) 2nd guess
+text (5.2, 3.8) Outcome
+[/figure]
+
+| $+$ | 1 | 2 | 3 | 4 | 5 | 6 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **1** | 2 | 3 | 4 | 5 | 6 | 7 |
+| **2** | 3 | 4 | 5 | 6 | 7 | 8 |
+| **3** | 4 | 5 | 6 | 7 | 8 | 9 |
+| **4** | 5 | 6 | 7 | 8 | 9 | 10 |
+| **5** | 6 | 7 | 8 | 9 | 10 | 11 |
+| **6** | 7 | 8 | 9 | 10 | 11 | 12 |
+
+- **(i) Independent:** the first guess does not affect the second. Each guess is correct (C) or wrong (W) with probability $\frac{1}{2}$. $P(\text{C and C}) = \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$. The tree diagram shows the four equally likely outcomes CC, CW, WC, WW, one of which is CC ✓.
+- **(ii) Table:** the first cube's number labels the rows and the second's the columns; the 36 cells are the equally likely outcomes. Sum 9 appears in 4 cells — (3, 6), (4, 5), (5, 4), (6, 3) — so $P(\text{sum } 9) = \frac{4}{36} = \frac{1}{9}$.
+- **Both even by multiplying:** the cubes are independent, and each shows an even number with probability $\frac{3}{6} = \frac{1}{2}$, so $P(\text{even and even}) = \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$.
+- **Check:** in the table, the even rows (2, 4, 6) and even columns (2, 4, 6) meet in $3 \times 3 = 9$ cells, and $\frac{9}{36} = \frac{1}{4}$ ✓ — counting and multiplying agree.
+
+**Example C (independent events, three or more).** A bag holds 3 red, 2 white and 5 blue marbles. A marble is drawn, replaced, and a second marble is drawn. (i) Find $P$(red, then blue). (ii) A fair coin is tossed four times; find the probability of four heads.
+- **(i) Independent:** the first marble is put back, so both draws are from the same 10 marbles. $P(\text{red}) = \frac{3}{10}$ and $P(\text{blue}) = \frac{5}{10}$, so $P(\text{red, then blue}) = \frac{3}{10} \cdot \frac{5}{10} = \frac{15}{100} = \frac{3}{20}$.
+- **(ii) Four tosses:** each toss is independent with $P(\text{H}) = \frac{1}{2}$, so $P(\text{HHHH}) = \frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{16}$.
+- **Check:** (i) of the $10 \times 10 = 100$ ordered pairs of draws, $3 \times 5 = 15$ are (red, blue) ✓; (ii) a four-level tree has $2^4 = 16$ branches, one of them HHHH ✓.
+
+**Example D (dependent events: without replacement).** A box holds 5 green and 7 yellow raffle tickets. Two tickets are drawn one after the other without replacement. (i) Find $P$(green, then yellow). (ii) Find $P$(both green).
+- **Dependent:** the first ticket is not returned, so the second draw is from 11 tickets.
+- **(i) First draw:** $P(\text{green}) = \frac{5}{12}$. **After it:** 4 green and 7 yellow remain, 11 in all, so $P(\text{yellow after green}) = \frac{7}{11}$.
+  $$P(\text{green, then yellow}) = \frac{5}{12} \cdot \frac{7}{11} = \frac{35}{132}$$
+- **(ii) After a green:** 4 green of 11 remain, so $P(\text{green after green}) = \frac{4}{11}$.
+  $$P(\text{green, then green}) = \frac{5}{12} \cdot \frac{4}{11} = \frac{20}{132} = \frac{5}{33}$$
+- **Check:** $\frac{35}{132} + \frac{20}{132} = \frac{55}{132} = \frac{5}{12}$ — "green then yellow" and "green then green" together are exactly "first ticket green" ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Multiplying as if independent.** Without replacement the second fraction comes from what is left: $\frac{7}{11}$, not $\frac{7}{12}$.
+- **Adding instead of multiplying.** "Red *and* blue" (both happen) multiplies; adding is for "red *or* blue" on a single draw.
+- **Not reducing the favorable count.** Green then green without replacement is $\frac{5}{12} \cdot \frac{4}{11}$, not $\frac{5}{12} \cdot \frac{5}{11}$ — one green is gone.
+- **Calling repeated tosses dependent.** After five heads the sixth head still has probability $\frac{1}{2}$; each toss is independent.
+[/box]
+
+Section 4. **Practice**
+
+Give each probability in lowest terms; say whether the events are independent or dependent before you multiply.
+(a) Independent or dependent? (i) A number cube is rolled twice. (ii) A card is drawn and kept, then a second card is drawn. (iii) A sock is taken from a drawer, put back, and another is taken. (iv) A captain is chosen from a team, then a co-captain from the rest.
+(b) A spinner with three equal sections numbered 1, 2, 3 is spun twice. List the sample space, then find $P$(both numbers odd) by multiplying and confirm it by counting.
+(c) Two number cubes are rolled. Use a table to find $P$(sum is 5), and find $P$(both numbers greater than 4) by multiplying.
+(d) (i) A coin is tossed three times; find $P$(three tails). (ii) A spinner with four equal sections, one blue, is spun twice; find $P$(blue both times).
+(e) A bag holds 4 red and 6 blue marbles. One is drawn, replaced, and a second is drawn. Find $P$(blue, then blue).
+(f) The same bag (4 red, 6 blue), but the first marble is *not* replaced. Find $P$(blue, then blue) and $P$(red, then blue).
+(g) A club has 8 girls and 6 boys. Two members are chosen at random, one after the other, for two different jobs. Find $P$(both girls) and $P$(a girl first, then a boy).
+(h) A box of 12 bulbs has 3 defective ones. Two bulbs are tested. Find the probability that both are defective when the first is put back before the second is chosen, and when it is not. Which is larger, and why?
+
+Answer Key
+
+4. (a) (i) Independent — a roll does not change the cube. (ii) Dependent — the second draw is from 51 cards. (iii) Independent — the sock is replaced, so the drawer is unchanged. (iv) Dependent — the captain is no longer available, so the co-captain is chosen from one fewer person.
+  (b) Sample space: (1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2), (3, 3) — 9 equally likely outcomes. The spins are independent; $P(\text{odd}) = \frac{2}{3}$ on each, so $P(\text{odd and odd}) = \frac{2}{3} \cdot \frac{2}{3} = \frac{4}{9}$. Count: (1, 1), (1, 3), (3, 1), (3, 3) are 4 of the 9 ✓.
+  (c) In the 36-cell table, sum 5 occurs at (1, 4), (2, 3), (3, 2), (4, 1): $P(\text{sum } 5) = \frac{4}{36} = \frac{1}{9}$. Greater than 4 means 5 or 6, probability $\frac{2}{6} = \frac{1}{3}$ on each cube; independent, so $P = \frac{1}{3} \cdot \frac{1}{3} = \frac{1}{9}$ (the 4 cells (5, 5), (5, 6), (6, 5), (6, 6) ✓).
+  (d) (i) $\frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{8}$. (ii) $\frac{1}{4} \cdot \frac{1}{4} = \frac{1}{16}$.
+  (e) With replacement the draws are independent: $\frac{6}{10} \cdot \frac{6}{10} = \frac{36}{100} = \frac{9}{25}$.
+  (f) Dependent. Blue then blue: $\frac{6}{10} \cdot \frac{5}{9} = \frac{30}{90} = \frac{1}{3}$. Red then blue: $\frac{4}{10} \cdot \frac{6}{9} = \frac{24}{90} = \frac{4}{15}$ (the blues are untouched by a red first draw).
+  (g) Dependent (14 members, then 13). Both girls: $\frac{8}{14} \cdot \frac{7}{13} = \frac{56}{182} = \frac{4}{13}$. Girl then boy: $\frac{8}{14} \cdot \frac{6}{13} = \frac{48}{182} = \frac{24}{91}$.
+  (h) With replacement (independent): $\frac{3}{12} \cdot \frac{3}{12} = \frac{9}{144} = \frac{1}{16}$. Without replacement (dependent): $\frac{3}{12} \cdot \frac{2}{11} = \frac{6}{132} = \frac{1}{22}$. The with-replacement probability is larger: removing a defective bulb leaves only 2 defective among 11, so a second defective bulb is less likely ($\frac{2}{11} < \frac{3}{12}$).

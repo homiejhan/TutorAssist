@@ -1,0 +1,179 @@
+A1.4.1 — Graphing Relationships
+Algebra I · Unit 4: Relations and Functions · Holt-A1 §3-1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.4.1, map: algebra-1, unit: 4, title: Graphing Relationships, sources: Holt-A1 §3-1 (pp. 164–167), standards: —, prereqs: PA.7.7, next: A1.4.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A graph can tell the story of a **relationship** between two quantities. The quantity you read *along* goes on the horizontal axis (very often **time**) and the quantity being tracked goes up the vertical axis; the **axis labels** say which is which. Reading left to right, a piece of the graph is **increasing** when it slants upward, **decreasing** when it slants downward, and **constant** when it is horizontal (the quantity "stays the same"). A straight slanted piece changes at a **steady rate**; a steeper piece changes faster. A **continuous graph** is made of connected lines or curves, so every in-between value has a meaning; a **discrete graph** is made of distinct, separate points, because only certain values (whole numbers of tickets, say) make sense.
+[/box]
+
+[box: Key idea]
+Match a story to a graph by turning the story's key words into shapes, in order (Holt's three steps):
+(1) Read the graph from left to right, so that time passes as you go.
+(2) List the key words of the story in order and decide what shape each one makes: "constant," "stays the same," "rests" — a horizontal piece; "rises," "increases," "fills" — slanting upward; "drops," "decreases," "drains" — slanting downward; "steadily" — straight; "sharply," "quickly" — steep; "slowly" — gentle.
+(3) Pick the graph that shows all of the shapes *in that order*.
+To sketch a graph for a situation, work in reverse: label the axes, break the story into stages, draw one piece per stage from left to right, then decide whether to connect the pieces (continuous) or plot only separate points (discrete). The test: if a value *between* two points, such as 2.5 tickets, means nothing, do not connect the dots. And always check what the vertical axis measures — for a child on a slide, *distance from the ground* goes down while *speed* goes up.
+[/box]
+
+[box gray: Connections]
+Builds on PA.7.7 The Coordinate Plane (axes, reading points). Leads to A1.4.2 Relations and Functions (the same graphs as sets of ordered pairs with a domain and range), A1.4.4 Graphing Functions (continuous or discrete graphs of a rule), and A1.5.3 Rate of Change and Slope, which measures how steep each piece is.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (match a graph to a situation).** A cyclist rides away from home at a steady speed, waits at a long red light, and then rides on faster than before. Which graph shows her distance from home over time?
+
+[graph]
+x: 0 to 9
+y: 0 to 4.5
+grid: off
+numbers: off
+xlabel: Time
+ylabel: Distance from home
+size: small
+title: A)
+y = 0 + 0.565714*(x - 0) + -0.282857*(abs(x - 3) + (x - 3)) + 0.565714*(abs(x - 5) + (x - 5)) for 0 <= x <= 7 [thick]
+[/graph]
+
+[graph]
+x: 0 to 9
+y: 0 to 4.5
+grid: off
+numbers: off
+xlabel: Time
+ylabel: Distance from home
+size: small
+title: B)
+y = 0 + 1.32*(x - 0) + -0.66*(abs(x - 3) + (x - 3)) + -0.66*(abs(x - 5) + (x - 5)) for 0 <= x <= 8 [thick]
+[/graph]
+
+[graph]
+x: 0 to 9
+y: 0 to 4.5
+grid: off
+numbers: off
+xlabel: Time
+ylabel: Distance from home
+size: small
+title: C)
+y = 1.584 + 0*(x - 0) + 0.396*(abs(x - 2) + (x - 2)) + -0.396*(abs(x - 5) + (x - 5)) for 0 <= x <= 8 [thick]
+[/graph]
+
+- **Read left to right and list the key words:** "rides away at a steady speed" — distance increases steadily (straight, slanting up); "waits" — distance stays the same (horizontal); "rides on faster" — increases again, more steeply.
+- **Test each graph:** Graph A: up, flat, up steeper ✓. Graph B: up, flat, then *down* — she would be coming home. Graph C: flat first — she would not be moving at the start.
+- **Answer:** Graph A.
+- **Check:** every key phrase appears in Graph A in the story's order, and the last piece is steeper than the first, matching "faster than before" ✓.
+
+**Example B (sketch a graph — continuous or discrete).** Sketch a graph for each situation and tell whether it is continuous or discrete. (i) A bathtub is filled at a steady rate for 4 minutes; the tap is then off for 10 minutes while someone bathes; then the drain is opened and the tub empties in 2 minutes. Graph the water level over time. (ii) Raffle tickets cost \$3 each and Priya may buy up to 6. Graph the total cost against the number of tickets.
+- **(i) Label the axes, then one piece per stage:** time (minutes) across, water level up. Minutes 0–4: straight and slanting up. Minutes 4–14: horizontal. Minutes 14–16: slanting down to zero, steeper than the first piece because emptying in 2 minutes is faster than filling in 4.
+- **(ii) Label the axes, then plot the points that make sense:** tickets (0 to 6) across, cost up. 0 tickets cost \$0, 1 ticket \$3, 2 tickets \$6, …, 6 tickets \$18 — seven points, each \$3 higher than the last.
+
+[graph]
+x: 0 to 17
+y: 0 to 8.5
+grid: off
+numbers: off
+xlabel: Time (min)
+ylabel: Water level
+size: small
+title: (i)
+y = 0 + 1.87*(x - 0) + -0.935*(abs(x - 4) + (x - 4)) + -1.87*(abs(x - 14) + (x - 14)) for 0 <= x <= 16 [thick]
+[/graph]
+
+[graph]
+x: 0 to 7
+y: 0 to 20
+grid: off
+xlabel: Tickets bought
+ylabel: Cost (\$)
+size: 1.4in
+title: (ii)
+points (0, 0) (1, 3) (2, 6) (3, 9) (4, 12) (5, 15) (6, 18)
+[/graph]
+
+- **Continuous or discrete?** (i) Water level passes through every value in between, so the pieces are connected: **continuous**. (ii) Priya cannot buy $2.5$ tickets, so the values in between mean nothing: **discrete**, and the points are not connected.
+- **Check:** (i) three stages, three pieces in order, and the drain piece is steeper than the fill piece ✓. (ii) Each point is 1 ticket right and \$3 up from the one before, and $6 \times 3 = 18$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Treating the graph as a picture of the trip.** A graph of speed that goes up and down is not a hill. Read the vertical axis: a falling piece means the *speed* is dropping, not that the road goes downhill.
+- **Ignoring the axis labels.** For a child on a slide, distance from the ground goes down while speed goes up. Check what each axis measures before matching.
+- **Mixing up "stops" and "stays the same."** When the vertical axis is distance, a stop is a horizontal piece. When it is speed, a stop means the graph falls to zero.
+- **Connecting the dots of a discrete situation.** Tickets, people and whole items come in whole numbers; a line through the points would claim that $2.5$ tickets cost \$7.50. Plot points only.
+[/box]
+
+Section 4. **Practice**
+
+Use the three graphs of a pool's water level for (a)–(c); each graph is used once.
+(a) The pool is filled by a hose at a constant rate. Which graph?
+[graph]
+x: 0 to 7
+y: 0 to 3.5
+grid: off
+numbers: off
+xlabel: Time
+ylabel: Water level
+size: small
+title: A)
+y = 0 + 0*(x - 0) + 1.925*(abs(x - 1) + (x - 1)) + -1.925*(abs(x - 1.2) + (x - 1.2)) + 1.925*(abs(x - 2.2) + (x - 2.2)) + -1.925*(abs(x - 2.4) + (x - 2.4)) + 1.925*(abs(x - 3.4) + (x - 3.4)) + -1.925*(abs(x - 3.6) + (x - 3.6)) + 1.925*(abs(x - 4.6) + (x - 4.6)) + -1.925*(abs(x - 4.8) + (x - 4.8)) for 0 <= x <= 5.8 [thick]
+[/graph]
+
+[graph]
+x: 0 to 7
+y: 0 to 3.5
+grid: off
+numbers: off
+xlabel: Time
+ylabel: Water level
+size: small
+title: B)
+y = 0 + 0.513333*(x - 0) for 0 <= x <= 6 [thick]
+[/graph]
+
+[graph]
+x: 0 to 7
+y: 0 to 3.5
+grid: off
+numbers: off
+xlabel: Time
+ylabel: Water level
+size: small
+title: C)
+y = 1.26*sqrt(x) for 0 <= x <= 6 [thick]
+[/graph]
+(b) The pool fills quickly at first, then more and more slowly as the filter clogs. Which graph?
+(c) The pool is filled one bucket at a time, with a pause between buckets. Which graph?
+(d) A hiker climbs steadily for 2 hours, rests for half an hour, then walks back down to the start more quickly than she climbed. Sketch her elevation over time, and tell whether the graph is continuous or discrete.
+(e) A vending machine sells drinks for \$1.50 each. Sketch the cost of buying 1, 2, 3, 4 or 5 drinks, and tell whether the graph is continuous or discrete.
+(f) Should each graph be continuous or discrete? (i) The temperature of a cup of coffee as it cools. (ii) The number of tickets sold and the money collected. (iii) The height of a plant over a month.
+
+Answer Key
+
+4. (a) "Constant rate" means a straight line slanting up at one steady slope. **Answer:** Graph B.
+  (b) "Quickly at first, then more and more slowly" means the graph rises steeply at the start and flattens out as it goes — a curve that bends over. **Answer:** Graph C.
+  (c) Each bucket makes the level jump, and each pause makes it hold steady, so the graph is a staircase of short steep rises and flat pieces. **Answer:** Graph A.
+  (d) Time (hours) across, elevation up. Hours 0–2: slanting up at a steady rate. Hours 2–2.5: horizontal (resting). Then slanting down to the starting elevation, steeper than the climb because the descent is faster. Elevation changes smoothly, so the graph is **continuous**.
+[graph]
+x: 0 to 4
+y: 0 to 2
+grid: off
+numbers: off
+xlabel: Time (h)
+ylabel: Elevation
+size: small
+y = 0 + 0.88*(x - 0) + -0.44*(abs(x - 2) + (x - 2)) + -0.88*(abs(x - 2.5) + (x - 2.5)) for 0 <= x <= 3.5 [thick]
+[/graph]
+  (e) Drinks across, cost up: the points $(1, 1.50)$, $(2, 3.00)$, $(3, 4.50)$, $(4, 6.00)$, $(5, 7.50)$, each \$1.50 higher than the last. Only whole drinks can be bought, so the graph is **discrete** — five separate points, not connected.
+[graph]
+x: 0 to 6
+y: 0 to 8.5
+grid: off
+xlabel: Drinks
+ylabel: Cost (\$)
+size: 1.6in
+points (1, 1.5) (2, 3) (3, 4.5) (4, 6) (5, 7.5)
+[/graph]
+  (f) (i) **Continuous** — temperature passes through every value as it cools. (ii) **Discrete** — tickets come in whole numbers. (iii) **Continuous** — height grows through every value in between.

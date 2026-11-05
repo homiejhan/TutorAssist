@@ -1,0 +1,89 @@
+PA.13.2 — Volume of Cylinders
+Pre-Algebra · Unit 13: Volume and Surface Area · no linked textbook section · Jacobs-Geo Ch. 15 L. 6 · Holt-A1 Connecting Algebra to Geometry (p. 430)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.13.2, map: pre-algebra, unit: 13, title: Volume of Cylinders, sources: none linked on the map; Jacobs-Geo Ch. 15 L. 6 (p. 655) cylinder as the circular counterpart of a prism with bases and lateral surface and axis and Theorem 81; Holt-A1 Connecting Algebra to Geometry (p. 430) V = πr²h, standards: TEKS 8.7A; CCSS 8.G.C.9, prereqs: PA.13.1; PA.12.5, next: PA.13.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **cylinder** is the circular counterpart of a prism (Jacobs-Geo): two congruent, parallel circles — its **bases** — joined by one curved **lateral surface**. The **radius** $r$ of a cylinder is the radius of its base; the **height** $h$ (Jacobs-Geo: *altitude*) is the perpendicular distance between the bases. The segment joining the centers of the bases is the **axis**; in a **right cylinder** (a can, a pipe) the axis is perpendicular to the bases, and that is the only kind used here. The **volume** $V$ is the space inside, in cubic units; for a container it is also called its **capacity**, and $1$ cm³ holds exactly $1$ milliliter (mL), so $1{,}000$ cm³ $= 1$ liter.
+[/box]
+
+[box: Key idea]
+A cylinder is a prism whose base happens to be a circle, and the prism rule $V = BH$ still holds: the base area counts the cubes in one layer, the height counts the layers. The base area of a circle is $\pi r^2$ (PA.12.5), so (Jacobs-Geo **Theorem 81**: *The volume of a cylinder is the product of the area of its base and its altitude*):
+$$V = Bh = \pi r^2 h$$
+(1) Find the radius; if the problem gives the diameter, halve it.
+(2) Find the base area $B = \pi r^2$ — square the radius first.
+(3) Multiply by the height $h$, the distance between the two circles (for a can lying on its side, that is its *length*).
+(4) Give the answer exactly ($160\pi$ cm³) or with $\pi \approx 3.14$, in cubic units.
+(5) **Missing dimension:** solve $\pi r^2 h = V$ backwards — $h = V \div (\pi r^2)$, or $r^2 = V \div (\pi h)$ and then take the square root.
+(6) **Comparing containers:** compute both volumes (exact coefficients of π compare without any rounding). Height alone never decides: the radius is squared, so a wide short can often beats a tall thin one.
+[/box]
+
+> **Figure (to add):** a right cylinder drawn in oblique view with its top circle shaded, the radius $r$ marked on the top base and the height $h$ marked along the side; beside it the same cylinder sliced into thin circular layers.
+
+[box gold: Doubling the radius quadruples the volume]
+Because $r$ is squared, doubling the radius multiplies the volume by $2^2 = 4$; doubling the height only doubles it. When you compare two containers, work out both volumes — do not judge by height.
+[/box]
+
+[box gray: Connections]
+Builds on PA.13.1 Volume of Prisms ($V = BH$ and cubic units) and PA.12.5 Area of Circles ($B = \pi r^2$, exact vs approximate). Leads to PA.13.3 Surface Area of Prisms and Cylinders, where the same radius and height give the lateral area $2\pi r h$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (volume from the radius).** A soup can has a radius of 4 cm and a height of 10 cm. Find its volume exactly and with $\pi \approx 3.14$.
+- **Base area:** $B = \pi r^2 = \pi(4)^2 = 16\pi$ cm².
+- **Multiply by the height:** $V = 16\pi \cdot 10 = 160\pi$ cm³.
+- **Approximate:** $V \approx 3.14 \times 160 = 502.4$ cm³ — about half a liter.
+- **Check:** the can fits inside an 8 cm by 8 cm by 10 cm box of volume 640 cm³, and a circle fills about three quarters of its square, $0.75 \times 640 = 480$, close to 502 ✓.
+
+**Example B (volume from the diameter).** A cylindrical water tank is 6 ft across and 8 ft tall. Find its volume to the nearest hundredth.
+- **Halve the diameter:** $r = 6 \div 2 = 3$ ft.
+- **Base area, then height:** $B = \pi(3)^2 = 9\pi$ ft²; $V = 9\pi \cdot 8 = 72\pi$ ft³.
+- **Approximate:** $V \approx 3.14 \times 72 = 226.08$ ft³.
+- **Check:** using the diameter instead would give $\pi(6)^2(8) = 288\pi$, four times too much — bigger than the 6 by 6 by 8 box (288 ft³) the tank fits in ✓.
+
+**Example C (a missing dimension).** (i) A cylinder has volume $150\pi$ cm³ and radius 5 cm. Find its height. (ii) A cylinder has volume $452.16$ cm³ (π ≈ 3.14) and height 4 cm. Find its radius.
+- **(i) Divide by the base area:** $B = \pi(5)^2 = 25\pi$, so $h = 150\pi \div 25\pi = 6$ cm — the π cancels.
+- **(ii) Divide by $\pi h$:** $r^2 = 452.16 \div (3.14 \times 4) = 452.16 \div 12.56 = 36$, so $r = \sqrt{36} = 6$ cm.
+- **Check:** $\pi(5)^2(6) = 150\pi$ ✓; $3.14 \times 6^2 \times 4 = 3.14 \times 144 = 452.16$ ✓.
+
+**Example D (comparing containers).** Cup A has radius 3 cm and height 12 cm. Cup B has radius 4 cm and height 7 cm. Which holds more, and by how much?
+- **Cup A:** $V = \pi(3)^2(12) = 108\pi$ cm³.
+- **Cup B:** $V = \pi(4)^2(7) = 112\pi$ cm³.
+- **Compare the coefficients:** $112\pi > 108\pi$, so the shorter cup B holds more, by $4\pi \approx 12.56$ cm³ — about 12.6 mL.
+- **Check:** B's base, $16\pi$, is $\tfrac{16}{9}$ times A's base, $9\pi$, while A is only $\tfrac{12}{7}$ times as tall; $\tfrac{16}{9} \approx 1.78 > \tfrac{12}{7} \approx 1.71$, so B wins ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the diameter as the radius.** A tank 6 ft across has $r = 3$; $\pi(6)^2$ gives four times the true volume.
+- **Doubling instead of squaring.** $2\pi r h$ is the area of the curved side (next lesson), not the volume. Volume needs $r^2$.
+- **Forgetting the height.** $\pi r^2$ alone is a base area in square units; the volume is in cubic units and needs the $h$.
+- **Judging a container by its height.** The radius is squared, so a short wide cup can beat a tall narrow one. Compute both.
+- **Rounding too early.** Keep $160\pi$ until the last step, then multiply by 3.14; and never mix forms like $160 \cdot 3.14\pi$.
+[/box]
+
+Section 4. **Practice**
+
+Give each volume exactly (in terms of π) and approximately (π ≈ 3.14), or find the missing dimension.
+(a) A cylinder has a radius of 2 cm and a height of 9 cm.
+(b) A cylinder has a diameter of 10 in and a height of 3 in.
+(c) A cylinder has a radius of 1.5 m and a height of 4 m.
+(d) A cylinder has a volume of $200\pi$ ft³ and a radius of 5 ft. Find its height.
+(e) A cylinder has a volume of $1{,}004.8$ cm³ (π ≈ 3.14) and a height of 5 cm. Find its radius.
+(f) Can P has radius 3 in and height 8 in; can Q has radius 4 in and height 5 in. Which holds more, and by how many cubic inches (to the nearest hundredth)?
+(g) A cylindrical glass has a radius of 3.5 cm and a height of 12 cm. Can it hold a full 500 mL bottle of juice? Explain with a calculation.
+(h) A cylinder has radius 2 m and height 5 m. One copy is made with the radius doubled, another with the height doubled. Find all three volumes and say which change made the bigger cylinder.
+
+Answer Key
+
+4. (a) $V = \pi(2)^2(9) = 36\pi$ cm³ $\approx 3.14 \times 36 = 113.04$ cm³.
+  (b) $r = 5$ in; $V = \pi(5)^2(3) = 75\pi$ in³ $\approx 3.14 \times 75 = 235.5$ in³.
+  (c) $V = \pi(1.5)^2(4) = \pi(2.25)(4) = 9\pi$ m³ $\approx 28.26$ m³.
+  (d) $\pi(5)^2 h = 200\pi$, so $25h = 200$ and $h = 8$ ft. Check: $\pi(25)(8) = 200\pi$ ✓.
+  (e) $r^2 = 1004.8 \div (3.14 \times 5) = 1004.8 \div 15.7 = 64$, so $r = 8$ cm. Check: $3.14 \times 64 \times 5 = 1004.8$ ✓.
+  (f) P: $\pi(3)^2(8) = 72\pi$ in³. Q: $\pi(4)^2(5) = 80\pi$ in³. Q holds more, by $8\pi \approx 25.12$ in³.
+  (g) $V = \pi(3.5)^2(12) = \pi(12.25)(12) = 147\pi$ cm³ $\approx 3.14 \times 147 = 461.58$ cm³, which is about 462 mL. **Answer:** No — the glass holds only about 462 mL, less than 500 mL.
+  (h) Original: $\pi(2)^2(5) = 20\pi$ m³. Radius doubled ($r = 4$): $\pi(4)^2(5) = 80\pi$ m³, four times as much. Height doubled ($h = 10$): $\pi(2)^2(10) = 40\pi$ m³, twice as much. **Answer:** doubling the radius makes the bigger cylinder, $80\pi$ m³ $\approx 251.2$ m³.

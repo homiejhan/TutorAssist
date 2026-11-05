@@ -1,0 +1,181 @@
+GE.14.4 — Dihedral Angles and Perpendicular Planes
+Geometry · Unit 14: Lines and Planes in Space · Kiselev-II Ch. 1 Sec. 4 · Jacobs-Geo Ch. 15 L. 1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.14.4, map: geometry, unit: 14, title: Dihedral Angles and Perpendicular Planes, sources: Kiselev-II Ch. 1 Sec. 4 §36–43 (pp. 16–20); Jacobs-Geo Ch. 15 L. 1 (p. 620), standards: —, prereqs: GE.14.3, next: GE.14.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A line in a plane divides it into two **half-planes**; the line is their **edge**. A **dihedral angle** is the figure formed by two half-planes with the same edge; the half-planes are its **faces** (Kiselev §36). A dihedral angle is named by its edge ("dihedral angle $AB$") or by four letters with the edge in the middle ($PABQ$). A **linear angle** of a dihedral angle is the angle formed by two rays drawn from one point of the edge, one in each face, both perpendicular to the edge. The **measure** of a dihedral angle is the measure of its linear angle. A **right dihedral angle** measures $90^\circ$. Two planes are **perpendicular** if they intersect and form right dihedral angles. The **angle between two skew lines** is the angle between two rays from one point parallel to them (and similarly directed).
+[/box]
+
+Left: dihedral angle $PABQ$ (here $120^\circ$) with linear angles $CDE$ and $C'D'E'$ — rays in the faces, perpendicular to the edge; they are equal wherever they are drawn. Right: plane $Q$ contains $\overline{CD} \perp P$, so the linear angle $CDE$ is a right angle and $Q \perp P$. Both to scale.
+
+[figure]
+size: 3.0in
+title: A dihedral angle
+point W1 (0.0000, 0.0000) [hidden]
+point W2 (7.0000, 0.0000) [hidden]
+point W3 (9.0683, 1.7355) [hidden]
+point W4 (2.0683, 1.7355) [hidden]
+polygon W1W2W3W4 [fill, gray]
+text (7.9466, 1.4656) $P$
+point U1 (0.0000, 0.0000) [hidden]
+point U2 (7.0000, 0.0000) [hidden]
+point U3 (6.1727, 2.4235) [hidden]
+point U4 (-0.8273, 2.4235) [hidden]
+polygon U1U2U3U4 [fill, blue]
+text (-0.1975, 2.2486) $Q$
+point A (0.0000, 0.0000)
+point B (7.0000, 0.0000)
+segment A B [thick, nodots]
+point D (2.0000, 0.0000)
+point E (3.4708, 1.2342)
+point C (1.3106, 2.0196)
+segment D E [red]
+segment D C [red]
+angle EDC
+right angle BDE
+right angle BDC
+point D' (5.0000, 0.0000)
+point E' (6.4708, 1.2342)
+point C' (4.3106, 2.0196)
+segment D' E' [red, dashed]
+segment D' C' [red, dashed]
+angle E'D'C'
+[/figure]
+
+[figure]
+size: 2.4in
+title: Perpendicular planes
+point W1 (0.0000, 0.0000) [hidden]
+point W2 (7.0000, 0.0000) [hidden]
+point W3 (9.2981, 1.9284) [hidden]
+point W4 (2.2981, 1.9284) [hidden]
+polygon W1W2W3W4 [fill, gray]
+text (6.5758, 0.2314) $P$
+point V1 (1.6491, 0.9642) [hidden]
+point V2 (7.6491, 0.9642) [hidden]
+point V3 (7.6491, 4.5642) [hidden]
+point V4 (1.6491, 4.5642) [hidden]
+polygon V1V2V3V4 [fill, blue]
+text (2.0491, 3.9642) $Q$
+point A (1.6491, 0.9642)
+point B (7.6491, 0.9642)
+segment A B [thick, nodots]
+point D (5.6491, 0.9642)
+point C (5.6491, 3.9642)
+point E (4.6839, 0.1543)
+segment D C [red, thick]
+segment D E [red]
+right angle CDE
+right angle CDB
+[/figure]
+
+[box: Key idea]
+A dihedral angle is measured with an ordinary angle: slice it with a plane perpendicular to the edge.
+- **The linear angle does not depend on the point (§36).** Two linear angles $CDE$ and $C'D'E'$ have respectively parallel, similarly directed sides, so they are equal. Their plane is perpendicular to the edge, because it contains two lines perpendicular to it.
+- **Congruence and comparison (§37–38).** Congruent dihedral angles have congruent linear angles, and the greater dihedral angle has the greater linear angle — and conversely.
+- **Right dihedral angles (§39).** A dihedral angle is right iff its linear angle is right. Vertical dihedral angles are congruent; two intersecting planes form two pairs of vertical dihedral angles, supplementary to each other, and the smaller measure is the **angle between the planes**.
+
+**Theorem (Kiselev §40, test for perpendicular planes).** If a plane contains a line perpendicular to another plane, then these two planes are perpendicular. (Jacobs takes this as his definition: two planes are perpendicular iff one plane contains a line that is perpendicular to the other plane.)
+
+**Why.** Let $\overline{CD} \perp P$ lie in $Q$, with $D$ on the edge $AB$, and draw $\overline{DE} \perp \overline{AB}$ in $P$. Then $\angle CDE$ is a linear angle, and it is right because $\overline{CD}$ is perpendicular to every line of $P$ through $D$.
+
+**Two more facts.** (§41) If two planes are perpendicular, the perpendicular dropped from a point of one of them to the other lies in the first plane — it is the perpendicular to the edge. (§42) If two planes are both perpendicular to a third plane, their line of intersection is perpendicular to that plane.
+
+**To find a dihedral angle:**
+(1) Pick a point $D$ on the edge.
+(2) In each face draw the ray from $D$ perpendicular to the edge.
+(3) Find the angle between those rays (often in a right triangle with $\tan$).
+[/box]
+
+[box gold: Measure across the edge, not along it]
+The rays of a linear angle must be **perpendicular to the edge**. Any other pair of rays in the faces gives a different angle — and not the dihedral angle.
+[/box]
+
+[box gray: Connections]
+Builds on GE.14.3 The Theorem of the Three Perpendiculars (the usual way to get a ray perpendicular to the edge). Leads to GE.14.5 Polyhedral Angles, where several faces meet at a point, and to the faces of prisms and pyramids in Unit 15.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a dihedral angle in a box).** Box $ABCDEFGH$ has $AB = 5$, $AD = 4$ and height $AE = 3$ (top face $EFGH$, with $H$ above $D$). Find the dihedral angle between plane $ABGH$ and the base along the edge $\overline{AB}$.
+- **Rays perpendicular to the edge at $A$:** in the base, $\overline{AD} \perp \overline{AB}$. In plane $ABGH$, $\overline{AH} \perp \overline{AB}$, because $\overline{AB} \perp$ face $ADHE$ (it is perpendicular to $\overline{AD}$ and $\overline{AE}$).
+- **Linear angle:** $\angle DAH$, in right $\triangle ADH$ with $DH = 3$ and $AD = 4$: $\tan\angle DAH = \frac{3}{4}$, so the dihedral angle is about $36.87^\circ$.
+- **Check:** $AH = \sqrt{4^2 + 3^2} = 5$ and $\sin 36.87^\circ \approx 0.6 = \frac{3}{5}$ ✓.
+
+**Example B (a roof).** A roof face rises $1.5$ m over a horizontal run of $4$ m, both measured perpendicular to the ridge. Find the angle between the roof and the horizontal plane, and the measure of the supplementary dihedral angle.
+- **Linear angle:** the run and the slope of the roof, measured perpendicular to the ridge, form a linear angle with $\tan\theta = \frac{1.5}{4} = 0.375$, so $\theta \approx 20.56^\circ$.
+- **Supplement:** $180^\circ - 20.56^\circ = 159.44^\circ$.
+- **Check:** $20.56 + 159.44 = 180$ ✓; the angle between the planes is the smaller one, $20.56^\circ$.
+
+**Example C (proving planes perpendicular).** In any box, prove that the side face $ABFE$ is perpendicular to the base $ABCD$.
+- **A perpendicular line:** $\overline{AE} \perp \overline{AB}$ and $\overline{AE} \perp \overline{AD}$ (the side faces are rectangles), two intersecting lines of the base, so $\overline{AE} \perp$ plane $ABCD$ (GE.14.2, §19).
+- **Test (§40):** face $ABFE$ contains $\overline{AE}$, so $ABFE \perp ABCD$.
+- **Check with §42:** faces $ABFE$ and $ADHE$ are both perpendicular to the base, and their intersection $\overline{AE}$ is perpendicular to the base ✓.
+
+**Example D (the angle between skew lines).** In a cube $ABCDEFGH$, find the angle between the skew face diagonals $\overline{AF}$ and $\overline{BG}$.
+- **Move one line:** $\overline{AH}$ is parallel to $\overline{BG}$ and has the same direction ($ABGH$ is a rectangle), so the angle is $\angle FAH$.
+- **Triangle $AFH$:** $AF$, $FH$ and $AH$ are all face diagonals, $s\sqrt{2}$, so $\triangle AFH$ is equilateral.
+- **Answer:** the angle between the skew lines is $60^\circ$.
+- **Check:** with $A$ at the origin and side $1$, $\vec{AF} = (1, 0, 1)$ and $\vec{BG} = (0, 1, 1)$; $\cos\theta = \frac{1}{\sqrt{2}\sqrt{2}} = \frac{1}{2}$ ✓.
+
+[figure]
+size: 1.8in
+title: Angle between skew lines
+point A (0.0000, 0.0000)
+point B (4.0000, 0.0000)
+point C (5.8385, 1.5427)
+point D (1.8385, 1.5427)
+point E (0.0000, 4.0000)
+point F (4.0000, 4.0000)
+point G (5.8385, 5.5427)
+point H (1.8385, 5.5427)
+segment A B [gray]
+segment B C [gray]
+segment E F [gray]
+segment F G [gray]
+segment G H [gray]
+segment H E [gray]
+segment A E [gray]
+segment B F [gray]
+segment C G [gray]
+segment A D [gray, dashed]
+segment D C [gray, dashed]
+segment D H [gray, dashed]
+segment A F [red, thick]
+segment B G [blue, thick]
+segment A H [blue, dashed]
+segment F H [dashed]
+angle FAH
+[/figure]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using rays not perpendicular to the edge.** In Example A, $\angle BAH$ or $\angle DAG$ is not the dihedral angle; only $\angle DAH$ is.
+- **Thinking two planes perpendicular to a third must be perpendicular to each other.** Two walls are both perpendicular to the floor but may meet at any angle.
+- **Giving the larger of the two supplementary measures as "the angle between the planes."** Use the smaller one.
+- **Moving a skew line without keeping its direction.** The translated ray must be parallel to the original and point the same way.
+[/box]
+
+Section 4. **Practice**
+
+(a) A dihedral angle has a $72^\circ$ linear angle. What is its measure? What do the dihedral angle supplementary to it and the one vertical to it measure?
+(b) Box $ABCDEFGH$ has $AB = 6$, $AD = 4$ and $AE = 4\sqrt{3}$. Find the dihedral angle between plane $ABGH$ and the base along $\overline{AB}$.
+(c) Two walls are both perpendicular to a level floor and meet along a line $m$. Must the walls be perpendicular to each other? What can you say about $m$?
+(d) Line $\ell$ is perpendicular to plane $P$. How many planes that contain $\ell$ are perpendicular to $P$? Explain.
+(e) Planes $P$ and $Q$ are perpendicular and meet in line $m$. Point $A$ lies in $P$, $7$ cm from $m$. How far is $A$ from plane $Q$? Explain.
+(f) In cube $ABCDEFGH$, find the angle between (i) $\overline{AB}$ and $\overline{CG}$, and (ii) the skew diagonals $\overline{AC}$ and $\overline{BG}$.
+(g) A laptop is opened so the dihedral angle between screen and keyboard is $110^\circ$. The screen is $20$ cm from the hinge to its top edge, measured perpendicular to the hinge. How high above the desk is the top edge? Round to the nearest tenth.
+
+Answer Key
+
+4. (a) $72^\circ$ (the measure of its linear angle). Supplementary: $108^\circ$; vertical: $72^\circ$ (§39).
+  (b) The linear angle is $\angle DAH$ (as in Example A): $\tan\angle DAH = \frac{DH}{AD} = \frac{4\sqrt{3}}{4} = \sqrt{3}$, so the dihedral angle is $60^\circ$.
+  (c) No: their dihedral angle equals the angle between their two lines on the floor, which can be anything. But $m$ is perpendicular to the floor (§42).
+  (d) Infinitely many: every plane through $\ell$ contains a line perpendicular to $P$, so each is perpendicular to $P$ by the test (§40).
+  (e) $7$ cm. The perpendicular from $A$ to $m$ drawn in $P$ is perpendicular to $Q$ (§41), so it is the distance from $A$ to $Q$.
+  (f) (i) $90^\circ$: $\overline{CG} \parallel \overline{BF}$ and $\overline{BF} \perp \overline{AB}$. (ii) $\overline{AH} \parallel \overline{BG}$, so the angle is $\angle CAH$; $\triangle ACH$ has three face diagonals as sides, so it is equilateral and the angle is $60^\circ$.
+  (g) The screen's edge-to-top segment and the keyboard's direction away from the hinge form the $110^\circ$ linear angle, so the height is $20\sin 110^\circ = 20\sin 70^\circ \approx 18.8$ cm.

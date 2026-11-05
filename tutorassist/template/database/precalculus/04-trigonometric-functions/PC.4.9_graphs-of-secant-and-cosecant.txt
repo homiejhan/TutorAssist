@@ -1,0 +1,176 @@
+PC.4.9 — Graphs of Secant and Cosecant
+Precalculus · Unit 4: Trigonometric Functions · Blitzer-PC §4.6 · Stewart-PC §5.4 · Foerster-AT §13-5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.4.9, map: precalculus, unit: 4, title: Graphs of Secant and Cosecant, sources: Blitzer-PC §4.6 (pp. 605–608); Stewart-PC §5.4 (pp. 444–445; 447–448); Foerster-AT §13-5 (p. 738); Larson-PWL §4.6, standards: AP Precalculus 3.11 The Secant Cosecant and Cotangent Functions, prereqs: PC.4.5, next: PC.4.10, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **secant** and **cosecant** functions are the reciprocals of cosine and sine: $\sec x = \frac{1}{\cos x}$ and $\csc x = \frac{1}{\sin x}$, defined wherever the denominator is not $0$.
+
+For $y = a\csc\big(b(x - h)\big) + k$ or $y = a\sec\big(b(x - h)\big) + k$, the **companion curve** is the sinusoid you get by replacing $\csc$ with $\sin$ (or $\sec$ with $\cos$). Blitzer graphs every cosecant or secant from its companion, drawn dashed.
+
+The graph is made of separate U-shaped **branches** (Blitzer: "continuous portions"), each between two vertical asymptotes. The lowest point of a branch that opens up is a **local minimum**; the highest point of a branch that opens down is a **local maximum** (PC.1.1). Like tangent, secant and cosecant have **no amplitude** (Foerster).
+[/box]
+
+[box: Key idea]
+**Reciprocals, point by point.** Taking $\frac{1}{y}$ of the companion's heights:
+- where the companion equals $1$ or $-1$, so does the reciprocal (they touch there);
+- where the companion is small, the reciprocal is large, with the **same sign**;
+- where the companion is $0$, the reciprocal is undefined: a **vertical asymptote**;
+- a **maximum** of the companion becomes a **local minimum** of a branch opening up, and a **minimum** becomes a **local maximum** of a branch opening down.
+
+**The two basic curves** (Blitzer's boxes; Stewart):
+- $y = \csc x$: period $2\pi$; domain $x \ne n\pi$; range $(-\infty, -1] \cup [1, \infty)$; asymptotes $x = n\pi$; odd (origin symmetry); local minima $\left(\frac{\pi}{2} + 2n\pi, 1\right)$, local maxima $\left(\frac{3\pi}{2} + 2n\pi, -1\right)$.
+- $y = \sec x$: period $2\pi$; domain $x \ne \frac{\pi}{2} + n\pi$; range $(-\infty, -1] \cup [1, \infty)$; asymptotes $x = \frac{\pi}{2} + n\pi$; even ($y$-axis symmetry); local minima $(2n\pi, 1)$, local maxima $(\pi + 2n\pi, -1)$.
+
+Neither graph ever crosses the $x$-axis.
+[/box]
+
+[graph]
+title: csc x and its companion sin x
+x: -pi/2 to 5pi/2
+y: -3 to 3
+xstep: pi/2
+size: 2.7in
+y = csc x
+y = sin x [red, dashed]
+x = 0 [gray, dashed]
+x = pi [gray, dashed]
+x = 2pi [gray, dashed]
+[/graph]
+
+[graph]
+title: sec x and its companion cos x
+x: -pi to 2pi
+y: -3 to 3
+xstep: pi/2
+size: 2.7in
+y = sec x
+y = cos x [red, dashed]
+x = -pi/2 [gray, dashed]
+x = pi/2 [gray, dashed]
+x = 3pi/2 [gray, dashed]
+[/graph]
+
+[box: Key idea (continued)]
+**Graphing $y = a\csc\big(b(x - h)\big) + k$ or $y = a\sec\big(b(x - h)\big) + k$** (Blitzer's method):
+(1) Graph the companion sinusoid, dashed (PC.4.6): its midline is $y = k$ and its period is $\frac{2\pi}{b}$.
+(2) Draw an asymptote wherever the companion **crosses its midline** — where the $\sin$ or $\cos$ part is $0$.
+(3) At each maximum of the companion, draw a branch opening up from it; at each minimum, a branch opening down.
+(4) The range is $(-\infty, k - |a|] \cup [k + |a|, \infty)$, and the period is $\frac{2\pi}{b}$, the same as the companion's.
+[/box]
+
+[box gold: Asymptotes come from the midline, not the x-axis]
+When $k \ne 0$, the asymptotes are *not* at the companion's $x$-intercepts. In $y = \sec x + 1$ the companion $\cos x + 1$ touches the $x$-axis at $x = \pi$, but the asymptotes are where $\cos x = 0$: $x = \frac{\pi}{2} + n\pi$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.4.5 Graphs of Sine and Cosine and PC.4.6 Sinusoidal Transformations (the companion curves) and PC.4.4 (domains and ranges of $\sec$ and $\csc$). Leads to PC.4.10 Inverse Trigonometric Functions and to PC.5.1 Fundamental Trigonometric Identities, which use the reciprocal identities.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a cosecant from its sine).** Graph $y = 3\csc\frac{x}{2}$ and give its period, asymptotes, local extrema and range.
+
+[graph]
+x: -pi to 5pi
+y: -7 to 7
+xstep: pi
+size: 3in
+y = 3csc(x/2)
+y = 3sin(x/2) [red, dashed]
+x = 0 [gray, dashed]
+x = 2pi [gray, dashed]
+x = 4pi [gray, dashed]
+points (pi, 3) (3pi, -3)
+[/graph]
+
+- **Companion:** $y = 3\sin\frac{x}{2}$: amplitude $3$, period $\frac{2\pi}{1/2} = 4\pi$; zeros at $x = 0, 2\pi, 4\pi$; maximum $(\pi, 3)$, minimum $(3\pi, -3)$.
+- **Asymptotes:** at the companion's zeros, $x = 2n\pi$.
+- **Branches:** a branch opening up with local minimum $(\pi, 3)$, and one opening down with local maximum $(3\pi, -3)$. Period $4\pi$; range $(-\infty, -3] \cup [3, \infty)$.
+- **Check:** at $x = \frac{\pi}{3}$, $3\csc\frac{\pi}{6} = 3 \cdot 2 = 6$ — above $3$, on the upward branch ✓ (graph above)
+
+**Example B (a reflected secant).** Graph $y = -2\sec \pi x$ and give its asymptotes, local extrema and range.
+- **Companion:** $y = -2\cos\pi x$: period $\frac{2\pi}{\pi} = 2$; it starts at a minimum $(0, -2)$, crosses $0$ at $x = \frac{1}{2}$, has a maximum $(1, 2)$, crosses $0$ at $x = \frac{3}{2}$.
+- **Asymptotes:** $x = \frac{1}{2} + n$.
+- **Branches:** local maximum $(0, -2)$ on a branch opening *down*; local minimum $(1, 2)$ on a branch opening up; then repeat every $2$. Range $(-\infty, -2] \cup [2, \infty)$.
+- **Check:** at $x = \frac{1}{3}$, $-2\sec\frac{\pi}{3} = -2 \cdot 2 = -4$, below $-2$ on the downward branch ✓ (graph below)
+
+[graph]
+x: -1.5 to 2.5
+y: -6 to 6
+xstep: 0.5
+size: 2.5in
+y = -2sec(pi x)
+y = -2cos(pi x) [red, dashed]
+x = -0.5 [gray, dashed]
+x = 0.5 [gray, dashed]
+x = 1.5 [gray, dashed]
+points (0, -2) (1, 2) (2, -2)
+[/graph]
+
+**Example C (a shifted secant — the midline trap).** Find the asymptotes, local extrema and range of $y = \sec\left(x - \frac{\pi}{4}\right) + 1$.
+- **Companion:** $y = \cos\left(x - \frac{\pi}{4}\right) + 1$: midline $y = 1$, maximum $\left(\frac{\pi}{4}, 2\right)$, minimum $\left(\frac{5\pi}{4}, 0\right)$.
+- **Asymptotes:** where $\cos\left(x - \frac{\pi}{4}\right) = 0$: $x - \frac{\pi}{4} = \frac{\pi}{2} + n\pi$, so $x = \frac{3\pi}{4} + n\pi$. (The companion's $x$-intercept $\frac{5\pi}{4}$ is *not* an asymptote.)
+- **Branches:** local minimum $\left(\frac{\pi}{4}, 2\right)$, opening up; local maximum $\left(\frac{5\pi}{4}, 0\right)$, opening down. Range $(-\infty, 0] \cup [2, \infty)$.
+- **Check:** at $x = \frac{5\pi}{4}$, $\sec\pi + 1 = -1 + 1 = 0$ ✓
+
+**Example D (exact values and where a value occurs).** (i) Evaluate $\sec\frac{2\pi}{3}$ and $\csc\left(-\frac{\pi}{6}\right)$. (ii) Find every $x$ in $[0, 2\pi)$ with $\sec x = 2$.
+- **(i)** $\sec\frac{2\pi}{3} = \dfrac{1}{-1/2} = -2$; cosecant is odd, so $\csc\left(-\frac{\pi}{6}\right) = -\csc\frac{\pi}{6} = -\dfrac{1}{1/2} = -2$.
+- **(ii)** $\sec x = 2$ means $\cos x = \frac{1}{2}$: $x = \frac{\pi}{3}$ or $x = \frac{5\pi}{3}$.
+- **Check:** both lie on upward branches of $\sec x$ (where $\cos x > 0$): the branches centered at $0$ and $2\pi$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Confusing reciprocal with inverse.** $\sec x = \frac{1}{\cos x}$; it is not the inverse function $\cos^{-1}x$ (PC.4.10).
+- **Asymptotes at the companion's extrema.** Asymptotes go where the companion is $0$ (crosses its midline); its maxima and minima are where the branches *turn*.
+- **Branches opening the wrong way.** A companion maximum gives a branch opening up; a minimum gives one opening down.
+- **Shifted graphs.** With $k \ne 0$, use the midline crossings, not the $x$-intercepts (gold box).
+- **A range of $[-|a|, |a|]$.** That is the companion's range; the reciprocal's is everything *outside* it.
+[/box]
+
+Section 4. **Practice**
+
+(a) For $y = 4\csc 3x$, give the period, the asymptotes, the local extrema in one period and the range.
+(b) Graph two periods of $y = 2\sec\frac{x}{2}$, and list the asymptotes you drew.
+(c) For $y = \csc\left(x + \frac{\pi}{3}\right) - 2$, find the asymptotes, the local extrema in one period and the range.
+(d) The graph of $y = 3\cos 2x$ is shown. Use it to sketch $y = 3\sec 2x$, and give the asymptotes in $[0, \pi]$ and the local extrema.
+
+[graph]
+x: 0 to pi
+y: -4 to 4
+xstep: pi/4
+size: 2.6in
+y = 3cos(2x)
+[/graph]
+
+(e) Evaluate $\csc\frac{5\pi}{4}$, $\sec(-\pi)$ and $\sec\frac{7\pi}{6}$. Then find every $x$ in $[0, 2\pi)$ with $\csc x = 2$.
+(f) Is each function even, odd or neither? $y = \sec x$; $y = \csc x$; $y = x\csc x$.
+(g) The graph of $y = a\csc x + k$ has a local minimum at $\left(\frac{\pi}{2}, 3\right)$ and a local maximum at $\left(\frac{3\pi}{2}, -1\right)$. Find $a$ and $k$.
+(h) A searchlight on the ground $50$ m from a tall wall shines at an angle $\theta$ above the horizontal. The beam's length to the wall is $L = 50\sec\theta$. Find $L$ for $\theta = \frac{\pi}{4}$ and $\theta = \frac{\pi}{3}$. What happens to $L$ as $\theta$ approaches $\frac{\pi}{2}$, and why?
+
+Answer Key
+
+4. (a) Period $\frac{2\pi}{3}$. Asymptotes where $\sin 3x = 0$: $x = \frac{n\pi}{3}$. Companion $4\sin 3x$ has maximum $\left(\frac{\pi}{6}, 4\right)$ and minimum $\left(\frac{\pi}{2}, -4\right)$, so the local minimum is $\left(\frac{\pi}{6}, 4\right)$ and the local maximum $\left(\frac{\pi}{2}, -4\right)$. Range $(-\infty, -4] \cup [4, \infty)$.
+  (b) Companion $2\cos\frac{x}{2}$, period $4\pi$. Asymptotes where $\cos\frac{x}{2} = 0$: $x = \pi + 2n\pi$ — drawn at $x = -\pi$, $\pi$, $3\pi$, $5\pi$ for the two periods from $-\pi$ to $7\pi$. Local minima $(0, 2)$ and $(4\pi, 2)$; local maxima $(2\pi, -2)$ and $(6\pi, -2)$.
+[graph]
+x: -pi to 7pi
+y: -6 to 6
+xstep: pi
+size: small
+y = 2sec(x/2)
+y = 2cos(x/2) [red, dashed]
+x = -pi [gray, dashed]
+x = pi [gray, dashed]
+x = 3pi [gray, dashed]
+x = 5pi [gray, dashed]
+x = 7pi [gray, dashed]
+[/graph]
+  (c) Asymptotes where $\sin\left(x + \frac{\pi}{3}\right) = 0$: $x = -\frac{\pi}{3} + n\pi$. Companion maximum at $x + \frac{\pi}{3} = \frac{\pi}{2}$: local minimum $\left(\frac{\pi}{6}, -1\right)$. Companion minimum at $x + \frac{\pi}{3} = \frac{3\pi}{2}$: local maximum $\left(\frac{7\pi}{6}, -3\right)$. Range $(-\infty, -3] \cup [-1, \infty)$.
+  (d) The cosine crosses $0$ at $x = \frac{\pi}{4}$ and $\frac{3\pi}{4}$: those are the asymptotes. Its maxima $(0, 3)$ and $(\pi, 3)$ become local minima of upward branches; its minimum $\left(\frac{\pi}{2}, -3\right)$ becomes the local maximum of a downward branch.
+  (e) $\csc\frac{5\pi}{4} = \frac{1}{-\sqrt{2}/2} = -\sqrt{2}$; $\sec(-\pi) = \frac{1}{-1} = -1$; $\sec\frac{7\pi}{6} = \frac{1}{-\sqrt{3}/2} = -\frac{2\sqrt{3}}{3}$. $\csc x = 2$ means $\sin x = \frac{1}{2}$: $x = \frac{\pi}{6}$ and $\frac{5\pi}{6}$.
+  (f) $\sec x$: even. $\csc x$: odd. $x\csc x$: $(-x)\csc(-x) = (-x)(-\csc x) = x\csc x$, so even.
+  (g) The companion $a\sin x + k$ has maximum $3$ at $\frac{\pi}{2}$ and minimum $-1$ at $\frac{3\pi}{2}$, so $k = \frac{3 + (-1)}{2} = 1$ and $a = 3 - 1 = 2$. **Answer:** $y = 2\csc x + 1$.
+  (h) $L = 50\sec\frac{\pi}{4} = 50\sqrt{2} \approx 70.7$ m; $L = 50\sec\frac{\pi}{3} = 100$ m. As $\theta \to \frac{\pi}{2}$, $\cos\theta \to 0$, so $L = \frac{50}{\cos\theta}$ grows without bound: the beam turns parallel to the wall and never reaches it — the asymptote of $\sec\theta$ at $\frac{\pi}{2}$.

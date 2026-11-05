@@ -1,0 +1,136 @@
+CA.2.4 — Estimating Derivatives from Tables and Graphs
+Calculus AB · Unit 2: Differentiation: Definition and Basic Rules · Demana-Calc §3.2 · Demana-Calc §3.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.2.4, map: calculus-ab, unit: 2, title: Estimating Derivatives from Tables and Graphs, sources: Demana-Calc §3.2 (pp. 111–112 numerical derivatives); Demana-Calc §3.1 (pp. 103–104 slopes from data), standards: AP Calculus AB 2.3 Estimating Derivatives of a Function at a Point, prereqs: CA.2.2, next: CA.2.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The derivative $f'(a)$ is a limit of secant slopes (CA.2.2). When $f$ is known only from a **data table**, a graph, or a calculator, we cannot take the limit, so we **estimate** $f'(a)$ with the slope of one secant through nearby points.
+
+A **one-sided difference quotient** uses $a$ and one point on one side: $\dfrac{f(a + h) - f(a)}{h}$.
+
+The **symmetric difference quotient** uses two points on opposite sides of $a$, the same distance $h$ away: $\dfrac{f(a + h) - f(a - h)}{2h}$. Its denominator is the full width $2h$.
+
+The **numerical derivative** of $f$ at $a$ is the symmetric difference quotient with $h = 0.001$; Demana writes it $\text{NDER}(f(x), a)$. Calculators call it nDeriv or show it as $\frac{d}{dx}(f(x))\big|_{x = a}$, but it is an approximation, not the derivative.
+[/box]
+
+[box: Key idea]
+Every estimate of $f'(a)$ is a secant slope, $\dfrac{\text{change in output}}{\text{change in input}}$, through points as close to $a$ as the information allows.
+
+**From a table** (the inputs may be unevenly spaced):
+(1) If $a$ lies between two listed inputs, use those two: $f'(a) \approx \dfrac{f(b) - f(c)}{b - c}$ with $c < a < b$ the nearest entries.
+(2) If $a$ is itself listed, use the nearest entries on both sides of it. When they are the same distance from $a$, this is the symmetric difference quotient.
+(3) Give units: output units per input unit.
+
+**From a formula, by hand or calculator:** use the symmetric difference quotient with a small $h$. For the same $h$ it is usually much closer to $f'(a)$ than a one-sided quotient (Demana Figure 3.16), which is why calculators use it:
+$$\text{NDER}(f(x), a) = \frac{f(a + 0.001) - f(a - 0.001)}{0.002}$$
+
+**From a graph:** sketch (or use the drawn) tangent line at $(a, f(a))$, read two points on the tangent that sit on grid corners, and compute rise over run.
+[/box]
+
+[box gold: A numerical derivative can be fooled]
+NDER returns a number even where $f'(a)$ does not exist. At a corner the two sides cancel: $\text{NDER}(|x|, 0) = \frac{0.001 - 0.001}{0.002} = 0$, yet $|x|$ has no derivative at $0$. Look at the graph before you trust the number.
+[/box]
+
+[box gray: Connections]
+Builds on CA.2.2 The Derivative at a Point (the derivative as a limit of secant slopes).
+Leads to CA.2.5 Differentiability and Continuity, where corners like the one above are studied, and to CA.4.1 Interpreting the Derivative in Context, where estimates from data get units and meaning.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (from a table with uneven spacing).** Water drains from a tank. The table gives the volume $W(t)$, in gallons, after $t$ minutes. Estimate $W'(7)$ and $W'(5)$, and say what $W'(7)$ means.
+
+| $t$ (min) | $0$ | $2$ | $5$ | $9$ | $12$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $W(t)$ (gal) | $120$ | $112$ | $103$ | $95$ | $91$ |
+
+- **$t = 7$ is between $5$ and $9$:**
+  $$W'(7) \approx \frac{W(9) - W(5)}{9 - 5} = \frac{95 - 103}{4} = -2 \text{ gal/min}$$
+- **$t = 5$ is listed, so use its neighbors $2$ and $9$:**
+  $$W'(5) \approx \frac{W(9) - W(2)}{9 - 2} = \frac{95 - 112}{7} = -\frac{17}{7} \approx -2.43 \text{ gal/min}$$
+- **Meaning:** at $t = 7$ minutes the volume is decreasing at about $2$ gallons per minute.
+- **Check:** the volume falls throughout the table, so negative estimates make sense, and each denominator is a difference of $t$-values, not a count of columns ✓
+
+**Example B (one-sided vs. symmetric).** For $f(x) = x^3$, estimate $f'(1)$ with $h = 0.1$ both ways, and compare with the exact value.
+- **One-sided:** $\dfrac{f(1.1) - f(1)}{0.1} = \dfrac{1.331 - 1}{0.1} = 3.31$.
+- **Symmetric:** $\dfrac{f(1.1) - f(0.9)}{0.2} = \dfrac{1.331 - 0.729}{0.2} = 3.01$.
+- **Exact:** from the definition, $\frac{(1 + h)^3 - 1}{h} = 3 + 3h + h^2 \to 3$, so $f'(1) = 3$.
+- **Check:** the symmetric estimate is off by $0.01$, the one-sided estimate by $0.31$, so the symmetric quotient is far better for the same $h$ ✓
+
+**Example C (the numerical derivative, and where it fails).** (i) Compute $\text{NDER}(\sqrt{x}, 4)$. (ii) Compute $\text{NDER}(|x - 2|, 2)$. Is either function not differentiable at the point?
+- **(i)** $\dfrac{\sqrt{4.001} - \sqrt{3.999}}{0.002} \approx \dfrac{2.000250 - 1.999750}{0.002} \approx 0.25000$, matching the exact $f'(4) = \frac{1}{4}$ from CA.2.1.
+- **(ii)** $\dfrac{|0.001| - |{-0.001}|}{0.002} = \dfrac{0}{0.002} = 0$.
+- **Look at the graph in (ii):** $y = |x - 2|$ is a V with its corner at $(2, 0)$; the slope is $-1$ just left of $2$ and $+1$ just right of $2$, so no single tangent exists and $f'(2)$ does not exist. NDER averaged the two slopes and reported $0$.
+- **Check:** one-sided quotients at $x = 2$: $\frac{|0.001|}{0.001} = 1$ and $\frac{|{-0.001}|}{-0.001} = -1$ disagree, confirming the corner ✓
+
+**Example D (from a graph).** The graph of $f$ and its tangent line at $P(2, 3)$ are shown. Estimate $f'(2)$.
+
+[graph]
+x: -1 to 6
+y: -1 to 6
+size: small
+y = 4 - x^2/4 [navy, label: $f$]
+y = -x + 5 [red, label: tangent]
+point P (2, 3)
+[/graph]
+
+- **Two grid points on the tangent:** $(0, 5)$ and $(5, 0)$.
+- **Rise over run:** $\dfrac{0 - 5}{5 - 0} = -1$, so $f'(2) \approx -1$.
+- **Check:** the curve drawn is $f(x) = 4 - \frac{x^2}{4}$; since $f(2 + h) - f(2) = -h - \frac{h^2}{4}$, its difference quotient at $2$ is $-1 - \frac{h}{4} \to -1$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using points that do not bracket $a$.** To estimate $W'(7)$, use $t = 5$ and $t = 9$, the entries on either side of $7$, not $9$ and $12$.
+- **Dividing by the number of steps.** With uneven spacing the denominator is the difference of the input values: $9 - 5 = 4$, not $1$.
+- **Halving the wrong thing.** The symmetric quotient divides by $2h$, the full distance between $a - h$ and $a + h$.
+- **Reading the height instead of the slope.** On a graph, $f'(a)$ is the slope of the tangent at $a$, not the $y$-value $f(a)$.
+- **Trusting NDER at a corner or a break.** A calculator's numerical derivative can report a value where the derivative does not exist; check the graph.
+[/box]
+
+Section 4. **Practice**
+
+Show the quotient you use; include units in (a), (b) and (g).
+A cake cools on a counter. Its temperature $T(t)$, in °F, after $t$ minutes is given in the table. Use it for (a) and (b).
+
+| $t$ (min) | $0$ | $4$ | $10$ | $15$ | $20$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $T(t)$ (°F) | $350$ | $290$ | $220$ | $180$ | $152$ |
+
+(a) Estimate $T'(12)$ and explain its meaning.
+(b) Estimate $T'(15)$ using the entries on both sides of $t = 15$.
+(c) For $f(x) = \dfrac{1}{x}$, estimate $f'(2)$ with $h = 0.1$ using a one-sided quotient and the symmetric quotient. The exact value is $f'(2) = -\frac{1}{4}$; which estimate is closer?
+(d) Compute $\text{NDER}(x^3 - 2x, 1)$ by hand to six decimal places.
+(e) The graph of $f$ and its tangent line at $x = 2$ are shown. Estimate $f'(2)$.
+
+[graph]
+x: 0 to 6
+y: 0 to 7
+size: small
+y = 6/x for x >= 0.86 [navy, label: $f$]
+y = -1.5x + 6 [red, label: tangent]
+point (2, 3)
+[/graph]
+
+(f) A calculator reports $\text{NDER}(|x + 1|, -1) = 0$. Is $y = |x + 1|$ differentiable at $x = -1$? Explain with one-sided quotients.
+(g) A car's distance $d(t)$, in meters, from a stop sign is recorded. Estimate the car's velocity $d'(6)$ and explain what it means.
+
+| $t$ (sec) | $0$ | $3$ | $5$ | $8$ | $10$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $d(t)$ (m) | $0$ | $21$ | $40$ | $75$ | $100$ |
+
+Answer Key
+
+4. (a) $12$ lies between $10$ and $15$: $T'(12) \approx \dfrac{180 - 220}{15 - 10} = \dfrac{-40}{5} = -8$. **Answer:** about $-8$ °F per minute: at $t = 12$ the cake is cooling at about $8$ degrees per minute.
+  (b) Neighbors $10$ and $20$: $T'(15) \approx \dfrac{152 - 220}{20 - 10} = -6.8$. **Answer:** about $-6.8$ °F per minute.
+  (c) One-sided: $\dfrac{\frac{1}{2.1} - \frac{1}{2}}{0.1} \approx \dfrac{0.476190 - 0.5}{0.1} \approx -0.2381$. Symmetric: $\dfrac{\frac{1}{2.1} - \frac{1}{1.9}}{0.2} \approx \dfrac{0.476190 - 0.526316}{0.2} \approx -0.2506$.
+  **Answer:** the symmetric estimate, $-0.2506$, is closer to $-0.25$ (error about $0.0006$ vs. $0.0119$).
+  (d) $f(1.001) = 1.003003001 - 2.002 = -0.998996999$ and $f(0.999) = 0.997002999 - 1.998 = -1.000997001$.
+  $$\frac{-0.998996999 - (-1.000997001)}{0.002} = \frac{0.002000002}{0.002} = 1.000001$$
+  **Answer:** $1.000001$ (the exact value is $f'(1) = 3(1)^2 - 2 = 1$).
+  (e) Grid points on the tangent: $(0, 6)$ and $(4, 0)$. Slope $\dfrac{0 - 6}{4 - 0} = -\dfrac{3}{2}$. **Answer:** $f'(2) \approx -1.5$
+  (f) Right side: $\dfrac{|{-1} + h + 1| - 0}{h} = \dfrac{|h|}{h} = 1$ for $h > 0$; left side: $\dfrac{|h|}{h} = -1$ for $h < 0$. The one-sided slopes differ, so the graph has a corner at $(-1, 0)$.
+  **Answer:** no; $y = |x + 1|$ is not differentiable at $x = -1$, and NDER's $0$ is just the average of $-1$ and $1$.
+  (g) $6$ lies between $5$ and $8$: $d'(6) \approx \dfrac{75 - 40}{8 - 5} = \dfrac{35}{3} \approx 11.7$. **Answer:** about $11.7$ m/sec: at $t = 6$ seconds the car is moving away from the stop sign at about $11.7$ meters per second.

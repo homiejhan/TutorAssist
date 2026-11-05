@@ -1,0 +1,117 @@
+CA.11.5 — Newton's Method
+Calculus BC · Unit 11: Beyond AP · Demana-Calc §5.5 · Stewart-ET §4.8
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.11.5, map: calculus-bc, unit: 11, title: Newton's Method, sources: Demana-Calc §5.5 (pp. 244–245); Stewart-ET §4.8 (pp. 351–353), standards: — beyond AP (no CED topic), prereqs: CA.4.5, next: CA.11.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **root** of an equation $f(x) = 0$ — also called a **zero** of $f$ — is a number $r$ with $f(r) = 0$; it is an $x$-intercept of $y = f(x)$.
+**Newton's method** (Stewart: "also called the **Newton-Raphson method**") approximates a root by repeatedly replacing the curve with its tangent line (its linearization, CA.4.5) and taking the tangent line's $x$-intercept.
+The **first approximation** (or initial estimate) $x_1$ is a starting guess, often read from a graph. The method produces a **sequence** of approximations $x_1, x_2, x_3, \ldots$; if they get closer and closer to $r$, the sequence **converges** to $r$, written $\lim_{n \to \infty} x_n = r$.
+A process that repeats the same step, feeding each output back in as the next input, is **iterative**.
+[/box]
+
+[box: Key idea]
+**Where the formula comes from.** The tangent line at $(x_n, f(x_n))$ is $y - f(x_n) = f'(x_n)(x - x_n)$. It crosses the $x$-axis where $y = 0$: $0 - f(x_n) = f'(x_n)(x - x_n)$. If $f'(x_n) \ne 0$, solving for $x$ gives the next approximation.
+**Procedure for Newton's Method** (Demana):
+(1) Guess a first approximation to a solution of the equation $f(x) = 0$. A graph of $y = f(x)$ may help.
+(2) Use the first approximation to get a second, the second to get a third, and so on, using the formula
+  $$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}.$$
+(3) **Stop** when successive approximations $x_n$ and $x_{n+1}$ agree to the number of decimal places you need (Stewart's rule of thumb). Then check by substituting into $f$.
+**When Newton's method fails** (Demana: "Newton's Method May Fail"):
+- If $f'(x_n) = 0$, the tangent is horizontal and has no $x$-intercept: choose a new starting point.
+- If $f'(x_n)$ is close to $0$, the next approximation can land far away — even outside the domain of $f$ (Stewart's Figure 4).
+- The approximations can **oscillate**, going back and forth between two values forever.
+- The method can converge to a **different root** from the one you wanted if $x_1$ is not close enough.
+[/box]
+
+The graph shows one step for $f(x) = x^2 - 5$: the tangent line at $x_1 = 2$ crosses the axis at $x_2 = 2.25$, already close to the root $r = \sqrt{5}$.
+
+[graph]
+x: 1 to 3
+xstep: 1
+y: -2 to 4
+size: small
+y = x^2 - 5 [label: $y = x^2 - 5$]
+tangent y = x^2 - 5 at x = 2 [red]
+point (2, -1)
+point (2.25, 0)
+text (1.85, 0.4) $x_1$
+text (2.4, -0.45) $x_2$
+x = 2 [dotted, gray]
+[/graph]
+
+[box gold: A good first guess matters]
+Newton's method does not choose a root for you. Start close to the root you want — read $x_1$ from a graph or from a sign change of $f$ — and avoid any $x_1$ where $f'(x_1) = 0$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.4.5 Local Linearity and Linearization (each step is the zero of a linearization) and CA.11.4 Differentials and Error Estimation.
+Leads to CA.11.6 Other Indeterminate Forms (next on the map), to solving the equations that optimization and intersection problems produce (CA.5.10, CA.8.4), and to sequences and their limits in Unit 10.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a square root).** Use Newton's method to approximate $\sqrt{5}$ to six decimal places, starting from $x_1 = 2$.
+- **Turn it into a root problem:** $\sqrt{5}$ is the positive root of $f(x) = x^2 - 5$, with $f'(x) = 2x$.
+- **Formula:**
+  $$x_{n+1} = x_n - \frac{x_n^2 - 5}{2x_n} = \frac{1}{2}\left(x_n + \frac{5}{x_n}\right)$$
+- **Iterate:** $x_2 = \tfrac{1}{2}(2 + 2.5) = 2.25$, then $x_3 = \tfrac{1}{2}\left(2.25 + \tfrac{5}{2.25}\right) \approx 2.2361111$, then $x_4 \approx 2.2360680$, then $x_5 \approx 2.2360680$.
+- **Stop:** $x_4$ and $x_5$ agree to seven decimal places, so $\sqrt{5} \approx 2.236068$.
+- **Check:** $2.236068^2 = 5.0000001$ ✓
+
+**Example B (where two graphs meet).** Find, to six decimal places, the $x$-coordinate where $y = e^x$ and $y = 3 - x$ intersect.
+- **Set up:** the graphs meet where $e^x = 3 - x$, that is, where $f(x) = e^x + x - 3 = 0$. Since $f(0) = -2 < 0$ and $f(1) = e - 2 > 0$, there is a root between $0$ and $1$; start with $x_1 = 1$.
+- **Derivative and formula:** $f'(x) = e^x + 1$, so $x_{n+1} = x_n - \dfrac{e^{x_n} + x_n - 3}{e^{x_n} + 1}$.
+- **Iterate:**
+
+| $n$ | $x_n$ | $f(x_n)$ | $f'(x_n)$ |
+|:---:|:-----:|:--------:|:---------:|
+| $1$ | $1$ | $0.718282$ | $3.718282$ |
+| $2$ | $0.806824$ | $0.047605$ | $3.240781$ |
+| $3$ | $0.792135$ | $0.000241$ | $3.208106$ |
+| $4$ | $0.792060$ | $0.000000$ | $3.207940$ |
+
+- **Answer:** $x_4$ and $x_5$ both round to $0.792060$, so the graphs meet at $x \approx 0.792060$.
+- **Check:** $e^{0.792060} \approx 2.207940$ and $3 - 0.792060 = 2.207940$ ✓
+
+**Example C (the method fails, then succeeds).** Let $f(x) = x^3 - 5x$, with $f'(x) = 3x^2 - 5$. Try $x_1 = 1$, then $x_1 = 2$.
+- **From $x_1 = 1$:** $x_2 = 1 - \dfrac{1 - 5}{3 - 5} = 1 - 2 = -1$, then $x_3 = -1 - \dfrac{-1 + 5}{3 - 5} = -1 + 2 = 1$. The approximations **oscillate** $1, -1, 1, -1, \ldots$ and never approach a root.
+- **Why:** the tangent at $x = 1$ and the tangent at $x = -1$ each cross the axis at the other point; by symmetry ($f$ is odd), the cycle repeats.
+- **A second trap:** $x_1 = \sqrt{5/3} \approx 1.29$ makes $f'(x_1) = 0$, so $x_2$ does not exist.
+- **From $x_1 = 2$:** $x_2 = 2 - \dfrac{8 - 10}{12 - 5} = 2 + \dfrac{2}{7} \approx 2.285714$, then $x_3 \approx 2.237640$, $x_4 \approx 2.236070$, $x_5 \approx 2.236068$ — converging to the root $\sqrt{5}$ of $x^3 - 5x = x(x^2 - 5)$.
+- **Check:** the roots are $0$ and $\pm\sqrt{5} \approx \pm 2.236068$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Subtracting the wrong quotient.** The step is $x_n - \dfrac{f(x_n)}{f'(x_n)}$ — value over slope — not $\dfrac{f'(x_n)}{f(x_n)}$ and not $x_n + \ldots$.
+- **Forgetting to rewrite the equation as $f(x) = 0$.** To solve $e^x = 3 - x$, use $f(x) = e^x + x - 3$; to find $\sqrt[3]{10}$, use $f(x) = x^3 - 10$.
+- **Rounding too early.** Keep at least two more decimal places in each $x_n$ than the answer needs; rounding $x_2$ to $2.2$ in Example A throws away the method's speed.
+- **Starting where $f'$ is zero or tiny.** The tangent is (nearly) flat, so $x_2$ is undefined or far away. Move $x_1$.
+- **Trusting convergence without a check.** The iterates may oscillate or settle on a different root. Substitute the final value into $f$ and confirm it is the root you wanted.
+[/box]
+
+Section 4. **Practice**
+
+Use Newton's method. Round answers to six decimal places unless told otherwise.
+(a) Starting with $x_1 = 3$, find the third approximation $x_3$ to the root of $x^3 - 2x - 20 = 0$.
+(b) Write Newton's formula for approximating $\sqrt[3]{10}$ as a root of $x^3 - 10 = 0$, and use it with $x_1 = 2$ to find $\sqrt[3]{10}$.
+(c) Find the positive root of $x^4 = x + 3$, starting with $x_1 = 1.5$.
+(d) Find the positive solution of $\sin x = \dfrac{x}{2}$, starting with $x_1 = 2$.
+(e) Explain why $x_1 = 1$ cannot be used to find the root of $f(x) = x^3 - 3x + 5$. Then find the root, starting with $x_1 = -2$.
+(f) Show that for $f(x) = \sqrt[3]{x}$, Newton's formula becomes $x_{n+1} = -2x_n$. What happens to the approximations for any $x_1 \ne 0$?
+(g) The equation $x^3 - x = 0$ has roots $-1$, $0$ and $1$. Starting with $x_1 = 0.5$, find $x_2$. Which root do the approximations reach?
+(h) A wooden ball of radius $1$ m floats in water. Its density is $0.6$ of the water's, and the depth $h$ (in m) to which it sinks satisfies $h^3 - 3h^2 + 2.4 = 0$ with $0 < h < 2$. Find $h$ to four decimal places, starting with $h_1 = 1$.
+
+Answer Key
+
+4. (a) $f'(x) = 3x^2 - 2$. $x_2 = 3 - \dfrac{27 - 6 - 20}{27 - 2} = 3 - \dfrac{1}{25} = 2.96$. $f(2.96) = 25.934336 - 5.92 - 20 = 0.014336$ and $f'(2.96) = 24.2848$, so $x_3 = 2.96 - \dfrac{0.014336}{24.2848}$. **Answer:** $x_3 \approx 2.959410$
+  (b) $x_{n+1} = x_n - \dfrac{x_n^3 - 10}{3x_n^2} = \dfrac{1}{3}\left(2x_n + \dfrac{10}{x_n^2}\right)$. $x_2 \approx 2.166667$, $x_3 \approx 2.154504$, $x_4 \approx 2.154435$, $x_5 \approx 2.154435$. **Answer:** $\sqrt[3]{10} \approx 2.154435$
+  (c) $f(x) = x^4 - x - 3$, $f'(x) = 4x^3 - 1$. $x_2 = 1.5 - \dfrac{5.0625 - 4.5}{13.5 - 1} = 1.455$, $x_3 \approx 1.452633$, $x_4 \approx 1.452627$, $x_5 \approx 1.452627$. **Answer:** $x \approx 1.452627$
+  (d) $f(x) = \sin x - \tfrac{x}{2}$, $f'(x) = \cos x - \tfrac{1}{2}$. $x_2 \approx 1.900996$, $x_3 \approx 1.895512$, $x_4 \approx 1.895494$, $x_5 \approx 1.895494$. **Answer:** $x \approx 1.895494$
+  (e) $f'(x) = 3x^2 - 3$, so $f'(1) = 0$: the tangent at $x = 1$ is horizontal and never meets the $x$-axis, so $x_2$ is undefined. From $x_1 = -2$: $x_2 = -2 - \dfrac{3}{9} \approx -2.333333$, $x_3 \approx -2.280556$, $x_4 \approx -2.279020$, $x_5 \approx -2.279019$, $x_6 \approx -2.279019$. **Answer:** $x \approx -2.279019$
+  (f) $f'(x) = \tfrac{1}{3}x^{-2/3}$, so $\dfrac{f(x_n)}{f'(x_n)} = \dfrac{x_n^{1/3}}{\frac{1}{3}x_n^{-2/3}} = 3x_n$ and $x_{n+1} = x_n - 3x_n = -2x_n$. **Answer:** each approximation is $-2$ times the last ($1, -2, 4, -8, \ldots$): they alternate in sign and double in size, so they move *away* from the root $0$ and the method fails. (The cube root has a vertical tangent at $0$.)
+  (g) $f(0.5) = 0.125 - 0.5 = -0.375$ and $f'(0.5) = 3(0.25) - 1 = -0.25$, so $x_2 = 0.5 - \dfrac{-0.375}{-0.25} = 0.5 - 1.5 = -1$. Since $f(-1) = 0$, every later $x_n$ is $-1$. **Answer:** $x_2 = -1$; the method lands on the root $-1$, not on $0$ or $1$, which are closer to the start — the "different root" failure.
+  (h) $f(h) = h^3 - 3h^2 + 2.4$, $f'(h) = 3h^2 - 6h$. $h_2 = 1 - \dfrac{0.4}{-3} \approx 1.133333$, $h_3 \approx 1.134138$, $h_4 \approx 1.134138$. Check: $f(1.134138) \approx 0.0000$ ✓. **Answer:** $h \approx 1.1341$ m

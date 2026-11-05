@@ -1,0 +1,90 @@
+A2.4.3 — Synthetic Division and Synthetic Substitution
+Algebra II · Unit 4: Polynomial Functions · Foerster-AT §10-4 · Blakely-ACA §3.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.4.3, map: algebra-2, unit: 4, title: Synthetic Division and Synthetic Substitution, sources: Foerster-AT §10-4 (pp. 530–533); Blakely-ACA §3.6, standards: AP Precalculus 1.11; SAT S6 Equivalent expressions; TEKS 2A.7C, prereqs: A1.8.6, next: A2.4.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **polynomial** $P(x) = a_n x^n + \dots + a_1 x + a_0$ has **coefficients** $a_n, \dots, a_0$ and **degree** $n$. Dividing $P(x)$ by a **divisor** $x - c$ gives a **quotient** $Q(x)$ (degree one less than $P$) and a **remainder** $R$ (a number), related by the **division identity**
+$$P(x) = (x - c)\,Q(x) + R.$$
+Writing a polynomial as $\big((a_3 x + a_2)x + a_1\big)x + a_0$ puts it in **nested form** (Foerster). **Synthetic substitution** is Foerster's name for the quick scheme that evaluates $P(c)$ from the coefficients; because its numbers are also the quotient and remainder of $P(x) \div (x - c)$, the same scheme is called **synthetic division** (Blakely). Foerster writes the substituted number as $b$; this lesson and the map write $c$. A **placeholder zero** stands in for a missing power of $x$.
+[/box]
+
+[box: Key idea]
+Factor $x$ out of everything but the constant, again and again: $2x^3 - 5x^2 + 3x - 7 = \big((2x - 5)x + 3\big)x - 7$. To evaluate at $x = c$, start with the leading coefficient and repeat one pair of steps — **multiply by $c$, then add the next coefficient** — until the constant has been added. Laid out on paper (Foerster's arrangement):
+(1) Write $c$ at the left and the coefficients of $P(x)$ in order of decreasing power, with a $0$ for every missing power.
+(2) Bring down the first coefficient.
+(3) Multiply the number just written by $c$; write the product under the next coefficient; add the column. Repeat until the last column is added.
+(4) The **last number** in the bottom row is $P(c)$. It is also the **remainder** $R$ when $P(x)$ is divided by $x - c$.
+(5) The **other numbers** in the bottom row are the coefficients of the **quotient** $Q(x)$, starting one degree below $P(x)$.
+So one table does two jobs: it evaluates $P(c)$, and it writes $P(x) = (x - c)\,Q(x) + R$. (Why the last number is both $P(c)$ and $R$ is the Remainder Theorem — the next lesson.)
+[/box]
+
+[box gold: Which number goes in the corner]
+The corner holds $c$, the number that makes the divisor zero: dividing by $x - 3$ uses $3$; dividing by $x + 3$ uses $-3$ (Blakely: "change the sign of the constant term"). Synthetic division works **only** for a divisor of the form $x - c$. For a divisor like $2x - 1$, use long division (Algebra I), or divide by $x - \tfrac12$ and then divide the quotient by $2$ (Blakely §3.6 Example 2).
+[/box]
+
+[box gray: Connections]
+Builds on A1.8.6 Dividing Polynomials (long division; synthetic division is its shortcut for linear divisors). Leads to A2.4.4 The Remainder and Factor Theorems, which explain why the last number is $P(c)$ and turn a zero remainder into a factor, and to A2.4.5 The Rational Root Theorem and A2.4.8 Graphing Polynomial Functions, which use synthetic substitution to test zeros and to tabulate points quickly.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (synthetic substitution).** Find $P(3)$ for $P(x) = 2x^3 - 5x^2 + 3x - 7$.
+- **Set up:** $c = 3$; coefficients $2,\ -5,\ 3,\ -7$ (no powers missing).
+- **Run the scheme** (bring down $2$; then multiply by $3$ and add, three times):
+
+| $3$ | $2$ | $-5$ | $3$ | $-7$ |
+| | | $6$ | $3$ | $18$ |
+| | $2$ | $1$ | $6$ | $11$ |
+
+- **Read off:** $2 \cdot 3 = 6$, $-5 + 6 = 1$; $1 \cdot 3 = 3$, $3 + 3 = 6$; $6 \cdot 3 = 18$, $-7 + 18 = 11$. So $P(3) = 11$.
+- **Check** by direct substitution: $2(27) - 5(9) + 3(3) - 7 = 54 - 45 + 9 - 7 = 11 \checkmark$
+
+**Example B (the same table read as a division).** Divide $2x^3 - 5x^2 + 3x - 7$ by $x - 3$ and write the division identity.
+- **Reuse Example A's bottom row:** $2,\ 1,\ 6 \mid 11$. The first three numbers are the coefficients of a degree-2 quotient, $Q(x) = 2x^2 + x + 6$; the last is the remainder, $R = 11$ — the same number as $P(3)$.
+- **Answer:** $2x^3 - 5x^2 + 3x - 7 = (x - 3)(2x^2 + x + 6) + 11$
+- **Check** by multiplying out: $(x - 3)(2x^2 + x + 6) = 2x^3 + x^2 + 6x - 6x^2 - 3x - 18 = 2x^3 - 5x^2 + 3x - 18$, and $-18 + 11 = -7 \checkmark$
+
+**Example C (divisor $x + 3$, missing term).** Divide $x^4 - 2x^2 + 5x - 1$ by $x + 3$.
+- **Corner number and coefficients:** $x + 3 = x - (-3)$, so $c = -3$; there is no $x^3$ term, so the row is $1,\ 0,\ -2,\ 5,\ -1$.
+- **Run the scheme:**
+
+| $-3$ | $1$ | $0$ | $-2$ | $5$ | $-1$ |
+| | | $-3$ | $9$ | $-21$ | $48$ |
+| | $1$ | $-3$ | $7$ | $-16$ | $47$ |
+
+- **Answer:** $Q(x) = x^3 - 3x^2 + 7x - 16$, $R = 47$; that is, $x^4 - 2x^2 + 5x - 1 = (x + 3)(x^3 - 3x^2 + 7x - 16) + 47$.
+- **Check** via the value: $P(-3) = 81 - 18 - 15 - 1 = 47 = R \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Wrong sign in the corner.** Dividing by $x + 3$ uses $c = -3$, not $3$: the corner holds the value that makes the divisor zero.
+- **Skipping a missing power.** $x^4 - 2x^2 + 5x - 1$ needs the row $1, 0, -2, 5, -1$. Leave out the $0$ and every later column is wrong.
+- **Subtracting instead of adding.** Long division subtracts; synthetic division *adds*, because the sign change is already built into $c$.
+- **Misreading the bottom row.** The last number is the remainder, not a coefficient, and the quotient starts one degree below the dividend: a cubic divided by $x - c$ gives a quadratic quotient.
+- **Using a divisor that is not $x - c$.** Synthetic division needs a first-degree divisor with leading coefficient $1$ (Blakely). For $2x - 1$, divide by $x - \tfrac12$ and then divide the quotient by $2$ — or long-divide.
+[/box]
+
+Section 4. **Practice**
+
+Use synthetic substitution or synthetic division as directed. Show the completed table for each.
+(a) Find $P(2)$ for $P(x) = x^3 + 3x^2 - 4x - 5$.
+(b) Find $P(-1)$ for $P(x) = 2x^4 - x^3 + 3x - 8$.
+(c) Divide $x^3 - 7x + 6$ by $x - 2$ and write the result as $(x - 2)Q(x) + R$.
+(d) Divide $3x^3 + 2x^2 - 5x + 4$ by $x + 1$.
+(e) Divide $2x^4 - 3x^2 + x - 10$ by $x - 2$.
+(f) Write $P(x) = x^3 - 2x^2 - 9x + 4$ in the form $(x + 2)Q(x) + R$, and state the value of $P(-2)$ without any further computation.
+(g) When $P(x) = x^3 + kx^2 - 3x + 2$ is divided by $x - 2$, the remainder is $12$. Find $k$.
+
+Answer Key
+
+4. (a) $c = 2$; row $1, 3, -4, -5$. Bring down $1$; $2 \to 5$; $10 \to 6$; $12 \to 7$. Bottom row $1, 5, 6 \mid 7$. **Answer:** $P(2) = 7$. Check: $8 + 12 - 8 - 5 = 7 \checkmark$
+  (b) $c = -1$; row $2, -1, 0, 3, -8$ (placeholder for $x^2$). Bring down $2$; $-2 \to -3$; $3 \to 3$; $-3 \to 0$; $0 \to -8$. Bottom row $2, -3, 3, 0 \mid -8$. **Answer:** $P(-1) = -8$. Check: $2 + 1 - 3 - 8 = -8 \checkmark$
+  (c) $c = 2$; row $1, 0, -7, 6$. Bring down $1$; $2 \to 2$; $4 \to -3$; $-6 \to 0$. Bottom row $1, 2, -3 \mid 0$. **Answer:** $x^3 - 7x + 6 = (x - 2)(x^2 + 2x - 3) + 0$ — the remainder is $0$, so $x - 2$ divides evenly. Check: $(x - 2)(x^2 + 2x - 3) = x^3 + 2x^2 - 3x - 2x^2 - 4x + 6 = x^3 - 7x + 6 \checkmark$
+  (d) $c = -1$; row $3, 2, -5, 4$. Bring down $3$; $-3 \to -1$; $1 \to -4$; $4 \to 8$. **Answer:** $Q(x) = 3x^2 - x - 4$, $R = 8$: $3x^3 + 2x^2 - 5x + 4 = (x + 1)(3x^2 - x - 4) + 8$. Check: $P(-1) = -3 + 2 + 5 + 4 = 8 \checkmark$
+  (e) $c = 2$; row $2, 0, -3, 1, -10$. Bring down $2$; $4 \to 4$; $8 \to 5$; $10 \to 11$; $22 \to 12$. **Answer:** $Q(x) = 2x^3 + 4x^2 + 5x + 11$, $R = 12$. Check: $P(2) = 32 - 12 + 2 - 10 = 12 \checkmark$
+  (f) $c = -2$; row $1, -2, -9, 4$. Bring down $1$; $-2 \to -4$; $8 \to -1$; $2 \to 6$. **Answer:** $P(x) = (x + 2)(x^2 - 4x - 1) + 6$, and $P(-2) = 6$ (the remainder). Check: $-8 - 8 + 18 + 4 = 6 \checkmark$
+  (g) Synthetic substitution with $c = 2$ on $1, k, -3, 2$: bring down $1$; $2 \to k + 2$; $2k + 4 \to 2k + 1$; $4k + 2 \to 4k + 4$. The remainder is $4k + 4 = 12$, so $k = 2$. **Answer:** $k = 2$. Check: $P(2) = 8 + 2(4) - 6 + 2 = 12 \checkmark$

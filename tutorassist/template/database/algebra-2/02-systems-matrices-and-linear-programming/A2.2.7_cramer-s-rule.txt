@@ -1,0 +1,90 @@
+A2.2.7 — Cramer's Rule
+Algebra II · Unit 2: Systems, Matrices, and Linear Programming · Foerster-AT §4-3 · Foerster-AT §4-9 · Larson-PWL §7.8
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.2.7, map: algebra-2, unit: 2, title: Cramer's Rule, sources: Foerster-AT §4-3 (pp. 120–123); Foerster-AT §4-9 (pp. 150–152); Larson-PWL §7.8 (p. 130); Dolciani-AT2 §16-9 linked but has no text layer, standards: TEKS 2A.3B; AP Precalculus 4.11, prereqs: A2.2.6; A2.2.1, next: A2.2.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Cramer's Rule** is the method of solving a linear system with determinants (Foerster: "solving by determinants is often called Cramer's Rule"). The determinant of the coefficients of the variables, in order, is the **denominator determinant** $D$ (Foerster's name; Larson calls it $|A|$, the determinant of the **coefficient matrix**). Replacing the column of $x$-coefficients in $D$ by the constants from the right members gives the **$x$-numerator** $N_x$; replacing the $y$-column gives $N_y$, and so on. A system with exactly one solution has a **unique solution**; when $D = 0$ there is no unique solution — the system is inconsistent or dependent.
+[/box]
+
+[box: Key idea]
+Solving the general system $ax + by = c$, $dx + ey = f$ by elimination gives $x = \dfrac{ce - bf}{ae - bd}$ and $y = \dfrac{af - cd}{ae - bd}$ (Foerster). Both denominators are the same, and each numerator is the denominator with one column of coefficients replaced by the constants — so every piece is a determinant:
+$$D = \begin{vmatrix} a & b \\ d & e \end{vmatrix}, \qquad N_x = \begin{vmatrix} c & b \\ f & e \end{vmatrix}, \qquad N_y = \begin{vmatrix} a & c \\ d & f \end{vmatrix}, \qquad x = \frac{N_x}{D},\quad y = \frac{N_y}{D} \quad (D \ne 0).$$
+**For three equations in three variables** the pattern is identical (Foerster §4-9): $D$ is the $3 \times 3$ determinant of the coefficients; $N_x$, $N_y$, $N_z$ replace the $x$-, $y$-, $z$-columns with the constants; and $x = N_x/D$, $y = N_y/D$, $z = N_z/D$.
+(1) Line up the equations in the form $ax + by (+ cz) = $ constant, writing $0$ for a missing variable.
+(2) Compute $D$ first. If $D \ne 0$ the system has exactly one solution; continue. If $D = 0$, stop — see below.
+(3) Form each numerator by replacing *one* column of $D$ with the constant column, and expand it.
+(4) Divide, and check the answers in every original equation.
+**When $D = 0$** (Larson): the system has either no solution or infinitely many. For two equations: if $D = 0$ and a numerator is nonzero, the system is inconsistent; if $D$, $N_x$ and $N_y$ are all $0$, the equations are dependent. For three or more equations, go back to elimination or row reduction to tell which.
+The payoff of Cramer's Rule (Foerster): "you immediately know the answers," and it "works just as easily" when the answers are untidy fractions. You can also find *one* variable without finding the others.
+[/box]
+
+[box gold: Replace the column — don't rearrange it]
+$N_y$ is $D$ with the **$y$-column** swapped out for the constants, everything else left in place. Putting the constants in the wrong column, or in the wrong order, quietly changes the sign or the value.
+[/box]
+
+[box gray: Connections]
+Builds on A2.2.6 Determinants of $2 \times 2$ and $3 \times 3$ Matrices and A2.2.1 Systems in Three Variables (the elimination that Cramer's Rule packages). Leads to A2.2.8 Inverse Matrices and Matrix Equations, where $D \ne 0$ is exactly the condition for $A^{-1}$ to exist.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a $2 \times 2$ system).** Solve $\;2x + 5y = 1,\quad 3x - 4y = 13$ by Cramer's Rule.
+- **Denominator:** $D = \begin{vmatrix} 2 & 5 \\ 3 & -4 \end{vmatrix} = 2(-4) - 5(3) = -23$. Nonzero, so there is one solution.
+- **$x$-numerator** (constants replace the $x$-column): $N_x = \begin{vmatrix} 1 & 5 \\ 13 & -4 \end{vmatrix} = -4 - 65 = -69$, so $x = \dfrac{-69}{-23} = 3$.
+- **$y$-numerator** (constants replace the $y$-column): $N_y = \begin{vmatrix} 2 & 1 \\ 3 & 13 \end{vmatrix} = 26 - 3 = 23$, so $y = \dfrac{23}{-23} = -1$.
+- **Check:** $2(3) + 5(-1) = 1$ ✓; $3(3) - 4(-1) = 13$ ✓. **Solution:** $(3, -1)$.
+
+**Example B (a $3 \times 3$ system).** Solve $\;x + y + z = 2,\quad 2x - y + 3z = 9,\quad x + 2y - z = -3$.
+- **Denominator:** $D = \begin{vmatrix} 1 & 1 & 1 \\ 2 & -1 & 3 \\ 1 & 2 & -1 \end{vmatrix} = 1(1 - 6) - 1(-2 - 3) + 1(4 + 1) = -5 + 5 + 5 = 5$.
+- **$N_x$:** $\begin{vmatrix} 2 & 1 & 1 \\ 9 & -1 & 3 \\ -3 & 2 & -1 \end{vmatrix} = 2(1 - 6) - 1(-9 + 9) + 1(18 - 3) = -10 - 0 + 15 = 5$, so $x = \frac{5}{5} = 1$.
+- **$N_y$:** $\begin{vmatrix} 1 & 2 & 1 \\ 2 & 9 & 3 \\ 1 & -3 & -1 \end{vmatrix} = 1(-9 + 9) - 2(-2 - 3) + 1(-6 - 9) = 0 + 10 - 15 = -5$, so $y = -1$.
+- **$N_z$:** $\begin{vmatrix} 1 & 1 & 2 \\ 2 & -1 & 9 \\ 1 & 2 & -3 \end{vmatrix} = 1(3 - 18) - 1(-6 - 9) + 2(4 + 1) = -15 + 15 + 10 = 10$, so $z = 2$.
+- **Check:** $1 - 1 + 2 = 2$ ✓; $2 + 1 + 6 = 9$ ✓; $1 - 2 - 2 = -3$ ✓. **Solution:** $(1, -1, 2)$.
+
+**Example C (when $D = 0$).** Apply Cramer's Rule to (i) $2x - 3y = 4$, $-4x + 6y = -8$ and (ii) $2x - 3y = 4$, $-4x + 6y = 5$.
+- **Denominator (both):** $D = \begin{vmatrix} 2 & -3 \\ -4 & 6 \end{vmatrix} = 12 - 12 = 0$. No unique solution in either case.
+- **(i):** $N_x = \begin{vmatrix} 4 & -3 \\ -8 & 6 \end{vmatrix} = 24 - 24 = 0$ and $N_y = \begin{vmatrix} 2 & 4 \\ -4 & -8 \end{vmatrix} = -16 + 16 = 0$. All three determinants are $0$: **dependent** — the second equation is $-2$ times the first, one line, infinitely many solutions.
+- **(ii):** $N_x = \begin{vmatrix} 4 & -3 \\ 5 & 6 \end{vmatrix} = 24 + 15 = 39 \ne 0$: **inconsistent** — parallel lines, no solution.
+- **Check:** in (ii), $-2$ times the first equation is $-4x + 6y = -8$, which contradicts $-4x + 6y = 5$ ✓
+
+**Example D (an application, one variable only).** A shop sold $32$ items — bags of coffee at $\$12$ and boxes of tea at $\$7$ — for $\$309$. How many boxes of tea were sold?
+- **System:** $x + y = 32$, $12x + 7y = 309$, with $y$ the number of boxes of tea.
+- **Only $y$ is needed:** $D = \begin{vmatrix} 1 & 1 \\ 12 & 7 \end{vmatrix} = 7 - 12 = -5$; $N_y = \begin{vmatrix} 1 & 32 \\ 12 & 309 \end{vmatrix} = 309 - 384 = -75$; $y = \dfrac{-75}{-5} = 15$.
+- **Answer:** $15$ boxes of tea (and $32 - 15 = 17$ bags of coffee).
+- **Check:** $12(17) + 7(15) = 204 + 105 = 309$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Replacing the wrong column.** For $N_y$ the constants go where the $y$-coefficients were; the $x$-column stays. Label the columns before you substitute.
+- **Equations not lined up.** Cramer's Rule reads coefficients by position, so write every equation as $ax + by + cz = k$ in the same variable order, with $0$ for a missing term.
+- **Dividing the wrong way.** $x = N_x / D$, never $D / N_x$. And keep the signs: $\frac{-69}{-23} = 3$.
+- **Concluding "no solution" from $D = 0$ alone.** $D = 0$ rules out a *unique* solution; the numerators (or elimination) decide between none and infinitely many.
+- **Arithmetic slips in $3 \times 3$ expansions.** Remember the $+\,-\,+$ signs, and check the final triple in all three original equations — the check is cheap.
+[/box]
+
+Section 4. **Practice**
+
+Solve by Cramer's Rule. Where $D = 0$, decide whether the system is inconsistent or dependent.
+(a) $3x + 2y = 12$, $\ 5x - 2y = 4$
+(b) $4x + 3y = 7$, $\ 2x - 5y = 1$
+(c) Find $y$ only: $x + 2y - z = 4$, $\ 3x - y + 2z = 3$, $\ 2x + y + 3z = 7$.
+(d) Finish the system in part (c): find $x$ and $z$.
+(e) $6x - 9y = 3$, $\ -4x + 6y = -2$
+(f) $6x - 9y = 3$, $\ -4x + 6y = 1$
+(g) A chemist needs $50$ mL of a $30\%$ acid solution and has $20\%$ and $45\%$ stock solutions. Use Cramer's Rule to find how many mL of each to mix.
+(h) For what value of $k$ does $kx + 2y = 5$, $3x + y = 4$ fail to have a unique solution? For that $k$, is the system inconsistent or dependent?
+
+Answer Key
+
+4. (a) $D = \begin{vmatrix} 3 & 2 \\ 5 & -2 \end{vmatrix} = -6 - 10 = -16$; $N_x = \begin{vmatrix} 12 & 2 \\ 4 & -2 \end{vmatrix} = -24 - 8 = -32$; $N_y = \begin{vmatrix} 3 & 12 \\ 5 & 4 \end{vmatrix} = 12 - 60 = -48$. $x = \frac{-32}{-16} = 2$, $y = \frac{-48}{-16} = 3$. Check: $6 + 6 = 12$ ✓, $10 - 6 = 4$ ✓. **Answer:** $(2, 3)$.
+  (b) $D = -20 - 6 = -26$; $N_x = \begin{vmatrix} 7 & 3 \\ 1 & -5 \end{vmatrix} = -35 - 3 = -38$; $N_y = \begin{vmatrix} 4 & 7 \\ 2 & 1 \end{vmatrix} = 4 - 14 = -10$. $x = \frac{-38}{-26} = \frac{19}{13}$, $y = \frac{-10}{-26} = \frac{5}{13}$. Check: $\frac{76}{13} + \frac{15}{13} = 7$ ✓, $\frac{38}{13} - \frac{25}{13} = 1$ ✓. **Answer:** $\left(\frac{19}{13}, \frac{5}{13}\right)$.
+  (c) $D = \begin{vmatrix} 1 & 2 & -1 \\ 3 & -1 & 2 \\ 2 & 1 & 3 \end{vmatrix} = 1(-3 - 2) - 2(9 - 4) + (-1)(3 + 2) = -5 - 10 - 5 = -20$. $N_y = \begin{vmatrix} 1 & 4 & -1 \\ 3 & 3 & 2 \\ 2 & 7 & 3 \end{vmatrix} = 1(9 - 14) - 4(9 - 4) + (-1)(21 - 6) = -5 - 20 - 15 = -40$. **$y = \frac{-40}{-20} = 2$.**
+  (d) $N_x = \begin{vmatrix} 4 & 2 & -1 \\ 3 & -1 & 2 \\ 7 & 1 & 3 \end{vmatrix} = 4(-3 - 2) - 2(9 - 14) + (-1)(3 + 7) = -20 + 10 - 10 = -20$, so $x = 1$. $N_z = \begin{vmatrix} 1 & 2 & 4 \\ 3 & -1 & 3 \\ 2 & 1 & 7 \end{vmatrix} = 1(-7 - 3) - 2(21 - 6) + 4(3 + 2) = -10 - 30 + 20 = -20$, so $z = 1$. Check $(1, 2, 1)$: $1 + 4 - 1 = 4$ ✓, $3 - 2 + 2 = 3$ ✓, $2 + 2 + 3 = 7$ ✓.
+  (e) $D = 36 - 36 = 0$; $N_x = \begin{vmatrix} 3 & -9 \\ -2 & 6 \end{vmatrix} = 18 - 18 = 0$; $N_y = \begin{vmatrix} 6 & 3 \\ -4 & -2 \end{vmatrix} = -12 + 12 = 0$. **Dependent** (the second equation is $-\frac{2}{3}$ times the first): infinitely many solutions.
+  (f) $D = 0$ but $N_x = \begin{vmatrix} 3 & -9 \\ 1 & 6 \end{vmatrix} = 18 + 9 = 27 \ne 0$. **Inconsistent:** no solution.
+  (g) $x$ mL of $20\%$, $y$ mL of $45\%$: $x + y = 50$ and $0.2x + 0.45y = 15$, i.e. $4x + 9y = 300$. $D = \begin{vmatrix} 1 & 1 \\ 4 & 9 \end{vmatrix} = 5$; $N_x = \begin{vmatrix} 50 & 1 \\ 300 & 9 \end{vmatrix} = 450 - 300 = 150$; $N_y = \begin{vmatrix} 1 & 50 \\ 4 & 300 \end{vmatrix} = 300 - 200 = 100$. $x = 30$, $y = 20$. Check: $0.2(30) + 0.45(20) = 6 + 9 = 15$ mL of acid, which is $30\%$ of $50$ ✓. **Answer:** $30$ mL of $20\%$ and $20$ mL of $45\%$.
+  (h) $D = \begin{vmatrix} k & 2 \\ 3 & 1 \end{vmatrix} = k - 6$, so there is no unique solution when $k = 6$. Then $N_x = \begin{vmatrix} 5 & 2 \\ 4 & 1 \end{vmatrix} = 5 - 8 = -3 \ne 0$: **inconsistent** ($6x + 2y = 5$ and $6x + 2y = 8$ are parallel lines).

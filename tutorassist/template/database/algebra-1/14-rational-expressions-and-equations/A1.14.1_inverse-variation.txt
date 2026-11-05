@@ -1,0 +1,140 @@
+A1.14.1 — Inverse Variation
+Algebra I · Unit 14: Rational Expressions and Equations · Jacobs-EA Ch. 2 L. 6 · Holt-A1 Glossary
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.14.1, map: algebra-1, unit: 14, title: Inverse Variation, sources: Jacobs-EA Ch. 2 L. 6 (pp. 96–100); Holt-A1 Glossary (p. 939; no Holt-A1 lesson), standards: TEKS 2A.6L, prereqs: A1.5.5, next: A1.14.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Two variables **vary inversely** when one increases as the other decreases in a particular way: doubling one halves the other, tripling one divides the other by three. The function relating them is an **inverse variation**: a relationship between $x$ and $y$ that can be written in the form $y = \dfrac{k}{x}$, where $k$ is a nonzero constant and $x \ne 0$ (Holt's glossary; Jacobs writes $y = \dfrac{a}{x}$). Multiplying both sides by $x$ gives the equivalent form $xy = k$. The number $k$ is the **constant of variation** — the same name used in a **direct variation** $y = kx$ (A1.5.5), where $y$ is a constant *multiple* of $x$ and the ratio $\dfrac{y}{x}$ is constant.
+[/box]
+
+[box: Key idea]
+In a direct variation the *ratio* $\dfrac{y}{x}$ never changes; in an inverse variation the *product* $xy$ never changes. A trip of $120$ miles at $x$ miles per hour takes $y = \dfrac{120}{x}$ hours — double the speed and the time halves, because speed $\times$ time is always $120$. Three ways to recognize an inverse variation:
+(1) **From an equation:** solve for $y$. If the result is $y = \dfrac{k}{x}$ — a number divided by $x$ and nothing added — it is an inverse variation with constant $k$. If $xy$ equals a constant, the same is true.
+(2) **From a table:** multiply each $x$ by its $y$. The table is an inverse variation only if every product is the same number $k$. (If instead every ratio $\dfrac{y}{x}$ is the same, it is a direct variation.)
+(3) **From a graph:** the graph of every inverse variation is a curve, not a line; it gets closer and closer to both axes but never touches them, since neither $x$ nor $y$ can be $0$. (A direct variation's graph is a line through the origin.)
+To **write and solve** one:
+(4) Substitute the known pair into $xy = k$ (or $y = \dfrac{k}{x}$) to find $k$, write the equation, then substitute the new value. Equivalently, since the product is constant, $x_1 y_1 = x_2 y_2$.
+[/box]
+
+[box gold: Constant product, not constant difference]
+A table whose $y$-values go down by the same amount each step ($10, 9, 8, 7$) is *linear*, not an inverse variation — its products $10, 18, 24, 28$ change. Test the products, not the direction.
+[/box]
+
+[box gray: Connections]
+Builds on A1.5.5 Direct Variation ($y = kx$, constant ratio, line through the origin). Leads to A1.14.2 Simplifying Rational Expressions — $y = \dfrac{k}{x}$ is the simplest rational function, with $x = 0$ excluded — and to graphs of rational functions in Algebra II.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (from tables; contrast with direct variation).** Tell whether each table represents an inverse variation, a direct variation, or neither.
+
+| $x$ | $1$ | $2$ | $4$ | $8$ |
+| $y$ | $24$ | $12$ | $6$ | $3$ |
+
+- **Products:** $1 \cdot 24 = 24$, $2 \cdot 12 = 24$, $4 \cdot 6 = 24$, $8 \cdot 3 = 24$ — all the same, so this **is an inverse variation** with $k = 24$: $y = \dfrac{24}{x}$.
+
+| $x$ | $1$ | $2$ | $3$ | $4$ |
+| $y$ | $10$ | $9$ | $8$ | $7$ |
+
+- **Products:** $10, 18, 24, 28$ — not constant, so not inverse. **Ratios** $\dfrac{10}{1}, \dfrac{9}{2}, \dfrac{8}{3}, \dfrac{7}{4}$ — not constant, so not direct either. **Neither** (the $y$-values drop by $1$ each step: it is linear, $y = 11 - x$).
+
+| $x$ | $2$ | $4$ | $6$ |
+| $y$ | $5$ | $10$ | $15$ |
+
+- **Products** $10, 40, 90$ change, but the **ratios** $\dfrac{5}{2} = \dfrac{10}{4} = \dfrac{15}{6} = 2.5$ are constant: a **direct variation**, $y = 2.5x$.
+- **Check:** in the first table doubling $x$ from $2$ to $4$ halves $y$ from $12$ to $6$ ✓; in the third, doubling $x$ from $2$ to $4$ doubles $y$ from $5$ to $10$ ✓.
+
+**Example B (from equations).** Tell whether each equation represents an inverse variation. If so, give the constant of variation.
+- **$xy = 12$:** divide by $x$: $y = \dfrac{12}{x}$. An inverse variation with $k = 12$.
+- **$y = \dfrac{x}{5}$:** this is $y = \dfrac{1}{5}x$ — $x$ is in the *numerator*, so it is a direct variation, not inverse.
+- **$3y = \dfrac{8}{x}$:** divide by $3$: $y = \dfrac{8}{3x} = \dfrac{8/3}{x}$. An inverse variation with $k = \dfrac{8}{3}$.
+- **$y = \dfrac{4}{x} + 1$:** the $+ 1$ cannot be removed, so it cannot be written as $y = \dfrac{k}{x}$. Not an inverse variation.
+- **Check:** for $3y = \dfrac{8}{x}$, the pair $x = 2$, $y = \dfrac{4}{3}$ works ($3 \cdot \dfrac{4}{3} = 4 = \dfrac{8}{2}$ ✓), and its product $2 \cdot \dfrac{4}{3} = \dfrac{8}{3} = k$ ✓.
+
+**Example C (writing and solving).** The value of $y$ varies inversely with $x$, and $y = 9$ when $x = 4$. Find $y$ when $x = 6$.
+- **Method 1 — find $k$:** $xy = k$ gives $k = 4 \cdot 9 = 36$, so $y = \dfrac{36}{x}$.
+- **Substitute $x = 6$:** $y = \dfrac{36}{6} = 6$.
+- **Method 2 — constant product:** $x_1 y_1 = x_2 y_2$ gives $4 \cdot 9 = 6y$, so $36 = 6y$ and $y = 6$.
+- **Check:** $6 \cdot 6 = 36 = 4 \cdot 9$ ✓. And $x$ went up (from $4$ to $6$), so $y$ should go down (from $9$ to $6$) ✓.
+
+**Example D (graphing in context).** Driving $180$ miles, the time $y$ in hours varies inversely with the average speed $x$ in miles per hour. Write the equation, make a table, graph the function, and describe the graph.
+- **Write the equation:** time $= \dfrac{\text{distance}}{\text{speed}}$, so $y = \dfrac{180}{x}$; here $k = 180$.
+- **Make a table:** $x = 30, 45, 60, 90$ give $y = 6, 4, 3, 2$ (each product is $180$).
+- **Plot and connect with a smooth curve:**
+
+[graph]
+size: 1.5in
+x: 0 to 100
+xstep: 20
+y: 0 to 8
+ystep: 2
+xlabel: Speed (mi/h)
+ylabel: Time (h)
+y = 180/x for 22 <= x <= 100
+points (30, 6) (45, 4) (60, 3) (90, 2)
+[/graph]
+
+- **Describe:** the points do not lie on a line; the curve falls from left to right, flattening toward the $x$-axis as the speed grows and shooting upward near the $y$-axis as the speed shrinks. It never touches either axis — a speed of $0$ gives no trip, and no speed makes the time $0$.
+- **Check:** $45 \cdot 4 = 180$ ✓ and $90 \cdot 2 = 180$ ✓; doubling the speed from $45$ to $90$ halves the time from $4$ to $2$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **"$y$ goes down when $x$ goes up, so it's inverse."** Decreasing is not enough: $y = 11 - x$ also decreases. Only a constant *product* $xy = k$ makes an inverse variation.
+- **Mixing up the two tests.** Direct: $\dfrac{y}{x}$ is constant. Inverse: $x \cdot y$ is constant. Write which one you are computing.
+- **Reading $k$ before solving for $y$.** In $3y = \dfrac{8}{x}$ the constant is $\dfrac{8}{3}$, not $8$. Isolate $y$ first, or multiply out to $xy = \dfrac{8}{3}$.
+- **Setting up a direct-variation proportion.** For inverse variation, $\dfrac{y_1}{x_1} = \dfrac{y_2}{x_2}$ is wrong; use $x_1 y_1 = x_2 y_2$ — with $(4, 9)$ and $x = 6$, that is $36 = 6y$, not $\dfrac{9}{4} = \dfrac{y}{6}$.
+- **Letting the graph touch an axis.** $y = \dfrac{k}{x}$ is undefined at $x = 0$ and never equals $0$, so the curve approaches both axes but never meets them.
+[/box]
+
+Section 4. **Practice**
+
+For each table or equation, decide and justify; give $k$ wherever there is one.
+(a) Tell whether each table represents an inverse variation, a direct variation, or neither.
+
+| $x$ | $1$ | $2$ | $3$ | $6$ |
+| $y$ | $18$ | $9$ | $6$ | $3$ |
+
+| $x$ | $1$ | $2$ | $3$ | $4$ |
+| $y$ | $12$ | $10$ | $8$ | $6$ |
+
+| $x$ | $2$ | $5$ | $10$ |
+| $y$ | $4$ | $10$ | $20$ |
+
+(b) Tell whether each equation represents an inverse variation, a direct variation, or neither; give $k$ where there is one. (i) $xy = -20$ $\;$ (ii) $y = 7x$ $\;$ (iii) $y = \dfrac{3}{x} - 2$ $\;$ (iv) $2y = \dfrac{9}{x}$
+(c) The value of $y$ varies inversely with $x$, and $y = 15$ when $x = 2$. Find $y$ when $x = 10$.
+(d) The value of $y$ varies inversely with $x$, and $y = 4$ when $x = 9$. Find $x$ when $y = 24$.
+(e) The table represents an inverse variation. Copy and complete it, and write the equation.
+
+| $x$ | $3$ | $6$ | | $15$ |
+| $y$ | $20$ | | $5$ | |
+
+(f) Graph $y = \dfrac{12}{x}$ for $x = 1, 2, 3, 4, 6, 12$, and describe the graph.
+(g) Eight workers can pave a parking lot in $15$ days. The number of days varies inversely with the number of workers. How many days would $12$ workers take?
+(h) Tell whether the quantities vary directly, vary inversely, or neither, and explain. (i) The total cost of a stack of identical tickets and the number of tickets. (ii) The number of equal slices a pizza is cut into and the size of each slice. (iii) A student's height and his or her age.
+
+Answer Key
+
+4. (a) First table: products $18, 18, 18, 18$ — an inverse variation, $k = 18$, $y = \dfrac{18}{x}$. Second table: products $12, 20, 24, 24$ and ratios $12, 5, \dfrac{8}{3}, \dfrac{3}{2}$ both change — neither (the $y$-values fall by $2$ each step: linear). Third table: ratios $\dfrac{4}{2} = \dfrac{10}{5} = \dfrac{20}{10} = 2$ — a direct variation, $k = 2$, $y = 2x$.
+  (b) (i) $y = -\dfrac{20}{x}$: inverse, $k = -20$. (ii) Direct, $k = 7$. (iii) Neither — the $- 2$ means it is not of the form $y = \dfrac{k}{x}$ (nor $y = kx$). (iv) $y = \dfrac{9}{2x} = \dfrac{4.5}{x}$: inverse, $k = 4.5$.
+  (c) $k = 2 \cdot 15 = 30$, so $y = \dfrac{30}{x}$. When $x = 10$, $y = \dfrac{30}{10} = 3$. Check: $10 \cdot 3 = 30 = 2 \cdot 15$ ✓.
+  (d) $k = 9 \cdot 4 = 36$, so $xy = 36$. When $y = 24$: $24x = 36$, $x = \dfrac{36}{24} = 1.5$. Check: $1.5 \cdot 24 = 36$ ✓.
+  (e) $k = 3 \cdot 20 = 60$, so $y = \dfrac{60}{x}$. At $x = 6$: $y = 10$. When $y = 5$: $x = \dfrac{60}{5} = 12$. At $x = 15$: $y = 4$.
+
+| $x$ | $3$ | $6$ | $12$ | $15$ |
+| $y$ | $20$ | $10$ | $5$ | $4$ |
+
+  (f) The points are $(1, 12)$, $(2, 6)$, $(3, 4)$, $(4, 3)$, $(6, 2)$, $(12, 1)$ — every product is $12$. Connected, they form a curve that falls from left to right, steep near the $y$-axis and flattening toward the $x$-axis; it never touches either axis.
+
+[graph]
+size: 1.4in
+x: 0 to 13
+y: 0 to 13
+y = 12/x for 0.95 <= x <= 13
+points (1, 12) (2, 6) (3, 4) (4, 3) (6, 2) (12, 1)
+[/graph]
+
+  (g) Let $x$ be the number of workers and $y$ the days: $k = 8 \cdot 15 = 120$, so $y = \dfrac{120}{x}$. For $x = 12$: $y = \dfrac{120}{12} = 10$. **Answer:** $10$ days. Check: $12 \cdot 10 = 120 = 8 \cdot 15$ ✓, and more workers means fewer days ✓.
+  (h) (i) Directly — each ticket adds the same cost, so cost $= k \times$ (number of tickets) and the ratio is constant. (ii) Inversely — more slices means smaller slices, and (number of slices) $\times$ (size of a slice) is always the whole pizza, a constant product. (iii) Neither — height does not stay a constant multiple of age, and their product is not constant; height eventually stops changing while age keeps growing.

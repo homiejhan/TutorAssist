@@ -1,0 +1,159 @@
+GE.10.5 — The Sine and Cosine Ratios
+Geometry · Unit 10: Right Triangles and Trigonometry · Jacobs-Geo Ch. 11 L. 5 · Gelfand-Trig Ch. 1 §1–§6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.10.5, map: geometry, unit: 10, title: The Sine and Cosine Ratios, sources: Jacobs-Geo Ch. 11 L. 5 (pp. 454–455); Gelfand-Trig Ch. 1 §1 and §3–§6 (pp. 21–29: sine and cosine definitions; sin α = cos β when α + β = 90°; the notation sin²α; sin²α + cos²α = 1), standards: SAT S18 Right triangles and trigonometry; TEKS G.9A; CCSS G-SRT.6; CCSS G-SRT.7; CCSS G-SRT.8, prereqs: GE.10.4, next: GE.10.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In a right triangle, seen from an acute angle: the **opposite leg** is the leg across from the angle, the **adjacent leg** is the leg that is a side of the angle, and the **hypotenuse** is the side across from the right angle. In right $\triangle ABC$ with the right angle at $C$, sides $a$, $b$, $c$ are opposite $\angle A$, $\angle B$, $\angle C$.
+
+Two angles are **complementary** when their measures add to $90°$. The two acute angles of a right triangle are complementary.
+
+$\sin^2 A$ means $(\sin A)^2$: take the sine first, then square it (Gelfand). For example, $\sin^2 30° = \left(\frac{1}{2}\right)^2 = \frac{1}{4}$.
+[/box]
+
+[box: Key idea]
+The tangent (GE.10.4) compares the two legs. Two more ratios compare a leg with the hypotenuse. Like the tangent, each depends only on the angle, because right triangles with the same acute angle are similar (AA).
+
+**Definition.** The **sine** of an acute angle of a right triangle is the ratio of the length of the opposite leg to the length of the hypotenuse.
+
+**Definition.** The **cosine** of an acute angle of a right triangle is the ratio of the length of the adjacent leg to the length of the hypotenuse.
+$$\sin A = \frac{a}{c} \qquad \cos A = \frac{b}{c} \qquad \tan A = \frac{a}{b}$$
+
+The three definitions are often remembered as **SOH CAH TOA**: **S**ine $=$ **O**pposite$/$**H**ypotenuse, **C**osine $=$ **A**djacent$/$**H**ypotenuse, **T**angent $=$ **O**pposite$/$**A**djacent. A leg is always shorter than the hypotenuse, so the sine and cosine of an acute angle are always between $0$ and $1$.
+
+**Two relations** (Gelfand):
+
+**Theorem.** If $\alpha + \beta = 90°$, then $\sin \alpha = \cos \beta$ and $\cos \alpha = \sin \beta$. So $\sin \theta = \cos(90° - \theta)$.
+
+*Why:* the leg opposite $\angle A$ is the leg adjacent to $\angle B$, so $\sin A = \frac{a}{c} = \cos B$. The *co*-sine is the sine of the *co*mplement.
+
+**Theorem.** For any acute angle $\alpha$, $\sin^2 \alpha + \cos^2 \alpha = 1$.
+
+*Why:* $\sin^2 A + \cos^2 A = \frac{a^2}{c^2} + \frac{b^2}{c^2} = \frac{a^2 + b^2}{c^2} = \frac{c^2}{c^2} = 1$, by the Pythagorean Theorem.
+
+To find a side:
+(1) Mark the given angle, the known side and the side you want.
+(2) Name each of the two sides *opposite*, *adjacent* or *hypotenuse*, as seen from the given angle.
+(3) Pick the ratio that uses exactly those two sides: O and H → sine; A and H → cosine; O and A → tangent.
+(4) Solve. An unknown in the numerator: multiply. An unknown in the denominator (usually the hypotenuse): divide.
+[/box]
+
+[figure]
+size: 2.6in
+right triangle ACB legs 8 5
+right angle ACB
+side AC adjacent leg $b$
+side CB opposite leg $a$
+side AB hypotenuse $c$
+angle A
+[/figure]
+
+The sides as seen from $\angle A$. From $\angle B$ the two legs swap names: $a$ is adjacent to $\angle B$ and $b$ is opposite it.
+
+Exact values from the special right triangles (GE.10.3):
+
+| $\theta$ | $\sin \theta$ | $\cos \theta$ | $\tan \theta$ |
+|:--------:|:-------------:|:-------------:|:-------------:|
+| $30°$ | $\frac{1}{2}$ | $\frac{\sqrt{3}}{2}$ | $\frac{\sqrt{3}}{3}$ |
+| $45°$ | $\frac{\sqrt{2}}{2}$ | $\frac{\sqrt{2}}{2}$ | $1$ |
+| $60°$ | $\frac{\sqrt{3}}{2}$ | $\frac{1}{2}$ | $\sqrt{3}$ |
+
+[box gold: Find the hypotenuse first, then pick the ratio]
+If the hypotenuse is involved — known or wanted — the ratio is sine or cosine. If it is not, the ratio is tangent.
+[/box]
+
+[box gray: Connections]
+Builds on GE.10.4 The Tangent Ratio.
+
+Leads to GE.10.6 Solving Right Triangles (inverse sine and cosine give the angles) and GE.10.7 The Law of Sines, which carries the sine beyond right triangles.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (all the ratios from three sides).** In right $\triangle ABC$, $\angle C$ is the right angle, $BC = 20$, $AC = 21$ and $AB = 29$. Find $\sin A$, $\cos A$, $\sin B$ and $\cos B$.
+
+[figure]
+size: small
+right triangle ACB legs 21 20
+right angle ACB
+side AC 21
+side CB 20
+side AB 29
+angle A
+angle B [arcs: 2]
+[/figure]
+
+- **From $\angle A$:** opposite $BC = 20$, adjacent $AC = 21$, hypotenuse $29$: $\sin A = \frac{20}{29}$ and $\cos A = \frac{21}{29}$.
+- **From $\angle B$:** opposite $AC = 21$, adjacent $BC = 20$: $\sin B = \frac{21}{29}$ and $\cos B = \frac{20}{29}$.
+- **Check:** $\sin A = \cos B$ and $\cos A = \sin B$, as they must for complementary angles; and $\sin^2 A + \cos^2 A = \frac{400 + 441}{841} = \frac{841}{841} = 1$ ✓.
+
+**Example B (sine, unknown in the numerator).** A kite string is $60$ m long, pulled straight, and makes a $52°$ angle with the level ground. How high is the kite above the hand holding the string?
+
+[figure]
+size: small
+right triangle ACB legs 36.9397 47.2806
+right angle ACB
+side AB 60 m
+side CB $h$
+angle A 52°
+[/figure]
+
+- **Name the sides:** from the $52°$ angle, $h$ is opposite and the $60$ m string is the hypotenuse — O and H, so sine.
+- **Write and solve:** $\sin 52° = \frac{h}{60}$, so $h = 60 \sin 52° \approx 60(0.7880) \approx 47.3$ m.
+- **Check:** the horizontal leg is $60 \cos 52° \approx 36.9$ m, and $47.3^2 + 36.9^2 \approx 2237 + 1362 \approx 3600 = 60^2$ ✓.
+
+**Example C (cosine, unknown in the denominator).** In a right triangle an acute angle is $35°$ and its adjacent leg is $14$. Find the hypotenuse.
+
+[figure]
+size: small
+right triangle ACB legs 14 9.8029
+right angle ACB
+side AC 14
+side AB $x$
+angle A 35°
+[/figure]
+
+- **Name the sides:** adjacent and hypotenuse — A and H, so cosine: $\cos 35° = \frac{14}{x}$.
+- **Solve:** $x \cos 35° = 14$, so $x = \frac{14}{\cos 35°} \approx \frac{14}{0.8192} \approx 17.1$.
+- **Check:** the hypotenuse must be longer than the leg ($17.1 > 14$ ✓), and with the other leg $14 \tan 35° \approx 9.80$, $\sqrt{14^2 + 9.80^2} \approx 17.1$ ✓.
+
+**Example D (one ratio gives the others).** $A$ is an acute angle with $\sin A = \frac{5}{13}$. Find $\cos A$ and $\tan A$ exactly, and name an angle whose cosine equals $\sin A$.
+- **Use $\sin^2 A + \cos^2 A = 1$:** $\cos^2 A = 1 - \frac{25}{169} = \frac{144}{169}$, so $\cos A = \frac{12}{13}$ (positive, since a ratio of lengths).
+- **Tangent:** a triangle with opposite $5$ and hypotenuse $13$ has adjacent $12$, so $\tan A = \frac{5}{12}$.
+- **Cofunction:** $\sin A = \cos(90° - A)$, so the complement of $A$ has cosine $\frac{5}{13}$.
+- **Check:** 5-12-13 is a Pythagorean triple, and $\frac{\sin A}{\cos A} = \frac{5/13}{12/13} = \frac{5}{12} = \tan A$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using tangent when the hypotenuse is involved.** In Example B the known side is the hypotenuse, so tangent cannot be used; sine can.
+- **Putting the hypotenuse on top.** $\sin A = \frac{c}{a}$ is impossible: a sine or cosine bigger than $1$ means the ratio is upside down.
+- **Mixing up sine and cosine of the same angle.** $\sin A = \cos B$ for the *other* acute angle $B$, not $\cos A$. Rename the legs each time you change angles.
+- **Multiplying when the unknown is in the denominator.** From $\cos 35° = \frac{14}{x}$, $x = \frac{14}{\cos 35°}$; $14 \cos 35° \approx 11.5$ would make the hypotenuse shorter than a leg.
+- **Reading $\sin^2 A$ as $\sin(A^2)$.** $\sin^2 A$ squares the sine, not the angle.
+[/box]
+
+Section 4. **Practice**
+
+Round lengths to the nearest tenth unless an exact answer is asked for.
+(a) In right $\triangle XYZ$, $\angle Z$ is the right angle, $XZ = 9$, $YZ = 40$ and $XY = 41$. Find $\sin X$, $\cos X$, $\sin Y$ and $\cos Y$ as fractions.
+(b) Fill in the angles: $\sin 30° = \cos \underline{\quad}$ and $\cos 72° = \sin \underline{\quad}$. Then give the exact value of $\sin 60°$ and of $\cos 45°$.
+(c) The hypotenuse of a right triangle is $25$ and one acute angle is $28°$. Find the leg opposite and the leg adjacent to the $28°$ angle.
+(d) In a right triangle an acute angle is $63°$ and its opposite leg is $10$. Find the hypotenuse.
+(e) In a right triangle an acute angle is $41°$ and its adjacent leg is $7.5$. Find the hypotenuse.
+(f) $B$ is an acute angle with $\cos B = 0.6$. Find $\sin B$ and $\tan B$ exactly.
+(g) Without a calculator, explain why $\sin 35° = \cos 55°$, and why $\sin A < 1$ for every acute angle $A$.
+(h) A zip line $120$ m long runs in a straight line downhill at $9°$ below the horizontal. How far does a rider drop, and how far does the rider travel horizontally?
+
+Answer Key
+
+4. (a) From $\angle X$: opposite $YZ = 40$, adjacent $XZ = 9$: $\sin X = \frac{40}{41}$, $\cos X = \frac{9}{41}$. From $\angle Y$: $\sin Y = \frac{9}{41}$, $\cos Y = \frac{40}{41}$. Check: $\frac{1600 + 81}{1681} = 1$ ✓.
+  (b) $\sin 30° = \cos 60°$ and $\cos 72° = \sin 18°$ (complements). $\sin 60° = \frac{\sqrt{3}}{2}$ and $\cos 45° = \frac{\sqrt{2}}{2}$.
+  (c) Opposite: $25 \sin 28° \approx 25(0.4695) \approx 11.7$. Adjacent: $25 \cos 28° \approx 25(0.8829) \approx 22.1$. Check: $11.74^2 + 22.07^2 \approx 625$ ✓.
+  (d) O and H: $\sin 63° = \frac{10}{x}$, so $x = \frac{10}{\sin 63°} \approx \frac{10}{0.8910} \approx 11.2$.
+  (e) A and H: $\cos 41° = \frac{7.5}{x}$, so $x = \frac{7.5}{\cos 41°} \approx \frac{7.5}{0.7547} \approx 9.9$.
+  (f) $\sin^2 B = 1 - 0.36 = 0.64$, so $\sin B = 0.8$. $\tan B = \frac{0.8}{0.6} = \frac{4}{3}$ (a 3-4-5 triangle: adjacent $3$, opposite $4$, hypotenuse $5$).
+  (g) $35° + 55° = 90°$, so in a right triangle with these acute angles the leg opposite $35°$ is adjacent to $55°$: both ratios are that leg over the hypotenuse. $\sin A$ is a leg divided by the hypotenuse, and a leg is always shorter than the hypotenuse (the hypotenuse is opposite the largest angle), so the ratio is less than $1$.
+  (h) The $120$ m line is the hypotenuse. Drop (opposite $9°$): $120 \sin 9° \approx 18.8$ m. Horizontal (adjacent): $120 \cos 9° \approx 118.5$ m. **Answer:** a drop of about $18.8$ m over about $118.5$ m horizontally.

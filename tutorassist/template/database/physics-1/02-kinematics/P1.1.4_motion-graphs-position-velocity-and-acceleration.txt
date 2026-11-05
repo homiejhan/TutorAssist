@@ -1,0 +1,240 @@
+P1.1.4 — Motion Graphs: Position, Velocity, and Acceleration
+AP Physics 1 · Unit 2: Kinematics · no uploaded textbook (AP CED 1.3)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.1.4, map: physics-1, unit: 2, title: Motion Graphs: Position Velocity and Acceleration, sources: none uploaded; CED 1.3, standards: AP Physics 1 CED 1.3 Representing Motion, prereqs: P1.1.3; P1.0.3, next: P1.1.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+One motion can be shown in several **representations**: words, equations, a motion diagram and three graphs. A **motion diagram** marks the object's position at equal time intervals, like a strobe photo: dots that spread apart show speeding up, dots that crowd together show slowing down.
+
+The **position–time** ($x$–$t$), **velocity–time** ($v$–$t$) and **acceleration–time** ($a$–$t$) graphs plot each quantity against time.
+
+A curve is **concave up** when it bends upward (like a cup, $\cup$) and **concave down** when it bends downward ($\cap$).
+
+The **slope** of a graph at an instant is the slope of its tangent line there. The **area** under a graph is the signed area between it and the time axis — negative below the axis.
+[/box]
+
+A motion diagram of a cart that is speeding up, one dot per second — each gap is longer than the one before:
+
+[figure]
+numberline from 0 to 12 numbers off
+closed point 0 [label: $0$ s]
+closed point 1.5 [label: $1$ s]
+closed point 4 [label: $2$ s]
+closed point 7.5 [label: $3$ s]
+closed point 12 [label: $4$ s]
+[/figure]
+
+[box: Key idea]
+The three graphs are linked by slope (going down the chain) and area (going up it):
+$$x \xrightarrow{\ \text{slope}\ } v \xrightarrow{\ \text{slope}\ } a \qquad\qquad a \xrightarrow{\ \text{area}\ } \Delta v \qquad v \xrightarrow{\ \text{area}\ } \Delta x$$
+**Shapes for constant acceleration.** If $a$ is constant, the $a$–$t$ graph is a horizontal line, the $v$–$t$ graph is a straight line with slope $a$, and the $x$–$t$ graph is a parabola: concave up when $a > 0$, concave down when $a < 0$. Where $v = 0$, the $x$–$t$ graph has a horizontal tangent — a turnaround point.
+**To sketch the graphs from a description:**
+(1) Split the motion into intervals at every change ("then it brakes").
+(2) In each interval decide the sign of $v$ and of $a$ (P1.1.3: same signs speed up, opposite signs slow down).
+(3) Draw $a$–$t$ (flat pieces), then $v$–$t$ (lines with those slopes), then $x$–$t$ (curves whose slopes are those velocities).
+(4) Check: position and velocity never jump; only acceleration can switch suddenly.
+[/box]
+
+[box gold: Area gives the change, not the value]
+The area under a $v$–$t$ graph is the displacement $\Delta x$. To get the position, add the starting position: $x = x_0 + \text{area}$. In the same way, $v = v_0 + (\text{area under } a\text{–}t)$.
+[/box]
+
+[box gray: Connections]
+Builds on P1.1.3 Acceleration and P1.0.3 Graphs, Slope, Area, and Linearizing Data.
+Leads to P1.1.5 Constant-Acceleration Equations (the algebra behind these shapes), P1.1.6 Free Fall, and P1.7.3 Representing and Analyzing SHM, where the same slope–area links describe oscillations.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (from velocity to acceleration and position).** The $v$–$t$ graph of a scooter is shown on the left; it starts at $x_0 = 3$ m. Draw its $a$–$t$ graph and find its position at $t = 2$, $5$ and $7$ s.
+
+[graph]
+x: 0 to 8
+y: -1 to 5
+xlabel: Time t in s
+ylabel: Velocity in m/s
+size: small
+title: Given: v versus t
+y = 2x for 0 <= x <= 2
+y = 4 for 2 <= x <= 5
+y = 4 - 2(x - 5) for 5 <= x <= 7
+[/graph]
+
+[graph]
+x: 0 to 8
+y: -3 to 3
+xlabel: Time t in s
+ylabel: Acceleration in m/s²
+size: small
+title: Derived: a versus t
+y = 2 for 0 <= x < 2 [red]
+y = 0 for 2 < x < 5 [red]
+y = -2 for 5 < x <= 7 [red]
+[/graph]
+
+- **Slopes give $a$:** $0$–$2$ s: $4/2 = +2\ \text{m/s}^2$; $2$–$5$ s: $0$; $5$–$7$ s: $-4/2 = -2\ \text{m/s}^2$. These are the flat pieces of the $a$–$t$ graph.
+- **Areas give $\Delta x$:** triangle $\tfrac12(2)(4) = 4$ m; rectangle $(3)(4) = 12$ m; triangle $\tfrac12(2)(4) = 4$ m.
+- **Positions:** $x(2) = 3 + 4 = 7$ m; $x(5) = 7 + 12 = 19$ m; $x(7) = 19 + 4 = 23$ m.
+- **Check:** the area under the $a$–$t$ graph from $0$ to $7$ s is $2(2) + 0 - 2(2) = 0$, and indeed $v$ starts and ends at $0$ ✓.
+
+**Example B (from position to velocity).** A cart is pushed up a ramp; its position is $x = 8t - 2t^2$ (meters, seconds), shown on the left. Describe the motion and draw its $v$–$t$ graph.
+
+[graph]
+x: 0 to 4.5
+y: -1 to 9
+xlabel: Time t in s
+ylabel: Position x in m
+size: small
+title: Given: x versus t
+y = 8x - 2x^2 for 0 <= x <= 4
+[/graph]
+
+[graph]
+x: 0 to 4.5
+y: -9 to 9
+ystep: 2
+xlabel: Time t in s
+ylabel: Velocity in m/s
+size: small
+title: Derived: v versus t
+y = 8 - 4x for 0 <= x <= 4 [red]
+[/graph]
+
+- **Slopes of tangents:** steepest upward at $t = 0$, flat at the top ($t = 2$ s, $x = 8$ m), steepest downward at $t = 4$ s. Measured tangents give $v(0) = +8$ m/s, $v(2) = 0$, $v(4) = -8$ m/s, falling at a steady rate.
+- **So $v$–$t$ is a straight line** from $+8$ m/s to $-8$ m/s, with slope $a = -16/4 = -4\ \text{m/s}^2$.
+- **Describe:** the cart moves up the ramp ($v > 0$) slowing down, stops at $8$ m at $t = 2$ s, then rolls back down ($v < 0$) speeding up, returning to $x = 0$ at $t = 4$ s.
+- **Check:** the $x$–$t$ parabola is concave down, matching $a < 0$ ✓; the area under the $v$–$t$ line from $0$ to $4$ s is $+16 - 16 = 0$, matching $\Delta x = 0$ ✓.
+
+**Example C (from words to graphs).** A car waits at a light, then speeds up uniformly to $12$ m/s in $4.0$ s, cruises for $6.0$ s, and brakes uniformly to a stop in $3.0$ s. Sketch the $v$–$t$ and $x$–$t$ graphs and find the distance traveled.
+
+[graph]
+x: 0 to 14
+y: 0 to 14
+ystep: 2
+xlabel: Time t in s
+ylabel: Velocity in m/s
+size: small
+title: v versus t
+y = 3x for 0 <= x <= 4
+y = 12 for 4 <= x <= 10
+y = 12 - 4(x - 10) for 10 <= x <= 13
+[/graph]
+
+[graph]
+x: 0 to 14
+y: 0 to 120
+ystep: 20
+xlabel: Time t in s
+ylabel: Position in m
+size: small
+title: x versus t
+y = 1.5x^2 for 0 <= x <= 4
+y = 24 + 12(x - 4) for 4 <= x <= 10
+y = 96 + 12(x - 10) - 2(x - 10)^2 for 10 <= x <= 13
+[/graph]
+
+- **Accelerations:** $12/4.0 = 3.0\ \text{m/s}^2$, then $0$, then $-12/3.0 = -4.0\ \text{m/s}^2$.
+- **Distance = area under $v$–$t$:** $\tfrac12(4.0)(12) + (6.0)(12) + \tfrac12(3.0)(12) = 24 + 72 + 18 = 114$ m.
+- **Shape of $x$–$t$:** concave up while speeding up, straight while cruising, concave down while braking, then flat once stopped.
+- **Check:** the $x$–$t$ graph reaches $114$ m at $t = 13$ s and its slope there is $0$, matching $v = 0$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Making the graphs look alike.** An $x$–$t$ graph that rises does *not* mean the $v$–$t$ graph rises. Ask what the *slope* of one graph does, and draw that as the *height* of the next.
+- **Reading position from a $v$–$t$ graph.** The height of a $v$–$t$ graph is the velocity. Position needs the area plus $x_0$.
+- **Forgetting negative area.** Area below the time axis is displacement in the negative direction; it subtracts.
+- **Breaking the position or velocity graph.** A real object cannot jump from one position or velocity to another; those graphs are continuous. Only $a$ can change suddenly.
+- **Missing the turnaround.** Where the $v$–$t$ graph crosses zero, the $x$–$t$ graph peaks or dips with a flat tangent.
+[/box]
+
+Section 4. **Practice**
+
+Give accelerations, velocities and displacements with sign and units.
+
+[graph]
+x: 0 to 9
+y: -6 to 8
+ystep: 2
+xlabel: Time t in s
+ylabel: Velocity in m/s
+size: small
+title: For parts a and b
+y = 6 - 2x for 0 <= x <= 5
+y = -4 for 5 <= x <= 8
+[/graph]
+
+[graph]
+x: 0 to 8
+y: -2 to 3
+xlabel: Time t in s
+ylabel: Acceleration in m/s²
+size: small
+title: For part c
+y = 2 for 0 <= x < 3
+y = -1 for 3 < x <= 7
+[/graph]
+
+(a) For the $v$–$t$ graph on the left, find the acceleration from $0$ to $5$ s and from $5$ to $8$ s, and the displacement from $0$ to $8$ s.
+(b) The object in (a) starts at $x_0 = 2$ m. Find its position at $t = 8$ s and its greatest position, and say when it reaches it.
+(c) For the $a$–$t$ graph on the right, the object's velocity at $t = 0$ is $1.0$ m/s. Find its velocity at $t = 3$ s and at $t = 7$ s.
+(d) Which graph — A, B or C — shows an object moving in the $+x$ direction that is (i) slowing down; (ii) moving at constant velocity; (iii) speeding up?
+
+[graph]
+x: 0 to 4
+y: 0 to 9
+xlabel: $t$
+ylabel: $x$
+numbers: off
+size: small
+title: A
+y = 4x - 0.5x^2
+[/graph]
+
+[graph]
+x: 0 to 4
+y: 0 to 9
+xlabel: $t$
+ylabel: $x$
+numbers: off
+size: small
+title: B
+y = 0.5x^2
+[/graph]
+
+[graph]
+x: 0 to 4
+y: 0 to 9
+xlabel: $t$
+ylabel: $x$
+numbers: off
+size: small
+title: C
+y = 2x
+[/graph]
+
+(e) An elevator starts from rest and accelerates upward at $1.5\ \text{m/s}^2$ for $2.0$ s, moves at constant velocity for $5.0$ s, then slows to rest at $1.0\ \text{m/s}^2$. How long does the slowing take? Sketch the $v$–$t$ graph and find how far the elevator rises.
+(f) Two carts' $v$–$t$ graphs are straight lines. From $t = 0$ to $4$ s, cart P's line runs from $5$ m/s to $7$ m/s and cart Q's from $0$ to $4$ m/s, so P's line is always higher. A student claims P has the greater acceleration because its graph is higher. Do you agree? Justify your answer.
+(g) A cart starts from rest with constant acceleration $a$. Use the area of the $v$–$t$ triangle to write its displacement after time $t$. If the time doubles, by what factor does the displacement change?
+
+Answer Key
+
+4. (a) $0$–$5$ s: slope $= (-4 - 6)/5 = -2\ \text{m/s}^2$. $5$–$8$ s: flat, $a = 0$. Area: above the axis $0$–$3$ s, $\tfrac12(3)(6) = +9$ m; below, $3$–$5$ s, $\tfrac12(2)(-4) = -4$ m; $5$–$8$ s, $(3)(-4) = -12$ m. **Answer:** $-2\ \text{m/s}^2$, then $0$; $\Delta x = 9 - 4 - 12 = -7$ m.
+  (b) $x(8) = 2 + (-7) = -5$ m. The object moves in $+x$ until $v = 0$ at $t = 3$ s, so the greatest position is $x(3) = 2 + 9 = 11$ m. **Answer:** $-5$ m; $11$ m at $t = 3$ s.
+  (c) $v(3) = 1.0 + (2)(3) = 7.0$ m/s. $v(7) = 7.0 + (-1)(4) = 3.0$ m/s. **Answer:** $7.0$ m/s; $3.0$ m/s.
+  (d) (i) **A** — rising (moving in $+x$) but flattening, concave down. (ii) **C** — a straight line, constant slope. (iii) **B** — rising and getting steeper, concave up.
+  (e) Top speed $v = (1.5)(2.0) = 3.0$ m/s; slowing takes $3.0/1.0 = 3.0$ s. Area: $\tfrac12(2.0)(3.0) + (5.0)(3.0) + \tfrac12(3.0)(3.0) = 3.0 + 15 + 4.5 = 22.5$ m. **Answer:** $3.0$ s; rises $22.5$ m.
+[graph]
+x: 0 to 11
+y: 0 to 4
+xlabel: Time t in s
+ylabel: Velocity in m/s
+size: small
+y = 1.5x for 0 <= x <= 2
+y = 3 for 2 <= x <= 7
+y = 3 - (x - 7) for 7 <= x <= 10
+[/graph]
+  (f) **Claim:** no; Q has the greater acceleration. **Evidence:** P's slope is $(7 - 5)/4 = 0.5\ \text{m/s}^2$; Q's is $(4 - 0)/4 = 1.0\ \text{m/s}^2$. **Reasoning:** acceleration is the *slope* of a $v$–$t$ graph, not its height. A higher line means a greater velocity; a steeper line means a greater acceleration.
+  (g) The triangle has base $t$ and height $v = at$, so $\Delta x = \tfrac12 t (at) = \tfrac12 a t^2$. Since $\Delta x \propto t^2$, doubling $t$ multiplies $\Delta x$ by $2^2 = 4$. **Answer:** $\Delta x = \tfrac12 at^2$; $4$ times as far.

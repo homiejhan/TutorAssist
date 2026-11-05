@@ -1,0 +1,103 @@
+PA.12.5 — Area of Circles
+Pre-Algebra · Unit 12: Perimeter, Circumference, and Area · Jacobs-EA Ch. 14 L. 4 · Jacobs-Geo Ch. 14 L. 5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.12.5, map: pre-algebra, unit: 12, title: Area of Circles, sources: Jacobs-EA Ch. 14 L. 4 (p. 688) a = πr² with Examples 2 and 3; Jacobs-Geo Ch. 14 L. 5 (pp. 598–599) Theorem 78 and the semicircular city example, standards: TEKS 7.9B; TEKS 7.9C; CCSS 7.G.B.4, prereqs: PA.12.4; PA.12.3, next: PA.13.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **area** of a circle is the number of square units inside it. The **radius** $r$ is the distance from the center to the circle, half the **diameter** $d$. **π** is the ratio of a circle's circumference to its diameter, about $3.14$. A **semicircle** is half a circle, cut along a diameter; a **quarter circle** is a quarter of one, cut along two radii at right angles. A **composite figure with circular parts** joins semicircles or quarter circles to rectangles and triangles, or cuts a circle out of them. An **exact** area keeps the symbol π ($36\pi$ cm²); an **approximate** area replaces π by $3.14$ and rounds.
+[/box]
+
+[box: Key idea]
+Cut a circle into many thin wedges and lay them in a row, points up, points down, points up. They form almost a parallelogram: its base is half the circumference, $\tfrac{1}{2}(2\pi r) = \pi r$, and its height is the radius $r$. Its area is base times height, $\pi r \cdot r$. The thinner the wedges, the closer the fit, so the circle's area is
+$$A = \pi r^2$$
+(Jacobs-EA writes $a = \pi r^2$; Jacobs-Geo states it as **Theorem 78**: *If the radius of a circle is $r$, its area is $\pi r^2$.*)
+(1) Find the radius. If you were given the diameter, halve it first.
+(2) Square the radius: $r^2 = r \cdot r$.
+(3) Multiply by π. Exact: keep the symbol ($\pi \cdot 36 = 36\pi$). Approximate: use $3.14$ and round at the end.
+(4) A semicircle is half the circle's area, a quarter circle is a quarter: $\tfrac{1}{2}\pi r^2$ and $\tfrac{1}{4}\pi r^2$.
+(5) For a composite figure, split it into pieces as in PA.12.3, find each area, and add the pieces or subtract a cutout. Keep the π terms exact until the last step.
+(6) To find a radius from an area, undo the steps backwards: divide by π, then take the square root: $r = \sqrt{A \div \pi}$.
+[/box]
+
+[box gold: Square the radius — and square it before you multiply]
+$\pi r^2$ means $\pi \cdot (r \cdot r)$. For $r = 5$ that is $\pi \cdot 25 = 25\pi$: not $(5\pi)^2$, not $2\pi \cdot 5 = 10\pi$ (that is the circumference), and never $\pi \cdot 10^2$ with the diameter.
+[/box]
+
+[box gray: Connections]
+Builds on PA.12.4 Circles and Circumference (radius, diameter, π, exact vs approximate) and PA.12.3 Area of Trapezoids and Composite Figures (adding and subtracting pieces). Leads to PA.13.1 Volume of Prisms, then PA.13.2 Volume of Cylinders, where $\pi r^2$ is the area of the base.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (area from the radius).** A circular rug has a radius of 6 ft. Find its area exactly and to the nearest hundredth.
+- **Square the radius:** $r^2 = 6^2 = 36$.
+- **Exact:** $A = \pi r^2 = 36\pi$ ft².
+- **Approximate:** $A \approx 3.14 \times 36 = 113.04$ ft².
+- **Check:** the rug fits inside a 12 ft by 12 ft square of area 144 ft² and fills about three quarters of it, $0.75 \times 144 = 108$ — close to 113 ✓.
+
+**Example B (area from the diameter).** A round pizza is 10 in across. Find its area exactly and to the nearest tenth.
+- **Halve the diameter:** $r = 10 \div 2 = 5$ in.
+- **Square, then multiply by π:** $A = \pi(5)^2 = 25\pi$ in² $\approx 3.14 \times 25 = 78.5$ in².
+- **Check:** using the diameter by mistake would give $\pi(10)^2 = 100\pi$, four times too big — more than the 100 in² square the pizza sits in, which is impossible ✓.
+
+**Example C (composite figure with a semicircle).** A window is a 4 ft by 6 ft rectangle with a semicircle on top. Find the area of the glass, exactly and to the nearest hundredth.
+[figure]
+size: 1.3in
+point A (0,0) [hidden]
+point B (4,0) [hidden]
+point C (4,6) [hidden]
+point D (0,6) [hidden]
+point O (2,6) [hidden]
+segment A B
+segment B C
+segment D A
+segment D C [dashed]
+arc O radius 2 from 0 to 180
+side AB 4 ft
+side BC 6 ft
+[/figure]
+- **Split:** the dashed diameter separates a rectangle from a semicircle. The semicircle's diameter is the rectangle's 4 ft top, so $r = 2$ ft.
+- **Rectangle:** $4 \cdot 6 = 24$ ft².
+- **Semicircle:** $\tfrac{1}{2}\pi(2)^2 = \tfrac{1}{2}(4\pi) = 2\pi$ ft².
+- **Add:** $A = 24 + 2\pi$ ft² $\approx 24 + 6.28 = 30.28$ ft².
+- **Check:** the whole window fits in a 4 ft by 8 ft rectangle (32 ft²), and the semicircle fills most of its 4 ft by 2 ft top, so a little under 32 ✓.
+
+**Example D (radius from the area).** Find the radius and diameter of a circle whose area is $49\pi$ cm², and of a circle whose area is about $200.96$ m² (using π ≈ 3.14).
+- **Divide by π:** $49\pi \div \pi = 49$, so $r^2 = 49$ and $r = \sqrt{49} = 7$ cm; $d = 14$ cm.
+- **Approximate case:** $r^2 \approx 200.96 \div 3.14 = 64$, so $r = \sqrt{64} = 8$ m and $d = 16$ m.
+- **Check:** $\pi(7)^2 = 49\pi$ ✓ and $3.14 \times 8^2 = 3.14 \times 64 = 200.96$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Squaring the diameter.** For a 10 in pizza, $\pi(10)^2$ is four times the real area. Halve the diameter first: $r = 5$.
+- **Doubling instead of squaring.** $2\pi r$ is the circumference; $\pi r^2$ is the area. If your "area" has no square on the unit, you probably doubled.
+- **Writing $(\pi r)^2$.** Only the radius is squared: $\pi \cdot 36$, not $36\pi^2$.
+- **Halving the radius for a semicircle.** Half a circle has half the *area*: compute the full $\pi r^2$ with the full radius, then take half.
+- **Mixing exact and approximate.** $24 + 2\pi$ is exact; $30.28$ is approximate. Do not write $24 + 6.28\pi$.
+[/box]
+
+Section 4. **Practice**
+
+Give each area exactly (in terms of π) and approximately (π ≈ 3.14, rounded to the nearest hundredth), or find the missing length.
+(a) A circle has a radius of 4 cm.
+(b) A circle has a diameter of 14 in.
+(c) A circle has a radius of 2.5 m.
+(d) A semicircle has a diameter of 12 ft.
+(e) A circle has an area of $81\pi$ cm². Find its radius and its diameter.
+(f) A circle has an area of 28.26 m² (using π ≈ 3.14). Find its radius.
+(g) A circle of diameter 10 cm is cut from a square of side 10 cm. Find the area of the square that is left.
+(h) A pool is a rectangle 8 m long and 3 m wide with a semicircle at each end (the semicircles' diameters are the 3 m sides). Find the area of the pool's surface to the nearest hundredth of a square meter.
+
+Answer Key
+
+4. (a) $A = \pi(4)^2 = 16\pi$ cm² $\approx 3.14 \times 16 = 50.24$ cm².
+  (b) $r = 7$ in; $A = \pi(7)^2 = 49\pi$ in² $\approx 3.14 \times 49 = 153.86$ in².
+  (c) $A = \pi(2.5)^2 = 6.25\pi$ m² $\approx 3.14 \times 6.25 = 19.625 \approx 19.63$ m².
+  (d) $r = 6$ ft; $A = \tfrac{1}{2}\pi(6)^2 = \tfrac{1}{2}(36\pi) = 18\pi$ ft² $\approx 3.14 \times 18 = 56.52$ ft².
+  (e) $r^2 = 81$, so $r = 9$ cm and $d = 18$ cm.
+  (f) $r^2 = 28.26 \div 3.14 = 9$, so $r = 3$ m. Check: $3.14 \times 9 = 28.26$ ✓.
+  (g) Square: $10^2 = 100$ cm². Circle: $r = 5$, $\pi(5)^2 = 25\pi$ cm². Left over: $100 - 25\pi$ cm² $\approx 100 - 78.5 = 21.5$ cm².
+  (h) Rectangle: $8 \cdot 3 = 24$ m². The two semicircles of radius $1.5$ m make one full circle: $\pi(1.5)^2 = 2.25\pi$ m². Total: $24 + 2.25\pi \approx 24 + 7.065 = 31.065$. **Answer:** about $31.07$ m².

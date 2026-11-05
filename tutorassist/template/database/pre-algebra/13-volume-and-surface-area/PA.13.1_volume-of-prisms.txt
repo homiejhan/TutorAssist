@@ -1,0 +1,95 @@
+PA.13.1 — Volume of Prisms
+Pre-Algebra · Unit 13: Volume and Surface Area · no linked textbook section · Jacobs-Geo Ch. 15 L. 2–4 · Holt-A1 Connecting Algebra to Geometry (p. 430)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.13.1, map: pre-algebra, unit: 13, title: Volume of Prisms, sources: none linked on the map; Jacobs-Geo Ch. 15 L. 2 (p. 628) polyhedron and faces and edges and vertices and rectangular solid; Jacobs-Geo Ch. 15 L. 3 (pp. 634–635) prism and bases and lateral faces and right prism; Jacobs-Geo Ch. 15 L. 4 (pp. 640–642) volume in cubic units and the layer argument and Postulate 14 with its corollaries; Holt-A1 Connecting Algebra to Geometry (p. 430) V = ℓwh, standards: TEKS 6.8D; TEKS 7.9A; CCSS 6.G.A.2; CCSS 7.G.B.6, prereqs: PA.12.2, next: PA.13.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **solid** (a **three-dimensional figure**) takes up space; it has length, width, and height. A **polyhedron** is a solid bounded by flat polygons (Jacobs-Geo): the polygons are its **faces**, the segments where two faces meet are its **edges**, and the corners where edges meet are its **vertices**. A **prism** is a polyhedron with two congruent, parallel faces called its **bases**; its other faces, the **lateral faces**, are parallelograms, and in a **right prism** they are rectangles standing straight up from the bases. A prism is named by its base: a **rectangular prism** (Jacobs-Geo: *rectangular solid* — all six faces are rectangles), a **triangular prism** (bases are triangles), and so on. A **cube** is a rectangular prism whose edges are all equal. The **height** $H$ of a prism (Jacobs-Geo: *altitude*) is the perpendicular distance between its bases. The **volume** $V$ of a solid is the amount of space it occupies, measured in **cubic units**: a **unit cube** is 1 unit on every edge, written cm³, ft³, in³. $B$ stands for the **area of the base**.
+[/box]
+
+[box: Key idea]
+A box 3 cm long, 4 cm wide, and 2 cm high holds $3 \times 4 = 12$ unit cubes in its bottom layer — one cube for each square unit of the base — and there are 2 layers, so it holds $2 \times 12 = 24$ cubes: 24 cm³ (Jacobs-Geo's argument). The base area counts the cubes in a layer; the height counts the layers. That is true for every prism, whether or not whole cubes fit (Jacobs-Geo **Postulate 14**): *The volume of any prism is the product of the area of its base and its altitude.*
+$$V = BH$$
+For a rectangular prism the base is a rectangle, $B = \ell w$, and for a cube every edge is $e$ (Jacobs-Geo's corollaries; Holt writes the first as $V = \ell wh$):
+$$V = \ell w H \qquad\qquad V = e^3$$
+For a triangular prism the base is a triangle, so $B = \tfrac{1}{2} b h$ with the *triangle's* base and height, and then $V = BH$ with the *prism's* height.
+(1) Name the solid and find its two bases — the matching parallel faces. (For a rectangular prism any pair of opposite faces will do.)
+(2) Find the base area $B$ with the right area formula.
+(3) Multiply by the prism's height $H$, the distance between the bases.
+(4) Answer in cubic units. Fractional edges multiply like any fractions: a box $\tfrac{1}{2}$ unit on each edge has volume $\tfrac{1}{8}$ unit³, because 8 of them stack into one unit cube.
+[/box]
+
+> **Figure (to add):** a 3 cm by 4 cm by 2 cm box drawn in oblique view, filled with unit cubes in two layers of 12; beside it a right triangular prism lying on one rectangular face with its two triangular bases shaded.
+
+| Prism | Faces | Edges | Vertices |
+|:------|:-----:|:-----:|:--------:|
+| Triangular prism | 5 | 9 | 6 |
+| Rectangular prism (and cube) | 6 | 12 | 8 |
+| Pentagonal prism | 7 | 15 | 10 |
+
+[box gold: Two different heights]
+A triangular prism has two heights: the triangle's height $h$ (used inside $B = \tfrac{1}{2}bh$) and the prism's height $H$ (the distance between the two triangles). Find $B$ completely first, then multiply by $H$. Never multiply all three numbers you see and halve at the end without checking which is which.
+[/box]
+
+[box gray: Connections]
+Builds on PA.12.2 Area of Parallelograms and Triangles and PA.12.1 Perimeter and Area of Rectangles (the base areas) and PA.3.6 Multiplying Fractions (fractional edges). Leads to PA.13.2 Volume of Cylinders, where the base is a circle and $V = BH$ becomes $\pi r^2 H$, and PA.13.3 Surface Area of Prisms and Cylinders.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (rectangular prism).** A shoebox is 8 cm long, 5 cm wide, and 4 cm high. Find its volume.
+- **Base area:** $B = \ell w = 8 \cdot 5 = 40$ cm² — the bottom layer holds 40 unit cubes.
+- **Multiply by the height:** $V = BH = 40 \cdot 4 = 160$ cm³ — 4 layers of 40.
+- **Check:** any order of multiplying gives the same product, $8 \cdot 4 \cdot 5 = 32 \cdot 5 = 160$ ✓, and the unit is cm · cm · cm = cm³.
+
+**Example B (triangular prism).** A wedge-shaped doorstop is a right triangular prism. Its triangular ends have legs of 6 in and 8 in, and the doorstop is 10 in long. Find its volume.
+> **Figure (to add):** a right triangular prism 10 in long, lying on its 8 in by 10 in face, with the right triangle (legs 6 in and 8 in) shaded at the front end.
+- **Base area (the triangle):** the legs are the triangle's base and height, so $B = \tfrac{1}{2}(6)(8) = 24$ in².
+- **Multiply by the prism's height:** the bases are 10 in apart, so $V = BH = 24 \cdot 10 = 240$ in³.
+- **Check:** two such doorstops fit together into a 6 in by 8 in by 10 in box of volume 480 in³, and half of 480 is 240 ✓.
+
+**Example C (fractional edges).** A storage bin is $2\tfrac{1}{2}$ ft long, $1\tfrac{1}{2}$ ft wide, and $\tfrac{2}{3}$ ft deep. Find its volume.
+- **Write the mixed numbers as fractions:** $\tfrac{5}{2}$, $\tfrac{3}{2}$, $\tfrac{2}{3}$.
+- **Multiply:** $V = \tfrac{5}{2} \cdot \tfrac{3}{2} \cdot \tfrac{2}{3} = \tfrac{30}{12} = \tfrac{5}{2} = 2\tfrac{1}{2}$ ft³.
+- **Check:** in decimals, $2.5 \times 1.5 = 3.75$, and two thirds of $3.75$ is $2.5$ ✓.
+
+**Example D (packing small cubes).** How many cubes with $\tfrac{1}{2}$ in edges fill a box 2 in by $1\tfrac{1}{2}$ in by 1 in?
+- **Volume of the box:** $V = 2 \cdot \tfrac{3}{2} \cdot 1 = 3$ in³.
+- **Volume of one small cube:** $e^3 = \left(\tfrac{1}{2}\right)^3 = \tfrac{1}{8}$ in³.
+- **Divide:** $3 \div \tfrac{1}{8} = 3 \cdot 8 = 24$ cubes.
+- **Check by counting:** along the edges fit $4 \times 3 \times 2$ cubes, and $4 \cdot 3 \cdot 2 = 24$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding the dimensions.** $8 + 5 + 4 = 17$ is not a volume; multiply: $8 \cdot 5 \cdot 4 = 160$.
+- **Square units on a volume.** Three lengths multiply to a cube: cm³, never cm².
+- **Mixing up the two heights of a triangular prism.** $B$ uses the triangle's own height; $V = BH$ uses the distance between the triangles. And the half belongs to the triangle only.
+- **Mixing units.** A base in feet and a depth in inches must be put in the same unit first (9 in $= 0.75$ ft).
+- **Missing the hidden faces.** When you count faces, edges, and vertices, count the back and the bottom too: a rectangular prism has 6 faces, not the 3 you can see.
+[/box]
+
+Section 4. **Practice**
+
+Find each volume, or the missing measurement, with the correct unit.
+(a) A solid has two parallel triangular faces and three rectangular faces. Name it and give its number of faces, edges, and vertices.
+(b) A rectangular prism is 12 cm long, 7 cm wide, and 5 cm high.
+(c) A cube has edges of 3.5 m.
+(d) A triangular prism is 9 cm high; its triangular base has a base of 10 cm and a height of 4 cm.
+(e) A box is $1\tfrac{3}{4}$ in by 2 in by $1\tfrac{1}{2}$ in.
+(f) A rectangular aquarium has a base 30 cm by 20 cm and holds 7,200 cm³ of water when full. How tall is it?
+(g) A sandbox is 6 ft by 4 ft, and the sand in it is 10 in deep. How many cubic feet of sand does it hold?
+(h) A tent is a triangular prism 8 ft long. Its triangular end is 6 ft wide at the ground and 4 ft tall at the peak. Find the volume of air inside the tent.
+
+Answer Key
+
+4. (a) A **triangular prism**; 5 faces (2 triangles + 3 rectangles), 9 edges (3 on each triangle + 3 joining them), 6 vertices (3 on each triangle).
+  (b) $V = 12 \cdot 7 \cdot 5 = 420$ cm³.
+  (c) $V = 3.5^3 = 3.5 \cdot 3.5 \cdot 3.5 = 12.25 \cdot 3.5 = 42.875$ m³.
+  (d) $B = \tfrac{1}{2}(10)(4) = 20$ cm²; $V = BH = 20 \cdot 9 = 180$ cm³.
+  (e) $V = \tfrac{7}{4} \cdot 2 \cdot \tfrac{3}{2} = \tfrac{42}{8} = \tfrac{21}{4} = 5\tfrac{1}{4}$ in³.
+  (f) $B = 30 \cdot 20 = 600$ cm²; $600H = 7200$, so $H = 7200 \div 600 = 12$ cm. Check: $600 \cdot 12 = 7200$ ✓.
+  (g) $10$ in $= \tfrac{10}{12} = \tfrac{5}{6}$ ft. $V = 6 \cdot 4 \cdot \tfrac{5}{6} = 24 \cdot \tfrac{5}{6} = 20$ ft³.
+  (h) $B = \tfrac{1}{2}(6)(4) = 12$ ft²; $V = BH = 12 \cdot 8 = 96$ ft³.

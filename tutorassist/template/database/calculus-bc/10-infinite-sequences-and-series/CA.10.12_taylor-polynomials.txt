@@ -1,0 +1,114 @@
+CA.10.12 — Taylor Polynomials
+Calculus BC · Unit 10: Infinite Sequences and Series · Demana-Calc §10.2 · §10.3 · Stewart-ET §11.10 · §11.11
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.10.12, map: calculus-bc, unit: 10, title: Taylor Polynomials, sources: Demana-Calc §10.2 (pp. 488–494); Demana-Calc §10.3 (p. 499); Stewart-ET §11.10 (p. 798); Stewart-ET §11.11 (pp. 812–813), standards: AP Calculus AB and BC 10.11 Finding Taylor Polynomial Approximations of Functions, prereqs: CA.3.7; CA.10.2, next: CA.10.13, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **factorial** $k! = 1 \cdot 2 \cdot 3 \cdots k$, with $0! = 1$. We write $f^{(k)}$ for the $k$th derivative of $f$, with $f^{(0)} = f$.
+The **Taylor polynomial of order $n$ for $f$ at $x = a$** (Demana; Stewart calls it the **$n$th-degree Taylor polynomial of $f$ at $a$**, $T_n$) is
+  $$P_n(x) = f(a) + f'(a)(x - a) + \frac{f''(a)}{2!}(x - a)^2 + \cdots + \frac{f^{(n)}(a)}{n!}(x - a)^n = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x - a)^k.$$
+The number $a$ is the **center**: the polynomial is "centered at $a$" or "about $x = a$". A Taylor polynomial at $a = 0$ is a **Maclaurin polynomial**.
+**Order versus degree:** $P_n$ has degree *at most* $n$. If $f^{(n)}(a) = 0$, the top term is missing — Demana: $P_8$ for $\sin x$ is the same polynomial as $P_7$. The AP exam says "Taylor polynomial of degree $n$" for $P_n$.
+[/box]
+
+[box: Key idea]
+A tangent line matches $f$ at one point in value and slope. To fit $f$ better near $x = a$, ask a polynomial to match **more derivatives** there: the value, the slope, the concavity ($f''$), and so on up to $f^{(n)}$.
+Why the factorials: differentiating $(x - a)^k$ exactly $k$ times leaves $k!$, and every other term of $P_n$ is then $0$ at $x = a$. So $P_n^{(k)}(a) = c_k \cdot k!$, and matching $P_n^{(k)}(a) = f^{(k)}(a)$ forces the coefficient of $(x - a)^k$ to be
+  $$c_k = \frac{f^{(k)}(a)}{k!}.$$
+To build and use $P_n$:
+(1) **Make a table** of $f(a), f'(a), f''(a), \ldots, f^{(n)}(a)$ — differentiate first, then substitute $x = a$.
+(2) **Divide** the $k$th value by $k!$ to get the coefficient of $(x - a)^k$.
+(3) **Write $P_n$ in powers of $(x - a)$.** Do not multiply the powers out.
+(4) **Approximate:** for $x$ near $a$, $f(x) \approx P_n(x)$. $P_1$ is the linearization (the tangent line); each extra term usually improves the fit near $a$.
+[/box]
+
+[box gold: Coefficient $= \dfrac{\text{derivative}}{k!}$ — so derivative $= k! \times$ coefficient]
+Every term carries its factorial: $\dfrac{f''(a)}{2}(x - a)^2$, $\dfrac{f'''(a)}{6}(x - a)^3$, $\dfrac{f^{(4)}(a)}{24}(x - a)^4$. Read backward, a Taylor polynomial gives the derivatives at its center: $f^{(k)}(a) = k! \cdot c_k$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.3.7 Higher-Order Derivatives and CA.10.2 Infinite Series and the $n$th-Term Test (a Taylor polynomial will turn out to be a partial sum), with CA.4.5 Local Linearity and Linearization as the case $n = 1$.
+Leads to CA.10.13 The Lagrange Error Bound (how good $P_n(x)$ is) and CA.10.15 Taylor and Maclaurin Series (let $n \to \infty$).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a Maclaurin polynomial).** Find the fourth-degree Maclaurin polynomial for $f(x) = x e^x$ and use it to approximate $f(0.1)$.
+- **Derivatives** (Product Rule each time):
+
+| $k$ | $f^{(k)}(x)$ | $f^{(k)}(0)$ | $f^{(k)}(0)/k!$ |
+|:---:|:---:|:---:|:---:|
+| $0$ | $x e^x$ | $0$ | $0$ |
+| $1$ | $(x + 1)e^x$ | $1$ | $1$ |
+| $2$ | $(x + 2)e^x$ | $2$ | $1$ |
+| $3$ | $(x + 3)e^x$ | $3$ | $\tfrac{1}{2}$ |
+| $4$ | $(x + 4)e^x$ | $4$ | $\tfrac{1}{6}$ |
+
+- **Polynomial:** $P_4(x) = x + x^2 + \dfrac{x^3}{2} + \dfrac{x^4}{6}$
+- **Approximate:** $P_4(0.1) = 0.1 + 0.01 + 0.0005 + 0.0000167 \approx 0.110517$
+- **Check:** $f(0.1) = 0.1e^{0.1} \approx 0.110517$ ✓; and $P_4$ is $x$ times $1 + x + \tfrac{x^2}{2} + \tfrac{x^3}{6}$, the start of $e^x$'s polynomial ✓
+
+**Example B (centered at $a \ne 0$).** Find the third-degree Taylor polynomial for $f(x) = \sqrt{x}$ about $x = 4$, and use it to approximate $\sqrt{4.2}$.
+- **Table:** $f(x) = x^{1/2}$, $f(4) = 2$; $f'(x) = \tfrac{1}{2}x^{-1/2}$, $f'(4) = \tfrac{1}{4}$; $f''(x) = -\tfrac{1}{4}x^{-3/2}$, $f''(4) = -\tfrac{1}{32}$; $f'''(x) = \tfrac{3}{8}x^{-5/2}$, $f'''(4) = \tfrac{3}{256}$.
+- **Divide by $k!$:** $\dfrac{-1/32}{2} = -\dfrac{1}{64}$ and $\dfrac{3/256}{6} = \dfrac{1}{512}$.
+- **Polynomial:**
+  $$P_3(x) = 2 + \frac{1}{4}(x - 4) - \frac{1}{64}(x - 4)^2 + \frac{1}{512}(x - 4)^3$$
+- **Approximate** ($x - 4 = 0.2$): $2 + 0.05 - 0.000625 + 0.0000156 \approx 2.049391$
+- **Check:** $\sqrt{4.2} \approx 2.049390$ — agreement to about six digits, because $4.2$ is close to the center ✓
+
+The graph shows $f(x) = \sqrt{x}$ with $P_1$ (the tangent line at $x = 4$) and $P_2$: both hug the curve near $x = 4$, $P_2$ for longer, and both drift away far from the center.
+
+[graph]
+x: 0 to 12
+y: 0 to 4
+size: medium
+y = sqrt(x) [label: $f$]
+y = 2 + (x - 4)/4 [green, dashed, label: $P_1$]
+y = 2 + (x - 4)/4 - (x - 4)^2/64 [red, label: $P_2$]
+point (4, 2)
+[/graph]
+
+**Example C (from a table of values).** A function $f$ has derivatives of all orders, with $f(2) = 3$, $f'(2) = -1$, $f''(2) = 4$ and $f'''(2) = -12$. Write the third-degree Taylor polynomial for $f$ about $x = 2$ and use it to approximate $f(2.1)$.
+- **Coefficients:** $3$, $-1$, $\dfrac{4}{2!} = 2$, $\dfrac{-12}{3!} = -2$.
+- **Polynomial:** $P_3(x) = 3 - (x - 2) + 2(x - 2)^2 - 2(x - 2)^3$
+- **Approximate:** $P_3(2.1) = 3 - 0.1 + 0.02 - 0.002 = 2.918$
+- **Check:** differentiate $P_3$: $P_3''(x) = 4 - 12(x - 2)$, so $P_3''(2) = 4 = f''(2)$ ✓; and $P_3'''(2) = -12 = f'''(2)$ ✓
+
+**Example D (reading derivatives backward).** A function $g$ has third-degree Maclaurin polynomial $5 - 2x + 3x^2 - \tfrac{2}{3}x^3$. Find $g''(0)$ and $g'''(0)$.
+- **Use $f^{(k)}(a) = k! \cdot c_k$:** $g''(0) = 2! \cdot 3 = 6$ and $g'''(0) = 3! \cdot \left(-\tfrac{2}{3}\right) = -4$.
+- **Check:** rebuild the polynomial: $\dfrac{6}{2!}x^2 = 3x^2$ and $\dfrac{-4}{3!}x^3 = -\tfrac{2}{3}x^3$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dropping the factorials.** The $(x - a)^2$ term is $\dfrac{f''(a)}{2!}(x - a)^2$, not $f''(a)(x - a)^2$. Divide every derivative by its own $k!$.
+- **Writing $x$ instead of $(x - a)$.** Away from $0$ every power is a power of $(x - a)$: $\tfrac{1}{4}(x - 4)$, not $\tfrac{1}{4}x$.
+- **Reading a coefficient as a derivative.** In $P(x) = \cdots + 3(x - a)^2 + \cdots$, $f''(a) = 2! \cdot 3 = 6$, not $3$.
+- **Substituting before differentiating.** Find $f^{(k)}(x)$ first, then put in $x = a$; the derivative of the number $f'(a)$ is $0$.
+- **Expecting degree $n$ to have an $x^n$ term.** The third-degree Maclaurin polynomial of $\cos x$ is $1 - \tfrac{x^2}{2}$, because $\cos'''(0) = 0$. Write $P_3 = 1 - \tfrac{x^2}{2}$; it is still "$P_3$".
+[/box]
+
+Section 4. **Practice**
+
+Find each Taylor polynomial in powers of $(x - a)$; round approximations to six decimal places.
+(a) The third-degree Maclaurin polynomial for $f(x) = e^{-x/2}$.
+(b) The fourth-degree Maclaurin polynomial for $f(x) = \cos 3x$.
+(c) The third-degree Taylor polynomial for $f(x) = \ln x$ about $x = 2$.
+(d) Use the second-degree Taylor polynomial for $f(x) = \sqrt[3]{x}$ about $x = 27$ to approximate $\sqrt[3]{28}$.
+(e) A function $f$ has $f(-1) = 2$, $f'(-1) = 5$, $f''(-1) = -6$ and $f'''(-1) = 18$. Write the third-degree Taylor polynomial for $f$ about $x = -1$ and use it to approximate $f(-0.8)$.
+(f) The fourth-degree Taylor polynomial for $h$ about $x = 3$ is $P(x) = 7 - 4(x - 3) + \tfrac{1}{6}(x - 3)^2 + 5(x - 3)^4$. Find $h(3)$, $h'(3)$, $h''(3)$, $h'''(3)$ and $h^{(4)}(3)$.
+(g) The third-degree Maclaurin polynomial for $f(x) = \tan x$.
+(h) The temperature of a cooling cup of tea is $T(t)$ degrees Celsius after $t$ minutes, with $T(0) = 90$, $T'(0) = -6$ and $T''(0) = 0.8$. Use the second-degree Taylor polynomial for $T$ about $t = 0$ to estimate the temperature after $2$ minutes.
+
+Answer Key
+
+4. (a) $f^{(k)}(x) = \left(-\tfrac{1}{2}\right)^k e^{-x/2}$, so $f^{(k)}(0) = 1, -\tfrac{1}{2}, \tfrac{1}{4}, -\tfrac{1}{8}$. Divide by $0!, 1!, 2!, 3!$. **Answer:** $P_3(x) = 1 - \dfrac{x}{2} + \dfrac{x^2}{8} - \dfrac{x^3}{48}$
+  (b) $f = \cos 3x$, $f' = -3\sin 3x$, $f'' = -9\cos 3x$, $f''' = 27\sin 3x$, $f^{(4)} = 81\cos 3x$; at $0$: $1, 0, -9, 0, 81$. Coefficients $1, 0, -\tfrac{9}{2}, 0, \tfrac{81}{24} = \tfrac{27}{8}$. **Answer:** $P_4(x) = 1 - \dfrac{9}{2}x^2 + \dfrac{27}{8}x^4$
+  (c) $f(2) = \ln 2$; $f' = \tfrac{1}{x}$, $f'(2) = \tfrac{1}{2}$; $f'' = -\tfrac{1}{x^2}$, $f''(2) = -\tfrac{1}{4}$; $f''' = \tfrac{2}{x^3}$, $f'''(2) = \tfrac{1}{4}$. Divide by $2! = 2$ and $3! = 6$. **Answer:** $P_3(x) = \ln 2 + \dfrac{1}{2}(x - 2) - \dfrac{1}{8}(x - 2)^2 + \dfrac{1}{24}(x - 2)^3$
+  (d) $f(27) = 3$; $f'(x) = \tfrac{1}{3}x^{-2/3}$, $f'(27) = \tfrac{1}{27}$; $f''(x) = -\tfrac{2}{9}x^{-5/3}$, $f''(27) = -\tfrac{2}{9 \cdot 243} = -\tfrac{2}{2187}$. So $P_2(x) = 3 + \dfrac{1}{27}(x - 27) - \dfrac{1}{2187}(x - 27)^2$, and $P_2(28) = 3 + 0.037037 - 0.000457 \approx 3.036580$. **Answer:** $\sqrt[3]{28} \approx 3.036580$ (true value $3.036589$).
+  (e) Coefficients $2$, $5$, $\tfrac{-6}{2} = -3$, $\tfrac{18}{6} = 3$: $P_3(x) = 2 + 5(x + 1) - 3(x + 1)^2 + 3(x + 1)^3$. At $x = -0.8$, $x + 1 = 0.2$: $2 + 1 - 0.12 + 0.024 = 2.904$. **Answer:** $f(-0.8) \approx 2.904$
+  (f) $h^{(k)}(3) = k! \cdot c_k$: $h(3) = 7$, $h'(3) = -4$, $h''(3) = 2 \cdot \tfrac{1}{6} = \tfrac{1}{3}$, $h'''(3) = 6 \cdot 0 = 0$, $h^{(4)}(3) = 24 \cdot 5 = 120$.
+  (g) $f = \tan x$, $f' = \sec^2 x$, $f'' = 2\sec^2 x \tan x$, $f''' = 2\sec^4 x + 4\sec^2 x \tan^2 x$; at $0$: $0, 1, 0, 2$. Coefficients $0, 1, 0, \tfrac{2}{6} = \tfrac{1}{3}$. **Answer:** $P_3(x) = x + \dfrac{x^3}{3}$
+  (h) $P_2(t) = 90 - 6t + \dfrac{0.8}{2}t^2 = 90 - 6t + 0.4t^2$, so $T(2) \approx 90 - 12 + 1.6 = 79.6$. **Answer:** about $79.6$ °C.

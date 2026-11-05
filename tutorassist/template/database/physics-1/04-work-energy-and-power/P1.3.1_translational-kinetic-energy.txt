@@ -1,0 +1,118 @@
+P1.3.1 — Translational Kinetic Energy
+AP Physics 1 · Unit 4: Work, Energy, and Power · no uploaded textbook (AP CED 3.1)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.3.1, map: physics-1, unit: 4, title: Translational Kinetic Energy, sources: none uploaded; CED 3.1, standards: AP Physics 1 CED 3.1 Translational Kinetic Energy, prereqs: P1.1.5; P1.0.2, next: P1.3.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+- A **scalar** is a quantity with a size (and a sign, for some quantities) but no direction: mass, time, energy. A **vector** has a direction too: displacement, velocity, force.
+- **Energy** is a scalar quantity that a system has and that can be moved from one form or one object to another; physics tracks it because the total energy of an isolated system never changes (energy is conserved).
+- A **system** is the object or group of objects you choose to study. Everything else is the **surroundings**.
+- **Translational kinetic energy** $K$ is the energy an object has because it moves from place to place (**translational motion**; the energy of spinning is separate, P1.6.1). It depends on the object's mass $m$ and its **speed** $v$ (the size of its velocity).
+- The SI unit of energy is the **joule** (J): $1\ \text{J} = 1\ \text{kg}\cdot\text{m}^2/\text{s}^2$.
+- A **reference frame** is the viewpoint (and the coordinate system) from which velocities are measured, such as "the ground" or "the moving train".
+[/box]
+
+[box: Key idea]
+A moving bowling ball knocks pins over; a resting one does not. The faster and the more massive the ball, the more it can do. Kinetic energy puts a number on that:
+$$K = \tfrac{1}{2} m v^2$$
+Three facts follow from the formula:
+(1) **$K$ is a scalar and never negative.** Because $v$ is squared, a cart moving left at $3$ m/s has the same $K$ as one moving right at $3$ m/s. Direction does not matter, so kinetic energies never cancel.
+(2) **$K$ scales with mass and with the square of speed.** At a fixed speed, $K \propto m$ (twice the mass, twice the $K$). At a fixed mass, $K \propto v^2$ (twice the speed, four times the $K$). To compare two objects, use the ratio
+  $$\frac{K_2}{K_1} = \frac{m_2}{m_1}\left(\frac{v_2}{v_1}\right)^2$$
+(3) **A system's kinetic energy is the sum** of the kinetic energies of its objects: $K_{\text{sys}} = K_1 + K_2 + \dots$, each computed from that object's own speed.
+To find a speed from a kinetic energy, solve the formula for $v$:
+$$v = \sqrt{\frac{2K}{m}}$$
+Speed depends on the reference frame, so $K$ does too: a passenger in a moving car has $K = 0$ relative to the car but a large $K$ relative to the road. Measure every speed from one stated frame (usually the ground).
+[/box]
+
+The graph shows $K$ against $v$ for a $2.0$ kg cart, $K = \tfrac{1}{2}(2.0)v^2 = v^2$. The curve is a parabola, not a line: going from $1$ m/s to $2$ m/s adds $3$ J, but going from $2$ m/s to $3$ m/s adds $5$ J.
+
+[graph]
+x: 0 to 4
+y: 0 to 16
+size: small
+xlabel: v in m/s
+ylabel: K in J
+y = x^2 for 0 <= x <= 4 [label: $K = v^2$]
+points (1, 1) (2, 4) (3, 9)
+[/graph]
+
+[box gold: Square the speed, and only the speed]
+In $\tfrac{1}{2}mv^2$ only $v$ is squared. Doubling the speed multiplies $K$ by $4$; tripling it multiplies $K$ by $9$. Doubling the mass only doubles $K$.
+[/box]
+
+[box gray: Connections]
+Builds on P1.1.5 Constant-Acceleration Equations (where speeds come from) and P1.0.2 Rearranging Equations and Proportional Reasoning (solving for $v$ and scaling ratios). \\
+Leads to P1.3.2 Work and P1.3.3 The Work–Energy Theorem (work changes $K$), P1.3.5 Conservation of Mechanical Energy, P1.4.1 Linear Momentum (compare $p = mv$ with $K = \tfrac{1}{2}mv^2$), P1.4.4 Elastic and Inelastic Collisions and P1.6.1 Rotational Kinetic Energy.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (computing $K$).** A $0.145$ kg baseball leaves the bat at $38$ m/s. Find its kinetic energy.
+- **Formula:** $K = \tfrac{1}{2}mv^2$
+- **Substitute:**
+  $$K = \tfrac{1}{2}(0.145\ \text{kg})(38\ \text{m/s})^2 = \tfrac{1}{2}(0.145)(1444)\ \text{kg}\cdot\text{m}^2/\text{s}^2$$
+- **Answer:** $K \approx 105$ J
+- **Check:** units are $\text{kg}\cdot\text{m}^2/\text{s}^2 = \text{J}$ ✓. Size: a $0.1$ kg ball at about $40$ m/s gives $\tfrac{1}{2}(0.1)(1600) = 80$ J, the same order ✓.
+
+**Example B (comparing with a ratio).** Car 1 has mass $1500$ kg and speed $12$ m/s. Car 2 has mass $1000$ kg and speed $18$ m/s. Which car has more kinetic energy, and by what factor?
+- **Set up the ratio:**
+  $$\frac{K_2}{K_1} = \frac{m_2}{m_1}\left(\frac{v_2}{v_1}\right)^2 = \frac{1000}{1500}\left(\frac{18}{12}\right)^2 = \frac{2}{3}(2.25)$$
+- **Answer:** $K_2/K_1 = 1.5$. The lighter car has $1.5$ times the kinetic energy, because its speed advantage is squared.
+- **Check:** directly, $K_1 = \tfrac{1}{2}(1500)(12)^2 = 108{,}000$ J and $K_2 = \tfrac{1}{2}(1000)(18)^2 = 162{,}000$ J; $162{,}000/108{,}000 = 1.5$ ✓
+
+**Example C (finding speed from $K$).** A $0.060$ kg tennis ball has $27$ J of kinetic energy. How fast is it moving?
+- **Solve for $v$:**
+  $$v = \sqrt{\frac{2K}{m}} = \sqrt{\frac{2(27\ \text{J})}{0.060\ \text{kg}}} = \sqrt{900\ \text{m}^2/\text{s}^2}$$
+- **Answer:** $v = 30$ m/s
+- **Check:** $\tfrac{1}{2}(0.060)(30)^2 = \tfrac{1}{2}(0.060)(900) = 27$ J ✓
+
+**Example D (a system: energies do not cancel).** Two carts move toward each other on a track: cart 1 ($2.0$ kg) at $+3.0$ m/s and cart 2 ($1.0$ kg) at $-4.0$ m/s. Find the kinetic energy of the two-cart system.
+
+[diagram]
+size: medium
+ground from (-0.5, 0) to (6.5, 0)
+cart A [width 1.6 height 0.7] at (1.2, 0) [label: $2.0$ kg]
+cart B [width 1.6 height 0.7] at (4.8, 0) [label: $1.0$ kg]
+vector (0.6, 1.5) to (1.9, 1.5) [green, label: $3.0$ m/s]
+vector (5.5, 1.5) to (3.8, 1.5) [green, label: $4.0$ m/s]
+[/diagram]
+
+- **Each cart:** $K_1 = \tfrac{1}{2}(2.0)(3.0)^2 = 9.0$ J and $K_2 = \tfrac{1}{2}(1.0)(-4.0)^2 = 8.0$ J. The minus sign disappears when $v$ is squared.
+- **Add (scalars):** $K_{\text{sys}} = 9.0 + 8.0 = 17$ J
+- **Check:** each $K$ is positive, so the total must be larger than either one ✓. (Their velocities point opposite ways, but energy has no direction to cancel.)
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Not squaring the speed** (or squaring the $\tfrac{1}{2}$ or the mass). Only $v$ is squared: $\tfrac{1}{2}(2.0)(3.0)^2 = 9.0$ J, not $\tfrac{1}{2}(2.0)(3.0) = 3.0$ J.
+- **A negative kinetic energy.** A negative velocity squared is positive. If you ever get $K < 0$, you made an error.
+- **"Twice as fast, twice the energy."** $K \propto v^2$, so twice as fast is four times the energy. Write the ratio before you answer a scaling question.
+- **Wrong units.** Mass must be in kilograms and speed in m/s before you use the formula: $60$ g $= 0.060$ kg and $90$ km/h $= 25$ m/s.
+- **Canceling energies of opposite motions.** Velocities in opposite directions can cancel when you add them as vectors; kinetic energies never do.
+[/box]
+
+Section 4. **Practice**
+
+Use SI units.
+(a) Find the kinetic energy of a $0.42$ kg soccer ball moving at $22$ m/s.
+(b) A $1350$ kg car travels at $90$ km/h. Find its kinetic energy.
+(c) A $0.0500$ kg arrow has $45$ J of kinetic energy. Find its speed.
+(d) A $3.0$ kg cart moves to the left at $4.0$ m/s (take right as positive). Find its velocity and its kinetic energy.
+(e) A delivery van's mass doubles when it is loaded, and the driver then travels at half the speed she drove empty. By what factor does the van's kinetic energy change?
+(f) Two $0.16$ kg pucks slide on ice at $5.0$ m/s, one east and one west. Find the kinetic energy of the two-puck system.
+(g) A $60$ kg student sits in a bus moving at $12$ m/s. Find her kinetic energy (i) in the bus's reference frame and (ii) in the ground's reference frame.
+(h) Car A ($1000$ kg) moves at $20$ m/s and truck B ($4000$ kg) moves at $10$ m/s. A student claims the truck has more kinetic energy because it has four times the mass. Do you agree? Justify your answer with a claim, evidence and reasoning.
+
+Answer Key
+
+4. (a) $K = \tfrac{1}{2}(0.42)(22)^2 = \tfrac{1}{2}(0.42)(484) = 101.6$ J. **Answer:** $K \approx 102$ J
+  (b) Convert: $90\ \text{km/h} \times \dfrac{1000\ \text{m}}{1\ \text{km}} \times \dfrac{1\ \text{h}}{3600\ \text{s}} = 25$ m/s. Then $K = \tfrac{1}{2}(1350)(25)^2 = 421{,}875$ J. **Answer:** $K \approx 4.22 \times 10^5$ J
+  (c) $v = \sqrt{2K/m} = \sqrt{2(45)/0.0500} = \sqrt{1800} = 42.4$ m/s. Check: $\tfrac{1}{2}(0.0500)(42.43)^2 = 45.0$ J ✓
+  (d) Velocity $v = -4.0$ m/s (left). $K = \tfrac{1}{2}(3.0)(-4.0)^2 = 24$ J, positive: kinetic energy has no direction.
+  (e) $\dfrac{K_2}{K_1} = \dfrac{m_2}{m_1}\left(\dfrac{v_2}{v_1}\right)^2 = (2)\left(\tfrac{1}{2}\right)^2 = \tfrac{1}{2}$. **Answer:** the kinetic energy is halved.
+  (f) Each puck: $\tfrac{1}{2}(0.16)(5.0)^2 = 2.0$ J. System: $2.0 + 2.0 = 4.0$ J (not zero: energies are scalars and add).
+  (g) (i) Relative to the bus her speed is $0$, so $K = 0$. (ii) Relative to the ground, $K = \tfrac{1}{2}(60)(12)^2 = 4320$ J $\approx 4.32 \times 10^3$ J. Kinetic energy depends on the reference frame.
+  (h) **Claim:** I disagree; the two have equal kinetic energy. **Evidence:** $K_A = \tfrac{1}{2}(1000)(20)^2 = 2.0 \times 10^5$ J and $K_B = \tfrac{1}{2}(4000)(10)^2 = 2.0 \times 10^5$ J. **Reasoning:** $K \propto m v^2$. The truck's mass is $4$ times larger, which multiplies $K$ by $4$, but its speed is half as large, which multiplies $K$ by $\left(\tfrac{1}{2}\right)^2 = \tfrac{1}{4}$. The factors cancel.

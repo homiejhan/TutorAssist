@@ -1,0 +1,146 @@
+P1.5.5 — Rotational Equilibrium
+AP Physics 1 · Unit 6: Torque and Rotational Dynamics · no textbook uploaded · AP CED 5.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.5.5, map: physics-1, unit: 6, title: Rotational Equilibrium, sources: none uploaded; CED 5.5, standards: CED 5.5, prereqs: P1.5.3; P1.2.4, next: P1.5.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Translational equilibrium** means the net force is zero, $\Sigma F = 0$, so the center of mass does not accelerate (P1.2.4).
+**Rotational equilibrium** means the net torque is zero, $\Sigma\tau = 0$, so the angular velocity does not change ($\alpha = 0$).
+**Newton's first law in rotational form:** an object with zero net torque keeps a constant angular velocity — it stays at rest, or keeps spinning at the same rate.
+**Static equilibrium** is the special case of an object at rest that also stays at rest: both conditions hold.
+The weight of a uniform beam, plank or ladder acts at its **center of mass**, the middle.
+A **support** (a pivot, hinge, prop or floor) pushes on the object with a force you usually don't know at first.
+[/box]
+
+[box: Key idea]
+An object balances only if nothing makes it start moving *and* nothing makes it start turning:
+$$\Sigma F_x = 0 \qquad \Sigma F_y = 0 \qquad \Sigma\tau = 0$$
+For an object in equilibrium the net torque is zero about **every** axis, so you may pick any axis you like. Pick it where an unknown force acts: that force has zero lever arm and drops out of the torque equation.
+(1) Draw an extended force diagram: the object with every force at the point where it acts (weights at the center of mass).
+(2) Choose the axis at the point of an unknown force; call counterclockwise positive.
+(3) Write $\Sigma\tau = 0$ about that axis and solve it.
+(4) Write $\Sigma F_x = 0$ and $\Sigma F_y = 0$ for the remaining unknowns.
+(5) Check with torques about a second axis — they must also add to zero.
+If an answer comes out negative, the force points the other way from the way you drew it.
+[/box]
+
+[box gold: Choose the pivot to kill an unknown]
+The pivot in your equation does not have to be the real hinge or fulcrum. Putting the axis where two unknown forces meet (the foot of a ladder, a hinge) removes both from $\Sigma\tau = 0$ at once.
+[/box]
+
+[box gray: Connections]
+Builds on P1.5.3 Torque and P1.2.4 Newton's First Law and Equilibrium.
+Leads to P1.5.6 Newton's Second Law in Rotational Form (what happens when $\Sigma\tau \ne 0$) and P1.6.4 Conservation of Angular Momentum (zero net external torque keeps angular momentum constant).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a seesaw).** A uniform $4.0$ m seesaw of mass $10$ kg is pivoted at its center. A $25$ kg child sits $1.6$ m to the left of the pivot. Where must a $40$ kg child sit to balance it, and how hard does the pivot push up? ($g = 9.8$ m/s². The plank's own weight acts at the pivot, so it is not drawn separately.)
+
+[diagram]
+size: small
+bar from (-2, 0) to (2, 0) pivot at 2
+force on bar at 0.4 down length 0.49 label $m_1 g$
+force on bar at 3 down length 0.78 label $m_2 g$
+force on bar at 2 up length 1.47 label $F_N$
+[/diagram]
+
+- **Axis at the pivot:** $F_N$ and the plank's own weight act there, so they exert no torque.
+- **Torques:** $m_1g$ at $1.6$ m on the left turns the seesaw counterclockwise; $m_2g$ at distance $x$ on the right turns it clockwise:
+  $$+(25)(9.8)(1.6) - (40)(9.8)x = 0 \quad\Rightarrow\quad x = \frac{(25)(1.6)}{40} = 1.0 \text{ m to the right}$$
+- **Forces:** $F_N = (25 + 40 + 10)(9.8) = 735$ N up
+- **Check** about the $40$ kg child's seat: $+245(2.6) + 98(1.0) - 735(1.0) = 637 + 98 - 735 = 0$ ✓
+
+**Example B (a beam on two supports).** A uniform $6.0$ m beam of mass $20$ kg rests on supports at its two ends. A $50$ kg crate sits $2.0$ m from the left end. Find both support forces.
+
+[diagram]
+size: small
+bar from (0, 0) to (6, 0)
+force on bar at 0 up length 1.7 label $F_L$
+force on bar at 6 up length 1.05 label $F_R$
+force on bar at 3 down length 0.78 label $196$ N
+force on bar at 2 down length 1.96 label $490$ N [push]
+[/diagram]
+
+- **Weights:** beam $(20)(9.8) = 196$ N at the middle ($3.0$ m); crate $(50)(9.8) = 490$ N at $2.0$ m.
+- **Axis at the left support** (removes $F_L$): $+F_R(6.0) - 196(3.0) - 490(2.0) = 0$, so $F_R = \dfrac{1568}{6.0} \approx 261$ N
+- **Forces:** $F_L + F_R = 196 + 490 = 686$ N, so $F_L \approx 686 - 261.3 = 425$ N
+- **Check** about the right support: $-F_L(6.0) + 196(3.0) + 490(4.0) = -2548 + 588 + 1960 = 0$ ✓. The left support carries more because the crate is closer to it ✓.
+
+**Example C (a ladder against a frictionless wall).** A uniform $5.0$ m ladder of mass $12$ kg leans against a frictionless wall with its foot $3.0$ m from the wall, so its top is $4.0$ m up. Find the wall's push, the floor's normal force and friction, and the smallest coefficient of static friction that keeps it from slipping.
+
+[diagram]
+size: small
+wall at x = 0 from y = 0 to 4.6
+ground from (-0.3, 0) to (3.8, 0)
+bar L from (3, 0) to (0, 4)
+force on L at 0 up length 1.18 label $F_N$
+vector (3.75, 0.15) to (3.05, 0.15) [red, label: $f_s$]
+force on L at 2.5 down length 1.18 label $mg$
+force on L at 5 right length 0.44 label $F_w$
+[/diagram]
+
+[diagram]
+size: small
+fbd: on
+dot A at (0, 0) [nolabel]
+force on A up length 1.18 label $F_N$
+force on A down length 1.18 label $mg$
+force on A left length 0.44 label $f_s$ [red]
+force on A right length 0.44 label $F_w$
+[/diagram]
+
+- **Forces:** weight $mg = (12)(9.8) = 117.6$ N at the middle; wall push $F_w$ (horizontal, no friction); at the foot, $F_N$ up and friction $f_s$ toward the wall. The free-body diagram on the right shows them all at the center of mass.
+- **Axis at the foot** removes $F_N$ and $f_s$. The lever arm of the horizontal $F_w$ is the height $4.0$ m; the lever arm of the vertical weight is the horizontal distance $1.5$ m:
+  $$+F_w(4.0) - (117.6)(1.5) = 0 \quad\Rightarrow\quad F_w = 44.1 \text{ N}$$
+- **Forces:** $\Sigma F_x = 0$: $f_s = F_w = 44.1$ N toward the wall. $\Sigma F_y = 0$: $F_N = 117.6$ N.
+- **Friction needed:** $f_s \le \mu_s F_N$, so $\mu_s \ge \dfrac{44.1}{117.6} = 0.375$
+- **Check** about the top of the ladder: $+F_N(3.0) - f_s(4.0) - mg(1.5) = 352.8 - 176.4 - 176.4 = 0$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Forgetting the object's own weight.** A uniform beam's weight acts at its middle and has a lever arm about almost every axis.
+- **Using only $\Sigma\tau = 0$ (or only $\Sigma F = 0$).** Static equilibrium needs both; a seesaw can have zero net force and still tip.
+- **Wrong lever arms on a tilted object.** For a ladder, the lever arm of a vertical force is a horizontal distance and that of a horizontal force is a height — not the length along the ladder.
+- **Mixing axes.** Every torque in one equation must be about the same axis.
+- **Thinking a support force is zero because it has no torque.** Putting the axis at a hinge removes the hinge force from $\Sigma\tau$, not from $\Sigma F$.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8$ m/s² and counterclockwise positive. Give answers to 3 significant figures.
+(a) A $30$ kg child sits $1.5$ m from the center of a seesaw pivoted at its center. Where must a $45$ kg child sit to balance it?
+(b) A uniform meter stick of mass $0.20$ kg balances on a pivot at its $40$ cm mark when a $0.30$ kg mass hangs from it. At what mark does the mass hang?
+(c) A uniform $4.0$ m beam of mass $30$ kg rests on two supports, one at its left end and one $3.0$ m from the left end. A $20$ kg box sits at the right end. Find both support forces.
+(d) A uniform $1.5$ m rod of mass $4.0$ kg sticks out horizontally from a wall, attached by a hinge H. A cable from the rod's far end to the wall makes $30^\circ$ with the rod, and a $10$ kg sign hangs from the far end. Find the cable tension and the horizontal and vertical parts of the hinge force.
+
+[diagram]
+size: small
+wall at x = 0 from y = -1.2 to 1.4
+bar R from (0, 0) to (1.5, 0)
+point H (0, 0)
+point C (0, 0.866) [nolabel]
+point E (1.5, 0) [hidden]
+segment C E
+angle C E H 30°
+hanging S from (1.5, 0) length 0.5 [width 0.5 height 0.3] [label: sign]
+[/diagram]
+
+(e) A uniform $4.0$ m ladder of mass $15$ kg leans against a frictionless wall at $60^\circ$ to the floor. Find the force of the wall on the ladder, the friction force from the floor, and the smallest coefficient of static friction that keeps it in place.
+(f) Two children balance a seesaw. The child on the left is replaced by one with twice the mass. Where must the new child sit, compared with the first, to keep the balance? Explain using torques.
+(g) A wheel on a frictionless axle is spinning at a constant $20$ rad/s. A student claims that a net torque must be acting on it to keep it turning. Do you agree? Justify your answer.
+(h) A uniform $3.0$ m diving board of mass $20$ kg is held by a bolt at its left end ($x = 0$) and rests on a fulcrum at $x = 1.0$ m. A $60$ kg diver stands at the right end. Find the force of the bolt and of the fulcrum on the board, with directions.
+
+Answer Key
+
+4. (a) $(30)(1.5) = (45)x$, so $x = 1.00$ m on the other side of the pivot.
+  (b) The stick's weight acts at $50$ cm, $0.10$ m right of the pivot (clockwise). The mass must hang on the left, a distance $d$: $(0.30)gd = (0.20)g(0.10)$, so $d = 0.0667$ m. **Answer:** at the $33.3$ cm mark.
+  (c) Weights: beam $294$ N at $2.0$ m; box $196$ N at $4.0$ m. Axis at the left support: $+F_2(3.0) - 294(2.0) - 196(4.0) = 0$, so $F_2 = \dfrac{1372}{3.0} \approx 457$ N. Then $F_1 = 490 - 457.3 \approx 32.7$ N up. Check about the right support ($x = 3.0$): $-F_1(3.0) + 294(1.0) - 196(1.0) = -98 + 98 = 0$ ✓
+  (d) Axis at the hinge: only the cable's vertical part $T\sin 30^\circ$ has a lever arm ($1.5$ m); the rod's weight $39.2$ N acts at $0.75$ m and the sign's $98$ N at $1.5$ m. $T\sin 30^\circ(1.5) = 39.2(0.75) + 98(1.5) = 176.4$, so $T = \dfrac{176.4}{0.75} = 235$ N. Horizontal: $H_x = T\cos 30^\circ \approx 204$ N, pushing away from the wall. Vertical: $H_y = 39.2 + 98 - T\sin 30^\circ = 137.2 - 117.6 = 19.6$ N up.
+  (e) Foot $4.0\cos 60^\circ = 2.0$ m from the wall; top $4.0\sin 60^\circ \approx 3.46$ m high. Axis at the foot: $F_w(3.46) = (147)(1.0)$, so $F_w \approx 42.4$ N. Friction $f_s = F_w \approx 42.4$ N toward the wall; $F_N = 147$ N. **Answer:** $\mu_s \ge \dfrac{42.4}{147} \approx 0.289$.
+  (f) Balance requires $m_1 g d_1 = m_2 g d_2$. With $2m_1$ in place of $m_1$ and the right side unchanged, $(2m_1)d' = m_1 d_1$, so $d' = \tfrac{1}{2}d_1$: the new child sits **half as far** from the pivot.
+  (g) **Claim:** No. **Evidence:** the angular velocity is constant, so $\alpha = 0$. **Reasoning:** by Newton's first law in rotational form, a net torque would change $\omega$; constant $\omega$ means the net torque is zero. Nothing is needed to keep it spinning — a torque would be needed only to speed it up or slow it down.
+  (h) Weights: board $196$ N at $1.5$ m; diver $588$ N at $3.0$ m. Take the axis at the fulcrum and assume the bolt force $F_b$ is up: $-F_b(1.0) - 196(0.5) - 588(2.0) = 0$, so $F_b = -1274$ N. The minus sign means the bolt pulls **down** with $1.27 \times 10^3$ N. Then the fulcrum pushes **up** with $F_f = 196 + 588 + 1274 = 2058 \approx 2.06 \times 10^3$ N. Check about the bolt: $+2058(1.0) - 196(1.5) - 588(3.0) = 2058 - 294 - 1764 = 0$ ✓

@@ -1,0 +1,110 @@
+CA.6.4 — Riemann Sums, Summation Notation and the Definite Integral
+Calculus AB · Unit 6: Integration and Accumulation of Change · Demana-Calc §6.2 · Stewart-ET §5.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.6.4, map: calculus-ab, unit: 6, title: Riemann Sums Summation Notation and the Definite Integral, sources: Demana-Calc §6.2 (pp. 278–282 sigma notation; Riemann sums; Definition; Theorem 1; Terminology and Notation; Example 1); Stewart-ET §5.2 (pp. 384–388 Theorem 4; Sums of Powers; Example 2), standards: AP Calculus AB 6.3, prereqs: CA.6.2; A2.9.2, next: CA.6.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Sigma notation** writes a long sum compactly: $\sum_{k=1}^{n} a_k = a_1 + a_2 + \dots + a_n$. The Greek capital sigma means "sum"; the **index** $k$ starts at the number below $\Sigma$ and stops at the number above.
+A **partition** $P$ of $[a, b]$ cuts it into subintervals $[x_{k-1}, x_k]$ of lengths $\Delta x_k$; the longest length is the **norm** of the partition, $\|P\|$.
+A **Riemann sum** for $f$ on $[a, b]$ is $\sum_{k=1}^{n} f(c_k)\,\Delta x_k$, where each $c_k$ is any point of the $k$th subinterval. LRAM, RRAM and MRAM (CA.6.2) are all Riemann sums.
+
+In $\int_a^b f(x)\,dx$, read "the integral from $a$ to $b$ of $f$ of $x$ dee $x$": $\int$ is the **integral sign**, $a$ and $b$ are the **lower** and **upper limits of integration**, $f$ is the **integrand**, and $x$ is the **variable of integration**. The letter does not matter — $\int_a^b f(t)\,dt$ is the same number — so Demana calls $x$ a **dummy variable**.
+[/box]
+
+[box: Key idea]
+Riemann sums get better as the rectangles get thinner. The number they all approach is the definite integral.
+
+**Definition — The Definite Integral as a Limit of Riemann Sums** (Demana). Let $f$ be a function defined on a closed interval $[a, b]$. If there is a number $I$ such that $\lim_{\|P\| \to 0} \sum_{k=1}^{n} f(c_k)\Delta x_k = I$ no matter how $P$ and the $c_k$'s are chosen, then $f$ is **integrable** on $[a, b]$ and $I$ is the **definite integral** of $f$ over $[a, b]$, written $\int_a^b f(x)\,dx$.
+
+**Theorem 1 — The Existence of Definite Integrals** (Demana). All continuous functions are integrable. So for a continuous $f$ we may use equal widths $\Delta x = \frac{b - a}{n}$ and right endpoints $x_k = a + k\,\Delta x$ (Stewart, Theorem 4):
+$$\int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{k=1}^{n} f\!\left(a + k\,\Delta x\right)\Delta x, \qquad \Delta x = \frac{b - a}{n}.$$
+Leibniz's notation keeps the recipe: $\lim \Sigma$ becomes $\int$, $f(c_k)$ becomes $f(x)$, and $\Delta x$ becomes $dx$. A term $f(c_k)\Delta x$ is negative where $f < 0$ — the integral is a *signed* area (CA.6.1).
+
+**To turn a limit of sums into an integral:**
+(1) The factor that plays $\Delta x$ (like $\frac{3}{n}$) gives $b - a$ (here $3$).
+(2) Write the sample point as $a + k\,\Delta x$; the constant part is $a$, and $b = a + (b - a)$.
+(3) Replace the sample point by $x$ to read off the integrand $f(x)$.
+(4) Write $\int_a^b f(x)\,dx$. (To go the other way, run the steps backward.)
+[/box]
+
+[box gold: $\Delta x$ gives the length; the sample point gives the start]
+In $\sum \left(1 + \frac{3k}{n}\right)^2 \frac{3}{n}$, the $\frac{3}{n}$ says the interval is $3$ long and the $1 + \frac{3k}{n}$ says it starts at $1$: $\int_1^4 x^2\,dx$. The same limit is also $\int_0^3 (1 + x)^2\,dx$ — both are correct.
+[/box]
+
+[box gray: Connections]
+Builds on CA.6.2 Riemann Sums: Left, Right and Midpoint and A2.9.2 (sigma notation for series). Leads to CA.6.5 Properties of Definite Integrals, where integrals are found from areas, and to CA.6.9, where the Fundamental Theorem evaluates them without limits.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a Riemann sum in sigma notation).** Write the right Riemann sum for $f(x) = x^2$ on $[0, 2]$ with $n = 4$ in sigma notation, and evaluate it.
+
+[graph]
+x: 0 to 2.3
+y: 0 to 4.5
+size: small
+y = x^2 [black]
+riemann right y = x^2 n 4 from 0 to 2 [dots]
+[/graph]
+
+- **Width and sample points:** $\Delta x = \frac{2 - 0}{4} = \frac{1}{2}$; right endpoints $x_k = 0 + \frac{k}{2}$ for $k = 1, 2, 3, 4$.
+- **Sigma form:**
+  $$R_4 = \sum_{k=1}^{4} \left(\frac{k}{2}\right)^2 \cdot \frac{1}{2} = \frac{1}{8}\sum_{k=1}^{4} k^2$$
+- **Evaluate:** $\frac{1}{8}(1 + 4 + 9 + 16) = \frac{30}{8} = 3.75$.
+- **Check:** term by term, $\frac{1}{2}(0.25 + 1 + 2.25 + 4) = \frac{1}{2}(7.5) = 3.75$ ✓
+
+**Example B (a limit of sums as an integral).** Express $\displaystyle\lim_{n \to \infty} \sum_{k=1}^{n} \sqrt{1 + \frac{3k}{n}}\cdot\frac{3}{n}$ as a definite integral.
+- **Length:** $\Delta x = \frac{3}{n}$, so $b - a = 3$.
+- **Start:** the sample point is $1 + k \cdot \frac{3}{n}$, so $a = 1$ and $b = 4$.
+- **Integrand:** replacing the sample point by $x$ leaves $\sqrt{x}$.
+- **Answer:** $\displaystyle\int_1^4 \sqrt{x}\,dx$ (or, with $x_k = \frac{3k}{n}$ on $[0, 3]$, $\displaystyle\int_0^3 \sqrt{1 + x}\,dx$).
+- **Check:** at $k = n$ the sample point is $1 + 3 = 4 = b$, as a right endpoint should be ✓
+
+**Example C (an integral as a limit of sums).** Write $\displaystyle\int_2^5 (x^3 - x)\,dx$ as a limit of right Riemann sums.
+- **Width:** $\Delta x = \frac{5 - 2}{n} = \frac{3}{n}$; right endpoints $x_k = 2 + \frac{3k}{n}$.
+- **Answer:**
+  $$\int_2^5 (x^3 - x)\,dx = \lim_{n \to \infty} \sum_{k=1}^{n} \left[\left(2 + \frac{3k}{n}\right)^3 - \left(2 + \frac{3k}{n}\right)\right]\frac{3}{n}$$
+- **Check:** at $k = n$ the sample point is $5$ ✓, and $n$ widths of $\frac{3}{n}$ cover length $3$ ✓
+
+**Example D (evaluating the limit exactly).** Use the right-endpoint limit to evaluate $\int_0^3 (2x + 1)\,dx$. Use $\sum_{k=1}^{n} 1 = n$ and $\sum_{k=1}^{n} k = \frac{n(n + 1)}{2}$ (Stewart's Sums of Powers).
+- **Set up:** $\Delta x = \frac{3}{n}$, $x_k = \frac{3k}{n}$, $f(x_k) = \frac{6k}{n} + 1$.
+- **Simplify the sum:**
+  $$\sum_{k=1}^{n}\left(\frac{6k}{n} + 1\right)\frac{3}{n} = \frac{18}{n^2}\sum_{k=1}^{n} k + \frac{3}{n}\sum_{k=1}^{n} 1 = \frac{18}{n^2}\cdot\frac{n(n + 1)}{2} + 3 = \frac{9(n + 1)}{n} + 3$$
+- **Take the limit:** $\frac{9(n + 1)}{n} \to 9$ as $n \to \infty$, so the integral is $9 + 3 = 12$.
+- **Check:** the region under $y = 2x + 1$ on $[0, 3]$ is a trapezoid with parallel sides $1$ and $7$: $\frac{1}{2}(1 + 7)(3) = 12$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading $b$ off $\Delta x$.** $\Delta x = \frac{3}{n}$ gives the *length* $b - a = 3$, not $b = 3$. Find $a$ from the sample point first.
+- **Leaving $k$ or $n$ in the integral.** $\int_1^4 \sqrt{1 + \frac{3k}{n}}\,dx$ mixes both forms. After the limit, only $x$, $dx$ and the limits remain.
+- **Dropping $\Delta x$ from the sum.** $\sum f(x_k)$ adds heights; a Riemann sum adds *areas* $f(x_k)\Delta x$.
+- **Starting a right sum at $k = 0$.** Right endpoints are $x_1, \dots, x_n$; the index runs $k = 1$ to $n$. (A left sum uses $x_0, \dots, x_{n-1}$.)
+- **Thinking a definite integral is a function.** $\int_a^b f(x)\,dx$ is a *number*; the $x$ inside is a dummy variable.
+[/box]
+
+Section 4. **Practice**
+
+(a) Evaluate $\sum_{k=1}^{5} (2k - 1)$, and write $3 + 6 + 9 + \dots + 30$ in sigma notation.
+(b) Write the left Riemann sum for $f(x) = \frac{1}{x}$ on $[1, 3]$ with $n = 4$ in sigma notation, and evaluate it.
+(c) Express $\displaystyle\lim_{n \to \infty} \sum_{k=1}^{n} \left(2 + \frac{4k}{n}\right)^2 \frac{4}{n}$ as a definite integral.
+(d) Express $\displaystyle\lim_{n \to \infty} \sum_{k=1}^{n} \cos\!\left(\frac{\pi k}{n}\right)\frac{\pi}{n}$ as a definite integral.
+(e) The interval $[-1, 4]$ is partitioned into $n$ subintervals of equal length $\Delta x$, and $c_k$ is any point in the $k$th one. Express $\displaystyle\lim_{n \to \infty} \sum_{k=1}^{n} (c_k^2 - 5c_k)\,\Delta x$ as an integral.
+(f) Write $\int_1^4 \ln x\,dx$ as a limit of right Riemann sums.
+(g) Use the right-endpoint limit and $\sum_{k=1}^{n} k = \frac{n(n + 1)}{2}$ to evaluate $\int_0^2 3x\,dx$. Check your answer with geometry.
+(h) Which of these equal $\displaystyle\lim_{n \to \infty} \sum_{k=1}^{n} \left(1 + \frac{2k}{n}\right)^3 \frac{2}{n}$? (i) $\int_0^2 x^3\,dx$; (ii) $\int_1^3 x^3\,dx$; (iii) $\int_0^2 (1 + x)^3\,dx$; (iv) $\int_1^3 (1 + x)^3\,dx$.
+
+Answer Key
+
+4. (a) $1 + 3 + 5 + 7 + 9 = 25$; $3 + 6 + \dots + 30 = \sum_{k=1}^{10} 3k$. **Answer:** $25$; $\sum_{k=1}^{10} 3k$.
+  (b) $\Delta x = \frac{1}{2}$; left endpoints $x_{k-1} = 1 + \frac{k - 1}{2}$ for $k = 1, \dots, 4$, i.e. $1, 1.5, 2, 2.5$.
+  $$L_4 = \sum_{k=1}^{4} \frac{1}{1 + \frac{k-1}{2}}\cdot\frac{1}{2} = \frac{1}{2}\left(1 + \frac{2}{3} + \frac{1}{2} + \frac{2}{5}\right) = \frac{77}{60}$$
+  **Answer:** $\frac{77}{60} \approx 1.283$.
+  (c) Length $4$, start $2$, integrand $x^2$. **Answer:** $\int_2^6 x^2\,dx$ (or $\int_0^4 (2 + x)^2\,dx$).
+  (d) Length $\pi$, sample point $0 + \frac{\pi k}{n}$, so $a = 0$. **Answer:** $\int_0^{\pi} \cos x\,dx$.
+  (e) The $c_k$ may be any points; the limit is the integral of $x^2 - 5x$ over the given interval. **Answer:** $\int_{-1}^{4} (x^2 - 5x)\,dx$.
+  (f) $\Delta x = \frac{3}{n}$, $x_k = 1 + \frac{3k}{n}$. **Answer:** $\displaystyle\lim_{n \to \infty} \sum_{k=1}^{n} \ln\!\left(1 + \frac{3k}{n}\right)\frac{3}{n}$.
+  (g) $\Delta x = \frac{2}{n}$, $x_k = \frac{2k}{n}$, $f(x_k) = \frac{6k}{n}$: $\sum_{k=1}^{n} \frac{6k}{n}\cdot\frac{2}{n} = \frac{12}{n^2}\cdot\frac{n(n + 1)}{2} = \frac{6(n + 1)}{n} \to 6$. Geometry: a triangle with base $2$ and height $3(2) = 6$ has area $\frac{1}{2}(2)(6) = 6$ ✓. **Answer:** $6$.
+  (h) Length $2$. If the sample point $1 + \frac{2k}{n}$ is $x$, the interval is $[1, 3]$ and the integrand $x^3$: (ii). If $\frac{2k}{n}$ is $x$, the interval is $[0, 2]$ and the integrand $(1 + x)^3$: (iii). **Answer:** (ii) and (iii).

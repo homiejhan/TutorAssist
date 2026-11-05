@@ -1,0 +1,100 @@
+PC.2.2 — End Behavior and Limit Notation
+Precalculus · Unit 2: Polynomial and Rational Functions · Blitzer-PC §2.3 · Blitzer-PC §2.6 · Stewart-PC §3.6 · Stewart-PC §12.4 · Larson-PWL §2.2 · Larson-PWL §2.7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.2.2, map: precalculus, unit: 2, title: End Behavior and Limit Notation, sources: Blitzer-PC §2.3 (pp. 337–338); Blitzer-PC §2.6 (p. 393); Stewart-PC §3.6 (pp. 311–313); Stewart-PC §12.4 (pp. 904–906); Larson-PWL §2.2 (p. 25); Larson-PWL §2.7 (p. 38), standards: AP Precalculus 1.6; AP Precalculus 1.7, prereqs: PC.2.1; A2.7.3; A1.8.6, next: PC.2.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **end behavior** of a graph is what it does to the far left and the far right (Blitzer). We write **$x \to \infty$** for "$x$ increases without bound" and **$x \to -\infty$** for "$x$ decreases without bound"; $\infty$ is not a number (Stewart). **Limit notation:** $\lim_{x \to \infty} f(x) = L$, read "the limit of $f(x)$ as $x$ approaches infinity equals $L$", means the outputs get as close to $L$ as we like once $x$ is large enough; then the line $y = L$ is a **horizontal asymptote** (Stewart §12.4). $\lim_{x \to \infty} f(x) = \infty$ means the outputs **increase without bound** — there is no number they settle on. For a polynomial, the **leading term** $a_n x^n$ is the term of highest degree; for a rational function $r(x) = \dfrac{P(x)}{Q(x)}$, compare the degree $n$ of $P$ with the degree $m$ of $Q$. A **slant asymptote** (Larson and Stewart also say **oblique**) is a non-horizontal line $y = ax + b$ that the graph approaches as $x \to \infty$ or $x \to -\infty$.
+[/box]
+
+[box: Key idea]
+For large $|x|$ the leading terms dominate: in $5 + 2x - x^3$ at $x = 100$ the $-x^3$ term is $-1{,}000{,}000$ while the others total $205$.
+**Polynomials — Blitzer's Leading Coefficient Test**, written with limits:
+| Leading term $a_n x^n$ | $\lim_{x \to -\infty} f(x)$ | $\lim_{x \to \infty} f(x)$ |
+|:---:|:---:|:---:|
+| $n$ odd, $a_n > 0$ | $-\infty$ | $\infty$ |
+| $n$ odd, $a_n < 0$ | $\infty$ | $-\infty$ |
+| $n$ even, $a_n > 0$ | $\infty$ | $\infty$ |
+| $n$ even, $a_n < 0$ | $-\infty$ | $-\infty$ |
+
+**Rational functions.** For large $|x|$, $r(x)$ behaves like the quotient of leading terms, $\dfrac{a_n x^n}{b_m x^m}$:
+(1) $n < m$: $\lim_{x \to \pm\infty} r(x) = 0$; horizontal asymptote $y = 0$.
+(2) $n = m$: $\lim_{x \to \pm\infty} r(x) = \dfrac{a_n}{b_m}$; horizontal asymptote $y = \dfrac{a_n}{b_m}$.
+(3) $n = m + 1$: divide (long division). Stewart: $r(x) = ax + b + \dfrac{R(x)}{Q(x)}$ with $\deg R < \deg Q$, and as $x \to \pm\infty$ the fraction $\dfrac{R(x)}{Q(x)} \to 0$, so the graph approaches the **slant asymptote** $y = ax + b$ — the quotient, without the remainder.
+(4) $n \ge m + 2$: the quotient is a polynomial of degree $2$ or more, and the ends of the graph follow it (Stewart: "end behavior like that of a parabola").
+In cases (3) and (4) the limits are $\pm\infty$, with signs read from $\dfrac{a_n}{b_m}x^{n - m}$.
+[/box]
+
+[box gold: Only the leading terms, but the whole quotient]
+Horizontal asymptotes come from leading terms alone. A slant asymptote does not: for $\dfrac{2x^2 + 3x - 1}{x - 1}$ the leading terms give $2x$, but the asymptote is the full quotient $y = 2x + 5$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.2.1 Polynomial Functions and Rates of Change, A2.7.3 Rational Functions: Asymptotes and Holes (horizontal asymptotes by degrees) and A1.8.6 Dividing Polynomials (long division). Leads to PC.2.3 Rational Functions Near Vertical Asymptotes and Holes, to PC.2.5 Equivalent Forms of Polynomial and Rational Expressions, and to limits at infinity in Calculus.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (polynomials: find the true leading term).** Describe the end behavior with limit notation: $f(x) = -2x^5 + 7x^3 - x + 4$ and $g(x) = (3 - x)(2x + 1)^3$.
+- **$f$:** leading term $-2x^5$ — odd degree, negative coefficient. $\lim_{x \to -\infty} f(x) = \infty$ and $\lim_{x \to \infty} f(x) = -\infty$.
+- **$g$:** the leading term is the product of the factors' leading terms, $(-x)(2x)^3 = -8x^4$ — even degree, negative coefficient. $\lim_{x \to -\infty} g(x) = -\infty$ and $\lim_{x \to \infty} g(x) = -\infty$.
+- **Check:** $f(10) = -200{,}000 + 7000 - 10 + 4 < 0$ $\checkmark$; $g(10) = (-7)(21)^3 < 0$ and $g(-10) = (13)(-19)^3 < 0$ $\checkmark$
+
+**Example B (rational: $n < m$ and $n = m$).** Find $\lim_{x \to \pm\infty}$ of $r_1(x) = \dfrac{4x^2 - 1}{2x^2 + x}$ and $r_2(x) = \dfrac{3x + 5}{x^2 - 4}$.
+- **$r_1$:** degrees $2$ and $2$; leading terms $\dfrac{4x^2}{2x^2} = 2$. $\lim_{x \to \pm\infty} r_1(x) = 2$; horizontal asymptote $y = 2$.
+- **$r_2$:** degrees $1 < 2$; leading terms $\dfrac{3x}{x^2} = \dfrac3x \to 0$. $\lim_{x \to \pm\infty} r_2(x) = 0$; horizontal asymptote $y = 0$.
+- **Which side?** $\dfrac3x$ is positive for large positive $x$ and negative for large negative $x$, so $r_2$ approaches $0$ from above on the right and from below on the left.
+- **Check:** $r_1(100) = \dfrac{39{,}999}{20{,}100} \approx 1.990$ $\checkmark$; $r_2(100) \approx 0.0305$ and $r_2(-100) \approx -0.0295$ $\checkmark$
+
+**Example C (a slant asymptote by long division).** Find the end behavior of $r(x) = \dfrac{2x^2 + 3x - 1}{x - 1}$.
+- **Degrees:** $n = 2 = m + 1$, so there is a slant asymptote.
+- **Divide:** $2x^2 \div x = 2x$; $2x(x - 1) = 2x^2 - 2x$; subtract to get $5x - 1$. Then $5x \div x = 5$; $5(x - 1) = 5x - 5$; subtract to get the remainder $4$.
+  $$r(x) = 2x + 5 + \frac{4}{x - 1}$$
+- **Asymptote and limits:** $\dfrac{4}{x - 1} \to 0$, so the slant asymptote is $y = 2x + 5$; $\lim_{x \to \infty} r(x) = \infty$ and $\lim_{x \to -\infty} r(x) = -\infty$. (The vertical asymptote $x = 1$ is the next lesson's subject.)
+
+[graph]
+x: -6 to 8
+y: -15 to 30
+ystep: 5
+size: small
+y = 2x + 5 [gray, dashed]
+x = 1 [gray, dashed]
+y = (2x^2 + 3x - 1)/(x - 1) [label: $r$]
+[/graph]
+
+- **Check:** $(x - 1)(2x + 5) + 4 = 2x^2 + 3x - 5 + 4 = 2x^2 + 3x - 1$ $\checkmark$; $r(101) = 207.04$, just $\dfrac{4}{100}$ above the line's $207$ $\checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the first term written.** In $4x^3 - x^4 + 2$ the leading term is $-x^4$, not $4x^3$. Order by degree first.
+- **Ignoring factored form.** The leading term of $(3 - x)(2x + 1)^3$ is $(-x)(2x)^3 = -8x^4$; multiply the leading terms of all the factors, powers included.
+- **Writing $y = 0$ when the numerator's degree is larger.** If $n > m$ there is no horizontal asymptote at all; the limits are $\pm\infty$.
+- **Building a slant asymptote from leading terms only, or keeping the remainder.** The asymptote is the entire quotient $ax + b$ and nothing else.
+- **Treating $\infty$ as a number.** $\lim_{x \to \infty} f(x) = \infty$ says the outputs grow without bound; the limit is not a number, so there is no horizontal asymptote.
+[/box]
+
+Section 4. **Practice**
+
+Use limit notation for every end behavior.
+(a) $f(x) = 5x^2 - 2x^3 + 7$
+(b) $f(x) = -(x - 2)^2(3x + 1)^3$
+(c) $\lim_{x \to \infty} \dfrac{6x^2 - x}{3 - 2x^2}$ and $\lim_{x \to -\infty} \dfrac{6x^2 - x}{3 - 2x^2}$
+(d) $\lim_{x \to -\infty} \dfrac{5x - 2}{x^3 + 1}$
+(e) Find the slant asymptote of $r(x) = \dfrac{x^2 - 5x + 8}{x - 2}$ and describe both ends.
+(f) Find the slant asymptote of $r(x) = \dfrac{3x^3 + 2x - 4}{x^2 + 1}$.
+(g) Does $r(x) = \dfrac{x^3 + 1}{x - 2}$ have a horizontal or slant asymptote? Describe its end behavior.
+(h) A print shop's cost to print $x$ posters is $1500 + 12x$ dollars, so the average cost per poster is $A(x) = \dfrac{1500 + 12x}{x}$. Find $A(100)$, $A(1000)$ and $\lim_{x \to \infty} A(x)$, and interpret the limit.
+
+Answer Key
+
+4. (a) Ordered by degree, $f(x) = -2x^3 + 5x^2 + 7$, so the leading term is $-2x^3$: odd degree, negative coefficient. **Answer:** $\lim_{x \to -\infty} f(x) = \infty$ and $\lim_{x \to \infty} f(x) = -\infty$.
+  (b) Leading term $-(x^2)(3x)^3 = -27x^5$: odd degree, negative coefficient. **Answer:** $\lim_{x \to -\infty} f(x) = \infty$ and $\lim_{x \to \infty} f(x) = -\infty$.
+  (c) Degrees equal; leading terms $\dfrac{6x^2}{-2x^2} = -3$. **Answer:** both limits equal $-3$ (horizontal asymptote $y = -3$).
+  (d) Degree $1 < 3$; $\dfrac{5x}{x^3} = \dfrac{5}{x^2} \to 0$. **Answer:** $0$.
+  (e) $x^2 \div x = x$; $x(x - 2) = x^2 - 2x$; remainder so far $-3x + 8$; $-3x \div x = -3$; $-3(x - 2) = -3x + 6$; remainder $2$. So $r(x) = x - 3 + \dfrac{2}{x - 2}$. **Answer:** slant asymptote $y = x - 3$; $\lim_{x \to \infty} r(x) = \infty$, $\lim_{x \to -\infty} r(x) = -\infty$. Check: $(x - 2)(x - 3) + 2 = x^2 - 5x + 8$ ✓
+  (f) $3x^3 \div x^2 = 3x$; $3x(x^2 + 1) = 3x^3 + 3x$; remainder $-x - 4$, of lower degree than $x^2 + 1$. So $r(x) = 3x + \dfrac{-x - 4}{x^2 + 1}$. **Answer:** $y = 3x$.
+  (g) $n = 3 = m + 2$: no horizontal or slant asymptote. Dividing, $r(x) = x^2 + 2x + 4 + \dfrac{9}{x - 2}$. **Answer:** neither; the ends follow the parabola $y = x^2 + 2x + 4$, so $\lim_{x \to \pm\infty} r(x) = \infty$.
+  (h) $A(100) = \dfrac{2700}{100} = 27$; $A(1000) = \dfrac{13{,}500}{1000} = 13.5$; degrees equal, $\dfrac{12x}{x} = 12$. **Answer:** \$27, \$13.50, and $\lim_{x \to \infty} A(x) = 12$: the average cost per poster approaches \$12 (the cost of each extra poster) as the fixed \$1500 is spread over more posters.

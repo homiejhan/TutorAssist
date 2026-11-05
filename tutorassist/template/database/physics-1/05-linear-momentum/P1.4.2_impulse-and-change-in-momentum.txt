@@ -1,0 +1,138 @@
+P1.4.2 — Impulse and Change in Momentum
+AP Physics 1 · Unit 5: Linear Momentum · no uploaded textbook (AP CED 4.2)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.4.2, map: physics-1, unit: 5, title: Impulse and Change in Momentum, sources: none uploaded; CED 4.2, standards: AP Physics 1 CED 4.2 Change in Momentum and Impulse, prereqs: P1.4.1; P1.2.5; P1.0.3, next: P1.4.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+- The **change in momentum** of an object is final minus initial, $\Delta\vec p = \vec p_f - \vec p_i = m\vec v_f - m\vec v_i$. It is a vector, so signs matter.
+- The **collision time** (contact time) $\Delta t$ is how long a force acts, often a few milliseconds ($1\ \text{ms} = 0.001$ s).
+- The **average force** $\vec F_{\text{avg}}$ is the constant force that would have the same effect over the same $\Delta t$ as the real, changing force.
+- The **impulse** $\vec J$ delivered by a force is that force multiplied by the time it acts: $\vec J = \vec F_{\text{avg}}\,\Delta t$. Its unit is the $\text{N}\cdot\text{s}$, which equals a $\text{kg}\cdot\text{m/s}$.
+- A **force–time graph** plots a force (vertical) against time (horizontal).
+- The **impulse–momentum theorem** says the impulse of the net force on an object equals its change in momentum.
+[/box]
+
+[box: Key idea]
+Newton's second law with $a = \Delta v/\Delta t$ gives $F_{\text{net}} = m\,\dfrac{\Delta v}{\Delta t}$. Multiply both sides by $\Delta t$:
+$$\vec J = \vec F_{\text{net}}\,\Delta t = \Delta\vec p = m\vec v_f - m\vec v_i$$
+This is the **impulse–momentum theorem**, and it is also Newton's second law in momentum form, $\vec F_{\text{net}} = \Delta\vec p/\Delta t$. To use it:
+(1) Choose a positive direction.
+(2) Find $\Delta p = m(v_f - v_i)$, with signs on both velocities.
+(3) Set $J = \Delta p$.
+(4) Solve for what you want: $F_{\text{avg}} = \Delta p/\Delta t$, or $v_f$, or $\Delta t$.
+When the force changes with time, the impulse is the **area between the force–time graph and the $t$-axis** (area below the axis counts as negative).
+
+**Padding and follow-through.** To stop a moving object you must remove a fixed $\Delta p$. Padding, airbags, bending your knees and a catcher's "give" make $\Delta t$ longer, so the same $\Delta p$ needs a smaller force: $F_{\text{avg}} = \Delta p/\Delta t$. Following through in a swing keeps the force on the ball for a longer $\Delta t$, so the ball gets a larger $\Delta p$ and leaves faster.
+[/box]
+
+[box gold: A bounce changes momentum more than a stop]
+A ball that bounces back has $v_f$ in the opposite direction, so $\Delta p = m(v_f - v_i)$ adds the two speeds. Bouncing takes a bigger impulse than stopping.
+[/box]
+
+[box gray: Connections]
+Builds on P1.4.1 Linear Momentum, P1.2.5 Newton's Second Law and P1.0.3 Graphs, Slope, Area, and Linearizing Data (impulse as an area). \\
+Leads to P1.4.3 Conservation of Linear Momentum (equal and opposite impulses inside a system) and P1.6.3 Angular Momentum and Angular Impulse.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (stopping a ball; padding).** A $0.15$ kg baseball moving at $30$ m/s is caught and stopped in $0.020$ s. Find the impulse and the average force on the ball. What is the average force if the catcher's mitt moves back and the stop takes $0.10$ s instead?
+- **Change in momentum** (positive in the ball's direction): $\Delta p = (0.15)(0 - 30) = -4.5\ \text{kg}\cdot\text{m/s}$
+- **Impulse:** $J = \Delta p = -4.5\ \text{N}\cdot\text{s}$ (opposite the ball's motion).
+- **Average force:** $F_{\text{avg}} = \dfrac{-4.5}{0.020} = -225$ N. With $\Delta t = 0.10$ s: $F_{\text{avg}} = \dfrac{-4.5}{0.10} = -45$ N.
+- **Check:** five times the stopping time gives one-fifth the force, $225/5 = 45$ N ✓. The impulse is $-4.5\ \text{N}\cdot\text{s}$ either way.
+
+**Example B (a bounce).** A $0.060$ kg tennis ball hits a wall at $20$ m/s and bounces straight back at $16$ m/s. It touches the wall for $0.0050$ s. Find the impulse on the ball and the average force of the wall on it.
+
+[diagram]
+size: 1.7in
+title: Before
+wall at x = 3 [flip]
+ball A radius 0.2 at (1.6, 0.6) [nolabel]
+velocity on A right length 1.0 label $v_i = 20$ m/s
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.2in
+title: During contact
+ball A radius 0.2 at (0, 0) [nolabel]
+force on A left length 1.6 label $F_{\text{wall}}$
+force on A down length 0.4 label $mg$
+[/diagram]
+
+[diagram]
+size: 1.7in
+title: After
+wall at x = 3 [flip]
+ball A radius 0.2 at (1.6, 0.6) [nolabel]
+velocity on A left length 0.8 label $v_f = 16$ m/s
+[/diagram]
+
+- **Signs:** take toward the wall as positive: $v_i = +20$ m/s and $v_f = -16$ m/s.
+- **Change in momentum:** $\Delta p = (0.060)(-16 - 20) = -2.16\ \text{kg}\cdot\text{m/s}$, so $J = -2.16\ \text{N}\cdot\text{s}$.
+- **Average force:** $F_{\text{avg}} = \dfrac{-2.16}{0.0050} = -432$ N, that is, $432$ N directed away from the wall. Gravity ($mg = 0.59$ N) is tiny by comparison, which is why the free-body diagram is not to scale.
+- **Check:** if the ball had stopped instead, $\Delta p = -1.2\ \text{kg}\cdot\text{m/s}$; the bounce needs $2.16/1.2 = 1.8$ times as much, matching $(20 + 16)/20 = 1.8$ ✓
+
+**Example C (area under a force–time graph).** A bat exerts the force shown on a $0.50$ kg ball that is initially at rest. Find the impulse and the ball's final speed.
+
+[graph]
+x: 0 to 6
+y: 0 to 900
+size: 2.4in
+xlabel: t in ms
+ylabel: F in N
+ystep: 200
+polygon (0, 0) (2, 800) (5, 0) [orange]
+[/graph]
+
+- **Area of the triangle** (convert ms to s): $J = \tfrac{1}{2}(5.0 \times 10^{-3}\ \text{s})(800\ \text{N}) = 2.0\ \text{N}\cdot\text{s}$
+- **Final speed:** $J = mv_f - 0$, so $v_f = \dfrac{2.0}{0.50} = 4.0$ m/s.
+- **Check:** the average force is $J/\Delta t = 2.0/0.0050 = 400$ N, exactly half the $800$ N peak, as it must be for a triangle ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using speeds instead of velocities.** For the bounce, $\Delta p = m(-16 - 20)$, not $m(16 - 20)$. Give the rebound velocity its minus sign.
+- **Milliseconds as seconds.** $5.0$ ms is $0.0050$ s. Areas on a graph in N·ms must be divided by $1000$ to get N·s.
+- **"Padding reduces the impulse."** It does not: the impulse needed to stop the object is fixed by $\Delta p$. Padding increases $\Delta t$ and so reduces the force.
+- **Confusing the force on the ball with the force on the wall.** By Newton's third law they are equal in size and opposite in direction, so the impulses on the two are equal and opposite too.
+- **Using the net force or one force carelessly.** $J = \Delta p$ uses the net force; when one force is far larger than the others (a bat, a wall) its impulse is very nearly the whole impulse.
+[/box]
+
+Section 4. **Practice**
+
+Choose a positive direction for each part. Give answers to three significant figures.
+(a) A $0.43$ kg soccer ball at rest is kicked and leaves the foot at $25$ m/s. Find the impulse on the ball.
+(b) The kick in (a) lasts $0.0080$ s. Find the average force of the foot on the ball.
+(c) A $1200$ kg car moving at $15$ m/s hits a concrete barrier and stops in $0.12$ s. Find the average force on the car.
+(d) A $70$ kg passenger in the car of (c) is also moving at $15$ m/s. Find the average force needed to stop her (i) in $0.15$ s by an airbag and (ii) in $0.010$ s by the dashboard.
+(e) A $0.50$ kg ball hits the floor moving downward at $6.0$ m/s and bounces up at $4.0$ m/s. The contact lasts $0.025$ s. Find the impulse on the ball and the average net force on it during the contact.
+(f) A $1.5$ kg cart rolls along a track at $+2.0$ m/s. A push in the $+$ direction then acts on it as shown. Find the impulse and the cart's final velocity.
+
+[graph]
+x: 0 to 50
+y: 0 to 400
+size: 2.4in
+xlabel: t in ms
+ylabel: F in N
+xstep: 10
+ystep: 100
+polygon (0, 0) (10, 300) (30, 300) (40, 0) [orange]
+[/graph]
+
+(g) A bicycle helmet triples the time it takes to stop a rider's head in a fall, compared with no helmet. (i) By what factor does it change the average force on the head? (ii) An object with twice the mass is stopped from the same speed in the same time as another. By what factor is the force on it larger?
+(h) A golf coach tells a student to "follow through," keeping the club in contact with the ball for longer. Assuming the average force of the club on the ball is the same, use the impulse–momentum theorem to justify why following through makes the ball leave faster.
+
+Answer Key
+
+4. (a) $J = \Delta p = (0.43)(25 - 0) = 10.75\ \text{N}\cdot\text{s} \approx 10.8\ \text{N}\cdot\text{s}$ in the ball's direction.
+  (b) $F_{\text{avg}} = J/\Delta t = 10.75/0.0080 = 1344$ N $\approx 1.34 \times 10^3$ N.
+  (c) $\Delta p = (1200)(0 - 15) = -18{,}000\ \text{kg}\cdot\text{m/s}$; $F_{\text{avg}} = -18{,}000/0.12 = -1.50 \times 10^5$ N (opposite the motion).
+  (d) $\Delta p = (70)(0 - 15) = -1050\ \text{kg}\cdot\text{m/s}$. (i) $F = 1050/0.15 = 7.00 \times 10^3$ N. (ii) $F = 1050/0.010 = 1.05 \times 10^5$ N, fifteen times larger.
+  (e) Up is positive: $v_i = -6.0$ m/s and $v_f = +4.0$ m/s. $J = (0.50)(4.0 - (-6.0)) = 5.0\ \text{N}\cdot\text{s}$ upward. $F_{\text{net,avg}} = 5.0/0.025 = 200$ N upward.
+  (f) Trapezoid area: $\tfrac{1}{2}(0.010)(300) + (0.020)(300) + \tfrac{1}{2}(0.010)(300) = 1.5 + 6.0 + 1.5 = 9.0\ \text{N}\cdot\text{s}$. Then $v_f = v_i + J/m = 2.0 + 9.0/1.5 = +8.0$ m/s.
+  (g) $F_{\text{avg}} = \dfrac{m\,\Delta v}{\Delta t}$. (i) $\Delta t$ tripled with the same $\Delta p$: the force is $\tfrac{1}{3}$ as large. (ii) Twice the mass with the same $\Delta v$ and $\Delta t$: twice the force.
+  (h) **Claim:** following through makes the ball leave faster. **Evidence:** the impulse on the ball is $J = F_{\text{avg}}\,\Delta t$; with the same $F_{\text{avg}}$, a longer $\Delta t$ gives a larger $J$. **Reasoning:** by the impulse–momentum theorem $J = \Delta p = m v_f - 0$, so a larger impulse on the same ball gives a larger final momentum and so a larger speed, $v_f = J/m$.

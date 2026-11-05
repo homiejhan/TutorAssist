@@ -1,0 +1,104 @@
+CA.10.11 — The Alternating Series Error Bound
+Calculus BC · Unit 10: Infinite Sequences and Series · Demana-Calc §10.5 · Stewart-ET §11.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.10.11, map: calculus-bc, unit: 10, title: The Alternating Series Error Bound, sources: Demana-Calc §10.5 Theorems 12–13 (pp. 521–522); Stewart-ET §11.5 Estimating Sums of Alternating Series (pp. 768–769), standards: AP Calculus AB and BC 10.10 Alternating Series Error Bound, prereqs: CA.10.7, next: CA.10.12, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+For a convergent series with sum $S$, the **$n$th partial sum** $S_n$ is the sum of its first $n$ terms. Using $S_n$ in place of $S$ cuts the series off ("truncates" it), so the difference is the **truncation error** (Demana) or **remainder** $R_n = S - S_n$ (Stewart).
+An **alternating series** $\sum (-1)^{n+1} u_n$ has every $u_n > 0$. It meets the conditions of the **Alternating Series Test** (Demana's Theorem 12) when $u_n \ge u_{n+1}$ (the sizes decrease) and $u_n \to 0$.
+The **first unused term** (Demana) — Stewart's "first neglected term" — is the first term left out of the partial sum: after $S_n$ it is $(-1)^{n+2} u_{n+1}$, of size $u_{n+1}$.
+An **error bound** is a number the size of the error is guaranteed not to exceed. It bounds the error; it is not the error itself.
+[/box]
+
+[box: Key idea]
+Picture the partial sums on a number line. Each new term steps the other way, by a smaller amount than the step before, so the partial sums overshoot the sum $S$ back and forth and close in on it. $S$ always lies **between any two consecutive partial sums** $S_n$ and $S_{n+1}$, and those two are exactly $u_{n+1}$ apart. So $S$ is less than $u_{n+1}$ away from $S_n$.
+**Theorem 13, The Alternating Series Estimation Theorem** (Demana): *If the alternating series $\sum_{n=1}^{\infty} (-1)^{n+1} u_n$ satisfies the conditions of Theorem 12, then the truncation error for the $n$th partial sum is less than $u_{n+1}$ and has the same sign as the first unused term.* Stewart writes it (with $b_n$ for $u_n$)
+  $$|R_n| = |S - S_n| \le u_{n+1}.$$
+To use it:
+(1) **Check the conditions:** alternating signs, $u_n > 0$ decreasing, $u_n \to 0$.
+(2) **Bound the error** by the size of the first term left out.
+(3) **Read the sign.** If the first unused term is positive, $S_n$ is an *underestimate* ($S_n < S$); if it is negative, $S_n$ is an *overestimate*.
+(4) **To reach a required accuracy $\varepsilon$,** find the first $u_{n+1} < \varepsilon$; the terms before it are enough.
+[/box]
+
+The alternating harmonic series $1 - \tfrac{1}{2} + \tfrac{1}{3} - \tfrac{1}{4} + \cdots$, whose sum is $S = \ln 2 \approx 0.693$: the partial sums $S_1 = 1$, $S_2 = 0.5$, $S_3 \approx 0.833$, $S_4 \approx 0.583$ trap $S$ from both sides.
+
+[figure]
+numberline from 0.4 to 1.1 step 0.1
+closed point 1 [label: $S_1$]
+closed point 0.5 [label: $S_2$]
+closed point 0.8333 [label: $S_3$]
+closed point 0.5833 [label: $S_4$]
+closed point 0.6931 [red, label: $S$]
+[/figure]
+
+[box gold: Alternating series only — and the first term you *leave out*]
+Stewart: "The rule that the error … is smaller than the first neglected term is, in general, valid only for alternating series that satisfy the conditions of the Alternating Series Estimation Theorem." And count carefully: when a series starts at $n = 0$, the "first four terms" are $n = 0, 1, 2, 3$, and the first unused term is $n = 4$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.10.7 The Alternating Series Test, whose proof (the overshooting partial sums) gives this bound.
+Leads to CA.10.12 Taylor Polynomials and CA.10.13 The Lagrange Error Bound: when a Taylor polynomial's series is alternating, this theorem bounds its error too.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (bound the error and give its sign).** Let $S = \displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^3}$. Bound the error in using $S_5$, and decide whether $S_5$ is too large or too small.
+- **Conditions:** the signs alternate; $u_n = \dfrac{1}{n^3} > 0$ decreases and $\to 0$.
+- **Partial sum:** $S_5 = 1 - \dfrac{1}{8} + \dfrac{1}{27} - \dfrac{1}{64} + \dfrac{1}{125} \approx 0.904412$
+- **Bound:** the first unused term is the sixth, $-\dfrac{1}{216}$, so $|S - S_5| < \dfrac{1}{216} \approx 0.00463$.
+- **Sign:** that term is negative, so $S - S_5 < 0$: $S_5$ is an **overestimate**, and $0.904412 - 0.00463 < S < 0.904412$.
+- **Check:** the exact sum is $\approx 0.901543$ (this is $\tfrac{3}{4}\zeta(3)$, where $\zeta(3) = \sum 1/n^3$). The true error is $S - S_5 \approx -0.00287$: negative, and smaller in size than $0.00463$ ✓
+
+**Example B (how many terms?).** How many terms of $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n \cdot 2^n}$ guarantee an error less than $0.001$?
+- **Conditions:** $u_n = \dfrac{1}{n \cdot 2^n} > 0$, decreasing (both factors of the denominator grow), $\to 0$.
+- **Need:** the first unused term $u_{n+1} = \dfrac{1}{(n+1)2^{n+1}} < 0.001$, that is, $(n+1)2^{n+1} > 1000$.
+- **Test values:** $7 \cdot 2^7 = 896$ (too small); $8 \cdot 2^8 = 2048$ ✓. So $n + 1 = 8$ and $n = 7$.
+- **Answer:** $7$ terms ($S_7 \approx 0.405804$), with error less than $u_8 = \dfrac{1}{2048} \approx 0.000488$.
+- **Check:** this series is $\ln\tfrac{3}{2} \approx 0.405465$ (CA.10.15). True error $\approx 0.000338 < 0.000488$; and the first unused term is negative, so $S_7$ should overestimate — it does ✓
+
+**Example C (a series that starts at $n = 0$).** Approximate $\displaystyle\sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)!}$ with an error less than $0.00005$.
+- **Terms:** $1, \; -\dfrac{1}{3!}, \; \dfrac{1}{5!}, \; -\dfrac{1}{7!}, \; \dfrac{1}{9!}, \ldots$ with sizes $1,\ 0.1667,\ 0.00833,\ 0.000198,\ 0.0000028, \ldots$ — alternating, decreasing, $\to 0$.
+- **First size below $0.00005$:** $\dfrac{1}{9!} \approx 0.0000028$, the $n = 4$ term. Use the four terms before it ($n = 0, 1, 2, 3$).
+- **Approximation:** $1 - \dfrac{1}{6} + \dfrac{1}{120} - \dfrac{1}{5040} \approx 0.841468$, with error less than $0.0000028$.
+- **Check:** the series is $\sin 1 \approx 0.841471$ (CA.10.15): the error $0.0000027$ is under the bound, and positive like the first unused term ✓
+
+**Example D (a trap: not alternating).** Does $\dfrac{1}{4^2} = 0.0625$ bound the error of $S_3$ for $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^2}$?
+- **The theorem does not apply:** every term is positive, so the partial sums never overshoot — they only climb toward $S$.
+- **Actual error:** $S = \dfrac{\pi^2}{6} \approx 1.6449$ and $S_3 = 1 + \dfrac{1}{4} + \dfrac{1}{9} \approx 1.3611$, so the error is about $0.284$ — more than four times the "first omitted term".
+- **Check:** $0.284 > 0.0625$, so the rule fails here, as Stewart's note warns ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the last term kept.** The bound is the first term *left out*, $u_{n+1}$, not $u_n$.
+- **Miscounting from $n = 0$.** "The first four terms" of $\sum_{n=0}^{\infty}$ end at $n = 3$; the bound is the $n = 4$ term (Example C).
+- **Using the bound on a series that is not alternating** (Example D), or whose sizes do not decrease. Check the conditions of the Alternating Series Test first, in writing.
+- **Calling the bound the error.** Demana: "Theorem 13 does not give a formula for the truncation error, but a bound for the truncation error." The true error is usually smaller — for the alternating harmonic series after 99 terms, about half the bound.
+- **Getting the direction backward.** A negative first unused term means the partial sum is too *big*; a positive one means it is too *small*.
+[/box]
+
+Section 4. **Practice**
+
+Check the conditions of the Alternating Series Estimation Theorem wherever you use it.
+(a) For $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^2}$, bound the error in using $S_4$. Is $S_4$ an overestimate or an underestimate?
+(b) Bound the error in approximating $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n!}$ by the sum of its first five terms.
+(c) How many terms of $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{2n - 1} = 1 - \frac{1}{3} + \frac{1}{5} - \cdots$ guarantee an error less than $0.001$?
+(d) Approximate $\displaystyle\sum_{n=0}^{\infty} \frac{(-1)^n}{n! \, 2^n}$ with an error less than $0.001$. State how many terms you used.
+(e) An alternating series $\sum_{n=1}^{\infty} (-1)^{n+1} u_n$ satisfies the conditions of the Alternating Series Test. Its partial sum is $S_{10} = 0.6312$ and $u_{11} = 0.0040$. Give an interval that must contain the sum $S$.
+(f) Can the Alternating Series Estimation Theorem bound the error of $S_5$ for $\displaystyle\sum_{n=1}^{\infty} \frac{1}{3^n}$? Explain, and find the actual error.
+(g) A function is defined by $f(x) = \displaystyle\sum_{n=0}^{\infty} \frac{(-1)^n x^n}{(n + 1)^2}$. Approximate $f\!\left(\tfrac{1}{2}\right)$ using the first three terms, and show that the approximation is within $0.01$ of the true value.
+
+Answer Key
+
+4. (a) Alternating, $\dfrac{1}{n^2}$ decreasing to $0$. $S_4 = 1 - \dfrac{1}{4} + \dfrac{1}{9} - \dfrac{1}{16} = \dfrac{115}{144} \approx 0.7986$. The first unused term is $+\dfrac{1}{25}$. **Answer:** error less than $\dfrac{1}{25} = 0.04$; the unused term is positive, so $S_4$ is an **underestimate**.
+  (b) Alternating; $\dfrac{1}{n!}$ decreases to $0$. The first five terms are $n = 1, \ldots, 5$; the first unused term is $-\dfrac{1}{6!}$. **Answer:** error less than $\dfrac{1}{720} \approx 0.00139$ (and the five-term sum is an overestimate).
+  (c) $u_n = \dfrac{1}{2n - 1}$ decreases to $0$. Need $u_{n+1} = \dfrac{1}{2n + 1} < 0.001$, so $2n + 1 > 1000$ and $n > 499.5$. With $n = 499$ the first unused term is $\tfrac{1}{999} > 0.001$, not enough. **Answer:** $500$ terms. (The sum is $\tfrac{\pi}{4}$; this series converges very slowly.)
+  (d) Sizes: $1,\ \tfrac{1}{2},\ \tfrac{1}{8},\ \tfrac{1}{48} \approx 0.0208,\ \tfrac{1}{384} \approx 0.0026,\ \tfrac{1}{3840} \approx 0.00026$ — decreasing to $0$. The first size below $0.001$ is the $n = 5$ term, so use $n = 0$ to $4$:
+  $$1 - \frac{1}{2} + \frac{1}{8} - \frac{1}{48} + \frac{1}{384} = \frac{233}{384} \approx 0.60677$$
+  **Answer:** about $0.60677$, using $5$ terms; error less than $\tfrac{1}{3840} \approx 0.00026$. (The series is $e^{-1/2} \approx 0.60653$.)
+  (e) The first unused term is $(-1)^{12} u_{11} = +0.0040$, so $S$ is above $S_{10}$ by less than $0.0040$. **Answer:** $0.6312 < S < 0.6352$.
+  (f) No: every term is positive, so the series is not alternating and the theorem does not apply. The error is the whole tail, a geometric series: $\displaystyle\sum_{n=6}^{\infty} \frac{1}{3^n} = \frac{1/3^6}{1 - 1/3} = \frac{1}{486} \approx 0.00206$. **Answer:** no; the actual error is $\dfrac{1}{486}$, larger than the first omitted term $\dfrac{1}{729} \approx 0.00137$.
+  (g) At $x = \tfrac{1}{2}$ the series is $\displaystyle\sum_{n=0}^{\infty} \frac{(-1)^n}{2^n (n + 1)^2} = 1 - \frac{1}{8} + \frac{1}{36} - \frac{1}{128} + \cdots$, alternating, with sizes $\dfrac{1}{2^n (n+1)^2}$ decreasing to $0$. First three terms: $1 - \dfrac{1}{8} + \dfrac{1}{36} = \dfrac{65}{72} \approx 0.9028$. The first unused term has size $\dfrac{1}{128} \approx 0.0078$. **Answer:** $f\!\left(\tfrac{1}{2}\right) \approx 0.9028$, with error less than $\dfrac{1}{128} \approx 0.0078 < 0.01$.

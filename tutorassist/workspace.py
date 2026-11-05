@@ -18,6 +18,9 @@ Layout of a workspace (the agent's working directory)::
     maps/default/        subject maps that ship with the app (refreshed on update)
     maps/books/          textbook section lists linked to map topics (refreshed on update)
     maps/custom/         the tutor's own maps, e.g. built from a class syllabus
+    database/<map>/      the lesson database: one verified lesson per map topic, named by its
+                         topic ID, with book.json as each subject's table of contents
+                         (ships with the app, refreshed on update)
     .textbook_index/     cached textbook indexes
     .tutor/              app state (config, runs, conversations) — agent never reads it
 """
@@ -142,6 +145,7 @@ def sync_managed(ws: Path, force_spec: bool = False) -> list[str]:
     maplib.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(Path(__file__).with_name("maps.py"), maplib)
     notes += sync_maps(ws)
+    notes += sync_database(ws)
 
     # Shipped as agent-spec.md so Claude Code doesn't load it while you develop the app.
     spec, new_spec = ws / "CLAUDE.md", tpl / "agent-spec.md"
@@ -180,13 +184,31 @@ def sync_maps(ws: Path) -> list[str]:
     return []
 
 
+def sync_database(ws: Path) -> list[str]:
+    """Install the shipped lesson database. It's reference content the app owns, like
+    maps/default/: the whole folder is replaced, so nothing in it is ever the tutor's."""
+    src, dst = template_root() / "database", ws / "database"
+    if not src.is_dir():
+        return []
+    tmp = ws / ".tutor" / "database.new"
+    tmp.parent.mkdir(parents=True, exist_ok=True)
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    shutil.copytree(src, tmp, ignore=shutil.ignore_patterns("__pycache__", "_build"))
+    os.utime(tmp)  # copytree copies the template's time; readers key their caches on this one
+    if dst.exists():
+        shutil.rmtree(dst)
+    tmp.rename(dst)
+    return []
+
+
 def template_hash() -> str:
     """Fingerprint of everything sync_managed installs, so any app update that
     changes a skill, the permissions, or the spec gets synced on next start."""
     h = hashlib.sha256()
     tpl = template_root()
     for p in sorted([tpl / "agent-spec.md", *(tpl / "claude_dir").rglob("*"), *(tpl / "maps").rglob("*"),
-                     Path(__file__).with_name("maps.py")]):
+                     *(tpl / "database").rglob("*"), Path(__file__).with_name("maps.py")]):
         if p.is_file() and "__pycache__" not in p.parts:
             h.update(p.name.encode() if p.name == "maps.py" else str(p.relative_to(tpl)).encode())
             h.update(p.read_bytes())

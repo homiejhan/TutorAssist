@@ -1,0 +1,141 @@
+CA.11.8 — Volumes by Cylindrical Shells
+Calculus BC · Unit 11: Beyond AP · Demana-Calc §8.3 · Stewart-ET §6.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.11.8, map: calculus-bc, unit: 11, title: Volumes by Cylindrical Shells, sources: Demana-Calc §8.3 (pp. 405–407); Stewart-ET §6.3 (pp. 460–464), standards: — beyond AP (no CED topic), prereqs: CA.8.11, next: CA.11.9, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **solid of revolution** is the solid swept out when a plane region turns about a line, the **axis of revolution**. The **washer method** (CA.8.10–CA.8.11) slices it *perpendicular* to the axis.
+A **cylindrical shell** is a thin-walled tube: the solid between two cylinders with the same axis, inner radius $r_1$, outer radius $r_2$ and height $h$. Its **thickness** is $\Delta r = r_2 - r_1$ and its **average radius** is $r = \tfrac{1}{2}(r_1 + r_2)$.
+For a region cut into thin strips **parallel to the axis**, each strip sweeps out a shell. Demana names its parts: the strip's length is the **shell height**, its distance from the axis is the **shell radius**, and its width ($dx$ or $dy$) is the **shell thickness**.
+Summing the shells is the **method of cylindrical shells** (the **shell method**).
+[/box]
+
+[box: Key idea]
+**One shell.** Subtracting the inner cylinder from the outer one, Stewart finds the volume of a shell:
+  $$V = \pi r_2^2 h - \pi r_1^2 h = 2\pi \cdot \frac{r_2 + r_1}{2} \cdot h \cdot (r_2 - r_1) = 2\pi r h\,\Delta r$$
+Remember it as $V = [\text{circumference}][\text{height}][\text{thickness}]$: cut the shell and flatten it into a slab.
+**All the shells.** Adding the shells gives a Riemann sum; its limit is an integral. Stewart's Formula 2, for the region under $y = f(x) \ge 0$ from $a$ to $b$ ($0 \le a < b$) turned about the $y$-axis:
+  $$V = \int_a^b 2\pi x f(x)\,dx$$
+In general (Demana): $V = \displaystyle\int 2\pi\,(\text{shell radius})(\text{shell height})\,d(\text{variable})$.
+To set up a shell integral (Demana, Example 4):
+(1) Sketch the region. Draw a line segment across it **parallel to the axis of revolution**. Label its length (shell height) and its distance from the axis (shell radius).
+(2) Identify the limits of integration: the strip's position runs from $a$ to $b$. A vertical axis uses vertical strips and $dx$; a horizontal axis uses horizontal strips and $dy$.
+(3) Integrate $2\pi(\text{radius})(\text{height})$.
+For the axis $x = c$, the shell radius is $c - x$ if the region is left of the axis and $x - c$ if it is right of it.
+**Shells or washers?** Shells "can be useful when the axis of revolution is perpendicular to the axis containing the natural interval of integration" (Demana): if the curves are easy as functions of $x$ but the axis is vertical, shells avoid solving for $x$ in terms of $y$. If slices perpendicular to the axis are easy, washers may be simpler (Stewart: "in other examples the methods of the preceding section may be easier").
+[/box]
+
+[box gold: Parallel strips, radius to the first power]
+In the shell method the strip is **parallel** to the axis, and the integrand is $2\pi\,(\text{radius})(\text{height})$ — the radius is *not* squared. Squared radii belong to discs and washers, whose slices are perpendicular to the axis.
+[/box]
+
+[box gray: Connections]
+Builds on CA.8.11 The Washer Method About Other Axes (and CA.8.10), and on the Riemann-sum idea behind every volume integral.
+Leads to CA.11.9 Work (next on the map), where a tank of liquid is also cut into thin slabs, CA.11.10 Hydrostatic Force and Centers of Mass, and CA.11.11 Area of a Surface of Revolution.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (about the $y$-axis).** The region under $y = 4x - x^3$ for $0 \le x \le 2$ is turned about the $y$-axis. Find the volume.
+- **Why shells:** a washer would need $x$ in terms of $y$ from the cubic $y = 4x - x^3$. A vertical strip at $x$ is parallel to the $y$-axis, so it sweeps out a shell.
+- **Radius and height:** shell radius $= x$; shell height $= 4x - x^3$; thickness $dx$; $x$ runs from $0$ to $2$.
+
+[graph]
+x: -0.5 to 2.5
+y: -0.5 to 3.5
+size: small
+title: The region and one strip
+shade y = 4x - x^3 from 0 to 2 [noedges]
+segment (1.2, 0) to (1.2, 3.072) [red, thick]
+text (0.6, -0.3) $x$
+text (2.0, 3.3) $4x - x^3$ [red]
+[/graph]
+
+[graph3d]
+size: small
+revolve y = 4x - x^3 from 0 to 2 about y-axis [shell at x = 1.2]
+[/graph3d]
+
+- **Integrate:**
+  $$V = \int_0^2 2\pi x\,(4x - x^3)\,dx = 2\pi\int_0^2 (4x^2 - x^4)\,dx = 2\pi\left[\frac{4x^3}{3} - \frac{x^5}{5}\right]_0^2 = 2\pi\left(\frac{32}{3} - \frac{32}{5}\right) = \frac{128\pi}{15}$$
+- **Check:** $\tfrac{128\pi}{15} \approx 26.81$; a midpoint sum of $40$ shells gives $26.82$ ✓
+
+**Example B (between two curves, about the line $x = -1$).** The region between $y = \sqrt{x}$ and $y = x^2$ is turned about the line $x = -1$. Find the volume.
+- **Bounds:** the curves meet where $\sqrt{x} = x^2$: $x = 0$ and $x = 1$. On $(0, 1)$, $\sqrt{x}$ is on top.
+- **Radius and height:** the axis is $1$ unit left of the $y$-axis, so a strip at $x$ is $x - (-1) = x + 1$ from it. Shell height $= \sqrt{x} - x^2$.
+
+[graph3d]
+size: 2.4in
+revolve between y = sqrt(x) and y = x^2 from 0 to 1 about x = -1 [shell at x = 0.5]
+[/graph3d]
+
+- **Integrate:**
+  $$V = \int_0^1 2\pi(x + 1)\left(\sqrt{x} - x^2\right)dx = 2\pi\int_0^1 \left(x^{3/2} - x^3 + x^{1/2} - x^2\right)dx = 2\pi\left(\frac{2}{5} - \frac{1}{4} + \frac{2}{3} - \frac{1}{3}\right) = \frac{29\pi}{30}$$
+- **Check (washers in $y$):** horizontal washers have outer radius $\sqrt{y} + 1$ (to $x = \sqrt{y}$) and inner radius $y^2 + 1$ (to $x = y^2$):
+  $$\pi\int_0^1 \left[(\sqrt{y} + 1)^2 - (y^2 + 1)^2\right]dy = \pi\left(\frac{1}{2} + \frac{4}{3} - \frac{1}{5} - \frac{2}{3}\right) = \frac{29\pi}{30} \checkmark$$
+
+**Example C (about the $x$-axis: horizontal shells, $dy$).** The region bounded by $y = x^3$, $y = 8$ and the $y$-axis is turned about the $x$-axis. Use shells.
+- **Strips parallel to the $x$-axis are horizontal**, so integrate in $y$ from $0$ to $8$. Solve the curve for $x$: $x = \sqrt[3]{y}$.
+- **Radius and height:** a strip at height $y$ is $y$ from the $x$-axis (radius $y$); it runs from $x = 0$ to $x = \sqrt[3]{y}$ (height $\sqrt[3]{y}$).
+
+[graph]
+x: -0.5 to 3
+y: -0.5 to 9
+size: small
+ystep: 2
+title: Horizontal strip at $y$
+shade between y = 8 and y = x^3 from 0 to 2
+segment (0, 5) to (1.71, 5) [green, thick]
+text (0.85, 5.8) $\sqrt[3]{y}$
+text (2.55, 3) $y = x^3$
+[/graph]
+
+[graph3d]
+size: small
+revolve between y = 8 and y = x^3 from 0 to 2 about x-axis [noslice]
+[/graph3d]
+
+- **Integrate:**
+  $$V = \int_0^8 2\pi y \cdot y^{1/3}\,dy = 2\pi\int_0^8 y^{4/3}\,dy = 2\pi \cdot \frac{3}{7}y^{7/3}\Big|_0^8 = 2\pi \cdot \frac{3}{7} \cdot 128 = \frac{768\pi}{7}$$
+- **Check (washers in $x$, perpendicular to the $x$-axis):** outer radius $8$, inner radius $x^3$: $\pi\displaystyle\int_0^2 (64 - x^6)\,dx = \pi\left(128 - \frac{128}{7}\right) = \frac{768\pi}{7}$ ✓ — here washers were just as easy.
+
+**Example D (a region only shells can handle).** Find the volume when the region under $y = \sin(x^2)$, $0 \le x \le \sqrt{\pi}$, is turned about the $y$-axis.
+- **Choose the method:** washers would need $x$ as a function of $y$ on two branches of $\sin(x^2)$; vertical strips (shells) need only $f(x)$.
+- **Set up and substitute** $u = x^2$, $du = 2x\,dx$:
+  $$V = \int_0^{\sqrt{\pi}} 2\pi x\sin(x^2)\,dx = \pi\int_0^{\pi} \sin u\,du = \pi\left[-\cos u\right]_0^{\pi} = \pi(1 + 1) = 2\pi$$
+- **Check:** a midpoint sum of $40$ shells gives $6.286$, and $2\pi \approx 6.283$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Squaring the radius.** A shell's volume is $2\pi r h\,\Delta r$; $\pi r^2$ is a disc. Write the words "radius" and "height" before the formulas.
+- **Using $x$ as the radius for every axis.** About $x = -1$ the radius is $x + 1$; about $x = 3$ (region to its left) it is $3 - x$. Measure from the axis.
+- **Strips the wrong way.** For shells the strip is *parallel* to the axis. About the $x$-axis that means horizontal strips, $dy$, and everything in terms of $y$.
+- **Height from the wrong curves.** The shell height is top $-$ bottom (vertical strips) or right $-$ left (horizontal strips) — not the value of one curve when the region lies between two.
+- **Limits in the wrong variable.** With $dy$, the limits are $y$-values ($0$ to $8$ in Example C), not $x$-values.
+[/box]
+
+Section 4. **Practice**
+
+Use the shell method unless the part asks otherwise. Give exact answers.
+(a) The region under $y = \sqrt{x}$, $0 \le x \le 4$, about the $y$-axis.
+(b) The region bounded by $y = 2x - x^2$ and $y = 0$, about the $y$-axis.
+(c) The region between $y = x$ and $y = \tfrac{1}{2}x^2$, about the $y$-axis.
+(d) The region under $y = \dfrac{1}{x}$, $1 \le x \le 3$, about the $y$-axis.
+(e) The region under $y = e^{-x^2}$, $0 \le x \le 1$, about the $y$-axis. Also give a decimal.
+(f) The region bounded by $y = x^2$, $y = 0$ and $x = 2$, about the line $x = 4$.
+(g) The region bounded by $x = 4y - y^2$ and the $y$-axis, about the $x$-axis.
+(h) Let $R$ be the region under $y = x^3 + x$ for $0 \le x \le 1$. Which method is easier for turning $R$ about the $y$-axis, and which for turning it about the $x$-axis? Explain, then find both volumes.
+
+Answer Key
+
+4. (a) Radius $x$, height $\sqrt{x}$: $V = \displaystyle\int_0^4 2\pi x\sqrt{x}\,dx = 2\pi \cdot \frac{2}{5}x^{5/2}\Big|_0^4 = 2\pi \cdot \frac{2}{5} \cdot 32$. **Answer:** $\dfrac{128\pi}{5}$
+  (b) The curve meets $y = 0$ at $x = 0$ and $x = 2$. $V = \displaystyle\int_0^2 2\pi x(2x - x^2)\,dx = 2\pi\left[\frac{2x^3}{3} - \frac{x^4}{4}\right]_0^2 = 2\pi\left(\frac{16}{3} - 4\right)$. **Answer:** $\dfrac{8\pi}{3}$
+  (c) The curves meet at $x = 0$ and $x = 2$; $y = x$ is on top. $V = \displaystyle\int_0^2 2\pi x\left(x - \tfrac{1}{2}x^2\right)dx = 2\pi\left[\frac{x^3}{3} - \frac{x^4}{8}\right]_0^2 = 2\pi\left(\frac{8}{3} - 2\right)$. **Answer:** $\dfrac{4\pi}{3}$
+  (d) $V = \displaystyle\int_1^3 2\pi x \cdot \frac{1}{x}\,dx = 2\pi\int_1^3 dx = 2\pi(2)$. **Answer:** $4\pi$
+  (e) $V = \displaystyle\int_0^1 2\pi x e^{-x^2}\,dx$; with $u = -x^2$, $du = -2x\,dx$: $V = -\pi\displaystyle\int_0^{-1} e^u\,du = \pi\left(1 - e^{-1}\right)$. **Answer:** $\pi\left(1 - \dfrac{1}{e}\right) \approx 1.986$
+  (f) The region lies left of $x = 4$: radius $4 - x$, height $x^2$. $V = \displaystyle\int_0^2 2\pi(4 - x)x^2\,dx = 2\pi\left[\frac{4x^3}{3} - \frac{x^4}{4}\right]_0^2 = 2\pi\left(\frac{32}{3} - 4\right)$. **Answer:** $\dfrac{40\pi}{3}$
+  (g) The curve meets the $y$-axis at $y = 0$ and $y = 4$. Horizontal strips: radius $y$, height $4y - y^2$. $V = \displaystyle\int_0^4 2\pi y(4y - y^2)\,dy = 2\pi\left[\frac{4y^3}{3} - \frac{y^4}{4}\right]_0^4 = 2\pi\left(\frac{256}{3} - 64\right)$. **Answer:** $\dfrac{128\pi}{3}$
+  (h) About the $y$-axis, washers would need $x$ in terms of $y$ from $y = x^3 + x$ (a cubic), so **shells** are easier: $V = \displaystyle\int_0^1 2\pi x(x^3 + x)\,dx = 2\pi\left(\frac{1}{5} + \frac{1}{3}\right) = \frac{16\pi}{15}$. About the $x$-axis, vertical slices are perpendicular to the axis and are plain **discs** of radius $x^3 + x$: $V = \pi\displaystyle\int_0^1 (x^3 + x)^2\,dx = \pi\int_0^1 (x^6 + 2x^4 + x^2)\,dx = \pi\left(\frac{1}{7} + \frac{2}{5} + \frac{1}{3}\right) = \frac{92\pi}{105}$. **Answer:** shells, $\dfrac{16\pi}{15}$; discs, $\dfrac{92\pi}{105}$

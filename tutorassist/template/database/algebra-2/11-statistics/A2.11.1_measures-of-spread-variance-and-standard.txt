@@ -1,0 +1,92 @@
+A2.11.1 — Measures of Spread: Variance and Standard Deviation
+Algebra II · Unit 11: Statistics · Foerster-AT §12-9 · Dolciani-AT2 §15-2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.11.1, map: algebra-2, unit: 11, title: Measures of Spread: Variance and Standard Deviation, sources: Foerster-AT §12-9 (pp. 690–696); Dolciani-AT2 §15-2 (no text layer), standards: SAT S11 One-variable data: distributions and measures of center and spread; TEKS A.4A, prereqs: A1.15.3, next: A2.11.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **mean** $\bar{x}$ of a set of data is the sum of the values divided by how many there are, $n$ — a **measure of center**. A **measure of spread** says how far the data typically sit from the mean.
+The **deviation** of one data value is that value minus the mean, $x - \bar{x}$: positive above the mean, negative below it. The deviations always add to $0$.
+The **variance** $s^2$ is the sum of the squared deviations divided by the **degrees of freedom**, $n - 1$ (Foerster's term: one less than the number of data points). The **standard deviation** $s$ is the square root of the variance, so it has the same units as the data. An **outlier** is a value far from the rest.
+[/box]
+
+[box: Key idea]
+Foerster's Alice and Beth both average $81.4$ on five tests, but Alice's scores run from $63$ to $97$ while Beth's stay between $78$ and $86$. The mean cannot tell them apart; the standard deviation can. To find it:
+(1) Find the mean $\bar{x}$.
+(2) Find each deviation $x - \bar{x}$. (Check: they add to $0$.)
+(3) Square each deviation and add the squares. Squaring makes every term positive, so the deviations cannot cancel.
+(4) Divide by the degrees of freedom $n - 1$. The result is the variance $s^2$.
+(5) Take the square root. The result is the standard deviation $s$.
+$$s^2 = \frac{\sum (x - \bar{x})^2}{n - 1} \qquad\qquad s = \sqrt{\frac{\sum (x - \bar{x})^2}{n - 1}}$$
+Alice: the squared deviations add to $757.2$, so $s^2 = 757.2/4 = 189.3$ and $s = 13.76$. Beth: $47.2/4 = 11.8$ and $s = 3.44$. **Interpretation:** Alice's grades are usually within about $14$ points of her average, Beth's within about $3.4$ ("usually" means about two-thirds of the time — next lesson).
+**Technology.** For a long list, use the calculator's one-variable statistics: $S_x$ is this standard deviation. It also shows $\sigma_x$, which divides by $n$ instead of $n - 1$ — the **population** standard deviation, for data that are the whole group rather than a sample. Say which one you report.
+**Shifting and scaling.** Adding the same number $c$ to every value moves the mean by $c$ but leaves every deviation — and so $s$ — unchanged. Multiplying every value by $c$ multiplies the mean by $c$ and $s$ by $|c|$. An **outlier** inflates $s$ far more than it moves the mean, because its deviation is squared. And $s$ is never negative; it is $0$ only when every value is the same.
+[/box]
+
+[box gray: Connections]
+Builds on A1.15.3 Data Distributions (mean, median, quartiles, shape). Leads to A2.11.2 The Normal Distribution, where $\bar{x}$ and $s$ describe the whole bell curve, and A2.11.4 Making Inferences from Samples.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (computing by hand; comparing two sets).** Find the mean and standard deviation of Priya's quiz scores $78, 92, 85, 70, 95$ and of Theo's scores $82, 86, 84, 83, 85$. Who is more consistent?
+- **Means:** Priya $\bar{x} = \dfrac{78 + 92 + 85 + 70 + 95}{5} = \dfrac{420}{5} = 84$; Theo $\bar{x} = \dfrac{420}{5} = 84$ as well.
+- **Deviations and squares (Priya):**
+
+| Score | 78 | 92 | 85 | 70 | 95 | Sum |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Deviation | $-6$ | $8$ | $1$ | $-14$ | $11$ | $0$ |
+| Deviation² | $36$ | $64$ | $1$ | $196$ | $121$ | $418$ |
+
+- **Variance and standard deviation (Priya):** $s^2 = \dfrac{418}{5 - 1} = 104.5$, so $s = \sqrt{104.5} \approx 10.2$.
+- **Theo:** deviations $-2, 2, 0, -1, 1$ (sum $0$ ✓); squares $4, 4, 0, 1, 1$, sum $10$; $s^2 = 10/4 = 2.5$ and $s = \sqrt{2.5} \approx 1.6$.
+- **Interpret:** same average, but Priya's scores are typically about $10$ points from $84$ and Theo's about $1.6$ points. Theo is far more consistent. **Check:** each row of deviations adds to $0$ ✓, and Priya's $s$ is about the size of a typical deviation ($6, 8, 1, 14, 11$) ✓
+
+**Example B (a frequency table; the calculator).** Twelve families report the number of cars they own: three own $1$, five own $2$, four own $3$. Find the mean and standard deviation.
+- **Mean from the frequencies:** $\bar{x} = \dfrac{3(1) + 5(2) + 4(3)}{12} = \dfrac{25}{12} \approx 2.083$.
+- **One deviation per distinct value** (Foerster's shortcut), each squared and multiplied by its frequency: deviations $-1.083$, $-0.083$, $0.917$; squares $1.174$, $0.007$, $0.840$; so $\sum = 3(1.174) + 5(0.007) + 4(0.840) = 3.521 + 0.035 + 3.361 = 6.917$.
+- **Divide and take the root:** $s^2 = \dfrac{6.917}{11} \approx 0.629$ and $s \approx 0.79$ cars.
+- **Check by calculator:** one-variable statistics on the list $1,1,1,2,2,2,2,2,3,3,3,3$ gives $\bar{x} = 2.083$, $S_x = 0.793$ ($\sigma_x = 0.759$) ✓
+
+**Example C (shifting and scaling).** Priya's five scores from Example A ($\bar{x} = 84$, $s \approx 10.2$) are curved: (i) 5 points are added to every score; (ii) instead, every score is multiplied by $1.1$. Find the new mean and standard deviation each way.
+- **(i) Add 5:** every score rises by $5$, so $\bar{x} = 89$. Each deviation is unchanged ($83 - 89 = -6$, just as $78 - 84 = -6$), so $s \approx 10.2$ still.
+- **(ii) Multiply by 1.1:** $\bar{x} = 1.1(84) = 92.4$ and every deviation is multiplied by $1.1$, so $s = 1.1(10.2) \approx 11.2$.
+- **Check:** (ii) directly: deviations $-6.6, 8.8, 1.1, -15.4, 12.1$; squares sum to $1.21 \cdot 418 = 505.78$; $s = \sqrt{505.78/4} = 11.25 = 1.1(10.22)$ ✓
+
+**Example D (an outlier).** Five houses on a street sold for \$310, 290, 305, 295 and 300 thousand. Find the mean and standard deviation, then recompute them after a sixth house sells for \$600 thousand.
+- **Five houses:** $\bar{x} = 1500/5 = 300$; deviations $10, -10, 5, -5, 0$; squares add to $250$; $s^2 = 250/4 = 62.5$, $s \approx 7.9$ (thousand dollars).
+- **Six houses:** $\bar{x} = 2100/6 = 350$; deviations $-40, -60, -45, -55, -50, 250$; squares add to $75{,}250$; $s^2 = 75{,}250/5 = 15{,}050$, $s \approx 122.7$.
+- **Interpret:** one outlier moved the mean by \$50 thousand but multiplied $s$ by about $15$ — its squared deviation, $62{,}500$, dominates the sum. **Check:** deviations add to $0$ both times ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Averaging the deviations without squaring.** They always add to $0$ — that is the check, not the answer. Square first, then add.
+- **Dividing by $n$ when the book divides by $n - 1$.** Foerster uses the degrees of freedom $n - 1$ ($S_x$ on a calculator); $\sigma_x$ divides by $n$. Know which your course expects, and state it.
+- **Reporting the variance as the standard deviation.** $104.5$ is in points²; the standard deviation is $\sqrt{104.5} \approx 10.2$ points. Take the root.
+- **Thinking $s$ changes when every value shifts.** Adding $5$ to each score moves the mean, not the spread. Only multiplying changes $s$ — by $|c|$, never by $c^2$.
+[/box]
+
+Section 4. **Practice**
+
+Use $n - 1$ in the variance; round standard deviations to two decimal places.
+(a) Find the mean, variance and standard deviation of $4, 8, 6, 10, 7$.
+(b) Set A: $20, 20, 20, 20$. Set B: $10, 30, 20, 20$. Which has the larger $s$? Decide first, then compute both.
+(c) Pets per household in a survey: $5$ households have $0$, $4$ have $1$, $2$ have $2$, $1$ has $4$. Find $\bar{x}$ and $s$.
+(d) Two classes average $80$: class 1 has $s = 4$, class 2 has $s = 12$. Which has more scores far from $80$, and why?
+(e) A set has mean $50$ and $s = 6$. Find both after (i) adding $10$ to every value; (ii) doubling every value.
+(f) Celsius highs for a week have mean $20$ and $s = 3$. In Fahrenheit ($F = 1.8C + 32$), find the mean and $s$.
+(g) The set $3, 4, 4, 5, 4$ gains a sixth value, $20$. Find $\bar{x}$ and $s$ before and after; describe the outlier's effect.
+(h) Order $\{1, 1, 9, 9\}$, $\{5, 5, 5, 5\}$, $\{1, 5, 5, 9\}$ from smallest to largest $s$ without computing; then compute.
+
+Answer Key
+
+4. (a) $\bar{x} = 35/5 = 7$. Deviations $-3, 1, -1, 3, 0$ (sum $0$); squares $9, 1, 1, 9, 0$, sum $20$. $s^2 = 20/4 = 5$; $s = \sqrt{5} \approx 2.24$.
+  (b) A has no spread, so B is larger. A: every deviation is $0$, $s = 0$. B: $\bar{x} = 20$, deviations $-10, 10, 0, 0$, squares sum $200$, $s^2 = 200/3 \approx 66.67$, $s \approx 8.16$.
+  (c) $n = 12$. $\bar{x} = \dfrac{5(0) + 4(1) + 2(2) + 1(4)}{12} = \dfrac{12}{12} = 1$. Freq × Dev²: $5(1)^2 + 4(0)^2 + 2(1)^2 + 1(3)^2 = 5 + 0 + 2 + 9 = 16$. $s^2 = 16/11 \approx 1.455$; $s \approx 1.21$ pets.
+  (d) Class 2: a larger $s$ means scores typically sit farther from the mean. Most of class 1's scores lie within one standard deviation of $80$ — between $76$ and $84$ — while class 2's typically range from $68$ to $92$.
+  (e) (i) Mean $60$, $s = 6$ (a shift leaves the deviations alone). (ii) Mean $100$, $s = 12$ (doubling doubles every deviation).
+  (f) Multiplying by $1.8$ scales both: mean $1.8(20) + 32 = 68$°F; $s = 1.8(3) = 5.4$°F (the $+32$ shifts the mean only).
+  (g) Before: $\bar{x} = 20/5 = 4$; deviations $-1, 0, 0, 1, 0$; $s^2 = 2/4 = 0.5$; $s \approx 0.71$. After: $\bar{x} = 40/6 \approx 6.67$; deviations $-3.67, -2.67, -2.67, -1.67, -2.67, 13.33$; squares sum $\approx 215.33$; $s^2 \approx 43.07$; $s \approx 6.56$. One value raised the mean from $4$ to $6.67$ and multiplied $s$ by more than $9$. **Answer:** $\bar{x} = 4$, $s \approx 0.71$ before; $\bar{x} \approx 6.67$, $s \approx 6.56$ after.
+  (h) $\{5, 5, 5, 5\}$ has $s = 0$; $\{1, 5, 5, 9\}$ has two values at the mean; $\{1, 1, 9, 9\}$ has every value $4$ from the mean — so the order is $\{5,5,5,5\} < \{1,5,5,9\} < \{1,1,9,9\}$. Computing (each mean is $5$): $0$; $\sqrt{32/3} \approx 3.27$; $\sqrt{64/3} \approx 4.62$ ✓

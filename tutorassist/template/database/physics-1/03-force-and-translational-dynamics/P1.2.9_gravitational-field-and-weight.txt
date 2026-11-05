@@ -1,0 +1,117 @@
+P1.2.9 — Gravitational Field and Weight
+AP Physics 1 · Unit 3: Force and Translational Dynamics · no textbook section (AP CED 2.6)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.2.9, map: physics-1, unit: 3, title: Gravitational Field and Weight, sources: none uploaded; CED 2.6, standards: AP Physics 1 CED 2.6 Gravitational Force, prereqs: P1.2.8, next: P1.2.10, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A mass creates a **gravitational field** in the space around it: at every point, the **gravitational field** $\vec g$ is the gravitational force per kilogram that an object placed there would feel, $\vec g = \vec F_g / m$. It points toward the center of the mass that creates it, and its unit is N/kg, which equals m/s². \\
+The **gravitational field strength** of a spherical body of mass $M$, at a distance $r$ from its center, is $g = GM/r^2$. \\
+**Weight** is the gravitational force on an object, $F_g = mg$. It depends on where the object is. \\
+**Mass** measures the amount of matter in an object and does not change from place to place. \\
+**Inertial mass** is the $m$ in $a = F_{net}/m$ — how strongly an object resists acceleration. **Gravitational mass** is the $m$ in $F_g = GMm/r^2$ — how strongly gravity pulls on it. Experiments show the two are equal to extreme precision. \\
+Near Earth's surface the field is nearly **uniform** — the same $9.8$ N/kg, straight down, everywhere — so $F_g = mg$ is treated as constant.
+[/box]
+
+[box: Key idea]
+Divide the law of gravitation by the mass $m$ of the object being pulled. What is left depends only on the source:
+$$g = \frac{F_g}{m} = \frac{GM}{r^2}$$
+So $g$ is a property of the place, set by the planet's mass and your distance from its center; your weight is that field times your mass.
+(1) Identify the source mass $M$ and the distance $r$ from its center ($r = R + h$ at altitude $h$).
+(2) Compute $g = GM/r^2$, or compare with a known value by ratios:
+$$\frac{g_{\text{new}}}{g_{\text{old}}} = \frac{M_{\text{new}}}{M_{\text{old}}}\left(\frac{r_{\text{old}}}{r_{\text{new}}}\right)^2$$
+(3) Weight is $F_g = mg$ with the local $g$; the mass stays the same.
+**Why everything falls together:** $a = \dfrac{F_g}{m_{\text{inertial}}} = \dfrac{m_{\text{grav}}\,g}{m_{\text{inertial}}} = g$, because the two masses are equal. A heavier object is pulled harder, but it resists acceleration by exactly as much more.
+[/box]
+
+The graph shows Earth's field strength against distance from Earth's center, measured in Earth radii: an inverse-square curve that starts at $9.81$ N/kg at the surface ($r = 1$) and falls to a quarter of that at $r = 2$.
+
+[graph]
+x: 0 to 5
+y: 0 to 10
+xstep: 1
+ystep: 2
+size: small
+xlabel: r in Earth radii
+ylabel: g in N/kg
+y = 9.81/x^2 for 1 <= x <= 5
+point (1, 9.81)
+point (2, 2.4525)
+point (3, 1.09)
+[/graph]
+
+[box gold: Mass stays, weight changes]
+A $60$ kg astronaut has $60$ kg of mass on Earth, on the Moon and in orbit. Her weight — $588$ N on Earth, $97$ N on the Moon — depends on the local $g$. A spring scale measures weight (a force); a balance compares masses.
+[/box]
+
+[box gray: Connections]
+Builds on P1.2.8 Universal Gravitation (and the $g = 9.8$ m/s² of P1.1.6 Free Fall).
+Leads to P1.2.13 Circular Motion Applications (in orbit, $g$ is the centripetal acceleration), P1.3.4 Potential Energy ($U_g = mgh$ in a uniform field), P1.6.6 Motion of Orbiting Satellites and P1.7.2 Period and Frequency of Oscillators (a pendulum's period depends on $g$).
+[/box]
+
+Section 2. **Worked examples**
+
+Use $G = 6.67 \times 10^{-11}$ N·m²/kg², $M_E = 5.97 \times 10^{24}$ kg and $R_E = 6.37 \times 10^6$ m.
+
+**Example A (Earth's surface field).** Calculate $g$ at Earth's surface from $G$, $M_E$ and $R_E$.
+- **Formula:** $g = \dfrac{GM_E}{R_E^2} = \dfrac{(6.67 \times 10^{-11})(5.97 \times 10^{24})}{(6.37 \times 10^6)^2} = \dfrac{3.982 \times 10^{14}}{4.058 \times 10^{13}} = 9.81$ N/kg.
+- **Check:** units $\dfrac{\text{N}\cdot\text{m}^2}{\text{kg}^2} \cdot \dfrac{\text{kg}}{\text{m}^2} = \dfrac{\text{N}}{\text{kg}} = \dfrac{\text{m}}{\text{s}^2}$ ✓, and $9.81$ m/s² matches the measured free-fall acceleration ✓.
+
+**Example B (the field at the space station).** The International Space Station orbits $400$ km above Earth's surface. Find $g$ there, and compare with the surface value.
+- **Distance from the center:** $r = R_E + h = 6.37 \times 10^6 + 0.40 \times 10^6 = 6.77 \times 10^6$ m.
+- **Field:** $g = \dfrac{3.982 \times 10^{14}}{(6.77 \times 10^6)^2} = 8.69$ N/kg, which is $\dfrac{8.69}{9.81} = 89\%$ of the surface value.
+- **Check by ratio:** $9.813\left(\dfrac{6.37}{6.77}\right)^2 = 9.813(0.8853) = 8.69$ N/kg ✓. Astronauts float not because gravity is missing, but because they and the station fall together (P1.2.13).
+
+**Example C (another planet).** Mars has $0.107$ times Earth's mass and $0.532$ times Earth's radius. Find $g$ on Mars and the weight there of a $60$ kg explorer.
+- **Ratio:** $\dfrac{g_{\text{Mars}}}{g_E} = (0.107)\left(\dfrac{1}{0.532}\right)^2 = \dfrac{0.107}{0.283} = 0.378$, so $g_{\text{Mars}} = 0.378(9.8) = 3.70$ m/s².
+- **Weight:** $F_g = (60)(3.70) = 222$ N on Mars, against $(60)(9.8) = 588$ N on Earth. Her mass is $60$ kg on both.
+- **Check:** a smaller radius alone would *increase* $g$ (factor $1/0.283 = 3.53$), but the much smaller mass wins; the result lies between $0$ and $9.8$ ✓.
+
+**Example D (inertial and gravitational mass).** A $10$ kg rock and a $1.0$ kg rock are dropped together near Earth's surface (no air resistance). Compare the forces on them and their accelerations.
+
+[diagram]
+fbd: on
+size: 1.5in
+dot A at (0, 0) [label: $10$ kg]
+dot B at (1.4, 0) [label: $1.0$ kg]
+force on A down length 1.5 label $98$ N
+force on B down length 0.15 label $9.8$ N
+[/diagram]
+
+- **Forces (gravitational mass):** $F_g = (10)(9.8) = 98$ N and $(1.0)(9.8) = 9.8$ N — ten times larger on the big rock.
+- **Accelerations (inertial mass):** $\dfrac{98}{10} = 9.8$ m/s² and $\dfrac{9.8}{1.0} = 9.8$ m/s².
+- **Check:** equal accelerations, so the rocks land together — the larger pull is exactly cancelled by the larger inertia, because inertial and gravitational mass are equal ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using altitude for $r$.** $g = GM/r^2$ needs the distance from the planet's center: add the radius.
+- **Saying mass changes on another planet.** Mass is the same everywhere; only the weight $mg$ changes.
+- **"No gravity in orbit."** At the space station's altitude $g$ is still about $89\%$ of its surface value. Astronauts are apparently weightless because they are in free fall.
+- **Using the planet's mass in the wrong place.** In $g = GM/r^2$, $M$ is the mass *creating* the field; the object's own mass does not appear.
+- **Expecting heavier objects to fall faster.** In the same field every object has acceleration $g$ (without air resistance).
+[/box]
+
+Section 4. **Practice**
+
+Use $G = 6.67 \times 10^{-11}$ N·m²/kg², $M_E = 5.97 \times 10^{24}$ kg, $R_E = 6.37 \times 10^6$ m, $g_E = 9.8$ m/s². Moon: $M_M = 7.35 \times 10^{22}$ kg, $R_M = 1.74 \times 10^6$ m, orbit radius $3.84 \times 10^8$ m.
+(a) Find the weight of a $72$ kg person on Earth.
+(b) Find $g$ at the Moon's surface and the weight there of the same $72$ kg person. What is the person's mass on the Moon?
+(c) At what altitude above Earth's surface is $g$ half its surface value?
+(d) A planet has twice Earth's mass and twice Earth's radius. Find $g$ at its surface.
+(e) Find the strength of Earth's gravitational field at the Moon's orbit.
+(f) On the Moon ($g = 1.62$ m/s²) a $2.0$ kg bag of rice is placed on a balance and then hung from a spring scale marked in newtons. What does each instrument read?
+(g) A student claims the astronauts on the space station, $400$ km up, are weightless because there is no gravity at that altitude. Evaluate the claim. Justify your answer.
+(h) On a distant planet a $4.0$ kg ball and a $1.0$ kg ball are dropped together from the same height, with no air. Which lands first? Justify your answer using inertial and gravitational mass.
+
+Answer Key
+
+4. (a) $F_g = mg = (72)(9.8) = 706$ N.
+  (b) $g_M = \dfrac{(6.67 \times 10^{-11})(7.35 \times 10^{22})}{(1.74 \times 10^6)^2} = \dfrac{4.90 \times 10^{12}}{3.03 \times 10^{12}} = 1.62$ m/s². Weight: $(72)(1.62) = 117$ N. **Answer:** $g = 1.62$ m/s², weight $117$ N, mass still $72$ kg.
+  (c) Half the field needs $r^2$ twice as large: $r = \sqrt{2}\,R_E$, so $h = (\sqrt{2} - 1)R_E = (0.414)(6.37 \times 10^6) = 2.64 \times 10^6$ m.
+  (d) $g = 9.8 \cdot 2 \cdot \left(\dfrac{1}{2}\right)^2 = 9.8 \cdot \dfrac{2}{4} = 4.90$ m/s² — half of Earth's.
+  (e) $g = \dfrac{(6.67 \times 10^{-11})(5.97 \times 10^{24})}{(3.84 \times 10^8)^2} = \dfrac{3.982 \times 10^{14}}{1.475 \times 10^{17}} = 2.70 \times 10^{-3}$ N/kg.
+  (f) The balance compares masses, so it reads $2.0$ kg (as on Earth). The spring scale measures the force $mg = (2.0)(1.62) = 3.24$ N (on Earth it would read $19.6$ N).
+  (g) **Claim:** the student is wrong. **Evidence:** at $r = 6.77 \times 10^6$ m, $g = GM_E/r^2 = 8.69$ N/kg — about $89\%$ of the surface value (Example B). **Reasoning:** gravity is the force that keeps the station in orbit. The astronauts feel weightless because they and the station fall with the same acceleration, so the floor need not push on them: their apparent weight is zero even though their true weight is about $0.89\,mg_E$.
+  (h) **Claim:** they land together. **Evidence:** the $4.0$ kg ball is pulled with four times the force of the $1.0$ kg ball (gravitational mass four times larger). **Reasoning:** it also has four times the inertial mass, and the two kinds of mass are equal, so $a = F_g/m = g$ for both. Same acceleration from rest over the same height gives the same fall time.

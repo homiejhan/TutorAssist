@@ -1,0 +1,117 @@
+P1.5.1 — Rotational Kinematics
+AP Physics 1 · Unit 6: Torque and Rotational Dynamics · no textbook uploaded · AP CED 5.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.5.1, map: physics-1, unit: 6, title: Rotational Kinematics, sources: none uploaded; CED 5.1, standards: CED 5.1, prereqs: P1.1.5; PC.4.2, next: P1.5.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **rigid object** keeps its shape: every piece of it stays the same distance from every other piece. In this unit a rigid object turns about a fixed line called the **axis of rotation**.
+The **angular position** $\theta$ is the angle a line painted on the object makes with a fixed reference direction. Angles are measured in **radians**: one radian is the angle whose arc is as long as the radius, so one full turn is $2\pi$ rad $= 360^\circ = 1$ revolution (rev).
+The **angular displacement** is the change in angular position, $\Delta\theta = \theta - \theta_0$.
+The **angular velocity** $\omega$ (omega) is how fast the angle changes, $\omega = \Delta\theta / \Delta t$, in rad/s. Speeds given in **rpm** (revolutions per minute) convert with $1 \text{ rpm} = \dfrac{2\pi}{60}$ rad/s.
+The **angular acceleration** $\alpha$ (alpha) is how fast the angular velocity changes, $\alpha = \Delta\omega / \Delta t$, in rad/s².
+Rotation has two senses, **counterclockwise** and **clockwise**. Pick one as positive (counterclockwise is the usual choice) and give every angle, angular velocity and angular acceleration a sign.
+[/box]
+
+[box: Key idea]
+Every point of a rigid object turns through the same angle in the same time, so one $\theta$, one $\omega$ and one $\alpha$ describe the whole object. Rotation then works exactly like motion in a line: $\theta$ plays the part of $x$, $\omega$ the part of $v$, and $\alpha$ the part of $a$.
+When $\alpha$ is constant, the three constant-acceleration equations carry over letter for letter (as on the AP equation sheet):
+$$\omega = \omega_0 + \alpha t$$
+$$\theta = \theta_0 + \omega_0 t + \tfrac{1}{2}\alpha t^2$$
+$$\omega^2 = \omega_0^2 + 2\alpha(\theta - \theta_0)$$
+(1) Choose the positive sense of rotation.
+(2) List the knowns with signs; convert rev to rad and rpm to rad/s.
+(3) Pick the equation that leaves out the quantity you were not given and are not asked for.
+(4) Solve, then check the sign and the units.
+The graphs work the same way too: the slope of a $\theta$–$t$ graph is $\omega$, the slope of an $\omega$–$t$ graph is $\alpha$, and the area under an $\omega$–$t$ graph is $\Delta\theta$.
+[/box]
+
+[box gold: Speeding up or slowing down?]
+Look at the signs, not at the word "deceleration." If $\omega$ and $\alpha$ have the same sign the object spins faster; if they have opposite signs it spins slower. An object slowing down in the positive sense has a negative $\alpha$.
+[/box]
+
+[box gray: Connections]
+Builds on P1.1.5 Constant-Acceleration Equations (the same three equations) and PC.4.2 Radian Measure, Arc Length, and Sector Area.
+Leads to P1.5.2 Connecting Linear and Rotational Motion, where a point's distance from the axis turns $\omega$ into a speed, and to P1.5.6 Newton's Second Law in Rotational Form, which explains what causes $\alpha$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (converting units; average angular velocity).** A ceiling fan turns $45$ revolutions in $30$ s at a steady rate. Find its angular displacement in radians and its angular velocity in rad/s and in rpm.
+- **Convert revolutions to radians:** $\Delta\theta = 45 \text{ rev} \times 2\pi \text{ rad/rev} = 90\pi \text{ rad} \approx 283$ rad
+- **Divide by the time:** $\omega = \dfrac{\Delta\theta}{\Delta t} = \dfrac{90\pi \text{ rad}}{30 \text{ s}} = 3\pi \text{ rad/s} \approx 9.42$ rad/s
+- **In rpm:** $45$ rev in $0.5$ min is $90$ rpm.
+- **Check:** $90 \text{ rpm} \times \dfrac{2\pi}{60} = 3\pi$ rad/s ✓
+
+**Example B (speeding up from rest).** A wheel starts from rest and turns counterclockwise with a constant angular acceleration of $4.0$ rad/s² for $5.0$ s. Find its final angular velocity and how many revolutions it turns.
+- **Knowns:** $\omega_0 = 0$, $\alpha = +4.0$ rad/s², $t = 5.0$ s.
+- **Final angular velocity:** $\omega = \omega_0 + \alpha t = 0 + (4.0)(5.0) = 20$ rad/s
+- **Angle turned:** $\Delta\theta = \omega_0 t + \tfrac{1}{2}\alpha t^2 = \tfrac{1}{2}(4.0)(5.0)^2 = 50$ rad
+- **In revolutions:** $\dfrac{50 \text{ rad}}{2\pi \text{ rad/rev}} \approx 7.96$ rev
+- **Check** with the third equation: $\omega^2 = 0 + 2(4.0)(50) = 400$, so $\omega = 20$ rad/s ✓
+
+**Example C (slowing down, no time given).** A grinding wheel spinning counterclockwise at $1800$ rpm is switched off and coasts to rest with constant angular acceleration after turning $300$ revolutions. Find $\alpha$ and the time it takes to stop.
+- **Convert:** $\omega_0 = 1800 \times \dfrac{2\pi}{60} = 60\pi \approx 188.5$ rad/s; $\Delta\theta = 300 \times 2\pi = 600\pi \approx 1885$ rad; $\omega = 0$.
+- **No time given, so use the third equation:**
+  $$\alpha = \frac{\omega^2 - \omega_0^2}{2\Delta\theta} = \frac{0 - (60\pi)^2}{2(600\pi)} = -3\pi \approx -9.42 \text{ rad/s}^2$$
+- **Time to stop:** $t = \dfrac{\omega - \omega_0}{\alpha} = \dfrac{0 - 60\pi}{-3\pi} = 20$ s
+- **Check:** the average angular velocity is $\tfrac{1}{2}(60\pi + 0) = 30\pi$ rad/s, and $30\pi \times 20 = 600\pi$ rad ✓. The negative $\alpha$ against a positive $\omega$ means slowing down ✓.
+
+**Example D (reading an $\omega$–$t$ graph).** The graph shows the angular velocity of a spinning top as a motor spins it up, holds it steady and then lets it run down. Find $\alpha$ in each stage and the total angle turned in the $8$ s.
+
+[graph]
+size: small
+x: 0 to 9
+y: 0 to 8
+xlabel: $t$ in s
+ylabel: $\omega$ in rad/s
+polygon (0, 0) (3, 6) (5, 6) (8, 0) [navy]
+[/graph]
+
+- **Slopes give $\alpha$:** $0$–$3$ s: $\dfrac{6 - 0}{3} = 2.0$ rad/s²; $3$–$5$ s: $0$; $5$–$8$ s: $\dfrac{0 - 6}{3} = -2.0$ rad/s².
+- **Area gives $\Delta\theta$:** triangle $+$ rectangle $+$ triangle $= \tfrac{1}{2}(3)(6) + (2)(6) + \tfrac{1}{2}(3)(6) = 9 + 12 + 9 = 30$ rad
+- **Check** the first stage with an equation: $\Delta\theta = \tfrac{1}{2}(2.0)(3)^2 = 9$ rad ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Mixing revolutions, rpm and radians.** $\alpha$ in rad/s² and $\omega$ in rpm in one equation gives nonsense. Convert everything to rad, rad/s and rad/s² first.
+- **Dropping the sign of $\alpha$.** A wheel that is slowing down has $\alpha$ opposite to $\omega$. Writing $\alpha = +9.42$ rad/s² in Example C would describe a wheel speeding up, not stopping.
+- **Giving different points different $\omega$.** Every point of a rigid object has the same $\theta$, $\omega$ and $\alpha$; a point near the rim does not "spin faster" than a point near the axis. (Its *speed* is larger — that is P1.5.2.)
+- **Using the constant-$\alpha$ equations when $\alpha$ changes.** If a graph shows $\alpha$ changing, use slopes and areas stage by stage, as in Example D.
+- **Confusing net angular displacement with total angle turned.** If the object reverses, areas below the $t$-axis count as negative for $\Delta\theta$ but add for the total angle turned.
+[/box]
+
+Section 4. **Practice**
+
+Use counterclockwise as positive. Give answers to 3 significant figures.
+(a) Convert $2.5$ rev to radians and $120$ rpm to rad/s.
+(b) A bicycle wheel's angular velocity increases uniformly from $2.0$ rad/s to $12.0$ rad/s in $4.0$ s. Find its angular acceleration and the angle it turns in that time.
+(c) A drill bit starts from rest with a constant angular acceleration of $150$ rad/s². Find its angular velocity after it has turned $30$ revolutions.
+(d) A potter's wheel spinning at $9.0$ rad/s slows uniformly to rest in $6.0$ s. Find its angular acceleration and the number of revolutions it turns while stopping.
+(e) The graph shows the angular velocity of a wheel. Find (i) its angular acceleration, (ii) the time at which it reverses, (iii) its angular displacement from $0$ to $4$ s, and (iv) the total angle it turns from $0$ to $4$ s.
+
+[graph]
+size: small
+x: 0 to 5
+y: -5 to 5
+xlabel: $t$ in s
+ylabel: $\omega$ in rad/s
+y = 4 - 2x for 0 <= x <= 4
+[/graph]
+
+(f) A wheel starts from rest with constant angular acceleration. If it runs for twice as long, by what factor does (i) its final angular velocity change and (ii) the angle it turns change? Explain using the equations.
+(g) Two coins sit on a spinning turntable, one near the center and one near the edge. A student claims the coin near the edge has the greater angular velocity. Do you agree? Justify your answer.
+(h) A washing-machine drum starts from rest and reaches $1200$ rpm in $8.0$ s with constant angular acceleration. Find its angular acceleration and the number of revolutions it makes during the spin-up.
+
+Answer Key
+
+4. (a) $2.5 \text{ rev} \times 2\pi = 5\pi \approx 15.7$ rad; $120 \times \dfrac{2\pi}{60} = 4\pi \approx 12.6$ rad/s.
+  (b) $\alpha = \dfrac{12.0 - 2.0}{4.0} = 2.50$ rad/s²; $\Delta\theta = \tfrac{1}{2}(\omega_0 + \omega)t = \tfrac{1}{2}(2.0 + 12.0)(4.0) = 28.0$ rad. Check: $\omega_0 t + \tfrac{1}{2}\alpha t^2 = 8 + 20 = 28$ ✓
+  (c) $\Delta\theta = 30 \times 2\pi = 60\pi \approx 188.5$ rad. No time is given, so $\omega^2 = 0 + 2(150)(60\pi) \approx 5.65 \times 10^4$. **Answer:** $\omega \approx 238$ rad/s.
+  (d) $\alpha = \dfrac{0 - 9.0}{6.0} = -1.50$ rad/s² (opposite the rotation). $\Delta\theta = \tfrac{1}{2}(9.0 + 0)(6.0) = 27.0$ rad $= \dfrac{27.0}{2\pi} \approx 4.30$ rev.
+  (e) (i) slope $= \dfrac{-4 - 4}{4} = -2.00$ rad/s². (ii) $\omega = 0$ when $4 - 2t = 0$: $t = 2.00$ s. (iii) area above the axis ($\tfrac{1}{2}(2)(4) = +4$ rad) plus area below ($-4$ rad): $\Delta\theta = 0$ — it ends where it started. (iv) total angle turned $= 4 + 4 = 8.00$ rad.
+  (f) From rest, $\omega = \alpha t$, so $\omega \propto t$: doubling $t$ **doubles** $\omega$. $\Delta\theta = \tfrac{1}{2}\alpha t^2$, so $\Delta\theta \propto t^2$: doubling $t$ multiplies the angle by $2^2 = $ **4**.
+  (g) **Claim:** No — both coins have the same angular velocity. **Evidence:** the turntable is rigid, so a line from the center through both coins stays straight as it turns. **Reasoning:** both coins therefore sweep the same angle $\Delta\theta$ in the same time $\Delta t$, and $\omega = \Delta\theta / \Delta t$ is the same for both. (The outer coin has a greater *speed*, because it covers a longer arc.)
+  (h) $\omega = 1200 \times \dfrac{2\pi}{60} = 40\pi \approx 125.7$ rad/s. $\alpha = \dfrac{40\pi - 0}{8.0} = 5\pi \approx 15.7$ rad/s². $\Delta\theta = \tfrac{1}{2}(0 + 40\pi)(8.0) = 160\pi$ rad. **Answer:** $\alpha \approx 15.7$ rad/s² and $\dfrac{160\pi}{2\pi} = 80.0$ rev.

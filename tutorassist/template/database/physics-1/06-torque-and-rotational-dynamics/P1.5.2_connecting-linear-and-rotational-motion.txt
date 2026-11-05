@@ -1,0 +1,103 @@
+P1.5.2 — Connecting Linear and Rotational Motion
+AP Physics 1 · Unit 6: Torque and Rotational Dynamics · no textbook uploaded · AP CED 5.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.5.2, map: physics-1, unit: 6, title: Connecting Linear and Rotational Motion, sources: none uploaded; CED 5.2, standards: CED 5.2, prereqs: P1.5.1; P1.2.12, next: P1.5.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A point on a rotating rigid object moves in a circle around the axis. Its **radius** $r$ is its perpendicular distance from the axis.
+The **arc length** $s$ is the distance the point travels along its circle.
+The **tangential velocity** $v$ is the point's velocity along the circle. It points along the **tangent**, the direction perpendicular to the radius.
+The **tangential acceleration** $a_T$ is the rate at which the point's speed changes; it also points along the tangent.
+The **centripetal acceleration** $a_c$ points from the point toward the axis. It changes the *direction* of the velocity, and it is there whenever the object turns (P1.2.12).
+Angles are in **radians** (rad); a radian has no unit dimension, so rad·m is simply m.
+[/box]
+
+[box: Key idea]
+In P1.5.1 one $\Delta\theta$, one $\omega$ and one $\alpha$ described the whole object. A point farther from the axis covers a longer arc in the same turn, so its *linear* quantities grow in proportion to $r$. Because a radian is defined as arc length divided by radius, the links are simple multiplications:
+$$s = r\,\Delta\theta \qquad v = r\omega \qquad a_T = r\alpha$$
+The point also has a centripetal acceleration toward the axis:
+$$a_c = \frac{v^2}{r} = \omega^2 r$$
+When the object speeds up, a point has both accelerations at right angles, so the size of its total acceleration is $a = \sqrt{a_T^2 + a_c^2}$.
+(1) Find the rotational quantity ($\Delta\theta$, $\omega$ or $\alpha$) — it is the same for every point.
+(2) Multiply by the $r$ of the point you care about.
+(3) Keep angles in radians; convert rpm and rev first.
+A belt, chain or rope that does not slip moves at one speed along its whole length, so two wheels joined by a belt share the *linear* speed $v = r_1\omega_1 = r_2\omega_2$, not the angular velocity.
+[/box]
+
+[box gold: Radians only]
+$v = r\omega$, $s = r\Delta\theta$ and $a_T = r\alpha$ are true only with angles in radians. A wheel of radius $0.5$ m at $60$ rpm does not move its rim at $30$ m/s: convert first, $60 \text{ rpm} = 2\pi$ rad/s, so $v = 0.5(2\pi) \approx 3.1$ m/s.
+[/box]
+
+[box gray: Connections]
+Builds on P1.5.1 Rotational Kinematics and P1.2.12 Uniform Circular Motion ($a_c = v^2/r$).
+Leads to P1.5.3 Torque, P1.5.4 Rotational Inertia (where $v = r\omega$ explains why far-out mass matters), P1.5.6 Newton's Second Law in Rotational Form (a string unwinding from a pulley has $a = r\alpha$) and P1.6.5 Rolling ($v_{cm} = r\omega$).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (two radii, one $\omega$).** A merry-go-round turns counterclockwise at a steady $0.50$ rad/s. A parent stands at P, $2.0$ m from the center; a child stands at C, $4.0$ m from the center. Find each one's speed and centripetal acceleration. (Arrow lengths are drawn to scale.)
+
+[figure]
+size: medium
+circle O radius 4 [dashed]
+circle O radius 2 [dashed]
+point P (1, 1.732) [nolabel]
+text (1.55, 1.75) $P$
+point C (2, 3.464)
+segment O C
+vector (1, 1.732) to (0.134, 2.232) [label: $v_P$]
+vector (2, 3.464) to (0.268, 4.464) [label: $v_C$]
+[/figure]
+
+- **Same $\omega$ for both:** $\omega = 0.50$ rad/s.
+- **Speeds:** $v_P = r\omega = (2.0)(0.50) = 1.0$ m/s; $v_C = (4.0)(0.50) = 2.0$ m/s
+- **Centripetal accelerations:** $a_P = \omega^2 r = (0.50)^2(2.0) = 0.50$ m/s²; $a_C = (0.50)^2(4.0) = 1.0$ m/s²
+- **Check** with $a_c = v^2/r$: $\dfrac{(2.0)^2}{4.0} = 1.0$ m/s² ✓. Twice the radius gives twice the speed and twice the acceleration ✓.
+
+**Example B (speeding up: both accelerations).** A grinding wheel of radius $0.30$ m starts from rest with a constant angular acceleration of $12$ rad/s². For a point on the rim at $t = 2.0$ s, find $a_T$, $v$, $a_c$ and the total acceleration, and the arc length the point has traveled.
+- **Tangential acceleration:** $a_T = r\alpha = (0.30)(12) = 3.6$ m/s² (constant)
+- **Angular velocity, then speed:** $\omega = \alpha t = 24$ rad/s, so $v = r\omega = (0.30)(24) = 7.2$ m/s
+- **Centripetal acceleration:** $a_c = \omega^2 r = (24)^2(0.30) = 172.8 \approx 173$ m/s²
+- **Total:** $a = \sqrt{3.6^2 + 172.8^2} \approx 173$ m/s² — almost all of it points toward the axis.
+- **Arc length:** $\Delta\theta = \tfrac{1}{2}\alpha t^2 = 24$ rad, so $s = r\Delta\theta = 7.2$ m
+- **Check:** $v^2/r = 7.2^2 / 0.30 = 172.8$ ✓, and $s = \tfrac{1}{2}a_T t^2 = \tfrac{1}{2}(3.6)(4.0) = 7.2$ m ✓
+
+**Example C (a belt joins two pulleys).** A motor pulley of radius $0.040$ m spins at $150$ rad/s. A belt that does not slip connects it to a second pulley of radius $0.12$ m. Find the belt's speed and the second pulley's angular velocity.
+- **Belt speed = rim speed of the motor pulley:** $v = r_1\omega_1 = (0.040)(150) = 6.0$ m/s
+- **Same belt speed at the second rim:** $\omega_2 = \dfrac{v}{r_2} = \dfrac{6.0}{0.12} = 50$ rad/s
+- **Check:** $r_1\omega_1 = r_2\omega_2$: $6.0 = (0.12)(50) = 6.0$ ✓. The bigger pulley turns $3$ times slower because its radius is $3$ times larger ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Putting rpm or rev/s into $v = r\omega$.** Convert to rad/s first (multiply rpm by $2\pi/60$).
+- **Saying the rim has a larger $\omega$.** The rim has a larger $v$; $\omega$ is the same everywhere on a rigid object.
+- **Mixing up $a_T$ and $a_c$.** $a_T = r\alpha$ is zero when $\omega$ is constant; $a_c = \omega^2 r$ is never zero while the object turns. A point on a wheel spinning steadily is still accelerating — toward the axis.
+- **Using the diameter for $r$.** $r$ is measured from the axis to the point.
+- **Giving belt-coupled wheels the same $\omega$.** A belt shares linear speed: $r_1\omega_1 = r_2\omega_2$.
+[/box]
+
+Section 4. **Practice**
+
+Give answers to 3 significant figures.
+(a) A disc of radius $0.060$ m spins at $50$ rad/s. Find the speed of a point on its rim and of a point $0.025$ m from the center.
+(b) A well's rope winds onto a drum of radius $0.080$ m. Through what angle, in radians and in revolutions, must the drum turn to lift the bucket $4.0$ m?
+(c) A Ferris wheel of radius $15$ m turns once every $60$ s. Find a rider's speed and centripetal acceleration.
+(d) A fan blade $0.50$ m long starts from rest with an angular acceleration of $3.0$ rad/s². For the blade tip at $t = 2.0$ s, find $a_T$, $a_c$ and the size of the total acceleration.
+(e) On a bicycle, the chain joins a front sprocket of radius $0.10$ m to a rear sprocket of radius $0.035$ m. The rider turns the front sprocket at $6.0$ rad/s. Find the chain's speed, the rear sprocket's angular velocity, and the speed of the rim of the rear wheel (radius $0.34$ m), which turns with the rear sprocket.
+(f) On a spinning merry-go-round, point B is three times as far from the axis as point A. By what factor is each quantity at B larger than at A: (i) $\omega$, (ii) $v$, (iii) $a_c$? Explain using the equations.
+(g) A wheel starts from rest with a constant angular acceleration. A student claims that at the instant it starts, a point on its rim has zero acceleration because the point is not yet moving. Do you agree? Justify your answer.
+(h) A lab centrifuge spins at $60{,}000$ rpm. Find the centripetal acceleration of a sample $0.080$ m from the axis, in m/s² and as a multiple of $g = 9.8$ m/s².
+
+Answer Key
+
+4. (a) Rim: $v = (0.060)(50) = 3.00$ m/s. Inner point: $v = (0.025)(50) = 1.25$ m/s.
+  (b) $\Delta\theta = \dfrac{s}{r} = \dfrac{4.0}{0.080} = 50.0$ rad $= \dfrac{50.0}{2\pi} \approx 7.96$ rev.
+  (c) $\omega = \dfrac{2\pi}{60} \approx 0.105$ rad/s. $v = r\omega = 15(0.1047) \approx 1.57$ m/s. $a_c = \omega^2 r = (0.1047)^2(15) \approx 0.164$ m/s². Check: $v^2/r = 1.571^2/15 \approx 0.164$ ✓
+  (d) $a_T = r\alpha = (0.50)(3.0) = 1.50$ m/s². $\omega = \alpha t = 6.0$ rad/s, so $a_c = \omega^2 r = 36(0.50) = 18.0$ m/s². **Answer:** $a = \sqrt{1.50^2 + 18.0^2} \approx 18.1$ m/s².
+  (e) Chain speed $v = r_1\omega_1 = (0.10)(6.0) = 0.600$ m/s. Rear sprocket $\omega_2 = \dfrac{0.600}{0.035} \approx 17.1$ rad/s. The rear wheel shares that $\omega$, so its rim moves at $(0.34)(17.14) \approx 5.83$ m/s.
+  (f) (i) $\omega$ is the same: factor $1$. (ii) $v = r\omega$ with the same $\omega$, so $v \propto r$: factor $3$. (iii) $a_c = \omega^2 r$ with the same $\omega$, so $a_c \propto r$: factor $3$ (check with $a_c = v^2/r$: $3^2/3 = 3$).
+  (g) **Claim:** No — the point has a tangential acceleration $a_T = r\alpha$ at that instant. **Evidence:** the wheel's $\alpha$ is not zero, so $a_T = r\alpha \ne 0$: the point's speed is changing, starting up from zero. Only the centripetal part is zero then, since $\omega = 0$ gives $a_c = \omega^2 r = 0$. **Reasoning:** acceleration is the rate of change of velocity, not the velocity itself. A point with $v = 0$ can still be gaining speed, just as a ball at the top of its flight has $v = 0$ but $a = g$. A moment later $\omega > 0$ and $a_c$ appears as well.
+  (h) $\omega = 60{,}000 \times \dfrac{2\pi}{60} = 2000\pi \approx 6283$ rad/s. $a_c = \omega^2 r = (6283)^2(0.080) \approx 3.16 \times 10^6$ m/s². **Answer:** $3.16 \times 10^6$ m/s² $\approx 3.22 \times 10^5\,g$.

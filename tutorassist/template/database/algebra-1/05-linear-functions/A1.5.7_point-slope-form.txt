@@ -1,0 +1,125 @@
+A1.5.7 — Point-Slope Form
+Algebra I · Unit 5: Linear Functions · Holt-A1 §4-7 · Jacobs-EA Ch. 6 L. 6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.5.7, map: algebra-1, unit: 5, title: Point-Slope Form, sources: Holt-A1 §4-7 (pp. 275–281); Holt-A1 §4-1 (standard form); Jacobs-EA Ch. 6 L. 6, standards: SAT S3 Linear equations in two variables; TEKS A.2B; TEKS A.2C, prereqs: A1.5.6, next: A1.5.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A line's **slope** $m$ is its rise over run (A1.5.4). **Slope-intercept form** is $y = mx + b$ with $b$ the $y$-intercept (A1.5.6), and **standard form** is $Ax + By = C$ with $A$, $B$, $C$ real numbers and $A$, $B$ not both $0$ (A1.5.1). **Point-slope form** is the equation
+$$y - y_1 = m(x - x_1)$$
+which describes the line with slope $m$ that contains the point $(x_1, y_1)$. The subscripted $(x_1, y_1)$ is the known point; $(x, y)$ stands for any point on the line.
+[/box]
+
+[box: Key idea]
+Point-slope form is the slope formula rearranged. If a line with slope $m$ contains $(x_1, y_1)$ and $(x, y)$ is any other point on it, then $m = \dfrac{y - y_1}{x - x_1}$; multiplying both sides by $(x - x_1)$ gives $y - y_1 = m(x - x_1)$.
+(1) **Write it from a slope and a point:** substitute $m$, $x_1$ and $y_1$. Rewrite any subtraction of a negative as addition: for $(-3, 0)$ and $m = \tfrac{5}{2}$, $y - 0 = \tfrac{5}{2}(x + 3)$.
+(2) **Graph from it:** read the point $(x_1, y_1)$ and the slope; plot the point, count rise and run to a second point, draw the line.
+(3) **From two points:** find $m$ with the slope formula, then use *either* point in point-slope form.
+(4) **Convert to slope-intercept form:** distribute $m$, then add $y_1$ to both sides to isolate $y$. **Convert to standard form:** from slope-intercept form, clear fractions by multiplying every term by the LCD, then move the $x$-term to the left so the equation reads $Ax + By = C$ (usually with $A$ positive).
+(5) **Intercepts from two points:** write the line in slope-intercept form; $b$ is the $y$-intercept, and setting $y = 0$ gives the $x$-intercept.
+[/box]
+
+[box gold: The form has minus signs]
+$y + 3 = 2(x - 5)$ means $y - (-3) = 2(x - 5)$: the point is $(5, -3)$, not $(-5, 3)$ and not $(5, 3)$. Read each coordinate as "the number being subtracted."
+[/box]
+
+[box gray: Connections]
+Builds on A1.5.6 Slope-Intercept Form and A1.5.4 The Slope Formula. Leads to A1.5.8 Line of Best Fit (writing the equation of a trend line through two of its points), A1.5.9 Slopes of Parallel and Perpendicular Lines, and the linear models of A1.6 and SAT S3.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (writing point-slope form).** Write an equation in point-slope form for the line with the given slope that contains the given point.
+- **Slope $\tfrac{3}{4}$; $(-4, 1)$:** $y - y_1 = m(x - x_1)$ becomes $y - 1 = \tfrac{3}{4}[x - (-4)]$, so $y - 1 = \tfrac{3}{4}(x + 4)$.
+- **Slope $-2$; $(5, 0)$:** $y - 0 = -2(x - 5)$, which is simply $y = -2(x - 5)$.
+- **Slope $0$; $(1, -6)$:** $y - (-6) = 0(x - 1)$, so $y + 6 = 0(x - 1)$ — a horizontal line, $y = -6$.
+- **Check:** each given point must satisfy its equation. For the first, $x = -4$ gives $y - 1 = \tfrac{3}{4}(0) = 0$, so $y = 1$ ✓.
+
+**Example B (graphing from point-slope form).** Graph the line described by $y + 1 = -\dfrac{2}{3}(x - 2)$.
+- **Read the point and slope:** $y - (-1) = -\tfrac{2}{3}(x - 2)$, so the line contains $(2, -1)$ and $m = \dfrac{-2}{3}$.
+- **Step 1 — plot** $(2, -1)$.
+- **Step 2 — count** $2$ units down and $3$ units right to $(5, -3)$, and plot it. (Counting $2$ up and $3$ left gives $(-1, 1)$, also on the line — Holt's Helpful Hint: the negative sign may go on the rise or on the run.)
+- **Step 3 — draw** the line through the points.
+
+[graph]
+size: 1.4in
+x: -3 to 6
+y: -5 to 3
+y = -(2/3)x + (1/3)
+point (2, -1)
+point (5, -3)
+point (-1, 1)
+[/graph]
+
+- **Check:** the slope from $(-1, 1)$ to $(5, -3)$ is $\dfrac{-3 - 1}{5 - (-1)} = \dfrac{-4}{6} = -\dfrac{2}{3}$ ✓.
+
+**Example C (two points, then every form).** The points $(-2, 7)$ and $(4, -2)$ are on a line. Write its equation in slope-intercept form and in standard form.
+- **Step 1 — slope:** $m = \dfrac{-2 - 7}{4 - (-2)} = \dfrac{-9}{6} = -\dfrac{3}{2}$.
+- **Step 2 — point-slope form** using $(-2, 7)$: $y - 7 = -\tfrac{3}{2}(x + 2)$.
+- **Step 3 — slope-intercept form:** distribute, then add $7$:
+  $$y - 7 = -\tfrac{3}{2}x - 3 \quad\Longrightarrow\quad y = -\tfrac{3}{2}x + 4$$
+- **Step 4 — standard form:** multiply every term by $2$ to clear the fraction, $2y = -3x + 8$, then add $3x$ to both sides: $3x + 2y = 8$.
+- **Check** both points in the standard form: $3(-2) + 2(7) = -6 + 14 = 8$ ✓ and $3(4) + 2(-2) = 12 - 4 = 8$ ✓. Using the other point in Step 2 gives $y + 2 = -\tfrac{3}{2}(x - 4)$, which simplifies to the same $y = -\tfrac{3}{2}x + 4$ ✓.
+
+**Example D (problem-solving application).** A plumber's total charge is a linear function of the hours worked: a $2$-hour job costs $\$170$ and a $5$-hour job costs $\$335$. Write an equation in slope-intercept form, find the cost of an $8$-hour job, and interpret the intercept.
+- **Understand:** the ordered pairs $(2, 170)$ and $(5, 335)$ satisfy the equation; $x$ is hours and $y$ is dollars.
+- **Slope:** $m = \dfrac{335 - 170}{5 - 2} = \dfrac{165}{3} = 55$ dollars per hour.
+- **Point-slope, then solve for $y$:** $y - 170 = 55(x - 2)$, so $y - 170 = 55x - 110$ and $y = 55x + 60$.
+- **Predict:** $x = 8$ gives $y = 55(8) + 60 = 440 + 60 = 500$. An $8$-hour job costs $\$500$.
+- **Interpret:** the $y$-intercept $60$ is the charge for $0$ hours — a fixed service-call fee of $\$60$.
+- **Look back (check):** $(5, 335)$: $55(5) + 60 = 275 + 60 = 335$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading the point with the wrong signs.** In $y + 4 = 3(x + 1)$ the point is $(-1, -4)$. Rewrite as $y - (-4) = 3(x - (-1))$ if you are unsure.
+- **Distributing to only one term.** $-\tfrac{3}{2}(x + 2)$ is $-\tfrac{3}{2}x - 3$, not $-\tfrac{3}{2}x + 2$. The slope multiplies both $x$ and the number.
+- **Forgetting to move $y_1$.** $y - 7 = -\tfrac{3}{2}x - 3$ is not yet slope-intercept form; add $7$ to both sides. The $y$-intercept is $4$, not $-3$.
+- **Mixing coordinates from two points.** With $(-2, 7)$ and $(4, -2)$, use $x_1 = -2$ *with* $y_1 = 7$ (or $4$ with $-2$) — never $x_1 = -2$ with $y_1 = -2$.
+- **A "standard form" with fractions or a negative $A$.** $y = -\tfrac{3}{2}x + 4$ should become $3x + 2y = 8$: clear the fraction first and keep the $x$-coefficient positive. Check both original points in the final equation.
+[/box]
+
+Section 4. **Practice**
+
+Write every equation in the form the part asks for, and check each one with its given point(s).
+(a) Write an equation in point-slope form for each line: (i) slope $\tfrac{2}{3}$, contains $(6, -1)$; (ii) slope $-5$, contains $(-2, 4)$.
+(b) Graph the line described by $y - 2 = \dfrac{1}{2}(x + 4)$.
+(c) Graph the line described by $y + 3 = -3(x - 1)$.
+(d) A line with slope $-\dfrac{3}{4}$ contains $(8, -1)$. Write its equation in slope-intercept form.
+(e) The points $(-3, -5)$ and $(1, 7)$ are on a line. Write its equation in slope-intercept form.
+(f) A line with slope $-\dfrac{4}{5}$ contains $(2, 3)$. Write its equation in standard form.
+(g) The points $(3, 1)$ and $(-3, -7)$ are on a line. Find its $x$- and $y$-intercepts.
+(h) A taxi ride of $4$ miles costs $\$11.00$ and a ride of $10$ miles costs $\$23.00$; the fare is a linear function of the distance. Write the equation in slope-intercept form, find the fare for $15$ miles, and explain what the $y$-intercept represents.
+
+Answer Key
+
+4. (a) (i) $y - (-1) = \tfrac{2}{3}(x - 6)$, so $y + 1 = \tfrac{2}{3}(x - 6)$. (ii) $y - 4 = -5(x - (-2))$, so $y - 4 = -5(x + 2)$.
+  (b) The line contains $(-4, 2)$ with $m = \dfrac{1}{2}$: plot $(-4, 2)$, count $1$ up and $2$ right to $(-2, 3)$, draw the line.
+  (c) $y - (-3) = -3(x - 1)$: the line contains $(1, -3)$ with $m = \dfrac{-3}{1}$: plot $(1, -3)$, count $3$ down and $1$ right to $(2, -6)$, draw the line.
+
+[graph]
+size: 1.4in
+title: (b)
+x: -6 to 2
+y: -1 to 5
+y = 0.5x + 4
+point (-4, 2)
+point (-2, 3)
+[/graph]
+
+[graph]
+size: 1.4in
+title: (c)
+x: -2 to 4
+y: -7 to 2
+y = -3x
+point (1, -3)
+point (2, -6)
+[/graph]
+
+  (d) $y + 1 = -\tfrac{3}{4}(x - 8)$. Distribute: $y + 1 = -\tfrac{3}{4}x + 6$. Subtract $1$: $y = -\tfrac{3}{4}x + 5$. Check: $-\tfrac{3}{4}(8) + 5 = -1$ ✓.
+  (e) $m = \dfrac{7 - (-5)}{1 - (-3)} = \dfrac{12}{4} = 3$. Using $(1, 7)$: $y - 7 = 3(x - 1) = 3x - 3$, so $y = 3x + 4$. Check $(-3, -5)$: $3(-3) + 4 = -5$ ✓.
+  (f) $y - 3 = -\tfrac{4}{5}(x - 2)$. Multiply every term by $5$: $5y - 15 = -4(x - 2) = -4x + 8$. Add $4x$ and $15$: $4x + 5y = 23$. Check: $4(2) + 5(3) = 8 + 15 = 23$ ✓.
+  (g) $m = \dfrac{-7 - 1}{-3 - 3} = \dfrac{-8}{-6} = \dfrac{4}{3}$. Using $(3, 1)$: $y - 1 = \tfrac{4}{3}(x - 3) = \tfrac{4}{3}x - 4$, so $y = \tfrac{4}{3}x - 3$. The $y$-intercept is $-3$. For the $x$-intercept set $y = 0$: $\tfrac{4}{3}x = 3$, so $x = \tfrac{9}{4}$. **Answer:** $x$-intercept $\tfrac{9}{4}$, $y$-intercept $-3$. Check $(-3, -7)$: $\tfrac{4}{3}(-3) - 3 = -7$ ✓.
+  (h) Points $(4, 11)$ and $(10, 23)$: $m = \dfrac{23 - 11}{10 - 4} = \dfrac{12}{6} = 2$ dollars per mile. $y - 11 = 2(x - 4) = 2x - 8$, so $y = 2x + 3$. For $15$ miles: $y = 2(15) + 3 = 33$. **Answer:** $y = 2x + 3$; a $15$-mile ride costs $\$33$; the $y$-intercept $3$ is the fare for $0$ miles — the $\$3$ flat charge for starting the ride. Check $(10, 23)$: $2(10) + 3 = 23$ ✓.

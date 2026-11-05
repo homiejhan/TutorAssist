@@ -1,0 +1,112 @@
+A1.2.7 — Applications of Proportions
+Algebra I · Unit 2: Solving Linear Equations · Holt-A1 §1-9
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.2.7, map: algebra-1, unit: 2, title: Applications of Proportions, sources: Holt-A1 §1-9 (pp. 69–72), standards: CCSS N-Q.1; CCSS A-CED.1; TEKS 7.5C; TEKS 8.10D, prereqs: A1.2.6; PA.5.4, next: A1.2.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Two figures are **similar** if they have exactly the same shape but not necessarily the same size; the symbol $\sim$ means "is similar to." **Corresponding sides** of two figures are in the same relative position, and so are **corresponding angles**. Two figures are similar if and only if the lengths of corresponding sides are **proportional** (all have the same ratio) and all pairs of corresponding angles have equal measures (Holt). **Indirect measurement** uses a proportion from similar triangles to find a length that cannot easily be measured directly, such as the height of a tree from its shadow. When every dimension of a figure is multiplied by the same number, the result is a similar figure, and the multiplier is the **scale factor**.
+[/box]
+
+[box: Key idea]
+**Matching up sides.** In $\triangle ABC \sim \triangle DEF$ the vertex order tells which parts correspond: $A \leftrightarrow D$, $B \leftrightarrow E$, $C \leftrightarrow F$, so $\overline{AB}$ corresponds to $\overline{DE}$, $\overline{BC}$ to $\overline{EF}$, and
+$$\frac{AB}{DE} = \frac{BC}{EF} = \frac{AC}{DF}.$$
+To find a missing length:
+(1) Name the correspondence from the similarity statement (or from the picture: longest side to longest side, and so on).
+(2) Write a proportion with two pairs of corresponding sides, keeping the *same figure on top* in both ratios.
+(3) Use cross products and solve (A1.2.6). Judge whether the answer is reasonable — a flagpole of 9000 ft is not.
+**Shadows.** An upright object and its shadow form a right triangle; at the same moment the sun's rays make the same angle for every object, so all such triangles are similar: $\dfrac{\text{height}_1}{\text{shadow}_1} = \dfrac{\text{height}_2}{\text{shadow}_2}$.
+**Changing dimensions.** If every dimension is multiplied by a scale factor $k$, then every length — including the perimeter — is multiplied by $k$, every area is multiplied by $k^2$, and every volume is multiplied by $k^3$. A scale factor between $0$ and $1$ reduces the figure; a scale factor greater than $1$ enlarges it.
+[/box]
+
+[box gold: Area and volume do not scale like lengths]
+Doubling every side of a rectangle doubles its perimeter but makes its area $2^2 = 4$ times as large; doubling every edge of a box makes its volume $2^3 = 8$ times as large. Going backward, a ratio of areas gives the ratio of sides only after taking a square root.
+[/box]
+
+[box gray: Connections]
+Builds on A1.2.6 Rates, Ratios, and Proportions and PA.5.4 Scale Drawings and Maps. Leads to A1.2.8 Precision and Accuracy, to A1.5.5 Direct Variation (proportional quantities as a line through the origin), and to the Geometry map's units on similar triangles and dilations.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a missing side in similar triangles).** $\triangle ABC \sim \triangle DEF$. Find $x$.
+
+[figure]
+size: small
+triangle ABC AB=6 BC=9 CA=7.5
+side AB 6
+side BC 9
+[/figure]
+
+[figure]
+size: small
+triangle DEF DE=8 EF=12 FD=10
+side DE 8
+side EF $x$
+[/figure]
+
+- **Correspondence:** $A \leftrightarrow D$, $B \leftrightarrow E$, $C \leftrightarrow F$, so $\overline{AB} \leftrightarrow \overline{DE}$ and $\overline{BC} \leftrightarrow \overline{EF}$.
+- **Proportion** (small triangle on top both times): $\dfrac{AB}{DE} = \dfrac{BC}{EF}$, that is, $\dfrac{6}{8} = \dfrac{9}{x}$.
+- **Cross products:** $6x = 72$, so $x = 12$.
+- **Check:** $\frac{6}{8} = 0.75$ and $\frac{9}{12} = 0.75$ ✓; the larger triangle's sides are each $\frac{4}{3}$ of the smaller's ✓.
+
+**Example B (indirect measurement).** A person $1.8$ m tall casts a shadow $1.2$ m long. At the same time a flagpole casts a shadow $7.2$ m long. How tall is the flagpole?
+
+[figure]
+size: small
+right triangle ABC legs 1.2 1.8
+side AB 1.2 m
+side BC 1.8 m
+right angle ABC
+[/figure]
+
+[figure]
+size: 1.9in
+right triangle DEF legs 7.2 10.8
+side DE 7.2 m
+side EF $h$
+right angle DEF
+[/figure]
+
+- **Why a proportion works:** both triangles have a right angle at the ground and the same sun angle, so they are similar.
+- **Proportion** (height over shadow for each): $\dfrac{1.8}{1.2} = \dfrac{h}{7.2}$.
+- **Cross products:** $1.2h = 1.8(7.2) = 12.96$, so $h = 10.8$. The flagpole is $10.8$ m tall.
+- **Check:** the person's height is $1.5$ times the shadow; $1.5 \times 7.2 = 10.8$ ✓. Reasonable for a flagpole ✓.
+
+**Example C (changing dimensions).** Every dimension of a $3$-by-$5$ rectangle is multiplied by $2$. Compare the perimeters and the areas of the two rectangles.
+- **New dimensions:** $6$ by $10$.
+- **Perimeters:** $2(3) + 2(5) = 16$ and $2(6) + 2(10) = 32$; ratio $\frac{32}{16} = 2$, the same as the ratio of sides.
+- **Areas:** $3 \cdot 5 = 15$ and $6 \cdot 10 = 60$; ratio $\frac{60}{15} = 4 = 2^2$, the *square* of the ratio of sides.
+- **In general:** with scale factor $k$ the perimeter is multiplied by $k$ and the area by $k^2$; for a solid, the volume is multiplied by $k^3$ (doubling a cube's edges gives $2^3 = 8$ times the volume).
+- **Check:** a $6$-by-$10$ rectangle can be cut into four $3$-by-$5$ rectangles (two across, two down) ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Pairing sides that do not correspond.** In $\triangle ABC \sim \triangle DEF$, $\overline{BC}$ goes with $\overline{EF}$ (second and third letters), not with $\overline{DE}$. Read the similarity statement letter by letter.
+- **Flipping one ratio.** $\frac{6}{8} = \frac{x}{9}$ puts the small triangle on top on the left and on the bottom on the right. Keep the same figure on top in both ratios.
+- **Scaling area by $k$ instead of $k^2$.** Multiplying sides by $3$ multiplies the area by $9$ and the volume by $27$.
+- **Taking a shadow for a height.** In the proportion, heights go with heights and shadows with shadows: $\frac{1.8}{1.2} = \frac{h}{7.2}$, not $\frac{1.8}{7.2} = \frac{h}{1.2}$.
+[/box]
+
+Section 4. **Practice**
+
+Find each length or ratio; include units and check that each answer is reasonable.
+(a) $\triangle PQR \sim \triangle XYZ$, with $PQ = 10$, $QR = 14$, and $XY = 15$. Find $YZ$.
+(b) Quadrilateral $ABCD \sim$ quadrilateral $EFGH$, with $AB = 4$ cm, $BC = 6$ cm, and $EF = 10$ cm. Find $FG$.
+(c) A student $1.5$ m tall casts a shadow $2$ m long while a tree casts a shadow $9$ m long. Write and solve a proportion to find the height of the tree.
+(d) Every dimension of a $5$-cm by $8$-cm rectangle is multiplied by $3$. Find the new perimeter and area, and compare each to the original.
+(e) A cube has edges of $2$ cm. Every dimension is multiplied by $2.5$. How many times as large is the volume of the new cube?
+(f) Two similar triangles have areas $18$ cm² and $50$ cm². A side of the smaller triangle is $6$ cm. Find the corresponding side of the larger triangle.
+(g) A model car is built at a scale factor of $\frac{1}{24}$. The model is $20$ cm long and the area of its hood is $12$ cm². Find the length of the real car in meters and the area of its hood in square centimeters.
+
+Answer Key
+
+4. (a) $\overline{PQ} \leftrightarrow \overline{XY}$ and $\overline{QR} \leftrightarrow \overline{YZ}$: $\dfrac{10}{15} = \dfrac{14}{YZ}$; $10 \cdot YZ = 210$; $YZ = 21$. Check: $\frac{10}{15} = \frac{2}{3}$ and $\frac{14}{21} = \frac{2}{3}$ ✓
+  (b) $\dfrac{AB}{EF} = \dfrac{BC}{FG}$: $\dfrac{4}{10} = \dfrac{6}{FG}$; $4 \cdot FG = 60$; $FG = 15$ cm. Check: both ratios equal $0.4$ ✓
+  (c) $\dfrac{1.5}{2} = \dfrac{h}{9}$; $2h = 13.5$; $h = 6.75$ m. Check: height is $0.75$ of shadow, and $0.75 \times 9 = 6.75$ ✓
+  (d) New rectangle $15$ cm by $24$ cm. Perimeter: $2(5) + 2(8) = 26$ cm becomes $2(15) + 2(24) = 78$ cm, which is $3$ times as large. Area: $40$ cm² becomes $360$ cm², which is $9 = 3^2$ times as large. Check: $26 \times 3 = 78$ and $40 \times 9 = 360$ ✓
+  (e) New edge $2(2.5) = 5$ cm. Volumes: $2^3 = 8$ cm³ and $5^3 = 125$ cm³; $\frac{125}{8} = 15.625 = 2.5^3$. **Answer:** $15.625$ times as large. Check: $2.5^3 = 15.625$ ✓
+  (f) The ratio of areas is the square of the ratio of sides: $\dfrac{50}{18} = \dfrac{25}{9} = \left(\dfrac{5}{3}\right)^2$, so corresponding sides are in the ratio $\frac{5}{3}$. The side is $6 \cdot \frac{5}{3} = 10$ cm. Check: $\left(\frac{10}{6}\right)^2 = \frac{100}{36} = \frac{25}{9}$ ✓
+  (g) Lengths scale by $24$: $20 \times 24 = 480$ cm $= 4.8$ m. Areas scale by $24^2 = 576$: $12 \times 576 = 6912$ cm². **Answer:** $4.8$ m long; hood area $6912$ cm². Check: $4.8$ m is a reasonable car length, and $6912$ cm² is about $0.69$ m² ✓

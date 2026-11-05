@@ -1,0 +1,120 @@
+P1.2.10 — Kinetic and Static Friction
+AP Physics 1 · Unit 3: Force and Translational Dynamics · no textbook section (AP CED 2.7)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.2.10, map: physics-1, unit: 3, title: Kinetic and Static Friction, sources: none uploaded; CED 2.7, standards: AP Physics 1 CED 2.7 Kinetic and Static Friction, prereqs: P1.2.5; P1.2.7, next: P1.2.11, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Friction** is the contact force a surface exerts parallel to itself, opposing sliding or the tendency to slide. It comes from electric forces between the atoms of the two surfaces. \\
+**Kinetic friction** acts while the surfaces slide across each other: $f_k = \mu_k F_N$, directed opposite the sliding. \\
+**Static friction** acts while the surfaces do not slide. It takes whatever value is needed to keep them from sliding, up to a maximum: $f_s \le \mu_s F_N$. \\
+The **coefficients of kinetic and static friction**, $\mu_k$ and $\mu_s$, are unitless numbers set by the pair of surfaces (rubber on dry concrete about $0.8$, steel on ice about $0.03$). Usually $\mu_s > \mu_k$: it is harder to start sliding than to keep sliding. They do not depend much on the contact area or the speed. \\
+The **maximum static friction** $f_{s,\max} = \mu_s F_N$ is reached at the moment sliding is about to start. \\
+The AP equation sheet writes both as $|\vec F_f| \le |\mu \vec F_N|$, with equality for kinetic friction.
+[/box]
+
+[box: Key idea]
+Kinetic friction has a definite size. Static friction is a *responsive* force, like the normal force: it matches whatever is trying to make the surfaces slide, until that exceeds its limit.
+(1) Find $F_N$ first, from the perpendicular direction ($\sum F_\perp = 0$). It is not always $mg$.
+(2) If the object is sliding, $f_k = \mu_k F_N$, opposite the sliding; then use $\sum F_\parallel = ma$.
+(3) If it is not sliding, or you don't know: find the friction *needed* to keep it still, $f_{\text{needed}}$, from $\sum F_\parallel = 0$, and compare it with $\mu_s F_N$.
+(4) If $f_{\text{needed}} \le \mu_s F_N$, it stays at rest and $f_s = f_{\text{needed}}$. If $f_{\text{needed}} > \mu_s F_N$, it slides — go back to step (2).
+**On a ramp** of angle $\theta$: $F_N = mg\cos\theta$ and $f_{\text{needed}} = mg\sin\theta$, so a block starts to slip when $\tan\theta = \mu_s$. Sliding down, $\sum F_\parallel = mg\sin\theta - \mu_k mg\cos\theta = ma$:
+$$a = g(\sin\theta - \mu_k\cos\theta)$$
+[/box]
+
+[box gold: Static friction is not $\mu_s F_N$ — that is only its maximum]
+A book resting on a level table has $f_s = 0$, not $\mu_s mg$: nothing is trying to slide it. Use $\mu_s F_N$ only to test whether sliding starts, or at the instant it is about to start.
+[/box]
+
+[box gray: Connections]
+Builds on P1.2.5 Newton's Second Law and P1.2.7 Inclined Planes.
+Leads to P1.2.13 Circular Motion Applications (static friction holds a car on a flat curve), P1.3.6 Energy with Friction and External Work and P1.6.5 Rolling (static friction makes a wheel roll without slipping).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (static or kinetic? — level floor).** A $30$ kg crate rests on a floor with $\mu_s = 0.50$ and $\mu_k = 0.30$. A worker pushes it horizontally with (i) $100$ N, then (ii) $200$ N. Find the friction force and the acceleration in each case.
+
+[diagram]
+fbd: on
+size: 1.5in
+title: Case ii
+dot A at (0, 0) [nolabel]
+force on A up length 1.4 label $F_N$
+force on A down length 1.4 label $F_g$
+force on A right length 0.95 label $F_{\text{push}}$
+force on A left length 0.42 label $f_k$
+[/diagram]
+
+- **Normal force:** $F_N = mg = (30)(9.8) = 294$ N, so $f_{s,\max} = (0.50)(294) = 147$ N.
+- **(i)** $100$ N $< 147$ N: the crate stays at rest, and static friction just matches the push: $f_s = 100$ N, $a = 0$.
+- **(ii)** $200$ N $> 147$ N: it slides, so $f_k = (0.30)(294) = 88.2$ N and $a = \dfrac{200 - 88.2}{30} = 3.73$ m/s².
+- **Check:** in (i) the friction stays below its maximum ✓; in (ii), once sliding starts, friction drops to $88.2$ N $< 147$ N, as $\mu_k < \mu_s$ predicts ✓.
+
+**Example B (on a ramp — hold or slip?).** A $5.0$ kg block sits on a ramp with $\mu_s = 0.60$ and $\mu_k = 0.40$. Does it stay put when the ramp is at (i) $25^\circ$; (ii) $35^\circ$? If it slides, find its acceleration.
+
+[diagram]
+size: 2.4in
+incline angle 25 base 6
+block A on incline at 0.45 [label: $m$]
+force on A down length 1.6 label $F_g$
+force on A normal to incline length 1.45 label $F_N$ [from surface]
+force on A along incline up length 0.68 label $f_s$ [from surface, red]
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.6in
+incline angle 25 base 6
+block A on incline at 0.45 [nolabel]
+force on A down length 1.6 label $F_g$
+force on A normal to incline length 1.45 label $F_N$
+force on A along incline up length 0.68 label $f_s$ [red]
+axes on A along incline length 1.5
+[/diagram]
+
+- **(i) $25^\circ$:** $F_N = (49.0)\cos 25^\circ = 44.4$ N. Needed: $f = (49.0)\sin 25^\circ = 20.7$ N. Available: $(0.60)(44.4) = 26.6$ N. Since $20.7 \le 26.6$, it **holds**, with $f_s = 20.7$ N up the slope.
+- **(ii) $35^\circ$:** $F_N = (49.0)\cos 35^\circ = 40.1$ N. Needed: $(49.0)\sin 35^\circ = 28.1$ N. Available: $(0.60)(40.1) = 24.1$ N $< 28.1$ N, so it **slips**.
+- **Sliding:** $f_k = (0.40)(40.14) = 16.06$ N and $a = \dfrac{28.11 - 16.06}{5.0} = 2.41$ m/s² down the slope.
+- **Check:** slipping starts at $\tan\theta = 0.60$, $\theta = 31.0^\circ$ — between $25^\circ$ (holds) and $35^\circ$ (slips) ✓. The formula gives $9.8(\sin 35^\circ - 0.40\cos 35^\circ) = 2.41$ m/s² ✓.
+
+**Example C (a pull at an angle changes $F_N$).** A $20$ kg sled is pulled across level snow by a rope at $30^\circ$ above the horizontal with tension $80$ N; $\mu_k = 0.15$. Find its acceleration.
+- **Normal force:** $F_N + 80\sin 30^\circ - mg = 0$, so $F_N = 196 - 40.0 = 156$ N.
+- **Kinetic friction:** $f_k = (0.15)(156) = 23.4$ N.
+- **Second law:** $a = \dfrac{80\cos 30^\circ - 23.4}{20} = \dfrac{69.28 - 23.4}{20} = 2.29$ m/s².
+- **Check:** using $F_N = mg$ by mistake would give $f_k = 29.4$ N and $a = 1.99$ m/s² — too small, because the rope's upward pull lightens the sled's press on the snow ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Writing $f_s = \mu_s F_N$ every time.** That is the maximum. Find the friction actually needed, and compare.
+- **Using $F_N = mg$ without checking.** On a ramp $F_N = mg\cos\theta$, and an angled push or pull changes $F_N$ — and therefore the friction.
+- **Using $\mu_s$ for a sliding object.** Once it slides, friction is kinetic: $f_k = \mu_k F_N$.
+- **Pointing friction the wrong way.** Kinetic friction opposes the sliding; static friction opposes the direction the object *would* slide without it.
+- **Thinking friction always resists motion.** Static friction on a car's tires or a walker's shoes points *forward*; it is what makes them go.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8$ m/s². Find the normal force first in every part.
+(a) A $10$ kg box slides across a floor with $\mu_k = 0.25$. Find the kinetic friction force. If nothing else pushes it horizontally, what is its deceleration?
+(b) A $50$ kg desk rests on a floor with $\mu_s = 0.40$. A student pushes horizontally with $150$ N. Does the desk move? Find the friction force.
+(c) The student in (b) pushes with $250$ N instead, and $\mu_k = 0.30$. Find the desk's acceleration.
+(d) A car traveling $20$ m/s locks its brakes and skids to a stop on a road with $\mu_k = 0.70$. How far does it skid?
+(e) A block sits on a board with $\mu_s = 0.35$. One end of the board is slowly raised. At what angle does the block begin to slide?
+(f) A $2.0$ kg block slides down a $30^\circ$ incline with $\mu_k = 0.20$. Find its acceleration.
+(g) In part (a), the box's mass is doubled (same floor). What happens to the kinetic friction force and to the deceleration?
+(h) A book rests on a board tilted at a small angle $\theta$ and does not slip. A student says the static friction force on the book is $\mu_s mg\cos\theta$. Evaluate the claim. Justify your answer.
+
+Answer Key
+
+4. (a) $F_N = (10)(9.8) = 98$ N, so $f_k = (0.25)(98) = 24.5$ N. Deceleration: $a = \dfrac{24.5}{10} = 2.45$ m/s² ($= \mu_k g$).
+  (b) $F_N = (50)(9.8) = 490$ N and $f_{s,\max} = (0.40)(490) = 196$ N. Since $150 < 196$ N, the desk does not move, and $f_s = 150$ N.
+  (c) $250 > 196$ N, so it slides: $f_k = (0.30)(490) = 147$ N and $a = \dfrac{250 - 147}{50} = 2.06$ m/s².
+  (d) $a = -\mu_k g = -(0.70)(9.8) = -6.86$ m/s². $0 = 20^2 - 2(6.86)\Delta x$ gives $\Delta x = \dfrac{400}{13.72} = 29.2$ m.
+  (e) Slipping begins when $mg\sin\theta = \mu_s mg\cos\theta$, so $\tan\theta = 0.35$ and $\theta = 19.3^\circ$.
+  (f) $a = g(\sin 30^\circ - \mu_k\cos 30^\circ) = 9.8(0.500 - 0.173) = 3.20$ m/s² down the slope.
+  (g) $F_N$ doubles, so $f_k = \mu_k F_N$ doubles to $49.0$ N. The deceleration $a = \dfrac{\mu_k mg}{m} = \mu_k g = 2.45$ m/s² is unchanged — the mass cancels.
+  (h) **Claim:** the student is wrong; the static friction is $mg\sin\theta$, up the slope. **Evidence:** the book is at rest, so it has no acceleration along the slope, and the only other force along the slope is gravity's component $mg\sin\theta$ down it. **Reasoning:** $\sum F_\parallel = f_s - mg\sin\theta = 0$ gives $f_s = mg\sin\theta$. Static friction only matches what is needed; $\mu_s mg\cos\theta$ is its maximum, reached only at the angle where $\tan\theta = \mu_s$ and the book is about to slide. At a smaller angle $mg\sin\theta < \mu_s mg\cos\theta$.

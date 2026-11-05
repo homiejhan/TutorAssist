@@ -1,0 +1,133 @@
+PC.4.2 — Radian Measure, Arc Length, and Sector Area
+Precalculus · Unit 4: Trigonometric Functions · Blitzer-PC §4.1 · Stewart-PC §6.1 · Larson-PWL §4.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.4.2, map: precalculus, unit: 4, title: Radian Measure Arc Length and Sector Area, sources: Blitzer-PC §4.1 (pp. 518–531); Stewart-PC §6.1 (pp. 486–491: sector area and circular motion); Larson-PWL §4.1 (pp. 55–58), standards: AP Precalculus 3.2 Sine Cosine and Tangent, prereqs: A2.12.1; GE.13.3, next: PC.4.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An angle is in **standard position** when its vertex is at the origin and its **initial side** lies along the positive $x$-axis; counterclockwise rotation gives a positive angle, clockwise a negative one (A2.12.1).
+
+A **central angle** has its vertex at the center of a circle. The part of the circle between its sides is the **intercepted arc**, and its length is called $s$.
+
+**One radian** is the measure of the central angle of a circle that intercepts an arc equal in length to the radius of the circle (Blitzer's definition). In general the **radian measure** of a central angle is the arc length divided by the radius, $\theta = \frac{s}{r}$. The length units cancel, so a radian measure is a plain number: "$\theta = 2.5$" means $2.5$ radians, while a degree measure always carries its symbol, $2.5°$.
+
+A **sector** is the pie-slice region bounded by two radii and their intercepted arc.
+
+For a point moving around a circle, the **linear speed** $v$ is the distance traveled along the arc per unit of time, and the **angular speed** $\omega$ (omega) is the angle swept out, in radians, per unit of time. Two angles with the same terminal side are **coterminal**.
+[/box]
+
+[figure]
+size: 1.6in
+circle O radius 2 [gray]
+point A from O 2 at 0 [nolabel]
+point B from O 2 at 57.2958 [nolabel]
+segment O A
+segment O B
+arc O radius 2 from 0 to 57.2958 [navy, thick, nocenter]
+arc O radius 0.45 from 0 to 57.2958 [nocenter]
+text (1.1, 0.38) 1 rad
+text (1.0, -0.25) $r$
+text (0.35, 1.0) $r$
+text (2.3, 1.3) $s = r$
+[/figure]
+
+[figure]
+size: 1.6in
+sector O radius 2 from 0 to 110 [navy]
+text (0.45, 0.45) $\theta$
+text (1.0, -0.25) $r$
+text (1.75, 1.45) $s$
+[/figure]
+
+[box: Key idea]
+**Degrees and radians.** One full turn intercepts the whole circumference, $s = 2\pi r$, so its radian measure is $\frac{2\pi r}{r} = 2\pi$. Therefore
+$$360° = 2\pi \text{ radians} \qquad\qquad 180° = \pi \text{ radians}$$
+(1) To convert degrees to radians, multiply by $\dfrac{\pi \text{ radians}}{180°}$.
+(2) To convert radians to degrees, multiply by $\dfrac{180°}{\pi \text{ radians}}$. The unit you are converting *to* goes in the numerator. One radian is about $57.3°$ — much larger than a degree.
+
+Angles that are fractions of a turn are written as exact multiples of $\pi$: $\frac{\pi}{2}$, not $1.57$.
+[/box]
+
+| Degrees | $0°$ | $30°$ | $45°$ | $60°$ | $90°$ | $180°$ | $270°$ | $360°$ |
+| Radians | $0$ | $\frac{\pi}{6}$ | $\frac{\pi}{4}$ | $\frac{\pi}{3}$ | $\frac{\pi}{2}$ | $\pi$ | $\frac{3\pi}{2}$ | $2\pi$ |
+
+[box: Key idea (continued)]
+**Coterminal angles in radians:** add or subtract multiples of $2\pi$.
+
+**Arc length and sector area.** Solving $\theta = \frac{s}{r}$ for $s$ gives the arc length. A sector with central angle $\theta$ is the fraction $\frac{\theta}{2\pi}$ of the whole disk, so its area is $\frac{\theta}{2\pi} \cdot \pi r^2$ (Stewart):
+$$s = r\theta \qquad\qquad A = \tfrac{1}{2} r^2 \theta \qquad (\theta \text{ in radians})$$
+
+**Circular motion.** A point that sweeps through $\theta$ radians along an arc of length $s$ in time $t$ has
+$$\omega = \frac{\theta}{t} \qquad v = \frac{s}{t} \qquad v = r\omega$$
+
+since $\frac{s}{t} = \frac{r\theta}{t} = r \cdot \frac{\theta}{t}$. In words: linear speed is the radius times the angular speed. One revolution is $2\pi$ radians.
+[/box]
+
+[box gold: Radians only]
+$s = r\theta$, $A = \frac{1}{2}r^2\theta$ and $v = r\omega$ hold only when the angle is in radians. Convert any degree measure — and any "revolutions per minute" — first.
+[/box]
+
+[box gray: Connections]
+Builds on A2.12.1 Angles in Standard Position and Coterminal Angles (degree measure, rotation) and GE.13.3 Circumference and Arc Length (arc length as a fraction of the circumference). Leads to PC.4.3 The Unit Circle, where $r = 1$ makes the arc length equal the angle, and to every trigonometric graph in this unit, whose inputs are radians.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (converting both ways).** Convert (i) $150°$ and (ii) $-225°$ to radians, and (iii) $\frac{7\pi}{4}$ and (iv) $2.5$ radians to degrees.
+- **(i)** $150° \cdot \dfrac{\pi}{180°} = \dfrac{150\pi}{180} = \dfrac{5\pi}{6}$
+- **(ii)** $-225° \cdot \dfrac{\pi}{180°} = -\dfrac{225\pi}{180} = -\dfrac{5\pi}{4}$
+- **(iii)** $\dfrac{7\pi}{4} \cdot \dfrac{180°}{\pi} = \dfrac{7 \cdot 180°}{4} = 315°$
+- **(iv)** $2.5 \cdot \dfrac{180°}{\pi} = \dfrac{450°}{\pi} \approx 143.2°$
+- **Check:** $150°$ is $\frac{150}{360} = \frac{5}{12}$ of a turn, and $\frac{5\pi}{6} = \frac{5}{12} \cdot 2\pi$ ✓
+
+**Example B (radian measure and arc length).** (i) A central angle in a circle of radius $6$ cm intercepts an arc of $21$ cm. Find its radian measure. (ii) Find the length of the arc intercepted by a $40°$ central angle in a circle of radius $9$ m.
+- **(i)** $\theta = \dfrac{s}{r} = \dfrac{21 \text{ cm}}{6 \text{ cm}} = 3.5$ — the units cancel, leaving $3.5$ radians (about $200.5°$).
+- **(ii) Convert first:** $40° = 40 \cdot \frac{\pi}{180} = \frac{2\pi}{9}$.
+- **Arc length:** $s = r\theta = 9 \cdot \dfrac{2\pi}{9} = 2\pi \approx 6.28$ m.
+- **Check:** the arc is $\frac{40}{360}$ of the circumference: $\frac{1}{9} \cdot 2\pi(9) = 2\pi$ ✓
+
+**Example C (sector area, both directions).** (i) A lawn sprinkler sprays water $15$ ft and sweeps back and forth through $135°$. What area does it water? (ii) A sector of a circle of radius $4$ cm has area $24$ cm². Find its central angle.
+- **(i) Convert:** $135° = \frac{135\pi}{180} = \frac{3\pi}{4}$.
+- **Area:** $A = \frac{1}{2} r^2 \theta = \frac{1}{2}(15)^2 \cdot \dfrac{3\pi}{4} = \dfrac{675\pi}{8} \approx 265.1$ ft².
+- **(ii) Solve for $\theta$:** $24 = \frac{1}{2}(4)^2\theta = 8\theta$, so $\theta = 3$ radians.
+- **Check (i):** $\frac{135}{360}$ of the disk is $\frac{3}{8} \cdot 225\pi = \frac{675\pi}{8}$ ✓
+
+**Example D (angular and linear speed).** A merry-go-round turns at $6$ revolutions per minute. A horse is $2.5$ m from the center. Find the horse's angular speed and linear speed.
+- **Angular speed in radians:** $\omega = 6 \dfrac{\text{rev}}{\text{min}} \cdot \dfrac{2\pi \text{ rad}}{1 \text{ rev}} = 12\pi$ rad/min.
+- **Linear speed:** $v = r\omega = 2.5 \cdot 12\pi = 30\pi \approx 94.2$ m/min, which is $\frac{30\pi}{60} = \frac{\pi}{2} \approx 1.57$ m/s.
+- **Inner horse:** a horse $1.5$ m out has the same $\omega = 12\pi$ rad/min but $v = 18\pi$ m/min — same angular speed, slower linear speed.
+- **Check:** in one minute the outer horse rides $6$ circumferences: $6 \cdot 2\pi(2.5) = 30\pi$ m ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using degrees in $s = r\theta$.** With $r = 10$ cm and $\theta = 20°$, the arc is not $200$ cm; convert $20° = \frac{\pi}{9}$, so $s = \frac{10\pi}{9} \approx 3.49$ cm.
+- **Flipping the conversion factor.** Degrees → radians multiplies by $\frac{\pi}{180°}$; the degree units must cancel. If your answer has $\pi^2$ or is huge, the factor is upside down.
+- **Mixing length units.** In $\theta = \frac{s}{r}$, write $s$ and $r$ in the same unit before dividing.
+- **Treating revolutions as radians.** $6$ rev/min is $12\pi$ rad/min, not $6$; multiply by $2\pi$ before using $v = r\omega$.
+- **Dropping the $\frac{1}{2}$ or the square.** Sector area is $\frac{1}{2}r^2\theta$, not $r\theta$ (that is the arc) and not $\frac{1}{2}r\theta$.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers in terms of $\pi$ where possible, then decimals rounded to two places where asked.
+(a) Convert to radians: $210°$, $-120°$, $72°$, $540°$.
+(b) Convert to degrees: $\frac{5\pi}{12}$, $-\frac{3\pi}{2}$, $\frac{11\pi}{9}$, and $4$ radians (to the nearest tenth of a degree).
+(c) Find the angle in $[0, 2\pi)$ coterminal with $\frac{19\pi}{6}$, and the one coterminal with $-\frac{7\pi}{4}$.
+(d) A central angle in a circle of radius $8$ in. intercepts an arc of $18$ in. Find the angle in radians and in degrees.
+(e) Find the length of the arc intercepted by a $105°$ central angle in a circle of radius $12$ cm.
+(f) Find the area of a sector with central angle $\frac{2\pi}{5}$ in a circle of radius $10$ ft. Then find the radius of a sector whose area is $50$ m² and whose central angle is $1.25$ radians.
+(g) A ceiling fan's blades are $26$ in. long and turn at $180$ revolutions per minute. Find the angular speed in radians per second and the linear speed of a blade tip in feet per second.
+(h) A car's tires have a radius of $14$ in. At what rate, in revolutions per minute, are the tires turning when the car travels at $45$ mi/h? ($1$ mi $= 5280$ ft.)
+
+Answer Key
+
+4. (a) $210 \cdot \frac{\pi}{180} = \frac{7\pi}{6}$; $-120 \cdot \frac{\pi}{180} = -\frac{2\pi}{3}$; $72 \cdot \frac{\pi}{180} = \frac{2\pi}{5}$; $540 \cdot \frac{\pi}{180} = 3\pi$.
+  (b) $\frac{5\pi}{12} \cdot \frac{180°}{\pi} = 75°$; $-\frac{3\pi}{2} \cdot \frac{180°}{\pi} = -270°$; $\frac{11\pi}{9} \cdot \frac{180°}{\pi} = 220°$; $4 \cdot \frac{180°}{\pi} = \frac{720°}{\pi} \approx 229.2°$.
+  (c) $\frac{19\pi}{6} - 2\pi = \frac{19\pi}{6} - \frac{12\pi}{6} = \frac{7\pi}{6}$; $-\frac{7\pi}{4} + 2\pi = \frac{\pi}{4}$.
+  (d) $\theta = \frac{s}{r} = \frac{18}{8} = \frac{9}{4} = 2.25$ radians; $2.25 \cdot \frac{180°}{\pi} = \frac{405°}{\pi} \approx 128.92°$.
+  (e) $105° = \frac{105\pi}{180} = \frac{7\pi}{12}$, so $s = 12 \cdot \frac{7\pi}{12} = 7\pi \approx 21.99$ cm.
+  (f) $A = \frac{1}{2}(10)^2 \cdot \frac{2\pi}{5} = 20\pi \approx 62.83$ ft². For the second sector, $50 = \frac{1}{2}r^2(1.25)$, so $r^2 = \frac{100}{1.25} = 80$ and $r = \sqrt{80} = 4\sqrt{5} \approx 8.94$ m.
+  (g) $\omega = 180 \frac{\text{rev}}{\text{min}} \cdot \frac{2\pi \text{ rad}}{\text{rev}} \cdot \frac{1 \text{ min}}{60 \text{ s}} = 6\pi \approx 18.85$ rad/s. $v = r\omega = 26 \cdot 6\pi = 156\pi$ in./s; dividing by $12$ in./ft, **Answer:** $v = 13\pi \approx 40.84$ ft/s.
+  (h) Linear speed in inches per minute: $45 \cdot 5280 \cdot 12 \div 60 = 47{,}520$ in./min. Then $\omega = \frac{v}{r} = \frac{47{,}520}{14} \approx 3394.3$ rad/min, and dividing by $2\pi$ rad per revolution, **Answer:** about $540.2$ revolutions per minute.

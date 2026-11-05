@@ -1,0 +1,166 @@
+GE.8.1 — Area of Rectangles and Squares
+Geometry · Unit 8: Area · Jacobs-Geo Ch. 9 L. 1 · Jacobs-Geo Ch. 9 L. 2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.8.1, map: geometry, unit: 8, title: Area of Rectangles and Squares, sources: Jacobs-Geo Ch. 9 L. 1 (pp. 338–343: Postulate 8 the Area Postulate); Jacobs-Geo Ch. 9 L. 2 (pp. 344–350: Postulate 9 and its corollary; square units and the acre), standards: TEKS G.11B, prereqs: GE.6.4; PA.12.2, next: GE.8.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **polygonal region** is a polygon together with its interior. The polygon is only the boundary; the region is the part it encloses.
+The **area** of a polygonal region is a positive number that measures how much surface the region covers.
+Two regions are **nonoverlapping** if they have no interior points in common (they may share boundary segments).
+A **unit square** is a square $1$ unit on each side. Its area is $1$ **square unit**. Area units come from length units: square inches (in²), square feet (ft²), square centimeters (cm²), square meters (m²).
+Any side of a rectangle can be its **base**, $b$. A side perpendicular to the base is its **altitude**, or **height**, $h$. (The two dimensions are also called length and width.)
+Jacobs writes $\alpha$ (the Greek letter alpha) for "the area of": $\alpha ABCD$ is the area of $ABCD$ and $\alpha\triangle ABC$ is the area of $\triangle ABC$.
+An **acre** is a unit of land area equal to $43{,}560$ ft² — originally a strip $660$ ft long and $66$ ft wide.
+[/box]
+
+[box: Key idea]
+Area counts unit squares. A rectangle $5$ units by $3$ units can be ruled into $3$ rows of $5$ unit squares, so it covers $15$ square units. Jacobs builds every area formula in this chapter from two postulates.
+
+**Postulate 8. The Area Postulate.** Every polygonal region has a positive number called its area such that
+(1) congruent triangles have equal areas and
+(2) the area of a polygonal region is equal to the sum of the areas of its nonoverlapping parts.
+
+**Postulate 9.** The area of a rectangle is the product of its base and altitude.
+$$\alpha\,\text{rectangle} = bh$$
+
+**Corollary to Postulate 9.** The area of a square is the square of its side.
+$$\alpha\,\text{square} = s^2$$
+[/box]
+
+The figures show each statement: a diagonal cuts parallelogram $ABCD$ into congruent triangles $1$ and $2$, so $\alpha\triangle ABC = \alpha\triangle CDA$ and $\alpha ABCD = \alpha\triangle ABC + \alpha\triangle CDA$; a $5$-by-$3$ rectangle holds $15$ unit squares; a $3$-by-$3$ square holds $3^2 = 9$.
+
+[figure]
+size: 1.8in
+title: Postulate 8
+parallelogram ABCD base 5 side 3 angle 60
+segment A C
+polygon ABC [fill, blue]
+text (2.9, 0.7) $1$
+text (2.6, 2.0) $2$
+[/figure]
+
+[figure]
+size: 1.8in
+title: Postulate 9
+grid: 1
+labels: off
+rectangle ABCD width 5 height 3
+side AB $b = 5$
+side BC $h = 3$
+[/figure]
+
+[figure]
+size: 1.3in
+title: Corollary
+grid: 1
+labels: off
+square ABCD side 3
+side AB $s = 3$
+side BC $s$
+[/figure]
+
+[box: Using the postulates]
+**A region made of rectangles** (every corner a right angle):
+(1) Split it into nonoverlapping rectangles — or enclose it in one big rectangle and plan to subtract the missing pieces.
+(2) Find each missing length from the given ones: opposite sides of a rectangle are equal.
+(3) Add the areas of the pieces (part 2 of the Area Postulate), or subtract the missing pieces from the big rectangle.
+
+**Converting square units.** A square foot is a square $12$ in by $12$ in, so $1$ ft² $= 12 \cdot 12 = 144$ in². Square the length factor: $1$ yd² $= 3^2 = 9$ ft², $1$ m² $= 100^2 = 10{,}000$ cm².
+[/box]
+
+[box gold: Square the conversion factor]
+$1$ ft $= 12$ in, but $1$ ft² $= 144$ in², not $12$ in². When in doubt, convert the *lengths* first, then multiply.
+[/box]
+
+[box gray: Connections]
+Builds on GE.6.4 Rectangles, Rhombuses, and Squares (a rectangle's angles are right angles and its opposite sides are equal) and PA.12.2 Area of Parallelograms and Triangles.
+Leads to GE.8.2 Area of Triangles, where a diagonal cuts a rectangle into two congruent right triangles, then GE.8.3 Areas of Parallelograms, Trapezoids, and Kites and GE.8.4 The Pythagorean Theorem, which Jacobs proves with the Area Postulate.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (Postulate 9, forward and backward).** A rectangle has area $84$ cm² and base $12$ cm. Find its altitude and its perimeter.
+
+[figure]
+size: 1.6in
+rectangle ABCD width 12 height 7
+side AB 12 cm
+side BC $h$
+text (6, 3.5) $\alpha = 84$ cm²
+[/figure]
+- **Use the postulate:** $\alpha = bh$, so $84 = 12h$.
+- **Solve:** $h = 84 \div 12 = 7$ cm.
+- **Perimeter:** $2(12 + 7) = 38$ cm.
+- **Check:** $12 \cdot 7 = 84$ ✓. The perimeter is a length (cm); the area is in square units (cm²).
+
+**Example B (a region made of rectangles, two ways).** Every angle in the floor plan is a right angle, $AB = 14$ ft, $BC = 6$ ft, $EF = 8$ ft and $FA = 10$ ft. Find the area of the floor.
+
+[figure]
+size: 1.9in
+polygon A(0,0) B(14,0) C(14,6) D(8,6) E(8,10) F(0,10)
+side AB 14 ft
+side BC 6 ft
+side EF 8 ft
+side FA 10 ft
+point G (8, 0) [hidden]
+segment D G [dashed]
+[/figure]
+- **Missing lengths:** $CD = AB - EF = 14 - 8 = 6$ ft and $DE = FA - BC = 10 - 6 = 4$ ft.
+- **Add (cut along the dashed segment $DG$):** the left rectangle is $8$ by $10$ and the right one is $6$ by $6$:
+  $$\alpha = 8 \cdot 10 + 6 \cdot 6 = 80 + 36 = 116 \text{ ft}^2$$
+- **Check (subtract):** the enclosing rectangle is $14$ by $10$ and the missing corner is $6$ by $4$: $140 - 24 = 116$ ft² ✓.
+
+**Example C (converting square units).** A rectangular floor is $15$ ft by $12$ ft. Carpet costs \$32 per square yard. What does it cost to carpet the floor?
+- **Area in square feet:** $15 \cdot 12 = 180$ ft².
+- **Convert:** $1$ yd² $= 3 \cdot 3 = 9$ ft², so $180 \div 9 = 20$ yd².
+- **Cost:** $20 \cdot \$32 = \$640$.
+- **Check (convert the lengths first):** $15$ ft $= 5$ yd and $12$ ft $= 4$ yd, and $5 \cdot 4 = 20$ yd² ✓.
+
+**Example D (a square from its area).** A square has area $45$ m². Find its side exactly and to the nearest hundredth.
+- **Use the corollary:** $s^2 = 45$, so $s = \sqrt{45} = \sqrt{9 \cdot 5} = 3\sqrt{5}$ m.
+- **Decimal:** $3\sqrt{5} \approx 6.71$ m. Like Jacobs's square of area $26$, the side is irrational, so no decimal is exact.
+- **Check:** $(3\sqrt{5})^2 = 9 \cdot 5 = 45$ ✓, and $6.71^2 \approx 45.02$.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Converting square units with the length factor.** $5$ ft² is $5 \cdot 144 = 720$ in², not $5 \cdot 12 = 60$ in². Square the factor, or convert the lengths before multiplying.
+- **Mixing up perimeter and area.** Perimeter is a length; area is in square units. Equal perimeters do not mean equal areas: a $6$-by-$6$ square and a $10$-by-$2$ rectangle both have perimeter $24$, but their areas are $36$ and $20$.
+- **Counting an overlap twice.** In Example B, the rectangles $14$ by $6$ and $8$ by $10$ overlap in an $8$-by-$6$ piece, so $84 + 80 = 164$ is too big. The Area Postulate adds *nonoverlapping* parts only.
+- **Guessing a missing side from the picture.** Get it from the opposite side: $CD = AB - EF$. Figures are drawn to scale here, but a test figure may not be.
+- **Rounding a side too early.** Keep $\sqrt{45}$ (or $3\sqrt{5}$) in later steps and round only the final answer.
+[/box]
+
+Section 4. **Practice**
+
+Show your work and give units.
+(a) Find the area of a rectangle with base $15$ in and altitude $6.4$ in.
+(b) A square has perimeter $52$ ft. Find its area.
+(c) A rectangle has area $117$ m² and altitude $9$ m. Find its base and its perimeter.
+(d) Every angle in the figure is a right angle. Find its area.
+[figure]
+size: 1.7in
+polygon A(0,0) B(12,0) C(12,9) D(8,9) E(8,6) F(4,6) G(4,9) H(0,9)
+side AB 12 cm
+side BC 9 cm
+side CD 4 cm
+side DE 3 cm
+side GH 4 cm
+[/figure]
+(e) Convert: (i) $5$ ft² to square inches; (ii) $4{,}500$ cm² to square meters.
+(f) A square has area $98$ cm². Find its side exactly and to the nearest tenth.
+(g) Diagonal $BD$ divides rectangle $ABCD$, with base $10$ and altitude $6$, into two triangles. Explain why the triangles have equal areas, and find the area of each.
+(h) A rectangular field is $990$ ft long and $528$ ft wide. Find its area in square feet and in acres.
+
+Answer Key
+
+4. (a) $\alpha = bh = 15 \cdot 6.4 = 96$ in².
+  (b) Side $= 52 \div 4 = 13$ ft, so $\alpha = 13^2 = 169$ ft².
+  (c) $117 = 9b$, so $b = 13$ m. Perimeter $= 2(13 + 9) = 44$ m. Check: $13 \cdot 9 = 117$ ✓
+  (d) Missing length: $FE = AB - CD - GH = 12 - 4 - 4 = 4$ cm. Subtract the notch from the enclosing rectangle: $12 \cdot 9 - 4 \cdot 3 = 108 - 12 = 96$. Check by adding pieces: two $4$-by-$9$ columns and a $4$-by-$6$ middle give $36 + 36 + 24 = 96$ ✓. **Answer:** $96$ cm²
+  (e) (i) $5 \cdot 144 = 720$ in². (ii) $1$ m² $= 10{,}000$ cm², so $4{,}500 \div 10{,}000 = 0.45$ m².
+  (f) $s^2 = 98$, so $s = \sqrt{98} = \sqrt{49 \cdot 2} = 7\sqrt{2} \approx 9.9$ cm. Check: $(7\sqrt{2})^2 = 49 \cdot 2 = 98$ ✓
+  (g) $\triangle ABD \cong \triangle CDB$ by SSS: $AB = CD$ and $AD = CB$ (opposite sides of a rectangle) and $BD = BD$. By part (1) of the Area Postulate the triangles have equal areas. By part (2) their areas add up to $\alpha ABCD = 10 \cdot 6 = 60$. **Answer:** each triangle has area $30$.
+  (h) $\alpha = 990 \cdot 528 = 522{,}720$ ft². In acres: $522{,}720 \div 43{,}560 = 12$. **Answer:** $522{,}720$ ft², or $12$ acres.

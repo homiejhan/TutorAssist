@@ -1,0 +1,93 @@
+A2.4.5 — The Rational Root Theorem
+Algebra II · Unit 4: Polynomial Functions · Foerster-AT §7-6 · Blakely-ACA §14.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.4.5, map: algebra-2, unit: 4, title: The Rational Root Theorem, sources: Foerster-AT §7-6 (pp. 349–351); Blakely-ACA §14.2, standards: TEKS 2A.7E, prereqs: A2.4.4, next: A2.4.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **rational number** is a fraction $\tfrac{p}{q}$ of integers, in **lowest terms** when $p$ and $q$ have no common factor other than $\pm 1$. A **rational zero** of a polynomial is a zero that is a rational number ($-2$, $\tfrac13$, $\tfrac32$); an **irrational zero** ($1 + \sqrt{3}$) or a complex zero is not. For $P(x) = a_n x^n + \dots + a_1 x + a_0$ with **integer coefficients**, $a_n$ is the **leading coefficient** and $a_0$ the **constant term**. The **possible rational zeros** are the candidates the theorem allows — a list to test, not a list of answers. Foerster says *Rational Root Theorem*, Blakely *Rational Roots Theorem*, Larson *Rational Zero Test*; the map uses Foerster's name.
+[/box]
+
+[box: Key idea]
+Suppose $ax - b$ is a factor of $P(x)$, with $a$ and $b$ integers. Multiplying $(ax - b)$ by the other factor, the $x^n$ term is $a$ times that factor's leading coefficient, so $a$ divides $a_n$; the constant term is $-b$ times that factor's constant, so $b$ divides $a_0$ (Foerster §7-6). Since $ax - b = 0$ exactly when $x = \tfrac{b}{a}$, a rational zero can only be (a factor of the constant term) over (a factor of the leading coefficient).
+**The Rational Root Theorem** (Blakely's wording): *Consider $a_n x^n + a_{n-1}x^{n-1} + \dots + a_1 x + a_0 = 0$ where all the coefficients are integers. Let $\tfrac{p}{q}$ be a rational number in lowest terms. If $\tfrac{p}{q}$ is a root of the equation, then $p$ is a factor of $a_0$ and $q$ is a factor of $a_n$.* Foerster states the same fact as: $(ax - b)$ is a factor of $P(x)$ if and only if $P\!\left(\tfrac{b}{a}\right) = 0$.
+To find every rational zero:
+(1) List the factors $p$ of the constant term $a_0$ and the factors $q$ of the leading coefficient $a_n$.
+(2) Write every $\pm\dfrac{p}{q}$ in lowest terms, dropping duplicates. These are the only possible rational zeros.
+(3) Test candidates by synthetic division (A2.4.3). A remainder of $0$ means the candidate is a zero — and the bottom row is the depressed polynomial.
+(4) Keep testing on the **depressed polynomial**, not the original: it is smaller, and its zeros are the remaining zeros. Test the value you just found again first, in case it repeats.
+(5) Stop when the depressed polynomial is quadratic: factor it or use the quadratic formula. Those last zeros may be irrational or complex — they are not on the list. And if no candidate gives remainder $0$, the polynomial has **no rational zeros** (Foerster §7-6 Example 3), though it may still have irrational or complex ones.
+[/box]
+
+[box gold: The list is only a list of suspects]
+The theorem says every rational zero is *on* the list; it never promises any candidate works ($x^3 + 2x - 5$ has candidates $\pm 1, \pm 5$ and none is a zero). Time-savers: if the constant term is $0$, factor out $x$ first; if the leading coefficient is $1$, every candidate is an integer factor of $a_0$.
+[/box]
+
+[box gray: Connections]
+Builds on A2.4.4 The Remainder and Factor Theorems (remainder $0$ means a factor) and A2.4.3 Synthetic Division. Leads to A2.4.6 The Fundamental Theorem of Algebra (how many zeros to expect, and why irrational and complex zeros come in pairs), to A2.4.7 Descartes' Rule of Signs and Bounds on Zeros (which shorten the candidate list), and to A2.4.8 Graphing Polynomial Functions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (listing the candidates).** List the possible rational zeros of $P(x) = 6x^3 + x^2 - 19x + 6$.
+- **Factors of the constant term $6$ ($p$):** $1, 2, 3, 6$.
+- **Factors of the leading coefficient $6$ ($q$):** $1, 2, 3, 6$.
+- **Form $\pm p/q$ in lowest terms, no repeats:** over $1$: $\pm 1, \pm 2, \pm 3, \pm 6$; over $2$: $\pm\tfrac12, \pm\tfrac32$; over $3$: $\pm\tfrac13, \pm\tfrac23$; over $6$: $\pm\tfrac16$.
+- **Answer:** $\pm 1, \pm 2, \pm 3, \pm 6, \pm\tfrac12, \pm\tfrac32, \pm\tfrac13, \pm\tfrac23, \pm\tfrac16$ — eighteen candidates.
+- **Check:** duplicates such as $\tfrac22 = 1$, $\tfrac62 = 3$ and $\tfrac63 = 2$ were dropped; every fraction kept is in lowest terms.
+
+**Example B (finding every rational zero).** Find all rational zeros of $P(x) = 6x^3 + x^2 - 19x + 6$ and factor it completely.
+- **Test $x = 1$:** $P(1) = 6 + 1 - 19 + 6 = -6 \ne 0$. Not a zero.
+- **Test $x = -2$** by synthetic division on $6, 1, -19, 6$: bring down $6$; $-12 \to -11$; $22 \to 3$; $-6 \to 0$. Remainder $0$, so $-2$ is a zero and $P(x) = (x + 2)(6x^2 - 11x + 3)$.
+- **The depressed polynomial is quadratic — factor it:** $6x^2 - 11x + 3 = (3x - 1)(2x - 3)$, so $x = \tfrac13$ or $x = \tfrac32$ (both on the list).
+- **Answer:** rational zeros $-2,\ \tfrac13,\ \tfrac32$; $P(x) = (x + 2)(3x - 1)(2x - 3)$.
+- **Check:** $(3x - 1)(2x - 3) = 6x^2 - 11x + 3$ and $(x + 2)(6x^2 - 11x + 3) = 6x^3 - 11x^2 + 3x + 12x^2 - 22x + 6 = 6x^3 + x^2 - 19x + 6 \checkmark$
+
+**Example C (a repeated zero).** Find all zeros of $P(x) = x^3 - x^2 - 8x + 12$.
+- **Candidates:** leading coefficient $1$, so just the factors of $12$: $\pm 1, \pm 2, \pm 3, \pm 4, \pm 6, \pm 12$.
+- **Test $x = 2$** on $1, -1, -8, 12$: bring down $1$; $2 \to 1$; $2 \to -6$; $-12 \to 0$. So $P(x) = (x - 2)(x^2 + x - 6)$.
+- **Test $2$ again on the depressed polynomial** $1, 1, -6$: bring down $1$; $2 \to 3$; $6 \to 0$. It repeats: $x^2 + x - 6 = (x - 2)(x + 3)$.
+- **Answer:** $P(x) = (x - 2)^2(x + 3)$; zeros $2$ (twice) and $-3$.
+- **Check:** $(x - 2)^2(x + 3) = (x^2 - 4x + 4)(x + 3) = x^3 + 3x^2 - 4x^2 - 12x + 4x + 12 = x^3 - x^2 - 8x + 12 \checkmark$
+
+**Example D (rational zeros first, irrational zeros last).** Find all zeros of $P(x) = 2x^4 - 3x^3 - 7x^2 + 2$.
+- **Candidates:** $p \in \{1, 2\}$, $q \in \{1, 2\}$: $\pm 1, \pm 2, \pm\tfrac12$.
+- **Test $x = -1$** on $2, -3, -7, 0, 2$ (placeholder for $x$): bring down $2$; $-2 \to -5$; $5 \to -2$; $2 \to 2$; $-2 \to 0$. So $P(x) = (x + 1)(2x^3 - 5x^2 - 2x + 2)$.
+- **Test $x = \tfrac12$** on $2, -5, -2, 2$: bring down $2$; $1 \to -4$; $-2 \to -4$; $-2 \to 0$. So $2x^3 - 5x^2 - 2x + 2 = \left(x - \tfrac12\right)(2x^2 - 4x - 4)$.
+- **Quadratic formula on the rest:** $2x^2 - 4x - 4 = 2(x^2 - 2x - 2)$, and $x^2 - 2x - 2 = 0$ gives $x = \dfrac{2 \pm \sqrt{4 + 8}}{2} = 1 \pm \sqrt{3}$ — irrational, so not on the list.
+- **Answer:** rational zeros $-1$ and $\tfrac12$; all zeros $-1,\ \tfrac12,\ 1 + \sqrt3,\ 1 - \sqrt3$; $P(x) = (x + 1)(2x - 1)(x^2 - 2x - 2)$.
+- **Check:** $(2x^2 + x - 1)(x^2 - 2x - 2) = 2x^4 - 4x^3 - 4x^2 + x^3 - 2x^2 - 2x - x^2 + 2x + 2 = 2x^4 - 3x^3 - 7x^2 + 2 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Putting $q$ over $p$.** The candidates are (factors of the **constant**) over (factors of the **leading coefficient**). For $6x^3 + \dots + 6$ the two lists coincide, which hides the error — for $3x^3 + \dots + 10$ the candidates are $\pm\tfrac{10}{3}$, never $\pm\tfrac{3}{10}$.
+- **Forgetting the negatives.** Each $\tfrac{p}{q}$ comes with a $\pm$. Half the candidates are negative.
+- **Treating candidates as answers.** A value is a zero only when its remainder is $0$. The list may contain no zeros at all.
+- **Going back to the original polynomial.** After finding a zero, test the next candidates on the depressed polynomial — it is one degree smaller, and it is the only way to detect a repeated zero.
+- **Expecting every zero to be rational.** Once a quadratic remains, finish with factoring or the quadratic formula: $1 \pm \sqrt{3}$ and $1 \pm i$ are zeros the theorem can never list. (And the theorem needs integer coefficients: clear fractions first.)
+[/box]
+
+Section 4. **Practice**
+
+Show the candidate list, and a synthetic-division row for each zero you find.
+(a) List the possible rational zeros of $P(x) = 2x^3 - 9x^2 + 7x + 6$.
+(b) List the possible rational zeros of $P(x) = 3x^4 + x^2 - 4x + 10$.
+(c) Find all rational zeros of $P(x) = x^3 - 2x^2 - 5x + 6$ and factor it completely.
+(d) Find all rational zeros of $P(x) = 2x^3 - 9x^2 + 7x + 6$ (the polynomial of part (a)) and factor it completely.
+(e) Find all zeros of $P(x) = x^3 - 5x^2 + 3x + 9$, stating any that repeat.
+(f) Find all zeros of $P(x) = 3x^3 - 7x^2 + 8x - 2$ — the rational one first, then the others.
+(g) Find all zeros of $P(x) = x^4 - x^3 - 5x^2 + 3x + 6$.
+(h) Show that the equation $x^3 + 2x - 5 = 0$ has no rational solutions. (Does it have a real solution? Explain briefly.)
+
+Answer Key
+
+4. (a) $p \in \{1, 2, 3, 6\}$, $q \in \{1, 2\}$. **Answer:** $\pm 1, \pm 2, \pm 3, \pm 6, \pm\tfrac12, \pm\tfrac32$ (twelve candidates; $\tfrac22$ and $\tfrac62$ duplicate $1$ and $3$).
+  (b) $p \in \{1, 2, 5, 10\}$, $q \in \{1, 3\}$. **Answer:** $\pm 1, \pm 2, \pm 5, \pm 10, \pm\tfrac13, \pm\tfrac23, \pm\tfrac53, \pm\tfrac{10}{3}$ (sixteen candidates).
+  (c) Candidates $\pm 1, \pm 2, \pm 3, \pm 6$. $P(1) = 1 - 2 - 5 + 6 = 0$; row $c = 1$ on $1, -2, -5, 6$: $1, -1, -6 \mid 0$, so $P(x) = (x - 1)(x^2 - x - 6) = (x - 1)(x - 3)(x + 2)$. **Answer:** rational zeros $1, 3, -2$; $P(x) = (x - 1)(x - 3)(x + 2)$. Check: $P(3) = 27 - 18 - 15 + 6 = 0 \checkmark$
+  (d) Try $x = 2$: row $c = 2$ on $2, -9, 7, 6$: $2, -5, -3 \mid 0$, so $P(x) = (x - 2)(2x^2 - 5x - 3) = (x - 2)(2x + 1)(x - 3)$. **Answer:** rational zeros $2, 3, -\tfrac12$; $P(x) = (x - 2)(2x + 1)(x - 3)$. Check: $P(-\tfrac12) = -\tfrac14 - \tfrac94 - \tfrac72 + 6 = 0 \checkmark$
+  (e) Candidates $\pm 1, \pm 3, \pm 9$. Row $c = 3$ on $1, -5, 3, 9$: $1, -2, -3 \mid 0$, so $P(x) = (x - 3)(x^2 - 2x - 3)$. Test $3$ again on $1, -2, -3$: $1, 1 \mid 0$ — it repeats: $x^2 - 2x - 3 = (x - 3)(x + 1)$. **Answer:** $P(x) = (x - 3)^2(x + 1)$; zeros $3$ (repeated) and $-1$. Check: $P(-1) = -1 - 5 - 3 + 9 = 0 \checkmark$
+  (f) Candidates $\pm 1, \pm 2, \pm\tfrac13, \pm\tfrac23$. $P(1) = 2 \ne 0$; row $c = \tfrac13$ on $3, -7, 8, -2$: $3, -6, 6 \mid 0$, so $P(x) = \left(x - \tfrac13\right)(3x^2 - 6x + 6) = (3x - 1)(x^2 - 2x + 2)$. Quadratic formula: $x = \dfrac{2 \pm \sqrt{4 - 8}}{2} = 1 \pm i$. **Answer:** rational zero $\tfrac13$; all zeros $\tfrac13,\ 1 + i,\ 1 - i$. Check: $(3x - 1)(x^2 - 2x + 2) = 3x^3 - 6x^2 + 6x - x^2 + 2x - 2 = 3x^3 - 7x^2 + 8x - 2 \checkmark$
+  (g) Candidates $\pm 1, \pm 2, \pm 3, \pm 6$. Row $c = -1$ on $1, -1, -5, 3, 6$: $1, -2, -3, 6 \mid 0$, so $P(x) = (x + 1)(x^3 - 2x^2 - 3x + 6)$. Row $c = 2$ on $1, -2, -3, 6$: $1, 0, -3 \mid 0$, so $x^3 - 2x^2 - 3x + 6 = (x - 2)(x^2 - 3)$. Then $x^2 - 3 = 0$ gives $x = \pm\sqrt3$. **Answer:** zeros $-1,\ 2,\ \sqrt3,\ -\sqrt3$; $P(x) = (x + 1)(x - 2)(x^2 - 3)$. Check: $(x + 1)(x - 2) = x^2 - x - 2$; $(x^2 - x - 2)(x^2 - 3) = x^4 - x^3 - 5x^2 + 3x + 6 \checkmark$
+  (h) Candidates: $p \in \{1, 5\}$, $q \in \{1\}$, so $\pm 1, \pm 5$. $P(1) = 1 + 2 - 5 = -2$, $P(-1) = -1 - 2 - 5 = -8$, $P(5) = 125 + 10 - 5 = 130$, $P(-5) = -125 - 10 - 5 = -140$. None is $0$, so by the Rational Root Theorem there is no rational solution. **Answer:** no rational solutions. It does have a real solution: $P(1) = -2 < 0$ and $P(2) = 8 + 4 - 5 = 7 > 0$, so the graph crosses the $x$-axis between $1$ and $2$ — an irrational zero (A2.4.9 shows how to approximate it).

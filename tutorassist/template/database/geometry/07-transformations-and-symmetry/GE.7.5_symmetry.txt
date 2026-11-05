@@ -1,0 +1,186 @@
+GE.7.5 — Symmetry
+Geometry · Unit 7: Transformations and Symmetry · Jacobs-Geo Ch. 8 L. 4 · Jacobs-Geo Ch. 7 L. 2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.7.5, map: geometry, unit: 7, title: Symmetry, sources: Jacobs-Geo Ch. 8 L. 4 (pp. 319–324); Jacobs-Geo Ch. 7 L. 2 (point symmetry pp. 265–266), standards: TEKS G.3D, prereqs: GE.7.4, next: GE.8.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A figure is **symmetric** when some isometry other than "leave everything where it is" carries it onto itself. Jacobs names the kinds by the transformation:
+- A figure has **reflection (line) symmetry** with respect to a line iff it coincides with its reflection image through the line. The line is the **axis** of the symmetry (a *line of symmetry*).
+- A figure has **rotation symmetry** with respect to a point iff it coincides with its rotation image through less than 360° about the point, the **center** of the symmetry.
+- A figure has **$n$-fold rotation symmetry** iff the smallest angle through which it can be turned to look exactly the same is $\frac{360°}{n}$. Many books call $n$ the **order** of the rotation symmetry.
+- **Point symmetry** is symmetry by a rotation of 180° — the figure looks the same upside down. It is 2-fold rotation symmetry, or part of any rotation symmetry whose order is even.
+- An endless pattern has **translation symmetry** iff it coincides with a translation image (a frieze, a tiled floor).
+[/box]
+
+[box: Key idea]
+Because reflections and rotations are isometries, the parts a symmetry exchanges are equal: an isosceles trapezoid's line of symmetry swaps its legs and its base angles (Theorem 35), and a parallelogram's 180° turn swaps opposite sides and angles (Theorem 25).
+To find **all** the symmetries of a figure:
+(1) **Lines:** fold-test every candidate. In a polygon an axis passes through vertices or midpoints of sides, and it swaps equal sides and equal angles.
+(2) **Rotations:** find the smallest angle $a$ that works; then $n = \frac{360°}{a}$ and the rotation symmetries are $a, 2a, \ldots, (n - 1)a$. The smallest angle must divide 360° evenly.
+(3) **Point symmetry:** present exactly when 180° is on the list — when $n$ is even.
+(4) **In coordinates:** the figure has point symmetry about the origin iff $(x, y) \to (-x, -y)$ carries it onto itself, and line symmetry in the $y$-axis iff $(x, y) \to (-x, y)$ does.
+**A regular $n$-gon** has $n$ lines of symmetry and $n$-fold rotation symmetry (smallest angle $\frac{360°}{n}$); it has point symmetry iff $n$ is even.
+[/box]
+
+The symmetries of the quadrilaterals of Unit 6 and of regular polygons:
+
+| Figure | Lines of symmetry | Rotation symmetry | Point symmetry |
+|:-------|:-----------------:|:-----------------:|:--------------:|
+| parallelogram (general) | 0 | 2-fold | yes |
+| rectangle (not a square) | 2, through midpoints of opposite sides | 2-fold | yes |
+| rhombus (not a square) | 2, the diagonals | 2-fold | yes |
+| square | 4 | 4-fold | yes |
+| isosceles trapezoid | 1, through the midpoints of the bases | none | no |
+| kite | 1, the main diagonal | none | no |
+| regular $n$-gon | $n$ | $n$-fold | iff $n$ is even |
+
+
+[figure]
+size: 1.45in
+title: Regular hexagon
+labels: off
+regular ABCDEF radius 2
+point M1 midpoint A B [hidden]
+point M2 midpoint B C [hidden]
+point M3 midpoint C D [hidden]
+point M4 midpoint D E [hidden]
+point M5 midpoint E F [hidden]
+point M6 midpoint F A [hidden]
+segment A D [dashed, red]
+segment B E [dashed, red]
+segment C F [dashed, red]
+segment M1 M4 [dashed, blue]
+segment M2 M5 [dashed, blue]
+segment M3 M6 [dashed, blue]
+[/figure]
+
+[figure]
+size: 1.45in
+title: Regular pentagon
+labels: off
+regular ABCDE radius 2
+point N1 midpoint C D [hidden]
+point N2 midpoint D E [hidden]
+point N3 midpoint E A [hidden]
+point N4 midpoint A B [hidden]
+point N5 midpoint B C [hidden]
+segment A N1 [dashed, red]
+segment B N2 [dashed, red]
+segment C N3 [dashed, red]
+segment D N4 [dashed, red]
+segment E N5 [dashed, red]
+[/figure]
+
+[figure]
+size: 1.45in
+title: Rectangle
+labels: off
+rectangle ABCD width 4 height 2.4
+point M1 midpoint A B [hidden]
+point M3 midpoint C D [hidden]
+point M2 midpoint B C [hidden]
+point M4 midpoint D A [hidden]
+segment M1 M3 [dashed, red]
+segment M2 M4 [dashed, red]
+segment A C [dotted, gray]
+[/figure]
+
+[figure]
+size: 1.45in
+title: Parallelogram
+parallelogram ABCD base 4 side 2.4 angle 60
+point O intersect A C B D
+segment A C [dashed]
+segment B D [dashed]
+side AO [ticks: 1]
+side OC [ticks: 1]
+[/figure]
+
+The rectangle's diagonal (dotted) is **not** a line of symmetry; the parallelogram has no line of symmetry at all, only point symmetry about $O$ ($A$ and $C$ are symmetric with respect to $O$).
+
+[box gold: Diagonals are not automatically axes]
+Folding a rectangle on a diagonal does not match the halves. Only a rhombus (and so a square) has its diagonals as lines of symmetry.
+[/box]
+
+[box gray: Connections]
+Builds on GE.7.4 Isometries and Congruence, GE.7.2 Reflections and GE.7.3 Rotations, and the quadrilaterals of Unit 6 (GE.6.2–GE.6.5).
+Leads to GE.13.1 Regular Polygons (the center and central angle $\frac{360°}{n}$ of a regular polygon), GE.15.10 Regular Polyhedra and Symmetry in Space, and the even and odd functions of Algebra II.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a regular pentagon).** Find all the symmetries of a regular pentagon.
+- **Lines:** each axis runs from a vertex to the midpoint of the opposite side (the pentagon above): **5 lines**.
+- **Rotations:** the smallest turn that works is $\frac{360°}{5} = 72°$, so it has **5-fold** rotation symmetry: $72°$, $144°$, $216°$, $288°$.
+- **Point symmetry:** $180°$ is not a multiple of $72°$ ($180 \div 72 = 2.5$), so **no**.
+- **Check:** a regular $n$-gon has $n$ lines and $n$-fold symmetry; $n = 5$ is odd, so no point symmetry ✓
+
+**Example B (a rectangle that is not a square).** Find all the symmetries of a 4 cm by 2.4 cm rectangle.
+- **Lines:** the two lines through the midpoints of opposite sides. Folding on a diagonal fails: the diagonal would have to swap a 4 cm side with a 2.4 cm side.
+- **Rotations:** a $90°$ turn would put a long side where a short one was, so the smallest working turn is $180°$: **2-fold**.
+- **Point symmetry:** yes, about the intersection of the diagonals (they bisect each other, Theorem 26).
+- **Check:** this matches the table: 2 lines, 2-fold, point symmetry ✓
+
+**Example C (testing with coordinates).** Find the symmetries of the quadrilateral with vertices $W(3, 1)$, $X(-1, 2)$, $Y(-3, -1)$, $Z(1, -2)$.
+
+[graph]
+size: 2.2in
+x: -4 to 4
+y: -3 to 3
+polygon W(3, 1) X(-1, 2) Y(-3, -1) Z(1, -2)
+point (0, 0)
+[/graph]
+
+- **Point symmetry about $O$:** $(x, y) \to (-x, -y)$ sends $W \to (-3, -1) = Y$, $X \to (1, -2) = Z$, $Y \to W$, $Z \to X$ — the figure maps onto itself. **Yes.**
+- **What kind of figure:** $WX = \sqrt{17}$ and $XY = \sqrt{13}$, so it is not a rhombus; the slopes of $\overline{WX}$ ($-\frac{1}{4}$) and $\overline{XY}$ ($\frac{3}{2}$) do not multiply to $-1$, so it is not a rectangle. It is a parallelogram (its diagonals bisect each other at $O$).
+- **Answer:** point symmetry (2-fold rotation symmetry) about $O$, and no line of symmetry.
+- **Check:** the $y$-axis test fails at once: $W(3, 1) \to (-3, 1)$, which is not a vertex ✓
+
+**Example D (the symmetry of a graph).** What symmetry does the graph of $y = x^3 - 4x$ have?
+- **Test point symmetry about $O$:** replace $(x, y)$ by $(-x, -y)$: $-y = (-x)^3 - 4(-x) = -(x^3 - 4x)$, which is the same equation. **Yes.**
+- **Test the $y$-axis:** replace $x$ by $-x$: $y = -x^3 + 4x$ — a different equation, so no.
+
+[graph]
+size: 2.2in
+x: -3 to 3
+y: -5 to 5
+y = x^3 - 4x
+point A (1, -3)
+point A' (-1, 3)
+[/graph]
+
+- **Check:** $A(1, -3)$ is on the graph ($1 - 4 = -3$) and so is its image $A'(-1, 3)$ ($-1 + 4 = 3$) ✓ — like Jacobs's "odd wave function," the graph has point symmetry.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Counting a rectangle's diagonals as axes.** They are lines of symmetry only in a rhombus or a square.
+- **Counting the 360° turn.** Every figure coincides with itself after a full turn; rotation symmetry needs a turn of *less than* 360°.
+- **Giving every regular polygon point symmetry.** Only those with an even number of sides have it: a regular pentagon does not.
+- **Missing the second kind of axis.** In a regular polygon with an even number of sides, half the axes go through opposite vertices and half through midpoints of opposite sides.
+- **Confusing $n$ with the angle.** "4-fold" means the smallest turn is $\frac{360°}{4} = 90°$, not $4°$.
+[/box]
+
+Section 4. **Practice**
+
+(a) Find the number of lines of symmetry, the order of rotation symmetry and the smallest rotation angle of a regular octagon. Does it have point symmetry?
+(b) Answer the questions of part (a) for a regular nonagon (9 sides).
+(c) A figure has 6-fold rotation symmetry. List every rotation angle less than 360° that carries it onto itself. Does it have point symmetry?
+(d) Find the lines of symmetry and the rotation symmetry of: (i) a rhombus that is not a square (ii) an isosceles trapezoid (iii) a kite.
+(e) In block capitals, which of the letters H, N, T, X have a line of symmetry, and which have point symmetry?
+(f) Find all the symmetries of the quadrilateral with vertices $(4, 0)$, $(0, 2)$, $(-4, 0)$, $(0, -2)$, and verify them with coordinate rules.
+(g) Can a figure's smallest angle of rotation symmetry be $50°$? What about $40°$? Explain.
+(h) Find all the symmetries of the graph of $y = \frac{1}{x}$.
+
+Answer Key
+
+4. (a) 8 lines; 8-fold; smallest angle $\frac{360°}{8} = 45°$; yes, point symmetry ($180° = 4 \cdot 45°$).
+  (b) 9 lines; 9-fold; smallest angle $40°$; no point symmetry ($180 \div 40 = 4.5$; 9 is odd).
+  (c) $60°$, $120°$, $180°$, $240°$, $300°$. Yes — $180°$ is on the list.
+  (d) (i) 2 lines (the diagonals), 2-fold rotation symmetry (and point symmetry). (ii) 1 line (through the midpoints of the bases), no rotation symmetry. (iii) 1 line (the main diagonal), no rotation symmetry.
+  (e) Lines of symmetry: H (2), T (1), X (2). Point symmetry: H, N, X. (N has point symmetry but no line of symmetry; T has a line but no point symmetry.)
+  (f) The figure is a rhombus centered at $O$. $(x, y) \to (x, -y)$: $(4, 0) \to (4, 0)$, $(0, 2) \leftrightarrow (0, -2)$ — onto itself, so the **$x$-axis** is a line of symmetry. $(x, y) \to (-x, y)$: $(4, 0) \leftrightarrow (-4, 0)$ — the **$y$-axis** is too. $(x, y) \to (-x, -y)$ maps it onto itself: **point symmetry** about $O$ (2-fold). $(x, y) \to (-y, x)$ sends $(4, 0)$ to $(0, 4)$, not a vertex, so no 90° symmetry. **Answer:** 2 lines (the axes, which are its diagonals), 2-fold rotation symmetry, point symmetry.
+  (g) $50°$: no. If a $50°$ turn worked, so would eight of them, $400°$ — the same position as a $40°$ turn, which is smaller than $50°$. So $50°$ cannot be the *smallest* angle; the smallest angle must divide 360° evenly ($360 \div 50 = 7.2$ does not). $40°$: yes — $360 \div 40 = 9$, as in a regular nonagon (9-fold).
+  (h) $(x, y) \to (-x, -y)$: $-y = \frac{1}{-x}$ is the same equation, so **point symmetry** about $O$. $(x, y) \to (y, x)$: $x = \frac{1}{y}$ is the same equation ($xy = 1$), so the line **$y = x$** is an axis. $(x, y) \to (-y, -x)$: $-x = \frac{1}{-y}$, again $xy = 1$, so **$y = -x$** is an axis. The $y$-axis is not: $(1, 1) \to (-1, 1)$ is not on the graph. **Answer:** point symmetry about $O$ and 2 lines of symmetry, $y = x$ and $y = -x$.

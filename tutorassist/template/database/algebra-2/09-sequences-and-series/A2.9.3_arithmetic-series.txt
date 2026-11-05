@@ -1,0 +1,89 @@
+A2.9.3 — Arithmetic Series
+Algebra II · Unit 9: Sequences and Series · Foerster-AT §11-3 · Foerster-AT §11-5 · Stewart-PC §11.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.9.3, map: algebra-2, unit: 9, title: Arithmetic Series, sources: Foerster-AT §11-3 (pp. 572–574); Foerster-AT §11-5 (pp. 581–585); Blakely-ACA §15.2, standards: TEKS P.5E; AP Precalculus 2.1; SAT S2, prereqs: A2.9.2; A1.4.6, next: A2.9.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **arithmetic sequence** adds the same **common difference** $d$ to each term to get the next, so its $n$th term is $a_n = a_1 + (n - 1)d$ (Algebra I). An **arithmetic series** is the series that results from adding the terms of an arithmetic sequence (Foerster), and $S_n$ is its **$n$th partial sum**, the sum of its first $n$ terms. **Arithmetic means** between two numbers are numbers which form an arithmetic sequence with the two given numbers (Foerster): $8$ and $12$ are the two arithmetic means between $4$ and $16$, and the single arithmetic mean of two numbers is their **average**, $\tfrac12(a + b)$.
+[/box]
+
+[box: Key idea]
+Pairing terms from the two ends turns a long addition into one multiplication. For $7 + 13 + 19 + \cdots + 601$ (Foerster's $S_{100}$), the first and last terms add to $608$, so do the second and next-to-last, and so on — $50$ pairs of $608$, so $S_{100} = 50 \cdot 608 = 30400$. That is the whole idea (Gauss is said to have found it at age ten):
+**Partial Sum of an Arithmetic Series** (Foerster): *the $n$th partial sum is the sum of the first and last term multiplied by half the number of terms — equivalently, $n$ times the average of the first and last terms:*
+$$S_n = \frac{n}{2}\,(a_1 + a_n)$$
+(Odd $n$ works too: the unpaired middle term is itself the average of $a_1$ and $a_n$.) Substituting $a_n = a_1 + (n - 1)d$ gives the second form, handy when you know $d$ but not $a_n$:
+$$S_n = \frac{n}{2}\,\bigl(2a_1 + (n - 1)d\bigr)$$
+(1) **To find $S_n$:** identify $a_1$, $d$ and $n$; find $a_n$ from the $n$th-term formula if you need it; apply either form.
+(2) **A sum in sigma notation** $\displaystyle\sum_{k=1}^{n} (dk + c)$ is arithmetic: its first term is $d + c$, its last term is $dn + c$, and $S_n = \tfrac n2(\text{first} + \text{last})$. A series given by its terms, $10 + 17 + \cdots + 143$, goes the other way: find the formula for the $k$th term, solve for the last index to get $n$, then sum.
+(3) **Going backwards** (Foerster's Example 3): if $S_n$ is known and $n$ is not, substitute into the second form and solve the resulting quadratic in $n$; keep the positive integer root.
+(4) **Arithmetic means:** to insert $m$ means between $a$ and $b$, the sequence has $n = m + 2$ terms with $a_1 = a$ and $a_n = b$; solve $b = a + (n - 1)d$ for $d$, then add $d$ repeatedly. Check that adding $d$ to the last mean lands on $b$ (Foerster).
+[/box]
+
+[box gold: $n$ is the number of terms, not the last term]
+In $105 + 112 + \cdots + 294$ the number of terms is $\dfrac{294 - 105}{7} + 1 = 28$ — count the steps and add one for the starting term. And when $S_n$ gives a quadratic in $n$, only a positive whole number can be a term count; a root like $-\tfrac{117}{5}$ is discarded.
+[/box]
+
+[box gray: Connections]
+Builds on A2.9.2 Series and Sigma Notation and A1.4.6 Arithmetic Sequences ($a_n = a_1 + (n - 1)d$). Leads to A2.9.4 Finite Geometric Series (the same program for a common ratio) and to arithmetic-growth models in A2.9's word problems; in Calculus the partial-sum idea becomes the Riemann sum.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (find a partial sum).** Find $S_{40}$ for the arithmetic series $5 + 9 + 13 + \cdots$.
+- **Identify:** $a_1 = 5$, $d = 4$, $n = 40$.
+- **Last term:** $a_{40} = 5 + 39(4) = 161$.
+- **Sum:** $S_{40} = \dfrac{40}{2}(5 + 161) = 20(166) = 3320$.
+- **Check** with the second form: $\dfrac{40}{2}\bigl(2 \cdot 5 + 39 \cdot 4\bigr) = 20(10 + 156) = 3320 \checkmark$
+
+**Example B (a sum in sigma notation).** Evaluate $\displaystyle\sum_{k=1}^{25} (3k - 7)$.
+- **It is arithmetic:** the terms go up by $3$ each time. First term ($k = 1$): $-4$. Last term ($k = 25$): $68$. Number of terms: $25$.
+- **Sum:** $S_{25} = \dfrac{25}{2}(-4 + 68) = \dfrac{25}{2}(64) = 800$.
+- **Check** by the properties of sums: $3\displaystyle\sum_{k=1}^{25} k - 7 \cdot 25 = 3 \cdot \dfrac{25 \cdot 26}{2} - 175 = 975 - 175 = 800 \checkmark$
+
+**Example C (which partial sum is it?).** $1170$ is a partial sum of the arithmetic series with $a_1 = 11$ and $d = 5$. Which one?
+- **Set up** the second form with $n$ unknown: $\dfrac{n}{2}\bigl(22 + 5(n - 1)\bigr) = 1170$.
+- **Simplify:** $n(5n + 17) = 2340$, so $5n^2 + 17n - 2340 = 0$.
+- **Solve:** $n = \dfrac{-17 \pm \sqrt{289 + 46800}}{10} = \dfrac{-17 \pm 217}{10}$, so $n = 20$ or $n = -23.4$. A term count must be a positive integer: $n = 20$.
+- **Answer:** $S_{20} = 1170$.
+- **Check:** $a_{20} = 11 + 19(5) = 106$ and $\dfrac{20}{2}(11 + 106) = 10(117) = 1170 \checkmark$
+
+**Example D (arithmetic means).** Insert three arithmetic means between $8$ and $30$.
+- **Count the terms:** $8, \_\_, \_\_, \_\_, 30$ — five terms, so $a_1 = 8$, $a_5 = 30$.
+- **Find $d$:** $30 = 8 + 4d$, so $d = 5.5$.
+- **Write the means:** $13.5$, $19$, $24.5$.
+- **Check:** $24.5 + 5.5 = 30 \checkmark$; and the middle mean $19$ is the average of $8$ and $30$, as the middle of an arithmetic list must be $\checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the last term as $n$.** For $105 + 112 + \cdots + 294$, $n$ is $28$, found by counting steps of $7$ and adding one — not $294$.
+- **Multiplying by $n$ instead of $\tfrac n2$.** $\tfrac n2(a_1 + a_n)$ is "number of pairs times pair sum". Forgetting the half doubles every answer.
+- **Finding $a_n$ with $n$ instead of $n - 1$ differences.** $a_{40} = 5 + 39 \cdot 4$, not $5 + 40 \cdot 4$. The first term already uses up one of the $n$ positions.
+- **Reading the first term of a sigma sum from the constant.** The first term of $\displaystyle\sum_{k=1}^{25} (3k - 7)$ is $3(1) - 7 = -4$, not $-7$.
+- **Keeping a negative or fractional root for $n$.** The quadratic in Example C has two roots; only the positive integer counts terms.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers.
+(a) Find $S_{30}$ for the arithmetic series $2 + 7 + 12 + \cdots$.
+(b) Evaluate $\displaystyle\sum_{k=1}^{40} (6 - 2k)$.
+(c) Find the sum of all multiples of $7$ between $100$ and $300$.
+(d) An arithmetic series has $a_1 = 3$, $a_n = 75$ and $S_n = 975$. Find $n$ and the common difference $d$.
+(e) Insert four arithmetic means between $7$ and $22$.
+(f) $650$ is a partial sum of the arithmetic series with $a_1 = 4$ and $d = 3$. Which partial sum is it?
+(g) Write $10 + 17 + 24 + \cdots + 143$ in sigma notation and evaluate it.
+(h) Logs are stacked with $24$ logs in the bottom row, and each row has one log fewer than the row below it, ending with $10$ logs in the top row. How many logs are in the stack?
+
+Answer Key
+
+4. (a) $a_1 = 2$, $d = 5$, $a_{30} = 2 + 29(5) = 147$. $S_{30} = \dfrac{30}{2}(2 + 147) = 15(149)$. **Answer:** $2235$
+  (b) First term $4$, last term $6 - 80 = -74$, $n = 40$. $S = \dfrac{40}{2}(4 - 74) = 20(-70)$. **Answer:** $-1400$
+  (c) First multiple $105$, last $294$; $n = \dfrac{294 - 105}{7} + 1 = 28$. $S = \dfrac{28}{2}(105 + 294) = 14(399)$. **Answer:** $5586$
+  (d) $\dfrac n2(3 + 75) = 975$ gives $39n = 975$, $n = 25$. Then $75 = 3 + 24d$, $d = 3$. **Answer:** $n = 25$, $d = 3$
+  (e) Six terms: $22 = 7 + 5d$, $d = 3$. **Answer:** $10, 13, 16, 19$ (check: $19 + 3 = 22 \checkmark$)
+  (f) $\dfrac n2\bigl(8 + 3(n - 1)\bigr) = 650$, so $n(3n + 5) = 1300$, $3n^2 + 5n - 1300 = 0$, $n = \dfrac{-5 \pm \sqrt{25 + 15600}}{6} = \dfrac{-5 \pm 125}{6}$. **Answer:** $n = 20$ ($S_{20} = 650$). Check: $a_{20} = 61$, $10(4 + 61) = 650 \checkmark$
+  (g) Common difference $7$, $k$th term $7k + 3$; $7k + 3 = 143$ gives $k = 20$. $S_{20} = \dfrac{20}{2}(10 + 143) = 10(153)$. **Answer:** $\displaystyle\sum_{k=1}^{20} (7k + 3) = 1530$
+  (h) Rows: $24, 23, \ldots, 10$ — an arithmetic sequence with $d = -1$ and $n = 24 - 10 + 1 = 15$ terms. $S_{15} = \dfrac{15}{2}(24 + 10) = \dfrac{15}{2}(34)$. **Answer:** $255$ logs

@@ -1,0 +1,94 @@
+A2.5.1 — $n$th Roots and Properties of Rational Exponents
+Algebra II · Unit 5: Rational Exponents, Inverses, and Radical Functions · Foerster-AT §6-4 · Foerster-AT §6-5 · Blakely-ACA §8.1 · Stewart-PC §1.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.5.1, map: algebra-2, unit: 5, title: nth Roots and Properties of Rational Exponents, sources: Foerster-AT §6-4 (pp. 241–247); Foerster-AT §6-5 (pp. 248–252); Blakely-ACA §8.1; Stewart-PC §1.2, standards: SAT S6 Equivalent expressions; TEKS 2A.7G, prereqs: A1.7.4, next: A2.5.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **$n$th root** of a number $x$ is a number that gives $x$ when raised to the $n$th power: $2$ is a fifth root of $32$ because $2^5 = 32$. The symbol $\sqrt[n]{x}$ is a **radical**; Foerster names its parts: $n$ is the **root index** (it tells which root to take), $x$ is the **radicand**, $\sqrt{\;}$ is the **radical sign**, and the bar over the radicand is a **vinculum** — a grouping symbol like parentheses. When a positive number has two real $n$th roots ($3$ and $-3$ are both fourth roots of $81$), the radical stands for the positive one, called the **principal $n$th root** (Blakely). An exponent that is a fraction, such as $\frac{2}{3}$, is a **rational exponent** (Foerster says *fractional exponent*); a **reciprocal exponent** is the special case $\frac{1}{n}$.
+[/box]
+
+[box: Key idea]
+If the power-of-a-power property $(x^a)^b = x^{ab}$ is to keep working for fractions, then $\left(x^{1/3}\right)^3 = x^{1} = x$. So $x^{1/3}$ must be a number whose cube is $x$ — that is exactly the cube root. Foerster turns this into two definitions:
+$$x^{1/n} = \sqrt[n]{x} \qquad\text{(exponentiation for reciprocal exponents)}$$
+$$x^{a/b} = \left(\sqrt[b]{x}\right)^{a} = \sqrt[b]{x^{a}} \qquad\text{(exponentiation for fractional exponents)}$$
+The denominator is the root; the numerator is the power. With these definitions **every property of exponents you know for integers also holds for rational exponents** (Blakely lists them as the Rules for Rational Exponents): $x^a x^b = x^{a+b}$, $\dfrac{x^a}{x^b} = x^{a-b}$, $(x^a)^b = x^{ab}$, $(xy)^a = x^a y^a$, $\left(\dfrac{x}{y}\right)^a = \dfrac{x^a}{y^a}$, $x^{-a} = \dfrac{1}{x^a}$, $x^0 = 1$ ($x \ne 0$).
+**Which roots are real?** The index decides:
+(1) **Odd index:** every real number has exactly one real $n$th root, with the same sign as the radicand. $\sqrt[3]{-125} = -5$, and $\sqrt[n]{x^n} = x$ for every real $x$.
+(2) **Even index:** a positive radicand has two real roots and $\sqrt[n]{x}$ means the positive one; a negative radicand has **no real root** ($\sqrt[4]{-16}$ is not a real number); $\sqrt[n]{0} = 0$. Because the radical is never negative, $\sqrt[n]{x^n} = |x|$ when $n$ is even (Stewart's Property 5): $\sqrt[4]{(-3)^4} = \sqrt[4]{81} = 3 = |-3|$.
+**To simplify an expression such as $(27x^6)^{2/3}$** (Foerster §6-5):
+(1) Write the numeric base as a power of a prime, using "upside-down short division" if it is large: $27 = 3^3$.
+(2) Distribute the exponent to every factor: $(3^3)^{2/3}(x^6)^{2/3}$.
+(3) Multiply exponents: $3^{2} x^{4} = 9x^4$.
+(4) Write the result with positive exponents and no variables in denominators, as the book's exercises ask.
+[/box]
+
+[box gold: Root first, then power]
+To evaluate $x^{a/b}$ in your head, take the root **first** and the power **second**: $8^{2/3}$ is "cube-root the 8, getting 2; square the 2, getting 4." Rooting first keeps the numbers small — $\sqrt[3]{8^2} = \sqrt[3]{64}$ gives the same $4$, but you had to recognize $64$ as a cube. A negative sign in the exponent means **reciprocal**, never a negative answer: $8^{-1/3} = \dfrac{1}{\sqrt[3]{8}} = \dfrac{1}{2}$, not $-2$ (Foerster's "Hy Per tension" problem).
+[/box]
+
+[box gray: Connections]
+Builds on A1.7.4 Rational Exponents (the definition $x^{1/n} = \sqrt[n]{x}$ with square and cube roots) and the integer-exponent properties of A1.7.3. Leads to A2.5.2 Simplifying and Operating with $n$th-Root Radicals, A2.5.7 Solving Equations with $n$th Roots and Rational Exponents, and A2.6.1 Exponential Functions, where $2^x$ must make sense for every rational $x$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (evaluating powers mentally).** Evaluate each power exactly, without a calculator.
+- **$32^{3/5}$ — root first:** $\sqrt[5]{32} = 2$ because $2^5 = 32$; then $2^3 = 8$. So $32^{3/5} = 8$.
+- **$81^{-3/4}$ — the negative means reciprocal:** $81^{-3/4} = \dfrac{1}{81^{3/4}} = \dfrac{1}{(\sqrt[4]{81})^3} = \dfrac{1}{3^3} = \dfrac{1}{27}$.
+- **$(-125)^{2/3}$ — odd index, so a negative radicand is fine:** $\sqrt[3]{-125} = -5$; then $(-5)^2 = 25$.
+- **$(-16)^{1/4}$ — even index, negative radicand:** no real number raised to the fourth power is $-16$. **Not a real number.**
+- **Check:** reverse the fractions: $8^{5/3} = (\sqrt[3]{8})^5 = 2^5 = 32 \checkmark$ and $27^{4/3} = 3^4 = 81 \checkmark$
+
+**Example B (even and odd roots of variable expressions).** Simplify, assuming the variables can be any real numbers.
+- **$\sqrt[4]{16x^4}$:** $\sqrt[4]{16} = 2$, and $\sqrt[4]{x^4} = |x|$ because the index is even and $x$ might be negative. So $\sqrt[4]{16x^4} = 2|x|$.
+- **$\sqrt[5]{-32m^{10}}$:** the index is odd, so $\sqrt[5]{-32} = -2$ and $\sqrt[5]{m^{10}} = m^{2}$ ($m^{10} = (m^2)^5$). No absolute value is needed: $m^2$ is already never negative. So $\sqrt[5]{-32m^{10}} = -2m^2$.
+- **Check:** with $x = -3$: $\sqrt[4]{16 \cdot 81} = \sqrt[4]{1296} = 6$ and $2|-3| = 6 \checkmark$. With $m = -1$: $\sqrt[5]{-32} = -2$ and $-2(-1)^2 = -2 \checkmark$
+
+**Example C (simplifying with rational exponents).** Simplify $(27x^6)^{2/3}$ and $\left(\dfrac{16a^{8}}{b^{4}}\right)^{-3/4}$. Write each answer with positive exponents.
+- **Factor the numbers:** $27 = 3^3$ and $16 = 2^4$.
+- **First expression — distribute, then multiply exponents:** $(3^3)^{2/3}(x^6)^{2/3} = 3^{2}x^{4} = 9x^4$.
+- **Second expression — a negative exponent flips the fraction (Blakely's Rule 6):** $\left(\dfrac{16a^8}{b^4}\right)^{-3/4} = \left(\dfrac{b^4}{16a^8}\right)^{3/4}$.
+- **Distribute and multiply:**
+  $$\frac{(b^4)^{3/4}}{(2^4)^{3/4}(a^8)^{3/4}} = \frac{b^{3}}{2^{3}a^{6}} = \frac{b^3}{8a^6}$$
+- **Check:** cube the first answer: $(9x^4)^3 = 729x^{12}$, and $(27x^6)^2 = 729x^{12} \checkmark$ (so $9x^4$ really is $(27x^6)^{2/3}$). For the second, put $a = b = 1$: $16^{-3/4} = \frac{1}{8}$ and $\frac{1}{8 \cdot 1} = \frac{1}{8} \checkmark$
+
+**Example D (different indices — go through exponents).** Write $\sqrt[3]{x} \cdot \sqrt[4]{x}$ as a single radical, for $x \ge 0$.
+- **Transform to exponential form:** $x^{1/3} \cdot x^{1/4}$.
+- **Add the exponents over a common denominator:** $\frac{1}{3} + \frac{1}{4} = \frac{4}{12} + \frac{3}{12} = \frac{7}{12}$, so the product is $x^{7/12}$.
+- **Back to radical form:** $x^{7/12} = \sqrt[12]{x^{7}}$.
+- **Check:** with $x = 4096 = 2^{12}$: $\sqrt[3]{4096} = 16$ and $\sqrt[4]{4096} = 8$, product $128 = 2^7$; and $\sqrt[12]{4096^7} = (2^{12})^{7/12} = 2^7 = 128 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading a negative exponent as a negative number.** $8^{-1/3} = \frac{1}{2}$, not $-2$ and not $-\frac{1}{2}$. The sign in the exponent says "take the reciprocal"; the sign of the answer comes only from the radicand.
+- **Dropping the absolute value on an even root.** $\sqrt[4]{x^4} = |x|$, not $x$: with $x = -2$, $\sqrt[4]{16} = 2$. Odd roots never need it: $\sqrt[3]{x^3} = x$ for every $x$.
+- **Taking an even root of a negative number.** $(-81)^{1/4}$ is not a real number, while $(-27)^{1/3} = -3$ is. Check the index before you compute — and keep $-81^{1/4} = -3$ (the sign is outside) separate from $(-81)^{1/4}$.
+- **Distributing an exponent over a sum.** $(x^2 + 9)^{1/2}$ is **not** $x + 3$; with $x = 4$ the left side is $5$ and the right is $7$. Exponents distribute over products and quotients only.
+- **"Dividing by the index."** $\sqrt[3]{8}$ is $2$, not $8/3$. A root asks *what number multiplied by itself $n$ times gives the radicand* — when you don't recognize it, factor the radicand into primes (Foerster's upside-down division) instead of guessing.
+[/box]
+
+Section 4. **Practice**
+
+Evaluate or simplify exactly, without a calculator. Write answers with positive exponents; variables may be any real number unless stated.
+(a) $64^{5/6}$
+(b) $(-243)^{3/5}$
+(c) $\left(\dfrac{49}{4}\right)^{-3/2}$
+(d) $\sqrt[4]{81x^8y^4}$
+(e) $\sqrt[3]{-125a^9b^3}$
+(f) $\left(32m^{10}n^{-5}\right)^{3/5}$
+(g) $\dfrac{x^{3/4} \cdot x^{1/2}}{x^{-1/4}}$, for $x > 0$
+(h) The surface area $S$ of a cube is related to its volume $V$ by $S = 6V^{2/3}$. Find $S$, in square centimeters, for a cube of volume $64$ cm³, and explain why the formula has the exponent $\frac{2}{3}$.
+
+Answer Key
+
+4. (a) Root first: $\sqrt[6]{64} = 2$ since $2^6 = 64$; then $2^5 = 32$. **Answer:** $32$
+  (b) Odd index, so the negative radicand is allowed: $\sqrt[5]{-243} = -3$; then $(-3)^3 = -27$. **Answer:** $-27$
+  (c) Flip the fraction to make the exponent positive: $\left(\frac{4}{49}\right)^{3/2} = \left(\sqrt{\frac{4}{49}}\right)^3 = \left(\frac{2}{7}\right)^3$. **Answer:** $\dfrac{8}{343}$
+  (d) $\sqrt[4]{81} = 3$; $\sqrt[4]{x^8} = |x^2| = x^2$; $\sqrt[4]{y^4} = |y|$ (even index, $y$ may be negative). **Answer:** $3x^2|y|$
+  (e) Odd index: $\sqrt[3]{-125} = -5$, $\sqrt[3]{a^9} = a^3$, $\sqrt[3]{b^3} = b$. **Answer:** $-5a^3b$
+  (f) $32 = 2^5$. Distribute: $(2^5)^{3/5}(m^{10})^{3/5}(n^{-5})^{3/5} = 2^3 m^6 n^{-3}$. Positive exponents: **Answer:** $\dfrac{8m^6}{n^3}$. Check: $(8m^6/n^3)^{5/3} = 32m^{10}/n^5 = 32m^{10}n^{-5} \checkmark$
+  (g) Add the numerator exponents and subtract the denominator's: $\frac{3}{4} + \frac{1}{2} - \left(-\frac{1}{4}\right) = \frac{3}{4} + \frac{2}{4} + \frac{1}{4} = \frac{6}{4} = \frac{3}{2}$. **Answer:** $x^{3/2}$ (equivalently $x\sqrt{x}$). Check with $x = 4$: $\frac{4^{3/4} \cdot 2}{4^{-1/4}} = 2 \cdot 4^{3/4 + 1/4} = 2 \cdot 4 = 8$ and $4^{3/2} = 8 \checkmark$
+  (h) $V^{2/3} = (\sqrt[3]{64})^2 = 4^2 = 16$, so $S = 6 \cdot 16 = 96$. **Answer:** $96$ cm². Why $\frac{2}{3}$: a cube of edge $s$ has $V = s^3$, so $s = V^{1/3}$, and its six square faces have area $S = 6s^2 = 6\left(V^{1/3}\right)^2 = 6V^{2/3}$. Check: $V = 64$ gives edge $4$ cm and $6 \cdot 4^2 = 96$ cm² $\checkmark$

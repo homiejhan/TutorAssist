@@ -1,0 +1,136 @@
+P1.4.5 — Collisions in Two Dimensions
+AP Physics 1 · Unit 5: Linear Momentum · no uploaded textbook (AP CED 4.3)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.4.5, map: physics-1, unit: 5, title: Collisions in Two Dimensions, sources: none uploaded; CED 4.3, standards: AP Physics 1 CED 4.3 Conservation of Linear Momentum, prereqs: P1.4.4; P1.1.7, next: P1.5.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+- A **component** of a vector is its part along one axis: a velocity $v$ at angle $\theta$ above the $+x$-axis has components $v_x = v\cos\theta$ and $v_y = v\sin\theta$ (P1.1.7).
+- The **$x$-momentum** of a system is the sum of the $x$-components of its objects' momenta, $p_x = m_1v_{1x} + m_2v_{2x} + \dots$; the **$y$-momentum** $p_y$ is defined the same way.
+- A **head-on collision** keeps every object on one line. A **glancing (oblique) collision** sends the objects off at angles to the original line of motion.
+- The **resultant** is the single vector built from the components: magnitude $\sqrt{p_x^2 + p_y^2}$, direction $\tan^{-1}(p_y/p_x)$ measured from the $x$-axis.
+[/box]
+
+[box: Key idea]
+Momentum is a vector, so conserving it means conserving each of its components. A collision on a table top is two one-dimensional problems at once, one along $x$ and one along $y$:
+$$\sum m v_x \text{ before} = \sum m v_x \text{ after} \qquad \sum m v_y \text{ before} = \sum m v_y \text{ after}$$
+To solve a two-dimensional collision or explosion:
+(1) Set up axes; putting $+x$ along one object's initial velocity makes many components zero.
+(2) Resolve every known velocity into components, with signs (below the $x$-axis means $v_y < 0$).
+(3) Write one conservation equation for $x$ and one for $y$, and solve for the unknown components.
+(4) Combine the components into a magnitude and a direction, and say which way the angle is measured.
+(5) To classify the collision, compare $K_{\text{sys}}$ before and after, using speeds (kinetic energy has no components).
+A useful fact to check against: in an elastic glancing collision between equal masses, one of them at rest, the two objects leave at $90^\circ$ to each other.
+[/box]
+
+[box gold: Never add momenta that point in different directions as numbers]
+Add $x$-parts to $x$-parts and $y$-parts to $y$-parts. Only then combine with the Pythagorean theorem.
+[/box]
+
+[box gray: Connections]
+Builds on P1.4.4 Elastic and Inelastic Collisions and P1.1.7 Vector Components and Vector Addition. \\
+Leads to P1.5.1 Rotational Kinematics (next on the map) and P1.6.4 Conservation of Angular Momentum.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a perpendicular crash).** A $1200$ kg car traveling east at $15$ m/s collides at an intersection with a $1500$ kg car traveling north at $12$ m/s. The cars lock together. Find the velocity of the wreck just after the collision.
+
+[diagram]
+size: 2.2in
+title: Before
+segment (-3.5, 0) to (1.5, 0) [dashed, gray]
+segment (0, -3.5) to (0, 1.5) [dashed, gray]
+dot A at (-3, 0) [label: $1200$ kg]
+velocity on A right length 1.5 label $15$ m/s
+dot B at (0, -3) [label: $1500$ kg]
+velocity on B up length 1.2 label $12$ m/s
+[/diagram]
+
+[diagram]
+size: 2.2in
+title: After
+segment (-3.5, 0) to (1.5, 0) [dashed, gray]
+segment (0, -3.5) to (0, 1.5) [dashed, gray]
+dot C at (0, 0) [label: $2700$ kg]
+velocity on C dir 45 length 1.4 label $\vec v_f$
+[/diagram]
+
+- **$x$ (east):** $p_x = (1200)(15) + 0 = 18{,}000\ \text{kg}\cdot\text{m/s}$
+- **$y$ (north):** $p_y = 0 + (1500)(12) = 18{,}000\ \text{kg}\cdot\text{m/s}$
+- **Resultant:** $p = \sqrt{18{,}000^2 + 18{,}000^2} = 25{,}456\ \text{kg}\cdot\text{m/s}$ at $\tan^{-1}(18{,}000/18{,}000) = 45.0^\circ$ north of east.
+- **Answer:** $v_f = \dfrac{25{,}456}{2700} = 9.43$ m/s at $45.0^\circ$ north of east.
+- **Check:** components separately: $v_{fx} = 18{,}000/2700 = 6.67$ m/s and $v_{fy} = 6.67$ m/s; $\sqrt{6.67^2 + 6.67^2} = 9.43$ m/s ✓
+
+**Example B (a glancing collision).** A $0.17$ kg cue ball moving at $3.0$ m/s along $+x$ strikes an identical ball at rest. Afterward the cue ball moves at $1.5$ m/s at $60^\circ$ above the $+x$-axis. Find the other ball's velocity, and decide whether the collision is elastic.
+
+[diagram]
+size: 3in
+point B (0, 0) [nolabel]
+point C (0.75, 1.299) [hidden]
+point D (2.25, -1.299) [hidden]
+point E (2.6, 0) [hidden]
+vector (-3.15, 0) to (-0.15, 0) [label: $3.0$ m/s]
+segment B E [dashed]
+vector B C [label: $1.5$ m/s]
+vector B D [label: $v_2$]
+angle E B C 60°
+angle D B E $\theta$
+[/diagram]
+
+- **$x$:** $(0.17)(3.0) = (0.17)(1.5\cos 60^\circ) + (0.17)v_{2x}$, so $v_{2x} = 3.0 - 0.75 = 2.25$ m/s (the equal masses cancel).
+- **$y$:** $0 = (0.17)(1.5\sin 60^\circ) + (0.17)v_{2y}$, so $v_{2y} = -1.30$ m/s.
+- **Resultant:** $v_2 = \sqrt{2.25^2 + 1.30^2} = 2.60$ m/s at $\theta = \tan^{-1}(1.30/2.25) = 30.0^\circ$ below the $+x$-axis.
+- **Elastic?** $K_i = \tfrac{1}{2}(0.17)(3.0)^2 = 0.765$ J; $K_f = \tfrac{1}{2}(0.17)(1.5^2 + 2.60^2) = 0.765$ J. Elastic.
+- **Check:** the balls leave at $60^\circ + 30^\circ = 90^\circ$ to each other, as an elastic collision of equal masses requires ✓
+
+**Example C (an explosion in two dimensions).** A $4.0$ kg object at rest explodes into three pieces. A $1.0$ kg piece flies east at $12$ m/s and another $1.0$ kg piece flies north at $9.0$ m/s. Find the velocity of the $2.0$ kg third piece.
+- **$x$:** $0 = (1.0)(12) + 0 + (2.0)v_{3x}$, so $v_{3x} = -6.0$ m/s.
+- **$y$:** $0 = 0 + (1.0)(9.0) + (2.0)v_{3y}$, so $v_{3y} = -4.5$ m/s.
+- **Answer:** $v_3 = \sqrt{6.0^2 + 4.5^2} = 7.5$ m/s at $\tan^{-1}(4.5/6.0) = 36.9^\circ$ south of west.
+- **Check:** drawn tip to tail, the three momenta close into a triangle, so they add to zero ✓
+
+[graph]
+x: -2 to 14
+y: -2 to 11
+size: 2.2in
+xstep: 3
+ystep: 3
+xlabel: $p_x$
+ylabel: $p_y$
+vector (0, 0) to (12, 0) [navy, thick, label: $\vec p_1$]
+vector (12, 0) to (12, 9) [green, thick, label: $\vec p_2$]
+vector (12, 9) to (0, 0) [red, thick, label: $\vec p_3$]
+[/graph]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding magnitudes.** In Example A the total momentum is $25{,}456$, not $18{,}000 + 18{,}000 = 36{,}000\ \text{kg}\cdot\text{m/s}$.
+- **Losing the sign of a component.** A velocity below the $x$-axis has a negative $y$-component; one in the second quadrant has a negative $x$-component.
+- **Measuring the angle from the wrong axis.** $\tan^{-1}(p_y/p_x)$ is measured from the $x$-axis. Say "north of east" or "below $+x$" in the answer.
+- **Conserving velocity instead of momentum.** Unequal masses do not cancel: write $m v_x$ for each object.
+- **Assuming $90^\circ$ or $K_i = K_f$.** The right-angle rule holds only for elastic collisions of equal masses with one at rest. Check $K$ from speeds; do not assume it.
+[/box]
+
+Section 4. **Practice**
+
+Give magnitudes to three significant figures and directions as angles from a stated axis.
+(a) A $2.0$ kg puck moving east at $3.0$ m/s collides with a $1.0$ kg puck moving north at $4.0$ m/s, and they stick together. Find their velocity afterward.
+(b) A $0.40$ kg puck moving at $5.0$ m/s along $+x$ strikes a $0.60$ kg puck at rest. Afterward the $0.40$ kg puck moves at $3.0$ m/s at $50^\circ$ above the $+x$-axis. Find the velocity of the $0.60$ kg puck.
+(c) Is the collision in (b) elastic? Support your answer with numbers.
+(d) A $3.0$ kg object at rest explodes into three $1.0$ kg pieces. One moves west at $6.0$ m/s and one moves south at $8.0$ m/s. Find the velocity of the third piece.
+(e) A $1000$ kg car heading east and a $1600$ kg truck heading north collide at an intersection and lock together. The wreck slides off at $8.0$ m/s at $40^\circ$ north of east. Find the speed of each vehicle just before the crash.
+(f) Two identical pucks, each moving at speed $v$, one east and one north, collide and stick. (i) Find the speed and direction of the pair in terms of $v$. (ii) Repeat if the east-moving puck has twice the mass of the other.
+(g) In a lab, a puck moving at $2.0$ m/s strikes an identical puck at rest. Afterward the two pucks move at $1.15$ m/s each, at $30^\circ$ on either side of the original direction. A student claims the collision was elastic. Do you agree? Justify your answer.
+
+Answer Key
+
+4. (a) $p_x = (2.0)(3.0) = 6.0$, $p_y = (1.0)(4.0) = 4.0$. $p = \sqrt{6.0^2 + 4.0^2} = 7.21\ \text{kg}\cdot\text{m/s}$, so $v = 7.21/3.0 = 2.40$ m/s at $\tan^{-1}(4.0/6.0) = 33.7^\circ$ north of east.
+  (b) $x$: $(0.40)(5.0) = (0.40)(3.0\cos 50^\circ) + (0.60)v_{2x}$, so $v_{2x} = (2.0 - 0.771)/0.60 = 2.05$ m/s. $y$: $0 = (0.40)(3.0\sin 50^\circ) + (0.60)v_{2y}$, so $v_{2y} = -0.919/0.60 = -1.53$ m/s. **Answer:** $v_2 = \sqrt{2.05^2 + 1.53^2} = 2.56$ m/s at $\tan^{-1}(1.53/2.05) = 36.8^\circ$ below the $+x$-axis.
+  (c) $K_i = \tfrac{1}{2}(0.40)(5.0)^2 = 5.00$ J; $K_f = \tfrac{1}{2}(0.40)(3.0)^2 + \tfrac{1}{2}(0.60)(2.56)^2 = 1.80 + 1.96 = 3.76$ J. **Answer:** not elastic; $1.24$ J of kinetic energy became internal energy.
+  (d) $x$: $0 = (1.0)(-6.0) + (1.0)v_x$, so $v_x = 6.0$ m/s. $y$: $0 = (1.0)(-8.0) + (1.0)v_y$, so $v_y = 8.0$ m/s. **Answer:** $10$ m/s at $\tan^{-1}(8.0/6.0) = 53.1^\circ$ north of east.
+  (e) Total momentum after: $(2600)(8.0) = 20{,}800\ \text{kg}\cdot\text{m/s}$. $x$: $(1000)v_1 = 20{,}800\cos 40^\circ = 15{,}934$, so $v_1 = 15.9$ m/s. $y$: $(1600)v_2 = 20{,}800\sin 40^\circ = 13{,}370$, so $v_2 = 8.36$ m/s.
+  (f) (i) $p_x = p_y = mv$, so $p = \sqrt{2}\,mv$ shared by mass $2m$: $v_f = v/\sqrt{2} \approx 0.707v$ at $45^\circ$ north of east. (ii) $p_x = 2mv$, $p_y = mv$, so $p = \sqrt{5}\,mv$ shared by $3m$: $v_f = (\sqrt{5}/3)v \approx 0.745v$ at $\tan^{-1}(1/2) = 26.6^\circ$ north of east.
+  (g) **Claim:** I disagree; the collision was inelastic. **Evidence:** momentum checks out ($2(1.15)\cos 30^\circ = 1.99 \approx 2.0$ m/s along $x$, and the $y$-parts cancel), but $K_f/K_i = 2(1.15)^2/(2.0)^2 = 0.661$: a third of the kinetic energy is gone. **Reasoning:** an elastic collision keeps $K$ the same, and for equal masses with one at rest it sends the pucks off at $90^\circ$ to each other, not $60^\circ$.

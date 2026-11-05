@@ -1,0 +1,96 @@
+PC.5.8 — Product-to-Sum and Sum-to-Product Formulas
+Precalculus · Unit 5: Analytic Trigonometry · Larson-PWL §5.5 · Blitzer-PC §5.4 · Stewart-PC §7.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.5.8, map: precalculus, unit: 5, title: Product-to-Sum and Sum-to-Product Formulas, sources: Larson-PWL §5.5 (pp. 90–91); Blitzer-PC §5.4 (pp. 684–688); Stewart-PC §7.3 (pp. 575–576); Foerster-AT §14-6 (p. 837), standards: —, prereqs: PC.5.5, next: PC.5.9, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **product-to-sum formula** rewrites a product such as $\sin\alpha\cos\beta$ as half of a sum or difference of sines or cosines. \\
+A **sum-to-product formula** goes the other way: it rewrites a sum or difference such as $\sin\alpha + \sin\beta$ as a product. Foerster calls both kinds *sum and product properties*; Stewart calls them together the *product-sum formulas*. \\
+The **average** of two angles is $\tfrac{\alpha + \beta}{2}$ and their **half-difference** is $\tfrac{\alpha - \beta}{2}$; these are the angles that appear in a sum-to-product formula.
+[/box]
+
+[box: Key idea]
+**Product to sum.** Add or subtract two sum-and-difference formulas (PC.5.5) so that one product cancels (Blitzer, Stewart). For example,
+$$\cos(\alpha - \beta) - \cos(\alpha + \beta) = (\cos\alpha\cos\beta + \sin\alpha\sin\beta) - (\cos\alpha\cos\beta - \sin\alpha\sin\beta) = 2\sin\alpha\sin\beta$$
+Halving that, and doing the same with the other pairs, gives the four product-to-sum formulas:
+$$\sin\alpha\sin\beta = \tfrac{1}{2}\left[\cos(\alpha - \beta) - \cos(\alpha + \beta)\right] \qquad \cos\alpha\cos\beta = \tfrac{1}{2}\left[\cos(\alpha - \beta) + \cos(\alpha + \beta)\right]$$
+$$\sin\alpha\cos\beta = \tfrac{1}{2}\left[\sin(\alpha + \beta) + \sin(\alpha - \beta)\right] \qquad \cos\alpha\sin\beta = \tfrac{1}{2}\left[\sin(\alpha + \beta) - \sin(\alpha - \beta)\right]$$
+**Sum to product.** Read a product-to-sum formula backward with the angles renamed (Stewart): putting $\tfrac{\alpha + \beta}{2}$ and $\tfrac{\alpha - \beta}{2}$ into $\sin A\cos B$ gives $\sin\alpha + \sin\beta$. The four formulas:
+$$\sin\alpha + \sin\beta = 2\sin\frac{\alpha + \beta}{2}\cos\frac{\alpha - \beta}{2} \qquad \sin\alpha - \sin\beta = 2\cos\frac{\alpha + \beta}{2}\sin\frac{\alpha - \beta}{2}$$
+$$\cos\alpha + \cos\beta = 2\cos\frac{\alpha + \beta}{2}\cos\frac{\alpha - \beta}{2} \qquad \cos\alpha - \cos\beta = -2\sin\frac{\alpha + \beta}{2}\sin\frac{\alpha - \beta}{2}$$
+**Uses:**
+(1) **Rewrite** a product as a sum (calculus integrates sums easily) or a sum as a product (a product equal to $0$ can be solved by factoring).
+(2) **Evaluate** exactly: $\sin 75° \cos 15°$ becomes a sum of values at $90°$ and $60°$.
+(3) **Verify identities** with sums of sines and cosines, especially fractions: change the numerator and denominator to products and cancel the common factor (Blitzer).
+(4) **Solve equations** $\sin m x \pm \sin n x = 0$ or $\cos m x \pm \cos n x = 0$: change to a product, then use the Zero-Product Property (PC.5.4).
+[/box]
+
+[box gold: Watch the order and the signs]
+In $\sin\alpha\sin\beta$ the *difference* comes first: $\tfrac{1}{2}[\cos(\alpha - \beta) - \cos(\alpha + \beta)]$. In $\cos\alpha - \cos\beta$ there is a $-2$ in front. Test a formula at $\alpha = \beta$ when in doubt: $\sin^2\alpha = \tfrac{1}{2}[1 - \cos 2\alpha]$ ✓
+[/box]
+
+[box gray: Connections]
+Builds on PC.5.5 Sum and Difference Formulas (each formula here is two of those added or subtracted).
+Leads to PC.5.9 Linear Combinations of Sine and Cosine, to the sound "beats" heard when two close tones are played together, and to calculus integrals such as $\int \sin 3x\cos x\,dx$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (product to sum).** Write each product as a sum or difference: (i) $6\cos 5x\sin 2x$; (ii) $\sin 4x\sin 9x$.
+- **(i) Formula for $\cos\alpha\sin\beta$** with $\alpha = 5x$, $\beta = 2x$:
+  $$6\cos 5x\sin 2x = 6 \cdot \tfrac{1}{2}\left[\sin 7x - \sin 3x\right] = 3\sin 7x - 3\sin 3x$$
+- **(ii) Formula for $\sin\alpha\sin\beta$** with $\alpha = 4x$, $\beta = 9x$: $\tfrac{1}{2}\left[\cos(-5x) - \cos 13x\right]$. Cosine is even, so this is $\tfrac{1}{2}\cos 5x - \tfrac{1}{2}\cos 13x$.
+- **Check** at $x = \tfrac{\pi}{6}$: (i) $6\cos\tfrac{5\pi}{6}\sin\tfrac{\pi}{3} = 6\left(-\tfrac{\sqrt{3}}{2}\right)\tfrac{\sqrt{3}}{2} = -\tfrac{9}{2}$ and $3\sin\tfrac{7\pi}{6} - 3\sin\tfrac{\pi}{2} = -\tfrac{3}{2} - 3 = -\tfrac{9}{2}$ ✓; (ii) $\sin\tfrac{2\pi}{3}\sin\tfrac{3\pi}{2} = -\tfrac{\sqrt{3}}{2}$ and $\tfrac{1}{2}\cos\tfrac{5\pi}{6} - \tfrac{1}{2}\cos\tfrac{13\pi}{6} = -\tfrac{\sqrt{3}}{4} - \tfrac{\sqrt{3}}{4} = -\tfrac{\sqrt{3}}{2}$ ✓
+
+**Example B (exact values).** Find the exact value of (i) $\sin 75° \cos 15°$; (ii) $\cos 37.5° \cos 7.5°$.
+- **(i)** $\sin 75° \cos 15° = \tfrac{1}{2}\left[\sin 90° + \sin 60°\right] = \tfrac{1}{2}\left(1 + \tfrac{\sqrt{3}}{2}\right) = \dfrac{2 + \sqrt{3}}{4}$
+- **(ii)** $\cos 37.5° \cos 7.5° = \tfrac{1}{2}\left[\cos 30° + \cos 45°\right] = \tfrac{1}{2}\left(\tfrac{\sqrt{3}}{2} + \tfrac{\sqrt{2}}{2}\right) = \dfrac{\sqrt{3} + \sqrt{2}}{4}$
+- **Check:** $\sin 75° \cos 15° \approx 0.9659 \times 0.9659 \approx 0.9330$ and $\tfrac{2 + 1.7321}{4} \approx 0.9330$ ✓; $\cos 37.5° \cos 7.5° \approx 0.7934 \times 0.9914 \approx 0.7866 \approx \tfrac{1.7321 + 1.4142}{4}$ ✓
+
+**Example C (sum to product in an identity).** Verify $\dfrac{\sin 6x + \sin 2x}{\sin 6x - \sin 2x} = \tan 4x\cot 2x$.
+- **Numerator:** $\sin 6x + \sin 2x = 2\sin\dfrac{6x + 2x}{2}\cos\dfrac{6x - 2x}{2} = 2\sin 4x\cos 2x$
+- **Denominator:** $\sin 6x - \sin 2x = 2\cos\dfrac{6x + 2x}{2}\sin\dfrac{6x - 2x}{2} = 2\cos 4x\sin 2x$
+- **Divide:** $\dfrac{2\sin 4x\cos 2x}{2\cos 4x\sin 2x} = \dfrac{\sin 4x}{\cos 4x} \cdot \dfrac{\cos 2x}{\sin 2x} = \tan 4x\cot 2x =$ RHS ✓
+- **Check** at $x = \tfrac{\pi}{12}$: LHS $= \dfrac{1 + \frac{1}{2}}{1 - \frac{1}{2}} = 3$; RHS $= \tan\tfrac{\pi}{3}\cot\tfrac{\pi}{6} = \sqrt{3} \cdot \sqrt{3} = 3$ ✓
+
+**Example D (an equation).** Solve $\cos 3x + \cos x = 0$ on $[0, 2\pi)$.
+- **Sum to product:** $\cos 3x + \cos x = 2\cos\dfrac{3x + x}{2}\cos\dfrac{3x - x}{2} = 2\cos 2x\cos x$, so $2\cos 2x\cos x = 0$.
+- **Zero-Product Property:** $\cos 2x = 0$ or $\cos x = 0$.
+- **$\cos 2x = 0$:** $2x = \tfrac{\pi}{2} + n\pi$, so $x = \tfrac{\pi}{4} + \tfrac{n\pi}{2}$: $\tfrac{\pi}{4}$, $\tfrac{3\pi}{4}$, $\tfrac{5\pi}{4}$, $\tfrac{7\pi}{4}$ (PC.5.4).
+- **$\cos x = 0$:** $x = \tfrac{\pi}{2}$, $\tfrac{3\pi}{2}$.
+- **Answer:** $x = \dfrac{\pi}{4}$, $\dfrac{\pi}{2}$, $\dfrac{3\pi}{4}$, $\dfrac{5\pi}{4}$, $\dfrac{3\pi}{2}$, $\dfrac{7\pi}{4}$.
+- **Check** $x = \tfrac{\pi}{4}$: $\cos\tfrac{3\pi}{4} + \cos\tfrac{\pi}{4} = -\tfrac{\sqrt{2}}{2} + \tfrac{\sqrt{2}}{2} = 0$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Forgetting the $\tfrac{1}{2}$ (or the $2$).** Product-to-sum formulas have $\tfrac{1}{2}$ in front; sum-to-product formulas have $2$ (or $-2$).
+- **Mixing up which angle goes where.** In $\sin\alpha + \sin\beta$ the *sine* takes the average $\tfrac{\alpha + \beta}{2}$; in $\sin\alpha - \sin\beta$ the *cosine* does.
+- **Dropping the sign of a negative angle.** $\sin(-5x) = -\sin 5x$ but $\cos(-5x) = \cos 5x$ (PC.5.1). Writing the larger angle first avoids negative angles.
+- **Missing solutions of the multiple-angle factor.** $\cos 2x = 0$ has four solutions in $[0, 2\pi)$, not two.
+[/box]
+
+Section 4. **Practice**
+
+Give exact values in simplest radical form.
+(a) Write $\sin 6x\cos 4x$ as a sum.
+(b) Write $4\sin 2x\sin 5x$ as a sum or difference with no negative angles.
+(c) Find the exact value of $\sin 52.5° \sin 7.5°$.
+(d) Write each as a product: $\cos 7x + \cos 3x$ and $\sin x - \sin 5x$.
+(e) Find the exact values of $\cos 75° - \cos 15°$ and $\sin 105° + \sin 15°$.
+(f) Verify $\sin 3x + \sin x = 4\sin x\cos^2 x$.
+(g) Solve $\sin 4x - \sin 2x = 0$ on $[0, 2\pi)$.
+(h) Two tuning forks sound together, giving the wave $y = \sin(880\pi t) + \sin(888\pi t)$ ($t$ in seconds). Write $y$ as a product. The product is a fast wave whose size is controlled by a slow factor; how many times per second does the size of the sound swell up (the number of **beats** per second)?
+
+Answer Key
+
+4. (a) $\sin\alpha\cos\beta = \tfrac{1}{2}[\sin(\alpha + \beta) + \sin(\alpha - \beta)]$: **Answer:** $\tfrac{1}{2}\sin 10x + \tfrac{1}{2}\sin 2x$
+  (b) $4 \cdot \tfrac{1}{2}[\cos(2x - 5x) - \cos(2x + 5x)] = 2[\cos(-3x) - \cos 7x]$. **Answer:** $2\cos 3x - 2\cos 7x$
+  (c) $\tfrac{1}{2}[\cos 45° - \cos 60°] = \tfrac{1}{2}\left(\tfrac{\sqrt{2}}{2} - \tfrac{1}{2}\right)$. **Answer:** $\dfrac{\sqrt{2} - 1}{4} \approx 0.1036$
+  (d) $\cos 7x + \cos 3x = 2\cos 5x\cos 2x$. $\sin x - \sin 5x = 2\cos 3x\sin(-2x) = -2\cos 3x\sin 2x$.
+  (e) $\cos 75° - \cos 15° = -2\sin 45° \sin 30° = -2 \cdot \tfrac{\sqrt{2}}{2} \cdot \tfrac{1}{2} = -\dfrac{\sqrt{2}}{2}$. $\sin 105° + \sin 15° = 2\sin 60° \cos 45° = 2 \cdot \tfrac{\sqrt{3}}{2} \cdot \tfrac{\sqrt{2}}{2} = \dfrac{\sqrt{6}}{2}$.
+  (f) LHS $= 2\sin\tfrac{3x + x}{2}\cos\tfrac{3x - x}{2} = 2\sin 2x\cos x = 2(2\sin x\cos x)\cos x = 4\sin x\cos^2 x =$ RHS ✓
+  (g) $\sin 4x - \sin 2x = 2\cos\tfrac{4x + 2x}{2}\sin\tfrac{4x - 2x}{2} = 2\cos 3x\sin x = 0$. $\cos 3x = 0$: $3x = \tfrac{\pi}{2} + n\pi$, $x = \tfrac{\pi}{6} + \tfrac{n\pi}{3}$: $\tfrac{\pi}{6}$, $\tfrac{\pi}{2}$, $\tfrac{5\pi}{6}$, $\tfrac{7\pi}{6}$, $\tfrac{3\pi}{2}$, $\tfrac{11\pi}{6}$ (six solutions). $\sin x = 0$: $x = 0$, $\pi$. **Answer:** $x = 0$, $\dfrac{\pi}{6}$, $\dfrac{\pi}{2}$, $\dfrac{5\pi}{6}$, $\pi$, $\dfrac{7\pi}{6}$, $\dfrac{3\pi}{2}$, $\dfrac{11\pi}{6}$.
+  (h) $y = 2\sin\dfrac{880\pi t + 888\pi t}{2}\cos\dfrac{880\pi t - 888\pi t}{2} = 2\sin(884\pi t)\cos(-4\pi t) = 2\cos(4\pi t)\sin(884\pi t)$. The slow factor $2\cos(4\pi t)$ has period $\tfrac{2\pi}{4\pi} = \tfrac{1}{2}$ s, and the sound is loud whenever $|\cos(4\pi t)|$ is near $1$ — twice per period. **Answer:** $y = 2\cos(4\pi t)\sin(884\pi t)$; $4$ beats per second (the difference of the frequencies $444 - 440$).

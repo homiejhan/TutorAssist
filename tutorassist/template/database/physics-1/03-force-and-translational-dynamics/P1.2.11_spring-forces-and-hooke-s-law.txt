@@ -1,0 +1,141 @@
+P1.2.11 — Spring Forces and Hooke's Law
+AP Physics 1 · Unit 3: Force and Translational Dynamics · no textbook section (AP CED 2.8)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.2.11, map: physics-1, unit: 3, title: Spring Forces and Hooke's Law, sources: none uploaded; CED 2.8, standards: AP Physics 1 CED 2.8 Spring Forces, prereqs: P1.2.2; P1.0.3, next: P1.2.12, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **ideal spring** has negligible mass and obeys Hooke's law (below). \\
+Its **natural length** (relaxed length) is its length when no force acts on it. \\
+The **displacement from equilibrium** $\Delta x$ is how far the spring is stretched or compressed from its natural length — a *change* in length, not the length itself. \\
+The **spring constant** $k$, in N/m, measures stiffness: the force needed for each meter of stretch. \\
+**Hooke's law** (AP equation sheet): $\vec F_s = -k\Delta\vec x$. Its magnitude is $|F_s| = k|\Delta x|$; the minus sign says the spring force points opposite the displacement, back toward the natural length — a **restoring force**. \\
+A **force–stretch graph** plots the force $F$ against the stretch $\Delta x$. For an ideal spring it is a straight line through the origin whose slope is $k$.
+[/box]
+
+[box: Key idea]
+A spring pulls when it is stretched and pushes when it is compressed — always back toward its natural length — with a force proportional to its change in length: twice the stretch, twice the force. On a free-body diagram the spring force is one more contact force, directed along the spring.
+(1) Find $\Delta x$ = current length $-$ natural length (positive: stretched; negative: compressed).
+(2) The force has magnitude $k|\Delta x|$. On the object it points toward the spring's fixed end when stretched, and away from it when compressed.
+(3) Add $F_s$ to the free-body diagram and apply $\sum F = 0$ (at rest) or $\sum F = ma$.
+(4) From data: plot $F$ (vertical) against $\Delta x$ (horizontal), draw the best-fit line, and read $k$ as its slope, $k = \Delta F / \Delta(\Delta x)$.
+For a mass hanging at rest from a vertical spring, the spring holds up the weight:
+$$k\Delta x = mg \qquad \text{so} \qquad \Delta x = \frac{mg}{k}$$
+[/box]
+
+[box gold: $\Delta x$ is the change in length, not the length]
+A $20.0$ cm spring stretched to $27.0$ cm has $\Delta x = 7.0$ cm $= 0.070$ m. Convert to meters before using $k$ in N/m.
+[/box]
+
+[box gray: Connections]
+Builds on P1.2.2 Forces and Free-Body Diagrams and P1.0.3 Graphs, Slope, Area, and Linearizing Data (slope of a best-fit line).
+Leads to P1.3.4 Potential Energy (the spring's $U_s = \tfrac{1}{2}k\Delta x^2$ is the area under the force–stretch graph), P1.7.1 Simple Harmonic Motion (a restoring force proportional to displacement) and P1.7.2 Period and Frequency of Oscillators ($T = 2\pi\sqrt{m/k}$).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a hanging mass gives $k$).** A spring of natural length $0.200$ m hangs from a ceiling. With a $0.50$ kg mass hanging at rest, its length is $0.270$ m. Find $k$, then the spring's length with a $0.80$ kg mass instead.
+
+[diagram]
+size: 1.3in
+ceiling at y = 3 from x = -0.8 to 0.8
+block M at (0, 0) [label: $m$]
+spring ceiling to M [label: $k$, stretched]
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.1in
+dot M at (0, 0) [nolabel]
+force on M up length 1 label $F_s$
+force on M down length 1 label $F_g$
+[/diagram]
+
+- **Stretch:** $\Delta x = 0.270 - 0.200 = 0.070$ m.
+- **Equilibrium** ($F_s$ up balances $F_g$ down): $k\Delta x = mg$, so $k = \dfrac{(0.50)(9.8)}{0.070} = 70$ N/m.
+- **New mass:** $\Delta x = \dfrac{(0.80)(9.8)}{70} = 0.112$ m, so the length is $0.200 + 0.112 = 0.312$ m.
+- **Check:** the stretch ratio $0.112/0.070 = 1.6$ equals the mass ratio $0.80/0.50 = 1.6$ — force proportional to stretch ✓.
+
+**Example B ($k$ from a graph).** A student hangs masses from a spring and records the stretch and the spring force. Find $k$.
+
+| Stretch $\Delta x$ (m) | $0$ | $0.020$ | $0.040$ | $0.060$ | $0.080$ |
+| Force $F$ (N) | $0$ | $1.0$ | $2.1$ | $2.9$ | $4.0$ |
+
+[graph]
+x: 0 to 0.1
+y: 0 to 5
+xstep: 0.02
+ystep: 1
+size: small
+xlabel: Stretch in m
+ylabel: Force in N
+points (0, 0) (0.02, 1.0) (0.04, 2.1) (0.06, 2.9) (0.08, 4.0)
+line (0, 0) (0.08, 4.0) [dashed]
+[/graph]
+
+- **Best-fit line:** the points lie close to a straight line through the origin (dashed) that passes through $(0.080\ \text{m}, 4.0\ \text{N})$.
+- **Slope:** $k = \dfrac{4.0 - 0}{0.080 - 0} = 50$ N/m.
+- **Check:** every point is within $0.1$ N of $F = 50\Delta x$ ($1.0$, $2.0$, $3.0$, $4.0$ N), and a least-squares fit through the origin gives $49.8 \approx 50$ N/m ✓. A line through the origin is what Hooke's law predicts: zero stretch, zero force.
+
+**Example C (a spring and static friction).** A $2.0$ kg block on a table is attached to a wall by a horizontal spring with $k = 150$ N/m. The spring is stretched $4.0$ cm and the block stays at rest. Find the friction force. If $\mu_s = 0.40$, what is the largest stretch for which the block stays put?
+
+[diagram]
+size: 2.2in
+ground
+wall at x = 0
+block A on ground at x = 3.2 [label: $m$]
+spring A to wall [label: $k$, stretched]
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.4in
+dot A at (0, 0) [nolabel]
+force on A left length 0.43 label $F_s$
+force on A right length 0.43 label $f_s$ [red]
+force on A up length 1.4 label $F_N$
+force on A down length 1.4 label $F_g$
+[/diagram]
+
+- **Spring force:** $k\Delta x = (150)(0.040) = 6.0$ N, pulling the block toward the wall.
+- **At rest:** $\sum F_x = 0$, so static friction is $f_s = 6.0$ N, directed away from the wall.
+- **Largest stretch:** static friction can reach at most $\mu_s F_N = (0.40)(2.0)(9.8) = 7.84$ N, so $\Delta x_{\max} = \dfrac{7.84}{150} = 0.0523$ m $= 5.2$ cm.
+- **Check:** $4.0$ cm $< 5.2$ cm, consistent with the block staying put ✓; units $\dfrac{\text{N}}{\text{N/m}} = \text{m}$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the spring's length for $\Delta x$.** Subtract the natural length first.
+- **Leaving $\Delta x$ in centimeters.** With $k$ in N/m, $\Delta x$ must be in meters: $4.0$ cm $= 0.040$ m.
+- **Getting the direction wrong.** A stretched spring pulls the object toward the spring; a compressed spring pushes it away. Either way, the force points back toward the natural length.
+- **Forcing the best-fit line through the last data point only.** Draw the line that best follows all the points (through the origin for an ideal spring) and take the slope from two points *on the line*.
+- **Treating $k$ as depending on the load.** $k$ belongs to the spring; changing the mass changes $\Delta x$, not $k$.
+[/box]
+
+Section 4. **Practice**
+
+Springs are ideal. Use $g = 9.8$ m/s².
+(a) A spring with $k = 250$ N/m is stretched $0.040$ m. Find the spring force.
+(b) Hanging a $0.30$ kg mass from a spring stretches it $6.0$ cm. Find $k$.
+(c) The spring from (b) is compressed $3.0$ cm. Find the size and direction of the force it exerts on the object compressing it.
+(d) A student records these data. Estimate $k$ from a best-fit line.
+
+| Stretch $\Delta x$ (m) | $0.010$ | $0.020$ | $0.030$ | $0.040$ |
+| Force $F$ (N) | $0.9$ | $2.0$ | $3.1$ | $3.9$ |
+
+(e) A mass hangs at rest from a spring. What happens to the stretch if the mass is tripled? If instead the spring is replaced by one with twice the spring constant and the original mass is hung from it?
+(f) A $1.5$ kg mass hangs from a spring ($k = 300$ N/m) in an elevator that accelerates upward at $2.0$ m/s². Find the stretch. What is it when the elevator accelerates downward at $2.0$ m/s²?
+(g) The same $1.0$ kg mass is hung from spring A, which stretches $2.0$ cm, and then from spring B, which stretches $5.0$ cm. Which spring has the larger spring constant? Justify your answer.
+(h) A spring scale with $k = 400$ N/m pulls a $5.0$ kg crate horizontally across a floor at constant velocity; $\mu_k = 0.30$. How far is the spring stretched?
+
+Answer Key
+
+4. (a) $|F_s| = k|\Delta x| = (250)(0.040) = 10.0$ N, back toward the natural length.
+  (b) $k = \dfrac{mg}{\Delta x} = \dfrac{(0.30)(9.8)}{0.060} = 49.0$ N/m.
+  (c) $|F_s| = (49.0)(0.030) = 1.47$ N. A compressed spring pushes back outward, so the force on the object points away from the spring, opposite the compression.
+  (d) The best-fit line through the origin passes close to $(0.040\ \text{m}, 4.0\ \text{N})$, so $k \approx \dfrac{4.0}{0.040} = 1.0 \times 10^2$ N/m. (A least-squares fit gives $99$ to $101$ N/m; any value near $100$ N/m from a reasonable line is fine.)
+  (e) $\Delta x = \dfrac{mg}{k}$. Tripling $m$ **triples** the stretch. Doubling $k$ with the original mass **halves** it.
+  (f) Up positive: $k\Delta x - mg = ma$, so $\Delta x = \dfrac{m(g + a)}{k} = \dfrac{(1.5)(9.8 + 2.0)}{300} = 0.059$ m $= 5.9$ cm. Accelerating downward: $\Delta x = \dfrac{(1.5)(9.8 - 2.0)}{300} = 0.039$ m $= 3.9$ cm.
+  (g) **Claim:** spring A. **Evidence:** both springs hold the same weight, $9.8$ N, at rest, but A stretches only $2.0$ cm. **Reasoning:** at rest $k\Delta x = mg$, so $k = mg/\Delta x$ — the same force with a smaller stretch means a larger $k$: $k_A = 9.8/0.020 = 490$ N/m and $k_B = 9.8/0.050 = 196$ N/m.
+  (h) Constant velocity, so the scale's pull equals kinetic friction: $k\Delta x = \mu_k mg = (0.30)(5.0)(9.8) = 14.7$ N. $\Delta x = \dfrac{14.7}{400} = 0.0368$ m $= 3.68$ cm.

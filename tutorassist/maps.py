@@ -481,9 +481,10 @@ def progress(cat: Catalog, student: dict, map_id: str | None = None) -> list[dic
         if not m:
             continue
         units = []
+        lessons = lesson_index(cat.ws) if cat.ws is not None else {}
         for u in m.units:
             ts = [{"id": t, "title": cat.topics[t].title if t in cat.topics else t,
-                   "covered": t in covered, "queued": t in queued} for t in u["topics"]]
+                   "covered": t in covered, "queued": t in queued, "lesson": t in lessons} for t in u["topics"]]
             units.append({"title": u["title"], "note": u["note"], "topics": ts,
                           "done": sum(x["covered"] for x in ts), "total": len(ts)})
         total = sum(u["total"] for u in units)
@@ -541,16 +542,23 @@ def entry_for(cat: Catalog, tid: str, book_key: str | None = None) -> str:
 
 
 # --------------------------------------------------------------------------- lesson database
-_LESSON_INDEX: dict[str, dict[str, Path]] = {}
+_LESSON_INDEX: dict[tuple[str, int, int], dict[str, Path]] = {}
 _LESSON_RE = re.compile(r"^([A-Z]{1,3}\d?\.\d+\.\d+|SAT\.\d+\.\d+)_")
 
 
 def lesson_index(ws: Path) -> dict[str, Path]:
-    """topic id -> lesson file in ``database/`` (empty when the workspace has no database)."""
-    key = str(Path(ws).resolve())
+    """topic id -> lesson file in ``database/`` (empty when the workspace has no database).
+
+    Cached per workspace until ``database/`` is replaced (an app update installs a new one)."""
+    root = Path(ws) / "database"
+    try:
+        st = root.stat()
+        stamp = (st.st_ino, st.st_mtime_ns)
+    except OSError:
+        stamp = (0, 0)
+    key = (str(Path(ws).resolve()), *stamp)
     if key not in _LESSON_INDEX:
         idx: dict[str, Path] = {}
-        root = Path(ws) / "database"
         if root.is_dir():
             for f in sorted(root.glob("*/[0-9][0-9]-*/*.txt")):
                 m = _LESSON_RE.match(f.name)
@@ -623,6 +631,7 @@ def map_view(cat: Catalog, map_id: str) -> dict:
             d = t.public()
             d["sections"] = [{"book": k, "cite": s["cite"], "title": s.get("title", ""), "pdfPage": s.get("pdfPage")}
                              for k, s in cat.sections_for(tid)]
+            d["lesson"] = lesson_for(cat.ws, tid) if cat.ws is not None else None
             ts.append(d)
         units.append({"title": u["title"], "note": u["note"], "topics": ts})
     return {"id": m.id, "name": m.name, "kind": m.kind, "description": m.description, "subjects": m.subjects,

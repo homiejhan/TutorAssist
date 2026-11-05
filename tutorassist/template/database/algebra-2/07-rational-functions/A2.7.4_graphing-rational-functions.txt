@@ -1,0 +1,153 @@
+A2.7.4 — Graphing Rational Functions
+Algebra II · Unit 7: Rational Functions · Foerster-AT §7-9 · Stewart-PC §3.6 · Blakely-ACA §14.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.7.4, map: algebra-2, unit: 7, title: Graphing Rational Functions, sources: Foerster-AT §7-9 (pp. 371–374); Stewart-PC §3.6 (pp. 307–308); Blakely-ACA §14.4 (pp. 716–718), standards: AP Precalculus 1.8; TEKS 2A.6K; SAT S8 Nonlinear functions, prereqs: A2.7.3, next: A2.8.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+For a **rational function** $f(x) = \dfrac{P(x)}{Q(x)}$, the values excluded from the domain are the zeros of $Q$. Foerster sorts them by the form $f(c)$ takes: if substituting $c$ gives $\dfrac{\text{nonzero}}{0}$, the value is **infinitely large** and there is a **vertical asymptote** at $x = c$; if it gives $\dfrac{0}{0}$, the form is **indeterminate**, and only the *simplified* fraction tells you whether $x = c$ is a vertical asymptote or a **removable discontinuity** (a **hole**). An **$x$-intercept** is a zero of the simplified numerator (a fraction is $0$ only when its numerator is $0$ — Stewart); the **$y$-intercept** is $f(0)$. The **horizontal asymptote**, if any, comes from comparing degrees (A2.7.3). A **sign chart** (Blakely) is a number line marked with every $x$-intercept (closed circle) and every vertical asymptote (open circle), with the sign of $f$ written over each interval between them — found from one **test value** per interval. The sign says whether the graph is **above** ($+$) or **below** ($-$) the $x$-axis on that interval.
+[/box]
+
+[box: Key idea]
+A rational graph is made of separate pieces, one on each interval between consecutive vertical asymptotes (plus the two outer pieces). Each piece is a smooth curve that hugs the asymptotes at its ends and crosses the $x$-axis only at an $x$-intercept. So the whole sketch is fixed by a short list of facts (Stewart's *Sketching Graphs of Rational Functions*, with Blakely's sign chart added):
+(1) **Factor** numerator and denominator. Write down the excluded values; cancel common factors and mark any hole, with its $y$-value from the simplified form.
+(2) **Intercepts.** $x$-intercepts from the zeros of the simplified numerator; $y$-intercept from $f(0)$.
+(3) **Vertical asymptotes** at the zeros still in the denominator. Draw them dashed.
+(4) **Horizontal asymptote** by degrees: $y = 0$ if the numerator's degree is smaller, $y = \dfrac{a_n}{b_m}$ if the degrees match, none if the numerator's degree is larger (Precalculus adds the slant asymptote for that case). Draw it dashed.
+(5) **Sign chart.** Put the $x$-intercepts and vertical asymptotes on a number line; test one value in each interval. The sign can change only at those marked points (Blakely), so one test value settles the whole interval.
+(6) **Sketch.** Near a vertical asymptote the piece goes **up** if the sign is $+$ there and **down** if it is $-$. Far left and far right the piece flattens toward the horizontal asymptote — from above if $+$, from below if $-$ — and in between it passes through the intercepts. Plot one or two extra points per piece if the shape is unclear (Foerster builds a table from below the smallest excluded value to above the largest).
+A graph may cross its horizontal asymptote; solve $f(x) = b$ to find where. It never crosses a vertical asymptote.
+[/box]
+
+[box gold: Read the sign chart twice]
+The same $+$ or $-$ answers two questions at once. On the interval just right of a vertical asymptote, a $+$ means the piece starts at $+\infty$ and comes down; a $-$ means it starts at $-\infty$ and climbs. On the outer intervals, a $+$ means the piece approaches the horizontal asymptote from above, a $-$ from below. If your sketch disagrees with the chart anywhere, the sketch is wrong.
+[/box]
+
+[box gray: Connections]
+Builds on A2.7.3 Rational Functions: Asymptotes and Holes (where every feature in the list comes from) and A2.7.2 Graphing Reciprocal Functions (the one-asymptote case). Leads to A2.8.1 Parabolas with Focus and Directrix (the next unit) and, in Precalculus, to slant asymptotes and end-behavior limits of rational functions (AP Precalculus 1.7–1.8).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (two vertical asymptotes, horizontal asymptote $y = 0$).** Sketch $f(x) = \dfrac{x - 2}{x^2 - x - 6}$.
+
+[graph]
+x: -6 to 7
+y: -5 to 5
+size: small
+x = -2 [gray, dashed]
+x = 3 [gray, dashed]
+y = (x-2)/(x^2-x-6)
+point (2, 0)
+point (0, 0.333)
+[/graph]
+
+- **Factor:** $f(x) = \dfrac{x - 2}{(x - 3)(x + 2)}$; excluded $x = 3$ and $x = -2$; nothing cancels, so no holes.
+- **Intercepts:** $x$-intercept $2$; $y$-intercept $f(0) = \dfrac{-2}{-6} = \dfrac13$.
+- **Asymptotes:** vertical $x = 3$ and $x = -2$; degrees $1 < 2$, so horizontal $y = 0$.
+- **Sign chart:** marked points $-2$ (open), $2$ (closed), $3$ (open). Test values: $f(-3) = \dfrac{-5}{(-6)(-1)} < 0$; $f(0) = \dfrac13 > 0$; $f(2.5) = \dfrac{0.5}{(-0.5)(4.5)} < 0$; $f(4) = \dfrac{2}{(1)(6)} > 0$. Signs: $-\ \mid\ +\ \mid\ -\ \mid\ +$ on $(-\infty, -2)$, $(-2, 2)$, $(2, 3)$, $(3, \infty)$.
+- **Sketch:** left piece below the axis, falling to $-\infty$ at $x = -2$; middle piece comes down from $+\infty$ at $x = -2$, crosses at $(2, 0)$, and drops to $-\infty$ at $x = 3$; right piece comes down from $+\infty$ at $x = 3$ toward $y = 0$ from above.
+- **Check:** the chart has three sign changes at $-2$, $2$, $3$ and the sketch crosses the axis exactly once, at $2$, the only $x$-intercept $\checkmark$; $f(100) = \dfrac{98}{9894} \approx 0.0099 > 0$, so the right end is above $y = 0 \checkmark$
+
+**Example B (a hole).** Sketch $g(x) = \dfrac{x^2 - 9}{x^2 - 4x + 3}$.
+
+[graph]
+x: -6 to 7
+y: -5 to 7
+size: small
+x = 1 [gray, dashed]
+y = 1 [gray, dashed]
+y = (x+3)/(x-1)
+point (-3, 0)
+point (0, -3)
+open point (3, 3)
+[/graph]
+
+- **Factor:** $g(x) = \dfrac{(x - 3)(x + 3)}{(x - 3)(x - 1)} = \dfrac{x + 3}{x - 1}$ for $x \ne 3$. Excluded $x = 3$ (form $\tfrac00$: indeterminate) and $x = 1$ (form $\tfrac40$: infinitely large).
+- **Hole:** at $x = 3$, $y = \dfrac{6}{2} = 3$: hole at $(3, 3)$.
+- **Intercepts:** $x$-intercept $-3$; $y$-intercept $g(0) = \dfrac{3}{-1} = -3$.
+- **Asymptotes:** vertical $x = 1$; degrees equal with leading coefficients $1$ and $1$: horizontal $y = 1$.
+- **Sign chart** (use the simplified form): marked points $-3$ (closed), $1$ (open). $g(-4) = \dfrac{-1}{-5} > 0$; $g(0) = -3 < 0$; $g(2) = 5 > 0$. Signs $+\ \mid\ -\ \mid\ +$.
+- **Sketch:** the graph of $\dfrac{x + 3}{x - 1} = 1 + \dfrac{4}{x - 1}$ (A2.7.2) — two pieces about the center $(1, 1)$ — with an open circle at $(3, 3)$.
+- **Check:** $1 + \dfrac{4}{x - 1} = \dfrac{(x - 1) + 4}{x - 1} = \dfrac{x + 3}{x - 1} \checkmark$; $g(2.9) = \dfrac{5.9}{1.9} \approx 3.1$ and $g(3.1) = \dfrac{6.1}{2.1} \approx 2.9$ — the graph passes right through the gap at $(3, 3)$ $\checkmark$
+
+**Example C (three pieces; crossing the horizontal asymptote).** Sketch $h(x) = \dfrac{x}{x^2 - 4}$.
+
+[graph]
+x: -6 to 6
+y: -5 to 5
+size: small
+x = -2 [gray, dashed]
+x = 2 [gray, dashed]
+y = x/(x^2-4)
+point (0, 0)
+[/graph]
+
+- **Factor:** $h(x) = \dfrac{x}{(x - 2)(x + 2)}$; excluded $\pm 2$; no holes.
+- **Intercepts:** $x$-intercept $0$, which is also the $y$-intercept: the graph passes through the origin.
+- **Asymptotes:** vertical $x = 2$ and $x = -2$; degrees $1 < 2$, so horizontal $y = 0$.
+- **Sign chart:** points $-2$ (open), $0$ (closed), $2$ (open). $h(-3) = \dfrac{-3}{5} < 0$; $h(-1) = \dfrac{-1}{-3} > 0$; $h(1) = \dfrac{1}{-3} < 0$; $h(3) = \dfrac35 > 0$. Signs $-\ \mid\ +\ \mid\ -\ \mid\ +$.
+- **Sketch:** left piece below the axis, dropping to $-\infty$ at $x = -2$; middle piece from $+\infty$ down through the origin to $-\infty$ at $x = 2$ — it **crosses the horizontal asymptote** $y = 0$ at $(0, 0)$; right piece from $+\infty$ down toward $y = 0$ from above.
+- **Check:** $h(-x) = \dfrac{-x}{x^2 - 4} = -h(x)$, so the graph is symmetric about the origin, and the sketch is $\checkmark$; $h(10) = \dfrac{10}{96} \approx 0.10 > 0 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Guessing which way a piece goes at an asymptote.** $\dfrac{1}{(x - 2)^2}$ goes up on *both* sides of $x = 2$. Test a value on each side, or read the sign chart.
+- **Crossing the axis where there is no intercept.** The sign is constant between consecutive marked points; a curve that crosses the $x$-axis away from an intercept is wrong.
+- **Building the sign chart from the unsimplified form.** Cancel first, test with the simplified fraction, and put the hole on the curve where the canceled factor was zero.
+- **Treating the horizontal asymptote as untouchable.** It governs only the far left and right; Example C's middle piece runs through $y = 0$. Solve $f(x) = b$ to find crossings.
+[/box]
+
+Section 4. **Practice**
+
+Show the factored form, intercepts, asymptotes (and holes) and sign chart for each; sketch where asked.
+(a) For $f(x) = \dfrac{x + 1}{x - 2}$: find the intercepts, both asymptotes, and the sign chart.
+(b) Sketch $g(x) = \dfrac{4}{x^2 - 4}$.
+(c) Sketch $h(x) = \dfrac{x^2 - x - 6}{x^2 - 1}$, and find the point where its graph crosses its horizontal asymptote.
+(d) Describe the graph of $k(x) = \dfrac{x^2 - 2x - 3}{x - 3}$ exactly (what curve, and what is missing from it).
+(e) Use a sign chart to find the intervals on which the graph of $m(x) = \dfrac{(x + 4)(x - 1)}{(x - 2)(x + 1)}$ lies above the $x$-axis.
+(f) Write an equation for a rational function whose graph has vertical asymptotes $x = -1$ and $x = 2$, horizontal asymptote $y = 0$, an $x$-intercept at $1$, and $y$-intercept $\tfrac12$.
+(g) The graph of a rational function is shown, with its asymptotes dashed. Write its equation in the form $y = \dfrac{ax}{x - c}$.
+
+[graph]
+x: -4 to 9
+y: -6 to 8
+step: 2
+size: 1.4in
+x = 3 [gray, dashed]
+y = 2 [gray, dashed]
+y = 2x/(x-3)
+point (0, 0)
+point (1, -1)
+[/graph]
+
+(h) The concentration of a medicine in the blood $t$ hours after a dose is $c(t) = \dfrac{30t}{t^2 + 9}$ mg/L, $t \ge 0$. Find $c(1)$, $c(3)$ and $c(9)$; state the horizontal asymptote and its meaning for the patient; and find the two times when the concentration is $3$ mg/L.
+
+Answer Key
+
+4. (a) No common factors. $x$-intercept $-1$; $y$-intercept $-\tfrac12$; vertical asymptote $x = 2$; equal degrees, so $y = 1$. Chart points $-1$ (closed), $2$ (open): $f(-2) = \tfrac{-1}{-4} > 0$, $f(0) < 0$, $f(3) = 4 > 0$. **Answer:** $(-1, 0)$, $(0, -\tfrac12)$; $x = 2$, $y = 1$; signs $+$ on $(-\infty, -1)$, $-$ on $(-1, 2)$, $+$ on $(2, \infty)$
+  (b) $g(x) = \dfrac{4}{(x - 2)(x + 2)}$: no $x$-intercept; $y$-intercept $-1$; vertical asymptotes $x = \pm 2$; horizontal $y = 0$. Signs $g(-3) > 0$, $g(0) < 0$, $g(3) > 0$: $+ \mid - \mid +$. **Answer:** outer pieces above the axis, rising to $+\infty$ at $x = \pm 2$ and flattening to $y = 0$; the middle piece is an arch below the axis through $(0, -1)$, dropping to $-\infty$ at both asymptotes
+  (c) $h(x) = \dfrac{(x - 3)(x + 2)}{(x - 1)(x + 1)}$: $x$-intercepts $3$, $-2$; $y$-intercept $6$; vertical asymptotes $x = \pm 1$; horizontal $y = 1$. Signs at $-3, -1.5, 0, 2, 4$: $+ \mid - \mid + \mid - \mid +$. Crossing: $x^2 - x - 6 = x^2 - 1$ gives $x = -5$. **Answer:** crosses $y = 1$ at $(-5, 1)$; sketch below
+  (d) $k(x) = \dfrac{(x - 3)(x + 1)}{x - 3} = x + 1$ for $x \ne 3$. **Answer:** the line $y = x + 1$ with the point $(3, 4)$ removed (open circle); no asymptotes
+  (e) Points $-4$, $1$ (closed) and $-1$, $2$ (open). Tests: $m(-5) = \tfrac{6}{28} > 0$; $m(-2) = \tfrac{-6}{4} < 0$; $m(0) = \tfrac{-4}{-2} > 0$; $m(1.5) = \tfrac{2.75}{-1.25} < 0$; $m(3) = \tfrac{14}{4} > 0$. **Answer:** $(-\infty, -4)$, $(-1, 1)$ and $(2, \infty)$
+  (f) $y = \dfrac{a(x - 1)}{(x + 1)(x - 2)}$ has the right asymptotes and intercept (degree $1 < 2$ gives $y = 0$); $y$-intercept $\dfrac{a(-1)}{(1)(-2)} = \dfrac a2 = \dfrac12$, so $a = 1$. **Answer:** $y = \dfrac{x - 1}{(x + 1)(x - 2)} = \dfrac{x - 1}{x^2 - x - 2}$
+  (g) Vertical asymptote $x = 3$ gives $c = 3$; horizontal asymptote $y = 2 = \tfrac a1$ gives $a = 2$. **Answer:** $y = \dfrac{2x}{x - 3}$. Check: $x = 1$ gives $\tfrac{2}{-2} = -1$, the marked point $\checkmark$
+  (h) $c(1) = \tfrac{30}{10} = 3$, $c(3) = \tfrac{90}{18} = 5$, $c(9) = \tfrac{270}{90} = 3$ mg/L. Degrees $1 < 2$: asymptote $c = 0$ — the medicine is eventually cleared. $30t = 3(t^2 + 9)$ gives $t^2 - 10t + 9 = (t - 1)(t - 9) = 0$. **Answer:** $3$, $5$, $3$ mg/L; $c = 0$; $3$ mg/L at $t = 1$ h (rising) and $t = 9$ h (falling)
+  Sketch for (c):
+
+[graph]
+x: -7 to 6
+y: -6 to 8
+step: 2
+size: 1.3in
+x = -1 [gray, dashed]
+x = 1 [gray, dashed]
+y = 1 [gray, dashed]
+y = (x^2-x-6)/(x^2-1)
+point (-2, 0)
+point (3, 0)
+point (0, 6)
+point (-5, 1)
+[/graph]

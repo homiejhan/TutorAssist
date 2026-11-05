@@ -1,0 +1,145 @@
+PC.4.10 — Inverse Trigonometric Functions
+Precalculus · Unit 4: Trigonometric Functions · Blitzer-PC §4.7 · Stewart-PC §5.5 · Foerster-AT §13-9
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.4.10, map: precalculus, unit: 4, title: Inverse Trigonometric Functions, sources: Blitzer-PC §4.7 (pp. 613–621); Stewart-PC §5.5 (pp. 451–455); Foerster-AT §13-9 (pp. 767–770: relation vs. function notation); Larson-PWL §4.7, standards: AP Precalculus 3.9 Inverse Trigonometric Functions, prereqs: PC.4.8; A2.5.5, next: PC.4.11, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A function is **one-to-one** if no output comes from two different inputs — its graph passes the **horizontal line test**. Only a one-to-one function $f$ has an **inverse function** $f^{-1}$: if $(a, b)$ is on the graph of $f$, then $(b, a)$ is on the graph of $f^{-1}$, so the graph of $f^{-1}$ is the reflection of the graph of $f$ across the line $y = x$ (A2.5.5).
+
+Sine, cosine and tangent are periodic, so they are *not* one-to-one. We keep one piece of each graph — a **restricted domain** — on which it is one-to-one, and invert that piece.
+
+The **inverse sine function**, written $\sin^{-1}x$ or $\arcsin x$, is the inverse of $y = \sin x$ restricted to $-\frac{\pi}{2} \le x \le \frac{\pi}{2}$ (Blitzer). Likewise $\cos^{-1}x = \arccos x$ inverts cosine on $[0, \pi]$, and $\tan^{-1}x = \arctan x$ inverts tangent on $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$. The output is an angle (in radians), often called the **principal value**. Foerster draws a distinction the other books do not: his lowercase $\arcsin x$ is the many-valued *relation* (every angle whose sine is $x$), and the principal-value function gets a capital letter, $\text{Sin}^{-1}x$. This lesson follows Blitzer, Stewart and the AP exam, where lowercase $\sin^{-1}x$ is the function.
+
+The $-1$ is *not* an exponent: $\sin^{-1}x \ne \frac{1}{\sin x}$, which is $\csc x$ (Blitzer's "Great Question").
+[/box]
+
+[box: Key idea]
+**Read $\sin^{-1}x$ as "the angle in $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ whose sine is $x$."** In symbols (Blitzer),
+$$y = \sin^{-1}x \text{ means } \sin y = x, \text{ where } -\tfrac{\pi}{2} \le y \le \tfrac{\pi}{2} \text{ and } -1 \le x \le 1$$
+
+and the same pattern holds for the other two:
+[/box]
+
+| Function | Domain (inputs) | Range (output angles) | Where the angle lives |
+|:---:|:---:|:---:|:---:|
+| $y = \sin^{-1}x$ | $[-1, 1]$ | $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ | QI or QIV (right half of the circle) |
+| $y = \cos^{-1}x$ | $[-1, 1]$ | $[0, \pi]$ | QI or QII (upper half) |
+| $y = \tan^{-1}x$ | all real numbers | $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ | QI or QIV, never on the $y$-axis |
+
+[box: Key idea (continued)]
+Each restricted piece takes every possible value exactly once, and each contains the Quadrant I angles $\left[0, \frac{\pi}{2}\right]$. So a **positive** input always gives a Quadrant I angle; a **negative** input gives a Quadrant IV angle for $\sin^{-1}$ and $\tan^{-1}$ (a negative angle) but a Quadrant II angle for $\cos^{-1}$.
+
+**Finding an exact value** (Blitzer's steps):
+(1) Let $\theta = \sin^{-1}x$ (or $\cos^{-1}x$, $\tan^{-1}x$).
+(2) Rewrite it as $\sin\theta = x$, with $\theta$ in the function's range.
+(3) Find that $\theta$ on the unit circle (PC.4.3). If $x$ is outside the domain — $\sin^{-1}3$ — there is no value.
+
+**With a calculator**, use the $\text{SIN}^{-1}$, $\text{COS}^{-1}$, $\text{TAN}^{-1}$ keys in radian mode; an input outside $[-1, 1]$ for $\sin^{-1}$ or $\cos^{-1}$ gives an error.
+
+**Graphs** (reflections of the restricted pieces across $y = x$): $\sin^{-1}x$ rises from $\left(-1, -\frac{\pi}{2}\right)$ through $(0, 0)$ to $\left(1, \frac{\pi}{2}\right)$; $\cos^{-1}x$ *falls* from $(-1, \pi)$ through $\left(0, \frac{\pi}{2}\right)$ to $(1, 0)$; $\tan^{-1}x$ rises through $(0, 0)$, and tangent's vertical asymptotes $x = \pm\frac{\pi}{2}$ become its **horizontal asymptotes** $y = \pm\frac{\pi}{2}$.
+[/box]
+
+[graph]
+title: y = arcsin x
+x: -2 to 2
+y: -2 to 2
+size: 1.9in
+y = arcsin(x) for -1 <= x <= 1
+points (-1, -pi/2) (0, 0) (1, pi/2)
+[/graph]
+
+[graph]
+title: y = arccos x
+x: -2 to 2
+y: -0.5 to 3.5
+size: 1.9in
+y = arccos(x) for -1 <= x <= 1 [red]
+points (-1, pi) (0, pi/2) (1, 0)
+[/graph]
+
+[graph]
+title: y = arctan x
+x: -6 to 6
+y: -2 to 2
+xstep: 2
+size: 2.2in
+y = arctan(x) [green]
+y = pi/2 [gray, dashed]
+y = -pi/2 [gray, dashed]
+[/graph]
+
+[box gold: The answer must lie in the range]
+$\cos\left(-\frac{2\pi}{3}\right) = -\frac{1}{2}$ too, but $\cos^{-1}\left(-\frac{1}{2}\right) = \frac{2\pi}{3}$: only angles in $[0, \pi]$ count. Check every inverse-trig answer against the range in the table.
+[/box]
+
+[box gray: Connections]
+Builds on PC.4.8 Graphs of Tangent and Cotangent and PC.4.5 (the graphs being restricted) and A2.5.5 Inverse Functions (one-to-one, reflection in $y = x$). Leads to PC.4.11 Compositions with Inverse Trigonometric Functions and to PC.5.3 Solving Basic Trigonometric Equations, where $\sin^{-1}$ gives the first solution and symmetry gives the rest.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (inverse sine).** Find the exact value, if it exists: (i) $\sin^{-1}\frac{\sqrt{3}}{2}$; (ii) $\sin^{-1}\left(-\frac{\sqrt{2}}{2}\right)$; (iii) $\sin^{-1}2$.
+- **(i)** Let $\theta = \sin^{-1}\frac{\sqrt{3}}{2}$, so $\sin\theta = \frac{\sqrt{3}}{2}$ with $-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}$. The unit circle gives $\theta = \frac{\pi}{3}$.
+- **(ii)** $\sin\theta = -\frac{\sqrt{2}}{2}$ with $\theta$ in $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$: a Quadrant IV angle, $\theta = -\frac{\pi}{4}$ (not $\frac{5\pi}{4}$ or $\frac{7\pi}{4}$, which are outside the range).
+- **(iii)** $2$ is not in the domain $[-1, 1]$; no angle has sine $2$. **No value.**
+- **Check:** $\sin\left(-\frac{\pi}{4}\right) = -\frac{\sqrt{2}}{2}$ and $-\frac{\pi}{4}$ is in $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ ✓
+
+**Example B (inverse cosine and negative inputs).** Find (i) $\cos^{-1}\left(-\frac{1}{2}\right)$, (ii) $\cos^{-1}0$, (iii) $\cos^{-1}\left(-\frac{\sqrt{3}}{2}\right)$.
+- **(i)** $\cos\theta = -\frac{1}{2}$ with $0 \le \theta \le \pi$: the negative $x$-coordinate puts $\theta$ in Quadrant II, reference angle $\frac{\pi}{3}$, so $\theta = \pi - \frac{\pi}{3} = \frac{2\pi}{3}$.
+- **(ii)** $\cos\theta = 0$ on $[0, \pi]$: $\theta = \frac{\pi}{2}$.
+- **(iii)** Quadrant II with reference angle $\frac{\pi}{6}$: $\theta = \frac{5\pi}{6}$.
+- **Check:** $\cos\frac{5\pi}{6} = -\frac{\sqrt{3}}{2}$ and $\frac{5\pi}{6}$ is in $[0, \pi]$ ✓
+
+**Example C (inverse tangent and the calculator).** (i) Find $\tan^{-1}\left(-\sqrt{3}\right)$ and $\tan^{-1}1$ exactly. (ii) To four decimal places, find $\sin^{-1}0.3$, $\cos^{-1}(-0.85)$ and $\tan^{-1}12$.
+- **(i)** $\tan\theta = -\sqrt{3}$ with $-\frac{\pi}{2} < \theta < \frac{\pi}{2}$: $\theta = -\frac{\pi}{3}$. And $\tan^{-1}1 = \frac{\pi}{4}$.
+- **(ii) Radian mode:** $\sin^{-1}0.3 \approx 0.3047$; $\cos^{-1}(-0.85) \approx 2.5868$; $\tan^{-1}12 \approx 1.4877$.
+- **Reasonable?** $\cos^{-1}$ of a negative number is between $\frac{\pi}{2} \approx 1.571$ and $\pi \approx 3.142$ ✓; $\tan^{-1}12$ is just under $\frac{\pi}{2}$, since $12$ is a steep slope ✓
+- **Check:** $\sin 0.3047 \approx 0.3000$ and $\tan 1.4877 \approx 12.0$ ✓
+
+**Example D (domain and range of a transformation).** Find the domain and range of $y = 2\sin^{-1}\frac{x}{3}$ and of $y = \tan^{-1}x + \frac{\pi}{2}$.
+- **$2\sin^{-1}\frac{x}{3}$:** the input must satisfy $-1 \le \frac{x}{3} \le 1$, so the domain is $[-3, 3]$. The outputs of $\sin^{-1}$ fill $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$; doubling gives the range $[-\pi, \pi]$.
+- **$\tan^{-1}x + \frac{\pi}{2}$:** domain all real numbers; range $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ shifted up $\frac{\pi}{2}$: $(0, \pi)$, with horizontal asymptotes $y = 0$ and $y = \pi$.
+- **Check:** at $x = 3$, $2\sin^{-1}1 = 2 \cdot \frac{\pi}{2} = \pi$, the top of the range ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading $\sin^{-1}x$ as $\frac{1}{\sin x}$.** The reciprocal is $\csc x = (\sin x)^{-1}$; $\sin^{-1}x$ is an angle.
+- **An angle outside the range.** $\sin^{-1}\left(-\frac{1}{2}\right) = -\frac{\pi}{6}$, not $\frac{7\pi}{6}$ or $\frac{11\pi}{6}$; $\cos^{-1}\left(-\frac{1}{2}\right) = \frac{2\pi}{3}$, not $-\frac{\pi}{3}$.
+- **Mixing up the ranges.** Sine and tangent use the right half of the circle ($-\frac{\pi}{2}$ to $\frac{\pi}{2}$); cosine uses the upper half ($0$ to $\pi$), so $\cos^{-1}$ is never negative.
+- **Evaluating outside the domain.** $\sin^{-1}1.2$ and $\cos^{-1}(-3)$ do not exist; $\tan^{-1}$ accepts every real number.
+- **Degree mode.** In degree mode $\sin^{-1}0.5$ shows $30$; in radians it is $\frac{\pi}{6} \approx 0.5236$.
+[/box]
+
+Section 4. **Practice**
+
+(a) Find the exact value: $\sin^{-1}\frac{\sqrt{2}}{2}$, $\sin^{-1}(-1)$, $\cos^{-1}\frac{\sqrt{2}}{2}$, $\cos^{-1}(-1)$, $\tan^{-1}(-1)$, $\tan^{-1}\frac{\sqrt{3}}{3}$.
+(b) Find the exact value: $\arccos\left(-\frac{\sqrt{2}}{2}\right)$, $\arcsin\left(-\frac{\sqrt{3}}{2}\right)$, $\arctan 0$, $\arccos\frac{1}{2}$.
+(c) Which of these exist? Give the value (to four decimal places) of each one that does: $\sin^{-1}(-1.3)$; $\cos^{-1}\left(-\frac{\pi}{4}\right)$; $\tan^{-1}50$.
+(d) To four decimal places: $\sin^{-1}0.62$, $\cos^{-1}(-0.4)$, $\tan^{-1}(-7.5)$.
+(e) $\cos\frac{5\pi}{3} = \frac{1}{2}$. Explain why $\cos^{-1}\frac{1}{2}$ is $\frac{\pi}{3}$ and not $\frac{5\pi}{3}$.
+(f) Give the domain and range of $y = 3\cos^{-1}x$, $y = \sin^{-1}2x$ and $y = \tan^{-1}x - \frac{\pi}{2}$.
+(g) Cosine is also one-to-one on $[\pi, 2\pi]$. Sketch the inverse of cosine restricted to $[\pi, 2\pi]$ by reflecting that piece across $y = x$. Label the endpoints and the point where $x = 0$, and give the range. Is this inverse increasing or decreasing?
+(h) A wheelchair ramp rises $1.2$ m over a horizontal run of $14$ m. Find its angle of incline in radians and in degrees. Building codes allow a slope of at most $1$ to $12$; find that angle and decide whether the ramp meets the code.
+
+Answer Key
+
+4. (a) $\frac{\pi}{4}$; $-\frac{\pi}{2}$; $\frac{\pi}{4}$; $\pi$; $-\frac{\pi}{4}$; $\frac{\pi}{6}$ (each lies in its function's range).
+  (b) $\frac{3\pi}{4}$ (QII, reference $\frac{\pi}{4}$); $-\frac{\pi}{3}$ (QIV); $0$; $\frac{\pi}{3}$.
+  (c) $\sin^{-1}(-1.3)$ does not exist ($-1.3 < -1$). $-\frac{\pi}{4} \approx -0.7854$ is inside $[-1, 1]$, so $\cos^{-1}\left(-\frac{\pi}{4}\right) \approx 2.4741$. $\tan^{-1}50 \approx 1.5508$.
+  (d) $\sin^{-1}0.62 \approx 0.6687$; $\cos^{-1}(-0.4) \approx 1.9823$; $\tan^{-1}(-7.5) \approx -1.4382$.
+  (e) $\cos^{-1}$ returns only angles in $[0, \pi]$; $\frac{5\pi}{3}$ is outside that range, and the only angle in $[0, \pi]$ with cosine $\frac{1}{2}$ is $\frac{\pi}{3}$.
+  (f) $3\cos^{-1}x$: domain $[-1, 1]$, range $[0, 3\pi]$. $\sin^{-1}2x$: $-1 \le 2x \le 1$, domain $\left[-\frac{1}{2}, \frac{1}{2}\right]$, range $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$. $\tan^{-1}x - \frac{\pi}{2}$: domain all reals, range $(-\pi, 0)$.
+  (g) On $[\pi, 2\pi]$ cosine rises through $(\pi, -1)$, $\left(\frac{3\pi}{2}, 0\right)$, $(2\pi, 1)$; swapping coordinates gives $(-1, \pi)$, $\left(0, \frac{3\pi}{2}\right)$, $(1, 2\pi)$. Domain $[-1, 1]$, range $[\pi, 2\pi]$. **Increasing** on $[-1, 1]$, because the restricted cosine increases (unlike $\cos^{-1}x$, which inverts the decreasing piece on $[0, \pi]$).
+
+[graph]
+x: -2 to 2
+y: 0 to 7
+size: 1.6in
+y = 2pi - arccos(x) for -1 <= x <= 1 [navy]
+points (-1, pi) (0, 3pi/2) (1, 2pi)
+[/graph]
+
+  (h) $\theta = \tan^{-1}\frac{1.2}{14} \approx 0.0855$ rad $\approx 4.90°$. The code limit is $\tan^{-1}\frac{1}{12} \approx 0.0831$ rad $\approx 4.76°$. **Answer:** the ramp is slightly too steep ($\frac{1.2}{14} \approx 0.0857 > \frac{1}{12} \approx 0.0833$), so it does not meet the code.

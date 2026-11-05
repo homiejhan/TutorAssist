@@ -1,0 +1,86 @@
+A2.3.4 — Operations with Complex Numbers
+Algebra II · Unit 3: Quadratic Functions and Complex Numbers · Foerster-AT §10-2 · Foerster-AT §5-4 · Blakely-ACA §8.6 · Stewart-PC §1.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.3.4, map: algebra-2, unit: 3, title: Operations with Complex Numbers, sources: Foerster-AT §10-2 (pp. 515–522); Foerster-AT §5-4 (pp. 190–191); Blakely-ACA §8.6; Stewart-PC §1.6, standards: TEKS 2A.7A, prereqs: A2.3.3, next: A2.3.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **complex number** is a number of the form $a + bi$, where the real number $a$ is its **real part**, the real number $b$ is its **imaginary part**, and $i = \sqrt{-1}$ (Foerster's definition). Written with the real part first, $a + bi$ is in **standard form** (Blakely, Stewart). Every real number is a complex number with $b = 0$, and every imaginary number $bi$ is one with $a = 0$. The numbers $a + bi$ and $a - bi$ are **complex conjugates** of each other: same real part, opposite imaginary part. Complex numbers can be plotted on the **complex number plane** — real part across, imaginary part up — which is why the real numbers and the imaginary numbers are both subsets of the complex numbers. Two complex numbers are **equal** if and only if their real parts are equal and their imaginary parts are equal (Stewart).
+[/box]
+
+[box: Key idea]
+Complex numbers behave just like linear binomials in $i$; the only extra fact is $i^2 = -1$. Every answer is put back into standard form $a + bi$.
+(1) **Add or subtract:** combine the real parts and combine the imaginary parts, as with like terms: $(a + bi) + (c + di) = (a + c) + (b + d)i$. When subtracting, distribute the minus sign to both parts.
+(2) **Multiply:** multiply each term of one binomial by each term of the other (FOIL), replace $i^2$ by $-1$, and combine.
+(3) **Product of conjugates** (Foerster's conclusion): the middle terms cancel and the product is a real number:
+$$(a + bi)(a - bi) = a^2 + b^2$$
+(4) **Divide:** a quotient is simplified exactly like a radical denominator is rationalized — multiply by a "clever form of 1", the conjugate of the denominator over itself. The denominator becomes the real number $a^2 + b^2$; then split into real and imaginary parts.
+(5) **Equal complex numbers:** to solve $a + bi = c + di$ for unknowns, set real parts equal and imaginary parts equal — two ordinary equations.
+[/box]
+
+[box gold: Standard form before anything else]
+A square root of a negative must be written as $i\sqrt{\;}$ *before* you add, multiply or divide: $(3 + \sqrt{-16})(3 - \sqrt{-16}) = (3 + 4i)(3 - 4i) = 25$. And a finished answer has one real part and one imaginary part — never a leftover $i^2$, never an $i$ in a denominator.
+[/box]
+
+[box gray: Connections]
+Builds on A2.3.3 Imaginary Numbers and Powers of $i$, binomial multiplication and rationalizing denominators (A1.10.1). Leads to A2.3.5 Solving Quadratic Equations with Complex Solutions (checking a complex root by substitution) and A2.3.6 Writing Quadratic Equations from Their Roots, where conjugate pairs multiply to a real quadratic.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (sum, difference, product).** Let $z_1 = 3 - 5i$ and $z_2 = -2 + 7i$. Find $z_1 + z_2$, $z_1 - z_2$ and $z_1 z_2$.
+- **Sum:** $(3 - 5i) + (-2 + 7i) = (3 - 2) + (-5 + 7)i = 1 + 2i$.
+- **Difference:** $(3 - 5i) - (-2 + 7i) = 3 - 5i + 2 - 7i = 5 - 12i$.
+- **Product:** $(3 - 5i)(-2 + 7i) = -6 + 21i + 10i - 35i^2 = -6 + 31i + 35 = 29 + 31i$.
+- **Check the sum and difference:** adding them gives $(1 + 2i) + (5 - 12i) = 6 - 10i = 2z_1$ ✓. The product is checked by division in Example C.
+
+**Example B (squares and conjugates).** Simplify $(4 - 3i)^2$, $(6 + 5i)(6 - 5i)$ and $\dfrac{7}{2i}$.
+- **Square the binomial:** $(4 - 3i)^2 = 16 - 24i + 9i^2 = 16 - 24i - 9 = 7 - 24i$.
+- **Conjugate product:** $(6 + 5i)(6 - 5i) = 36 - 25i^2 = 36 + 25 = 61$, a real number, as $a^2 + b^2$ predicts.
+- **Divide by a pure imaginary:** the conjugate of $2i$ is $-2i$: $\dfrac{7}{2i} \cdot \dfrac{-2i}{-2i} = \dfrac{-14i}{-4i^2} = \dfrac{-14i}{4} = -\dfrac{7}{2}i$.
+- **Check:** $2i \cdot \left(-\tfrac{7}{2}i\right) = -7i^2 = 7$ ✓; and $\dfrac{7 - 24i}{4 - 3i} = \dfrac{(7 - 24i)(4 + 3i)}{25} = \dfrac{28 + 21i - 96i - 72i^2}{25} = \dfrac{100 - 75i}{25} = 4 - 3i$ ✓.
+
+**Example C (division).** Simplify $\dfrac{2 + 5i}{3 + i}$ and $\dfrac{29 + 31i}{3 - 5i}$.
+- **Multiply by the conjugate over itself:** $\dfrac{2 + 5i}{3 + i} \cdot \dfrac{3 - i}{3 - i} = \dfrac{6 - 2i + 15i - 5i^2}{9 + 1} = \dfrac{11 + 13i}{10}$.
+- **Standard form:** $\dfrac{11}{10} + \dfrac{13}{10}i$.
+- **Second quotient:** $\dfrac{29 + 31i}{3 - 5i} \cdot \dfrac{3 + 5i}{3 + 5i} = \dfrac{87 + 145i + 93i + 155i^2}{9 + 25} = \dfrac{-68 + 238i}{34} = -2 + 7i$.
+- **Check:** this is $z_2$ from Example A, so $z_1 z_2 = 29 + 31i$ was right ✓. For the first, $(3 + i)\left(\tfrac{11}{10} + \tfrac{13}{10}i\right) = \tfrac{33 + 39i + 11i + 13i^2}{10} = \tfrac{20 + 50i}{10} = 2 + 5i$ ✓.
+
+**Example D (equal complex numbers).** Find real numbers $x$ and $y$ such that $(x + 2i)(3 - i) = 17 + yi$.
+- **Expand the left side:** $3x - xi + 6i - 2i^2 = (3x + 2) + (6 - x)i$.
+- **Match parts:** real parts: $3x + 2 = 17$, so $x = 5$. Imaginary parts: $6 - x = y$, so $y = 1$.
+- **Check:** $(5 + 2i)(3 - i) = 15 - 5i + 6i - 2i^2 = 17 + i$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Leaving $i^2$ in the answer.** $(2 + 3i)(4 - i) = 8 + 10i - 3i^2$ is unfinished; $-3i^2 = +3$, so the product is $11 + 10i$.
+- **Conjugate with the wrong sign.** The conjugate of $3 - 5i$ is $3 + 5i$ — only the imaginary part changes sign. Flipping the real part too gives $-3 + 5i$, and the denominator will not become real.
+- **Forgetting to multiply the numerator as well.** The conjugate goes on top *and* bottom; it is a form of $1$. Multiplying only the denominator changes the value.
+- **Subtracting only the first term.** $(4 + i) - (7 - 3i) = 4 + i - 7 + 3i = -3 + 4i$; the sign distributes to the $-3i$ as well.
+- **Multiplying square roots of negatives before converting.** $\sqrt{-16}\cdot\sqrt{-16} = (4i)(4i) = -16$, not $16$ (A2.3.3).
+[/box]
+
+Section 4. **Practice**
+
+Perform each operation and write the result in standard form $a + bi$.
+(a) $(5 - 2i) + (-3 + 6i)$
+(b) $(6 + 2i) - (9 - 5i)$
+(c) $3i(2 - 5i)$
+(d) $(3 + 2i)(5 - i)$
+(e) $(5 - 2i)^2$
+(f) $(2 + \sqrt{-25})(2 - \sqrt{-25})$
+(g) $\dfrac{1 + 3i}{2 - i}$
+(h) Find real numbers $x$ and $y$ such that $(x - 3) + 2yi = 4 + (y + 5)i$.
+
+Answer Key
+
+4. (a) $(5 - 3) + (-2 + 6)i = 2 + 4i$
+  (b) $6 + 2i - 9 + 5i = -3 + 7i$
+  (c) $6i - 15i^2 = 6i + 15 = 15 + 6i$
+  (d) $15 - 3i + 10i - 2i^2 = 15 + 7i + 2 = 17 + 7i$. Check: $\frac{17 + 7i}{5 - i} \cdot \frac{5 + i}{5 + i} = \frac{85 + 17i + 35i + 7i^2}{26} = \frac{78 + 52i}{26} = 3 + 2i$ ✓
+  (e) $25 - 20i + 4i^2 = 25 - 20i - 4 = 21 - 20i$
+  (f) Convert first: $(2 + 5i)(2 - 5i) = 4 + 25 = 29 = 29 + 0i$
+  (g) $\frac{1 + 3i}{2 - i} \cdot \frac{2 + i}{2 + i} = \frac{2 + i + 6i + 3i^2}{4 + 1} = \frac{-1 + 7i}{5}$. **Answer:** $-\frac{1}{5} + \frac{7}{5}i$. Check: $(2 - i)\left(-\frac{1}{5} + \frac{7}{5}i\right) = \frac{-2 + 14i + i - 7i^2}{5} = \frac{5 + 15i}{5} = 1 + 3i$ ✓
+  (h) Real parts: $x - 3 = 4$, so $x = 7$. Imaginary parts: $2y = y + 5$, so $y = 5$. **Answer:** $x = 7$, $y = 5$. Check: $(7 - 3) + 10i = 4 + 10i$ and $4 + (5 + 5)i = 4 + 10i$ ✓

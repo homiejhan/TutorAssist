@@ -1,0 +1,202 @@
+GE.11.4 — Inscribed Angles
+Geometry · Unit 11: Circles · Jacobs-Geo Ch. 12 L. 4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.11.4, map: geometry, unit: 11, title: Inscribed Angles, sources: Jacobs-Geo Ch. 12 L. 4 (pp. 504–506: Theorem 63 and its corollaries; exercises p. 507: the angle formed by a tangent and a chord), standards: SAT S19 Circles; TEKS G.12A; CCSS G-C.2, prereqs: GE.11.3; GE.5.4, next: GE.11.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Definition.** An **inscribed angle** is an angle whose vertex is on a circle, with each of the angle's sides intersecting the circle in another point.
+
+An inscribed angle splits the circle into two arcs. The arc between its sides is the arc it **intercepts**; the other arc, which contains the vertex, is the arc it is **inscribed in** (Jacobs). For $\angle BAC$ with $A$, $B$, $C$ on the circle, the angle intercepts $\overset{\frown}{BC}$ and is inscribed in $\overset{\frown}{BAC}$.
+
+A **tangent–chord angle** is formed by a tangent and a chord drawn from the point of contact. It intercepts the arc that lies inside it.
+
+Recall: a central angle has its vertex at the center, and it equals its arc (GE.11.3).
+[/box]
+
+[box: Key idea]
+A central angle and an inscribed angle that cut off the same arc are not equal — the inscribed angle, standing farther back on the far side of the circle, is smaller. It is exactly half.
+
+**Theorem 63.** An inscribed angle is equal in measure to half its intercepted arc.
+
+*Why (center on a side of the angle):* let $\angle P$ intercept $\overset{\frown}{AB}$ with $\overline{PB}$ a diameter through $O$. Then $OA = OP$ (radii), so $\angle PAO = \angle P$. The central angle $\angle AOB$ is an exterior angle of $\triangle AOP$, so $\angle AOB = \angle P + \angle PAO = 2\angle P$. Hence $\angle P = \frac{1}{2}\angle AOB = \frac{1}{2} m\overset{\frown}{AB}$. If the center is inside or outside the angle, draw the diameter through $P$ and add or subtract two angles of this kind.
+
+**Corollary 1 to Theorem 63.** Inscribed angles that intercept the same arc are equal.
+
+**Corollary 2 to Theorem 63.** An angle inscribed in a semicircle is a right angle. (It intercepts a $180°$ arc.)
+
+**Tangent–chord angle** (Jacobs develops it in the exercises): an angle formed by a tangent and a chord drawn from the point of contact is equal in measure to half its intercepted arc.
+
+*Why:* draw diameter $\overline{AB}$ from the point of contact $A$. The tangent makes a right angle with it (Theorem 59), and $90° = \frac{1}{2}(180°)$. For chord $AC$, $\angle CAT = 90° - \angle BAC = \frac{1}{2}(180°) - \frac{1}{2} m\overset{\frown}{BC} = \frac{1}{2} m\overset{\frown}{CA}$, the arc inside the angle.
+$$\text{inscribed angle} = \tfrac{1}{2} \text{ intercepted arc} \qquad \text{intercepted arc} = 2 \times \text{inscribed angle}$$
+
+To find an inscribed angle or its arc:
+(1) Check that the vertex is **on** the circle (if it is at the center, the angle equals its arc).
+(2) Find the intercepted arc: the arc between the angle's sides, on the side away from the vertex.
+(3) Halve the arc to get the angle, or double the angle to get the arc. Angles that intercept the same arc are equal.
+[/box]
+
+[figure]
+size: small
+circle O radius 3
+point A from O 3 at 20
+point B from O 3 at 120
+point P from O 3 at 250
+arc O radius 3 from 20 to 120 [red, thick]
+segment O A
+segment O B
+segment P A
+segment P B
+angle AOB 100°
+angle APB 50°
+[/figure]
+
+[figure]
+size: small
+circle O radius 3 [nocenter]
+point A from O 3 at 20
+point B from O 3 at 120
+point P from O 3 at 200
+point Q from O 3 at 250
+point R from O 3 at 300
+arc O radius 3 from 20 to 120 [red, thick]
+segment P A
+segment P B
+segment Q A
+segment Q B
+segment R A
+segment R B
+angle APB [arcs: 1]
+angle AQB [arcs: 1]
+angle ARB [arcs: 1]
+[/figure]
+
+[figure]
+size: small
+circle O radius 3
+point A from O 3 at 180
+point B from O 3 at 0
+point C from O 3 at 130
+segment A B
+segment C A
+segment C B
+right angle ACB
+[/figure]
+
+[figure]
+size: small
+circle O radius 3 [nocenter]
+point A from O 3 at 270
+point C from O 3 at 38
+point T (4, -3)
+point U (-4, -3) [hidden]
+line U T
+segment A C
+arc O radius 3 from 270 to 398 [red, thick]
+angle CAT 64°
+[/figure]
+
+From left: Theorem 63 (inscribed $50°$, central $100°$, arc $100°$); Corollary 1 (three equal angles on one arc); Corollary 2 (a right angle in a semicircle); a tangent–chord angle of $64°$ on a $128°$ arc (red).
+
+[box gold: Find the intercepted arc first]
+The intercepted arc is the one *between the sides* of the angle — usually on the far side of the circle from the vertex, not the arc next to the vertex.
+[/box]
+
+[box gray: Connections]
+Builds on GE.11.3 Central Angles and Arcs and GE.5.4 The Triangle Angle Sum Theorem (the exterior-angle step of the proof).
+
+Leads to GE.11.5 Secant and Tangent Angles, GE.11.6 Segment Lengths in Circles (whose proofs use equal inscribed angles) and GE.12.2 Cyclic Quadrilaterals.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (angle from arc, and arc from angle).** In circle $O$, inscribed $\angle ABC$ intercepts $\overset{\frown}{AC}$, and $m\overset{\frown}{AC} = 84°$. Find $\angle ABC$, central $\angle AOC$, and inscribed $\angle ADC$ for a point $D$ on the same arc as $B$.
+
+[figure]
+size: small
+circle O radius 3
+point A from O 3 at 300
+point C from O 3 at 24
+point B from O 3 at 150
+point D from O 3 at 210
+segment B A
+segment B C
+segment D A
+segment D C
+segment O A
+segment O C
+angle ABC $x$
+angle AOC 84°
+[/figure]
+
+- **Theorem 63:** $\angle ABC = \frac{1}{2}(84°) = 42°$.
+- **Central angle:** $\angle AOC = m\overset{\frown}{AC} = 84°$ — twice the inscribed angle.
+- **Corollary 1:** $\angle ADC$ intercepts the same arc, so $\angle ADC = 42°$.
+- **Check:** central $= 2 \times$ inscribed on the same arc: $84 = 2(42)$ ✓.
+
+**Example B (a semicircle).** $\overline{AB}$ is a diameter of circle $O$, $C$ is on the circle and $\angle CAB = 35°$. Find $\angle ACB$, $\angle ABC$, $m\overset{\frown}{BC}$ and $m\overset{\frown}{AC}$.
+- **Corollary 2:** $\angle ACB$ is inscribed in a semicircle, so $\angle ACB = 90°$.
+- **Angle sum:** $\angle ABC = 180° - 90° - 35° = 55°$.
+- **Arcs (double the angles):** $\angle CAB$ intercepts $\overset{\frown}{BC}$, so $m\overset{\frown}{BC} = 70°$; $\angle ABC$ intercepts $\overset{\frown}{AC}$, so $m\overset{\frown}{AC} = 110°$.
+- **Check:** $\overset{\frown}{AC}$ and $\overset{\frown}{CB}$ together make a semicircle: $110° + 70° = 180°$ ✓.
+
+**Example C (two angles on one arc).** $\angle ADB = (3x + 4)°$ and $\angle ACB = (5x - 18)°$ are inscribed angles that intercept $\overset{\frown}{AB}$. Find $x$, the angles and $m\overset{\frown}{AB}$.
+- **Corollary 1:** $3x + 4 = 5x - 18$, so $2x = 22$ and $x = 11$.
+- **Angles:** $3(11) + 4 = 37°$ each.
+- **Arc:** $m\overset{\frown}{AB} = 2(37°) = 74°$.
+- **Check:** $5(11) - 18 = 37$ ✓.
+
+**Example D (a tangent–chord angle).** Line $\overleftrightarrow{AT}$ is tangent to circle $O$ at $A$, and chord $\overline{AC}$ cuts off $m\overset{\frown}{AC} = 128°$ inside $\angle CAT$. Find $\angle CAT$, and the inscribed angle $\angle ABC$ for a point $B$ on the other arc.
+
+[figure]
+size: 2.3in
+circle O radius 3 [nocenter]
+point A from O 3 at 270
+point C from O 3 at 38
+point B from O 3 at 160
+point T (4, -3)
+point U (-4, -3) [hidden]
+line U T
+segment A C
+segment B A
+segment B C
+angle CAT $y$
+angle ABC $z$
+[/figure]
+
+- **Tangent–chord angle:** $\angle CAT = \frac{1}{2}(128°) = 64°$.
+- **Inscribed angle:** $\angle ABC$ also intercepts $\overset{\frown}{AC}$, so $\angle ABC = \frac{1}{2}(128°) = 64°$.
+- **Check:** the diameter from $A$ makes $90°$ with the tangent and cuts off a $180°$ arc on $C$'s side; $C$ is $180° - 128° = 52°$ short of its far end, so the chord makes $\frac{1}{2}(52°) = 26°$ with the diameter, and $90° - 26° = 64°$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Setting an inscribed angle equal to its arc.** Only a *central* angle equals its arc. An inscribed angle is half; in Example A, $\angle ABC = 42°$, not $84°$.
+- **Halving the wrong arc.** The intercepted arc lies between the sides, away from the vertex. Halving the other arc (the one the angle is inscribed in) gives $180°$ minus the right answer.
+- **Using Corollary 2 without a diameter.** The right angle comes only from an angle whose sides end at the endpoints of a *diameter*.
+- **Doubling when you should halve.** Arc $= 2 \times$ angle; angle $= \frac{1}{2} \times$ arc. Say which one you know.
+- **Treating a tangent–chord angle as a central angle.** Its vertex is on the circle, so it is half its arc, like an inscribed angle.
+[/box]
+
+Section 4. **Practice**
+
+(a) An inscribed angle intercepts an arc of $110°$. Find the angle.
+(b) An inscribed angle measures $38°$. Find its intercepted arc.
+(c) In circle $O$, central $\angle AOB = 130°$. Find inscribed $\angle APB$ for a point $P$ on the major arc, and inscribed $\angle AQB$ for a point $Q$ on the minor arc $\overset{\frown}{AB}$.
+(d) $\overline{AB}$ is a diameter of a circle and $C$ is on the circle with $AC = 6$ and $BC = 8$. Find $\angle ACB$, $AB$ and the radius.
+(e) $\angle ABD = (2y + 10)°$ and $\angle ACD = (4y - 20)°$ are inscribed angles that intercept $\overset{\frown}{AD}$. Find $y$ and the angles.
+(f) A tangent at $P$ and chord $\overline{PQ}$ form a $72°$ angle. Find the intercepted arc $\overset{\frown}{PQ}$ and the measure of the other arc with endpoints $P$ and $Q$.
+(g) $\triangle ABC$ is inscribed in a circle with $m\overset{\frown}{AB} = 100°$ and $m\overset{\frown}{BC} = 150°$ (arcs not containing the third vertex). Find the three angles of the triangle.
+(h) A security camera with a $70°$ field of view is mounted on the wall of a circular room, and the two edges of its view meet the wall again at points $X$ and $Y$. What is the measure of $\overset{\frown}{XY}$ that it sees? A second camera elsewhere on the wall must see exactly the same arc; what viewing angle does it need?
+
+Answer Key
+
+4. (a) $\frac{1}{2}(110°) = 55°$.
+  (b) $2(38°) = 76°$.
+  (c) $\angle APB$ intercepts minor arc $\overset{\frown}{AB} = 130°$: $\angle APB = 65°$. $\angle AQB$ intercepts the major arc, $360° - 130° = 230°$: $\angle AQB = 115°$. (They add to $180°$.)
+  (d) Corollary 2: $\angle ACB = 90°$. $AB = \sqrt{6^2 + 8^2} = 10$, so the radius is $5$.
+  (e) Corollary 1: $2y + 10 = 4y - 20$, so $y = 15$ and each angle is $40°$.
+  (f) Tangent–chord angle: $m\overset{\frown}{PQ} = 2(72°) = 144°$. The other arc is $360° - 144° = 216°$.
+  (g) $m\overset{\frown}{CA} = 360° - 100° - 150° = 110°$. Each angle is half the arc opposite it: $\angle C = 50°$, $\angle A = 75°$, $\angle B = 55°$. Check: $50 + 75 + 55 = 180$ ✓.
+  (h) The camera's angle is an inscribed angle: $m\overset{\frown}{XY} = 2(70°) = 140°$. By Corollary 1, any camera on the wall (on the same side of $\overline{XY}$) that sees exactly $X$ to $Y$ has a $70°$ angle. **Answer:** $140°$; $70°$.

@@ -73,7 +73,11 @@ bx + c`) still resolve; rewrite them in the new form when you next write that li
 
 ## Where lesson content comes from
 
-The map says *what* to teach and in what order; the textbook still says *how*. For each
+The map says *what* to teach and in what order; the topic's lesson in `database/` and the
+textbook say *how*. Every default-map topic has a lesson named by its ID (`lesson ID` prints
+its path and the printed textbook pages it was written from): read it first — its Key ideas,
+worked examples, common mistakes and practice types are the starting point for the topic's
+worksheet — then check it against the textbook section. For each
 topic, `topic ID` lists the linked sections and their PDF start pages, the map's preferred
 books first. Pick the section by: the student's `textbook` book first, then the `books.json`
 → `subjectDefaults` row for their subject if the tutor set one, otherwise the first section
@@ -85,7 +89,8 @@ A topic with **no** linked section in any uploaded book (e.g. pre-algebra arithm
 AP-only Precalculus topics, all of AP Physics 1 for now) is still taught: write from the
 topic's `summary` and standard practice, apply the Verification Standard in full, and say in
 **Needs your input** — one line per run, listing those topics — that no uploaded textbook
-covers them yet (so the tutor can upload one).
+covers them yet (so the tutor can upload one). Its lesson in `database/` (written from the
+course framework) is then the reference to teach from.
 
 ## Writing a map (syllabus maps — Workflow C)
 

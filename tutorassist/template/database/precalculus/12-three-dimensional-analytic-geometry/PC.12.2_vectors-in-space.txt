@@ -1,0 +1,112 @@
+PC.12.2 — Vectors in Space
+Precalculus · Unit 12: Three-Dimensional Analytic Geometry · Larson-PWL §10.2 · Stewart-ET §12.2 · Stewart-ET §12.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.12.2, map: precalculus, unit: 12, title: Vectors in Space, sources: Larson-PWL §10.2 (pp. 163–164: component form; zero vector; magnitude; unit vector; sum and scalar multiple; dot product; angle between vectors; parallel vectors; collinear points); Stewart-ET §12.2 (pp. 838–841: components; position vector; length; standard basis vectors); Stewart-ET §12.3 (pp. 847–849: dot product in three dimensions), standards: —, prereqs: PC.12.1; PC.6.7, next: PC.12.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **vector** is a quantity with both magnitude (size) and direction, drawn as an arrow from an **initial point** to a **terminal point**. In space a vector is written in **component form** as an ordered triple in angle brackets, $\mathbf{v} = \langle v_1, v_2, v_3 \rangle$ — angle brackets for a vector, round brackets $(x, y, z)$ for a point. The **zero vector** is $\mathbf{0} = \langle 0, 0, 0 \rangle$.
+The **standard unit vectors** are $\mathbf{i} = \langle 1, 0, 0 \rangle$, $\mathbf{j} = \langle 0, 1, 0 \rangle$ and $\mathbf{k} = \langle 0, 0, 1 \rangle$, pointing along the positive $x$-, $y$- and $z$-axes. **Standard unit vector notation in space** (Larson) writes $\langle v_1, v_2, v_3 \rangle = v_1\mathbf{i} + v_2\mathbf{j} + v_3\mathbf{k}$; Stewart calls $\mathbf{i}$, $\mathbf{j}$, $\mathbf{k}$ the *standard basis vectors*.
+Two vectors are **equal** when their corresponding components are equal — wherever they are drawn. The **magnitude** $\|\mathbf{v}\|$ is the length of the arrow. A **unit vector** has magnitude $1$. A **scalar** is a real number.
+The **dot product** $\mathbf{u} \cdot \mathbf{v}$ multiplies matching components and adds; it is a scalar. The **angle between two nonzero vectors** is the angle $\theta$, $0° \le \theta \le 180°$, between them when they start at the same point. Vectors at $90°$ are **orthogonal**. Two nonzero vectors are **parallel** when one is a scalar multiple of the other, $\mathbf{u} = c\mathbf{v}$. Points are **collinear** when they lie on one line.
+[/box]
+
+[box: Key idea]
+Everything from vectors in the plane carries over — every formula just gains a third component.
+**Component form from two points.** The vector from $P(p_1, p_2, p_3)$ to $Q(q_1, q_2, q_3)$ is *terminal minus initial*:
+$$\overrightarrow{PQ} = \langle q_1 - p_1,\ q_2 - p_2,\ q_3 - p_3 \rangle$$
+**Magnitude** (the Distance Formula in Space from the tail to the tip):
+$$\|\mathbf{v}\| = \sqrt{v_1^2 + v_2^2 + v_3^2}$$
+**Unit vector in the direction of $\mathbf{v}$:** $\dfrac{\mathbf{v}}{\|\mathbf{v}\|}$. To get a vector of length $L$ in that direction, multiply the unit vector by $L$.
+**Sum and scalar multiple** (component by component): $\mathbf{u} + \mathbf{v} = \langle u_1 + v_1, u_2 + v_2, u_3 + v_3 \rangle$ and $c\mathbf{u} = \langle cu_1, cu_2, cu_3 \rangle$.
+**Dot product and angle:**
+$$\mathbf{u} \cdot \mathbf{v} = u_1v_1 + u_2v_2 + u_3v_3, \qquad \cos \theta = \frac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{u}\|\,\|\mathbf{v}\|}$$
+**Parallel, orthogonal, or neither?**
+(1) **Orthogonal** if $\mathbf{u} \cdot \mathbf{v} = 0$.
+(2) **Parallel** if $\mathbf{u} = c\mathbf{v}$ — the *same* ratio $c$ in all three components ($c > 0$: same direction; $c < 0$: opposite).
+(3) Otherwise **neither**; the sign of $\mathbf{u} \cdot \mathbf{v}$ says whether $\theta$ is acute ($+$) or obtuse ($-$).
+**Collinear points.** $P$, $Q$ and $R$ are collinear exactly when $\overrightarrow{PQ}$ and $\overrightarrow{PR}$ are parallel.
+[/box]
+
+[box gold: All three ratios must match]
+$\langle 2, 4, 6 \rangle$ and $\langle 1, 2, 5 \rangle$ are **not** parallel even though $\frac{2}{1} = \frac{4}{2}$: the third ratio is $\frac{6}{5}$. Check every component — and if one vector has a $0$ component, the other must have $0$ there too.
+[/box]
+
+[box gray: Connections]
+Builds on PC.12.1 The Three-Dimensional Coordinate System (the Distance Formula gives the magnitude) and PC.6.7 The Dot Product and the Angle Between Vectors (the same formulas with two components). Leads to PC.12.3 The Cross Product, a second product of two vectors in space, and to PC.12.4 Equations of Lines and Planes in Space, where a direction vector fixes a line and a normal vector fixes a plane.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (component form, magnitude, unit vector).** Let $\mathbf{v}$ be the vector from $P(2, -1, 1)$ to $Q(4, 2, 7)$. Write $\mathbf{v}$ in component form and in $\mathbf{i}, \mathbf{j}, \mathbf{k}$ form, find $\|\mathbf{v}\|$, and find the unit vector in the direction of $\mathbf{v}$.
+
+[graph3d]
+size: 2.5in
+view: 110, 20
+x: 0 to 4
+y: -1 to 3
+z: 0 to 7
+point P (2, -1, 1)
+point Q (4, 2, 7)
+vector (2, -1, 1) to (4, 2, 7)
+vector (0, 0, 0) to (2, 3, 6) [red, label: $\mathbf{v}$]
+[/graph3d]
+- **Terminal minus initial:** $\mathbf{v} = \langle 4 - 2,\ 2 - (-1),\ 7 - 1 \rangle = \langle 2, 3, 6 \rangle = 2\mathbf{i} + 3\mathbf{j} + 6\mathbf{k}$. The picture shows $\overrightarrow{PQ}$ (navy) and the equal vector drawn from the origin (red): same length, same direction.
+- **Magnitude:** $\|\mathbf{v}\| = \sqrt{2^2 + 3^2 + 6^2} = \sqrt{49} = 7$
+- **Unit vector:** $\dfrac{\mathbf{v}}{\|\mathbf{v}\|} = \left\langle \tfrac{2}{7}, \tfrac{3}{7}, \tfrac{6}{7} \right\rangle$
+- **Check:** $\left(\tfrac{2}{7}\right)^2 + \left(\tfrac{3}{7}\right)^2 + \left(\tfrac{6}{7}\right)^2 = \tfrac{4 + 9 + 36}{49} = 1$ ✓, and $PQ$ by the Distance Formula is $\sqrt{4 + 9 + 36} = 7$ ✓
+
+**Example B (operations, dot product, angle).** Let $\mathbf{u} = \langle 1, 2, 2 \rangle$ and $\mathbf{v} = \langle 2, -1, 2 \rangle$. Find $2\mathbf{u} - 3\mathbf{v}$, $\mathbf{u} \cdot \mathbf{v}$, and the angle between $\mathbf{u}$ and $\mathbf{v}$.
+- **Combination:** $2\mathbf{u} - 3\mathbf{v} = \langle 2, 4, 4 \rangle - \langle 6, -3, 6 \rangle = \langle -4, 7, -2 \rangle$
+- **Dot product:** $\mathbf{u} \cdot \mathbf{v} = 1(2) + 2(-1) + 2(2) = 4$
+- **Magnitudes:** $\|\mathbf{u}\| = \sqrt{1 + 4 + 4} = 3$ and $\|\mathbf{v}\| = \sqrt{4 + 1 + 4} = 3$
+- **Angle:**
+  $$\cos \theta = \frac{4}{3 \cdot 3} = \frac{4}{9}, \qquad \theta = \cos^{-1}\tfrac{4}{9} \approx 63.6°$$
+- **Check (Law of Cosines):** $\mathbf{u} - \mathbf{v} = \langle -1, 3, 0 \rangle$ has $\|\mathbf{u} - \mathbf{v}\|^2 = 10$, and $3^2 + 3^2 - 2(3)(3)\cos \theta = 18 - 18 \cdot \tfrac{4}{9} = 10$ ✓
+
+**Example C (parallel, orthogonal, or neither).** Classify each pair.
+- **(i) $\langle 4, -6, 2 \rangle$ and $\langle -6, 9, -3 \rangle$:** the ratios are $\frac{-6}{4} = \frac{9}{-6} = \frac{-3}{2} = -\frac{3}{2}$, all the same, so $\langle -6, 9, -3 \rangle = -\tfrac{3}{2}\langle 4, -6, 2 \rangle$: **parallel**, opposite directions.
+- **(ii) $\langle 2, 1, -3 \rangle$ and $\langle 1, 4, 2 \rangle$:** $2 + 4 - 6 = 0$: **orthogonal**.
+- **(iii) $\langle 3, 0, 1 \rangle$ and $\langle 1, 2, 3 \rangle$:** the dot product is $3 + 0 + 3 = 6 \ne 0$, and the first vector has $0$ where the second has $2$, so no scalar works: **neither**. Since $6 > 0$ the angle is acute.
+- **Check (i) with the angle formula:** dot product $-24 - 54 - 6 = -84$ and $\sqrt{56}\sqrt{126} = \sqrt{7056} = 84$, so $\cos \theta = -1$ and $\theta = 180°$ ✓
+
+**Example D (collinear points).** Are $P(1, 2, -1)$, $Q(3, 5, 1)$ and $R(7, 11, 5)$ collinear?
+- **Two vectors from $P$:** $\overrightarrow{PQ} = \langle 2, 3, 2 \rangle$ and $\overrightarrow{PR} = \langle 6, 9, 6 \rangle$.
+- **Same ratio in every component:** $\frac{6}{2} = \frac{9}{3} = \frac{6}{2} = 3$, so $\overrightarrow{PR} = 3\overrightarrow{PQ}$. The vectors are parallel and share the point $P$, so the points are **collinear**.
+- **Check (distances):** $PQ = \sqrt{17}$, $QR = \|\langle 4, 6, 4 \rangle\| = 2\sqrt{17}$, $PR = 3\sqrt{17}$, and $\sqrt{17} + 2\sqrt{17} = 3\sqrt{17}$ ✓ — $Q$ lies between $P$ and $R$.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Subtracting in the wrong order.** $\overrightarrow{PQ}$ is $Q - P$ (terminal minus initial). $P - Q$ gives the opposite vector $\overrightarrow{QP}$.
+- **Dividing only part of the vector.** A unit vector divides *every* component by $\|\mathbf{v}\|$; check that the squares of its components add to $1$.
+- **Writing the dot product as a vector.** $\langle 1, 2, 2 \rangle \cdot \langle 2, -1, 2 \rangle$ is the number $4$, not $\langle 2, -2, 4 \rangle$.
+- **Checking only two ratios for parallel.** All three components must have the same ratio; a $0$ in one vector needs a $0$ in the same place in the other.
+- **Testing collinearity with vectors that do not share a point.** Use $\overrightarrow{PQ}$ and $\overrightarrow{PR}$ (both from $P$); parallel vectors on two different lines do not make points collinear.
+[/box]
+
+Section 4. **Practice**
+
+Round angles to the nearest tenth of a degree and lengths to the nearest hundredth.
+(a) Find the component form and magnitude of the vector from $A(4, -1, 2)$ to $B(1, 3, 2)$, and the unit vector in its direction.
+(b) Let $\mathbf{u} = \langle 2, 0, -1 \rangle$ and $\mathbf{v} = \langle -1, 3, 4 \rangle$. Find $3\mathbf{u} + 2\mathbf{v}$ and $\|\mathbf{u} - \mathbf{v}\|$.
+(c) Find the vector of magnitude $14$ in the direction of $\mathbf{v} = 6\mathbf{i} - 2\mathbf{j} + 3\mathbf{k}$.
+(d) Find $\mathbf{u} \cdot \mathbf{v}$ and the angle between $\mathbf{u} = \langle 3, 0, 4 \rangle$ and $\mathbf{v} = \langle 2, 2, 1 \rangle$.
+(e) Parallel, orthogonal, or neither? (i) $\langle 1, -2, 3 \rangle$ and $\langle -3, 6, -9 \rangle$; (ii) $\langle 4, 1, -2 \rangle$ and $\langle 1, 2, 3 \rangle$; (iii) $\langle 2, 3, 1 \rangle$ and $\langle 1, -1, 2 \rangle$.
+(f) Find the value of $c$ that makes $\langle c, 2, -1 \rangle$ orthogonal to $\langle 3, c, 4 \rangle$.
+(g) Are the points $A(2, -1, 0)$, $B(5, 1, 4)$ and $C(8, 3, 9)$ collinear? Justify with vectors.
+(h) A room is a box $6$ m long ($x$), $4$ m wide ($y$) and $3$ m high ($z$), with one floor corner at the origin. A string runs from the origin to the opposite ceiling corner $(6, 4, 3)$. Find the length of the string and the angle it makes with (i) the floor edge along the $x$-axis and (ii) the vertical edge along the $z$-axis.
+
+Answer Key
+
+4. (a) $\overrightarrow{AB} = \langle 1 - 4, 3 - (-1), 2 - 2 \rangle = \langle -3, 4, 0 \rangle$; $\|\overrightarrow{AB}\| = \sqrt{9 + 16 + 0} = 5$; unit vector $\left\langle -\tfrac{3}{5}, \tfrac{4}{5}, 0 \right\rangle$.
+  (b) $3\mathbf{u} + 2\mathbf{v} = \langle 6, 0, -3 \rangle + \langle -2, 6, 8 \rangle = \langle 4, 6, 5 \rangle$. $\mathbf{u} - \mathbf{v} = \langle 3, -3, -5 \rangle$, so $\|\mathbf{u} - \mathbf{v}\| = \sqrt{9 + 9 + 25} = \sqrt{43} \approx 6.56$.
+  (c) $\|\mathbf{v}\| = \sqrt{36 + 4 + 9} = 7$, so the unit vector is $\tfrac{1}{7}\langle 6, -2, 3 \rangle$ and the answer is $14 \cdot \tfrac{1}{7}\langle 6, -2, 3 \rangle = \langle 12, -4, 6 \rangle = 12\mathbf{i} - 4\mathbf{j} + 6\mathbf{k}$. Check: $\sqrt{144 + 16 + 36} = \sqrt{196} = 14$ ✓
+  (d) $\mathbf{u} \cdot \mathbf{v} = 6 + 0 + 4 = 10$; $\|\mathbf{u}\| = 5$, $\|\mathbf{v}\| = 3$. $\cos \theta = \frac{10}{15} = \frac{2}{3}$, so $\theta \approx 48.2°$.
+  (e) (i) $\langle -3, 6, -9 \rangle = -3\langle 1, -2, 3 \rangle$: **parallel** (opposite directions). (ii) $4 + 2 - 6 = 0$: **orthogonal**. (iii) $2 - 3 + 2 = 1 \ne 0$, and $\frac{1}{2} \ne \frac{-1}{3}$: **neither** (acute angle, since $1 > 0$).
+  (f) $c(3) + 2(c) + (-1)(4) = 0$, so $5c = 4$ and $c = \frac{4}{5}$. Check: $\tfrac{12}{5} + \tfrac{8}{5} - 4 = 0$ ✓
+  (g) $\overrightarrow{AB} = \langle 3, 2, 4 \rangle$ and $\overrightarrow{AC} = \langle 6, 4, 9 \rangle$. The ratios are $\frac{6}{3} = 2$, $\frac{4}{2} = 2$, but $\frac{9}{4} \ne 2$. **Answer:** not parallel, so the points are **not collinear** (the first two ratios agreeing is not enough).
+  (h) The string is $\mathbf{s} = \langle 6, 4, 3 \rangle$ with length $\|\mathbf{s}\| = \sqrt{36 + 16 + 9} = \sqrt{61} \approx 7.81$ m.
+    (i) With $\mathbf{i} = \langle 1, 0, 0 \rangle$: $\cos \theta = \frac{\mathbf{s} \cdot \mathbf{i}}{\|\mathbf{s}\|\,\|\mathbf{i}\|} = \frac{6}{\sqrt{61}} \approx 0.7682$, so $\theta \approx 39.8°$.
+    (ii) With $\mathbf{k} = \langle 0, 0, 1 \rangle$: $\cos \theta = \frac{3}{\sqrt{61}} \approx 0.3841$, so $\theta \approx 67.4°$.

@@ -1,0 +1,102 @@
+A1.8.4 — Multiplying Binomials and Polynomials
+Algebra I · Unit 8: Polynomials · Holt-A1 §6-5 · Jacobs-EA Ch. 9 L. 4 · Blakely-ACA §3.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.8.4, map: algebra-1, unit: 8, title: Multiplying Binomials and Polynomials, sources: Holt-A1 §6-5 (pp. 423–426); Jacobs-EA Ch. 9 L. 4 (pp. 412–414); Blakely-ACA §3.4, standards: SAT S6 Equivalent expressions; TEKS A.10B; CCSS A-APR.1, prereqs: A1.8.3, next: A1.8.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **binomial** is a polynomial with two terms, a **trinomial** one with three. The **Distributive Property**, $a(b + c) = ab + ac$, is the only rule you need — applied more than once. **FOIL** is a memory aid for multiplying two binomials: multiply the **F**irst terms, the **O**uter terms, the **I**nner terms, and the **L**ast terms, then add the four products. Holt's **rectangle model** (also called the *area* or *box model*) is a grid whose rows and columns are the terms of the two factors; each cell holds the product of its row and column, and the answer is the sum of all the cells. The **vertical method** lines the factors up as in long multiplication of whole numbers, with a **placeholder** such as $0x^2$ for any missing degree.
+[/box]
+
+[box: Key idea]
+To multiply $(x + 3)(x + 2)$, treat the first binomial as a single quantity that multiplies both terms of the second — then distribute again inside each piece. Every term of one factor meets every term of the other exactly once.
+(1) **Distribute** the whole first factor over the second: $(x + 3)(x + 2) = x(x + 2) + 3(x + 2)$.
+(2) **Distribute again** and multiply the monomials: $x^2 + 2x + 3x + 6$.
+(3) **Combine like terms:** $x^2 + 5x + 6$.
+$$\text{FOIL: } (x + 3)(x + 2) = \underbrace{x \cdot x}_{F} + \underbrace{x \cdot 2}_{O} + \underbrace{3 \cdot x}_{I} + \underbrace{3 \cdot 2}_{L} = x^2 + 5x + 6$$
+(4) **For a binomial times a trinomial**, FOIL does not apply (it is built for four products). Distribute each term of the binomial over all three terms of the trinomial — six products — or fill in a $2 \times 3$ rectangle model, or use the vertical method. Then combine like terms.
+(5) **Count your products.** Holt's hint: a polynomial with $m$ terms times one with $n$ terms gives $mn$ products before simplifying. Two binomials give $4$; a binomial and a trinomial give $6$. Fewer means you skipped one.
+[/box]
+
+[box gold: A square is a product]
+$(x + 5)^2$ means $(x + 5)(x + 5)$ — the base is the whole binomial. FOIL it: $x^2 + 5x + 5x + 25 = x^2 + 10x + 25$. It is never $x^2 + 25$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.8.3 Multiplying a Polynomial by a Monomial (each distribution step is that lesson) and A1.8.2 Adding and Subtracting Polynomials (combining like terms). Leads to A1.8.5 Special Products of Binomials (shortcuts for $(a + b)^2$ and $(a + b)(a - b)$), A1.9.3 Factoring $x^2 + bx + c$ (FOIL run backward) and A1.11.1 Identifying Quadratic Functions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (two binomials — distribute, then FOIL).** Multiply $(x + 4)(x - 7)$.
+- **Distribute the first binomial:** $x(x - 7) + 4(x - 7)$
+- **Distribute again:** $x \cdot x + x \cdot (-7) + 4 \cdot x + 4 \cdot (-7) = x^2 - 7x + 4x - 28$
+- **Combine like terms:** $x^2 - 3x - 28$
+- **The same four products by FOIL:** First $x \cdot x = x^2$; Outer $x \cdot (-7) = -7x$; Inner $4 \cdot x = 4x$; Last $4 \cdot (-7) = -28$.
+- **Check:** at $x = 1$: $(5)(-6) = -30$, and $1 - 3 - 28 = -30$ ✓.
+
+**Example B (coefficients and two variables).** Multiply $(3a - 2b)(2a + 5b)$.
+- **F:** $(3a)(2a) = 6a^2$
+- **O:** $(3a)(5b) = 15ab$
+- **I:** $(-2b)(2a) = -4ab$
+- **L:** $(-2b)(5b) = -10b^2$
+- **Add and combine like terms:** $6a^2 + 15ab - 4ab - 10b^2 = 6a^2 + 11ab - 10b^2$
+- **Check:** at $a = 1$, $b = 1$: $(3 - 2)(2 + 5) = 7$, and $6 + 11 - 10 = 7$ ✓. (Four products before simplifying — $2 \cdot 2$ ✓.)
+
+**Example C (binomial times trinomial — rectangle model).** Multiply $(2x + 3)(x^2 - 4x + 5)$.
+- **Set up a $2 \times 3$ rectangle:** rows are the terms of $2x + 3$, columns the terms of $x^2 - 4x + 5$. Each cell is the product of its row and column:
+
+| | $x^2$ | $-4x$ | $+5$ |
+|:---:|:---:|:---:|:---:|
+| $2x$ | $2x^3$ | $-8x^2$ | $10x$ |
+| $+3$ | $3x^2$ | $-12x$ | $15$ |
+
+- **Add all six cells:** $2x^3 - 8x^2 + 10x + 3x^2 - 12x + 15$
+- **Combine like terms:** $2x^3 - 5x^2 - 2x + 15$
+- **Check:** at $x = 1$: $(5)(1 - 4 + 5) = 10$, and $2 - 5 - 2 + 15 = 10$ ✓.
+
+**Example D (vertical method with a placeholder).** Multiply $(2x - 5)(x^3 + 3x - 1)$.
+- **Write the longer polynomial on top with $0x^2$ as a placeholder**, multiply it by each term of $2x - 5$ on its own row (like terms aligned), then add the rows:
+
+| | $x^3$ | $+\;0x^2$ | $+\;3x$ | $-\;1$ |
+| | | | $\times\;2x$ | $-\;5$ |
+| | $-5x^3$ | $+\;0x^2$ | $-\;15x$ | $+\;5$ |
+| $2x^4$ | $+\;0x^3$ | $+\;6x^2$ | $-\;2x$ | |
+| $2x^4$ | $-\;5x^3$ | $+\;6x^2$ | $-\;17x$ | $+\;5$ |
+
+- **Answer:** $2x^4 - 5x^3 + 6x^2 - 17x + 5$
+- **Check:** at $x = 1$: $(-3)(1 + 3 - 1) = -9$, and $2 - 5 + 6 - 17 + 5 = -9$ ✓. Six products ($2 \cdot 3$) before simplifying ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Multiplying only First and Last.** $(x + 3)(x + 2)$ is not $x^2 + 6$; the Outer and Inner products $2x + 3x$ are the middle term.
+- **Squaring term by term.** $(x + 5)^2 \ne x^2 + 25$. Write the square as $(x + 5)(x + 5)$ and multiply.
+- **Sign slips on the Last or Outer product.** In $(x + 2)(x - 5)$ the Last product is $2 \cdot (-5) = -10$ and the Outer is $-5x$; keep each sign with its term.
+- **Using FOIL on a trinomial.** FOIL covers exactly four products. A binomial times a trinomial needs six — distribute, or draw the rectangle.
+- **Misaligned columns in the vertical method.** Insert $0x^2$ (or whatever degree is missing) so that like terms sit in the same column before you add.
+[/box]
+
+Section 4. **Practice**
+
+Multiply. Write each answer in standard form.
+(a) $(x + 6)(x + 2)$
+(b) $(y - 5)(y + 3)$
+(c) $(2m + 7)(3m - 1)$
+(d) $(4p - 3q)(2p - 5q)$
+(e) $(x + 3)(x^2 - 2x + 6)$
+(f) $(3t - 2)(2t^2 + t - 4)$
+(g) $(2x - 1)(x^3 - 3x + 2)$
+(h) A photo is $x$ inches by $x + 4$ inches. A frame adds a border $2$ inches wide on every side. Write a polynomial for the area of the photo and frame together, and find how many square inches the frame alone adds when $x = 6$.
+
+Answer Key
+
+4. (a) F $x^2$, O $2x$, I $6x$, L $12$. **Answer:** $x^2 + 8x + 12$
+  (b) $y^2 + 3y - 5y - 15$. **Answer:** $y^2 - 2y - 15$
+  (c) $6m^2 - 2m + 21m - 7$. **Answer:** $6m^2 + 19m - 7$
+  (d) $8p^2 - 20pq - 6pq + 15q^2$. **Answer:** $8p^2 - 26pq + 15q^2$
+  (e) $x(x^2 - 2x + 6) + 3(x^2 - 2x + 6) = x^3 - 2x^2 + 6x + 3x^2 - 6x + 18$. **Answer:** $x^3 + x^2 + 18$
+  (f) $3t(2t^2 + t - 4) - 2(2t^2 + t - 4) = 6t^3 + 3t^2 - 12t - 4t^2 - 2t + 8$. **Answer:** $6t^3 - t^2 - 14t + 8$
+  (g) $2x(x^3 - 3x + 2) - 1(x^3 - 3x + 2) = 2x^4 - 6x^2 + 4x - x^3 + 3x - 2$. **Answer:** $2x^4 - x^3 - 6x^2 + 7x - 2$
+  (h) With the border, each dimension grows by $4$: the outer rectangle is $(x + 4)$ by $(x + 8)$, so the total area is $(x + 4)(x + 8) = x^2 + 12x + 32$. The photo's area is $x(x + 4) = x^2 + 4x$, so the frame adds $(x^2 + 12x + 32) - (x^2 + 4x) = 8x + 32$. At $x = 6$: $48 + 32 = 80$. **Answer:** total area $x^2 + 12x + 32$ square inches; the frame adds $80$ square inches. Check: outer $10 \times 14 = 140$, photo $6 \times 10 = 60$, difference $80$ ✓

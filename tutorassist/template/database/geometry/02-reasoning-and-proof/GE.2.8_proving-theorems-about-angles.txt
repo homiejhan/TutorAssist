@@ -1,0 +1,335 @@
+GE.2.8 — Proving Theorems About Angles
+Geometry · Unit 2: Reasoning and Proof · Jacobs-Geo Ch. 3 L. 5 · Ch. 3 L. 6 · Ch. 3 L. 7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.2.8, map: geometry, unit: 2, title: Proving Theorems About Angles, sources: Jacobs-Geo Ch. 3 L. 5 (pp. 105–106: Theorems 3–4); Ch. 3 L. 6 (pp. 110–112: Theorems 5–6); Ch. 3 L. 7 (pp. 117–118: Theorems 7–8), standards: TEKS G.6A, prereqs: GE.2.7; GE.1.6, next: GE.3.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Recall from GE.1.6: two angles are **complementary** iff their sum is $90°$ and **supplementary** iff their sum is $180°$. Two angles are a **linear pair** iff they have a common side and their other sides are **opposite rays**; they are **vertical angles** iff the sides of one are opposite rays to the sides of the other.
+A **right angle** is an angle of $90°$.
+**Definition (Jacobs).** Two lines are **perpendicular** iff they form a right angle. We write $\overleftrightarrow{AB} \perp \overleftrightarrow{CD}$; segments and rays are perpendicular when their lines are.
+A **corollary to a definition** is a statement that follows at once from that definition.
+[/box]
+
+[box: Key idea]
+These theorems turn the *positions* of angles into facts about their *measures*. Each proof uses only definitions, the properties of equality, and theorems proved before it.
+- **Theorem 3.** Complements of the same angle are equal. *(Idea: if $\angle 1 + \angle 3 = 90°$ and $\angle 2 + \angle 3 = 90°$, substitute and subtract $\angle 3$.)*
+- **Theorem 4.** Supplements of the same angle are equal. *(The same proof with $180°$.)*
+- **Theorem 5.** The angles in a linear pair are supplementary. *(Number the three rays $0$, $n$ and $180$ by the Protractor Postulate; the angles are $n°$ and $(180 - n)°$.)*
+- **Theorem 6.** Vertical angles are equal. *(Each vertical angle forms a linear pair with the same angle between them, so they are supplements of the same angle — Theorem 4.)*
+- **Theorem 7.** Perpendicular lines form four right angles. *(One right angle; its linear pairs are $180° - 90° = 90°$; vertical angles finish the rest.)*
+- **Corollary to the definition of a right angle.** All right angles are equal.
+- **Theorem 8.** If the angles in a linear pair are equal, then their sides are perpendicular. *(Equal and supplementary means $2\angle 1 = 180°$, so $\angle 1 = 90°$.)*
+The same proofs as Theorems 3 and 4 show more: **complements (or supplements) of equal angles are equal** (Example A).
+[/box]
+
+[figure]
+size: 1.85in
+title: Theorem 3
+point O (0, 0) [nolabel]
+point A from O 3 at 0 [hidden]
+point B from O 3 at 30 [hidden]
+point C from O 3 at 90 [hidden]
+point D from O 3 at 120 [hidden]
+ray O A
+ray O B
+ray O C
+ray O D
+angle AOB $1$
+angle BOC $3$ [arcs: 2]
+angle COD $2$
+[/figure]
+
+[figure]
+size: 1.45in
+title: Theorem 4
+point O (0, 0) [nolabel]
+point A from O 3 at 20 [hidden]
+point B from O 3 at 120 [hidden]
+point C from O 3 at 200 [hidden]
+point D from O 3 at 300 [hidden]
+line C A
+line D B
+angle AOB $1$
+angle BOC $3$ [arcs: 2]
+angle COD $2$
+[/figure]
+
+[figure]
+size: 1.45in
+title: Theorem 5
+point O (0, 0) [nolabel]
+point A from O 3 at 0 [hidden]
+point B from O 3 at 65 [hidden]
+point C from O 3 at 180 [hidden]
+line C A
+ray O B
+angle AOB $1$
+angle BOC $2$ [arcs: 2]
+[/figure]
+
+[figure]
+size: 1.45in
+title: Theorem 6
+point O (0, 0) [nolabel]
+point A from O 3 at 35 [hidden]
+point B from O 3 at 150 [hidden]
+point C from O 3 at 215 [hidden]
+point D from O 3 at 330 [hidden]
+line C A
+line D B
+angle AOB $1$
+angle COD $3$
+[/figure]
+
+Theorem 3: $\angle 1$ and $\angle 2$ are both complements of $\angle 3$ (each pair fills a right angle), so $\angle 1 = \angle 2 = 30°$. Theorem 4: $\angle 1$ and $\angle 2$ are both supplements of $\angle 3$, so $\angle 1 = \angle 2 = 100°$. Theorem 5: $65° + 115° = 180°$. Theorem 6: $\angle 1 = \angle 3 = 115°$.
+
+[figure]
+size: 1.2in
+title: Theorem 7
+point O (0, 0) [nolabel]
+point A from O 3 at 0 [hidden]
+point B from O 3 at 90 [hidden]
+point C from O 3 at 180 [hidden]
+point D from O 3 at 270 [hidden]
+line C A
+line D B
+right angle AOB
+right angle BOC
+right angle COD
+right angle DOA
+[/figure]
+
+[figure]
+size: 1.5in
+title: All right angles are equal
+labels: off
+point A (0, 0)
+point B (1.6, 0)
+point C (0, 1.6)
+point D (2.8, 0.3)
+point E (3.9, 1.5)
+point F (4.0, -0.8)
+segment A B [nodots]
+segment A C [nodots]
+segment D E [nodots]
+segment D F [nodots]
+right angle BAC
+right angle EDF
+[/figure]
+
+[figure]
+size: 1.4in
+title: Theorem 8
+point O (0, 0)
+point A from O 3 at 0
+point B from O 3 at 90
+point C from O 3 at 180
+line C A
+ray O B
+angle AOB $1$
+angle BOC $2$
+[/figure]
+
+Theorem 7: one right angle forces all four. Theorem 8: $\angle 1 = \angle 2$ in a linear pair, so each is $90°$ and $\overrightarrow{OB} \perp \overleftrightarrow{AC}$.
+
+[box gold: Name the theorem, not the picture]
+"Vertical angles are equal" (Theorem 6) and "The angles in a linear pair are supplementary" (Theorem 5) are reasons. "They look equal" and "they form a straight line" are not.
+[/box]
+
+[box gray: Connections]
+Builds on GE.2.7 Algebraic Properties and Two-Column Proofs and GE.1.6 Angle Pair Relationships.
+Leads to GE.3.1 Congruent Polygons and Corresponding Parts, GE.3.3 Triangle Congruence Proofs (vertical angles supply equal angles), and GE.5.2–GE.5.3 (angles formed by parallel lines).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (supplements of equal angles).** Given: $\angle 1$ and $\angle 2$ are supplementary, $\angle 3$ and $\angle 4$ are supplementary, and $\angle 1 = \angle 3$. Prove: $\angle 2 = \angle 4$.
+
+[figure]
+size: 1.8in
+point O (0, 0) [nolabel]
+point A from O 3 at 0 [hidden]
+point B from O 3 at 50 [hidden]
+point C from O 3 at 180 [hidden]
+line C A
+ray O B
+angle AOB $1$
+angle BOC $2$ [arcs: 2]
+[/figure]
+
+[figure]
+size: 1.8in
+point P (0, 0) [nolabel]
+point D from P 3 at 0 [hidden]
+point E from P 3 at 50 [hidden]
+point F from P 3 at 180 [hidden]
+line F D
+ray P E
+angle DPE $3$
+angle EPF $4$ [arcs: 2]
+[/figure]
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $\angle 1$, $\angle 2$ supplementary; $\angle 3$, $\angle 4$ supplementary; $\angle 1 = \angle 3$ | Given |
+| 2. $\angle 1 + \angle 2 = 180°$ and $\angle 3 + \angle 4 = 180°$ | Definition of supplementary angles |
+| 3. $\angle 1 + \angle 2 = \angle 3 + \angle 4$ | Substitution (step 2) |
+| 4. $\angle 3 + \angle 2 = \angle 3 + \angle 4$ | Substitution ($\angle 1 = \angle 3$, step 1) |
+| 5. $\angle 2 = \angle 4$ | Subtraction (subtract $\angle 3$) |
+
+- **Check (figures):** $\angle 1 = \angle 3 = 50°$, so $\angle 2 = \angle 4 = 130°$ ✓.
+
+**Example B (a proof that uses Theorem 6).** Given: $\angle 1$ and $\angle 2$ are vertical angles, and $\angle 2$ and $\angle 3$ are complementary. Prove: $\angle 1$ and $\angle 3$ are complementary.
+
+[figure]
+size: 2.4in
+point O (0, 0) [nolabel]
+point A from O 3 at 0 [hidden]
+point B from O 3 at 35 [hidden]
+point C from O 3 at 180 [hidden]
+point D from O 3 at 215 [hidden]
+point E from O 3 at 90 [hidden]
+line C A
+line D B
+ray O E
+angle AOB $2$
+angle BOE $3$ [arcs: 2]
+angle COD $1$
+[/figure]
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $\angle 1$, $\angle 2$ vertical angles; $\angle 2$, $\angle 3$ complementary | Given |
+| 2. $\angle 1 = \angle 2$ | Vertical angles are equal (Theorem 6) |
+| 3. $\angle 2 + \angle 3 = 90°$ | Definition of complementary angles |
+| 4. $\angle 1 + \angle 3 = 90°$ | Substitution (steps 2 and 3) |
+| 5. $\angle 1$ and $\angle 3$ are complementary | Definition of complementary angles |
+
+- **Check (figure):** $\angle 2 = 35°$, $\angle 3 = 90° - 35° = 55°$, $\angle 1 = 35°$, and $35° + 55° = 90°$ ✓.
+
+**Example C (Theorems 8 and 7 with algebra).** $\angle 1$ and $\angle 2$ are a linear pair with $\angle 1 = (4x + 10)°$ and $\angle 2 = (6x - 30)°$. Find $x$ and show that the lines are perpendicular.
+- **Theorem 5:** $(4x + 10) + (6x - 30) = 180$, so $10x - 20 = 180$ and $x = 20$.
+- **Measures:** $\angle 1 = 4(20) + 10 = 90°$ and $\angle 2 = 6(20) - 30 = 90°$.
+- **Theorem 8:** the angles in the linear pair are equal, so their sides are perpendicular.
+- **Theorem 7:** perpendicular lines form four right angles, so the other two angles are $90°$ as well.
+- **Check:** $90 + 90 = 180$ ✓.
+
+**Example D (a paragraph proof).** Given: $\overleftrightarrow{AB} \perp \overleftrightarrow{CD}$ at $O$, and $\overrightarrow{OE}$ bisects $\angle BOD$. Prove: $\angle AOE = 135°$.
+
+[figure]
+size: 1.9in
+point O (0, 0)
+point B from O 3 at 0
+point D from O 3 at 270
+point A from O 3 at 180
+point C from O 3 at 90
+point E from O 3 at 315
+line A B
+line C D
+ray O E
+right angle BOC
+angle DOE [arcs: 2]
+angle EOB [arcs: 2]
+[/figure]
+
+- **Step 1:** $\overleftrightarrow{AB} \perp \overleftrightarrow{CD}$, so all four angles at $O$ are right angles (Theorem 7); in particular $\angle BOD = 90°$.
+- **Step 2:** $\overrightarrow{OE}$ bisects $\angle BOD$, so $\angle EOB = \tfrac{1}{2}(90°) = 45°$ (definition of angle bisector).
+- **Step 3:** $\angle AOE$ and $\angle EOB$ are a linear pair ($\overrightarrow{OA}$ and $\overrightarrow{OB}$ are opposite rays), so they are supplementary (Theorem 5): $\angle AOE = 180° - 45° = 135°$.
+- **Check:** going around from $\overrightarrow{OA}$ through $\overrightarrow{OD}$ to $\overrightarrow{OE}$: $90° + 45° = 135°$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Calling any equal-looking angles "vertical."** Vertical angles have opposite rays for *both* pairs of sides. Adjacent angles are never vertical.
+- **Giving the wrong conclusion for a linear pair.** Theorem 5 says *supplementary*, not *equal*. A linear pair is equal only when both angles are right (Theorem 8).
+- **Citing a definition when a theorem is needed.** The definition of vertical angles says nothing about measures; the reason for $\angle 1 = \angle 3$ is Theorem 6.
+- **Using Theorem 8 on angles that are not a linear pair.** Two equal angles in different places say nothing about perpendicular lines.
+- **Assuming a right angle.** Use $90°$ only from a right-angle mark, a perpendicular symbol, or the given.
+[/box]
+
+Section 4. **Practice**
+
+Give a reason (definition, property or theorem) for every statement you write.
+(a) Name the theorem that justifies: "If $\angle 1$ and $\angle 2$ are complements of $\angle 3$, then $\angle 1 = \angle 2$."
+(b) Name the theorem or corollary that justifies each: "If $\angle 4$ and $\angle 5$ are vertical angles, then $\angle 4 = \angle 5$." "If $\angle A$ and $\angle B$ are right angles, then $\angle A = \angle B$."
+(c) Given: $\angle 1$ and $\angle 2$ are a linear pair, and $\angle 3$ and $\angle 2$ are a linear pair. Prove: $\angle 1 = \angle 3$ (without quoting Theorem 6).
+
+[figure]
+size: 1.7in
+point O (0, 0) [nolabel]
+point A from O 3 at 20 [hidden]
+point B from O 3 at 130 [hidden]
+point C from O 3 at 200 [hidden]
+point D from O 3 at 310 [hidden]
+line C A
+line D B
+angle AOB $1$
+angle BOC $2$ [arcs: 2]
+angle COD $3$
+[/figure]
+
+(d) A transversal crosses lines $a$ and $b$. Given: $\angle 1 = \angle 4$. Prove: $\angle 2 = \angle 3$.
+
+[figure]
+size: 2.2in
+point P (0, 0) [nolabel]
+point Q (2, 3) [nolabel]
+point A1 from P 1.7 at 0 [hidden]
+point A2 from P 1.7 at 180 [hidden]
+point S from P 1.6 at 236.31 [hidden]
+point T from Q 1.6 at 56.31 [hidden]
+point B1 from Q 1.7 at 112.62 [hidden]
+point B2 from Q 1.7 at 292.62 [hidden]
+line S T
+line A2 A1
+line B2 B1
+text (-2.3, 0.35) $a$
+text (0.85, 4.95) $b$
+angle A1PQ $1$
+angle A2PS $2$
+angle TQB1 $3$
+angle PQB2 $4$
+[/figure]
+
+(e) $\angle 1$ and $\angle 2$ are a linear pair, with $\angle 1 = (7x - 8)°$ and $\angle 2 = (5x + 20)°$. Are the lines perpendicular? Justify with a theorem.
+(f) $\overleftrightarrow{AB} \perp \overleftrightarrow{CD}$ at $O$, and $\overrightarrow{OE}$ lies inside $\angle BOD$ with $\angle BOE = 27°$. Find $\angle EOD$, $\angle AOE$ and $\angle AOC$, naming a theorem for each.
+(g) Given: $\angle 1$ and $\angle 2$ are complementary, $\angle 3$ and $\angle 4$ are complementary, and $\angle 2 = \angle 4$. Prove: $\angle 1 = \angle 3$.
+(h) A carpenter fixes a straight board against a straight wall edge and checks that the two angles the board makes with the edge, on either side, are equal. Which theorem guarantees the board is perpendicular to the edge? Then answer true or false, with a reason: "If two angles are supplementary, then they form a linear pair."
+
+Answer Key
+
+4. (a) Theorem 3: complements of the same angle are equal.
+  (b) Theorem 6 (vertical angles are equal). The corollary to the definition of a right angle (all right angles are equal).
+  (c) The proof:
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $\angle 1$, $\angle 2$ a linear pair; $\angle 3$, $\angle 2$ a linear pair | Given |
+| 2. $\angle 1$ and $\angle 2$ are supplementary; $\angle 3$ and $\angle 2$ are supplementary | The angles in a linear pair are supplementary (Theorem 5) |
+| 3. $\angle 1 = \angle 3$ | Supplements of the same angle are equal (Theorem 4) |
+
+  (Figure check: $\angle 1 = \angle 3 = 110°$ and $\angle 2 = 70°$.)
+  (d) The proof:
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $\angle 1 = \angle 4$ | Given |
+| 2. $\angle 1 = \angle 2$ and $\angle 3 = \angle 4$ | Vertical angles are equal (Theorem 6) |
+| 3. $\angle 2 = \angle 4$ | Substitution ($\angle 2$ for $\angle 1$ in step 1) |
+| 4. $\angle 2 = \angle 3$ | Substitution ($\angle 3$ for $\angle 4$, step 2) |
+
+  (e) Theorem 5: $(7x - 8) + (5x + 20) = 180$, so $12x + 12 = 180$ and $x = 14$. Then $\angle 1 = 7(14) - 8 = 90°$ and $\angle 2 = 5(14) + 20 = 90°$. The angles of the linear pair are equal, so by Theorem 8 the lines are perpendicular. **Answer:** yes.
+  (f) $\angle BOD = 90°$ (Theorem 7), so $\angle EOD = 90° - 27° = 63°$ (Betweenness of Rays Theorem). $\angle AOE$ and $\angle EOB$ are a linear pair, so $\angle AOE = 180° - 27° = 153°$ (Theorem 5). $\angle AOC = 90°$ (Theorem 7).
+  (g) The proof:
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $\angle 1$, $\angle 2$ complementary; $\angle 3$, $\angle 4$ complementary; $\angle 2 = \angle 4$ | Given |
+| 2. $\angle 1 + \angle 2 = 90°$ and $\angle 3 + \angle 4 = 90°$ | Definition of complementary angles |
+| 3. $\angle 1 + \angle 2 = \angle 3 + \angle 4$ | Substitution (step 2) |
+| 4. $\angle 1 + \angle 2 = \angle 3 + \angle 2$ | Substitution ($\angle 2$ for $\angle 4$, step 1) |
+| 5. $\angle 1 = \angle 3$ | Subtraction (subtract $\angle 2$) |
+
+  (h) The two angles form a linear pair, and they are equal, so Theorem 8 says their sides are perpendicular: the board is perpendicular to the edge. The statement is false: a $70°$ angle and a $110°$ angle drawn in different places are supplementary, but they have no common side, so they are not a linear pair (the converse of Theorem 5 is false).

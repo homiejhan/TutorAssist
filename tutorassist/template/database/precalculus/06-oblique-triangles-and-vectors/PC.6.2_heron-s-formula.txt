@@ -1,0 +1,127 @@
+PC.6.2 — Heron's Formula
+Precalculus · Unit 6: Oblique Triangles and Vectors · Blitzer-PC §6.2 · Stewart-PC §6.6 · Foerster-AT §15-3 · Larson-PWL §6.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.6.2, map: precalculus, unit: 6, title: Heron's Formula, sources: Blitzer-PC §6.2 (p. 728); Stewart-PC §6.6 (pp. 535–536: statement and proof); Foerster-AT §15-3 (pp. 880–883: area from SAS and Hero's Formula in Problem 7); Larson-PWL §6.2 (p. 96), standards: TEKS P.4H, prereqs: GE.10.8, next: PC.6.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **perimeter** of a triangle with sides $a$, $b$, $c$ is $a + b + c$. The **semiperimeter** $s$ is half of it: $s = \frac{1}{2}(a + b + c)$ (Stewart; Blitzer says "one-half its perimeter").
+
+The **included angle** of two sides is the angle between them — angle $C$ is included between sides $a$ and $b$.
+
+**Heron's Formula** gives the area of a triangle from its three sides alone. It is named for Heron of Alexandria, who derived it about 2000 years ago (Foerster calls it *Hero's Formula*).
+
+A **diagonal** of a polygon joins two vertices that are not neighbors; a diagonal splits a quadrilateral into two triangles.
+[/box]
+
+[box: Key idea]
+From Geometry you know the SAS area formula: Area $= \frac{1}{2}ab \sin C$. When only the three sides are known, you could find an angle with the Law of Cosines first (Foerster's Example 2). Heron's Formula does both steps in one.
+
+**Heron's Formula.** The area of a triangle with sides $a$, $b$ and $c$ is
+$$\text{Area} = \sqrt{s(s - a)(s - b)(s - c)}, \quad \text{where } s = \tfrac{1}{2}(a + b + c).$$
+
+**Why it works** (Stewart's proof, in short): square $\frac{1}{2}ab \sin C$, write $\sin^2 C = (1 - \cos C)(1 + \cos C)$, and replace $\cos C$ using the Law of Cosines. Each factor turns into a product of the form $(a + b - c)$, $(a + b + c)$, … and those regroup as $s(s - a)(s - b)(s - c)$.
+
+**To use it:**
+(1) Compute $s = \frac{1}{2}(a + b + c)$.
+(2) Compute $s - a$, $s - b$, $s - c$. They must all be positive, and they add up to $s$.
+(3) Multiply $s(s - a)(s - b)(s - c)$ and take the square root.
+
+**Which area formula?**
+(1) Three sides (SSS): Heron's Formula.
+(2) Two sides and the included angle (SAS): $\frac{1}{2}ab \sin C$ directly.
+(3) Two angles and a side (ASA, AAS): find a second side with the Law of Sines, then $\frac{1}{2}ab \sin C$.
+(4) A polygon: split it into triangles along diagonals, find each triangle's area, and add.
+[/box]
+
+[box gold: A factor that is zero or negative means "no triangle"]
+$s - a > 0$ is the same as $b + c > a$ — the Triangle Inequality. If any of $s - a$, $s - b$, $s - c$ is zero or negative, the three lengths do not form a triangle, so there is no area to find.
+[/box]
+
+[box gray: Connections]
+Builds on GE.10.8 The Law of Cosines (and the area formula $\frac{1}{2}ab \sin C$ from GE.10.7). Leads to PC.6.3 Triangle Applications: Bearings and Navigation, where land areas and distances come from measured sides and angles.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (Heron's Formula with a check).** Find the area of a triangle with sides $a = 9$, $b = 13$ and $c = 16$ cm.
+
+[figure]
+size: 2.2in
+triangle ABC sides 16 9 13
+side AB $c = 16$
+side BC $a = 9$
+side CA $b = 13$
+[/figure]
+- **Semiperimeter:** $s = \frac{1}{2}(9 + 13 + 16) = 19$.
+- **The three differences:** $s - a = 10$, $s - b = 6$, $s - c = 3$ (and $10 + 6 + 3 = 19 = s$ ✓).
+- **Area:**
+  $$\sqrt{19 \cdot 10 \cdot 6 \cdot 3} = \sqrt{3420} \approx 58.5 \text{ cm}^2$$
+- **Check (the long way):** $\cos C = \frac{9^2 + 13^2 - 16^2}{2 \cdot 9 \cdot 13} = -\frac{6}{234}$, so $C \approx 91.5°$, and $\frac{1}{2}(9)(13)\sin 91.5° \approx 58.5$ ✓.
+
+**Example B (an exact area).** Find the area of a triangle with sides $10$, $17$ and $21$.
+- **Semiperimeter:** $s = \frac{1}{2}(10 + 17 + 21) = 24$, and the differences are $14$, $7$, $3$.
+- **Area:** $\sqrt{24 \cdot 14 \cdot 7 \cdot 3} = \sqrt{7056} = 84$ exactly.
+- **Check:** the altitude to the side of length $21$ splits it into $6 + 15$, with height $8$ on both sides ($6^2 + 8^2 = 10^2$ and $15^2 + 8^2 = 17^2$). Then $\frac{1}{2}(21)(8) = 84$ ✓.
+
+**Example C (SAS — Heron is the long way round).** Find the area of a triangle with $a = 8$, $b = 11$ and $C = 40°$.
+- **Choose:** the angle is included between the two sides, so use $\frac{1}{2}ab \sin C$:
+  $$\text{Area} = \tfrac{1}{2}(8)(11)\sin 40° \approx 28.3$$
+- **Check (Heron, after the Law of Cosines):** $c^2 = 8^2 + 11^2 - 2(8)(11)\cos 40° \approx 50.18$, so $c \approx 7.084$ and $s \approx 13.042$. Then $\sqrt{13.042(5.042)(2.042)(5.958)} \approx 28.3$ ✓ — the same area with twice the work.
+
+**Example D (a polygon split into triangles).** A four-sided lot $ABCD$ has sides $AB = 40$ m, $BC = 55$ m, $CD = 38$ m and $DA = 47$ m, and its diagonal $AC$ is $62$ m. Find the area of the lot.
+
+[figure]
+size: 2.2in
+triangle ACB sides 62 55 40
+triangle ACD CD=38 DA=47 [flip]
+side AC $62$
+side CB 55
+side BA 40
+side CD 38
+side DA 47
+[/figure]
+- **Split along the diagonal:** triangles $ABC$ (sides $40$, $55$, $62$) and $ACD$ (sides $62$, $38$, $47$).
+- **Triangle $ABC$:** $s = 78.5$, and
+  $$\sqrt{78.5(38.5)(23.5)(16.5)} \approx 1082.5$$
+- **Triangle $ACD$:** $s = 73.5$, and
+  $$\sqrt{73.5(11.5)(35.5)(26.5)} \approx 891.7$$
+- **Add:** the lot's area is about $1082.5 + 891.7 = 1974.3$ m², or about $1974$ m².
+- **Check:** each triangle's three differences add to its $s$: $38.5 + 23.5 + 16.5 = 78.5$ and $11.5 + 35.5 + 26.5 = 73.5$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the perimeter for $s$.** $s$ is *half* the perimeter. With $s = 38$ in Example A the "area" comes out far too large. Check that $s - a$, $s - b$, $s - c$ add up to $s$.
+- **Forgetting the square root.** $s(s - a)(s - b)(s - c)$ is the *square* of the area; $3420$ cm² is not the answer to Example A, $58.5$ cm² is.
+- **Rounding too early.** In Example C, rounding $c$ to $7$ changes the area. Keep the unrounded value of $s$ in the calculator and round only the final area.
+- **Explaining away a negative factor.** For lengths $5$, $9$, $15$, $s - c = -0.5$. Do not take an absolute value: the lengths fail the Triangle Inequality, so no triangle exists.
+- **Splitting a polygon along an unknown length.** Heron needs all three sides of each piece. If a diagonal is not given, find it first (Law of Cosines), or use $\frac{1}{2}ab \sin C$ on a triangle where an angle is known.
+[/box]
+
+Section 4. **Practice**
+
+Find each area. Round to the nearest tenth unless the area is exact.
+(a) A triangle with sides $7$, $8$ and $9$ in. (give the exact value too)
+(b) A triangle with sides $6$, $25$ and $29$ m
+(c) A triangle with sides $4.5$, $6.2$ and $8.1$ ft
+(d) Can lengths $5$, $9$ and $15$ be the sides of a triangle? Use Heron's Formula to decide.
+(e) Triangle $ABC$ with $b = 12$, $c = 15$ and $A = 128°$ (choose the quicker formula)
+(f) Triangle $ABC$ with $A = 48°$, $B = 67°$ and $c = 20$
+(g) Quadrilateral $PQRS$ with $PQ = 9$, $QR = 12$, $RS = 10$, $SP = 7$ and diagonal $PR = 15$
+(h) A convex four-sided field $ABCD$ has $AB = 30$ m, $BC = 42$ m, $CD = 35$ m and $DA = 28$ m, and the angle at $B$ is $105°$. Find the area of the field.
+
+Answer Key
+
+4. (a) $s = 12$; differences $5$, $4$, $3$. Area $= \sqrt{12 \cdot 5 \cdot 4 \cdot 3} = \sqrt{720} = 12\sqrt{5} \approx 26.8$ in.²
+  (b) $s = 30$; differences $24$, $5$, $1$. Area $= \sqrt{30 \cdot 24 \cdot 5 \cdot 1} = \sqrt{3600} = 60$ m² exactly.
+  (c) $s = 9.4$; differences $4.9$, $3.2$, $1.3$. Area $= \sqrt{9.4(4.9)(3.2)(1.3)} = \sqrt{191.6096} \approx 13.8$ ft²
+  (d) $s = 14.5$ and $s - 15 = -0.5 < 0$, so the product is negative. **No:** $5 + 9 < 15$, the lengths fail the Triangle Inequality.
+  (e) SAS (angle $A$ is between $b$ and $c$): Area $= \frac{1}{2}(12)(15)\sin 128° \approx 70.9$
+  (f) ASA: $C = 180° - 48° - 67° = 65°$. Law of Sines: $a = \frac{20 \sin 48°}{\sin 65°} \approx 16.40$. Then Area $= \frac{1}{2}ac \sin B = \frac{1}{2}(16.40)(20)\sin 67° \approx 151.0$
+  (g) Triangle $PQR$: $s = 18$, $\sqrt{18 \cdot 9 \cdot 6 \cdot 3} = \sqrt{2916} = 54$ (a right triangle: $9^2 + 12^2 = 15^2$). Triangle $PRS$: $s = 16$, $\sqrt{16 \cdot 1 \cdot 6 \cdot 9} = \sqrt{864} = 12\sqrt{6} \approx 29.4$. **Answer:** $54 + 12\sqrt{6} \approx 83.4$
+  (h) No diagonal is given, so find $AC$ first (Law of Cosines in triangle $ABC$):
+  $$AC^2 = 30^2 + 42^2 - 2(30)(42)\cos 105° \approx 3316.2, \quad AC \approx 57.59$$
+  Triangle $ABC$ (SAS): $\frac{1}{2}(30)(42)\sin 105° \approx 608.5$. Triangle $ACD$ (SSS): $s \approx 60.29$, area $\approx \sqrt{60.29(2.71)(25.29)(32.29)} \approx 365.1$.
+  **Answer:** about $608.5 + 365.1 = 973.6$ m²

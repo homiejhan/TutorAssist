@@ -1,0 +1,102 @@
+CA.9.7 — Area of a Polar Region
+Calculus BC · Unit 9: Parametric Equations, Polar Coordinates and Vector-Valued Functions · Demana-Calc §11.3 · Stewart-ET §10.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.9.7, map: calculus-bc, unit: 9, title: Area of a Polar Region, sources: Demana-Calc §11.3 Areas Enclosed by Polar Curves (pp. 559–561); Stewart-ET §10.4 Area (pp. 694–696), standards: AP Calculus BC CED 9.8 Find the Area of a Polar Region or the Area Bounded by a Single Polar Curve, prereqs: CA.9.6; CA.6.9, next: CA.9.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **sector** of a circle with radius $r$ and central angle $\theta$ (in radians) has area $\frac{1}{2}r^2\theta$. A **polar region** is the region bounded by a polar curve $r = f(\theta)$ and the rays $\theta = \alpha$ and $\theta = \beta$; think of it as **swept out** by a ray from the pole turning from $\alpha$ to $\beta$ (Stewart).
+A **petal** of a rose or the **inner loop** of a limaçon is the part of the curve traced between two consecutive values of $\theta$ where $r = 0$. The **power-reducing identities** $\cos^2\theta = \frac{1 + \cos 2\theta}{2}$ and $\sin^2\theta = \frac{1 - \cos 2\theta}{2}$ make $r^2$ integrable.
+[/box]
+
+[box: Key idea]
+**Sectors, not rectangles.** In $xy$-coordinates a small change $\Delta x$ cuts a thin rectangle. In polar coordinates a small change $\Delta\theta$ cuts a thin *sector* of radius about $r$, with area about $\frac{1}{2}r^2\,\Delta\theta$. Adding the sectors gives a Riemann sum; its limit is the area (Demana's area differential $dA = \frac{1}{2}r^2\,d\theta$).
+**Area in Polar Coordinates** (Demana; Stewart's Formula 3): the area of the region between the origin and the curve $r = f(\theta)$ for $\alpha \le \theta \le \beta$ is
+  $$A = \int_\alpha^\beta \frac{1}{2}r^2\,d\theta = \int_\alpha^\beta \frac{1}{2}\left(f(\theta)\right)^2 d\theta.$$
+(1) **Sketch the curve** and shade the region.
+(2) **Find the $\theta$-interval that sweeps the region exactly once.** For a whole closed curve this is often $0 \le \theta \le 2\pi$; for one petal or loop, solve $r = 0$ and use two consecutive solutions.
+(3) **Square $r$, expand, and integrate** $\frac{1}{2}r^2$ — use a power-reducing identity on $\sin^2$ or $\cos^2$, and symmetry when it helps.
+(4) **Or approximate** with a calculator when the limits or the integrand are messy.
+[/box]
+
+[box gold: Sweep the region once — the limits come from $r = 0$ for a loop]
+The integral adds area as the ray turns. If the interval traces part of the curve twice, that area is counted twice: $r = 6\sin\theta$ is a full circle on $[0, \pi]$, so $[0, 2\pi]$ gives *twice* its area.
+[/box]
+
+[box gray: Connections]
+Builds on CA.9.6 Derivatives of Polar Curves (reading the curve and where $r = 0$) and CA.6.9 Evaluating Definite Integrals with the Fundamental Theorem.
+Leads to CA.9.8 Area Between Two Polar Curves, where one area is subtracted from another.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a whole closed curve).** Find the area enclosed by the limaçon $r = 3 + 2\cos\theta$.
+- **Interval:** $r > 0$ for every $\theta$, and the curve is traced once for $0 \le \theta \le 2\pi$.
+- **Square and expand:** $r^2 = 9 + 12\cos\theta + 4\cos^2\theta = 9 + 12\cos\theta + 2(1 + \cos 2\theta)$.
+- **Integrate:**
+  $$A = \frac{1}{2}\int_0^{2\pi}\left(11 + 12\cos\theta + 2\cos 2\theta\right)d\theta = \frac{1}{2}\left[11\theta + 12\sin\theta + \sin 2\theta\right]_0^{2\pi} = \frac{1}{2}(22\pi) = 11\pi$$
+- **Answer:** $11\pi \approx 34.558$
+- **Check:** the curve lies between the circles $r = 1$ and $r = 5$, of areas $\pi$ and $25\pi$; also fnInt gives $34.558$ ✓
+
+**Example B (one petal of a rose).** Find the area of one petal of $r = 4\sin 3\theta$.
+- **Limits from $r = 0$:** $\sin 3\theta = 0$ at $\theta = 0$ and $\theta = \frac{\pi}{3}$, and $r > 0$ between them, so one petal is swept once for $0 \le \theta \le \frac{\pi}{3}$ (shaded).
+- **Integrate with $\sin^2 3\theta = \frac{1 - \cos 6\theta}{2}$:**
+  $$A = \frac{1}{2}\int_0^{\pi/3} 16\sin^2 3\theta\,d\theta = 4\int_0^{\pi/3}(1 - \cos 6\theta)\,d\theta = 4\left[\theta - \frac{\sin 6\theta}{6}\right]_0^{\pi/3} = \frac{4\pi}{3}$$
+- **Answer:** $\frac{4\pi}{3} \approx 4.189$
+- **Check:** the petal fits inside the sector of radius $4$ from $0$ to $\frac{\pi}{3}$, area $\frac{1}{2}(16)\frac{\pi}{3} = \frac{8\pi}{3}$; the petal is exactly half of that, which is reasonable ✓
+
+[graph]
+x: -4.5 to 4.5
+y: -4.5 to 4.5
+size: small
+grid: polar
+polar r = 4sin(3θ) for 0 <= θ <= pi [navy]
+polygon (0.000, 0.000) (0.262, 0.006) (0.522, 0.023) (0.779, 0.051) (1.031, 0.090) (1.278, 0.140) (1.518, 0.200) (1.749, 0.269) (1.970, 0.347) (2.180, 0.434) (2.377, 0.527) (2.562, 0.627) (2.732, 0.732) (2.887, 0.842) (3.027, 0.954) (3.149, 1.069) (3.255, 1.185) (3.344, 1.300) (3.414, 1.414) (3.467, 1.525) (3.502, 1.633) (3.519, 1.735) (3.518, 1.831) (3.499, 1.920) (3.464, 2.000) (3.412, 2.071) (3.345, 2.131) (3.262, 2.180) (3.165, 2.216) (3.055, 2.240) (2.932, 2.250) (2.798, 2.245) (2.654, 2.227) (2.501, 2.193) (2.340, 2.144) (2.172, 2.080) (2.000, 2.000) (1.824, 1.905) (1.645, 1.795) (1.465, 1.671) (1.286, 1.532) (1.107, 1.380) (0.932, 1.214) (0.760, 1.037) (0.594, 0.848) (0.434, 0.649) (0.281, 0.440) (0.136, 0.224) (0.000, 0.000) [orange]
+[/graph]
+
+**Example C (an inner loop, with a calculator).** Find the area inside the inner loop of $r = 1 + 3\cos\theta$.
+- **Where $r = 0$:** $\cos\theta = -\frac{1}{3}$, so $\theta_1 = \cos^{-1}\left(-\frac{1}{3}\right) \approx 1.9106$ and $\theta_2 = 2\pi - \theta_1 \approx 4.3726$. Between them $r < 0$, and the point traces the small loop (shaded) on the right side of the pole.
+- **Set up:** $A = \displaystyle\frac{1}{2}\int_{\theta_1}^{\theta_2}(1 + 3\cos\theta)^2\,d\theta$
+- **Answer:** a calculator gives $A \approx 2.528$.
+- **Check:** squaring makes the negative $r$-values count as positive area ✓; and the exact antiderivative $\frac{11}{4}\theta + 3\sin\theta + \frac{9}{8}\sin 2\theta$ gives $\frac{11}{2}\cos^{-1}\frac{1}{3} - 3\sqrt{2} \approx 2.528$ ✓
+
+[graph]
+x: -1.5 to 4.5
+y: -3 to 3
+size: small
+grid: polar
+polar r = 1 + 3cos(θ) for 0 <= θ <= 2pi [navy]
+polygon (-0.000, 0.000) (0.055, -0.133) (0.122, -0.257) (0.200, -0.371) (0.288, -0.475) (0.385, -0.567) (0.488, -0.646) (0.598, -0.712) (0.713, -0.765) (0.830, -0.804) (0.948, -0.828) (1.067, -0.840) (1.184, -0.837) (1.297, -0.821) (1.406, -0.792) (1.510, -0.751) (1.606, -0.698) (1.693, -0.636) (1.772, -0.563) (1.840, -0.482) (1.896, -0.395) (1.941, -0.301) (1.974, -0.203) (1.993, -0.102) (2.000, -0.000) (1.993, 0.102) (1.974, 0.203) (1.941, 0.301) (1.896, 0.395) (1.840, 0.482) (1.772, 0.563) (1.693, 0.636) (1.606, 0.698) (1.510, 0.751) (1.406, 0.792) (1.297, 0.821) (1.184, 0.837) (1.067, 0.840) (0.948, 0.828) (0.830, 0.804) (0.713, 0.765) (0.598, 0.712) (0.488, 0.646) (0.385, 0.567) (0.288, 0.475) (0.200, 0.371) (0.122, 0.257) (0.055, 0.133) (-0.000, -0.000) [orange]
+[/graph]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dropping the $\frac{1}{2}$ or the square.** The integrand is $\frac{1}{2}r^2$, not $r$ and not $\frac{1}{2}r$.
+- **Using $x$-limits.** The limits are angles, found from the curve (where $r = 0$, or where the region's boundary rays are), never $x$-values.
+- **Going around twice.** Check how much of the curve your $\theta$-interval traces (gold box). A rose $r = a\sin n\theta$ with $n$ odd is complete on $[0, \pi]$.
+- **Integrating $\sin^2$ as $\frac{\sin^3}{3}$.** Use the power-reducing identity first.
+- **Subtracting a negative-$r$ loop.** On an inner loop $r < 0$, but $r^2 > 0$, so the formula already gives a positive area — do not change signs (Example C).
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers where you can; otherwise approximate to three decimal places.
+(a) Find the area inside $r = 8\cos\theta$ with the polar area formula, and check it against the area of the circle.
+(b) Find the area enclosed by $r = 2 + \cos\theta$.
+(c) Find the area of one petal of $r = 3\cos 2\theta$.
+(d) Find the area of the region swept out by the spiral $r = \theta$ for $0 \le \theta \le \pi$.
+(e) Find the area of the part of the region inside $r = 2 + 2\sin\theta$ that lies in the first quadrant.
+(f) Find the area inside the inner loop of $r = 3 + 4\sin\theta$.
+(g) A lawn sprinkler waters the region inside $r = 10 + 5\cos\theta$, with $r$ in feet. How many square feet does it water?
+
+Answer Key
+
+4. (a) The circle is traced once on $[0, \pi]$. $A = \frac{1}{2}\int_0^\pi 64\cos^2\theta\,d\theta = 16\int_0^\pi(1 + \cos 2\theta)\,d\theta = 16\pi$. It is the circle $(x - 4)^2 + y^2 = 16$, of area $16\pi$ ✓. **Answer:** $16\pi$
+  (b) $r^2 = 4 + 4\cos\theta + \frac{1 + \cos 2\theta}{2}$. $A = \frac{1}{2}\int_0^{2\pi} r^2\,d\theta = \frac{1}{2}(8\pi + \pi)$. **Answer:** $\frac{9\pi}{2} \approx 14.137$
+  (c) $r = 0$ at $\theta = \pm\frac{\pi}{4}$. $A = \frac{1}{2}\int_{-\pi/4}^{\pi/4} 9\cos^2 2\theta\,d\theta = \frac{9}{4}\int_{-\pi/4}^{\pi/4}(1 + \cos 4\theta)\,d\theta = \frac{9}{4}\cdot\frac{\pi}{2}$. **Answer:** $\frac{9\pi}{8} \approx 3.534$
+  (d) $A = \frac{1}{2}\int_0^\pi \theta^2\,d\theta = \frac{1}{2}\cdot\frac{\pi^3}{3}$. **Answer:** $\frac{\pi^3}{6} \approx 5.168$
+  (e) The first quadrant is $0 \le \theta \le \frac{\pi}{2}$. $A = \frac{1}{2}\int_0^{\pi/2}(4 + 8\sin\theta + 4\sin^2\theta)\,d\theta = \frac{1}{2}\left(2\pi + 8 + \pi\right)$. **Answer:** $\frac{3\pi + 8}{2} \approx 8.712$
+  (f) $r = 0$ when $\sin\theta = -\frac{3}{4}$: $\theta_1 = \pi + \sin^{-1}\frac{3}{4} \approx 3.9897$ and $\theta_2 = 2\pi - \sin^{-1}\frac{3}{4} \approx 5.4351$. $A = \frac{1}{2}\int_{\theta_1}^{\theta_2}(3 + 4\sin\theta)^2\,d\theta$. **Answer:** $A \approx 0.381$
+  (g) $A = \frac{1}{2}\int_0^{2\pi}\left(100 + 100\cos\theta + 25\cos^2\theta\right)d\theta = \frac{1}{2}(200\pi + 25\pi)$. **Answer:** $112.5\pi \approx 353.429$ ft²

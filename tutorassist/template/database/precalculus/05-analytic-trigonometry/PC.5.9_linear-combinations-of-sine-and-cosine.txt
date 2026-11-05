@@ -1,0 +1,109 @@
+PC.5.9 — Linear Combinations of Sine and Cosine
+Precalculus · Unit 5: Analytic Trigonometry · Foerster-AT §14-7 · Stewart-PC §7.2 · Gelfand-Trig Ch. 8 §10–11
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.5.9, map: precalculus, unit: 5, title: Linear Combinations of Sine and Cosine, sources: Foerster-AT §14-7 (pp. 841–843); Stewart-PC §7.2 (pp. 565–567); Gelfand-Trig Ch. 8 §10–11 (pp. 189–192); Larson-PWL and Blitzer-PC: no section, standards: —, prereqs: PC.5.5; PC.4.6, next: PC.6.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **linear combination** of two expressions $r$ and $s$ is $ar + bs$ with constants $a$ and $b$ (Foerster, Gelfand). Here the expressions are $\cos x$ and $\sin x$ with **equal arguments**: $a\cos x + b\sin x$, or $a\cos kx + b\sin kx$ with the same $kx$ in both. \\
+A **sinusoid** is a graph of the form $y = R\cos(x - \varphi)$, possibly with $kx$ in place of $x$ (PC.4.6). Its **amplitude** is $R > 0$. \\
+The **phase angle** $\varphi$ (Foerster's $D$) is the angle subtracted from the argument; for $R\cos(kx - \varphi) = R\cos k\left(x - \tfrac{\varphi}{k}\right)$ the graph is $y = R\cos kx$ shifted right by the **phase shift** $\tfrac{\varphi}{k}$.
+[/box]
+
+[box: Key idea]
+Adding a cosine wave and a sine wave of the *same* period always gives one wave of that period — only its height and its starting point change (Foerster, Gelfand). To find that wave, expand the target form with the difference formula (PC.5.5):
+$$R\cos(x - \varphi) = R(\cos x\cos\varphi + \sin x\sin\varphi) = (R\cos\varphi)\cos x + (R\sin\varphi)\sin x$$
+This equals $a\cos x + b\sin x$ when $a = R\cos\varphi$ and $b = R\sin\varphi$. Squaring and adding gives $a^2 + b^2 = R^2(\cos^2\varphi + \sin^2\varphi) = R^2$, so
+$$a\cos x + b\sin x = R\cos(x - \varphi) \qquad R = \sqrt{a^2 + b^2} \qquad \cos\varphi = \frac{a}{R},\quad \sin\varphi = \frac{b}{R}$$
+In words: $\varphi$ is the angle in standard position whose terminal side passes through the point $(a, b)$, and $R$ is that point's distance from the origin.
+**To rewrite $a\cos x + b\sin x$:**
+(1) Read $a$ (the cosine coefficient) and $b$ (the sine coefficient); check the arguments are equal.
+(2) Compute $R = \sqrt{a^2 + b^2}$.
+(3) Locate the point $(a, b)$ to get the quadrant of $\varphi$; find the reference angle from $\tan^{-1}\left|\tfrac{b}{a}\right|$ (exact for special angles), then place $\varphi$ in that quadrant.
+(4) Write $R\cos(x - \varphi)$, and expand it to check.
+**To graph:** amplitude $R$, period $\tfrac{2\pi}{k}$, maximum $R$ where $kx - \varphi = 0$, so at $x = \tfrac{\varphi}{k}$ (plus periods).
+**To solve $a\cos x + b\sin x = c$:** rewrite as $R\cos(x - \varphi) = c$, solve the basic equation $\cos u = \tfrac{c}{R}$ for $u = x - \varphi$ (PC.5.3), then add $\varphi$. If $|c| > R$ there is no solution.
+Stewart and Gelfand write the same wave as a sine, $a\sin x + b\cos x = k\sin(x + \varphi)$ with the same $k = \sqrt{a^2 + b^2}$; both forms are correct, and this lesson uses the cosine form throughout.
+[/box]
+
+[box gold: Find the phase angle from the point, not the calculator]
+$\tan^{-1}\tfrac{b}{a}$ only returns angles between $-\tfrac{\pi}{2}$ and $\tfrac{\pi}{2}$. When $a < 0$ the point $(a, b)$ is in Quadrant II or III, and $\varphi$ must be moved there.
+[/box]
+
+[box gray: Connections]
+Builds on PC.5.5 Sum and Difference Formulas (expanding $\cos(x - \varphi)$) and PC.4.6 Sinusoidal Transformations (amplitude, period, phase shift).
+Next on the map is PC.6.1 The Ambiguous Case (SSA). The same idea returns in PC.6.5 Vectors in Component Form, where a point $(a, b)$ is described by its length $R$ and direction $\varphi$, and in PC.7.1 Polar Coordinates; physics combines two waves of one frequency this way.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (an exact phase angle).** Write $\sqrt{2}\cos x + \sqrt{6}\sin x$ in the form $R\cos(x - \varphi)$.
+- **Coefficients:** $a = \sqrt{2}$, $b = \sqrt{6}$.
+- **Amplitude:** $R = \sqrt{2 + 6} = \sqrt{8} = 2\sqrt{2}$.
+- **Phase angle:** $\cos\varphi = \dfrac{\sqrt{2}}{2\sqrt{2}} = \dfrac{1}{2}$ and $\sin\varphi = \dfrac{\sqrt{6}}{2\sqrt{2}} = \dfrac{\sqrt{3}}{2}$; the point $(\sqrt{2}, \sqrt{6})$ is in Quadrant I, so $\varphi = \dfrac{\pi}{3}$.
+- **Answer:** $\sqrt{2}\cos x + \sqrt{6}\sin x = 2\sqrt{2}\cos\left(x - \dfrac{\pi}{3}\right)$
+- **Check** by expanding: $2\sqrt{2}\left(\tfrac{1}{2}\cos x + \tfrac{\sqrt{3}}{2}\sin x\right) = \sqrt{2}\cos x + \sqrt{6}\sin x$ ✓
+
+**Example B (Quadrant II: the calculator trap).** Write $-7\cos x + 24\sin x$ in the form $R\cos(x - \varphi)$, with $\varphi$ in radians to four decimal places.
+- **Amplitude:** $R = \sqrt{49 + 576} = \sqrt{625} = 25$, so $\cos\varphi = -\tfrac{7}{25}$, $\sin\varphi = \tfrac{24}{25}$.
+- **Quadrant:** the point $(-7, 24)$ is in Quadrant II.
+- **Reference angle:** $\tan^{-1}\tfrac{24}{7} \approx 1.2870$, so $\varphi \approx \pi - 1.2870 \approx 1.8546$. (Typing $\tan^{-1}\tfrac{24}{-7}$ gives $-1.2870$, a Quadrant IV angle — wrong.)
+- **Answer:** $-7\cos x + 24\sin x \approx 25\cos(x - 1.8546)$
+- **Check:** $25\cos 1.8546 \approx -7.000$ and $25\sin 1.8546 \approx 24.000$ ✓
+
+**Example C (graphing with $kx$).** Write $f(x) = 2\cos 2x - 2\sin 2x$ as a single cosine and describe its graph.
+- **Rewrite:** $a = 2$, $b = -2$, $R = \sqrt{8} = 2\sqrt{2}$; $(2, -2)$ is in Quadrant IV with reference angle $\tfrac{\pi}{4}$, so $\varphi = -\tfrac{\pi}{4}$. Then
+  $$f(x) = 2\sqrt{2}\cos\left(2x + \frac{\pi}{4}\right) = 2\sqrt{2}\cos 2\left(x + \frac{\pi}{8}\right)$$
+- **Features:** amplitude $2\sqrt{2} \approx 2.83$; period $\tfrac{2\pi}{2} = \pi$; the graph of $y = 2\sqrt{2}\cos 2x$ shifted **left** $\tfrac{\pi}{8}$. Maxima where $2x + \tfrac{\pi}{4} = 2n\pi$: $x = -\tfrac{\pi}{8} + n\pi$, so $x = \tfrac{7\pi}{8}$ and $\tfrac{15\pi}{8}$ in $[0, 2\pi)$.
+- **Check:** $f\left(\tfrac{7\pi}{8}\right) = 2\cos\tfrac{7\pi}{4} - 2\sin\tfrac{7\pi}{4} = \sqrt{2} + \sqrt{2} = 2\sqrt{2}$ ✓ and $f(0) = 2 = 2\sqrt{2}\cos\tfrac{\pi}{4}$ ✓
+
+[graph]
+x: 0 to 2pi
+y: -3.5 to 3.5
+xstep: pi/4
+ystep: 1
+size: 2.4in
+y = 2cos(2x) - 2sin(2x)
+y = 2sqrt(2) [gray, dashed]
+y = -2sqrt(2) [gray, dashed]
+[/graph]
+
+**Example D (an equation).** Solve $\sqrt{3}\cos x - \sin x = \sqrt{2}$ on $[0, 2\pi)$.
+- **Rewrite:** $R = \sqrt{3 + 1} = 2$; $\cos\varphi = \tfrac{\sqrt{3}}{2}$, $\sin\varphi = -\tfrac{1}{2}$, Quadrant IV, $\varphi = -\tfrac{\pi}{6}$. The equation is $2\cos\left(x + \tfrac{\pi}{6}\right) = \sqrt{2}$.
+- **Basic equation:** $\cos u = \tfrac{\sqrt{2}}{2}$ with $u = x + \tfrac{\pi}{6}$. As $x$ runs over $[0, 2\pi)$, $u$ runs over $\left[\tfrac{\pi}{6}, \tfrac{13\pi}{6}\right)$; there $u = \tfrac{\pi}{4}$ or $u = \tfrac{7\pi}{4}$.
+- **Undo the shift:** $x = \tfrac{\pi}{4} - \tfrac{\pi}{6} = \dfrac{\pi}{12}$ and $x = \tfrac{7\pi}{4} - \tfrac{\pi}{6} = \dfrac{19\pi}{12}$.
+- **Check** $x = \tfrac{\pi}{12}$ ($15°$): $\sqrt{3}\cos 15° - \sin 15° \approx 1.6730 - 0.2588 = 1.4142 \approx \sqrt{2}$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding the amplitudes.** $3\cos x + 4\sin x$ has amplitude $\sqrt{9 + 16} = 5$, not $7$ (Foerster: a choir of 100 is not 100 times as loud as one singer).
+- **The wrong quadrant for $\varphi$.** Locate $(a, b)$ first; $\tan^{-1}\tfrac{b}{a}$ alone is wrong whenever $a < 0$ (Example B).
+- **Swapping $a$ and $b$.** In the cosine form, $\cos\varphi$ goes with the *cosine* coefficient: $\cos\varphi = \tfrac{a}{R}$.
+- **Sign of the shift.** $\cos(2x + \tfrac{\pi}{4}) = \cos 2(x + \tfrac{\pi}{8})$ is a shift *left* by $\tfrac{\pi}{8}$, not by $\tfrac{\pi}{4}$ (factor out the $k$).
+- **Losing solutions when solving.** Work out the interval that $u = x - \varphi$ runs over, and list every solution of $\cos u = \tfrac{c}{R}$ inside it.
+[/box]
+
+Section 4. **Practice**
+
+Write each answer in the form $R\cos(x - \varphi)$ (or with $kx$) unless told otherwise.
+(a) $5\cos x + 5\sqrt{3}\sin x$
+(b) $-2\cos x - 2\sin x$, with $0 \le \varphi < 2\pi$
+(c) $20\cos x - 21\sin x$, with $\varphi$ in radians to four decimal places
+(d) Write $y = -\cos x + \sqrt{3}\sin x$ as a single cosine. What is its maximum value, and at what $x$ in $[0, 2\pi)$ does it occur?
+(e) Write $g(x) = \sqrt{3}\cos 3x + \sin 3x$ as a single cosine, and give its amplitude, period and phase shift.
+(f) Going the other way: write $6\cos\left(x + \tfrac{\pi}{4}\right)$ in the form $a\cos x + b\sin x$.
+(g) Solve $\cos x + \sqrt{3}\sin x = 1$ on $[0, 2\pi)$.
+(h) Two speakers play the same tone. At a listener's seat the pressure changes are $p_1 = 5\cos(500t)$ and $p_2 = 12\sin(500t)$ ($t$ in seconds). Find the amplitude of the combined wave $p_1 + p_2$ and the first time $t > 0$ at which it reaches its maximum.
+
+Answer Key
+
+4. (a) $R = \sqrt{25 + 75} = 10$; $\cos\varphi = \tfrac{1}{2}$, $\sin\varphi = \tfrac{\sqrt{3}}{2}$, Quadrant I, $\varphi = \tfrac{\pi}{3}$. **Answer:** $10\cos\left(x - \dfrac{\pi}{3}\right)$
+  (b) $R = \sqrt{4 + 4} = 2\sqrt{2}$; $\cos\varphi = \sin\varphi = -\tfrac{\sqrt{2}}{2}$, Quadrant III, $\varphi = \tfrac{5\pi}{4}$. **Answer:** $2\sqrt{2}\cos\left(x - \dfrac{5\pi}{4}\right)$
+  (c) $R = \sqrt{400 + 441} = 29$; $(20, -21)$ is in Quadrant IV; reference angle $\tan^{-1}\tfrac{21}{20} \approx 0.8098$, so $\varphi \approx -0.8098$ (or $2\pi - 0.8098 \approx 5.4734$). **Answer:** $29\cos(x + 0.8098)$, equivalently $29\cos(x - 5.4734)$.
+  (d) $a = -1$, $b = \sqrt{3}$, $R = 2$; $\cos\varphi = -\tfrac{1}{2}$, $\sin\varphi = \tfrac{\sqrt{3}}{2}$, Quadrant II, $\varphi = \tfrac{2\pi}{3}$. **Answer:** $y = 2\cos\left(x - \dfrac{2\pi}{3}\right)$; maximum $2$ at $x = \dfrac{2\pi}{3}$. Check: $-\cos\tfrac{2\pi}{3} + \sqrt{3}\sin\tfrac{2\pi}{3} = \tfrac{1}{2} + \tfrac{3}{2} = 2$ ✓
+  (e) $R = 2$; $\cos\varphi = \tfrac{\sqrt{3}}{2}$, $\sin\varphi = \tfrac{1}{2}$, $\varphi = \tfrac{\pi}{6}$: $g(x) = 2\cos\left(3x - \tfrac{\pi}{6}\right) = 2\cos 3\left(x - \tfrac{\pi}{18}\right)$. **Answer:** amplitude $2$, period $\dfrac{2\pi}{3}$, phase shift $\dfrac{\pi}{18}$ to the right.
+  (f) $6\left(\cos x\cos\tfrac{\pi}{4} - \sin x\sin\tfrac{\pi}{4}\right) = 6 \cdot \tfrac{\sqrt{2}}{2}\cos x - 6 \cdot \tfrac{\sqrt{2}}{2}\sin x$. **Answer:** $3\sqrt{2}\cos x - 3\sqrt{2}\sin x$
+  (g) $R = 2$, $\varphi = \tfrac{\pi}{3}$: $2\cos\left(x - \tfrac{\pi}{3}\right) = 1$, so $\cos u = \tfrac{1}{2}$ with $u = x - \tfrac{\pi}{3}$ in $\left[-\tfrac{\pi}{3}, \tfrac{5\pi}{3}\right)$: $u = -\tfrac{\pi}{3}$ or $\tfrac{\pi}{3}$. **Answer:** $x = 0$ and $x = \dfrac{2\pi}{3}$. Check: $\cos 0 + \sqrt{3}\sin 0 = 1$ ✓; $-\tfrac{1}{2} + \sqrt{3} \cdot \tfrac{\sqrt{3}}{2} = 1$ ✓
+  (h) $p = 5\cos(500t) + 12\sin(500t) = 13\cos(500t - \varphi)$ with $\cos\varphi = \tfrac{5}{13}$, $\sin\varphi = \tfrac{12}{13}$, $\varphi = \tan^{-1}\tfrac{12}{5} \approx 1.1760$. The maximum is when $500t = \varphi$. **Answer:** amplitude $13$ (not $17$); first maximum at $t = \dfrac{1.1760}{500} \approx 0.00235$ s.

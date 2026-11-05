@@ -1,0 +1,140 @@
+PC.9.7 — Polar Equations of Conics
+Precalculus · Unit 9: Conic Sections in Depth · Larson-PWL §9.7 · Blitzer-PC §9.6 · Stewart-PC §10.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.9.7, map: precalculus, unit: 9, title: Polar Equations of Conics, sources: Larson-PWL §9.7 (pp. 159–160: alternative definition of conics; four polar forms; applications); Blitzer-PC §9.6 (pp. 1023–1026: focus-directrix definitions; standard forms of the polar equations of conics; graphing steps); Stewart-PC §10.6 (pp. 810–813: equivalent description of conics; polar equations of conics), standards: —, prereqs: PC.9.4; PC.7.3, next: PC.10.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Fix a point $F$, the **focus**, and a line $\ell$, the **directrix**. The **focus–directrix definition** (Blitzer; Stewart's *equivalent description of conics*): a **conic** is the set of all points $P$ for which the ratio
+$$\frac{\text{distance from } P \text{ to } F}{\text{distance from } P \text{ to } \ell} = e$$
+is a fixed positive number $e$, the **eccentricity**. The conic is a **parabola** if $e = 1$, an **ellipse** if $0 < e < 1$, and a **hyperbola** if $e > 1$. This $e$ is the same $e = \frac{c}{a}$ you used in PC.9.2 and PC.9.3.
+
+In polar coordinates the focus sits at the **pole** (the origin) and $d > 0$ is the distance from the focus to the directrix. (Blitzer writes this distance as $p$.)
+
+The **axis** of the conic is the line through the focus perpendicular to the directrix: a parabola's axis of symmetry, an ellipse's major axis, a hyperbola's transverse axis (Stewart).
+[/box]
+
+[box: Key idea]
+Put the focus at the pole and the directrix at $x = d$. A point $P(r, \theta)$ is $r$ from the focus and $d - r\cos\theta$ from the directrix, so $r = e(d - r\cos\theta)$. Solving for $r$ gives $r = \dfrac{ed}{1 + e\cos\theta}$. The other three directrix positions give the other three forms:
+
+| Equation | Directrix | Axis |
+|:--------:|:---------:|:----:|
+| $r = \frac{ed}{1 + e\cos\theta}$ | $x = d$ (right of the pole) | the $x$-axis |
+| $r = \frac{ed}{1 - e\cos\theta}$ | $x = -d$ (left) | the $x$-axis |
+| $r = \frac{ed}{1 + e\sin\theta}$ | $y = d$ (above) | the $y$-axis |
+| $r = \frac{ed}{1 - e\sin\theta}$ | $y = -d$ (below) | the $y$-axis |
+
+**To identify and graph a polar conic** (Blitzer's steps):
+(1) Write the equation in standard form: divide numerator and denominator so the constant term of the denominator is $1$.
+(2) Read $e$ (the coefficient of $\cos\theta$ or $\sin\theta$) and $ed$ (the numerator); then $d = \frac{ed}{e}$. Use $e$ to name the conic.
+(3) Place the directrix from the table.
+(4) Plot $\theta = 0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}$. The vertices are on the axis: at $\theta = 0$ and $\pi$ for a $\cos$ form, $\frac{\pi}{2}$ and $\frac{3\pi}{2}$ for a $\sin$ form. A negative $r$ means the point lies in the opposite direction.
+(5) For an ellipse or hyperbola, the **center** is the midpoint of the two vertices, $a$ is half the distance between them, $c$ is the distance from the center to the pole, and $b^2 = a^2 - c^2$ (ellipse) or $c^2 - a^2$ (hyperbola).
+[/box]
+
+[box gold: Orbits: the Sun at the pole]
+For an ellipse with the Sun at a focus, the closest point (perihelion) is $a(1 - e)$ from the Sun and the farthest (aphelion) is $a(1 + e)$. The polar equation with perihelion at $\theta = 0$ is $r = \dfrac{a(1 - e^2)}{1 + e\cos\theta}$, since $ed = a(1 - e^2)$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.9.4 Classifying Conics from the General Equation and PC.7.3 Graphs of Polar Equations (with PC.9.2–PC.9.3 for $e = \frac{c}{a}$). Leads to Kepler's laws and orbital motion in physics, and to polar area and arc length in calculus.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (an ellipse).** Identify and graph $r = \dfrac{12}{4 + 2\cos\theta}$. Find the directrix, the vertices and a rectangular equation.
+
+[graph]
+x: -7 to 7
+y: -5 to 5
+size: small
+polar r = 12/(4 + 2cos(theta))
+x = 6 [gray, dashed, label: directrix]
+point (2, 0)
+point (-6, 0)
+point (0, 3)
+point (0, -3)
+point C (-2, 0)
+[/graph]
+- **Standard form:** divide by $4$: $r = \dfrac{3}{1 + \frac{1}{2}\cos\theta}$. So $e = \frac{1}{2}$ and $ed = 3$, giving $d = 6$.
+- **Identify:** $e = \frac{1}{2} < 1$: an **ellipse**, with directrix $x = 6$ and major axis on the $x$-axis.
+- **Points:** $\theta = 0$: $r = \frac{3}{3/2} = 2$, the vertex $(2, 0)$. $\theta = \pi$: $r = \frac{3}{1/2} = 6$, the vertex $(-6, 0)$. $\theta = \frac{\pi}{2}, \frac{3\pi}{2}$: $r = 3$, the points $(0, \pm 3)$.
+- **Center and axes:** center $(-2, 0)$, $a = 4$, $c = 2$ (center to pole), $b^2 = 16 - 4 = 12$:
+  $$\frac{(x + 2)^2}{16} + \frac{y^2}{12} = 1$$
+- **Check:** $\frac{c}{a} = \frac{2}{4} = e$ ✓. And $(0, 3)$: $\frac{4}{16} + \frac{9}{12} = 1$ ✓; it is $3$ from the focus and $6$ from the line $x = 6$, ratio $\frac{1}{2}$ ✓.
+
+**Example B (a parabola).** Identify and graph $r = \dfrac{6}{2 - 2\sin\theta}$.
+
+[graph]
+x: -6 to 6
+y: -4 to 8
+size: small
+polar r = 6/(2 - 2sin(theta)) for 1.95 <= theta <= 7.47
+y = -3 [gray, dashed, label: directrix]
+point (0, -1.5)
+point (3, 0)
+point (-3, 0)
+[/graph]
+- **Standard form:** $r = \dfrac{3}{1 - \sin\theta}$: $e = 1$ and $ed = 3$, so $d = 3$.
+- **Identify:** $e = 1$: a **parabola**, with directrix $y = -3$ (below the pole). It opens away from the directrix, upward.
+- **Points:** $\theta = \frac{3\pi}{2}$: $r = \frac{3}{2}$, the vertex $(0, -\frac{3}{2})$, halfway between the focus and the directrix. $\theta = 0$ and $\pi$: $r = 3$, the points $(3, 0)$ and $(-3, 0)$. At $\theta = \frac{\pi}{2}$ the denominator is $0$: no point.
+- **Check (rectangular):** $r - r\sin\theta = 3$ gives $\sqrt{x^2 + y^2} = 3 + y$, so $x^2 = 9 + 6y$, a parabola with vertex $(0, -\frac{3}{2})$ ✓.
+
+**Example C (a hyperbola, with a negative $r$).** Identify $r = \dfrac{5}{2 + 3\cos\theta}$, and find its vertices and center.
+
+[graph]
+x: -3 to 10
+y: -6 to 6
+size: small
+polar r = 5/(2 + 3cos(theta)) for -2.05 <= theta <= 2.05
+polar r = 5/(2 + 3cos(theta)) for 2.55 <= theta <= 3.73 [red]
+x = 5/3 [gray, dashed]
+point (1, 0)
+point (5, 0)
+[/graph]
+- **Standard form:** $r = \dfrac{5/2}{1 + \frac{3}{2}\cos\theta}$: $e = \frac{3}{2}$, $ed = \frac{5}{2}$, so $d = \frac{5}{3}$.
+- **Identify:** $e > 1$: a **hyperbola**, directrix $x = \frac{5}{3}$, transverse axis on the $x$-axis.
+- **Vertices:** $\theta = 0$: $r = \frac{5}{5} = 1$, the point $(1, 0)$. $\theta = \pi$: $r = \frac{5}{2 - 3} = -5$; a negative $r$ at $\theta = \pi$ points the *other* way, to $(5, 0)$. Both vertices are right of the pole.
+- **Center:** $(3, 0)$, with $a = 2$, $c = 3$ and $b^2 = 9 - 4 = 5$: $\dfrac{(x - 3)^2}{4} - \dfrac{y^2}{5} = 1$.
+- **Check:** $\frac{c}{a} = \frac{3}{2} = e$ ✓. The vertex $(1, 0)$ is $1$ from the focus and $\frac{5}{3} - 1 = \frac{2}{3}$ from the directrix: ratio $\frac{3}{2}$ ✓.
+
+**Example D (writing an orbit's equation).** A comet's orbit is an ellipse with the Sun at a focus, eccentricity $0.6$, and perihelion $4$ AU. Write a polar equation with the Sun at the pole and perihelion at $\theta = 0$, and find the aphelion.
+- **Form:** perihelion at $\theta = 0$ means the nearest vertex is on the positive $x$-axis, so use $r = \dfrac{ed}{1 + e\cos\theta}$ (directrix to the right).
+- **Find $ed$:** at $\theta = 0$, $r = \dfrac{ed}{1.6} = 4$, so $ed = 6.4$:
+  $$r = \frac{6.4}{1 + 0.6\cos\theta} = \frac{32}{5 + 3\cos\theta}$$
+- **Aphelion:** $\theta = \pi$: $r = \frac{6.4}{0.4} = 16$ AU.
+- **Check:** $a = \frac{4 + 16}{2} = 10$, and $a(1 - e) = 4$ ✓, $a(1 + e) = 16$ ✓, $a(1 - e^2) = 6.4 = ed$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading $e$ before the denominator starts with $1$.** In $r = \frac{12}{4 + 2\cos\theta}$, $e$ is not $2$. Divide by $4$ first: $e = \frac{1}{2}$.
+- **Calling the numerator $d$.** The numerator is $ed$. Divide by $e$ to get $d$: in Example A, $d = \frac{3}{1/2} = 6$.
+- **Putting the directrix on the wrong side.** $+\cos$: $x = d$; $-\cos$: $x = -d$; $+\sin$: $y = d$; $-\sin$: $y = -d$. The conic opens or bulges *away* from its directrix around the focus.
+- **Plotting a negative $r$ in the direction of $\theta$.** $(-5, \pi)$ is the point $(5, 0)$, not $(-5, 0)$.
+- **Treating the pole as the center.** The pole is a focus. The center of an ellipse or hyperbola is the midpoint of the vertices.
+[/box]
+
+Section 4. **Practice**
+
+Give exact values.
+(a) For each conic, give $e$, $d$, the directrix and the type: (i) $r = \dfrac{6}{1 + 2\sin\theta}$ (ii) $r = \dfrac{10}{4 - 4\cos\theta}$ (iii) $r = \dfrac{15}{5 + 3\sin\theta}$
+(b) Graph $r = \dfrac{8}{4 - 2\cos\theta}$. Find its vertices, center, and $a$, $b$, $c$.
+(c) Identify $r = \dfrac{4}{1 + \sin\theta}$, give its vertex and the direction it opens, and find a rectangular equation.
+(d) Identify $r = \dfrac{3}{1 - 2\cos\theta}$. Find its vertices, center and a rectangular equation.
+(e) Write a polar equation of the conic with focus at the pole, eccentricity $\frac{3}{4}$ and directrix $y = -8$.
+(f) Write a polar equation of the parabola with focus at the pole and directrix $y = 6$. Where is its vertex?
+(g) A planet's orbit has perihelion $2$ AU and aphelion $6$ AU. Find $a$ and $e$, and write a polar equation with the star at the pole and perihelion at $\theta = 0$.
+(h) A comet follows a parabolic path with the Sun at the focus, passing $1.5$ AU from the Sun at its closest point. Write a polar equation with the closest point at $\theta = 0$, and find the comet's distance from the Sun when $\theta = \frac{\pi}{2}$.
+
+Answer Key
+
+4. (a) (i) Already standard: $e = 2$, $ed = 6$, $d = 3$, directrix $y = 3$: a **hyperbola**. (ii) $r = \frac{5/2}{1 - \cos\theta}$: $e = 1$, $d = \frac{5}{2}$, directrix $x = -\frac{5}{2}$: a **parabola**. (iii) $r = \frac{3}{1 + \frac{3}{5}\sin\theta}$: $e = \frac{3}{5}$, $ed = 3$, $d = 5$, directrix $y = 5$: an **ellipse**.
+  (b) $r = \frac{2}{1 - \frac{1}{2}\cos\theta}$: ellipse, $e = \frac{1}{2}$, $d = 4$, directrix $x = -4$. $\theta = 0$: $r = 4$, vertex $(4, 0)$; $\theta = \pi$: $r = \frac{2}{3/2} = \frac{4}{3}$, vertex $(-\frac{4}{3}, 0)$. **Answer:** center $(\frac{4}{3}, 0)$; $a = \frac{8}{3}$, $c = \frac{4}{3}$, $b = \sqrt{\frac{64}{9} - \frac{16}{9}} = \frac{4\sqrt{3}}{3}$. Check: $\frac{c}{a} = \frac{1}{2} = e$ ✓.
+  (c) $e = 1$, $d = 4$: a **parabola** with directrix $y = 4$. $\theta = \frac{\pi}{2}$: $r = 2$, vertex $(0, 2)$; it opens **down**, away from the directrix. $r + r\sin\theta = 4$ gives $\sqrt{x^2 + y^2} = 4 - y$, so **Answer:** $x^2 = 16 - 8y$, or $y = 2 - \frac{x^2}{8}$.
+  (d) $e = 2$, $d = \frac{3}{2}$: a **hyperbola**, directrix $x = -\frac{3}{2}$. $\theta = 0$: $r = \frac{3}{-1} = -3$, the point $(-3, 0)$; $\theta = \pi$: $r = \frac{3}{3} = 1$, the point $(-1, 0)$. Center $(-2, 0)$, $a = 1$, $c = 2$, $b^2 = 3$. **Answer:** vertices $(-3, 0)$ and $(-1, 0)$; center $(-2, 0)$; $(x + 2)^2 - \frac{y^2}{3} = 1$.
+  (e) Directrix below the pole: $r = \frac{ed}{1 - e\sin\theta}$ with $ed = \frac{3}{4} \cdot 8 = 6$. **Answer:** $r = \frac{6}{1 - \frac{3}{4}\sin\theta} = \frac{24}{4 - 3\sin\theta}$ (an ellipse).
+  (f) $e = 1$, $d = 6$, directrix above: **Answer:** $r = \frac{6}{1 + \sin\theta}$. Vertex at $\theta = \frac{\pi}{2}$: $r = 3$, the point $(0, 3)$, halfway between the focus and the directrix.
+  (g) $a = \frac{2 + 6}{2} = 4$; $a(1 - e) = 2$ gives $e = \frac{1}{2}$; $ed = a(1 - e^2) = 4 \cdot \frac{3}{4} = 3$. **Answer:** $r = \frac{3}{1 + \frac{1}{2}\cos\theta} = \frac{6}{2 + \cos\theta}$. Check: $\theta = 0$ gives $2$, $\theta = \pi$ gives $6$ ✓.
+  (h) $e = 1$ and $r = \frac{d}{1 + \cos\theta}$; at $\theta = 0$, $r = \frac{d}{2} = 1.5$, so $d = 3$. **Answer:** $r = \frac{3}{1 + \cos\theta}$; at $\theta = \frac{\pi}{2}$, $r = 3$ AU.

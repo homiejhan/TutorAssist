@@ -1,0 +1,119 @@
+GE.2.2 — Conditional Statements
+Geometry · Unit 2: Reasoning and Proof · Jacobs-Geo Ch. 2 L. 1 · Ch. 2 L. 2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.2.2, map: geometry, unit: 2, title: Conditional Statements, sources: Jacobs-Geo Ch. 2 L. 1 (pp. 42–45); Ch. 2 L. 2 (p. 47: converse), standards: TEKS G.4B, prereqs: GE.2.1, next: GE.2.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **conditional statement** consists of two clauses, one of which begins with the word "if" or "when" or some equivalent word. In symbols it is written $a \rightarrow b$ and read "if $a$, then $b$."
+The "if" clause $a$ is the **hypothesis**; the "then" clause $b$ is the **conclusion**.
+An **Euler diagram** (say "Oiler") pictures $a \rightarrow b$ as a circle $a$ drawn inside a circle $b$: every point inside $a$ is also inside $b$.
+The **negation** of a statement says the opposite: the negation of "the angle is acute" is "the angle is not acute."
+From $a \rightarrow b$ we can build three related statements:
+the **converse** interchanges the hypothesis and conclusion, $b \rightarrow a$;
+the **inverse** negates both, "if not $a$, then not $b$";
+the **contrapositive** interchanges *and* negates both, "if not $b$, then not $a$."
+A conditional is false only when there is a **counterexample**: a case where the hypothesis is true and the conclusion is false.
+[/box]
+
+[box: Key idea]
+**Putting a sentence in if-then form.** Find the condition and the result.
+- "All squares are rectangles" becomes "If a figure is a square, then it is a rectangle."
+- In "$b$ if $a$" the hypothesis comes *after* the word "if": "An angle is acute if it measures $40°$" means "If an angle measures $40°$, then it is acute."
+**The four related statements:**
+
+| Name | Words | Symbols |
+|:-----|:------|:-------:|
+| Conditional | If $a$, then $b$. | $a \rightarrow b$ |
+| Converse | If $b$, then $a$. | $b \rightarrow a$ |
+| Inverse | If not $a$, then not $b$. | not $a \rightarrow$ not $b$ |
+| Contrapositive | If not $b$, then not $a$. | not $b \rightarrow$ not $a$ |
+
+**Which ones share a truth value?** Look at the Euler diagram of $a \rightarrow b$. A point outside circle $b$ must be outside circle $a$, so the contrapositive is true whenever the conditional is. But a point can be inside $b$ and outside $a$, so the converse (and the inverse) can be false.
+(1) A conditional and its contrapositive are always both true or both false.
+(2) The converse and the inverse are always both true or both false (each is the contrapositive of the other).
+(3) The converse of a true statement may be false — test it separately.
+[/box]
+
+[box gold: Accepting a statement does not mean accepting its converse]
+"If you live in Austin, then you live in Texas" is true. Its converse, "If you live in Texas, then you live in Austin," is false: Houston is a counterexample.
+[/box]
+
+[box gray: Connections]
+Builds on GE.2.1 Inductive Reasoning and Conjectures (counterexamples).
+Leads to GE.2.3 Definitions and Biconditional Statements (a definition is a conditional whose converse is also true), GE.2.4 Deductive Reasoning and Direct Proof, and GE.2.5 Indirect Proof (which uses the contrapositive idea).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (if-then form).** Write each sentence in if-then form and name the hypothesis and conclusion.
+- **"Vertical angles are equal."** If two angles are vertical angles, then they are equal. Hypothesis: two angles are vertical angles. Conclusion: they are equal.
+- **"A triangle is right when it has a $90°$ angle."** If a triangle has a $90°$ angle, then it is a right triangle. ("When" plays the role of "if.")
+- **"Points on one line are coplanar."** If points lie on one line, then they are coplanar.
+- **Check:** each rewrite keeps the meaning; a true sentence stays true (a false rewrite would mean the clauses were swapped).
+
+**Example B (converse, inverse, contrapositive).** Start with the true statement "If an angle measures $40°$, then it is acute."
+- **Converse:** If an angle is acute, then it measures $40°$. **False** — counterexample: a $50°$ angle is acute.
+- **Inverse:** If an angle does not measure $40°$, then it is not acute. **False** — the same $50°$ angle.
+- **Contrapositive:** If an angle is not acute, then it does not measure $40°$. **True** — an angle that is $90°$ or more cannot be $40°$.
+- **Check:** the conditional and contrapositive agree (both true); the converse and inverse agree (both false) ✓.
+
+**Example C (reading an Euler diagram).** The diagram shows "All squares are rectangles." Figures $X$, $Y$ and $Z$ are placed in it.
+
+[figure]
+size: 2.1in
+point O (0, 0) [hidden]
+point K (-0.9, -0.5) [hidden]
+circle O radius 3 [nocenter]
+circle K radius 1.4 [nocenter]
+text (-0.9, -0.05) squares
+text (0.9, 1.7) rectangles
+point X (-0.9, -1.0)
+point Y (1.5, -0.6)
+point Z (3.6, 1.8)
+[/figure]
+
+- **$X$** is inside both circles: a square, and so a rectangle.
+- **$Y$** is inside "rectangles" but outside "squares": a rectangle that is not a square. $Y$ is a counterexample to the converse "If a figure is a rectangle, then it is a square."
+- **$Z$** is outside "rectangles," so it is outside "squares" too — the contrapositive "If a figure is not a rectangle, then it is not a square" is true.
+- **Check:** no point can be inside the small circle and outside the big one, so the diagram has no counterexample to the original statement ✓.
+
+**Example D (a false conditional).** Is "If $x^2 = 25$, then $x = 5$" true? Write its converse and contrapositive.
+- **Test:** $x = -5$ makes the hypothesis true ($(-5)^2 = 25$) and the conclusion false. The statement is **false**.
+- **Converse:** If $x = 5$, then $x^2 = 25$. **True.**
+- **Contrapositive:** If $x \ne 5$, then $x^2 \ne 25$. **False** — again $x = -5$.
+- **Check:** the statement and its contrapositive are both false, as rule (1) predicts ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading "$b$ if $a$" backward.** The clause right after "if" is the hypothesis, wherever it sits in the sentence.
+- **Assuming the converse is true.** "If $a$ then $b$" says nothing about what happens when $b$ is true. Test the converse on its own.
+- **Mixing up inverse and contrapositive.** The inverse only negates; the contrapositive negates *and* switches.
+- **A "counterexample" with a false hypothesis.** To disprove $a \rightarrow b$ you need $a$ true and $b$ false. A case where $a$ is false proves nothing.
+- **Negating to the wrong opposite.** "Not acute" is not "obtuse"; it means $90°$ or more (right, obtuse or straight).
+[/box]
+
+Section 4. **Practice**
+
+Write each statement as asked, and tell whether it is true or false. Give a counterexample for each false statement.
+(a) Write in if-then form: "Every rectangle has four right angles."
+(b) Write in if-then form: "The sum of two odd numbers is even."
+(c) Name the hypothesis and the conclusion of "A figure is a triangle if it is a polygon with three sides."
+(d) Write the converse, inverse and contrapositive of "If two angles are a linear pair, then they are supplementary." Which are true?
+(e) Write the converse and the contrapositive of "If a whole number is divisible by $6$, then it is divisible by $3$." Which are true?
+(f) Draw an Euler diagram for "All equilateral triangles are isosceles." Which of these does it show to be true? (i) If a triangle is equilateral, then it is isosceles. (ii) If a triangle is isosceles, then it is equilateral. (iii) If a triangle is not isosceles, then it is not equilateral. (iv) If a triangle is not equilateral, then it is not isosceles.
+(g) Find a counterexample: "If $\angle A$ is not acute, then $\angle A$ is obtuse."
+(h) A store's sign says: "If you spend more than \$50, then shipping is free." Dana spends \$40 and still gets free shipping because of a coupon. Did the store break its promise? Which related statement would someone have to believe to say it did?
+
+Answer Key
+
+4. (a) If a figure is a rectangle, then it has four right angles. (True.)
+  (b) If two numbers are odd, then their sum is even. (True: $3 + 5 = 8$, and odd $+$ odd is always even.)
+  (c) Hypothesis: a figure is a polygon with three sides. Conclusion: it is a triangle.
+  (d) Converse: If two angles are supplementary, then they are a linear pair — **false** (a $70°$ and a $110°$ angle in different places). Inverse: If two angles are not a linear pair, then they are not supplementary — **false** (same counterexample). Contrapositive: If two angles are not supplementary, then they are not a linear pair — **true**, like the original (Theorem 5).
+  (e) Converse: If a whole number is divisible by $3$, then it is divisible by $6$ — **false** ($9$). Contrapositive: If a whole number is not divisible by $3$, then it is not divisible by $6$ — **true**.
+  (f) Circle "equilateral" inside circle "isosceles." The diagram shows (i) and (iii). (ii) and (iv) are false: a triangle with sides $5$, $5$, $8$ is isosceles but not equilateral.
+  (g) $\angle A = 90°$: it is not acute, but it is right, not obtuse. (A $180°$ straight angle also works.)
+  (h) No. The sign is a conditional; when the hypothesis ("spend more than \$50") is false, it promises nothing either way. Complaining would mean believing the **inverse**: "If you do not spend more than \$50, then shipping is not free."

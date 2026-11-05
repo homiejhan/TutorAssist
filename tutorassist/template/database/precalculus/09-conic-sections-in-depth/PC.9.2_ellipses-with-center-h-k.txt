@@ -1,0 +1,144 @@
+PC.9.2 — Ellipses with Center $(h, k)$
+Precalculus · Unit 9: Conic Sections in Depth · Blitzer-PC §9.1 · Stewart-PC §10.2 · Stewart-PC §10.4 · Larson-PWL §9.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.9.2, map: precalculus, unit: 9, title: Ellipses with Center (h k), sources: Blitzer-PC §9.1 (pp. 955–964: definition; Table 9.1; completing the square; applications); Stewart-PC §10.2 (pp. 779–780: eccentricity); Stewart-PC §10.4 (pp. 793–794: shifted ellipses); Larson-PWL §9.2 (pp. 147–148), standards: AP Precalculus 4.6 Conic Sections, prereqs: PC.9.1; A2.8.2, next: PC.9.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **ellipse** is the set of all points $P$ in a plane the sum of whose distances from two fixed points $F_1$ and $F_2$ is constant (Blitzer). The two fixed points are the **foci** (singular: **focus**). The midpoint of the segment joining the foci is the **center** $(h, k)$.
+
+The line through the foci meets the ellipse at the two **vertices**. The segment joining them is the **major axis**, of length $2a$. The segment through the center perpendicular to the major axis, with endpoints on the ellipse, is the **minor axis**, of length $2b$. (Its endpoints are sometimes called **co-vertices**.) Here $a > b > 0$.
+
+Each focus is $c$ units from the center along the major axis, where $c^2 = a^2 - b^2$. The sum of the distances from any point of the ellipse to the foci is $2a$.
+
+The **eccentricity** $e = \dfrac{c}{a}$ measures how stretched the ellipse is (Stewart). Every ellipse has $0 < e < 1$: near $0$ it is almost a circle, near $1$ it is long and thin.
+[/box]
+
+[box: Key idea]
+Replacing $x$ by $x - h$ and $y$ by $y - k$ shifts a graph $h$ units right and $k$ units up (Stewart's *shifting graphs of equations*). So an ellipse centered at $(h, k)$ is an origin-centered ellipse moved to $(h, k)$. Blitzer's Table 9.1 gives both standard forms:
+$$\frac{(x - h)^2}{a^2} + \frac{(y - k)^2}{b^2} = 1 \quad \text{(major axis horizontal)}, \qquad \frac{(x - h)^2}{b^2} + \frac{(y - k)^2}{a^2} = 1 \quad \text{(major axis vertical)}$$
+The **larger** denominator is $a^2$, and it sits under the variable whose axis is the major axis.
+
+**To graph from standard form:**
+(1) Read the center $(h, k)$: $h$ is the number subtracted from $x$, $k$ the number subtracted from $y$.
+(2) Find $a$ and $b$ from the denominators; the larger one is $a^2$.
+(3) Vertices: $a$ units from the center along the major axis. Minor-axis endpoints: $b$ units from the center the other way.
+(4) Foci: $c$ units from the center along the major axis, with $c^2 = a^2 - b^2$. Eccentricity $e = c/a$.
+
+**From the general form** $Ax^2 + Cy^2 + Dx + Ey + F = 0$ (with $A$, $C$ the same sign and $A \ne C$; equal coefficients give a circle):
+(1) Group the $x$-terms and the $y$-terms; move the constant to the right.
+(2) Factor out the coefficients of $x^2$ and $y^2$, and complete each square. Whatever you add inside a parenthesis, multiplied by the factor in front, is added to the right side too.
+(3) Divide by the right side to get $1$. The right side must be positive: if it is $0$ or negative, the graph is a single point or nothing, not an ellipse.
+
+**To write the equation from features:** locate the center (the midpoint of the vertices or of the foci), read $a$ and $c$ as distances from it, and get $b^2 = a^2 - c^2$. Given $e$, use $c = ea$.
+[/box]
+
+[box gold: Reflection and orbits]
+A ray of light or a sound wave leaving one focus reflects off the ellipse to the other focus. That is the whispering gallery and the lithotripter (kidney-stone) idea in Blitzer and Stewart. In an orbit, the Sun sits at a focus: the closest distance is $a - c$ and the farthest is $a + c$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.9.1 Implicitly Defined Relations and A2.8.2 Ellipses Centered at the Origin. Leads to PC.9.3 Hyperbolas with Center $(h, k)$, PC.9.4 Classifying Conics from the General Equation, PC.9.6 Parametric Equations of Conic Sections ($x = h + a\cos t$, $y = k + b\sin t$) and PC.9.7 Polar Equations of Conics, where $e$ returns as the eccentricity of every conic.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (graphing from standard form).** Graph $\dfrac{(x + 2)^2}{25} + \dfrac{(y - 1)^2}{9} = 1$. Find the foci and the eccentricity.
+
+[graph]
+x: -8 to 4
+y: -3 to 5
+size: medium
+implicit (x + 2)^2/25 + (y - 1)^2/9 = 1
+point C (-2, 1)
+point (-7, 1)
+point (3, 1)
+point (-2, 4)
+point (-2, -2)
+point (-6, 1) [label: $F_1$]
+point (2, 1) [label: $F_2$]
+[/graph]
+- **Center:** $x + 2 = x - (-2)$ and $y - 1$, so $(h, k) = (-2, 1)$.
+- **Axes:** $25 > 9$ and $25$ is under $x$, so the major axis is horizontal, $a = 5$ and $b = 3$.
+- **Vertices:** $(-2 \pm 5, 1)$, that is $(-7, 1)$ and $(3, 1)$. **Minor-axis endpoints:** $(-2, 1 \pm 3)$, that is $(-2, 4)$ and $(-2, -2)$.
+- **Foci:** $c^2 = 25 - 9 = 16$, $c = 4$: the foci are $(-6, 1)$ and $(2, 1)$. **Eccentricity:** $e = \frac{4}{5} = 0.8$.
+- **Check (the definition):** the vertex $(3, 1)$ is $9$ from $F_1(-6, 1)$ and $1$ from $F_2(2, 1)$: sum $10 = 2a$ ✓. The point $(-2, 4)$ is $\sqrt{16 + 9} = 5$ from each focus: sum $10$ ✓.
+
+**Example B (from general form by completing the square).** Graph $4x^2 + y^2 - 16x + 6y + 9 = 0$. Find the foci and the eccentricity.
+- **Group and move the constant:** $(4x^2 - 16x) + (y^2 + 6y) = -9$.
+- **Factor and complete the squares:** $4(x^2 - 4x + 4) + (y^2 + 6y + 9) = -9 + 16 + 9$, since $4 \cdot 4 = 16$ and $1 \cdot 9 = 9$ were added on the left.
+  $$4(x - 2)^2 + (y + 3)^2 = 16 \quad\Longrightarrow\quad \frac{(x - 2)^2}{4} + \frac{(y + 3)^2}{16} = 1$$
+- **Read it:** center $(2, -3)$; $16$ is under $y$, so the major axis is vertical with $a = 4$, $b = 2$. Vertices $(2, 1)$ and $(2, -7)$; minor-axis endpoints $(0, -3)$ and $(4, -3)$.
+- **Foci:** $c^2 = 16 - 4 = 12$, $c = 2\sqrt{3}$: the foci are $(2, -3 \pm 2\sqrt{3})$, about $(2, 0.46)$ and $(2, -6.46)$. $e = \frac{2\sqrt{3}}{4} = \frac{\sqrt{3}}{2} \approx 0.87$.
+
+[graph]
+x: -2 to 6
+y: -8 to 2
+size: 2.6in
+implicit (x - 2)^2/4 + (y + 3)^2/16 = 1
+point C (2, -3)
+point (2, 1)
+point (2, -7)
+point (0, -3)
+point (4, -3)
+point (2, -3 + 2sqrt(3))
+point (2, -3 - 2sqrt(3))
+text (1.45, 0.46) $F_1$
+text (1.45, -6.46) $F_2$
+[/graph]
+
+- **Check:** the vertex $(2, 1)$ in the original: $16 + 1 - 32 + 6 + 9 = 0$ ✓.
+
+**Example C (writing the equation from vertices and eccentricity).** An ellipse has vertices $(-1, 4)$ and $(9, 4)$ and eccentricity $\frac{3}{5}$. Write its standard equation and find its foci.
+- **Center:** the midpoint of the vertices, $(4, 4)$. The vertices lie on a horizontal line, so the major axis is horizontal, and $a = 5$ (half of $9 - (-1) = 10$).
+- **Use $e$:** $c = ea = \frac{3}{5} \cdot 5 = 3$, so $b^2 = a^2 - c^2 = 25 - 9 = 16$.
+- **Equation:**
+  $$\frac{(x - 4)^2}{25} + \frac{(y - 4)^2}{16} = 1, \qquad \text{foci } (1, 4) \text{ and } (7, 4).$$
+- **Check:** the vertex $(9, 4)$: $\frac{25}{25} + 0 = 1$ ✓, and $e = \frac{3}{5}$ ✓.
+
+**Example D (an orbit with the Sun at a focus).** A planet's closest distance to its star is $2$ AU and its farthest is $8$ AU. Put the star at the origin and the closest point at $(2, 0)$. Find $a$, $c$, $e$ and the orbit's equation.
+- **Distances:** closest $= a - c = 2$ and farthest $= a + c = 8$. Adding, $2a = 10$: $a = 5$ and $c = 3$. Then $b^2 = 25 - 9 = 16$ and $e = \frac{3}{5} = 0.6$.
+- **Center:** the star is a focus, $c = 3$ from the center, and the closest point $(2, 0)$ is a vertex $a = 5$ from the center on the same side, so the center is $(2 - 5, 0) = (-3, 0)$.
+- **Equation:**
+  $$\frac{(x + 3)^2}{25} + \frac{y^2}{16} = 1$$
+- **Check:** the far vertex is $(-8, 0)$, which is $8$ AU from the star ✓; the foci are $(-3 \pm 3, 0)$, and one of them is the origin ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading the wrong sign for the center.** $(x + 2)^2$ means $h = -2$. The center's coordinates are the *opposites* of the numbers written with $x$ and $y$.
+- **Putting $a^2$ under the wrong variable.** The major axis follows the **larger** denominator, wherever it is. In Example B, $16$ under $y$ makes the ellipse tall.
+- **Using $c^2 = a^2 + b^2$.** That is the hyperbola. For an ellipse the foci are inside, so $c < a$ and $c^2 = a^2 - b^2$.
+- **Adding only the inside numbers when completing the square.** In $4(x^2 - 4x + 4)$ the left side grew by $4 \cdot 4 = 16$, not $4$. Add $16$ to the right side.
+- **Forgetting to shift the foci.** Foci found for the origin-centered ellipse must be moved by $(h, k)$ too.
+[/box]
+
+Section 4. **Practice**
+
+Give exact values; round decimals to the nearest hundredth.
+(a) Graph $\dfrac{(x - 3)^2}{16} + \dfrac{(y + 1)^2}{4} = 1$: find the center, vertices, minor-axis endpoints, foci and eccentricity.
+(b) Find the center, vertices, foci and eccentricity of $\dfrac{(x + 4)^2}{9} + \dfrac{(y - 2)^2}{25} = 1$.
+(c) Write $x^2 + 4y^2 + 6x - 8y - 3 = 0$ in standard form, and find its center, vertices and foci.
+(d) Write $9x^2 + 4y^2 - 36x + 40y + 100 = 0$ in standard form, and find its center, foci and eccentricity.
+(e) Write the equation of the ellipse with foci $(-2, 3)$ and $(6, 3)$ and vertices $(-3, 3)$ and $(7, 3)$.
+(f) Write the equation of the ellipse with center $(1, -2)$, a vertical major axis of length $12$, and eccentricity $\frac{2}{3}$.
+(g) Which ellipse is closer to a circle, $\dfrac{x^2}{49} + \dfrac{y^2}{48} = 1$ or $\dfrac{(x - 1)^2}{25} + \dfrac{(y + 3)^2}{9} = 1$? Explain with eccentricity.
+(h) The floor of a whispering gallery is an ellipse $50$ ft long and $30$ ft wide. Set up coordinates in feet so that the ellipse just fits in the rectangle $0 \le x \le 50$, $0 \le y \le 30$. Write its equation, and say where two people should stand to hear each other's whispers. How far apart are they?
+
+Answer Key
+
+4. (a) Center $(3, -1)$; $16 > 4$ under $x$: horizontal, $a = 4$, $b = 2$. Vertices $(-1, -1)$ and $(7, -1)$; minor-axis endpoints $(3, 1)$ and $(3, -3)$. $c^2 = 16 - 4 = 12$, $c = 2\sqrt{3}$. **Answer:** foci $(3 \pm 2\sqrt{3}, -1) \approx (6.46, -1)$ and $(-0.46, -1)$; $e = \frac{2\sqrt{3}}{4} = \frac{\sqrt{3}}{2} \approx 0.87$.
+  (b) Center $(-4, 2)$; $25$ under $y$: vertical, $a = 5$, $b = 3$, $c = \sqrt{25 - 9} = 4$. **Answer:** vertices $(-4, 7)$ and $(-4, -3)$; foci $(-4, 6)$ and $(-4, -2)$; $e = \frac{4}{5} = 0.8$.
+  (c) $(x^2 + 6x + 9) + 4(y^2 - 2y + 1) = 3 + 9 + 4 = 16$, so
+    $$\frac{(x + 3)^2}{16} + \frac{(y - 1)^2}{4} = 1.$$
+    Center $(-3, 1)$, horizontal, $a = 4$, $b = 2$, $c = 2\sqrt{3}$. **Answer:** vertices $(-7, 1)$ and $(1, 1)$; foci $(-3 \pm 2\sqrt{3}, 1) \approx (0.46, 1)$ and $(-6.46, 1)$.
+  (d) $9(x^2 - 4x + 4) + 4(y^2 + 10y + 25) = -100 + 36 + 100 = 36$, so
+    $$\frac{(x - 2)^2}{4} + \frac{(y + 5)^2}{9} = 1.$$
+    Center $(2, -5)$, vertical, $a = 3$, $b = 2$, $c = \sqrt{5}$. **Answer:** foci $(2, -5 \pm \sqrt{5}) \approx (2, -2.76)$ and $(2, -7.24)$; $e = \frac{\sqrt{5}}{3} \approx 0.75$.
+  (e) Center = midpoint $(2, 3)$; $a = 5$ (center to vertex), $c = 4$ (center to focus), $b^2 = 25 - 16 = 9$. **Answer:** $\dfrac{(x - 2)^2}{25} + \dfrac{(y - 3)^2}{9} = 1$.
+  (f) $2a = 12$, so $a = 6$; $c = ea = \frac{2}{3}(6) = 4$; $b^2 = 36 - 16 = 20$. Vertical major axis, so $a^2$ goes under $y$. **Answer:** $\dfrac{(x - 1)^2}{20} + \dfrac{(y + 2)^2}{36} = 1$.
+  (g) First: $c = \sqrt{49 - 48} = 1$, $e = \frac{1}{7} \approx 0.14$. Second: $c = \sqrt{25 - 9} = 4$, $e = \frac{4}{5} = 0.8$. **Answer:** the first ellipse is closer to a circle, because its eccentricity is much closer to $0$.
+  (h) Center $(25, 15)$, $a = 25$ (horizontal), $b = 15$, $c = \sqrt{625 - 225} = 20$.
+    $$\frac{(x - 25)^2}{625} + \frac{(y - 15)^2}{225} = 1$$
+    **Answer:** they stand at the foci, $(5, 15)$ and $(45, 15)$, each $20$ ft from the center along the long axis, so they are $40$ ft apart.

@@ -1,0 +1,127 @@
+CA.6.5 — Properties of Definite Integrals
+Calculus AB · Unit 6: Integration and Accumulation of Change · Demana-Calc §6.2 · Demana-Calc §6.3 · Stewart-ET §5.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.6.5, map: calculus-ab, unit: 6, title: Properties of Definite Integrals, sources: Demana-Calc §6.2 (pp. 282–285 Definite Integral and Area; Example 2; Theorem 2; Example 5); Demana-Calc §6.3 (pp. 289–290 Table 6.3 Rules for Definite Integrals; Example 1); Stewart-ET §5.2 (pp. 389–392 Properties of the Integral), standards: AP Calculus AB 6.6, prereqs: CA.6.4, next: CA.6.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **net area** of the region between $y = f(x)$ and the $x$-axis from $a$ to $b$ is (area above the axis) $-$ (area below); Demana's name for $\int_a^b f(x)\,dx$ when $f$ changes sign. The unmodified word **area** means total area, every part counted positive.
+A **piecewise function** is given by different rules on different parts of its domain. A **jump discontinuity** is a break where the graph jumps from one height to another; a bounded function with finitely many jumps is still **integrable** (Demana, Example 5).
+**Additivity** joins integrals over intervals that meet end to end, like $[a, b]$ and $[b, c]$.
+[/box]
+
+[box: Key idea]
+A definite integral is a limit of Riemann sums (CA.6.4), and each term $f(c_k)\Delta x$ is a signed rectangle area. So integrals can be found from areas:
+$$\int_a^b f(x)\,dx = (\text{area above the } x\text{-axis}) - (\text{area below the } x\text{-axis}).$$
+**Theorem 2 — The Integral of a Constant** (Demana). If $f(x) = c$ on $[a, b]$, then $\int_a^b c\,dx = c(b - a)$.
+
+**Rules for Definite Integrals** (Demana, Table 6.3; Rules 1 and 2 are definitions):
+(1) **Order of Integration:** $\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx$.
+(2) **Zero:** $\int_a^a f(x)\,dx = 0$.
+(3) **Constant Multiple:** $\int_a^b k f(x)\,dx = k\int_a^b f(x)\,dx$ for any number $k$.
+(4) **Sum and Difference:** $\int_a^b (f(x) \pm g(x))\,dx = \int_a^b f(x)\,dx \pm \int_a^b g(x)\,dx$.
+(5) **Additivity:** $\int_a^b f(x)\,dx + \int_b^c f(x)\,dx = \int_a^c f(x)\,dx$.
+
+**Strategy.** For an integrand made of lines, absolute values and circles, sketch it, split at the $x$-intercepts and at any break, and add signed areas. For integrals given only as numbers, rewrite the target with Rules 1–5 so that every piece is a known integral. For a **piecewise** integrand, split at the break with Additivity and use each rule on its own piece.
+[/box]
+
+[box gold: Only what the rules give]
+The rules never split one integral into pieces you were not told about. Knowing $\int_{-1}^{1} f(x)\,dx = 5$ says nothing about $\int_0^1 f(x)\,dx$ — half the interval need not give half the integral (Demana's warning).
+[/box]
+
+[box gray: Connections]
+Builds on CA.6.4 Riemann Sums, Summation Notation and the Definite Integral. Leads to CA.6.6 The Fundamental Theorem of Calculus and Accumulation Functions (whose proof uses Additivity), CA.6.7 Behavior of Accumulation Functions (integrals read from a graph) and CA.6.9, where antiderivatives evaluate integrals that geometry cannot.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (net area of a line).** Use areas to evaluate $\displaystyle\int_{-1}^{4} (2 - x)\,dx$.
+
+[graph]
+x: -1.5 to 4.5
+y: -3 to 4
+size: small
+shade y = 2 - x from -1 to 4 [signed]
+[/graph]
+
+- **Split at the intercept:** $2 - x = 0$ at $x = 2$. Above the axis on $[-1, 2]$; below it on $[2, 4]$.
+- **Areas:** above, a triangle with base $3$ and height $f(-1) = 3$: $\frac{1}{2}(3)(3) = 4.5$. Below, base $2$ and depth $|f(4)| = 2$: $\frac{1}{2}(2)(2) = 2$.
+- **Net area:** $\int_{-1}^{4} (2 - x)\,dx = 4.5 - 2 = 2.5$.
+- **Check:** the *total* area is $4.5 + 2 = 6.5$; the integral is smaller because the part below the axis counts against it ✓
+
+**Example B (sum rule, a constant and a semicircle).** Evaluate $\displaystyle\int_{-2}^{2} \left(3 + \sqrt{4 - x^2}\right) dx$.
+- **Sum rule:** $\int_{-2}^{2} 3\,dx + \int_{-2}^{2} \sqrt{4 - x^2}\,dx$.
+- **Theorem 2:** $\int_{-2}^{2} 3\,dx = 3(2 - (-2)) = 12$.
+- **Geometry:** $y = \sqrt{4 - x^2}$ is the upper half of the circle $x^2 + y^2 = 4$ (Demana, Example 2), so its integral is $\frac{1}{2}\pi(2)^2 = 2\pi$.
+- **Answer:** $12 + 2\pi \approx 18.28$.
+- **Check:** the region is a $4$-by-$3$ rectangle with a half-disk of radius $2$ on top: $12 + 2\pi$ ✓
+
+**Example C (using the rules with given values).** Suppose $\int_0^3 f(x)\,dx = 4$, $\int_3^7 f(x)\,dx = -6$ and $\int_0^7 g(x)\,dx = 5$. Find each integral, if possible.
+- **(i)** $\int_7^3 f(x)\,dx = -\int_3^7 f(x)\,dx = -(-6) = 6$ (Order of Integration).
+- **(ii)** $\int_0^7 f(x)\,dx = 4 + (-6) = -2$ (Additivity).
+- **(iii)** $\int_0^7 [3f(x) - 2g(x)]\,dx = 3(-2) - 2(5) = -16$ (Constant Multiple, Difference).
+- **(iv)** $\int_0^5 f(x)\,dx$: **not enough information** — $5$ is inside $[3, 7]$, and no rule splits $\int_3^7$ at $5$.
+- **Check:** (ii) and (i) agree: $\int_0^7 f = \int_0^3 f - \int_7^3 f = 4 - 6 = -2$ ✓
+
+**Example D (a piecewise function with a jump).** Let $f(x) = 3$ for $x < 1$ and $f(x) = 2x - 5$ for $x \ge 1$. Evaluate $\int_{-1}^{4} f(x)\,dx$.
+
+[graph]
+x: -1.5 to 4.5
+y: -4 to 4
+size: small
+polygon (-1, 0) (1, 0) (1, 3) (-1, 3) [navy]
+polygon (1, 0) (2.5, 0) (1, -3) [red]
+polygon (2.5, 0) (4, 0) (4, 3) [navy]
+y = 3 for -1 <= x < 1 [black]
+y = 2x - 5 for 1 <= x <= 4 [black]
+[/graph]
+
+- **Additivity at the break:** $\int_{-1}^{4} f(x)\,dx = \int_{-1}^{1} 3\,dx + \int_{1}^{4} (2x - 5)\,dx$.
+- **First piece (Theorem 2):** $3(1 - (-1)) = 6$.
+- **Second piece:** $2x - 5 = 0$ at $x = 2.5$. Below on $[1, 2.5]$: $\frac{1}{2}(1.5)(3) = 2.25$; above on $[2.5, 4]$: $\frac{1}{2}(1.5)(3) = 2.25$. Net: $0$.
+- **Answer:** $6 + 0 = 6$.
+- **Check:** the jump at $x = 1$ (from $3$ to $-3$) does not stop $f$ from being integrable; the picture's two triangles are congruent, so they cancel ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Counting a region below the axis as positive.** $\int_a^b f(x)\,dx$ is a *net* area; subtract the parts below the axis. (If the question asks for *area*, add them.)
+- **Reversing limits without changing the sign.** $\int_7^3 f(x)\,dx$ is the opposite of $\int_3^7 f(x)\,dx$.
+- **Splitting where you have no information.** Half the interval need not give half the integral (gold box); say "not enough information".
+- **Multiplying integrals.** There is no product rule: $\int_a^b f(x)g(x)\,dx$ is *not* $\left(\int_a^b f\right)\left(\int_a^b g\right)$.
+- **Mismatched limits in Additivity.** $\int_a^b + \int_b^c = \int_a^c$ only when the inner limits match; write $\int_3^7 + \int_7^9$, not $\int_3^7 + \int_5^9$.
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(c), use areas to evaluate the integral.
+(a) $\displaystyle\int_{-2}^{3} (x + 1)\,dx$
+(b) $\displaystyle\int_{-4}^{0} \sqrt{16 - x^2}\,dx$
+(c) $\displaystyle\int_{-2}^{4} |x|\,dx$
+(d) Suppose $\int_1^4 f(x)\,dx = 7$, $\int_4^9 f(x)\,dx = -3$ and $\int_1^9 g(x)\,dx = 10$. Find $\int_9^1 f(x)\,dx$ and $\int_1^9 [2f(x) - g(x) + 3]\,dx$.
+(e) Suppose $\int_{-2}^{5} h(x)\,dx = 12$ and $\int_1^5 h(x)\,dx = 4$. Find $\int_{-2}^{1} h(x)\,dx$ and $\int_1^{-2} 3h(x)\,dx$.
+(f) Let $g(x) = 4$ for $x \le 2$ and $g(x) = 6 - x$ for $x > 2$. Evaluate $\int_0^8 g(x)\,dx$.
+(g) The graph of $f$ on $[0, 8]$ is a semicircle of radius $2$ on $[0, 4]$, a segment from $(4, 0)$ to $(6, -2)$, and a segment from $(6, -2)$ to $(8, -2)$. Find $\int_0^8 f(x)\,dx$ and $\int_8^4 f(x)\,dx$.
+
+[graph]
+x: -0.5 to 8.5
+y: -3 to 3
+size: small
+y = sqrt(4 - (x - 2)^2) for 0 <= x <= 4 [navy]
+y = 1 - x/2 + |x - 6|/2 for 4 <= x <= 8 [navy]
+text (7.6, 2.3) $y = f(x)$
+[/graph]
+
+(h) If $\int_1^6 f(x)\,dx = 10$, what is $\int_1^6 (f(x) - 3)\,dx$?
+
+Answer Key
+
+4. (a) $x + 1 = 0$ at $x = -1$. Below on $[-2, -1]$: $\frac{1}{2}(1)(1) = 0.5$; above on $[-1, 3]$: $\frac{1}{2}(4)(4) = 8$. **Answer:** $8 - 0.5 = 7.5$.
+  (b) A quarter of the disk $x^2 + y^2 \le 16$ (second quadrant): $\frac{1}{4}\pi(4)^2$. **Answer:** $4\pi \approx 12.57$.
+  (c) Two triangles above the axis: $\frac{1}{2}(2)(2) + \frac{1}{2}(4)(4) = 2 + 8$. **Answer:** $10$.
+  (d) $\int_9^1 f = -(7 + (-3)) = -4$. $\int_1^9 [2f - g + 3] = 2(4) - 10 + 3(9 - 1) = 8 - 10 + 24$. **Answer:** $-4$ and $22$.
+  (e) Additivity: $\int_{-2}^{1} h + \int_1^5 h = \int_{-2}^{5} h$, so $\int_{-2}^{1} h = 12 - 4 = 8$. Then $\int_1^{-2} 3h = -3\int_{-2}^{1} h = -24$. **Answer:** $8$ and $-24$.
+  (f) $\int_0^2 4\,dx = 8$. On $[2, 8]$, $6 - x$ is above the axis on $[2, 6]$ ($\frac{1}{2}(4)(4) = 8$) and below on $[6, 8]$ ($\frac{1}{2}(2)(2) = 2$), net $6$. **Answer:** $8 + 6 = 14$.
+  (g) Semicircle: $\frac{1}{2}\pi(2)^2 = 2\pi$. Triangle below on $[4, 6]$: $-\frac{1}{2}(2)(2) = -2$. Rectangle below on $[6, 8]$: $-2 \cdot 2 = -4$. $\int_0^8 f = 2\pi - 6 \approx 0.28$; $\int_8^4 f = -(-2 - 4) = 6$. **Answer:** $2\pi - 6$ and $6$.
+  (h) $\int_1^6 f(x)\,dx - \int_1^6 3\,dx = 10 - 3(5)$. **Answer:** $-5$.

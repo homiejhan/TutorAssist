@@ -1,0 +1,122 @@
+CA.10.3 — Geometric Series
+Calculus BC · Unit 10: Infinite Sequences and Series · Demana-Calc §10.1 · Demana-Calc §10.4 · Stewart-ET §11.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.10.3, map: calculus-bc, unit: 10, title: Geometric Series, sources: Demana-Calc §10.1 (pp. 479–480 Geometric Series); Demana-Calc §10.4 (p. 514 Example 7 Telescoping Series); Stewart-ET §11.2 (pp. 741–744), standards: AP Calculus BC 10.2, prereqs: CA.10.2, next: CA.10.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **geometric series** is a series in which each term is the one before it times the same number:
+$$a + ar + ar^2 + ar^3 + \cdots + ar^{n-1} + \cdots = \sum_{n=1}^{\infty} ar^{n-1}, \qquad a \ne 0$$
+
+The number $a$ is the **first term** and $r$ is the **common ratio** — any term divided by the term before it.
+
+A **repeating decimal** such as $0.\overline{36}$ means $0.363636\ldots$; the bar marks the digits that repeat forever.
+
+A **telescoping series** is one whose partial sums collapse: each term cancels part of a later term, so only a few pieces at the ends survive (Demana: "like an old handheld telescope").
+
+**Partial fractions** rewrite a fraction with a factored denominator as a sum of simpler fractions, for example $\dfrac{1}{n(n + 1)} = \dfrac{1}{n} - \dfrac{1}{n + 1}$.
+[/box]
+
+[box: Key idea]
+A geometric series is one of the few series whose partial sums have a formula. Write $s_n$, multiply it by $r$, and subtract (Stewart):
+$$s_n = a + ar + \cdots + ar^{n-1}, \qquad r s_n = ar + ar^2 + \cdots + ar^{n}$$
+$$s_n - r s_n = a - ar^n \quad \Longrightarrow \quad s_n = \frac{a(1 - r^n)}{1 - r} \quad (r \ne 1)$$
+If $-1 < r < 1$, then $r^n \to 0$ (CA.10.1) and $s_n \to \dfrac{a}{1 - r}$. If $|r| \ge 1$, the terms $ar^{n-1}$ do not go to $0$, so the series diverges by the $n$th-Term Test. Demana states the result:
+
+**The geometric series** $\sum\limits_{n=1}^{\infty} ar^{n-1}$ **converges to the sum** $\dfrac{a}{1 - r}$ **if** $|r| < 1$, **and diverges if** $|r| \ge 1$.
+(1) Write out the first two or three terms. The first term is the term at the starting index.
+(2) Find $r$ = (second term) $\div$ (first term), and check that the next pair gives the same ratio.
+(3) If $|r| \ge 1$, the series diverges. If $|r| < 1$, the sum is
+$$\text{sum} = \frac{\text{first term}}{1 - \text{common ratio}}$$
+
+**Repeating decimals** are geometric series: $0.\overline{36} = \dfrac{36}{100} + \dfrac{36}{100^2} + \cdots$ with $r = \dfrac{1}{100}$.
+
+**Telescoping series:** (4) split the term with partial fractions, (5) write $s_n$ with enough terms to see the cancellation, (6) keep the pieces that survive and let $n \to \infty$.
+[/box]
+
+[box gold: The first term is whatever the series starts with]
+In $\sum\limits_{n=1}^{\infty} 12\left(-\tfrac{1}{2}\right)^n$ the first term is $12\left(-\tfrac{1}{2}\right)^1 = -6$, not $12$. Always substitute the starting index before using $\dfrac{a}{1 - r}$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.10.2 Infinite Series and the nth-Term Test (sum = $\lim s_n$) and CA.10.1 Sequences (the limit of $r^n$); telescoping uses the partial fractions of CA.6.14.
+Leads to CA.10.4 The Integral Test and CA.10.6 Comparison Tests, where geometric series are the standard series to compare with, CA.10.8 The Ratio Test, which compares any series with a geometric one, and CA.10.16 Representing Functions as Power Series, which starts from $\dfrac{1}{1 - x} = 1 + x + x^2 + \cdots$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (watch the starting index).** Find the sum of $\sum\limits_{n=1}^{\infty} 12\left(-\tfrac{1}{2}\right)^n$.
+- **First terms:** $n = 1, 2, 3$ give $-6$, $3$, $-\tfrac{3}{2}$.
+- **Ratio:** $\dfrac{3}{-6} = -\dfrac{1}{2}$ and $\dfrac{-3/2}{3} = -\dfrac{1}{2}$, so $r = -\tfrac{1}{2}$ and $|r| < 1$: the series converges.
+- **Sum:**
+  $$\frac{\text{first term}}{1 - r} = \frac{-6}{1 - \left(-\tfrac{1}{2}\right)} = \frac{-6}{3/2} = -4$$
+- **Check:** the partial sums $-6, -3, -4.5, -3.75, -4.125, \ldots$ zigzag in toward $-4$:
+
+[graph]
+x: 0 to 9
+y: -7 to 0
+size: small
+xlabel: $n$
+ylabel: $s_n$
+points (1, -6) (2, -3) (3, -4.5) (4, -3.75) (5, -4.125) (6, -3.9375) (7, -4.03125) (8, -3.984375)
+y = -4 [gray, dashed]
+text (6.5, -5) $s = -4$
+[/graph]
+
+**Example B (rewrite the term first).** Decide whether each series converges, and find the sum if it does: (i) $\sum\limits_{n=1}^{\infty} \dfrac{3^{n+1}}{5^n}$ (ii) $\sum\limits_{n=0}^{\infty} \dfrac{2^{2n}}{3^{n+1}}$.
+- **(i) First terms:** $\dfrac{9}{5} + \dfrac{27}{25} + \dfrac{81}{125} + \cdots$, so the first term is $\tfrac{9}{5}$ and $r = \dfrac{27/25}{9/5} = \dfrac{3}{5}$. Since $|r| < 1$:
+  $$\text{sum} = \frac{9/5}{1 - 3/5} = \frac{9/5}{2/5} = \frac{9}{2}$$
+- **(ii) First terms:** $\dfrac{1}{3} + \dfrac{4}{9} + \dfrac{16}{27} + \cdots$, so $r = \dfrac{4/9}{1/3} = \dfrac{4}{3}$. Since $|r| \ge 1$, the series diverges.
+- **Check (i):** the formula $s_3 = \dfrac{(9/5)(1 - (3/5)^3)}{1 - 3/5} = \dfrac{441}{125}$ matches $\dfrac{9}{5} + \dfrac{27}{25} + \dfrac{81}{125} = \dfrac{441}{125}$ ✓
+
+**Example C (a repeating decimal).** Write $0.4\overline{36} = 0.4363636\ldots$ as a ratio of integers.
+- **Split off the part that does not repeat:**
+  $$0.4\overline{36} = 0.4 + \frac{36}{1000} + \frac{36}{100000} + \frac{36}{10^7} + \cdots$$
+- **The tail is geometric** with first term $\dfrac{36}{1000}$ and $r = \dfrac{1}{100}$:
+  $$\frac{36/1000}{1 - 1/100} = \frac{36/1000}{99/100} = \frac{36}{990} = \frac{2}{55}$$
+- **Add:** $0.4\overline{36} = \dfrac{2}{5} + \dfrac{2}{55} = \dfrac{22}{55} + \dfrac{2}{55} = \dfrac{24}{55}$.
+- **Check:** long division gives $24 \div 55 = 0.43636\ldots$ ✓
+
+**Example D (a telescoping series).** Find the sum of $\sum\limits_{n=1}^{\infty} \dfrac{6}{(2n + 1)(2n + 3)}$.
+- **Partial fractions:** $\dfrac{6}{(2n + 1)(2n + 3)} = \dfrac{3}{2n + 1} - \dfrac{3}{2n + 3}$ (combine the right side to check).
+- **Write the partial sum and cancel:**
+  $$s_n = \left(\frac{3}{3} - \frac{3}{5}\right) + \left(\frac{3}{5} - \frac{3}{7}\right) + \cdots + \left(\frac{3}{2n + 1} - \frac{3}{2n + 3}\right) = 1 - \frac{3}{2n + 3}$$
+- **Limit:** $s_n \to 1 - 0 = 1$, so the series converges to $1$.
+- **Check:** $s_1 = \dfrac{6}{3 \cdot 5} = \dfrac{2}{5}$ and the formula gives $1 - \dfrac{3}{5} = \dfrac{2}{5}$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the coefficient as the first term.** $\sum\limits_{n=1}^{\infty} 12\left(-\tfrac{1}{2}\right)^n$ starts at $-6$; using $12$ gives $8$ instead of $-4$. Substitute the starting index.
+- **Reading $r$ off the exponents instead of computing it.** In $\dfrac{3^{n+1}}{5^n}$ the ratio is $\dfrac{3}{5}$. Divide the second term by the first rather than guessing.
+- **Using $\dfrac{a}{1 - r}$ when $|r| \ge 1$.** "$1 + 2 + 4 + \cdots = \dfrac{1}{1 - 2} = -1$" is false — the series diverges. The formula needs $|r| < 1$, and $r = -1$ diverges too.
+- **Keeping too few pieces of a telescoping sum.** In $\sum \left(\dfrac{1}{n} - \dfrac{1}{n + 2}\right)$ the cancellation skips a term, so *two* pieces survive at the front. Write out four or five terms before cancelling.
+[/box]
+
+Section 4. **Practice**
+
+Decide whether each series converges. If it converges, find its sum.
+(a) $\sum\limits_{n=0}^{\infty} 5\left(\dfrac{2}{7}\right)^n$
+(b) $8 - 6 + \dfrac{9}{2} - \dfrac{27}{8} + \cdots$
+(c) $\sum\limits_{n=2}^{\infty} \left(\dfrac{3}{4}\right)^n$
+(d) $\sum\limits_{n=1}^{\infty} \dfrac{4^n}{3^{n+2}}$
+(e) $\sum\limits_{n=1}^{\infty} \left(\dfrac{e}{\pi}\right)^n$
+(f) Write $2.\overline{15}$ as a ratio of integers.
+(g) $\sum\limits_{n=1}^{\infty} \dfrac{2}{n(n + 2)}$
+(h) A ball is dropped from a height of $16$ feet. Each time it lands, it rebounds to $\tfrac{3}{4}$ of the height it fell from. Find the total vertical distance the ball travels.
+
+Answer Key
+
+4. (a) First term $5$, $r = \dfrac{2}{7}$, $|r| < 1$: sum $= \dfrac{5}{1 - 2/7} = \dfrac{5}{5/7} = 7$.
+  (b) $r = \dfrac{-6}{8} = -\dfrac{3}{4}$ (and $\dfrac{9/2}{-6} = -\dfrac{3}{4}$ ✓), $|r| < 1$: sum $= \dfrac{8}{1 + 3/4} = \dfrac{32}{7}$.
+  (c) First term $\left(\tfrac{3}{4}\right)^2 = \tfrac{9}{16}$, $r = \tfrac{3}{4}$: sum $= \dfrac{9/16}{1/4} = \dfrac{9}{4}$.
+  (d) First terms $\dfrac{4}{27}, \dfrac{16}{81}, \ldots$, so $r = \dfrac{4}{3}$ and $|r| \ge 1$. **Answer:** diverges.
+  (e) $r = \dfrac{e}{\pi} \approx 0.865$, so $|r| < 1$; first term $\dfrac{e}{\pi}$. Sum $= \dfrac{e/\pi}{1 - e/\pi} = \dfrac{e}{\pi - e} \approx 6.42$.
+  (f) $2.\overline{15} = 2 + \dfrac{15}{100} + \dfrac{15}{100^2} + \cdots = 2 + \dfrac{15/100}{1 - 1/100} = 2 + \dfrac{15}{99} = 2 + \dfrac{5}{33}$. **Answer:** $\dfrac{71}{33}$.
+  (g) $\dfrac{2}{n(n + 2)} = \dfrac{1}{n} - \dfrac{1}{n + 2}$. Then
+  $$s_n = \left(1 - \tfrac{1}{3}\right) + \left(\tfrac{1}{2} - \tfrac{1}{4}\right) + \left(\tfrac{1}{3} - \tfrac{1}{5}\right) + \cdots + \left(\tfrac{1}{n} - \tfrac{1}{n + 2}\right) = 1 + \frac{1}{2} - \frac{1}{n + 1} - \frac{1}{n + 2}$$
+  **Answer:** $s_n \to \dfrac{3}{2}$; the series converges to $\dfrac{3}{2}$.
+  (h) The ball falls $16$ ft, then rises and falls $12$ ft, $9$ ft, $6.75$ ft, …. The up-and-down part is twice a geometric series with first term $12$ and $r = \tfrac{3}{4}$:
+  $$16 + 2\left(\frac{12}{1 - 3/4}\right) = 16 + 2(48) = 112$$
+  **Answer:** $112$ feet.

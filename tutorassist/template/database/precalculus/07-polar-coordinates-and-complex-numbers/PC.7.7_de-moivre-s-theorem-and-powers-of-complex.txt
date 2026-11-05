@@ -1,0 +1,123 @@
+PC.7.7 — De Moivre's Theorem and Powers of Complex Numbers
+Precalculus · Unit 7: Polar Coordinates and Complex Numbers · Larson-PWL §6.5 · Blitzer-PC §6.5 · Stewart-PC §8.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.7.7, map: precalculus, unit: 7, title: De Moivre's Theorem and Powers of Complex Numbers, sources: Larson-PWL §6.5 (p. 104: powers of complex numbers); Blitzer-PC §6.5 (pp. 762–764: DeMoivre's Theorem; Examples 7–8); Stewart-PC §8.3 (pp. 622–623: De Moivre's Theorem for any integer n), standards: —, prereqs: PC.7.6, next: PC.7.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+For a positive integer $n$, the **$n$th power** $z^n$ of a complex number is the product of $n$ factors of $z$: $z^3 = z \cdot z \cdot z$. As for real numbers, $z^0 = 1$ and $z^{-n} = \dfrac{1}{z^n}$ when $z \ne 0$.
+
+A complex number in **trigonometric form** is $z = r(\cos\theta + i\sin\theta)$, with modulus $r$ and argument $\theta$; $\operatorname{cis}\theta$ is shorthand for $\cos\theta + i\sin\theta$ (PC.7.6).
+
+**De Moivre's Theorem** (Blitzer spells it DeMoivre) is the rule for powers in trigonometric form, stated below.
+
+Two angles are **coterminal** if they differ by a whole number of turns, $2\pi k$ (or $360°k$); coterminal arguments name the same complex number.
+[/box]
+
+[box: Key idea]
+Multiplying multiplies moduli and adds arguments (PC.7.6). So multiplying $z$ by itself again and again (Blitzer's derivation):
+$$z^2 = r^2(\cos 2\theta + i\sin 2\theta), \quad z^3 = z^2 \cdot z = r^3(\cos 3\theta + i\sin 3\theta), \quad z^4 = r^4(\cos 4\theta + i\sin 4\theta), \ \dots$$
+Each new factor multiplies the modulus by $r$ and adds one more $\theta$.
+
+**DeMoivre's Theorem** (Blitzer). Let $z = r(\cos\theta + i\sin\theta)$ be a complex number in polar form. If $n$ is a positive integer, then $z$ to the $n$th power, $z^n$, is
+$$z^n = [r(\cos\theta + i\sin\theta)]^n = r^n(\cos n\theta + i\sin n\theta)$$
+**Raise the modulus to the $n$th power and multiply the argument by $n$.** Stewart states the theorem for any integer $n$, so it also gives negative powers: $z^{-n} = r^{-n}[\cos(-n\theta) + i\sin(-n\theta)]$.
+
+**Computing a power:**
+(1) Write $z$ in trigonometric form (PC.7.5), with the argument in the correct quadrant.
+(2) Compute $r^n$ and $n\theta$.
+(3) Replace $n\theta$ by the coterminal angle in $[0, 2\pi)$ — subtract whole turns.
+(4) Evaluate the cosine and sine to write $z^n$ in rectangular form $a + bi$.
+
+**The picture.** The powers $1, z, z^2, z^3, \dots$ turn by $\theta$ each step, and their distances $1, r, r^2, \dots$ grow if $r > 1$, shrink if $r < 1$, and stay on the unit circle if $r = 1$. Below, $z = 1.15(\cos 45° + i\sin 45°)$: the powers lie on a spiral.
+[/box]
+
+[graph]
+x: -2.5 to 3.5
+y: -2.7 to 1.8
+ystep: 1
+size: medium
+grid: polar
+xlabel: Re
+ylabel: Im
+polar r = 1.15^(4theta/pi) for 0 <= theta <= 2pi [gray, dashed]
+point (1, 0) [label: $1$]
+point (0.813, 0.813) [label: $z$]
+point (0, 1.322) [label: $z^2$]
+point (-1.075, 1.075) [label: $z^3$]
+point (-1.749, 0) [label: $z^4$]
+point (-1.422, -1.422) [label: $z^5$]
+point (0, -2.313) [label: $z^6$]
+point (1.881, -1.881) [label: $z^7$]
+point (3.059, 0) [label: $z^8$]
+[/graph]
+
+[box gold: Reduce the angle, and power the modulus carefully]
+$n\theta$ is usually more than a full turn: $7 \cdot \frac{5\pi}{6} = \frac{35\pi}{6} = 4\pi + \frac{11\pi}{6}$, so use $\frac{11\pi}{6}$. And $r^n$ for a radical modulus is a power of a power: $(\sqrt{2})^{10} = (2^{1/2})^{10} = 2^5 = 32$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.7.6 Multiplying and Dividing Complex Numbers in Trigonometric Form. Leads to PC.7.8 nth Roots of Complex Numbers, where De Moivre's Theorem is run backward, and to the Binomial Theorem as a check on small powers.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a power in degrees).** Find $[3(\cos 40° + i\sin 40°)]^3$ in rectangular form.
+- **Apply the theorem:** $3^3[\cos(3 \cdot 40°) + i\sin(3 \cdot 40°)] = 27(\cos 120° + i\sin 120°)$.
+- **Rectangular form:** $27\left(-\frac{1}{2} + \frac{\sqrt{3}}{2}i\right) = -\frac{27}{2} + \frac{27\sqrt{3}}{2}i$.
+- **Check:** squaring first, $z^2 = 9\operatorname{cis}80°$, then $z^2 \cdot z = 27\operatorname{cis}120°$ by the product rule ✓; numerically $(2.298 + 1.928i)^3 \approx -13.5 + 23.383i$ and $\frac{27\sqrt{3}}{2} \approx 23.383$ ✓.
+
+**Example B (start from rectangular form).** Find $(-\sqrt{3} + i)^7$ in rectangular form.
+- **Trigonometric form:** $r = \sqrt{3 + 1} = 2$; $\tan\theta = -\frac{1}{\sqrt{3}}$ in quadrant II, so $\theta = \frac{5\pi}{6}$: $-\sqrt{3} + i = 2\operatorname{cis}\frac{5\pi}{6}$.
+- **Apply the theorem:** $2^7\operatorname{cis}\left(7 \cdot \frac{5\pi}{6}\right) = 128\operatorname{cis}\frac{35\pi}{6}$.
+- **Reduce the angle:** $\frac{35\pi}{6} - 4\pi = \frac{35\pi}{6} - \frac{24\pi}{6} = \frac{11\pi}{6}$.
+- **Rectangular form:** $128\left(\frac{\sqrt{3}}{2} - \frac{1}{2}i\right) = 64\sqrt{3} - 64i$.
+- **Check:** $(-\sqrt{3} + i)^2 = 3 - 2\sqrt{3}\,i - 1 = 2 - 2\sqrt{3}\,i = 4\operatorname{cis}\frac{5\pi}{3}$, and $2 \cdot \frac{5\pi}{6} = \frac{5\pi}{3}$ ✓; $|64\sqrt{3} - 64i| = 64\sqrt{4} = 128$ ✓.
+
+**Example C (a large power).** Find $(1 - i)^{20}$.
+- **Trigonometric form:** $1 - i = \sqrt{2}\operatorname{cis}\frac{7\pi}{4}$ (quadrant IV).
+- **Apply the theorem:** $(\sqrt{2})^{20} = 2^{10} = 1024$ and $20 \cdot \frac{7\pi}{4} = 35\pi$, coterminal with $\pi$ (subtract $17$ turns, $34\pi$).
+- **Answer:** $1024(\cos\pi + i\sin\pi) = -1024$.
+- **Check:** $(1 - i)^2 = 1 - 2i + i^2 = -2i$, so $(1 - i)^{20} = (-2i)^{10} = 1024\,i^{10} = 1024(-1) = -1024$ ✓.
+
+**Example D (a negative power, using Stewart's form).** Find $(1 + \sqrt{3}\,i)^{-4}$.
+- **Trigonometric form:** $1 + \sqrt{3}\,i = 2\operatorname{cis}\frac{\pi}{3}$.
+- **Apply the theorem with $n = -4$:** $2^{-4}\operatorname{cis}\left(-\frac{4\pi}{3}\right) = \frac{1}{16}\operatorname{cis}\frac{2\pi}{3}$ (add $2\pi$).
+- **Rectangular form:** $\frac{1}{16}\left(-\frac{1}{2} + \frac{\sqrt{3}}{2}i\right) = -\frac{1}{32} + \frac{\sqrt{3}}{32}i$.
+- **Check:** $(1 + \sqrt{3}\,i)^4 = 16\operatorname{cis}\frac{4\pi}{3} = -8 - 8\sqrt{3}\,i$, and $\left(-\frac{1}{32} + \frac{\sqrt{3}}{32}i\right)(-8 - 8\sqrt{3}\,i) = \frac{8}{32} + \frac{8\sqrt{3}}{32}i - \frac{8\sqrt{3}}{32}i - \frac{24}{32}i^2 = \frac{1}{4} + \frac{3}{4} = 1$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Multiplying the modulus by $n$.** The modulus is *raised* to the power: $[3\operatorname{cis}40°]^3$ has modulus $27$, not $9$.
+- **Raising the angle to the power.** The argument is *multiplied* by $n$: $3 \cdot 40° = 120°$, not $40^3$.
+- **Applying the theorem to rectangular form.** $(-\sqrt{3} + i)^7$ is not $(-\sqrt{3})^7 + i^7$. Convert to trigonometric form first.
+- **The wrong quadrant for $\theta$.** An argument off by $\pi$ is off by $n\pi$ after the power — for odd $n$ the answer has the wrong sign.
+- **Not reducing $n\theta$.** $128\operatorname{cis}\frac{35\pi}{6}$ is correct but unfinished; reduce to $\frac{11\pi}{6}$ before evaluating.
+[/box]
+
+Section 4. **Practice**
+
+Write each answer in rectangular form $a + bi$ unless told otherwise.
+(a) $[2(\cos 15° + i\sin 15°)]^6$
+(b) $\left[\sqrt{3}\left(\cos\frac{\pi}{9} + i\sin\frac{\pi}{9}\right)\right]^6$
+(c) $(1 + i)^{14}$
+(d) $(-2 - 2\sqrt{3}\,i)^5$
+(e) $(\sqrt{3} - i)^{-3}$
+(f) Use De Moivre's Theorem and a calculator to find $(2 + i)^5$, rounding the parts to the nearest whole number. Then check exactly with the Binomial Theorem.
+(g) Find the smallest positive integer $n$ for which $(-1 + i)^n$ is a real number, and find that real number.
+(h) Let $z = 0.9(\cos 30° + i\sin 30°)$. Describe the path of the points $z, z^2, z^3, \dots$ in the complex plane. What is the first power that lands on the positive real axis, and how far from the origin is it (to the nearest thousandth)?
+
+Answer Key
+
+4. (a) $2^6\operatorname{cis}(6 \cdot 15°) = 64(\cos 90° + i\sin 90°) = 64i$.
+  (b) $(\sqrt{3})^6 = 27$ and $6 \cdot \frac{\pi}{9} = \frac{2\pi}{3}$: $27\left(-\frac{1}{2} + \frac{\sqrt{3}}{2}i\right) = -\frac{27}{2} + \frac{27\sqrt{3}}{2}i$.
+  (c) $1 + i = \sqrt{2}\operatorname{cis}\frac{\pi}{4}$. $(\sqrt{2})^{14} = 2^7 = 128$ and $14 \cdot \frac{\pi}{4} = \frac{7\pi}{2}$, coterminal with $\frac{3\pi}{2}$. **Answer:** $-128i$. Check: $(1 + i)^2 = 2i$ and $(2i)^7 = 128i^7 = -128i$ ✓
+  (d) $r = \sqrt{4 + 12} = 4$; quadrant III with $\tan\theta = \sqrt{3}$, so $\theta = \frac{4\pi}{3}$. $4^5 = 1024$ and $5 \cdot \frac{4\pi}{3} = \frac{20\pi}{3} = 6\pi + \frac{2\pi}{3}$. **Answer:** $1024\left(-\frac{1}{2} + \frac{\sqrt{3}}{2}i\right) = -512 + 512\sqrt{3}\,i$.
+  (e) $\sqrt{3} - i = 2\operatorname{cis}\left(-\frac{\pi}{6}\right)$. With $n = -3$: $2^{-3}\operatorname{cis}\left(\frac{3\pi}{6}\right) = \frac{1}{8}\operatorname{cis}\frac{\pi}{2}$. **Answer:** $\frac{1}{8}i$. Check: $(\sqrt{3} - i)^3 = 8\operatorname{cis}\left(-\frac{\pi}{2}\right) = -8i$ and $\frac{1}{-8i} = \frac{i}{8}$ ✓
+  (f) $r = \sqrt{5}$, $\theta = \tan^{-1}\frac{1}{2} \approx 0.4636$. $(\sqrt{5})^5 = 25\sqrt{5} \approx 55.902$ and $5\theta \approx 2.3182$: $55.902(\cos 2.3182 + i\sin 2.3182) \approx -38.00 + 41.00i$. **Answer:** $-38 + 41i$. Binomial check:
+  $$(2 + i)^5 = 32 + 5(16)i + 10(8)i^2 + 10(4)i^3 + 5(2)i^4 + i^5$$
+  $$= 32 + 80i - 80 - 40i + 10 + i = -38 + 41i \checkmark$$
+  (g) $-1 + i = \sqrt{2}\operatorname{cis}\frac{3\pi}{4}$, so $(-1 + i)^n$ has argument $\frac{3n\pi}{4}$. It is real when $\frac{3n\pi}{4}$ is a multiple of $\pi$, i.e. when $4$ divides $3n$; the smallest is $n = 4$. Then $(\sqrt{2})^4\operatorname{cis}3\pi = 4(-1) = -4$. **Answer:** $n = 4$, $(-1 + i)^4 = -4$. Check: $(-1 + i)^2 = -2i$ and $(-2i)^2 = -4$ ✓
+  (h) Each power turns $30°$ counterclockwise and multiplies the distance by $0.9$, so the points spiral inward toward $0$. The argument $30n°$ first equals $360°$ at $n = 12$; $|z^{12}| = 0.9^{12} \approx 0.282$. **Answer:** $z^{12} \approx 0.282$, on the positive real axis.

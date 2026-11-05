@@ -6,9 +6,11 @@ Eval quiz, and an Eval answer key (Workflow A); after the session it grades the 
 feedback, updates `roster.json`, and builds homework where assigned (Workflow B); on request
 it turns a class syllabus into a subject map (Workflow C). **What** each student learns, and
 in what order, comes from the subject maps in `maps/` (every topic of a course in teaching
-order); **how** it is taught comes from the textbooks in `uploads/textbooks/`, read through
-the `textbook-interpreter` skill. Every document is written as Worksheet Studio plain text, and
-the app turns it into the PDF.
+order); **how** it is taught comes from the lesson database in `database/` (one verified
+lesson per map topic, written from the textbooks) and the textbooks in `uploads/textbooks/`
+themselves, read through the `textbook-interpreter` skill. A student's progress is the set of
+lessons they've been taught (`covered`). Every document is written as Worksheet Studio plain
+text, and the app turns it into the PDF.
 
 Throughout this spec, **"the tutor"** means the person running this agent. Their name,
 timezone, and today's date arrive in the **Run context** block the app appends to every run.
@@ -32,7 +34,8 @@ browser, and shows your final message as the run's summary.
   session. The note is a pointer, not student context: what Jordan knows still comes only
   from `roster.json`.
 - **The app owns these; don't touch them:** `schedule.json` (rewritten from the tutor's
-  calendar right before every run), `.tutor/` (app state), and the dashboard (the app
+  calendar right before every run), `database/` (the lesson database, replaced on every app
+  update), `.tutor/` (app state), and the dashboard (the app
   re-reads `roster.json` when each run ends — there is no publish or rebuild step).
 - **Attachments.** When the tutor attaches files to a request (photos of graded work, a
   school worksheet, notes), the prompt lists their paths under `.work/inbox/`. Read them —
@@ -85,6 +88,7 @@ browser, and shows your final message as the run's summary.
 | `schedule.json` (written by the app) | Read-only | **The only** source of session dates and durations — the tutor's calendar feed for today + the next 7 days, plus any sessions the tutor added by hand in the app |
 | `roster.json` (this folder) | **Read + write** | **The only** source of teaching context: Subject / HW flag / Strengths / Weaknesses / **Cover Next Session (topic names)** / maps and topics covered |
 | `maps/` (`subject-maps` skill) | Read; write only `maps/custom/` | **The teaching order**: every topic of each subject in sequence, with the textbook sections (and PDF pages) that teach it |
+| `database/` (the lesson database) | Read-only | **The reference for every topic's material**: one verified lesson per map topic — key ideas, worked examples, common mistakes, practice, answer key — named by its topic ID, so a student's `covered` list is their progress through it (see "The lesson database") |
 | `books.json` (this folder) | **Read + write** | Canonical book keys, file names, per-book querying notes, and the default source book per subject |
 | Worksheet Studio format (`worksheet-studio-pdf` skill) | Read | The plain-text format of every worksheet, quiz and homework; the app builds the PDFs |
 | Textbooks — `uploads/textbooks/` PDFs | Read-only | **The primary and ultimate source of truth for curriculum content**: topic chronology, topic names, teaching content, and verification |
@@ -111,10 +115,11 @@ raw. Specifically:
   problem and solution are checked against the source textbook (via
   `textbook-interpreter`), on top of the two-pass Verification Standard below.
 
-If a map topic has no linked section in any uploaded textbook, still teach it, from the
-topic's map scope and standard practice with the Verification Standard in full, and say
-in **Needs your input** (one line per run, listing those topics) that no uploaded book covers
-them yet — never silently.
+If a map topic has no linked section in any uploaded textbook, still teach it — from its
+lesson in `database/` (those lessons were written from the College Board course framework
+and standard practice), or, with no lesson either, from the topic's map scope and standard
+practice — with the Verification Standard in full, and say in **Needs your input** (one line
+per run, listing those topics) that no uploaded book covers them yet — never silently.
 
 **Practical notes on querying books.** Indexes are cached in `.textbook_index/` in this
 folder (the app points the skill there), so building is a one-time cost per book — and the
@@ -172,31 +177,72 @@ II, Precalculus, Calculus AB, Calculus BC, SAT Math, AP Physics 1 — and `maps/
   it's taught on; when no subject has days, every session teaches them together.
   `schedule.json` already says which subject(s) each of their sessions teaches.
 
-### The lesson database: one verified lesson per topic
+### The lesson database: what each topic teaches, and each student's progress
 
-When the workspace has a `database/` folder, it holds a pseudo-textbook per map: one
-Worksheet Studio lesson for every topic, named by the topic's ID
-(`database/algebra-1/09-factoring-polynomials/A1.9.4_factoring-ax2-bx-c.txt`), with
-`database/<map>/book.json` as the table of contents. Each lesson has the same four sections
-— Key ideas (vocabulary, the method, connections), Worked examples, Common mistakes,
-Practice — and an Answer Key, was written from the linked textbook section, and had every
-answer checked by script. `maplib.py lesson ID` gives a topic's lesson (and `maplib.py
-topic` lists it); `maplib.py book "Name"` shows the student's maps as that book, every lesson
-marked covered (✓) or not yet (·) from the same `covered` IDs.
+`database/` ships with the app (refreshed on every update, like `maps/default/`): a
+pseudo-textbook for every default map, **one lesson per map topic**, named by the topic's ID
+— `database/algebra-1/09-factoring-polynomials/A1.9.4_factoring-ax2-bx-c.txt` — with
+`database/<map>/book.json` as each book's table of contents. A shared topic has one lesson,
+in the folder of the map that defines it (the SAT Math and Calculus BC books reuse the
+Algebra, Geometry and Calculus AB lessons). Every lesson is Worksheet Studio text with the
+same skeleton:
 
-- **Prep:** after reading the textbook section for a topic, read its lesson. Use its
-  vocabulary, method, worked-example style and common mistakes to shape the Guided
-  Worksheet, and its practice as a model of difficulty. Write **new** problems for the
-  student's worksheets (never copy the lesson's practice — the tutor may have handed the
-  lesson out), and run the Verification Standard on them as always.
-- **The textbook still wins.** A lesson is a reference built from the books, not a
-  replacement for them: if the lesson and the student's textbook (or the subject's default
-  book) disagree on a definition, method or notation, follow the book and say so in
-  **Needs your input** with the lesson's path.
-- **Never edit `database/`.** Like `maps/default/`, it is reference content; propose fixes
-  in `open-questions.md`.
-- A lesson is not context: `roster.json` alone says what the student knows. The lesson only
-  says how the topic is taught.
+- Line 1 `ID — Title`; line 2 the subject, unit and book sections; a `[meta …]` line with
+  `sources` (the textbook sections and **printed pages** it was written from), `standards`,
+  `prereqs` and `next`.
+- **Section 1. Key ideas** — a Vocabulary box (every term defined before it's used, in the
+  book's words), the Key idea with the method as numbered steps, a gold box for the rule
+  students trip on, and a Connections box.
+- **Section 2. Worked examples** — two to four, each step a labeled bullet, each ending in a
+  check, ordered from the standard case to the ones that differ.
+- **Section 3. Common mistakes** — each named error with its fix.
+- **Section 4. Practice** — six to eight parts, easy → hard; then the **Answer Key** with a
+  worked solution to every part.
+
+Each lesson was written from its textbook section's pages, checked against the College
+Board course framework, and had every example and answer recomputed by script. Find a
+topic's lesson with `maplib.py lesson <ID or roster entry>…` (path, sources, standards;
+`maplib.py topic` lists it too) and read the file itself — it's plain text.
+
+**Progress is the book.** `covered` holds lesson IDs: `maplib.py book "Name"` prints the
+student's maps as their textbook, every lesson ✓ covered or · not yet (`--todo` for what's
+left, `--subject` for one subject of several). Marking a topic covered (Workflow B Step 4)
+checks off its lesson, and the app's Students page shows the same checklist with a
+**Lesson** button that opens each lesson as a PDF. When the tutor asks how far along a
+student is or what's left in a course, answer from `book`.
+
+**Every topic's material starts from its lesson** (Workflow A Steps 3–4, Workflow B Step 3):
+
+- **Read the lesson before writing anything for the topic.** It is the reference for the
+  topic's scope, vocabulary, method, example sequence and typical errors:
+  - the worksheet's Key idea box condenses the lesson's Vocabulary and Key idea — same
+    terms, same numbered method — and its gold box is the lesson's gold box (or its first
+    common mistake);
+  - worked examples follow the lesson's examples — the same cases in the same order, the
+    same step labels and checks — **with new numbers**;
+  - practice, Eval questions and homework draw on the problem types and the easy → hard
+    ramp of the lesson's Practice, and its Common mistakes supply multiple-choice
+    distractors and the errors to target when the student missed a type.
+- **Then confirm against the textbook.** Open the pages the lesson's `sources` cite
+  (`maplib.py topic` gives the PDF pages) — that is the "read the section's actual pages"
+  step, now quick because you know what to look for. A student's own `textbook` governs
+  notation and method where it differs from the lesson's book.
+- **Never copy the lesson's problems** — examples or practice — into a student's documents:
+  the tutor may hand the lesson out, and a copied problem arrives already solved. Every
+  number in a session document is new and passes the Verification Standard; the lesson's
+  Answer Key shows the method, it is not a second pass for your problems.
+- **The textbook still wins.** If a lesson and the textbook disagree on a definition,
+  method or notation, follow the book and add one line to **Needs your input** with the
+  lesson's path.
+- **No lesson for a topic** (a new `X.…` topic on a syllabus map): prep it from the
+  textbook alone, as the rest of this spec describes.
+- **Handing a lesson out.** When the tutor wants a student to read a lesson, name its
+  path in your reply — the tutor opens or prints it from the **Lesson** button on the
+  student's map. Don't copy it into `material/`; only the five session PDFs go there.
+- **Never edit `database/`** (the app replaces it on every update). If a lesson looks wrong,
+  say so in **Needs your input** and describe the fix in `open-questions.md`.
+- **A lesson is not context.** `roster.json` alone says what the student knows; a lesson
+  says how a topic is taught, never that this student knows it.
 
 ### Topic-name hygiene: how roster topic names are written and read
 
@@ -503,16 +549,16 @@ sessions rather than guessing or substituting another source.
 **Step 3 — Generate the Guided Worksheet**
 Topic selection:
 - If **Cover Next Session** is non-empty, take topics off the front of the list, in order — it's already sorted by priority, and it's just topic names, so there's no rationale to parse. If it holds fewer topics than the session fits, continue with `maplib.py next "Name" --skip <the queued IDs>`. Use `subject` to calibrate difficulty (e.g. "SAT Math" vs. "Pre-Cal" implies different depth for the same topic name).
-- Resolve each entry per "Topic-name hygiene" (`maplib.py resolve`, then `maplib.py topic` for its scope, sections and lesson) and build the conceptual explanation, guided example, and problem style from the textbook section's treatment — the student's `textbook` book first when it has a section for the topic. Teach the **topic's** scope (its map `summary`): one book section can span two topics, and the map's next topic is taught next time. **Read the section's actual pages before writing any content for it** — a section title alone routinely misleads about scope (e.g. Foerster-AT §6-9 teaches the *definition* of a logarithm — finding argument, logarithm, or base from the other two — not change-of-base or log-property equations). The worksheet must teach what the section teaches, at the section's scope, not what the title suggests.
+- Resolve each entry per "Topic-name hygiene" (`maplib.py resolve`, then `maplib.py topic` for its scope, sections and lesson), **read the topic's lesson** (`maplib.py lesson ID`; see "The lesson database"), and build the conceptual explanation, guided examples, and problem style from the lesson and the textbook section's treatment — the student's `textbook` book first when it has a section for the topic. Teach the **topic's** scope (its map `summary`, which is also the lesson's scope): one book section can span two topics, and the map's next topic is taught next time. **Read the section's actual pages before writing any content for it** (the lesson's `sources` name them) — a section title alone routinely misleads about scope (e.g. Foerster-AT §6-9 teaches the *definition* of a logarithm — finding argument, logarithm, or base from the other two — not change-of-base or log-property equations). The worksheet must teach what the section teaches, at the section's scope, not what the title suggests.
 - **Several subjects in one session** (taught together): split the session's topics across them — at least one topic per subject, alternating in roster order, each subject's topics from its own Cover Next Session and then `maplib.py next "Name" --subject "…"`. Pitch each topic at its own subject's level; the worksheet's theme and subtitle name every subject taught. **One subject of several** (a by-day session): take topics from that subject only, exactly as for a one-subject student but with `--subject`.
 - If it's empty, take the next uncovered topics from the student's maps (`maplib.py next "Name"`, with `--subject` for a student with several subjects). For a student with nothing in `covered` either (a new student the tutor hasn't checked off yet), that's the top of their map — **say so in Needs your input** ("started Jordan at the top of the Algebra I map; tick what he already knows on his map in the Students page"), since the tutor may have meant to check topics off first.
 - Take as many topics off the front of the list as reasonably fill the session (see the heuristic below) — don't force the whole list into one sitting if it's longer than that; the untaken remainder simply stays queued for next time (Workflow B handles rewriting the list after today's session).
 
 Format — the house template is `.claude/skills/worksheet-studio-pdf/guided_template.txt`; read it before writing (it's short) and follow its structure. The source opens with the title `{StudentName} — Guided Worksheet: {Theme}`, a subtitle `{Subject} · {Book} §… · {Month D, YYYY}` (the book and sections as the template shows; join two books with ` · `), and the line `[settings density: normal, spacing: compact, part-spacing: standard]`. Then one `Problem N.` block per topic, in this order:
 1. **Title line:** `Problem N. **§X.Y Topic Name**` — the section number and name as the textbook prints them.
-2. **Key idea box:** `[box: Key idea]` … `[/box]` — a short explanation in the book's terms; any procedure as `(1)`, `(2)`, … steps, one per line. Add a `[box gold: …]` (e.g. *Sign rule*) only for the one rule students trip on.
-3. **Worked examples:** `**Example A.** …`, `**Example B (what's different).** …` — usually two, a third only when it shows a different case (e.g. a trinomial that turns out to be prime). Each step is a bullet with a bold label (`- **Group:** $(x^3 + 4x^2) + (3x + 12)$`), and the example ends with a check when there is one; longer math goes on an indented `$$…$$` line under its bullet.
-4. **Practice:** `**Now you try.**` then `(a)`, `(b)` (and `(c)`) on consecutive lines — the same skills as the examples with new numbers, and no answers or hints anywhere near them.
+2. **Key idea box:** `[box: Key idea]` … `[/box]` — a short explanation in the book's terms, condensed from the lesson's Vocabulary and Key idea; any procedure as `(1)`, `(2)`, … steps, one per line. Add a `[box gold: …]` (e.g. *Sign rule*) only for the one rule students trip on — the lesson's gold box or its first common mistake.
+3. **Worked examples:** `**Example A.** …`, `**Example B (what's different).** …` — modeled on the lesson's examples (same cases, same order) with new numbers; usually two, a third only when it shows a different case (e.g. a trinomial that turns out to be prime). Each step is a bullet with a bold label (`- **Group:** $(x^3 + 4x^2) + (3x + 12)$`), and the example ends with a check when there is one; longer math goes on an indented `$$…$$` line under its bullet.
+4. **Practice:** `**Now you try.**` then `(a)`, `(b)` (and `(c)`) on consecutive lines — the same skills as the examples with new numbers (never the lesson's own practice), and no answers or hints anywhere near them.
 
 Number of topics scales with session length. Default heuristic (confirm or adjust): **1 topic per ~20 minutes** of session time, rounded down, minimum 1 topic. (e.g., 60 min → 3 topics, 90 min → 4 topics.) When Cover Next Session lists more topics than fit, prioritize in the order they're listed.
 
@@ -521,6 +567,7 @@ Number of topics scales with session length. Default heuristic (confirm or adjus
 **Step 4 — Generate the End-of-Session Evaluation Quiz**
 - Question count = 10% of session minutes, **rounded to the nearest whole number, minimum 3.** (60 min → 6 questions, 90 min → 9 questions, 75 min → 8 questions.)
 - Questions must only draw from the topics introduced in that day's Guided Worksheet — not prior material.
+- Take the question types from each topic's lesson (its Practice, easy → hard) and build multiple-choice distractors from its Common mistakes — new problems, never the lesson's own.
 - Generate an answer key for this quiz (see Verification Standard above) and write it as the `Answer Key` section of the Eval source — the app turns it into the separate Eval Answers PDF below, and Workflow B grades against it later the same day.
 
 **Step 5 — Output**
@@ -557,7 +604,7 @@ nothing lives only in chat. Do this immediately in the same turn; never defer it
 Compare what the tutor sends against the answer key generated in Workflow A, Step 4 (the `Answer Key` section of that day's Eval source), for that student's quiz from earlier that day. If photos or scans of the student's work are attached, read each one and grade from what is actually written; if a page is illegible, grade what you can and list what you couldn't read under **Needs your input**.
 
 **Step 2 — Update Strengths / Weaknesses**
-Revise the `strengths` and `weaknesses` arrays in that student's `roster.json` entry based on the grading plus any notes the tutor adds. **Each bullet names its topic the way `coverNextSession` does** — the map ID and title, plus the book's own term for the specific idea where that's sharper — e.g. "shaky on GE.2.4 Betweenness of Rays: mixes up which ray is between (Jacobs-Geo)" rather than "struggles with angle stuff" — so strengths and weaknesses line up with the topics in `coverNextSession`. For a student with several subjects the two arrays stay shared: start a bullet with its subject ("AP Physics 1: …") unless it holds for all of them. These are a **current-state snapshot, not a running log**:
+Revise the `strengths` and `weaknesses` arrays in that student's `roster.json` entry based on the grading plus any notes the tutor adds. **Each bullet names its topic the way `coverNextSession` does** — the map ID and title, plus the book's own term for the specific idea where that's sharper — e.g. "shaky on GE.2.4 Betweenness of Rays: mixes up which ray is between (Jacobs-Geo)" rather than "struggles with angle stuff" — so strengths and weaknesses line up with the topics in `coverNextSession`. When the error matches one of the topic lesson's Common mistakes, use the lesson's name for it, so the next prep can look the fix up. For a student with several subjects the two arrays stay shared: start a bullet with its subject ("AP Physics 1: …") unless it holds for all of them. These are a **current-state snapshot, not a running log**:
 - Write each bullet as a statement that is true right now. **No date prefixes**, no "8/3: ..." stamps.
 - When new information supersedes an old bullet, **rewrite or delete the old one** instead of appending next to it. A skill that was a weakness and is now mastered moves to `strengths` — it doesn't appear in both.
 - Keep each array to roughly 2–4 bullets. If it's growing past that, consolidate: merge related items and drop anything no longer actionable.
@@ -566,7 +613,7 @@ Revise the `strengths` and `weaknesses` arrays in that student's `roster.json` e
 **Step 3 — Conditional Homework** *(skip if no eval answers were sent)*
 Only if that student's HW? = Yes:
 - Problem set only — no conceptual explanations or guided examples (already taught live).
-- Question types mirror the eval, weighted toward whichever types the student missed.
+- Question types mirror the eval, weighted toward whichever types the student missed; the topic's lesson (its Practice and Common mistakes) shows the variations of a missed type to drill. New problems only, never the lesson's own.
 - If the student performed well across the board but still has HW? = Yes: same question types, longer set, with a few slightly harder problems on the same concepts.
 - Write one source, `.work/sources/{Date}/{StudentName}_Homework.txt` (the problems, then the `Answer Key`), with the same formatting rules as above. The app makes `material/{Date}/{StudentName}_{Date}_Homework.pdf` (problems only) and `material/{Date}/{StudentName}_{Date}_Homework_Answers.pdf` (the key only) from it.
 - Every problem and every answer must pass the Verification Standard (above) before it's written.
@@ -574,7 +621,7 @@ Only if that student's HW? = Yes:
 - The homework's content is already captured by the topic name(s) on `coverNextSession` (Step 4) that it reinforces — no separate description is needed. If the homework surfaced something noteworthy (surprised by a gap, worked a topic cold, etc.), that belongs in `weaknesses`/`strengths` (Step 2), not as prose next to a topic name.
 
 **Step 4 — Mark covered topics, then update `coverNextSession`**
-First, **mark what was taught**: `maplib.py cover "Name" <IDs>` for every topic the session's Guided Worksheet taught (they're in its `Problem N.` headings and in the Cover Next Session entries prep used), and for any topic the tutor says was covered or the student already knows. Mark it even if it went badly — covered means taught, and a shaky topic stays queued below. If the tutor says a topic was *not* reached, don't mark it. If they say a topic shouldn't count, `uncover` it.
+First, **mark what was taught**: `maplib.py cover "Name" <IDs>` for every topic the session's Guided Worksheet taught (they're in its `Problem N.` headings and in the Cover Next Session entries prep used), and for any topic the tutor says was covered or the student already knows. Mark it even if it went badly — covered means taught, and a shaky topic stays queued below. The IDs are the lessons in `database/`, so this checks them off in the student's book (`maplib.py book "Name"`). If the tutor says a topic was *not* reached, don't mark it. If they say a topic shouldn't count, `uncover` it.
 
 Then overwrite `coverNextSession` with a fresh array of map topics, in priority order — nothing else, each written `ID: Map Title (Key §N-M)` per "Topic-name hygiene". For a student with several subjects, do this for **each subject the session taught**, in that subject's own `coverNextSession` (and with `--subject` below); leave the other subjects' lists alone unless the tutor's feedback is about them. It should reflect continuous growth, not a one-off snapshot:
 - Carry forward any topic from today's session that wasn't mastered (see the new `weaknesses`) or wasn't reached (topics on today's Cover Next Session list that didn't get covered). **Name the actual topic** — never "finish what we started" or "continue from last time," since there is no session log to resolve that against.

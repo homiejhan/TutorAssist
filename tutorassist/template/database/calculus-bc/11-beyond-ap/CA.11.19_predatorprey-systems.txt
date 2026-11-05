@@ -1,0 +1,123 @@
+CA.11.19 — Predator–Prey Systems
+Calculus BC · Unit 11: Beyond AP · Stewart-ET §9.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.11.19, map: calculus-bc, unit: 11, title: Predator-Prey Systems, sources: Stewart-ET §9.6 (pp. 649–653), standards: —, prereqs: CA.7.7, next: CA.11.20, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Two species share a habitat: the **prey** has plenty of food, and the **predators** eat the prey (rabbits and wolves, food-fish and sharks). Let $R(t)$ be the number of prey and $W(t)$ the number of predators at time $t$.
+A **system of differential equations** gives the rates of change of two (or more) functions at once; it is **coupled** when each rate depends on both functions, so the equations must be solved together.
+An **equilibrium solution** is a pair of constant functions that satisfies the system (both rates are $0$); its point in the plane is an **equilibrium point**.
+The **phase plane** is the $RW$-plane. A **phase trajectory** is the path traced by the point $(R(t), W(t))$ as time passes, and a **phase portrait** shows the equilibrium points with typical trajectories.
+[/box]
+
+[box: Key idea]
+**Building the model.** Alone, the prey would grow exponentially, $\frac{dR}{dt} = kR$, and the predators would die out, $\frac{dW}{dt} = -rW$. Encounters between the species happen at a rate proportional to the product $RW$; they remove prey and feed predators. This gives the **predator-prey equations**, also called the **Lotka-Volterra equations** (Stewart's (1)):
+  $$\frac{dR}{dt} = kR - aRW \qquad \frac{dW}{dt} = -rW + bRW$$
+with $k, r, a, b$ positive constants. The term $-aRW$ lowers the prey's growth rate; $+bRW$ raises the predators'.
+**Analyzing it without solving for $R(t)$ and $W(t)$** (explicit formulas are usually impossible):
+(1) **Equilibria:** set both rates to $0$. $R(k - aW) = 0$ and $W(-r + bR) = 0$ give $(0, 0)$ and
+  $$R = \frac{r}{b}, \qquad W = \frac{k}{a}$$
+(2) **The trajectory equation:** by the Chain Rule $\frac{dW}{dt} = \frac{dW}{dR}\cdot\frac{dR}{dt}$, so
+  $$\frac{dW}{dR} = \frac{-rW + bRW}{kR - aRW}$$
+Its solution curves in the phase plane are **closed loops** around the equilibrium point: the populations cycle.
+(3) **Direction of travel:** substitute one point into $\frac{dR}{dt}$ (or $\frac{dW}{dt}$). If $R$ is increasing at the bottom of the loop, the motion is counterclockwise.
+(4) **Interpret:** read the largest and smallest populations off the loop; the prey peaks first and the predators follow.
+A more realistic variant (Stewart) lets the prey grow logistically when alone: $\frac{dR}{dt} = kR\left(1 - \frac{R}{M}\right) - aRW$.
+[/box]
+
+[box gold: Which variable is the prey?]
+The prey's own term is **positive** ($+kR$, it grows alone) and its $RW$ term is **negative** (encounters hurt it). The predator's own term is **negative** ($-rW$) and its $RW$ term **positive**. Read the signs — never the letters.
+[/box]
+
+[box gray: Connections]
+Builds on CA.7.7 Logistic Growth Models (a single species with limited growth), the slope fields of CA.7.2, and separation of variables (CA.7.4).
+Leads to CA.11.20 The Binomial Series. Systems like this one are the start of the study of differential equations beyond calculus; Euler's Method (CA.7.3) extends to them step by step.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (reading a model).** For each system, decide which variable is the prey and describe the interaction. \\
+(i) $\dfrac{dx}{dt} = -0.04x + 0.0002xy$, $\ \dfrac{dy}{dt} = 0.3y - 0.006xy$ \\
+(ii) $\dfrac{dx}{dt} = 0.2x - 0.00004x^2 - 0.002xy$, $\ \dfrac{dy}{dt} = -0.1y + 0.0001xy$
+- **(i) Signs:** $x$ declines alone ($-0.04x$) and gains from encounters ($+0.0002xy$), so $x$ is the **predator**; $y$ grows alone ($+0.3y$) and loses from encounters, so $y$ is the **prey**.
+- **(ii) Signs:** $x$ grows alone and loses from encounters, so $x$ is the **prey**; $y$ is the predator. The extra term $-0.00004x^2$ means the prey's growth is limited by more than the predators — it is the logistic variant, with carrying capacity $\frac{0.2}{0.00004} = 5000$.
+- **Check:** with $y = 0$ in (ii), $\frac{dx}{dt} = 0.2x\left(1 - \frac{x}{5000}\right)$, a logistic equation ✓.
+
+**Example B (equilibrium solutions).** Rabbits $R$ and foxes $W$ ($t$ in months) follow
+  $$\frac{dR}{dt} = 0.1R - 0.002RW \qquad \frac{dW}{dt} = -0.05W + 0.0001RW$$
+Find the equilibrium solutions and interpret them.
+- **Factor:** $\frac{dR}{dt} = R(0.1 - 0.002W)$ and $\frac{dW}{dt} = W(-0.05 + 0.0001R)$.
+- **Solve both $= 0$:** either $R = 0$ and $W = 0$, or $W = \frac{0.1}{0.002} = 50$ and $R = \frac{0.05}{0.0001} = 500$. (Mixed cases fail: $R = 0$ forces $W = 0$ in the second equation.)
+- **Interpret:** with no animals nothing changes. With $500$ rabbits and $50$ foxes, the rabbits are just enough to feed a steady fox population, and the foxes eat exactly the rabbits' natural increase.
+- **Check:** at $(500, 50)$: $\frac{dR}{dt} = 50 - 0.002(500)(50) = 50 - 50 = 0$ and $\frac{dW}{dt} = -2.5 + 0.0001(500)(50) = -2.5 + 2.5 = 0$ ✓.
+
+**Example C (a phase trajectory and the cycle).** For the system in Example B, there are $500$ rabbits and $20$ foxes at $t = 0$. Find $\frac{dW}{dR}$, the direction of motion, and describe the cycle shown.
+- **Trajectory equation:** $\dfrac{dW}{dR} = \dfrac{-0.05W + 0.0001RW}{0.1R - 0.002RW}$.
+- **Direction at $P_0(500, 20)$:** $\frac{dR}{dt} = 50 - 0.002(500)(20) = 30 > 0$ and $\frac{dW}{dt} = -1 + 0.0001(500)(20) = 0$. Rabbits are increasing and foxes are at their lowest, so $P_0$ is the bottom of the loop and the motion is **counterclockwise**.
+
+[graph]
+x: 0 to 1500
+y: 0 to 120
+xstep: 250
+ystep: 20
+size: medium
+xlabel: Rabbits $R$
+ylabel: Foxes $W$
+implicit 0.1ln(y) - 0.002y + 0.05ln(x) - 0.0001x = 0.5203036
+point (500, 20) [label: $P_0$]
+point (500, 50) [label: $E$]
+point (1290, 50) [label: $P_1$]
+point (500, 101) [label: $P_2$]
+point (126, 50) [label: $P_3$]
+[/graph]
+
+- **Read the cycle:** from $P_0$ the rabbits multiply (few foxes); the foxes increase once rabbits pass $500$. At $P_1$ (where $W = 50$) the rabbits peak, about $1290$. The foxes peak at $P_2$, about $101$, when the rabbits have fallen back to $500$. Then the foxes decline, the rabbits bottom out near $126$ at $P_3$, and the loop closes at $P_0$.
+- **Check:** at $P_1$, $W = 50$ makes $\frac{dR}{dt} = R(0.1 - 0.1) = 0$, so a prey maximum must sit on the line $W = 50$ ✓; at $P_2$, $R = 500$ makes $\frac{dW}{dt} = 0$ ✓. The prey peaks first, a fraction of a cycle before the predators.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Deciding prey and predator by the letters.** In Example A(i) the predator is $x$. Read the signs of each variable's own term and its interaction term.
+- **Missing an equilibrium.** $R(k - aW) = 0$ has two cases; so does $W(-r + bR) = 0$. Check every combination: the pairs that satisfy *both* equations are $(0, 0)$ and $\left(\frac{r}{b}, \frac{k}{a}\right)$.
+- **Swapping the equilibrium values.** The prey's equilibrium comes from the **predator's** equation ($R = \frac{r}{b}$), and the predators' from the **prey's** equation ($W = \frac{k}{a}$).
+- **Inverting $\frac{dW}{dR}$.** It is $\dfrac{dW/dt}{dR/dt}$ — the predator rate on top.
+- **Reading a trajectory as a graph against time.** A phase trajectory shows $W$ against $R$; time is hidden. To know which way it is traversed, test the sign of a rate at a point.
+[/box]
+
+Section 4. **Practice**
+
+Use the system $\dfrac{dR}{dt} = 0.06R - 0.003RW$, $\ \dfrac{dW}{dt} = -0.04W + 0.0008RW$ (populations in hundreds, $t$ in months) for parts (b)–(d) and (g).
+(a) In $\dfrac{dx}{dt} = -0.03x + 0.0004xy$, $\ \dfrac{dy}{dt} = 0.2y - 0.01xy$, which variable is the prey? What would happen to each species if the other disappeared?
+(b) Find the equilibrium solutions of the system above and interpret the nonzero one.
+(c) Write $\dfrac{dW}{dR}$, and find whether the trajectory through $(50, 10)$ is traversed clockwise or counterclockwise.
+(d) At the point $(80, 20)$, find $\dfrac{dR}{dt}$ and $\dfrac{dW}{dt}$. What is happening to each population at that moment?
+(e) Find all equilibrium solutions of the logistic variant $\dfrac{dR}{dt} = 0.4R\left(1 - \dfrac{R}{1000}\right) - 0.01RW$, $\ \dfrac{dW}{dt} = -0.3W + 0.001RW$, and interpret each.
+(f) Show that along every trajectory of the Lotka-Volterra equations the quantity $k\ln W - aW + r\ln R - bR$ is constant. (Separate the variables in $\frac{dW}{dR}$.)
+(g) The graph shows the trajectory of the system above through $(50, 10)$. Estimate the largest and smallest prey and predator populations, and say which species reaches its maximum first.
+
+[graph]
+x: 0 to 120
+y: 0 to 45
+xstep: 20
+ystep: 5
+size: small
+xlabel: Prey $R$
+ylabel: Predators $W$
+implicit 0.06ln(y) - 0.003y + 0.04ln(x) - 0.0008x = 0.2246360
+point (50, 10)
+[/graph]
+
+Answer Key
+
+4. (a) $y$ grows alone and is hurt by encounters, so $y$ is the **prey**; $x$ is the predator. Without the prey, $\frac{dx}{dt} = -0.03x$: the predators die out exponentially. Without the predators, $\frac{dy}{dt} = 0.2y$: the prey grows exponentially.
+  (b) $R(0.06 - 0.003W) = 0$ and $W(-0.04 + 0.0008R) = 0$ give $(0, 0)$ and $W = \frac{0.06}{0.003} = 20$, $R = \frac{0.04}{0.0008} = 50$. **Answer:** $(0, 0)$ and $(R, W) = (50, 20)$: $5000$ prey exactly support a steady $2000$ predators.
+  (c) $\dfrac{dW}{dR} = \dfrac{-0.04W + 0.0008RW}{0.06R - 0.003RW}$. At $(50, 10)$: $\frac{dR}{dt} = 3 - 1.5 = 1.5 > 0$ and $\frac{dW}{dt} = -0.4 + 0.4 = 0$. The prey is increasing at the bottom of the loop. **Answer:** counterclockwise.
+  (d) $\frac{dR}{dt} = 0.06(80) - 0.003(80)(20) = 4.8 - 4.8 = 0$; $\frac{dW}{dt} = -0.04(20) + 0.0008(80)(20) = -0.8 + 1.28 = 0.48$. **Answer:** the prey population is at its maximum (rate $0$, about to fall), and the predators are increasing at $0.48$ hundred per month.
+  (e) $R\left[0.4\left(1 - \frac{R}{1000}\right) - 0.01W\right] = 0$ and $W(-0.3 + 0.001R) = 0$.
+  If $W = 0$: $R = 0$ or $R = 1000$. If $R = 300$: $0.4(0.7) = 0.01W$, so $W = 28$.
+  **Answer:** $(0, 0)$ no animals; $(1000, 0)$ prey at its carrying capacity with no predators; $(300, 28)$ the two species coexisting in balance.
+  (f) $\dfrac{dW}{dR} = \dfrac{W(-r + bR)}{R(k - aW)}$, so $\dfrac{k - aW}{W}\,dW = \dfrac{-r + bR}{R}\,dR$. Integrating, $k\ln W - aW = -r\ln R + bR + C$.
+  **Answer:** $k\ln W - aW + r\ln R - bR = C$ along each trajectory.
+  (g) From the graph: prey from about $21$ to about $98$ (hundred), predators from $10$ to about $35$ (hundred). The prey maximum is at the right end of the loop (where $W = 20$), and moving counterclockwise the top of the loop (predator maximum, where $R = 50$) comes later. **Answer:** $R$ between about $21$ and $98$, $W$ between $10$ and $35$; the prey peaks first.

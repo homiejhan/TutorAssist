@@ -1,0 +1,123 @@
+CA.11.9 — Work
+Calculus BC · Unit 11: Beyond AP · Demana-Calc §8.1 · Demana-Calc §8.5 · Stewart-ET §6.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.11.9, map: calculus-bc, unit: 11, title: Work, sources: Demana-Calc §8.1 (pp. 388–389); Demana-Calc §8.5 (pp. 423–425); Stewart-ET §6.4 (pp. 467–470), standards: — beyond AP (no CED topic), prereqs: CA.8.6, next: CA.11.10, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **force** is a push or a pull. It is measured in **newtons** (N) in the metric system and in **pounds** (lb) in the U.S. system. An object's **weight** is the force of gravity on it: weight $= mg$, with mass $m$ in kilograms and $g = 9.8$ m/s².
+When a constant force $F$ moves an object a distance $d$ in the direction of the force, the **work** done is $W = Fd$ — Demana's **constant-force formula**. Units: newton-meters, called **joules** (J), or **foot-pounds** (ft-lb).
+**Hooke's Law**: the force needed to hold a spring stretched (or compressed) $x$ units beyond its **natural length** is $F(x) = kx$. The constant $k$ is the **spring constant** (Stewart) or **force constant** (Demana).
+A liquid's **mass density** $\rho$ is its mass per unit volume (water: $1000$ kg/m³); its **weight-density** $w$ is its weight per unit volume (water: $62.4$ lb/ft³ in Demana; Stewart rounds to $62.5$).
+[/box]
+
+[box: Key idea]
+When the force changes from point to point, cut the motion into tiny pieces on which the force is nearly constant, use $W = Fd$ on each piece, and add: the Riemann sums become an integral. Demana: "Numerically, work is the area under the force graph."
+**Work done by a variable force** $F(x)$ moving an object along the $x$-axis from $a$ to $b$ (Stewart, Equation 4):
+  $$W = \int_a^b F(x)\,dx$$
+**Springs.**
+(1) Measure $x$ from the natural length, in the units of $k$ (meters for N/m).
+(2) Find $k$ from the given data: $F = kx$.
+(3) Integrate: $W = \displaystyle\int_{x_1}^{x_2} kx\,dx$.
+**Lifting a cable or chain.** Put $y = 0$ at the top and measure $y$ downward. A small piece of length $\Delta y$ at depth $y$ weighs (weight per unit length)$\cdot\Delta y$ and is lifted about $y$, so
+  $$W = \int_0^L (\text{weight per length}) \cdot y\,dy, \qquad\text{plus } (\text{weight}) \times (\text{distance}) \text{ for any load at the end.}$$
+**Pumping a liquid out of a tank.**
+(1) Set up a vertical $y$-axis and cut the liquid into thin horizontal **slabs** of thickness $\Delta y$.
+(2) Slab volume $\approx A(y)\,\Delta y$, where $A(y)$ is the area of the horizontal cross section at height $y$ (use similar triangles for a cone).
+(3) Slab weight $\approx \rho g\,A(y)\,\Delta y$ (or $w\,A(y)\,\Delta y$ in U.S. units).
+(4) Each slab is lifted from height $y$ to the outlet, a distance $D(y)$; integrate over the liquid only:
+  $$W = \int_{\text{bottom of liquid}}^{\text{top of liquid}} \rho g\,A(y)\,D(y)\,dy$$
+[/box]
+
+[box gold: Different parts move different distances]
+A hanging cable, a tank of water: each piece is lifted a *different* distance, which is why you integrate. Write the force on a slice and the distance that slice moves before writing any integral, and keep the units consistent (spring stretches in meters if $k$ is in N/m).
+[/box]
+
+[box gray: Connections]
+Builds on CA.8.6 Volumes with Square and Rectangle Cross Sections (the same slicing of a solid into slabs) and CA.11.8 Volumes by Cylindrical Shells.
+Leads to CA.11.10 Hydrostatic Force and Centers of Mass (next on the map), where pressure on a slab replaces weight lifted, and to the work–energy ideas of AP Physics 1.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a variable force).** A force of $F(x) = \dfrac{10}{(1 + x)^2}$ newtons acts on an object $x$ meters from the origin. How much work does it do moving the object from $x = 0$ to $x = 4$?
+- **Integral:** $W = \displaystyle\int_0^4 \frac{10}{(1 + x)^2}\,dx = 10\left[-\frac{1}{1 + x}\right]_0^4 = 10\left(-\frac{1}{5} + 1\right) = 8$ J
+- **Check (area under the force graph):** a midpoint sum with $n = 100$ gives $7.999$ J ✓
+
+**Example B (a spring).** A force of $30$ N holds a spring stretched from its natural length of $20$ cm to a length of $26$ cm. How much work is done stretching it from $26$ cm to $30$ cm?
+
+[diagram]
+size: small
+wall at x = 0
+ground
+block A on ground at x = 3.2 [label: $m$]
+spring A to wall [label: $k$]
+force on A right length 1.2 label $F = kx$ [from edge]
+[/diagram]
+
+- **Stretch in meters:** $26$ cm is $x = 0.06$ m beyond natural length; $30$ cm is $x = 0.10$ m.
+- **Spring constant:** $F(0.06) = 30$, so $0.06k = 30$ and $k = 500$ N/m.
+- **Work:** $W = \displaystyle\int_{0.06}^{0.10} 500x\,dx = 250x^2\Big|_{0.06}^{0.10} = 250(0.0100 - 0.0036) = 1.6$ J
+- **Check (area of a trapezoid under $F = 500x$):** the force grows from $30$ N to $50$ N over $0.04$ m, so $W = \tfrac{30 + 50}{2}(0.04) = 1.6$ J ✓
+
+**Example C (a cable with a load).** A $60$-ft cable weighing $3$ lb/ft hangs from a winch at the top of a building, with a $100$-lb crate tied to its lower end. How much work does the winch do winding up all of the cable (lifting the crate to the top)?
+- **Cable:** measure $y$ down from the winch. The piece at depth $y$ weighs $3\,\Delta y$ lb and rises $y$ ft:
+  $$W_{\text{cable}} = \int_0^{60} 3y\,dy = \frac{3y^2}{2}\Big|_0^{60} = 5400 \text{ ft-lb}$$
+- **Crate:** a constant $100$ lb lifted $60$ ft: $W_{\text{crate}} = 100(60) = 6000$ ft-lb.
+- **Total:** $W = 5400 + 6000 = 11{,}400$ ft-lb
+- **Check (Demana's force-as-you-lift method):** after $x$ ft are wound up, the winch pulls $F(x) = 100 + 3(60 - x)$ lb, and $\displaystyle\int_0^{60} (280 - 3x)\,dx = 16{,}800 - 5400 = 11{,}400$ ft-lb ✓
+
+**Example D (pumping a tank).** An upright cylindrical tank of radius $3$ m and height $6$ m holds water to a depth of $4$ m. Find the work needed to pump all the water out through a spout $1$ m above the top of the tank ($\rho = 1000$ kg/m³, $g = 9.8$ m/s²).
+
+[diagram]
+size: small
+fluid tank width 6 height 6 level 4
+segment (0, 1.6) to (6, 1.6) [dashed]
+segment (0, 2.0) to (6, 2.0) [dashed]
+vector (6.6, 1.8) to (6.6, 7) [red]
+segment (0, 7) to (6.6, 7) [dotted]
+text (3, 7.45) spout level
+text (7.4, 4.4) $7 - y$
+text (-0.6, 1.8) $y$
+text (-0.9, 4) $4$
+[/diagram]
+
+- **Axis and slab:** put $y = 0$ at the bottom. The water fills $0 \le y \le 4$. A slab at height $y$ is a disc of area $A(y) = \pi(3)^2 = 9\pi$ m² and thickness $dy$.
+- **Weight and distance:** the slab weighs $1000(9.8)(9\pi)\,dy = 88{,}200\pi\,dy$ N and rises to the spout at $y = 7$, a distance $7 - y$.
+- **Integrate over the water only:**
+  $$W = \int_0^4 88{,}200\pi\,(7 - y)\,dy = 88{,}200\pi\left[7y - \frac{y^2}{2}\right]_0^4 = 88{,}200\pi(20) = 1{,}764{,}000\pi \approx 5.54 \times 10^6 \text{ J}$$
+- **Check (center of the water):** the water's weight, $1000(9.8)(36\pi) = 352{,}800\pi$ N, times the distance its middle (at $y = 2$) rises, $5$ m, also gives $1{,}764{,}000\pi$ J ✓ — a shortcut that works because every slab of a cylinder has the same weight.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the spring's length instead of its stretch.** In Hooke's Law, $x$ is the distance *beyond the natural length*: $26$ cm long means $x = 6$ cm $= 0.06$ m, not $0.26$ m.
+- **Mixing centimeters with N/m.** Using $k = 500$ N/m with stretches in centimeters makes the work $10{,}000$ times too big. Convert every stretch to meters first.
+- **Multiplying a weight by $g$.** Pounds (and newtons) are already forces. Multiply by $g = 9.8$ only when you are given a *mass* in kilograms (Stewart, Example 1).
+- **Integrating over the whole tank.** The limits are where the liquid is ($0$ to $4$ m in Example D), while the distance runs to the outlet ($7 - y$).
+- **Using one distance for everything.** Only a single object (the crate) moves one distance; a cable or a liquid needs an integral because its pieces move different distances.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8$ m/s² and $\rho = 1000$ kg/m³ for water where needed. Give answers with units.
+(a) A force of $F(x) = x^2 + 3x$ pounds acts on an object $x$ feet from the origin. Find the work done moving it from $x = 1$ to $x = 4$.
+(b) A force of $12$ lb stretches a spring $3$ in beyond its natural length. How much work is done stretching it $8$ in beyond its natural length?
+(c) It takes $4$ J of work to stretch a spring from its natural length of $50$ cm to $70$ cm. Find the spring constant, then the work needed to stretch it from $70$ cm to $80$ cm.
+(d) A $20$-m chain with mass $3$ kg/m hangs from the top of a tower. Find the work needed to pull (i) the whole chain and (ii) only the top $5$ m of it up to the top.
+(e) A $5$-lb bucket holding $40$ lb of water is lifted $30$ ft at a constant speed. The water leaks out at a constant rate and is gone just as the bucket reaches the top. Ignoring the rope, find the work done.
+(f) A rectangular tank $4$ m long, $2$ m wide and $3$ m deep is full of water. Find the work needed to pump the water out over the top edge.
+(g) A tank is an inverted cone (vertex down) with top radius $3$ ft and height $6$ ft. It is full of oil weighing $50$ lb/ft³. Find the work needed to pump the oil to a point $2$ ft above the top of the tank, exactly and to the nearest ft-lb.
+(h) A full cylindrical tank of height $H$ is emptied by pumping over the top. Show that pumping out the bottom half of the water takes three times as much work as pumping out the top half, and explain why in one sentence.
+
+Answer Key
+
+4. (a) $W = \displaystyle\int_1^4 (x^2 + 3x)\,dx = \left[\frac{x^3}{3} + \frac{3x^2}{2}\right]_1^4 = \left(\frac{64}{3} + 24\right) - \left(\frac{1}{3} + \frac{3}{2}\right) = 21 + 22.5$. **Answer:** $43.5$ ft-lb
+  (b) $3$ in $= 0.25$ ft, so $k = \dfrac{12}{0.25} = 48$ lb/ft; $8$ in $= \tfrac{2}{3}$ ft. $W = \displaystyle\int_0^{2/3} 48x\,dx = 24\left(\frac{2}{3}\right)^2 = \frac{32}{3}$. **Answer:** $\tfrac{32}{3} \approx 10.67$ ft-lb
+  (c) $\displaystyle\int_0^{0.2} kx\,dx = \frac{k}{2}(0.2)^2 = 0.02k = 4$, so $k = 200$ N/m. Then $W = \displaystyle\int_{0.2}^{0.3} 200x\,dx = 100(0.09 - 0.04) = 5$ J. **Answer:** $k = 200$ N/m; $5$ J
+  (d) Weight per meter: $3(9.8) = 29.4$ N/m. (i) $W = \displaystyle\int_0^{20} 29.4y\,dy = 14.7(400) = 5880$ J. (ii) The top $5$ m: $\displaystyle\int_0^5 29.4y\,dy = 14.7(25) = 367.5$ J; the lower $15$ m (weight $29.4 \cdot 15 = 441$ N) all rise $5$ m: $2205$ J. Total $367.5 + 2205 = 2572.5$ J. **Answer:** (i) $5880$ J; (ii) $2572.5$ J
+  (e) At height $x$ the water weighs $40\left(1 - \dfrac{x}{30}\right)$ lb, so $F(x) = 5 + 40 - \dfrac{4x}{3}$. $W = \displaystyle\int_0^{30} \left(45 - \frac{4x}{3}\right)dx = 1350 - 600$. **Answer:** $750$ ft-lb (bucket $150$ + water $600$)
+  (f) $y = 0$ at the bottom: slab area $4 \cdot 2 = 8$ m², weight $1000(9.8)(8)\,dy = 78{,}400\,dy$ N, lifted $3 - y$. $W = \displaystyle\int_0^3 78{,}400(3 - y)\,dy = 78{,}400(4.5)$. **Answer:** $352{,}800$ J
+  (g) $y = 0$ at the vertex. By similar triangles the radius at height $y$ is $\dfrac{3}{6}y = \dfrac{y}{2}$, so $A(y) = \dfrac{\pi y^2}{4}$; the slab is lifted to $y = 8$, a distance $8 - y$. $W = \displaystyle\int_0^6 50 \cdot \frac{\pi y^2}{4}(8 - y)\,dy = 12.5\pi\int_0^6 (8y^2 - y^3)\,dy = 12.5\pi(576 - 324) = 3150\pi$. **Answer:** $3150\pi \approx 9896$ ft-lb
+  (h) With cross-sectional area $A$ and weight-density $w$, the slab at height $y$ rises $H - y$. Top half: $wA\displaystyle\int_{H/2}^{H} (H - y)\,dy = wA \cdot \frac{H^2}{8}$. Bottom half: $wA\displaystyle\int_0^{H/2} (H - y)\,dy = wA \cdot \frac{3H^2}{8}$. **Answer:** the ratio is $3$; the two halves weigh the same, but the bottom half's water rises $\tfrac{3}{4}H$ on average versus $\tfrac{1}{4}H$ for the top half.

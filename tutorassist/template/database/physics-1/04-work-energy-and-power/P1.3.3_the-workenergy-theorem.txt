@@ -1,0 +1,109 @@
+P1.3.3 — The Work–Energy Theorem
+AP Physics 1 · Unit 4: Work, Energy, and Power · no uploaded textbook (AP CED 3.2)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.3.3, map: physics-1, unit: 4, title: The Work–Energy Theorem, sources: none uploaded; CED 3.2, standards: AP Physics 1 CED 3.2 Work, prereqs: P1.3.2, next: P1.3.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+- The **net work** $W_{\text{net}}$ on an object is the total work done on it by all the forces acting on it: $W_{\text{net}} = W_1 + W_2 + \dots$ (each found with $W = Fd\cos\theta$, P1.3.2). For constant forces it also equals the work done by the net force, $F_{\text{net}}\,d\cos\theta$.
+- The **change in kinetic energy** is final minus initial: $\Delta K = K_f - K_i = \tfrac{1}{2}mv_f^2 - \tfrac{1}{2}mv_i^2$.
+- The **work–energy theorem** says the net work on an object equals its change in kinetic energy.
+- The **stopping distance** is how far an object travels while a force brings it to rest.
+[/box]
+
+[box: Key idea]
+Push a cart forward and it speeds up; drag against it and it slows down. Work is the energy that a force moves into or out of the object, and the energy that shows up is kinetic energy. Newton's second law says the same thing. For a constant net force along the motion, $F_{\text{net}} = ma$ and $v_f^2 = v_i^2 + 2a\,\Delta x$ (P1.1.5) combine into
+$$F_{\text{net}}\,\Delta x = ma\,\Delta x = \tfrac{1}{2}mv_f^2 - \tfrac{1}{2}mv_i^2$$
+This is the **work–energy theorem**:
+$$W_{\text{net}} = \sum W_i = \Delta K = \tfrac{1}{2}mv_f^2 - \tfrac{1}{2}mv_i^2$$
+To solve a force-and-distance problem with it:
+(1) Draw a free-body diagram and the displacement.
+(2) Find the work done by each force, with its sign. Forces perpendicular to the motion do zero work.
+(3) Add them to get $W_{\text{net}}$.
+(4) Set $W_{\text{net}} = K_f - K_i$ and solve for the unknown (a speed, a force or a distance).
+Positive net work speeds the object up, negative net work slows it down, and zero net work leaves its speed unchanged. The theorem never needs the time or the acceleration, so it is the fast route when a problem gives forces and distances.
+[/box]
+
+[box gold: Net work, not one force's work]
+$\Delta K$ equals the work of **all** the forces added together. The work of the push alone is not $\Delta K$ when friction is also acting.
+[/box]
+
+[box gray: Connections]
+Builds on P1.3.2 Work, P1.3.1 Translational Kinetic Energy, P1.1.5 Constant-Acceleration Equations and P1.2.5 Newton's Second Law. \\
+Leads to P1.3.4 Potential Energy (the work of gravity and springs stored as energy), P1.3.5 Conservation of Mechanical Energy, P1.3.6 Energy with Friction and External Work and P1.6.2 Torque and Work.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (finding a final speed).** A $2.0$ kg cart starts at rest on a frictionless track. A constant $12$ N horizontal force pulls it $3.0$ m. Find its final speed.
+- **Work by each force:** the pull does $W = (12)(3.0) = 36$ J; gravity and the normal force are perpendicular to the motion and do zero work.
+- **Theorem:** $W_{\text{net}} = K_f - K_i$, so $36 = \tfrac{1}{2}(2.0)v_f^2 - 0$.
+- **Solve:** $v_f^2 = 36$, so $v_f = 6.0$ m/s.
+- **Check (kinematics):** $a = F/m = 6.0$ m/s², and $v_f^2 = 0 + 2(6.0)(3.0) = 36$, so $v_f = 6.0$ m/s ✓
+
+**Example B (stopping distance).** A $1200$ kg car moving at $20$ m/s locks its brakes and skids to a stop on a road with $\mu_k = 0.60$. How far does it skid?
+- **Friction:** $f_k = \mu_k F_N = \mu_k mg = (0.60)(1200)(9.8) = 7056$ N, opposite the motion, so $W_f = -f_k d$.
+- **Theorem:** $-f_k d = 0 - \tfrac{1}{2}mv_i^2$, so $\mu_k mg\,d = \tfrac{1}{2}mv_i^2$.
+- **Solve:** the mass cancels:
+  $$d = \frac{v_i^2}{2\mu_k g} = \frac{(20)^2}{2(0.60)(9.8)} = 34.0\ \text{m}$$
+- **Check (kinematics):** $a = -\mu_k g = -5.88$ m/s², and $d = \dfrac{0 - 20^2}{2(-5.88)} = 34.0$ m ✓. Note $d \propto v_i^2$: at $40$ m/s the skid is four times as long.
+
+**Example C (several forces, one at an angle).** A $10$ kg box starts at rest. A rope pulls it $5.0$ m across a floor with a $60$ N force at $30^\circ$ above the horizontal; $\mu_k = 0.30$. Find the box's final speed.
+
+[diagram]
+fbd: on
+size: small
+ground
+block A on ground at x = 0
+force on A dir 30 length 2.0 label $F = 60$ N
+force on A down length 3.27 label $F_g = 98$ N
+force on A up length 2.27 label $F_N$
+force on A left length 0.68 label $f_k$
+[/diagram]
+
+- **Normal force:** vertically, $F_N + F\sin 30^\circ = mg$, so $F_N = 98 - 30 = 68$ N (not $98$ N; the rope lifts a little).
+- **Friction:** $f_k = \mu_k F_N = (0.30)(68) = 20.4$ N.
+- **Work by each force:** $W_F = (60)(5.0)\cos 30^\circ = 259.8$ J; $W_f = -(20.4)(5.0) = -102$ J; $W_N = W_g = 0$.
+- **Net work:** $W_{\text{net}} = 259.8 - 102 = 157.8$ J
+- **Solve:** $157.8 = \tfrac{1}{2}(10)v_f^2$, so $v_f = \sqrt{31.56} = 5.62$ m/s.
+- **Check (Newton's second law):** $a = \dfrac{60\cos 30^\circ - 20.4}{10} = 3.156$ m/s², and $v_f^2 = 2(3.156)(5.0) = 31.56$ ✓
+
+**Example D (finding an average force).** A catcher's mitt stops a $0.145$ kg baseball moving at $30$ m/s. The mitt and hand move back $0.12$ m while the ball stops. Find the average force of the mitt on the ball.
+- **Theorem:** $-F_{\text{avg}}\,d = 0 - \tfrac{1}{2}mv_i^2 = -\tfrac{1}{2}(0.145)(30)^2 = -65.25$ J.
+- **Solve:** $F_{\text{avg}} = \dfrac{65.25\ \text{J}}{0.12\ \text{m}} = 544$ N, directed opposite the ball's motion.
+- **Check:** units $\text{J}/\text{m} = \text{N}$ ✓. A longer give, $0.24$ m, would halve the force: this is why a catcher lets the mitt move back.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using one force's work as $\Delta K$.** In Example C the pull does $259.8$ J, but the box gains only $157.8$ J of kinetic energy, because friction removes $102$ J.
+- **Forgetting $K_i$.** If the object is already moving, $K_f = K_i + W_{\text{net}}$, not $W_{\text{net}}$ alone.
+- **Adding speeds instead of energies.** You cannot add a "speed from the work" to the starting speed. Add the energies, then take one square root at the end.
+- **Assuming $F_N = mg$.** A pull with an upward component (or a push with a downward one) changes the normal force, and so the friction.
+- **Losing the minus sign on friction's work.** $W_f = -f_k d$; with the wrong sign the object speeds up.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8$ m/s². Give answers to three significant figures.
+(a) A $4.0$ kg block at rest on a frictionless floor is pushed $2.5$ m by a constant $20$ N horizontal force. Find its final speed.
+(b) A $2.0$ kg rock is dropped from rest and falls $5.0$ m. Use the work–energy theorem (ignore air resistance) to find its speed.
+(c) A $0.80$ kg hockey puck slows from $6.0$ m/s to $4.0$ m/s while sliding $9.0$ m across rough ice. Find the work done by friction and the size of the friction force.
+(d) A $1500$ kg car traveling at $25$ m/s brakes with a constant friction force of $6000$ N. Find its stopping distance.
+(e) A $5.0$ kg crate slides across a floor at $2.0$ m/s. A rope then pulls it $4.0$ m with a $30$ N force directed $25^\circ$ above the horizontal, while the floor exerts an $8.0$ N kinetic friction force. Find the crate's final speed.
+(f) A $0.010$ kg bullet moving at $400$ m/s embeds itself $0.12$ m into a fixed block of wood. Find the average force the wood exerts on the bullet.
+(g) A car's stopping distance is $18$ m when it brakes from $15$ m/s. Using the same braking force, find its stopping distance (i) from $30$ m/s, and (ii) from $15$ m/s when the car carries a load that doubles its mass.
+(h) Two identical pucks start at rest on frictionless ice. Puck 1 is pushed with a constant force $F$ for a distance $d$. Puck 2 is pushed with force $2F$ for a distance $d/2$. A student claims puck 2 ends up moving faster because it was pushed harder. Do you agree? Justify your answer.
+
+Answer Key
+
+4. (a) $W_{\text{net}} = (20)(2.5) = 50$ J $= \tfrac{1}{2}(4.0)v_f^2$, so $v_f^2 = 25$ and $v_f = 5.0$ m/s.
+  (b) Gravity is the only force doing work: $W_g = mgh = (2.0)(9.8)(5.0) = 98$ J $= \tfrac{1}{2}(2.0)v_f^2$, so $v_f = \sqrt{98} = 9.90$ m/s.
+  (c) $W_f = \Delta K = \tfrac{1}{2}(0.80)(4.0^2 - 6.0^2) = -8.0$ J. Then $W_f = -f_k d$ gives $f_k = 8.0/9.0 = 0.889$ N.
+  (d) $-(6000)d = 0 - \tfrac{1}{2}(1500)(25)^2 = -468{,}750$ J, so $d = 78.1$ m.
+  (e) $W_F = (30)(4.0)\cos 25^\circ = 108.8$ J; $W_f = -(8.0)(4.0) = -32.0$ J; $W_N = W_g = 0$. $W_{\text{net}} = 76.8$ J. $K_i = \tfrac{1}{2}(5.0)(2.0)^2 = 10.0$ J, so $K_f = 86.8$ J and
+    $$v_f = \sqrt{\frac{2(86.8)}{5.0}} = \sqrt{34.7} = 5.89\ \text{m/s}$$
+  (f) $-F_{\text{avg}}(0.12) = 0 - \tfrac{1}{2}(0.010)(400)^2 = -800$ J, so $F_{\text{avg}} = 800/0.12 = 6.67 \times 10^3$ N.
+  (g) From $F d = \tfrac{1}{2}mv^2$, $d = \dfrac{mv^2}{2F}$, so $d \propto mv^2$ for a fixed force. (i) Speed doubles: $d = 4(18) = 72$ m. (ii) Mass doubles: $d = 2(18) = 36$ m.
+  (h) **Claim:** I disagree; the pucks end with the same speed. **Evidence:** $W_1 = Fd$ and $W_2 = (2F)(d/2) = Fd$. **Reasoning:** each puck feels only one force that does work, so by the work–energy theorem each gains $\Delta K = Fd$. Both start at rest with the same mass, so equal kinetic energies mean equal speeds. Pushing twice as hard for half the distance moves the same energy.

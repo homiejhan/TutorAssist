@@ -1,0 +1,104 @@
+CA.6.11 — Substitution in Definite Integrals
+Calculus AB · Unit 6: Integration and Accumulation of Change · Demana-Calc §7.2 · Stewart-ET §5.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.6.11, map: calculus-ab, unit: 6, title: Substitution in Definite Integrals, sources: Demana-Calc §7.2 (p. 341 Substitution in Definite Integrals; Examples 8–9); Stewart-ET §5.5 (pp. 423–424 The Substitution Rule for Definite Integrals; Examples 7–9), standards: AP Calculus AB 6.9, prereqs: CA.6.10; CA.6.9, next: CA.6.12, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In $\int_a^b f(x)\,dx$ the numbers $a$ and $b$ are **limits of integration for $x$**: values of $x$.
+After the substitution $u = g(x)$, the **new limits of integration** are the matching values of $u$: $g(a)$ (when $x = a$) and $g(b)$ (when $x = b$).
+**Back-substituting** (CA.6.10) returns the antiderivative to $x$ so the original limits can be used.
+[/box]
+
+[box: Key idea]
+A definite integral by substitution can be finished in either of two ways (Stewart):
+(1) **Back-substitute, keep the $x$-limits.** Find the antiderivative in $u$, put $g(x)$ back for $u$, and evaluate from $x = a$ to $x = b$.
+(2) **Change the limits** (usually quicker). Convert the limits to $u$-values and never return to $x$ (Demana: "we can avoid the resubstitution step").
+
+**The Substitution Rule for Definite Integrals** (Stewart). If $g'$ is continuous on $[a, b]$ and $f$ is continuous on the range of $u = g(x)$, then
+$$\int_a^b f(g(x))\,g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du.$$
+**Method 2, step by step:**
+(1) Choose $u$ and find $du$, as in CA.6.10.
+(2) Compute the new limits: $u = g(a)$ at the bottom, $u = g(b)$ at the top — in that order, even if $g(a) > g(b)$.
+(3) Rewrite the whole integral in $u$, *including the limits*.
+(4) Evaluate $F(u)$ from $g(a)$ to $g(b)$ by the Fundamental Theorem (CA.6.9).
+[/box]
+
+[box gold: Pick one method — never mix]
+With $u$-limits you must stay in $u$; with $x$-limits you must back-substitute. Writing $\int_0^3 u^{1/2}\,du$ with the old $x$-limits (or back-substituting *and* using $u$-limits) gives a wrong number.
+[/box]
+
+[box gray: Connections]
+Builds on CA.6.10 Integration by Substitution and CA.6.9 Evaluating Definite Integrals with the Fundamental Theorem. Leads to CA.6.12 Integrating with Long Division and Completing the Square and to the area and volume integrals of Unit 8 (CA.8.4 onward), which often need a substitution.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (both methods).** Evaluate $\displaystyle\int_0^3 x\sqrt{x^2 + 16}\,dx$.
+- **Substitution:** $u = x^2 + 16$, $du = 2x\,dx$, so $x\,dx = \frac{1}{2}\,du$.
+- **Method 1 (back-substitute):** $\int x\sqrt{x^2 + 16}\,dx = \frac{1}{2}\cdot\frac{2}{3}u^{3/2} = \frac{1}{3}(x^2 + 16)^{3/2}$, so
+  $$\Big[\tfrac{1}{3}(x^2 + 16)^{3/2}\Big]_0^3 = \tfrac{1}{3}(25^{3/2} - 16^{3/2}) = \tfrac{1}{3}(125 - 64) = \tfrac{61}{3}$$
+- **Method 2 (new limits):** $x = 0 \Rightarrow u = 16$; $x = 3 \Rightarrow u = 25$.
+  $$\frac{1}{2}\int_{16}^{25} u^{1/2}\,du = \frac{1}{2}\cdot\frac{2}{3}\Big[u^{3/2}\Big]_{16}^{25} = \frac{1}{3}(125 - 64) = \frac{61}{3}$$
+- **Check:** the two methods agree ✓; the integrand is positive on $[0, 3]$ and the answer $\approx 20.3$ is positive ✓
+
+**Example B (a trig inside).** Evaluate $\displaystyle\int_{\pi/6}^{\pi/2} \frac{\cos x}{\sin^2 x}\,dx$.
+- **Substitution:** $u = \sin x$, $du = \cos x\,dx$. Limits: $\sin\frac{\pi}{6} = \frac{1}{2}$ and $\sin\frac{\pi}{2} = 1$.
+- **In $u$:** $\displaystyle\int_{1/2}^{1} u^{-2}\,du = \Big[-\frac{1}{u}\Big]_{1/2}^{1} = (-1) - (-2) = 1$.
+- **Check:** back in $x$, $-\frac{1}{\sin x}$ from $\frac{\pi}{6}$ to $\frac{\pi}{2}$ is $-1 - (-2) = 1$ ✓
+
+**Example C (negative $u$-values and $\ln|u|$).** Evaluate $\displaystyle\int_0^2 \frac{x}{x^2 - 9}\,dx$.
+- **Substitution:** $u = x^2 - 9$, $x\,dx = \frac{1}{2}\,du$. Limits: $u(0) = -9$ and $u(2) = -5$.
+- **In $u$:**
+  $$\frac{1}{2}\int_{-9}^{-5} \frac{du}{u} = \frac{1}{2}\Big[\ln|u|\Big]_{-9}^{-5} = \frac{1}{2}(\ln 5 - \ln 9) = \frac{1}{2}\ln\frac{5}{9} \approx -0.294$$
+- **Check:** on $[0, 2]$ the denominator is negative and $x \ge 0$, so the integrand is $\le 0$ and the answer should be negative ✓. Without the absolute value, $\ln u$ would not exist on $[-9, -5]$ (Demana, Example 9).
+
+**Example D (the $u$-limits run downhill).** Evaluate $\displaystyle\int_0^1 x e^{-x^2}\,dx$, the area of the shaded region.
+
+[graph]
+x: -0.2 to 2
+y: -0.1 to 0.6
+size: small
+xstep: 0.5
+ystep: 0.1
+shade y = x exp(-x^2) from 0 to 1
+[/graph]
+
+- **Substitution:** $u = -x^2$, $du = -2x\,dx$, so $x\,dx = -\frac{1}{2}\,du$. Limits: $u(0) = 0$ and $u(1) = -1$ — the top limit is smaller; keep the order.
+- **In $u$:**
+  $$-\frac{1}{2}\int_0^{-1} e^u\,du = -\frac{1}{2}\Big[e^u\Big]_0^{-1} = -\frac{1}{2}\left(e^{-1} - 1\right) = \frac{1}{2}\left(1 - \frac{1}{e}\right) \approx 0.316$$
+- **Check:** the region fits under the line $y = 0.43$ (the curve's highest point is $\frac{1}{\sqrt{2}}e^{-1/2} \approx 0.43$) on a base of $1$, so its area is less than $0.43$ — and it is positive ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Old limits on a $u$-integral.** After writing $du$, the limits must be $u$-values; $\int_0^3 u^{1/2}\,du$ in Example A would be wrong.
+- **Converting twice.** If you change the limits, do not also back-substitute; evaluate the $u$-antiderivative at the $u$-limits.
+- **"Fixing" limits that run downhill.** $u(a)$ goes on the bottom even if it is larger. Swapping them without a minus sign flips the sign of the answer.
+- **Dropping the constant factor.** $x\,dx = \frac{1}{2}\,du$ puts a $\frac{1}{2}$ in front of the $u$-integral.
+- **$\ln u$ for negative $u$.** Use $\ln|u|$; Example C's $u$-interval $[-9, -5]$ is entirely negative.
+[/box]
+
+Section 4. **Practice**
+
+Evaluate each integral. Use new limits of integration.
+(a) $\displaystyle\int_1^5 \sqrt{2x - 1}\,dx$
+(b) $\displaystyle\int_0^1 x^2(x^3 + 1)^4\,dx$
+(c) $\displaystyle\int_0^{\pi/3} \sin x\cos^2 x\,dx$
+(d) $\displaystyle\int_1^e \frac{(1 + \ln x)^2}{x}\,dx$
+(e) $\displaystyle\int_0^1 \frac{x}{1 + x^4}\,dx$
+(f) $\displaystyle\int_0^{\ln 2} \frac{e^x}{1 + e^x}\,dx$
+(g) $\displaystyle\int_0^4 \frac{x}{\sqrt{x^2 + 9}}\,dx$
+(h) Rain falls into a barrel at a rate of $R(t) = 40te^{-t^2/2}$ liters per hour, for $t$ in hours. How much rain falls into the barrel during the first $2$ hours?
+
+Answer Key
+
+4. (a) $u = 2x - 1$, $dx = \frac{1}{2}\,du$; $u$ runs from $1$ to $9$: $\frac{1}{2}\int_1^9 u^{1/2}\,du = \frac{1}{3}\big[u^{3/2}\big]_1^9 = \frac{1}{3}(27 - 1)$. **Answer:** $\frac{26}{3}$.
+  (b) $u = x^3 + 1$, $x^2\,dx = \frac{1}{3}\,du$; $u$ from $1$ to $2$: $\frac{1}{3}\int_1^2 u^4\,du = \frac{1}{15}\big[u^5\big]_1^2 = \frac{1}{15}(32 - 1)$. **Answer:** $\frac{31}{15}$.
+  (c) $u = \cos x$, $\sin x\,dx = -du$; $u$ from $1$ to $\frac{1}{2}$: $-\int_1^{1/2} u^2\,du = \int_{1/2}^1 u^2\,du = \frac{1}{3}\left(1 - \frac{1}{8}\right)$. **Answer:** $\frac{7}{24}$.
+  (d) $u = 1 + \ln x$, $du = \frac{dx}{x}$; $u$ from $1$ to $2$: $\int_1^2 u^2\,du = \frac{8}{3} - \frac{1}{3}$. **Answer:** $\frac{7}{3}$.
+  (e) $u = x^2$, $x\,dx = \frac{1}{2}\,du$; $u$ from $0$ to $1$: $\frac{1}{2}\int_0^1 \frac{du}{1 + u^2} = \frac{1}{2}\big[\tan^{-1} u\big]_0^1 = \frac{1}{2}\cdot\frac{\pi}{4}$. **Answer:** $\frac{\pi}{8}$.
+  (f) $u = 1 + e^x$, $du = e^x\,dx$; $u$ from $2$ to $3$: $\big[\ln|u|\big]_2^3$. **Answer:** $\ln\frac{3}{2} \approx 0.405$.
+  (g) $u = x^2 + 9$, $x\,dx = \frac{1}{2}\,du$; $u$ from $9$ to $25$: $\frac{1}{2}\int_9^{25} u^{-1/2}\,du = \big[\sqrt{u}\big]_9^{25} = 5 - 3$. **Answer:** $2$.
+  (h) Amount $= \int_0^2 40te^{-t^2/2}\,dt$. $u = -\frac{t^2}{2}$, $du = -t\,dt$; $u$ from $0$ to $-2$: $-40\int_0^{-2} e^u\,du = -40\left(e^{-2} - 1\right) = 40\left(1 - e^{-2}\right)$. **Answer:** about $34.6$ liters.

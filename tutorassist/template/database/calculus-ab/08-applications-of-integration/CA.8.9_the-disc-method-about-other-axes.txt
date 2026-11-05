@@ -1,0 +1,103 @@
+CA.8.9 — The Disc Method About Other Axes
+Calculus AB · Unit 8: Applications of Integration · Stewart-ET §6.2 · Demana-Calc §8.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.8.9, map: calculus-ab, unit: 8, title: The Disc Method About Other Axes, sources: Stewart-ET §6.2 (pp. 451–453); Demana-Calc §8.3 (pp. 404–405 and exercises on p. 411), standards: AP Calculus AB CED 8.10 Volume with Disc Method: Revolving Around Other Axes, prereqs: CA.8.8, next: CA.8.10, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **axis of revolution** need not be a coordinate axis: it can be any **horizontal line** $y = k$ or **vertical line** $x = h$.
+The **radius** of a disc is always a **distance** — the length of the slice from the axis to the far edge of the region — so it is never negative.
+The distance between two heights on the same vertical slice is **larger $y$ − smaller $y$**; between two points on the same horizontal slice it is **larger $x$ − smaller $x$** (right − left).
+The disc method applies when every slice runs from the axis line to the curve with no gap.
+[/box]
+
+[box: Key idea]
+Moving the axis changes only the radius. Stewart: "when a solid of revolution is created by rotating about an axis other than a coordinate axis, we must determine the radii of cross-sections carefully." Each slice perpendicular to the axis is still a disc of area $\pi R^2$, and $V = \int_a^b A(x)\,dx$.
+**Horizontal axis $y = k$** (vertical slices, integrate in $x$). If the region runs from the line $y = k$ to the curve $y = f(x)$,
+$$R(x) = \begin{cases} k - f(x) & \text{axis above the curve} \\ f(x) - k & \text{axis below the curve} \end{cases} \qquad V = \pi\int_a^b [R(x)]^2\,dx$$
+**Vertical axis $x = h$** (horizontal slices, integrate in $y$). If the region runs from the line $x = h$ to the curve $x = g(y)$, then $R(y) = h - g(y)$ when the axis is to the right and $g(y) - h$ when it is to the left, and $V = \pi\int_c^d [R(y)]^2\,dy$.
+To find the volume:
+(1) Sketch the region and the axis line; draw one slice perpendicular to the axis, from the axis to the curve.
+(2) Radius = (larger coordinate) − (smaller coordinate) along that slice — axis minus curve when the axis is above or to the right, curve minus axis when it is below or to the left.
+(3) Write the radius in the variable along the axis, find the limits, and integrate $\pi R^2$.
+[/box]
+
+[box gold: The radius is not the curve's height]
+About $y = 4$, the disc at $x$ under the line has radius $4 - x^2$, not $x^2$. Always measure from the axis line, not from the $x$-axis.
+[/box]
+
+[box gray: Connections]
+Builds on CA.8.8 The Disc Method About the x- or y-Axis and CA.8.5 Area Between Curves (Functions of y).
+Leads to CA.8.10 The Washer Method About the x- or y-Axis and CA.8.11 The Washer Method About Other Axes, where both an outer and an inner radius are measured from the axis line.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (axis above the region).** The region between $y = x^2$ and the line $y = 4$ is revolved about the line $y = 4$. Find the volume.
+- **Sketch:** the region lies under the line $y = 4$ and touches it along $-2 \le x \le 2$ (where $x^2 \le 4$), so the slices are discs.
+- **Radius (axis − curve):** $R(x) = 4 - x^2$.
+  $$V = \pi\int_{-2}^{2} (4 - x^2)^2\,dx = \pi\int_{-2}^{2} (16 - 8x^2 + x^4)\,dx = \pi\left(64 - \frac{128}{3} + \frac{64}{5}\right) = \frac{512\pi}{15}$$
+- **Check:** at $x = 0$ the radius is $4$ (the vertex is farthest from the axis) and at $x = \pm 2$ it is $0$; the integrand $(4 - x^2)^2$ matches. The solid fits in a cylinder of radius $4$ and length $4$, volume $64\pi$, and $\tfrac{512}{15} \approx 34$ is about half of $64$ ✓
+
+[graph3d]
+size: large
+revolve between y = 4 and y = x^2 from -2 to 2 about y = 4 [slice at x = 1.2, radii: $R$]
+[/graph3d]
+
+**Example B (a vertical axis).** The region bounded by $y = \sqrt{x}$, the $x$-axis and the line $x = 4$ is revolved about the line $x = 4$. Find the volume.
+- **Slice perpendicular to the axis:** the axis is vertical, so the slices are horizontal and the variable is $y$. Solve $y = \sqrt{x}$ for $x$: $x = y^2$. The region runs from $y = 0$ to $y = 2$ (where $x = 4$).
+- **Radius (right − left):** the slice at height $y$ runs from the curve $x = y^2$ to the axis $x = 4$, so $R(y) = 4 - y^2$.
+  $$V = \pi\int_0^2 (4 - y^2)^2\,dy = \pi\left[16y - \frac{8y^3}{3} + \frac{y^5}{5}\right]_0^2 = \pi\left(32 - \frac{64}{3} + \frac{32}{5}\right) = \frac{256\pi}{15}$$
+- **Check:** the bottom disc ($y = 0$) has radius $4$, the full width of the region, and the top ($y = 2$) has radius $0$, where the curve meets the axis ✓
+
+The picture stretches the vertical direction (the solid is $2$ tall and $8$ wide) so the disc and its radius are easy to see.
+
+[graph3d]
+size: large
+revolve between y = sqrt(x) and y = 0 from 0 to 4 about x = 4 [slice at y = 1, radii: $R$]
+[/graph3d]
+
+**Example C (axis below the region).** The region bounded by $y = e^x$, the line $y = 1$ and the line $x = 1$ is revolved about the line $y = 1$. Find the volume.
+- **Radius (curve − axis):** the region runs from $x = 0$ (where $e^x = 1$) to $x = 1$, above the axis, so $R(x) = e^x - 1$.
+  $$V = \pi\int_0^1 (e^x - 1)^2\,dx = \pi\int_0^1 \left(e^{2x} - 2e^x + 1\right)dx = \pi\left[\frac{e^{2x}}{2} - 2e^x + x\right]_0^1$$
+- **Evaluate:** $\pi\left[\left(\tfrac{e^2}{2} - 2e + 1\right) - \left(\tfrac12 - 2\right)\right] = \pi\left(\tfrac{e^2}{2} - 2e + \tfrac52\right) \approx 2.38$.
+- **Check:** revolving about the $x$-axis instead would wrongly use radius $e^x$; here the largest radius is $e - 1 \approx 1.72$, at $x = 1$, and a cylinder of that radius and length $1$ holds $\pi(1.72)^2 \approx 9.3$ — more than $2.38$, as it must ✓
+
+[graph3d]
+size: large
+revolve between y = exp(x) and y = 1 from 0 to 1 about y = 1 [slice at x = 0.7, radii: $R$]
+[/graph3d]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Measuring from the coordinate axis.** About $y = 4$, the radius is $4 - x^2$, not $x^2$; about $x = 4$ it is $4 - y^2$, not $y^2$.
+- **Subtracting the wrong way.** A negative radius is a sign error, though squaring hides it. Write (larger) − (smaller) so the radius is a true distance, and check one point.
+- **Slicing the wrong way for a vertical axis.** About $x = h$, the discs are horizontal: write the curve as $x = g(y)$ and integrate in $y$.
+- **Using discs across a gap.** If the region does not reach the axis line, the slices are washers (CA.8.11).
+- **Wrong limits.** The limits run along the axis, over the part of the region that touches it: the $x$-values where $x^2 \le 4$ in Example A, the heights $0 \le y \le 2$ in Example B.
+[/box]
+
+Section 4. **Practice**
+
+Revolve each region about the given line and find the volume. Give exact answers.
+(a) The region between $y = x^2$ and $y = 9$, about the line $y = 9$.
+(b) The region bounded by $y = \sqrt{x}$, the line $y = 3$ and the $y$-axis, about the line $y = 3$.
+(c) The region bounded by $y = x^2 + 1$, the line $y = 1$ and the line $x = 2$, about the line $y = 1$.
+(d) The region bounded by $y = x^2$, the $x$-axis and the line $x = 2$, about the line $x = 2$.
+(e) The region enclosed by $x = 3 - y^2$ and the line $x = -1$, about the line $x = -1$.
+(f) The triangle bounded by $y = 4 - x$, the line $y = 4$ and the line $x = 4$, about the line $y = 4$. Name the solid and check with its geometry formula.
+(g) The region bounded by $y = \ln x$, the $x$-axis and the line $x = e$, about the line $x = e$. Give the exact volume and a decimal.
+(h) A student revolves the region bounded by $y = \sqrt{x}$, the $x$-axis and the line $x = 9$ about the line $x = 9$ and writes $V = \pi\int_0^9 (9 - \sqrt{x})^2\,dx$. Explain the error, and find the correct volume.
+
+Answer Key
+
+4. (a) $R = 9 - x^2$ on $[-3, 3]$: $V = \pi\int_{-3}^{3} (81 - 18x^2 + x^4)\,dx = \pi(486 - 324 + 97.2)$. **Answer:** $\tfrac{1296\pi}{5}$
+  (b) $\sqrt{x} = 3$ at $x = 9$; $R = 3 - \sqrt{x}$ on $[0, 9]$: $V = \pi\int_0^9 (9 - 6\sqrt{x} + x)\,dx = \pi\left(81 - 108 + \tfrac{81}{2}\right)$. **Answer:** $\tfrac{27\pi}{2}$
+  (c) $R = (x^2 + 1) - 1 = x^2$ on $[0, 2]$: $V = \pi\int_0^2 x^4\,dx$ — the same solid as $y = x^2$ about the $x$-axis, shifted up $1$. **Answer:** $\tfrac{32\pi}{5}$
+  (d) Horizontal discs: $x = \sqrt{y}$, $R = 2 - \sqrt{y}$ for $0 \le y \le 4$: $V = \pi\int_0^4 (4 - 4\sqrt{y} + y)\,dy = \pi\left(16 - \tfrac{64}{3} + 8\right)$. **Answer:** $\tfrac{8\pi}{3}$
+  (e) $3 - y^2 = -1$ at $y = \pm 2$; $R = (3 - y^2) - (-1) = 4 - y^2$: $V = \pi\int_{-2}^{2} (4 - y^2)^2\,dy$. **Answer:** $\tfrac{512\pi}{15}$
+  (f) $R = 4 - (4 - x) = x$ on $[0, 4]$: $V = \pi\int_0^4 x^2\,dx = \tfrac{64\pi}{3}$. It is a cone of radius $4$ and height $4$: $\tfrac13\pi(16)(4) = \tfrac{64\pi}{3}$ ✓ **Answer:** $\tfrac{64\pi}{3}$, a cone
+  (g) Horizontal discs: $x = e^y$ for $0 \le y \le 1$, $R = e - e^y$. $V = \pi\int_0^1 \left(e^2 - 2e\,e^y + e^{2y}\right)dy = \pi\left[e^2 - 2e(e - 1) + \tfrac{e^2 - 1}{2}\right]$. **Answer:** $\pi\left(2e - \tfrac{e^2}{2} - \tfrac12\right) \approx 3.902$
+  (h) The axis is vertical, so slices perpendicular to it are horizontal and must be integrated in $y$. The student's vertical slices are parallel to the axis, and $9 - \sqrt{x}$ subtracts a height ($\sqrt{x}$) from an $x$-coordinate ($9$), so it is not a distance to the axis. Correct: $x = y^2$, $R = 9 - y^2$ for $0 \le y \le 3$, $V = \pi\int_0^3 (81 - 18y^2 + y^4)\,dy = \pi\left(243 - 162 + \tfrac{243}{5}\right)$. **Answer:** $\tfrac{648\pi}{5}$

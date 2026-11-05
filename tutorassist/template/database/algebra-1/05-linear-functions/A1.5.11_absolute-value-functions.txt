@@ -1,0 +1,147 @@
+A1.5.11 — Absolute-Value Functions
+Algebra I · Unit 5: Linear Functions · Holt-A1 Ch. 4 Extension (p. 310)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.5.11, map: algebra-1, unit: 5, title: Absolute-Value Functions, sources: Holt-A1 Ch. 4 Extension (pp. 310–313), standards: SAT S2 Linear functions; TEKS A.3E (translations only), prereqs: A1.5.10; PA.7.1, next: A1.6.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **absolute value** of a number, $|x|$, is its distance from $0$ on the number line, so it is never negative: $|{-3}| = 3$ and $|3| = 3$ (PA.7.1). An **absolute-value function** is a function whose rule contains an absolute-value expression; the **parent function** of the family is $f(x) = |x|$. Its graph is made of two linear pieces that meet at a corner. The **axis of symmetry** is the line that divides the graph into two congruent halves, and the **vertex** is the corner point on the graph. A **translation** slides every point of a graph the same distance in the same direction (A1.5.10). When the graph opens upward, the $y$-value of the vertex is the **minimum value** of the function.
+[/box]
+
+[box: Key idea]
+Make a table for $f(x) = |x|$ — $x = -2, -1, 0, 1, 2$ gives $f(x) = 2, 1, 0, 1, 2$ — and the points form a **V**: to the left of $0$ the graph is the line $y = -x$ (slope $-1$), to the right it is $y = x$ (slope $1$). So for $f(x) = |x|$: the axis of symmetry is the $y$-axis ($x = 0$); the vertex is $(0, 0)$; the domain is all real numbers; the range is $y \ge 0$; both intercepts are $0$; the slopes of the pieces are $-1$ and $1$; the minimum value is $0$.
+Every other graph in this lesson is that V slid to a new place. A **translation** of the parent function is written
+$$y = |x - h| + k$$
+whose graph is the graph of $f(x) = |x|$ translated $h$ units horizontally ($h > 0$ right, $h < 0$ left) and $k$ units vertically ($k > 0$ up, $k < 0$ down). (Holt writes the same function as $|x - b| + c$; $b$ and $c$ play the roles of $h$ and $k$.)
+**To graph** $y = |x - h| + k$:
+(1) Identify $h$ and $k$; rewrite $|x + 2|$ as $|x - (-2)|$ so the sign of $h$ is right.
+(2) Plot the vertex $(h, k)$ and draw the axis of symmetry $x = h$.
+(3) From the vertex, the right piece has slope $1$ and the left piece slope $-1$: plot $(h + 1, k + 1)$ and $(h - 1, k + 1)$, or make a table with $x$-values on both sides of $h$.
+(4) Draw the two rays and read off the features: axis $x = h$; vertex $(h, k)$; $y$-intercept $|0 - h| + k = |h| + k$; $x$-intercepts where $|x - h| = -k$ (two if $k < 0$, one if $k = 0$, none if $k > 0$); range $y \ge k$; minimum value $k$.
+**To write** the function, read the vertex: a V with slopes $\pm 1$ and vertex $(h, k)$ is $y = |x - h| + k$.
+[/box]
+
+[box gold: Plus inside means left]
+$y = |x + 4|$ is $y = |x - (-4)|$: its vertex is at $x = -4$, four units *left*. The direction is the opposite of the sign you see. Check by finding where the inside is $0$: $x + 4 = 0$ at $x = -4$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.5.10 Transforming Linear Functions (translating a graph) and PA.7.1 (absolute value as distance). Leads to A1.6.1 Solving Systems by Graphing and, in Algebra II, to the full family $y = a|x - h| + k$ — stretching, narrowing and reflecting the V — and to solving absolute-value equations graphically.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the parent function and a vertical translation).** Graph $f(x) = |x|$ and $g(x) = |x| - 3$. For $g$, label the axis of symmetry and the vertex, identify the intercepts, give the domain and range, find the slope of each piece, and give the minimum value.
+
+| $x$ | $-3$ | $-1$ | $0$ | $1$ | $3$ |
+| $f(x) = \lvert x \rvert$ | $3$ | $1$ | $0$ | $1$ | $3$ |
+| $g(x) = \lvert x \rvert - 3$ | $0$ | $-2$ | $-3$ | $-2$ | $0$ |
+
+[graph]
+size: 1.4in
+x: -5 to 5
+y: -4 to 5
+y = |x| [navy]
+y = |x| - 3 [red, dashed]
+[/graph]
+
+- **Translation:** $g(x) = |x - 0| + (-3)$, so $h = 0$ and $k = -3$: the V slides $3$ units down (dashed).
+- **Axis and vertex:** axis of symmetry $x = 0$; vertex $(0, -3)$.
+- **Intercepts:** $y$-intercept $g(0) = -3$. $x$-intercepts: $|x| - 3 = 0$ gives $|x| = 3$, so $x = -3$ and $x = 3$.
+- **Domain and range:** all real numbers; $y \ge -3$.
+- **Slopes and minimum:** left piece $-1$, right piece $1$; the graph opens upward, so the minimum value is $-3$.
+- **Check:** the table shows $g(-3) = g(3) = 0$ — the two $x$-intercepts — and $g(0) = -3$ at the vertex ✓.
+
+**Example B (a horizontal and vertical translation).** Describe the transformations from the graph of $f(x) = |x|$ to the graph of $g(x) = |x + 2| + 1$, graph $g$, and give its vertex, axis of symmetry, intercepts and range.
+- **Identify $h$ and $k$:** $g(x) = |x - (-2)| + 1$, so $h = -2$ and $k = 1$.
+- **Describe:** the graph of $f$ is translated $2$ units left and $1$ unit up.
+- **Graph:** plot the vertex $(-2, 1)$; from it go right $1$, up $1$ to $(-1, 2)$ and left $1$, up $1$ to $(-3, 2)$; draw the V.
+
+[graph]
+size: 1.4in
+x: -6 to 3
+y: -1 to 6
+y = |x + 2| + 1 [navy]
+point (-2, 1)
+[/graph]
+
+- **Features:** vertex $(-2, 1)$; axis of symmetry $x = -2$; $y$-intercept $g(0) = |2| + 1 = 3$; $x$-intercepts: $|x + 2| + 1 = 0$ would need $|x + 2| = -1$, impossible — **no $x$-intercepts**; range $y \ge 1$; minimum value $1$.
+- **Check:** $g(-3) = |{-1}| + 1 = 2$ and $g(-1) = |1| + 1 = 2$ — equal heights one unit either side of the axis, as symmetry requires ✓.
+
+**Example C (intercepts, and writing the function).** (i) Find the vertex and intercepts of $g(x) = |x - 3| - 2$. (ii) Write a function for the graph of $f(x) = |x|$ translated $4$ units right and $5$ units down. (iii) Write the function whose graph is a V with slopes $\pm 1$ and vertex $(-1, 2)$.
+- **(i) Vertex:** $h = 3$, $k = -2$, so the vertex is $(3, -2)$ and the axis is $x = 3$.
+- **(i) $y$-intercept:** $g(0) = |0 - 3| - 2 = 3 - 2 = 1$.
+- **(i) $x$-intercepts:** $|x - 3| - 2 = 0$ gives $|x - 3| = 2$, so $x - 3 = 2$ or $x - 3 = -2$: $x = 5$ or $x = 1$.
+- **(ii)** Right $4$ means $h = 4$; down $5$ means $k = -5$: $y = |x - 4| - 5$.
+- **(iii)** Vertex $(h, k) = (-1, 2)$: $y = |x - (-1)| + 2 = |x + 1| + 2$.
+- **Check:** in (i), $g(1) = |{-2}| - 2 = 0$ ✓ and $g(5) = |2| - 2 = 0$ ✓; the intercepts $1$ and $5$ sit $2$ units either side of the axis $x = 3$ ✓. In (iii), $|{-1} + 1| + 2 = 2$, so $(-1, 2)$ is on the graph ✓.
+
+**Example D (application).** A light-rail train runs along a straight track at $1$ km per minute. The function $y = |x - 5|$ gives its distance $y$ (in km) from Central Station $x$ minutes after it leaves the depot. (a) How far from Central Station is the depot? (b) When does the train reach Central Station? (c) How far from the station is it after $9$ minutes, and where is it then?
+- **Graph the situation:** vertex $(5, 0)$; the left piece falls (slope $-1$) and the right piece rises (slope $1$).
+
+[graph]
+size: 1.4in
+x: 0 to 10
+y: 0 to 6
+xlabel: Time (min)
+ylabel: Distance (km)
+y = |x - 5| for 0 <= x <= 10
+[/graph]
+
+- **(a)** At the start, $x = 0$: $y = |0 - 5| = 5$. The depot is $5$ km from Central Station.
+- **(b)** The train is at the station when $y = 0$: $|x - 5| = 0$ at $x = 5$. It arrives after $5$ minutes — the vertex.
+- **(c)** $x = 9$: $y = |9 - 5| = 4$. The train is $4$ km from the station — and since $9 > 5$, it has passed through and is $4$ km *beyond* it on the other side.
+- **Check:** the distance falls $1$ km per minute for $5$ minutes ($5 \to 0$) and then rises $1$ km per minute for $4$ minutes ($0 \to 4$) ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Sliding the wrong way.** $|x - 3|$ moves the vertex to $x = 3$ (right), and $|x + 3|$ to $x = -3$ (left). Find where the inside equals $0$ instead of trusting the sign.
+- **Putting the vertex on the wrong axis.** In $|x| - 3$ the $-3$ is *outside* the bars: it moves the graph down, so the vertex is $(0, -3)$ — not $(-3, 0)$.
+- **Drawing a straight line.** $|x|$ is not linear; its graph has two pieces with slopes $-1$ and $1$ meeting at the vertex. Always plot points on both sides of $x = h$.
+- **Inventing $x$-intercepts.** $|x - h| = -k$ has no solution when $-k < 0$. If the vertex is above the $x$-axis ($k > 0$), the graph never reaches it.
+- **Reading the minimum as a point.** The minimum *value* is $k$, the $y$-coordinate of the vertex $(h, k)$; it occurs at $x = h$.
+[/box]
+
+Section 4. **Practice**
+
+Give every requested feature in Holt's order: axis of symmetry, vertex, intercepts, domain and range, slopes, minimum.
+(a) Graph $f(x) = |x| + 2$ and identify all of its features.
+(b) Graph $f(x) = |x - 4|$ and identify all of its features.
+(c) Describe the translation from the graph of $f(x) = |x|$ to the graph of $g(x) = |x + 5| - 1$, and give the vertex and the axis of symmetry of $g$.
+(d) Find the $x$- and $y$-intercepts of $g(x) = |x - 2| - 3$.
+(e) Write a function whose graph is the graph of $f(x) = |x|$ translated $7$ units right and $3$ units up.
+(f) Write the function whose graph is a V with slopes $\pm 1$ and vertex $(-2, 4)$.
+(g) Tell whether each statement about $y = |x - h| + k$ is sometimes, always, or never true, and explain: (i) the graph has an $x$-intercept; (ii) the graph has exactly one $y$-intercept; (iii) the minimum value of the function is $k$.
+(h) A tram moves along a straight line at $1$ km per minute, and $y = |x - 6|$ gives its distance in km from City Hall $x$ minutes after it starts. (i) How far from City Hall does it start? (ii) When does it reach City Hall? (iii) How far from City Hall is it after $10$ minutes?
+
+Answer Key
+
+4. (a) $h = 0$, $k = 2$: the parent V translated $2$ units up. Axis $x = 0$; vertex $(0, 2)$; $y$-intercept $2$; no $x$-intercepts ($|x| = -2$ is impossible); domain all real numbers; range $y \ge 2$; slopes $-1$ (left) and $1$ (right); minimum value $2$.
+  (b) $h = 4$, $k = 0$: translated $4$ units right. Axis $x = 4$; vertex $(4, 0)$; $x$-intercept $4$ (the vertex); $y$-intercept $|0 - 4| = 4$; domain all real numbers; range $y \ge 0$; slopes $-1$ and $1$; minimum value $0$.
+
+[graph]
+size: 1.4in
+title: (a)
+x: -4 to 4
+y: -1 to 6
+y = |x| + 2
+point (0, 2)
+[/graph]
+
+[graph]
+size: 1.4in
+title: (b)
+x: -1 to 8
+y: -1 to 5
+y = |x - 4|
+point (4, 0)
+[/graph]
+
+  (c) $g(x) = |x - (-5)| + (-1)$: translated $5$ units left and $1$ unit down. Vertex $(-5, -1)$; axis of symmetry $x = -5$. Check: $g(-5) = 0 - 1 = -1$ ✓.
+  (d) $y$-intercept: $g(0) = |{-2}| - 3 = -1$. $x$-intercepts: $|x - 2| = 3$, so $x - 2 = 3$ or $x - 2 = -3$: $x = 5$ or $x = -1$. Check: $g(5) = 3 - 3 = 0$ ✓, $g(-1) = |{-3}| - 3 = 0$ ✓.
+  (e) $h = 7$, $k = 3$: $y = |x - 7| + 3$.
+  (f) $h = -2$, $k = 4$: $y = |x - (-2)| + 4 = |x + 2| + 4$. Check: at $x = -2$, $y = 0 + 4 = 4$ ✓.
+  (g) (i) Sometimes: the graph reaches the $x$-axis only when the vertex is on or below it ($k \le 0$). (ii) Always: it is a function, so $x = 0$ gives exactly one output, $|h| + k$. (iii) Always: the graph opens upward from the vertex $(h, k)$, so no $y$-value is below $k$.
+  (h) (i) $x = 0$: $y = |0 - 6| = 6$ km. (ii) $y = 0$ when $|x - 6| = 0$, at $x = 6$ minutes. (iii) $x = 10$: $y = |10 - 6| = 4$ km (it has passed City Hall and is $4$ km beyond it). Check: $6$ km at $1$ km/min takes $6$ min ✓; $4$ more minutes puts it $4$ km past ✓.

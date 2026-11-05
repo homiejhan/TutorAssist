@@ -1,0 +1,89 @@
+A2.10.2 — Combinations
+Algebra II · Unit 10: Counting and Probability · Foerster-AT §12-5 · Foerster-AT §12-3 · Larson-PWL §8.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.10.2, map: algebra-2, unit: 10, title: Combinations, sources: Foerster-AT §12-5 (pp. 651–657); Foerster-AT §12-3 (pp. 636–638); Larson-PWL §8.5, standards: TEKS G.13A, prereqs: A2.10.1, next: A2.10.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **permutation** (A2.10.1) is an arrangement of some or all of the elements of a set in a definite order; $_nP_r = \dfrac{n!}{(n - r)!}$ counts the permutations of $n$ elements taken $r$ at a time.
+A **combination** of elements of a set is a subset of those elements, without regard to how the elements are arranged. **$_nC_r$** (read "$n$, C, $r$"; also written $C(n, r)$ or $\binom{n}{r}$) is the number of combinations of $n$ elements taken $r$ at a time — "the number of ways to choose $r$ of $n$."
+Two acts are done **in succession** ("and then") when both happen; they are **mutually exclusive** ("or") when only one of them can happen.
+[/box]
+
+[box: Key idea]
+From the four letters ABCD you can make $24$ three-letter "words" ($_4P_3 = 24$), but only $4$ different three-letter *groups* — ABC, ABD, ACD, BCD — because the six words ABC, ACB, BAC, BCA, CAB, CBA all use the same letters. Every combination of $3$ letters has been counted $3! = 6$ times among the permutations. So:
+$$\text{number of combinations} = \frac{\text{total number of permutations}}{\text{number of permutations of each one combination}}$$
+$$_nC_r = \frac{_nP_r}{_rP_r} = \frac{n!}{r! \, (n - r)!}$$
+Foerster remembers the formula by an example: $_7C_3 = \dfrac{7!}{3! \, 4!}$ — the $3$ and the $4$ add up to $7$. The same formula gives $_nC_r = {}_nC_{n - r}$ (choosing the $r$ to take is the same as choosing the $n - r$ to leave), and $_nC_0 = {}_nC_n = 1$. These are the binomial coefficients of A2.9.6.
+Deciding which count a problem needs:
+(1) Ask: **does order matter?** If swapping two chosen elements gives a *different* outcome (offices, rankings, seats, digits), it is a permutation. If it gives the *same* outcome (a committee, a hand of cards, a subset, a sample), it is a combination.
+(2) When a selection is made from two or more separate groups ("3 women **and** 2 men"), count each group's choice and **multiply** (Counting Principle 1).
+(3) When the selection could be one kind **or** another ("2 toppings or 3 toppings"; "at least 3 women" = 3 or 4 or 5), count each case and **add** (Counting Principle 2).
+[/box]
+
+[box gold: Committees are different only if the people are different]
+If the problem would read exactly the same after you shuffled the chosen elements, order does not matter — use $_nC_r$. If it names positions or ranks, use $_nP_r$. When in doubt, list a tiny case: 2 chosen from A, B, C gives 6 ordered pairs but only 3 pairs.
+[/box]
+
+[box gray: Connections]
+Builds on A2.10.1 Permutations (factorials, $_nP_r$ and the two counting principles) and A2.9.6 The Binomial Theorem, whose coefficients are these same numbers. Leads to A2.10.3 Probability Using Permutations and Combinations, where $_nC_r$ counts favorable outcomes and the sample space, and to A2.10.7 Binomial Distributions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (evaluating $_nC_r$).** Evaluate $_{10}C_4$ and $_{10}C_6$.
+- **Formula:** $_{10}C_4 = \dfrac{10!}{4! \, 6!}$. Expand $10!$ only as far as $6!$ and cancel it:
+  $$_{10}C_4 = \frac{10 \cdot 9 \cdot 8 \cdot 7 \cdot 6!}{4! \, 6!} = \frac{10 \cdot 9 \cdot 8 \cdot 7}{4 \cdot 3 \cdot 2 \cdot 1} = \frac{5040}{24} = 210$$
+- **Use the symmetry:** $_{10}C_6 = \dfrac{10!}{6! \, 4!}$ is the same fraction, so $_{10}C_6 = 210$ as well — choosing 6 to keep is the same as choosing 4 to leave out.
+- **Check:** $_{10}P_4 = 10 \cdot 9 \cdot 8 \cdot 7 = 5040$, and each 4-element group appears $4! = 24$ times among them: $5040/24 = 210$ ✓
+
+**Example B (permutation or combination?).** Twelve runners try out. (i) How many 4-runner relay teams can be formed if the running order matters? (ii) How many 4-runner groups can be sent to a training camp?
+- **(i) Order matters** — the same four runners in a different order is a different relay team: $_{12}P_4 = 12 \cdot 11 \cdot 10 \cdot 9 = 11{,}880$.
+- **(ii) Order does not matter** — a group is the same group however it is listed: $_{12}C_4 = \dfrac{12!}{4! \, 8!} = \dfrac{12 \cdot 11 \cdot 10 \cdot 9}{24} = 495$.
+- **Check:** every group of 4 can run in $4! = 24$ orders, so $495 \cdot 24 = 11{,}880$ ✓ — the permutation count is $4!$ times the combination count, as it must be.
+
+**Example C (choices from separate groups — "and").** A committee of 5 is to have 3 juniors and 2 seniors, chosen from 7 juniors and 5 seniors. How many committees are possible?
+- **Split the act into two acts done in succession:** choose the juniors, then choose the seniors. Within each group order does not matter.
+- **Count each act:** $_7C_3 = \dfrac{7 \cdot 6 \cdot 5}{3 \cdot 2 \cdot 1} = 35$ and $_5C_2 = \dfrac{5 \cdot 4}{2 \cdot 1} = 10$.
+- **Multiply (Principle 1):** $n(3 \text{J and } 2 \text{S}) = 35 \cdot 10 = 350$ committees.
+- **Check:** this is far fewer than $_{12}C_5 = 792$, the committees with no restriction on class — reasonable, since most of those have a different junior-senior split ✓
+
+**Example D (one case or another — "or").** A pizzeria offers 9 toppings. How many pizzas have either 2 toppings or 3 toppings?
+- **The two kinds cannot both happen** (a pizza has one number of toppings), so count each and add.
+- **Count each case:** $_9C_2 = \dfrac{9 \cdot 8}{2} = 36$ and $_9C_3 = \dfrac{9 \cdot 8 \cdot 7}{6} = 84$.
+- **Add (Principle 2):** $36 + 84 = 120$ pizzas.
+- **Check:** $_9C_2 + {}_9C_3 = {}_{10}C_3 = 120$ by Pascal's rule from A2.9.6 ✓, and $36 \cdot 84 = 3024$ would be absurd for 9 toppings.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using $_nP_r$ for a group.** A committee, a hand, a sample, a set of toppings: order does not matter. $_nP_r$ overcounts by a factor of $r!$ — $_{12}P_4 = 11{,}880$ "teams" when there are only $495$ groups.
+- **Multiplying "or" cases.** "2 toppings or 3 toppings" is $36 + 84$, not $36 \cdot 84$. Multiply only for acts done in succession.
+- **Adding "and" cases.** "3 juniors and 2 seniors" is $35 \cdot 10$, not $35 + 10$: every junior group can be paired with every senior group.
+- **Stopping at one case of "at least."** "At least 3 women on a committee of 5" means 3 women *or* 4 women *or* 5 women — three cases to count and add.
+- **Thinking $_nC_0 = 0$.** There is exactly one way to choose nothing: $_nC_0 = n!/(0! \, n!) = 1$.
+[/box]
+
+Section 4. **Practice**
+
+Evaluate exactly. For each count, say whether it is a permutation or a combination.
+(a) Evaluate $_7C_3$, $_{12}C_{10}$ and $_9C_0$.
+(b) Evaluate $_6P_3$ and $_6C_3$, and state how the two numbers are related.
+(c) From 15 songs, in how many ways can a student choose (i) 3 songs to play in a chosen order; (ii) 3 songs to download?
+(d) A test tells students to answer any 6 of its 10 questions. In how many ways can the 6 be chosen?
+(e) Fourteen delegates each shake hands once with every other delegate. How many handshakes take place?
+(f) From 8 juniors and 6 seniors, how many committees of 2 juniors and 3 seniors can be formed?
+(g) A box of 12 bulbs has 3 defective ones. In how many ways can 4 bulbs be chosen with (i) exactly 1 defective; (ii) at most 1 defective?
+(h) In a league of 10 teams, each team plays every other team twice. How many games is that?
+
+Answer Key
+
+4. (a) $_7C_3 = \dfrac{7 \cdot 6 \cdot 5}{3 \cdot 2 \cdot 1} = 35$; $_{12}C_{10} = {}_{12}C_2 = \dfrac{12 \cdot 11}{2} = 66$; $_9C_0 = 1$.
+  (b) $_6P_3 = 6 \cdot 5 \cdot 4 = 120$; $_6C_3 = \dfrac{120}{3!} = 20$. Each combination of 3 can be arranged in $3! = 6$ orders, so $_6P_3 = {}_6C_3 \cdot 3!$.
+  (c) (i) Order matters — permutation: $_{15}P_3 = 15 \cdot 14 \cdot 13 = 2730$. (ii) Order does not matter — combination: $_{15}C_3 = \dfrac{2730}{6} = 455$.
+  (d) Combination (the questions answered form a set): $_{10}C_6 = {}_{10}C_4 = \dfrac{10 \cdot 9 \cdot 8 \cdot 7}{24} = 210$.
+  (e) A handshake is a pair of delegates, unordered: $_{14}C_2 = \dfrac{14 \cdot 13}{2} = 91$ handshakes.
+  (f) "And" — multiply: $_8C_2 \cdot {}_6C_3 = 28 \cdot 20 = 560$ committees.
+  (g) (i) Choose 1 of the 3 defective and 3 of the 9 good: $_3C_1 \cdot {}_9C_3 = 3 \cdot 84 = 252$. (ii) "At most 1" = 0 defective or 1 defective: $_9C_4 + 252 = 126 + 252 = 378$. Check: all $_{12}C_4 = 495$ choices split as $126 + 252 + 108 + 9 = 495$ (0, 1, 2, 3 defective) ✓ **Answer:** (i) $252$ (ii) $378$
+  (h) A game is an unordered pair of teams: $_{10}C_2 = 45$ pairs, each playing twice: $2 \cdot 45 = 90$ games. (Combination; the factor 2 counts the two meetings, not an order.)

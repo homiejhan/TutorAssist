@@ -1,0 +1,154 @@
+GE.14.3 — The Theorem of the Three Perpendiculars
+Geometry · Unit 14: Lines and Planes in Space · Kiselev-II Ch. 1 Sec. 3 · Kiselev-II Ch. 1 Sec. 4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.14.3, map: geometry, unit: 14, title: The Theorem of the Three Perpendiculars, sources: Kiselev-II Ch. 1 Sec. 3 §25 §28–29 (pp. 12–13); Kiselev-II Ch. 1 Sec. 4 §44–45 (pp. 20–21), standards: —, prereqs: GE.14.2, next: GE.14.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **orthogonal projection** (or just **projection**) of a point on a plane is the foot of the perpendicular dropped from the point to the plane. The projection of a figure is the set of the projections of all its points (Kiselev §44). For a perpendicular $\overline{AB}$ and a slant $\overline{AC}$ from the same point $A$, the segment $\overline{BC}$ joining their feet is the **projection of the slant** (§25). The **angle between a slant and a plane** is the acute angle the slant makes with its projection (§45). A line **in** a plane means every point of the line lies in the plane.
+[/box]
+
+From left to right, to scale: the three perpendiculars ($\overline{AB} \perp P$, $\overline{BC} \perp \overline{DE}$, and then $\overline{AC} \perp \overline{DE}$); the projection $\overline{M'N'}$ of a segment $\overline{MN}$; and the angle $\theta$ between slant $\overline{AC}$ and plane $P$ — smaller than the angle with any other line of $P$ through $C$, such as $\overline{CD}$ (double arc).
+
+[figure]
+size: 2.1in
+title: The three perpendiculars
+point W1 (0.0000, 0.0000) [hidden]
+point W2 (8.0000, 0.0000) [hidden]
+point W3 (10.7578, 2.3140) [hidden]
+point W4 (2.7578, 2.3140) [hidden]
+polygon W1W2W3W4 [fill, gray]
+text (7.5758, 0.2314) $P$
+point A (3.6491, 4.9642)
+point B (3.6491, 0.9642)
+point C (6.6491, 0.9642)
+point D (5.7758, 0.2314)
+point E (7.9820, 2.0826)
+segment A B [blue, thick]
+segment A C [red]
+segment B C [dashed]
+segment D E
+right angle ABC
+right angle BCE
+right angle ACE
+[/figure]
+
+[figure]
+size: 2.1in
+title: Projection of a segment
+point W1 (0.0000, 0.0000) [hidden]
+point W2 (8.0000, 0.0000) [hidden]
+point W3 (10.7578, 2.3140) [hidden]
+point W4 (2.7578, 2.3140) [hidden]
+polygon W1W2W3W4 [fill, gray]
+text (7.5758, 0.2314) $P$
+point M (2.4193, 3.9713)
+point N (8.3385, 2.9427)
+point M' (2.4193, 0.7713)
+point N' (8.3385, 1.5427)
+segment M N [red, thick]
+segment M' N' [red, dashed]
+segment M M' [dotted]
+segment N N' [dotted]
+right angle MM'N'
+right angle NN'M'
+[/figure]
+
+[figure]
+size: 2.1in
+title: Angle with a plane
+point W1 (0.0000, 0.0000) [hidden]
+point W2 (8.0000, 0.0000) [hidden]
+point W3 (10.7578, 2.3140) [hidden]
+point W4 (2.7578, 2.3140) [hidden]
+polygon W1W2W3W4 [fill, gray]
+text (0.7758, 0.2314) $P$
+point A (3.6087, 4.8499)
+point B (3.6087, 1.3499)
+point C (7.4193, 0.7713)
+segment A B [blue]
+segment A C [red, thick]
+segment B C [dashed]
+right angle ABC
+angle ACB $\theta$
+point D (9.6820, 2.0826)
+segment C D [gray]
+angle ACD [arcs: 2]
+[/figure]
+
+[box: Key idea]
+Projecting is "dropping straight down." The projection of a line that is not perpendicular to the plane is again a line: the plane through the line and one of its perpendiculars is perpendicular to $P$, and it meets $P$ in the projection (§44). A segment perpendicular to the plane projects to a single point.
+
+**The theorem of the three perpendiculars (Kiselev §28).** The line drawn in a plane through the foot of a slant and perpendicular to its projection is perpendicular to the slant itself.
+
+**Why (Kiselev's proof).** On $\overline{DE}$ mark $CD = CE$. In plane $P$, $\overline{BC}$ is the perpendicular bisector of $\overline{DE}$, so $BD = BE$. Then $\overline{AD}$ and $\overline{AE}$ are slants with equal projections, so $AD = AE$ (§26). In isosceles $\triangle DAE$ the median $\overline{AC}$ is perpendicular to the base $\overline{DE}$.
+
+The name comes from the three perpendicular pairs it links: $\overline{AB} \perp P$, $\overline{BC} \perp \overline{DE}$, and $\overline{AC} \perp \overline{DE}$.
+
+**Converse (§29).** If a slant is perpendicular to a line that passes through its foot and lies in the plane, then that line is perpendicular to the projection of the slant.
+
+**The angle with a plane (§45).** In right $\triangle ABC$ (right angle at the foot $B$ of the perpendicular), with height $h = AB$, projection $p = BC$ and slant $s = AC$:
+$$\sin\theta = \frac{h}{s}, \qquad \cos\theta = \frac{p}{s}, \qquad \tan\theta = \frac{h}{p}.$$
+This $\theta$ is the *least* of all the angles the slant makes with lines of the plane through its foot.
+
+**Using the theorem to find the distance from a point to a line of a plane:**
+(1) Drop the perpendicular $\overline{AB}$ to the plane.
+(2) In the plane, draw $\overline{BC}$ perpendicular to the line; $C$ is on the line.
+(3) By the theorem, $\overline{AC}$ is perpendicular to the line, so $AC = \sqrt{AB^2 + BC^2}$ is the distance.
+[/box]
+
+[box gold: The right angle you need is in the plane]
+The theorem starts from a right angle *in the plane* ($\overline{BC} \perp \overline{DE}$) and concludes one in space ($\overline{AC} \perp \overline{DE}$). The converse goes the other way. Neither says the slant is perpendicular to its own projection — it never is.
+[/box]
+
+[box gray: Connections]
+Builds on GE.14.2 Lines Perpendicular to Planes (perpendiculars, slants, §26). Leads to GE.14.4 Dihedral Angles and Perpendicular Planes, where the linear angle is found with exactly this construction, and to the slant heights of pyramids and cones (GE.15.4, GE.15.6).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (distance from a point to a line in a plane).** Point $A$ is $8$ cm above plane $P$, with foot $B$. Line $\ell$ in $P$ is $6$ cm from $B$. Find the distance from $A$ to $\ell$.
+- **In the plane:** draw $\overline{BC} \perp \ell$ with $C$ on $\ell$; $BC = 6$.
+- **Three perpendiculars:** $\overline{BC}$ is the projection of slant $\overline{AC}$ and $\overline{BC} \perp \ell$ at $C$, so $\overline{AC} \perp \ell$ (§28). The distance is $AC$.
+- **Compute:** $AC = \sqrt{8^2 + 6^2} = 10$ cm.
+- **Check:** any other point $X$ of $\ell$ has $BX > BC$, so $AX > AC$ (§26) — $AC$ really is the shortest ✓.
+
+**Example B (the angle between a line and a plane).** A slant $10$ m long runs from a point $6$ m above a plane. Find its projection and the angle it makes with the plane.
+- **Projection:** $\sqrt{10^2 - 6^2} = 8$ m.
+- **Angle:** $\sin\theta = \frac{6}{10}$, so $\theta \approx 36.87^\circ$.
+- **Check:** $\tan\theta = \frac{6}{8} = 0.75$ and $\tan 36.87^\circ \approx 0.75$ ✓.
+
+**Example C (inside a box).** A box has $AB = 4$, $BC = 3$ and height $AE = 12$ ($E$ above $A$). (i) Show that $\overline{EB} \perp \overline{BC}$. (ii) Find the angle between the diagonal $\overline{EC}$ and the base.
+- **(i):** $\overline{AB}$ is the projection of slant $\overline{EB}$ on the base, and $\overline{AB} \perp \overline{BC}$ at $B$ (the base is a rectangle). By the three perpendiculars, $\overline{EB} \perp \overline{BC}$.
+- **(ii):** the projection of $\overline{EC}$ is $\overline{AC} = \sqrt{4^2 + 3^2} = 5$, so $\tan\theta = \frac{12}{5}$ and $\theta \approx 67.38^\circ$.
+- **Check:** $\triangle EBC$ is right at $B$, so $EC^2 = EB^2 + BC^2 = (16 + 144) + 9 = 169$, and $EC = 13 = \sqrt{12^2 + 5^2}$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Starting from the wrong right angle.** The line in the plane must be perpendicular to the *projection* $\overline{BC}$, and pass through the slant's foot $C$.
+- **Measuring the angle with a plane against any line.** It is the angle with the *projection*, the smallest one.
+- **Using $\cos$ for $\sin$.** The height is *opposite* $\theta$; the projection is *adjacent*.
+- **Projecting at a slant.** A projection drops along the *perpendicular*; a shadow cast by the low evening sun is not an orthogonal projection.
+[/box]
+
+Section 4. **Practice**
+
+(a) What is the projection on plane $P$ of (i) a segment perpendicular to $P$, (ii) a segment parallel to $P$, (iii) a segment of length $10$ that makes a $60^\circ$ angle with $P$?
+(b) Point $A$ is $5$ units above plane $P$ with foot $B$, and line $\ell$ in $P$ is $12$ units from $B$. Find the distance from $A$ to $\ell$.
+(c) Point $A$ is $9$ cm above plane $P$ with foot $B$, and its distance to a line $\ell$ of $P$ is $15$ cm. How far is $B$ from $\ell$? Which theorem tells you where to measure?
+(d) A slant of length $20$ has a projection of $16$. Find the height of its upper end above the plane and its angle with the plane.
+(e) A box has $AB = 6$, $BC = 8$ and $AE = 10$. Find the angle between diagonal $\overline{EC}$ and the base.
+(f) Right $\triangle ABC$ lies in plane $P$ with its right angle at $C$, and $\overline{AD} \perp P$. Prove that $\overline{DC} \perp \overline{BC}$. Then, for $AD = 6$, $AC = 8$ and $BC = 7.5$, find $DC$ and $DB$.
+(g) A straight wire $13$ m long runs from the top of a vertical $5$ m pole to the level ground. What angle does it make with the ground, and how far from the pole does it reach the ground?
+
+Answer Key
+
+4. (a) (i) A single point. (ii) A segment of the same length, parallel to the original. (iii) The projection is the adjacent leg: $10\cos 60^\circ = 5$.
+  (b) Drop $\overline{BC} \perp \ell$; by the three perpendiculars $\overline{AC} \perp \ell$, so the distance is $\sqrt{5^2 + 12^2} = 13$.
+  (c) Let $\overline{AC} \perp \ell$ at $C$. By the converse (§29), $\overline{BC} \perp \ell$, so $BC$ is the distance from $B$ to $\ell$: $BC = \sqrt{15^2 - 9^2} = 12$ cm.
+  (d) Height $= \sqrt{20^2 - 16^2} = 12$. $\cos\theta = \frac{16}{20} = 0.8$, so $\theta \approx 36.87^\circ$.
+  (e) Projection $AC = \sqrt{36 + 64} = 10$ and height $10$: $\tan\theta = 1$, $\theta = 45^\circ$.
+  (f) $\overline{AC}$ is the projection of slant $\overline{DC}$ on $P$, and $\overline{BC} \perp \overline{AC}$ at $C$, the slant's foot. By the three perpendiculars, $\overline{BC} \perp \overline{DC}$. $DC = \sqrt{6^2 + 8^2} = 10$; $\triangle DCB$ is right at $C$, so $DB = \sqrt{10^2 + 7.5^2} = 12.5$. Check: $AB^2 = 64 + 56.25 = 120.25$ and $DB^2 = 36 + 120.25 = 156.25 = 12.5^2$ ✓.
+  (g) $\sin\theta = \frac{5}{13}$, so $\theta \approx 22.62^\circ$. Distance $= \sqrt{13^2 - 5^2} = 12$ m.

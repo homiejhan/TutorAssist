@@ -1,0 +1,137 @@
+CA.2.2 — The Derivative at a Point
+Calculus AB · Unit 2: Differentiation: Definition and Basic Rules · Demana-Calc §3.1 · Demana-Calc §2.4 · Stewart-ET §2.7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.2.2, map: calculus-ab, unit: 2, title: The Derivative at a Point, sources: Demana-Calc §3.1 (pp. 99–100); Demana-Calc §2.4 (pp. 89–91 tangent and normal); Stewart-ET §2.7 (pp. 144–146), standards: AP Calculus AB 2.2 Defining the Derivative of a Function and Using Derivative Notation, prereqs: CA.2.1, next: CA.2.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In CA.2.1 the limit of the difference quotient $\frac{f(a + h) - f(a)}{h}$ gave the slope of the curve at $x = a$. When this limit exists it is called the **derivative of $f$ at $a$**, written $f'(a)$ and read "$f$ prime of $a$". If $f'(a)$ exists, $f$ is **differentiable at $a$** (Demana: "$f$ has a derivative at $a$").
+
+The **tangent line** to $y = f(x)$ at $P(a, f(a))$ is the line through $P$ whose slope is $f'(a)$. The **normal line** (Demana: "normal to the curve") at $P$ is the line through $P$ perpendicular to the tangent; "normal" comes from the Latin *normalis*, perpendicular.
+
+Two non-vertical lines are perpendicular when their slopes are **negative reciprocals**: $m$ and $-\frac{1}{m}$. The **point-slope form** of the line through $(x_1, y_1)$ with slope $m$ is $y - y_1 = m(x - x_1)$.
+[/box]
+
+[box: Key idea]
+The derivative at a point is one number, and there are two equivalent ways to write the limit that defines it.
+
+**Definition (Derivative at a Point).** The derivative of $f$ at $x = a$ is
+$$f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h},$$
+provided the limit exists. Here the second point is $Q(a + h, f(a + h))$, a step $h$ away from $a$.
+
+**Alternate definition** (Demana Eq. 2, Stewart Eq. 5). Call the second point $Q(x, f(x))$ instead. Then $h = x - a$, and $h \to 0$ exactly when $x \to a$, so
+$$f'(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a},$$
+provided the limit exists. Use whichever form makes the algebra easier: the alternate form is often quicker when $f(x) - f(a)$ factors with a factor $(x - a)$.
+
+**Lines at a point.** With $f(a)$ and $f'(a)$ in hand:
+(1) Tangent line: $y - f(a) = f'(a)(x - a)$.
+(2) Normal line, if $f'(a) \ne 0$: $y - f(a) = -\dfrac{1}{f'(a)}(x - a)$.
+(3) If $f'(a) = 0$ the tangent is horizontal, $y = f(a)$, and the normal is vertical, $x = a$.
+
+**Reading a limit as a derivative.** A limit shaped like $\lim_{h \to 0} \frac{f(a + h) - f(a)}{h}$ or $\lim_{x \to a} \frac{f(x) - f(a)}{x - a}$ *is* $f'(a)$: the number added to $h$ (or approached by $x$) is $a$, the expression with $h$ or $x$ in it is $f$ evaluated there, and the constant subtracted must be $f(a)$.
+[/box]
+
+[box gold: The slope of a tangent line is a number]
+Finish the limit before you write the line. $y - f(a) = (2 + h)(x - a)$ is not a line; the slope is the value of the limit, with no $h$ and no $x$ left in it.
+[/box]
+
+[box gray: Connections]
+Builds on CA.2.1 Average and Instantaneous Rates of Change (secant slopes and the difference quotient).
+Leads to CA.2.3 The Derivative as a Function, where $a$ is allowed to vary, CA.2.4 Estimating Derivatives from Tables and Graphs, and CA.4.5 Local Linearity and Linearization, where the tangent line approximates the curve.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the $h$ form, then the tangent line).** Let $f(x) = x^2 - 6x + 5$. Find $f'(4)$ and the tangent line at $x = 4$.
+- **Point:** $f(4) = 16 - 24 + 5 = -3$, so $P(4, -3)$.
+- **Expand $f(4 + h)$:** $(4 + h)^2 - 6(4 + h) + 5 = 16 + 8h + h^2 - 24 - 6h + 5 = -3 + 2h + h^2$.
+- **Limit:**
+  $$f'(4) = \lim_{h \to 0} \frac{(-3 + 2h + h^2) - (-3)}{h} = \lim_{h \to 0} \frac{h(2 + h)}{h} = \lim_{h \to 0} (2 + h) = 2$$
+- **Tangent line:** $y + 3 = 2(x - 4)$, so $y = 2x - 11$.
+
+[graph]
+x: 0 to 7
+y: -6 to 6
+size: small
+y = x^2 - 6x + 5 [navy]
+y = 2x - 11 [red, label: tangent]
+point P (4, -3)
+[/graph]
+
+- **Check:** the line passes through $P$: $2(4) - 11 = -3$ ✓; and it meets the parabola only at $x = 4$: $x^2 - 6x + 5 = 2x - 11$ gives $(x - 4)^2 = 0$ ✓
+
+**Example B (the alternate form; tangent and normal).** Let $f(x) = x^3$. Use $\lim_{x \to a} \frac{f(x) - f(a)}{x - a}$ to find $f'(-1)$, then write the tangent and normal lines at $x = -1$.
+- **Point:** $f(-1) = -1$, so $P(-1, -1)$.
+- **Factor the sum of cubes:** $x^3 + 1 = (x + 1)(x^2 - x + 1)$, so
+  $$f'(-1) = \lim_{x \to -1} \frac{x^3 - (-1)}{x - (-1)} = \lim_{x \to -1} \frac{(x + 1)(x^2 - x + 1)}{x + 1} = 1 + 1 + 1 = 3$$
+- **Tangent:** $y + 1 = 3(x + 1)$, so $y = 3x + 2$.
+- **Normal:** slope $-\frac{1}{3}$: $y + 1 = -\frac{1}{3}(x + 1)$, so $y = -\frac{1}{3}x - \frac{4}{3}$.
+
+[graph]
+x: -3 to 2
+y: -3 to 2
+size: small
+y = x^3 [navy]
+y = 3x + 2 [red, label: tangent]
+y = -1/3 x - 4/3 [green, label: normal]
+point P (-1, -1)
+[/graph]
+
+- **Check:** both lines pass through $(-1, -1)$: $3(-1) + 2 = -1$ and $\frac{1}{3} - \frac{4}{3} = -1$ ✓; slopes $3 \cdot \left(-\frac{1}{3}\right) = -1$, so the lines are perpendicular ✓
+
+**Example C (a horizontal tangent: the normal is vertical).** Find the tangent and normal lines to $g(x) = 4x - x^2$ at $x = 2$.
+- **Point:** $g(2) = 8 - 4 = 4$.
+- **Limit:** $g(2 + h) = 8 + 4h - (4 + 4h + h^2) = 4 - h^2$, so
+  $$g'(2) = \lim_{h \to 0} \frac{(4 - h^2) - 4}{h} = \lim_{h \to 0} (-h) = 0$$
+- **Lines:** the tangent is horizontal, $y = 4$; the normal is vertical, $x = 2$ (it has no slope, so it cannot be written as $y = mx + b$).
+- **Check:** $(2, 4)$ is the vertex of the downward parabola $g(x) = -(x - 2)^2 + 4$, where the curve is level ✓
+
+**Example D (recognizing a limit as a derivative).** Each limit is $f'(a)$ for some $f$ and $a$. Name them, then evaluate.
+(i) $\displaystyle\lim_{h \to 0} \frac{(3 + h)^4 - 81}{h}$ (ii) $\displaystyle\lim_{x \to 8} \frac{\sqrt[3]{x} - 2}{x - 8}$
+- **(i) Match the $h$ form:** $a = 3$ is added to $h$, the function is $f(x) = x^4$, and $81 = 3^4 = f(3)$ ✓. So the limit is $f'(3)$. Expanding, $(3 + h)^4 - 81 = 108h + 54h^2 + 12h^3 + h^4$, so the limit is $108$.
+- **(ii) Match the alternate form:** $x \to 8$ gives $a = 8$, $f(x) = \sqrt[3]{x}$, and $2 = \sqrt[3]{8} = f(8)$ ✓. So the limit is $f'(8)$. With $u = \sqrt[3]{x}$, $x - 8 = u^3 - 8 = (u - 2)(u^2 + 2u + 4)$, so the quotient is $\frac{1}{u^2 + 2u + 4} \to \frac{1}{4 + 4 + 4} = \frac{1}{12}$.
+- **Check:** the pair is not unique: (i) is also $F'(0)$ for $F(x) = (3 + x)^4$; any correct pair gives the same value. Numerically, $h = 0.001$ in (i) gives $108.05$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Leaving $h$ (or $x$) in the slope.** The slope of the tangent is $f'(a)$, a number. Take the limit completely before writing $y - f(a) = m(x - a)$.
+- **Using the wrong point.** The tangent passes through $(a, f(a))$; compute $f(a)$ first. $(a, 0)$ and $(0, f(a))$ are not on the curve in general.
+- **Normal slope $= -f'(a)$ or $\frac{1}{f'(a)}$.** It is the negative *reciprocal*, $-\frac{1}{f'(a)}$; check that the two slopes multiply to $-1$.
+- **Mixing the two forms.** In the $h$ form $h \to 0$; in the alternate form $x \to a$. $\lim_{h \to 0} \frac{f(x) - f(a)}{x - a}$ is not a derivative of anything.
+- **Misreading $a$ in a limit.** $\lim_{h \to 0} \frac{(2 + h)^3 - 8}{h}$ is $f'(2)$ for $f(x) = x^3$, not $f'(0)$ or $f'(8)$: $a$ is the number added to $h$, and the subtracted constant must equal $f(a)$.
+[/box]
+
+Section 4. **Practice**
+
+Use a limit definition of the derivative in (a)–(e); write lines in slope-intercept form when they have a slope.
+(a) Use $\displaystyle\lim_{h \to 0} \frac{f(a + h) - f(a)}{h}$ to find $f'(-1)$ for $f(x) = 3x^2 + x$.
+(b) Use $\displaystyle\lim_{x \to a} \frac{f(x) - f(a)}{x - a}$ to find $f'(4)$ for $f(x) = \dfrac{2}{x}$.
+(c) Find the equation of the tangent line to $y = x^3 - x$ at $x = 2$.
+(d) Find the tangent line and the normal line to $y = \sqrt{x}$ at $x = 9$.
+(e) For $f(x) = x^2 - 4x$, find $f'(a)$ for any number $a$. Then find the point where the tangent line is parallel to $y = 2x + 7$.
+(f) The limit $\displaystyle\lim_{h \to 0} \frac{\sqrt{16 + h} - 4}{h}$ is $f'(a)$ for some $f$ and $a$. Name them and evaluate the limit.
+(g) Name an $f$ and $a$ for $\displaystyle\lim_{h \to 0} \frac{\frac{1}{5 + h} - \frac{1}{5}}{h}$, and evaluate the limit.
+(h) The line tangent to the graph of $f$ at $x = 4$ is $y = -2x + 11$. Find $f(4)$, $f'(4)$, the value of $\displaystyle\lim_{x \to 4} \frac{f(x) - f(4)}{x - 4}$, and the equation of the normal line at $x = 4$.
+
+Answer Key
+
+4. (a) $f(-1) = 3 - 1 = 2$; $f(-1 + h) = 3(1 - 2h + h^2) - 1 + h = 2 - 5h + 3h^2$.
+  $$f'(-1) = \lim_{h \to 0} \frac{-5h + 3h^2}{h} = \lim_{h \to 0} (-5 + 3h) = -5$$
+  **Answer:** $f'(-1) = -5$
+  (b) $f(4) = \frac{1}{2}$:
+  $$\frac{\frac{2}{x} - \frac{1}{2}}{x - 4} = \frac{4 - x}{2x(x - 4)} = -\frac{1}{2x} \to -\frac{1}{8}$$
+  **Answer:** $f'(4) = -\dfrac{1}{8}$
+  (c) $f(2) = 6$; $f(2 + h) = 8 + 12h + 6h^2 + h^3 - 2 - h = 6 + 11h + 6h^2 + h^3$, so the quotient is $11 + 6h + h^2 \to 11$. Tangent: $y - 6 = 11(x - 2)$. **Answer:** $y = 11x - 16$
+  (d) $f(9) = 3$; $\frac{\sqrt{9 + h} - 3}{h} = \frac{1}{\sqrt{9 + h} + 3} \to \frac{1}{6}$ (multiply by the conjugate). Tangent: $y - 3 = \frac{1}{6}(x - 9)$; normal: slope $-6$, $y - 3 = -6(x - 9)$.
+  **Answer:** tangent $y = \frac{1}{6}x + \frac{3}{2}$; normal $y = -6x + 57$
+  (e) $f(a + h) - f(a) = (a + h)^2 - 4(a + h) - a^2 + 4a = 2ah + h^2 - 4h$, so the quotient is $2a + h - 4 \to 2a - 4$. Parallel to $y = 2x + 7$ means slope $2$: $2a - 4 = 2$, $a = 3$, $f(3) = -3$.
+  **Answer:** $f'(a) = 2a - 4$; the point is $(3, -3)$.
+  (f) $a = 16$, $f(x) = \sqrt{x}$, and $4 = f(16)$. Value: $\frac{\sqrt{16 + h} - 4}{h} = \frac{1}{\sqrt{16 + h} + 4} \to \frac{1}{8}$.
+  **Answer:** $f'(16)$ for $f(x) = \sqrt{x}$; the limit is $\dfrac{1}{8}$.
+  (g) $a = 5$, $f(x) = \frac{1}{x}$. Value:
+  $$\frac{\frac{1}{5 + h} - \frac{1}{5}}{h} = \frac{5 - (5 + h)}{5h(5 + h)} = \frac{-1}{5(5 + h)} \to -\frac{1}{25}$$
+  **Answer:** $f'(5)$ for $f(x) = \frac{1}{x}$; the limit is $-\dfrac{1}{25}$.
+  (h) The tangent touches the curve at $x = 4$: $f(4) = -2(4) + 11 = 3$. Its slope is $f'(4) = -2$, and the limit is the alternate form of $f'(4)$, so it is also $-2$. Normal: slope $\frac{1}{2}$ through $(4, 3)$: $y - 3 = \frac{1}{2}(x - 4)$.
+  **Answer:** $f(4) = 3$, $f'(4) = -2$, the limit is $-2$, normal $y = \frac{1}{2}x + 1$

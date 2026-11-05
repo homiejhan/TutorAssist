@@ -1,0 +1,112 @@
+CA.7.4 — Separation of Variables: General Solutions
+Calculus AB · Unit 7: Differential Equations · Demana-Calc §7.4 · Stewart-ET §9.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.7.4, map: calculus-ab, unit: 7, title: Separation of Variables: General Solutions, sources: Demana-Calc §7.4 (p. 354); Stewart-ET §9.3 (pp. 621–623), standards: AP Calculus AB CED 7.6 Finding General Solutions Using Separation of Variables, prereqs: CA.7.1; CA.6.10, next: CA.7.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+- A differential equation $\dfrac{dy}{dx} = f(y)\,g(x)$, whose right side is a function of $y$ times a function of $x$, is **separable** (Demana; Stewart writes $g(x)f(y)$).
+- To **separate the variables** is to rewrite it in **differential form** with every $y$ (and $dy$) on one side and every $x$ (and $dx$) on the other:
+  $$\frac{1}{f(y)}\,dy = g(x)\,dx$$
+- The **general solution** is the family of all solutions; it carries one **arbitrary constant** $C$ (any real number). Renaming a constant ($K = 3C$, $A = \pm e^{C}$) gives another arbitrary constant.
+- A solution written as $y = \ldots$ is **explicit**. An equation in $x$ and $y$ that cannot be solved for $y$ still defines the solution **implicitly** (Stewart).
+[/box]
+
+[box: Key idea]
+Demana: "The solution is found by antidifferentiating each side with respect to its thusly isolated variable."
+(1) **Check that it separates:** factor the right side as (function of $x$) $\times$ (function of $y$). Factor by grouping if needed.
+(2) **Separate:** divide both sides by the $y$-factor and multiply by $dx$.
+(3) **Integrate both sides.** One constant is enough: put a single $C$ on the $x$ side.
+(4) **Solve for $y$** when you can (explicit general solution); otherwise leave the implicit equation.
+(5) **Tidy the constant.** For example $\ln|y| = x^2 + C$ gives $|y| = e^{C}e^{x^2}$, so $y = Ae^{x^2}$ with $A = \pm e^{C}$.
+(6) **Check** by differentiating and substituting back (CA.7.1).
+Why it works (Stewart): if $\displaystyle\int h(y)\,dy = \int g(x)\,dx$, differentiate both sides with respect to $x$; the Chain Rule gives $h(y)\dfrac{dy}{dx} = g(x)$, which is the original equation.
+Dividing by the $y$-factor assumes it is not $0$. Each $y = c$ that makes it $0$ is a constant solution; often it is the case $A = 0$.
+[/box]
+
+[box gold: Add the constant the moment you integrate]
+$\ln|y| = x^2 + C$ leads to $y = Ae^{x^2}$ — not $y = e^{x^2} + C$. The constant goes in right after integrating, before you exponentiate, take a reciprocal or a root; then it is carried through every step.
+[/box]
+
+[box gray: Connections]
+Builds on CA.7.1 Writing and Verifying Differential Equations and CA.6.10 Integration by Substitution (many integrals of $dy$ or $dx$ need a $u$).
+Leads to CA.7.5 Particular Solutions with Initial Conditions, which picks one member of the family, and CA.7.6 Exponential Growth and Decay Models, which separates $\dfrac{dy}{dt} = ky$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (an explicit general solution).** Find the general solution of $\dfrac{dy}{dx} = 6x^2y^2$.
+- **Separate:** $y^{-2}\,dy = 6x^2\,dx$ (for $y \ne 0$).
+- **Integrate both sides:**
+  $$\int y^{-2}\,dy = \int 6x^2\,dx \quad\Rightarrow\quad -y^{-1} = 2x^3 + C$$
+- **Solve for $y$:** $\dfrac{1}{y} = -(2x^3 + C)$, so
+  $$y = -\frac{1}{2x^3 + C}$$
+- **Constant solution:** dividing by $y^2$ left out $y = 0$, which also works ($0 = 6x^2 \cdot 0$).
+- **Check:** $\dfrac{dy}{dx} = \dfrac{6x^2}{(2x^3 + C)^2}$ and $6x^2y^2 = 6x^2 \cdot \dfrac{1}{(2x^3 + C)^2}$ — equal ✓
+
+**Example B (absolute value and the constant $A$).** Find the general solution of $\dfrac{dy}{dx} = y\cos x$.
+- **Separate:** $\dfrac{dy}{y} = \cos x\,dx$.
+- **Integrate:** $\ln|y| = \sin x + C$.
+- **Exponentiate:** $|y| = e^{\sin x + C} = e^{C}e^{\sin x}$, so $y = \pm e^{C}e^{\sin x}$.
+- **Rename the constant:** with $A = \pm e^{C}$ (and $A = 0$ for the constant solution $y = 0$),
+  $$y = Ae^{\sin x}$$
+- **Check:** $\dfrac{dy}{dx} = Ae^{\sin x}\cos x = y\cos x$ ✓
+- **Picture:** the slope field of $\dfrac{dy}{dx} = y\cos x$ with the members $A = 2$, $1$, $\dfrac{1}{2}$ and $-1$ of the general solution (their $y$-intercepts are $A$); the curves follow the segments.
+
+[graph]
+x: -2pi to 2pi
+y: -3 to 6
+size: 3.2in
+slopefield dy/dx = y*cos(x) [step: 0.5]
+solution through (0, 2) (0, 1) (0, 0.5) (0, -1) [red]
+[/graph]
+
+**Example C (an implicit general solution).** Find the general solution of $\dfrac{dy}{dx} = \dfrac{2x + 1}{e^y + 3}$.
+- **Separate:** $(e^y + 3)\,dy = (2x + 1)\,dx$.
+- **Integrate:**
+  $$e^y + 3y = x^2 + x + C$$
+- **Solve for $y$?** No algebra isolates $y$ in $e^y + 3y$, so this equation *is* the general solution, given implicitly.
+- **Check (implicit differentiation):** $e^y\dfrac{dy}{dx} + 3\dfrac{dy}{dx} = 2x + 1$, so $\dfrac{dy}{dx} = \dfrac{2x + 1}{e^y + 3}$ ✓
+
+**Example D (factor first).** Find the general solution of $\dfrac{dy}{dx} = xy + 3x - 2y - 6$.
+- **Factor by grouping:** $xy + 3x - 2y - 6 = x(y + 3) - 2(y + 3) = (x - 2)(y + 3)$ — separable.
+- **Separate and integrate:**
+  $$\int \frac{dy}{y + 3} = \int (x - 2)\,dx \quad\Rightarrow\quad \ln|y + 3| = \frac{x^2}{2} - 2x + C$$
+- **Solve:** $y + 3 = Ae^{x^2/2 - 2x}$, so
+  $$y = -3 + Ae^{x^2/2 - 2x}$$
+- **Check:** $\dfrac{dy}{dx} = Ae^{x^2/2 - 2x}(x - 2) = (y + 3)(x - 2)$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Trying to separate a sum.** $\dfrac{dy}{dx} = x^2 + y^2$ is *not* separable: $x^2 + y^2$ is not a product of an $x$-part and a $y$-part. (But $e^{x - y} = e^x e^{-y}$ is.)
+- **Integrating with a $y$ still on the $x$ side.** $\displaystyle\int xy\,dx$ is not $\dfrac{x^2}{2}y$, because $y$ depends on $x$. Separate completely before integrating.
+- **Adding $C$ too late.** $\ln|y| = x^2$ followed by "$y = e^{x^2} + C$" is wrong; the solutions are $y = Ae^{x^2}$.
+- **Losing the absolute value or the $\pm$.** $\displaystyle\int \frac{dy}{y} = \ln|y|$, and $|y| = e^{C}e^{x^2}$ allows both signs — that is why $A$ may be negative.
+- **Reciprocal of a sum.** From $-\dfrac{1}{y} = 2x^3 + C$, $y = -\dfrac{1}{2x^3 + C}$ — not $-\dfrac{1}{2x^3} + C$.
+[/box]
+
+Section 4. **Practice**
+
+Find the general solution. Solve for $y$ when possible; otherwise give the implicit solution.
+(a) $\dfrac{dy}{dx} = \dfrac{2x}{y^2}$
+(b) $\dfrac{dy}{dx} = 5y$
+(c) $\dfrac{dy}{dt} = 3t^2(y - 4)$
+(d) $\dfrac{dy}{dx} = e^{2x + y}$
+(e) $\dfrac{dy}{dx} = xy^2 + y^2$
+(f) $\dfrac{dy}{dx} = (1 + y^2)\cos x$
+(g) $\dfrac{dy}{dx} = \dfrac{x^2}{1 + \cos y}$
+(h) Which of these are separable? Write each separable one as (function of $x$) $\times$ (function of $y$).
+  I. $\dfrac{dy}{dx} = x + y$ $\qquad$ II. $\dfrac{dy}{dx} = xy + x$ $\qquad$ III. $\dfrac{dy}{dx} = e^{x + y}$ $\qquad$ IV. $\dfrac{dy}{dx} = \sin(xy)$
+
+Answer Key
+
+4. (a) $y^2\,dy = 2x\,dx$, so $\dfrac{y^3}{3} = x^2 + C$ and $y^3 = 3x^2 + K$ ($K = 3C$). **Answer:** $y = \sqrt[3]{3x^2 + K}$
+  (b) $\dfrac{dy}{y} = 5\,dx$, so $\ln|y| = 5x + C$ and $|y| = e^{C}e^{5x}$. **Answer:** $y = Ae^{5x}$
+  (c) $\dfrac{dy}{y - 4} = 3t^2\,dt$, so $\ln|y - 4| = t^3 + C$ and $y - 4 = Ae^{t^3}$. **Answer:** $y = 4 + Ae^{t^3}$ ($A = 0$ gives the constant solution $y = 4$)
+  (d) Split the exponential: $e^{2x + y} = e^{2x}e^{y}$, so $e^{-y}\,dy = e^{2x}\,dx$. Integrate: $-e^{-y} = \dfrac{1}{2}e^{2x} + C$, so $e^{-y} = K - \dfrac{1}{2}e^{2x}$ ($K = -C$) and $-y = \ln\left(K - \dfrac{1}{2}e^{2x}\right)$. **Answer:** $y = -\ln\left(K - \dfrac{1}{2}e^{2x}\right)$
+  (e) Factor: $y^2(x + 1)$. Then $y^{-2}\,dy = (x + 1)\,dx$, so $-\dfrac{1}{y} = \dfrac{x^2}{2} + x + C$ and $y = -\dfrac{1}{x^2/2 + x + C}$. **Answer:** $y = -\dfrac{2}{x^2 + 2x + K}$ ($K = 2C$); also $y = 0$
+  (f) $\dfrac{dy}{1 + y^2} = \cos x\,dx$, so $\arctan y = \sin x + C$. **Answer:** $y = \tan(\sin x + C)$
+  (g) $(1 + \cos y)\,dy = x^2\,dx$, so $y + \sin y = \dfrac{x^3}{3} + C$. This cannot be solved for $y$. **Answer:** $y + \sin y = \dfrac{x^3}{3} + C$ (implicit)
+  (h) I: a sum, not a product — not separable. II: $xy + x = x(y + 1)$ — separable. III: $e^{x + y} = e^x \cdot e^y$ — separable. IV: $\sin(xy)$ does not split into an $x$-factor times a $y$-factor — not separable. **Answer:** II and III

@@ -1,0 +1,141 @@
+GE.7.2 — Reflections
+Geometry · Unit 7: Transformations and Symmetry · Jacobs-Geo Ch. 8 L. 2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.7.2, map: geometry, unit: 7, title: Reflections, sources: Jacobs-Geo Ch. 8 L. 2 (pp. 305–311); Jacobs-Geo Ch. 8 L. 1 (coordinate rules in exercises p. 304), standards: TEKS G.3A; G.3B, prereqs: GE.7.1; GE.5.1, next: GE.7.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **reflection** is the transformation you get by folding the paper along a line and tracing: the line is the **mirror** of the reflection (also called the *line of reflection*).
+The **perpendicular bisector** of a segment is the line perpendicular to it through its midpoint.
+A figure and its reflection are **mirror images**: the same size and shape, but with the order of the vertices around the figure reversed (clockwise becomes counterclockwise). This reversal is called a change of **orientation**.
+[/box]
+
+[box: Key idea]
+To find the image of a point in a mirror: go perpendicular to the mirror, reach it, and continue the same distance on the other side. A point on the mirror is 0 away from it, so it is its own image. Jacobs turns this into the definition:
+
+**Definition.** The reflection of point $P$ through line $l$ is $P$ itself if $P$ lies on $l$. Otherwise, it is the point $P'$ such that $l$ is the perpendicular bisector of $\overline{PP'}$.
+
+**Construction 8 (to reflect a point through a line).** With $P$ as center, draw an arc that meets $l$ at $A$ and $B$. With $A$ and $B$ as centers and the same radius, draw two more arcs; they meet at $P'$. It works because $A$ and $B$ are each equidistant from $P$ and $P'$, so $l$ is the perpendicular bisector of $\overline{PP'}$ (Theorem 16).
+
+A reflection is an isometry: the image is congruent to the figure, but its orientation is reversed.
+
+**Coordinate rules.** For the axes and the lines $y = x$ and $y = -x$:
+
+| Mirror | Rule | Example: $(5, 2) \to$ |
+|:------:|:----:|:---------------------:|
+| $x$-axis | $(x, y) \to (x, -y)$ | $(5, -2)$ |
+| $y$-axis | $(x, y) \to (-x, y)$ | $(-5, 2)$ |
+| line $y = x$ | $(x, y) \to (y, x)$ | $(2, 5)$ |
+| line $y = -x$ | $(x, y) \to (-y, -x)$ | $(-2, -5)$ |
+
+For any other line, use the definition:
+(1) Through the point, draw (or compute) the perpendicular to the mirror.
+(2) Find where it meets the mirror — that point is the midpoint of $\overline{PP'}$.
+(3) Go the same distance again: $P' = 2M - P$ coordinate by coordinate. For a vertical mirror $x = h$ this gives $(x, y) \to (2h - x, \; y)$; for a horizontal mirror $y = k$, $(x, y) \to (x, \; 2k - y)$.
+[/box]
+
+[figure]
+size: 2.2in
+title: The definition
+point L1 (-1, -0.5) [hidden]
+point L2 (5, 2.5) [hidden]
+line L1 L2
+text (5.3, 2.2) $l$
+point P (1.2, 3)
+point P' (3.12, -0.84)
+point M (2.16, 1.08) [nolabel]
+segment P M [dashed]
+segment M P' [dashed]
+side PM [ticks: 1]
+side MP' [ticks: 1]
+right angle P M L2
+[/figure]
+
+[graph]
+size: 2.3in
+title: Mirrors y = x and y = −x
+x: -6 to 6
+y: -6 to 6
+step: 2
+y = x [gray, dashed, label: $y = x$]
+y = -x [gray, dotted, label: $y = -x$]
+point P (5, 2)
+point P' (2, 5)
+point P'' (-2, -5)
+[/graph]
+
+[box gold: Which coordinate changes?]
+Reflecting in the **$x$-axis** keeps $x$ and negates **$y$**; reflecting in the **$y$-axis** keeps $y$ and negates **$x$**. The coordinate that changes sign is the one measured *across* the mirror.
+[/box]
+
+[box gray: Connections]
+Builds on GE.7.1 Transformations and Translations and GE.5.1 The Perpendicular Bisector Theorem (points symmetric about a line).
+Leads to GE.7.3 Rotations and GE.7.4 Isometries and Congruence (two reflections make a translation or a rotation), and GE.7.5 Symmetry (reflection symmetry).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (reflecting in the axes).** Reflect $\triangle ABC$ with $A(1, 2)$, $B(4, 3)$, $C(2, 5)$ in the $x$-axis and in the $y$-axis.
+- **$x$-axis, $(x, y) \to (x, -y)$:** $A'(1, -2)$, $B'(4, -3)$, $C'(2, -5)$.
+- **$y$-axis, $(x, y) \to (-x, y)$:** $A''(-1, 2)$, $B''(-4, 3)$, $C''(-2, 5)$.
+
+[graph]
+size: 2.5in
+x: -5 to 5
+y: -6 to 6
+step: 1
+polygon A(1, 2) B(4, 3) C(2, 5)
+polygon A'(1, -2) B'(4, -3) C'(2, -5)
+polygon A''(-1, 2) B''(-4, 3) C''(-2, 5)
+[/graph]
+
+- **Check:** $\overline{AA'}$ runs from $(1, 2)$ to $(1, -2)$: it is vertical (perpendicular to the $x$-axis) and its midpoint $(1, 0)$ is on the $x$-axis ✓. Going $A \to B \to C$ is counterclockwise; $A' \to B' \to C'$ is clockwise — the orientation reversed ✓
+
+**Example B (reflecting in $y = x$ and $y = -x$).** Reflect $\triangle JKL$ with $J(2, 0)$, $K(5, 1)$, $L(3, 4)$ in the line $y = x$; then find the image of $K$ in the line $y = -x$.
+- **$y = x$, swap the coordinates:** $J'(0, 2)$, $K'(1, 5)$, $L'(4, 3)$.
+- **$y = -x$, swap and negate:** $K(5, 1) \to (-1, -5)$.
+- **Check with the definition:** the midpoint of $\overline{KK'}$ is $(3, 3)$, which is on $y = x$; the slope of $\overline{KK'}$ is $\frac{5 - 1}{1 - 5} = -1$, and $(-1)(1) = -1$, so $\overline{KK'} \perp$ the mirror ✓. For $y = -x$: midpoint of $(5, 1)$ and $(-1, -5)$ is $(2, -2)$, on $y = -x$ ✓
+
+**Example C (a vertical or horizontal mirror).** Reflect $P(-1, 3)$ in the line $x = 2$, and $Q(4, 2)$ in the line $y = -1$.
+- **Distance to the mirror:** $P$ is $2 - (-1) = 3$ units left of $x = 2$, so $P'$ is 3 units right of it: $P'(5, 3)$.
+- **Formula:** $(2h - x, \; y) = (2 \cdot 2 - (-1), \; 3) = (5, 3)$ ✓
+- **Horizontal mirror:** $Q$ is 3 units above $y = -1$, so $Q'$ is 3 units below: $Q'(4, 2(-1) - 2) = (4, -4)$.
+- **Check:** midpoints $(2, 3)$ and $(4, -1)$ lie on the mirrors ✓
+
+**Example D (finding the mirror).** $P(1, 4)$ and $P'(5, 2)$ are reflections of each other. Find an equation of the mirror.
+- **The mirror is the perpendicular bisector of $\overline{PP'}$.** Midpoint: $(3, 3)$.
+- **Slope:** $\overline{PP'}$ has slope $\frac{2 - 4}{5 - 1} = -\frac{1}{2}$, so the mirror has slope $2$.
+- **Equation:** $y - 3 = 2(x - 3)$, so $y = 2x - 3$.
+- **Check:** $(3, 3)$ is on it ($2 \cdot 3 - 3 = 3$) and $-\frac{1}{2} \cdot 2 = -1$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Negating the wrong coordinate.** In the $x$-axis the *$y$*-coordinate changes sign: $(3, 4) \to (3, -4)$, not $(-3, 4)$.
+- **Mixing up $y = x$ and $y = -x$.** $y = x$ only swaps; $y = -x$ swaps *and* negates both: $(5, 2) \to (-2, -5)$.
+- **Negating $x$ for every vertical mirror.** $(x, y) \to (-x, y)$ is only for the $y$-axis. For $x = h$, measure the distance to the mirror and go the same distance past it: $(2h - x, \; y)$.
+- **Moving points that lie on the mirror.** A point on the mirror is its own image.
+[/box]
+
+Section 4. **Practice**
+
+(a) Reflect $P(-3, 7)$ in the $x$-axis and in the $y$-axis.
+(b) Reflect $Q(4, -1)$ in the line $y = x$ and in the line $y = -x$.
+(c) Reflect $\triangle ABC$ with $A(-4, 1)$, $B(-1, 2)$, $C(-2, 5)$ in the $y$-axis. Give the image coordinates.
+(d) Reflect $R(6, 1)$ in the line $x = 3$ and in the line $y = 4$.
+(e) Which of these points are their own images under the reflection in $y = -x$: $(2, -2)$, $(3, 3)$, $(0, 0)$, $(-4, 1)$? Explain.
+(f) $A(-1, 2)$ and $A'(3, 6)$ are reflections of each other. Find an equation of the mirror.
+(g) Find the image of the origin $O(0, 0)$ under the reflection in the mirror of part (f).
+(h) A pool player banks the cue ball off the rail along the $x$-axis. The ball is at $(2, 3)$ and the target ball is at $(8, 1)$. A ball bounces off a rail as if it were heading for the mirror image of its target. Where on the rail should the cue ball hit?
+
+Answer Key
+
+4. (a) $x$-axis: $(-3, -7)$. $y$-axis: $(3, 7)$.
+  (b) $y = x$: $(-1, 4)$. $y = -x$: $(1, -4)$.
+  (c) $(x, y) \to (-x, y)$: $A'(4, 1)$, $B'(1, 2)$, $C'(2, 5)$.
+  (d) $x = 3$: $R$ is 3 units right of the mirror, so $R' = (2 \cdot 3 - 6, \; 1) = (0, 1)$. $y = 4$: $R$ is 3 units below it, so $R' = (6, \; 2 \cdot 4 - 1) = (6, 7)$.
+  (e) $(x, y) \to (-y, -x)$: $(2, -2) \to (2, -2)$ ✓; $(3, 3) \to (-3, -3)$ ✗; $(0, 0) \to (0, 0)$ ✓; $(-4, 1) \to (-1, 4)$ ✗. **Answer:** $(2, -2)$ and $(0, 0)$ — exactly the points that lie on the mirror $y = -x$.
+  (f) Midpoint $(1, 4)$; slope of $\overline{AA'}$ is $\frac{4}{4} = 1$, so the mirror has slope $-1$: $y - 4 = -(x - 1)$. **Answer:** $y = -x + 5$.
+  (g) The perpendicular from $O$ to $y = -x + 5$ has slope $1$: $y = x$. It meets the mirror where $x = -x + 5$, at $M(2.5, 2.5)$. Then $O' = 2M - O = (5, 5)$. Check: midpoint of $\overline{OO'}$ is $(2.5, 2.5)$, on the mirror ✓
+  (h) The target's reflection in the $x$-axis is $(8, -1)$. The line from $(2, 3)$ to $(8, -1)$ has slope $\frac{-4}{6} = -\frac{2}{3}$: $y = 3 - \frac{2}{3}(x - 2)$. Setting $y = 0$: $x - 2 = 4.5$, $x = 6.5$. **Answer:** at $(6.5, 0)$. Check: the path in has slope $-\frac{2}{3}$ and the path out to $(8, 1)$ has slope $\frac{1}{1.5} = \frac{2}{3}$ — equal angles with the rail ✓

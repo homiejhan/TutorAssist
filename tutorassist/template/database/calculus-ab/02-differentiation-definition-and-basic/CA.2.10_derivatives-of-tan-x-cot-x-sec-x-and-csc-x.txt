@@ -1,0 +1,113 @@
+CA.2.10 — Derivatives of $\tan x$, $\cot x$, $\sec x$ and $\csc x$
+Calculus AB · Unit 2: Differentiation: Definition and Basic Rules · Demana-Calc §3.5 · Stewart-ET §3.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.2.10, map: calculus-ab, unit: 2, title: Derivatives of tan x cot x sec x and csc x, sources: Demana-Calc §3.5 (pp. 144–145); Stewart-ET §3.3 (pp. 193–194), standards: AP Calculus AB 2.10 Finding the Derivatives of Tangent Cotangent Secant and/or Cosecant Functions, prereqs: CA.2.9, next: CA.3.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The four other trigonometric functions are quotients built from sine and cosine:
+
+$$\tan x = \frac{\sin x}{\cos x} \qquad \cot x = \frac{\cos x}{\sin x} \qquad \sec x = \frac{1}{\cos x} \qquad \csc x = \frac{1}{\sin x}$$
+
+**Tangent** and **secant** are undefined where $\cos x = 0$ ($x = \frac{\pi}{2} + k\pi$); **cotangent** and **cosecant** are undefined where $\sin x = 0$ ($x = k\pi$). Cosine, cotangent and cosecant are the **cofunctions** (the "co" names).
+
+The **Pythagorean identity** $\sin^2 x + \cos^2 x = 1$ simplifies these derivatives. Notation: $\sec^2 x$ means $(\sec x)^2$, not $\sec(x^2)$.
+[/box]
+
+[box: Key idea]
+Each function is a quotient, so the Quotient Rule (CA.2.9) and $\frac{d}{dx}\sin x = \cos x$, $\frac{d}{dx}\cos x = -\sin x$ (CA.2.7) give its derivative. For tangent (Stewart §3.3), top $\sin x$ and bottom $\cos x$:
+$$\frac{d}{dx}\tan x = \frac{\cos x \cdot \cos x - \sin x \cdot (-\sin x)}{\cos^2 x} = \frac{\cos^2 x + \sin^2 x}{\cos^2 x} = \frac{1}{\cos^2 x} = \sec^2 x$$
+For cosecant, top $1$ (derivative $0$) and bottom $\sin x$:
+$$\frac{d}{dx}\csc x = \frac{\sin x \cdot 0 - 1 \cdot \cos x}{\sin^2 x} = -\frac{1}{\sin x} \cdot \frac{\cos x}{\sin x} = -\csc x \cot x$$
+Cotangent and secant work the same way (Practice (a) and Example A). The four results (Demana §3.5), valid wherever the function is defined and $x$ is in radians:
+$$\frac{d}{dx}\tan x = \sec^2 x \qquad \frac{d}{dx}\sec x = \sec x \tan x$$
+$$\frac{d}{dx}\cot x = -\csc^2 x \qquad \frac{d}{dx}\csc x = -\csc x \cot x$$
+
+**Reading the table:** each cofunction's derivative is its partner's with the letters changed to "co" and a minus sign put in front.
+
+**Using them:** these join the list of building blocks; combine them with the Constant Multiple, Sum, Product and Quotient Rules exactly as before.
+[/box]
+
+[box gold: The minus signs go with the cofunctions]
+The derivatives of $\cos x$, $\cot x$ and $\csc x$ start with a minus sign: $-\sin x$, $-\csc^2 x$, $-\csc x \cot x$ (Stewart's memory aid). Those of $\sin x$, $\tan x$ and $\sec x$ do not.
+[/box]
+
+[box gray: Connections]
+Builds on CA.2.9 The Quotient Rule and CA.2.7 Derivatives of $\sin x$, $\cos x$, $e^x$ and $\ln x$.
+Leads to CA.3.1 The Chain Rule (for $\tan 3x$, $\sec^2 x$ and the like), CA.3.5 Derivatives of Inverse Trigonometric Functions, and CA.3.7 Higher-Order Derivatives.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (deriving the secant rule).** Use the Quotient Rule to show that $\dfrac{d}{dx}\sec x = \sec x \tan x$.
+- **Write it as a quotient:** $\sec x = \dfrac{1}{\cos x}$, so $u = 1$, $u' = 0$, $v = \cos x$, $v' = -\sin x$.
+- **Apply Rule 6:**
+  $$\frac{d}{dx}\sec x = \frac{\cos x \cdot 0 - 1 \cdot (-\sin x)}{\cos^2 x} = \frac{\sin x}{\cos^2 x}$$
+- **Split into two factors:** $\dfrac{\sin x}{\cos^2 x} = \dfrac{1}{\cos x} \cdot \dfrac{\sin x}{\cos x} = \sec x \tan x$.
+- **Check:** at $x = \frac{\pi}{4}$: $\sec\frac{\pi}{4}\tan\frac{\pi}{4} = \sqrt{2} \cdot 1 \approx 1.4142$, and the numerical derivative $\dfrac{\sec\left(\frac{\pi}{4} + 0.001\right) - \sec\left(\frac{\pi}{4} - 0.001\right)}{0.002} \approx 1.4142$ ✓
+
+**Example B (with the Product Rule).** Differentiate $y = x\tan x$ and $f(x) = 3\csc x - 2\cot x$.
+- **Product:** $u = x$, $v = \tan x$: $y' = 1 \cdot \tan x + x\sec^2 x = \tan x + x\sec^2 x$.
+- **Term by term:** $f'(x) = 3(-\csc x \cot x) - 2(-\csc^2 x) = -3\csc x\cot x + 2\csc^2 x$.
+- **Check:** $y'(0) = 0 + 0 = 0$, and $y = x\tan x$ is an even function with a low point at $(0, 0)$, so its tangent there is horizontal ✓
+
+**Example C (tangent and normal lines).** Find the tangent and normal lines to $y = \tan x$ at $x = \frac{\pi}{4}$.
+- **Point:** $\tan\frac{\pi}{4} = 1$, so $\left(\frac{\pi}{4}, 1\right)$.
+- **Slope:** $y' = \sec^2 x$, and $\sec\frac{\pi}{4} = \sqrt{2}$, so $y'\left(\frac{\pi}{4}\right) = 2$.
+- **Tangent:** $y - 1 = 2\left(x - \frac{\pi}{4}\right)$, so $y = 2x + 1 - \frac{\pi}{2}$.
+- **Normal:** slope $-\frac{1}{2}$: $y - 1 = -\frac{1}{2}\left(x - \frac{\pi}{4}\right)$, so $y = -\frac{1}{2}x + 1 + \frac{\pi}{8}$.
+
+[graph]
+x: -1.5 to 1.5
+y: -2 to 3
+size: small
+y = tan(x) [navy, label: $\tan x$]
+y = 2x + 1 - pi/2 [red, label: tangent]
+y = -0.5x + 1 + pi/8 [green, label: normal]
+point (pi/4, 1)
+[/graph]
+
+- **Check:** both lines pass through $\left(\frac{\pi}{4}, 1\right)$: $\frac{\pi}{2} + 1 - \frac{\pi}{2} = 1$ and $-\frac{\pi}{8} + 1 + \frac{\pi}{8} = 1$ ✓; slopes $2 \cdot \left(-\frac{1}{2}\right) = -1$ ✓
+
+**Example D (a horizontal tangent).** Find every $x$ in $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ where $y = 2\sec x - \tan x$ has a horizontal tangent.
+- **Derivative:** $y' = 2\sec x\tan x - \sec^2 x = \sec x\,(2\tan x - \sec x)$.
+- **Solve $y' = 0$:** $\sec x$ is never $0$, so $2\tan x = \sec x$. Multiply by $\cos x$ (not $0$ on this interval): $2\sin x = 1$, so $\sin x = \frac{1}{2}$ and $x = \frac{\pi}{6}$.
+- **Point:** $y\left(\frac{\pi}{6}\right) = 2 \cdot \frac{2}{\sqrt{3}} - \frac{1}{\sqrt{3}} = \frac{3}{\sqrt{3}} = \sqrt{3}$, so $\left(\frac{\pi}{6}, \sqrt{3}\right)$.
+- **Check:** at $\frac{\pi}{6}$, $2\tan x = \frac{2}{\sqrt{3}}$ and $\sec x = \frac{2}{\sqrt{3}}$, equal ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dropping the cofunction minus signs.** $\frac{d}{dx}\cot x = -\csc^2 x$ and $\frac{d}{dx}\csc x = -\csc x\cot x$; tangent and secant have no minus sign.
+- **Mixing up the pairs.** $\frac{d}{dx}\sec x$ is $\sec x\tan x$, not $\tan^2 x$ or $\sec^2 x$; $\sec^2 x$ is the derivative of $\tan x$.
+- **Misreading $\sec^2 x$.** It means $(\sec x)^2$. At $\frac{\pi}{3}$, $\sec^2\frac{\pi}{3} = 2^2 = 4$.
+- **Ignoring the domain.** $\sec^2 x$ is undefined where $\cos x = 0$, just as $\tan x$ is; there is no tangent line at $x = \frac{\pi}{2}$.
+- **Dividing by a function that can be $0$.** When solving $y' = 0$, factor out $\sec x$ or $\csc x$ (never $0$) rather than cancelling something that might vanish.
+[/box]
+
+Section 4. **Practice**
+
+Angles are in radians.
+(a) Use the Quotient Rule to show that $\dfrac{d}{dx}\cot x = -\csc^2 x$.
+(b) Differentiate $y = 4\tan x - 3\cot x$.
+(c) Differentiate $f(x) = x^2 \sec x$.
+(d) Differentiate $g(\theta) = \csc\theta - 5\theta + \pi$.
+(e) Differentiate $h(x) = \dfrac{\tan x}{x}$.
+(f) Find the exact value of $f'\left(\frac{\pi}{3}\right)$ for $f(x) = \sec x$.
+(g) Find the equation of the tangent line to $y = \csc x + 2$ at $x = \frac{\pi}{6}$.
+(h) On the interval $(0, \pi)$, find every point of $y = x + 2\cot x$ where the tangent line has slope $-1$.
+
+Answer Key
+
+4. (a) $\cot x = \dfrac{\cos x}{\sin x}$, so $u = \cos x$, $u' = -\sin x$, $v = \sin x$, $v' = \cos x$:
+  $$\frac{\sin x(-\sin x) - \cos x(\cos x)}{\sin^2 x} = \frac{-(\sin^2 x + \cos^2 x)}{\sin^2 x} = -\frac{1}{\sin^2 x} = -\csc^2 x$$
+  (b) $y' = 4\sec^2 x - 3(-\csc^2 x)$. **Answer:** $y' = 4\sec^2 x + 3\csc^2 x$
+  (c) Product Rule. **Answer:** $f'(x) = 2x\sec x + x^2\sec x\tan x = x\sec x\,(2 + x\tan x)$
+  (d) **Answer:** $g'(\theta) = -\csc\theta\cot\theta - 5$
+  (e) Quotient Rule with $u = \tan x$, $v = x$: **Answer:** $h'(x) = \dfrac{x\sec^2 x - \tan x}{x^2}$
+  (f) $f'(x) = \sec x\tan x$; $\sec\frac{\pi}{3} = \frac{1}{1/2} = 2$ and $\tan\frac{\pi}{3} = \sqrt{3}$. **Answer:** $2\sqrt{3}$
+  (g) $y\left(\frac{\pi}{6}\right) = 2 + 2 = 4$; $y' = -\csc x\cot x$, so $y'\left(\frac{\pi}{6}\right) = -(2)(\sqrt{3}) = -2\sqrt{3}$. Tangent: $y - 4 = -2\sqrt{3}\left(x - \frac{\pi}{6}\right)$.
+  **Answer:** $y = -2\sqrt{3}\,x + 4 + \dfrac{\sqrt{3}\,\pi}{3}$
+  (h) $y' = 1 - 2\csc^2 x = -1$ gives $\csc^2 x = 1$, so $\sin^2 x = 1$; on $(0, \pi)$ that is $x = \frac{\pi}{2}$, where $y = \frac{\pi}{2} + 2\cot\frac{\pi}{2} = \frac{\pi}{2}$.
+  **Answer:** $\left(\dfrac{\pi}{2}, \dfrac{\pi}{2}\right)$

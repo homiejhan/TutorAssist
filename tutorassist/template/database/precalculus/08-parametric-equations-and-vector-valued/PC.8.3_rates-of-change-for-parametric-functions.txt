@@ -1,0 +1,135 @@
+PC.8.3 — Rates of Change for Parametric Functions
+Precalculus · Unit 8: Parametric Equations and Vector-Valued Functions · no textbook section (AP CED 4.3)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.8.3, map: precalculus, unit: 8, title: Rates of Change for Parametric Functions, sources: none uploaded; CED 4.3, standards: AP Precalculus 4.3 Parametric Functions and Rates of Change, prereqs: PC.8.2; PC.1.2, next: PC.8.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **parametric function** gives a position $(x(t), y(t))$ for each time $t$ (PC.8.1). Each coordinate is its own function of $t$.
+
+The **average rate of change of $x$ with respect to $t$** over $[t_1, t_2]$ is
+$$\frac{\Delta x}{\Delta t} = \frac{x(t_2) - x(t_1)}{t_2 - t_1}$$
+— the average **horizontal rate**: units of $x$ per unit of time. Likewise $\frac{\Delta y}{\Delta t} = \frac{y(t_2) - y(t_1)}{t_2 - t_1}$ is the average **vertical rate**.
+
+The **average rate of change of $y$ with respect to $x$** over $[t_1, t_2]$ (when $x(t_2) \ne x(t_1)$) is
+$$\frac{\Delta y}{\Delta x} = \frac{y(t_2) - y(t_1)}{x(t_2) - x(t_1)}$$
+— the **slope of the secant line** through the positions at $t_1$ and $t_2$.
+
+The particle **moves right** while $x(t)$ is increasing and **left** while $x(t)$ is decreasing; it **moves up** while $y(t)$ is increasing and **down** while $y(t)$ is decreasing.
+[/box]
+
+[box: Key idea]
+A parametric function hides two ordinary functions, $x(t)$ and $y(t)$. Every question about rates splits into a horizontal question and a vertical question — then the two answers are combined.
+
+**Direction of motion.** Find where $x(t)$ increases and decreases and where $y(t)$ increases and decreases (PC.1.1). On each interval where neither switches:
+
+| | $y(t)$ increasing | $y(t)$ decreasing |
+|:---:|:---:|:---:|
+| $x(t)$ increasing | right and up | right and down |
+| $x(t)$ decreasing | left and up | left and down |
+
+Where $x(t)$ switches between increasing and decreasing, the particle stops moving sideways for an instant — a left-most or right-most point of the path. Where $y(t)$ switches, it is at a highest or lowest point.
+
+**Average rates over $[t_1, t_2]$:**
+(1) Find the two positions, $(x(t_1), y(t_1))$ and $(x(t_2), y(t_2))$.
+(2) Divide the changes by $\Delta t$ for the horizontal and vertical rates.
+(3) Divide $\Delta y$ by $\Delta x$ for the slope of the path's secant line. It is also the ratio of the two rates, $\frac{\Delta y / \Delta t}{\Delta x / \Delta t}$.
+
+**Estimating a rate at one instant** $t = c$: compute the average rates over a small interval such as $[c - 0.1, c + 0.1]$ and shrink it (PC.1.2). Their ratio estimates the slope of the path at that point.
+[/box]
+
+[box gold: An average sees only the endpoints]
+$\frac{\Delta y}{\Delta x} = 0$ means the particle **ended at the same height** it started, not that it never moved up or down. The secant line ignores everything that happened in between, exactly as for $y = f(x)$ (PC.1.2).
+[/box]
+
+[box gray: Connections]
+Builds on PC.8.2 Parametric Equations for Planar Motion and PC.1.2 Average Rate of Change. Leads to PC.8.5 Vector-Valued Functions (the average rates form the average velocity vector) and CA.9.1 Derivatives of Parametric Equations, where $\frac{dy}{dx} = \frac{dy/dt}{dx/dt}$ is the exact slope.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (direction of motion from the equations).** A particle moves by $x(t) = t^2 - 4t$, $y(t) = 2t + 1$, $0 \le t \le 5$. When does it move left, right, up or down?
+
+| $t$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| $x(t)$ | $0$ | $-3$ | $-4$ | $-3$ | $0$ | $5$ |
+| $y(t)$ | $1$ | $3$ | $5$ | $7$ | $9$ | $11$ |
+
+[graph]
+x: -7 to 6
+y: 0 to 12
+size: 1.7in
+parametric x = t^2 - 4t, y = 2t + 1 for 0 <= t <= 5 [arrows, dots]
+point (-4, 5)
+text (-5.6, 5.9) $t = 2$
+segment (-3, 3) to (0, 9) [red, dashed]
+[/graph]
+- **Horizontal:** $x(t) = t^2 - 4t = (t - 2)^2 - 4$ decreases on $0 < t < 2$ and increases on $2 < t < 5$ — left, then right.
+- **Vertical:** $y(t) = 2t + 1$ increases the whole time — always up.
+- **Combine:** **left and up** on $(0, 2)$; **right and up** on $(2, 5)$. At $t = 2$ the particle is at its left-most point, $(-4, 5)$.
+- **Check:** the table agrees — $x$ falls $0, -3, -4$ then rises $-3, 0, 5$ while $y$ rises steadily ✓.
+
+**Example B (average rates and the secant slope).** For the particle of Example A, find the average horizontal and vertical rates and $\frac{\Delta y}{\Delta x}$ over $[1, 4]$ and over $[0, 2]$.
+- **On $[1, 4]$:** positions $(-3, 3)$ and $(0, 9)$. $\frac{\Delta x}{\Delta t} = \frac{0 - (-3)}{3} = 1$ unit per second, $\frac{\Delta y}{\Delta t} = \frac{9 - 3}{3} = 2$ units per second, and $\frac{\Delta y}{\Delta x} = \frac{6}{3} = 2$ — the slope of the dashed red secant line.
+- **On $[0, 2]$:** positions $(0, 1)$ and $(-4, 5)$. $\frac{\Delta x}{\Delta t} = \frac{-4}{2} = -2$, $\frac{\Delta y}{\Delta t} = \frac{4}{2} = 2$, and $\frac{\Delta y}{\Delta x} = \frac{4}{-4} = -1$.
+- **Interpret:** on $[1, 4]$ the particle moved, on average, $1$ unit right and $2$ units up each second; on $[0, 2]$, $2$ left and $2$ up.
+- **Check:** the ratio of the rates gives the slope: $\frac{2}{1} = 2$ and $\frac{2}{-2} = -1$ ✓.
+
+**Example C (rates from a table).** A drone's position, in meters, is recorded every $2$ seconds.
+
+| $t$ (s) | $0$ | $2$ | $4$ | $6$ | $8$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $x(t)$ (m) | $1$ | $4$ | $6$ | $5$ | $2$ |
+| $y(t)$ (m) | $3$ | $2$ | $4$ | $7$ | $9$ |
+
+Find the average horizontal rate on $[0, 4]$, the average vertical rate on $[4, 8]$, and $\frac{\Delta y}{\Delta x}$ on $[2, 6]$. Over which recorded intervals did the drone end farther left than it started?
+- **Horizontal rate on $[0, 4]$:** $\frac{6 - 1}{4} = 1.25$ m/s.
+- **Vertical rate on $[4, 8]$:** $\frac{9 - 4}{4} = 1.25$ m/s.
+- **Secant slope on $[2, 6]$:** $\frac{7 - 2}{5 - 4} = 5$.
+- **Net leftward:** $x$ drops from $6$ to $5$ on $[4, 6]$ and from $5$ to $2$ on $[6, 8]$.
+- **Check:** on $[2, 6]$, $\frac{\Delta y / \Delta t}{\Delta x / \Delta t} = \frac{5/4}{1/4} = 5$ ✓.
+
+**Example D (estimating rates at one instant).** The ball of PC.8.2 follows $x = 50\sqrt{3}\,t$, $y = 4 + 50t - 16t^2$ (feet, seconds). Estimate its horizontal and vertical rates and the slope of its path at $t = 2$, using $[1.9, 2.1]$.
+- **Horizontal:** $x$ is linear, so its rate is always $50\sqrt{3} \approx 86.6$ ft/s.
+- **Vertical:** $y(2.1) = 38.44$ and $y(1.9) = 41.24$, so $\frac{38.44 - 41.24}{0.2} = -14$ ft/s — the ball is falling.
+- **Slope:** $\frac{-14}{86.6} \approx -0.162$: at $t = 2$ the path slopes gently downward.
+- **Check:** a smaller interval, $[1.99, 2.01]$, also gives $-14$ ft/s (for a quadratic, a centered interval gives the same value every time) ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading direction from the shape alone.** The same curve can be traced either way. Left or right comes from whether $x(t)$ increases or decreases, not from the picture without arrows.
+- **Dividing by $\Delta t$ for the slope.** The slope of the path is $\frac{\Delta y}{\Delta x}$; $\frac{\Delta y}{\Delta t}$ is a vertical speed with time units.
+- **Treating an average as "the whole time".** A positive $\frac{\Delta x}{\Delta t}$ on $[0, 5]$ does not mean the particle moved right throughout — in Example A it moved left for the first two seconds.
+- **Subtracting in different orders.** Use $t_2$ minus $t_1$ in the numerator and denominator of every rate.
+[/box]
+
+Section 4. **Practice**
+
+Give rates with units where the problem has them.
+(a) A particle moves by $x(t) = 3 - t^2$, $y(t) = t^2 - 2t$, $-2 \le t \le 3$. On which intervals does it move right, left, up and down? Give each combined direction.
+(b) For the particle in (a), find $\frac{\Delta x}{\Delta t}$, $\frac{\Delta y}{\Delta t}$ and $\frac{\Delta y}{\Delta x}$ over $[0, 2]$ and over $[1, 3]$.
+(c) A robot's position (meters) is recorded each second. Find (i) the average horizontal rate on $[0, 4]$, (ii) the average vertical rate on $[1, 4]$, (iii) $\frac{\Delta y}{\Delta x}$ on $[0, 2]$, and (iv) the one-second intervals on which the robot ended lower than it started.
+
+| $t$ (s) | $0$ | $1$ | $2$ | $3$ | $4$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $x(t)$ (m) | $-2$ | $0$ | $3$ | $5$ | $6$ |
+| $y(t)$ (m) | $5$ | $3$ | $2$ | $2$ | $4$ |
+
+(d) A particle moves by $x(t) = 4\cos t$, $y(t) = 4\sin t$, $0 \le t \le 2\pi$. When does it move left? When does it move down?
+(e) For $x(t) = t^3 - 3t$, $y(t) = t^2 + 1$, estimate $\frac{\Delta x}{\Delta t}$ and $\frac{\Delta y}{\Delta t}$ at $t = 1$ using $[0.9, 1.1]$. Describe the motion at that instant.
+(f) Over an interval $[a, b]$, a particle has $\frac{\Delta x}{\Delta t} = -3$ and $\frac{\Delta y}{\Delta t} = 6$. Find $\frac{\Delta y}{\Delta x}$ and describe the net motion.
+(g) A seabird leaves a cliff with position $x(t) = 4t$, $y(t) = 30 + 6t - t^2$, in meters, $t$ seconds later. (i) Find its average vertical rate on $[0, 3]$ and on $[3, 6]$. (ii) When is it rising? (iii) Find the slope of the secant line of its path on $[0, 3]$.
+(h) True or false: if $\frac{\Delta x}{\Delta t} = 0$ over $[a, b]$, the particle did not move left or right during that time. Explain using the particle in (a) on $[-2, 2]$.
+
+Answer Key
+
+4. (a) $x(t) = 3 - t^2$ increases for $t < 0$ and decreases for $t > 0$: right on $(-2, 0)$, left on $(0, 3)$. $y(t) = (t - 1)^2 - 1$ decreases for $t < 1$ and increases for $t > 1$: down on $(-2, 1)$, up on $(1, 3)$. **Combined:** right and down on $(-2, 0)$; left and down on $(0, 1)$; left and up on $(1, 3)$.
+  (b) $[0, 2]$: positions $(3, 0)$ and $(-1, 0)$; $\frac{\Delta x}{\Delta t} = \frac{-4}{2} = -2$, $\frac{\Delta y}{\Delta t} = 0$, $\frac{\Delta y}{\Delta x} = \frac{0}{-4} = 0$. $[1, 3]$: positions $(2, -1)$ and $(-6, 3)$; $\frac{\Delta x}{\Delta t} = \frac{-8}{2} = -4$, $\frac{\Delta y}{\Delta t} = \frac{4}{2} = 2$, $\frac{\Delta y}{\Delta x} = \frac{4}{-8} = -\frac{1}{2}$.
+  (c) (i) $\frac{6 - (-2)}{4} = 2$ m/s. (ii) $\frac{4 - 3}{3} = \frac{1}{3}$ m/s. (iii) $\frac{2 - 5}{3 - (-2)} = -\frac{3}{5}$. (iv) $y$ drops on $[0, 1]$ ($5 \to 3$) and $[1, 2]$ ($3 \to 2$); it is unchanged on $[2, 3]$ and rises on $[3, 4]$. **Answer:** $[0, 1]$ and $[1, 2]$.
+  (d) $x = 4\cos t$ decreases on $(0, \pi)$: **left** for $0 < t < \pi$ (right for $\pi < t < 2\pi$). $y = 4\sin t$ decreases on $\left(\frac{\pi}{2}, \frac{3\pi}{2}\right)$: **down** for $\frac{\pi}{2} < t < \frac{3\pi}{2}$.
+  (e) $x(1.1) = -1.969$ and $x(0.9) = -1.971$: $\frac{\Delta x}{\Delta t} \approx \frac{0.002}{0.2} = 0.01$. $y(1.1) = 2.21$ and $y(0.9) = 1.81$: $\frac{\Delta y}{\Delta t} \approx \frac{0.4}{0.2} = 2$. **Answer:** the horizontal rate is about $0$ while the vertical rate is about $2$ — at $t = 1$ the particle is moving almost straight up (it is at a left-most point: $x$ falls before $t = 1$ and rises after).
+  (f) $\frac{\Delta y}{\Delta x} = \frac{6}{-3} = -2$. Net motion: left and up, $2$ units up for each unit left; the secant line has slope $-2$.
+  (g) (i) $y(0) = 30$, $y(3) = 39$, $y(6) = 30$: $\frac{39 - 30}{3} = 3$ m/s on $[0, 3]$ and $\frac{30 - 39}{3} = -3$ m/s on $[3, 6]$. (ii) $y = 39 - (t - 3)^2$ increases for $0 < t < 3$: rising for the first $3$ seconds. (iii) $x(0) = 0$, $x(3) = 12$: $\frac{9}{12} = 0.75$.
+  (h) **False.** For the particle in (a), $x(-2) = 3 - 4 = -1$ and $x(2) = -1$, so $\frac{\Delta x}{\Delta t} = \frac{0}{4} = 0$ on $[-2, 2]$. But it moved right on $(-2, 0)$, out to $x = 3$ at $t = 0$, and then left on $(0, 2)$, back to $x = -1$. A zero average only says the particle ended at its starting $x$-coordinate.

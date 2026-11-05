@@ -1,0 +1,113 @@
+CA.10.1 — Sequences
+Calculus BC · Unit 10: Infinite Sequences and Series · Demana-Calc §9.1 · Stewart-ET §11.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.10.1, map: calculus-bc, unit: 10, title: Sequences, sources: Demana-Calc §9.1 (pp. 439–444); Stewart-ET §11.1 (pp. 724–732), standards: AP Calculus BC 10.1, prereqs: CA.1.11; A2.9.1, next: CA.10.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **sequence** $\{a_n\}$ is a list of numbers written in a definite order: $a_1, a_2, a_3, \dots, a_n, \dots$. Each number is a **term**, and $a_n$ is the **$n$th term**. Unless a problem says otherwise, $n$ starts at $1$.
+
+A sequence is a function whose domain is the positive integers, so its **graph** is a set of separate dots $(n, a_n)$, not a connected curve.
+
+A sequence is defined **explicitly** when $a_n$ is a formula in $n$, and **recursively** when the first term (or terms) is given and a rule builds each term from the ones before it.
+
+An **arithmetic sequence** adds the same **common difference** $d$ each time, $a_n = a_{n-1} + d$. A **geometric sequence** multiplies by the same nonzero **common ratio** $r$ each time, $a_n = r \cdot a_{n-1}$.
+
+A sequence **converges** to the **limit** $L$, written $\lim\limits_{n \to \infty} a_n = L$, when its terms get as close to $L$ as we like once $n$ is large enough. A sequence that does not converge **diverges**: its terms may grow without bound (we write $\lim a_n = \infty$ and say it *diverges to infinity*) or keep bouncing between values.
+[/box]
+
+[box: Key idea]
+A sequence's first terms say nothing about its limit; only its long-run behavior counts. Demana states it exactly: **Definition (Limit).** Let $L$ be a real number. The sequence $\{a_n\}$ has limit $L$ as $n$ approaches $\infty$ if, given any positive number $\varepsilon$, there is a positive number $M$ such that for all $n > M$ we have $|a_n - L| < \varepsilon$.
+In practice we find the limit with the same tools we used for $\lim\limits_{x \to \infty} f(x)$:
+(1) **Algebra (Theorem 1, Properties of Limits).** The Sum, Difference, Product, Constant Multiple and Quotient Rules hold for sequences. For a fraction in $n$, divide the numerator and denominator by the highest power of $n$ in the denominator and use $\dfrac{1}{n^p} \to 0$ for $p > 0$.
+(2) **Use the matching function (Stewart Theorem 4).** If $\lim\limits_{x \to \infty} f(x) = L$ and $f(n) = a_n$ for every integer $n$, then $\lim\limits_{n \to \infty} a_n = L$. This is how l'Hôpital's Rule is used: on $f(x)$, never on $a_n$ itself.
+(3) **Squeeze (Theorem 2, The Sandwich Theorem for Sequences).** If $\lim a_n = \lim c_n = L$ and there is an integer $N$ for which $a_n \le b_n \le c_n$ for all $n > N$, then $\lim b_n = L$.
+(4) **Alternating signs (Theorem 3, Absolute Value Theorem).** If $\lim |a_n| = 0$, then $\lim a_n = 0$.
+Powers of a fixed number $r$ come up constantly (Stewart, result 9):
+$$\lim_{n \to \infty} r^n = 0 \text{ if } -1 < r < 1, \qquad \lim_{n \to \infty} r^n = 1 \text{ if } r = 1,$$
+and $\{r^n\}$ diverges for every other $r$ ($r \le -1$ or $r > 1$).
+[/box]
+
+[box gold: The Absolute Value Theorem only proves a limit of 0]
+If $|a_n| \to L$ with $L \ne 0$ and the signs alternate, the sequence **diverges**: its even terms head to $L$ and its odd terms to $-L$ (or the reverse). Check $\lim |a_n|$ first; only the answer $0$ lets you drop the sign.
+[/box]
+
+[box gray: Connections]
+Builds on CA.1.11 Limits at Infinity and Horizontal Asymptotes (end behavior of $f(x)$ as $x \to \infty$) and A2.9.1 Sequences: Explicit and Recursive Formulas.
+Leads to CA.10.2 Infinite Series and the nth-Term Test, where the sum of a series is the limit of its sequence of partial sums, and CA.10.3 Geometric Series, which rests on the limit of $r^n$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (an explicit sequence).** Write the first four terms of $a_n = \dfrac{3n^2 - 5}{2n^2 + n}$ and decide whether the sequence converges.
+- **Substitute $n = 1, 2, 3, 4$:**
+  $$a_1 = \frac{3 - 5}{2 + 1} = -\frac{2}{3}, \quad a_2 = \frac{12 - 5}{8 + 2} = \frac{7}{10}, \quad a_3 = \frac{27 - 5}{18 + 3} = \frac{22}{21}, \quad a_4 = \frac{48 - 5}{32 + 4} = \frac{43}{36}$$
+- **Divide by $n^2$, the highest power in the denominator:**
+  $$\lim_{n \to \infty} \frac{3n^2 - 5}{2n^2 + n} = \lim_{n \to \infty} \frac{3 - 5/n^2}{2 + 1/n} = \frac{3 - 0}{2 + 0} = \frac{3}{2}$$
+- **Conclusion:** the sequence converges to $\dfrac{3}{2}$.
+- **Check:** $a_{100} = \dfrac{29995}{20100} \approx 1.4923$, close to $1.5$ ✓
+
+**Example B (a recursive sequence and its graph).** Let $b_1 = 2$ and $b_n = \tfrac{1}{2} b_{n-1} + 3$ for $n \ge 2$. Find the first five terms, graph the sequence, and find its limit using the explicit formula $b_n = 6 - 4\left(\tfrac{1}{2}\right)^{n-1}$.
+- **Build each term from the one before:** $b_2 = \tfrac{1}{2}(2) + 3 = 4$, $b_3 = \tfrac{1}{2}(4) + 3 = 5$, $b_4 = 5.5$, $b_5 = 5.75$.
+- **Graph:** the dots climb toward the dashed line $y = 6$ but never reach it.
+
+[graph]
+x: 0 to 9
+y: 0 to 7
+size: small
+xlabel: $n$
+ylabel: $b_n$
+points (1, 2) (2, 4) (3, 5) (4, 5.5) (5, 5.75) (6, 5.875) (7, 5.9375) (8, 5.96875)
+y = 6 [gray, dashed, label: $y = 6$]
+[/graph]
+
+- **Check the explicit formula:** at $n = 1$ it gives $6 - 4 = 2$ ✓, and it obeys the rule:
+  $$\tfrac{1}{2}\left[6 - 4\left(\tfrac{1}{2}\right)^{n-2}\right] + 3 = 6 - 2\left(\tfrac{1}{2}\right)^{n-2} = 6 - 4\left(\tfrac{1}{2}\right)^{n-1} \checkmark$$
+- **Limit:** $\left(\tfrac{1}{2}\right)^{n-1} \to 0$ because $-1 < \tfrac{1}{2} < 1$, so $b_n \to 6 - 0 = 6$. The sequence converges to $6$.
+
+**Example C (l'Hôpital's Rule through the matching function).** Does $a_n = \dfrac{n^2}{e^n}$ converge?
+- **Form:** numerator and denominator both grow without bound, so this is $\dfrac{\infty}{\infty}$. Work with $f(x) = \dfrac{x^2}{e^x}$, which matches $a_n$ at every integer.
+- **Apply l'Hôpital's Rule twice:**
+  $$\lim_{x \to \infty} \frac{x^2}{e^x} = \lim_{x \to \infty} \frac{2x}{e^x} = \lim_{x \to \infty} \frac{2}{e^x} = 0$$
+- **Conclusion (Theorem 4):** $\lim\limits_{n \to \infty} a_n = 0$; the sequence converges to $0$.
+- **Check:** $a_{10} = 100/e^{10} \approx 0.0045$ and $a_{20} = 400/e^{20} \approx 8.2 \times 10^{-7}$ ✓
+
+**Example D (alternating signs: one converges, one diverges).** Decide whether each sequence converges: $c_n = (-1)^{n+1} \dfrac{5}{\sqrt{n}}$ and $d_n = (-1)^n \dfrac{2n}{n + 3}$.
+- **$c_n$:** $|c_n| = \dfrac{5}{\sqrt{n}} \to 0$, so by the Absolute Value Theorem $c_n \to 0$. It converges to $0$.
+- **$d_n$:** $|d_n| = \dfrac{2n}{n + 3} \to 2$, not $0$. The even terms approach $2$ and the odd terms approach $-2$, so $d_n$ never settles. It diverges.
+- **Check:** $d_{99} = -\dfrac{198}{102} \approx -1.94$ and $d_{100} = \dfrac{200}{103} \approx 1.94$ — the terms keep jumping between values near $-2$ and $2$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Guessing the limit from the first few terms.** A sequence can wander before it settles (Example A starts negative and ends near $1.5$). Decide with algebra, a theorem, or an explicit formula.
+- **Using l'Hôpital's Rule on $a_n$ itself.** $a_n$ is defined only at integers, so it has no derivative. Differentiate the matching function $f(x)$, then use Theorem 4 to bring the limit back to the sequence.
+- **Dropping the sign when $|a_n|$ does not go to 0.** The Absolute Value Theorem needs $\lim |a_n| = 0$. In $(-1)^n \dfrac{2n}{n + 3}$ the size goes to $2$, so the sequence diverges.
+- **Thinking every $r^n$ converges.** Only $-1 < r \le 1$ works. $(-1)^n$ alternates $-1, 1, -1, \dots$ and $(-1.2)^n$ grows in size; both diverge.
+[/box]
+
+Section 4. **Practice**
+
+For (a) and (b), write the requested terms. For (c)–(g), decide whether each sequence converges or diverges, and give the limit of each one that converges.
+(a) $a_n = \dfrac{n - 1}{n^2 + 1}$: the first four terms and $a_{10}$.
+(b) $u_1 = 3$ and $u_n = 2u_{n-1} - 1$ for $n \ge 2$: the first five terms. Then show that $u_n = 2^n + 1$ fits the rule and decide whether $\{u_n\}$ converges.
+(c) $a_n = \dfrac{5n - 2n^3}{4n^3 + 7}$
+(d) $a_n = \dfrac{\sqrt{9n^2 + 1}}{2n - 5}$
+(e) $a_n = \dfrac{n + \sin n}{2n}$
+(f) $a_n = \dfrac{(\ln n)^2}{n}$
+(g) $a_n = 3(-0.9)^n$ and $b_n = (-1)^n \dfrac{4n^2}{n^2 + 1}$
+(h) A pond holds $1000$ fish in year $1$. Each year $30\%$ of the fish are caught and $600$ young fish are added, so $P_n = 0.7P_{n-1} + 600$. Find $P_2$ and $P_3$, show that $P_n = 2000 - 1000(0.7)^{n-1}$ gives the same three values, and find $\lim\limits_{n \to \infty} P_n$. What does the limit mean for the pond?
+
+Answer Key
+
+4. (a) $a_1 = \dfrac{0}{2} = 0$, $a_2 = \dfrac{1}{5}$, $a_3 = \dfrac{2}{10} = \dfrac{1}{5}$, $a_4 = \dfrac{3}{17}$, $a_{10} = \dfrac{9}{101}$.
+  (b) $u_2 = 2(3) - 1 = 5$, $u_3 = 9$, $u_4 = 17$, $u_5 = 33$. The formula gives $u_1 = 2 + 1 = 3$ ✓ and $2(2^{n-1} + 1) - 1 = 2^n + 1$ ✓. Since $2^n \to \infty$, **Answer:** $\{u_n\}$ diverges to $\infty$.
+  (c) Divide by $n^3$: $\dfrac{5/n^2 - 2}{4 + 7/n^3} \to \dfrac{-2}{4}$. **Answer:** converges to $-\dfrac{1}{2}$.
+  (d) Divide by $n$ (for $n > 0$, $\sqrt{9n^2 + 1}/n = \sqrt{9 + 1/n^2}$): $\dfrac{\sqrt{9 + 1/n^2}}{2 - 5/n} \to \dfrac{3}{2}$. **Answer:** converges to $\dfrac{3}{2}$.
+  (e) Since $-1 \le \sin n \le 1$, $\dfrac{n - 1}{2n} \le a_n \le \dfrac{n + 1}{2n}$, and both outer sequences go to $\dfrac{1}{2}$. **Answer:** by the Sandwich Theorem, converges to $\dfrac{1}{2}$.
+  (f) Use $f(x) = \dfrac{(\ln x)^2}{x}$, an $\dfrac{\infty}{\infty}$ form. l'Hôpital's Rule twice:
+  $$\lim_{x \to \infty} \frac{(\ln x)^2}{x} = \lim_{x \to \infty} \frac{2 \ln x \cdot (1/x)}{1} = \lim_{x \to \infty} \frac{2 \ln x}{x} = \lim_{x \to \infty} \frac{2/x}{1} = 0$$
+  **Answer:** by Theorem 4, converges to $0$.
+  (g) $-1 < -0.9 < 1$, so $(-0.9)^n \to 0$ and $a_n \to 0$: **converges to $0$**. For $b_n$, $|b_n| = \dfrac{4n^2}{n^2 + 1} \to 4 \ne 0$; even terms approach $4$ and odd terms approach $-4$, so $b_n$ **diverges**.
+  (h) $P_2 = 0.7(1000) + 600 = 1300$ and $P_3 = 0.7(1300) + 600 = 1510$. The formula gives $2000 - 1000 = 1000$, $2000 - 700 = 1300$, $2000 - 490 = 1510$ ✓. Since $(0.7)^{n-1} \to 0$, **Answer:** $\lim P_n = 2000$; in the long run the pond holds about $2000$ fish, the level at which the $600$ added fish exactly replace the $30\%$ caught ($0.3 \times 2000 = 600$).

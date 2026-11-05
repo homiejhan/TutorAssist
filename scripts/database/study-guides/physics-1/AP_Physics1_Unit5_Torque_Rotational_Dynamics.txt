@@ -1,0 +1,333 @@
+AP Physics 1 — Unit 5: Torque and Rotational Dynamics
+A complete topic-by-topic study guide · rotational kinematics · linear and angular motion · torque · rotational inertia · rotational equilibrium · rotational second law · Unit 5 of 8 · 10–15% of the exam · worked examples, try-it-yourself problems, and an answer key
+[settings density: normal, spacing: none, part-spacing: none, nameline: off, keep: off]
+[meta course: AP Physics 1, ced unit: 5, map unit: 6, topics: 5.1; 5.2; 5.3; 5.4; 5.5; 5.6, lessons: P1.5.1–P1.5.6, version: 1]
+
+Section 1. **5.1 Rotational Kinematics**
+
+[box: Core idea]
+A **rigid object** keeps its shape while it turns about a fixed line, the **axis of rotation**. Every point of it turns through the same angle in the same time, so three quantities describe the whole object:
+- the **angular displacement** $\Delta\theta$, the change in the angle a line painted on the object makes with a fixed direction, measured in **radians** (one full turn, or revolution, is $2\pi$ rad $= 360^\circ$);
+- the **angular velocity** $\omega$ (omega), how fast the angle changes, in rad/s;
+- the **angular acceleration** $\alpha$ (alpha), how fast $\omega$ changes, in rad/s².
+Rotation then works exactly like motion along a line: $\theta$ plays the part of $x$, $\omega$ the part of $v$, and $\alpha$ the part of $a$. Call counterclockwise positive and give every quantity a sign. When $\omega$ and $\alpha$ have the same sign the object spins faster; when they have opposite signs it spins slower.
+[/box]
+
+[box gold: Key equations]
+$$\omega = \frac{\Delta\theta}{\Delta t} \qquad \alpha = \frac{\Delta\omega}{\Delta t}$$
+When $\alpha$ is constant (as on the AP equation sheet):
+$$\omega = \omega_0 + \alpha t \qquad \theta = \theta_0 + \omega_0 t + \tfrac{1}{2}\alpha t^2 \qquad \omega^2 = \omega_0^2 + 2\alpha(\theta - \theta_0)$$
+Conversions: $1 \text{ rev} = 2\pi$ rad and $1 \text{ rpm} = \dfrac{2\pi}{60}$ rad/s (rpm = revolutions per minute).
+
+Graphs: the slope of a $\theta$–$t$ graph is $\omega$, the slope of an $\omega$–$t$ graph is $\alpha$, and the area under an $\omega$–$t$ graph is $\Delta\theta$.
+[/box]
+
+**Worked Example.** A motor spins a top up from rest, holds it steady, then lets it run down. The graph shows its angular velocity. Find (a) the angular acceleration in each stage and (b) the total angle it turns in the $8$ s, in radians and in revolutions.
+
+[graph]
+size: small
+x: 0 to 9
+y: 0 to 8
+xlabel: $t$ (s)
+ylabel: $\omega$ (rad/s)
+polygon (0, 0) (3, 6) (5, 6) (8, 0) [navy]
+[/graph]
+
+- **(a) Slopes give $\alpha$:** $0$–$3$ s: $\dfrac{6 - 0}{3} = 2.0$ rad/s²; $3$–$5$ s: $0$; $5$–$8$ s: $\dfrac{0 - 6}{3} = -2.0$ rad/s² (opposite to $\omega$, so slowing down).
+- **(b) Area gives $\Delta\theta$:** triangle $+$ rectangle $+$ triangle:
+  $$\Delta\theta = \tfrac{1}{2}(3)(6) + (2)(6) + \tfrac{1}{2}(3)(6) = 9 + 12 + 9 = 30 \text{ rad} = \frac{30}{2\pi} \approx 4.77 \text{ rev}$$
+- **Check** the first stage with a constant-$\alpha$ equation: from rest, $\Delta\theta = \tfrac{1}{2}\alpha t^2 = \tfrac{1}{2}(2.0)(3)^2 = 9$ rad ✓ and $\omega = \alpha t = 6.0$ rad/s ✓.
+
+**Try It Yourself.** A ceiling fan spinning at $240$ rpm is switched off and slows down at a constant rate, stopping in $12$ s.
+(a) Find its angular acceleration.
+(b) How many revolutions does it turn while stopping?
+(c) What is its angular velocity $6.0$ s after it is switched off?
+
+Section 2. **5.2 Connecting Linear and Rotational Motion**
+
+[box: Core idea]
+A point on a turning rigid object moves in a circle around the axis. Its **radius** $r$ is its perpendicular distance from the axis. Every point shares the same $\omega$, but a point farther out covers a longer arc in the same time, so its *linear* quantities grow in proportion to $r$:
+- the **arc length** $s$, the distance it travels along its circle;
+- the **tangential velocity** $v$, its velocity along the circle (perpendicular to the radius);
+- the **tangential acceleration** $a_T$, the rate at which its speed changes (also along the circle).
+The point also has a **centripetal acceleration** $a_c$ pointing toward the axis whenever the object turns, because its velocity keeps changing direction. When the object speeds up, $a_T$ and $a_c$ are at right angles.
+
+A belt or chain that does not slip moves at one speed along its whole length, so two wheels joined by a belt share the *rim speed* $v$, not $\omega$.
+[/box]
+
+[box gold: Key equations]
+Angles in radians only (convert rpm and rev first):
+$$s = r\Delta\theta \qquad v = r\omega \qquad a_T = r\alpha$$
+$$a_c = \frac{v^2}{r} = \omega^2 r \qquad a = \sqrt{a_T^2 + a_c^2} \qquad \text{belt: } r_1\omega_1 = r_2\omega_2$$
+[/box]
+
+**Worked Example.** A potter's wheel of radius $0.40$ m starts from rest and turns counterclockwise with a constant angular acceleration of $2.5$ rad/s². For a lump of clay stuck to the rim, find at $t = 1.0$ s (a) its speed, (b) its tangential, centripetal and total acceleration, and (c) the arc length it has traveled. The figure shows the clay at P, with the acceleration arrows drawn to scale with each other.
+
+[figure]
+size: 2.3in
+circle O radius 3 [dashed]
+point P (0, 3)
+vector (0, 3) to (0, 0.5) [red, label: $\vec a_c$]
+vector (0, 3) to (-1, 3) [green, label: $\vec a_T$]
+vector (0, 3) to (-1, 0.5) [purple, dashed, label: $\vec a$]
+[/figure]
+
+- **Rotational quantities first** (the same for every point): $\omega = \alpha t = (2.5)(1.0) = 2.5$ rad/s and $\Delta\theta = \tfrac{1}{2}\alpha t^2 = 1.25$ rad.
+- **(a) Speed:** $v = r\omega = (0.40)(2.5) = 1.0$ m/s
+- **(b) Accelerations:** $a_T = r\alpha = (0.40)(2.5) = 1.0$ m/s² along the rim; $a_c = \omega^2 r = (2.5)^2(0.40) = 2.5$ m/s² toward the axis; together $a = \sqrt{1.0^2 + 2.5^2} \approx 2.69$ m/s².
+- **(c) Arc length:** $s = r\Delta\theta = (0.40)(1.25) = 0.50$ m
+- **Check:** $a_c = \dfrac{v^2}{r} = \dfrac{1.0^2}{0.40} = 2.5$ m/s² ✓, and $s = \tfrac{1}{2}a_T t^2 = \tfrac{1}{2}(1.0)(1.0)^2 = 0.50$ m ✓.
+
+**Try It Yourself.** A motor pulley of radius $0.050$ m spins at $120$ rad/s. A belt that does not slip joins it to a second pulley of radius $0.20$ m.
+(a) Find the belt's speed and the second pulley's angular velocity.
+(b) Find the centripetal acceleration of a point on the rim of the second pulley.
+
+Section 3. **5.3 Torque**
+
+[box: Core idea]
+**Torque** $\tau$ (tau) measures how strongly a force tends to turn an object about an axis, or **pivot**. A door turns most easily if you push hard, far from the hinges, and straight into the door; torque captures all three.
+- The **position vector** $\vec r$ runs from the axis to the point where the force acts.
+- The **line of action** is the line through the force arrow, extended both ways.
+- The **lever arm** $r_\perp$ is the perpendicular distance from the axis to the line of action.
+A force whose line of action passes through the axis has $r_\perp = 0$ and exerts **no torque**, however large it is.
+
+A torque is positive if the force, acting alone, would turn the object counterclockwise, and negative if clockwise. The **net torque** $\Sigma\tau$ adds the signed torques, all about the same axis.
+
+Torque problems use an **extended force diagram**: draw the object itself (not a dot), with each force arrow starting where that force acts.
+[/box]
+
+[box gold: Key equations]
+$$\tau = r_\perp F = rF\sin\theta \qquad \Sigma\tau = \tau_1 + \tau_2 + \cdots \text{ (one axis, with signs)}$$
+$\theta$ is the angle between $\vec r$ and $\vec F$, not the angle the force makes with the ground. Torque is measured in N·m.
+[/box]
+
+**Worked Example.** A $3.0$ m board is hinged at its left end. Four forces act on it, as in the extended force diagram: $40$ N up at $1.0$ m from the hinge, $25$ N down at $2.0$ m, $20$ N at the right end pointing $30^\circ$ above the board, and the hinge's own force at the axis. Find the net torque about the hinge.
+
+[diagram]
+size: medium
+bar from (0, 0) to (3, 0) pivot at 0
+force on bar at 1 up length 1.6 label $40$ N
+force on bar at 2 down length 1.0 label $25$ N
+force on bar at 3 dir 30 length 0.8 label $20$ N [lever arm: $r_\perp$]
+[/diagram]
+
+- **$40$ N at $1.0$ m, up:** turns the board counterclockwise: $+(1.0)(40) = +40$ N·m
+- **$25$ N at $2.0$ m, down:** clockwise: $-(2.0)(25) = -50$ N·m
+- **$20$ N at $3.0$ m:** $\theta = 30^\circ$ and it tilts upward, so counterclockwise: $+(3.0)(20)\sin 30^\circ = +30$ N·m. Its lever arm, drawn in the picture, is $r_\perp = 3.0\sin 30^\circ = 1.5$ m.
+- **Hinge force:** acts at the axis ($r = 0$): $0$ N·m
+- **Net:** $\Sigma\tau = 40 - 50 + 30 + 0 = +20$ N·m, so the board starts to turn counterclockwise.
+- **Check** the $20$ N force by components: only its vertical part, $20\sin 30^\circ = 10$ N, turns the board, and $(3.0)(10) = 30$ N·m ✓. Its horizontal part points through the axis and exerts no torque ✓.
+
+**Try It Yourself.** A $2.0$ m bar is pivoted at its center O. Three forces act on it: $30$ N straight down at the left end, $50$ N straight down $0.80$ m to the right of O, and $40$ N at the right end pulling $60^\circ$ above the bar, as shown.
+
+[diagram]
+size: small
+bar from (0, 0) to (2, 0) pivot at 1
+force on bar at 0 down length 0.6 label $30$ N
+force on bar at 1.8 down length 1.0 label $50$ N
+force on bar at 2 dir 60 length 0.8 label $40$ N
+[/diagram]
+
+(a) Find the torque of each force about O and the net torque. Which way does the bar start to turn?
+(b) Find the lever arm of the $40$ N force.
+
+Section 4. **5.4 Rotational Inertia**
+
+[box: Core idea]
+**Inertia** is resistance to a change in motion; for motion in a line it is the mass. **Rotational inertia** $I$ is an object's resistance to a change in its *rotation* about a given axis. (Many books call it the *moment of inertia*.)
+
+A bit of mass far from the axis must move faster for the same $\omega$ ($v = r\omega$), so it is harder to start or stop. Each bit of mass $m$ at distance $r$ from the axis contributes $mr^2$. So $I$ depends on how much mass there is **and on how that mass is spread out** about the axis: the same object has a different $I$ about a different axis.
+
+A **point mass** has all of its mass at one distance $r$. The axis through the **center of mass** (cm) gives the smallest $I$ for its direction; the **parallel-axis theorem** finds $I$ about a parallel axis a distance $d$ away.
+[/box]
+
+[box gold: Key equations]
+$$I = \Sigma m r^2 \qquad I' = I_{cm} + Md^2 \qquad \text{(units: kg·m}^2\text{)}$$
+Standard results for uniform objects (a problem states the one it needs):
+
+| Object and axis | $I$ |
+|:---|:---:|
+| Thin hoop, central axis | $MR^2$ |
+| Solid disk or cylinder, central axis | $\tfrac{1}{2}MR^2$ |
+| Solid sphere, through its center | $\tfrac{2}{5}MR^2$ |
+| Thin rod of length $L$, through its center / through one end | $\tfrac{1}{12}ML^2$ / $\tfrac{1}{3}ML^2$ |
+[/box]
+
+**Worked Example.** Two $2.0$ kg balls are fixed to the ends of a light $1.0$ m rod (its mass is negligible). Find the rotational inertia about an axis perpendicular to the rod (a) through its center and (b) through one end. (c) Check (b) with the parallel-axis theorem.
+
+[diagram]
+size: small
+title: (a) axis at the center
+bar from (0, 0) to (4, 0)
+ball A radius 0.3 at (0, 0) [label: $m$]
+ball B radius 0.3 at (4, 0) [label: $m$]
+point M (2, -1.2) [hidden]
+point N (2, 1.2) [hidden]
+segment M N [dashed]
+[/diagram]
+
+[diagram]
+size: small
+title: (b) axis at one end
+bar from (0, 0) to (4, 0)
+ball A radius 0.3 at (0, 0) [label: $m$]
+ball B radius 0.3 at (4, 0) [label: $m$]
+point M (0, -1.2) [hidden]
+point N (0, 1.2) [hidden]
+segment M N [dashed]
+[/diagram]
+
+- **(a) Center axis:** each ball is $0.50$ m from the axis: $I = (2.0)(0.50)^2 + (2.0)(0.50)^2 = 1.0$ kg·m²
+- **(b) End axis:** one ball sits on the axis ($r = 0$), the other is $1.0$ m away: $I = (2.0)(0)^2 + (2.0)(1.0)^2 = 2.0$ kg·m²
+- **(c) Check:** $I_{cm} = 1.0$ kg·m², $M = 4.0$ kg and $d = 0.50$ m, so $I' = 1.0 + (4.0)(0.50)^2 = 2.0$ kg·m² ✓. The same masses about a different axis have twice the rotational inertia.
+
+**Try It Yourself.**
+(a) Three point masses sit on a light rod along the $x$-axis: $2.0$ kg at $x = 0$, $1.0$ kg at $x = 0.40$ m and $3.0$ kg at $x = 0.80$ m. Find $I$ about a perpendicular axis through $x = 0$, and about one through $x = 0.40$ m.
+(b) A uniform rod of mass $2.0$ kg and length $1.5$ m turns about a perpendicular axis $0.25$ m from one end. Find its rotational inertia.
+
+Section 5. **5.5 Rotational Equilibrium and Newton's First Law in Rotational Form**
+
+[box: Core idea]
+**Newton's first law in rotational form:** when the net torque on an object is zero, its angular velocity does not change. It stays at rest, or it keeps spinning at the same rate. This is **rotational equilibrium**, $\Sigma\tau = 0$. No torque is needed to *keep* something spinning; a torque is needed only to *change* $\omega$.
+
+**Translational equilibrium** is $\Sigma F = 0$. An object in **static equilibrium** (at rest and staying at rest) has both. A seesaw can have zero net force and still tip, so you need both conditions.
+
+In equilibrium the net torque is zero about **every** axis, so you may choose the axis. Put it where an unknown force acts: that force has no lever arm and drops out. A uniform beam's weight acts at its middle.
+
+(1) Draw an extended force diagram, weights at the centers of mass.
+(2) Choose the axis at an unknown force; counterclockwise positive.
+(3) Solve $\Sigma\tau = 0$ about that axis.
+(4) Use $\Sigma F_x = 0$ and $\Sigma F_y = 0$ for the rest, and check with torques about a second axis.
+[/box]
+
+[box gold: Key equations]
+$$\Sigma F_x = 0 \qquad \Sigma F_y = 0 \qquad \Sigma\tau = 0 \text{ (about any axis)}$$
+A negative answer means that force points opposite to the way you drew it.
+[/box]
+
+**Worked Example.** A uniform $6.0$ m beam of mass $20$ kg rests on supports at its two ends. A $50$ kg crate sits $2.0$ m from the left end. Find both support forces. ($g = 9.8$ m/s²)
+
+[diagram]
+size: medium
+bar from (0, 0) to (6, 0)
+force on bar at 0 up length 1.7 label $F_L$
+force on bar at 6 up length 1.05 label $F_R$
+force on bar at 3 down length 0.78 label $196$ N
+force on bar at 2 down length 1.96 label $490$ N [push]
+[/diagram]
+
+- **Weights:** beam $(20)(9.8) = 196$ N at its middle ($3.0$ m); crate $(50)(9.8) = 490$ N at $2.0$ m.
+- **Axis at the left support** (removes $F_L$):
+  $$+F_R(6.0) - 196(3.0) - 490(2.0) = 0 \quad\Rightarrow\quad F_R = \frac{1568}{6.0} \approx 261 \text{ N}$$
+- **Forces:** $F_L + F_R = 196 + 490 = 686$ N, so $F_L \approx 686 - 261.3 = 425$ N.
+- **Check** about the right support: $-F_L(6.0) + 196(3.0) + 490(4.0) = -2548 + 588 + 1960 = 0$ ✓. The left support carries more because the crate is closer to it ✓.
+
+**Try It Yourself.** A uniform $5.0$ m plank of mass $15$ kg rests on two supports, one at its left end and one $4.0$ m from the left end, so $1.0$ m of plank sticks out past the right support. Use $g = 9.8$ m/s².
+(a) A $40$ kg painter stands $3.0$ m from the left end. Find both support forces.
+(b) The painter walks to the right. How far past the right support can she stand before the plank starts to tip? Can she reach the end of the plank?
+
+Section 6. **5.6 Newton's Second Law in Rotational Form**
+
+[box: Core idea]
+A net force gives a linear acceleration, $a = F_{net}/m$. In the same way a **net torque** gives an **angular acceleration**, and the rotational inertia resists it: twice the net torque gives twice the $\alpha$, and twice the $I$ gives half. When $\Sigma\tau = 0$ this becomes rotational equilibrium (5.5).
+
+A **massive pulley** is one whose rotational inertia is not negligible. It needs a net torque to speed up, so the rope tensions on its two sides must be *different*; their difference times the radius $R$ is the net torque. A rope that does not slip moves with the pulley's rim, so the rope's acceleration is $a = R\alpha$.
+
+(1) Draw a free-body diagram (FBD) for each block and an extended force diagram for the pulley.
+(2) Choose matching positive directions: the way the heavier block moves, and the way it turns the pulley.
+(3) Write $\Sigma F = ma$ for each block and $\Sigma\tau = I\alpha$ for the pulley.
+(4) Link them with $a = R\alpha$, solve, and check a limiting case.
+[/box]
+
+[box gold: Key equations]
+$$\alpha = \frac{\Sigma\tau}{I} = \frac{\tau_{net}}{I} \qquad \text{massive pulley: } (T_2 - T_1)R = I\alpha \qquad a = R\alpha$$
+In a lab, a graph of $\tau_{net}$ against $\alpha$ is a straight line through the origin whose slope is $I$.
+[/box]
+
+**Worked Example.** Blocks of $m_1 = 3.0$ kg and $m_2 = 5.0$ kg hang from a rope over a pulley that is a uniform disk of mass $2.0$ kg and radius $0.10$ m, on a frictionless axle. The rope does not slip. Find the acceleration, both tensions, and the pulley's angular acceleration. (The axle force and the pulley's weight act at the axis, so they exert no torque.)
+
+[diagram]
+size: small
+ceiling at y = 5
+pulley P radius 0.5 at (0, 4.2)
+hanging A below P length 2 [label: $m_1$]
+hanging B below P length 3 [label: $m_2$]
+[/diagram]
+
+[diagram]
+size: 1.1in
+fbd: on
+block A at (0, 0) [nolabel]
+force on A up length 1.08 label $T_1$
+force on A down length 0.88 label $m_1 g$
+text (0, -1.5) block 1
+[/diagram]
+
+[diagram]
+size: 1.1in
+fbd: on
+block B at (0, 0) [nolabel]
+force on B up length 1.14 label $T_2$
+force on B down length 1.47 label $m_2 g$
+text (0, -2.0) block 2
+[/diagram]
+
+[figure]
+size: 1.2in
+circle O radius 1 [nocenter]
+point O (0, 0) [nolabel]
+vector (-1, 0) to (-1, -1.5) [label: $T_1$]
+vector (1, 0) to (1, -1.6) [label: $T_2$]
+text (0, -2.3) pulley
+[/figure]
+
+- **Positive directions:** $m_2$ down, $m_1$ up, and the pulley turning the way $m_2$ pulls. $I = \tfrac{1}{2}(2.0)(0.10)^2 = 0.010$ kg·m², so $\dfrac{I}{R^2} = 1.0$ kg.
+- **Block 1:** $T_1 - m_1g = m_1a$. **Block 2:** $m_2g - T_2 = m_2a$. **Pulley:** $(T_2 - T_1)R = I\dfrac{a}{R}$, so $T_2 - T_1 = (1.0 \text{ kg})a$.
+- **Add all three:** $(m_2 - m_1)g = \left(m_1 + m_2 + \dfrac{I}{R^2}\right)a$:
+  $$a = \frac{(5.0 - 3.0)(9.8)}{3.0 + 5.0 + 1.0} \approx 2.18 \text{ m/s}^2 \qquad \alpha = \frac{a}{R} \approx 21.8 \text{ rad/s}^2$$
+- **Tensions:** $T_1 = m_1(g + a) = 3.0(11.98) \approx 35.9$ N and $T_2 = m_2(g - a) = 5.0(7.62) \approx 38.1$ N.
+- **Check:** $T_2 - T_1 \approx 2.18$ N $= (1.0 \text{ kg})(2.18 \text{ m/s}^2)$ ✓. With a massless pulley $a$ would be $\dfrac{2.0(9.8)}{8.0} = 2.45$ m/s²; the massive pulley slows the system, as it should ✓.
+
+**Try It Yourself.** A $1.0$ kg block hangs from a light string wrapped around a pulley that is a uniform disk of mass $4.0$ kg and radius $0.20$ m, on a frictionless axle. The block is released from rest. Use $g = 9.8$ m/s².
+(a) Find the block's acceleration.
+(b) Find the tension in the string.
+(c) Find the pulley's angular acceleration.
+
+Section 7. **Unit summary**
+
+| Quantity | Symbol | Equation | Units |
+|:---|:---:|:---|:---:|
+| Angular velocity | $\omega$ | $\omega = \Delta\theta / \Delta t$ | rad/s |
+| Angular acceleration | $\alpha$ | $\alpha = \Delta\omega / \Delta t$ | rad/s² |
+| Rotational kinematics (constant $\alpha$) | $\theta$, $\omega$ | $\omega = \omega_0 + \alpha t$; $\theta = \theta_0 + \omega_0 t + \tfrac{1}{2}\alpha t^2$; $\omega^2 = \omega_0^2 + 2\alpha(\theta - \theta_0)$ | rad, rad/s |
+| Arc length, tangential speed and acceleration | $s$, $v$, $a_T$ | $s = r\Delta\theta$, $v = r\omega$, $a_T = r\alpha$ | m, m/s, m/s² |
+| Centripetal acceleration | $a_c$ | $a_c = v^2/r = \omega^2 r$ | m/s² |
+| Torque | $\tau$ | $\tau = r_\perp F = rF\sin\theta$ | N·m |
+| Rotational inertia | $I$ | $I = \Sigma mr^2$ | kg·m² |
+| Parallel-axis theorem | $I'$ | $I' = I_{cm} + Md^2$ | kg·m² |
+| Equilibrium | — | $\Sigma\tau = 0$ (rotational), $\Sigma F = 0$ (translational) | — |
+| Newton's second law in rotational form | $\alpha$ | $\alpha = \Sigma\tau / I$ | rad/s² |
+
+> **Exam tips.**
+> - Torque questions ask for an **extended force diagram**: draw each force where it acts (weight at the center of mass). A dot free-body diagram loses the lever arms.
+> - Say which axis you chose and which sense is positive, keep every torque about that one axis, and choose the axis at an unknown force to remove it.
+> - Expect "what happens to $\alpha$ (or $I$, or $\tau$) if …" questions: answer with the proportion ($I \propto r^2$, $\alpha \propto \tau_{net}/I$) and one sentence of reasoning.
+> - With a massive pulley the two tensions differ, and a hanging block that accelerates downward has $T < mg$. Check your answer against the massless-pulley case.
+> - Lab questions: a graph of $\tau_{net}$ against $\alpha$ is linear with slope $I$; use the slope, not a single data point.
+
+Answer Key
+
+1. (a) Convert first: $\omega_0 = 240 \times \dfrac{2\pi}{60} = 8\pi \approx 25.1$ rad/s, and $\omega = 0$ at $t = 12$ s. **Answer:** $\alpha = \dfrac{0 - 8\pi}{12} = -\dfrac{2\pi}{3} \approx -2.09$ rad/s² (opposite to the rotation, so slowing down).
+  (b) $\Delta\theta = \tfrac{1}{2}(\omega_0 + \omega)t = \tfrac{1}{2}(8\pi + 0)(12) = 48\pi \approx 151$ rad. Check: $\omega_0 t + \tfrac{1}{2}\alpha t^2 = 96\pi - 48\pi = 48\pi$ ✓. **Answer:** $\dfrac{48\pi}{2\pi} = 24.0$ rev.
+  (c) $\omega = \omega_0 + \alpha t = 8\pi - \dfrac{2\pi}{3}(6.0) = 4\pi \approx 12.6$ rad/s ($120$ rpm) — halfway through the stop, half the starting angular velocity.
+2. (a) The belt moves with the motor pulley's rim: $v = r_1\omega_1 = (0.050)(120) = 6.00$ m/s. The same belt speed at the second rim gives $\omega_2 = \dfrac{v}{r_2} = \dfrac{6.00}{0.20} = 30.0$ rad/s. Check: the pulley $4$ times larger turns $4$ times slower ✓.
+  (b) $a_c = \omega_2^2 r_2 = (30.0)^2(0.20) = 180$ m/s². Check: $\dfrac{v^2}{r_2} = \dfrac{6.00^2}{0.20} = 180$ m/s² ✓
+3. (a) $30$ N at the left end, $1.0$ m from O, pushing down: counterclockwise, $\tau_1 = +(1.0)(30) = +30.0$ N·m. $50$ N, $0.80$ m right of O, down: clockwise, $\tau_2 = -(0.80)(50) = -40.0$ N·m. $40$ N at the right end: the angle between $\vec r$ (along the bar to the right) and $\vec F$ is $60^\circ$, and the force tilts upward, so $\tau_3 = +(1.0)(40)\sin 60^\circ \approx +34.6$ N·m. **Answer:** $\Sigma\tau = 30.0 - 40.0 + 34.6 \approx +24.6$ N·m; the bar starts to turn counterclockwise.
+  (b) $r_\perp = r\sin\theta = (1.0)\sin 60^\circ \approx 0.866$ m. Check: $(0.866)(40) \approx 34.6$ N·m ✓
+4. (a) About $x = 0$: $I = (2.0)(0)^2 + (1.0)(0.40)^2 + (3.0)(0.80)^2 = 0 + 0.16 + 1.92 = 2.08$ kg·m². About $x = 0.40$ m the distances are $0.40$, $0$ and $0.40$ m: $I = (2.0)(0.16) + 0 + (3.0)(0.16) = 0.800$ kg·m².
+  (b) $I_{cm} = \tfrac{1}{12}(2.0)(1.5)^2 = 0.375$ kg·m². The center is $0.75$ m from the end, so the axis is $d = 0.75 - 0.25 = 0.50$ m from the center. **Answer:** $I' = 0.375 + (2.0)(0.50)^2 = 0.875$ kg·m².
+5. (a) Weights: plank $(15)(9.8) = 147$ N at $2.5$ m; painter $(40)(9.8) = 392$ N at $3.0$ m. Axis at the left support: $+F_2(4.0) - 147(2.5) - 392(3.0) = 0$, so $F_2 = \dfrac{1543.5}{4.0} \approx 386$ N. Then $F_1 = 147 + 392 - 385.9 \approx 153$ N. Check about the right support: $-153.1(4.0) + 147(1.5) + 392(1.0) = -612.5 + 220.5 + 392 = 0$ ✓
+  (b) The plank is about to tip about the right support when $F_1$ reaches $0$. About that support the plank's weight ($1.5$ m to the left) must balance the painter at distance $d$ to the right: $147(1.5) = 392\,d$, so $d \approx 0.563$ m. **Answer:** she can stand up to $0.563$ m past the right support ($4.56$ m from the left end); the end is $1.0$ m past it, so she cannot reach the end.
+6. (a) $I = \tfrac{1}{2}(4.0)(0.20)^2 = 0.080$ kg·m², so $\dfrac{I}{R^2} = 2.0$ kg. Block (down positive): $mg - T = ma$. Pulley: $TR = I\dfrac{a}{R}$, so $T = (2.0 \text{ kg})a$. Adding: $mg = (m + 2.0)a$. **Answer:** $a = \dfrac{(1.0)(9.8)}{3.0} \approx 3.27$ m/s².
+  (b) $T = (2.0)(3.27) \approx 6.53$ N. Check: $mg - T = 9.8 - 6.53 = 3.27$ N $= (1.0)(3.27)$ ✓, and $T < mg$ as it must be for a block speeding up downward ✓.
+  (c) $\alpha = \dfrac{a}{R} = \dfrac{3.27}{0.20} \approx 16.3$ rad/s². Check: $\dfrac{TR}{I} = \dfrac{(6.53)(0.20)}{0.080} \approx 16.3$ rad/s² ✓

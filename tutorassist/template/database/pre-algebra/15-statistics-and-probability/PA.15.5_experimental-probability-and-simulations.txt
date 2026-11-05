@@ -1,0 +1,97 @@
+PA.15.5 — Experimental Probability and Simulations
+Pre-Algebra · Unit 15: Statistics and Probability · Holt-A1 §10-5 · Holt-A1 §10-5 Lab: Simulations
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.15.5, map: pre-algebra, unit: 15, title: Experimental Probability and Simulations, sources: Holt-A1 §10-5 (pp. 727–729); Holt-A1 §10-5 Probability Lab Simulations (p. 726); Holt-A1 §10-6 (p. 735) for the experimental-versus-theoretical table, standards: TEKS 7.6C; TEKS 7.6D; TEKS 7.6I; CCSS 7.SP.C.6; CCSS 7.SP.C.7b; CCSS 7.SP.C.8c, prereqs: PA.15.4; PA.5.3, next: PA.15.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **experiment** is an activity involving chance, and "each repetition or observation of an experiment is a **trial**." The theoretical probability of PA.15.4 is worked out by counting equally likely outcomes before anything happens. The **experimental probability** of an event is found by actually doing the experiment: it "is the ratio of the number of times the event occurs to the number of trials." Because it is the fraction of the trials in which the event happened, it is also called the **relative frequency** of the event (the map's term; Holt says only *experimental probability*). A **prediction** "is an estimate or guess about something that has not yet happened," made by applying a probability to a number of future trials. A **simulation** is a stand-in experiment: "a simulation can be used to model an experiment that would be difficult or inconvenient to actually perform" (Holt's Lab), using coins, number cubes, spinners or random numbers whose chances match the real situation.
+[/box]
+
+[box: Key idea]
+Experimental probability answers "how often did it happen?"; theoretical probability answers "how often should it happen?" The two usually differ a little, and "the more trials performed, the more accurate the estimate is likely to be" — experimental results drift toward the theoretical value as the trials pile up.
+$$\text{experimental probability} = \frac{\text{number of times the event occurs}}{\text{number of trials}}$$
+(1) **Count the trials** — every repetition, including the ones where the event did not happen. In a results table, the number of trials is the total of all the frequencies.
+(2) **Count the times the event occurred** and write the ratio; simplify, or convert to a decimal or percent.
+(3) **Compare** with the theoretical probability when the outcomes are equally likely; when they are not (a thumbtack, a free throw, a defective part), the experimental probability is the only one you can get.
+(4) **Predict** by multiplying: expected number $=$ probability $\times$ number of future trials. It is a proportion — if the event happened in $796$ of $800$ trials, expect it in about $\frac{796}{800}$ of the next $2400$.
+(5) **Simulate** when the real experiment is slow or costly: pick a random device whose outcomes are as likely as the real ones (a fair coin for a $50\%$ event, a number cube for six equally likely prizes); say what each outcome stands for and what one trial is; run many trials, record them, and use the results as experimental probabilities.
+[/box]
+
+[box gold: The denominator is the number of trials, not the number of successes]
+If a spinner landed on red $7$ times, blue $8$ times and green $5$ times, there were $7 + 8 + 5 = 20$ trials, and $P(\text{blue}) = \frac{8}{20}$, not $\frac{8}{7}$ or $\frac{8}{15}$. Add up the whole table first.
+[/box]
+
+[box gray: Connections]
+Builds on PA.15.4 Simple Probability (the theoretical value we compare against) and PA.5.3 Solving Proportions (a prediction is a proportion). Leads to PA.15.6 Compound Events and Sample Spaces, where simulations handle several steps at once, and to A1.15.5 Experimental and Theoretical Probability, which adds odds and fairness.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (experimental probability from a results table).** A spinner with four equal sections was spun $40$ times:
+
+| Outcome | Red | Blue | Green | Yellow |
+| Frequency | 11 | 7 | 6 | 16 |
+
+Find the experimental probability of yellow and of *not red*, and compare the first with the theoretical probability.
+- **Trials:** $11 + 7 + 6 + 16 = 40$.
+- **$P(\text{yellow})$:** $\frac{16}{40} = \frac{2}{5} = 40\%$.
+- **$P(\text{not red})$:** $7 + 6 + 16 = 29$ spins were not red: $\frac{29}{40} = 72.5\%$.
+- **Compare:** four equal sections make the theoretical $P(\text{yellow}) = \frac{1}{4} = 25\%$. The experiment gave $40\%$ — higher than expected. Forty spins is not many; with hundreds of spins the result should settle near $25\%$.
+- **Check:** the four experimental probabilities add to $\frac{11 + 7 + 6 + 16}{40} = \frac{40}{40} = 1$ ✓
+
+**Example B (more trials, closer to theory).** Dev tossed a coin $50$ times and got $28$ heads; Lin tossed one $500$ times and got $262$ heads. Find each experimental probability of heads and compare them with the theoretical value.
+- **Dev:** $\frac{28}{50} = 0.56$. **Lin:** $\frac{262}{500} = 0.524$.
+- **Theoretical:** a fair coin has $P(\text{heads}) = \frac{1}{2} = 0.5$.
+- **Compare:** Dev is $0.06$ above $0.5$; Lin is $0.024$ above. Lin's larger experiment landed closer, as more trials usually do.
+- **Check:** both values are between $0$ and $1$ and both counts of tails ($22$ and $238$) give probabilities that complete the sum to $1$: $0.56 + 0.44 = 1$, $0.524 + 0.476 = 1$ ✓
+
+**Example C (a prediction).** A factory inspects $600$ phone chargers and finds $591$ with no defects.
+- **Experimental probability of no defect:** $\frac{591}{600} = 0.985 = 98.5\%$.
+- **Predict for a shipment of $4000$:** $0.985 \times 4000 = 3940$ chargers with no defects, so about $4000 - 3940 = 60$ defective ones.
+- **Check:** as a proportion, $\frac{591}{600} = \frac{3940}{4000}$, since $591 \times 4000 = 2\,364\,000 = 600 \times 3940$ ✓. Here there is no theoretical probability — a charger is not a fair coin — so the experiment is the only guide.
+
+**Example D (a simulation).** Each box of a cereal holds one of four prizes, equally likely. How many boxes should a collector expect to buy to get all four?
+- **Choose a device:** a number cube has six equally likely faces; let $1$, $2$, $3$, $4$ stand for the four prizes and ignore any $5$ or $6$. (A spinner with four equal sections works too.)
+- **Define a trial:** roll until all four numbers have appeared; record how many counted rolls it took — that is the number of boxes.
+- **Run trials:** one trial went $3, 1, 3, 4, 4, 2$ — all four numbers appeared after $6$ rolls, so $6$ boxes. Five trials gave $6, 9, 7, 11, 8$ boxes.
+- **Use the results:** mean $= \frac{6 + 9 + 7 + 11 + 8}{5} = \frac{41}{5} = 8.2$, so expect about $8$ boxes. The experimental probability of finishing within $8$ boxes is $\frac{3}{5}$ (the trials $6, 7, 8$).
+- **Check:** every trial needs at least $4$ boxes, and all five results are $4$ or more ✓. Five trials is a small sample — more trials would give a steadier estimate.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dividing by the wrong total.** The denominator is the number of trials — the sum of the whole frequency table — never the count of one other outcome.
+- **Calling an experimental result "wrong" because it misses the theoretical value.** $28$ heads in $50$ tosses is normal; the two probabilities are expected to differ, and the gap shrinks with more trials.
+- **Trusting a tiny experiment.** Three spins that all land on red do not make $P(\text{red}) = 1$. Say how many trials were run alongside any experimental probability.
+- **Predicting with the wrong probability.** For a fair coin, predict $250$ heads in $500$ tosses from the theoretical $\frac{1}{2}$; use an experimental probability to predict only when there is no theoretical one, or when the device may not be fair.
+- **A simulation whose chances do not match.** Using a number cube to model a $25\%$ event by "$1$ means yes" gives a $\frac{1}{6}$ chance, not $\frac{1}{4}$. Match the device to the real probability before you start.
+[/box]
+
+Section 4. **Practice**
+
+Give each experimental probability as a fraction in simplest form and as a percent unless told otherwise.
+(a) A number cube was rolled $60$ times with these results. Find the experimental probability of rolling a $4$ and of rolling an even number, and compare each with its theoretical probability.
+
+| Outcome | 1 | 2 | 3 | 4 | 5 | 6 |
+| Frequency | 9 | 11 | 8 | 12 | 10 | 10 |
+
+(b) Kira made $42$ of her last $56$ free throws. Find the experimental probability that she makes a free throw, and predict how many she will make in her next $120$ attempts.
+(c) A thumbtack dropped $50$ times landed point-up $37$ times. Find the experimental probability of point-up. Why can't a theoretical probability be found for this experiment?
+(d) Tom tossed a coin $20$ times and got $13$ heads; Rosa tossed one $200$ times and got $106$ heads. Find each experimental probability of heads as a decimal. Whose estimate of the true probability is more trustworthy, and why?
+(e) In a survey of $300$ shoppers, $45$ bought the store's own brand of cereal. Predict how many of the next $2000$ shoppers will buy it.
+(f) A quiz has $5$ true-or-false questions. Describe how to use a coin to simulate guessing on every question: what one toss represents, what one trial is, and what you record.
+(g) Ten trials of the simulation in (f) gave $2, 3, 1, 4, 2, 3, 3, 2, 5, 2$ correct answers. Estimate the probability of getting at least $4$ correct by guessing, and the mean number correct.
+(h) A bakery found that $18$ of its last $120$ customers asked for gluten-free bread. About how many gluten-free loaves should it have ready on a day with $200$ customers? Is the probability you used theoretical or experimental?
+
+Answer Key
+
+4. (a) Trials: $9 + 11 + 8 + 12 + 10 + 10 = 60$. $P(4) = \frac{12}{60} = \frac{1}{5} = 20\%$, against the theoretical $\frac{1}{6} \approx 16.7\%$. $P(\text{even}) = \frac{11 + 12 + 10}{60} = \frac{33}{60} = \frac{11}{20} = 55\%$, against the theoretical $\frac{3}{6} = 50\%$. Both experimental values are a little above theory, as $60$ rolls can easily be.
+  (b) $P(\text{make}) = \frac{42}{56} = \frac{3}{4} = 75\%$. Prediction: $\frac{3}{4} \times 120 = 90$ free throws. Check: $\frac{42}{56} = \frac{90}{120}$ since $42 \times 120 = 5040 = 56 \times 90$ ✓
+  (c) $P(\text{point-up}) = \frac{37}{50} = 74\%$. The two outcomes, point-up and on its side, are not equally likely, so there is no way to count "ways the event can occur" out of equally likely outcomes — only an experiment can estimate it.
+  (d) Tom: $\frac{13}{20} = 0.65$. Rosa: $\frac{106}{200} = 0.53$. Rosa's — she ran ten times as many trials, and "the more trials performed, the more accurate the estimate is likely to be"; her $0.53$ is also much closer to the theoretical $0.5$.
+  (e) $P(\text{store brand}) = \frac{45}{300} = \frac{3}{20} = 15\%$. Prediction: $0.15 \times 2000 = 300$ shoppers. Check: $\frac{45}{300} = \frac{300}{2000}$ since $45 \times 2000 = 90\,000 = 300 \times 300$ ✓
+  (f) A fair coin matches a guess with two equally likely answers: let heads mean "guessed correctly" and tails "guessed wrong." One toss represents one question; one trial is $5$ tosses, one per question; record the number of heads in the trial (the number of correct answers). Repeat for many trials.
+  (g) At least $4$ correct happened in $2$ of the $10$ trials (the $4$ and the $5$): $P \approx \frac{2}{10} = \frac{1}{5} = 20\%$. Mean $= \frac{2 + 3 + 1 + 4 + 2 + 3 + 3 + 2 + 5 + 2}{10} = \frac{27}{10} = 2.7$ correct.
+  (h) $P(\text{gluten-free}) = \frac{18}{120} = \frac{3}{20} = 15\%$, so expect $0.15 \times 200 = 30$ customers — about $30$ loaves. Experimental: it comes from counting past customers, not from equally likely outcomes.

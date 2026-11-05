@@ -1,0 +1,108 @@
+P1.6.6 — Motion of Orbiting Satellites
+AP Physics 1 · Unit 7: Energy and Momentum of Rotating Systems · no textbook uploaded · AP CED 6.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.6.6, map: physics-1, unit: 7, title: Motion of Orbiting Satellites, sources: none uploaded; CED 6.6, standards: CED 6.6, prereqs: P1.6.4; P1.2.13; P1.3.4, next: P1.7.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **satellite** of mass $m$ orbits a much heavier **central body** of mass $M$ (a planet or star) under gravity alone. $r$ is the distance between their **centers** — for a satellite at altitude $h$ above a planet of radius $R$, $r = R + h$.
+A **circular orbit** keeps $r$ and the speed $v$ constant. Its **period** $T$ is the time for one orbit.
+An **elliptical orbit** is an oval with the central body at one **focus**. Its closest point is the **perigee** (distance $r_p$) and its farthest point the **apogee** (distance $r_a$). At these two points the velocity is perpendicular to $\vec r$.
+The **gravitational potential energy** of the satellite–planet system is $U_G = -\dfrac{GMm}{r}$ (P1.3.4), with zero at infinite separation, so it is negative for every orbit.
+The **total mechanical energy** is $E = K + U_G$. An orbit is **bound** when $E < 0$.
+The **escape speed** is the smallest launch speed that lets an object move infinitely far away: the speed that makes $E = 0$.
+Constants: $G = 6.67 \times 10^{-11}$ N·m²/kg²; Earth $M_E = 5.97 \times 10^{24}$ kg, $R_E = 6.37 \times 10^6$ m.
+[/box]
+
+[box: Key idea]
+Gravity on a satellite always points at the center of the planet, so it has **zero lever arm** about that center. With no torque, the satellite's angular momentum about the center is conserved (P1.6.4). Gravity is also a conservative force, so the system's mechanical energy is conserved. These two laws describe every orbit.
+**Circular orbits.** Gravity is the net inward force (P1.2.13): $\dfrac{GMm}{r^2} = \dfrac{mv^2}{r}$, so
+$$v = \sqrt{\frac{GM}{r}} \qquad T = \frac{2\pi r}{v} \qquad E = \tfrac{1}{2}mv^2 - \frac{GMm}{r} = -\frac{GMm}{2r}$$
+**Elliptical orbits.** At perigee and apogee $\vec v \perp \vec r$, so $L = mvr$ there and
+$$m v_p r_p = m v_a r_a$$
+The satellite moves fastest at perigee (smallest $r$) and slowest at apogee. Energy gives the same story: $\tfrac{1}{2}mv^2 - \dfrac{GMm}{r}$ is the same at every point, so where $U_G$ is lowest, $K$ is highest.
+**Escape.** Setting $E = \tfrac{1}{2}mv^2 - \dfrac{GMm}{r} = 0$ gives
+$$v_{esc} = \sqrt{\frac{2GM}{r}}$$
+(1) Measure every $r$ from the planet's center.
+(2) Circular orbit: use $v = \sqrt{GM/r}$, then $T$ and $E$.
+(3) Two points of an ellipse: use $v_pr_p = v_ar_a$ (and energy as a check or as the second equation).
+(4) Escape or "how fast far away": use conservation of energy with $U_G = -GMm/r$.
+[/box]
+
+[box gold: Measure r from the center, and use −GMm/r]
+Altitude is not $r$: a satellite $400$ km up is $6.77 \times 10^6$ m from Earth's center. And $mgh$ only works near the surface; for orbits use $U_G = -GMm/r$. The satellite's own mass cancels from $v$, $T$ and $v_{esc}$.
+[/box]
+
+[box gray: Connections]
+Builds on P1.6.4 Conservation of Angular Momentum, P1.2.13 Circular Motion Applications (circular orbits) and P1.3.4 Potential Energy ($U_G = -GMm/r$); also P1.2.8 Universal Gravitation.
+Next on the map: P1.7.1 Simple Harmonic Motion, which starts the oscillations unit.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a circular orbit).** A $1000$ kg satellite circles Earth $400$ km above the surface. Find its speed, its period and the total mechanical energy of the satellite–Earth system.
+- **Radius from the center:** $r = 6.37 \times 10^6 + 4.0 \times 10^5 = 6.77 \times 10^6$ m
+- **Speed:** $v = \sqrt{\dfrac{(6.67 \times 10^{-11})(5.97 \times 10^{24})}{6.77 \times 10^6}} \approx 7.67 \times 10^3$ m/s
+- **Period:** $T = \dfrac{2\pi(6.77 \times 10^6)}{7.67 \times 10^3} \approx 5.55 \times 10^3$ s $\approx 92.4$ min
+- **Energy:** $E = -\dfrac{GMm}{2r} = -\dfrac{(6.67 \times 10^{-11})(5.97 \times 10^{24})(1000)}{2(6.77 \times 10^6)} \approx -2.94 \times 10^{10}$ J
+- **Check:** $K = \tfrac{1}{2}(1000)(7.67 \times 10^3)^2 \approx 2.94 \times 10^{10}$ J and $U_G = -5.88 \times 10^{10}$ J, so $E = K + U_G = -K$ ✓
+
+**Example B (an elliptical orbit).** A satellite's orbit has perigee $r_p = 7.0 \times 10^6$ m and apogee $r_a = 2.1 \times 10^7$ m from Earth's center. At perigee it moves at $9.24 \times 10^3$ m/s. Find its speed at apogee. (The graph is drawn to scale in units of $10^6$ m; Earth is the circle.)
+
+[graph]
+size: medium
+x: -10 to 24
+y: -14 to 14
+xlabel: $x$ in $10^6$ m
+ylabel: none
+parametric x = 14cos(t) + 7, y = 12.124sin(t) for 0 <= t <= 2pi [arrows]
+circle (0, 0) radius 6.37 [gray]
+point P (-7, 0)
+point A (21, 0)
+vector (-7, 0) to (-7, -4.62) [green, label: $v_p$]
+vector (21, 0) to (21, 1.54) [green, label: $v_a$]
+[/graph]
+
+- **Angular momentum is conserved**, and at both points $\vec v \perp \vec r$: $v_pr_p = v_ar_a$
+- **Solve:** $v_a = v_p\dfrac{r_p}{r_a} = (9.24 \times 10^3)\dfrac{7.0 \times 10^6}{2.1 \times 10^7} = 3.08 \times 10^3$ m/s
+- **Check with energy** (per kilogram of satellite): perigee $\tfrac{1}{2}(9.24 \times 10^3)^2 - \dfrac{GM_E}{7.0 \times 10^6} \approx -1.42 \times 10^7$ J/kg; apogee $\tfrac{1}{2}(3.08 \times 10^3)^2 - \dfrac{GM_E}{2.1 \times 10^7} \approx -1.42 \times 10^7$ J/kg ✓ — both conservation laws agree.
+
+**Example C (escape speed).** Find the escape speed from Earth's surface, and the extra speed a satellite in the $400$ km orbit of Example A needs in order to escape.
+- **From the surface:** $v_{esc} = \sqrt{\dfrac{2(6.67 \times 10^{-11})(5.97 \times 10^{24})}{6.37 \times 10^6}} \approx 1.12 \times 10^4$ m/s ($11.2$ km/s)
+- **From the orbit:** $v_{esc} = \sqrt{\dfrac{2GM_E}{6.77 \times 10^6}} \approx 1.08 \times 10^4$ m/s $= \sqrt{2} \times 7.67 \times 10^3$ m/s
+- **Extra speed:** $1.085 \times 10^4 - 7.67 \times 10^3 \approx 3.18 \times 10^3$ m/s
+- **Check:** at $v_{esc}$, $K = \tfrac{1}{2}mv_{esc}^2 = \dfrac{GMm}{r} = -U_G$, so $E = 0$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using altitude for $r$.** Add the planet's radius: $r = R + h$.
+- **Using $mgh$ or $g = 9.8$ m/s² far from the surface.** Use $U_G = -GMm/r$ and $v = \sqrt{GM/r}$.
+- **Thinking an elliptical orbit has constant speed.** Angular momentum is constant, so $v$ is largest where $r$ is smallest.
+- **Using $L = mvr$ at any point of an ellipse.** Only at perigee and apogee is $\vec v \perp \vec r$; elsewhere $L = mvr_\perp$.
+- **Thinking a heavier satellite must orbit faster.** $m$ cancels from $v = \sqrt{GM/r}$; only $M$ and $r$ matter.
+[/box]
+
+Section 4. **Practice**
+
+Use $G = 6.67 \times 10^{-11}$ N·m²/kg², $M_E = 5.97 \times 10^{24}$ kg and $R_E = 6.37 \times 10^6$ m. Give answers to 3 significant figures.
+(a) A communications satellite circles Earth at $r = 4.22 \times 10^7$ m from Earth's center. Find its speed and its period in hours.
+(b) A probe circles Mars ($M = 6.42 \times 10^{23}$ kg) in a circular orbit of radius $4.0 \times 10^6$ m. Find its speed and period.
+(c) A satellite's orbit has perigee $6.8 \times 10^6$ m and apogee $2.04 \times 10^7$ m from Earth's center. At apogee it moves at $3.124 \times 10^3$ m/s. Find its speed at perigee, and check that the mechanical energy per kilogram is the same at both points.
+(d) Find the escape speed from the surface of the Moon ($M = 7.35 \times 10^{22}$ kg, $R = 1.74 \times 10^6$ m).
+(e) How much energy must be added to move a $500$ kg satellite from a circular orbit of radius $7.0 \times 10^6$ m to a circular orbit of radius $1.4 \times 10^7$ m?
+(f) A satellite is moved to a circular orbit with four times the radius. By what factor does each change: (i) its speed, (ii) its period, (iii) the size of its total mechanical energy? Explain using the equations.
+(g) A satellite's elliptical orbit takes it twice as far from Earth's center at apogee as at perigee. A student says its kinetic energy at perigee is twice its kinetic energy at apogee. Do you agree? Justify your answer using angular momentum.
+(h) A probe is launched from Earth's surface at $12.0$ km/s. Ignoring air resistance and other bodies, how fast is it moving when it is very far from Earth?
+
+Answer Key
+
+4. (a) $v = \sqrt{\dfrac{GM_E}{4.22 \times 10^7}} \approx 3.07 \times 10^3$ m/s. $T = \dfrac{2\pi(4.22 \times 10^7)}{3.07 \times 10^3} \approx 8.63 \times 10^4$ s $\approx 24.0$ h — it keeps pace with Earth's rotation.
+  (b) $v = \sqrt{\dfrac{(6.67 \times 10^{-11})(6.42 \times 10^{23})}{4.0 \times 10^6}} \approx 3.27 \times 10^3$ m/s. $T = \dfrac{2\pi(4.0 \times 10^6)}{3.27 \times 10^3} \approx 7.68 \times 10^3$ s $\approx 2.13$ h.
+  (c) $v_p = v_a\dfrac{r_a}{r_p} = (3.124 \times 10^3)\dfrac{2.04 \times 10^7}{6.8 \times 10^6} = 3(3.124 \times 10^3) \approx 9.37 \times 10^3$ m/s. Energy per kilogram: perigee $\tfrac{1}{2}(9.372 \times 10^3)^2 - \dfrac{GM_E}{6.8 \times 10^6} \approx -1.46 \times 10^7$ J/kg; apogee $\tfrac{1}{2}(3.124 \times 10^3)^2 - \dfrac{GM_E}{2.04 \times 10^7} \approx -1.46 \times 10^7$ J/kg ✓
+  (d) $v_{esc} = \sqrt{\dfrac{2(6.67 \times 10^{-11})(7.35 \times 10^{22})}{1.74 \times 10^6}} \approx 2.37 \times 10^3$ m/s.
+  (e) $E = -\dfrac{GMm}{2r}$ in each orbit. $\Delta E = \dfrac{GM_Em}{2}\left(\dfrac{1}{7.0 \times 10^6} - \dfrac{1}{1.4 \times 10^7}\right) = \dfrac{(3.98 \times 10^{14})(500)}{2}(7.14 \times 10^{-8})$. **Answer:** $\Delta E \approx 7.11 \times 10^9$ J must be added.
+  (f) (i) $v \propto 1/\sqrt{r}$: the speed becomes $\tfrac{1}{2}$ as large. (ii) $T = 2\pi r/v \propto r^{3/2}$: the period becomes $4^{3/2} = $ **8** times as long. (iii) $|E| = \dfrac{GMm}{2r} \propto 1/r$: the energy becomes $\tfrac{1}{4}$ as large in size (less negative — a higher orbit has *more* total energy).
+  (g) Disagree. **Claim:** the kinetic energy at perigee is $4$ times that at apogee. **Evidence:** gravity points at Earth's center, so it exerts no torque about the center and the satellite's angular momentum is constant; at perigee and apogee $\vec v \perp \vec r$, so $mv_pr_p = mv_ar_a$. With $r_a = 2r_p$ this gives $v_p = 2v_a$. **Reasoning:** $K = \tfrac12 mv^2$ goes as the square of the speed, so twice the speed means $2^2 = 4$ times the kinetic energy. Energy agrees on the direction: $U_G = -GMm/r$ is lower at perigee, so $K$ is higher there.
+  (h) $v_{esc} = 1.12 \times 10^4$ m/s at the surface (Example C), so the probe escapes. Energy: $\tfrac{1}{2}mv_0^2 - \dfrac{GM_Em}{R_E} = \tfrac{1}{2}mv_\infty^2$, which is $v_\infty^2 = v_0^2 - v_{esc}^2$. **Answer:** $v_\infty = \sqrt{(1.20 \times 10^4)^2 - (1.118 \times 10^4)^2} \approx 4.36 \times 10^3$ m/s.

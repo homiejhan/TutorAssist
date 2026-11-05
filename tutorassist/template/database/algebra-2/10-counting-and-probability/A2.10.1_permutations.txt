@@ -1,0 +1,95 @@
+A2.10.1 — Permutations
+Algebra II · Unit 10: Counting and Probability · Foerster-AT §11-8 · Foerster-AT §12-3 · Foerster-AT §12-4 · Larson-PWL §8.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.10.1, map: algebra-2, unit: 10, title: Permutations, sources: Foerster-AT §11-8 (pp. 612–614); Foerster-AT §12-3 (pp. 636–638); Foerster-AT §12-4 (pp. 642–650); Larson-PWL §8.5, standards: TEKS G.13A, prereqs: PA.15.6, next: A2.10.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The expression $n!$ (read "**$n$ factorial**") means the product of the first $n$ consecutive positive integers: $5! = 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120$. By definition $0! = 1$.
+An **outcome** is one result of an experiment; an **event** is a set of outcomes; $n(A)$ is the number of ways event $A$ can occur.
+Foerster's **two counting principles** count a sequence of choices ("$A$ and then $B$") and a choice between alternatives ("$A$ or $B$"). Larson calls the first the **Fundamental Counting Principle**.
+A **permutation** is an arrangement of some or all of the elements from a given set in a definite order. **$_nP_r$** (also written $P(n, r)$) is the number of permutations of $n$ elements taken $r$ at a time.
+A position in an arrangement is **fixed** when only one element can go there and **restricted** when more than one can, but not all.
+Arrangements of a set with repeated elements (the letters of TRUSSES) are **permutations with repeated elements** — Larson's **distinguishable permutations**. An arrangement around a circle is a **circular permutation**.
+[/box]
+
+[box: Key idea]
+Each factorial is built from the one before it, $n! = n \cdot (n - 1)!$, so a ratio of factorials cancels to a short product, and a product of consecutive integers is a ratio of factorials: $\dfrac{10!}{7!} = 10 \cdot 9 \cdot 8$ and $9 \cdot 8 \cdot 7 \cdot 6 = \dfrac{9!}{5!}$. Running the pattern backward ($2! = 3!/3$, $1! = 2!/2$) forces $0! = 1!/1 = 1$.
+**Principle 1 (and then):** $n(A \text{ and then } B) = n(A) \times n(B)$, where $n(B)$ counts the ways $B$ can happen *after* $A$ has.
+**Principle 2 (or):** if $A$ and $B$ cannot both occur (they are **mutually exclusive**), $n(A \text{ or } B) = n(A) + n(B)$.
+To count permutations, draw a space for each position, write in each space how many elements can still go there, and multiply (Principle 1):
+(1) Fill the fixed and restricted positions first — they have the fewest choices.
+(2) Fill the remaining spaces with the elements left over, one fewer each time.
+(3) Multiply the numbers in the spaces.
+Arranging $r$ of $n$ distinct elements gives $r$ factors $n(n - 1)(n - 2)\cdots$; multiplying by $(n - r)!/(n - r)!$ makes it a ratio of factorials:
+$$_nP_r = \frac{n!}{(n - r)!} \qquad\qquad _nP_n = \frac{n!}{0!} = n!$$
+**Repeated elements:** if one element appears $a$ times, another $b$ times, …, rearranging identical copies gives nothing new, so divide: $\dfrac{n!}{a! \, b! \cdots}$ arrangements.
+**Circular arrangements:** only positions relative to each other matter. Fix one element and arrange the other $n - 1$ around it: $(n - 1)!$ arrangements.
+[/box]
+
+[box gold: "And then" multiplies; "or" adds]
+Doing one thing and then another multiplies the counts; choosing one thing or another (never both) adds them. When the same pool is used twice without replacement, the second count is one less: two officers from a club of 5 can be chosen in $5 \cdot 4$ ways, not $5 \cdot 5$.
+[/box]
+
+[box gray: Connections]
+Builds on PA.15.6 Compound Events and Sample Spaces (tree diagrams and the Fundamental Counting Principle) and the factorials of A2.9.6 The Binomial Theorem. Leads to A2.10.2 Combinations, where order stops mattering, and A2.10.3 Probability Using Permutations and Combinations, where these counts become $n(E)$ and $n(S)$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (working with factorials).** Simplify $\dfrac{12!}{9!}$, then write $15 \cdot 14 \cdot 13 \cdot 12$ as a ratio of two factorials.
+- **Expand the larger factorial until the smaller one appears, then cancel:** $\dfrac{12!}{9!} = \dfrac{12 \cdot 11 \cdot 10 \cdot 9!}{9!} = 12 \cdot 11 \cdot 10 = 1320$.
+- **Reverse the process for the product:** the factors stop at $12$, so the next one would be $11$. Multiply by $11!/11!$: $15 \cdot 14 \cdot 13 \cdot 12 = \dfrac{15 \cdot 14 \cdot 13 \cdot 12 \cdot 11!}{11!} = \dfrac{15!}{11!}$.
+- **Check:** $12!/9! = 479{,}001{,}600 / 362{,}880 = 1320$ ✓, and $15 \cdot 14 \cdot 13 \cdot 12 = 32{,}760 = 15!/11!$ ✓
+
+**Example B (the spaces method and the formula).** A club of 11 members elects a president, a vice-president and a treasurer, no member holding two offices. In how many ways can the offices be filled?
+- **Order matters** (president-then-vice-president differs from the reverse), so this is a permutation of 11 elements taken 3 at a time.
+- **Draw three spaces and fill them:** any of the 11 can be president, then 10 remain for vice-president, then 9 for treasurer:
+  $$n = \underline{\,11\,}\ \underline{\,10\,}\ \underline{\,9\,} = 11 \cdot 10 \cdot 9 = 990$$
+- **Same answer by formula:** $_{11}P_3 = \dfrac{11!}{(11 - 3)!} = \dfrac{11!}{8!} = 11 \cdot 10 \cdot 9 = 990$.
+- **Check:** $11 \cdot 10 = 110$ and $110 \cdot 9 = 990$ ✓. The count is well below $11^3 = 1331$, as it must be when no one can hold two offices.
+
+**Example C (fixed and restricted positions).** How many arrangements of the six letters of PLANET begin with T and end with a vowel?
+- **Six spaces; fill the fixed position first:** only T can go first, so write $1$ in the first space.
+- **Fill the restricted position:** the last letter must be a vowel, A or E — $2$ choices.
+- **Fill the rest:** four letters remain for the four middle spaces: $4 \cdot 3 \cdot 2 \cdot 1$.
+  $$n(E) = \underline{\,1\,}\ \underline{\,4\,}\ \underline{\,3\,}\ \underline{\,2\,}\ \underline{\,1\,}\ \underline{\,2\,} = 1 \cdot 4! \cdot 2 = 48$$
+- **Check:** with no restrictions there are $6! = 720$ arrangements; $\tfrac{1}{6}$ of them start with T ($120$), and $\tfrac{2}{5}$ of those end in a vowel (2 of the 5 remaining letters): $120 \cdot \tfrac{2}{5} = 48$ ✓
+
+**Example D (repeated elements; a circle).** (i) How many distinguishable arrangements of the letters of BANANA are there? (ii) In how many ways can 8 people be seated around a round table?
+- **(i) Count the letters:** 6 letters — A three times, N twice, B once. Divide out the identical copies: $\dfrac{6!}{3! \, 2!} = \dfrac{720}{12} = 60$.
+- **(ii) Fix one person's seat** so rotations of the same seating are not counted again, then arrange the other 7 around the table: $7! = 5040$.
+- **Check:** (i) with three different A's there would be $720$ arrangements, each real one counted $3! \cdot 2! = 12$ times: $720/12 = 60$ ✓. (ii) In a row, $8! = 40{,}320$; each circular seating matches $8$ rows (one per rotation): $40{,}320/8 = 5040$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **"Canceling" factorials like ordinary numbers.** $\dfrac{10!}{5!}$ is not $2!$, and $0!$ is $1$, not $0$. Expand the larger factorial until the smaller one appears: $10 \cdot 9 \cdot 8 \cdot 7 \cdot 6 = 30{,}240$.
+- **Adding when you should multiply.** A shirt *and then* a pair of slacks: multiply. A shirt *or* a pair of slacks: add. Picture Foerster's mouse in the maze — rooms in sequence multiply, alternative rooms add.
+- **Forgetting that the pool shrinks.** After the first of 7 books is shelved, only 6 are left for the second space: $7 \cdot 6$, not $7 \cdot 7$.
+- **Treating a circle like a row.** Six people around a table have $5! = 120$ seatings, not $6! = 720$: a rotation of a seating is the same seating.
+[/box]
+
+Section 4. **Practice**
+
+Evaluate exactly, then count. Show the spaces or the formula you use.
+(a) Simplify $\dfrac{9!}{6!}$ and $\dfrac{8!}{5! \, 3!}$.
+(b) Write $20 \cdot 19 \cdot 18 \cdot 17$ as a ratio of two factorials.
+(c) Evaluate $_7P_2$ and $_6P_6$.
+(d) A shop offers 6 breads and 4 spreads. Count the ways to choose (i) a bread and then a spread; (ii) a bread or a spread.
+(e) In how many ways can 5 of a gallery's 9 paintings be hung in a row of 5 spots?
+(f) How many arrangements of the letters of STUDY begin with a vowel and end with a consonant?
+(g) How many distinguishable arrangements can be made from the letters of TOMORROW?
+(h) Six friends sit at a round table. (i) How many seatings are there? (ii) In how many do Ava and Ben sit side by side?
+
+Answer Key
+
+4. (a) $\dfrac{9!}{6!} = 9 \cdot 8 \cdot 7 = 504$; $\dfrac{8!}{5! \, 3!} = \dfrac{8 \cdot 7 \cdot 6}{3 \cdot 2 \cdot 1} = \dfrac{336}{6} = 56$.
+  (b) The next factor below $17$ is $16$, so multiply by $16!/16!$: $20 \cdot 19 \cdot 18 \cdot 17 = \dfrac{20!}{16!}$. Check: both equal $116{,}280$ ✓
+  (c) $_7P_2 = \dfrac{7!}{5!} = 7 \cdot 6 = 42$; $_6P_6 = 6! = 720$.
+  (d) (i) "And then": $6 \times 4 = 24$ ways. (ii) "Or" (mutually exclusive choices): $6 + 4 = 10$ ways.
+  (e) Order along the wall matters: $_9P_5 = \underline{\,9\,}\ \underline{\,8\,}\ \underline{\,7\,}\ \underline{\,6\,}\ \underline{\,5\,} = 15{,}120$. Check: $9!/4! = 362{,}880/24 = 15{,}120$ ✓
+  (f) STUDY has one vowel (U) and four consonants. First space: $1$ (U). Last space: $4$ (any consonant). Middle three spaces: the $3$ remaining letters in $3! = 6$ orders. $n = 1 \cdot 3! \cdot 4 = 24$. **Answer:** $24$ arrangements.
+  (g) TOMORROW has 8 letters: O three times, R twice, and T, M, W once each. $\dfrac{8!}{3! \, 2!} = \dfrac{40{,}320}{12} = 3360$. **Answer:** $3360$ arrangements.
+  (h) (i) Circular: fix one friend and arrange the other five: $5! = 120$. (ii) Treat Ava-and-Ben as one unit: $5$ units around a circle give $4! = 24$ seatings, and the pair can sit as Ava-Ben or Ben-Ava: $24 \cdot 2 = 48$. Check: $48/120 = \tfrac{2}{5}$, and each friend has 2 of the other 5 seats as neighbors ✓ **Answer:** (i) $120$ (ii) $48$

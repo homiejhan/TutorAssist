@@ -1,0 +1,146 @@
+A2.7.2 — Graphing Reciprocal Functions
+Algebra II · Unit 7: Rational Functions · Foerster-AT §7-2 · Stewart-PC §3.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.7.2, map: algebra-2, unit: 7, title: Graphing Reciprocal Functions, sources: Foerster-AT §7-1 (p. 323); Foerster-AT §7-2 (pp. 324–327); Stewart-PC §3.6 (pp. 301–304), standards: TEKS 2A.6G; TEKS 2A.6K; SAT S8 Nonlinear functions, prereqs: A2.1.5; A2.7.1, next: A2.7.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **rational algebraic function** (Foerster; or simply a **rational function**) is a function whose general equation is $f(x) = \dfrac{P(x)}{Q(x)}$, where $P(x)$ and $Q(x)$ are polynomials. The simplest one, $f(x) = \dfrac{1}{x}$, is the **reciprocal function** — the parent of this lesson's family. An **asymptote** is a line that a graph gets closer and closer to as you travel along the line (Stewart). The line $x = a$ is a **vertical asymptote** of $y = f(x)$ if $y$ approaches $\infty$ or $-\infty$ as $x$ approaches $a$ from the left or the right; the line $y = b$ is a **horizontal asymptote** if $y$ approaches $b$ as $x$ approaches $\infty$ or $-\infty$ (Stewart's definitions). Foerster calls any place where a graph stops and starts over again a **discontinuity**; when the graph "shoots off to infinity" there, the discontinuity is a vertical asymptote. **Arrow notation** writes this behavior compactly: $x \to a^-$ means "$x$ approaches $a$ from the left", $x \to a^+$ "from the right", and $x \to \infty$ "$x$ increases without bound". A function of the form $r(x) = \dfrac{ax + b}{cx + d}$ is a **linear fractional transformation** (Stewart; Gelfand: *linear fractional function*): its graph is a transformed copy of $y = 1/x$.
+[/box]
+
+[box: Key idea]
+Start with the parent. For $y = \dfrac{1}{x}$, points such as $(1, 1)$, $(2, \tfrac12)$, $(\tfrac12, 2)$, $(-1, -1)$, $(-2, -\tfrac12)$ lie on two separate pieces, one in Quadrant I and one in Quadrant III. As $x \to 0^+$, $y \to \infty$; as $x \to 0^-$, $y \to -\infty$: the $y$-axis ($x = 0$) is a vertical asymptote. As $x \to \pm\infty$, $y \to 0$: the $x$-axis ($y = 0$) is a horizontal asymptote. The domain is $\{x \mid x \ne 0\}$ and the range is $\{y \mid y \ne 0\}$ — zero is never reached by $1/x$.
+Every function in the family is $y = a \cdot f(x - h) + k$ for $f(x) = 1/x$, that is
+$$y = \frac{a}{x - h} + k .$$
+The transformation rules of A2.1.5 apply to the whole picture, asymptotes included (Stewart: shifting horizontally shifts the vertical asymptote; shifting vertically shifts the horizontal asymptote):
+(1) **Asymptotes first.** Draw $x = h$ (vertical) and $y = k$ (horizontal) as dashed lines. Their crossing $(h, k)$ is where the parent's origin went.
+(2) **Move the key points.** $(1, 1) \to (h + 1,\ k + a)$ and $(-1, -1) \to (h - 1,\ k - a)$; for a second pair use $(2, \tfrac12) \to (h + 2,\ k + \tfrac a2)$ and $(-2, -\tfrac12) \to (h - 2,\ k - \tfrac a2)$. If $a < 0$ the graph is reflected across the horizontal asymptote, so the pieces sit upper-left and lower-right of $(h, k)$ instead of upper-right and lower-left.
+(3) **Sketch** one smooth piece through each pair of points, hugging both asymptotes. Add the intercepts: $x = 0$ gives the $y$-intercept, $y = 0$ gives the $x$-intercept (if any).
+(4) **Domain and range** read straight off the asymptotes: domain $\{x \mid x \ne h\}$, range $\{y \mid y \ne k\}$.
+**When the function is given as $\dfrac{ax + b}{cx + d}$**, divide first (Stewart uses long division): the quotient is $k$ and the remainder over the divisor is the fraction part. For example $\dfrac{3x - 7}{x - 2}$: since $3x - 7 = 3(x - 2) - 1$, $\dfrac{3x - 7}{x - 2} = 3 - \dfrac{1}{x - 2}$, so $a = -1$, $h = 2$, $k = 3$. If $c \ne 1$, factor $c$ out of the denominator at the end so it reads $x - h$.
+[/box]
+
+[box gold: Read $h$ and $k$ with their signs]
+$y = \dfrac{2}{x + 3} - 1$ is $\dfrac{2}{x - (-3)} + (-1)$: the vertical asymptote is $x = -3$ (opposite the sign inside) and the horizontal asymptote is $y = -1$ (same sign as the constant outside). The curve never touches either line, so $-3$ is missing from the domain and $-1$ from the range.
+[/box]
+
+[box gray: Connections]
+Builds on A2.1.5 Combining Transformations (the rule $a f(x - h) + k$) and A2.7.1 Joint and Combined Variation (an inverse-variation function $y = k/x$ is a member of this family). Leads to A2.7.3 Rational Functions: Asymptotes and Holes, where asymptotes of any $P(x)/Q(x)$ are found by factoring and comparing degrees, and A2.7.4 Graphing Rational Functions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (shift both ways).** Graph $y = \dfrac{2}{x + 3} - 1$. State the asymptotes, intercepts, domain and range.
+
+[graph]
+x: -9 to 3
+y: -7 to 5
+size: small
+x = -3 [gray, dashed]
+y = -1 [gray, dashed]
+y = 2/(x+3) - 1
+point (-2, 1)
+point (-4, -3)
+point (-1, 0)
+[/graph]
+
+- **Read the parameters:** $a = 2$, $h = -3$, $k = -1$.
+- **Asymptotes:** vertical $x = -3$, horizontal $y = -1$; they cross at $(-3, -1)$.
+- **Key points:** $(1, 1) \to (-2, 1)$ and $(-1, -1) \to (-4, -3)$; also $(2, \tfrac12) \to (-1, 0)$ and $(-2, -\tfrac12) \to (-5, -2)$.
+- **Intercepts:** $x = 0$: $y = \tfrac23 - 1 = -\tfrac13$. $y = 0$: $\dfrac{2}{x + 3} = 1$, so $x + 3 = 2$ and $x = -1$.
+- **Domain and range:** $\{x \mid x \ne -3\}$ and $\{y \mid y \ne -1\}$.
+- **Check:** $(-2, 1)$: $\dfrac{2}{1} - 1 = 1 \checkmark$; $(-4, -3)$: $\dfrac{2}{-1} - 1 = -3 \checkmark$; and as $x \to \infty$, $\dfrac{2}{x + 3} \to 0$ so $y \to -1 \checkmark$
+
+**Example B (a reflection, $a < 0$).** Graph $y = -\dfrac{3}{x + 2} + 1$ and state its domain and range.
+
+[graph]
+x: -8 to 4
+y: -5 to 7
+size: small
+x = -2 [gray, dashed]
+y = 1 [gray, dashed]
+y = -3/(x+2) + 1
+point (-1, -2)
+point (-3, 4)
+point (1, 0)
+[/graph]
+
+- **Parameters:** $a = -3$, $h = -2$, $k = 1$. Asymptotes $x = -2$ and $y = 1$.
+- **Key points:** $(1, 1) \to (-1, 1 - 3) = (-1, -2)$ and $(-1, -1) \to (-3, 1 + 3) = (-3, 4)$. Because $a$ is negative the pieces are upper-left and lower-right of $(-2, 1)$.
+- **Intercepts:** $y$-intercept $-\tfrac32 + 1 = -\tfrac12$. $x$-intercept: $-\dfrac{3}{x + 2} = -1$, so $x + 2 = 3$ and $x = 1$.
+- **Domain and range:** $\{x \mid x \ne -2\}$ and $\{y \mid y \ne 1\}$.
+- **Check:** $(1, 0)$: $-\dfrac{3}{3} + 1 = 0 \checkmark$; as $x \to -2^+$ the fraction $\dfrac{3}{x + 2} \to +\infty$, so $y \to -\infty$: the right-hand piece plunges down beside the asymptote, as drawn $\checkmark$
+
+**Example C (rewrite $\frac{ax + b}{cx + d}$ by dividing).** Graph $s(x) = \dfrac{3x - 7}{x - 2}$.
+
+[graph]
+x: -3 to 7
+y: -2 to 8
+size: small
+x = 2 [gray, dashed]
+y = 3 [gray, dashed]
+y = (3x-7)/(x-2)
+point (3, 2)
+point (1, 4)
+point (0, 3.5)
+[/graph]
+
+- **Divide:** $3x - 7 = 3(x - 2) + 6 - 7 = 3(x - 2) - 1$, so
+  $$s(x) = \frac{3(x - 2) - 1}{x - 2} = 3 - \frac{1}{x - 2} .$$
+- **Parameters:** $a = -1$, $h = 2$, $k = 3$. Asymptotes $x = 2$ and $y = 3$; domain $\{x \mid x \ne 2\}$, range $\{y \mid y \ne 3\}$.
+- **Intercepts:** $s(0) = \tfrac{-7}{-2} = \tfrac72$; $s(x) = 0$ when $3x - 7 = 0$, $x = \tfrac73$.
+- **Key points:** $(3, 2)$ and $(1, 4)$ (from $(1, 1)$ and $(-1, -1)$ with $a = -1$).
+- **Check:** multiply back: $3(x - 2) - 1 = 3x - 7 \checkmark$; and the horizontal asymptote $y = 3$ is the ratio of the $x$-coefficients, $\tfrac31$, as it must be when $x$ is huge $\checkmark$
+
+**Example D (an equation from the asymptotes and a point).** A graph in this family has asymptotes $x = -1$ and $y = 2$ and passes through $(0, 5)$. Write its equation.
+- **Asymptotes give $h$ and $k$:** $y = \dfrac{a}{x + 1} + 2$.
+- **The point gives $a$:** $5 = \dfrac{a}{1} + 2$, so $a = 3$. **Answer:** $y = \dfrac{3}{x + 1} + 2$.
+- **Check:** $x = 0$: $3 + 2 = 5 \checkmark$; as $x \to \infty$, $y \to 2 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Flipping the sign of $h$.** The vertical asymptote of $\dfrac{1}{x + 3}$ is $x = -3$: the asymptote is where the denominator is zero, not the number you see.
+- **Reporting the range as all real numbers.** The horizontal asymptote $y = k$ is never reached, so the range is $\{y \mid y \ne k\}$. Check with the graph: no point sits on the dashed horizontal line.
+- **Reading the horizontal asymptote from the constants.** For $\dfrac{3x - 7}{x - 2}$ it is $y = 3$ (divide, or compare the $x$-coefficients), not $y = \tfrac{-7}{-2}$.
+- **A sign slip in the division.** $3x - 7 = 3(x - 2) - 1$, not $3(x - 2) + 1$. Always multiply back out before you graph.
+- **Letting the curve touch an asymptote.** Each piece bends toward the dashed lines and keeps getting closer without meeting them; a sketch that crosses $x = h$ or lands on $y = k$ is wrong for this family.
+[/box]
+
+Section 4. **Practice**
+
+Graph by hand where asked, drawing the asymptotes dashed and labeling at least two points on each piece.
+(a) For the reflected parent $y = -\dfrac{1}{x}$: state the domain, the range, both asymptotes, and in arrow notation what $y$ does as $x \to 0^-$ and as $x \to -\infty$.
+(b) Graph $y = \dfrac{4}{x - 1}$. State the asymptotes, domain and range.
+(c) Graph $y = \dfrac{1}{x + 2} + 3$. State the asymptotes and the intercepts.
+(d) Graph $y = -\dfrac{2}{x - 4} - 1$. State the asymptotes and the intercepts.
+(e) Rewrite $f(x) = \dfrac{2x + 9}{x + 4}$ in the form $\dfrac{a}{x - h} + k$, then state its asymptotes, domain and range.
+(f) Rewrite $g(x) = \dfrac{4x - 3}{2x + 2}$ in the form $\dfrac{a}{x - h} + k$ and state its asymptotes.
+(g) Write the equation of the member of this family whose asymptotes are $x = 3$ and $y = -2$ and whose graph passes through $(5, 0)$.
+(h) A climbing gym charges a \$120 membership fee plus \$15 per visit, so the average cost per visit after $n$ visits is $C(n) = \dfrac{120 + 15n}{n}$. Rewrite $C(n)$ in the form $\dfrac{a}{n} + k$, give the horizontal asymptote and what it means, and find the number of visits after which the average cost is \$25 per visit.
+
+Answer Key
+
+4. (a) $a = -1$, $h = 0$, $k = 0$: the parent reflected, with pieces in Quadrants II and IV. Domain $\{x \mid x \ne 0\}$; range $\{y \mid y \ne 0\}$; vertical asymptote $x = 0$ (the $y$-axis), horizontal asymptote $y = 0$ (the $x$-axis). As $x \to 0^-$, $\frac{1}{x} \to -\infty$, so $-\frac{1}{x} \to \infty$; as $x \to -\infty$, $-\frac{1}{x}$ is small and positive. **Answer:** $y \to \infty$ as $x \to 0^-$; $y \to 0$ as $x \to -\infty$
+  (b) $a = 4$, $h = 1$, $k = 0$. Asymptotes $x = 1$ and $y = 0$; key points $(2, 4)$, $(0, -4)$, $(3, 2)$, $(-1, -2)$; no $x$-intercept, $y$-intercept $-4$. **Answer:** domain $\{x \mid x \ne 1\}$, range $\{y \mid y \ne 0\}$; the pieces sit upper-right and lower-left of $(1, 0)$, like the parent moved $1$ right and stretched by $4$
+  (c) $a = 1$, $h = -2$, $k = 3$. Asymptotes $x = -2$, $y = 3$; key points $(-1, 4)$ and $(-3, 2)$. $y$-intercept $\tfrac12 + 3 = \tfrac72$; $x$-intercept: $\dfrac{1}{x + 2} = -3$, $x + 2 = -\tfrac13$, $x = -\tfrac73$. **Answer:** asymptotes $x = -2$ and $y = 3$; intercepts $(0, \tfrac72)$ and $(-\tfrac73, 0)$
+  (d) $a = -2$, $h = 4$, $k = -1$. Asymptotes $x = 4$, $y = -1$; key points $(5, -3)$ and $(3, 1)$ (reflected: pieces upper-left and lower-right). $y$-intercept $-\dfrac{2}{-4} - 1 = -\tfrac12$; $x$-intercept: $-\dfrac{2}{x - 4} = 1$, $x - 4 = -2$, $x = 2$. **Answer:** asymptotes $x = 4$ and $y = -1$; intercepts $(0, -\tfrac12)$ and $(2, 0)$ (sketch below)
+  (e) $2x + 9 = 2(x + 4) + 1$, so $f(x) = 2 + \dfrac{1}{x + 4}$. **Answer:** $f(x) = \dfrac{1}{x + 4} + 2$; asymptotes $x = -4$ and $y = 2$; domain $\{x \mid x \ne -4\}$, range $\{y \mid y \ne 2\}$
+  (f) $4x - 3 = 2(2x + 2) - 7$, so $g(x) = 2 - \dfrac{7}{2x + 2} = 2 - \dfrac{7}{2(x + 1)}$. **Answer:** $g(x) = \dfrac{-7/2}{x + 1} + 2$; asymptotes $x = -1$ and $y = 2$
+  (g) $y = \dfrac{a}{x - 3} - 2$; at $(5, 0)$: $0 = \dfrac{a}{2} - 2$, so $a = 4$. **Answer:** $y = \dfrac{4}{x - 3} - 2$. Check: $\dfrac{4}{2} - 2 = 0 \checkmark$
+  (h) $C(n) = \dfrac{120}{n} + 15$: $a = 120$, $k = 15$. The horizontal asymptote $C = 15$ means that with many visits the average cost per visit gets as close as you like to \$15, the per-visit price, because the \$120 fee is spread ever thinner. $\dfrac{120}{n} + 15 = 25$ gives $\dfrac{120}{n} = 10$, $n = 12$. **Answer:** $C(n) = \dfrac{120}{n} + 15$; asymptote $C = 15$; $12$ visits
+  Sketch for (d):
+
+[graph]
+title: (d)
+x: -2 to 10
+y: -7 to 5
+size: small
+x = 4 [gray, dashed]
+y = -1 [gray, dashed]
+y = -2/(x-4) - 1
+point (5, -3)
+point (3, 1)
+point (2, 0)
+[/graph]

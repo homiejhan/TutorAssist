@@ -1,0 +1,130 @@
+CA.11.10 — Hydrostatic Force and Centers of Mass
+Calculus BC · Unit 11: Beyond AP · Stewart-ET §8.3 · Demana-Calc §8.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.11.10, map: calculus-bc, unit: 11, title: Hydrostatic Force and Centers of Mass, sources: Stewart-ET §8.3 (pp. 576–583); Demana-Calc §8.5 (pp. 425–426), standards: — beyond AP (no CED topic), prereqs: CA.8.4; CA.11.9, next: CA.11.11, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Pressure** is force per unit area, $P = \dfrac{F}{A}$. Its metric unit is the **pascal** ($1$ Pa $= 1$ N/m²); in U.S. units it is lb/ft².
+At depth $h$ in a liquid of mass density $\rho$, the pressure is $P = \rho g h$ (Stewart writes $d$ for the depth). In U.S. units $P = \delta h$, where $\delta = \rho g$ is the **weight density** (Demana's *weight-density*; water: $\rho = 1000$ kg/m³, $\delta = 62.4$ lb/ft³ in Demana, $62.5$ in Stewart). At any point the pressure is **the same in all directions**.
+**Hydrostatic force** is the force exerted by a liquid at rest on a submerged surface (a plate, a wall, a dam).
+The **moment** of a mass $m$ about a point is $m$ times its signed distance from the point. The **Law of the Lever** (Archimedes): masses $m_1$, $m_2$ at distances $d_1$, $d_2$ on opposite sides of a fulcrum balance when $m_1 d_1 = m_2 d_2$.
+The **center of mass** is the balance point. For masses $m_i$ at points $(x_i, y_i)$: the **moment about the $y$-axis** is $M_y = \sum m_i x_i$, the **moment about the $x$-axis** is $M_x = \sum m_i y_i$, and with total mass $m = \sum m_i$,
+  $$\bar{x} = \frac{M_y}{m} \qquad \bar{y} = \frac{M_x}{m}$$
+A **lamina** is a thin flat plate of uniform density; its center of mass is the **centroid** of the region it covers. The **symmetry principle**: if a region is symmetric about a line, its centroid lies on that line.
+[/box]
+
+[box: Key idea]
+**Force on a vertical plate.** Pressure grows with depth, so it is *not* constant over a vertical plate. Cut the plate into thin horizontal strips: on each strip the depth — and so the pressure — is nearly constant, and force $=$ pressure $\times$ area.
+(1) Choose an axis for **depth** $h$, measured **downward from the surface** (Stewart's Example 1 puts the origin at the surface, positive direction down).
+(2) Find the strip's **width** $w(h)$ at depth $h$ (similar triangles, or the equation of the edge); its area is $w(h)\,\Delta h$.
+(3) The strip's force is $\approx \rho g h \cdot w(h)\,\Delta h$; add and take the limit, over the submerged part of the plate only:
+  $$F = \int_{h_1}^{h_2} \rho g\,h\,w(h)\,dh$$
+(4) For a **horizontal** plate at one depth, the pressure is constant: $F = PA = \rho g h A$.
+**Centroid of a plane region.** The centroid of the region under $y = f(x)$ from $a$ to $b$, with area $A$, is (Stewart, Formulas 8)
+  $$\bar{x} = \frac{1}{A}\int_a^b x f(x)\,dx \qquad \bar{y} = \frac{1}{A}\int_a^b \frac{1}{2}[f(x)]^2\,dx$$
+Each vertical strip has area $f(x)\,\Delta x$ and its own center at $\left(x, \tfrac{1}{2}f(x)\right)$; the formulas add up the strips' moments and divide by the total area (the density cancels). For the region between $y = f(x)$ on top and $y = g(x)$ below (Formulas 9):
+  $$\bar{x} = \frac{1}{A}\int_a^b x\,[f(x) - g(x)]\,dx \qquad \bar{y} = \frac{1}{A}\int_a^b \frac{1}{2}\left\{[f(x)]^2 - [g(x)]^2\right\}dx$$
+[/box]
+
+[box gold: Depth, not height — and $\tfrac{1}{2}f^2$, not $f$]
+In a force integral the pressure uses the depth *below the surface*: if you measure $y$ up from the bottom, the depth is (surface level) $- y$. In the $\bar{y}$ formula the integrand is $\tfrac{1}{2}[f(x)]^2$: the strip's moment is its area $f(x)\,\Delta x$ times its center's height $\tfrac{1}{2}f(x)$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.8.4 Area Between Curves (the strips and the area $A$) and CA.11.9 Work (slicing a physical quantity into Riemann-sum pieces).
+Leads to CA.11.11 Area of a Surface of Revolution (next on the map), the Theorem of Pappus (volume $=$ area $\times$ distance the centroid travels), and torque and equilibrium in AP Physics 1.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a rectangular gate).** A vertical rectangular gate in a dam is $3$ m wide and $2$ m tall, with its top edge $4$ m below the water surface. Find the hydrostatic force on it ($\rho = 1000$ kg/m³, $g = 9.8$ m/s²).
+- **Depth axis:** $h$ measured down from the surface; the gate runs from $h = 4$ to $h = 6$, and every strip is $3$ m wide.
+- **Integral:**
+  $$F = \int_4^6 1000(9.8)\,h \cdot 3\,dh = 29{,}400\left[\frac{h^2}{2}\right]_4^6 = 29{,}400(18 - 8) = 294{,}000 \text{ N}$$
+- **Check:** pressure grows linearly with depth, so the average pressure is the pressure at the middle depth $5$ m: $9800(5) = 49{,}000$ Pa, times the area $6$ m², gives $294{,}000$ N ✓
+
+**Example B (a triangular plate).** A vertical plate is an isosceles triangle with a $6$-ft base along the water surface and its vertex $4$ ft below the surface. Find the force of the water on one side ($\delta = 62.4$ lb/ft³).
+
+[figure]
+size: small
+labels: off
+polygon A(-3, 0) B(3, 0) C(0, -4) [fill]
+point P (-4.2, 0) [hidden]
+point Q (4.2, 0) [hidden]
+segment P Q [blue]
+point D (-1.5, -2) [hidden]
+point E (1.5, -2) [hidden]
+segment D E [red, thick]
+side AB 6 ft
+text (0.25, -1) $h$
+segment (0, 0) to (0, -2) [dashed]
+text (4.1, -2) width $w(h)$
+text (3.6, 0.35) surface
+[/figure]
+
+- **Width at depth $h$:** by similar triangles the width shrinks from $6$ at $h = 0$ to $0$ at $h = 4$: $w(h) = 6 \cdot \dfrac{4 - h}{4} = 1.5(4 - h)$.
+- **Integral:**
+  $$F = \int_0^4 62.4\,h \cdot 1.5(4 - h)\,dh = 93.6\int_0^4 (4h - h^2)\,dh = 93.6\left(32 - \frac{64}{3}\right) = 93.6 \cdot \frac{32}{3} = 998.4 \text{ lb}$$
+- **Check:** the triangle's centroid is $\tfrac{1}{3}$ of the way down, at depth $\tfrac{4}{3}$ ft; $62.4 \cdot \tfrac{4}{3} \cdot 12$ ft² $= 998.4$ lb ✓
+
+**Example C (centroid of the region under a curve).** Find the centroid of the region under $y = 4 - x^2$ in the first quadrant.
+- **Area:** $A = \displaystyle\int_0^2 (4 - x^2)\,dx = 8 - \frac{8}{3} = \frac{16}{3}$
+- **$\bar{x}$:** $\displaystyle\frac{3}{16}\int_0^2 x(4 - x^2)\,dx = \frac{3}{16}\left[2x^2 - \frac{x^4}{4}\right]_0^2 = \frac{3}{16}(8 - 4) = \frac{3}{4}$
+- **$\bar{y}$:** $\displaystyle\frac{3}{16}\int_0^2 \frac{1}{2}(4 - x^2)^2\,dx = \frac{3}{32}\int_0^2 (16 - 8x^2 + x^4)\,dx = \frac{3}{32}\left(32 - \frac{64}{3} + \frac{32}{5}\right) = \frac{3}{32} \cdot \frac{256}{15} = \frac{8}{5}$
+- **Answer:** $(\bar{x}, \bar{y}) = \left(\tfrac{3}{4}, \tfrac{8}{5}\right)$
+- **Check:** the point lies inside the region ($4 - 0.75^2 \approx 3.44 > 1.6$), and nearer the $y$-axis and the bottom, where most of the area is ✓
+
+**Example D (centroid of the region between two curves).** Find the centroid of the region between $y = 2x$ and $y = x^2$.
+- **Bounds and top curve:** $2x = x^2$ at $x = 0$ and $x = 2$; on $(0, 2)$, $2x \ge x^2$. Area $A = \displaystyle\int_0^2 (2x - x^2)\,dx = 4 - \frac{8}{3} = \frac{4}{3}$.
+- **$\bar{x}$:** $\displaystyle\frac{3}{4}\int_0^2 x(2x - x^2)\,dx = \frac{3}{4}\left(\frac{16}{3} - 4\right) = 1$
+- **$\bar{y}$:** $\displaystyle\frac{3}{4}\int_0^2 \frac{1}{2}\left(4x^2 - x^4\right)dx = \frac{3}{8}\left(\frac{32}{3} - \frac{32}{5}\right) = \frac{3}{8} \cdot \frac{64}{15} = \frac{8}{5}$
+- **Answer:** $(1, 1.6)$, plotted below.
+
+[graph]
+x: -0.5 to 2.5
+y: -0.5 to 4.5
+size: small
+y = 2x
+y = x^2 [red]
+text (0.3, 3.1) $y = 2x$ [navy]
+text (2.15, 2.4) $y = x^2$ [red]
+shade between y = 2x and y = x^2 from 0 to 2
+point C (1, 1.6)
+[/graph]
+
+- **Check:** $\bar{x} = 1$ matches the region's symmetry about $x = 1$ (the gap $2x - x^2 = 1 - (x - 1)^2$ is symmetric there) ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using height above the bottom as the depth.** Pressure depends on the depth *below the surface*. Measure $h$ downward from the surface, or convert: depth $=$ (surface level) $- y$.
+- **Treating pressure as constant on a vertical plate.** $F = PA$ works only for a horizontal plate; a vertical plate needs strips and an integral.
+- **Forgetting $\rho g$ in metric units.** $\rho = 1000$ kg/m³ is a mass density; the pressure is $\rho g h = 9800h$ Pa. In U.S. units $\delta = 62.4$ lb/ft³ is already a weight density — do not multiply by $g$.
+- **Writing $f(x)$ instead of $\tfrac{1}{2}[f(x)]^2$ in $\bar{y}$.** The strip's center is halfway up, at $\tfrac{1}{2}f(x)$.
+- **Forgetting to divide by the area** (or the total mass). A moment alone is not a coordinate.
+[/box]
+
+Section 4. **Practice**
+
+Use $\rho = 1000$ kg/m³ and $g = 9.8$ m/s² for water in metric units, $\delta = 62.4$ lb/ft³ in U.S. units.
+(a) A swimming pool is $3$ m deep with a flat $10$ m by $5$ m bottom. Find the pressure at the bottom and the force of the water on the bottom.
+(b) An aquarium window is a vertical rectangle $2$ m wide and $1.5$ m tall, with its top edge $0.5$ m below the surface. Find the hydrostatic force on it.
+(c) A vertical triangular plate has its vertex at the water surface and a horizontal $4$-ft base $3$ ft below the surface. Find the force on one side.
+(d) A vertical semicircular plate of radius $2$ m has its diameter along the water surface (curved edge down). Find the force on one side, exactly and to the nearest newton.
+(e) Masses of $2$, $5$ and $3$ kg sit at the points $(-1, 4)$, $(3, 1)$ and $(2, -2)$. Find $M_y$, $M_x$ and the center of mass.
+(f) Find the centroid of the region under $y = \sqrt{x}$, $0 \le x \le 4$.
+(g) Find the centroid of the region bounded by $y = x^2$ and $y = 4$. Use the symmetry principle for $\bar{x}$.
+(h) A vertical gate in a dam is a trapezoid $8$ m wide along the water surface, $4$ m wide along its bottom edge, and $3$ m tall. Find the force of the water on the gate.
+
+Answer Key
+
+4. (a) $P = \rho g h = 1000(9.8)(3) = 29{,}400$ Pa. The bottom is horizontal, so $F = PA = 29{,}400(50)$. **Answer:** $29{,}400$ Pa; $1{,}470{,}000$ N
+  (b) Depth from $0.5$ to $2$ m, width $2$: $F = \displaystyle\int_{0.5}^{2} 9800\,h(2)\,dh = 9800\left[h^2\right]_{0.5}^{2} = 9800(4 - 0.25)$. **Answer:** $36{,}750$ N
+  (c) The width grows from $0$ at the vertex to $4$ at depth $3$: $w(h) = \tfrac{4}{3}h$. $F = \displaystyle\int_0^3 62.4\,h \cdot \frac{4h}{3}\,dh = 83.2\left[\frac{h^3}{3}\right]_0^3 = 83.2(9)$. Check: centroid depth $2$ ft $\times$ area $6$ ft² $\times\,62.4 = 748.8$ ✓. **Answer:** $748.8$ lb
+  (d) At depth $h$ the half-width is $\sqrt{4 - h^2}$, so $w(h) = 2\sqrt{4 - h^2}$. $F = \displaystyle\int_0^2 9800\,h \cdot 2\sqrt{4 - h^2}\,dh$; with $u = 4 - h^2$, $du = -2h\,dh$: $F = 9800\displaystyle\int_0^4 \sqrt{u}\,du = 9800 \cdot \frac{2}{3}(8) = \frac{156{,}800}{3}$. **Answer:** $\dfrac{156{,}800}{3} \approx 52{,}267$ N
+  (e) $m = 10$. $M_y = 2(-1) + 5(3) + 3(2) = 19$; $M_x = 2(4) + 5(1) + 3(-2) = 7$. $\bar{x} = \tfrac{19}{10}$, $\bar{y} = \tfrac{7}{10}$. **Answer:** $M_y = 19$, $M_x = 7$, center of mass $(1.9, 0.7)$
+  (f) $A = \displaystyle\int_0^4 \sqrt{x}\,dx = \frac{16}{3}$. $\bar{x} = \dfrac{3}{16}\displaystyle\int_0^4 x^{3/2}\,dx = \frac{3}{16} \cdot \frac{64}{5} = \frac{12}{5}$. $\bar{y} = \dfrac{3}{16}\displaystyle\int_0^4 \frac{x}{2}\,dx = \frac{3}{16} \cdot 4 = \frac{3}{4}$. **Answer:** $\left(\tfrac{12}{5}, \tfrac{3}{4}\right)$
+  (g) The region is symmetric about the $y$-axis, so $\bar{x} = 0$. Top $f = 4$, bottom $g = x^2$, $-2 \le x \le 2$: $A = \displaystyle\int_{-2}^{2} (4 - x^2)\,dx = \frac{32}{3}$, and $\bar{y} = \dfrac{3}{32}\displaystyle\int_{-2}^{2} \frac{1}{2}(16 - x^4)\,dx = \frac{3}{64}\left(64 - \frac{64}{5}\right) = \frac{3}{64} \cdot \frac{256}{5} = \frac{12}{5}$. **Answer:** $\left(0, \tfrac{12}{5}\right)$
+  (h) The width shrinks linearly from $8$ at $h = 0$ to $4$ at $h = 3$: $w(h) = 8 - \tfrac{4}{3}h$. $F = \displaystyle\int_0^3 9800\,h\left(8 - \frac{4h}{3}\right)dh = 9800\left[4h^2 - \frac{4h^3}{9}\right]_0^3 = 9800(36 - 12) = 9800(24)$. **Answer:** $235{,}200$ N

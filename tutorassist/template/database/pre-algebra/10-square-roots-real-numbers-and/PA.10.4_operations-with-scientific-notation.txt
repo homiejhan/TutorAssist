@@ -1,0 +1,91 @@
+PA.10.4 — Operations with Scientific Notation
+Pre-Algebra · Unit 10: Square Roots, Real Numbers, and Scientific Notation · Jacobs-EA Ch. 8 L. 2–3 · Foerster-AT §6-6 · Blakely-ACA §3.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.10.4, map: pre-algebra, unit: 10, title: Operations with Scientific Notation, sources: Jacobs-EA Ch. 8 L. 2 (pp. 345–346); Jacobs-EA Ch. 8 L. 3 (pp. 352–353); Foerster-AT §6-6 (pp. 253–256); Blakely-ACA §3.2; adding and subtracting from standard practice (CCSS 8.EE.A.4), standards: TEKS 8.2C; CCSS 8.EE.A.4, prereqs: PA.10.3, next: PA.11.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A number in scientific notation, $a \times 10^{b}$, has two parts: the **coefficient** $a$ (with $1 \le a < 10$) and the **power of ten** $10^{b}$. Foerster names them the **mantissa** ($a$) and the **characteristic** (the exponent $b$).
+Two rules for powers of ten do all the work (Jacobs). The **first law of exponents**: to multiply two powers of ten, add the exponents — $10^{a} \cdot 10^{b} = 10^{a+b}$, because $100 \cdot 1{,}000 = 100{,}000$ is $10^{2} \cdot 10^{3} = 10^{5}$. The **second law of exponents**: to divide two powers of ten, subtract the exponents — $\dfrac{10^{a}}{10^{b}} = 10^{a-b}$, because $\dfrac{10^{8}}{10^{5}} = 10^{3}$.
+A result such as $12.98 \times 10^{18}$ is correct but not in scientific notation; moving the point to make it $1.298 \times 10^{19}$ is **renormalizing**. Foerster's rule: *the $=$ sign must tell the truth* — if you make the coefficient smaller by moving the decimal point, you must make the power of ten larger, and vice versa.
+[/box]
+
+[box: Key idea]
+Because multiplication can be done in any order, $(5.9 \times 10^{12})(2.2 \times 10^{6})$ can be regrouped as $(5.9)(2.2) \times (10^{12})(10^{6})$ (Jacobs): work the coefficients and the powers of ten separately, then tidy up.
+**Multiply:** (1) multiply the coefficients; (2) add the exponents; (3) renormalize if the coefficient is $10$ or more.
+**Divide:** (1) divide the coefficients; (2) subtract the exponents (top minus bottom); (3) renormalize if the coefficient is less than $1$.
+**Add or subtract:** powers of ten can only be combined when they are the *same*, like units. (1) Rewrite the number with the smaller exponent so that it has the larger exponent (move its point left, raising its exponent); (2) add or subtract the coefficients; (3) keep the power of ten and renormalize.
+**Renormalize:** $14.4 \times 10^{13} = 1.44 \times 10^{14}$ (coefficient $\div 10$, exponent $+1$); $0.25 \times 10^{3} = 2.5 \times 10^{2}$ (coefficient $\times 10$, exponent $-1$).
+**Compare in context:** "how many times as large" means *divide*. For a quick mental estimate, round each coefficient to one digit first (Foerster): $(6.1 \times 10^{15})(2.9 \times 10^{-9}) \approx 6 \cdot 3 \times 10^{6} \approx 2 \times 10^{7}$.
+**Check** by converting small cases to standard form, or by estimating the size of the answer.
+[/box]
+
+[box gold: Exponents add when you multiply — not when you add]
+$10^{8} \cdot 10^{5} = 10^{13}$, and $10^{8} + 10^{5}$ is *not* $10^{13}$: it is $100{,}100{,}000 = 1.001 \times 10^{8}$. Adding and subtracting never touch the exponent except through renormalizing.
+[/box]
+
+[box gray: Connections]
+Builds on PA.10.3 Scientific Notation (writing and comparing $a \times 10^{b}$) and PA.1.4 Powers and Exponents. Leads to A1.7.2 Multiplication Properties of Exponents and A1.7.3 Division Properties of Exponents, where the two laws hold for any base, and to SAT problems that quote measurements in scientific notation.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (multiply, then renormalize).** Find $(4.5 \times 10^{8})(3.2 \times 10^{5})$.
+- **Regroup:** $(4.5)(3.2) \times (10^{8})(10^{5})$.
+- **Coefficients:** $4.5 \times 3.2 = 14.4$. **Exponents:** $8 + 5 = 13$. So far: $14.4 \times 10^{13}$.
+- **Renormalize:** $14.4$ is not less than $10$. $14.4 = 1.44 \times 10$, so $14.4 \times 10^{13} = 1.44 \times 10^{14}$.
+- **Answer:** $1.44 \times 10^{14}$.
+- **Check:** $450{,}000{,}000 \times 320{,}000 = 144{,}000{,}000{,}000{,}000$, which is $1.44 \times 10^{14}$ ✓.
+
+**Example B (divide; a negative exponent; renormalize downward).** Find $\dfrac{8.4 \times 10^{-3}}{2.1 \times 10^{4}}$ and $\dfrac{1.5 \times 10^{5}}{6 \times 10^{2}}$.
+- **First quotient — coefficients:** $8.4 \div 2.1 = 4$. **Exponents:** $-3 - 4 = -7$. **Answer:** $4 \times 10^{-7}$.
+- **Second quotient — coefficients:** $1.5 \div 6 = 0.25$. **Exponents:** $5 - 2 = 3$. So far $0.25 \times 10^{3}$.
+- **Renormalize:** $0.25$ is less than $1$; $0.25 = 2.5 \times 10^{-1}$, so $0.25 \times 10^{3} = 2.5 \times 10^{2}$.
+- **Check:** $150{,}000 \div 600 = 250 = 2.5 \times 10^{2}$ ✓; and for the first, $4 \times 10^{-7} \times 2.1 \times 10^{4} = 8.4 \times 10^{-3}$ ✓.
+
+**Example C (add and subtract — line up the exponents first).** Find $6.2 \times 10^{5} + 8.9 \times 10^{4}$ and $4.3 \times 10^{-2} - 7 \times 10^{-3}$.
+- **Sum — match the larger exponent:** $8.9 \times 10^{4} = 0.89 \times 10^{5}$ (point one place left, exponent up by $1$).
+- **Add the coefficients:** $6.2 + 0.89 = 7.09$, so the sum is $7.09 \times 10^{5}$ — already normalized.
+- **Difference — match exponents:** $7 \times 10^{-3} = 0.7 \times 10^{-2}$.
+- **Subtract the coefficients:** $4.3 - 0.7 = 3.6$, so the difference is $3.6 \times 10^{-2}$.
+- **Check:** $620{,}000 + 89{,}000 = 709{,}000$ ✓; $0.043 - 0.007 = 0.036$ ✓.
+
+**Example D (how many times as large?).** A city has about $2.4 \times 10^{6}$ residents and a nearby town about $8 \times 10^{3}$. About how many times as many people live in the city?
+- **"Times as many" means divide:** $\dfrac{2.4 \times 10^{6}}{8 \times 10^{3}}$.
+- **Coefficients:** $2.4 \div 8 = 0.3$. **Exponents:** $6 - 3 = 3$. So $0.3 \times 10^{3} = 3 \times 10^{2}$.
+- **Answer:** about $300$ times as many.
+- **Check:** $8{,}000 \times 300 = 2{,}400{,}000$ ✓. Mental estimate: $2.4$ million is a bit more than $2$ million, and $8$ thousand goes into $2$ million $250$ times, so "a few hundred" is right ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding exponents when adding numbers.** $6.2 \times 10^{5} + 8.9 \times 10^{4}$ is not $15.1 \times 10^{9}$. Line up the powers of ten, then add the coefficients.
+- **Multiplying exponents when multiplying numbers.** $10^{8} \cdot 10^{5} = 10^{13}$, not $10^{40}$. Multiplying powers of ten *adds* exponents.
+- **Subtracting exponents in the wrong order.** In $\frac{10^{-3}}{10^{4}}$ the exponent is $-3 - 4 = -7$, top minus bottom. Writing $4 - (-3) = 7$ makes a tiny number huge.
+- **Renormalizing the wrong way.** $14.4 \times 10^{13}$: the coefficient shrinks by a factor of $10$, so the exponent must *grow* by $1$: $1.44 \times 10^{14}$. Make the $=$ sign tell the truth.
+- **Stopping at an unnormalized answer.** $0.25 \times 10^{3}$ is a correct value but not scientific notation; finish with $2.5 \times 10^{2}$.
+[/box]
+
+Section 4. **Practice**
+
+Compute, and write every answer in scientific notation.
+(a) $(3 \times 10^{4})(2 \times 10^{5})$
+(b) $(7.5 \times 10^{6})(4 \times 10^{-2})$
+(c) $\dfrac{9.6 \times 10^{8}}{3.2 \times 10^{3}}$
+(d) $\dfrac{2 \times 10^{-3}}{8 \times 10^{2}}$
+(e) $3.4 \times 10^{7} + 5.1 \times 10^{6}$
+(f) $9.2 \times 10^{-4} - 6 \times 10^{-5}$
+(g) A hard drive holds $2 \times 10^{12}$ bytes, and one photo takes up $4 \times 10^{6}$ bytes. How many photos fit on the drive?
+(h) Light travels about $3 \times 10^{8}$ meters per second. How far does it travel in $5 \times 10^{2}$ seconds? First estimate mentally whether the answer is closer to $10^{10}$ or $10^{11}$ meters, then compute.
+
+Answer Key
+
+4. (a) $3 \cdot 2 = 6$; $4 + 5 = 9$. **Answer:** $6 \times 10^{9}$. Check: $30{,}000 \times 200{,}000 = 6{,}000{,}000{,}000$ ✓.
+  (b) $7.5 \cdot 4 = 30$; $6 + (-2) = 4$; $30 \times 10^{4} = 3 \times 10^{5}$. **Answer:** $3 \times 10^{5}$. Check: $7{,}500{,}000 \times 0.04 = 300{,}000$ ✓.
+  (c) $9.6 \div 3.2 = 3$; $8 - 3 = 5$. **Answer:** $3 \times 10^{5}$. Check: $3 \times 10^{5} \times 3.2 \times 10^{3} = 9.6 \times 10^{8}$ ✓.
+  (d) $2 \div 8 = 0.25$; $-3 - 2 = -5$; $0.25 \times 10^{-5} = 2.5 \times 10^{-6}$. **Answer:** $2.5 \times 10^{-6}$. Check: $0.002 \div 800 = 0.0000025$ ✓.
+  (e) $5.1 \times 10^{6} = 0.51 \times 10^{7}$; $3.4 + 0.51 = 3.91$. **Answer:** $3.91 \times 10^{7}$. Check: $34{,}000{,}000 + 5{,}100{,}000 = 39{,}100{,}000$ ✓.
+  (f) $6 \times 10^{-5} = 0.6 \times 10^{-4}$; $9.2 - 0.6 = 8.6$. **Answer:** $8.6 \times 10^{-4}$. Check: $0.00092 - 0.00006 = 0.00086$ ✓.
+  (g) Divide: $\frac{2 \times 10^{12}}{4 \times 10^{6}}$; $2 \div 4 = 0.5$; $12 - 6 = 6$; $0.5 \times 10^{6} = 5 \times 10^{5}$. **Answer:** $5 \times 10^{5}$, or $500{,}000$ photos. Check: $500{,}000 \times 4{,}000{,}000 = 2 \times 10^{12}$ ✓.
+  (h) Estimate: $3 \times 5 = 15$ and $10^{8} \cdot 10^{2} = 10^{10}$, so about $15 \times 10^{10}$ — closer to $10^{11}$. Compute: $(3 \times 10^{8})(5 \times 10^{2}) = 15 \times 10^{10} = 1.5 \times 10^{11}$. **Answer:** $1.5 \times 10^{11}$ meters. Check: $300{,}000{,}000 \times 500 = 150{,}000{,}000{,}000$ ✓.

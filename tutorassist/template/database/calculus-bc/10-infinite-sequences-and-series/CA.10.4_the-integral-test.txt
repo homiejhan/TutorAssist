@@ -1,0 +1,126 @@
+CA.10.4 — The Integral Test
+Calculus BC · Unit 10: Infinite Sequences and Series · Demana-Calc §10.5 · Stewart-ET §11.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.10.4, map: calculus-bc, unit: 10, title: The Integral Test, sources: Demana-Calc §10.5 (p. 517 Theorem 10 and Example 1); Stewart-ET §11.3 (pp. 751–755), standards: AP Calculus BC 10.4, prereqs: CA.10.2; CA.6.15, next: CA.10.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **improper integral** $\int_N^{\infty} f(x)\,dx$ means $\lim\limits_{b \to \infty} \int_N^{b} f(x)\,dx$. It **converges** when that limit is a finite number and **diverges** otherwise.
+
+A function is **decreasing** on an interval when larger inputs give smaller outputs; a quick proof is $f'(x) < 0$ there. It is **eventually decreasing** when it is decreasing for all $x \ge N$ for some number $N$.
+
+A series has **positive terms** when every $a_n > 0$; then its partial sums only go up, so they either level off at a finite sum or grow without bound.
+
+The **Integral Test** compares a series $\sum a_n$ with the improper integral of a function $f$ that matches it, $f(n) = a_n$.
+[/box]
+
+**Why it works.** Picture each term $a_n$ as a rectangle of width $1$ and height $a_n = f(n)$, standing on the $x$-axis next to the graph of a positive, decreasing $f$.
+
+[graph]
+x: 0 to 6
+y: 0 to 1.2
+size: small
+title: Heights $a_2$ to $a_5$ sit under the curve
+y = 1/x^2
+riemann right y = 1/x^2 n 4 from 1 to 5
+[/graph]
+
+[graph]
+x: 0 to 6
+y: 0 to 1.2
+size: small
+title: Heights $a_1$ to $a_4$ reach above it
+y = 1/x^2
+riemann left y = 1/x^2 n 4 from 1 to 5
+[/graph]
+
+On the left, $a_2 + a_3 + \cdots + a_n \le \int_1^n f(x)\,dx$: if the integral is finite, the partial sums stay below $a_1 + \int_1^{\infty} f(x)\,dx$ and so level off — the series converges. On the right, $a_1 + \cdots + a_n \ge \int_1^{n+1} f(x)\,dx$: if the integral is infinite, so is the sum.
+
+[box: Key idea]
+**Theorem 10 (The Integral Test).** Let $\{a_n\}$ be a sequence of positive terms. Suppose that $a_n = f(n)$, where $f$ is a continuous, positive, decreasing function of $x$ for all $x \ge N$ ($N$ a positive integer). Then the series $\sum\limits_{n=N}^{\infty} a_n$ and the integral $\int_N^{\infty} f(x)\,dx$ either both converge or both diverge.
+(1) Replace $n$ by $x$ to get $f(x)$.
+(2) Check the three conditions for $x \ge N$: **positive**, **continuous**, **decreasing** (show $f'(x) < 0$, or explain why the denominator grows).
+(3) Evaluate $\int_N^{\infty} f(x)\,dx = \lim\limits_{b \to \infty} \int_N^{b} f(x)\,dx$.
+(4) Give the series the same verdict. The terms before $N$ do not affect convergence.
+[/box]
+
+[box gold: The integral's value is not the sum of the series]
+When both converge, the series and the integral usually have **different** values (Demana's Caution). The rectangle pictures only trap the sum:
+$$\int_1^{\infty} f(x)\,dx \;\le\; \sum_{n=1}^{\infty} a_n \;\le\; a_1 + \int_1^{\infty} f(x)\,dx$$
+[/box]
+
+[box gray: Connections]
+Builds on CA.10.2 Infinite Series and the nth-Term Test (positive-term partial sums) and CA.6.15 Improper Integrals.
+Leads to CA.10.5 Harmonic Series and $p$-Series, which the Integral Test settles completely, and CA.10.6 Comparison Tests, which use those $p$-series as benchmarks.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a convergent integral by substitution).** Does $\sum\limits_{n=1}^{\infty} \dfrac{n}{(n^2 + 1)^2}$ converge?
+- **Conditions:** $f(x) = \dfrac{x}{(x^2 + 1)^2}$ is positive and continuous for $x \ge 1$, and
+  $$f'(x) = \frac{(x^2 + 1)^2 - x \cdot 2(x^2 + 1)(2x)}{(x^2 + 1)^4} = \frac{1 - 3x^2}{(x^2 + 1)^3} < 0 \text{ for } x \ge 1$$
+- **Integrate** with $u = x^2 + 1$, $du = 2x\,dx$:
+  $$\int_1^{\infty} \frac{x}{(x^2 + 1)^2}\,dx = \lim_{b \to \infty} \left[-\frac{1}{2(x^2 + 1)}\right]_1^b = \lim_{b \to \infty} \left(-\frac{1}{2(b^2 + 1)} + \frac{1}{4}\right) = \frac{1}{4}$$
+- **Conclusion:** the integral converges, so the series converges by the Integral Test.
+- **Check:** the sum must lie between $\tfrac{1}{4}$ and $a_1 + \tfrac{1}{4} = \tfrac{1}{2}$; the partial sum $s_{50} \approx 0.3969$ does ✓
+
+**Example B (eventually decreasing; the integral diverges).** Does $\sum\limits_{n=1}^{\infty} \dfrac{n}{n^2 + 3}$ converge?
+- **Conditions:** $f(x) = \dfrac{x}{x^2 + 3}$ is positive and continuous. $f'(x) = \dfrac{3 - x^2}{(x^2 + 3)^2}$ is negative only for $x > \sqrt{3}$, so $f$ is decreasing for $x \ge 2$. Use $N = 2$.
+- **Integrate** with $u = x^2 + 3$:
+  $$\int_2^{\infty} \frac{x}{x^2 + 3}\,dx = \lim_{b \to \infty} \tfrac{1}{2}\left[\ln(x^2 + 3)\right]_2^b = \lim_{b \to \infty} \tfrac{1}{2}\left(\ln(b^2 + 3) - \ln 7\right) = \infty$$
+- **Conclusion:** $\sum\limits_{n=2}^{\infty} a_n$ diverges, and adding the one term $a_1$ cannot change that. The series diverges.
+- **Check:** $a_1 = \tfrac{1}{4} = 0.25$, $a_2 = \tfrac{2}{7} \approx 0.286$, $a_3 = \tfrac{3}{12} = 0.25$ — the terms rise once, then fall, just as $f'$ predicts ✓
+
+**Example C (integration by parts; the sum is not the integral).** Does $\sum\limits_{n=1}^{\infty} n e^{-n}$ converge?
+- **Conditions:** $f(x) = xe^{-x} > 0$ and continuous; $f'(x) = e^{-x}(1 - x) < 0$ for $x > 1$, so $f$ is decreasing on $[1, \infty)$.
+- **Integrate by parts** ($u = x$, $dv = e^{-x}\,dx$):
+  $$\int_1^{\infty} xe^{-x}\,dx = \lim_{b \to \infty} \left[-xe^{-x} - e^{-x}\right]_1^b = \lim_{b \to \infty} \left(-\frac{b + 1}{e^b} + \frac{2}{e}\right) = \frac{2}{e}$$
+  ($\dfrac{b + 1}{e^b} \to 0$ by l'Hôpital's Rule.)
+- **Conclusion:** the integral converges, so the series converges.
+- **Check:** $s_{20} \approx 0.9207$ — the series converges, but **not** to $\tfrac{2}{e} \approx 0.7358$. It does lie between $\tfrac{2}{e}$ and $a_1 + \tfrac{2}{e} = \tfrac{3}{e} \approx 1.104$ ✓
+
+**Example D (a series that starts at $n = 2$).** Does $\sum\limits_{n=2}^{\infty} \dfrac{1}{n(\ln n)^2}$ converge?
+- **Conditions:** for $x \ge 2$, $f(x) = \dfrac{1}{x(\ln x)^2}$ is positive and continuous, and it decreases because both $x$ and $(\ln x)^2$ increase, so the denominator grows.
+- **Integrate** with $u = \ln x$, $du = \dfrac{dx}{x}$:
+  $$\int_2^{\infty} \frac{dx}{x(\ln x)^2} = \lim_{b \to \infty} \left[-\frac{1}{\ln x}\right]_2^b = \lim_{b \to \infty} \left(-\frac{1}{\ln b} + \frac{1}{\ln 2}\right) = \frac{1}{\ln 2}$$
+- **Conclusion:** the integral converges, so the series converges by the Integral Test.
+- **Check:** $\dfrac{d}{dx}\left(-\dfrac{1}{\ln x}\right) = \dfrac{1}{(\ln x)^2} \cdot \dfrac{1}{x}$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Skipping the conditions.** The test needs positive, continuous, eventually decreasing terms. It does not apply to $\sum \dfrac{(-1)^n}{n}$ (not positive) or to $\sum \dfrac{1 + \sin n}{n^2}$ (not decreasing).
+- **Checking "decreasing" with a few terms.** Three falling terms prove nothing about the rest. Show $f'(x) < 0$ for $x \ge N$, or explain why the denominator keeps growing.
+- **Saying the sum equals the integral.** In Example C the integral is $\tfrac{2}{e} \approx 0.74$ but the series sums to about $0.92$. The test decides *whether* the series converges, not *to what*.
+- **Dropping the limit in the improper integral.** Write $\lim\limits_{b \to \infty} \int_N^{b}$ and evaluate it; "plugging in $\infty$" hides divergence such as $\ln(b^2 + 3) \to \infty$.
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(f), confirm that the Integral Test applies, then use it to decide whether the series converges.
+(a) $\sum\limits_{n=1}^{\infty} \dfrac{1}{3n + 2}$
+(b) $\sum\limits_{n=1}^{\infty} \dfrac{1}{n^2 + 9}$
+(c) $\sum\limits_{n=1}^{\infty} n^2 e^{-n^3}$
+(d) $\sum\limits_{n=2}^{\infty} \dfrac{1}{n\sqrt{\ln n}}$
+(e) $\sum\limits_{n=1}^{\infty} \dfrac{\ln n}{n^2}$
+(f) $\sum\limits_{n=1}^{\infty} \dfrac{1}{n^2 + n}$. Then find the actual sum by telescoping (CA.10.3) and compare it with the value of the integral.
+(g) Explain why the Integral Test cannot be used on $\sum\limits_{n=1}^{\infty} \dfrac{1 + \cos n}{n^2}$.
+(h) A function $f$ is continuous, positive and decreasing on $[1, \infty)$, and $\int_1^{b} f(x)\,dx = 4 - \dfrac{4}{\sqrt{b}}$ for every $b > 1$. Does $\sum\limits_{n=1}^{\infty} f(n)$ converge? Is its sum $4$? Use the rectangle bounds to say what you can about the sum.
+
+Answer Key
+
+4. (a) $f(x) = \dfrac{1}{3x + 2}$ is positive, continuous and decreasing for $x \ge 1$. $\int_1^{b} \dfrac{dx}{3x + 2} = \tfrac{1}{3}\left[\ln(3x + 2)\right]_1^b = \tfrac{1}{3}(\ln(3b + 2) - \ln 5) \to \infty$. **Answer:** the integral diverges, so the series diverges.
+  (b) $f(x) = \dfrac{1}{x^2 + 9}$ is positive, continuous and decreasing (denominator grows).
+  $$\int_1^{\infty} \frac{dx}{x^2 + 9} = \lim_{b \to \infty} \tfrac{1}{3}\left[\arctan\tfrac{x}{3}\right]_1^b = \tfrac{1}{3}\left(\tfrac{\pi}{2} - \arctan\tfrac{1}{3}\right) \approx 0.416$$
+  **Answer:** the integral converges, so the series converges.
+  (c) $f(x) = x^2 e^{-x^3} > 0$, continuous, and $f'(x) = e^{-x^3}(2x - 3x^4) = xe^{-x^3}(2 - 3x^3) < 0$ for $x \ge 1$. With $u = x^3$: $\int_1^{b} x^2 e^{-x^3}\,dx = \tfrac{1}{3}\left(e^{-1} - e^{-b^3}\right) \to \dfrac{1}{3e}$. **Answer:** converges.
+  (d) For $x \ge 2$, $f(x) = \dfrac{1}{x\sqrt{\ln x}}$ is positive, continuous and decreasing (denominator grows). With $u = \ln x$: $\int_2^{b} \dfrac{dx}{x\sqrt{\ln x}} = \left[2\sqrt{\ln x}\right]_2^b = 2\sqrt{\ln b} - 2\sqrt{\ln 2} \to \infty$. **Answer:** diverges.
+  (e) $f(x) = \dfrac{\ln x}{x^2} \ge 0$ and continuous; $f'(x) = \dfrac{1 - 2\ln x}{x^3} < 0$ for $x > \sqrt{e} \approx 1.65$, so $f$ is decreasing for $x \ge 2$. By parts ($u = \ln x$, $dv = x^{-2}\,dx$):
+  $$\int_1^{\infty} \frac{\ln x}{x^2}\,dx = \lim_{b \to \infty} \left[-\frac{\ln x}{x} - \frac{1}{x}\right]_1^b = 0 - (0 - 1) = 1$$
+  **Answer:** the integral converges, so the series converges.
+  (f) $f(x) = \dfrac{1}{x^2 + x}$ is positive, continuous and decreasing. $\dfrac{1}{x(x + 1)} = \dfrac{1}{x} - \dfrac{1}{x + 1}$, so $\int_1^{b} f(x)\,dx = \left[\ln\dfrac{x}{x + 1}\right]_1^b = \ln\dfrac{b}{b + 1} + \ln 2 \to \ln 2$. The series **converges**. Telescoping: $s_n = 1 - \dfrac{1}{n + 1} \to 1$. **Answer:** the sum is $1$, while the integral is $\ln 2 \approx 0.693$ — different numbers, as the gold box warns.
+  (g) The matching function $f(x) = \dfrac{1 + \cos x}{x^2}$ is not decreasing: it is $0$ at $x = \pi$ and positive again at $x = 2\pi$, and it keeps rising and falling like this forever, so it is not even eventually decreasing. **Answer:** the "decreasing" condition fails. (Comparison, CA.10.6, works instead: $0 < a_n \le \dfrac{2}{n^2}$.)
+  (h) $\int_1^{\infty} f(x)\,dx = \lim\limits_{b \to \infty}\left(4 - \dfrac{4}{\sqrt{b}}\right) = 4$, so the series **converges** by the Integral Test. By the Fundamental Theorem, $f(x) = \dfrac{d}{dx}\left(4 - 4x^{-1/2}\right) = 2x^{-3/2}$, so $f(1) = 2$ and
+  $$4 \le \sum_{n=1}^{\infty} f(n) \le 2 + 4 = 6$$
+  **Answer:** it converges, but the sum need not be $4$ — we only know it is between $4$ and $6$. (Its value is about $5.22$.)

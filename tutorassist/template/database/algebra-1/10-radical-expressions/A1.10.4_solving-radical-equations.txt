@@ -1,0 +1,84 @@
+A1.10.4 — Solving Radical Equations
+Algebra I · Unit 10: Radical Expressions · Jacobs-EA Ch. 12 L. 7 · Blakely-ACA §8.7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.10.4, map: algebra-1, unit: 10, title: Solving Radical Equations, sources: Jacobs-EA Ch. 12 L. 7 (pp. 593–597); Blakely-ACA §8.7, standards: SAT S7 Nonlinear equations in one variable; TEKS —, prereqs: A1.10.3; A1.2.2, next: A1.11.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **radical equation** is an equation in which the variable appears under a radical sign: $\sqrt{x - 1} = 7$ is one, but $\sqrt{2}\,x = 6$ is not (Jacobs), because its variable is outside the radical. To **isolate** the radical means to get the square root by itself on one side of the equation. **Squaring both sides** replaces an equation $a = b$ by $a^2 = b^2$ (Blakely's *n-th Power Property* with $n = 2$). A number that solves the squared equation but not the original one is an **extraneous solution** (Blakely's term; Jacobs just says it "is not a solution of the original equation"). A **solution** of an equation is a value that makes it true, and **checking** means substituting it into the *original* equation.
+[/box]
+
+[box: Key idea]
+Squaring undoes a square root: $(\sqrt{x - 1})^2 = x - 1$. So the way to free a variable from under a radical sign is to square both sides — but only once the radical stands alone, because $(\sqrt{x} + 9)^2$ is $x + 18\sqrt{x} + 81$, which still has a radical in it. Jacobs's warning: it is always true that if $a = b$ then $a^2 = b^2$, but the two equations need not have the same solutions. The equation $x = 4$ has one solution, while $x^2 = 16$ has two, $4$ and $-4$. Squaring can *add* solutions that were never there, so **every answer must be checked in the original equation**.
+(1) **Isolate the radical** on one side using the steps you know for linear equations (add, subtract, multiply or divide both sides).
+(2) **Square both sides** — the whole side, not each term.
+(3) **Solve** the resulting linear equation.
+(4) **Check** each answer in the *original* equation. Keep the ones that work; a value that fails is extraneous and is discarded. If none works, the equation has **no solution**.
+A radical that is isolated and equals a *negative* number — $\sqrt{x} = -5$ — can never be true, because $\sqrt{x}$ is never negative. You may stop right there and say "no solution" (squaring would only produce an extraneous $25$).
+[/box]
+
+[box gold: Square the side, not the terms]
+$(\sqrt{2x - 5} - 3)^2$ is **not** $(2x - 5) - 9$. Move the $-3$ across first so the radical is alone, then square: $\sqrt{2x - 5} = 11$ gives $2x - 5 = 121$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.10.3 Multiplying and Dividing Radical Expressions (squaring a radical) and A1.2.2 Solving Equations with Variables on Both Sides. Leads to A1.11.1 Identifying Quadratic Functions and to A1.12.3 Solving Quadratic Equations by Using Square Roots, which runs this lesson backwards (taking a square root of both sides). In Algebra II the same method handles radical equations that become quadratic after squaring.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the radical is already alone).** Solve $\sqrt{x - 3} = 5$.
+- **Square both sides:** $(\sqrt{x - 3})^2 = 5^2$, so $x - 3 = 25$.
+- **Solve:** $x = 28$.
+- **Check:** $\sqrt{28 - 3} = \sqrt{25} = 5$ ✓. The solution is $28$.
+
+**Example B (isolate first).** Solve $2\sqrt{3x + 1} - 4 = 10$.
+- **Isolate the radical:** add $4$ to both sides, $2\sqrt{3x + 1} = 14$; divide by $2$, $\sqrt{3x + 1} = 7$.
+- **Square both sides:** $3x + 1 = 49$.
+- **Solve:** $3x = 48$, so $x = 16$.
+- **Check:** $2\sqrt{3(16) + 1} - 4 = 2\sqrt{49} - 4 = 2(7) - 4 = 10$ ✓. The solution is $16$.
+
+**Example C (an extraneous solution).** Solve $\sqrt{x} + 6 = 2$.
+- **Isolate the radical:** subtract $6$ from both sides: $\sqrt{x} = -4$.
+- **Stop and think:** a square root is never negative, so no value of $x$ can make this true. If you square anyway you get $x = 16$ — but it must be checked.
+- **Check $16$:** $\sqrt{16} + 6 = 4 + 6 = 10 \ne 2$ ✗. So $16$ is extraneous.
+- **Conclusion:** the equation has **no solution**.
+
+**Example D (radicals on both sides).** Solve $\sqrt{5x - 4} = \sqrt{3x + 10}$.
+- **Square both sides:** each side is a lone radical, so squaring removes both: $5x - 4 = 3x + 10$.
+- **Solve:** $2x = 14$, so $x = 7$.
+- **Check:** $\sqrt{5(7) - 4} = \sqrt{31}$ and $\sqrt{3(7) + 10} = \sqrt{31}$ ✓. The solution is $7$.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Squaring before isolating.** From $\sqrt{x} + 6 = 2$, squaring at once gives $x + 12\sqrt{x} + 36 = 4$ — worse than before. Get the radical alone first.
+- **Squaring term by term.** $(\sqrt{x} + 6)^2 \ne x + 36$. The left side is a binomial; use $(a + b)^2 = a^2 + 2ab + b^2$ — or, better, isolate so there is nothing to FOIL.
+- **Skipping the check.** Squaring can create an extraneous solution, as in Example C. The check in the original equation is part of the solution, not an extra.
+- **Checking in the squared equation.** $x = 16$ does satisfy $x = 16$; the question is whether it satisfies $\sqrt{x} + 6 = 2$. Always check in the equation you started with.
+- **Treating $\sqrt{2}\,x = 6$ as a radical equation.** The variable is not under the radical, so don't square — divide: $x = \dfrac{6}{\sqrt{2}} = 3\sqrt{2}$.
+[/box]
+
+Section 4. **Practice**
+
+Solve each equation and check your answers. If an equation has no solution, say so.
+(a) $\sqrt{x} = 9$
+(b) $\sqrt{x + 7} = 4$
+(c) $\sqrt{2x - 1} - 3 = 2$
+(d) $3\sqrt{x + 2} = 15$
+(e) $\sqrt{x} + 8 = 3$
+(f) $\sqrt{4x + 1} = \sqrt{x + 10}$
+(g) $5 - \sqrt{3x} = -1$
+(h) On dry pavement, a car that leaves a skid mark $d$ feet long was traveling at about $s = \sqrt{24d}$ miles per hour when it began to skid. How long a skid mark does a car traveling at $60$ miles per hour leave?
+
+Answer Key
+
+4. (a) Square: $x = 81$. Check: $\sqrt{81} = 9$ ✓. **Answer:** $81$
+  (b) Square: $x + 7 = 16$, so $x = 9$. Check: $\sqrt{16} = 4$ ✓. **Answer:** $9$
+  (c) Isolate: $\sqrt{2x - 1} = 5$. Square: $2x - 1 = 25$, so $2x = 26$ and $x = 13$. Check: $\sqrt{25} - 3 = 2$ ✓. **Answer:** $13$
+  (d) Divide by $3$: $\sqrt{x + 2} = 5$. Square: $x + 2 = 25$, so $x = 23$. Check: $3\sqrt{25} = 15$ ✓. **Answer:** $23$
+  (e) Isolate: $\sqrt{x} = -5$, impossible for a square root. (Squaring would give $x = 25$, but $\sqrt{25} + 8 = 13 \ne 3$, so $25$ is extraneous.) **Answer:** no solution
+  (f) Square: $4x + 1 = x + 10$, so $3x = 9$ and $x = 3$. Check: $\sqrt{13} = \sqrt{13}$ ✓. **Answer:** $3$
+  (g) Isolate: subtract $5$, $-\sqrt{3x} = -6$, so $\sqrt{3x} = 6$. Square: $3x = 36$, so $x = 12$. Check: $5 - \sqrt{36} = 5 - 6 = -1$ ✓. **Answer:** $12$
+  (h) Substitute $s = 60$: $60 = \sqrt{24d}$. Square: $3600 = 24d$, so $d = 150$. Check: $\sqrt{24 \cdot 150} = \sqrt{3600} = 60$ ✓. **Answer:** a $150$-foot skid mark

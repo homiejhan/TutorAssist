@@ -1,0 +1,98 @@
+CA.9.3 — Vector-Valued Functions and Their Derivatives
+Calculus BC · Unit 9: Parametric Equations, Polar Coordinates and Vector-Valued Functions · Demana-Calc §11.2 · Stewart-ET §13.1–13.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.9.3, map: calculus-bc, unit: 9, title: Vector-Valued Functions and Their Derivatives, sources: Demana-Calc §11.2 Velocity Acceleration and Speed (pp. 544–550); Stewart-ET §13.1 (p. 890); Stewart-ET §13.2 Derivatives (pp. 898–899), standards: AP Calculus BC CED 9.4 Defining and Differentiating Vector-Valued Functions, prereqs: CA.9.1; PC.6.5, next: CA.9.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **vector** $\langle a, b\rangle$ has **components** $a$ and $b$ and **magnitude** $|\langle a, b\rangle| = \sqrt{a^2 + b^2}$ (PC.6.5); it can also be written $a\mathbf{i} + b\mathbf{j}$.
+A **vector-valued function** (Stewart: *vector function*) assigns a vector to each number $t$: $\mathbf{r}(t) = \langle x(t), y(t)\rangle$. The real functions $x(t)$ and $y(t)$ are its **component functions**.
+For a particle moving in the plane, Demana defines (*Velocity, Speed, Acceleration, and Direction of Motion*):
+- the **position vector** $\mathbf{r}(t) = \langle x(t), y(t)\rangle$, an arrow from the origin to the particle;
+- the **velocity vector** $\mathbf{v}(t) = \left\langle \dfrac{dx}{dt}, \dfrac{dy}{dt}\right\rangle$;
+- the **speed** $|\mathbf{v}(t)|$, the magnitude of velocity — "Speed is a scalar, not a vector";
+- the **acceleration vector** $\mathbf{a}(t) = \left\langle \dfrac{d^2x}{dt^2}, \dfrac{d^2y}{dt^2}\right\rangle$;
+- the **direction of motion**, the unit vector $\dfrac{\mathbf{v}}{|\mathbf{v}|}$.
+[/box]
+
+[box: Key idea]
+**Calculus one component at a time.** Each component is an ordinary function of $t$, so we differentiate each one. Stewart's Theorem 2: if $\mathbf{r}(t) = \langle f(t), g(t)\rangle$ with $f$ and $g$ differentiable, then
+  $$\mathbf{r}'(t) = \langle f'(t), g'(t)\rangle.$$
+So $\mathbf{v}(t) = \mathbf{r}'(t)$ and $\mathbf{a}(t) = \mathbf{v}'(t) = \mathbf{r}''(t)$, and the speed is
+  $$|\mathbf{v}(t)| = \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}.$$
+**What the velocity vector shows.** Drawn with its tail at the particle, $\mathbf{v}(t)$ is tangent to the path and points the way the particle is moving (Stewart calls $\mathbf{r}'(t)$ the *tangent vector*). Its slope $\frac{y'(t)}{x'(t)}$ is the curve's $\frac{dy}{dx}$ from CA.9.1, and its length is the speed — the integrand of the arc-length formula in CA.9.2.
+(1) **Differentiate each component** of $\mathbf{r}(t)$ to get $\mathbf{v}(t)$; differentiate again for $\mathbf{a}(t)$.
+(2) **Substitute** the time $t_0$ asked about.
+(3) **Speed** $= \sqrt{(x')^2 + (y')^2}$ at $t_0$ — a number, with units like m/s.
+[/box]
+
+[box gold: Speed is $|\mathbf{v}|$, a number — and constant speed does not mean zero acceleration]
+Speed is $\sqrt{(x')^2 + (y')^2}$, never $x' + y'$ and never a vector. Acceleration measures any change in velocity, including a change of *direction*: a particle going around a circle at constant speed still accelerates (Example B).
+[/box]
+
+[box gray: Connections]
+Builds on CA.9.1 Derivatives of Parametric Equations (the same $x'(t)$ and $y'(t)$) and PC.6.5 Vectors in Component Form.
+Leads to CA.9.4 Integrating Vector-Valued Functions (going back from $\mathbf{a}$ to $\mathbf{v}$ to $\mathbf{r}$) and CA.9.5 Planar Motion with Parametric and Vector Functions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (velocity, acceleration and speed at an instant).** A particle has position $\mathbf{r}(t) = \langle t^3 - 3t,\ t^2 + 1\rangle$. Find $\mathbf{v}(t)$ and $\mathbf{a}(t)$, then the position, velocity, acceleration and speed at $t = 1$ and at $t = 2$.
+- **Differentiate each component:** $\mathbf{v}(t) = \langle 3t^2 - 3,\ 2t\rangle$ and $\mathbf{a}(t) = \langle 6t,\ 2\rangle$.
+- **At $t = 1$:** $\mathbf{r}(1) = \langle -2, 2\rangle$, $\mathbf{v}(1) = \langle 0, 2\rangle$, $\mathbf{a}(1) = \langle 6, 2\rangle$, speed $\sqrt{0 + 4} = 2$.
+- **At $t = 2$:** $\mathbf{r}(2) = \langle 2, 5\rangle$, $\mathbf{v}(2) = \langle 9, 4\rangle$, $\mathbf{a}(2) = \langle 12, 2\rangle$, speed $\sqrt{81 + 16} = \sqrt{97} \approx 9.849$.
+- **Check (the picture):** at $t = 1$ the velocity $\langle 0, 2\rangle$ points straight up, so the path should have a vertical tangent at $(-2, 2)$ — and by CA.9.1 it does, since $x'(1) = 0$ while $y'(1) \ne 0$ ✓. The graph shows the path for $-2 \le t \le 2$ with $\mathbf{v}(1)$ (green) and $\mathbf{a}(1)$ (purple) drawn from the particle.
+
+[graph]
+x: -3.5 to 4.5
+y: 0 to 6
+size: medium
+parametric x = t^3 - 3t, y = t^2 + 1 for -2 <= t <= 2 [navy, arrows: 3]
+point (-2, 2)
+vector (-2, 2) to (-2, 4) [green, thick, label: $\mathbf{v}(1)$]
+vector (-2, 2) to (4, 4) [purple, thick, label: $\mathbf{a}(1)$]
+[/graph]
+
+**Example B (constant speed, nonzero acceleration).** A particle moves by $\mathbf{r}(t) = \langle 3\cos 2t,\ 3\sin 2t\rangle$. Find its speed and its acceleration.
+- **Velocity:** $\mathbf{v}(t) = \langle -6\sin 2t,\ 6\cos 2t\rangle$
+- **Speed:** $\sqrt{36\sin^2 2t + 36\cos^2 2t} = \sqrt{36} = 6$ for every $t$.
+- **Acceleration:** $\mathbf{a}(t) = \langle -12\cos 2t,\ -12\sin 2t\rangle = -4\,\mathbf{r}(t)$.
+- **Meaning:** the speed never changes, but the acceleration is never zero: it has magnitude $12$ and points from the particle back toward the center of the circle, turning the velocity.
+- **Check:** the path is the circle of radius $3$ ($x^2 + y^2 = 9$), traced once every $\pi$ units of time, so the speed should be $\frac{6\pi}{\pi} = 6$ ✓
+
+**Example C (speed as a function of time).** For $\mathbf{r}(t) = 2t\,\mathbf{i} + (t^2 - 4t)\,\mathbf{j}$, find the speed as a function of $t$ and the time when the particle is slowest.
+- **Velocity:** $\mathbf{v}(t) = 2\,\mathbf{i} + (2t - 4)\,\mathbf{j}$
+- **Speed:** $|\mathbf{v}(t)| = \sqrt{4 + (2t - 4)^2}$
+- **Slowest:** the square $(2t - 4)^2$ is smallest, $0$, at $t = 2$; the minimum speed is $\sqrt{4} = 2$.
+- **Check (derivative of speed squared):** $\frac{d}{dt}\left[4 + (2t - 4)^2\right] = 4(2t - 4)$ changes from negative to positive at $t = 2$ ✓. At that moment $\mathbf{v} = \langle 2, 0\rangle$: the particle is at the bottom of its parabola, moving horizontally.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding components for speed.** Speed is $\sqrt{(x')^2 + (y')^2}$. For $\mathbf{v} = \langle 9, 4\rangle$ it is $\sqrt{97}$, not $13$.
+- **Using position instead of velocity.** $|\mathbf{r}(t)|$ is the distance from the origin, not the speed.
+- **Writing speed as a vector**, or velocity as a single number. Velocity has components; speed is one nonnegative number.
+- **"Constant speed means $\mathbf{a} = \mathbf{0}$."** Only if the direction is also constant (straight-line motion). Circular motion at constant speed has $\mathbf{a} \ne \mathbf{0}$ (Example B).
+- **Mixing up which component is which.** Keep the order $\langle x\text{-part}, y\text{-part}\rangle$ through every step; $\mathbf{i}$ goes with $x$, $\mathbf{j}$ with $y$.
+[/box]
+
+Section 4. **Practice**
+
+(a) For $\mathbf{r}(t) = \langle t^2 + 1,\ 4t - t^2\rangle$, find $\mathbf{v}(3)$, $\mathbf{a}(3)$ and the speed at $t = 3$.
+(b) For $\mathbf{r}(t) = \langle e^{2t},\ e^{-t}\rangle$, find $\mathbf{v}(0)$, $\mathbf{a}(0)$ and the speed at $t = 0$.
+(c) A particle moves on the ellipse $\mathbf{r}(t) = \langle 4\cos t,\ 3\sin t\rangle$. Write its speed as a function of $t$, and find the points of the ellipse where it moves fastest and slowest.
+(d) For $\mathbf{r}(t) = \langle \ln t,\ t^2\rangle$, $t > 0$, find $\mathbf{v}(1)$ and $\mathbf{a}(1)$, and write the line tangent to the path at $t = 1$.
+(e) For $\mathbf{r}(t) = (t^2 - 6t)\,\mathbf{i} + (t^3 - 12t)\,\mathbf{j}$, find every $t \ge 0$ at which the velocity vector is horizontal or vertical, and the speed at each.
+(f) A drone's position is $\mathbf{r}(t) = \langle 10t - t^2,\ 0.5t^2 + 2\rangle$ meters at $t$ seconds. Find its velocity, speed and acceleration at $t = 4$, with units.
+(g) True or false: if a particle's acceleration vector is $\mathbf{0}$ for every $t$, its speed is constant. Justify with an example or a reason.
+
+Answer Key
+
+4. (a) $\mathbf{v}(t) = \langle 2t,\ 4 - 2t\rangle$, $\mathbf{a}(t) = \langle 2, -2\rangle$. **Answer:** $\mathbf{v}(3) = \langle 6, -2\rangle$, $\mathbf{a}(3) = \langle 2, -2\rangle$, speed $\sqrt{40} = 2\sqrt{10} \approx 6.325$
+  (b) $\mathbf{v}(t) = \langle 2e^{2t},\ -e^{-t}\rangle$, $\mathbf{a}(t) = \langle 4e^{2t},\ e^{-t}\rangle$. **Answer:** $\mathbf{v}(0) = \langle 2, -1\rangle$, $\mathbf{a}(0) = \langle 4, 1\rangle$, speed $\sqrt{5} \approx 2.236$
+  (c) $\mathbf{v}(t) = \langle -4\sin t,\ 3\cos t\rangle$, speed $\sqrt{16\sin^2 t + 9\cos^2 t} = \sqrt{9 + 7\sin^2 t}$. Largest when $\sin^2 t = 1$ ($t = \frac{\pi}{2}, \frac{3\pi}{2}$), smallest when $\sin t = 0$ ($t = 0, \pi$). **Answer:** fastest, speed $4$, at $(0, 3)$ and $(0, -3)$; slowest, speed $3$, at $(4, 0)$ and $(-4, 0)$
+  (d) $\mathbf{v}(t) = \left\langle \frac{1}{t},\ 2t\right\rangle$, $\mathbf{a}(t) = \left\langle -\frac{1}{t^2},\ 2\right\rangle$; $\mathbf{v}(1) = \langle 1, 2\rangle$, $\mathbf{a}(1) = \langle -1, 2\rangle$. Point $\mathbf{r}(1) = \langle 0, 1\rangle$; slope $\frac{2}{1} = 2$. **Answer:** $y - 1 = 2x$
+  (e) $\mathbf{v}(t) = (2t - 6)\,\mathbf{i} + (3t^2 - 12)\,\mathbf{j}$. Horizontal: $3t^2 - 12 = 0$, $t = 2$, where $\mathbf{v} = \langle -2, 0\rangle$, speed $2$. Vertical: $2t - 6 = 0$, $t = 3$, where $\mathbf{v} = \langle 0, 15\rangle$, speed $15$. **Answer:** horizontal at $t = 2$ (speed $2$); vertical at $t = 3$ (speed $15$)
+  (f) $\mathbf{v}(t) = \langle 10 - 2t,\ t\rangle$, $\mathbf{a}(t) = \langle -2,\ 1\rangle$. **Answer:** $\mathbf{v}(4) = \langle 2, 4\rangle$ m/s, speed $\sqrt{20} = 2\sqrt{5} \approx 4.472$ m/s, $\mathbf{a}(4) = \langle -2, 1\rangle$ m/s²
+  (g) If $\mathbf{a}(t) = \langle x''(t), y''(t)\rangle = \mathbf{0}$ for every $t$, then $x'$ and $y'$ have derivative $0$, so each is a constant: $\mathbf{v}(t) = \langle c_1, c_2\rangle$, and the speed $\sqrt{c_1^2 + c_2^2}$ never changes. **Answer:** true — the particle moves along a line at constant speed; e.g. $\mathbf{r}(t) = \langle 2t + 1,\ 3 - t\rangle$ has $\mathbf{a} = \mathbf{0}$ and speed $\sqrt{5}$ at every $t$.

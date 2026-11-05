@@ -1,0 +1,129 @@
+P1.6.3 — Angular Momentum and Angular Impulse
+AP Physics 1 · Unit 7: Energy and Momentum of Rotating Systems · no textbook uploaded · AP CED 6.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.6.3, map: physics-1, unit: 7, title: Angular Momentum and Angular Impulse, sources: none uploaded; CED 6.3, standards: CED 6.3, prereqs: P1.5.6; P1.4.2, next: P1.6.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Linear momentum** $p = mv$ measures an object's quantity of straight-line motion; an **impulse** $J = F\Delta t$ changes it (P1.4.2).
+**Angular momentum** $L$ is the rotational version: a measure of an object's rotation about a chosen point or axis. Its unit is kg·m²/s.
+For a **rigid object** turning about a fixed axis, $L = I\omega$.
+For a **point object** (a small moving ball, a planet) moving with speed $v$, $L = mvr_\perp = rmv\sin\theta$, where $r$ is its distance from the chosen point, $\theta$ is the angle between $\vec r$ and $\vec v$, and $r_\perp = r\sin\theta$ is the perpendicular distance from the point to the object's **line of motion**.
+The sign of $L$ follows the sense of rotation: counterclockwise positive.
+**Angular impulse** is a torque acting over a time interval, $\tau\Delta t$, in N·m·s (the same as kg·m²/s).
+[/box]
+
+[box: Key idea]
+A net force acting for a time changes momentum: $F\Delta t = \Delta p$. A net torque acting for a time changes angular momentum the same way — the **angular impulse–angular momentum theorem** (as on the AP equation sheet):
+$$\Delta L = \tau_{net}\Delta t$$
+This is $\tau = I\alpha$ in another form: $\tau\Delta t = I\alpha\Delta t = I\Delta\omega = \Delta L$. When the torque changes with time, the angular impulse is the **area under the $\tau$–$t$ graph**.
+An object does not have to spin to have angular momentum about a point: a ball moving in a straight line past a point O has $L = mvr_\perp$ about O, and with no net force $r_\perp$ and $v$ stay the same, so $L$ stays the same.
+(1) Choose the axis or point and the positive sense.
+(2) Write the starting $L_0$ ($I\omega_0$ or $mvr_\perp$) with its sign.
+(3) Find the angular impulse $\tau_{net}\Delta t$, or the area under the $\tau$–$t$ graph.
+(4) $L = L_0 + \tau_{net}\Delta t$; divide by $I$ if you need $\omega$.
+[/box]
+
+[box gold: Use the perpendicular distance]
+For a moving point object, $r_\perp$ is the distance from the point to the *line the object moves along*, not the distance to where the object happens to be. As the object moves along its line, $r$ changes but $r\sin\theta = r_\perp$ does not.
+[/box]
+
+[box gray: Connections]
+Builds on P1.5.6 Newton's Second Law in Rotational Form and P1.4.2 Impulse and Change in Momentum.
+Leads to P1.6.4 Conservation of Angular Momentum (when the angular impulse is zero) and P1.6.6 Motion of Orbiting Satellites.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a spinning disk).** A uniform disk of mass $3.0$ kg and radius $0.20$ m spins counterclockwise at $25$ rad/s. Find its angular momentum.
+- **Rotational inertia:** $I = \tfrac{1}{2}(3.0)(0.20)^2 = 0.060$ kg·m²
+- **Angular momentum:** $L = I\omega = (0.060)(25) = 1.5$ kg·m²/s, counterclockwise
+- **Check units:** kg·m² × 1/s $=$ kg·m²/s ✓
+
+**Example B (a point object moving in a straight line).** A $0.40$ kg ball moves at $5.0$ m/s along a straight line whose closest distance to a post O is $1.2$ m. Find its angular momentum about O when it is at Q, $2.0$ m from O.
+
+[figure]
+size: large
+point O (0, 0)
+point A (-3, 1.2) [hidden]
+point B (3, 1.2) [hidden]
+line A B [dashed]
+point F (0, 1.2) [hidden]
+right angle OFB
+segment O F
+side OF $r_\perp$
+point Q (1.6, 1.2)
+segment O Q [dotted]
+side OQ $r$ [flip]
+vector (1.6, 1.2) to (2.8, 1.2) [label: $\vec v$]
+[/figure]
+
+- **Perpendicular distance:** the line of motion is $r_\perp = 1.2$ m from O.
+- **Angular momentum:** $L = mvr_\perp = (0.40)(5.0)(1.2) = 2.4$ kg·m²/s. The ball passes above O moving right, so it turns clockwise about O: $L = -2.4$ kg·m²/s.
+- **Check** with $rmv\sin\theta$ at Q: $r = 2.0$ m and $\sin\theta = \dfrac{1.2}{2.0} = 0.60$, so $(2.0)(0.40)(5.0)(0.60) = 2.4$ kg·m²/s ✓ — the same at every point of the line.
+
+**Example C (angular impulse speeds up a wheel).** A wheel with $I = 0.30$ kg·m² spins at $4.0$ rad/s. A $0.80$ N·m net torque in the same sense acts for $3.0$ s. Find the final angular momentum and angular velocity.
+- **Start:** $L_0 = I\omega_0 = (0.30)(4.0) = 1.2$ kg·m²/s
+- **Angular impulse:** $\tau\Delta t = (0.80)(3.0) = 2.4$ N·m·s
+- **Finish:** $L = 1.2 + 2.4 = 3.6$ kg·m²/s, so $\omega = \dfrac{3.6}{0.30} = 12$ rad/s
+- **Check** with $\tau = I\alpha$: $\alpha = \dfrac{0.80}{0.30} \approx 2.67$ rad/s², and $\omega = 4.0 + (2.67)(3.0) = 12$ rad/s ✓
+
+**Example D (a torque that changes: area under the graph).** The graph shows the net torque on a wheel ($I = 0.40$ kg·m²) that starts at rest. Find its angular momentum and angular velocity at $t = 4$ s.
+
+[graph]
+size: small
+x: 0 to 5
+y: 0 to 7
+xlabel: $t$ in s
+ylabel: $\tau$ in N·m
+polygon (0, 0) (2, 6) (4, 0) [navy]
+[/graph]
+
+- **Angular impulse = area:** $\tfrac{1}{2}(4)(6) = 12$ N·m·s
+- **Result:** $L = 0 + 12 = 12$ kg·m²/s, so $\omega = \dfrac{12}{0.40} = 30$ rad/s
+- **Check:** the average torque is $3$ N·m over $4$ s: $(3)(4) = 12$ N·m·s ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using $r$ instead of $r_\perp$ for a moving point.** $L = mvr$ only when $\vec v$ is perpendicular to $\vec r$ (circular motion, closest approach).
+- **Thinking only spinning objects have angular momentum.** A ball moving in a straight line has $L = mvr_\perp$ about any point not on its line.
+- **Ignoring signs.** A torque opposite the rotation makes $\Delta L$ negative; a final $L$ with the opposite sign means the object now turns the other way.
+- **Using rpm in $L = I\omega$.** Convert to rad/s.
+- **Mixing up angular impulse and work.** $\tau\Delta t$ (over a time) changes $L$; $\tau\Delta\theta$ (over an angle) changes $K$ (P1.6.2).
+[/box]
+
+Section 4. **Practice**
+
+Counterclockwise is positive. Give answers to 3 significant figures.
+(a) A thin hoop of mass $0.60$ kg and radius $0.50$ m spins at $8.0$ rad/s about its central axis. Find its angular momentum.
+(b) A $0.15$ kg ball moves at $20$ m/s along a straight line that passes $0.50$ m from a pivot. Find its angular momentum about the pivot.
+(c) A $2.0$ kg object moves at $3.0$ m/s in a circle of radius $1.5$ m. Find its angular momentum about the center two ways: as $mvr$ and as $I\omega$.
+(d) A wheel with $I = 0.50$ kg·m² slows from $10$ rad/s to $4.0$ rad/s (same sense) in $2.0$ s. Find the change in angular momentum and the constant net torque.
+(e) The graph shows the net torque on a wheel with $I = 0.25$ kg·m² that starts at rest. Find its angular momentum and angular velocity at $t = 4$ s.
+
+[graph]
+size: small
+x: 0 to 5
+y: -3 to 5
+xlabel: $t$ in s
+ylabel: $\tau$ in N·m
+y = 4 for 0 <= x <= 2 [navy]
+y = -2 for 2 < x <= 4 [navy]
+[/graph]
+
+(f) A constant torque acts on a wheel for twice as long. By what factor does the change in its angular momentum change? Separately, the same angular impulse is given to a wheel with twice the rotational inertia; by what factor does its change in angular velocity change? Explain.
+(g) A puck slides in a straight line across frictionless ice and passes beside a post. A student claims the puck has zero angular momentum about the post because it is not rotating around it. Do you agree? Justify your answer.
+(h) A merry-go-round with $I = 250$ kg·m² is at rest. A child pushes tangentially on its rim, $2.0$ m from the axis, with a constant $40$ N force for $5.0$ s. Find the final angular velocity.
+
+Answer Key
+
+4. (a) $I = MR^2 = (0.60)(0.50)^2 = 0.150$ kg·m²; $L = (0.150)(8.0) = 1.20$ kg·m²/s.
+  (b) $L = mvr_\perp = (0.15)(20)(0.50) = 1.50$ kg·m²/s.
+  (c) $mvr = (2.0)(3.0)(1.5) = 9.00$ kg·m²/s. As a point mass $I = mr^2 = (2.0)(1.5)^2 = 4.5$ kg·m² and $\omega = v/r = 2.0$ rad/s, so $I\omega = 9.00$ kg·m²/s ✓
+  (d) $\Delta L = I(\omega - \omega_0) = (0.50)(4.0 - 10) = -3.00$ kg·m²/s. $\tau = \dfrac{\Delta L}{\Delta t} = \dfrac{-3.00}{2.0} = -1.50$ N·m (opposite the rotation).
+  (e) Area: $(4)(2) = +8$ N·m·s from $0$ to $2$ s, then $(-2)(2) = -4$ N·m·s from $2$ to $4$ s. **Answer:** $L = 0 + 8 - 4 = 4.00$ kg·m²/s and $\omega = \dfrac{4.00}{0.25} = 16.0$ rad/s.
+  (f) $\Delta L = \tau\Delta t \propto \Delta t$: twice the time gives **twice** the change in $L$. With the same $\Delta L$, $\Delta\omega = \dfrac{\Delta L}{I} \propto \dfrac{1}{I}$: twice the rotational inertia gives **half** the change in $\omega$.
+  (g) **Claim:** No. **Evidence:** the puck has mass and velocity, and its line of motion passes the post at a nonzero distance $r_\perp$. **Reasoning:** angular momentum about a point is $L = mvr_\perp$ (equivalently $rmv\sin\theta$), which is not zero when $r_\perp > 0$. Since no force acts, $v$ and $r_\perp$ stay fixed, so this nonzero $L$ is also constant.
+  (h) $\tau = rF = (2.0)(40) = 80$ N·m; angular impulse $\tau\Delta t = (80)(5.0) = 400$ N·m·s $= \Delta L$. **Answer:** $\omega = \dfrac{400}{250} = 1.60$ rad/s.

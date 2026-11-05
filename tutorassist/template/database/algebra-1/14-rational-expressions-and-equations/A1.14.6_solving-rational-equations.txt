@@ -1,0 +1,96 @@
+A1.14.6 — Solving Rational Equations
+Algebra I · Unit 14: Rational Expressions and Equations · Jacobs-EA Ch. 15 L. 2 and L. 3 · Blakely-ACA §5.6 and §5.8
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.14.6, map: algebra-1, unit: 14, title: Solving Rational Equations, sources: Jacobs-EA Ch. 15 L. 2 (pp. 713–715); Jacobs-EA Ch. 15 L. 3 (pp. 718–720); Blakely-ACA §5.6 (pp. 192–194); Blakely-ACA §5.8 (pp. 205–210), standards: SAT S7 Nonlinear equations in one variable; TEKS 2A.6H; TEKS 2A.6I; TEKS 2A.6J, prereqs: A1.14.4; A1.12.2; A1.2.6, next: A1.15.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **rational equation** (Jacobs: *fractional equation*, *equation containing fractions*) is an equation that contains one or more rational expressions — fractions with the variable in a denominator, such as $\dfrac{5}{x} + \dfrac{1}{2} = \dfrac{7}{2x}$. The **LCD** of the equation is the least common denominator of all its fractions (A1.14.4). To **clear** the fractions is to multiply both sides by the LCD so that no denominators remain. An **extraneous solution** is a number produced by the solving steps that is *not* a solution of the original equation — here, one that makes a denominator $0$ (Blakely). In a **work problem**, a person's or machine's **rate of work** is the part of the job done per unit of time: finishing alone in $6$ hours means a rate of $\dfrac{1}{6}$ of the job per hour.
+[/box]
+
+[box: Key idea]
+Fractions make an equation awkward, so get rid of them first: multiplying both sides by the LCD keeps the equation balanced and turns every fraction into a polynomial. Then solve whatever is left — a linear equation (Unit 2) or a quadratic one (Unit 12). Jacobs and Blakely both use this process:
+(1) **Find the LCD** of every fraction in the equation (factor denominators first). Note the values that make any denominator $0$ — they can never be solutions.
+(2) **Multiply both sides by the LCD**, distributing it to *every* term, fractions and non-fractions alike. Each denominator divides out.
+(3) **Solve the resulting equation.** If a squared term appears, write it in standard form and factor (or use the quadratic formula).
+(4) **Check every answer in the original equation.** Throw out any that make a denominator $0$ — Blakely: you "**must** check." If every answer is extraneous, the equation has no solution.
+**Work problems** (Blakely §5.8): organize the data in a *Rate × Time = Part Completed* chart. Each worker's rate is $\dfrac{1}{\text{time alone}}$, and the parts done together add up to $1$ whole job:
+$$\frac{t}{a} + \frac{t}{b} = 1 \quad \text{or} \quad \frac{1}{a} + \frac{1}{b} = \frac{1}{t}$$
+**Motion problems** use *Rate × Time = Distance*, so time $= \dfrac{\text{distance}}{\text{rate}}$; "in the same time" sets two such fractions equal.
+[/box]
+
+[box gold: Multiply every term by the LCD]
+In $\dfrac{5}{x} + \dfrac{1}{2} = \dfrac{7}{2x}$ the LCD $2x$ multiplies all three terms: $10 + x = 7$. Leaving out the $\dfrac{1}{2}$ (or only multiplying one side) destroys the balance. And after solving, substitute back: a rational equation can *look* solved and still have no solution.
+[/box]
+
+[box gray: Connections]
+Builds on A1.14.4 Adding and Subtracting Rational Expressions (the LCD), A1.12.2 Solving Quadratic Equations by Factoring (the cleared equation is often quadratic) and A1.2.6 Solving Equations with Fractions (multiplying by a common denominator). Leads to A1.15.1, the start of Unit 15, and to rational functions and their asymptotes in Algebra II, where the excluded values reappear as vertical asymptotes.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (clearing fractions; a linear result).** Solve. (i) $\dfrac{x}{2} + \dfrac{x - 1}{3} = 3$ $\;$ (ii) $\dfrac{5}{x} + \dfrac{1}{2} = \dfrac{7}{2x}$
+- **(i) LCD is $6$; multiply every term:** $6 \cdot \dfrac{x}{2} + 6 \cdot \dfrac{x - 1}{3} = 6 \cdot 3$, so $3x + 2(x - 1) = 18$.
+- **Solve:** $3x + 2x - 2 = 18$, $5x = 20$, $x = 4$.
+- **(ii) LCD is $2x$ (and $x \ne 0$); multiply every term:** $2x \cdot \dfrac{5}{x} + 2x \cdot \dfrac{1}{2} = 2x \cdot \dfrac{7}{2x}$, so $10 + x = 7$.
+- **Solve:** $x = -3$. It does not make a denominator $0$, so it is a solution.
+- **Check:** (i) $\dfrac{4}{2} + \dfrac{3}{3} = 2 + 1 = 3$ ✓. (ii) $\dfrac{5}{-3} + \dfrac{1}{2} = -\dfrac{10}{6} + \dfrac{3}{6} = -\dfrac{7}{6}$ and $\dfrac{7}{2(-3)} = -\dfrac{7}{6}$ ✓.
+
+**Example B (a quadratic result).** Solve $\dfrac{3}{x} + x = 4$.
+- **LCD is $x$ (so $x \ne 0$); multiply every term:** $x \cdot \dfrac{3}{x} + x \cdot x = x \cdot 4$, so $3 + x^2 = 4x$.
+- **Write in standard form and factor:** $x^2 - 4x + 3 = 0$, so $(x - 1)(x - 3) = 0$.
+- **Solve:** $x = 1$ or $x = 3$. Neither makes a denominator $0$.
+- **Check:** $x = 1$: $\dfrac{3}{1} + 1 = 4$ ✓. $x = 3$: $\dfrac{3}{3} + 3 = 4$ ✓. Both are solutions.
+
+**Example C (an extraneous solution).** Solve $\dfrac{x^2}{x - 4} = \dfrac{3x + 4}{x - 4}$.
+- **LCD is $x - 4$, so $x \ne 4$. Multiply both sides:** $x^2 = 3x + 4$.
+- **Standard form and factor:** $x^2 - 3x - 4 = 0$, so $(x - 4)(x + 1) = 0$, giving $x = 4$ or $x = -1$.
+- **Check against the denominators:** $x = 4$ makes $x - 4 = 0$, so it is extraneous and is thrown out — Jacobs: it "cannot be a solution of the original equation because it would make the denominators of the fractions equal to zero."
+- **Check $x = -1$ in the original:** left side $\dfrac{1}{-5} = -\dfrac{1}{5}$; right side $\dfrac{-3 + 4}{-5} = -\dfrac{1}{5}$ ✓. The only solution is $x = -1$.
+
+**Example D (a work problem).** Pipe A can fill a tank in $6$ hours and pipe B can fill it in $9$ hours. How long will the two pipes take to fill the tank together?
+- **Make the chart** with $t$ the time together, in hours:
+
+| | Rate (tank per hour) | Time (h) | Part completed |
+|:---:|:---:|:---:|:---:|
+| Pipe A | $\frac{1}{6}$ | $t$ | $\frac{t}{6}$ |
+| Pipe B | $\frac{1}{9}$ | $t$ | $\frac{t}{9}$ |
+
+- **Write the equation:** the two parts make one whole tank: $\dfrac{t}{6} + \dfrac{t}{9} = 1$.
+- **LCD is $18$; multiply every term:** $3t + 2t = 18$, so $5t = 18$ and $t = \dfrac{18}{5} = 3.6$.
+- **Answer:** $3.6$ hours, or $3$ hours $36$ minutes.
+- **Check:** in $3.6$ h, pipe A fills $\dfrac{3.6}{6} = 0.6$ of the tank and pipe B fills $\dfrac{3.6}{9} = 0.4$; $0.6 + 0.4 = 1$ ✓. The answer is less than $6$, the faster pipe's time alone, as it must be.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Skipping the check.** $x = 4$ in Example C solved the cleared equation perfectly — and is still wrong. The multiplication by $x - 4$ is what created it. Always test each answer in the *original* denominators.
+- **Multiplying only the fractions by the LCD.** The $x$ in $\dfrac{3}{x} + x = 4$ and the $4$ get multiplied too: $3 + x^2 = 4x$, not $3 + x = 4x$.
+- **Canceling a denominator on one side only.** If both sides are single fractions you may cross-multiply, but with a sum on one side you must distribute the LCD to each term.
+- **Adding the times in a work problem.** Two workers together take *less* time than either alone; the rates add, not the times: $\dfrac{1}{6} + \dfrac{1}{9} = \dfrac{1}{t}$, never $6 + 9$.
+- **Dropping a solution of a quadratic.** $x^2 - 4x + 3 = 0$ has two roots; check both. Only the ones that make a denominator $0$ are discarded.
+[/box]
+
+Section 4. **Practice**
+
+Solve each equation; check for extraneous solutions. For (g) and (h), set up a chart first.
+(a) $\dfrac{x}{5} + \dfrac{x - 2}{2} = 6$
+(b) $\dfrac{4}{x} + \dfrac{3}{2} = \dfrac{11}{2x}$
+(c) $\dfrac{2}{x} + x = 3$
+(d) $\dfrac{x}{x - 2} = \dfrac{2}{x - 2} + 3$
+(e) $\dfrac{x^2}{x + 3} = \dfrac{9}{x + 3}$
+(f) $\dfrac{1}{x - 1} + \dfrac{2}{x + 1} = \dfrac{5}{x^2 - 1}$
+(g) Maya can paint a room in $4$ hours and Leo can paint it in $6$ hours. How long will it take them to paint the room working together?
+(h) A car travels $150$ miles in the same time that a truck travels $120$ miles. The car's speed is $10$ miles per hour more than the truck's. Find the truck's speed.
+
+Answer Key
+
+4. (a) LCD $10$: $2x + 5(x - 2) = 60$, so $7x - 10 = 60$, $x = 10$. Check: $\dfrac{10}{5} + \dfrac{8}{2} = 2 + 4 = 6$ ✓.
+  (b) LCD $2x$ ($x \ne 0$): $8 + 3x = 11$, so $x = 1$. Check: $4 + \dfrac{3}{2} = \dfrac{11}{2}$ ✓.
+  (c) LCD $x$: $2 + x^2 = 3x$, so $x^2 - 3x + 2 = (x - 1)(x - 2) = 0$: $x = 1$ or $x = 2$. Check: $\dfrac{2}{1} + 1 = 3$ ✓ and $\dfrac{2}{2} + 2 = 3$ ✓. **Answer:** $x = 1$ or $x = 2$.
+  (d) LCD $x - 2$ ($x \ne 2$): $x = 2 + 3(x - 2)$, so $x = 3x - 4$, $-2x = -4$, $x = 2$. But $2$ makes the denominators $0$ — extraneous. **Answer:** no solution.
+  (e) LCD $x + 3$ ($x \ne -3$): $x^2 = 9$, so $x = 3$ or $x = -3$. $x = -3$ is extraneous. Check $x = 3$: $\dfrac{9}{6} = \dfrac{9}{6}$ ✓. **Answer:** $x = 3$.
+  (f) $x^2 - 1 = (x - 1)(x + 1)$, so the LCD is $(x - 1)(x + 1)$ and $x \ne \pm 1$: $(x + 1) + 2(x - 1) = 5$, so $3x - 1 = 5$, $x = 2$. Check: $\dfrac{1}{1} + \dfrac{2}{3} = \dfrac{5}{3}$ and $\dfrac{5}{3}$ ✓.
+  (g) Rates $\dfrac{1}{4}$ and $\dfrac{1}{6}$ of the room per hour; in $t$ hours the parts are $\dfrac{t}{4}$ and $\dfrac{t}{6}$: $\dfrac{t}{4} + \dfrac{t}{6} = 1$. LCD $12$: $3t + 2t = 12$, $t = \dfrac{12}{5} = 2.4$. **Answer:** $2.4$ hours ($2$ h $24$ min). Check: $\dfrac{2.4}{4} + \dfrac{2.4}{6} = 0.6 + 0.4 = 1$ ✓.
+  (h) Let the truck's speed be $x$ mi/h; the car's is $x + 10$. Time $= \dfrac{\text{distance}}{\text{rate}}$, and the times are equal: $\dfrac{150}{x + 10} = \dfrac{120}{x}$. LCD $x(x + 10)$: $150x = 120(x + 10)$, so $150x = 120x + 1200$, $30x = 1200$, $x = 40$. **Answer:** the truck's speed is $40$ mi/h (the car's is $50$). Check: $\dfrac{150}{50} = 3$ h and $\dfrac{120}{40} = 3$ h ✓.

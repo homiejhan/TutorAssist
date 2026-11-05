@@ -1,0 +1,94 @@
+A2.2.6 — Determinants of $2 \times 2$ and $3 \times 3$ Matrices
+Algebra II · Unit 2: Systems, Matrices, and Linear Programming · Foerster-AT §4-3 · Foerster-AT §4-9 · Larson-PWL §7.7–7.8
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.2.6, map: algebra-2, unit: 2, title: Determinants of 2×2 and 3×3 Matrices, sources: Foerster-AT §4-3 (pp. 120–122); Foerster-AT §4-9 (pp. 150–152); Larson-PWL §7.7 (pp. 127–128); Larson-PWL §7.8 (p. 129); Dolciani-AT2 §16-5 and §16-7 and §16-8 linked but have no text layer, standards: AP Precalculus 4.11; TEKS 2A.3B, prereqs: A2.2.3, next: A2.2.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **determinant** is a single number computed from a square matrix; it is written with vertical bars, $|A|$ or $\det A$. A **second-order determinant** comes from a $2 \times 2$ array and a **third-order determinant** from a $3 \times 3$ array (Foerster). Crossing out the row and column of an entry leaves a smaller determinant, that entry's **minor** (Foerster: *minor determinant*); the minor with the sign from the checkerboard pattern $\begin{smallmatrix} + & - & + \\ - & + & - \\ + & - & + \end{smallmatrix}$ attached is its **cofactor** (Larson). Evaluating a determinant as a sum of entries times their cofactors is **expansion by minors** (Larson: *cofactor expansion*). The **diagonal rule** evaluates a determinant from products along its diagonals: for $2 \times 2$ it is Foerster's "diagonal multiplication scheme," and for $3 \times 3$ it is the shortcut often called **Sarrus' rule**.
+[/box]
+
+[box: Key idea]
+**Second order** (Foerster's definition): multiply top left by bottom right, and subtract top right times bottom left:
+$$\begin{vmatrix} r & s \\ t & u \end{vmatrix} = ru - st.$$
+**Third order by expansion by minors** along the top row (Foerster): write down the top-left entry, cross out its row and column, and multiply by the $2 \times 2$ determinant that is left; do the same for the next top-row entry and *subtract*; do it for the last and *add*:
+$$\begin{vmatrix} a & b & c \\ d & e & f \\ g & h & i \end{vmatrix} = a\begin{vmatrix} e & f \\ h & i \end{vmatrix} - b\begin{vmatrix} d & f \\ g & i \end{vmatrix} + c\begin{vmatrix} d & e \\ g & h \end{vmatrix}.$$
+You may expand along any row or column, using the checkerboard signs — a row or column with zeros saves work.
+**Third order by the diagonal rule:** copy columns 1 and 2 to the right of the array. Add the three products along the down-right diagonals, then subtract the three products along the up-right diagonals:
+$$aei + bfg + cdh - (ceg + afh + bdi).$$
+This shortcut works **only** for $3 \times 3$ determinants; a $4 \times 4$ must be expanded by minors.
+**Basic properties:** (1) interchanging two rows (or two columns) changes the sign; (2) a row of zeros, or two identical rows, makes the determinant $0$; (3) a common factor of one row can be pulled out in front: $\begin{vmatrix} kr & ks \\ t & u \end{vmatrix} = k\begin{vmatrix} r & s \\ t & u \end{vmatrix}$.
+**Area of a triangle** with vertices $(x_1, y_1)$, $(x_2, y_2)$, $(x_3, y_3)$ (Larson):
+$$\text{Area} = \pm\frac{1}{2}\begin{vmatrix} x_1 & y_1 & 1 \\ x_2 & y_2 & 1 \\ x_3 & y_3 & 1 \end{vmatrix},$$
+with the sign chosen to make the area positive. Three points are **collinear** exactly when this determinant is $0$ (the "triangle" has no area).
+[/box]
+
+[box gold: Minus the middle term]
+In the top-row expansion the signs are $+\,-\,+$: the **middle** entry's minor is subtracted. Writing $a(\ldots) + b(\ldots) + c(\ldots)$ is the most common wrong answer on a $3 \times 3$ determinant.
+[/box]
+
+[box gray: Connections]
+Builds on A2.2.3 Matrices (square matrices, entries). Leads to A2.2.7 Cramer's Rule, where determinants solve systems, and to A2.2.8 Inverse Matrices, where $\det A = 0$ marks a matrix with no inverse.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (second order).** Evaluate $\begin{vmatrix} 5 & -2 \\ 3 & 4 \end{vmatrix}$ and $\begin{vmatrix} -6 & 9 \\ 2 & -3 \end{vmatrix}$.
+- **First:** top-left times bottom-right, minus top-right times bottom-left: $5(4) - (-2)(3) = 20 + 6 = 26$.
+- **Second:** $(-6)(-3) - 9(2) = 18 - 18 = 0$. The second row is $-\frac{1}{3}$ times the first, so the rows are proportional and the determinant is $0$.
+- **Check:** pulling the factor $-3$ out of the first row of the second determinant gives $-3\begin{vmatrix} 2 & -3 \\ 2 & -3 \end{vmatrix}$, two identical rows, $= 0$ ✓
+
+**Example B (third order, expansion by minors).** Evaluate $D = \begin{vmatrix} 2 & -1 & 3 \\ 1 & 0 & -2 \\ 4 & 5 & 1 \end{vmatrix}$.
+- **Expand along the top row** with signs $+\,-\,+$:
+  $$D = 2\begin{vmatrix} 0 & -2 \\ 5 & 1 \end{vmatrix} - (-1)\begin{vmatrix} 1 & -2 \\ 4 & 1 \end{vmatrix} + 3\begin{vmatrix} 1 & 0 \\ 4 & 5 \end{vmatrix}$$
+- **Evaluate each minor:** $0(1) - (-2)(5) = 10$; $1(1) - (-2)(4) = 9$; $1(5) - 0(4) = 5$.
+- **Combine:** $D = 2(10) + 1(9) + 3(5) = 20 + 9 + 15 = 44$.
+- **Check by expanding down column 2** (signs $-\,+\,-$; the $0$ saves a term): $-(-1)\begin{vmatrix} 1 & -2 \\ 4 & 1 \end{vmatrix} + 0 - 5\begin{vmatrix} 2 & 3 \\ 1 & -2 \end{vmatrix} = 9 - 5(-4 - 3) = 9 + 35 = 44$ ✓
+
+**Example C (the diagonal rule, and a property).** Evaluate the same $D$ by the diagonal rule, then predict $\begin{vmatrix} 1 & 0 & -2 \\ 2 & -1 & 3 \\ 4 & 5 & 1 \end{vmatrix}$ without computing.
+- **Copy columns 1 and 2 to the right:** rows become $2\ \ {-1}\ \ 3\ \ 2\ \ {-1}$, $\ 1\ \ 0\ \ {-2}\ \ 1\ \ 0$, $\ 4\ \ 5\ \ 1\ \ 4\ \ 5$.
+- **Down-right products:** $2(0)(1) + (-1)(-2)(4) + 3(1)(5) = 0 + 8 + 15 = 23$.
+- **Up-right products:** $3(0)(4) + 2(-2)(5) + (-1)(1)(1) = 0 - 20 - 1 = -21$.
+- **Subtract:** $D = 23 - (-21) = 44$, as before.
+- **The property:** the second array is $D$ with rows 1 and 2 interchanged, so its value is $-44$.
+- **Check** the prediction by the top-row expansion: $1(-1 - 15) - 0 + (-2)(10 + 4) = -16 - 28 = -44$ ✓
+
+**Example D (area of a triangle).** Find the area of the triangle with vertices $(1, 2)$, $(5, 3)$ and $(2, 6)$.
+- **Set up:** $\text{Area} = \pm\frac{1}{2}\begin{vmatrix} 1 & 2 & 1 \\ 5 & 3 & 1 \\ 2 & 6 & 1 \end{vmatrix}$.
+- **Expand:** $1(3 - 6) - 2(5 - 2) + 1(30 - 6) = -3 - 6 + 24 = 15$.
+- **Area:** $\frac{1}{2}(15) = 7.5$ square units (already positive).
+- **Check** with base and height: the segment from $(1, 2)$ to $(5, 3)$ has length $\sqrt{17}$, and the distance from $(2, 6)$ to the line $x - 4y + 7 = 0$ through those points is $\frac{|2 - 24 + 7|}{\sqrt{17}} = \frac{15}{\sqrt{17}}$; area $= \frac{1}{2}\sqrt{17}\cdot\frac{15}{\sqrt{17}} = 7.5$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding instead of subtracting in a $2 \times 2$.** $\begin{vmatrix} 5 & -2 \\ 3 & 4 \end{vmatrix}$ is $20 - (-6) = 26$: the second product is *subtracted*, and subtracting a negative adds.
+- **Forgetting the minus on the middle term** of a top-row expansion (signs $+\,-\,+$), or using the top-row signs when expanding along another row (row 2 starts with $-$).
+- **Crossing out the wrong row or column.** The minor of an entry removes *that entry's* row and column; what remains is a $2 \times 2$ determinant.
+- **Using the diagonal rule on a $4 \times 4$.** It is a $3 \times 3$ shortcut only.
+- **Reporting a negative area.** The determinant may come out negative, depending on the order of the vertices; the area is half its absolute value.
+[/box]
+
+Section 4. **Practice**
+
+Evaluate each determinant, or solve as directed.
+(a) $\begin{vmatrix} 6 & 2 \\ -3 & 4 \end{vmatrix}$ and $\begin{vmatrix} -2 & 5 \\ 1 & -3 \end{vmatrix}$
+(b) By expansion by minors: $\begin{vmatrix} 1 & 2 & 0 \\ 3 & -1 & 4 \\ 2 & 0 & 5 \end{vmatrix}$
+(c) By the diagonal rule: $\begin{vmatrix} 2 & 1 & -1 \\ 0 & 3 & 2 \\ 1 & -2 & 4 \end{vmatrix}$
+(d) Solve for $x$: $\begin{vmatrix} x & 3 \\ 2 & x \end{vmatrix} = 10$
+(e) Given $\begin{vmatrix} a & b \\ c & d \end{vmatrix} = 7$, find $\begin{vmatrix} c & d \\ a & b \end{vmatrix}$, $\begin{vmatrix} 2a & 2b \\ c & d \end{vmatrix}$ and $\begin{vmatrix} a & b \\ a & b \end{vmatrix}$.
+(f) Find the area of the triangle with vertices $(-2, 1)$, $(4, 3)$ and $(1, 6)$.
+(g) Use a determinant to decide whether $(1, 2)$, $(3, 8)$ and $(5, 14)$ are collinear.
+(h) A triangular plot of land has corners at $(0, 0)$, $(60, 0)$ and $(20, 45)$, in meters. Find its area with a determinant, then confirm it with the formula $\frac{1}{2}bh$.
+
+Answer Key
+
+4. (a) $6(4) - 2(-3) = 24 + 6 = 30$; $(-2)(-3) - 5(1) = 6 - 5 = 1$.
+  (b) Top row: $1\begin{vmatrix} -1 & 4 \\ 0 & 5 \end{vmatrix} - 2\begin{vmatrix} 3 & 4 \\ 2 & 5 \end{vmatrix} + 0 = 1(-5 - 0) - 2(15 - 8) = -5 - 14 = -19$. **Answer:** $-19$. (Check via column 3: $-4\begin{vmatrix} 1 & 2 \\ 2 & 0 \end{vmatrix} + 5\begin{vmatrix} 1 & 2 \\ 3 & -1 \end{vmatrix} = -4(-4) + 5(-7) = 16 - 35 = -19$ ✓)
+  (c) Down-right: $2(3)(4) + 1(2)(1) + (-1)(0)(-2) = 24 + 2 + 0 = 26$. Up-right: $(-1)(3)(1) + 2(2)(-2) + 1(0)(4) = -3 - 8 + 0 = -11$. **Answer:** $26 - (-11) = 37$.
+  (d) $x \cdot x - 3 \cdot 2 = x^2 - 6 = 10$, so $x^2 = 16$ and $x = 4$ or $x = -4$. Check: $\begin{vmatrix} 4 & 3 \\ 2 & 4 \end{vmatrix} = 16 - 6 = 10$ ✓
+  (e) Rows interchanged: $-7$. First row doubled: $2(7) = 14$. Two identical rows: $0$. (Directly: $cb - da = -(ad - bc) = -7$; $2ad - 2bc = 14$; $ab - ab = 0$.)
+  (f) $\begin{vmatrix} -2 & 1 & 1 \\ 4 & 3 & 1 \\ 1 & 6 & 1 \end{vmatrix} = -2(3 - 6) - 1(4 - 1) + 1(24 - 3) = 6 - 3 + 21 = 24$. **Area** $= \frac{1}{2}(24) = 12$ square units.
+  (g) $\begin{vmatrix} 1 & 2 & 1 \\ 3 & 8 & 1 \\ 5 & 14 & 1 \end{vmatrix} = 1(8 - 14) - 2(3 - 5) + 1(42 - 40) = -6 + 4 + 2 = 0$. **Collinear.** (Check: each step right $2$ rises $6$, slope $3$ both times ✓)
+  (h) $\frac{1}{2}\begin{vmatrix} 0 & 0 & 1 \\ 60 & 0 & 1 \\ 20 & 45 & 1 \end{vmatrix} = \frac{1}{2}\big[0 - 0 + 1(60 \cdot 45 - 0 \cdot 20)\big] = \frac{1}{2}(2700) = 1350$ m$^2$. Base $60$ m along the $x$-axis, height $45$ m: $\frac{1}{2}(60)(45) = 1350$ ✓

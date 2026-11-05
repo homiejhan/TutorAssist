@@ -1,0 +1,130 @@
+GE.2.5 — Indirect Proof
+Geometry · Unit 2: Reasoning and Proof · Jacobs-Geo Ch. 2 L. 4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.2.5, map: geometry, unit: 2, title: Indirect Proof, sources: Jacobs-Geo Ch. 2 L. 4 (pp. 55–59), standards: TEKS G.4B, prereqs: GE.2.4, next: GE.2.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **contradiction** is a pair of statements that cannot both be true, such as a statement and its negation ("$x = 4$" and "$x \ne 4$").
+**Definition (Jacobs).** In an **indirect proof**, an assumption is made at the beginning that leads to a contradiction. The contradiction indicates that the assumption is false and the desired conclusion is true. It is also called **proof by contradiction**.
+The **negation** of a statement is its exact opposite: the negation of "$x > 4$" is "$x \le 4$"; the negation of "at least two" is "at most one."
+The **contrapositive** of $a \rightarrow b$ is "if not $b$, then not $a$." It always has the same truth value as $a \rightarrow b$ (GE.2.2).
+[/box]
+
+[box: Key idea]
+Sometimes it is easier to show that the conclusion *cannot be false* than to build a chain straight to it. Both kinds of proof are chains of conditionals; they just start in different places.
+
+| Direct proof | Indirect proof |
+|:-------------|:---------------|
+| If $a$, then $b$. | Suppose not $d$. |
+| If $b$, then $c$. | If not $d$, then $e$. |
+| If $c$, then $d$. | If $e$, then $f$ … until a contradiction. |
+| Therefore, if $a$, then $d$. | Therefore not $d$ is false, so $d$ is true. |
+
+**Writing an indirect proof:**
+(1) **Suppose** the opposite (the negation) of the desired conclusion.
+(2) **Reason** from that assumption, using the given, definitions, postulates and theorems, until you reach a **contradiction** — with the given, with a known fact, or with the assumption itself.
+(3) **Conclude:** the assumption is false, so the desired conclusion is true.
+**Indirect proof and the contrapositive.** To prove "if $a$, then $b$" you may prove its contrapositive "if not $b$, then not $a$." Starting from not $b$ and arriving at not $a$ contradicts the given $a$ — that is an indirect proof.
+[/box]
+
+[box gold: Assume the opposite of the conclusion — exactly]
+Negate the *conclusion*, not the hypothesis. And negate it precisely: the opposite of "$\angle A$ is obtuse" is "$\angle A$ is not obtuse" ($\angle A \le 90°$), not "$\angle A$ is acute."
+[/box]
+
+[box gray: Connections]
+Builds on GE.2.4 Deductive Reasoning and Direct Proof and GE.2.2 (the contrapositive).
+Leads to GE.2.6 Postulates, Theorems, and Deductive Systems, GE.4.2 Side and Angle Inequalities in a Triangle, and GE.5.2 Proving Lines Parallel, where several theorems are proved indirectly.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (an everyday indirect proof).** A school has $400$ students. Prove that at least two of them have the same birthday.
+- **Suppose the opposite:** no two students have the same birthday.
+- **Reason:** then the $400$ students have $400$ different birthdays, so a year would need at least $400$ different days.
+- **Contradiction:** a year has at most $366$ days.
+- **Conclude:** the assumption is false, so at least two students share a birthday.
+- **Check:** the negation of "at least two share" is "no two share" ✓.
+
+**Example B (a number fact, and its contrapositive).** Prove: if $n$ is a whole number and $n^2$ is even, then $n$ is even.
+- **Suppose the opposite:** $n$ is odd, so $n = 2k + 1$ for some whole number $k$.
+- **Reason:**
+  $$n^2 = (2k + 1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$$
+  which is one more than an even number, so $n^2$ is odd.
+- **Contradiction:** this contradicts the given fact that $n^2$ is even. So $n$ is even.
+- **Check:** the middle steps proved the contrapositive, "if $n$ is odd, then $n^2$ is odd." Try $n = 7$: $49$ is odd ✓.
+
+**Example C (a geometry theorem).** Prove: a triangle cannot have two obtuse angles. (Use the Triangle Angle Sum Theorem: the sum of the angles of a triangle is $180°$.)
+
+[figure]
+size: 2.2in
+point A (0, 0)
+point B (4, 0)
+point P from A 3.5 at 100 [hidden]
+point Q from B 3.5 at 80 [hidden]
+segment A B
+ray A P
+ray B Q
+angle BAP 100°
+angle QBA 100°
+[/figure]
+
+- **Suppose the opposite:** $\triangle ABC$ has two obtuse angles, say $\angle A > 90°$ and $\angle B > 90°$.
+- **Reason:** then $\angle A + \angle B > 180°$, and since $\angle C > 0°$, $\;\angle A + \angle B + \angle C > 180°$.
+- **Contradiction:** the Triangle Angle Sum Theorem says the sum is exactly $180°$.
+- **Conclude:** the assumption is false; a triangle has at most one obtuse angle.
+- **Check (the picture):** two sides leaving $A$ and $B$ at $100°$ angles lean apart and never meet, so no third vertex $C$ exists ✓.
+
+**Example D (using Theorem 5).** Prove: if $\angle 1$ and $\angle 2$ are a linear pair and $\angle 1 \ne \angle 2$, then $\angle 1$ is not a right angle.
+
+[figure]
+size: 2in
+point O (0, 0)
+point A from O 3 at 0
+point C from O 3 at 180
+point B from O 3 at 62
+line C A
+ray O B
+angle AOB $1$
+angle BOC $2$ [arcs: 2]
+[/figure]
+
+- **Suppose the opposite:** $\angle 1$ is a right angle, so $\angle 1 = 90°$.
+- **Reason:** the angles in a linear pair are supplementary (Theorem 5), so $\angle 2 = 180° - 90° = 90°$.
+- **Contradiction:** then $\angle 1 = \angle 2$, but we were given $\angle 1 \ne \angle 2$.
+- **Conclude:** $\angle 1$ is not a right angle.
+- **Check:** in the picture $\angle 1 = 62°$ and $\angle 2 = 118°$ — unequal, and neither is $90°$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Negating the hypothesis.** To prove "if $a$, then $b$," assume not $b$ (and keep $a$ as given). Assuming not $a$ proves nothing.
+- **Imprecise negation.** The opposite of "at least two" is "at most one," not "exactly one"; the opposite of "obtuse" is "not obtuse," not "acute."
+- **Stopping at a surprise.** A strange-looking result is not a contradiction. You need two statements that cannot both be true.
+- **Contradicting something unproved.** The contradiction must be with the given, a definition, a postulate, an accepted theorem, or the assumption itself.
+- **Forgetting the last line.** End by saying that the assumption is false *and* that the desired conclusion is true.
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(c), write only the assumption that an indirect proof would begin with. For (d)–(h), write the whole argument.
+(a) If $3x + 2 \ne 14$, then $x \ne 4$.
+(b) $\angle A$ is not a right angle.
+(c) At least one angle of a triangle is acute.
+(d) Prove indirectly: if $5x - 3 \ne 17$, then $x \ne 4$.
+(e) Prove indirectly: a triangle has at most one right angle. (Use the Triangle Angle Sum Theorem.)
+(f) Prove indirectly: if $n$ is a whole number and $n^2$ is odd, then $n$ is odd.
+(g) Write the contrapositive of "If two angles are not equal, then they are not vertical angles." Explain why the original statement is true.
+(h) A class has $30$ students. Prove indirectly that at least $3$ of them were born in the same month.
+
+Answer Key
+
+4. (a) Suppose $x = 4$.
+  (b) Suppose $\angle A$ is a right angle.
+  (c) Suppose no angle of the triangle is acute (every angle is $90°$ or more).
+  (d) Suppose $x = 4$. Then $5x - 3 = 5(4) - 3 = 17$. This contradicts the given $5x - 3 \ne 17$. So the assumption is false, and $x \ne 4$.
+  (e) Suppose $\triangle ABC$ has two right angles, $\angle A = 90°$ and $\angle B = 90°$. Then $\angle A + \angle B = 180°$, so by the Triangle Angle Sum Theorem $\angle C = 180° - 180° = 0°$. But an angle of a triangle is more than $0°$ (its sides are two different rays). Contradiction — so a triangle has at most one right angle.
+  (f) Suppose $n$ is even, so $n = 2k$. Then $n^2 = 4k^2 = 2(2k^2)$, which is even. This contradicts the given that $n^2$ is odd. So $n$ is odd.
+  (g) Contrapositive: "If two angles are vertical angles, then they are equal." That is Theorem 6, which is true. A statement and its contrapositive have the same truth value, so the original is true.
+  (h) Suppose no $3$ students share a birth month, so each of the $12$ months has at most $2$ of them. Then the class has at most $12 \times 2 = 24$ students. This contradicts the fact that it has $30$. So at least $3$ students were born in the same month.

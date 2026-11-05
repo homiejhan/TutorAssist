@@ -1,0 +1,136 @@
+PC.3.5 — Semi-Log Plots and Linearizing Data
+Precalculus · Unit 3: Exponential and Logarithmic Functions · Stewart-PC Focus on Modeling (after Ch. 4) · Stewart-PC §4.4 · CED 2.15
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.3.5, map: precalculus, unit: 3, title: Semi-Log Plots and Linearizing Data, sources: Stewart-PC Focus on Modeling after Ch. 4 (pp. 405–406; semi-log and log-log plots — not linked on the map); Stewart-PC §4.4 (p. 368; Exercises 81–82 linearizing exponential and power curves); CED 2.15, standards: AP Precalculus 2.15, prereqs: PC.3.3; A2.6.5, next: PC.3.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+To **linearize** data is to transform one or both variables so that the transformed points lie on a line (Stewart: apply a function that "straightens" the scatter plot).
+
+A **semi-log plot** of data $(x, y)$ is the scatter plot of the points $(x, \log y)$ — or $(x, \ln y)$, as Stewart writes it. Equivalently, it is a plot of $(x, y)$ on axes whose $y$-axis is **logarithmically scaled**.
+
+On a **logarithmically scaled axis**, equal distances stand for equal *factors*: the marks $1, 10, 100, 1000$ are equally spaced, and the number $v$ sits at the height $\log v$. One **cycle** is the distance from one power of $10$ to the next.
+
+A **log-log plot** is the scatter plot of $(\log x, \log y)$ (or $(\ln x, \ln y)$): both axes logarithmic.
+
+A **power model** is $y = a \cdot x^{p}$ with $a > 0$ and $x > 0$.
+[/box]
+
+[box: Key idea]
+Take the log of an exponential model and the exponent comes down (the power property of logs, A2.6.5):
+  $$y = a \cdot b^x \quad \Longrightarrow \quad \log y = \log a + x \log b.$$
+
+That is a **line** in the variables $x$ and $Y = \log y$, with **slope** $\log b$ and **vertical intercept** $\log a$. So exponential data look straight on a semi-log plot, and a line on a semi-log plot gives back the exponential model:
+(1) Compute $Y = \log y$ for each data point (or read the points off a log-scaled axis).
+(2) Check that the points $(x, Y)$ are close to a line — for equally spaced $x$, the differences of $Y$ are nearly constant.
+(3) Find the line $Y = mx + k$: through two points, or by linear regression on $(x, Y)$.
+(4) Undo the log: $b = 10^m$ and $a = 10^k$ (with $\ln$: $b = e^m$, $a = e^k$, Stewart's $Y = kX + \ln C$ for $y = Ce^{kx}$).
+
+**Power models and log-log plots.** For $y = a \cdot x^p$,
+  $$\log y = \log a + p \log x,$$
+
+a line in $(\log x, \log y)$ with slope $p$ and intercept $\log a$. Power data look straight on a log-log plot but curved on a semi-log plot; exponential data are the other way round. Making both plots is how Stewart decides between an exponential and a power model.
+[/box]
+
+[box gold: Undo the log at the end]
+The slope of the semi-log line is $\log b$, not $b$, and the intercept is $\log a$, not $a$. A slope of $0.3$ means $b = 10^{0.3} \approx 2$ — the data double for each unit of $x$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.3.3 Exponential Models from Data and A2.6.5 Properties of Logarithms. Leads to PC.3.6 Logarithmic Scales, which reads log-scaled axes in pH, decibels and earthquake magnitudes; it also explains how a calculator's ExpReg works (a linear regression on $(x, \ln y)$).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (linearize, fit, and undo).** Show that the data are close to exponential by making a semi-log plot, then find $y = a \cdot b^x$.
+
+| $x$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $y$ | $3.0$ | $5.1$ | $8.7$ | $14.7$ | $25.1$ | $42.6$ |
+| $\log y$ | $0.477$ | $0.708$ | $0.940$ | $1.167$ | $1.400$ | $1.629$ |
+
+- **Transform:** the last row of the table is $\log y$.
+- **Test for a line:** differences of $\log y$: $0.230, 0.232, 0.228, 0.232, 0.230$ — nearly constant, so the semi-log plot is a line and the data are exponential.
+- **Fit the line:** linear regression on $(x, \log y)$ gives $\log y \approx 0.2304x + 0.4773$ (the red line in the semi-log plot below).
+- **Undo the log:** $b = 10^{0.2304} \approx 1.700$ and $a = 10^{0.4773} \approx 3.00$, so $y \approx 3.00(1.70)^x$.
+- **Check:** $3(1.7)^5 \approx 42.6$ ✓ matches the last data point.
+
+[graph]
+x: -0.5 to 6
+y: 0 to 2
+xstep: 1
+ystep: 0.25
+ylabel: log y
+points (0, 0.477) (1, 0.708) (2, 0.940) (3, 1.167) (4, 1.400) (5, 1.629)
+y = 0.2304x + 0.4773 [red]
+[/graph]
+
+**Example B (a line with $\ln$, from two points).** A semi-log plot of $(t, \ln y)$ for decaying data passes through $(2, 3.5)$ and $(10, 0.7)$. Find the exponential model.
+- **Slope:** $m = \frac{0.7 - 3.5}{10 - 2} = \frac{-2.8}{8} = -0.35$.
+- **Intercept:** $3.5 = -0.35(2) + k$, so $k = 4.2$: $\ln y = -0.35t + 4.2$.
+- **Undo the log:** $y = e^{4.2} \cdot e^{-0.35t} \approx 66.69e^{-0.35t}$, or with $b = e^{-0.35} \approx 0.7047$, $y \approx 66.69(0.7047)^t$ — a $29.5\%$ decrease per unit of $t$.
+- **Check:** at $t = 10$, $\ln(66.69e^{-3.5}) = 4.2 - 3.5 = 0.7$ ✓
+
+**Example C (exponential or power? a log-log plot).** Decide which model fits these data and find it.
+
+| $x$ | $1$ | $2$ | $4$ | $8$ | $16$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $y$ | $2.5$ | $7.1$ | $20.0$ | $56.6$ | $160$ |
+| $\log x$ | $0$ | $0.301$ | $0.602$ | $0.903$ | $1.204$ |
+| $\log y$ | $0.398$ | $0.851$ | $1.301$ | $1.753$ | $2.204$ |
+
+- **Semi-log test:** slopes of $(x, \log y)$ between neighbors are $\frac{0.453}{1}, \frac{0.450}{2}, \frac{0.452}{4}, \ldots$ — about $0.45, 0.22, 0.11, 0.06$. Not constant: not exponential.
+- **Log-log test:** slopes of $(\log x, \log y)$ are $\frac{0.453}{0.301} \approx 1.50$ each time: a line. Power model.
+- **Read off the line:** slope $p \approx 1.50$; intercept (at $\log x = 0$) $\log a = 0.398$, so $a = 10^{0.398} \approx 2.50$.
+- **Answer:** $y \approx 2.5x^{1.5}$.
+- **Check:** $2.5(16)^{1.5} = 2.5(64) = 160$ ✓
+
+**Example D (reading a log-scaled axis).** On a graph whose $y$-axis is marked $1, 10, 100, 1000, 10000$ (equally spaced), the data lie on a line through $y = 20$ at $x = 0$ and $y = 2000$ at $x = 6$. Find the model.
+- **Change in $\log y$:** from $\log 20 \approx 1.301$ to $\log 2000 \approx 3.301$ — exactly $2$ cycles over $6$ units of $x$.
+- **Slope and base:** $m = \frac{2}{6} = \frac{1}{3}$, so $b = 10^{1/3} \approx 2.154$: $y$ is multiplied by $10$ every $3$ units of $x$.
+- **Model:** $y = 20(10)^{x/3} \approx 20(2.154)^x$.
+- **Check:** $20(10)^{6/3} = 20(100) = 2000$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reporting the slope as the base.** The semi-log slope is $\log b$. A slope of $0.2304$ means $b = 10^{0.2304} \approx 1.70$, not $0.23$.
+- **Mixing $\log$ and $\ln$.** If the plot used $\ln y$, undo with $e$; if it used $\log y$, undo with $10$. Using the wrong one gives a wrong $a$ and $b$.
+- **Reading a log axis as if it were evenly spaced.** Halfway between the marks $10$ and $100$ is $10^{1.5} \approx 31.6$, not $55$.
+- **Testing "equal differences" with unequal $x$-steps.** With $x = 1, 2, 4, 8$, compare *slopes* between neighbors (as in Example C), not raw differences.
+- **Using a semi-log plot for power data.** A power model straightens only on a log-log plot; try both plots when unsure.
+[/box]
+
+Section 4. **Practice**
+
+Give logs to three decimal places and model constants to three significant figures.
+(a) Make the semi-log table ($\log y$) for the data, decide whether the data are exponential, and use the first and last points of the semi-log plot to find $y = a \cdot b^x$.
+
+| $x$ | $0$ | $2$ | $4$ | $6$ | $8$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $y$ | $5$ | $11$ | $24$ | $53$ | $117$ |
+
+(b) A semi-log plot of data gives the line $\ln y = -0.2x + 3$. Write the exponential model in the form $y = a \cdot b^x$.
+(c) A semi-log plot of data gives the line $\log y = 0.05x + 2$. Write the model $y = a \cdot b^x$ and state the percent growth per unit of $x$.
+(d) The points $(0, 0.7)$ and $(5, 2.2)$ lie on the semi-log plot $(x, \log y)$ of some data. Find the exponential model.
+(e) Write the equation of the semi-log line $(x, \log y)$ for the model $y = 8(0.6)^x$, and give its slope and intercept.
+(f) A log-log plot of data gives the line $\log y = 1.5\log x + 0.3$. Write the power model.
+(g) Decide whether a semi-log or a log-log plot straightens these data, and find the matching model.
+
+| $x$ | $2$ | $4$ | $8$ | $16$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $y$ | $12$ | $6$ | $3$ | $1.5$ |
+
+(h) On a graph with a logarithmically scaled $y$-axis, a data set lies on a line that passes through $y = 3$ at $x = 0$ and rises one full cycle (a factor of $10$) for every $4$ units of $x$. Find the model and the growth factor per unit of $x$.
+
+Answer Key
+
+4. (a) $\log y$: $0.699$, $1.041$, $1.380$, $1.724$, $2.068$; differences $0.342, 0.339, 0.344, 0.344$ — nearly constant, so exponential. Line through $(0, 0.699)$ and $(8, 2.068)$: slope $\frac{2.068 - 0.699}{8} \approx 0.171$, intercept $0.699$. So $b = 10^{0.171} \approx 1.48$ and $a = 10^{0.699} \approx 5.00$. **Answer:** $y \approx 5(1.48)^x$. Check: $5(1.483)^4 \approx 24.2$ versus $24$ ✓
+  (b) $y = e^{3} \cdot \left(e^{-0.2}\right)^x \approx 20.1(0.819)^x$.
+  (c) $y = 10^{2} \cdot \left(10^{0.05}\right)^x \approx 100(1.12)^x$: about $12.2\%$ growth per unit.
+  (d) Slope $\frac{2.2 - 0.7}{5} = 0.3$, intercept $0.7$: $\log y = 0.3x + 0.7$. $a = 10^{0.7} \approx 5.01$, $b = 10^{0.3} \approx 2.00$. **Answer:** $y \approx 5.01(2.00)^x$ — the values double for each unit of $x$.
+  (e) $\log y = \log 8 + x\log 0.6 \approx 0.903 - 0.222x$. **Answer:** slope $\log 0.6 \approx -0.222$; intercept $\log 8 \approx 0.903$.
+  (f) $p = 1.5$ and $a = 10^{0.3} \approx 2.00$. **Answer:** $y \approx 2.00x^{1.5}$.
+  (g) $\log x$: $0.301, 0.602, 0.903, 1.204$; $\log y$: $1.079, 0.778, 0.477, 0.176$. Log-log slopes are $\frac{-0.301}{0.301} = -1$ each time: a line. (Semi-log slopes $\frac{-0.301}{2}, \frac{-0.301}{4}, \frac{-0.301}{8}$ are not constant.) Slope $p = -1$; at $\log x = 0$, $\log a = 1.079 + 0.301 = 1.380$, so $a = 10^{1.380} \approx 24$. **Answer:** log-log; $y = 24x^{-1} = \frac{24}{x}$. Check: $\frac{24}{8} = 3$ ✓
+  (h) The semi-log line has slope $\frac{1}{4}$ (one cycle in $4$ units) and passes through $\log 3$ at $x = 0$. So $y = 3 \cdot 10^{x/4}$, and the factor per unit is $10^{1/4} \approx 1.78$. **Answer:** $y \approx 3(1.78)^x$

@@ -1,0 +1,109 @@
+CA.2.9 — The Quotient Rule
+Calculus AB · Unit 2: Differentiation: Definition and Basic Rules · Demana-Calc §3.3 · Stewart-ET §3.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.2.9, map: calculus-ab, unit: 2, title: The Quotient Rule, sources: Demana-Calc §3.3 (pp. 120–122 Rule 6 and Examples 5 and 7); Stewart-ET §3.2 (pp. 187–189), standards: AP Calculus AB 2.9 The Quotient Rule, prereqs: CA.2.8, next: CA.2.10, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **quotient** is one expression divided by another, $\dfrac{u}{v}$: $u$ is the **numerator** ("top") and $v$ the **denominator** ("bottom"). As in CA.2.8, $u$ and $v$ are differentiable functions of $x$ with derivatives $u'$ and $v'$.
+
+A quotient is undefined where $v = 0$, so its derivative is too. **Rewriting** a quotient means changing its form before differentiating: splitting it into separate terms when the denominator is a single term (a **monomial** such as $2x^3$), or moving a constant-over-power into power form, $\frac{5}{3x^4} = \frac{5}{3}x^{-4}$.
+[/box]
+
+[box: Key idea]
+Just as for products, **the derivative of a quotient is not the quotient of the derivatives.** Demana proves the correct rule by subtracting and adding $v(x)u(x)$ in the numerator of the difference quotient:
+
+**Rule 6 (The Quotient Rule).** At a point where $v \ne 0$, the quotient $y = \frac{u}{v}$ of two differentiable functions is differentiable, and
+$$\frac{d}{dx}\left(\frac{u}{v}\right) = \frac{v\dfrac{du}{dx} - u\dfrac{dv}{dx}}{v^2}, \qquad \text{in prime notation} \quad \left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}.$$
+In words (Demana's Formula Tip): *bottom times the derivative of the top, minus the top times the derivative of the bottom, all over the bottom squared.* Because of the subtraction, the order in the numerator matters.
+
+**The routine:**
+(1) Name $u$ (top) and $v$ (bottom); find $u'$ and $v'$.
+(2) Write $\dfrac{v\,u' - u\,v'}{v^2}$ with every factor in parentheses.
+(3) Expand and combine the numerator only; leave the denominator as $v^2$.
+(4) Factor the numerator if you will set the derivative equal to $0$.
+
+**From a table:** for $h = \frac{f}{g}$, $h'(a) = \dfrac{g(a)f'(a) - f(a)g'(a)}{[g(a)]^2}$.
+
+**When rewriting beats the Quotient Rule** (Stewart: "Don't use the Quotient Rule every time you see a quotient"). If the denominator is a monomial, divide each term by it and use the Power Rule. If the numerator is a constant, write the quotient as a power: $\frac{c}{x^n} = c\,x^{-n}$. Save the Quotient Rule for a denominator with two or more terms, or with a function such as $e^x$, $\sin x$, $\ln x$.
+[/box]
+
+[box gold: Bottom first, and square the bottom]
+The numerator starts with the *bottom* times the derivative of the top: $v u' - u v'$. Swapping the order changes the sign of the answer.
+[/box]
+
+[box gray: Connections]
+Builds on CA.2.8 The Product Rule (the same two-term structure) and CA.2.6 (power form, for rewriting).
+Leads to CA.2.10 Derivatives of $\tan x$, $\cot x$, $\sec x$ and $\csc x$, each a quotient of sines and cosines, and to CA.3.6 Choosing a Differentiation Strategy.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a rational function).** Differentiate $f(x) = \dfrac{3x - 2}{x^2 + 1}$.
+- **Name the parts:** $u = 3x - 2$, $u' = 3$; $v = x^2 + 1$, $v' = 2x$.
+- **Apply Rule 6:**
+  $$f'(x) = \frac{(x^2 + 1)(3) - (3x - 2)(2x)}{(x^2 + 1)^2} = \frac{3x^2 + 3 - 6x^2 + 4x}{(x^2 + 1)^2} = \frac{-3x^2 + 4x + 3}{(x^2 + 1)^2}$$
+- **Check:** $f'(0) = 3$; numerically $\dfrac{f(0.001) - f(-0.001)}{0.002} \approx 3.0000$ ✓
+
+**Example B (an exponential over a polynomial).** Differentiate $y = \dfrac{e^x}{x + 2}$ and find where the tangent is horizontal.
+- **Name the parts:** $u = e^x$, $u' = e^x$; $v = x + 2$, $v' = 1$.
+- **Apply Rule 6 and factor $e^x$:**
+  $$y' = \frac{(x + 2)e^x - e^x(1)}{(x + 2)^2} = \frac{e^x(x + 1)}{(x + 2)^2}, \qquad x \ne -2$$
+- **Horizontal tangent:** $e^x \ne 0$, so $y' = 0$ only when $x + 1 = 0$: at $x = -1$, the point $\left(-1, \frac{1}{e}\right)$.
+- **Check:** $y'(0) = \frac{1 \cdot 1}{4} = \frac{1}{4}$; numerically $\approx 0.2500$ ✓
+
+**Example C (rewrite instead).** Differentiate $g(x) = \dfrac{x^3 - 5\sqrt{x}}{x^2}$ and $k(x) = \dfrac{5}{3x^4}$ without the Quotient Rule.
+- **$g$: divide each term by the monomial $x^2$:** $g(x) = x - 5x^{1/2 - 2} = x - 5x^{-3/2}$, so $g'(x) = 1 + \frac{15}{2}x^{-5/2} = 1 + \dfrac{15}{2x^2\sqrt{x}}$.
+- **$k$: constant over a power:** $k(x) = \frac{5}{3}x^{-4}$, so $k'(x) = -\frac{20}{3}x^{-5} = -\dfrac{20}{3x^5}$.
+- **Check $k$ with Rule 6:** $u = 5$, $v = 3x^4$: $\dfrac{3x^4(0) - 5(12x^3)}{9x^8} = -\dfrac{60x^3}{9x^8} = -\dfrac{20}{3x^5}$ ✓ (same answer, more work)
+
+**Example D (from a table of values).** Use the table to find $h'(1)$ for $h(x) = \dfrac{f(x)}{g(x)}$ and $k'(1)$ for $k(x) = \dfrac{g(x)}{x}$.
+
+| $x$ | $f(x)$ | $f'(x)$ | $g(x)$ | $g'(x)$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $1$ | $4$ | $-2$ | $2$ | $3$ |
+
+- **$h'(1)$:** $\dfrac{g(1)f'(1) - f(1)g'(1)}{[g(1)]^2} = \dfrac{(2)(-2) - (4)(3)}{2^2} = \dfrac{-16}{4} = -4$.
+- **$k'(1)$:** top $g(x)$, bottom $x$: $k'(x) = \dfrac{x\,g'(x) - g(x)(1)}{x^2}$, so $k'(1) = \dfrac{3 - 2}{1} = 1$.
+- **Check:** the swapped numerator $f(1)g'(1) - g(1)f'(1) = 12 + 4 = 16$ would give $+4$; the order matters, and Rule 6 puts the bottom first ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dividing the derivatives.** $\left(\frac{u}{v}\right)' \ne \frac{u'}{v'}$; for $\frac{x^2}{x + 1}$ that would give $2x$, but the true derivative is $\frac{x^2 + 2x}{(x + 1)^2}$.
+- **Reversing the numerator.** $u v' - v u'$ gives the negative of the answer. Start with the bottom: $v u' - u v'$.
+- **Forgetting to square the bottom**, or expanding $(x^2 + 1)^2$ for no reason. Write $v^2$ and leave it factored.
+- **Dropping parentheses.** In $(x^2 + 1)(3) - (3x - 2)(2x)$ the minus sign multiplies the whole second product: $-6x^2 + 4x$, not $-6x^2 - 4x$.
+- **Using Rule 6 when rewriting is faster.** A monomial denominator or a constant numerator is a Power Rule problem.
+[/box]
+
+Section 4. **Practice**
+
+Differentiate (a)–(e) and simplify.
+(a) $y = \dfrac{2x + 5}{x - 3}$
+(b) $f(x) = \dfrac{x^2}{x^2 + 4}$
+(c) $g(x) = \dfrac{\cos x}{x}$
+(d) $y = \dfrac{x + 1}{e^x}$
+(e) $h(t) = \dfrac{\ln t}{t}$. Then find where the graph of $h$ has a horizontal tangent.
+(f) Differentiate without the Quotient Rule: $y = \dfrac{4x^3 - 2x + 7}{x}$ and $w = \dfrac{3}{5x^2}$.
+(g) Suppose $f(2) = -1$, $f'(2) = 3$, $g(2) = 2$ and $g'(2) = -4$. Find $h'(2)$ for $h(x) = \dfrac{f(x)}{g(x)}$ and $q'(2)$ for $q(x) = \dfrac{g(x)}{f(x)}$.
+(h) Find the equation of the tangent line to $y = \dfrac{x^2 + 1}{x + 1}$ at $x = 1$.
+
+Answer Key
+
+4. (a) $\dfrac{(x - 3)(2) - (2x + 5)(1)}{(x - 3)^2} = \dfrac{2x - 6 - 2x - 5}{(x - 3)^2}$. **Answer:** $y' = \dfrac{-11}{(x - 3)^2}$
+  (b) $\dfrac{(x^2 + 4)(2x) - x^2(2x)}{(x^2 + 4)^2}$. **Answer:** $f'(x) = \dfrac{8x}{(x^2 + 4)^2}$
+  (c) $\dfrac{x(-\sin x) - \cos x(1)}{x^2}$. **Answer:** $g'(x) = -\dfrac{x\sin x + \cos x}{x^2}$
+  (d) $\dfrac{e^x(1) - (x + 1)e^x}{(e^x)^2} = \dfrac{e^x(1 - x - 1)}{e^{2x}}$. **Answer:** $y' = -\dfrac{x}{e^x}$
+  (e) $\dfrac{t \cdot \frac{1}{t} - \ln t \cdot 1}{t^2}$, so $h'(t) = \dfrac{1 - \ln t}{t^2}$. Horizontal tangent where $1 - \ln t = 0$: $t = e$, $h(e) = \frac{1}{e}$.
+  **Answer:** $h'(t) = \dfrac{1 - \ln t}{t^2}$; horizontal tangent at $\left(e, \dfrac{1}{e}\right)$
+  (f) $y = 4x^2 - 2 + 7x^{-1}$, so $y' = 8x - 7x^{-2}$; $w = \frac{3}{5}x^{-2}$, so $w' = -\frac{6}{5}x^{-3}$.
+  **Answer:** $y' = 8x - \dfrac{7}{x^2}$; $w' = -\dfrac{6}{5x^3}$
+  (g) Top $f$, bottom $g$:
+  $$h'(2) = \frac{g(2)f'(2) - f(2)g'(2)}{[g(2)]^2} = \frac{(2)(3) - (-1)(-4)}{4} = \frac{2}{4}$$
+  Top $g$, bottom $f$:
+  $$q'(2) = \frac{f(2)g'(2) - g(2)f'(2)}{[f(2)]^2} = \frac{(-1)(-4) - (2)(3)}{(-1)^2} = -2$$
+  **Answer:** $h'(2) = \dfrac{1}{2}$, $q'(2) = -2$
+  (h) $y(1) = \frac{2}{2} = 1$. $y' = \dfrac{(x + 1)(2x) - (x^2 + 1)(1)}{(x + 1)^2} = \dfrac{x^2 + 2x - 1}{(x + 1)^2}$, so $y'(1) = \frac{2}{4} = \frac{1}{2}$. Tangent: $y - 1 = \frac{1}{2}(x - 1)$.
+  **Answer:** $y = \dfrac{1}{2}x + \dfrac{1}{2}$

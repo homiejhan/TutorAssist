@@ -1,0 +1,134 @@
+P1.3.6 — Energy with Friction and External Work
+AP Physics 1 · Unit 4: Work, Energy, and Power · no uploaded textbook (AP CED 3.4)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.3.6, map: physics-1, unit: 4, title: Energy with Friction and External Work, sources: none uploaded; CED 3.4, standards: AP Physics 1 CED 3.4 Conservation of Energy, prereqs: P1.3.5; P1.2.10, next: P1.3.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+- An **external force** is exerted on the system by something outside it; an **internal force** is exerted by one part of the system on another.
+- An **open system** is one that energy enters or leaves; here that happens when an external force does work on it, $W_{\text{ext}}$. A **closed system** exchanges no energy with its surroundings.
+- A **nonconservative force** is one whose work depends on the path taken: kinetic friction, air resistance (drag), a push from a person or a motor.
+- **Internal (thermal) energy** $E_{\text{th}}$ is the energy of the random jiggling of the particles in the objects; it shows up as a rise in temperature. Friction converts mechanical energy into thermal energy, and this is called **energy dissipation**.
+- The **path length** $d$ is the distance an object slides along a surface, which can be longer than its change in height.
+[/box]
+
+[box: Key idea]
+Total energy is always conserved, but mechanical energy $K + U$ is conserved only when nothing but gravity and springs do work. Two things change it:
+- **Work by an external force** (a push, a pull, a motor) moves energy into the system ($W_{\text{ext}} > 0$) or out of it ($W_{\text{ext}} < 0$).
+- **Kinetic friction** between surfaces in the system turns mechanical energy into thermal energy:
+  $$\Delta E_{\text{th}} = f_k d$$
+The energy bookkeeping for a system of the object, the Earth and the surface it slides on:
+$$K_i + U_i + W_{\text{ext}} = K_f + U_f + \Delta E_{\text{th}}$$
+To use it:
+(1) Choose the system and say whether it is open (some external force does work) or closed.
+(2) List the energy in each state ($K$, $U_g$, $U_s$), the external work in, and the thermal energy produced.
+(3) Find $f_k$ from the free-body diagram ($f_k = \mu_k F_N$) and multiply by the path length.
+(4) Write the equation and solve.
+If you leave the surface out of the system, friction is an external force doing work $W_f = -f_k d$ on it. Put that in $W_{\text{ext}}$ and drop $\Delta E_{\text{th}}$; the answer is the same.
+[/box]
+
+[box gold: Friction uses the path length, not the height]
+$\Delta E_{\text{th}} = f_k d$ uses the distance slid along the surface. On a ramp of height $h$ and angle $\theta$ the block slides $d = h/\sin\theta$, and the normal force is $mg\cos\theta$, not $mg$.
+[/box]
+
+[box gray: Connections]
+Builds on P1.3.5 Conservation of Mechanical Energy and P1.2.10 Kinetic and Static Friction. \\
+Leads to P1.3.7 Power (the rate at which work moves energy), P1.4.4 Elastic and Inelastic Collisions (kinetic energy turned into internal energy) and P1.6.2 Torque and Work.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a rough incline).** A $2.0$ kg block starts from rest and slides $4.0$ m down a ramp inclined at $30^\circ$. The coefficient of kinetic friction is $0.20$. Find its speed at the bottom.
+
+[diagram]
+size: 2.4in
+incline angle 30 base 4
+block A on incline at 0.55 [label: $m$]
+force on A down length 1.4 label $mg$
+force on A normal to incline length 1.2 label $F_N$ [from surface]
+force on A along incline up length 0.6 label $f_k$ [from surface, red]
+[/diagram]
+
+[diagram]
+fbd: on
+size: small
+incline angle 30 base 4
+block A on incline at 0.55
+force on A down length 1.96 label $mg$
+force on A normal to incline length 1.70 label $F_N$
+force on A along incline up length 0.34 label $f_k$
+axes on A along incline length 1.4
+[/diagram]
+
+- **Height lost:** $h = d\sin 30^\circ = (4.0)(0.5) = 2.0$ m, so $U_g$ falls by $mgh = (2.0)(9.8)(2.0) = 39.2$ J.
+- **Friction:** $F_N = mg\cos 30^\circ = 16.97$ N, so $f_k = (0.20)(16.97) = 3.39$ N and $\Delta E_{\text{th}} = (3.39)(4.0) = 13.6$ J.
+- **Equation** (block + Earth + ramp, closed, zero at the bottom): $0 + 39.2 + 0 = K_f + 0 + 13.6$, so $K_f = 25.6$ J.
+- **Solve:** $v = \sqrt{2K_f/m} = \sqrt{25.6} = 5.06$ m/s
+- **Check (Newton's second law):** $a = g(\sin 30^\circ - 0.20\cos 30^\circ) = 3.20$ m/s², and $v = \sqrt{2(3.20)(4.0)} = 5.06$ m/s ✓
+
+**Example B (finding the energy dissipated).** A $60$ kg sledder starts from rest at the top of a hill $15$ m high and reaches the bottom at $12$ m/s. How much thermal energy did friction produce? If the slope is $50$ m long, what was the average friction force?
+- **Energies:** $U_{g,i} = (60)(9.8)(15) = 8820$ J; $K_f = \tfrac{1}{2}(60)(12)^2 = 4320$ J.
+- **Equation:** $0 + 8820 + 0 = 4320 + 0 + \Delta E_{\text{th}}$, so $\Delta E_{\text{th}} = 4500$ J.
+- **Average friction:** $f_k = \Delta E_{\text{th}}/d = 4500/50 = 90$ N.
+
+[graph]
+x: 0 to 11
+y: 0 to 10
+size: 2.1in
+numbers: off
+xlabel: none
+ylabel: kJ
+x = 4 [gray, dashed]
+polygon (0.5, 0) (1.5, 0) (1.5, 0.05) (0.5, 0.05) [red]
+polygon (2, 0) (3, 0) (3, 8.82) (2, 8.82) [blue]
+polygon (5, 0) (6, 0) (6, 4.32) (5, 4.32) [red]
+polygon (7, 0) (8, 0) (8, 0.05) (7, 0.05) [blue]
+polygon (9, 0) (10, 0) (10, 4.5) (9, 4.5) [orange]
+text (1, -0.7) $K_i$
+text (2.5, -0.7) $U_{g,i}$
+text (5.5, -0.7) $K_f$
+text (7.5, -0.7) $U_{g,f}$
+text (9.5, -0.7) $\Delta E_{th}$
+[/graph]
+
+- **Check:** the bar chart balances: the $8.82$ kJ bar on the left equals $4.32 + 4.50 = 8.82$ kJ on the right ✓
+
+**Example C (an open system: a push up a ramp).** A worker pushes a $40$ kg crate, starting from rest, $4.0$ m up a ramp that rises $1.5$ m. Her push is $300$ N, parallel to the ramp, and friction on the crate is $80$ N. Find the crate's speed at the top.
+- **System:** crate + Earth + ramp. The worker is outside it, so the system is open: $W_{\text{ext}} = (300)(4.0) = 1200$ J in.
+- **Energy out of $K$:** $\Delta U_g = (40)(9.8)(1.5) = 588$ J and $\Delta E_{\text{th}} = (80)(4.0) = 320$ J.
+- **Equation:** $0 + 0 + 1200 = K_f + 588 + 320$, so $K_f = 292$ J and $v = \sqrt{2(292)/40} = 3.82$ m/s.
+- **Check (Newton's second law along the ramp):** $\sin\theta = 1.5/4.0$, so $a = \dfrac{300 - 80 - (40)(9.8)(0.375)}{40} = 1.825$ m/s², and $v = \sqrt{2(1.825)(4.0)} = 3.82$ m/s ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the height for friction's distance.** $\Delta E_{\text{th}} = f_k d$ with $d$ along the surface: $4.0$ m in Example A, not $2.0$ m.
+- **Taking $F_N = mg$ on a ramp.** On an incline $F_N = mg\cos\theta$ (with no other perpendicular forces), so friction is smaller than $\mu_k mg$.
+- **Counting friction twice.** Use either $\Delta E_{\text{th}}$ (surface inside the system) or $W_f = -f_k d$ (surface outside), never both. The same goes for gravity: $U_g$ or $W_g$.
+- **"Energy was lost."** The total is conserved; mechanical energy became thermal energy. Say where it went.
+- **Getting a negative kinetic energy.** If $K_f$ comes out negative, the object stopped before reaching that point; find where $K = 0$ instead.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8$ m/s². Give answers to three significant figures.
+(a) A $2.0$ kg box sliding across a floor at $4.0$ m/s comes to rest. How much thermal energy is produced?
+(b) A $0.50$ kg book slides across a table starting at $3.0$ m/s; $\mu_k = 0.30$. Find its speed after it has slid $1.2$ m.
+(c) A $25$ kg child starts from rest at the top of a playground slide $3.0$ m high and reaches the bottom at $6.0$ m/s. How much thermal energy is produced?
+(d) A $1.5$ kg block is released from rest and slides $2.0$ m down a ramp inclined at $35^\circ$; $\mu_k = 0.25$. Find its speed at the bottom.
+(e) A rope pulls a $50$ kg crate, starting from rest, $6.0$ m up a ramp that rises $2.0$ m. The tension is $250$ N, parallel to the ramp, and friction on the crate is $60$ N. Find the crate's speed at the top.
+(f) A ball falls through the air, and air resistance acts on it. For each system, say whether it is open or closed and whether its mechanical energy stays constant: (i) the ball and the Earth; (ii) the ball, the Earth and the air.
+(g) A puck slides $3.0$ m across a rough floor before stopping. How far would it slide if (i) its initial speed were doubled, or (ii) its mass were doubled at the same initial speed? ($\mu_k$ is the same.)
+(h) Two identical blocks start from rest at the same height $h$ on two ramps with the same $\mu_k$; ramp 1 is steeper than ramp 2. Both blocks slide all the way to the bottom. Which block arrives with more kinetic energy? Justify your answer.
+
+Answer Key
+
+4. (a) All the kinetic energy becomes thermal energy: $\Delta E_{\text{th}} = \tfrac{1}{2}(2.0)(4.0)^2 = 16$ J.
+  (b) $K_i = \tfrac{1}{2}(0.50)(3.0)^2 = 2.25$ J. $\Delta E_{\text{th}} = \mu_k mg\,d = (0.30)(0.50)(9.8)(1.2) = 1.76$ J. $K_f = 2.25 - 1.76 = 0.486$ J, so $v = \sqrt{2(0.486)/0.50} = 1.39$ m/s.
+  (c) $mgh = (25)(9.8)(3.0) = 735$ J and $K_f = \tfrac{1}{2}(25)(6.0)^2 = 450$ J, so $\Delta E_{\text{th}} = 735 - 450 = 285$ J.
+  (d) $h = 2.0\sin 35^\circ = 1.147$ m, so $mgh = 16.9$ J. $f_k = (0.25)(1.5)(9.8)\cos 35^\circ = 3.01$ N, so $\Delta E_{\text{th}} = 6.02$ J. $K_f = 16.9 - 6.02 = 10.8$ J. **Answer:** $v = \sqrt{2(10.8)/1.5} = 3.80$ m/s
+  (e) $W_{\text{ext}} = (250)(6.0) = 1500$ J; $\Delta U_g = (50)(9.8)(2.0) = 980$ J; $\Delta E_{\text{th}} = (60)(6.0) = 360$ J. $K_f = 1500 - 980 - 360 = 160$ J. **Answer:** $v = \sqrt{2(160)/50} = 2.53$ m/s
+  (f) (i) Open: the air is outside the system, and the drag force does negative work on the ball, so the mechanical energy of ball + Earth decreases. (ii) Closed: no outside force does work, so the total energy is constant, but the mechanical energy still decreases as drag turns it into thermal energy of the ball and air.
+  (g) $\tfrac{1}{2}mv^2 = \mu_k mg\,d$ gives $d = \dfrac{v^2}{2\mu_k g}$. (i) $d \propto v^2$: $4(3.0) = 12$ m. (ii) The mass cancels: $3.0$ m.
+  (h) **Claim:** the block on the steeper ramp 1 arrives with more kinetic energy. **Evidence:** $K_f = mgh - \Delta E_{\text{th}}$, with $\Delta E_{\text{th}} = (\mu_k mg\cos\theta)\left(\dfrac{h}{\sin\theta}\right) = \dfrac{\mu_k mgh}{\tan\theta}$. **Reasoning:** both blocks lose the same $mgh$ of potential energy. A steeper ramp has a larger $\tan\theta$: the normal force (so friction) is smaller and the path is shorter, so less energy is dissipated and more is left as kinetic energy.

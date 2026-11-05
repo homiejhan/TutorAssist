@@ -1,0 +1,144 @@
+PC.9.3 — Hyperbolas with Center $(h, k)$
+Precalculus · Unit 9: Conic Sections in Depth · Blitzer-PC §9.2 · Larson-PWL §9.3 · Stewart-PC §10.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.9.3, map: precalculus, unit: 9, title: Hyperbolas with Center (h k), sources: Blitzer-PC §9.2 (pp. 969–980: definition; asymptotes; four-step graphing; Table 9.2; completing the square; locating an explosion); Larson-PWL §9.3 (pp. 149–150: eccentricity of a hyperbola); Stewart-PC §10.4 (pp. 796–797: shifted hyperbolas), standards: AP Precalculus 4.6 Conic Sections, prereqs: PC.9.2; A2.8.3, next: PC.9.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **hyperbola** is the set of points in a plane the difference of whose distances from two fixed points, the **foci**, is constant (Blitzer). Its graph has two disjoint parts called **branches**.
+
+The line through the foci meets the hyperbola at the two **vertices**. The segment joining the vertices is the **transverse axis**, of length $2a$; its midpoint is the **center** $(h, k)$, which is also midway between the foci. For every point on the hyperbola the difference of the distances to the foci is $2a$.
+
+Each focus is $c$ units from the center, where $c^2 = a^2 + b^2$. The segment of length $2b$ through the center, perpendicular to the transverse axis, is the **conjugate axis**. The $2a$-by-$2b$ rectangle centered at $(h, k)$ is the **central rectangle** (Stewart's *central box*).
+
+The **asymptotes** are the two lines through the center, along the diagonals of the central rectangle, that the branches approach.
+
+The **eccentricity** is $e = \dfrac{c}{a}$. Because $c > a$, every hyperbola has $e > 1$ (Larson).
+[/box]
+
+[box: Key idea]
+A hyperbola centered at $(h, k)$ is an origin-centered hyperbola shifted $h$ right and $k$ up. Blitzer's Table 9.2:
+$$\frac{(x - h)^2}{a^2} - \frac{(y - k)^2}{b^2} = 1 \quad \text{(transverse axis horizontal)}, \qquad \frac{(y - k)^2}{a^2} - \frac{(x - h)^2}{b^2} = 1 \quad \text{(vertical)}$$
+Here $a^2$ is the denominator of the **positive** term — not necessarily the larger one. The positive variable tells you which way the branches open.
+
+**Asymptotes** through the center:
+$$\text{horizontal: } y - k = \pm\frac{b}{a}(x - h), \qquad \text{vertical: } y - k = \pm\frac{a}{b}(x - h)$$
+
+**Graphing (Blitzer's four steps):**
+(1) Locate the center and the vertices, $a$ units from the center along the transverse axis.
+(2) Draw the dashed central rectangle: $a$ units each way along the transverse axis and $b$ units each way along the conjugate axis.
+(3) Draw the extended diagonals of the rectangle: these are the asymptotes.
+(4) Draw each branch starting at a vertex and approaching the asymptotes. Then place the foci $c$ units from the center, with $c^2 = a^2 + b^2$.
+
+**From the general form** $Ax^2 + Cy^2 + Dx + Ey + F = 0$ with $A$ and $C$ of **opposite** signs: group, factor out the leading coefficients, complete both squares (adding the products to the right side), and divide by the right side. If the right side is negative, dividing flips both signs — the hyperbola then opens the other way.
+[/box]
+
+[box gold: Ellipse vs. hyperbola: $c^2 = a^2 - b^2$ or $c^2 = a^2 + b^2$]
+Ellipse: sum of distances, foci inside, $c^2 = a^2 - b^2$, $0 < e < 1$. Hyperbola: difference of distances, foci beyond the vertices, $c^2 = a^2 + b^2$, $e > 1$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.9.2 Ellipses with Center $(h, k)$ and A2.8.3 Hyperbolas Centered at the Origin. Leads to PC.9.4 Classifying Conics from the General Equation, PC.9.6 Parametric Equations of Conic Sections ($x = h + a\sec t$, $y = k + b\tan t$) and PC.9.7 Polar Equations of Conics.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (graphing from standard form).** Graph $\dfrac{(x - 1)^2}{9} - \dfrac{(y + 2)^2}{16} = 1$. Find the foci, the asymptotes and the eccentricity.
+
+[graph]
+x: -7 to 9
+y: -9 to 5
+size: medium
+implicit (x - 1)^2/9 - (y + 2)^2/16 = 1
+y = 4/3 (x - 1) - 2 [gray, dashed]
+y = -4/3 (x - 1) - 2 [gray, dashed]
+polygon (-2, -6) (4, -6) (4, 2) (-2, 2) [gray, dashed, noshade]
+point C (1, -2)
+point (-2, -2)
+point (4, -2)
+point (-4, -2) [label: $F_1$]
+point (6, -2) [label: $F_2$]
+[/graph]
+- **Center and direction:** $(h, k) = (1, -2)$; the $x$-term is positive, so the transverse axis is horizontal: $a^2 = 9$, $b^2 = 16$, $a = 3$, $b = 4$.
+- **Vertices:** $(1 \pm 3, -2)$, that is $(-2, -2)$ and $(4, -2)$.
+- **Rectangle and asymptotes:** corners $(1 \pm 3, -2 \pm 4)$; the diagonals give $y + 2 = \pm\frac{4}{3}(x - 1)$.
+- **Foci and eccentricity:** $c^2 = 9 + 16 = 25$, $c = 5$: foci $(-4, -2)$ and $(6, -2)$; $e = \frac{5}{3}$.
+- **Check (the definition):** the vertex $(4, -2)$ is $8$ from $F_1$ and $2$ from $F_2$: difference $6 = 2a$ ✓.
+
+**Example B (from general form).** Graph $-4x^2 + 9y^2 - 16x - 54y + 29 = 0$. Find the foci and the asymptotes.
+
+[graph]
+x: -9 to 5
+y: -3 to 9
+size: medium
+implicit (y - 3)^2/4 - (x + 2)^2/9 = 1
+y = 2/3 (x + 2) + 3 [gray, dashed]
+y = -2/3 (x + 2) + 3 [gray, dashed]
+polygon (-5, 1) (1, 1) (1, 5) (-5, 5) [gray, dashed, noshade]
+point C (-2, 3)
+point (-2, 5)
+point (-2, 1)
+point (-2, 3 + sqrt(13)) [label: $F_1$]
+point (-2, 3 - sqrt(13)) [label: $F_2$]
+[/graph]
+- **Group and move the constant:** $9(y^2 - 6y) - 4(x^2 + 4x) = -29$.
+- **Complete the squares:** $9(y^2 - 6y + 9) - 4(x^2 + 4x + 4) = -29 + 81 - 16$, since $9 \cdot 9 = 81$ and $-4 \cdot 4 = -16$ were added on the left.
+  $$9(y - 3)^2 - 4(x + 2)^2 = 36 \quad\Longrightarrow\quad \frac{(y - 3)^2}{4} - \frac{(x + 2)^2}{9} = 1$$
+- **Read it:** center $(-2, 3)$; the $y$-term is positive, so the branches open up and down; $a = 2$, $b = 3$. Vertices $(-2, 5)$ and $(-2, 1)$.
+- **Asymptotes:** $y - 3 = \pm\frac{a}{b}(x + 2) = \pm\frac{2}{3}(x + 2)$.
+- **Foci:** $c^2 = 4 + 9 = 13$: foci $(-2, 3 \pm \sqrt{13})$, about $(-2, 6.61)$ and $(-2, -0.61)$; $e = \frac{\sqrt{13}}{2} \approx 1.80$.
+- **Check:** the vertex $(-2, 5)$ in the original: $-16 + 225 + 32 - 270 + 29 = 0$ ✓.
+
+**Example C (writing the equation from foci and eccentricity).** A hyperbola has foci $(-3, 1)$ and $(7, 1)$ and eccentricity $\frac{5}{4}$. Write its equation and its asymptotes.
+- **Center and $c$:** the midpoint of the foci is $(2, 1)$, and each focus is $c = 5$ from it. The foci lie on a horizontal line, so the transverse axis is horizontal.
+- **Use $e$:** $e = \frac{c}{a}$ gives $a = \frac{c}{e} = \frac{5}{5/4} = 4$, so $b^2 = c^2 - a^2 = 25 - 16 = 9$.
+- **Equation:**
+  $$\frac{(x - 2)^2}{16} - \frac{(y - 1)^2}{9} = 1, \qquad \text{asymptotes } y - 1 = \pm\frac{3}{4}(x - 2)$$
+- **Check:** vertices $(-2, 1)$ and $(6, 1)$; the focus $(7, 1)$ is beyond the vertex, and $e = \frac{5}{4} > 1$ ✓.
+
+**Example D (locating a ship, the LORAN idea).** Two radio stations are at $A(0, 0)$ and $B(200, 0)$, in miles. Timing the signals shows a ship is $120$ miles closer to $B$ than to $A$. Write the hyperbola the ship lies on. If the ship is $60$ miles north of the line through the stations, where is it?
+- **Foci and $a$:** the stations are the foci, so the center is $(100, 0)$ and $c = 100$. The constant difference is $2a = 120$, so $a = 60$ and $b^2 = 100^2 - 60^2 = 6400$.
+  $$\frac{(x - 100)^2}{3600} - \frac{y^2}{6400} = 1$$
+- **Which branch:** closer to $B$ means the right branch, $x > 100$.
+- **Use $y = 60$:** $\frac{(x - 100)^2}{3600} = 1 + \frac{3600}{6400} = \frac{25}{16}$, so $x - 100 = 75$ and the ship is at $(175, 60)$.
+- **Check:** distance to $A(0, 0)$ $= \sqrt{175^2 + 60^2} = 185$; distance to $B(200, 0)$ $= \sqrt{25^2 + 60^2} = 65$. Difference $185 - 65 = 120$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Taking $a^2$ as the larger denominator.** For a hyperbola, $a^2$ is under the **positive** term. In $\frac{(y - 3)^2}{4} - \frac{(x + 2)^2}{9} = 1$, $a = 2$ even though $9 > 4$.
+- **Using the ellipse rule for the foci.** A hyperbola's foci are outside the vertices: $c^2 = a^2 + b^2$.
+- **Flipping the asymptote slope.** Horizontal transverse axis: slopes $\pm\frac{b}{a}$. Vertical: $\pm\frac{a}{b}$. The safe way is to draw the rectangle and use its diagonals.
+- **Forgetting the center in the asymptotes.** They pass through $(h, k)$: $y - k = \pm m(x - h)$, not $y = \pm mx$.
+- **Ignoring a negative right side.** In Blitzer's Example 6 the right side came out $-100$; dividing by it makes the $y$-term the positive one, so the hyperbola opens vertically. The center is still $(h, k)$, not $(k, h)$.
+[/box]
+
+Section 4. **Practice**
+
+Give exact values; use the central rectangle to check asymptotes.
+(a) Graph $\dfrac{(x + 3)^2}{16} - \dfrac{(y - 1)^2}{9} = 1$: find the center, vertices, foci, asymptotes and eccentricity.
+(b) Find the center, vertices, foci, asymptotes and eccentricity of $\dfrac{(y + 2)^2}{25} - \dfrac{(x - 4)^2}{144} = 1$.
+(c) Write $x^2 - 4y^2 - 2x - 16y - 19 = 0$ in standard form, and find its vertices, foci and asymptotes.
+(d) Write $4x^2 - 9y^2 + 8x + 54y - 41 = 0$ in standard form. Which way do the branches open? Find the vertices and foci.
+(e) Write the equation of the hyperbola with vertices $(-1, 2)$ and $(-1, -6)$ and foci $(-1, 3)$ and $(-1, -7)$.
+(f) Write the equation of the hyperbola with center $(2, -1)$, a vertex at $(5, -1)$, and asymptotes of slopes $\pm 2$. Find its eccentricity.
+(g) $H_1$: $\dfrac{x^2}{4} - \dfrac{y^2}{12} = 1$ and $H_2$: $\dfrac{x^2}{16} - \dfrac{y^2}{9} = 1$. Find each eccentricity. Which hyperbola's branches open wider, and how does $e$ show it?
+(h) Two listening posts are at $A(0, 0)$ and $B(10, 0)$, in kilometers. A sound reaches $A$ first; the timing shows the source is $6$ km closer to $A$ than to $B$. Write the hyperbola the source lies on and name the branch. If the source is due north of $A$, find its location.
+
+Answer Key
+
+4. (a) Center $(-3, 1)$, horizontal, $a = 4$, $b = 3$, $c = \sqrt{16 + 9} = 5$. **Answer:** vertices $(-7, 1)$ and $(1, 1)$; foci $(-8, 1)$ and $(2, 1)$; asymptotes $y - 1 = \pm\frac{3}{4}(x + 3)$; $e = \frac{5}{4}$.
+  (b) Center $(4, -2)$, vertical ($y$-term positive), $a = 5$, $b = 12$, $c = \sqrt{25 + 144} = 13$. **Answer:** vertices $(4, 3)$ and $(4, -7)$; foci $(4, 11)$ and $(4, -15)$; asymptotes $y + 2 = \pm\frac{5}{12}(x - 4)$; $e = \frac{13}{5}$.
+  (c) $(x^2 - 2x + 1) - 4(y^2 + 4y + 4) = 19 + 1 - 16 = 4$, so
+    $$\frac{(x - 1)^2}{4} - \frac{(y + 2)^2}{1} = 1.$$
+    Center $(1, -2)$, $a = 2$, $b = 1$, $c = \sqrt{5}$. **Answer:** vertices $(-1, -2)$ and $(3, -2)$; foci $(1 \pm \sqrt{5}, -2)$; asymptotes $y + 2 = \pm\frac{1}{2}(x - 1)$.
+  (d) $4(x^2 + 2x + 1) - 9(y^2 - 6y + 9) = 41 + 4 - 81 = -36$. Dividing by $-36$:
+    $$\frac{(y - 3)^2}{4} - \frac{(x + 1)^2}{9} = 1.$$
+    **Answer:** the branches open up and down; center $(-1, 3)$, $a = 2$, $b = 3$, $c = \sqrt{13}$; vertices $(-1, 5)$ and $(-1, 1)$; foci $(-1, 3 \pm \sqrt{13})$.
+  (e) Center = midpoint $(-1, -2)$; vertical; $a = 4$, $c = 5$, $b^2 = 25 - 16 = 9$. **Answer:** $\dfrac{(y + 2)^2}{16} - \dfrac{(x + 1)^2}{9} = 1$.
+  (f) The vertex is $3$ units right of the center, so the transverse axis is horizontal and $a = 3$. Slopes $\pm\frac{b}{a} = \pm 2$ give $b = 6$. $c = \sqrt{9 + 36} = \sqrt{45} = 3\sqrt{5}$. **Answer:** $\dfrac{(x - 2)^2}{9} - \dfrac{(y + 1)^2}{36} = 1$; $e = \frac{3\sqrt{5}}{3} = \sqrt{5} \approx 2.24$.
+  (g) $H_1$: $c = \sqrt{4 + 12} = 4$, $e = \frac{4}{2} = 2$; asymptote slopes $\pm\sqrt{3} \approx \pm 1.73$. $H_2$: $c = 5$, $e = \frac{5}{4}$; slopes $\pm\frac{3}{4}$. **Answer:** $H_1$ opens wider. Since $\frac{b}{a} = \sqrt{e^2 - 1}$, a larger eccentricity means steeper asymptotes and wider branches.
+  (h) Foci $A$ and $B$: center $(5, 0)$, $c = 5$; $2a = 6$, $a = 3$; $b^2 = 25 - 9 = 16$.
+    $$\frac{(x - 5)^2}{9} - \frac{y^2}{16} = 1, \quad \text{left branch (closer to } A)$$
+    Due north of $A$ means $x = 0$: $\frac{25}{9} - \frac{y^2}{16} = 1$, so $y^2 = \frac{256}{9}$ and $y = \frac{16}{3}$. **Answer:** the source is at $(0, \frac{16}{3}) \approx (0, 5.33)$. Check: distance to $A$ $= \frac{16}{3}$, to $B$ $= \sqrt{100 + \frac{256}{9}} = \frac{34}{3}$; difference $\frac{18}{3} = 6$ ✓.

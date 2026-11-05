@@ -1,0 +1,164 @@
+PC.6.3 — Triangle Applications: Bearings and Navigation
+Precalculus · Unit 6: Oblique Triangles and Vectors · Blitzer-PC §4.8 · Stewart-PC §6.6 · Foerster-AT §15-7, §15-9 · Larson-PWL §4.8
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.6.3, map: precalculus, unit: 6, title: Triangle Applications: Bearings and Navigation, sources: Blitzer-PC §4.8 (pp. 632–633: bearings); Stewart-PC §6.6 (pp. 534–535: heading and bearing) and §6.5 (p. 527: triangulation); Foerster-AT §15-7 (pp. 903–904: bearings in degrees clockwise from north) and §15-9 (pp. 915–916: real-world triangle problems); Larson-PWL §4.8 (p. 79), standards: TEKS P.4F; TEKS P.4G; TEKS P.4H, prereqs: PC.6.1; GE.10.8, next: PC.6.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **bearing** gives the direction from one point to another. The **bearing from $O$ to $P$** (also "the bearing of $P$ from $O$") is measured at $O$, from a **north–south line** through $O$.
+
+A **compass bearing** (Blitzer and Stewart just say *bearing*) is the acute angle between ray $OP$ and the north–south line. It has three parts: N or S (the end of the line it is measured from), the acute angle, then E or W (the side it opens toward). Example: N $40°$ E.
+
+A **true bearing** (Foerster's *bearing*; navigators also call it an *azimuth*) is the angle measured **clockwise from north**, from $0°$ to $360°$, usually written with three digits: $040°$, $245°$.
+
+The **back bearing** is the bearing in the opposite direction, from $P$ back to $O$.
+
+**Triangulation** (Stewart) locates a point by measuring the angles to it from both ends of a known **baseline**.
+[/box]
+
+[figure]
+size: 1.6in
+title: N 40° E, or 040°
+point O (0, 0)
+point N (0, 2.4) [hidden]
+point S (0, -2.4) [hidden]
+point E (2.4, 0) [hidden]
+point W (-2.4, 0) [hidden]
+segment N S [dashed, nodots]
+segment W E [dashed, nodots]
+point P from O 2.2 at 50
+vector O P
+angle NOP 40°
+text (0, 2.75) N
+text (0, -2.75) S
+text (2.75, 0) E
+text (-2.75, 0) W
+[/figure]
+
+[figure]
+size: 1.6in
+title: S 65° W, or 245°
+point O (0, 0)
+point N (0, 2.4) [hidden]
+point S (0, -2.4) [hidden]
+point E (2.4, 0) [hidden]
+point W (-2.4, 0) [hidden]
+segment N S [dashed, nodots]
+segment W E [dashed, nodots]
+point P from O 2.2 at 205
+vector O P
+angle SOP 65°
+angle NOP 245° [reflex]
+text (0, 2.75) N
+text (0, -2.75) S
+text (2.75, 0) E
+text (-2.75, 0) W
+[/figure]
+
+[box: Key idea]
+**Converting a compass bearing with acute angle $\theta$ to a true bearing:**
+(1) N $\theta$ E $\to \theta$.
+(2) S $\theta$ E $\to 180° - \theta$.
+(3) S $\theta$ W $\to 180° + \theta$.
+(4) N $\theta$ W $\to 360° - \theta$.
+**Back bearing:** swap N with S and E with W and keep the angle (N $40°$ E becomes S $40°$ W); for a true bearing, add or subtract $180°$.
+
+**Solving a navigation or surveying problem:**
+(1) Sketch the points and draw a north–south line through *every* point where the course changes (Blitzer's advice).
+(2) Mark each bearing as an angle from its north–south line.
+(3) Find the triangle's angles. The north–south lines are parallel, so the back bearing at a turn is easy to read: the angle at a turn is the angle between the back bearing and the new heading.
+(4) Name the case (SAS, ASA, AAS, SSS, SSA — PC.6.1) and solve with right-triangle trig, the Law of Sines or the Law of Cosines.
+(5) Turn the angle you found back into a bearing, measured from the north–south line at the right point.
+[/box]
+
+[box gold: Find angles with the Law of Cosines, or know they are acute]
+When an angle in a navigation triangle may be obtuse, find it with the Law of Cosines (Stewart's note): every angle between $0°$ and $180°$ has its own cosine, while $\theta$ and $180° - \theta$ share a sine. The Law of Sines is safe only for an angle opposite a side that is not the longest.
+[/box]
+
+[box gray: Connections]
+Builds on PC.6.1 The Ambiguous Case (SSA) and choosing a method, and GE.10.8 The Law of Cosines. Leads to PC.6.4 Vectors and Their Geometric Representation, where a displacement with a bearing becomes a vector, and PC.6.6 Vector Applications: Forces and Velocities (wind and current problems).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (reading and converting bearings).** (i) Write N $22°$ W, S $47°$ E and S $81°$ W as true bearings. (ii) The bearing from a dock $D$ to an island $I$ is S $62°$ E. What is the bearing from $I$ back to $D$?
+- **(i):** N $22°$ W $\to 360° - 22° = 338°$; S $47°$ E $\to 180° - 47° = 133°$; S $81°$ W $\to 180° + 81° = 261°$.
+- **(ii):** swap the letters, keep the angle: from $I$ to $D$ is N $62°$ W. As true bearings: $118°$ out, $118° + 180° = 298°$ back.
+- **Check:** N $62°$ W $\to 360° - 62° = 298°$ ✓, and out-and-back true bearings differ by exactly $180°$ ✓.
+
+**Example B (a two-leg course: SAS).** A ship sails $30$ km from $A$ on a bearing of N $52°$ E to $B$, then turns and sails $45$ km on a bearing of S $70°$ E to $C$. How far is $C$ from $A$, and what is the bearing from $A$ to $C$?
+
+[figure]
+size: 3in
+point A (0, 0)
+point B from A 30 at 38
+point C from B 45 at -20
+point N1 (0, 14) [hidden]
+point S1 (0, -8) [hidden]
+segment N1 S1 [dashed, nodots]
+point N2 (23.64, 30) [hidden]
+point S2 (23.64, 6) [hidden]
+segment N2 S2 [dashed, nodots]
+segment A B
+segment B C
+segment A C [dashed]
+side AB 30 km
+side BC 45 km
+angle N1AB 52°
+angle ABC 122°
+[/figure]
+- **Angle at the turn:** at $B$ the back bearing to $A$ is S $52°$ W and the new heading is S $70°$ E. Both are measured from south, on opposite sides, so $\angle B = 52° + 70° = 122°$.
+- **Distance (SAS, Law of Cosines):**
+  $$AC^2 = 30^2 + 45^2 - 2(30)(45)\cos 122° \approx 4355.8, \quad AC \approx 66.0 \text{ km}$$
+- **Angle at $A$:** it is opposite $BC = 45$, not the longest side, so it is acute and the Law of Sines is safe: $\sin A = \dfrac{45 \sin 122°}{66.0} \approx 0.5782$, $A \approx 35.3°$.
+- **Bearing:** ray $AC$ is $35.3°$ clockwise from ray $AB$, so the bearing is $52° + 35.3° = 87.3°$: N $87.3°$ E (true bearing $087.3°$).
+- **Check (east and north distances):** east $= 30 \sin 52° + 45 \sin 70° \approx 65.93$ km; north $= 30 \cos 52° - 45 \cos 70° \approx 3.08$ km. Then $\sqrt{65.93^2 + 3.08^2} \approx 66.0$ ✓ and $\tan^{-1}\frac{65.93}{3.08} \approx 87.3°$ east of north ✓.
+
+**Example C (triangulation: ASA).** Fire tower $B$ is $12$ km due east of fire tower $A$. A ranger at $A$ sees smoke at $F$ on a bearing of N $38°$ E; a ranger at $B$ sees it on a bearing of N $47°$ W. How far is the fire from each tower?
+- **Angles of triangle $ABF$:** at $A$, the angle between east and N $38°$ E is $90° - 38° = 52°$. At $B$, the angle between west and N $47°$ W is $90° - 47° = 43°$. So $\angle F = 180° - 52° - 43° = 85°$.
+- **Law of Sines** (the baseline $AB = 12$ is opposite $F$):
+  $$AF = \frac{12 \sin 43°}{\sin 85°} \approx 8.2 \text{ km}, \qquad BF = \frac{12 \sin 52°}{\sin 85°} \approx 9.5 \text{ km}$$
+- **Check:** the height of $F$ above the baseline must be the same from both towers: $AF \sin 52° \approx 6.47$ and $BF \sin 43° \approx 6.47$ ✓.
+
+**Example D (closest approach: oblique, then right triangle).** A ship sails due north. At $P$ the navigator sights a lighthouse $L$ on a bearing of N $25°$ E. After $8$ km, at $Q$, the bearing is N $58°$ E. How far is $Q$ from the lighthouse, and how close will the ship pass to it?
+- **Angles:** at $P$, $25°$. At $Q$, the angle inside triangle $PQL$ is $180° - 58° = 122°$. At $L$, $180° - 25° - 122° = 33°$.
+- **Law of Sines (AAS):** $QL = \dfrac{8 \sin 25°}{\sin 33°} \approx 6.21$ km.
+- **Closest approach:** the shortest distance from $L$ to the ship's northward path is perpendicular to it. In the right triangle at $Q$: $QL \sin 58° \approx 5.26$, about $5.3$ km.
+- **Check:** from $P$ the same perpendicular is $PL \sin 25°$, where $PL = \dfrac{8 \sin 122°}{\sin 33°} \approx 12.46$; $12.46 \sin 25° \approx 5.26$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Measuring from the east–west line.** N $40°$ E is $40°$ from *north*, not from east. A compass bearing's angle always touches the north–south line.
+- **Writing the letters in the wrong order.** N or S comes first, E or W last: "E $40°$ N" is not a bearing. For a true bearing, go clockwise from north — $245°$, not $-115°$.
+- **Using the heading as the angle at a turn.** In Example B the triangle's angle at $B$ is $122°$, not $70°$ or $52°$. Draw the north–south line at $B$ and add or subtract the two angles you see there.
+- **Reporting a triangle angle as the bearing.** $\angle A = 35.3°$ is measured from $AB$, not from north. Add it to (or subtract it from) $AB$'s bearing.
+- **Trusting $\sin^{-1}$ for an obtuse angle.** If the angle might be obtuse, use the Law of Cosines (gold box above).
+[/box]
+
+Section 4. **Practice**
+
+Round distances to the nearest tenth and angles to the nearest tenth of a degree.
+(a) Write as true bearings: N $15°$ W, S $73°$ E, S $9°$ W.
+(b) Write as compass bearings: $064°$, $205°$, $300°$.
+(c) The bearing from $A$ to $B$ is S $34°$ W. Give the bearing from $B$ to $A$ in both forms.
+(d) A hiker walks $5$ km on a bearing of N $40°$ E, then turns $90°$ clockwise and walks $3$ km on a bearing of S $50°$ E. How far is the hiker from the start, and on what bearing?
+(e) Two ships leave a port at noon. One sails at $18$ knots on a bearing of $050°$, the other at $24$ knots on a bearing of $165°$. How far apart are they at 2 p.m.? (A knot is one nautical mile per hour.)
+(f) Ranger station $B$ is $9$ mi due north of station $A$. A fire is on a bearing of N $62°$ E from $A$ and S $41°$ E from $B$. How far is the fire from each station?
+(g) A plane flies $150$ mi on a bearing of $070°$, then $210$ mi on a bearing of $140°$. Find its distance from the starting point, its true bearing from the start, and the true bearing it must fly to return.
+(h) From a point $P$, a surveyor finds that marker $Q$ is $260$ m away on a bearing of N $35°$ E and marker $R$ is $340$ m away on a bearing of S $70°$ E. Find the distance $QR$ and the compass bearing from $Q$ to $R$.
+
+Answer Key
+
+4. (a) N $15°$ W $\to 360° - 15° = 345°$; S $73°$ E $\to 180° - 73° = 107°$; S $9°$ W $\to 180° + 9° = 189°$.
+  (b) $064° \to$ N $64°$ E; $205° = 180° + 25° \to$ S $25°$ W; $300° = 360° - 60° \to$ N $60°$ W.
+  (c) N $34°$ E, or $034°$ (check: $214° - 180° = 34°$ ✓).
+  (d) The turn is $90°$, so the legs are perpendicular: distance $= \sqrt{5^2 + 3^2} = \sqrt{34} \approx 5.8$ km. At the start the angle between the first leg and the line to the hiker is $\tan^{-1}\frac{3}{5} \approx 31.0°$, clockwise from N $40°$ E. **Answer:** $5.8$ km on a bearing of N $71.0°$ E ($071.0°$).
+  (e) In 2 hours: $36$ and $48$ nautical miles. The angle between the courses is $165° - 50° = 115°$ (SAS):
+  $$d^2 = 36^2 + 48^2 - 2(36)(48)\cos 115° \approx 5060.6, \quad d \approx 71.1 \text{ nautical miles}$$
+  (f) Angle at $A$ (between north toward $B$ and the fire) is $62°$; angle at $B$ (between south toward $A$ and the fire) is $41°$; angle at the fire is $77°$. Law of Sines: from $A$, $\frac{9 \sin 41°}{\sin 77°} \approx 6.1$ mi; from $B$, $\frac{9 \sin 62°}{\sin 77°} \approx 8.2$ mi.
+  (g) Back bearing at the turn: $070° + 180° = 250°$; new heading $140°$; angle at the turn $= 250° - 140° = 110°$. Law of Cosines: $d^2 = 150^2 + 210^2 - 2(150)(210)\cos 110° \approx 88147$, $d \approx 296.9$ mi.
+  The angle at the start is opposite the $210$-mi side (not the longest), so it is acute: $\sin A = \frac{210 \sin 110°}{296.9} \approx 0.6647$, $A \approx 41.7°$. **Answer:** $296.9$ mi on a true bearing of $070° + 41.7° = 111.7°$; return on $111.7° + 180° = 291.7°$.
+  (h) Angle $QPR = 180° - 35° - 70° = 75°$ (SAS). $QR^2 = 260^2 + 340^2 - 2(260)(340)\cos 75° \approx 137441$, so $QR \approx 370.7$ m.
+  Angle $PQR$ by the Law of Cosines: $\cos Q = \frac{260^2 + 370.7^2 - 340^2}{2(260)(370.7)} \approx 0.464$, $Q \approx 62.4°$. At $Q$ the back bearing to $P$ is S $35°$ W ($215°$); $R$ is $62.4°$ counterclockwise from it, at $215° - 62.4° = 152.6°$. **Answer:** $QR \approx 370.7$ m on a bearing of S $27.4°$ E.

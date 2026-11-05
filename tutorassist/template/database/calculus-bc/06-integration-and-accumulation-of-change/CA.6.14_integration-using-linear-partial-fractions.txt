@@ -1,0 +1,98 @@
+CA.6.14 — Integration Using Linear Partial Fractions
+Calculus BC · Unit 6: Integration and Accumulation of Change · Demana-Calc §7.5 · Stewart-ET §7.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.6.14, map: calculus-bc, unit: 6, title: Integration Using Linear Partial Fractions, sources: Demana-Calc §7.5 Partial Fractions (pp. 366–369); Stewart-ET §7.4 Case I (pp. 507–510), standards: AP Calculus BC CED 6.12 Using Linear Partial Fractions, prereqs: CA.6.12, next: CA.6.15, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **rational function** is a quotient $\dfrac{P(x)}{Q(x)}$ of two polynomials. It is **proper** when the degree of $P$ is less than the degree of $Q$, and **improper** otherwise. A **linear factor** is a factor of the form $ax + b$; factors are **distinct** when no factor is repeated (and none is a constant multiple of another).
+
+A **partial fraction decomposition** rewrites a proper rational function as a sum of simpler fractions, the **partial fractions**, each with one linear factor as its denominator: for example $\dfrac{5x - 1}{(x - 2)(x + 1)} = \dfrac{3}{x - 2} + \dfrac{2}{x + 1}$. The unknown numerators $A, B, \dots$ are constants.
+[/box]
+
+[box: Key idea]
+Adding fractions over a common denominator builds one fraction from several; partial fractions run that process backward, because each small fraction is easy to integrate:
+  $$\int \frac{A}{ax + b}\,dx = \frac{A}{a}\ln|ax + b| + C$$
+**Partial Fraction Decomposition with Distinct Linear Denominators** (Demana): *If $f(x) = \dfrac{P(x)}{Q(x)}$, where $P$ and $Q$ are polynomials with the degree of $P$ less than the degree of $Q$, and if $Q(x)$ can be written as a product of distinct linear factors, then $f(x)$ can be written as a sum of rational functions with distinct linear denominators.* (Stewart calls this **Case I**.)
+
+(1) **Proper?** If the degree of the top is at least the degree of the bottom, divide first (CA.6.12): $\dfrac{P}{Q} = S(x) + \dfrac{R(x)}{Q(x)}$ with $R$ of lower degree than $Q$.
+(2) **Factor the denominator** into distinct linear factors.
+(3) **Set up** one fraction per factor: $\dfrac{R(x)}{(x - r)(x - s)} = \dfrac{A}{x - r} + \dfrac{B}{x - s}$.
+(4) **Clear denominators** (multiply by $Q$) to get an identity such as $A(x - s) + B(x - r) = R(x)$, true for *every* $x$.
+(5) **Find the constants.** Substitute each root of $Q$ for $x$; each substitution kills every term but one. Demana calls this the **Heaviside method**. (Or expand and match coefficients — Stewart's method — useful as a check.)
+(6) **Integrate** each piece as a natural logarithm, then simplify with log rules if you like.
+[/box]
+
+[box gold: The $\ln$ comes with a $\frac{1}{a}$ and absolute-value bars]
+$\displaystyle\int \frac{3}{2x + 1}\,dx = \frac{3}{2}\ln|2x + 1| + C$, not $3\ln|2x + 1|$: the inside derivative $2$ must be divided out (it is a $u$-substitution). Keep the absolute-value bars unless you know the inside is positive.
+[/box]
+
+[box gray: Connections]
+Builds on CA.6.12 Integrating with Long Division and Completing the Square (the division in step 1) and CA.6.10 Integration by Substitution.
+Leads to CA.6.15 Improper Integrals, CA.7.7 Logistic Growth Models (the logistic equation is solved by partial fractions) and, beyond AP, CA.11.15 Partial Fractions with Repeated and Quadratic Factors.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (two linear factors, Heaviside method).** Evaluate $\displaystyle\int \frac{5x - 1}{x^2 - x - 2}\,dx$.
+- **Proper and factored:** degree $1 < 2$; $x^2 - x - 2 = (x - 2)(x + 1)$.
+- **Set up and clear denominators:** $\dfrac{5x - 1}{(x - 2)(x + 1)} = \dfrac{A}{x - 2} + \dfrac{B}{x + 1}$, so $A(x + 1) + B(x - 2) = 5x - 1$.
+- **Substitute the roots:** $x = 2$: $3A = 9$, $A = 3$. $x = -1$: $-3B = -6$, $B = 2$.
+- **Integrate:**
+  $$\int\left(\frac{3}{x - 2} + \frac{2}{x + 1}\right)dx = 3\ln|x - 2| + 2\ln|x + 1| + C$$
+- **Check:** $\dfrac{3}{x - 2} + \dfrac{2}{x + 1} = \dfrac{3(x + 1) + 2(x - 2)}{(x - 2)(x + 1)} = \dfrac{5x - 1}{x^2 - x - 2}$ ✓
+
+**Example B (a factor $ax + b$ with $a \ne 1$; definite integral).** Evaluate $\displaystyle\int_1^2 \frac{x + 4}{2x^2 + x}\,dx$.
+- **Factor:** $2x^2 + x = x(2x + 1)$, so $A(2x + 1) + Bx = x + 4$.
+- **Substitute the roots:** $x = 0$: $A = 4$. $x = -\tfrac{1}{2}$: $-\tfrac{1}{2}B = \tfrac{7}{2}$, $B = -7$.
+- **Integrate** (divide by the inside derivative $2$):
+  $$\int_1^2\left(\frac{4}{x} - \frac{7}{2x + 1}\right)dx = \left[4\ln|x| - \tfrac{7}{2}\ln|2x + 1|\right]_1^2 = 4\ln 2 - \tfrac{7}{2}(\ln 5 - \ln 3)$$
+- **Answer:** $4\ln 2 - \tfrac{7}{2}\ln\tfrac{5}{3} \approx 0.985$
+- **Check:** the integrand falls from $\tfrac{5}{3}$ at $x = 1$ to $0.6$ at $x = 2$, so an area just under $1$ on an interval of width $1$ is reasonable; fnInt gives $0.9847$ ✓
+
+**Example C (improper fraction: divide first).** Evaluate $\displaystyle\int \frac{x^3 - x + 3}{x^2 + x - 2}\,dx$.
+- **Divide:** degree $3 \ge 2$. Long division gives quotient $x - 1$ and remainder $2x + 1$:
+  $$\frac{x^3 - x + 3}{x^2 + x - 2} = x - 1 + \frac{2x + 1}{(x + 2)(x - 1)}$$
+- **Decompose the remainder:** $A(x - 1) + B(x + 2) = 2x + 1$. $x = 1$: $3B = 3$, $B = 1$. $x = -2$: $-3A = -3$, $A = 1$.
+- **Integrate:** $\displaystyle\int\left(x - 1 + \frac{1}{x + 2} + \frac{1}{x - 1}\right)dx = \frac{x^2}{2} - x + \ln|x + 2| + \ln|x - 1| + C$
+- **Check:** $(x - 1)(x^2 + x - 2) + (2x + 1) = x^3 - 3x + 2 + 2x + 1 = x^3 - x + 3$ ✓
+
+**Example D (three factors; check by matching coefficients).** Evaluate $\displaystyle\int \frac{x^2 + 5x - 2}{x^3 - x}\,dx$.
+- **Factor and set up:** $x^3 - x = x(x - 1)(x + 1)$, so $A(x - 1)(x + 1) + Bx(x + 1) + Cx(x - 1) = x^2 + 5x - 2$.
+- **Substitute the roots:** $x = 0$: $-A = -2$, $A = 2$. $x = 1$: $2B = 4$, $B = 2$. $x = -1$: $2C = -6$, $C = -3$.
+- **Integrate:** $2\ln|x| + 2\ln|x - 1| - 3\ln|x + 1| + C$
+- **Check (Stewart's method):** expanding the left side gives $(A + B + C)x^2 + (B - C)x - A = 1x^2 + 5x - 2$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Decomposing an improper fraction.** If the top's degree is not less than the bottom's, the setup $\frac{A}{\cdot} + \frac{B}{\cdot}$ has no solution. Divide first (Example C).
+- **Losing the $\frac{1}{a}$.** $\int \frac{-7}{2x + 1}\,dx = -\frac{7}{2}\ln|2x + 1|$; check by differentiating.
+- **Substituting a value that is not a root.** The Heaviside shortcut works because each root makes the other terms zero. For $2x + 1$ the root is $x = -\tfrac{1}{2}$, not $x = -1$.
+- **Splitting a fraction the wrong way.** $\dfrac{1}{(x - 2)(x + 1)}$ is *not* $\dfrac{1}{x - 2} + \dfrac{1}{x + 1}$; the numerators must be found.
+- **Using partial fractions where substitution is faster.** For $\int \frac{2x + 1}{x^2 + x + 3}\,dx$ the top is the derivative of the bottom: $u = x^2 + x + 3$ gives $\ln(x^2 + x + 3) + C$ (and that bottom has no linear factors).
+[/box]
+
+Section 4. **Practice**
+
+Evaluate each integral (for (a), only decompose).
+(a) Write $\dfrac{x + 7}{x^2 - x - 6}$ as a sum of partial fractions.
+(b) $\displaystyle\int \frac{6}{x^2 + 2x - 8}\,dx$
+(c) $\displaystyle\int \frac{7x - 4}{2x^2 - 3x - 2}\,dx$
+(d) $\displaystyle\int_2^4 \frac{x + 1}{x^2 - x}\,dx$
+(e) $\displaystyle\int \frac{2x^2 - 5x - 1}{x^2 - 3x + 2}\,dx$
+(f) $\displaystyle\int \frac{4x^2 + 2x - 4}{x^3 - 4x}\,dx$
+(g) Find the solution of $\dfrac{dy}{dx} = \dfrac{3}{x^2 + x - 2}$ with $y(2) = 0$, for $x > 1$.
+(h) For each integrand, say whether you would decompose it directly, divide first, or use another method (name it): (i) $\dfrac{x + 5}{x^2 + x - 2}$ (ii) $\dfrac{x^3}{x^2 - 4}$ (iii) $\dfrac{2x - 4}{x^2 - 4x + 5}$
+
+Answer Key
+
+4. (a) $x^2 - x - 6 = (x - 3)(x + 2)$; $A(x + 2) + B(x - 3) = x + 7$. $x = 3$: $5A = 10$, $A = 2$. $x = -2$: $-5B = 5$, $B = -1$. **Answer:** $\dfrac{2}{x - 3} - \dfrac{1}{x + 2}$
+  (b) $(x + 4)(x - 2)$; $A(x - 2) + B(x + 4) = 6$. $x = 2$: $B = 1$. $x = -4$: $A = -1$. **Answer:** $\ln|x - 2| - \ln|x + 4| + C = \ln\left|\dfrac{x - 2}{x + 4}\right| + C$
+  (c) $2x^2 - 3x - 2 = (2x + 1)(x - 2)$; $A(x - 2) + B(2x + 1) = 7x - 4$. $x = 2$: $5B = 10$, $B = 2$. $x = -\tfrac{1}{2}$: $-\tfrac{5}{2}A = -\tfrac{15}{2}$, $A = 3$. **Answer:** $\tfrac{3}{2}\ln|2x + 1| + 2\ln|x - 2| + C$
+  (d) $x^2 - x = x(x - 1)$; $A(x - 1) + Bx = x + 1$ gives $A = -1$, $B = 2$. $\left[-\ln x + 2\ln(x - 1)\right]_2^4 = (-\ln 4 + 2\ln 3) - (-\ln 2 + 0)$. **Answer:** $2\ln 3 - \ln 2 = \ln\tfrac{9}{2} \approx 1.504$
+  (e) Divide: $\dfrac{2x^2 - 5x - 1}{x^2 - 3x + 2} = 2 + \dfrac{x - 5}{(x - 1)(x - 2)}$. $A(x - 2) + B(x - 1) = x - 5$: $x = 1$ gives $A = 4$, $x = 2$ gives $B = -3$. **Answer:** $2x + 4\ln|x - 1| - 3\ln|x - 2| + C$
+  (f) $x^3 - 4x = x(x - 2)(x + 2)$; $A(x - 2)(x + 2) + Bx(x + 2) + Cx(x - 2) = 4x^2 + 2x - 4$. $x = 0$: $-4A = -4$, $A = 1$. $x = 2$: $8B = 16$, $B = 2$. $x = -2$: $8C = 8$, $C = 1$. **Answer:** $\ln|x| + 2\ln|x - 2| + \ln|x + 2| + C$
+  (g) $\dfrac{3}{(x + 2)(x - 1)} = \dfrac{-1}{x + 2} + \dfrac{1}{x - 1}$, so $y = \ln|x - 1| - \ln|x + 2| + C$. $y(2) = 0$: $0 - \ln 4 + C = 0$, $C = \ln 4$. **Answer:** $y = \ln\left(\dfrac{4(x - 1)}{x + 2}\right)$ for $x > 1$
+  (h) (i) Decompose directly: proper, and $x^2 + x - 2 = (x + 2)(x - 1)$. (ii) Divide first: degree $3 \ge 2$ (then $x + \frac{4x}{x^2 - 4}$, whose remainder decomposes over $x - 2$ and $x + 2$). (iii) Another method: $u$-substitution with $u = x^2 - 4x + 5$, since the top is $du/dx$; the bottom has no real linear factors (discriminant $16 - 20 < 0$).

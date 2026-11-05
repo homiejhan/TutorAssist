@@ -1,0 +1,84 @@
+PA.2.4 — Least Common Multiple
+Pre-Algebra · Unit 2: Number Theory · no linked textbook section · Holt-A1 glossary (definition only)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.2.4, map: pre-algebra, unit: 2, title: Least Common Multiple, sources: none uploaded (taught from scope); Holt-A1 glossary (pdf p. 939) for the definitions of LCM and LCD, standards: CCSS 6.NS.B.4, prereqs: PA.2.2, next: PA.3.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **multiple** of a number is that number times a whole number: the multiples of $12$ are $12, 24, 36, 48, \ldots$ (PA.2.1). A **common multiple** of two or more numbers is a number that is a multiple of each of them, and the **least common multiple**, or **LCM**, is — in Holt's words — "the smallest whole number, other than zero, that is a multiple of two or more given numbers." (Some books say *lowest* common multiple.) When the numbers are the denominators of fractions, their LCM is called the **least common denominator**, or **LCD**: "the least common multiple of the denominators of two or more given fractions" (Holt).
+[/box]
+
+[box: Key idea]
+Every pair of numbers has common multiples — their product is always one — but usually there are smaller ones, and the smallest is the LCM. It is never smaller than the larger of the numbers. Two ways to find it:
+(1) **List multiples.** Write the multiples of the *larger* number, one at a time, and stop at the first one that the smaller number divides evenly. (For $8$ and $12$: $12$ — no; $24$ — yes, $24 \div 8 = 3$.)
+(2) **Use prime factorizations.** Factor each number (PA.2.2). Every prime that appears in *any* factorization goes into the LCM, with the **largest** exponent it has anywhere. Multiply. This is the mirror image of the GCF rule (every prime, largest exponent, instead of shared primes, smallest exponent).
+Listing is quickest for small numbers; factorizations are safer for large ones and for three numbers at once.
+**Checks:** divide the LCM by each number — every quotient must be a whole number. And for two numbers, $\text{GCF} \times \text{LCM}$ equals their product: for $8$ and $12$, $4 \times 24 = 96 = 8 \times 12$.
+**Two kinds of problems ask for an LCM.** *Scheduling:* events that repeat every $a$ units and every $b$ units, starting together, happen together again after $\text{LCM}(a, b)$ units. *Common denominators:* to compare or add $\frac{5}{12}$ and $\frac{7}{18}$, rewrite both over their LCD, $\text{LCM}(12, 18) = 36$ — multiplying the top and bottom of each fraction by the same number ($\frac{5}{12} = \frac{15}{36}$, $\frac{7}{18} = \frac{14}{36}$).
+[/box]
+
+[box gold: GCF or LCM? Read the question]
+If things are being split into equal groups, the answer is a factor — GCF. If events are repeating and you want when they *coincide*, or you need a shared denominator, the answer is a multiple — LCM. The GCF is at most the smaller number; the LCM is at least the larger one.
+[/box]
+
+[box gray: Connections]
+Builds on PA.2.2 Prime Factorization and PA.2.3 Greatest Common Factor (the same factorizations, read the opposite way). Leads to PA.3.3 Comparing and Ordering Fractions and PA.3.4 Adding and Subtracting Fractions, where finding the LCD is the first step, and later to clearing fractions from equations by multiplying through by the LCD (Algebra I).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (listing multiples).** Find the LCM of $8$ and $12$.
+- **Multiples of the larger number, 12:** $12$ — is it a multiple of $8$? $12 \div 8 = 1$ R $4$, no. $24$ — $24 \div 8 = 3$ R $0$, yes.
+- **Answer:** LCM $= 24$.
+- **Check:** $24 \div 8 = 3$ and $24 \div 12 = 2$ ✓; and GCF $\times$ LCM $= 4 \times 24 = 96 = 8 \times 12$ ✓
+
+**Example B (prime factorizations).** Find the LCM of $36$ and $60$.
+- **Factor each:** $36 = 2^2 \cdot 3^2$ and $60 = 2^2 \cdot 3 \cdot 5$.
+- **Every prime, largest exponent:** $2$ — the larger power is $2^2$; $3$ — the larger power is $3^2$; $5$ — appears only in $60$, as $5^1$, and it still goes in.
+- **Multiply:** LCM $= 2^2 \cdot 3^2 \cdot 5 = 4 \cdot 9 \cdot 5 = 180$.
+- **Check:** $180 \div 36 = 5$ and $180 \div 60 = 3$ ✓. Also GCF$(36, 60) = 2^2 \cdot 3 = 12$, and $12 \times 180 = 2{,}160 = 36 \times 60$ ✓
+
+**Example C (three numbers, and a relatively prime pair).** Find the LCM of $6$, $10$ and $15$; then the LCM of $9$ and $14$.
+- **Factor:** $6 = 2 \cdot 3$, $\;10 = 2 \cdot 5$, $\;15 = 3 \cdot 5$. Primes that appear anywhere: $2, 3, 5$, each to the first power. LCM $= 2 \cdot 3 \cdot 5 = 30$.
+- **Now 9 and 14:** $9 = 3^2$ and $14 = 2 \cdot 7$ share no prime, so nothing overlaps: LCM $= 3^2 \cdot 2 \cdot 7 = 126$, which is just $9 \times 14$. For relatively prime numbers the LCM is always the product.
+- **Check:** $30 \div 6 = 5$, $30 \div 10 = 3$, $30 \div 15 = 2$ ✓; $126 \div 9 = 14$ and $126 \div 14 = 9$ ✓ — and no smaller multiple of $14$ ($14, 28, \ldots, 112$) is divisible by $9$, since $9$ and $14$ share no factor.
+
+**Example D (a scheduling problem).** At a station, the A bus leaves every $12$ minutes and the B bus every $18$ minutes. Both leave at 8:00. When do they next leave together, and how many trips has each made by then?
+- **Translate:** the A bus leaves at multiples of $12$ minutes after 8:00, the B bus at multiples of $18$. They leave together at common multiples; the next time is the LCM.
+- **LCM:** $12 = 2^2 \cdot 3$ and $18 = 2 \cdot 3^2$; largest exponents: $2^2 \cdot 3^2 = 36$.
+- **Answer:** they next leave together $36$ minutes later, at 8:36. By then the A bus has made $36 \div 12 = 3$ trips and the B bus $36 \div 18 = 2$ trips.
+- **Check:** A leaves at 8:12, 8:24, 8:36; B leaves at 8:18, 8:36 — the first shared time is 8:36 ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Multiplying the numbers and stopping.** $8 \times 12 = 96$ is a common multiple of $8$ and $12$, but the *least* one is $24$. The product is the LCM only when the numbers are relatively prime.
+- **Using the smallest exponents.** For $36$ and $60$, $2^2 \cdot 3 = 12$ is the GCF — it is smaller than both numbers, so it cannot be a multiple of either. The LCM takes the largest power of each prime.
+- **Dropping a prime that only one number has.** The $5$ in $60$ must be in the LCM of $36$ and $60$; without it, $36$'s multiple would not be $60$'s.
+- **Listing multiples of the smaller number.** It works, but it takes longer; list the larger number's multiples and test them against the smaller.
+- **Mixing up GCF and LCM in word problems.** Equal groups → GCF; events coinciding or a shared denominator → LCM.
+[/box]
+
+Section 4. **Practice**
+
+Find each LCM by the method named (or either method), and check.
+(a) By listing multiples: the LCM of $6$ and $9$.
+(b) By listing multiples: the LCM of $10$ and $25$.
+(c) By prime factorization: the LCM of $24$ and $36$.
+(d) The LCM of $14$ and $15$.
+(e) The LCM of $8$, $12$ and $20$.
+(f) The LCM of $18$, $27$ and $45$.
+(g) Find the least common denominator of $\frac{9}{14}$ and $\frac{5}{21}$, and rewrite each fraction with that denominator.
+(h) Three lights blink every $4$ seconds, every $6$ seconds and every $10$ seconds. They all blink together now. In how many seconds will they next blink together, and how many times will each have blinked by then?
+
+Answer Key
+
+4. (a) Multiples of $9$: $9$ ($9 \div 6 = 1$ R $3$, no), $18$ ($18 \div 6 = 3$, yes). **Answer:** $18$. Check: GCF $3$, and $3 \times 18 = 54 = 6 \times 9$ ✓
+  (b) Multiples of $25$: $25$ (not a multiple of $10$), $50$ ($50 \div 10 = 5$). **Answer:** $50$. Check: $50 \div 25 = 2$ ✓
+  (c) $24 = 2^3 \cdot 3$ and $36 = 2^2 \cdot 3^2$; largest exponents $2^3 \cdot 3^2 = 72$. **Answer:** $72$. Check: $72 \div 24 = 3$, $72 \div 36 = 2$ ✓
+  (d) $14 = 2 \cdot 7$ and $15 = 3 \cdot 5$ share no prime, so the LCM is the product. **Answer:** $210$. Check: $210 \div 14 = 15$ ✓
+  (e) $8 = 2^3$, $12 = 2^2 \cdot 3$, $20 = 2^2 \cdot 5$; largest exponents $2^3 \cdot 3 \cdot 5 = 120$. **Answer:** $120$. Check: $120 \div 8 = 15$, $120 \div 12 = 10$, $120 \div 20 = 6$ ✓
+  (f) $18 = 2 \cdot 3^2$, $27 = 3^3$, $45 = 3^2 \cdot 5$; largest exponents $2 \cdot 3^3 \cdot 5 = 270$. **Answer:** $270$. Check: $270 \div 18 = 15$, $270 \div 27 = 10$, $270 \div 45 = 6$ ✓
+  (g) LCD $= \text{LCM}(14, 21)$: $14 = 2 \cdot 7$, $21 = 3 \cdot 7$, so $2 \cdot 3 \cdot 7 = 42$. Then $\frac{9}{14} = \frac{9 \cdot 3}{14 \cdot 3} = \frac{27}{42}$ and $\frac{5}{21} = \frac{5 \cdot 2}{21 \cdot 2} = \frac{10}{42}$. **Answer:** LCD $42$; $\frac{27}{42}$ and $\frac{10}{42}$
+  (h) $4 = 2^2$, $6 = 2 \cdot 3$, $10 = 2 \cdot 5$; LCM $= 2^2 \cdot 3 \cdot 5 = 60$. In $60$ seconds the lights blink $60 \div 4 = 15$, $60 \div 6 = 10$ and $60 \div 10 = 6$ times. **Answer:** $60$ seconds; $15$, $10$ and $6$ blinks. Check: no smaller multiple of $10$ ($10, 20, 30, 40, 50$) is divisible by both $4$ and $6$ ✓

@@ -1,0 +1,145 @@
+PC.7.4 — Rates of Change in Polar Functions
+Precalculus · Unit 7: Polar Coordinates and Complex Numbers · no textbook section (AP CED 3.15) · method of Stewart-PC §8.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.7.4, map: precalculus, unit: 7, title: Rates of Change in Polar Functions, sources: none uploaded; CED 3.15; reading r against θ as in Stewart-PC §8.2 (p. 612 Example 4), standards: AP Precalculus 3.15 Rates of Change in Polar Functions, prereqs: PC.7.3; PC.1.2, next: PC.7.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **polar function** $r = f(\theta)$ takes an angle $\theta$ as input and gives the directed distance $r$ as output (PC.7.3).
+
+The **distance from the pole** of the point $(r, \theta)$ is $|r|$ — the size of $r$ without its sign.
+
+$r$ is **increasing** on an interval of $\theta$ if its values get larger as $\theta$ increases, and **decreasing** if they get smaller — exactly as for any function $y = f(x)$ (PC.1.1). Here "larger" means larger as a signed number: going from $-4$ to $-1$ is increasing.
+
+The **average rate of change of $r$ with respect to $\theta$** on $[\theta_1, \theta_2]$ is
+$$\frac{\Delta r}{\Delta\theta} = \frac{f(\theta_2) - f(\theta_1)}{\theta_2 - \theta_1}$$
+Its units are *units of $r$ per radian*.
+
+A **relative maximum** of $r$ is a value larger than the nearby values; a **relative minimum** is smaller than the nearby values. They happen where $r$ switches between increasing and decreasing.
+[/box]
+
+[box: Key idea]
+A polar function hides a distance inside a signed number. As $\theta$ sweeps counterclockwise, ask two questions on each interval: **Is $r$ positive or negative?** and **Is $r$ increasing or decreasing?** The answers together tell whether the point is moving away from the pole or toward it.
+
+| On an interval of $\theta$ | $r$ increasing | $r$ decreasing |
+|:---:|:---:|:---:|
+| $r > 0$ | distance from pole **increasing** | distance from pole **decreasing** |
+| $r < 0$ | distance from pole **decreasing** | distance from pole **increasing** |
+
+**Same signs** ($r > 0$ and increasing, or $r < 0$ and decreasing): the point moves **away** from the pole. **Opposite signs**: it moves **toward** the pole.
+
+**Extreme values of $r$:**
+- A relative maximum of $r$ with $r > 0$ is a point **relatively farthest** from the pole.
+- A relative minimum of $r$ with $r < 0$ is **also** a point relatively farthest from the pole — the most negative $r$ has the largest $|r|$.
+- A zero of $r$ is the closest a point can be: it is at the pole.
+
+**Rates of change:**
+(1) The average rate of change $\frac{\Delta r}{\Delta\theta}$ is how much $r$ changes per radian, on average, over the interval.
+(2) When $r$ keeps one sign on the interval, a positive average rate with $r > 0$ (or a negative one with $r < 0$) means the point ends farther from the pole than it started.
+(3) To estimate the rate of change of $r$ at one angle $\theta = c$, compute the average rate over a small interval centered at $c$, such as $[c - 0.1, c + 0.1]$, and shrink it until the values settle (PC.1.2).
+[/box]
+
+[box gold: $\frac{\Delta r}{\Delta\theta}$ is not the slope of the curve]
+The average rate of change of $r$ measures how fast the distance coordinate changes as the angle turns. It is not $\frac{\Delta y}{\Delta x}$, the slope of the polar curve in the $xy$-plane — that needs both $x = r\cos\theta$ and $y = r\sin\theta$ and is studied in calculus (CA.9.6).
+[/box]
+
+[box gray: Connections]
+Builds on PC.7.3 Graphs of Polar Equations (reading $r$ against $\theta$, as Stewart does) and PC.1.2 Average Rate of Change. Leads to PC.7.5 Complex Numbers in Trigonometric Form, PC.8.3 Rates of Change for Parametric Functions, and CA.9.6 Derivatives of Polar Curves.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (all four cases on one rose).** For $r = 4\cos 2\theta$, $0 \le \theta \le \pi$, describe on each quarter of the interval whether the point is moving toward or away from the pole.
+
+[graph]
+x: 0 to pi
+y: -5 to 5
+size: small
+xstep: pi/4
+xlabel: θ
+ylabel: r
+y = 4cos(2x)
+[/graph]
+
+[graph]
+x: -4.5 to 4.5
+y: -4.5 to 4.5
+size: small
+grid: polar
+polar r = 4cos(2theta) for 0 <= theta <= pi [arrows: 4]
+[/graph]
+- **Read the graph of $r$ against $\theta$:** $r$ falls from $4$ to $-4$ on $\left[0, \frac{\pi}{2}\right]$, crossing $0$ at $\frac{\pi}{4}$; it rises from $-4$ to $4$ on $\left[\frac{\pi}{2}, \pi\right]$, crossing $0$ at $\frac{3\pi}{4}$.
+- **$0 < \theta < \frac{\pi}{4}$:** $r > 0$ and decreasing — opposite signs, so the point moves **toward** the pole (along the right petal, back to the pole).
+- **$\frac{\pi}{4} < \theta < \frac{\pi}{2}$:** $r < 0$ and decreasing — same signs, **away** from the pole (out along the lower petal, plotted opposite the angle).
+- **$\frac{\pi}{2} < \theta < \frac{3\pi}{4}$:** $r < 0$ and increasing — **toward** the pole.
+- **$\frac{3\pi}{4} < \theta < \pi$:** $r > 0$ and increasing — **away** from the pole (out along the left petal to $(-4, 0)$).
+- **Check:** at $\theta = \frac{\pi}{2}$, $r = 4\cos\pi = -4$, a relative minimum with $r < 0$, so a farthest point: $|r| = 4$, the tip $(0, -4)$ of the lower petal ✓.
+
+**Example B (average rates of change: compare and interpret).** For $r = 2 + 3\sin\theta$, find the average rate of change of $r$ on $\left[0, \frac{\pi}{6}\right]$ and on $\left[\frac{\pi}{6}, \frac{\pi}{2}\right]$. On which interval does the distance from the pole grow faster on average?
+- **Endpoint values:** $r(0) = 2$, $r\left(\frac{\pi}{6}\right) = 2 + 3 \cdot \frac{1}{2} = 3.5$, $r\left(\frac{\pi}{2}\right) = 5$.
+- **First interval:**
+  $$\frac{3.5 - 2}{\frac{\pi}{6} - 0} = \frac{1.5}{\pi/6} = \frac{9}{\pi} \approx 2.865 \text{ units per radian}$$
+- **Second interval:**
+  $$\frac{5 - 3.5}{\frac{\pi}{2} - \frac{\pi}{6}} = \frac{1.5}{\pi/3} = \frac{4.5}{\pi} \approx 1.432 \text{ units per radian}$$
+- **Interpret:** $r > 0$ on both intervals, so a positive rate means the distance from the pole is growing. It grows about twice as fast on average on $\left[0, \frac{\pi}{6}\right]$.
+- **Check:** the same change, $1.5$, happens over half the angle in the first interval, so its rate is double: $2 \times 1.432 \approx 2.865$ ✓.
+
+**Example C (extreme values and the farthest points).** For $r = 1 - 3\sin\theta$, $0 \le \theta \le 2\pi$, find where $r$ increases and decreases, its relative extrema, and the points farthest from the pole.
+
+[graph]
+x: -3.5 to 3.5
+y: -5 to 1.5
+size: small
+grid: polar
+polar r = 1 - 3sin(theta)
+point (0, -2)
+point (0, -4)
+text (1.35, -2) $\theta = \frac{\pi}{2}$
+text (1.7, -4.55) $\theta = \frac{3\pi}{2}$
+[/graph]
+- **Increasing and decreasing:** $\sin\theta$ rises on $\left[0, \frac{\pi}{2}\right]$, falls on $\left[\frac{\pi}{2}, \frac{3\pi}{2}\right]$ and rises on $\left[\frac{3\pi}{2}, 2\pi\right]$, so $r = 1 - 3\sin\theta$ does the reverse: decreasing, increasing, decreasing.
+- **Extrema:** relative minimum $r\left(\frac{\pi}{2}\right) = -2$; relative maximum $r\left(\frac{3\pi}{2}\right) = 4$.
+- **Farthest points:** $r = 4$ at $\frac{3\pi}{2}$ is the point $(0, -4)$, the farthest of all. $r = -2$ at $\frac{\pi}{2}$ is plotted opposite, at $(0, -2)$: the tip of the inner loop, relatively farthest from the pole on that loop.
+- **Zeros:** $\sin\theta = \frac{1}{3}$ gives $\theta \approx 0.340$ and $\theta \approx \pi - 0.340 \approx 2.802$. On $[0, 0.340]$ the point moves toward the pole ($r > 0$, decreasing); on $\left[0.340, \frac{\pi}{2}\right]$ it moves away ($r < 0$, decreasing).
+- **Check:** $r(0.340) = 1 - 3\sin(0.340) \approx 1 - 3(0.3335) \approx 0.00$ ✓.
+
+**Example D (estimating the rate at one angle).** For $r = 4\sin 2\theta$, estimate the rate of change of $r$ at $\theta = \frac{\pi}{3}$ using the interval $\left[\frac{\pi}{3} - 0.1, \frac{\pi}{3} + 0.1\right]$, and say what it means.
+- **Endpoint values:** $r\left(\frac{\pi}{3} + 0.1\right) = 4\sin\left(\frac{2\pi}{3} + 0.2\right) \approx 2.9977$ and $r\left(\frac{\pi}{3} - 0.1\right) = 4\sin\left(\frac{2\pi}{3} - 0.2\right) \approx 3.7924$.
+- **Average rate:**
+  $$\frac{2.9977 - 3.7924}{0.2} \approx -3.97 \text{ units per radian}$$
+- **Interpret:** $r\left(\frac{\pi}{3}\right) = 4\sin\frac{2\pi}{3} = 2\sqrt{3} > 0$ and $r$ is decreasing, so at $\theta = \frac{\pi}{3}$ the point is moving toward the pole at about $4$ units per radian.
+- **Check:** a smaller interval, $\left[\frac{\pi}{3} - 0.01, \frac{\pi}{3} + 0.01\right]$, gives about $-4.00$ — the estimates settle near $-4$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading "decreasing $r$" as "moving toward the pole".** That is true only when $r > 0$. When $r < 0$, a decreasing $r$ means $|r|$ is growing: the point moves away.
+- **Calling only the maximum of $r$ the farthest point.** A minimum of $r$ that is negative, like $r = -2$ for $r = 1 - 3\sin\theta$, is also a farthest point. Compare $|r|$, not $r$.
+- **Treating "increasing" as "getting closer to zero".** From $-4$ to $-1$, $r$ is increasing. Use the signed values.
+- **Using degrees in the rate.** $\frac{\Delta r}{\Delta\theta}$ is per radian. Using $30$ for $\frac{\pi}{6}$ shrinks the rate by a factor of about $57$.
+- **Confusing $\frac{\Delta r}{\Delta\theta}$ with the slope of the curve.** A positive average rate of $r$ does not mean the curve rises in the $xy$-plane.
+[/box]
+
+Section 4. **Practice**
+
+Give rates to three decimal places, with units.
+(a) For $r = 3\sin 2\theta$, $0 \le \theta \le \pi$, state for each of the intervals $\left(0, \frac{\pi}{4}\right)$, $\left(\frac{\pi}{4}, \frac{\pi}{2}\right)$, $\left(\frac{\pi}{2}, \frac{3\pi}{4}\right)$, $\left(\frac{3\pi}{4}, \pi\right)$ whether the point is moving toward or away from the pole.
+(b) A polar function $r = f(\theta)$ is decreasing on $[0, \pi]$, with $f(0) = 2$, $f\left(\frac{\pi}{2}\right) = 0$ and $f(\pi) = -3$. On which interval is the distance from the pole increasing? Which point on $0 \le \theta \le \pi$ is farthest from the pole?
+(c) Find the average rate of change of $r = 4 + 2\cos\theta$ on $\left[0, \frac{\pi}{3}\right]$ and interpret it.
+(d) Show that the average rate of change of $r = 3\theta$ is the same on every interval. What does that mean for the spiral?
+(e) For $r = 2 - 3\cos\theta$, $0 \le \theta \le 2\pi$: where is $r$ increasing and decreasing, what are its relative extrema, and which points are relatively farthest from the pole?
+(f) Estimate the rate of change of $r = 2 + 4\sin\theta$ at $\theta = \frac{\pi}{6}$ using the interval $\left[\frac{\pi}{6} - 0.05, \frac{\pi}{6} + 0.05\right]$. Is the point moving toward or away from the pole there?
+(g) A rotating lawn sprinkler throws water $r = 10 + 4\cos 2\theta$ feet in the direction $\theta$. (i) Find the average rate of change of $r$ on $\left[0, \frac{\pi}{4}\right]$ and interpret it. (ii) On which part of $0 \le \theta \le \pi$ is the reach getting longer as the head turns? (iii) What is the longest reach, and in which directions?
+(h) The limaçon $r = 1 + 2\cos\theta$ has $r < 0$ for $\frac{2\pi}{3} < \theta < \frac{4\pi}{3}$ (its inner loop). On each of $\left(\frac{2\pi}{3}, \pi\right)$ and $\left(\pi, \frac{4\pi}{3}\right)$, is $r$ increasing or decreasing, and is the point moving toward or away from the pole? Which point of the inner loop is farthest from the pole?
+
+Answer Key
+
+4. (a) $(0, \frac{\pi}{4})$: $r > 0$, increasing to $3$ — away. $(\frac{\pi}{4}, \frac{\pi}{2})$: $r > 0$, decreasing to $0$ — toward. $(\frac{\pi}{2}, \frac{3\pi}{4})$: $r < 0$, decreasing to $-3$ — away. $(\frac{3\pi}{4}, \pi)$: $r < 0$, increasing to $0$ — toward.
+  (b) On $\left[0, \frac{\pi}{2}\right]$, $r > 0$ and decreasing: the distance shrinks to $0$. On $\left[\frac{\pi}{2}, \pi\right]$, $r < 0$ and decreasing: the distance **increases**. The largest $|r|$ is $|f(\pi)| = 3$, so the farthest point is $(-3, \pi)$, which is the rectangular point $(3, 0)$.
+  (c) $r(0) = 6$ and $r\left(\frac{\pi}{3}\right) = 4 + 2 \cdot \frac{1}{2} = 5$, so $\frac{5 - 6}{\pi/3} = -\frac{3}{\pi} \approx -0.955$ units per radian. Since $r > 0$, the point moves toward the pole, about $0.955$ units per radian on average.
+  (d) $\dfrac{3\theta_2 - 3\theta_1}{\theta_2 - \theta_1} = 3$ for any $\theta_1 \ne \theta_2$. The distance from the pole grows at a constant $3$ units per radian: each full turn ($2\pi$ radians) moves the spiral $6\pi \approx 18.850$ units farther out.
+  (e) $\cos\theta$ falls on $[0, \pi]$ and rises on $[\pi, 2\pi]$, so $r$ is **increasing on $[0, \pi]$** and **decreasing on $[\pi, 2\pi]$**. Relative maximum $r(\pi) = 5$: the point $(-5, 0)$, farthest from the pole. Minimum $r = -1$ at $\theta = 0$ (and $2\pi$): plotted at $(-1, 0)$, the tip of the inner loop, relatively farthest on that loop. (Zeros: $\cos\theta = \frac{2}{3}$, $\theta \approx 0.841$ and $5.442$.)
+  (f) $r\left(\frac{\pi}{6} + 0.05\right) = 2 + 4\sin(0.5736) \approx 4.17063$ and $r\left(\frac{\pi}{6} - 0.05\right) = 2 + 4\sin(0.4736) \approx 3.82437$. Rate $\approx \frac{4.17063 - 3.82437}{0.1} \approx 3.463$ units per radian. **Answer:** about $3.463$ units per radian; since $r\left(\frac{\pi}{6}\right) = 4 > 0$ and $r$ is increasing, the point moves away from the pole.
+  (g) (i) $r(0) = 14$, $r\left(\frac{\pi}{4}\right) = 10$: $\frac{10 - 14}{\pi/4} = -\frac{16}{\pi} \approx -5.093$ ft per radian — on average the reach shrinks about $5.093$ ft per radian turned. (ii) $r$ increases where $\cos 2\theta$ increases: $\pi \le 2\theta \le 2\pi$, so $\frac{\pi}{2} \le \theta \le \pi$. (iii) $14$ ft, when $\cos 2\theta = 1$: $\theta = 0$ and $\theta = \pi$ (straight east and straight west).
+  (h) On $\left(\frac{2\pi}{3}, \pi\right)$, $\cos\theta$ falls from $-\frac{1}{2}$ to $-1$, so $r$ decreases from $0$ to $-1$: $r < 0$ and decreasing — **away** from the pole. On $\left(\pi, \frac{4\pi}{3}\right)$, $r$ increases from $-1$ back to $0$: $r < 0$ and increasing — **toward** the pole. **Answer:** the relative minimum $r(\pi) = -1$ has the largest $|r|$ on the loop, so the farthest point is $(-1, \pi)$, the rectangular point $(1, 0)$, $1$ unit from the pole.

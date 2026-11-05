@@ -1,0 +1,111 @@
+PC.11.2 — Summation Formulas and Finite Differences
+Precalculus · Unit 11: Sequences and Mathematical Induction · Stewart-PC §11.4 · Stewart-PC §11.1 · Larson-PWL §11.5 · Foerster-AT §8-6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.11.2, map: precalculus, unit: 11, title: Summation Formulas and Finite Differences, sources: Stewart-PC §11.4 (p. 856: Sums of Powers box); Stewart-PC §11.1 (p. 835: properties of sums); Larson-PWL §11.5 (p. 179: summation formulas and properties); Foerster-AT §8-6 Problem 14 (p. 452: second differences of a quadratic); Gelfand-Alg §38 linked but has no text layer; difference-table method for higher degrees from standard practice, standards: —, prereqs: PC.11.1; PC.1.4, next: PC.12.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Sigma notation** $\displaystyle\sum_{k=1}^{n} a_k = a_1 + a_2 + \dots + a_n$ adds the terms of a sequence; $k$ is the **index**, running from the **lower limit** $1$ to the **upper limit** $n$ (A2.9.2).
+
+A **summation formula** is a closed form — an expression in $n$ with no "$\dots$" — that equals a sum for every $n$.
+
+For a sequence $a_1, a_2, a_3, \dots$ the **first differences** are $a_2 - a_1, a_3 - a_2, \dots$. The differences of the first differences are the **second differences**, and so on: these are **finite differences**. A row of differences that are all the same number is **constant**.
+
+A **polynomial model** for a sequence is a polynomial $p$ with $a_n = p(n)$ for every $n$.
+[/box]
+
+[box: Key idea]
+**Properties of sums** (Stewart). For sequences $a_k$, $b_k$ and a constant $c$:
+$$\sum_{k=1}^{n} (a_k \pm b_k) = \sum_{k=1}^{n} a_k \pm \sum_{k=1}^{n} b_k, \qquad \sum_{k=1}^{n} c\,a_k = c\sum_{k=1}^{n} a_k$$
+
+**Sums of Powers** (Stewart's box; each is proved by induction as in PC.11.1):
+$$\sum_{k=1}^{n} 1 = n \qquad \sum_{k=1}^{n} k = \frac{n(n + 1)}{2} \qquad \sum_{k=1}^{n} k^2 = \frac{n(n + 1)(2n + 1)}{6} \qquad \sum_{k=1}^{n} k^3 = \frac{n^2(n + 1)^2}{4}$$
+
+**To evaluate a sum of a polynomial in $k$:**
+(1) Split it into separate sums and pull out the constants.
+(2) Apply the power formulas and simplify. For a closed form, factor out common factors such as $n(n + 1)$.
+(3) If the index starts at $m > 1$, subtract: $\displaystyle\sum_{k=m}^{n} a_k = \sum_{k=1}^{n} a_k - \sum_{k=1}^{m - 1} a_k$.
+
+**Finite differences find a polynomial model.** For terms at $n = 1, 2, 3, \dots$ (equally spaced inputs):
+(1) Build a difference table until a row is constant. Constant first differences mean a linear model; constant second differences, a quadratic; constant third differences, a cubic. In general, constant $d$th differences mean a polynomial of degree $d$.
+(2) Find the leading coefficient: the constant second difference of $an^2 + bn + c$ is $2a$ (Foerster's discovery); the constant third difference of a cubic $an^3 + \dots$ is $6a$.
+(3) Find the other coefficients by substituting the first few terms and solving the linear system — or subtract the leading term $an^d$ from each term and repeat on the simpler sequence that remains.
+(4) Check the model on a term you did not use.
+[/box]
+
+[box gold: The sum of a power is not the power of the sum]
+$\sum k^2 \ne \left(\sum k\right)^2$: for $n = 3$, $1 + 4 + 9 = 14$ but $6^2 = 36$. (Curiously, $\sum k^3 = \left(\sum k\right)^2$ — that is what the cube formula says.)
+[/box]
+
+[box gray: Connections]
+Builds on PC.11.1 Mathematical Induction (which proves these formulas) and PC.1.4 Rates of Change in Linear and Quadratic Functions (constant second differences). Leads to PC.12.1 The Three-Dimensional Coordinate System and, in calculus, to Riemann sums and the area problem, where these formulas turn sums of rectangle areas into limits.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (evaluating a sum with the formulas).** Find $\displaystyle\sum_{k=1}^{20} (3k^2 - 2k + 5)$.
+- **Split and pull out constants:** $3\sum k^2 - 2\sum k + \sum 5$, each from $k = 1$ to $20$.
+- **Formulas with $n = 20$:** $\sum k^2 = \frac{20 \cdot 21 \cdot 41}{6} = 2870$; $\sum k = \frac{20 \cdot 21}{2} = 210$; $\sum 5 = 5 \cdot 20 = 100$.
+- **Combine:** $3(2870) - 2(210) + 100 = 8610 - 420 + 100 = 8290$.
+- **Check (a smaller case, $n = 2$):** directly $(3 - 2 + 5) + (12 - 4 + 5) = 6 + 13 = 19$; by formulas $3(5) - 2(3) + 10 = 19$ ✓.
+
+**Example B (a closed form, and a sum that starts later).** (i) Find a formula for $\displaystyle\sum_{k=1}^{n} (6k^2 - 2k)$. (ii) Find $\displaystyle\sum_{k=11}^{30} k^3$.
+- **(i) Split:**
+  $$6 \cdot \frac{n(n + 1)(2n + 1)}{6} - 2 \cdot \frac{n(n + 1)}{2} = n(n + 1)(2n + 1) - n(n + 1) = n(n + 1)(2n) = 2n^2(n + 1)$$
+- **Check (i), $n = 2$:** $(6 - 2) + (24 - 4) = 24$ and $2(4)(3) = 24$ ✓.
+- **(ii) Subtract the first $10$ cubes:** $\sum_{k=1}^{30} k^3 = \frac{900 \cdot 961}{4} = 216{,}225$ and $\sum_{k=1}^{10} k^3 = \frac{100 \cdot 121}{4} = 3025$, so the sum is $216{,}225 - 3025 = 213{,}200$.
+- **Check (ii), count:** the sum has $30 - 11 + 1 = 20$ terms, from $1331$ to $27{,}000$; an average near $10{,}000$ gives about $200{,}000$ ✓.
+
+**Example C (a quadratic model from second differences).** Find a polynomial model for $4, 9, 18, 31, 48, \dots$
+- **Difference table:**
+
+| $n$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $a_n$ | $4$ | $9$ | $18$ | $31$ | $48$ |
+| first differences | $\,$ | $5$ | $9$ | $13$ | $17$ |
+| second differences | $\,$ | $\,$ | $4$ | $4$ | $4$ |
+
+- **Degree and leading coefficient:** second differences are constant, so $a_n = an^2 + bn + c$ with $2a = 4$, $a = 2$.
+- **Solve for $b$ and $c$:** $n = 1$: $2 + b + c = 4$; $n = 2$: $8 + 2b + c = 9$. Subtracting, $6 + b = 5$, so $b = -1$ and $c = 3$.
+- **Answer:** $a_n = 2n^2 - n + 3$.
+- **Check (a term not used, $n = 5$):** $50 - 5 + 3 = 48$ ✓.
+
+**Example D (discovering the formula for $\sum k^2$).** Let $S_n = 1^2 + 2^2 + \dots + n^2$. Use finite differences to find a formula, and compare with Stewart's.
+- **Table:** $S_n$: $1, 5, 14, 30, 55$. First differences $4, 9, 16, 25$ (the squares being added); second differences $5, 7, 9$; third differences $2, 2$ — constant, so $S_n$ is a cubic with $6a = 2$, $a = \frac{1}{3}$.
+- **Subtract the leading term:** $S_n - \frac{1}{3}n^3$ gives $\frac{2}{3}, \frac{7}{3}, 5, \frac{26}{3}$, whose second differences are the constant $1$: a quadratic with leading coefficient $\frac{1}{2}$. Subtracting $\frac{1}{2}n^2$ leaves $\frac{1}{6}, \frac{1}{3}, \frac{1}{2}, \dots = \frac{n}{6}$.
+- **Answer:** $S_n = \frac{1}{3}n^3 + \frac{1}{2}n^2 + \frac{1}{6}n = \frac{2n^3 + 3n^2 + n}{6} = \frac{n(n + 1)(2n + 1)}{6}$ — Stewart's formula ✓.
+- **Check ($n = 5$):** $\frac{5 \cdot 6 \cdot 11}{6} = 55$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Writing $\sum_{k=1}^{n} c = c$.** Adding $c$ to itself $n$ times gives $cn$; in Example A, $\sum 5 = 100$, not $5$.
+- **Squaring the sum.** $\sum k^2$ is not $\left(\frac{n(n + 1)}{2}\right)^2$; use $\frac{n(n + 1)(2n + 1)}{6}$.
+- **Subtracting the wrong amount for a later start.** $\sum_{k=11}^{30}$ removes the first $10$ terms, so subtract $\sum_{k=1}^{10}$, not $\sum_{k=1}^{11}$.
+- **Stopping the table too early.** Second differences $5, 7, 9$ are not constant; keep going to the third differences.
+- **Assuming every sequence has constant differences.** For $2, 4, 8, 16, \dots$ every row of differences doubles and never becomes constant: it is exponential, not polynomial.
+[/box]
+
+Section 4. **Practice**
+
+Show which formulas or which row of differences you use.
+(a) Find $\displaystyle\sum_{k=1}^{40} k$, $\displaystyle\sum_{k=1}^{12} k^2$ and $\displaystyle\sum_{k=1}^{10} k^3$.
+(b) Find $\displaystyle\sum_{k=1}^{15} (2k^2 + 3k - 1)$.
+(c) Find $\displaystyle\sum_{k=21}^{50} k^2$.
+(d) Find and factor a formula for $\displaystyle\sum_{k=1}^{n} (3k^2 + k)$, and check it for $n = 2$.
+(e) Find a polynomial model for the sequence $3, 10, 21, 36, 55, \dots$
+(f) Find a polynomial model for the sequence $1, 10, 33, 76, 145, \dots$
+(g) For each sequence, decide whether a polynomial model exists and, if so, its degree: (i) $5, 8, 11, 14, 17, \dots$ (ii) $2, 4, 8, 16, 32, \dots$ (iii) $0, 6, 24, 60, 120, \dots$
+(h) Cannonballs are stacked in a square pyramid: the top layer has $1$ ball, the next $4$, then $9$, and layer $k$ has $k^2$ balls. How many balls are in a $12$-layer pyramid? With $2000$ balls, how many complete layers can be built, and how many balls are left over?
+
+Answer Key
+
+4. (a) $\frac{40 \cdot 41}{2} = 820$; $\frac{12 \cdot 13 \cdot 25}{6} = 650$; $\frac{100 \cdot 121}{4} = 3025$.
+  (b) $2\sum k^2 + 3\sum k - \sum 1 = 2 \cdot \frac{15 \cdot 16 \cdot 31}{6} + 3 \cdot \frac{15 \cdot 16}{2} - 15 = 2(1240) + 3(120) - 15$. **Answer:** $2825$.
+  (c) $\sum_{k=1}^{50} k^2 - \sum_{k=1}^{20} k^2 = \frac{50 \cdot 51 \cdot 101}{6} - \frac{20 \cdot 21 \cdot 41}{6} = 42{,}925 - 2870$. **Answer:** $40{,}055$.
+  (d) $3 \cdot \frac{n(n + 1)(2n + 1)}{6} + \frac{n(n + 1)}{2} = \frac{n(n + 1)}{2}\left[(2n + 1) + 1\right] = \frac{n(n + 1)(2n + 2)}{2}$. **Answer:** $n(n + 1)^2$. Check $n = 2$: $(3 + 1) + (12 + 2) = 18$ and $2 \cdot 9 = 18$ ✓.
+  (e) First differences $7, 11, 15, 19$; second differences $4, 4, 4$: quadratic with $a = 2$. $2 + b + c = 3$ and $8 + 2b + c = 10$ give $b = 1$, $c = 0$. **Answer:** $a_n = 2n^2 + n$. Check $n = 5$: $50 + 5 = 55$ ✓.
+  (f) First differences $9, 23, 43, 69$; second $14, 20, 26$; third $6, 6$: cubic with $6a = 6$, $a = 1$. Subtract $n^3$: $1 - 1, 10 - 8, 33 - 27, 76 - 64, 145 - 125$ gives $0, 2, 6, 12, 20$, with second differences $2$: $n^2 + bn + c$ with $1 + b + c = 0$ and $4 + 2b + c = 2$, so $b = -1$, $c = 0$. **Answer:** $a_n = n^3 + n^2 - n$. Check $n = 5$: $125 + 25 - 5 = 145$ ✓.
+  (g) (i) First differences all $3$: **linear**, $a_n = 3n + 2$. (ii) Differences $2, 4, 8, 16$, then $2, 4, 8$, … never constant: **no polynomial model** (it is $2^n$). (iii) First differences $6, 18, 36, 60$; second $12, 18, 24$; third $6, 6$: **cubic** (in fact $n^3 - n$).
+  (h) $\sum_{k=1}^{12} k^2 = \frac{12 \cdot 13 \cdot 25}{6} = 650$ balls. For $2000$: $\sum_{k=1}^{17} k^2 = \frac{17 \cdot 18 \cdot 35}{6} = 1785 \le 2000$ but $\sum_{k=1}^{18} k^2 = \frac{18 \cdot 19 \cdot 37}{6} = 2109 > 2000$. **Answer:** $650$ balls; $17$ complete layers, with $2000 - 1785 = 215$ balls left over.

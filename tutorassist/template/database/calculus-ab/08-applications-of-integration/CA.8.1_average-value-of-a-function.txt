@@ -1,0 +1,137 @@
+CA.8.1 — Average Value of a Function
+Calculus AB · Unit 8: Applications of Integration · Demana-Calc §6.3 · Stewart-ET §6.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.8.1, map: calculus-ab, unit: 8, title: Average Value of a Function, sources: Demana-Calc §6.3 (pp. 290–292); Stewart-ET §6.5 (pp. 473–474), standards: AP Calculus AB CED 8.1 Finding the Average Value of a Function on an Interval, prereqs: CA.6.9, next: CA.8.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **average** of $n$ numbers is their sum divided by $n$.
+A function is **integrable** on $[a, b]$ when $\int_a^b f(x)\,dx$ exists; every continuous function is.
+The **average value** (Demana: *average (mean) value*) of $f$ on $[a, b]$ is one number that stands for all the values $f(x)$ takes there. Demana writes it $\text{av}(f)$; Stewart writes $f_{\text{avg}}$.
+A **net area** counts area above the $x$-axis as positive and area below it as negative; a definite integral gives net area.
+The **Mean Value Theorem for Definite Integrals** (Demana, Theorem 3; Stewart calls it the *Mean Value Theorem for Integrals*) says a continuous function actually takes its average value somewhere in the interval.
+[/box]
+
+[box: Key idea]
+We cannot add infinitely many values of $f$ and divide by infinity. Instead, sample $f$ at one point $c_k$ in each of $n$ equal subintervals of width $\Delta x = \dfrac{b - a}{n}$. Since $n = \dfrac{b - a}{\Delta x}$, the average of the samples is
+$$\frac{f(c_1) + \cdots + f(c_n)}{n} = \frac{1}{b - a}\sum_{k=1}^{n} f(c_k)\,\Delta x,$$
+which is $\dfrac{1}{b - a}$ times a Riemann sum. As $n \to \infty$ it becomes the definition:
+$$\text{av}(f) = \frac{1}{b - a}\int_a^b f(x)\,dx$$
+Picture: when $f \ge 0$, a rectangle on $[a, b]$ with height $\text{av}(f)$ has the same area as the region under $f$ — "area divided by width is the average height" (Stewart).
+**Theorem 3 (Mean Value Theorem for Definite Integrals).** If $f$ is continuous on $[a, b]$, then at some point $c$ in $[a, b]$, $f(c) = \dfrac{1}{b - a}\displaystyle\int_a^b f(x)\,dx$.
+To find an average value:
+(1) Find $\int_a^b f(x)\,dx$ — with an antiderivative, with geometry from a graph, or with a trapezoidal sum from a table.
+(2) Divide by the length of the interval, $b - a$. The answer has the units of $f$.
+(3) If asked where $f$ takes that value, solve $f(c) = \text{av}(f)$ and keep only the solutions in $[a, b]$.
+[/box]
+
+[box gold: Average value is not average rate of change]
+$\dfrac{f(b) - f(a)}{b - a}$ is the average *rate of change* of $f$ — that is the average value of $f'$, because $\int_a^b f'(x)\,dx = f(b) - f(a)$. The average value of $f$ itself needs $\dfrac{1}{b - a}\int_a^b f(x)\,dx$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.6.9 Evaluating Definite Integrals with the Fundamental Theorem, CA.6.3 The Trapezoidal Rule (for tables) and CA.5.1 The Mean Value Theorem (the derivative version).
+Leads to CA.8.2 Motion Problems with Integrals, where the average value of velocity is the average velocity, and CA.8.3 Accumulation in Applied Contexts.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (from a formula, and the point $c$).** Find the average value of $f(x) = 6x - x^2$ on $[0, 3]$. Where in $[0, 3]$ does $f$ take this value?
+- **Integrate:**
+  $$\int_0^3 (6x - x^2)\,dx = \left[3x^2 - \frac{x^3}{3}\right]_0^3 = 27 - 9 = 18$$
+- **Divide by $b - a = 3$:** $\text{av}(f) = \dfrac{18}{3} = 6$.
+- **Find $c$:** $6c - c^2 = 6$ gives $c^2 - 6c + 6 = 0$, so $c = 3 \pm \sqrt{3}$. Only $c = 3 - \sqrt{3} \approx 1.27$ lies in $[0, 3]$.
+- **Check:** the rectangle of height $6$ on $[0, 3]$ has area $6 \cdot 3 = 18$, the same as the shaded area, and $f(3 - \sqrt{3}) = 6(3 - \sqrt{3}) - (12 - 6\sqrt{3}) = 6$ ✓
+
+The graph shows $f$ (navy), the shaded area $18$, and the average-value line $y = 6$ (red); the curve crosses the line at $c$.
+
+[graph]
+x: 0 to 3.5
+y: 0 to 10
+size: 2.8in
+y = 6x - x^2 [navy, label: $f$]
+shade y = 6x - x^2 from 0 to 3
+y = 6 [red, dashed, label: $y = 6$]
+point (1.268, 6) [label: $c$]
+[/graph]
+
+**Example B (from a graph, with net area).** The graph of $g$ on $[-2, 6]$ is a semicircle of radius $2$ followed by two line segments. Find the average value of $g$ on $[-2, 6]$.
+
+[graph]
+x: -2 to 6
+y: -3 to 3
+size: 2.8in
+y = sqrt(4 - x^2) for -2 <= x <= 2 [navy, label: $g$]
+y = 2 - x for 2 <= x <= 4 [navy]
+y = -2 for 4 <= x <= 6 [navy]
+[/graph]
+
+- **Area pieces:** the semicircle gives $\tfrac12\pi(2)^2 = 2\pi$ above the axis. From $x = 2$ to $4$ a triangle with base $2$ and height $2$ lies below: $-2$. From $4$ to $6$ a rectangle $2$ by $2$ lies below: $-4$.
+- **Net integral:** $\int_{-2}^{6} g(x)\,dx = 2\pi - 2 - 4 = 2\pi - 6$.
+- **Divide by $6 - (-2) = 8$:** $\text{av}(g) = \dfrac{2\pi - 6}{8} = \dfrac{\pi - 3}{4} \approx 0.035$.
+- **Check:** the answer is small and positive because the area above ($2\pi \approx 6.28$) only just beats the area below ($6$) ✓
+
+**Example C (from a table, in context).** The temperature $T(t)$, in °F, was recorded $t$ hours after 6 a.m. Use a trapezoidal sum with the four subintervals of the table to estimate the average temperature from 6 a.m. to 6 p.m.
+
+| $t$ (hours) | $0$ | $3$ | $5$ | $9$ | $12$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $T(t)$ (°F) | $58$ | $64$ | $70$ | $68$ | $60$ |
+
+- **Trapezoids (widths are unequal):**
+  $$\int_0^{12} T(t)\,dt \approx 3\cdot\frac{58 + 64}{2} + 2\cdot\frac{64 + 70}{2} + 4\cdot\frac{70 + 68}{2} + 3\cdot\frac{68 + 60}{2} = 183 + 134 + 276 + 192 = 785$$
+- **Divide by $12 - 0$:** average temperature $\approx \dfrac{785}{12} \approx 65.4$ °F.
+- **Check:** the units are (°F · hours) ÷ hours = °F, and $65.4$ lies between the lowest ($58$) and highest ($70$) readings ✓
+
+**Example D (average value of a rate).** A function $h$ is differentiable with $h(1) = 5$ and $h(7) = 23$. Find the average value of $h'$ on $[1, 7]$.
+- **Use the Fundamental Theorem:** $\int_1^7 h'(x)\,dx = h(7) - h(1) = 18$.
+- **Divide by $7 - 1 = 6$:** the average value of $h'$ is $3$.
+- **Check:** this equals the average rate of change of $h$, $\dfrac{23 - 5}{7 - 1} = 3$, as the gold box says ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Stopping at the integral.** $\int_a^b f(x)\,dx$ is a total; the average value divides it by $b - a$.
+- **Averaging the endpoints.** $\dfrac{f(a) + f(b)}{2}$ is the average value only for a linear function (Demana's caution). For $f(x) = 6x - x^2$ on $[0, 3]$ it gives $4.5$, not $6$.
+- **Mixing up "average value" and "average rate of change".** The average value of $f$ uses $\int f$; the average rate of change of $f$ is $\dfrac{f(b) - f(a)}{b - a}$, the average value of $f'$.
+- **Ignoring area below the axis.** Pieces of the graph below the $x$-axis subtract. Use net area, not total area.
+- **Keeping a $c$ outside $[a, b]$.** The theorem promises a $c$ in the interval; discard roots outside it.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers unless a decimal is asked for; include units in context problems.
+(a) Find the average value of $f(x) = 3x^2 + 4x$ on $[1, 3]$.
+(b) Find the average value of $g(x) = \cos x$ on $\left[0, \tfrac{\pi}{2}\right]$.
+(c) Find the average value of $f(x) = \sqrt{x}$ on $[0, 9]$ and the value of $c$ guaranteed by the Mean Value Theorem for Definite Integrals.
+(d) The graph of $f$ consists of line segments. Find the average value of $f$ on $[0, 8]$ and on $[3, 8]$.
+
+[graph]
+x: 0 to 8
+y: -3 to 5
+size: 2.8in
+y = 4 for 0 <= x <= 3 [navy, label: $f$]
+y = 10 - 2x for 3 <= x <= 6 [navy]
+y = -2 for 6 <= x <= 8 [navy]
+[/graph]
+
+(e) Water flows into a tank at rate $R(t)$ liters per minute. Use a trapezoidal sum with three subintervals to estimate the average rate of flow over $0 \le t \le 10$.
+
+| $t$ (min) | $0$ | $4$ | $6$ | $10$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $R(t)$ (L/min) | $12$ | $15$ | $20$ | $14$ |
+
+(f) The temperature in a greenhouse is $T(t) = 60 + 12\sin\left(\dfrac{\pi t}{12}\right)$ degrees Fahrenheit, $t$ hours after 6 a.m. Find the average temperature from 6 a.m. to 6 p.m. ($0 \le t \le 12$), exactly and to the nearest tenth.
+(g) The average value of a continuous function $f$ on $[-1, 5]$ is $4$, and $\int_{-1}^{2} f(x)\,dx = 9$. Find the average value of $f$ on $[2, 5]$.
+(h) A differentiable function $g$ has $g(2) = 7$ and $g(10) = -1$. Find the average value of $g'$ on $[2, 10]$. Can you find the average value of $g$ on $[2, 10]$ from this information? Explain.
+
+Answer Key
+
+4. (a) $\int_1^3 (3x^2 + 4x)\,dx = \left[x^3 + 2x^2\right]_1^3 = 45 - 3 = 42$. Divide by $3 - 1 = 2$. **Answer:** $21$
+  (b) $\int_0^{\pi/2} \cos x\,dx = \left[\sin x\right]_0^{\pi/2} = 1$. Divide by $\tfrac{\pi}{2}$. **Answer:** $\dfrac{2}{\pi} \approx 0.637$
+  (c) $\int_0^9 x^{1/2}\,dx = \left[\tfrac23 x^{3/2}\right]_0^9 = \tfrac23(27) = 18$, so $\text{av}(f) = \tfrac{18}{9} = 2$. Solve $\sqrt{c} = 2$: $c = 4$, which is in $[0, 9]$. **Answer:** average value $2$ at $c = 4$
+  (d) Areas: $[0, 3]$ rectangle $4 \cdot 3 = 12$; $[3, 5]$ triangle above the axis ($10 - 2x$ falls from $4$ to $0$) $\tfrac12(2)(4) = 4$; $[5, 6]$ triangle below ($0$ to $-2$) $-1$; $[6, 8]$ rectangle below $-4$. On $[0, 8]$: $\dfrac{12 + 4 - 1 - 4}{8} = \dfrac{11}{8}$. On $[3, 8]$: $\dfrac{4 - 1 - 4}{5} = -\dfrac15$. **Answer:** $\tfrac{11}{8}$ on $[0, 8]$; $-\tfrac15$ on $[3, 8]$
+  (e) $\int_0^{10} R(t)\,dt \approx 4\cdot\tfrac{12 + 15}{2} + 2\cdot\tfrac{15 + 20}{2} + 4\cdot\tfrac{20 + 14}{2} = 54 + 35 + 68 = 157$ liters. Divide by $10$. **Answer:** about $15.7$ L/min
+  (f) $\int_0^{12} \left(60 + 12\sin\tfrac{\pi t}{12}\right)dt = 720 + 12\cdot\tfrac{12}{\pi}\left[-\cos\tfrac{\pi t}{12}\right]_0^{12} = 720 + \tfrac{144}{\pi}(1 + 1) = 720 + \tfrac{288}{\pi}$. Divide by $12$. **Answer:** $60 + \dfrac{24}{\pi} \approx 67.6$ °F
+  (g) $\int_{-1}^{5} f(x)\,dx = 4 \cdot 6 = 24$, so $\int_2^5 f(x)\,dx = 24 - 9 = 15$ and the average on $[2, 5]$ is $\tfrac{15}{3}$. **Answer:** $5$
+  (h) $\int_2^{10} g'(x)\,dx = g(10) - g(2) = -8$, so the average value of $g'$ is $\tfrac{-8}{8} = -1$. The average value of $g$ needs $\int_2^{10} g(x)\,dx$, which two values of $g$ do not determine. **Answer:** $-1$; no, the endpoint values give only the average rate of change of $g$, not its average value

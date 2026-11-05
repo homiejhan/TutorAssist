@@ -1,0 +1,111 @@
+A2.5.4 — Composition of Functions
+Algebra II · Unit 5: Rational Exponents, Inverses, and Radical Functions · Blakely-ACA §9.6 · Larson-PWL §1.5 · Stewart-PC §2.7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.5.4, map: algebra-2, unit: 5, title: Composition of Functions, sources: Blakely-ACA §9.6; Larson-PWL §1.5 (p. 18); Stewart-PC §2.7, standards: AP Precalculus 2.7; TEKS 2A.2D; TEKS 2A.7I, prereqs: A2.5.3, next: A2.5.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **composition** of $f$ with $g$ (Blakely; Stewart also says **composite function**) is the function written $f \circ g$ and defined by $(f \circ g)(x) = f(g(x))$: put the *entire* output of $g$ into $f$. The function applied first ($g$) is the **inner function**; the one applied second ($f$) is the **outer function**. The symbol $f \circ g$ is read "$f$ of $g$" or "$f$ composed with $g$"; the small circle is **not** a multiplication dot. The **domain of $f \circ g$** is the set of all $x$ in the domain of $g$ such that $g(x)$ is in the domain of $f$ (Stewart). To **decompose** a function is to write it as a composition of two simpler functions.
+[/box]
+
+[box: Key idea]
+A composition is a two-step machine. For $f(x) = x^2$ and $g(x) = x - 3$, $(f \circ g)(x) = f(g(x)) = f(x - 3) = (x - 3)^2$: "subtract 3, *then* square." Reversing the order gives a different machine: $(g \circ f)(x) = g(x^2) = x^2 - 3$: "square, *then* subtract 3." In general $f \circ g \ne g \circ f$ — **order matters**, and the function written on the right acts first.
+To find $(f \circ g)(x)$ from rules:
+(1) Write $f(g(x))$ and replace $g(x)$ by its expression, in parentheses.
+(2) Wherever $f$'s rule has $x$, substitute that whole expression, then simplify.
+(3) State the domain: keep an $x$ only if $g(x)$ exists **and** $g(x)$ is an allowed input of $f$. Decide this from the unsimplified form — simplifying can hide a restriction.
+To find a single value such as $(f \circ g)(5)$, work inside out: compute $g(5)$ first, then feed that number to $f$. From a **table or graph**, look up $g(5)$, then look up $f$ at that output.
+To **decompose** $F(x) = \sqrt[4]{x + 9}$, ask what the formula does *first* ("add 9") and *last* ("take the fourth root"): $g(x) = x + 9$, $f(x) = \sqrt[4]{x}$, and $F = f \circ g$ (Stewart Example 6).
+[/box]
+
+[box gold: Inside out]
+Evaluate from the inside: $(f \circ g)(5) = f(g(5))$ — find $g(5)$, then apply $f$. And $(f \circ g)(x)$ is **not** $f(x) \cdot g(x)$: the product multiplies two outputs; the composition feeds one output into the other function.
+[/box]
+
+[box gray: Connections]
+Builds on A2.5.3 Operations on Functions (pointwise sum, product and quotient, and their domains). Leads to A2.5.5 Inverse Functions, where $f \circ g$ and $g \circ f$ both equal $x$ exactly when $f$ and $g$ undo each other, to A2.1.5 Combining Transformations read as compositions, and to the chain rule in calculus, which differentiates a composition.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (from rules; order matters).** Let $f(x) = x^2 - 1$ and $g(x) = 3x + 2$. Find $(f \circ g)(x)$, $(g \circ f)(x)$, $(f \circ g)(-1)$ and $(g \circ f)(-1)$.
+- **$f \circ g$ — put $g$ into $f$:** $(f \circ g)(x) = f(3x + 2) = (3x + 2)^2 - 1 = 9x^2 + 12x + 4 - 1 = 9x^2 + 12x + 3$.
+- **$g \circ f$ — put $f$ into $g$:** $(g \circ f)(x) = g(x^2 - 1) = 3(x^2 - 1) + 2 = 3x^2 - 1$.
+- **Evaluate inside out:** $g(-1) = -1$, so $(f \circ g)(-1) = f(-1) = 0$. And $f(-1) = 0$, so $(g \circ f)(-1) = g(0) = 2$.
+- **Domains:** both are polynomials, so both compositions have domain all real numbers.
+- **Check:** the rules give the same numbers: $9(1) + 12(-1) + 3 = 0 \checkmark$ and $3(1) - 1 = 2 \checkmark$. The two results differ, as expected: $f \circ g \ne g \circ f$.
+
+**Example B (domain of a composite).** Let $f(x) = \dfrac{1}{x - 2}$ and $g(x) = \sqrt{x}$. Find $f \circ g$ and $g \circ f$ with their domains.
+- **$f \circ g$:** $(f \circ g)(x) = f(\sqrt{x}) = \dfrac{1}{\sqrt{x} - 2}$.
+- **Its domain:** $g(x)$ exists when $x \ge 0$; $g(x)$ is an allowed input of $f$ when $\sqrt{x} \ne 2$, that is $x \ne 4$. Domain: $x \ge 0$ and $x \ne 4$, or $[0, 4) \cup (4, \infty)$.
+- **$g \circ f$:** $(g \circ f)(x) = g\!\left(\dfrac{1}{x - 2}\right) = \sqrt{\dfrac{1}{x - 2}}$.
+- **Its domain:** $f(x)$ exists when $x \ne 2$; $f(x)$ is an allowed input of $g$ when $\dfrac{1}{x - 2} \ge 0$, which happens exactly when $x - 2 > 0$. Domain: $x > 2$, or $(2, \infty)$.
+- **Check:** $x = 9$ is in the first domain: $(f \circ g)(9) = \dfrac{1}{3 - 2} = 1 \checkmark$; $x = 4$ breaks it: $\dfrac{1}{2 - 2}$ is undefined $\checkmark$. $x = 3$ is in the second: $(g \circ f)(3) = \sqrt{1} = 1 \checkmark$; $x = 1$ is not: $\sqrt{-1}$ is not real $\checkmark$
+
+**Example C (from a table).** Use the table to find $(f \circ g)(2)$, $(g \circ f)(2)$, $(f \circ f)(1)$ and $(g \circ g)(3)$.
+
+| $x$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $f(x)$ | $3$ | $4$ | $0$ | $1$ | $2$ |
+| $g(x)$ | $2$ | $0$ | $4$ | $1$ | $3$ |
+
+- **$(f \circ g)(2)$:** inner first: $g(2) = 4$; then $f(4) = 2$. So $(f \circ g)(2) = 2$.
+- **$(g \circ f)(2)$:** $f(2) = 0$; then $g(0) = 2$. So $(g \circ f)(2) = 2$ — equal to the first this time, by coincidence.
+- **$(f \circ f)(1)$:** $f(1) = 4$; then $f(4) = 2$.
+- **$(g \circ g)(3)$:** $g(3) = 1$; then $g(1) = 0$.
+- **Check:** every intermediate output ($4$, $0$, $4$, $1$) appears in the $x$ row, so each composition is defined $\checkmark$. Compare $(fg)(2) = f(2)\,g(2) = 0 \cdot 4 = 0$ — the product, a different number.
+
+**Example D (decomposing, and an application).** (i) Write $H(x) = (2x - 5)^3$ as $f \circ g$ with neither function equal to $x$. (ii) An oil spill spreads in a circle whose radius after $t$ minutes is $r(t) = 1.5t$ meters, and a circle of radius $r$ has area $A(r) = \pi r^2$. Find $(A \circ r)(t)$ and the area after $4$ minutes.
+- **(i) What happens first, what happens last?** First "double and subtract 5," then "cube." So $g(x) = 2x - 5$ (inner) and $f(x) = x^3$ (outer): $f(g(x)) = (2x - 5)^3 = H(x)$.
+- **(ii) Substitute the inner rule:** $(A \circ r)(t) = A(1.5t) = \pi(1.5t)^2 = 2.25\pi t^2$ square meters — area as a function of time.
+- **At $t = 4$:** $2.25\pi(16) = 36\pi \approx 113.1$ m².
+- **Check:** inside out: $r(4) = 6$ m and $A(6) = 36\pi$ m² $\checkmark$. For (i), $x = 3$: $H(3) = 1$ and $f(g(3)) = f(1) = 1 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Composing in the wrong order.** $(f \circ g)(x)$ puts $g$ *inside* $f$. In Example A, $(f \circ g)(x) = 9x^2 + 12x + 3$ while $(g \circ f)(x) = 3x^2 - 1$ — never assume they match.
+- **Treating $\circ$ as multiplication.** $(f \circ g)(2)$ is $f(g(2))$, not $f(2) \cdot g(2)$. In Example C they are $2$ and $0$.
+- **Dropping the inner function's domain after simplifying.** With $f(x) = x^2$ and $g(x) = \sqrt{x}$, $(f \circ g)(x) = (\sqrt{x})^2 = x$ — but the domain is $x \ge 0$, not all reals, because $g$ must exist first.
+- **Squaring a binomial term by term.** $f(3x + 2)$ with $f(x) = x^2 - 1$ is $(3x + 2)^2 - 1 = 9x^2 + 12x + 3$, not $9x^2 + 4 - 1$. Keep the parentheses and expand with FOIL.
+- **Substituting into the wrong slots.** Every $x$ in the outer rule gets the inner expression — $f(x) = x^2 - 3x$ composed with $g$ is $(g(x))^2 - 3\,g(x)$, both occurrences.
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(c), let $f(x) = 2x + 1$ and $g(x) = x^2 - 3$.
+(a) Find $(f \circ g)(2)$ and $(g \circ f)(2)$.
+(b) Find $(f \circ g)(x)$ and $(g \circ f)(x)$.
+(c) Find $(f \circ f)(x)$.
+(d) Let $h(x) = \sqrt{x - 1}$ and $k(x) = \dfrac{1}{x}$. Find $(k \circ h)(x)$ and $(h \circ k)(x)$, each with its domain.
+(e) From the table, find $(p \circ q)(1)$, $(q \circ p)(4)$ and $(p \circ p)(2)$.
+
+| $x$ | $1$ | $2$ | $3$ | $4$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $p(x)$ | $2$ | $4$ | $1$ | $3$ |
+| $q(x)$ | $3$ | $1$ | $4$ | $2$ |
+
+(f) The graphs of $f$ (navy) and $g$ (red) are shown. Find $(f \circ g)(2)$ and $(g \circ f)(2)$.
+
+[graph]
+x: -4 to 4
+y: -4 to 4
+size: small
+y = x^2 - 3 [navy, label: $f$]
+y = -x + 1 [red, label: $g$]
+[/graph]
+
+(g) Write $F(x) = \sqrt[3]{x^2 + 7}$ as $f \circ g$ with neither function equal to $x$, and verify by composing.
+(h) A jacket is marked $x$ dollars. A sale takes 20% off, $D(x) = 0.8x$, and a coupon takes \$10 off, $C(x) = x - 10$. Find $(C \circ D)(x)$ and $(D \circ C)(x)$, say in words what each represents, and tell which order is cheaper for a \$50 jacket.
+
+Answer Key
+
+4. (a) $g(2) = 1$, so $(f \circ g)(2) = f(1) = 3$. $f(2) = 5$, so $(g \circ f)(2) = g(5) = 22$. **Answer:** $3$; $22$
+  (b) $(f \circ g)(x) = 2(x^2 - 3) + 1 = 2x^2 - 5$. $(g \circ f)(x) = (2x + 1)^2 - 3 = 4x^2 + 4x - 2$. Check at $x = 2$: $8 - 5 = 3 \checkmark$, $16 + 8 - 2 = 22 \checkmark$ **Answer:** $2x^2 - 5$; $4x^2 + 4x - 2$
+  (c) $(f \circ f)(x) = 2(2x + 1) + 1 = 4x + 3$. Check: $f(f(0)) = f(1) = 3 \checkmark$ **Answer:** $4x + 3$
+  (d) $(k \circ h)(x) = \dfrac{1}{\sqrt{x - 1}}$: need $x \ge 1$ for $h$, and $h(x) \ne 0$ for $k$, so $x \ne 1$. Domain $(1, \infty)$. $(h \circ k)(x) = \sqrt{\dfrac{1}{x} - 1}$: need $x \ne 0$ and $\dfrac{1}{x} - 1 \ge 0$, i.e. $\dfrac{1}{x} \ge 1$, which holds for $0 < x \le 1$. Domain $(0, 1]$. Check: $(h \circ k)(1) = 0 \checkmark$; $(h \circ k)(2) = \sqrt{-1/2}$ not real $\checkmark$ **Answer:** $\dfrac{1}{\sqrt{x - 1}}$ on $(1, \infty)$; $\sqrt{\dfrac{1}{x} - 1}$ on $(0, 1]$
+  (e) $q(1) = 3$, $p(3) = 1$, so $(p \circ q)(1) = 1$. $p(4) = 3$, $q(3) = 4$, so $(q \circ p)(4) = 4$. $p(2) = 4$, $p(4) = 3$, so $(p \circ p)(2) = 3$. **Answer:** $1$; $4$; $3$
+  (f) From the graph $g(2) = -1$ (red line) and $f(-1) = -2$ (navy curve), so $(f \circ g)(2) = -2$. $f(2) = 1$ and $g(1) = 0$, so $(g \circ f)(2) = 0$. Check with the rules $f(x) = x^2 - 3$, $g(x) = -x + 1$: $(-1)^2 - 3 = -2 \checkmark$, $-1 + 1 = 0 \checkmark$ **Answer:** $-2$; $0$
+  (g) First "square and add 7," last "cube root": $g(x) = x^2 + 7$, $f(x) = \sqrt[3]{x}$. Verify: $f(g(x)) = \sqrt[3]{x^2 + 7} = F(x) \checkmark$ (Other correct pairs exist, e.g. $g(x) = x^2$, $f(x) = \sqrt[3]{x + 7}$.) **Answer:** $g(x) = x^2 + 7$, $f(x) = \sqrt[3]{x}$
+  (h) $(C \circ D)(x) = C(0.8x) = 0.8x - 10$: the discount first, then the coupon. $(D \circ C)(x) = D(x - 10) = 0.8(x - 10) = 0.8x - 8$: the coupon first, then the discount. At $x = 50$: $0.8(50) - 10 = 30$ and $0.8(50) - 8 = 32$. Check inside out: $D(50) = 40$, $C(40) = 30 \checkmark$; $C(50) = 40$, $D(40) = 32 \checkmark$ **Answer:** $0.8x - 10$ (discount then coupon) is cheaper: \$30 versus \$32

@@ -1,0 +1,137 @@
+PC.7.8 — nth Roots of Complex Numbers
+Precalculus · Unit 7: Polar Coordinates and Complex Numbers · Larson-PWL §6.5 · Blitzer-PC §6.5 · Stewart-PC §8.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.7.8, map: precalculus, unit: 7, title: nth Roots of Complex Numbers, sources: Larson-PWL §6.5 (p. 104: roots of complex numbers; nth roots of unity); Blitzer-PC §6.5 (pp. 764–766: DeMoivre's Theorem for finding complex roots; Examples 9–10); Stewart-PC §8.3 (pp. 623–625: nth roots; solving z⁶ = 64), standards: —, prereqs: PC.7.7, next: PC.8.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A complex number $z$ is a **complex $n$th root** of $w$ if $z^n = w$ (Blitzer). Square roots ($n = 2$), cube roots ($n = 3$) and fourth roots are the familiar cases — but now every nonzero number has $n$ of them, not just one or two.
+
+The **$n$th roots of unity** are the $n$th roots of $1$: the solutions of $z^n = 1$ (Larson's term).
+
+For a positive real number $r$, $\sqrt[n]{r}$ means its ordinary positive real $n$th root (A2.5.1): $\sqrt[4]{81} = 3$.
+
+A **regular polygon** has all sides equal and all angles equal; its vertices are equally spaced around a circle.
+[/box]
+
+[box: Key idea]
+Run De Moivre's Theorem backward. Suppose $w = r(\cos\theta + i\sin\theta)$ and $z = s(\cos\varphi + i\sin\varphi)$ with $z^n = w$. Then $s^n(\cos n\varphi + i\sin n\varphi) = r(\cos\theta + i\sin\theta)$, so:
+- the moduli match: $s^n = r$, so $s = \sqrt[n]{r}$;
+- the arguments match **up to whole turns**: $n\varphi = \theta + 2\pi k$, so $\varphi = \dfrac{\theta + 2\pi k}{n}$.
+The values $k = 0, 1, \dots, n - 1$ give $n$ different angles; $k = n$ starts repeating them.
+
+**DeMoivre's Theorem for Finding Complex Roots** (Blitzer). Let $w = r(\cos\theta + i\sin\theta)$ be a complex number in polar form. If $w \ne 0$, $w$ has $n$ distinct complex $n$th roots given by the formula
+$$z_k = \sqrt[n]{r}\left[\cos\left(\frac{\theta + 2\pi k}{n}\right) + i\sin\left(\frac{\theta + 2\pi k}{n}\right)\right] \quad \text{(radians)}$$
+$$z_k = \sqrt[n]{r}\left[\cos\left(\frac{\theta + 360°k}{n}\right) + i\sin\left(\frac{\theta + 360°k}{n}\right)\right] \quad \text{(degrees)}$$
+where $k = 0, 1, 2, \dots, n - 1$.
+
+**The picture.** Every root has the same modulus $\sqrt[n]{r}$, and successive roots have arguments that differ by $\frac{2\pi}{n}$ (or $\frac{360°}{n}$). So the $n$ roots are **equally spaced on a circle** centered at the origin with radius $\sqrt[n]{r}$ — the vertices of a regular $n$-gon.
+
+**Finding all $n$th roots, or solving $x^n = c$:**
+(1) Write $w$ (or $c$) in trigonometric form.
+(2) The common modulus is $\sqrt[n]{r}$.
+(3) The first argument is $\frac{\theta}{n}$; add $\frac{2\pi}{n}$ (or $\frac{360°}{n}$) to get each next one, until there are $n$.
+(4) Write each root $z_0, \dots, z_{n-1}$, in rectangular form if asked.
+(5) Check one root by raising it to the $n$th power (PC.7.7).
+**Roots of unity:** with $w = 1 = 1(\cos 0 + i\sin 0)$, the $n$th roots of unity are $\cos\frac{2\pi k}{n} + i\sin\frac{2\pi k}{n}$, $k = 0, \dots, n - 1$ — equally spaced on the unit circle, starting at $1$.
+[/box]
+
+[box gold: Add the full turns before you divide]
+The spacing between roots is $\frac{2\pi}{n}$, not $2\pi$. Dividing only $\theta$ by $n$ and then adding $2\pi$ gives the same root over and over. Write $\frac{\theta + 2\pi k}{n}$ and then step $k$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.7.7 De Moivre's Theorem and Powers of Complex Numbers and A2.5.1 nth Roots and Properties of Rational Exponents. It shows A2.4.6 The Fundamental Theorem of Algebra in action: $x^n = c$ has exactly $n$ solutions. Next on the map is PC.8.1 Parametric Equations.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (fourth roots, in degrees).** Find all fourth roots of $81(\cos 240° + i\sin 240°)$, and plot them.
+- **Modulus:** $\sqrt[4]{81} = 3$.
+- **Arguments:** $\dfrac{240° + 360°k}{4} = 60° + 90°k$ for $k = 0, 1, 2, 3$: $60°$, $150°$, $240°$, $330°$.
+- **The roots:**
+  $$z_0 = 3\operatorname{cis}60° = \tfrac{3}{2} + \tfrac{3\sqrt{3}}{2}i, \quad z_1 = 3\operatorname{cis}150° = -\tfrac{3\sqrt{3}}{2} + \tfrac{3}{2}i$$
+  $$z_2 = 3\operatorname{cis}240° = -\tfrac{3}{2} - \tfrac{3\sqrt{3}}{2}i, \quad z_3 = 3\operatorname{cis}330° = \tfrac{3\sqrt{3}}{2} - \tfrac{3}{2}i$$
+
+[graph]
+x: -3.6 to 3.6
+y: -3.6 to 3.6
+size: small
+grid: polar
+xlabel: Re
+ylabel: Im
+polar r = 3 [gray, dashed]
+polygon (1.5, 2.598) (-2.598, 1.5) (-1.5, -2.598) (2.598, -1.5) [noshade]
+point (1.5, 2.598) [label: $z_0$]
+point (-2.598, 1.5) [label: $z_1$]
+point (-1.5, -2.598) [label: $z_2$]
+point (2.598, -1.5) [label: $z_3$]
+[/graph]
+- **Picture:** four points $90°$ apart on the circle of radius $3$ — the corners of a square.
+- **Check:** $z_1^4 = 3^4\operatorname{cis}(4 \cdot 150°) = 81\operatorname{cis}600° = 81\operatorname{cis}240°$ ✓.
+
+**Example B (cube roots from rectangular form, in radians).** Find the cube roots of $4\sqrt{2} - 4\sqrt{2}\,i$.
+- **Trigonometric form:** $r = \sqrt{32 + 32} = 8$; quadrant IV with $\tan\theta = -1$, so $\theta = \frac{7\pi}{4}$.
+- **Modulus of the roots:** $\sqrt[3]{8} = 2$.
+- **Arguments:** $\dfrac{\frac{7\pi}{4} + 2\pi k}{3} = \frac{7\pi}{12} + \frac{2\pi k}{3}$: $\frac{7\pi}{12}$, $\frac{15\pi}{12} = \frac{5\pi}{4}$, $\frac{23\pi}{12}$.
+- **The roots:** $z_0 = 2\operatorname{cis}\frac{7\pi}{12} \approx -0.518 + 1.932i$, $z_1 = 2\operatorname{cis}\frac{5\pi}{4} = -\sqrt{2} - \sqrt{2}\,i$, $z_2 = 2\operatorname{cis}\frac{23\pi}{12} \approx 1.932 - 0.518i$.
+- **Check:** $z_1^3 = (-\sqrt{2})^3(1 + i)^3 = -2\sqrt{2}(-2 + 2i) = 4\sqrt{2} - 4\sqrt{2}\,i$ ✓.
+
+**Example C (roots of unity).** Find the fifth roots of unity and describe their picture.
+- **Trigonometric form of $1$:** $1 = 1(\cos 0 + i\sin 0)$, and $\sqrt[5]{1} = 1$.
+- **Arguments:** $\frac{0 + 2\pi k}{5}$: $0$, $\frac{2\pi}{5}$, $\frac{4\pi}{5}$, $\frac{6\pi}{5}$, $\frac{8\pi}{5}$ ($0°$, $72°$, $144°$, $216°$, $288°$).
+- **The roots:** $1$, $\approx 0.309 + 0.951i$, $\approx -0.809 + 0.588i$, $\approx -0.809 - 0.588i$, $\approx 0.309 - 0.951i$.
+
+[graph]
+x: -1.4 to 1.4
+y: -1.4 to 1.4
+size: small
+grid: polar
+numbers: off
+xlabel: Re
+ylabel: Im
+polar r = 1 [gray, dashed]
+polygon (1, 0) (cos(2pi/5), sin(2pi/5)) (cos(4pi/5), sin(4pi/5)) (cos(6pi/5), sin(6pi/5)) (cos(8pi/5), sin(8pi/5)) [noshade]
+points (1, 0) (cos(2pi/5), sin(2pi/5)) (cos(4pi/5), sin(4pi/5)) (cos(6pi/5), sin(6pi/5)) (cos(8pi/5), sin(8pi/5))
+[/graph]
+- **Picture:** a regular pentagon inscribed in the unit circle with one vertex at $1$. The roots come in conjugate pairs ($72°$ and $288°$, $144°$ and $216°$), mirror images across the real axis.
+- **Check:** $\left(\operatorname{cis}\frac{2\pi}{5}\right)^5 = \operatorname{cis}2\pi = 1$ ✓.
+
+**Example D (solving an equation).** Solve $x^3 + 27 = 0$.
+- **Rewrite:** $x^3 = -27 = 27(\cos\pi + i\sin\pi)$, so the solutions are the cube roots of $-27$.
+- **Roots:** modulus $\sqrt[3]{27} = 3$; arguments $\frac{\pi + 2\pi k}{3}$: $\frac{\pi}{3}$, $\pi$, $\frac{5\pi}{3}$.
+- **Answer:** $x = 3\operatorname{cis}\frac{\pi}{3} = \frac{3}{2} + \frac{3\sqrt{3}}{2}i$, $x = 3\operatorname{cis}\pi = -3$, $x = 3\operatorname{cis}\frac{5\pi}{3} = \frac{3}{2} - \frac{3\sqrt{3}}{2}i$.
+- **Check (Algebra II):** $x^3 + 27 = (x + 3)(x^2 - 3x + 9)$, and the quadratic formula gives $x = \frac{3 \pm \sqrt{9 - 36}}{2} = \frac{3 \pm 3\sqrt{3}\,i}{2}$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Stopping at one root.** $z^4 = w$ has four solutions. The real root you might know (like $-3$ for $x^3 = -27$) is only one of them.
+- **Spacing the roots by $2\pi$ instead of $\frac{2\pi}{n}$.** Divide the whole angle $\theta + 2\pi k$ by $n$; the roots are $\frac{360°}{n}$ apart.
+- **Taking the $n$th root of the angle or dividing the modulus by $n$.** The modulus becomes $\sqrt[n]{r}$ and the angle is *divided* by $n$: the fourth roots of $81\operatorname{cis}240°$ have modulus $3$, not $\frac{81}{4}$.
+- **Going past $k = n - 1$.** $k = n$ gives back $z_0$ (its angle is a full turn more). List exactly $n$ roots.
+[/box]
+
+Section 4. **Practice**
+
+Give roots in trigonometric form, and in rectangular form where the angles are special.
+(a) Find the square roots of $49(\cos 100° + i\sin 100°)$.
+(b) Find the fourth roots of $16\left(\cos\frac{4\pi}{3} + i\sin\frac{4\pi}{3}\right)$.
+(c) Find the cube roots of $-27i$.
+(d) Find the square roots of $-5 + 12i$ (use a calculator for the argument), and check one by squaring.
+(e) Find the eighth roots of unity in rectangular form. What shape do they form?
+(f) Solve $x^4 + 16 = 0$.
+(g) Find all fifth roots of $32i$. Which one is purely imaginary?
+(h) One cube root of a number $w$ is $2(\cos 50° + i\sin 50°)$. Find the other two cube roots without finding $w$ first. Then find $w$.
+
+Answer Key
+
+4. (a) $\sqrt{49} = 7$; arguments $\frac{100° + 360°k}{2} = 50° + 180°k$. **Answer:** $7(\cos 50° + i\sin 50°)$ and $7(\cos 230° + i\sin 230°)$ — opposites of each other.
+  (b) $\sqrt[4]{16} = 2$; arguments $\frac{4\pi/3 + 2\pi k}{4} = \frac{\pi}{3} + \frac{\pi k}{2}$: $\frac{\pi}{3}, \frac{5\pi}{6}, \frac{4\pi}{3}, \frac{11\pi}{6}$. **Answer:** $1 + \sqrt{3}\,i$, $-\sqrt{3} + i$, $-1 - \sqrt{3}\,i$, $\sqrt{3} - i$.
+  (c) $-27i = 27\operatorname{cis}\frac{3\pi}{2}$. $\sqrt[3]{27} = 3$; arguments $\frac{\pi}{2} + \frac{2\pi k}{3}$: $\frac{\pi}{2}, \frac{7\pi}{6}, \frac{11\pi}{6}$. **Answer:** $3i$, $-\frac{3\sqrt{3}}{2} - \frac{3}{2}i$, $\frac{3\sqrt{3}}{2} - \frac{3}{2}i$. Check: $(3i)^3 = 27i^3 = -27i$ ✓
+  (d) $r = \sqrt{25 + 144} = 13$; quadrant II, $\theta = \pi - \tan^{-1}\frac{12}{5} \approx 1.9656$. Roots: modulus $\sqrt{13}$, arguments $\approx 0.9828$ and $0.9828 + \pi \approx 4.1244$. $\sqrt{13}\cos 0.9828 \approx 2.000$, $\sqrt{13}\sin 0.9828 \approx 3.000$. **Answer:** $2 + 3i$ and $-2 - 3i$. Check: $(2 + 3i)^2 = 4 + 12i + 9i^2 = -5 + 12i$ ✓
+  (e) $\operatorname{cis}\frac{2\pi k}{8} = \operatorname{cis}\frac{k\pi}{4}$, $k = 0, \dots, 7$: $1$, $\frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}i$, $i$, $-\frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}i$, $-1$, $-\frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2}i$, $-i$, $\frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2}i$. They are the vertices of a regular octagon inscribed in the unit circle.
+  (f) $x^4 = -16 = 16\operatorname{cis}\pi$. $\sqrt[4]{16} = 2$; arguments $\frac{\pi}{4} + \frac{\pi k}{2}$: $\frac{\pi}{4}, \frac{3\pi}{4}, \frac{5\pi}{4}, \frac{7\pi}{4}$. **Answer:** $x = \sqrt{2} + \sqrt{2}\,i$, $-\sqrt{2} + \sqrt{2}\,i$, $-\sqrt{2} - \sqrt{2}\,i$, $\sqrt{2} - \sqrt{2}\,i$. Check: $(\sqrt{2} + \sqrt{2}\,i)^2 = 4i$ and $(4i)^2 = -16$ ✓
+  (g) $32i = 32\operatorname{cis}\frac{\pi}{2}$. $\sqrt[5]{32} = 2$; arguments $\frac{\pi}{10} + \frac{2\pi k}{5}$: $\frac{\pi}{10}, \frac{\pi}{2}, \frac{9\pi}{10}, \frac{13\pi}{10}, \frac{17\pi}{10}$ ($18°, 90°, 162°, 234°, 306°$). **Answer:** $2\operatorname{cis}18° \approx 1.902 + 0.618i$, $2\operatorname{cis}90° = 2i$, $2\operatorname{cis}162° \approx -1.902 + 0.618i$, $2\operatorname{cis}234° \approx -1.176 - 1.618i$, $2\operatorname{cis}306° \approx 1.176 - 1.618i$. The purely imaginary root is $2i$; check: $(2i)^5 = 32i^5 = 32i$ ✓
+  (h) Cube roots are $\frac{360°}{3} = 120°$ apart with the same modulus: $2(\cos 170° + i\sin 170°)$ and $2(\cos 290° + i\sin 290°)$. And $w = [2\operatorname{cis}50°]^3 = 8\operatorname{cis}150° = -4\sqrt{3} + 4i$.

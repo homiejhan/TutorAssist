@@ -1,0 +1,102 @@
+CA.11.6 — Other Indeterminate Forms
+Calculus BC · Unit 11: Beyond AP · Demana-Calc §9.2 · Stewart-ET §4.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.11.6, map: calculus-bc, unit: 11, title: Other Indeterminate Forms, sources: Demana-Calc §9.2 (pp. 451–454); Stewart-ET §4.4 (pp. 313–316), standards: — beyond AP (no CED topic), prereqs: CA.4.6; CA.3.2, next: CA.11.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **indeterminate form** is a limit whose form alone does not decide its value. L'Hôpital's Rule (CA.4.6) handles the two quotient forms $\dfrac{0}{0}$ and $\dfrac{\infty}{\infty}$. This lesson rewrites five more forms into those two (Stewart's names):
+- an **indeterminate product**, type $0 \cdot \infty$ (Demana writes $\infty \cdot 0$): $f(x) \to 0$ while $g(x) \to \pm\infty$;
+- an **indeterminate difference**, type $\infty - \infty$: $f(x) \to \infty$ and $g(x) \to \infty$;
+- **indeterminate powers** $[f(x)]^{g(x)}$ of type $0^0$ ($f \to 0$, $g \to 0$), type $\infty^0$ ($f \to \infty$, $g \to 0$) and type $1^\infty$ ($f \to 1$, $g \to \pm\infty$).
+Demana: "These forms are not numbers but descriptions of function behavior."
+Some forms that look similar are **not** indeterminate: $0^\infty$ gives $0$, and $\infty + \infty$, $\infty \cdot \infty$ and $\infty^\infty$ give $\infty$.
+[/box]
+
+[box: Key idea]
+In each form two effects compete: in $0 \cdot \infty$ one factor shrinks while the other grows; in $\infty - \infty$ two large quantities cancel; in $1^\infty$ the base pulls the power toward $1$ while the huge exponent pushes it away. The limit could be $0$, a finite number, or $\infty$ — so rewrite it until L'Hôpital's Rule can referee.
+**Products ($0 \cdot \infty$).** Write $fg$ as a quotient:
+  $$fg = \frac{f}{1/g} \quad\left(\text{type } \frac{0}{0}\right) \qquad\text{or}\qquad fg = \frac{g}{1/f} \quad\left(\text{type } \frac{\infty}{\infty}\right)$$
+  Stewart: "we try to choose the option that leads to the simpler limit." Usually keep $\ln x$ in the numerator.
+**Differences ($\infty - \infty$).** Convert the difference into a quotient — by a common denominator, by rationalizing, or by factoring out a common factor — to reach $\dfrac{0}{0}$ or $\dfrac{\infty}{\infty}$.
+**Powers ($0^0$, $\infty^0$, $1^\infty$).** Take logarithms first:
+(1) Let $y = [f(x)]^{g(x)}$. Then $\ln y = g(x)\ln f(x)$, an indeterminate product of type $0 \cdot \infty$.
+(2) Find $\lim \ln y = L$ (rewrite as a quotient; use L'Hôpital's Rule).
+(3) Exponentiate: since $y = e^{\ln y}$ and $e^x$ is continuous, $\lim y = e^L$.
+Equivalently, write $[f(x)]^{g(x)} = e^{g(x)\ln f(x)}$ and find the limit of the exponent.
+[/box]
+
+[box gold: Find $\lim \ln y$ — then raise $e$ to it]
+In a power problem the L'Hôpital work gives the limit of $\ln y$, not of $y$. If $\lim \ln y = 6$, the answer is $e^6$, not $6$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.4.6 L'Hôpital's Rule and CA.3.2 Derivatives of $a^x$ and $\log_a x$ (the derivative of $\ln$), and uses the same "take $\ln$ first" idea as CA.11.2 Logarithmic Differentiation.
+Leads to CA.11.7 Relative Rates of Growth (next on the map), the limit definition $e = \lim_{x \to \infty}(1 + 1/x)^x$, continuous compounding, and improper integrals and series whose terms need these limits (CA.6.15, CA.10.2).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a product, $0 \cdot \infty$).** Find $\displaystyle\lim_{x \to 0^+} \sqrt{x}\ln x$.
+- **Form:** $\sqrt{x} \to 0$ and $\ln x \to -\infty$: type $0 \cdot \infty$.
+- **Rewrite with $\ln x$ on top:** $\sqrt{x}\ln x = \dfrac{\ln x}{x^{-1/2}}$, type $\dfrac{-\infty}{\infty}$.
+- **L'Hôpital's Rule:**
+  $$\lim_{x \to 0^+} \frac{\ln x}{x^{-1/2}} = \lim_{x \to 0^+} \frac{1/x}{-\tfrac{1}{2}x^{-3/2}} = \lim_{x \to 0^+} \left(-2x^{1/2}\right) = 0$$
+- **Check:** at $x = 0.0001$, $\sqrt{x}\ln x = 0.01(-9.21) \approx -0.092$; at $x = 10^{-8}$, about $-0.0018$ — heading to $0$ ✓. (The other choice, $\dfrac{\sqrt{x}}{1/\ln x}$, gives a messier quotient.)
+
+**Example B (a difference, $\infty - \infty$).** Find $\displaystyle\lim_{x \to 0^+} \left(\frac{1}{x} - \frac{1}{e^x - 1}\right)$.
+- **Form:** both terms $\to \infty$: type $\infty - \infty$.
+- **Common denominator:** $\dfrac{1}{x} - \dfrac{1}{e^x - 1} = \dfrac{e^x - 1 - x}{x(e^x - 1)}$, now type $\dfrac{0}{0}$.
+- **L'Hôpital's Rule, twice (still $\tfrac{0}{0}$ after the first):**
+  $$\lim_{x \to 0^+} \frac{e^x - 1}{e^x - 1 + xe^x} = \lim_{x \to 0^+} \frac{e^x}{2e^x + xe^x} = \frac{1}{2 + 0} = \frac{1}{2}$$
+- **Check:** at $x = 0.001$, $1000 - \dfrac{1}{0.0010005} \approx 1000 - 999.50 = 0.50$ ✓
+
+**Example C (a power, $1^\infty$).** Find $\displaystyle\lim_{x \to \infty} \left(1 + \frac{3}{x}\right)^{2x}$.
+- **Form:** the base $\to 1$ and the exponent $\to \infty$: type $1^\infty$.
+- **Take logarithms:** $y = \left(1 + \tfrac{3}{x}\right)^{2x}$ gives $\ln y = 2x\ln\left(1 + \tfrac{3}{x}\right) = \dfrac{2\ln\left(1 + \frac{3}{x}\right)}{1/x}$, type $\dfrac{0}{0}$.
+- **L'Hôpital's Rule on $\ln y$:**
+  $$\lim_{x \to \infty} \ln y = \lim_{x \to \infty} \frac{2 \cdot \dfrac{-3/x^2}{1 + 3/x}}{-1/x^2} = \lim_{x \to \infty} \frac{6}{1 + 3/x} = 6$$
+- **Exponentiate:** $\displaystyle\lim_{x \to \infty} \left(1 + \frac{3}{x}\right)^{2x} = e^6 \approx 403.4$
+- **Check:** at $x = 10{,}000$ the power is $1.0003^{20000} \approx 403.07$ — close to $e^6$ and still rising ✓
+
+**Example D (powers of type $0^0$ and $\infty^0$).** Find (i) $\displaystyle\lim_{x \to 0^+} x^{\sin x}$ and (ii) $\displaystyle\lim_{x \to \infty} (1 + x)^{1/\ln x}$.
+- **(i) Type $0^0$:** $\ln y = \sin x \ln x = \dfrac{\ln x}{\csc x}$, type $\dfrac{-\infty}{\infty}$. Then
+  $$\lim_{x \to 0^+} \frac{1/x}{-\csc x\cot x} = \lim_{x \to 0^+} \left(-\frac{\sin x}{x} \cdot \tan x\right) = -1 \cdot 0 = 0, \quad\text{so}\quad \lim_{x \to 0^+} x^{\sin x} = e^0 = 1.$$
+- **(ii) Type $\infty^0$:** $\ln y = \dfrac{\ln(1 + x)}{\ln x}$, type $\dfrac{\infty}{\infty}$. Then
+  $$\lim_{x \to \infty} \frac{1/(1 + x)}{1/x} = \lim_{x \to \infty} \frac{x}{1 + x} = 1, \quad\text{so}\quad \lim_{x \to \infty} (1 + x)^{1/\ln x} = e^1 = e.$$
+- **Check:** $0.001^{\sin 0.001} \approx 0.9931$ (near $1$) and $(1 + 10^6)^{1/\ln 10^6} \approx 2.71828$ (near $e$) ✓. A form like $\infty^0$ does not have to equal $1$.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Treating a form as a number.** $1^\infty$ is not $1$ (Example C gives $e^6$), $0 \cdot \infty$ is not $0$, and $\infty - \infty$ is not $0$ (Example B gives $\tfrac{1}{2}$).
+- **Using L'Hôpital's Rule on a product or difference directly.** The rule applies only to quotients of type $\tfrac{0}{0}$ or $\tfrac{\infty}{\infty}$. Rewrite first.
+- **Forgetting to exponentiate.** For powers, $\lim \ln y = L$ means $\lim y = e^L$.
+- **Calling $0^\infty$ indeterminate.** A base near $0$ raised to a huge power is near $0$: $0^\infty$ gives $0$ (Stewart notes it "is not indeterminate").
+- **Choosing the harder rewrite.** $\dfrac{x}{1/\ln x}$ makes the derivatives worse; put $\ln x$ (or the factor with the simpler derivative) in the numerator.
+[/box]
+
+Section 4. **Practice**
+
+Name the indeterminate form, then evaluate the limit.
+(a) $\displaystyle\lim_{x \to 0^+} x(\ln x)^2$
+(b) $\displaystyle\lim_{x \to \infty} x\left(e^{1/x} - 1\right)$
+(c) $\displaystyle\lim_{x \to 0^+} \left(\cot x - \frac{1}{x}\right)$
+(d) $\displaystyle\lim_{x \to \infty} \left(\sqrt{x^2 + 6x} - x\right)$
+(e) $\displaystyle\lim_{x \to 0} (1 - 2x)^{1/x}$
+(f) $\displaystyle\lim_{x \to \infty} (e^x + x)^{1/x}$
+(g) $\displaystyle\lim_{x \to 0^+} (2x)^{\tan x}$
+(h) An account pays $5\%$ interest per year compounded $n$ times a year,
+  so \$1000 grows to $A(n) = 1000(1 + 0.05/n)^{10n}$ after $10$ years. Find $\displaystyle\lim_{n \to \infty} A(n)$ (continuous compounding), to the nearest cent.
+
+Answer Key
+
+4. (a) Type $0 \cdot \infty$. $x(\ln x)^2 = \dfrac{(\ln x)^2}{1/x}$, type $\dfrac{\infty}{\infty}$: $\displaystyle\lim_{x \to 0^+} \frac{2\ln x \cdot \frac{1}{x}}{-1/x^2} = \lim_{x \to 0^+} (-2x\ln x)$. Again $0 \cdot \infty$: $-2\dfrac{\ln x}{1/x} \to -2 \cdot \dfrac{1/x}{-1/x^2} = 2x \to 0$. **Answer:** $0$
+  (b) Type $\infty \cdot 0$. $x\left(e^{1/x} - 1\right) = \dfrac{e^{1/x} - 1}{1/x}$, type $\dfrac{0}{0}$: $\displaystyle\lim_{x \to \infty} \frac{e^{1/x}\left(-1/x^2\right)}{-1/x^2} = \lim_{x \to \infty} e^{1/x} = e^0$. **Answer:** $1$
+  (c) Type $\infty - \infty$. $\cot x - \dfrac{1}{x} = \dfrac{x\cos x - \sin x}{x\sin x}$, type $\dfrac{0}{0}$. First derivative quotient: $\dfrac{\cos x - x\sin x - \cos x}{\sin x + x\cos x} = \dfrac{-x\sin x}{\sin x + x\cos x}$, still $\dfrac{0}{0}$. Second: $\dfrac{-\sin x - x\cos x}{2\cos x - x\sin x} \to \dfrac{0}{2}$. **Answer:** $0$
+  (d) Type $\infty - \infty$. Rationalize: $\dfrac{(x^2 + 6x) - x^2}{\sqrt{x^2 + 6x} + x} = \dfrac{6x}{\sqrt{x^2 + 6x} + x} = \dfrac{6}{\sqrt{1 + 6/x} + 1} \to \dfrac{6}{2}$. **Answer:** $3$
+  (e) Type $1^\infty$. $\ln y = \dfrac{\ln(1 - 2x)}{x}$, type $\dfrac{0}{0}$: $\displaystyle\lim_{x \to 0} \frac{-2/(1 - 2x)}{1} = -2$. **Answer:** $e^{-2} \approx 0.1353$
+  (f) Type $\infty^0$. $\ln y = \dfrac{\ln(e^x + x)}{x}$, type $\dfrac{\infty}{\infty}$: $\displaystyle\lim_{x \to \infty} \frac{e^x + 1}{e^x + x}$, again $\dfrac{\infty}{\infty}$, $= \displaystyle\lim_{x \to \infty} \frac{e^x}{e^x + 1} = \lim_{x \to \infty} \frac{1}{1 + e^{-x}} = 1$. **Answer:** $e^1 = e$
+  (g) Type $0^0$. $\ln y = \tan x\ln(2x) = \dfrac{\ln 2x}{\cot x}$, type $\dfrac{-\infty}{\infty}$: $\displaystyle\lim_{x \to 0^+} \frac{1/x}{-\csc^2 x} = \lim_{x \to 0^+} \left(-\frac{\sin x}{x} \cdot \sin x\right) = -1 \cdot 0 = 0$. **Answer:** $e^0 = 1$
+  (h) Type $1^\infty$. $\ln\dfrac{A}{1000} = 10n\ln\left(1 + \dfrac{0.05}{n}\right) = \dfrac{10\ln(1 + 0.05/n)}{1/n}$, type $\dfrac{0}{0}$: $\displaystyle\lim_{n \to \infty} \frac{10 \cdot \frac{-0.05/n^2}{1 + 0.05/n}}{-1/n^2} = \lim_{n \to \infty} \frac{0.5}{1 + 0.05/n} = 0.5$. So $A(n) \to 1000e^{0.5}$. **Answer:** about \$1648.72

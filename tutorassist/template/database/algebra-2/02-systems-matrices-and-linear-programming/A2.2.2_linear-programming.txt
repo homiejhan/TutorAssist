@@ -1,0 +1,108 @@
+A2.2.2 — Linear Programming
+Algebra II · Unit 2: Systems, Matrices, and Linear Programming · Foerster-AT §4-11 · Blitzer-PC §7.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.2.2, map: algebra-2, unit: 2, title: Linear Programming, sources: Foerster-AT §4-11 (pp. 157–161); Blitzer-PC §7.6 (pp. 867–871), standards: TEKS 2A.3E; TEKS 2A.3F; TEKS 2A.3G, prereqs: A1.6.7, next: A2.2.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Linear programming** (Foerster) is the process of finding the pair of values of two variables that makes a third, linear quantity as large or as small as possible, when the pair is restricted by linear inequalities. The quantity to maximize or minimize is the **objective function** (Blitzer), such as $d = 15t + 10a$. The inequalities are the **constraints**; their common solution region is the **feasible region** — ordered pairs in it are "feasible," i.e. permissible. The corners of the feasible region are its **vertices** (Blitzer: *corner points*), and the feasible point that gives the best value of the objective function is the **optimum point** (Foerster, from the Latin for "best"). A region that stretches off to infinity is **unbounded**.
+[/box]
+
+[box: Key idea]
+Fixing the objective function at a value $c$, say $15t + 10a = c$, gives a line; different values of $c$ give **parallel lines** (same slope, different intercept). As $c$ grows the line slides across the plane, so the largest (or smallest) feasible $c$ belongs to the *last* feasible point the sliding line touches — and that is always a corner of the region (Foerster's sliding-line argument; Blitzer: the line with the greatest intercept that still meets the region passes through a vertex). Hence the **vertex principle**: if the objective function has a maximum or minimum over the feasible region, it occurs at a vertex (and if two vertices tie, at every point of the edge between them).
+(1) **Define variables** for the two quantities you control and write the **objective function**.
+(2) **Write the constraints** — one inequality per restriction, plus $x \ge 0$ and $y \ge 0$ when negatives make no sense. "At most" is $\le$, "at least" is $\ge$.
+(3) **Graph the feasible region** and find every **vertex**: each is the intersection of two boundary lines (read it off, or solve the $2 \times 2$ system).
+(4) **Evaluate** the objective function at every vertex. The largest value is the maximum, the smallest the minimum. Answer the question in words, with units.
+If the region is **unbounded**, a maximum (or a minimum) may not exist — the objective can grow without limit along the open side; check which direction the sliding line is heading.
+[/box]
+
+[box gold: Check every vertex — the "obvious" one is often wrong]
+The best point is not necessarily where $x$ or $y$ is largest. Which vertex wins depends on the slope of the objective line, so change the objective and the answer can jump to a different corner. Always compute all of them.
+[/box]
+
+[box gray: Connections]
+Builds on A1.6.7 Systems of Linear Inequalities (graphing the feasible region) and A1.6.3 solving $2 \times 2$ systems for the vertices. Leads to A2.2.3 Matrices and, beyond this course, to the simplex method and optimization in calculus.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (maximize over a bounded region).** Find the maximum of $P = 3x + 4y$ subject to $x \ge 0$, $y \ge 0$, $x + y \le 6$, $x + 3y \le 12$.
+- **Graph the region:** the boundary lines $x + y = 6$ and $x + 3y = 12$ cross where $x + 3y - (x + y) = 12 - 6$, i.e. $2y = 6$, $y = 3$, $x = 3$. With the axes, the region is the quadrilateral below.
+
+[graph]
+x: -1 to 8
+y: -1 to 6
+size: small
+y = 6 - x [gray, dashed]
+y = (12 - x)/3 [gray, dashed]
+polygon A(0, 0) B(6, 0) C(3, 3) D(0, 4)
+[/graph]
+
+- **Vertices:** $A(0, 0)$, $B(6, 0)$, $C(3, 3)$, $D(0, 4)$.
+- **Evaluate $P = 3x + 4y$:**
+
+| Vertex | $(0, 0)$ | $(6, 0)$ | $(3, 3)$ | $(0, 4)$ |
+| $P$ | $0$ | $18$ | $21$ | $16$ |
+
+- **Answer:** the maximum is $P = 21$, at $(3, 3)$.
+- **Check:** $(3, 3)$ is feasible: $3 + 3 \le 6$ ✓, $3 + 9 \le 12$ ✓. The objective line $3x + 4y = 21$ passes through $C$, and any larger $c$ would put the line beyond the region ✓
+
+**Example B (minimize over an unbounded region).** Minimize $C = 4x + 5y$ subject to $x + y \ge 5$, $x + 2y \ge 8$, $x \ge 0$, $y \ge 0$.
+- **Region:** above both lines, in the first quadrant — it is unbounded (it continues up and to the right forever).
+- **Vertices:** $(0, 5)$ on the $y$-axis; $(8, 0)$ on the $x$-axis; and the crossing of $x + y = 5$ with $x + 2y = 8$: subtracting, $y = 3$ and $x = 2$, so $(2, 3)$.
+- **Evaluate:** $C(0, 5) = 25$; $C(2, 3) = 8 + 15 = 23$; $C(8, 0) = 32$.
+- **Answer:** the minimum is $C = 23$ at $(2, 3)$. There is **no maximum**: moving up the unbounded region ($x = 0$, $y$ large) makes $C$ as large as you like.
+- **Check:** $(2, 3)$ satisfies $2 + 3 \ge 5$ ✓ and $2 + 6 \ge 8$ ✓; the line $4x + 5y = 23$ touches the region only at $(2, 3)$, since $C(0, 5) = 25 > 23$ and $C(8, 0) = 32 > 23$ ✓
+
+**Example C (a word problem from scratch).** A bakery makes muffins and scones by the dozen. A dozen muffins uses $2$ cups of flour and $1$ cup of sugar; a dozen scones uses $3$ cups of flour and $1$ cup of sugar. The bakery has $24$ cups of flour and $10$ cups of sugar. The profit is $\$5$ per dozen muffins and $\$6$ per dozen scones. How many dozens of each should it bake to maximize profit?
+- **Variables and objective:** $x$ = dozens of muffins, $y$ = dozens of scones. Maximize $P = 5x + 6y$.
+- **Constraints:** flour $2x + 3y \le 24$; sugar $x + y \le 10$; $x \ge 0$, $y \ge 0$.
+- **Vertices:** $(0, 0)$; $(10, 0)$ (sugar line meets the $x$-axis; check flour: $20 \le 24$ ✓); $(0, 8)$ (flour line meets the $y$-axis; sugar $8 \le 10$ ✓); and the crossing of $2x + 3y = 24$ with $x + y = 10$: from the second $x = 10 - y$, so $20 - 2y + 3y = 24$, $y = 4$, $x = 6$: $(6, 4)$.
+- **Evaluate:** $P(0, 0) = 0$; $P(10, 0) = 50$; $P(6, 4) = 30 + 24 = 54$; $P(0, 8) = 48$.
+- **Answer:** $6$ dozen muffins and $4$ dozen scones, for a maximum profit of $\$54$.
+- **Check the resources:** flour $2(6) + 3(4) = 24$ ✓ (all used); sugar $6 + 4 = 10$ ✓ (all used).
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Evaluating at the wrong points.** Only the vertices matter — not the intercepts of each line separately, and not points on lines that are not edges of the region. Check that each candidate satisfies *every* constraint.
+- **Missing a vertex.** Sketch the region and walk around its boundary; each change of direction is a vertex. The intersection of two constraint lines is a vertex only if it lies inside all the other constraints.
+- **Flipping "at most" and "at least."** "No more than $50$" is $t + a \le 50$; "at least $12$ teachers" is $t \ge 12$; "at least half as many teachers as aides" is $t \ge \frac{1}{2}a$.
+- **Forgetting $x \ge 0$ and $y \ge 0$.** Without them the region is usually unbounded and the "minimum" runs off to negative infinity.
+- **Reporting only the value.** The answer to a word problem is the optimum *point* (how many of each) *and* the optimum value, in context.
+[/box]
+
+Section 4. **Practice**
+
+For each problem give the optimum point and the optimum value.
+(a) A feasible region has vertices $(0, 0)$, $(5, 0)$, $(4, 3)$ and $(0, 4)$. Find the maximum and the minimum of $z = 2x + 3y$ over it.
+(b) Graph the feasible region for $x \ge 0$, $y \ge 0$, $2x + y \le 8$, $x + y \le 5$, and list its vertices.
+(c) Maximize $P = 4x + 3y$ over the region in part (b).
+(d) Maximize $Q = x + 2y$ over the region in part (b). Does the same vertex win as in part (c)?
+(e) Minimize $C = 3x + 2y$ subject to $x + y \ge 4$, $3x + y \ge 6$, $x \ge 0$, $y \ge 0$.
+(f) A farmer has $100$ acres for corn and soybeans. Corn costs $\$120$ per acre to plant and soybeans $\$80$ per acre, and the planting budget is $\$9600$. Corn earns $\$200$ per acre and soybeans $\$150$ per acre. How many acres of each maximize earnings?
+(g) A dietitian mixes two foods. Each unit of food A costs $\$2$ and provides $3$ g of protein and $2$ g of fiber; each unit of food B costs $\$3$ and provides $2$ g of protein and $4$ g of fiber. A meal needs at least $12$ g of protein and at least $16$ g of fiber. How many units of each food make the cheapest meal, and what does it cost?
+(h) Over the region in part (b), evaluate $R = 2x + 2y$ at the vertices. What do you notice, and what does it mean about where $R$ reaches its maximum?
+
+Answer Key
+
+4. (a) $z(0, 0) = 0$; $z(5, 0) = 10$; $z(4, 3) = 8 + 9 = 17$; $z(0, 4) = 12$. **Maximum** $17$ at $(4, 3)$; **minimum** $0$ at $(0, 0)$.
+  (b) The lines $2x + y = 8$ and $x + y = 5$ meet where $x = 3$, $y = 2$. Vertices: $(0, 0)$, $(4, 0)$ (from $2x + y = 8$ on the $x$-axis; $4 \le 5$ ✓), $(3, 2)$, and $(0, 5)$ (from $x + y = 5$ on the $y$-axis; $5 \le 8$ ✓).
+
+[graph]
+x: -1 to 6
+y: -1 to 9
+size: small
+y = 8 - 2x [gray, dashed]
+y = 5 - x [gray, dashed]
+polygon A(0, 0) B(4, 0) C(3, 2) D(0, 5)
+[/graph]
+
+  (c) $P(0, 0) = 0$; $P(4, 0) = 16$; $P(3, 2) = 12 + 6 = 18$; $P(0, 5) = 15$. **Maximum** $18$ at $(3, 2)$.
+  (d) $Q(0, 0) = 0$; $Q(4, 0) = 4$; $Q(3, 2) = 7$; $Q(0, 5) = 10$. **Maximum** $10$ at $(0, 5)$ — a different vertex, because the objective line has a different slope.
+  (e) Region above both lines in the first quadrant (unbounded). Vertices: $(0, 6)$, $(4, 0)$, and $x + y = 4$ with $3x + y = 6$: $2x = 2$, $x = 1$, $y = 3$, so $(1, 3)$. $C(0, 6) = 12$; $C(1, 3) = 9$; $C(4, 0) = 12$. **Minimum** $9$ at $(1, 3)$.
+  (f) $x$ acres of corn, $y$ of soybeans. Maximize $E = 200x + 150y$ subject to $x + y \le 100$, $120x + 80y \le 9600$ (i.e. $3x + 2y \le 240$), $x, y \ge 0$. Vertices: $(0, 0)$; $(80, 0)$; $(0, 100)$; and $x + y = 100$ with $3x + 2y = 240$: $x = 40$, $y = 60$. $E$: $0$; $16{,}000$; $15{,}000$; $8000 + 9000 = 17{,}000$. **Answer:** $40$ acres of corn and $60$ of soybeans, earning $\$17{,}000$. Check the budget: $4800 + 4800 = 9600$ ✓
+  (g) $x$ units of A, $y$ of B. Minimize $C = 2x + 3y$ subject to $3x + 2y \ge 12$, $2x + 4y \ge 16$ (i.e. $x + 2y \ge 8$), $x, y \ge 0$. Vertices: $(0, 6)$, $(8, 0)$, and $3x + 2y = 12$ with $x + 2y = 8$: $2x = 4$, $x = 2$, $y = 3$. $C(0, 6) = 18$; $C(2, 3) = 13$; $C(8, 0) = 16$. **Answer:** $2$ units of A and $3$ units of B, costing $\$13$. Check: protein $6 + 6 = 12$ ✓, fiber $4 + 12 = 16$ ✓
+  (h) $R(0, 0) = 0$; $R(4, 0) = 8$; $R(3, 2) = 10$; $R(0, 5) = 10$. Two vertices tie at $10$. Since $R = 2(x + y)$, its level line $x + y = 5$ *is* the edge from $(3, 2)$ to $(0, 5)$, so $R$ reaches its maximum $10$ at every point of that edge — infinitely many optimum points.

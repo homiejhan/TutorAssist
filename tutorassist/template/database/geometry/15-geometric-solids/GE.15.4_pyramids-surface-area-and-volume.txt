@@ -1,0 +1,156 @@
+GE.15.4 — Pyramids: Surface Area and Volume
+Geometry · Unit 15: Geometric Solids · Jacobs-Geo Ch. 15 L. 5 · Kiselev-II Ch. 2 Sec. 1–2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.15.4, map: geometry, unit: 15, title: Pyramids Surface Area and Volume, sources: Jacobs-Geo Ch. 15 L. 5 (pp. 647–653) Theorem 80 and the frustum exercises; Kiselev-II Ch. 2 Sec. 1 §54–55 and §58 and §60 (pp. 31–36); Kiselev-II Ch. 2 Sec. 2 §67–68 (pp. 46–49) and Exercise 108, standards: SAT S16 Area and volume; TEKS G.11C; TEKS G.11D; CCSS G-GMD.1; CCSS G-GMD.3, prereqs: GE.15.3; GE.8.4, next: GE.15.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **pyramid** is the solid made up of all segments that connect a point $P$ (the **apex**) to the points of a polygonal region (the **base**) in a plane not containing $P$ (Jacobs-Geo). Its other faces, the **lateral faces**, are triangles, and they meet along the **lateral edges**. The **altitude** is the perpendicular segment from the apex to the plane of the base, and also its length $h$; it can lie inside the pyramid, outside it, or be a lateral edge.
+
+A pyramid is **regular** if its base is a regular polygon and its altitude passes through the center of the base. Then its lateral edges are equal and its lateral faces are congruent isosceles triangles (Kiselev-II §54). The altitude of one lateral face, from the apex to the midpoint of a base edge, is the **slant height** $\ell$ (Kiselev-II calls it the *apothem of the pyramid*; do not confuse it with the apothem $a$ of the base polygon, GE.13.2).
+
+A **frustum** of a pyramid is the part between the base and a cross section parallel to the base (Jacobs-Geo; Kiselev-II §55). Its two parallel faces are its **bases**, and the distance between them is its altitude.
+[/box]
+
+[box: Key idea]
+(1) **Lateral area.** A regular pyramid with $n$ base edges of length $s$ has $n$ congruent triangles, each of area $\tfrac{1}{2}s\ell$. Their sum is $\tfrac{1}{2}(ns)\ell$, and $ns$ is the perimeter $p$ of the base. Kiselev-II §60: *The lateral surface area of a regular pyramid is equal to the product of an apothem and the semiperimeter of the base.*
+$$L = \tfrac{1}{2}p\ell \qquad T = L + B$$
+(2) **Right triangles inside.** The altitude $h$ meets the base at its center $O$. With the base apothem $a$ (center to the midpoint of an edge) and the base radius $r$ (center to a vertex):
+$$\ell^2 = h^2 + a^2 \qquad (\text{lateral edge})^2 = h^2 + r^2$$
+(3) **Volume.** A triangular prism can be cut into three pyramids with equal volumes (Cavalieri's Principle), one of which has the prism's base and altitude. So a pyramid holds one-third of the prism on its base.
+Jacobs-Geo **Theorem 80**: *The volume of any pyramid is one-third of the product of the area of its base and its altitude:*
+$$V = \tfrac{1}{3}Bh$$
+(4) **Parallel cross sections** (Kiselev-II §58). A plane parallel to the base at distance $d$ from the apex divides the lateral edges and the altitude proportionally, and the cross section is similar to the base with ratio $\tfrac{d}{h}$. Its area is $B\left(\tfrac{d}{h}\right)^2$.
+(5) **Frustums.** Subtract the small pyramid cut off at the top from the whole pyramid. For bases of areas $B_1$ and $B_2$ and altitude $h$ this always gives (Kiselev-II Exercise 108; Jacobs-Geo for square bases, $\tfrac{1}{3}(a^2 + ab + b^2)h$):
+$$V = \tfrac{1}{3}h\left(B_1 + \sqrt{B_1 B_2} + B_2\right)$$
+The lateral faces of a regular frustum are congruent trapezoids, so $L = \tfrac{1}{2}(p_1 + p_2)\ell$ (Kiselev-II §60).
+[/box]
+
+[solid]
+size: 1.6in
+pyramid base square 6 height 4
+label height $h$
+label slant $\ell$
+right angle at base
+[/solid]
+
+[solid]
+size: 1.6in
+pyramid base square 6 height 4
+cross section at height 2 [label: $d = \tfrac{h}{2}$]
+[/solid]
+
+Left: a regular square pyramid with its altitude $h$ and slant height $\ell$. Right: halfway up ($d = \tfrac{1}{2}h$ from the apex) the cross section is a square with half the side and $\tfrac{1}{4}$ the area of the base.
+
+[box gold: Slant height for area, altitude for volume]
+$L = \tfrac{1}{2}p\ell$ uses the slant height, measured along a face. $V = \tfrac{1}{3}Bh$ uses the altitude, measured straight down to the base. They are different lengths — find the one you need with $\ell^2 = h^2 + a^2$.
+[/box]
+
+[box gray: Connections]
+Builds on GE.15.3 Volumes of Prisms and Cavalieri's Principle and GE.8.4 The Pythagorean Theorem; the base areas come from Unit 8 and GE.13.2 Regular Polygons.
+Leads to GE.15.6 Cones (a cone is the circular counterpart of a pyramid: $L = \pi r\ell$, $V = \tfrac{1}{3}\pi r^2 h$) and GE.15.9 Similar Solids, where the cut-off top pyramid is similar to the whole.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a regular square pyramid).** A regular square pyramid has base edges of 10 ft and an altitude of 12 ft. Find its slant height, total area and volume.
+- **Slant height:** the base apothem is half an edge, $a = 5$, so $\ell = \sqrt{12^2 + 5^2} = \sqrt{169} = 13$ ft.
+- **Lateral area:** $p = 4 \cdot 10 = 40$, so $L = \tfrac{1}{2}(40)(13) = 260$ ft².
+- **Total area:** $B = 10^2 = 100$, so $T = 260 + 100 = 360$ ft².
+- **Volume (Theorem 80):** $V = \tfrac{1}{3}(100)(12) = 400$ ft³.
+- **Check:** one triangular face is $\tfrac{1}{2}(10)(13) = 65$ ft², and $4 \cdot 65 = 260$ ✓.
+
+**Example B (a regular hexagonal pyramid).** A regular hexagonal pyramid has base edges of 6 cm and lateral edges of 10 cm. Find its altitude and its volume.
+
+[solid]
+size: 1.5in
+pyramid base regular 6 side 6 height 8
+label edge AG 10
+label edge AB 6
+[/solid]
+
+- **Base radius:** a regular hexagon is six equilateral triangles, so its radius equals its edge: $r = 6$.
+- **Altitude:** $h = \sqrt{10^2 - 6^2} = \sqrt{64} = 8$ cm.
+- **Base area:** $B = 6 \cdot \tfrac{\sqrt{3}}{4}(6)^2 = 54\sqrt{3}$ cm².
+- **Volume:** $V = \tfrac{1}{3}(54\sqrt{3})(8) = 144\sqrt{3} \approx 249.4$ cm³.
+- **Check:** find the slant height two ways. From the face: $\ell = \sqrt{10^2 - 3^2} = \sqrt{91}$. From the inside: $a = 3\sqrt{3}$, so $\ell = \sqrt{8^2 + 27} = \sqrt{91}$ ✓ — the two right triangles agree.
+
+**Example C (a parallel cross section).** A pyramid has a base of area 180 cm² and an altitude of 15 cm. A plane parallel to the base, 10 cm above it, cuts the pyramid. Find the area of the cross section and the volume of the small pyramid above it.
+- **Distance from the apex:** $d = 15 - 10 = 5$ cm, so the ratio is $\tfrac{d}{h} = \tfrac{5}{15} = \tfrac{1}{3}$.
+- **Area (Kiselev-II §58):** $180\left(\tfrac{1}{3}\right)^2 = 20$ cm².
+- **Small pyramid:** $V = \tfrac{1}{3}(20)(5) = 33\tfrac{1}{3}$ cm³.
+- **Check:** the whole pyramid holds $\tfrac{1}{3}(180)(15) = 900$ cm³, and the small one is similar with ratio $\tfrac{1}{3}$, so it should hold $\left(\tfrac{1}{3}\right)^3 \cdot 900 = 33\tfrac{1}{3}$ ✓ (GE.15.9).
+
+**Example D (a frustum).** A planter is a frustum of a regular square pyramid: the bottom is 8 in square, the top is 4 in square, and it is 6 in tall. Find its volume and its lateral area.
+
+[figure]
+size: 1.5in
+labels: off
+point P1 (0, 0) [hidden]
+point P2 (3.064, 2.571) [hidden]
+segment P1 P2 [nodots, dashed]
+point P3 (11.064, 2.571) [hidden]
+segment P3 P2 [nodots, dashed]
+point P4 (8, 0) [hidden]
+segment P4 P3 [nodots]
+segment P1 P4 [nodots]
+point P5 (2.766, 6.643) [hidden]
+point P6 (6.766, 6.643) [hidden]
+segment P5 P6 [nodots]
+point P7 (8.298, 7.928) [hidden]
+segment P6 P7 [nodots]
+point P8 (4.298, 7.928) [hidden]
+segment P7 P8 [nodots]
+segment P5 P8 [nodots]
+segment P4 P6 [nodots]
+segment P1 P5 [nodots]
+segment P3 P7 [nodots]
+segment P2 P8 [nodots, dashed]
+point P9 (5.532, 1.286) [hidden]
+point P10 (5.532, 7.286) [hidden]
+segment P9 P10 [nodots, dashed, gray]
+text (4, -0.6) $8$
+text (4.766, 7.143) $4$
+text (5.932, 4.286) $6$
+[/figure]
+
+- **Frustum formula:** $B_1 = 64$, $B_2 = 16$, $\sqrt{B_1 B_2} = 32$, so $V = \tfrac{1}{3}(6)(64 + 32 + 16) = 224$ in³.
+- **Slant height of a trapezoid face:** the face rises 6 in while moving in $\tfrac{8 - 4}{2} = 2$ in, so $\ell = \sqrt{6^2 + 2^2} = 2\sqrt{10}$ in.
+- **Lateral area:** $L = \tfrac{1}{2}(32 + 16)(2\sqrt{10}) = 48\sqrt{10} \approx 151.8$ in².
+- **Check (subtraction):** the top is half the bottom, so the whole pyramid is $2 \cdot 6 = 12$ in tall: $\tfrac{1}{3}(64)(12) - \tfrac{1}{3}(16)(6) = 256 - 32 = 224$ in³ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the slant height for the volume (or the altitude for the area).** $V = \tfrac{1}{3}Bh$ needs the altitude; $L = \tfrac{1}{2}p\ell$ needs the slant height. In Example A they are 12 and 13.
+- **Forgetting the $\tfrac{1}{3}$.** $Bh$ is the prism on the same base; the pyramid is a third of it.
+- **Mixing up the two apothems.** The base apothem $a$ lies in the base; the slant height $\ell$ (Kiselev's apothem of the pyramid) lies on a face. They are the legs and hypotenuse of $\ell^2 = h^2 + a^2$.
+- **Scaling a cross section by $\tfrac{d}{h}$ instead of $\left(\tfrac{d}{h}\right)^2$.** Lengths shrink by the ratio, areas by its square: halfway up, the area is $\tfrac{1}{4}$ of the base, not $\tfrac{1}{2}$.
+- **Averaging the bases of a frustum.** $\tfrac{1}{2}(B_1 + B_2)h$ is too big; subtract two pyramids instead.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers, and decimals to the nearest tenth where asked.
+(a) A regular square pyramid has base edges of 8 m and a slant height of 5 m. Find its lateral area, total area and altitude.
+(b) A pyramid has a 6 in by 4 in rectangular base and an altitude of 9 in. Find its volume.
+(c) A regular square pyramid has base edges of 16 cm and an altitude of 15 cm. Find its slant height and its total area.
+(d) A pyramid has a base that is a right triangle with legs 9 ft and 12 ft, and its volume is 270 ft³. Find its altitude.
+(e) A regular tetrahedron has all six edges 6 cm long. Find its total area, its altitude and its volume (exact, and the volume to the nearest tenth).
+(f) A pyramid has an altitude of 12 and a base of area 72. Find the area of the cross section made by a plane parallel to the base and 4 units above it.
+(g) A frustum of a regular square pyramid has bases with edges 6 and 3 and an altitude of 4. Find its volume.
+(h) A glass entrance hall is a regular square pyramid 30 m on each side of its base and 20 m tall. How many square meters of glass cover its four faces?
+
+Answer Key
+
+4. (a) $p = 32$, so $L = \tfrac{1}{2}(32)(5) = 80$ m²; $T = 80 + 8^2 = 144$ m². Altitude: $a = 4$, so $h = \sqrt{5^2 - 4^2} = 3$ m.
+  (b) $V = \tfrac{1}{3}(6 \cdot 4)(9) = 72$ in³.
+  (c) $a = 8$, so $\ell = \sqrt{15^2 + 8^2} = \sqrt{289} = 17$ cm. $L = \tfrac{1}{2}(64)(17) = 544$ cm². **Answer:** $T = 544 + 256 = 800$ cm².
+  (d) $B = \tfrac{1}{2}(9)(12) = 54$ ft². From $\tfrac{1}{3}(54)h = 270$: $18h = 270$, so $h = 15$ ft.
+  (e) Each face is equilateral: $\tfrac{\sqrt{3}}{4}(6)^2 = 9\sqrt{3}$, so $T = 4(9\sqrt{3}) = 36\sqrt{3}$ cm². The altitude meets the base at its center, whose distance to a vertex is $r = \tfrac{6}{\sqrt{3}} = 2\sqrt{3}$:
+    $$h = \sqrt{6^2 - (2\sqrt{3})^2} = \sqrt{24} = 2\sqrt{6} \text{ cm}$$
+    **Answer:** $V = \tfrac{1}{3}(9\sqrt{3})(2\sqrt{6}) = 6\sqrt{18} = 18\sqrt{2} \approx 25.5$ cm³.
+  (f) The plane is $12 - 4 = 8$ units from the apex, so the ratio is $\tfrac{8}{12} = \tfrac{2}{3}$ and the area is $72\left(\tfrac{2}{3}\right)^2 = 32$ square units.
+  (g) $B_1 = 36$, $B_2 = 9$, $\sqrt{36 \cdot 9} = 18$: $V = \tfrac{1}{3}(4)(36 + 18 + 9) = 84$. Check: the whole pyramid is 8 tall, and $\tfrac{1}{3}(36)(8) - \tfrac{1}{3}(9)(4) = 96 - 12 = 84$ ✓.
+  (h) The glass is the lateral area. $a = 15$, so $\ell = \sqrt{20^2 + 15^2} = 25$ m. **Answer:** $L = \tfrac{1}{2}(4 \cdot 30)(25) = 1{,}500$ m².

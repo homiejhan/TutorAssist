@@ -1,0 +1,118 @@
+CA.9.8 — Area Between Two Polar Curves
+Calculus BC · Unit 9: Parametric Equations, Polar Coordinates and Vector-Valued Functions · Demana-Calc §11.3 · Stewart-ET §10.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.9.8, map: calculus-bc, unit: 9, title: Area Between Two Polar Curves, sources: Demana-Calc §11.3 Area Between Polar Curves (p. 561); Stewart-ET §10.4 Area; Example 3 (pp. 696–697), standards: AP Calculus BC CED 9.9 Finding the Area of the Region Bounded by Two Polar Curves, prereqs: CA.9.7, next: CA.10.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+For a region between two polar curves, the **outer curve** $r_2 = r_2(\theta)$ is the one farther from the pole and the **inner curve** $r_1 = r_1(\theta)$ the one nearer, along each ray from the pole through the region. The curves meet at **points of intersection**; the $\theta$-values there are the **intersection angles** that become the limits of integration.
+A region can be **inside one curve and outside the other**, or **inside both** (shared by both curves) — in the second case the boundary may switch from one curve to the other partway around.
+[/box]
+
+[box: Key idea]
+**Subtract areas, as in CA.8.4.** Over one interval of angles, the area out to the outer curve minus the area out to the inner curve is the area between them.
+**Area Between Polar Curves** (Demana): the area of the region between $r_1(\theta)$ and $r_2(\theta)$ for $\alpha \le \theta \le \beta$ is
+  $$A = \int_\alpha^\beta \frac{1}{2}r_2^2\,d\theta - \int_\alpha^\beta \frac{1}{2}r_1^2\,d\theta = \int_\alpha^\beta \frac{1}{2}\left(r_2^2 - r_1^2\right)d\theta.$$
+(1) **Sketch both curves** and shade the region.
+(2) **Find the intersections:** solve $r_1(\theta) = r_2(\theta)$. Stewart warns that this can miss points: check the pole separately (each curve may pass through it at a different $\theta$), and remember that one point has many polar names.
+(3) **Decide outer and inner** on each $\theta$-interval. For a region *inside both*, split the integral where the boundary changes curves.
+(4) **Integrate** (power-reducing identities; symmetry halves the work) or approximate with a calculator.
+[/box]
+
+[box gold: Square, then subtract — $r_2^2 - r_1^2$, not $(r_2 - r_1)^2$]
+Each curve sweeps its own sector area $\frac{1}{2}r^2\,d\theta$; the difference of those is $\frac{1}{2}(r_2^2 - r_1^2)\,d\theta$. The expression $(r_2 - r_1)^2$ is a different number and gives a wrong area.
+[/box]
+
+[box gray: Connections]
+Builds on CA.9.7 Area of a Polar Region and CA.8.4 Area Between Curves (Functions of x).
+Leads to CA.10.1 Sequences, the start of Unit 10, and, beyond AP, polar arc length ($\int\sqrt{r^2 + (dr/d\theta)^2}\,d\theta$, Stewart §10.4).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (inside one curve, outside the other).** Find the area inside the circle $r = 4\cos\theta$ and outside the circle $r = 2$.
+- **Intersections:** $4\cos\theta = 2$ gives $\cos\theta = \frac{1}{2}$, so $\theta = \pm\frac{\pi}{3}$.
+- **Outer and inner:** for $-\frac{\pi}{3} \le \theta \le \frac{\pi}{3}$, $4\cos\theta \ge 2$: outer $r_2 = 4\cos\theta$, inner $r_1 = 2$ (left graph).
+- **Integrate (symmetric about the $x$-axis, so double $0$ to $\frac{\pi}{3}$):**
+  $$A = 2\cdot\frac{1}{2}\int_0^{\pi/3}\left(16\cos^2\theta - 4\right)d\theta = \int_0^{\pi/3}\left(4 + 8\cos 2\theta\right)d\theta = \left[4\theta + 4\sin 2\theta\right]_0^{\pi/3}$$
+- **Answer:** $\frac{4\pi}{3} + 2\sqrt{3} \approx 7.653$
+- **Check (geometry):** the circles have radius $2$ and centers $2$ apart, so their overlap (lens) has area $2(2^2)\cos^{-1}\frac{1}{2} - 1\cdot\sqrt{12} = \frac{8\pi}{3} - 2\sqrt{3}$; the circle $r = 4\cos\theta$ minus the lens is $4\pi - \frac{8\pi}{3} + 2\sqrt{3} = \frac{4\pi}{3} + 2\sqrt{3}$ ✓
+
+**Example B (inside both: the boundary switches).** Find the area of the region inside both $r = 4\cos\theta$ and $r = 2$.
+- **Which curve bounds the region?** Along a ray at angle $\theta$, the region stops at the *nearer* curve. For $|\theta| \le \frac{\pi}{3}$ that is $r = 2$; for $\frac{\pi}{3} \le |\theta| \le \frac{\pi}{2}$ it is $r = 4\cos\theta$ (right graph).
+- **Split and use symmetry:**
+  $$A = 2\left[\frac{1}{2}\int_0^{\pi/3} 2^2\,d\theta + \frac{1}{2}\int_{\pi/3}^{\pi/2} 16\cos^2\theta\,d\theta\right] = 2\left[\frac{2\pi}{3} + \left(\frac{2\pi}{3} - \sqrt{3}\right)\right]$$
+- **Answer:** $\frac{8\pi}{3} - 2\sqrt{3} \approx 4.913$
+- **Check:** this is the lens from Example A's check, and Examples A and B together fill the circle $r = 4\cos\theta$: $7.653 + 4.913 = 12.566 = 4\pi$ ✓
+
+[graph]
+x: -2.5 to 4.5
+y: -3 to 3
+size: small
+title: Example A
+grid: polar
+polar r = 4cos(θ) for 0 <= θ <= pi [navy]
+polar r = 2 [red]
+polygon (1.000, -1.732) (1.187, -1.827) (1.382, -1.902) (1.584, -1.956) (1.791, -1.989) (2.000, -2.000) (2.209, -1.989) (2.416, -1.956) (2.618, -1.902) (2.813, -1.827) (3.000, -1.732) (3.176, -1.618) (3.338, -1.486) (3.486, -1.338) (3.618, -1.176) (3.732, -1.000) (3.827, -0.813) (3.902, -0.618) (3.956, -0.416) (3.989, -0.209) (4.000, 0.000) (3.989, 0.209) (3.956, 0.416) (3.902, 0.618) (3.827, 0.813) (3.732, 1.000) (3.618, 1.176) (3.486, 1.338) (3.338, 1.486) (3.176, 1.618) (3.000, 1.732) (2.813, 1.827) (2.618, 1.902) (2.416, 1.956) (2.209, 1.989) (2.000, 2.000) (1.791, 1.989) (1.584, 1.956) (1.382, 1.902) (1.187, 1.827) (1.000, 1.732) (1.118, 1.658) (1.231, 1.576) (1.338, 1.486) (1.439, 1.389) (1.532, 1.286) (1.618, 1.176) (1.696, 1.060) (1.766, 0.939) (1.827, 0.813) (1.879, 0.684) (1.923, 0.551) (1.956, 0.416) (1.981, 0.278) (1.995, 0.140) (2.000, 0.000) (1.995, -0.140) (1.981, -0.278) (1.956, -0.416) (1.923, -0.551) (1.879, -0.684) (1.827, -0.813) (1.766, -0.939) (1.696, -1.060) (1.618, -1.176) (1.532, -1.286) (1.439, -1.389) (1.338, -1.486) (1.231, -1.576) (1.118, -1.658) [orange]
+[/graph]
+
+[graph]
+x: -2.5 to 4.5
+y: -3 to 3
+size: small
+title: Example B
+grid: polar
+polar r = 4cos(θ) for 0 <= θ <= pi [navy]
+polar r = 2 [red]
+polygon (0.000, -0.000) (0.004, -0.131) (0.017, -0.261) (0.038, -0.390) (0.068, -0.518) (0.106, -0.643) (0.152, -0.765) (0.206, -0.885) (0.268, -1.000) (0.337, -1.111) (0.413, -1.218) (0.496, -1.319) (0.586, -1.414) (0.681, -1.504) (0.782, -1.587) (0.889, -1.663) (1.000, -1.732) (1.118, -1.658) (1.231, -1.576) (1.338, -1.486) (1.439, -1.389) (1.532, -1.286) (1.618, -1.176) (1.696, -1.060) (1.766, -0.939) (1.827, -0.813) (1.879, -0.684) (1.923, -0.551) (1.956, -0.416) (1.981, -0.278) (1.995, -0.140) (2.000, 0.000) (1.995, 0.140) (1.981, 0.278) (1.956, 0.416) (1.923, 0.551) (1.879, 0.684) (1.827, 0.813) (1.766, 0.939) (1.696, 1.060) (1.618, 1.176) (1.532, 1.286) (1.439, 1.389) (1.338, 1.486) (1.231, 1.576) (1.118, 1.658) (1.000, 1.732) (0.889, 1.663) (0.782, 1.587) (0.681, 1.504) (0.586, 1.414) (0.496, 1.319) (0.413, 1.218) (0.337, 1.111) (0.268, 1.000) (0.206, 0.885) (0.152, 0.765) (0.106, 0.643) (0.068, 0.518) (0.038, 0.390) (0.017, 0.261) (0.004, 0.131) (0.000, 0.000) [green]
+[/graph]
+
+**Example C (a cardioid and a circle).** Find the area inside the cardioid $r = 2 + 2\sin\theta$ and outside the circle $r = 3$.
+- **Intersections:** $2 + 2\sin\theta = 3$ gives $\sin\theta = \frac{1}{2}$, so $\theta = \frac{\pi}{6}$ and $\frac{5\pi}{6}$.
+- **Outer and inner:** between them $2 + 2\sin\theta \ge 3$, so the cardioid is outer (the shaded cap at the top).
+- **Square and subtract:** $(2 + 2\sin\theta)^2 - 9 = -3 + 8\sin\theta - 2\cos 2\theta$, using $4\sin^2\theta = 2 - 2\cos 2\theta$.
+  $$A = \frac{1}{2}\int_{\pi/6}^{5\pi/6}\left(-3 + 8\sin\theta - 2\cos 2\theta\right)d\theta = \frac{1}{2}\left[-3\theta - 8\cos\theta - \sin 2\theta\right]_{\pi/6}^{5\pi/6} = \frac{1}{2}\left(-2\pi + 8\sqrt{3} + \sqrt{3}\right)$$
+- **Answer:** $\frac{9\sqrt{3} - 2\pi}{2} \approx 4.653$
+- **Check:** fnInt of $\frac{1}{2}\left((2 + 2\sin\theta)^2 - 9\right)$ from $\frac{\pi}{6}$ to $\frac{5\pi}{6}$ gives $4.653$ ✓
+
+[graph]
+x: -4.5 to 4.5
+y: -3.5 to 4.5
+size: small
+grid: polar
+polar r = 2 + 2sin(θ) for 0 <= θ <= 2pi [navy]
+polar r = 3 [red]
+polygon (2.598, 1.500) (2.591, 1.683) (2.569, 1.867) (2.532, 2.051) (2.481, 2.234) (2.414, 2.414) (2.333, 2.591) (2.237, 2.762) (2.127, 2.927) (2.003, 3.084) (1.866, 3.232) (1.717, 3.370) (1.557, 3.496) (1.386, 3.610) (1.206, 3.711) (1.018, 3.798) (0.823, 3.870) (0.622, 3.926) (0.417, 3.967) (0.209, 3.992) (0.000, 4.000) (-0.209, 3.992) (-0.417, 3.967) (-0.622, 3.926) (-0.823, 3.870) (-1.018, 3.798) (-1.206, 3.711) (-1.386, 3.610) (-1.557, 3.496) (-1.717, 3.370) (-1.866, 3.232) (-2.003, 3.084) (-2.127, 2.927) (-2.237, 2.762) (-2.333, 2.591) (-2.414, 2.414) (-2.481, 2.234) (-2.532, 2.051) (-2.569, 1.867) (-2.591, 1.683) (-2.598, 1.500) (-2.487, 1.678) (-2.364, 1.847) (-2.229, 2.007) (-2.084, 2.158) (-1.928, 2.298) (-1.763, 2.427) (-1.590, 2.544) (-1.408, 2.649) (-1.220, 2.741) (-1.026, 2.819) (-0.827, 2.884) (-0.624, 2.934) (-0.418, 2.971) (-0.209, 2.993) (0.000, 3.000) (0.209, 2.993) (0.418, 2.971) (0.624, 2.934) (0.827, 2.884) (1.026, 2.819) (1.220, 2.741) (1.408, 2.649) (1.590, 2.544) (1.763, 2.427) (1.928, 2.298) (2.084, 2.158) (2.229, 2.007) (2.364, 1.847) (2.487, 1.678) [orange]
+[/graph]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **$(r_2 - r_1)^2$ instead of $r_2^2 - r_1^2$.** Square each radius first, then subtract (gold box).
+- **Outer and inner reversed.** A negative answer means the curves were swapped. Test one angle inside the interval to see which $r$ is larger.
+- **Missing an intersection at the pole.** Solving $r_1 = r_2$ finds only points where both curves have the *same* $\theta$; both may also pass through the pole at different angles.
+- **One integral for a region inside both curves.** When the nearer curve changes, split the integral at the intersection angle (Example B).
+- **Wrong limits for the region.** The limits are the intersection angles that bound *this* region — a sketch shows whether you need $\frac{\pi}{6}$ to $\frac{5\pi}{6}$ or the rest of the circle.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers where you can; otherwise approximate to three decimal places.
+(a) Find all points where the cardioids $r = 1 + \cos\theta$ and $r = 1 - \cos\theta$ meet, including any at the pole.
+(b) Find the area of the region inside both cardioids in (a).
+(c) Find the area inside $r = 2 + \cos\theta$ and outside $r = 2$.
+(d) For the limaçon $r = 1 + 2\cos\theta$, find the area inside the outer loop and outside the inner loop.
+(e) Find the area inside $r = 4\sin\theta$ and outside $r = 1 + \sin\theta$.
+(f) A student finds the area in (c) as $\frac{1}{2}\displaystyle\int_{-\pi/2}^{\pi/2}\left((2 + \cos\theta) - 2\right)^2 d\theta$. Evaluate the student's integral and explain the error.
+(g) A spotlight lights the region inside $r = 2 + 2\sin\theta$ (meters) on a circular stage $r \le 2$. Find the area of the stage that is lit.
+
+Answer Key
+
+4. (a) $1 + \cos\theta = 1 - \cos\theta$ gives $\cos\theta = 0$: $\theta = \frac{\pi}{2}, \frac{3\pi}{2}$ with $r = 1$, the points $(0, 1)$ and $(0, -1)$. Also $r = 1 + \cos\theta = 0$ at $\theta = \pi$ and $r = 1 - \cos\theta = 0$ at $\theta = 0$: both pass through the pole. **Answer:** $(0, 1)$, $(0, -1)$ and the pole $(0, 0)$
+  (b) By symmetry, four times the first-quadrant part, where the nearer curve is $r = 1 - \cos\theta$: $A = 4\cdot\frac{1}{2}\int_0^{\pi/2}(1 - \cos\theta)^2\,d\theta = 2\left[\frac{\pi}{2} - 2 + \frac{\pi}{4}\right]$. **Answer:** $\frac{3\pi}{2} - 4 \approx 0.712$
+  (c) $2 + \cos\theta \ge 2$ when $\cos\theta \ge 0$, so $-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}$. $A = \frac{1}{2}\int_{-\pi/2}^{\pi/2}\left((2 + \cos\theta)^2 - 4\right)d\theta = \int_0^{\pi/2}\left(4\cos\theta + \cos^2\theta\right)d\theta = 4 + \frac{\pi}{4}$. **Answer:** $4 + \frac{\pi}{4} \approx 4.785$
+  (d) $r = 0$ at $\theta = \pm\frac{2\pi}{3}$. Outer loop: $\frac{1}{2}\int_{-2\pi/3}^{2\pi/3}(1 + 2\cos\theta)^2\,d\theta = 2\pi + \frac{3\sqrt{3}}{2}$. Inner loop: $\frac{1}{2}\int_{2\pi/3}^{4\pi/3}(1 + 2\cos\theta)^2\,d\theta = \pi - \frac{3\sqrt{3}}{2}$. Subtract. **Answer:** $\pi + 3\sqrt{3} \approx 8.338$
+  (e) $4\sin\theta = 1 + \sin\theta$ gives $\sin\theta = \frac{1}{3}$: $\theta_1 = \sin^{-1}\frac{1}{3} \approx 0.3398$, $\theta_2 = \pi - \theta_1 \approx 2.8018$. Between them the circle is outer. $A = \frac{1}{2}\int_{\theta_1}^{\theta_2}\left(16\sin^2\theta - (1 + \sin\theta)^2\right)d\theta$. **Answer:** $A \approx 8.473$
+  (f) The student's integral is $\frac{1}{2}\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta = \frac{\pi}{4} \approx 0.785$, far less than $4.785$. **Answer:** $\frac{\pi}{4}$; the error is squaring the difference, $(r_2 - r_1)^2$, instead of subtracting the squares, $r_2^2 - r_1^2$.
+  (g) For $0 \le \theta \le \pi$, $2 + 2\sin\theta \ge 2$, so the lit region reaches the stage's edge: half the disc, $2\pi$. For $\pi \le \theta \le 2\pi$ the cardioid is nearer: $\frac{1}{2}\int_\pi^{2\pi}(2 + 2\sin\theta)^2\,d\theta = \frac{1}{2}(4\pi - 16 + 2\pi) = 3\pi - 8$. **Answer:** $2\pi + 3\pi - 8 = 5\pi - 8 \approx 7.708$ m²

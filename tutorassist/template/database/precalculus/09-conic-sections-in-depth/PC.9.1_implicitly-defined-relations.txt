@@ -1,0 +1,126 @@
+PC.9.1 — Implicitly Defined Relations
+Precalculus · Unit 9: Conic Sections in Depth · Stewart-PC §2.2 (Which Equations Represent Functions?) · AP Precalculus 4.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.9.1, map: precalculus, unit: 9, title: Implicitly Defined Relations, sources: none uploaded; CED 4.5; Vertical Line Test and equations that define functions from Stewart-PC §2.2 (pp. 164–165), standards: AP Precalculus 4.5 Implicitly Defined Functions, prereqs: GE.11.7, next: PC.9.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **relation** is any set of ordered pairs $(x, y)$. An equation in $x$ and $y$ defines a relation: the set of all points whose coordinates make the equation true. Its graph is a curve in the plane.
+
+A **function** is a relation that gives exactly one output $y$ for each input $x$. Stewart's **Vertical Line Test**: a curve is the graph of a function if and only if no vertical line meets the curve more than once.
+
+An equation written as $y = f(x)$ gives $y$ **explicitly**. An equation such as $x^2 + y^2 = 25$, not solved for $y$, defines its relation **implicitly**. A piece of the curve that does pass the Vertical Line Test is a function **implicitly defined** by the equation (Stewart's term; the College Board says *implicitly defined function*).
+
+Solving for $y$ often gives more than one formula. Each formula is a **piece** (or **branch**) of the curve.
+
+The **domain** of the relation is the set of $x$-values that have at least one matching $y$; the **range** is the set of $y$-values that occur.
+
+The **tangent line** at a point of a smooth curve is the line that touches the curve there and points the way the curve is heading. The curve is **horizontal** at a point when its tangent line is horizontal, and **vertical** when its tangent line is vertical.
+[/box]
+
+[box: Key idea]
+A circle is not a function — above $x = 3$ the circle $x^2 + y^2 = 25$ has two points, $(3, 4)$ and $(3, -4)$. But it is built from two functions, a top half and a bottom half. Solving for $y$ finds those pieces, and the places where the pieces start, stop or turn are the places where the curve is vertical or horizontal.
+(1) **Function or not?** Try to solve for $y$. If you need a $\pm$ (a square root of $y^2$), one $x$ gives two $y$-values: test one $x$ to confirm, and the relation is not a function.
+(2) **Solve for $y$ in pieces.** Write each formula separately: $y = $ (top piece) and $y = $ (bottom piece). If the equation is quadratic in $y$ with a $y$-term, use the quadratic formula in $y$.
+(3) **Find the domain.** The $x$-values that keep every radicand $\ge 0$.
+(4) **Vertical points.** The pieces meet where the radicand is $0$. Those are the leftmost and rightmost points, and the curve is vertical there.
+(5) **Horizontal points.** These are the highest and lowest points of a piece. For a curve that is also quadratic in $x$, solve for $x$ in terms of $y$ and set *that* radicand to $0$: the extreme $y$-values are where the curve is horizontal.
+(6) **Describe the change.** On each piece, say where $y$ increases and where it decreases as $x$ increases.
+[/box]
+
+[box gold: Vertical where the pieces meet, horizontal at the top and bottom]
+Radicand $= 0$ in the $y$-formula gives the left and right edges (vertical). Radicand $= 0$ in the $x$-formula gives the top and bottom (horizontal). Always substitute the point back into the original equation.
+[/box]
+
+[box gray: Connections]
+Builds on GE.11.7 Equations of Circles, where $x^2 + y^2 = r^2$ came from the distance formula. Leads to PC.9.2 Ellipses with Center $(h, k)$ and PC.9.3 Hyperbolas with Center $(h, k)$, which are implicitly defined curves, to PC.9.6 Parametric Equations of Conic Sections, which traces such curves as functions of $t$, and to CA.3.3 Implicit Differentiation in calculus.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a circle in two pieces).** Does $x^2 + y^2 = 25$ define $y$ as a function of $x$? Solve for $y$ in pieces, and find where the curve is horizontal and vertical.
+
+[graph]
+x: -7 to 7
+y: -6 to 6
+size: small
+implicit x^2 + y^2 = 25
+x = 3 [gray, dashed]
+point (3, 4)
+point (3, -4)
+[/graph]
+- **Solve for $y$:** $y^2 = 25 - x^2$, so $y = \pm\sqrt{25 - x^2}$. At $x = 3$, $y = \pm 4$: the vertical line $x = 3$ meets the circle twice, so the relation is **not a function**.
+- **Pieces:** top $y = \sqrt{25 - x^2}$ and bottom $y = -\sqrt{25 - x^2}$, each a function.
+- **Domain:** $25 - x^2 \ge 0$ gives $-5 \le x \le 5$; the range is $-5 \le y \le 5$.
+- **Vertical points:** the radicand is $0$ at $x = \pm 5$, where $y = 0$: the curve is vertical at $(-5, 0)$ and $(5, 0)$.
+- **Horizontal points:** solving for $x$ gives $x = \pm\sqrt{25 - y^2}$, with radicand $0$ at $y = \pm 5$: horizontal at $(0, 5)$ and $(0, -5)$.
+- **Change:** on the top piece $y$ increases for $-5 < x < 0$ and decreases for $0 < x < 5$; the bottom piece does the opposite.
+- **Check:** $3^2 + 4^2 = 25$ ✓, $5^2 + 0^2 = 25$ ✓, $0^2 + 5^2 = 25$ ✓.
+
+**Example B (an ellipse: solve both ways).** For $9x^2 + 4y^2 = 36$, find the pieces, the domain and range, and the horizontal and vertical points.
+- **Solve for $y$:** $4y^2 = 36 - 9x^2$, so
+  $$y = \pm\frac{3}{2}\sqrt{4 - x^2}, \qquad \text{domain } -2 \le x \le 2.$$
+- **Vertical points:** radicand $0$ at $x = \pm 2$: the points $(2, 0)$ and $(-2, 0)$.
+- **Solve for $x$:** $9x^2 = 36 - 4y^2$, so $x = \pm\frac{2}{3}\sqrt{9 - y^2}$, range $-3 \le y \le 3$.
+- **Horizontal points:** radicand $0$ at $y = \pm 3$: the points $(0, 3)$ and $(0, -3)$.
+- **Check:** $9(2)^2 + 4(0)^2 = 36$ ✓ and $9(0)^2 + 4(3)^2 = 36$ ✓. The curve is an ellipse, $2$ units to each side and $3$ units up and down.
+
+**Example C (an $xy$-term: the quadratic formula in $y$).** Solve $x^2 + xy + y^2 = 3$ for $y$, and find where the curve is vertical and horizontal.
+
+[graph]
+x: -3 to 3
+y: -3 to 3
+size: small
+implicit x^2 + xy + y^2 = 3
+point (2, -1)
+point (-2, 1)
+point (-1, 2)
+point (1, -2)
+[/graph]
+- **Quadratic in $y$:** $y^2 + (x)y + (x^2 - 3) = 0$, so $a = 1$, $b = x$, $c = x^2 - 3$ and
+  $$y = \frac{-x \pm \sqrt{x^2 - 4(x^2 - 3)}}{2} = \frac{-x \pm \sqrt{12 - 3x^2}}{2}.$$
+- **Domain:** $12 - 3x^2 \ge 0$ gives $-2 \le x \le 2$.
+- **Vertical points:** radicand $0$ at $x = \pm 2$. At $x = 2$, $y = \frac{-2}{2} = -1$; at $x = -2$, $y = 1$. Vertical at $(2, -1)$ and $(-2, 1)$.
+- **Horizontal points:** swapping $x$ and $y$ gives the same equation, so $x = \frac{-y \pm \sqrt{12 - 3y^2}}{2}$, with radicand $0$ at $y = \pm 2$: horizontal at $(-1, 2)$ and $(1, -2)$.
+- **Check:** $(2, -1)$: $4 - 2 + 1 = 3$ ✓. $(-1, 2)$: $1 - 2 + 4 = 3$ ✓. The graph is a tilted oval, highest at $(-1, 2)$ and farthest right at $(2, -1)$.
+
+**Example D (an implicit equation that is a function).** Does $xy = 4$ define $y$ as a function of $x$? Is the curve ever horizontal or vertical?
+- **Solve for $y$:** $y = \frac{4}{x}$ for $x \ne 0$ — one $y$ for each $x$, so this time the equation **does** define a function; it was simply written implicitly.
+- **Horizontal or vertical?** Never. On each branch, as $x$ increases $y$ decreases, and the curve only *approaches* the axes (asymptotes $x = 0$ and $y = 0$).
+- **Check:** $(1, 4)$, $(2, 2)$ and $(-4, -1)$ all give $xy = 4$ ✓, and $y$ falls from $4$ to $2$ as $x$ goes from $1$ to $2$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dropping the $\pm$.** $y^2 = 25 - x^2$ gives $y = \pm\sqrt{25 - x^2}$, not just the positive root. The negative root is the whole bottom half of the curve.
+- **Mixing up horizontal and vertical.** Radicand $= 0$ in the formula for $y$ marks the left and right edges, where the curve is **vertical**. The **horizontal** points come from the formula for $x$ (or from the top of a piece).
+- **Calling every implicit equation "not a function."** $xy = 4$ and $2x - 5y = 10$ are written implicitly but solve to one $y$ per $x$. Decide by solving, or by the Vertical Line Test.
+- **Forgetting the other variable in the quadratic formula.** In $y^2 + xy + (x^2 - 3) = 0$ the coefficient $b$ is $x$, and $c$ is $x^2 - 3$ — both stay in the formula.
+- **Not checking the point.** A point found from a radicand must satisfy the original equation; substitute it before you report it.
+[/box]
+
+Section 4. **Practice**
+
+For each relation, solve for $y$ in pieces where needed and find any points where the curve is horizontal or vertical.
+(a) Does each equation define $y$ as a function of $x$? (i) $3x + 4y = 12$ (ii) $x + y^2 = 9$ (iii) $x^2 y = 8$
+(b) $x^2 + 4y^2 = 16$: give the pieces, the domain and range, and the horizontal and vertical points.
+(c) $(x - 1)^2 + (y + 2)^2 = 9$: give the pieces, the domain, and the horizontal and vertical points.
+(d) $y^2 - x^2 = 4$: give the pieces and the horizontal and vertical points, and say where the top piece increases.
+(e) $xy = -6$: is it a function? Is the curve ever horizontal or vertical? As $x$ increases, does $y$ increase or decrease on each branch?
+(f) $x^2 - xy + y^2 = 12$: solve for $y$, give the domain, and find the vertical and horizontal points.
+(g) The point $(-1, 3)$ lies on $x^2 + xy + y^2 = 7$. Which piece (the $+$ or the $-$ root) contains it, and what is the other point of the curve with $x = -1$?
+(h) A running track follows $\dfrac{x^2}{400} + \dfrac{y^2}{100} = 1$, in meters. A runner starts at $(20, 0)$ and runs counterclockwise. Where is the runner heading straight north or south (the track vertical), and where straight east or west (horizontal)? On which quarters of the lap is the runner's $y$-coordinate increasing?
+
+Answer Key
+
+4. (a) (i) $y = \frac{12 - 3x}{4}$: **a function**. (ii) $y = \pm\sqrt{9 - x}$; at $x = 5$, $y = \pm 2$: **not a function**. (iii) $y = \frac{8}{x^2}$ for $x \ne 0$: **a function** (one $y$ per $x$).
+  (b) $4y^2 = 16 - x^2$, so $y = \pm\frac{1}{2}\sqrt{16 - x^2}$; domain $-4 \le x \le 4$. Solving for $x$: $x = \pm 2\sqrt{4 - y^2}$, range $-2 \le y \le 2$. **Answer:** vertical at $(\pm 4, 0)$, horizontal at $(0, \pm 2)$. Check: $16 + 0 = 16$ ✓ and $0 + 4(4) = 16$ ✓.
+  (c) $y = -2 \pm \sqrt{9 - (x - 1)^2}$; domain $9 - (x - 1)^2 \ge 0$, so $-2 \le x \le 4$. Radicand $0$ at $x = -2$ and $x = 4$, where $y = -2$. Solving for $x$: $x = 1 \pm \sqrt{9 - (y + 2)^2}$, radicand $0$ at $y = 1$ and $y = -5$. **Answer:** vertical at $(-2, -2)$ and $(4, -2)$; horizontal at $(1, 1)$ and $(1, -5)$.
+  (d) $y = \pm\sqrt{x^2 + 4}$; the radicand is never $0$ (domain: all reals), so there are **no vertical points**. Solving for $x$: $x = \pm\sqrt{y^2 - 4}$, radicand $0$ at $y = \pm 2$. **Answer:** horizontal at $(0, 2)$ and $(0, -2)$; the top piece $y = \sqrt{x^2 + 4}$ decreases for $x < 0$ and increases for $x > 0$. Check: $4 - 0 = 4$ ✓.
+  (e) $y = -\frac{6}{x}$ for $x \ne 0$: **a function**. It is never horizontal or vertical (it approaches the asymptotes $x = 0$ and $y = 0$). On each branch $y$ **increases**: for example $(1, -6) \to (2, -3)$ and $(-3, 2) \to (-2, 3)$.
+  (f) $y^2 - xy + (x^2 - 12) = 0$, so
+    $$y = \frac{x \pm \sqrt{x^2 - 4(x^2 - 12)}}{2} = \frac{x \pm \sqrt{48 - 3x^2}}{2}, \qquad -4 \le x \le 4.$$
+    Radicand $0$ at $x = \pm 4$: $y = \frac{4}{2} = 2$ and $y = -2$. The equation is symmetric in $x$ and $y$, so the horizontal points come from $y = \pm 4$. **Answer:** vertical at $(4, 2)$ and $(-4, -2)$; horizontal at $(2, 4)$ and $(-2, -4)$. Check: $16 - 8 + 4 = 12$ ✓.
+  (g) $y = \frac{-x \pm \sqrt{x^2 - 4(x^2 - 7)}}{2} = \frac{-x \pm \sqrt{28 - 3x^2}}{2}$. At $x = -1$: $y = \frac{1 \pm 5}{2}$, so $y = 3$ or $y = -2$. **Answer:** $(-1, 3)$ is on the $+$ piece; the other point is $(-1, -2)$. Check: $1 + 2 + 4 = 7$ ✓.
+  (h) $y = \pm 10\sqrt{1 - \frac{x^2}{400}}$, domain $-20 \le x \le 20$, so the track is vertical at $(20, 0)$ and $(-20, 0)$. Solving for $x$: $x = \pm 20\sqrt{1 - \frac{y^2}{100}}$, so it is horizontal at $(0, 10)$ and $(0, -10)$. Counterclockwise from $(20, 0)$: $y$ rises to $10$ at $(0, 10)$, falls through $(-20, 0)$ to $-10$ at $(0, -10)$, then rises back to $0$. **Answer:** vertical at $(\pm 20, 0)$ (north or south), horizontal at $(0, \pm 10)$ (east or west); $y$ increases on the first-quadrant quarter and the fourth-quadrant quarter.

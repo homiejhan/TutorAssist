@@ -1,0 +1,127 @@
+PC.5.5 — Sum and Difference Formulas
+Precalculus · Unit 5: Analytic Trigonometry · Larson-PWL §5.4 · Blitzer-PC §5.2 · Stewart-PC §7.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.5.5, map: precalculus, unit: 5, title: Sum and Difference Formulas, sources: Larson-PWL §5.4 (pp. 87–88); Blitzer-PC §5.2 (pp. 661–668); Stewart-PC §7.2 (pp. 561–564); Foerster-AT §14-3 (p. 814), standards: AP Precalculus 3.12 Equivalent Representations of Trigonometric Functions, prereqs: PC.5.2, next: PC.5.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **sum and difference formulas** (Stewart: *addition and subtraction formulas*; Foerster: properties of functions of more than one argument) express a function of $\alpha + \beta$ or $\alpha - \beta$ in terms of the sines, cosines or tangents of $\alpha$ and $\beta$ themselves. \\
+A **special angle** is one whose exact values you know: $30°$, $45°$, $60°$ ($\tfrac{\pi}{6}$, $\tfrac{\pi}{4}$, $\tfrac{\pi}{3}$) and the quadrantal angles. Angles such as $15° = 45° - 30°$ and $\tfrac{7\pi}{12} = \tfrac{\pi}{3} + \tfrac{\pi}{4}$ are sums or differences of special angles. \\
+A **reduction formula** (Larson) rewrites a function of $\theta + k\cdot\tfrac{\pi}{2}$ as a function of $\theta$ alone, for example $\sin(\theta + \pi) = -\sin\theta$. \\
+To **condense** an expression is to recognize an expanded right side, like $\cos\alpha\cos\beta - \sin\alpha\sin\beta$, and write it as one function, $\cos(\alpha + \beta)$.
+[/box]
+
+[box: Key idea]
+**Where they come from (Blitzer).** Put $P = (\cos\beta, \sin\beta)$ and $Q = (\cos\alpha, \sin\alpha)$ on the unit circle (figure below); the angle between them is $\alpha - \beta$. Rotating the picture until $P$ sits at $(1, 0)$ moves $Q$ to $(\cos(\alpha - \beta), \sin(\alpha - \beta))$ and does not change the length $PQ$. Computing $PQ^2$ both ways with the distance formula and using $\sin^2 + \cos^2 = 1$:
+$$2 - 2\cos\alpha\cos\beta - 2\sin\alpha\sin\beta = 2 - 2\cos(\alpha - \beta)$$
+which gives the difference formula for cosine. The rest follow from it: replace $\beta$ by $-\beta$ (cosine even, sine odd) for $\cos(\alpha + \beta)$; use $\sin\theta = \cos\left(\tfrac{\pi}{2} - \theta\right)$ for the sine formulas; divide sine by cosine for tangent.
+$$\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta \qquad \sin(\alpha - \beta) = \sin\alpha\cos\beta - \cos\alpha\sin\beta$$
+$$\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta \qquad \cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta$$
+$$\tan(\alpha + \beta) = \frac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta} \qquad \tan(\alpha - \beta) = \frac{\tan\alpha - \tan\beta}{1 + \tan\alpha\tan\beta}$$
+**Sign pattern.** Sine keeps the sign of $\alpha \pm \beta$ and mixes functions (sin cos, cos sin). Cosine *switches* the sign and keeps functions together (cos cos, sin sin). Tangent keeps the sign on top and switches it underneath.
+**Uses (Larson):**
+(1) **Exact values.** Write the angle as a sum or difference of special angles and expand.
+(2) **Condense.** Match an expression to the right side of a formula and read off one function of one angle.
+(3) **From given values.** Find the missing sine or cosine of each angle with a Pythagorean identity and the quadrant (PC.5.1), then substitute.
+(4) **Identities and reduction formulas.** Expand, then use the known values at $\tfrac{\pi}{2}$, $\pi$, $\tfrac{3\pi}{2}$: for instance $\sin(\theta + \pi) = \sin\theta\cos\pi + \cos\theta\sin\pi = -\sin\theta$.
+(5) **Equations.** Expand every term, simplify to a basic equation (PC.5.3), and solve.
+[/box]
+
+[figure]
+size: 2.3in
+labels: off
+point O (0,0) [hidden]
+point X1 (-1.3,0) [hidden]
+point X2 (1.35,0) [hidden]
+point Y1 (0,-1.3) [hidden]
+point Y2 (0,1.35) [hidden]
+point W1 (-2.0,0) [hidden]
+point W2 (2.4,0) [hidden]
+line X1 X2 [gray]
+line Y1 Y2 [gray]
+circle O radius 1 [nocenter]
+point P from O 1 at 35
+point Q from O 1 at 115
+segment O P [navy, thick]
+segment O Q [red, thick]
+segment P Q [dashed]
+arc O radius 0.25 from 0 to 35 [navy, nocenter]
+arc O radius 0.32 from 35 to 115 [red, nocenter]
+text (0.42, 0.12) $\beta$
+text (0.1, 0.5) $\alpha - \beta$
+text (1.62, 0.6) $P(\cos\beta, \sin\beta)$
+text (-1.3, 1.02) $Q(\cos\alpha, \sin\alpha)$
+[/figure]
+
+[box gold: The functions do not distribute]
+$\sin(\alpha + \beta) \ne \sin\alpha + \sin\beta$. Check with $30°$ and $60°$: $\sin 90° = 1$, but $\sin 30° + \sin 60° = \tfrac{1 + \sqrt{3}}{2} \approx 1.37$ (Blitzer).
+[/box]
+
+[box gray: Connections]
+Builds on PC.5.2 Verifying Trigonometric Identities and the even/odd and cofunction identities of PC.5.1.
+Leads to PC.5.6 Double-Angle Formulas (set $\beta = \alpha$), PC.5.8 Product-to-Sum Formulas (add or subtract two of these formulas) and PC.5.9 Linear Combinations of Sine and Cosine (read $\cos(x - \varphi)$ backward).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (exact values; condensing).** Find the exact value of (i) $\sin 105°$; (ii) $\cos 50° \cos 10° - \sin 50° \sin 10°$.
+- **(i) Split into special angles:** $105° = 60° + 45°$.
+  $$\sin 105° = \sin 60° \cos 45° + \cos 60° \sin 45° = \frac{\sqrt{3}}{2} \cdot \frac{\sqrt{2}}{2} + \frac{1}{2} \cdot \frac{\sqrt{2}}{2} = \frac{\sqrt{6} + \sqrt{2}}{4}$$
+- **(ii) Match a formula:** the pattern cos cos $-$ sin sin is the right side of $\cos(\alpha + \beta)$ with $\alpha = 50°$, $\beta = 10°$, so the value is $\cos 60° = \tfrac{1}{2}$.
+- **Check:** $\dfrac{\sqrt{6} + \sqrt{2}}{4} \approx \dfrac{2.449 + 1.414}{4} \approx 0.9659$ and $\sin 105° \approx 0.9659$ ✓; a calculator gives $\cos 50° \cos 10° - \sin 50° \sin 10° \approx 0.5000$ ✓
+
+**Example B (tangent of a difference).** Find the exact value of $\tan \dfrac{\pi}{12}$.
+- **Split:** $\dfrac{\pi}{12} = \dfrac{\pi}{3} - \dfrac{\pi}{4}$, with $\tan\tfrac{\pi}{3} = \sqrt{3}$ and $\tan\tfrac{\pi}{4} = 1$.
+- **Formula:** $\tan\dfrac{\pi}{12} = \dfrac{\sqrt{3} - 1}{1 + \sqrt{3} \cdot 1} = \dfrac{\sqrt{3} - 1}{\sqrt{3} + 1}$
+- **Rationalize** by multiplying by $\dfrac{\sqrt{3} - 1}{\sqrt{3} - 1}$: $\dfrac{(\sqrt{3} - 1)^2}{3 - 1} = \dfrac{4 - 2\sqrt{3}}{2} = 2 - \sqrt{3}$. **Answer:** $2 - \sqrt{3}$
+- **Check:** $2 - \sqrt{3} \approx 0.2679$ and $\tan 15° \approx 0.2679$ ✓
+
+**Example C (from given values).** $\sin\alpha = \tfrac{3}{5}$ with $\alpha$ in Quadrant II, and $\cos\beta = -\tfrac{12}{13}$ with $\beta$ in Quadrant III. Find $\sin(\alpha + \beta)$ and $\cos(\alpha + \beta)$, and the quadrant of $\alpha + \beta$.
+- **Missing values:** $\cos\alpha = -\sqrt{1 - \tfrac{9}{25}} = -\tfrac{4}{5}$ (negative in II); $\sin\beta = -\sqrt{1 - \tfrac{144}{169}} = -\tfrac{5}{13}$ (negative in III).
+- **Sine of the sum:** $\sin\alpha\cos\beta + \cos\alpha\sin\beta = \tfrac{3}{5}\left(-\tfrac{12}{13}\right) + \left(-\tfrac{4}{5}\right)\left(-\tfrac{5}{13}\right) = -\tfrac{36}{65} + \tfrac{20}{65} = -\tfrac{16}{65}$
+- **Cosine of the sum:** $\cos\alpha\cos\beta - \sin\alpha\sin\beta = \tfrac{48}{65} - \left(-\tfrac{15}{65}\right) = \tfrac{63}{65}$
+- **Quadrant:** sine negative and cosine positive, so $\alpha + \beta$ lies in **Quadrant IV**.
+- **Check:** $\left(-\tfrac{16}{65}\right)^2 + \left(\tfrac{63}{65}\right)^2 = \tfrac{256 + 3969}{4225} = 1$ ✓
+
+**Example D (an equation).** Solve $\cos\left(x + \tfrac{\pi}{6}\right) - \cos\left(x - \tfrac{\pi}{6}\right) = 1$ on $[0, 2\pi)$.
+- **Expand both terms:**
+  $$\left(\cos x \cos\tfrac{\pi}{6} - \sin x \sin\tfrac{\pi}{6}\right) - \left(\cos x \cos\tfrac{\pi}{6} + \sin x \sin\tfrac{\pi}{6}\right) = -2\sin x \sin\tfrac{\pi}{6}$$
+- **Simplify:** $\sin\tfrac{\pi}{6} = \tfrac{1}{2}$, so the left side is $-\sin x$ — we have also verified the identity $\cos\left(x + \tfrac{\pi}{6}\right) - \cos\left(x - \tfrac{\pi}{6}\right) = -\sin x$.
+- **Solve the basic equation:** $-\sin x = 1$, so $\sin x = -1$ and $x = \dfrac{3\pi}{2}$.
+- **Check:** $\cos\tfrac{5\pi}{3} - \cos\tfrac{4\pi}{3} = \tfrac{1}{2} - \left(-\tfrac{1}{2}\right) = 1$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Distributing the function.** $\cos(\alpha - \beta)$ is not $\cos\alpha - \cos\beta$; use the formula.
+- **The cosine sign.** $\cos(\alpha + \beta)$ has a *minus* between the products and $\cos(\alpha - \beta)$ a *plus*. Sine keeps the sign it is given.
+- **The tangent denominator.** $\tan(\alpha + \beta)$ has $1 - \tan\alpha\tan\beta$ underneath; the sign there is opposite to the sign on top.
+- **Signs of the missing values.** In Example C, $\cos\alpha$ and $\sin\beta$ are both negative because of their quadrants; a positive square root gives a wrong answer.
+- **Degrees and radians mixed.** $\tfrac{\pi}{3} + 45°$ is not a usable split; work in one unit.
+[/box]
+
+Section 4. **Practice**
+
+Give exact values with rationalized denominators.
+(a) Find the exact value of $\sin 15°$.
+(b) Find the exact value of $\cos \dfrac{11\pi}{12}$.
+(c) Find the exact value of $\tan 75°$.
+(d) Find the exact value of $\sin 100° \cos 40° - \cos 100° \sin 40°$ and of $\dfrac{\tan 50° + \tan 10°}{1 - \tan 50° \tan 10°}$.
+(e) $\sin\alpha = -\tfrac{8}{17}$ with $\alpha$ in Quadrant III, and $\tan\beta = -\tfrac{3}{4}$ with $\beta$ in Quadrant II. Find $\cos(\alpha - \beta)$ and $\tan(\alpha + \beta)$.
+(f) Verify the reduction formula $\cos\left(\tfrac{3\pi}{2} - x\right) = -\sin x$.
+(g) Verify the identity $\dfrac{\sin(\alpha - \beta)}{\cos\alpha\cos\beta} = \tan\alpha - \tan\beta$.
+(h) Solve $\sin\left(x + \tfrac{\pi}{4}\right) - \sin\left(x - \tfrac{\pi}{4}\right) = 1$ on $[0, 2\pi)$.
+
+Answer Key
+
+4. (a) $\sin(45° - 30°) = \sin 45° \cos 30° - \cos 45° \sin 30° = \tfrac{\sqrt{2}}{2} \cdot \tfrac{\sqrt{3}}{2} - \tfrac{\sqrt{2}}{2} \cdot \tfrac{1}{2}$. **Answer:** $\dfrac{\sqrt{6} - \sqrt{2}}{4} \approx 0.2588$
+  (b) $\tfrac{11\pi}{12} = \tfrac{3\pi}{4} + \tfrac{\pi}{6}$: $\cos\tfrac{3\pi}{4}\cos\tfrac{\pi}{6} - \sin\tfrac{3\pi}{4}\sin\tfrac{\pi}{6} = \left(-\tfrac{\sqrt{2}}{2}\right)\tfrac{\sqrt{3}}{2} - \tfrac{\sqrt{2}}{2} \cdot \tfrac{1}{2}$. **Answer:** $-\dfrac{\sqrt{6} + \sqrt{2}}{4} \approx -0.9659$
+  (c) $\tan(45° + 30°) = \dfrac{1 + \frac{\sqrt{3}}{3}}{1 - \frac{\sqrt{3}}{3}} = \dfrac{3 + \sqrt{3}}{3 - \sqrt{3}} = \dfrac{(3 + \sqrt{3})^2}{9 - 3} = \dfrac{12 + 6\sqrt{3}}{6}$. **Answer:** $2 + \sqrt{3} \approx 3.7321$
+  (d) The first is $\sin(100° - 40°) = \sin 60° = \dfrac{\sqrt{3}}{2}$. The second is $\tan(50° + 10°) = \tan 60° = \sqrt{3}$.
+  (e) $\cos\alpha = -\tfrac{15}{17}$ (III); from $\tan\beta = -\tfrac{3}{4}$ in II, $\sin\beta = \tfrac{3}{5}$, $\cos\beta = -\tfrac{4}{5}$. $\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta = \tfrac{60}{85} - \tfrac{24}{85} = \dfrac{36}{85}$. With $\tan\alpha = \tfrac{8}{15}$:
+  $$\tan(\alpha + \beta) = \frac{\frac{8}{15} - \frac{3}{4}}{1 - \frac{8}{15}\left(-\frac{3}{4}\right)} = \frac{-\frac{13}{60}}{\frac{84}{60}} = -\frac{13}{84}$$
+  **Answer:** $\cos(\alpha - \beta) = \dfrac{36}{85}$, $\tan(\alpha + \beta) = -\dfrac{13}{84}$.
+  (f) $\cos\tfrac{3\pi}{2}\cos x + \sin\tfrac{3\pi}{2}\sin x = 0 \cdot \cos x + (-1)\sin x = -\sin x$ ✓
+  (g) LHS $= \dfrac{\sin\alpha\cos\beta - \cos\alpha\sin\beta}{\cos\alpha\cos\beta} = \dfrac{\sin\alpha\cos\beta}{\cos\alpha\cos\beta} - \dfrac{\cos\alpha\sin\beta}{\cos\alpha\cos\beta} = \dfrac{\sin\alpha}{\cos\alpha} - \dfrac{\sin\beta}{\cos\beta} = \tan\alpha - \tan\beta$ ✓
+  (h) Expanding, the $\sin x\cos\tfrac{\pi}{4}$ terms cancel and $2\cos x \sin\tfrac{\pi}{4} = \sqrt{2}\cos x$ is left. So $\sqrt{2}\cos x = 1$ and $\cos x = \tfrac{\sqrt{2}}{2}$. **Answer:** $x = \dfrac{\pi}{4}$, $\dfrac{7\pi}{4}$.

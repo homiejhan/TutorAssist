@@ -1,0 +1,110 @@
+A1.5.10 — Transforming Linear Functions
+Algebra I · Unit 5: Linear Functions · Holt-A1 §4-10
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.5.10, map: algebra-1, unit: 5, title: Transforming Linear Functions, sources: Holt-A1 §4-10 (pp. 301–306), standards: SAT S2 Linear functions; TEKS A.3E, prereqs: A1.5.6, next: A1.5.11, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **family of functions** is a set of functions whose graphs have basic characteristics in common; all linear functions form one family, because every graph is a line. The **parent function** is the most basic function in a family — for linear functions, $f(x) = x$. A **transformation** is a change in the position or size of a figure. A **translation** moves every point the same distance in the same direction (a "slide"); a **rotation** turns a figure about a point (a "turn"); a **reflection** flips a figure across a line, producing a mirror image. Function notation $f(x)$, $g(x)$ can be used in place of $y$ (A1.4.3), so $f(x) = mx + b$ is the line $y = mx + b$ with slope $m$ and $y$-intercept $b$ (A1.5.6).
+[/box]
+
+[box: Key idea]
+Every linear function's graph is the parent line $f(x) = x$ after some combination of three moves, and each move corresponds to changing one number in $f(x) = mx + b$:
+(1) **Change $b$ — vertical translation.** When the $y$-intercept $b$ is changed, the graph slides vertically: if $b$ increases, the graph is translated up; if $b$ decreases, it is translated down. The new line is parallel to the old one (same slope).
+(2) **Change $m$ — rotation.** When the slope $m$ is changed, the graph rotates about the point $(0, b)$, which changes its steepness: a larger $|m|$ makes the line steeper, a smaller $|m|$ makes it less steep. The $y$-intercept stays put.
+(3) **Multiply $m$ by $-1$ — reflection.** When $m$ is replaced by $-m$, the graph is reflected across the $y$-axis. The $y$-intercept stays the same; the line now falls where it used to rise.
+**Reading a transformation:** compare $f$ and $g$ in slope-intercept form. Same $m$, different $b$: a translation by the difference in $b$. Same $b$, different $m$: a rotation about $(0, b)$. Opposite $m$, same $b$: a reflection. From the parent $f(x) = x$ to $g(x) = mx + b$ in general: multiply by $m$ (rotation about the origin, and a reflection if $m < 0$), then add $b$ (translation).
+**Writing $g(x)$ from a description:** translate $f$ up $k$ units → $g(x) = f(x) + k$ (down: subtract); reflect across the $y$-axis → change the sign of $m$ only; make the line steeper or less steep about its $y$-intercept → multiply $m$ by the factor.
+[/box]
+
+[box gold: The turn is about $(0, b)$, and the flip keeps $b$]
+Changing the slope of $f(x) = 2x + 5$ rotates the line about $(0, 5)$, not about the origin. Reflecting across the $y$-axis changes $2x + 5$ to $-2x + 5$ — the intercept $5$ is untouched, because $(0, 5)$ is *on* the $y$-axis.
+[/box]
+
+[box gray: Connections]
+Builds on A1.5.6 Slope-Intercept Form (reading $m$ and $b$) and A1.4.3 Writing Functions (function notation). Leads to A1.5.11 Absolute-Value Functions and A1.11.4 Transforming Quadratic Functions, where the same words — translate, reflect, stretch — describe moving $y = |x|$ and $y = x^2$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (translation).** Graph $f(x) = x + 3$ and $g(x) = x - 2$. Then describe the transformation from the graph of $f(x)$ to the graph of $g(x)$.
+
+[graph]
+size: 1.4in
+x: -5 to 5
+y: -5 to 5
+y = x + 3 [navy]
+y = x - 2 [red, dashed]
+[/graph]
+
+- **Compare the equations:** both have slope $1$; the $y$-intercepts are $3$ and $-2$.
+- **Describe:** $b$ decreased from $3$ to $-2$, a change of $-5$. The graph of $g(x)$ is the graph of $f(x)$ translated $5$ units down. (The solid line is $f$; the dashed line is $g$.)
+- **Check:** every point moves the same way: $(0, 3)$ on $f$ goes to $(0, -2)$ on $g$, and $(2, 5)$ goes to $(2, 0)$ — each $5$ units down ✓. The lines are parallel ✓.
+
+**Example B (rotation).** Graph $f(x) = 2x - 1$ and $g(x) = \dfrac{1}{2}x - 1$. Then describe the transformation.
+
+[graph]
+size: 1.4in
+x: -5 to 5
+y: -5 to 5
+y = 2x - 1 [navy]
+y = 0.5x - 1 [red, dashed]
+[/graph]
+
+- **Compare:** both have $y$-intercept $-1$; the slopes are $2$ and $\tfrac{1}{2}$.
+- **Describe:** the graph of $g(x)$ is the result of rotating the graph of $f(x)$ about $(0, -1)$. Since $\tfrac{1}{2} < 2$, the graph of $g(x)$ is less steep than the graph of $f(x)$.
+- **Check:** both lines pass through $(0, -1)$: $2(0) - 1 = -1$ and $\tfrac{1}{2}(0) - 1 = -1$ ✓, so that is the point they turn about.
+
+**Example C (reflection, then several transformations).** (i) Reflect the graph of $f(x) = \dfrac{2}{3}x + 4$ across the $y$-axis and write a function $g(x)$ for the new graph. (ii) Describe the transformations from the graph of the parent function $p(x) = x$ to the graph of $h(x) = -2x + 3$.
+- **(i) Multiply $m$ by $-1$:** in $f(x)$, $m = \tfrac{2}{3}$, and $\tfrac{2}{3}(-1) = -\tfrac{2}{3}$. The $y$-intercept is unchanged, so $g(x) = -\tfrac{2}{3}x + 4$.
+- **(ii) Build $h$ from $p$ one change at a time:** multiply $p(x) = x$ by $2$ to get $2x$ — a rotation about $(0, 0)$ that makes the line steeper. Multiply by $-1$ to get $-2x$ — a reflection across the $y$-axis. Add $3$ to get $-2x + 3$ — a translation $3$ units up.
+- **Answer:** a rotation, a reflection, and a translation.
+
+[graph]
+size: 1.4in
+x: -4 to 4
+y: -4 to 6
+y = x [navy]
+y = -2x + 3 [red, dashed]
+[/graph]
+
+- **Check:** a reflection across the $y$-axis sends $(3, 6)$ on $f$ to $(-3, 6)$: $g(-3) = -\tfrac{2}{3}(-3) + 4 = 2 + 4 = 6$ ✓. In (ii), $h(0) = 3$: the $y$-intercept came only from the final translation ✓.
+
+**Example D (business application).** A T-shirt printer charges a $\$40$ setup fee plus $\$0.75$ per shirt, so an order of $x$ shirts costs $f(x) = 0.75x + 40$. How will the graph change if the setup fee is lowered to $\$35$? If the price per shirt is raised to $\$1.25$?
+- **Lower the setup fee:** the new function is $g(x) = 0.75x + 35$. Only $b$ changed, from $40$ to $35$: the graph is translated $5$ units down.
+- **Raise the price per shirt:** the new function is $h(x) = 1.25x + 40$. Only $m$ changed, from $0.75$ to $1.25$: the graph is rotated about $(0, 40)$ and becomes steeper.
+- **Check:** for $20$ shirts, $f(20) = 55$, $g(20) = 50$ (exactly $5$ less ✓), and $h(20) = 65$; $h$ and $f$ agree only at $x = 0$, where both equal $40$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Mixing up which number does what.** Changing $b$ slides the line (translation); changing $m$ turns it (rotation). "$g(x) = 3x + 1$ is $f(x) = x$ moved up $3$" is wrong — it is rotated (slope $3$) and moved up $1$.
+- **Rotating about the origin.** The turn is about the $y$-intercept $(0, b)$. $f(x) = x + 2$ to $g(x) = 2x + 2$ rotates about $(0, 2)$; the origin is not even on these lines.
+- **Reflecting the whole equation.** A reflection across the $y$-axis changes only the sign of $m$: $-4x - 1$ becomes $4x - 1$, not $4x + 1$. The $y$-intercept stays, because it is on the mirror line.
+- **"Bigger slope means steeper" without absolute value.** Slope $-3$ is steeper than slope $1$; compare $|m|$. A rotation from $m = -3$ to $m = -1$ makes the line less steep.
+- **Describing a translation by a point instead of a distance.** Say "translated $5$ units down," not "moved to $(0, -2)$." Every point of the line moves, not just the intercept.
+[/box]
+
+Section 4. **Practice**
+
+For each pair, compare $m$ and $b$ first, then describe the transformation in Holt's words (translate, rotate, reflect) with its amount or center.
+(a) $f(x) = x$, $g(x) = x + 4.5$. Describe the transformation from the graph of $f$ to the graph of $g$.
+(b) $f(x) = x - 1$, $g(x) = 4x - 1$. Describe the transformation from the graph of $f$ to the graph of $g$.
+(c) Reflect the graph of $f(x) = \dfrac{3}{4}x + 2$ across the $y$-axis. Write a function $g(x)$ that describes the new graph.
+(d) Reflect the graph of $f(x) = -6x + 5$ across the $y$-axis. Write a function $g(x)$ that describes the new graph.
+(e) $f(x) = x$, $g(x) = \dfrac{1}{3}x - 2$. Describe the transformations from the graph of $f$ to the graph of $g$.
+(f) The graph of $f(x) = 2x + 1$ is translated $6$ units down. Write the function $g(x)$ for the new graph.
+(g) The graph of $f(x) = -x + 3$ is rotated about $(0, 3)$ so that its slope doubles, giving $g(x)$; then the graph of $g(x)$ is reflected across the $y$-axis, giving $h(x)$. Write $g(x)$ and $h(x)$.
+(h) A ride-share fare is $f(x) = 1.50x + 3$ for a trip of $x$ miles: a $\$3$ base fare plus $\$1.50$ per mile. How will the graph change if the base fare rises to $\$5$? If the rate per mile drops to $\$1.25$?
+
+Answer Key
+
+4. (a) Same slope $1$; $b$ increases from $0$ to $4.5$. The graph of $g$ is the graph of $f$ translated $4.5$ units up.
+  (b) Same $y$-intercept $-1$; $m$ changes from $1$ to $4$. The graph of $g$ is the graph of $f$ rotated about $(0, -1)$; it is steeper. Check: both contain $(0, -1)$ ✓.
+  (c) Multiply $m$ by $-1$: $\tfrac{3}{4}(-1) = -\tfrac{3}{4}$; $b = 2$ stays. $g(x) = -\tfrac{3}{4}x + 2$. Check: $f(4) = 5$ and $g(-4) = 5$ — mirror images across the $y$-axis ✓.
+  (d) $-6(-1) = 6$; $b = 5$ stays. $g(x) = 6x + 5$. Check: $f(1) = -1$ and $g(-1) = -1$ ✓.
+  (e) Multiply $f(x) = x$ by $\tfrac{1}{3}$ to get $\tfrac{1}{3}x$: a rotation about $(0, 0)$ that makes the line less steep. Then subtract $2$: a translation $2$ units down. Two transformations: a rotation and a translation.
+  (f) Translating down $6$ subtracts $6$ from $b$: $g(x) = 2x + 1 - 6 = 2x - 5$. Check: $(0, 1)$ on $f$ moves to $(0, -5)$ on $g$ ✓; slopes equal ✓.
+  (g) Doubling the slope $-1$ gives $-2$ with the same intercept: $g(x) = -2x + 3$. Reflecting across the $y$-axis changes the sign of $m$: $h(x) = 2x + 3$. Check: all three functions equal $3$ at $x = 0$ ✓.
+  (h) Base fare $\$5$: $g(x) = 1.50x + 5$ — only $b$ changes ($3 \to 5$), so the graph is translated $2$ units up. Rate $\$1.25$: $h(x) = 1.25x + 3$ — only $m$ changes ($1.50 \to 1.25$), so the graph is rotated about $(0, 3)$ and becomes less steep. Check: for $10$ miles, $f(10) = 18$, $g(10) = 20$ ($2$ more ✓), $h(10) = 15.5$ ✓.

@@ -1,0 +1,202 @@
+P1.7.3 — Representing and Analyzing SHM
+AP Physics 1 · Unit 8: Oscillations · no textbook uploaded (College Board CED 7.3)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.7.3, map: physics-1, unit: 8, title: Representing and Analyzing SHM, sources: none uploaded; CED 7.3, standards: CED 7.3, prereqs: P1.7.2; P1.1.4; PC.4.5, next: P1.7.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **sinusoidal** graph has the shape of a sine or cosine curve. In SHM the position, the velocity and the acceleration are all sinusoidal functions of time.
+**Position** $x$ is measured from the equilibrium position ($x = 0$); the **amplitude** $A$ is its largest value; the **period** $T$ is the time for one cycle; the **frequency** is $f = 1/T$ (P1.7.2).
+**Velocity** $v$ is the slope of the position–time graph, and **acceleration** $a$ is the slope of the velocity–time graph (P1.1.4).
+The **argument** of the cosine, $2\pi f t$, is an angle **in radians**: one full cycle, $t = T$, makes it $2\pi$. Set your calculator to radian mode.
+[/box]
+
+[box: Key idea]
+An object in SHM retraces the same back-and-forth trip every period, so its position follows a cosine or sine of time. The AP equation sheet gives both forms:
+$$x = A\cos(2\pi f t) \qquad\qquad x = A\sin(2\pi f t)$$
+Use $\cos$ when the object starts **at $x = +A$** (released from rest there) and $\sin$ when it starts **at equilibrium moving in the $+x$ direction**. Starting at $x = -A$ gives $x = -A\cos(2\pi f t)$.
+To read the motion from a position graph:
+(1) **Amplitude:** the largest value of $|x|$. **Period:** the time between two matching points, e.g. two peaks.
+(2) **Velocity:** the slope of the $x$–$t$ graph. It is **zero at the turning points** ($x = \pm A$, the peaks and valleys) and **largest in size at equilibrium** ($x = 0$, where the graph is steepest).
+(3) **Acceleration:** from P1.7.1, $a = -\dfrac{k}{m}x$, so the $a$–$t$ graph is the $x$–$t$ graph flipped upside down (and rescaled). The acceleration is **zero at equilibrium** and **largest in size at the turning points**, where $|a|_{\max} = kA/m$, always pointing toward equilibrium.
+[/box]
+
+[box gold: One cycle, released from rest at $x = +A$]
+| $t$ | $0$ | $T/4$ | $T/2$ | $3T/4$ | $T$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $x$ | $+A$ | $0$ | $-A$ | $0$ | $+A$ |
+| $v$ | $0$ | most negative | $0$ | most positive | $0$ |
+| $a$ | most negative | $0$ | most positive | $0$ | most negative |
+[/box]
+
+[box gray: Connections]
+Builds on P1.7.2 Period and Frequency of Oscillators, P1.1.4 Motion Graphs (slope of $x$–$t$ is $v$, slope of $v$–$t$ is $a$) and PC.4.5 Graphs of Sine and Cosine (amplitude and period of $y = a\cos bx$).
+Leads to P1.7.4 Energy of Simple Harmonic Oscillators, where the speed at each position comes from energy.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (using $x = A\cos(2\pi f t)$).** A block on a spring is released from rest at $x = +0.080$ m and oscillates with $f = 1.25$ Hz. Write $x(t)$ and find the position at $t = 0.10$ s, $0.20$ s and $0.40$ s.
+- **Choose the form:** released from rest at $+A$, so cosine with $A = 0.080$ m: $x = 0.080\cos(2\pi \cdot 1.25\,t) = 0.080\cos(2.5\pi t)$, with $x$ in m and $t$ in s.
+- **$t = 0.10$ s:** $0.080\cos(0.25\pi) = 0.080(0.707) = 0.0566$ m — still right of equilibrium, moving left (toward $x = 0$).
+- **$t = 0.20$ s:** $0.080\cos(0.5\pi) = 0$ — passing through equilibrium at top speed.
+- **$t = 0.40$ s:** $0.080\cos(\pi) = -0.080$ m — the left turning point, $x = -A$.
+- **Check:** $T = 1/f = 0.80$ s, so $0.20$ s $= T/4$ and $0.40$ s $= T/2$; the table above says $x = 0$ and $x = -A$ there ✓.
+
+**Example B (reading a position–time graph).** The graph shows the position of a cart on a spring.
+
+[graph]
+x: 0 to 4
+y: -0.07 to 0.07
+xstep: 0.5
+ystep: 0.01
+size: large
+xlabel: $t$ in s
+ylabel: $x$ in m
+y = 0.05sin(pi x)
+[/graph]
+
+- **Amplitude and period:** the peaks reach $0.05$ m, so $A = 0.05$ m. The first peak is at $0.5$ s and the next at $2.5$ s, so $T = 2.0$ s and $f = 0.50$ Hz.
+- **Equation:** it starts at $x = 0$ moving in $+x$, so $x = 0.05\sin(2\pi \cdot 0.50\,t) = 0.05\sin(\pi t)$.
+- **At $t = 0.5$ s** (a peak): the slope is zero, so $v = 0$; $x = +A$, so the acceleration is largest in size and negative.
+- **At $t = 1.0$ s** ($x = 0$, graph going down): the slope is steepest and negative, so the speed is greatest and $v < 0$; $a = 0$.
+- **Check:** the formula gives $x(0.5) = 0.05\sin(0.5\pi) = 0.05$ m ✓ and $x(1.0) = 0.05\sin(\pi) = 0$ ✓.
+
+**Example C (from position to velocity and acceleration).** Sketch $v$–$t$ and $a$–$t$ for one cycle of an oscillator released from rest at $x = +A$.
+- **Velocity = slope of $x$:** the $x$ graph starts flat (slope $0$), is steepest going down at $T/4$, flat at $T/2$, steepest going up at $3T/4$. So $v$ starts at $0$, dips to its most negative value at $T/4$, and returns: an upside-down sine.
+- **Acceleration = $-(k/m)x$:** the mirror image of the $x$ graph: most negative at $t = 0$ and $T$, most positive at $T/2$.
+- **Check:** where $v$ is largest in size ($T/4$, $3T/4$), $a = 0$ — the slope of $v$–$t$ is zero at its lowest and highest points ✓.
+
+[graph]
+x: 0 to 1.05
+y: -1.4 to 1.4
+xstep: 0.25
+ystep: 0.5
+numbers: off
+size: small
+title: Position
+xlabel: $t$
+ylabel: $x$
+y = cos(2pi x)
+text (0.25, -1.25) $\tfrac{T}{4}$
+text (0.5, 0.3) $\tfrac{T}{2}$
+text (1.0, -1.25) $T$
+text (0.12, 1.2) $+A$
+[/graph]
+
+[graph]
+x: 0 to 1.05
+y: -1.4 to 1.4
+xstep: 0.25
+ystep: 0.5
+numbers: off
+size: small
+title: Velocity
+xlabel: $t$
+ylabel: $v$
+y = -sin(2pi x) [red]
+text (0.25, 1.25) $\tfrac{T}{4}$
+text (0.5, 1.25) $\tfrac{T}{2}$
+text (1.0, 1.25) $T$
+[/graph]
+
+[graph]
+x: 0 to 1.05
+y: -1.4 to 1.4
+xstep: 0.25
+ystep: 0.5
+numbers: off
+size: small
+title: Acceleration
+xlabel: $t$
+ylabel: $a$
+y = -cos(2pi x) [green]
+text (0.25, 1.25) $\tfrac{T}{4}$
+text (0.5, 1.25) $\tfrac{T}{2}$
+text (1.0, 1.25) $T$
+[/graph]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Degree mode.** $\cos(2\pi f t)$ uses radians. In degree mode $\cos(0.5\pi) = \cos(1.57^\circ) \approx 1$, which wrongly puts the object at $+A$ instead of equilibrium.
+- **Reading velocity off the height of the $x$ graph.** Velocity is the *slope*. At a peak, $x$ is largest but $v = 0$.
+- **Putting the largest acceleration at equilibrium.** At equilibrium the net force is zero, so $a = 0$; the acceleration is largest at the turning points, where the speed is zero.
+- **Measuring the period peak to valley.** Peak to valley is half a period. Measure from one peak to the next, or from one upward crossing of $x = 0$ to the next.
+- **Choosing the wrong function.** Cosine starts at a peak; sine starts at zero going up. Look at $t = 0$ on the graph or in the story before writing $x(t)$.
+[/box]
+
+Section 4. **Practice**
+
+Use radian mode. Positions in meters, times in seconds.
+(a) An oscillator's position is $x = 0.12\cos(4\pi t)$. Find its amplitude, frequency and period.
+(b) For the oscillator in (a), find $x$ at $t = 0.10$ s and at $t = 0.25$ s. At $t = 0.25$ s, is the velocity positive, negative or zero? Is the acceleration positive, negative or zero?
+(c) A mass on a spring is released from rest $0.060$ m to the right of equilibrium (right is $+$) and has a period of $1.5$ s. Write $x(t)$ and find its position at $t = 0.50$ s.
+(d) The graph shows a glider on a spring. Find $A$, $T$ and $f$. During the first $1.2$ s, at what times is the speed greatest? At what times is the acceleration greatest in the positive direction?
+
+[graph]
+x: 0 to 1.2
+y: -0.05 to 0.05
+xstep: 0.15
+ystep: 0.01
+size: large
+xlabel: $t$ in s
+ylabel: $x$ in m
+y = -0.04cos(2pi x/0.6)
+[/graph]
+
+(e) For the glider in (d), give the sign ($+$, $-$ or $0$) of $x$, $v$ and $a$ at $t = 0.30$ s and at $t = 0.45$ s.
+(f) The glider in (d) is pulled out to twice the amplitude, with the same spring and mass. By what factor does each change: **(i)** the period; **(ii)** the maximum acceleration; **(iii)** the maximum speed?
+(g) A student says: "An oscillating block's acceleration always points in the direction it is moving." Do you agree? Justify your answer using Newton's second law, taking the block's trip from $x = +A$ to $x = -A$ as your example.
+(h) An oscillator's position is $x = A\sin(2\pi f t)$. Which graph, A, B or C, shows its velocity over one period?
+
+[graph]
+x: 0 to 1.05
+y: -1.4 to 1.4
+xstep: 0.25
+ystep: 0.5
+numbers: off
+size: small
+title: A)
+xlabel: $t$
+ylabel: $v$
+y = sin(2pi x)
+[/graph]
+
+[graph]
+x: 0 to 1.05
+y: -1.4 to 1.4
+xstep: 0.25
+ystep: 0.5
+numbers: off
+size: small
+title: B)
+xlabel: $t$
+ylabel: $v$
+y = cos(2pi x)
+[/graph]
+
+[graph]
+x: 0 to 1.05
+y: -1.4 to 1.4
+xstep: 0.25
+ystep: 0.5
+numbers: off
+size: small
+title: C)
+xlabel: $t$
+ylabel: $v$
+y = -cos(2pi x)
+[/graph]
+
+Answer Key
+
+4. (a) Compare with $x = A\cos(2\pi f t)$: $A = 0.12$ m and $2\pi f = 4\pi$, so $f = 2.0$ Hz and $T = 1/f = 0.50$ s.
+  (b) $x(0.10) = 0.12\cos(0.4\pi) = 0.12(0.309) = 0.0371$ m. $x(0.25) = 0.12\cos(\pi) = -0.12$ m. At $t = 0.25$ s $= T/2$ the object is at the turning point $x = -A$: $v = 0$, and $a$ is **positive** (toward equilibrium) and largest in size.
+  (c) Released from rest at $+A$: $x = 0.060\cos\!\left(\dfrac{2\pi t}{1.5}\right) = 0.060\cos(4.19\,t)$. At $t = 0.50$ s: $0.060\cos(2\pi/3) = 0.060(-0.5) = -0.030$ m.
+  (d) The valleys and peaks are at $\mp 0.04$ m, so $A = 0.04$ m; valley to valley is $0.6$ s, so $T = 0.60$ s and $f = 1/0.60 = 1.67$ Hz. Greatest speed where the graph crosses $x = 0$ (steepest): $t = 0.15, 0.45, 0.75, 1.05$ s. Greatest positive acceleration at $x = -A$ (the valleys): $t = 0, 0.60, 1.20$ s.
+  (e) At $t = 0.30$ s (a peak): $x$ $+$, $v$ $0$, $a$ $-$. At $t = 0.45$ s (crossing zero on the way down): $x$ $0$, $v$ $-$, $a$ $0$.
+  (f) (i) The period depends only on $m$ and $k$: **unchanged** ($\times 1$). (ii) $|a|_{\max} = kA/m$: **doubles**. (iii) The glider covers twice the distance in the same period, so the speed at each matching point **doubles** ($v_{\max} \times 2$).
+  (g) Disagree. **Claim:** the acceleration always points toward equilibrium, which is the direction of motion only while the block is heading toward $x = 0$. **Evidence:** on the trip from $+A$ to $-A$ the velocity is negative the whole way. From $+A$ to $0$, $x > 0$, so the net force $-kx$ and the acceleration $a = -\dfrac{k}{m}x$ are negative too — the same direction as $v$, and the block speeds up. From $0$ to $-A$, $x < 0$, so $a$ is positive — opposite to $v$, and the block slows down until it stops at $-A$. **Reasoning:** by Newton's second law the acceleration has the direction of the net force, and the spring's force depends on where the block is ($-kx$), not on which way it moves.
+  (h) **B.** At $t = 0$ the sine starts at $x = 0$ rising at its steepest, so $v$ starts at its most positive value; at $T/4$ the object is at $x = +A$ with $v = 0$; at $T/2$ it passes equilibrium going down, $v$ most negative. That is $v \propto \cos(2\pi f t)$, graph B. (A is the position itself; C starts with the wrong sign.)

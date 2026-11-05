@@ -1,0 +1,113 @@
+CA.10.7 — The Alternating Series Test
+Calculus BC · Unit 10: Infinite Sequences and Series · Demana-Calc §10.5 · Stewart-ET §11.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.10.7, map: calculus-bc, unit: 10, title: The Alternating Series Test, sources: Demana-Calc §10.5 (p. 521 Alternating Series; Theorem 12); Stewart-ET §11.5 (pp. 765–768 Examples 1–3), standards: AP Calculus BC 10.7, prereqs: CA.10.2, next: CA.10.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **alternating series** is a series whose terms are alternately positive and negative. It can be written $\sum\limits_{n=1}^{\infty} (-1)^{n+1} u_n = u_1 - u_2 + u_3 - u_4 + \cdots$ (or with $(-1)^n$, starting negative), where every $u_n > 0$ is the **size** of a term, $u_n = |a_n|$. Demana writes $u_n$; Stewart writes $b_n$.
+
+The **alternating harmonic series** is $\sum\limits_{n=1}^{\infty} \dfrac{(-1)^{n+1}}{n} = 1 - \dfrac{1}{2} + \dfrac{1}{3} - \dfrac{1}{4} + \cdots$.
+
+A sequence of sizes is **nonincreasing** when $u_{n+1} \le u_n$: each step back is no bigger than the step before it.
+
+Alternating signs sometimes hide in other notation: $\cos(n\pi) = (-1)^n$, since $\cos \pi = -1$, $\cos 2\pi = 1$, and so on.
+[/box]
+
+**Why it works.** Plot the partial sums of the alternating harmonic series on a number line. Each new term steps the other way, and each step is shorter than the last, so the partial sums overshoot back and forth while closing in on a limit $L$ (Demana Figure 10.18). The odd partial sums come down and the even ones go up, and the gap between them is the next term size, which shrinks to $0$.
+
+[figure]
+numberline from 0 to 1 step 0.1
+point 0.5 [label: $s_2$]
+point 0.5833 [label: $s_4$]
+point 0.6931 [red, label: $L$]
+point 0.7833 [label: $s_5$]
+point 0.8333 [label: $s_3$]
+point 1 [label: $s_1$]
+[/figure]
+
+[box: Key idea]
+**Theorem 12 (The Alternating Series Test, Leibniz's Theorem).** The series
+$$\sum_{n=1}^{\infty} (-1)^{n+1} u_n = u_1 - u_2 + u_3 - u_4 + \cdots$$
+converges if all three of the following conditions are satisfied:
+- **Condition 1:** each $u_n$ is positive;
+- **Condition 2:** $u_n \ge u_{n+1}$ for all $n \ge N$, for some integer $N$;
+- **Condition 3:** $\lim\limits_{n \to \infty} u_n = 0$.
+
+To use it:
+(1) Strip the sign to get the sizes $u_n = |a_n|$.
+(2) Find $\lim u_n$ **first**. If it is not $0$, stop: the series diverges by the $n$th-Term Test.
+(3) Show the sizes are eventually nonincreasing — directly ($u_{n+1} \le u_n$, or a growing denominator) or with $f'(x) < 0$ for the matching function $f(x)$.
+(4) Conclude: "converges by the Alternating Series Test."
+[/box]
+
+[box gold: The test can only prove convergence]
+If the sizes are **not** eventually decreasing, the Alternating Series Test simply does not apply — the series might still converge or diverge. Divergence comes from the $n$th-Term Test ($\lim u_n \ne 0$), never from the Alternating Series Test.
+[/box]
+
+[box gray: Connections]
+Builds on CA.10.2 Infinite Series and the nth-Term Test (partial sums, and the divergence test used in step 2).
+Leads to CA.10.8 The Ratio Test, CA.10.9 Absolute and Conditional Convergence (the alternating harmonic series converges though $\sum \tfrac{1}{n}$ does not), and CA.10.11 The Alternating Series Error Bound, which measures how far $s_n$ is from $L$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (all three conditions hold directly).** Does $\sum\limits_{n=1}^{\infty} \dfrac{(-1)^{n+1}}{2n - 1} = 1 - \dfrac{1}{3} + \dfrac{1}{5} - \dfrac{1}{7} + \cdots$ converge?
+- **Sizes:** $u_n = \dfrac{1}{2n - 1} > 0$.
+- **Limit:** $\lim\limits_{n \to \infty} \dfrac{1}{2n - 1} = 0$.
+- **Nonincreasing:** $2n + 1 > 2n - 1$, so $u_{n+1} = \dfrac{1}{2n + 1} < \dfrac{1}{2n - 1} = u_n$ for every $n$.
+- **Conclusion:** the series converges by the Alternating Series Test.
+- **Check:** $s_1 = 1$, $s_2 \approx 0.667$, $s_3 \approx 0.867$, $s_4 \approx 0.724$ zigzag around their limit, which is $\tfrac{\pi}{4} \approx 0.785$ ✓
+
+**Example B (sizes that decrease only eventually).** Does $\sum\limits_{n=2}^{\infty} (-1)^n \dfrac{\ln n}{n}$ converge?
+- **Sizes:** $u_n = \dfrac{\ln n}{n} > 0$ for $n \ge 2$.
+- **Limit:** with $f(x) = \dfrac{\ln x}{x}$ and l'Hôpital's Rule, $\lim\limits_{x \to \infty} \dfrac{1/x}{1} = 0$, so $u_n \to 0$.
+- **Nonincreasing:**
+  $$f'(x) = \frac{(1/x)x - \ln x}{x^2} = \frac{1 - \ln x}{x^2} < 0 \text{ when } \ln x > 1, \text{ that is, } x > e$$
+  So $u_n \ge u_{n+1}$ for all $n \ge 3$ — Condition 2 with $N = 3$.
+- **Conclusion:** the series converges by the Alternating Series Test.
+- **Check:** $u_2 \approx 0.347$, $u_3 \approx 0.366$, $u_4 \approx 0.347$, $u_5 \approx 0.322$ — one rise, then a steady fall ✓
+
+**Example C (the sizes do not go to 0).** Does $\sum\limits_{n=1}^{\infty} (-1)^n \dfrac{n + 2}{3n}$ converge?
+- **Limit of the sizes:** $u_n = \dfrac{n + 2}{3n} = \dfrac{1}{3} + \dfrac{2}{3n} \to \dfrac{1}{3} \ne 0$. Condition 3 fails, so the Alternating Series Test does not apply.
+- **Use the $n$th-Term Test instead:** the terms approach $\tfrac{1}{3}$ for even $n$ and $-\tfrac{1}{3}$ for odd $n$, so $\lim a_n$ does not exist. The series diverges.
+- **Check:** consecutive partial sums always differ by more than $\tfrac{1}{3}$ (the size of the next term), so they can never settle on one number ✓
+
+**Example D (a hidden alternating factor).** Does $\sum\limits_{n=1}^{\infty} \dfrac{\cos(n\pi)}{n^2 + 1}$ converge?
+- **Recognize the signs:** $\cos(n\pi) = (-1)^n$, so the series is $-\dfrac{1}{2} + \dfrac{1}{5} - \dfrac{1}{10} + \dfrac{1}{17} - \cdots$, alternating with $u_n = \dfrac{1}{n^2 + 1}$.
+- **Conditions:** $u_n > 0$; $u_n \to 0$; and $u_{n+1} < u_n$ because the denominator $n^2 + 1$ grows.
+- **Conclusion:** the series converges by the Alternating Series Test.
+- **Check:** $\cos \pi = -1$, $\cos 2\pi = 1$, $\cos 3\pi = -1$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Saying "diverges by the Alternating Series Test."** The test never proves divergence. If $\lim u_n \ne 0$, cite the $n$th-Term Test; if only the decreasing condition fails, the test is inconclusive.
+- **Checking the signed terms instead of the sizes.** $-\tfrac{1}{2}, \tfrac{1}{5}, -\tfrac{1}{10}, \ldots$ is not a decreasing list, but the sizes $\tfrac{1}{2}, \tfrac{1}{5}, \tfrac{1}{10}, \ldots$ are. Conditions 2 and 3 are about $u_n = |a_n|$.
+- **Using the test on a series that does not strictly alternate.** In $\sum \dfrac{\sin n}{n}$ the signs run $+, +, +, -, -, -, +, \ldots$, so it is not an alternating series and the test does not apply.
+- **Proving "decreasing" from the first few terms.** In Example B the first two sizes *increase*. Show the pattern for all $n \ge N$ with an inequality or a derivative.
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(g), decide whether the series converges or diverges, and name the test you used.
+(a) $\sum\limits_{n=1}^{\infty} \dfrac{(-1)^{n+1}}{\sqrt[3]{n}}$
+(b) $\sum\limits_{n=1}^{\infty} (-1)^n \dfrac{n}{n^2 + 4}$
+(c) $\sum\limits_{n=1}^{\infty} (-1)^{n+1} \dfrac{2n + 1}{n + 4}$
+(d) $\sum\limits_{n=1}^{\infty} \dfrac{\cos(n\pi)}{\sqrt{n + 3}}$
+(e) $\sum\limits_{n=1}^{\infty} (-1)^n e^{1/n}$
+(f) $\sum\limits_{n=1}^{\infty} (-1)^{n+1} \dfrac{n}{2^n}$
+(g) $\sum\limits_{n=2}^{\infty} (-1)^n \sin\!\left(\dfrac{\pi}{n}\right)$
+(h) Which of these series converge? I. $\sum\limits_{n=1}^{\infty} \dfrac{(-1)^n}{\sqrt{n}}$ II. $\sum\limits_{n=1}^{\infty} (-1)^n \dfrac{n}{n + 1}$ III. $\sum\limits_{n=2}^{\infty} \dfrac{(-1)^n}{\ln n}$
+
+Answer Key
+
+4. (a) $u_n = n^{-1/3} > 0$, $u_n \to 0$, and $u_{n+1} < u_n$ since $\sqrt[3]{n}$ grows. **Answer:** converges by the Alternating Series Test.
+  (b) $u_n = \dfrac{n}{n^2 + 4} \to 0$. With $f(x) = \dfrac{x}{x^2 + 4}$, $f'(x) = \dfrac{4 - x^2}{(x^2 + 4)^2} < 0$ for $x > 2$, so the sizes are nonincreasing from $n = 2$ on ($u_1 = 0.2$, $u_2 = 0.25$, $u_3 \approx 0.231$, …). **Answer:** converges by the Alternating Series Test.
+  (c) $u_n = \dfrac{2n + 1}{n + 4} \to 2 \ne 0$. **Answer:** diverges by the $n$th-Term Test.
+  (d) $\cos(n\pi) = (-1)^n$, so $u_n = \dfrac{1}{\sqrt{n + 3}}$: positive, decreasing (growing denominator), and $\to 0$. **Answer:** converges by the Alternating Series Test.
+  (e) $u_n = e^{1/n} \to e^0 = 1 \ne 0$. **Answer:** diverges by the $n$th-Term Test.
+  (f) $u_n = \dfrac{n}{2^n} > 0$; $\dfrac{u_{n+1}}{u_n} = \dfrac{n + 1}{2n} \le 1$ for $n \ge 1$, so $u_{n+1} \le u_n$ ($u_1 = u_2 = \tfrac{1}{2}$, then strictly smaller); and $\dfrac{n}{2^n} \to 0$ by l'Hôpital's Rule. **Answer:** converges by the Alternating Series Test.
+  (g) For $n \ge 2$, $0 < \dfrac{\pi}{n} \le \dfrac{\pi}{2}$, where sine is positive and increasing; as $n$ grows, $\dfrac{\pi}{n}$ shrinks, so $u_n = \sin\dfrac{\pi}{n}$ decreases, and $u_n \to \sin 0 = 0$. **Answer:** converges by the Alternating Series Test.
+  (h) I: $u_n = \dfrac{1}{\sqrt{n}}$ decreases to $0$ — converges (AST). II: $u_n = \dfrac{n}{n + 1} \to 1 \ne 0$ — diverges ($n$th-Term Test). III: $u_n = \dfrac{1}{\ln n}$ is positive for $n \ge 2$, decreases ($\ln n$ grows) and $\to 0$ — converges (AST). **Answer:** I and III only.

@@ -1,0 +1,111 @@
+CA.2.6 — The Power Rule and Basic Derivative Rules
+Calculus AB · Unit 2: Differentiation: Definition and Basic Rules · Demana-Calc §3.3 · Stewart-ET §3.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.2.6, map: calculus-ab, unit: 2, title: The Power Rule and Basic Derivative Rules, sources: Demana-Calc §3.3 (pp. 116–118 Rules 1–4; p. 121 Rule 7); Stewart-ET §3.1 (pp. 174–178 Power Rule General Version); Demana-Calc §4.4 (p. 181 Rule 10), standards: AP Calculus AB 2.5 Applying the Power Rule; AP Calculus AB 2.6 Derivative Rules: Constant Sum Difference and Constant Multiple, prereqs: CA.2.3; A2.5.1, next: CA.2.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **constant function** has the same value $c$ for every $x$; its graph is a horizontal line. A **power function** is $x^n$ where the exponent $n$ is a fixed real number; the **coefficient** is the constant multiplying it, as $7$ in $7x^4$.
+
+A **polynomial** is a sum of terms $c\,x^n$ with whole-number exponents. To **differentiate term by term** is to take the derivative of each term of a sum separately.
+
+**Power form** means a term written as $c\,x^n$. Radicals and reciprocals have power forms (A2.5.1): $\sqrt{x} = x^{1/2}$, $\sqrt[3]{x^2} = x^{2/3}$, $\dfrac{1}{x^3} = x^{-3}$, $\dfrac{5}{2x^4} = \dfrac{5}{2}x^{-4}$. Rewriting in power form is the first step whenever $x$ sits under a root or in a denominator.
+[/box]
+
+[box: Key idea]
+Every derivative so far came from the limit in CA.2.3. These rules, each proved once from that limit (Demana §3.3), replace the limit work:
+
+**Rule 1 (Derivative of a Constant Function).** $\dfrac{d}{dx}(c) = 0$. (A horizontal line has slope $0$.)
+
+**Rule 2 (Power Rule).** $\dfrac{d}{dx}(x^n) = n x^{n - 1}$. To differentiate $x^n$, multiply by $n$ and subtract $1$ from the exponent. Demana proves it for positive integers (Rule 2), negative integers (Rule 7) and finally any real power (Rule 10, §4.4); Stewart states the **General Version** at once: *if $n$ is any real number, then $\frac{d}{dx}(x^n) = nx^{n - 1}$.*
+
+**Rule 3 (Constant Multiple Rule).** $\dfrac{d}{dx}(cu) = c\dfrac{du}{dx}$. A constant factor rides along.
+
+**Rule 4 (Sum and Difference Rule).** $\dfrac{d}{dx}(u \pm v) = \dfrac{du}{dx} \pm \dfrac{dv}{dx}$. Differentiate term by term.
+
+Together, $\dfrac{d}{dx}(c\,x^n) = cn\,x^{n - 1}$ for each term. **The routine:**
+(1) Rewrite every term in power form: roots as fractional exponents, $x$ in a denominator as a negative exponent; split a fraction whose denominator is a single term, and multiply out a product.
+(2) Differentiate term by term with Rules 1–4.
+(3) Simplify, and write negative or fractional exponents back as fractions and roots if asked.
+[/box]
+
+[box gold: The constant in a denominator stays a coefficient]
+$\dfrac{1}{3x^2} = \dfrac{1}{3}x^{-2}$, not $3x^{-2}$; only the power of $x$ moves up. Its derivative is $\dfrac{1}{3}(-2)x^{-3} = -\dfrac{2}{3x^3}$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.2.3 The Derivative as a Function (where each rule comes from) and A2.5.1 nth Roots and Properties of Rational Exponents (power form).
+Leads to CA.2.7 Derivatives of $\sin x$, $\cos x$, $e^x$ and $\ln x$, CA.2.8 The Product Rule, and CA.3.1 The Chain Rule. The Power Rule needs a constant exponent; $2^x$ (a variable exponent) waits for CA.3.2.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a polynomial, term by term).** Find $\dfrac{dy}{dx}$ for $y = 4x^5 - 3x^3 + 7x - 9$.
+- **Sum and Difference Rule:** $\dfrac{dy}{dx} = \dfrac{d}{dx}(4x^5) - \dfrac{d}{dx}(3x^3) + \dfrac{d}{dx}(7x) - \dfrac{d}{dx}(9)$
+- **Constant Multiple, Power and Constant Rules:** $4(5x^4) - 3(3x^2) + 7(1) - 0$
+- **Answer:** $\dfrac{dy}{dx} = 20x^4 - 9x^2 + 7$
+- **Check:** at $x = 1$ the formula gives $20 - 9 + 7 = 18$, and the numerical derivative (CA.2.4) $\dfrac{y(1.001) - y(0.999)}{0.002} \approx 18.0001$ ✓
+
+**Example B (radicals and reciprocals: rewrite first).** Differentiate $f(x) = 6\sqrt{x} - \dfrac{4}{x^2} + \dfrac{1}{3x}$.
+- **Power form:** $f(x) = 6x^{1/2} - 4x^{-2} + \dfrac{1}{3}x^{-1}$
+- **Differentiate:** $6 \cdot \dfrac{1}{2}x^{-1/2} - 4(-2)x^{-3} + \dfrac{1}{3}(-1)x^{-2} = 3x^{-1/2} + 8x^{-3} - \dfrac{1}{3}x^{-2}$
+- **Back to radicals and fractions:**
+  $$f'(x) = \frac{3}{\sqrt{x}} + \frac{8}{x^3} - \frac{1}{3x^2}$$
+- **Check the exponents:** $\frac{1}{2} - 1 = -\frac{1}{2}$, $-2 - 1 = -3$, $-1 - 1 = -2$ ✓; at $x = 1$, $f'(1) = 3 + 8 - \frac{1}{3} = \frac{32}{3}$, and the numerical derivative gives $10.6667$ ✓
+
+**Example C (split a quotient, expand a product).** Differentiate (i) $g(x) = \dfrac{x^3 - 4x + 2\sqrt{x}}{x}$ and (ii) $k(x) = (x^2 + 3)(2x - 1)$.
+- **(i) Divide each term by $x$:** $g(x) = x^2 - 4 + 2x^{-1/2}$ (since $\frac{\sqrt{x}}{x} = x^{1/2 - 1}$), so $g'(x) = 2x - x^{-3/2} = 2x - \dfrac{1}{x\sqrt{x}}$.
+- **(ii) Multiply out:** $k(x) = 2x^3 - x^2 + 6x - 3$, so $k'(x) = 6x^2 - 2x + 6$.
+- **Check:** at $x = 1$: $g'(1) = 2 - 1 = 1$ and $k'(1) = 10$; numerical derivatives give $1.0000$ and $10.0000$ ✓. (CA.2.8 will differentiate (ii) without multiplying out.)
+
+**Example D (tangent line and horizontal tangents).** For $y = x^3 - 6x^2 + 9x + 1$, find the tangent line at $x = 0$ and every point where the tangent is horizontal.
+- **Derivative:** $y' = 3x^2 - 12x + 9$.
+- **Tangent at $x = 0$:** $y(0) = 1$ and $y'(0) = 9$, so $y = 9x + 1$.
+- **Horizontal tangents** where $y' = 0$: $3(x^2 - 4x + 3) = 3(x - 1)(x - 3) = 0$, so $x = 1$ or $x = 3$. Then $y(1) = 1 - 6 + 9 + 1 = 5$ and $y(3) = 27 - 54 + 27 + 1 = 1$: the points $(1, 5)$ and $(3, 1)$.
+
+[graph]
+x: -0.5 to 4.5
+y: -2 to 7
+size: small
+y = x^3 - 6x^2 + 9x + 1 [navy]
+y = 5 [red, dashed]
+y = 1 [red, dashed]
+point (1, 5)
+point (3, 1)
+[/graph]
+
+- **Check:** the graph levels off at $(1, 5)$ and $(3, 1)$ exactly where the dashed horizontal lines touch it ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Differentiating a constant that looks like a power.** $\pi^2$, $e^3$ and $\sqrt{5}$ are numbers, so their derivatives are $0$, not $2\pi$ or $3e^2$.
+- **Adding $1$ to a negative exponent.** $\frac{d}{dx}(x^{-3}) = -3x^{-4}$: subtract $1$, and $-3 - 1 = -4$, not $-2$.
+- **Moving the coefficient with the power.** $\dfrac{4}{x^2} = 4x^{-2}$ and $\dfrac{1}{4x^2} = \dfrac{1}{4}x^{-2}$; only $x^2$ changes to $x^{-2}$.
+- **Differentiating top and bottom separately.** $\dfrac{d}{dx}\left(\dfrac{x^2 + 1}{x}\right) \ne \dfrac{2x}{1}$. Split it into $x + x^{-1}$ first (or use the Quotient Rule, CA.2.9).
+- **Using the Power Rule on a variable exponent.** $\frac{d}{dx}(2^x) \ne x \cdot 2^{x - 1}$; the rule needs $x^n$ with $n$ constant.
+[/box]
+
+Section 4. **Practice**
+
+Differentiate (a)–(f); write answers without negative exponents.
+(a) $y = 3x^4 - 2x^3 + 5x - 8$
+(b) $f(x) = 8\sqrt[3]{x} - \dfrac{5}{x}$
+(c) $g(x) = \dfrac{4}{x^3} - \dfrac{1}{2\sqrt{x}}$
+(d) $h(x) = x^{\pi} + \pi^2$
+(e) $y = (x^2 - 3)(2x + 1)$
+(f) $y = \dfrac{x^4 - 2x^2 + 6}{2x^2}$
+(g) Find the equation of the tangent line to $y = 2\sqrt{x} + x$ at $x = 4$.
+(h) Find every point on the curve $y = x^3 - 3x$ where the tangent line is parallel to the line $y = 9x - 1$.
+
+Answer Key
+
+4. (a) $y' = 12x^3 - 6x^2 + 5$
+  (b) $f(x) = 8x^{1/3} - 5x^{-1}$, so $f'(x) = \frac{8}{3}x^{-2/3} + 5x^{-2}$. **Answer:** $f'(x) = \dfrac{8}{3\sqrt[3]{x^2}} + \dfrac{5}{x^2}$
+  (c) $g(x) = 4x^{-3} - \frac{1}{2}x^{-1/2}$, so $g'(x) = -12x^{-4} + \frac{1}{4}x^{-3/2}$. **Answer:** $g'(x) = -\dfrac{12}{x^4} + \dfrac{1}{4x\sqrt{x}}$
+  (d) $x^{\pi}$ is a power with constant exponent $\pi$; $\pi^2$ is a constant. **Answer:** $h'(x) = \pi x^{\pi - 1}$
+  (e) $y = 2x^3 + x^2 - 6x - 3$. **Answer:** $y' = 6x^2 + 2x - 6$
+  (f) $y = \frac{1}{2}x^2 - 1 + 3x^{-2}$, so $y' = x - 6x^{-3}$. **Answer:** $y' = x - \dfrac{6}{x^3}$
+  (g) $y(4) = 2(2) + 4 = 8$; $y' = x^{-1/2} + 1$, so $y'(4) = \frac{1}{2} + 1 = \frac{3}{2}$. Tangent: $y - 8 = \frac{3}{2}(x - 4)$. **Answer:** $y = \dfrac{3}{2}x + 2$
+  (h) Parallel means slope $9$: $y' = 3x^2 - 3 = 9$, so $x^2 = 4$, $x = \pm 2$. Then $y(2) = 8 - 6 = 2$ and $y(-2) = -8 + 6 = -2$. **Answer:** $(2, 2)$ and $(-2, -2)$

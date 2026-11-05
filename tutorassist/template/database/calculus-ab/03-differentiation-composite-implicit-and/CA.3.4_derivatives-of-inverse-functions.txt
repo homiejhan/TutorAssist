@@ -1,0 +1,117 @@
+CA.3.4 — Derivatives of Inverse Functions
+Calculus AB · Unit 3: Differentiation: Composite, Implicit and Inverse Functions · Demana-Calc §4.3 · Stewart-ET App. F
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.3.4, map: calculus-ab, unit: 3, title: Derivatives of Inverse Functions, sources: Demana-Calc §4.3 (pp. 170–171); Stewart-ET App. F (p. A46 theorem for §3.6), standards: AP Calculus AB CED 3.3 Differentiating Inverse Functions, prereqs: CA.3.1; A2.5.5, next: CA.3.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A function is **one-to-one** when different inputs always give different outputs; only a one-to-one function has an **inverse function** $f^{-1}$, which undoes it: $f^{-1}(b) = a$ exactly when $f(a) = b$.
+The graph of $f^{-1}$ is the **reflection** of the graph of $f$ across the line $y = x$: the point $(a, b)$ on $f$ becomes the point $(b, a)$ on $f^{-1}$.
+Careful with notation: $f^{-1}(x)$ is the inverse function, not the reciprocal $\dfrac{1}{f(x)}$.
+Two slopes are **reciprocals** when their product is $1$ (like $2$ and $\tfrac{1}{2}$) — not to be confused with *negative* reciprocals, which belong to perpendicular lines.
+[/box]
+
+[box: Key idea]
+Reflecting across $y = x$ swaps every change in $x$ with a change in $y$. So rise and run trade places, and a tangent line of slope $m$ at $(a, b)$ on $f$ reflects to a tangent line of slope $\dfrac{1}{m}$ at $(b, a)$ on $f^{-1}$ (Demana Figure 4.12: "the tangent lines have reciprocal slopes").
+**Theorem 1 (Derivatives of Inverse Functions)**, Demana: *If $f$ is differentiable at every point of an interval $I$ and $df/dx$ is never zero on $I$, then $f$ has an inverse and $f^{-1}$ is differentiable at every point of the interval $f(I)$.*
+The formula (Stewart, the theorem for §3.6): if $f'(f^{-1}(a)) \ne 0$, then
+  $$\left(f^{-1}\right)'(a) = \frac{1}{f'\!\left(f^{-1}(a)\right)}$$
+**Why:** let $y = f^{-1}(x)$, so $f(y) = x$. Differentiate implicitly: $f'(y)\,\dfrac{dy}{dx} = 1$, so $\dfrac{dy}{dx} = \dfrac{1}{f'(y)}$.
+To find $(f^{-1})'(a)$ without a formula for $f^{-1}$:
+(1) Find $b = f^{-1}(a)$ by solving $f(b) = a$ — from the formula (try small integers), a table, or a graph.
+(2) Compute $f'(b)$.
+(3) Take the reciprocal: $(f^{-1})'(a) = \dfrac{1}{f'(b)}$.
+[/box]
+
+[box gold: The input to $f'$ is $f^{-1}(a)$, not $a$]
+$a$ is an output of $f$. Step (1) turns it back into the input $b$, and only then do you evaluate $f'$. Writing $\dfrac{1}{f'(a)}$ is the classic error.
+[/box]
+
+[box gray: Connections]
+Builds on CA.3.1 The Chain Rule (via implicit differentiation, CA.3.3) and A2.5.5 Inverse Functions.
+Leads to CA.3.5 Derivatives of Inverse Trigonometric Functions, where this idea produces the formulas for $\arcsin x$, $\arctan x$ and the rest; it also explains why $\dfrac{d}{dx}\ln x = \dfrac{1}{x}$ (the inverse of $e^x$).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (no formula for the inverse).** Let $f(x) = x^3 + 3x + 2$. Find $(f^{-1})'(6)$.
+- **Is $f$ invertible?** $f'(x) = 3x^2 + 3 > 0$ for every $x$, so by Theorem 1 $f$ has a differentiable inverse.
+- **Step (1):** solve $b^3 + 3b + 2 = 6$. Try $b = 1$: $1 + 3 + 2 = 6$ ✓, so $f^{-1}(6) = 1$.
+- **Step (2):** $f'(1) = 3 + 3 = 6$
+- **Step (3):** $(f^{-1})'(6) = \dfrac{1}{f'(1)} = \dfrac{1}{6}$
+- **Check (numerically):** $f(1.001) \approx 6.006003$, so near $x = 6$ the inverse rises $0.001$ while $x$ rises $0.006003$: slope $\approx 0.1666 \approx \tfrac{1}{6}$ ✓
+
+**Example B (values from a table).** The function $f$ is differentiable and increasing; $g = f^{-1}$. Find $g'(5)$, and write the line tangent to the graph of $g$ at $x = 8$.
+
+| $x$ | $1$ | $2$ | $3$ | $4$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $f(x)$ | $3$ | $5$ | $8$ | $12$ |
+| $f'(x)$ | $1$ | $3$ | $4$ | $6$ |
+
+- **Find the input:** $5$ appears in the $f(x)$ row above $x = 2$, so $g(5) = 2$.
+- **Reciprocal:** $g'(5) = \dfrac{1}{f'(2)} = \dfrac{1}{3}$
+- **Tangent at $x = 8$:** $g(8) = 3$ and $g'(8) = \dfrac{1}{f'(3)} = \dfrac{1}{4}$, so $y - 3 = \tfrac{1}{4}(x - 8)$.
+- **Check:** each $f'$ came from the column where $f(x)$ equals the given number — never from the column $x = 5$ or $x = 8$ ✓
+
+**Example C (reflection, checked with an explicit inverse).** For $x \ge 0$, $f(x) = \tfrac{1}{4}x^2 + 1$. Find the slope of $f^{-1}$ at $(5, 4)$.
+- **Theorem:** $f(4) = 5$, so $f^{-1}(5) = 4$; $f'(x) = \tfrac{1}{2}x$ gives $f'(4) = 2$, so $(f^{-1})'(5) = \tfrac{1}{2}$.
+- **Check (explicit inverse):** solve $x = \tfrac{1}{4}y^2 + 1$ for $y \ge 0$: $f^{-1}(x) = 2\sqrt{x - 1}$. Its derivative $\dfrac{1}{\sqrt{x - 1}}$ equals $\tfrac{1}{2}$ at $x = 5$ ✓
+In the graph, the tangent to $f$ at $(4, 5)$ (slope $2$) and the tangent to $f^{-1}$ at $(5, 4)$ (slope $\tfrac{1}{2}$) are mirror images across $y = x$.
+
+[graph]
+x: 0 to 8
+y: 0 to 8
+size: medium
+y = 1/4 x^2 + 1 for x >= 0 [navy, label: $f$]
+y = 2 sqrt(x - 1) for x >= 1 [red, label: $f^{-1}$]
+y = x [gray, dashed]
+y = 2x - 3 [navy, dotted]
+y = 1/2 x + 3/2 [red, dotted]
+point (4, 5)
+point (5, 4)
+[/graph]
+
+**Example D (when the theorem fails).** Let $f(x) = x^3$. Is $f^{-1}(x) = \sqrt[3]{x}$ differentiable at $x = 0$?
+- **Hypothesis:** $f^{-1}(0) = 0$ and $f'(0) = 3 \cdot 0^2 = 0$, so the formula would divide by zero.
+- **Meaning:** $f$ has a horizontal tangent at $(0, 0)$; its reflection is a *vertical* tangent of $f^{-1}$ at $(0, 0)$, where the slope is undefined.
+- **Check:** $\dfrac{d}{dx}\,x^{1/3} = \dfrac{1}{3x^{2/3}}$ is undefined at $x = 0$ ✓ — no derivative there.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Evaluating $f'$ at $a$.** $(f^{-1})'(6) = \dfrac{1}{f'(f^{-1}(6))}$, not $\dfrac{1}{f'(6)}$. Find the input that gives $6$ first.
+- **Confusing $f^{-1}$ with $\dfrac{1}{f}$.** The derivative of the inverse is not $-\dfrac{f'}{f^2}$; the exponent $-1$ in $f^{-1}$ means "inverse", not "reciprocal".
+- **Negative reciprocal.** Tangents of $f$ and $f^{-1}$ have *reciprocal* slopes ($2$ and $\tfrac{1}{2}$), not perpendicular ones ($2$ and $-\tfrac{1}{2}$). An increasing $f$ has an increasing inverse.
+- **Not checking $f(b) = a$.** A guessed value of $f^{-1}(a)$ must satisfy $f(b) = a$ exactly; substitute it back before using it.
+- **Ignoring $f'(b) = 0$.** If $f'(b) = 0$, the inverse has a vertical tangent at $(a, b)$ and $(f^{-1})'(a)$ does not exist.
+[/box]
+
+Section 4. **Practice**
+
+Find each derivative of the inverse function, or answer the question.
+(a) $f(x) = x^3 + x + 1$; find $(f^{-1})'(3)$.
+(b) $f(x) = x^5 + 3x^3 + 2$; find $(f^{-1})'(-2)$.
+(c) $f(x) = e^{2x} + x$; find $(f^{-1})'(1)$.
+(d) $f(x) = 3x + \sin x$; find $(f^{-1})'(3\pi)$.
+(e) $f$ is differentiable and increasing, and $g = f^{-1}$. Use the table to find $g'(4)$ and the equation of the line tangent to the graph of $g$ at $x = 6$.
+
+| $x$ | $0$ | $1$ | $2$ | $3$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $f(x)$ | $1$ | $4$ | $6$ | $9$ |
+| $f'(x)$ | $2$ | $5$ | $3$ | $4$ |
+
+(f) The line tangent to the graph of an invertible function $f$ at $(2, 7)$ is $y = 4x - 1$. Find the equation of the line tangent to the graph of $f^{-1}$ at $(7, 2)$.
+(g) For $x \ge 0$ let $f(x) = x^2 + 4$. Find $(f^{-1})'(13)$ with the theorem, then check by finding $f^{-1}(x)$ and differentiating it.
+(h) The volume of water in a tank is $V = f(h)$ cubic feet when the depth is $h$ feet, and $f$ is increasing. When $h = 3$, $V = 120$ and $f'(3) = 50$. Find $(f^{-1})'(120)$ with units, and explain its meaning.
+
+Answer Key
+
+4. (a) $f(1) = 1 + 1 + 1 = 3$, so $f^{-1}(3) = 1$. $f'(x) = 3x^2 + 1$, $f'(1) = 4$. **Answer:** $(f^{-1})'(3) = \tfrac{1}{4}$
+  (b) $f(-1) = -1 - 3 + 2 = -2$, so $f^{-1}(-2) = -1$. $f'(x) = 5x^4 + 9x^2$, $f'(-1) = 14$. **Answer:** $(f^{-1})'(-2) = \tfrac{1}{14}$
+  (c) $f(0) = 1 + 0 = 1$, so $f^{-1}(1) = 0$. $f'(x) = 2e^{2x} + 1$, $f'(0) = 3$. **Answer:** $(f^{-1})'(1) = \tfrac{1}{3}$
+  (d) $f(\pi) = 3\pi + \sin \pi = 3\pi$, so $f^{-1}(3\pi) = \pi$. $f'(x) = 3 + \cos x$, $f'(\pi) = 3 - 1 = 2$. **Answer:** $(f^{-1})'(3\pi) = \tfrac{1}{2}$
+  (e) $f(1) = 4$, so $g(4) = 1$ and $g'(4) = \dfrac{1}{f'(1)} = \dfrac{1}{5}$. Next $f(2) = 6$, so $g(6) = 2$ and $g'(6) = \dfrac{1}{f'(2)} = \dfrac{1}{3}$. **Answer:** $g'(4) = \tfrac{1}{5}$; tangent $y - 2 = \tfrac{1}{3}(x - 6)$, or $y = \tfrac{1}{3}x$
+  (f) The slope of $f$ at $(2, 7)$ is $4$, so the slope of $f^{-1}$ at $(7, 2)$ is $\tfrac{1}{4}$: $y - 2 = \tfrac{1}{4}(x - 7)$. **Answer:** $y = \tfrac{1}{4}x + \tfrac{1}{4}$
+  (g) $f(3) = 13$ with $3 \ge 0$, so $f^{-1}(13) = 3$; $f'(3) = 6$, so $(f^{-1})'(13) = \tfrac{1}{6}$. Check: $x = y^2 + 4$ with $y \ge 0$ gives $f^{-1}(x) = \sqrt{x - 4}$, and $\dfrac{1}{2\sqrt{x - 4}} = \dfrac{1}{2 \cdot 3} = \dfrac{1}{6}$ at $x = 13$ ✓. **Answer:** $\tfrac{1}{6}$
+  (h) $f^{-1}(120) = 3$, so $(f^{-1})'(120) = \dfrac{1}{f'(3)} = \dfrac{1}{50}$ foot per cubic foot. **Answer:** $\tfrac{1}{50}$ ft/ft³: when the tank holds 120 cubic feet, the depth rises about $\tfrac{1}{50} = 0.02$ foot for each additional cubic foot of water.

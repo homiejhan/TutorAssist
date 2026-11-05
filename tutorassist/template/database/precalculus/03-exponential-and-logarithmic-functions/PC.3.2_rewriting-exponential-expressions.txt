@@ -1,0 +1,117 @@
+PC.3.2 — Rewriting Exponential Expressions
+Precalculus · Unit 3: Exponential and Logarithmic Functions · Blitzer-PC §3.5 · Stewart-PC §4.6 · Stewart-PC §4.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.3.2, map: precalculus, unit: 3, title: Rewriting Exponential Expressions, sources: Blitzer-PC §3.5 (p. 504; expressing y = ab^x in base e); Stewart-PC §4.6 (pp. 382–383; Example 5 and the Note on y = C·b^t = C·e^(kt)); Stewart-PC §4.1 (p. 343; annual percentage yield); Foerster-AT §6-13 (p. 296; f(x + c) = f(x)·b^c), standards: AP Precalculus 2.4, prereqs: PC.3.1; A2.6.2, next: PC.3.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Two expressions are **equivalent** when they give the same output for every input; equivalent forms of a function have the same graph.
+
+The **exponent rules** used here: the **product property** $b^{m+n} = b^m \cdot b^n$, the **power property** $b^{mn} = \left(b^m\right)^n$, and the **negative exponent rule** $b^{-n} = \frac{1}{b^n}$, so $b^{-x} = \left(\frac{1}{b}\right)^x$.
+
+A **horizontal translation** of $f$ by $h$ units is $f(x - h)$ (right if $h > 0$, left if $h < 0$). A **vertical dilation** by a factor $k > 0$ is $k \cdot f(x)$ (a stretch if $k > 1$, a compression if $0 < k < 1$).
+
+In $y = a \cdot b^t$ the **growth factor per unit of time** is $b$ and the **percent rate of change** per unit is $b - 1$ ($b = 1.06$ means $+6\%$; $b = 0.9$ means $-10\%$).
+
+In $A = A_0 e^{kt}$ (Blitzer's growth model; Stewart writes $n_0 e^{rt}$), $k$ is the **continuous growth rate** — Stewart's **relative growth rate**, an "instantaneous" rate. It is *not* the percent change per unit of time.
+
+The **annual percentage yield** (APY) of an investment is the simple interest rate that gives the same amount at the end of one year (Stewart); it is the true percent change per year, $b - 1$ for the yearly factor $b$.
+[/box]
+
+[box: Key idea]
+An exponential function can be written many equivalent ways; each form shows a different fact in its constants. Three rewrites cover the scope.
+
+**(i) A horizontal shift is a vertical dilation.** By the product property,
+  $$a \cdot b^{x-h} = a \cdot b^{-h} \cdot b^{x} = \left(a\,b^{-h}\right) b^{x}.$$
+
+So shifting $y = b^x$ left $3$ units, $2^{x+3} = 8 \cdot 2^x$, is the same graph as stretching it vertically by $8$. This is Foerster's add-multiply property again: $f(x + c) = f(x) \cdot b^c$.
+
+**(ii) Changing the time unit.** If $y = a \cdot b^t$ with $t$ in years, use the power property to split the yearly factor into $12$ equal monthly factors:
+  $$a \cdot b^{t} = a\left(b^{1/12}\right)^{12t}.$$
+(1) The monthly factor is $b^{1/12}$ and $12t$ counts months.
+(2) Going the other way, a monthly factor $m$ gives a yearly factor $m^{12}$.
+(3) The same idea handles "every $d$ units": $a \cdot 2^{t/d} = a\left(2^{1/d}\right)^t$ (Stewart's doubling-time model).
+
+**(iii) Base $e$ and base $b$.** Because $b = e^{\ln b}$ (Blitzer: "$y = ab^x$ is equivalent to $y = ae^{(\ln b)x}$"):
+  $$a \cdot b^{x} = a\,e^{(\ln b)x} \qquad \text{and} \qquad A_0 e^{kt} = A_0 \left(e^{k}\right)^{t}.$$
+
+So $k = \ln b$ and $b = e^k$. The percent change per unit is $e^k - 1$, which is a little more than $k$ when $k > 0$.
+[/box]
+
+[box gold: Roots, not division]
+To turn a yearly factor into a monthly one, take the 12th **root** of the factor: $1.18^{1/12} \approx 1.01389$. Dividing the rate by $12$ ($18\% \div 12 = 1.5\%$) is wrong — twelve months of $1.5\%$ compound to $19.56\%$, not $18\%$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.3.1 Linear and Exponential Change (the add-multiply property) and A2.6.2 The Natural Base $e$. Leads to PC.3.3 Exponential Models from Data, where a model from a calculator is reported per unit or in base $e$, and to PC.3.5 Semi-Log Plots and Linearizing Data.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a horizontal shift as a vertical dilation).** Write $g(x) = 5 \cdot 3^{x-2}$ and $p(x) = 4^{x+1.5}$ in the form $a \cdot b^x$, and describe each as a vertical dilation.
+- **Product property on $g$:** $5 \cdot 3^{x-2} = 5 \cdot 3^{-2} \cdot 3^x = \frac{5}{9} \cdot 3^x$. A shift right $2$ units of $y = 5 \cdot 3^x$ is a vertical compression by $\frac{1}{9}$.
+- **Product property on $p$:** $4^{x+1.5} = 4^{1.5} \cdot 4^x = 8 \cdot 4^x$, since $4^{1.5} = \left(\sqrt{4}\right)^3 = 8$. A shift left $1.5$ units is a vertical stretch by $8$.
+- **Check:** at $x = 2$, $5 \cdot 3^{0} = 5$ and $\frac{5}{9} \cdot 9 = 5$ ✓; at $x = 0$, $4^{1.5} = 8 = 8 \cdot 4^0$ ✓
+
+The graph shows $y = 2^x$ and $y = 2^{x+2}$. Read it two ways: every point of $2^x$ moved $2$ units left, or every height multiplied by $4$ — $(0, 1)$ goes to $(-2, 1)$, and also $(0, 1)$ to $(0, 4)$.
+
+[graph]
+x: -5 to 3
+y: 0 to 18
+ystep: 2
+y = 2^x [label: $y = 2^x$]
+y = 2^(x + 2) [red, label: $y = 2^{x+2}$]
+point (0, 1)
+point (-2, 1)
+point (0, 4)
+[/graph]
+
+**Example B (annual ↔ monthly).** A town's population is $P = 2400(1.18)^t$, $t$ in years. Rewrite the model with $m$ in months, and give the monthly and quarterly growth rates.
+- **Split the yearly factor:** $1.18^t = \left(1.18^{1/12}\right)^{12t}$ and $m = 12t$, so $P = 2400\left(1.18^{1/12}\right)^{m}$.
+- **Evaluate:** $1.18^{1/12} \approx 1.013888$, so $P \approx 2400(1.013888)^m$: about $1.389\%$ per month.
+- **Quarterly:** $1.18^{1/4} \approx 1.042247$: about $4.225\%$ per quarter.
+- **Check:** $1.013888^{12} \approx 1.1800$ ✓ and $1.042247^4 \approx 1.1800$ ✓ — both give back the yearly factor.
+
+**Example C (doubling time to a per-hour factor and to base $e$).** A culture doubles every $6$ hours: $Q = 50 \cdot 2^{t/6}$. Write $Q$ as $a \cdot b^t$ and as $a\,e^{kt}$.
+- **Power property:** $2^{t/6} = \left(2^{1/6}\right)^t$, and $2^{1/6} \approx 1.12246$. So $Q \approx 50(1.12246)^t$: about $12.25\%$ per hour.
+- **Base $e$:** $k = \ln 2^{1/6} = \frac{\ln 2}{6} \approx 0.11552$, so $Q \approx 50e^{0.11552t}$ (continuous rate $11.55\%$ per hour).
+- **Check:** at $t = 6$, $50(1.12246)^6 \approx 100$ and $50e^{0.11552(6)} = 50e^{\ln 2} = 100$ ✓
+
+**Example D (base $e$ to base $b$ and back).** (i) Write $y = 800e^{-0.045t}$ as $y = a \cdot b^t$ and give the yearly percent decrease. (ii) Write $y = 3(1.25)^x$ in base $e$.
+- **(i) $b = e^k$:** $e^{-0.045} \approx 0.955997$, so $y \approx 800(0.9560)^t$. The amount falls about $1 - 0.9560 = 4.40\%$ per year — not $4.5\%$.
+- **(ii) $k = \ln b$:** $\ln 1.25 \approx 0.22314$, so $y = 3e^{(\ln 1.25)x} \approx 3e^{0.22314x}$.
+- **Check:** (i) $\ln 0.955997 \approx -0.0450$ ✓ (ii) $e^{0.22314} \approx 1.2500$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dividing the rate instead of taking a root.** The monthly factor for $6\%$ a year is $1.06^{1/12} \approx 1.00487$ ($0.487\%$), not $1.005$. Convert *factors* with powers and roots, then subtract $1$.
+- **Splitting the exponent wrongly.** $3^{x-2}$ is $3^x \cdot 3^{-2} = \frac{3^x}{9}$ — not $3^x - 9$ and not $3^x - 2$. A sum in the exponent becomes a *product* of powers.
+- **Multiplying the coefficient into the base.** $5 \cdot 3^x \ne 15^x$: the exponent applies to $3$ only. Check with $x = 2$: $45$ versus $225$.
+- **Reading $k$ as the percent rate.** $e^{0.05t}$ grows by $e^{0.05} - 1 \approx 5.13\%$ per unit, and $e^{-0.045t}$ falls by $4.40\%$, not $4.5\%$.
+- **Losing the sign of a shift.** $b^{x+h}$ is a shift *left* by $h$ and a dilation by $b^{h}$; $b^{x-h}$ is a shift right and a dilation by $b^{-h}$.
+[/box]
+
+Section 4. **Practice**
+
+Give factors to six decimal places and percents to two.
+(a) Write $f(x) = 2^{x+4}$ in the form $a \cdot 2^x$ and describe it as a vertical dilation of $y = 2^x$. Then find $h$ so that $25 \cdot 5^x = 5^{x-h}$.
+(b) Write $g(x) = 6\left(\frac{1}{2}\right)^{x-3}$ in the form $a\left(\frac{1}{2}\right)^x$.
+(c) Show that $9^{x/2} = 3^x$ and that $8 \cdot 4^{x-1} = 2^{2x+1}$.
+(d) An account grows $8\%$ per year. Find its monthly growth factor and monthly percent rate.
+(e) A lake's fish population decreases $0.9\%$ per month. Find the yearly decay factor and the yearly percent decrease.
+(f) Rewrite $y = 120e^{0.07t}$ ($t$ in years) as $y = a \cdot b^t$ and give the annual percentage yield.
+(g) Rewrite $y = 40(0.85)^t$ in the form $y = a\,e^{kt}$.
+(h) A drug has a half-life of $4$ hours: $A(t) = 300\left(\frac{1}{2}\right)^{t/4}$ mg. Find the hourly decay factor and the percent lost per hour, write $A$ in base $e$, and show that $A(t + 2)$ is a constant multiple of $A(t)$.
+
+Answer Key
+
+4. (a) $2^{x+4} = 2^4 \cdot 2^x = 16 \cdot 2^x$: a vertical stretch of $y = 2^x$ by $16$ (the same as a shift left $4$). For the second part, $25 \cdot 5^x = 5^2 \cdot 5^x = 5^{x+2} = 5^{x-(-2)}$, so $h = -2$ (a shift left $2$). **Answer:** $16 \cdot 2^x$; $h = -2$
+  (b) $6\left(\frac{1}{2}\right)^{x-3} = 6\left(\frac{1}{2}\right)^{-3}\left(\frac{1}{2}\right)^x = 6 \cdot 8\left(\frac{1}{2}\right)^x = 48\left(\frac{1}{2}\right)^x$. Check at $x = 3$: $6 = 48 \cdot \frac{1}{8}$ ✓
+  (c) $9^{x/2} = \left(3^2\right)^{x/2} = 3^{x}$. $8 \cdot 4^{x-1} = 2^3 \cdot \left(2^2\right)^{x-1} = 2^3 \cdot 2^{2x-2} = 2^{2x+1}$. Check at $x = 1$: $8 \cdot 1 = 8 = 2^3$ ✓
+  (d) Monthly factor $1.08^{1/12} \approx 1.006434$, so about $0.64\%$ per month (not $8\% \div 12 \approx 0.67\%$). Check: $1.006434^{12} \approx 1.0800$ ✓ **Answer:** $1.006434$; $0.64\%$ per month
+  (e) Monthly factor $1 - 0.009 = 0.991$; yearly factor $0.991^{12} \approx 0.897189$, a decrease of about $10.28\%$ per year (not $10.8\%$). **Answer:** $0.897189$; $10.28\%$
+  (f) $b = e^{0.07} \approx 1.072508$, so $y \approx 120(1.072508)^t$. APY $= b - 1 \approx 7.25\%$.
+  (g) $k = \ln 0.85 \approx -0.162519$, so $y = 40e^{(\ln 0.85)t} \approx 40e^{-0.162519t}$. Check: $e^{-0.162519} \approx 0.8500$ ✓
+  (h) Hourly factor $\left(\frac{1}{2}\right)^{1/4} \approx 0.840896$, so about $15.91\%$ is lost each hour. Base $e$: $k = \frac{\ln 0.5}{4} \approx -0.173287$, $A \approx 300e^{-0.173287t}$. And $A(t + 2) = 300\left(\frac{1}{2}\right)^{(t+2)/4} = \left(\frac{1}{2}\right)^{1/2} \cdot 300\left(\frac{1}{2}\right)^{t/4} \approx 0.707107\,A(t)$: two hours later there is always about $70.71\%$ as much. **Answer:** $0.840896$; $15.91\%$; $300e^{-0.173287t}$; $A(t + 2) \approx 0.707107\,A(t)$

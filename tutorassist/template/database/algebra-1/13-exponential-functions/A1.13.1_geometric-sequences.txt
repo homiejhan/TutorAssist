@@ -1,0 +1,105 @@
+A1.13.1 — Geometric Sequences
+Algebra I · Unit 13: Exponential Functions · Holt-A1 §9-1 · Holt-A1 Ch. 9 Extension · Jacobs-EA Ch. 17 L. 3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.13.1, map: algebra-1, unit: 13, title: Geometric Sequences, sources: Holt-A1 §9-1 (pp. 618–623); Holt-A1 Ch. 9 Extension Patterns and Recursion (p. 644); Jacobs-EA Ch. 17 L. 3 (pp. 792–794), standards: TEKS A.12C; TEKS A.12D, prereqs: A1.4.6; A1.7.1, next: A1.13.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **sequence** is an ordered list of numbers; each number is a **term**, named by its position: $a_1$ is the first term and $a_n$ (read "$a$ sub $n$") is the **$n$th term**. In an **arithmetic sequence** (A1.4.6) you *add* the same number $d$ to get from each term to the next. In a **geometric sequence** you *multiply* each term by the same nonzero number $r$ to get the next one; $r$ is the **common ratio**, because the ratio of any term to the one before it, $\dfrac{a_n}{a_{n-1}}$, is always $r$. A **recursive rule** gives a term from the term before it ("multiply the previous term by $r$": $a_n = a_{n-1} \cdot r$). An **explicit rule** gives any term directly from its position $n$. Jacobs writes the terms $t_1, t_2, \ldots, t_n$ instead of $a_1, a_2, \ldots, a_n$; the rules are the same.
+[/box]
+
+[box: Key idea]
+A geometric sequence is a sequence that grows (or shrinks) by the same *factor* every step, the way an arithmetic sequence changes by the same *amount*. Like every sequence, it is a function: the position $n$ is the input and the term $a_n$ is the output.
+(1) **Test for geometric:** divide each term by the one before it. If every quotient is the same number $r$, the sequence is geometric with common ratio $r$. (If instead every *difference* is the same, it is arithmetic.)
+(2) **Extend:** multiply the last term by $r$, again and again.
+(3) **Recursive rule:** state the first term and the multiplier: $a_1 = \text{(first term)}$, $a_n = a_{n-1} \cdot r$. It is quick for the *next* term and slow for the 20th.
+(4) **Explicit rule:** the 2nd term is $a_1$ times one $r$, the 3rd is $a_1 \cdot r^2$, the 4th is $a_1 \cdot r^3$ — the $n$th term is $a_1$ times $r$ raised to the power $n - 1$:
+$$a_n = a_1 r^{\,n-1}$$
+(5) **Find a term:** substitute $a_1$, $r$ and $n$ into the explicit rule, simplify the exponent, then evaluate.
+[/box]
+
+[box gold: Parentheses around a negative ratio]
+When the terms alternate in sign, $r$ is negative — and the explicit rule needs $(r)^{n-1}$ with parentheses: $8(-2)^{12} = 8 \cdot 4096 = 32{,}768$, while $8 \cdot -2^{12} = -32{,}768$. And the exponent is $n - 1$, not $n$: check the rule on $n = 1$, where it must give back $a_1$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.4.6 Arithmetic Sequences (terms, subscripts, recursive and explicit rules) and A1.7.1 Integer Exponents (evaluating $r^{n-1}$, including negative and fractional bases). Leads to A1.13.2 Exponential Functions: the points $(n, a_n)$ of a geometric sequence lie on the graph of $y = a \cdot b^x$, and A1.13.3 Exponential Growth and Decay reuses the common ratio as a growth or decay factor.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (extending a geometric sequence).** Find the next three terms of each geometric sequence.
+- **$2, 10, 50, 250, \ldots$ — find $r$:** $\dfrac{10}{2} = 5$, $\dfrac{50}{10} = 5$, $\dfrac{250}{50} = 5$. The common ratio is $5$.
+- **Multiply by $5$ three times:** $250 \cdot 5 = 1250$, $1250 \cdot 5 = 6250$, $6250 \cdot 5 = 31{,}250$. The next three terms are $1250$, $6250$, $31{,}250$.
+- **$96, -48, 24, -12, \ldots$ — find $r$:** $\dfrac{-48}{96} = -\dfrac{1}{2}$, $\dfrac{24}{-48} = -\dfrac{1}{2}$, $\dfrac{-12}{24} = -\dfrac{1}{2}$. The signs alternate, so $r$ is negative: $r = -\dfrac{1}{2}$.
+- **Multiply by $-\dfrac{1}{2}$ three times:** $-12 \cdot \left(-\dfrac{1}{2}\right) = 6$, then $-3$, then $\dfrac{3}{2}$. The next three terms are $6$, $-3$, $\dfrac{3}{2}$.
+- **Check:** the ratio of each new term to the one before it is still $r$: $\dfrac{1250}{250} = 5$ ✓ and $\dfrac{6}{-12} = -\dfrac{1}{2}$ ✓.
+
+**Example B (finding the $n$th term).** (i) The first term of a geometric sequence is $3$ and the common ratio is $4$. Find the 6th term. (ii) Find the 9th term of $5, -15, 45, -135, \ldots$
+- **(i) Write the rule and substitute:** $a_n = a_1 r^{\,n-1}$, so $a_6 = 3(4)^{6-1} = 3(4)^5$.
+- **Evaluate:** $4^5 = 1024$, so $a_6 = 3 \cdot 1024 = 3072$.
+- **(ii) Find $r$:** $\dfrac{-15}{5} = -3$, $\dfrac{45}{-15} = -3$, $\dfrac{-135}{45} = -3$. So $a_1 = 5$ and $r = -3$.
+- **Substitute $n = 9$, keeping $r$ in parentheses:** $a_9 = 5(-3)^{9-1} = 5(-3)^8 = 5 \cdot 6561 = 32{,}805$.
+- **Check:** (i) list the terms by multiplying: $3, 12, 48, 192, 768, 3072$ — the 6th is $3072$ ✓. (ii) $(-3)^8$ is positive because the exponent is even, and the odd-numbered terms $5, 45, 405, \ldots$ are all positive, so a positive 9th term is right ✓.
+
+**Example C (recursive and explicit rules; geometric vs. arithmetic).** The sequence $12, 18, 27, 40.5, \ldots$ is geometric. Write a recursive rule and an explicit rule, and compare it with the arithmetic sequence $12, 18, 24, 30, \ldots$
+- **Find $r$:** $\dfrac{18}{12} = 1.5$, $\dfrac{27}{18} = 1.5$, $\dfrac{40.5}{27} = 1.5$. So $r = 1.5$.
+- **Recursive rule:** $a_1 = 12$, $a_n = 1.5\,a_{n-1}$ — "start at $12$ and multiply by $1.5$ each time."
+- **Explicit rule:** $a_n = 12(1.5)^{n-1}$.
+- **Compare:** both sequences start $12, 18$. The arithmetic one adds $6$ every step ($d = 6$), so its 7th term is $12 + 6 \cdot 6 = 48$. The geometric one multiplies by $1.5$ every step, so its 7th term is $12(1.5)^6 = 12 \cdot 11.390625 = 136.6875$. Plotted as points $(n, a_n)$, the arithmetic terms lie on a line and the geometric terms curve upward faster and faster.
+
+[graph]
+size: 1.6in
+x: 0 to 8
+y: 0 to 150
+ystep: 30
+xlabel: $n$
+ylabel: $a_n$
+points (1, 12) (2, 18) (3, 24) (4, 30) (5, 36) (6, 42) (7, 48)
+points (1, 12) (2, 18) (3, 27) (4, 40.5) (5, 60.75) (6, 91.125) (7, 136.6875)
+text (6, 14) arithmetic
+text (3.2, 100) geometric
+[/graph]
+
+- **Check:** the explicit rule at $n = 1$ gives $12(1.5)^0 = 12 = a_1$ ✓, and at $n = 4$ gives $12(1.5)^3 = 12(3.375) = 40.5$ ✓, matching the list.
+
+**Example D (application).** A car bought for \$24,000 is worth \$19,200 after one year and \$15,360 after two years. The yearly values form a geometric sequence. What is the car worth after 5 years?
+- **Set up the sequence:** $a_1 = 24{,}000$ is the value at purchase (year 0), $a_2 = 19{,}200$ after 1 year, $a_3 = 15{,}360$ after 2 years. So the value after 5 years is $a_6$.
+- **Find $r$:** $\dfrac{19{,}200}{24{,}000} = 0.8$ and $\dfrac{15{,}360}{19{,}200} = 0.8$. The car keeps $80\%$ of its value each year.
+- **Find $a_6$:** $a_6 = 24{,}000(0.8)^{6-1} = 24{,}000(0.8)^5 = 24{,}000(0.32768) = 7864.32$.
+- **Answer:** about \$7864.
+- **Check:** multiplying forward, $15{,}360 \to 12{,}288 \to 9830.40 \to 7864.32$ — three more years after year 2 is year 5 ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Off by one in the position.** "After 5 years" is the 6th term when the first term is the starting value, and the $n$th term uses $r^{\,n-1}$, not $r^{\,n}$. Test any rule at $n = 1$: it must return $a_1$.
+- **Dropping the parentheses on a negative ratio.** $a_{13} = 8(-2)^{12}$ is $8 \cdot 4096 = 32{,}768$; writing $8 \cdot -2^{12}$ gives $-32{,}768$ — the wrong sign (Holt's margin note).
+- **Dividing in the wrong order.** $r$ is a term divided by the term *before* it: for $400, 200, 100$, $r = \dfrac{200}{400} = \dfrac{1}{2}$, not $2$. A sequence that shrinks has $0 < r < 1$ (or $-1 < r < 0$).
+- **Checking only one ratio.** $6, 18, 24, 38$ has $\dfrac{18}{6} = 3$ but $\dfrac{24}{18} \ne 3$, so it is *not* geometric. Every consecutive ratio must match (and for arithmetic, every difference).
+- **Mixing up the two kinds of rule.** $a_n = a_{n-1} \cdot r$ needs the previous term and $a_1$; $a_n = a_1 r^{\,n-1}$ needs only $n$. A rule written "$a_n = 1.5n$" is neither — it is not a geometric sequence at all.
+[/box]
+
+Section 4. **Practice**
+
+Show the common ratio (or common difference) in every part.
+(a) Find the next three terms of $3, 12, 48, 192, \ldots$
+(b) Find the next three terms of $1250, 250, 50, 10, \ldots$
+(c) Find the next three terms of $6, -18, 54, -162, \ldots$
+(d) The first term of a geometric sequence is $7$ and the common ratio is $2$. Find the 9th term.
+(e) Find the 11th term of the geometric sequence $4096, 2048, 1024, 512, \ldots$
+(f) Tell whether each sequence is arithmetic, geometric, or neither; give $d$ or $r$ where there is one. (i) $2, 6, 18, 54, \ldots$ $\;$ (ii) $2, 6, 10, 14, \ldots$ $\;$ (iii) $1, 4, 9, 16, \ldots$ $\;$ (iv) $81, -27, 9, -3, \ldots$
+(g) Write a recursive rule and an explicit rule for $5, 20, 80, 320, \ldots$, then use the explicit rule to find $a_7$.
+(h) A ball is dropped from a balcony. It bounces to $250$ cm, then $200$ cm, then $160$ cm; the bounce heights form a geometric sequence. How high is the 6th bounce?
+
+Answer Key
+
+4. (a) $r = \dfrac{12}{3} = 4$ (and $\dfrac{48}{12} = \dfrac{192}{48} = 4$). Multiply by $4$: $768$, $3072$, $12{,}288$.
+  (b) $r = \dfrac{250}{1250} = \dfrac{1}{5} = 0.2$. Multiply by $0.2$: $2$, $0.4$, $0.08$.
+  (c) $r = \dfrac{-18}{6} = -3$ (alternating signs). Multiply by $-3$: $486$, $-1458$, $4374$.
+  (d) $a_9 = a_1 r^{\,9-1} = 7(2)^8 = 7 \cdot 256 = 1792$. Check: $7, 14, 28, 56, 112, 224, 448, 896, 1792$ — nine terms ✓.
+  (e) $r = \dfrac{2048}{4096} = \dfrac{1}{2}$, so $a_{11} = 4096\left(\dfrac{1}{2}\right)^{10} = \dfrac{4096}{1024} = 4$. Check: $4096 = 2^{12}$, and halving ten times leaves $2^2 = 4$ ✓.
+  (f) (i) Geometric: $\dfrac{6}{2} = \dfrac{18}{6} = \dfrac{54}{18} = 3$, so $r = 3$. (ii) Arithmetic: $6 - 2 = 10 - 6 = 14 - 10 = 4$, so $d = 4$. (iii) Neither: differences $3, 5, 7$ change and ratios $4, 2.25, 1.\overline{7}$ change (the terms are the perfect squares). (iv) Geometric: $\dfrac{-27}{81} = \dfrac{9}{-27} = \dfrac{-3}{9} = -\dfrac{1}{3}$, so $r = -\dfrac{1}{3}$.
+  (g) $r = \dfrac{20}{5} = 4$. Recursive: $a_1 = 5$, $a_n = 4\,a_{n-1}$. Explicit: $a_n = 5(4)^{n-1}$. Then $a_7 = 5(4)^6 = 5 \cdot 4096 = 20{,}480$. Check: $a_4 = 5(4)^3 = 320$ matches the list ✓.
+  (h) $r = \dfrac{200}{250} = 0.8$ (and $\dfrac{160}{200} = 0.8$). With $a_1 = 250$ as the first bounce, the 6th bounce is $a_6 = 250(0.8)^{6-1} = 250(0.8)^5 = 250(0.32768) = 81.92$. **Answer:** $81.92$ cm, about $82$ cm. Check: $160 \to 128 \to 102.4 \to 81.92$ — bounces 4, 5, 6 ✓.

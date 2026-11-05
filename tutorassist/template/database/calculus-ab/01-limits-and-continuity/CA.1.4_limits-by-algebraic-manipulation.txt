@@ -1,0 +1,95 @@
+CA.1.4 — Limits by Algebraic Manipulation
+Calculus AB · Unit 1: Limits and Continuity · Stewart-ET §2.3 · Blitzer-PC §11.2 · Larson-PWL §11.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.1.4, map: calculus-ab, unit: 1, title: Limits by Algebraic Manipulation, sources: Stewart-ET §2.3 (pp. 98–99); Blitzer-PC §11.2 (pp. 1151–1152); Larson-PWL §11.2 (p. 173), standards: CED 1.6, prereqs: CA.1.3; A1.9.6, next: CA.1.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+When direct substitution into a quotient gives $\dfrac{0}{0}$, the limit is in **indeterminate form** (Larson's term): the form alone does not tell you the limit — it may be any number, or may not exist.
+A **common factor** is a factor, such as $(x - c)$, that divides both the numerator and the denominator.
+The **conjugate** of $\sqrt{A} - B$ is $\sqrt{A} + B$; their product $(\sqrt{A} - B)(\sqrt{A} + B) = A - B^2$ has no square root.
+A **complex fraction** is a fraction with fractions in its numerator or denominator.
+Larson names two of the methods below the **dividing out technique** (factor and cancel) and the **rationalizing technique** (multiply by the conjugate).
+[/box]
+
+[box: Key idea]
+A $\dfrac{0}{0}$ form at $x = c$ usually means $(x - c)$ is hiding in both the numerator and the denominator. Since the limit never uses $x = c$ itself, $x - c \ne 0$ and the factor may be canceled. Stewart's fact makes this legal:
+$$\text{If } f(x) = g(x) \text{ when } x \ne c, \text{ then } \lim_{x \to c} f(x) = \lim_{x \to c} g(x)$$
+(provided the limits exist). So we trade $f$ for a simpler $g$ that agrees with it everywhere except at $c$, then substitute.
+(1) Substitute $x = c$. If the result is a number, that is the limit (CA.1.3). If it is $\dfrac{0}{0}$, keep going.
+(2) Rewrite to expose the common factor: **factor** polynomials; **multiply by the conjugate** when a square root is involved; **combine** a complex fraction over a common denominator; use an **identity** ($\sin^2 x = 1 - \cos^2 x$, $\cos 2x = \cos^2 x - \sin^2 x$) for trigonometric expressions.
+(3) Cancel the common factor — allowed because $x \ne c$.
+(4) Substitute into the simplified expression. If the denominator is still $0$ (with a nonzero numerator), the limit is infinite or does not exist (CA.1.10).
+[/box]
+
+[box gold: $0/0$ is not an answer]
+$\dfrac{0}{0}$ never means "the limit is $0$," "the limit is $1$," or "the limit does not exist." It means *rewrite and try again*. Keep writing $\lim\limits_{x \to c}$ on every line until the final substitution.
+[/box]
+
+[box gray: Connections]
+Builds on CA.1.3 Limit Laws and Direct Substitution and A1.9.6 Choosing a Factoring Method.
+Leads to CA.1.5 The Squeeze Theorem, CA.1.9 Removing Discontinuities (the simplified $g$ fills the hole) and CA.2.2 The Derivative at a Point, where every derivative from the definition is a $\dfrac{0}{0}$ limit resolved this way.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (factor and cancel).** Find $\lim\limits_{x \to -3} \dfrac{x^2 + x - 6}{x^2 + 3x}$.
+- **Substitute:** $\dfrac{9 - 3 - 6}{9 - 9} = \dfrac{0}{0}$ — indeterminate.
+- **Factor:** $\dfrac{(x + 3)(x - 2)}{x(x + 3)}$
+- **Cancel** ($x \ne -3$) **and substitute:**
+  $$\lim_{x \to -3} \frac{x - 2}{x} = \frac{-3 - 2}{-3} = \frac{5}{3}$$
+- **Check:** at $x = -3.001$ the original fraction is $\dfrac{0.005001}{0.003001} \approx 1.6664$, close to $\dfrac{5}{3} \approx 1.6667$ ✓
+
+**Example B (multiply by the conjugate).** Find $\lim\limits_{x \to 5} \dfrac{\sqrt{x + 4} - 3}{x - 5}$.
+- **Substitute:** $\dfrac{\sqrt{9} - 3}{0} = \dfrac{0}{0}$.
+- **Rationalize the numerator:** multiply top and bottom by the conjugate $\sqrt{x + 4} + 3$:
+  $$\frac{(\sqrt{x + 4} - 3)(\sqrt{x + 4} + 3)}{(x - 5)(\sqrt{x + 4} + 3)} = \frac{(x + 4) - 9}{(x - 5)(\sqrt{x + 4} + 3)} = \frac{x - 5}{(x - 5)(\sqrt{x + 4} + 3)}$$
+- **Cancel and substitute:** $\lim\limits_{x \to 5} \dfrac{1}{\sqrt{x + 4} + 3} = \dfrac{1}{3 + 3} = \dfrac{1}{6}$
+- **Check:** at $x = 5.01$, $\dfrac{\sqrt{9.01} - 3}{0.01} \approx 0.16662$, close to $\dfrac{1}{6} \approx 0.16667$ ✓
+
+**Example C (simplify a complex fraction).** Find $\lim\limits_{x \to -1} \dfrac{\frac{1}{x + 3} - \frac{1}{2}}{x + 1}$.
+- **Substitute:** $\dfrac{\frac{1}{2} - \frac{1}{2}}{0} = \dfrac{0}{0}$.
+- **Combine the top over the common denominator $2(x + 3)$:**
+  $$\frac{1}{x + 3} - \frac{1}{2} = \frac{2 - (x + 3)}{2(x + 3)} = \frac{-(x + 1)}{2(x + 3)}$$
+- **Divide by $x + 1$, cancel, substitute:** $\lim\limits_{x \to -1} \dfrac{-1}{2(x + 3)} = \dfrac{-1}{2(2)} = -\dfrac{1}{4}$
+- **Check:** at $x = -0.99$, $\dfrac{1/2.01 - 0.5}{0.01} \approx -0.2488$, close to $-0.25$ ✓
+
+**Example D (use a trigonometric identity).** Find $\lim\limits_{x \to 0} \dfrac{\sin^2 x}{1 - \cos x}$.
+- **Substitute:** $\dfrac{0}{1 - 1} = \dfrac{0}{0}$.
+- **Pythagorean identity:** $\sin^2 x = 1 - \cos^2 x = (1 - \cos x)(1 + \cos x)$ — a difference of squares.
+- **Cancel and substitute:** $\lim\limits_{x \to 0} (1 + \cos x) = 1 + 1 = 2$
+- **Check:** at $x = 0.1$, $\dfrac{\sin^2 0.1}{1 - \cos 0.1} \approx \dfrac{0.0099667}{0.0049958} \approx 1.9950$, close to $2$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading $0/0$ as the answer.** It is a signal to rewrite (Blitzer's "Great Question!": the quotient property cannot be used when the denominator's limit is zero).
+- **Canceling terms instead of factors.** In $\dfrac{x^2 + 9}{x + 3}$ nothing cancels; only a factor of the *whole* numerator and the *whole* denominator may be divided out.
+- **Rationalizing only the top.** Multiplying the numerator alone by the conjugate changes the fraction. Multiply top *and* bottom, and leave the bottom factored so the common factor is easy to see.
+- **Losing a sign.** $2 - x = -(x - 2)$. In Example C the $-$ sign is what makes the answer $-\dfrac{1}{4}$, not $\dfrac{1}{4}$.
+- **Stopping when the denominator is still zero.** If, after canceling, substitution gives $\dfrac{\text{nonzero}}{0}$, the limit is not a number; check the one-sided behavior (practice part g).
+[/box]
+
+Section 4. **Practice**
+
+Find each limit. Show the substitution that gives the indeterminate form and the algebra that resolves it. Write "DNE" if the limit does not exist.
+(a) $\lim\limits_{x \to 4} \dfrac{x^2 - 2x - 8}{x - 4}$
+(b) $\lim\limits_{x \to 1} \dfrac{x^3 - 1}{x^2 - 1}$
+(c) $\lim\limits_{x \to 3} \dfrac{x - 3}{\sqrt{x + 1} - 2}$
+(d) $\lim\limits_{x \to 3} \dfrac{\frac{3}{x} - 1}{x - 3}$
+(e) $\lim\limits_{x \to \pi/4} \dfrac{\sin x - \cos x}{\cos 2x}$
+(f) $\lim\limits_{h \to 0} \dfrac{(2 + h)^3 - 8}{h}$
+(g) $\lim\limits_{x \to 2} \dfrac{x^2 + x - 6}{x^2 - 4x + 4}$
+(h) A particle's position after $t$ seconds is $s(t) = \sqrt{t}$ meters, so its average velocity on the interval from $4$ to $t$ is $\dfrac{\sqrt{t} - 2}{t - 4}$ m/s. Find the limit as $t \to 4$ and say what it represents.
+
+Answer Key
+
+4. (a) Substitution: $\dfrac{16 - 8 - 8}{0} = \dfrac{0}{0}$. Factor: $\dfrac{(x - 4)(x + 2)}{x - 4} = x + 2$ for $x \ne 4$. **Answer:** $4 + 2 = 6$
+  (b) Substitution: $\dfrac{0}{0}$. Factor (difference of cubes, difference of squares): $\dfrac{(x - 1)(x^2 + x + 1)}{(x - 1)(x + 1)} = \dfrac{x^2 + x + 1}{x + 1}$. **Answer:** $\dfrac{3}{2}$
+  (c) Substitution: $\dfrac{0}{2 - 2} = \dfrac{0}{0}$. Rationalize the denominator: $\dfrac{(x - 3)(\sqrt{x + 1} + 2)}{(x + 1) - 4} = \dfrac{(x - 3)(\sqrt{x + 1} + 2)}{x - 3} = \sqrt{x + 1} + 2$. **Answer:** $2 + 2 = 4$
+  (d) Substitution: $\dfrac{1 - 1}{0} = \dfrac{0}{0}$. Combine: $\dfrac{3}{x} - 1 = \dfrac{3 - x}{x} = \dfrac{-(x - 3)}{x}$; dividing by $x - 3$ leaves $-\dfrac{1}{x}$. **Answer:** $-\dfrac{1}{3}$
+  (e) Substitution: $\dfrac{\frac{\sqrt2}{2} - \frac{\sqrt2}{2}}{\cos(\pi/2)} = \dfrac{0}{0}$. Identity: $\cos 2x = \cos^2 x - \sin^2 x = (\cos x - \sin x)(\cos x + \sin x) = -(\sin x - \cos x)(\cos x + \sin x)$. Cancel: $\dfrac{-1}{\cos x + \sin x} \to \dfrac{-1}{\sqrt2}$. **Answer:** $-\dfrac{\sqrt2}{2}$
+  (f) Substitution: $\dfrac{8 - 8}{0} = \dfrac{0}{0}$. Expand: $(2 + h)^3 - 8 = 12h + 6h^2 + h^3$, so the quotient is $12 + 6h + h^2$ for $h \ne 0$. **Answer:** $12$
+  (g) Substitution: $\dfrac{4 + 2 - 6}{4 - 8 + 4} = \dfrac{0}{0}$. Factor: $\dfrac{(x + 3)(x - 2)}{(x - 2)^2} = \dfrac{x + 3}{x - 2}$. Now substitution gives $\dfrac{5}{0}$: for $x \to 2^+$ the values grow large positive, for $x \to 2^-$ large negative. **Answer:** DNE (the function is unbounded near $2$).
+  (h) Substitution: $\dfrac{0}{0}$. Rationalize: $\dfrac{(\sqrt{t} - 2)(\sqrt{t} + 2)}{(t - 4)(\sqrt{t} + 2)} = \dfrac{t - 4}{(t - 4)(\sqrt{t} + 2)} = \dfrac{1}{\sqrt{t} + 2} \to \dfrac{1}{4}$. **Answer:** $\dfrac{1}{4}$ m/s — the particle's instantaneous velocity at $t = 4$ seconds.

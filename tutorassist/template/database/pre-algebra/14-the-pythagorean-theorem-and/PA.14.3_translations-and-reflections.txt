@@ -1,0 +1,98 @@
+PA.14.3 — Translations and Reflections
+Pre-Algebra · Unit 14: The Pythagorean Theorem and Transformations · no linked textbook section · Jacobs-Geo Ch. 8 L. 1–2 · Holt-A1 §4-10
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.14.3, map: pre-algebra, unit: 14, title: Translations and Reflections, sources: none linked on the map; Jacobs-Geo Ch. 8 L. 1 (pp. 298–300) transformation and image and the paper-sliding and paper-folding pictures and isometry; Jacobs-Geo Ch. 8 L. 2 (p. 305) the mirror line as perpendicular bisector; Holt-A1 §4-10 (pp. 301–303) translation as a slide and reflection as a flip, standards: TEKS 8.10A; TEKS 8.10C; CCSS 8.G.A.1; CCSS 8.G.A.3, prereqs: PA.7.7; PA.11.3, next: PA.14.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **transformation** is a rule that moves every point of a figure to a new position (Holt: *a change in position or size of a figure*). The original figure is the **preimage**, the new one its **image**; the image of point $A$ is named $A'$, read "A prime" (Jacobs-Geo). A **translation** moves every point the same distance in the same direction — a **slide** (Holt): trace the figure and slide the tracing paper without turning it (Jacobs-Geo). A **reflection** flips the figure over a line, the **line of reflection** (Jacobs-Geo: the *mirror*), giving a mirror image — a **flip** (Holt): fold the paper along the line and trace. A **coordinate rule** such as $(x, y) \to (x + 3, y - 2)$ says what happens to every point's coordinates. Two figures are **congruent** when they have the same size and shape; translations and reflections keep every distance and angle (Jacobs-Geo: they are **isometries**), so a figure and its image are always congruent.
+[/box]
+
+[box: Key idea]
+On the coordinate plane a transformation is done to the *vertices*; the sides follow.
+**Translation.** Sliding right $a$ units and up $b$ units adds $a$ to every $x$-coordinate and $b$ to every $y$-coordinate; a slide left or down adds a negative number:
+$$(x, y) \to (x + a,\; y + b)$$
+**Reflection over the $x$-axis.** Each point lands directly across the axis at the same distance, so the $y$-coordinate changes sign and $x$ stays. **Over the $y$-axis**, $x$ changes sign and $y$ stays:
+$$(x, y) \to (x, -y) \qquad\qquad (x, y) \to (-x, y)$$
+(1) Apply the rule to each vertex of the preimage; name the images $A'$, $B'$, $C'$.
+(2) Plot the images and connect them in the same order as the preimage.
+(3) Check: every point moved the same way (translation), or each point and its image are the same distance from the line on opposite sides (reflection); the image is the same size and shape.
+**Finding the rule** from a figure and its image: subtract. If $A(2, 3)$ went to $A'(6, 1)$, $x$ gained $6 - 2 = 4$ and $y$ gained $1 - 3 = -2$: the rule is $(x + 4, y - 2)$ if every vertex moved the same way. If one coordinate changed sign and the other stayed, it is a reflection over an axis.
+[/box]
+
+[box gold: Flip over the x-axis — change y]
+Reflecting over the $x$-axis changes the sign of $y$; the $x$-coordinate stays because the point only moves up or down. Over the $y$-axis it is the other way round. The coordinate named after the axis is the one that *stays*.
+[/box]
+
+[box gray: Connections]
+Builds on PA.7.7 The Coordinate Plane (plotting ordered pairs in all four quadrants) and PA.11.3 Polygons and Quadrilaterals (naming vertices in order). Leads to PA.14.4 Rotations and Dilations, which add the turn and the resize, and, in Geometry, to GE.7.1–7.3 and the definition of congruence by isometries.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (translate by a rule).** Triangle $ABC$ has vertices $A(1, 1)$, $B(4, 1)$, $C(2, 4)$. Graph its image under $(x, y) \to (x - 5, y + 2)$.
+- **Apply the rule to each vertex:** $A(1, 1) \to A'(1 - 5, 1 + 2) = A'(-4, 3)$; $B(4, 1) \to B'(-1, 3)$; $C(2, 4) \to C'(-3, 6)$.
+- **Plot and connect** $A'B'C'$ in the same order:
+[graph]
+size: 1.3in
+x: -6 to 6
+y: -1 to 7
+step: 2
+polygon A(1, 1) B(4, 1) C(2, 4) [navy]
+polygon A'(-4, 3) B'(-1, 3) C'(-3, 6) [red]
+[/graph]
+- **Check:** every vertex moved 5 left and 2 up, and $A'B' = 3 = AB$, so the image is the same size ✓.
+
+**Example B (reflect over the $x$-axis).** Quadrilateral $PQRS$ has vertices $P(1, 1)$, $Q(5, 1)$, $R(4, 4)$, $S(2, 3)$. Graph its reflection over the $x$-axis.
+- **Rule:** $(x, y) \to (x, -y)$ — keep $x$, change the sign of $y$.
+- **Images:** $P'(1, -1)$, $Q'(5, -1)$, $R'(4, -4)$, $S'(2, -3)$.
+[graph]
+size: 1.3in
+x: -1 to 7
+y: -5 to 5
+step: 2
+polygon P(1, 1) Q(5, 1) R(4, 4) S(2, 3) [navy]
+polygon P'(1, -1) Q'(5, -1) R'(4, -4) S'(2, -3) [red]
+[/graph]
+- **Check:** $R$ is 4 above the $x$-axis and $R'$ is 4 below it, straight down from $R$ ✓; the image is a mirror copy, upside down but the same size.
+
+**Example C (reflect over the $y$-axis).** Triangle $DEF$ has vertices $D(-2, 1)$, $E(-5, 1)$, $F(-3, 4)$. Find the vertices of its reflection over the $y$-axis.
+- **Rule:** $(x, y) \to (-x, y)$ — change the sign of $x$, keep $y$.
+- **Images:** $D'(2, 1)$, $E'(5, 1)$, $F'(3, 4)$.
+- **Check:** $E$ is 5 left of the $y$-axis and $E'$ is 5 right of it at the same height ✓; $D'E' = 3 = DE$ ✓.
+
+**Example D (find the rule).** (i) $A(2, 3)$, $B(5, 3)$, $C(3, 7)$ map to $A'(6, 1)$, $B'(9, 1)$, $C'(7, 5)$. (ii) $K(3, -2)$ maps to $K'(-3, -2)$. Name each transformation and write its rule.
+- **(i) Subtract:** $A$ to $A'$: $x$ changed by $6 - 2 = +4$, $y$ by $1 - 3 = -2$. $B$ to $B'$: $+4$, $-2$. $C$ to $C'$: $+4$, $-2$. Same shift every time: a translation, $(x, y) \to (x + 4, y - 2)$.
+- **(ii) Compare signs:** $x$ went from $3$ to $-3$ and $y$ stayed $-2$: a reflection over the $y$-axis, $(x, y) \to (-x, y)$.
+- **Check:** $(2 + 4, 3 - 2) = (6, 1) = A'$ ✓ and $(-3, -2) = K'$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Flipping the wrong coordinate.** Over the $x$-axis, $y$ changes sign: $(4, -3) \to (4, 3)$. Writing $(-4, -3)$ reflects over the $y$-axis instead.
+- **Sign slips in a left or down slide.** "5 left, 2 up" is $(x - 5, y + 2)$. Check one vertex on the graph before doing the rest.
+- **Moving the vertices by different amounts.** In a translation every vertex gets the *same* $a$ and $b$; one vertex off and the figure is stretched, not slid.
+- **Expecting a size change.** A translation or reflection never changes lengths or angles; an image that looks bigger or thinner has a wrong coordinate.
+[/box]
+
+Section 4. **Practice**
+
+Find the image vertices, or name the transformation and write its rule.
+(a) Translate the triangle with vertices $(0, 0)$, $(3, 1)$, $(1, 4)$ by $(x, y) \to (x + 2, y + 3)$.
+(b) A rectangle has vertices $(-3, 5)$, $(-1, 5)$, $(-1, 2)$, $(-3, 2)$. Write the rule for a slide 4 units right and 6 units down, and find the image vertices.
+(c) Reflect the triangle with vertices $(2, 1)$, $(6, 1)$, $(4, 5)$ over the $x$-axis.
+(d) Reflect the triangle with vertices $(-1, -2)$, $(-4, -2)$, $(-4, -6)$ over the $y$-axis.
+(e) Name the transformation that maps $(4, -3)$ to $(-4, -3)$, and the one that maps $(4, -3)$ to $(4, 3)$.
+(f) $A(2, 2)$, $B(6, 2)$, $C(5, 5)$ map to $A'(-4, 1)$, $B'(0, 1)$, $C'(-1, 4)$. Is this a translation or a reflection? Write the rule.
+(g) A rectangle with vertices $(1, 1)$, $(7, 1)$, $(7, 4)$, $(1, 4)$ is reflected over the $y$-axis. Give the image's vertices and explain why the image has the same area as the original.
+
+Answer Key
+
+4. (a) $(0 + 2, 0 + 3) = (2, 3)$; $(5, 4)$; $(3, 7)$.
+  (b) Rule $(x, y) \to (x + 4, y - 6)$. Images: $(1, -1)$, $(3, -1)$, $(3, -4)$, $(1, -4)$.
+  (c) $(x, y) \to (x, -y)$: $(2, -1)$, $(6, -1)$, $(4, -5)$.
+  (d) $(x, y) \to (-x, y)$: $(1, -2)$, $(4, -2)$, $(4, -6)$.
+  (e) $(4, -3) \to (-4, -3)$: only $x$ changed sign, a reflection over the $y$-axis. $(4, -3) \to (4, 3)$: only $y$ changed sign, a reflection over the $x$-axis.
+  (f) Each vertex changes by $-6$ in $x$ ($-4 - 2$, $0 - 6$, $-1 - 5$) and $-1$ in $y$ ($1 - 2$, $1 - 2$, $4 - 5$): a translation, $(x, y) \to (x - 6, y - 1)$. (A reflection would flip a sign, not shift both coordinates.)
+  (g) $(x, y) \to (-x, y)$: $(-1, 1)$, $(-7, 1)$, $(-7, 4)$, $(-1, 4)$. A reflection keeps every distance, so the image is still 6 by 3 and its area is $6 \cdot 3 = 18$ square units, the same as the original.

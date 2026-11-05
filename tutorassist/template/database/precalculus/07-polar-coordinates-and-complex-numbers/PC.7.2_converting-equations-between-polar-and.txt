@@ -1,0 +1,121 @@
+PC.7.2 — Converting Equations Between Polar and Rectangular Form
+Precalculus · Unit 7: Polar Coordinates and Complex Numbers · Blitzer-PC §6.3 · Larson-PWL §9.5 · Stewart-PC §8.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.7.2, map: precalculus, unit: 7, title: Converting Equations Between Polar and Rectangular Form, sources: Blitzer-PC §6.3 (pp. 738–741: equation conversion both ways); Larson-PWL §9.5 (p. 156: equation conversion); Stewart-PC §8.1 (pp. 607–608: polar equations), standards: AP Precalculus 3.13 Trigonometry and Polar Coordinates, prereqs: PC.7.1; PC.5.1, next: PC.7.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **polar equation** is an equation whose variables are $r$ and $\theta$, such as $r = 5$ or $r = 3\csc\theta$. A **rectangular equation** is an equation in the rectangular coordinates $x$ and $y$, such as $x + y = 5$ (Stewart's terms).
+
+To **convert** an equation is to rewrite it in the other system so that both equations have exactly the same graph.
+
+The **conversion equations** from PC.7.1 connect the systems:
+$$x = r\cos\theta \qquad y = r\sin\theta \qquad r^2 = x^2 + y^2 \qquad \tan\theta = \frac{y}{x}$$
+The **reciprocal identities** $\csc\theta = \dfrac{1}{\sin\theta}$ and $\sec\theta = \dfrac{1}{\cos\theta}$, the **quotient identities** $\tan\theta = \dfrac{\sin\theta}{\cos\theta}$ and $\cot\theta = \dfrac{\cos\theta}{\sin\theta}$, and the **Pythagorean identity** $\sin^2\theta + \cos^2\theta = 1$ (PC.5.1) do the simplifying.
+[/box]
+
+[box: Key idea]
+**Rectangular to polar** is mechanical: every $x$ and $y$ has a replacement.
+(1) Replace $x$ with $r\cos\theta$ and $y$ with $r\sin\theta$.
+(2) Simplify — collect $r^2\cos^2\theta + r^2\sin^2\theta$ into $r^2$.
+(3) Factor out $r$ and solve for $r$, so the equation gives $r$ in terms of $\theta$ (Blitzer's goal).
+If factoring gives $r = 0$ or $r = f(\theta)$, the pole ($r = 0$) is usually already on the graph of $r = f(\theta)$, so $r = 0$ can be dropped (Blitzer, Example 6).
+
+**Polar to rectangular** takes some thought: the goal is to make the pieces $r^2$, $r\cos\theta$, $r\sin\theta$ or $\frac{y}{x}$ appear, then replace them. Blitzer's four moves:
+(1) **Square both sides** — turns $r$ into $r^2 = x^2 + y^2$.
+(2) **Use an identity** — write $\csc$ or $\sec$ as $\frac{1}{\sin}$ or $\frac{1}{\cos}$, then multiply through.
+(3) **Take the tangent of both sides** — turns $\theta = \alpha$ into $\frac{y}{x} = \tan\alpha$.
+(4) **Multiply both sides by $r$** — turns $r = a\cos\theta$ into $r^2 = ar\cos\theta$.
+Finish by putting the rectangular equation in a form you recognize (complete the square for a circle).
+[/box]
+
+**Shapes worth knowing** ($a \ne 0$):
+
+| Polar | Rectangular | Graph |
+|:---:|:---:|:---:|
+| $r = a$ | $x^2 + y^2 = a^2$ | circle, center the pole, radius $\lvert a \rvert$ |
+| $\theta = \alpha$ | $y = (\tan\alpha)\,x$ | line through the pole |
+| $r = a\sec\theta$ | $x = a$ | vertical line |
+| $r = a\csc\theta$ | $y = a$ | horizontal line |
+| $r = 2a\cos\theta$ | $(x - a)^2 + y^2 = a^2$ | circle through the pole, center $(a, 0)$ |
+| $r = 2a\sin\theta$ | $x^2 + (y - a)^2 = a^2$ | circle through the pole, center $(0, a)$ |
+
+[box gold: Multiply by $r$ — don't substitute $r = \sqrt{x^2 + y^2}$]
+For $r = 6\cos\theta$, replacing $r$ with $\sqrt{x^2 + y^2}$ and $\cos\theta$ with $\frac{x}{\sqrt{x^2 + y^2}}$ leaves square roots everywhere. Multiply by $r$ first: $r^2 = 6r\cos\theta$ becomes $x^2 + y^2 = 6x$ in one step.
+[/box]
+
+[box gray: Connections]
+Builds on PC.7.1 Polar Coordinates (the conversion equations for points) and PC.5.1 Fundamental Trigonometric Identities. Leads to PC.7.3 Graphs of Polar Equations, where converting is one way to identify or check a graph, and PC.9.7 Polar Equations of Conics.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (rectangular to polar: a line and a circle).** Write each equation as a polar equation that gives $r$ in terms of $\theta$: (i) $2x - 3y = 6$; (ii) $x^2 + (y - 3)^2 = 9$.
+- **(i) Replace:** $2r\cos\theta - 3r\sin\theta = 6$.
+- **(i) Factor out $r$ and solve:** $r(2\cos\theta - 3\sin\theta) = 6$, so
+  $$r = \frac{6}{2\cos\theta - 3\sin\theta}$$
+- **(ii) Expand first:** $x^2 + y^2 - 6y + 9 = 9$, so $x^2 + y^2 - 6y = 0$.
+- **(ii) Replace:** $r^2 - 6r\sin\theta = 0$, so $r(r - 6\sin\theta) = 0$: $r = 0$ or $r = 6\sin\theta$. The pole is on $r = 6\sin\theta$ already ($\theta = 0$ gives $r = 0$). **Answer:** $r = 6\sin\theta$.
+- **Check:** for (i), $\theta = 0$ gives $r = 3$, the point $(3, 0)$, and $2(3) - 3(0) = 6$ ✓. For (ii), $\theta = \frac{\pi}{2}$ gives $r = 6$, the point $(0, 6)$, and $0 + (6 - 3)^2 = 9$ ✓.
+
+**Example B (rectangular to polar: a parabola).** Write $y^2 = 8x$ in polar form.
+- **Replace:** $r^2\sin^2\theta = 8r\cos\theta$.
+- **Divide by $r\sin^2\theta$:** $r = \dfrac{8\cos\theta}{\sin^2\theta}$. (Dividing by $r$ loses only the pole, and the pole is still on the graph: $\theta = \frac{\pi}{2}$ gives $r = 0$.)
+- **Rewrite with identities:** $\dfrac{8\cos\theta}{\sin^2\theta} = 8 \cdot \dfrac{\cos\theta}{\sin\theta} \cdot \dfrac{1}{\sin\theta}$, so **Answer:** $r = 8\cot\theta\csc\theta$.
+- **Check:** at $\theta = \frac{\pi}{4}$, $r = 8(1)(\sqrt{2}) = 8\sqrt{2}$, the point $(8, 8)$, and $8^2 = 64 = 8 \cdot 8$ ✓.
+
+**Example C (polar to rectangular: square, tangent, identity).** Convert (i) $r = 7$; (ii) $\theta = \frac{2\pi}{3}$; (iii) $r = -4\sec\theta$.
+- **(i) Square both sides:** $r^2 = 49$, so $x^2 + y^2 = 49$ — the circle of radius $7$ centered at the origin.
+- **(ii) Take the tangent of both sides:** $\tan\theta = \tan\frac{2\pi}{3} = -\sqrt{3}$, so $\frac{y}{x} = -\sqrt{3}$ and $y = -\sqrt{3}\,x$ — the whole line through the origin, because $r$ may be negative.
+- **(iii) Identity, then multiply:** $r = \dfrac{-4}{\cos\theta}$, so $r\cos\theta = -4$ and $x = -4$ — a vertical line.
+- **Check:** the polar point $\left(2, \frac{2\pi}{3}\right)$ is $(-1, \sqrt{3})$, and $-\sqrt{3}(-1) = \sqrt{3}$ ✓; the polar point $(-4\sec\pi, \pi) = (4, \pi)$ is $(-4, 0)$, on $x = -4$ ✓.
+
+**Example D (polar to rectangular: multiply by $r$, then complete the square).** Convert $r = 4\cos\theta - 6\sin\theta$ and identify its graph.
+- **Multiply by $r$:** $r^2 = 4r\cos\theta - 6r\sin\theta$.
+- **Replace:** $x^2 + y^2 = 4x - 6y$, so $x^2 - 4x + y^2 + 6y = 0$.
+- **Complete the square:** $(x^2 - 4x + 4) + (y^2 + 6y + 9) = 13$, so
+  $$(x - 2)^2 + (y + 3)^2 = 13$$
+- **Identify:** a circle with center $(2, -3)$ and radius $\sqrt{13} \approx 3.61$, passing through the pole.
+
+[graph]
+x: -3 to 7
+y: -8 to 2
+size: small
+grid: polar
+polar r = 4cos(theta) - 6sin(theta) for 0 <= theta <= pi
+point (2, -3) [label: center]
+[/graph]
+- **Check:** $\theta = 0$ gives $r = 4$, the point $(4, 0)$: $(4 - 2)^2 + (0 + 3)^2 = 4 + 9 = 13$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Replacing only some of the variables.** $r\cos\theta + y = 5$ is neither polar nor rectangular. Every $x$ and every $y$ must be replaced before you simplify.
+- **Thinking $\theta = \alpha$ is a ray.** Because $r$ can be negative, $\theta = \frac{\pi}{4}$ contains $\left(-2, \frac{\pi}{4}\right)$ in quadrant III. Its graph is the whole line $y = x$.
+- **Stopping before the graph is recognizable.** $x^2 + y^2 = 4x - 6y$ is correct but tells you little. Complete the square to see the center and radius.
+- **Squaring when multiplying by $r$ is needed.** Squaring $r = 4\cos\theta$ gives $r^2 = 16\cos^2\theta$, which still has a $\theta$ in it. Multiply by $r$ instead: $r^2 = 4r\cos\theta$.
+[/box]
+
+Section 4. **Practice**
+
+Convert each equation. For polar answers, solve for $r$; for rectangular answers, identify the graph.
+(a) To polar form: (i) $4x + y = 8$ (ii) $y = -3$
+(b) To polar form: $(x + 4)^2 + y^2 = 16$
+(c) To polar form: $x^2 = -2y$
+(d) To rectangular form: (i) $r = 6$ (ii) $\theta = \frac{5\pi}{6}$ (iii) $r = 2\csc\theta$
+(e) To rectangular form: $r = -10\sin\theta$
+(f) To rectangular form: $r = 2\cos\theta + 4\sin\theta$
+(g) To rectangular form: $r = \dfrac{4}{1 + \sin\theta}$
+(h) A camera sits at the origin beside a circular track whose rectangular equation, in meters, is $(x - 30)^2 + y^2 = 900$. Write the track's polar equation, and find how far the camera is from the track when it is aimed in the direction $\theta = \frac{\pi}{3}$.
+
+Answer Key
+
+4. (a) (i) $4r\cos\theta + r\sin\theta = 8$, so $r = \dfrac{8}{4\cos\theta + \sin\theta}$. (ii) $r\sin\theta = -3$, so $r = \dfrac{-3}{\sin\theta} = -3\csc\theta$.
+  (b) Expand: $x^2 + 8x + 16 + y^2 = 16$, so $x^2 + y^2 + 8x = 0$. Replace: $r^2 + 8r\cos\theta = 0$, so $r(r + 8\cos\theta) = 0$. The pole is on $r = -8\cos\theta$ (at $\theta = \frac{\pi}{2}$). **Answer:** $r = -8\cos\theta$.
+  (c) $r^2\cos^2\theta = -2r\sin\theta$. Divide by $r\cos^2\theta$: $r = \dfrac{-2\sin\theta}{\cos^2\theta}$. **Answer:** $r = -2\tan\theta\sec\theta$. Check: $\theta = -\frac{\pi}{4}$ gives $r = -2(-1)(\sqrt{2}) = 2\sqrt{2}$, the point $(2, -2)$, and $2^2 = -2(-2)$ ✓
+  (d) (i) Square: $x^2 + y^2 = 36$, a circle of radius $6$ centered at the origin. (ii) $\frac{y}{x} = \tan\frac{5\pi}{6} = -\frac{\sqrt{3}}{3}$, so $y = -\frac{\sqrt{3}}{3}x$, a line through the origin. (iii) $r\sin\theta = 2$, so $y = 2$, a horizontal line.
+  (e) Multiply by $r$: $x^2 + y^2 = -10y$. Complete the square: $x^2 + (y^2 + 10y + 25) = 25$. **Answer:** $x^2 + (y + 5)^2 = 25$, a circle with center $(0, -5)$ and radius $5$.
+  (f) Multiply by $r$: $x^2 + y^2 = 2x + 4y$. Complete the square: $(x^2 - 2x + 1) + (y^2 - 4y + 4) = 5$. **Answer:** $(x - 1)^2 + (y - 2)^2 = 5$, a circle with center $(1, 2)$ and radius $\sqrt{5}$.
+  (g) Clear the fraction: $r + r\sin\theta = 4$, so $r = 4 - y$. Square: $x^2 + y^2 = 16 - 8y + y^2$, so $x^2 = 16 - 8y$. **Answer:** $y = 2 - \frac{1}{8}x^2$, a parabola opening down with vertex $(0, 2)$. Check: $\theta = 0$ gives $r = 4$, the point $(4, 0)$, and $2 - \frac{16}{8} = 0$ ✓
+  (h) Expand: $x^2 - 60x + 900 + y^2 = 900$, so $x^2 + y^2 = 60x$ and $r^2 = 60r\cos\theta$. **Answer:** $r = 60\cos\theta$. At $\theta = \frac{\pi}{3}$, $r = 60 \cdot \frac{1}{2} = 30$ m. Check: the point is $(30\cos\frac{\pi}{3}, 30\sin\frac{\pi}{3}) = (15, 15\sqrt{3})$, and $(15 - 30)^2 + 675 = 225 + 675 = 900$ ✓

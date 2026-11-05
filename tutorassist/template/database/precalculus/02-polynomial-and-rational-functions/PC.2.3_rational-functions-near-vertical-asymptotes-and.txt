@@ -1,0 +1,111 @@
+PC.2.3 — Rational Functions Near Vertical Asymptotes and Holes
+Precalculus · Unit 2: Polynomial and Rational Functions · Blitzer-PC §2.6 · Stewart-PC §3.6 · Larson-PWL §2.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.2.3, map: precalculus, unit: 2, title: Rational Functions Near Vertical Asymptotes and Holes, sources: Blitzer-PC §2.6 (pp. 383–390); Stewart-PC §3.6 (pp. 311–312); Larson-PWL §2.6 (p. 35); multiplicity rule for holes from CED 1.9–1.10, standards: AP Precalculus 1.9; AP Precalculus 1.10, prereqs: PC.2.2; A2.7.4, next: PC.2.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Arrow notation** (Blitzer): $x \to a^-$ means "$x$ approaches $a$ from the left" (through values less than $a$); $x \to a^+$ means "from the right". A **one-sided limit** puts this into limit notation: $\lim_{x \to a^-} f(x) = \infty$ says the outputs increase without bound as $x$ approaches $a$ from the left. If both one-sided limits are the same, we drop the sign: $\lim_{x \to a} f(x)$. The line $x = a$ is a **vertical asymptote** of $f$ if $f(x)$ increases or decreases without bound as $x$ approaches $a$ (Blitzer) — that is, if at least one one-sided limit at $a$ is $\infty$ or $-\infty$. A **hole** (a **removable discontinuity**) at $x = a$ is a single missing point: $f(a)$ is undefined, but $\lim_{x \to a} f(x) = L$ is a number, so the graph has an open circle at $(a, L)$. The **multiplicity** of a factor $(x - a)$ is the number of times it appears in a factored polynomial. A **sign chart** records whether $f(x)$ is positive or negative on each interval between the zeros and the excluded values.
+[/box]
+
+[box: Key idea]
+Near an excluded value, the denominator is close to $0$. Dividing by a tiny number gives a huge output — unless the numerator is also shrinking toward $0$. So everything depends on which factors survive canceling.
+(1) **Factor** numerator and denominator completely. List the excluded values (zeros of the original denominator).
+(2) **Compare multiplicities** at each excluded value $a$: if $(x - a)$ appears $j$ times on top and $k$ times on the bottom,
+  - $k > j$: a **vertical asymptote** at $x = a$ (Blitzer's *Locating Vertical Asymptotes*: after canceling, $a$ is still a zero of the denominator);
+  - $j \ge k$: a **hole** at $x = a$. Its height is $\lim_{x \to a} f(x)$, found by substituting $a$ into the **simplified** form ($0$ if $j > k$).
+(3) **Behavior beside a vertical asymptote: sign analysis.** Find the sign of each factor of the simplified form for an $x$ just left of $a$, then just right of $a$. The factor that is near $0$ makes the output huge; the signs decide $+\infty$ or $-\infty$. If the surviving power of $(x - a)$ is **odd**, the two sides go in **opposite** directions; if **even**, the **same** direction.
+(4) **Write the behavior** with one-sided limits, e.g. $\lim_{x \to 2^-} f(x) = -\infty$ and $\lim_{x \to 2^+} f(x) = \infty$.
+**The complete graph** (Blitzer's strategy, plus Stewart's slant asymptotes): intercepts; holes as open circles; vertical asymptotes with their one-sided behavior; end behavior from PC.2.2 (horizontal or slant asymptote); a sign chart; then one smooth piece on each interval between vertical asymptotes. The graph never crosses a vertical asymptote (Blitzer).
+[/box]
+
+[box gold: Cancel before you decide, but remember what you canceled]
+Decide "asymptote or hole" from the *simplified* form; take the domain from the *original* one. A canceled factor still leaves its $x$-value out of the domain.
+[/box]
+
+[box gray: Connections]
+Builds on PC.2.2 End Behavior and Limit Notation (horizontal and slant asymptotes) and A2.7.4 Graphing Rational Functions (sign charts and sketches). Leads to PC.2.4 Polynomial and Rational Inequalities, which reuses the sign chart, and to continuity and infinite limits in Calculus.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (sign analysis at two asymptotes).** Describe the behavior of $r(x) = \dfrac{x + 1}{(x - 2)(x + 3)}$ near each vertical asymptote with one-sided limits.
+- **Asymptotes:** nothing cancels, so $x = 2$ and $x = -3$ are vertical asymptotes.
+- **Near $x = 2$:** take $x = 2.01$: $(x + 1) \approx 3$ is $+$, $(x - 2)$ is a tiny $+$, $(x + 3) \approx 5$ is $+$: $\dfrac{+}{(+)(+)}$, huge and positive. At $x = 1.99$ only $(x - 2)$ changes sign: huge and negative. So $\lim_{x \to 2^-} r(x) = -\infty$ and $\lim_{x \to 2^+} r(x) = \infty$.
+- **Near $x = -3$:** at $x = -3.01$: $(x + 1) \approx -2$, $(x - 2) \approx -5$, $(x + 3)$ a tiny $-$: $\dfrac{-}{(-)(-)} = -$. At $x = -2.99$, $(x + 3)$ is a tiny $+$: $\dfrac{-}{(-)(+)} = +$. So $\lim_{x \to -3^-} r(x) = -\infty$ and $\lim_{x \to -3^+} r(x) = \infty$.
+- **Check:** $r(2.01) = \dfrac{3.01}{(0.01)(5.01)} \approx 60$ and $r(1.99) \approx -60$ $\checkmark$ — both factors $(x - 2)$ and $(x + 3)$ have power $1$ (odd), so each asymptote has opposite sides $\checkmark$
+
+**Example B (hole or asymptote? compare multiplicities).** Classify each excluded value.
+- **$h(x) = \dfrac{x^2 - 4}{x^2 - x - 2} = \dfrac{(x - 2)(x + 2)}{(x - 2)(x + 1)}$:** at $x = 2$, $j = k = 1$: a hole. Simplified, $h(x) = \dfrac{x + 2}{x + 1}$, so $\lim_{x \to 2} h(x) = \dfrac43$: hole at $\left(2, \tfrac43\right)$. At $x = -1$, $k = 1 > j = 0$: vertical asymptote, with $\lim_{x \to -1^-} h(x) = -\infty$ and $\lim_{x \to -1^+} h(x) = \infty$.
+- **$g(x) = \dfrac{x(x - 3)^2}{x - 3}$:** at $x = 3$, $j = 2 > k = 1$: a hole whose height is $0$, since the simplified form $x(x - 3)$ is $0$ there. Hole at $(3, 0)$.
+- **$n(x) = \dfrac{x - 1}{(x - 1)^2}$:** at $x = 1$, $k = 2 > j = 1$: one factor survives, $n(x) = \dfrac{1}{x - 1}$ — a vertical asymptote, not a hole.
+- **$q(x) = \dfrac{2x}{(x - 1)^2}$:** the power $2$ is even, and near $x = 1$ the numerator is about $2 > 0$ on both sides, so $\lim_{x \to 1} q(x) = \infty$ (same direction from both sides).
+- **Check:** $h(1.999) \approx 1.3334$ and $h(2.001) \approx 1.3332$ close in on $\tfrac43$ from both sides $\checkmark$
+
+**Example C (a complete graph: hole, asymptote, slant asymptote).** Graph $R(x) = \dfrac{x^3 - 7x - 6}{x^2 - 1}$.
+- **Factor:** $R(x) = \dfrac{(x + 1)(x + 2)(x - 3)}{(x + 1)(x - 1)}$. Domain: $x \ne \pm 1$.
+- **Hole:** $(x + 1)$ cancels: $R(x) = \dfrac{(x + 2)(x - 3)}{x - 1}$ for $x \ne -1$, and $\dfrac{(1)(-4)}{-2} = 2$: hole at $(-1, 2)$.
+- **Vertical asymptote $x = 1$:** at $x = 0.99$, $\dfrac{(+)(-)}{(-)} = +$; at $x = 1.01$, $\dfrac{(+)(-)}{(+)} = -$. So $\lim_{x \to 1^-} R(x) = \infty$ and $\lim_{x \to 1^+} R(x) = -\infty$.
+- **Intercepts:** $x = -2$ and $x = 3$; $y$-intercept $R(0) = 6$.
+- **Slant asymptote:** $(x^2 - x - 6) \div (x - 1) = x$ with remainder $-6$, so $R(x) = x - \dfrac{6}{x - 1}$ and the slant asymptote is $y = x$.
+- **Sign chart:** $-$ on $(-\infty, -2)$, $+$ on $(-2, 1)$ (the hole does not change the sign), $-$ on $(1, 3)$, $+$ on $(3, \infty)$.
+
+[graph]
+x: -6 to 7
+y: -10 to 12
+ystep: 2
+size: small
+y = x [gray, dashed]
+x = 1 [gray, dashed]
+y = (x^2 - x - 6)/(x - 1) [label: $R$]
+open point (-1, 2)
+[/graph]
+
+- **Check:** test values $R(-3) = -1.5$, $R(2) = -4$, $R(4) = 2$ match the signs $-$, $-$, $+$ $\checkmark$; $(x + 1)(x + 2)(x - 3) = x^3 - 7x - 6$ $\checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Calling every zero of the denominator an asymptote.** Factor the numerator too; a factor that cancels completely leaves a hole (Example B, $h$ at $x = 2$).
+- **Taking the hole's height from the original formula.** The original gives $\tfrac00$. Substitute into the simplified form; that number is $\lim_{x \to a} f(x)$, not $f(a)$, which stays undefined.
+- **Writing $\lim_{x \to a} f(x) = \infty$ when the sides disagree.** In Example A the two sides of $x = 2$ go opposite ways, so give the two one-sided limits separately.
+- **Guessing the direction.** Do the sign analysis factor by factor; a single wrong sign flips the branch.
+- **Sketching across a vertical asymptote or through a hole.** Each piece lives between asymptotes, and the hole is drawn as an open circle.
+[/box]
+
+Section 4. **Practice**
+
+Give holes as points and vertical-asymptote behavior as one-sided limits.
+(a) $f(x) = \dfrac{3}{x - 4}$
+(b) $f(x) = \dfrac{x - 5}{x^2 - 9}$
+(c) $f(x) = \dfrac{x + 2}{(x - 1)^2}$
+(d) $f(x) = \dfrac{x^2 + x - 6}{x^2 - 4}$. Also find $\lim_{x \to 2} f(x)$.
+(e) $f(x) = \dfrac{x^2 - 2x}{x^3 - 4x^2 + 4x}$
+(f) Write a rational function with a vertical asymptote $x = 3$ where $\lim_{x \to 3^-} f(x) = -\infty$ and $\lim_{x \to 3^+} f(x) = \infty$, a hole at $x = -1$, and horizontal asymptote $y = 0$.
+(g) Graph $r(x) = \dfrac{x^2 + 2x - 3}{x + 2}$: intercepts, asymptotes with one-sided behavior, slant asymptote and sign chart.
+(h) The cost of removing $p$% of a pollutant from a lake is $C(p) = \dfrac{80p}{100 - p}$ thousand dollars, $0 \le p < 100$. Find $C(50)$, $C(90)$ and $C(99)$, and $\lim_{p \to 100^-} C(p)$. What does the limit say?
+
+Answer Key
+
+4. (a) $x = 4$ is a vertical asymptote. Left of $4$ the denominator is a tiny negative, right of $4$ a tiny positive. **Answer:** $\lim_{x \to 4^-} f(x) = -\infty$, $\lim_{x \to 4^+} f(x) = \infty$; no holes.
+  (b) $f(x) = \dfrac{x - 5}{(x - 3)(x + 3)}$; nothing cancels. Near $3$: the numerator $\approx -2$, $(x + 3) \approx 6$, $(x - 3)$ tiny: $3^-$ gives $\dfrac{-}{(-)(+)} = +$, $3^+$ gives $-$. Near $-3$: numerator $\approx -8$, $(x - 3) \approx -6$: $-3^-$ gives $\dfrac{-}{(-)(-)} = -$, $-3^+$ gives $+$. **Answer:** $\lim_{x \to 3^-} f(x) = \infty$, $\lim_{x \to 3^+} f(x) = -\infty$, $\lim_{x \to -3^-} f(x) = -\infty$, $\lim_{x \to -3^+} f(x) = \infty$.
+  (c) The power of $(x - 1)$ is $2$ (even) and the numerator is about $3 > 0$ near $1$. **Answer:** $\lim_{x \to 1} f(x) = \infty$ (both sides).
+  (d) $\dfrac{(x + 3)(x - 2)}{(x - 2)(x + 2)} = \dfrac{x + 3}{x + 2}$ for $x \ne 2$. Hole: $\dfrac{5}{4}$ at $x = 2$. Near $-2$ the numerator is about $1$: $-2^-$ gives $-$, $-2^+$ gives $+$. **Answer:** hole $\left(2, \tfrac54\right)$, $\lim_{x \to 2} f(x) = \tfrac54$; $\lim_{x \to -2^-} f(x) = -\infty$, $\lim_{x \to -2^+} f(x) = \infty$.
+  (e) $\dfrac{x(x - 2)}{x(x - 2)^2} = \dfrac{1}{x - 2}$ for $x \ne 0, 2$. At $x = 0$: $j = k = 1$, hole at $\left(0, -\tfrac12\right)$. At $x = 2$: $k = 2 > j = 1$, an asymptote. **Answer:** hole $\left(0, -\tfrac12\right)$; $\lim_{x \to 2^-} f(x) = -\infty$, $\lim_{x \to 2^+} f(x) = \infty$.
+  (f) $(x - 3)$ to an odd power on the bottom with a positive numerator nearby gives $-\infty$ on the left and $\infty$ on the right; $(x + 1)$ on top and bottom makes the hole; a numerator of lower degree gives $y = 0$. **Answer:** $f(x) = \dfrac{x + 1}{(x - 3)(x + 1)}$ (any positive multiple works).
+  (g) $r(x) = \dfrac{(x + 3)(x - 1)}{x + 2}$: $x$-intercepts $-3$ and $1$; $y$-intercept $-\tfrac32$; vertical asymptote $x = -2$ with $\lim_{x \to -2^-} r(x) = \infty$ (at $x = -2.01$: $\dfrac{(+)(-)}{(-)} = +$) and $\lim_{x \to -2^+} r(x) = -\infty$; dividing, $r(x) = x - \dfrac{3}{x + 2}$, so the slant asymptote is $y = x$. **Answer:** signs $-$ on $(-\infty, -3)$, $+$ on $(-3, -2)$, $-$ on $(-2, 1)$, $+$ on $(1, \infty)$; graph below.
+  (h) $C(50) = \dfrac{4000}{50} = 80$; $C(90) = \dfrac{7200}{10} = 720$; $C(99) = \dfrac{7920}{1} = 7920$ thousand dollars. As $p \to 100^-$ the denominator is a tiny positive number. **Answer:** \$80,000, \$720,000, \$7,920,000; $\lim_{p \to 100^-} C(p) = \infty$ — removing the last bits of pollutant gets unboundedly expensive, so removing $100$% is impossible at any price.
+
+[graph]
+title: (g)
+x: -7 to 5
+y: -10 to 10
+ystep: 2
+size: small
+y = x [gray, dashed]
+x = -2 [gray, dashed]
+y = (x^2 + 2x - 3)/(x + 2) [label: $r$]
+point (-3, 0)
+point (1, 0)
+[/graph]

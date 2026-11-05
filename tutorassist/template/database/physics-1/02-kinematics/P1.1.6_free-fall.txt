@@ -1,0 +1,138 @@
+P1.1.6 — Free Fall
+AP Physics 1 · Unit 2: Kinematics · no uploaded textbook (AP CED 1.2)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.1.6, map: physics-1, unit: 2, title: Free Fall, sources: none uploaded; CED 1.2, standards: AP Physics 1 CED 1.2 Displacement Velocity and Acceleration, prereqs: P1.1.5, next: P1.1.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An object is in **free fall** when gravity is the only thing affecting its motion — air resistance is small enough to ignore. A dropped stone, a ball thrown straight up and a ball on its way back down are all in free fall, even while moving upward.
+
+Near Earth's surface every freely falling object has the same downward acceleration, the **acceleration due to gravity**. Its magnitude is $g = 9.8\ \text{m/s}^2$ (some AP problems round it to $10\ \text{m/s}^2$). The number $g$ is always positive; the *direction* is downward.
+
+An object is **dropped** when it is released from rest ($v_0 = 0$). Its **maximum height** is the highest point it reaches, where its vertical velocity is momentarily zero. Its **time in the air** (hang time) runs from launch to landing.
+[/box]
+
+[box: Key idea]
+Free fall is constant acceleration, so the equations of P1.1.5 apply with $y$ for the vertical position. Choose **up as positive**; then $a_y = -g$ on the way up, at the top, and on the way down:
+$$v_y = v_{y0} - gt \qquad y = y_0 + v_{y0}t - \tfrac12 g t^2 \qquad v_y^2 = v_{y0}^2 - 2g(y - y_0)$$
+**The symmetry of a throw.** For an object thrown up at speed $v_0$ that lands at its launch height:
+(1) It rises for $t_\text{up} = v_0/g$, the time for $v_y$ to drop from $v_0$ to $0$.
+(2) Its maximum height above the launch point is $H = \dfrac{v_0^2}{2g}$.
+(3) Falling back takes the same time, so the time in the air is $2v_0/g$.
+(4) At every height its speed on the way down equals its speed on the way up; it lands at speed $v_0$, moving downward.
+**Dropped from height $h$:** the fall takes $t = \sqrt{2h/g}$ and it lands at speed $\sqrt{2gh}$. Neither depends on the mass.
+[/box]
+
+[box gold: At the top, v = 0 but a = −g]
+The velocity is zero for one instant at the top, but it is still changing — from up to down — at $9.8$ m/s every second. The acceleration is $-9.8\ \text{m/s}^2$ the whole time the object is in the air.
+[/box]
+
+[box gray: Connections]
+Builds on P1.1.5 Constant-Acceleration Equations.
+Leads to P1.1.9 Projectile Motion: Horizontal Launch and P1.1.10 Projectile Motion: Launch at an Angle (free fall vertically, constant velocity sideways), and to P1.2.9 Gravitational Field and Weight, which explains why $g$ is the same for every mass.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (dropped from rest).** A stone dropped from a bridge hits the water $2.5$ s later. How high is the bridge, and how fast is the stone moving when it hits?
+- **Knowns** (up positive, origin at the water): $v_{y0} = 0$, $a_y = -9.8\ \text{m/s}^2$, $t = 2.5$ s.
+- **Height fallen:** $\Delta y = 0 - \tfrac12 (9.8)(2.5)^2 = -30.6$ m, so the bridge is $31$ m high.
+- **Impact velocity:** $v_y = 0 - 9.8(2.5) = -24.5$ m/s, a speed of $24.5$ m/s downward.
+- **Check:** $\sqrt{2gh} = \sqrt{2(9.8)(30.6)} = 24.5$ m/s ✓, the same speed by the equation without $t$.
+
+**Example B (thrown straight up and caught).** A ball is thrown straight up at $14.7$ m/s and caught at the same height. Find the time to the top, the maximum height, the time in the air and the catching velocity. Its $v$–$t$ and $y$–$t$ graphs are shown.
+
+[graph]
+x: 0 to 3.5
+xstep: 0.5
+y: -16 to 16
+ystep: 4
+xlabel: Time t in s
+ylabel: Velocity in m/s
+size: small
+title: v versus t
+y = 14.7 - 9.8x for 0 <= x <= 3
+[/graph]
+
+[graph]
+x: 0 to 3.5
+xstep: 0.5
+y: 0 to 12
+ystep: 2
+xlabel: Time t in s
+ylabel: Height y in m
+size: small
+title: y versus t
+y = 14.7x - 4.9x^2 for 0 <= x <= 3
+[/graph]
+
+- **Time to the top** ($v_y = 0$): $t_\text{up} = v_0/g = 14.7/9.8 = 1.5$ s.
+- **Maximum height:** $H = \dfrac{v_0^2}{2g} = \dfrac{(14.7)^2}{2(9.8)} = 11.0$ m.
+- **Time in the air:** $2(1.5) = 3.0$ s. **Catching velocity:** $v_y = 14.7 - 9.8(3.0) = -14.7$ m/s.
+- **Check:** the $v$–$t$ line crosses zero at $1.5$ s, exactly where the $y$–$t$ parabola peaks ✓; the area under the $v$–$t$ line from $0$ to $1.5$ s is $\tfrac12(1.5)(14.7) = 11.0$ m ✓.
+
+**Example C (thrown up, lands lower).** A ball is thrown straight up at $8.0$ m/s from the edge of a roof $12$ m above the ground. It misses the roof on the way down. When does it hit the ground, and how fast?
+- **Knowns** (up positive, origin at the roof): $v_{y0} = +8.0$ m/s, $a_y = -9.8\ \text{m/s}^2$, $\Delta y = -12$ m.
+- **Time:** $-12 = 8.0t - 4.9t^2$, so $4.9t^2 - 8.0t - 12 = 0$:
+  $$t = \frac{8.0 + \sqrt{8.0^2 + 4(4.9)(12)}}{2(4.9)} = \frac{8.0 + 17.3}{9.8} = 2.58\ \text{s}$$
+- **Impact velocity:** $v_y = 8.0 - 9.8(2.58) = -17.3$ m/s.
+- **Check:** $v_y^2 = 8.0^2 + 2(9.8)(12) = 299$, and $\sqrt{299} = 17.3$ m/s ✓. The negative root ($-0.95$ s) is before the throw and is rejected ✓.
+
+[newpage]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Writing $a = +9.8$ with up positive** (or switching its sign at the top). With up positive, $a_y = -9.8\ \text{m/s}^2$ for the whole flight.
+- **Saying $a = 0$ at the top.** Only the velocity is zero there.
+- **Using $v_0 = 0$ for a thrown object.** "Thrown" means it leaves the hand moving; only "dropped" or "released from rest" means $v_0 = 0$.
+- **Thinking heavier objects fall faster.** Without air resistance, every object has the same acceleration $g$.
+- **Using the symmetry shortcuts when the landing height differs.** $2v_0/g$ is the time in the air only for a return to the launch height; otherwise solve the quadratic.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8\ \text{m/s}^2$, take up as positive, and ignore air resistance.
+(a) A phone slips from a hand $1.2$ m above the floor. How long does it take to hit the floor, and how fast is it moving then?
+(b) A baseball is hit straight up at $24.5$ m/s. Find the time to the top, the maximum height and the time in the air.
+(c) A ball is tossed straight up and caught at the same height $2.0$ s later. Find its launch speed and its maximum height.
+(d) A rock is thrown straight down at $5.0$ m/s from a cliff $40$ m above the sea. How long does it take to reach the water, and how fast is it moving then?
+(e) Sketch the $v$–$t$ and $a$–$t$ graphs for a ball thrown straight up from the ground at $9.8$ m/s until it lands.
+(f) A $5.0$ kg ball and a $0.50$ kg ball are dropped together from the same height. A student claims the heavier ball lands first because it is pulled harder. Do you agree? Justify your answer.
+(g) If a ball is thrown straight up with twice the speed, by what factor do its maximum height and its time in the air change?
+(h) A ball is thrown straight up at $12$ m/s from the edge of a roof and falls past the roof to the ground. How fast is it moving as it passes the roof's edge on the way down?
+
+Answer Key
+
+4. (a) $t = \sqrt{2h/g} = \sqrt{2(1.2)/9.8} = 0.49$ s; $v = \sqrt{2gh} = \sqrt{2(9.8)(1.2)} = 4.8$ m/s. **Answer:** $0.49$ s; $4.8$ m/s downward.
+  (b) $t_\text{up} = 24.5/9.8 = 2.5$ s; $H = 24.5^2/(2 \cdot 9.8) = 30.6$ m; time in the air $2(2.5) = 5.0$ s. **Answer:** $2.5$ s; $31$ m; $5.0$ s.
+  (c) By symmetry it rises for $1.0$ s, so $v_0 = g t_\text{up} = 9.8(1.0) = 9.8$ m/s; $H = 9.8^2/(2 \cdot 9.8) = 4.9$ m. **Answer:** $9.8$ m/s; $4.9$ m.
+  (d) $v_{y0} = -5.0$ m/s, $\Delta y = -40$ m: $-40 = -5.0t - 4.9t^2$, so $4.9t^2 + 5.0t - 40 = 0$:
+  $$t = \frac{-5.0 + \sqrt{5.0^2 + 4(4.9)(40)}}{2(4.9)} = \frac{-5.0 + 28.4}{9.8} = 2.39\ \text{s}$$
+  $|v_y| = \sqrt{5.0^2 + 2(9.8)(40)} = \sqrt{809} = 28.4$ m/s. **Answer:** $2.4$ s; $28$ m/s downward.
+  (e) $v_y$ falls in a straight line from $+9.8$ m/s at $t = 0$ through $0$ at $1.0$ s to $-9.8$ m/s at $2.0$ s; $a_y$ is a horizontal line at $-9.8\ \text{m/s}^2$ from $0$ to $2.0$ s.
+[graph]
+x: 0 to 2.5
+xstep: 0.5
+y: -12 to 12
+ystep: 4
+xlabel: Time t in s
+ylabel: Velocity in m/s
+size: small
+y = 9.8 - 9.8x for 0 <= x <= 2
+[/graph]
+
+[graph]
+x: 0 to 2.5
+xstep: 0.5
+y: -12 to 4
+ystep: 4
+xlabel: Time t in s
+ylabel: Acceleration in m/s²
+size: small
+y = -9.8 for 0 <= x <= 2 [red]
+[/graph]
+  (f) **Claim:** no; they land together. **Evidence:** every freely falling object near Earth has the same acceleration, $g = 9.8\ \text{m/s}^2$, downward. **Reasoning:** both start from rest at the same height with the same acceleration, so $t = \sqrt{2h/g}$ is the same for both — mass does not appear. (The heavier ball *is* pulled harder, but it also has more mass to accelerate; P1.2.5 shows why these cancel.)
+  (g) $H = v_0^2/(2g) \propto v_0^2$: $2^2 = 4$ times as high. Time in the air $= 2v_0/g \propto v_0$: twice as long. **Answer:** height $\times 4$; time $\times 2$.
+  (h) By symmetry, at the launch height the speed on the way down equals the launch speed. Check: $v_y^2 = 12^2 - 2(9.8)(0) = 144$. **Answer:** $12$ m/s, downward.

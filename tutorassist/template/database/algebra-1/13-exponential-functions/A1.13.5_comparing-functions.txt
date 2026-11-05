@@ -1,0 +1,150 @@
+A1.13.5 — Comparing Functions
+Algebra I · Unit 13: Exponential Functions · Holt-A1 §9-5 · Holt-A1 Ch. 9 Extension
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.13.5, map: algebra-1, unit: 13, title: Comparing Functions, sources: Holt-A1 §9-5 (pp. 660–666); Holt-A1 Ch. 9 Extension Linear and Nonlinear Rates of Change (pp. 656–659), standards: SAT S8 Nonlinear functions; TEKS A.3B; TEKS A.9D, prereqs: A1.13.4, next: A1.14.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **rate of change** is a ratio that compares the amount of change in the dependent variable to the amount of change in the independent variable: $\dfrac{\text{change in } y}{\text{change in } x}$. A function has a **constant rate of change** if that ratio is the same between every pair of points, and a **variable rate of change** otherwise. A function is **linear** if and only if it has a constant rate of change — the rate is the slope of its line; a function with a variable rate of change is **nonlinear** (quadratic and exponential functions, for example). For a function whose graph contains $(x_1, y_1)$ and $(x_2, y_2)$, the **average rate of change** over the **interval** $[x_1, x_2]$ (all $x$-values from $x_1$ to $x_2$, including both) is the slope of the line through those two points:
+$$\text{average rate of change} = \frac{y_2 - y_1}{x_2 - x_1}$$
+The **key features** of a function are the values you compare: slope and $y$-intercept for a line; the **maximum** or **minimum** (the $y$-value of the vertex) and the $x$-intercepts for a parabola; the starting value and average rates of change for an exponential curve.
+[/box]
+
+[box: Key idea]
+Two functions can be described in different ways — an equation, a table, a graph or a sentence — and you can still compare them, because each description gives the same key features. Only a linear function has one rate of change; for a curve you must say *average* rate of change and name the interval.
+(1) **Decide linear or nonlinear:** compute the rate of change between consecutive points of a table (for unequal $x$-steps, divide by the actual change in $x$). All the same means linear; otherwise nonlinear.
+(2) **Compare two linear functions:** find each slope (from two points, or read $m$) and each $y$-intercept (the value at $x = 0$), then interpret them in the context — the slope is the rate (dollars per week), the $y$-intercept is the starting amount.
+(3) **Compare two nonlinear functions:** pick the same interval $[x_1, x_2]$ for both. Find $y$ at each endpoint — from the equation by substituting, from a table by reading, from a graph by estimating — and compute $\dfrac{y_2 - y_1}{x_2 - x_1}$. For parabolas also compare the maximum or minimum and the $x$-intercepts.
+(4) **Compare a linear and an exponential model:** write both functions, make a table or graph over a long enough interval, and find where they cross. A linear function adds the same amount every step, but an exponential growth function's rate of change keeps growing — so **exponential growth eventually exceeds linear growth**, no matter how the two start, and from the crossing point on the gap only widens.
+[/box]
+
+[box gold: An average rate of change belongs to an interval]
+$y = 2^x$ rises by $7$ over $[0, 3]$ (average rate $\tfrac{7}{3}$) and by $24$ over $[3, 5]$ (average rate $12$). Neither number is "the" rate of the function. Always name the interval, and use the *same* interval for the two functions you compare.
+[/box]
+
+[box gray: Connections]
+Builds on A1.13.4 Linear, Quadratic, and Exponential Models (recognizing each type from its differences or ratios), A1.5.3 Rate of Change and Slope, and A1.11.3's vertex and intercepts of a parabola. Leads to A1.14.1 Inverse Variation, the first function of Unit 14, and to the derivative — the *instantaneous* rate of change — in calculus.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (constant or variable rate of change).** Use rates of change to determine whether each function is linear or nonlinear.
+
+| $x$ | $0$ | $2$ | $3$ | $7$ |
+| $y$ | $3$ | $7$ | $9$ | $17$ |
+
+- **Rates between consecutive points:** $\dfrac{7 - 3}{2 - 0} = \dfrac{4}{2} = 2$, $\dfrac{9 - 7}{3 - 2} = \dfrac{2}{1} = 2$, $\dfrac{17 - 9}{7 - 3} = \dfrac{8}{4} = 2$. The rate of change is constant ($2$), so the function is **linear**.
+
+| $x$ | $0$ | $1$ | $2$ | $4$ |
+| $y$ | $1$ | $3$ | $9$ | $81$ |
+
+- **Rates:** $\dfrac{3 - 1}{1 - 0} = 2$, $\dfrac{9 - 3}{2 - 1} = 6$, $\dfrac{81 - 9}{4 - 2} = \dfrac{72}{2} = 36$. The rates are not constant, so the function is **nonlinear**.
+- **Check:** the first table fits $y = 2x + 3$ ($2(7) + 3 = 17$ ✓); the second fits the exponential $y = 3^x$ ($3^4 = 81$ ✓).
+
+**Example B (comparing linear functions).** Priya and Marcus each deposit money into a savings account every week. Compare the accounts by finding and interpreting slopes and $y$-intercepts.
+
+| Weeks | $0$ | $1$ | $2$ | $3$ | $4$ |
+| Priya's balance (\$) | $40$ | $55$ | $70$ | $85$ | $100$ |
+
+[graph]
+size: 1.4in
+title: Marcus's account
+x: 0 to 5
+y: 0 to 120
+ystep: 20
+xlabel: Weeks
+ylabel: Balance (\$)
+points (0, 25) (1, 45) (2, 65) (3, 85)
+y = 20x + 25 for 0 <= x <= 4
+[/graph]
+
+- **Priya — slope:** use $(1, 55)$ and $(2, 70)$: $\dfrac{70 - 55}{2 - 1} = 15$. **$y$-intercept:** $(0, 40)$, so $40$.
+- **Marcus — slope:** from the graph, use $(1, 45)$ and $(2, 65)$: $\dfrac{65 - 45}{2 - 1} = 20$. **$y$-intercept:** the graph crosses the $y$-axis at $(0, 25)$, so $25$.
+- **Interpret and compare:** the slope is the rate of saving — Marcus saves \$20 per week, more than Priya's \$15. The $y$-intercept is the starting balance — Priya started with \$40, more than Marcus's \$25.
+- **Check:** Priya's rule $y = 15x + 40$ gives $15(4) + 40 = 100$ ✓; Marcus's $y = 20x + 25$ gives $20(3) + 25 = 85$ ✓.
+
+**Example C (comparing quadratic functions).** Two students design parabola-shaped footbridges. Alana's plan is $y = -0.5x^2 + 4x$ and Ben's is in the table ($x$ and $y$ in feet). Compare the plans by finding the maximum height, the length (the difference of the $x$-intercepts) and the average rate of change over $[0, 2]$.
+
+| $x$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
+| Ben's $y$ | $0$ | $3.33$ | $5.33$ | $6$ | $5.33$ | $3.33$ | $0$ |
+
+- **Alana — maximum:** the vertex is at $x = -\dfrac{b}{2a} = -\dfrac{4}{2(-0.5)} = 4$, and $y = -0.5(16) + 4(4) = 8$. The maximum height is $8$ ft.
+- **Alana — $x$-intercepts:** $-0.5x^2 + 4x = 0$, so $-0.5x(x - 8) = 0$: $x = 0$ or $x = 8$. Length $8 - 0 = 8$ ft.
+- **Alana — average rate over $[0, 2]$:** $y(0) = 0$ and $y(2) = -2 + 8 = 6$: $\dfrac{6 - 0}{2 - 0} = 3$.
+- **Ben — from the table:** the greatest $y$ is $6$ at $x = 3$ (symmetric around it), so the maximum is $6$ ft; the $x$-intercepts are $0$ and $6$, length $6$ ft; average rate over $[0, 2]$: $\dfrac{5.33 - 0}{2 - 0} \approx 2.67$.
+- **Interpret and compare:** Alana's bridge is taller ($8 > 6$), longer ($8 > 6$) and steeper over the first $2$ feet ($3 > 2.67$).
+- **Check:** Alana's $y(8) = -0.5(64) + 32 = 0$ ✓; Ben's table is symmetric about $x = 3$, as a parabola's must be ✓.
+
+**Example D (linear versus exponential).** A town has $300$ street trees. Plan A adds $40$ trees per year; Plan B increases the number by $8\%$ each year. Compare the plans.
+- **Write the functions** with $x$ in years: Plan A: $y = 40x + 300$. Plan B: $y = 300(1.08)^x$.
+- **Table at a few years:** $x = 5$: A $500$, B $\approx 441$; $x = 13$: A $820$, B $\approx 816$; $x = 14$: A $860$, B $\approx 881$; $x = 20$: A $1100$, B $\approx 1398$.
+- **Graph:**
+
+[graph]
+size: 1.5in
+x: 0 to 25
+xstep: 5
+y: 0 to 2000
+ystep: 400
+xlabel: Years
+ylabel: Trees
+y = 40x + 300 [label: A]
+y = 300(1.08)^x [red, label: B]
+[/graph]
+
+- **Interpret and compare:** Plan A gives more trees in the early years. By the end of the 14th year Plan B overtakes Plan A, and from then on Plan B leads by ever-increasing amounts — Plan A's rate of change stays $40$ per year, while Plan B's average rate keeps growing ($\approx 28$ per year over $[0, 5]$ but $\approx 89$ per year over $[15, 20]$).
+- **Check:** $300(1.08)^{14} \approx 881 > 860 = 40(14) + 300$ ✓ and $300(1.08)^{13} \approx 816 < 820$ ✓, so the crossing is between years $13$ and $14$.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dividing by the step number instead of the change in $x$.** For $(3, 9)$ and $(7, 17)$ the rate is $\dfrac{17 - 9}{7 - 3} = 2$, not $8$. When the $x$-values are not one apart, the denominator matters.
+- **Calling one rate "the" rate of a curve.** A quadratic or exponential function has a different average rate on every interval; say "average rate of change over $[0, 20]$," and compare two functions on the *same* interval.
+- **Comparing a slope with a $y$-intercept.** A steeper line is not "ahead": Marcus saves faster ($20 > 15$) but Priya started with more ($40 > 25$). Compare like with like, then interpret each.
+- **Stopping the table too soon.** Over $[0, 10]$ the linear plan looked better; the exponential plan wins later. When comparing linear and exponential growth, extend the table or graph until they cross.
+- **Reading the maximum from the equation's $c$.** The maximum of $y = -0.5x^2 + 4x$ is the $y$-value of the vertex, $8$, found from $x = -\dfrac{b}{2a}$ — not $0$ (the $y$-intercept) and not $4$ (the vertex's $x$-coordinate).
+[/box]
+
+Section 4. **Practice**
+
+Show each rate of change you compute, with its interval.
+(a) Use rates of change to tell whether each function is linear or nonlinear. (i) $\{(1, 5), (3, 11), (4, 14), (8, 26)\}$ $\;$ (ii) $\{(0, 2), (1, 3), (3, 11), (5, 27)\}$
+(b) Mia's savings are shown in the table; Noah's are modeled by $y = 45x + 60$, where $x$ is the week. Compare the accounts by finding and interpreting slopes and $y$-intercepts.
+
+| Week | $0$ | $1$ | $2$ | $3$ |
+| Mia's balance (\$) | $120$ | $150$ | $180$ | $210$ |
+
+(c) Find the average rate of change of $y = 3(2)^x$ over $[0, 4]$ and over $[4, 6]$. What do the two values tell you about the graph?
+(d) Two bacteria cultures are tracked for six hours. Culture A is in the table; culture B is modeled by $y = 60(1.2)^x$, with $x$ in hours. Compare the cultures by finding and interpreting the average rates of change over $[0, 6]$.
+
+| Hours | $0$ | $2$ | $4$ | $6$ |
+| Culture A (bacteria) | $50$ | $80$ | $128$ | $204.8$ |
+
+(e) Two arches are parabolas: Arch A is $y = -x^2 + 6x$ and Arch B is $y = -0.2x^2 + 2x$ ($x$, $y$ in meters). Compare them by finding the maximum height, the $x$-intercepts, and the average rate of change over $[0, 1]$.
+(f) The graph shows $y = 2^x$ with points $P(0, 1)$, $Q(2, 4)$ and $R(4, 16)$. Find the average rate of change from $P$ to $Q$ and from $Q$ to $R$, and explain what the change tells you about the shape of the graph.
+
+[graph]
+size: 1.5in
+x: 0 to 5
+y: 0 to 20
+ystep: 4
+y = 2^x for 0 <= x <= 4.3
+point P (0, 1)
+point Q (2, 4)
+point R (4, 16)
+[/graph]
+
+(g) Two job offers start at \$40,000 per year. Offer A gives a \$2000 raise every year; Offer B gives a $4\%$ raise every year. Write a function for each salary after $x$ years, then tell which offer pays more in year $5$ and which pays more in year $15$.
+(h) A linear function and an exponential growth function have the same positive value at $x = 0$. Explain, using rates of change, why the exponential function must eventually be greater.
+
+Answer Key
+
+4. (a) (i) Rates: $\dfrac{11 - 5}{3 - 1} = 3$, $\dfrac{14 - 11}{4 - 3} = 3$, $\dfrac{26 - 14}{8 - 4} = 3$ — constant, so **linear**. (ii) Rates: $\dfrac{3 - 2}{1 - 0} = 1$, $\dfrac{11 - 3}{3 - 1} = 4$, $\dfrac{27 - 11}{5 - 3} = 8$ — variable, so **nonlinear**.
+  (b) Mia: slope $\dfrac{150 - 120}{1 - 0} = 30$, $y$-intercept $120$. Noah: slope $45$, $y$-intercept $60$. Noah saves faster (\$45 per week vs. \$30), but Mia started with more (\$120 vs. \$60). Check: Mia's rule $y = 30x + 120$ gives $30(3) + 120 = 210$ ✓.
+  (c) $y(0) = 3$, $y(4) = 48$, $y(6) = 192$. Over $[0, 4]$: $\dfrac{48 - 3}{4 - 0} = 11.25$. Over $[4, 6]$: $\dfrac{192 - 48}{6 - 4} = 72$. The average rate is much larger on the later interval: the graph gets steeper and steeper as $x$ increases.
+  (d) Culture A: $\dfrac{204.8 - 50}{6 - 0} = \dfrac{154.8}{6} = 25.8$ bacteria per hour. Culture B: $y(0) = 60$ and $y(6) = 60(1.2)^6 \approx 179.16$, so $\dfrac{179.16 - 60}{6} \approx 19.86$ bacteria per hour. Over the six hours, culture A grew faster on average (about $25.8$ vs. $19.9$ per hour), even though B started larger.
+  (e) Arch A: vertex at $x = -\dfrac{6}{2(-1)} = 3$, $y = -9 + 18 = 9$, so the maximum is $9$ m; $-x(x - 6) = 0$ gives $x$-intercepts $0$ and $6$; $y(1) = 5$, so the average rate over $[0, 1]$ is $\dfrac{5 - 0}{1} = 5$. Arch B: vertex at $x = -\dfrac{2}{2(-0.2)} = 5$, $y = -5 + 10 = 5$, maximum $5$ m; $-0.2x(x - 10) = 0$ gives $0$ and $10$; $y(1) = 1.8$, average rate $1.8$. **Answer:** Arch A is taller ($9 > 5$) and steeper at the start ($5 > 1.8$); Arch B is wider ($10 > 6$).
+  (f) $P$ to $Q$: $\dfrac{4 - 1}{2 - 0} = \dfrac{3}{2} = 1.5$. $Q$ to $R$: $\dfrac{16 - 4}{4 - 2} = 6$. The average rate of change grows as $x$ increases, so the curve bends upward — it is steeper between $Q$ and $R$ than between $P$ and $Q$.
+  (g) A: $y = 2000x + 40{,}000$. B: $y = 40{,}000(1.04)^x$. Year 5: A $= 50{,}000$; B $\approx 40{,}000(1.21665) \approx 48{,}666$ — **A pays more**. Year 15: A $= 70{,}000$; B $\approx 40{,}000(1.80094) \approx 72{,}038$ — **B pays more**. (B overtakes A during year 12: at $x = 12$, A $= 64{,}000$ and B $\approx 64{,}041$.)
+  (h) The linear function has a constant rate of change $m$: it gains the same amount every unit. The exponential growth function multiplies by a factor $b > 1$ every unit, so its gains grow by the factor $b$ each step — its average rate of change over $[x, x + 1]$ is $ab^x(b - 1)$, which keeps increasing without bound. Once that rate passes $m$, the exponential function gains more than the linear one on every later unit, so it catches up and then stays ahead by ever-increasing amounts.

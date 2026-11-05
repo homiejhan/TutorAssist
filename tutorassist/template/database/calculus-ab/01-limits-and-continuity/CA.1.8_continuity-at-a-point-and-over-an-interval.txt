@@ -1,0 +1,99 @@
+CA.1.8 — Continuity at a Point and over an Interval
+Calculus AB · Unit 1: Limits and Continuity · Demana-Calc §2.3 · Stewart-ET §2.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.1.8, map: calculus-ab, unit: 1, title: Continuity at a Point and over an Interval, sources: Demana-Calc §2.3 (pp. 79–82); Stewart-ET §2.5 (pp. 115–121), standards: CED 1.11; CED 1.12, prereqs: CA.1.7; CA.1.3, next: CA.1.9, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **interior point** of an interval is a point that is not an endpoint; a **left endpoint** $a$ and a **right endpoint** $b$ are the ends of $[a, b]$.
+$f$ is **continuous at** an interior point $c$ when $\lim\limits_{x \to c} f(x) = f(c)$.
+$f$ is **continuous from the right** at $a$ when $\lim\limits_{x \to a^+} f(x) = f(a)$, and **continuous from the left** at $b$ when $\lim\limits_{x \to b^-} f(x) = f(b)$ (Stewart's Definition 2).
+$f$ is **continuous on an interval** if it is continuous at every point of the interval, using the one-sided version at any endpoint that belongs to the interval.
+A **continuous function** (Demana) is one that is continuous at every point of its **domain** — the set of inputs where the formula is defined.
+[/box]
+
+[box: Key idea]
+Continuity means "no surprises at $c$": the value the function *heads for* is the value it *has*. Stewart points out that the one equation $\lim\limits_{x \to c} f(x) = f(c)$ really asks three things:
+(1) $f(c)$ is **defined** ($c$ is in the domain);
+(2) $\lim\limits_{x \to c} f(x)$ **exists** (the one-sided limits are equal);
+(3) $\lim\limits_{x \to c} f(x) = f(c)$.
+If any part fails, $f$ is discontinuous at $c$. At an endpoint of a closed interval use the one-sided limit from inside the interval.
+You rarely need the definition for familiar functions, because the limit laws carry over:
+- **Theorem 6 (Properties of Continuous Functions):** if $f$ and $g$ are continuous at $c$, so are $f + g$, $f - g$, $f \cdot g$, $k \cdot f$, and $f / g$ provided $g(c) \ne 0$.
+- **Theorem 7 (Composite of Continuous Functions):** if $f$ is continuous at $c$ and $g$ is continuous at $f(c)$, then $g \circ f$ is continuous at $c$.
+- Polynomials, rational functions, root functions, trigonometric, exponential and logarithmic functions are continuous at every point of their domains (Stewart's Theorem 7).
+So to find **where** a function is continuous: find its domain, and check break points of any piecewise definition with the three-part test.
+[/box]
+
+[box gold: Write all three parts]
+On the AP exam a continuity justification names the value, the limit and their equality: "$f(3) = 4$; $\lim\limits_{x \to 3^-} f(x) = 4$ and $\lim\limits_{x \to 3^+} f(x) = 4$, so $\lim\limits_{x \to 3} f(x) = 4 = f(3)$; therefore $f$ is continuous at $x = 3$."
+[/box]
+
+[box gray: Connections]
+Builds on CA.1.7 Types of Discontinuities and CA.1.3 Limit Laws and Direct Substitution.
+Leads to CA.1.9 Removing Discontinuities, CA.1.12 The Intermediate Value Theorem (which needs continuity on a closed interval) and CA.2.5 Differentiability and Continuity.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the three-part test at a break point).** Is $f(x) = \begin{cases} x^2 - 4x + 7, & x \le 3 \\ 2x - 2, & x > 3 \end{cases}$ continuous at $x = 3$?
+- **(1) Value:** $x = 3$ uses the top formula: $f(3) = 9 - 12 + 7 = 4$.
+- **(2) Limit:** $\lim\limits_{x \to 3^-} (x^2 - 4x + 7) = 4$ and $\lim\limits_{x \to 3^+} (2x - 2) = 4$, so $\lim\limits_{x \to 3} f(x) = 4$.
+- **(3) Compare:** $\lim\limits_{x \to 3} f(x) = 4 = f(3)$.
+- **Conclusion:** $f$ is continuous at $x = 3$ — and at every other $x$, since each piece is a polynomial.
+- **Check:** $f(2.99) = 3.9801$ and $f(3.01) = 4.02$ are both close to $f(3) = 4$ ✓
+
+**Example B (one-sided continuity at endpoints).** Show that $f(x) = \sqrt{9 - x^2}$ is continuous on $[-3, 3]$.
+
+[graph]
+size: small
+x: -4 to 4
+y: -1 to 4
+y = sqrt(9 - x^2) for -3 <= x <= 3
+[/graph]
+
+- **Interior points** $-3 < c < 3$: $9 - x^2$ is a polynomial and positive there, and the square root is continuous on its domain, so the composite is continuous (Theorem 7): $\lim\limits_{x \to c} \sqrt{9 - x^2} = \sqrt{9 - c^2} = f(c)$.
+- **Left endpoint:** $\lim\limits_{x \to -3^+} \sqrt{9 - x^2} = \sqrt{0} = 0 = f(-3)$: continuous from the right.
+- **Right endpoint:** $\lim\limits_{x \to 3^-} \sqrt{9 - x^2} = 0 = f(3)$: continuous from the left.
+- **Conclusion:** $f$ is continuous on $[-3, 3]$ (its graph is the upper half of the circle $x^2 + y^2 = 9$).
+- **Check:** outside $[-3, 3]$ the function is undefined, so there is no two-sided limit at $\pm 3$ — exactly why the definition uses one-sided limits at endpoints ✓
+
+**Example C (where is a combination continuous?).** Find the intervals on which $h(x) = \dfrac{\sqrt{x - 1}}{x^2 - 5x + 6}$ is continuous.
+- **Numerator:** $\sqrt{x - 1}$ is continuous where $x - 1 \ge 0$, that is, on $[1, \infty)$.
+- **Denominator:** a polynomial, continuous everywhere; it is zero when $(x - 2)(x - 3) = 0$, so at $x = 2$ and $x = 3$.
+- **Quotient (Theorem 6):** continuous wherever both are and the denominator is not $0$.
+- **Answer:** $h$ is continuous on $[1, 2)$, $(2, 3)$ and $(3, \infty)$; at $x = 1$ it is continuous from the right.
+- **Check:** $h(1) = \dfrac{0}{2} = 0$ and $h(1.01) \approx \dfrac{0.1}{1.9701} \approx 0.051$ is close to $0$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Checking only that $f(c)$ exists.** A defined value is part (1) only. In Example A of CA.1.7, $f(-2) = 3$ exists, yet $f$ is discontinuous there because the limit is $1$.
+- **Using a two-sided limit at an endpoint.** At the end of a closed interval only the inside matters: $\sqrt{9 - x^2}$ is continuous on $[-3, 3]$ even though it is undefined beyond $\pm 3$.
+- **Confusing "continuous function" with "continuous everywhere."** Demana's example: $y = \dfrac{1}{x}$ is a continuous function (continuous on its domain) but it is not continuous on $[-1, 1]$, which contains $0$.
+- **Forgetting the root's domain.** When finding where a function is continuous, include where a square root is defined, not only where a denominator is nonzero (Example C).
+[/box]
+
+Section 4. **Practice**
+
+Justify each answer with the definition or a theorem.
+(a) Is $f(x) = \begin{cases} 3x - 1, & x < 2 \\ x^2 + 1, & x \ge 2 \end{cases}$ continuous at $x = 2$?
+(b) Is $g(x) = \begin{cases} x^2, & x < 1 \\ 3, & x = 1 \\ 2 - x, & x > 1 \end{cases}$ continuous at $x = 1$? Which part of the test fails, if any?
+(c) Show that $f(x) = \sqrt{4 - x}$ is continuous on $(-\infty, 4]$.
+(d) Find the intervals on which $p(x) = \dfrac{x + 2}{x^2 - 9}$ is continuous.
+(e) Find the intervals on which $q(x) = \ln(x - 2) + \sqrt{6 - x}$ is continuous.
+(f) Is $y = \tan x$ continuous on $[0, \pi]$? On which intervals inside $[0, \pi]$ is it continuous?
+(g) For the greatest integer function $y = \operatorname{int} x$: is it continuous from the right at $x = 2$? From the left? Is it continuous on $[2, 3)$? On $[2, 3]$?
+(h) A runner's distance in meters after $t$ seconds is $d(t) = \begin{cases} 3t, & 0 \le t \le 10 \\ 30 + 2.5(t - 10), & 10 < t \le 20 \end{cases}$. Is $d$ continuous at $t = 10$? Justify, and say why the answer makes sense.
+
+Answer Key
+
+4. (a) $f(2) = 4 + 1 = 5$; $\lim\limits_{x \to 2^-} (3x - 1) = 5$; $\lim\limits_{x \to 2^+} (x^2 + 1) = 5$. So $\lim\limits_{x \to 2} f(x) = 5 = f(2)$. **Answer:** yes, continuous at $x = 2$.
+  (b) $g(1) = 3$ (part 1 holds). $\lim\limits_{x \to 1^-} x^2 = 1$ and $\lim\limits_{x \to 1^+} (2 - x) = 1$, so the limit is $1$ (part 2 holds). But $1 \ne 3$. **Answer:** no — part (3) fails (a removable discontinuity).
+  (c) For $c < 4$, $4 - x > 0$ and the root of a polynomial is continuous (Theorem 7), so $\lim\limits_{x \to c} \sqrt{4 - x} = \sqrt{4 - c} = f(c)$. At the endpoint, $\lim\limits_{x \to 4^-} \sqrt{4 - x} = 0 = f(4)$: continuous from the left. **Answer:** continuous on $(-\infty, 4]$.
+  (d) A rational function is continuous on its domain; $x^2 - 9 = 0$ at $x = \pm 3$. **Answer:** $(-\infty, -3)$, $(-3, 3)$, $(3, \infty)$.
+  (e) $\ln(x - 2)$ needs $x > 2$; $\sqrt{6 - x}$ needs $x \le 6$; each is continuous on its domain, and a sum is continuous where both are (Theorem 6). At $6$, $\lim\limits_{x \to 6^-} q(x) = \ln 4 + 0 = q(6)$. **Answer:** continuous on $(2, 6]$ (from the left at $6$).
+  (f) $\tan x = \dfrac{\sin x}{\cos x}$ is undefined at $x = \dfrac{\pi}{2}$, which lies in $[0, \pi]$, so it is **not** continuous on $[0, \pi]$. **Answer:** continuous on $\left[0, \dfrac{\pi}{2}\right)$ and $\left(\dfrac{\pi}{2}, \pi\right]$.
+  (g) $\operatorname{int} 2 = 2$; $\lim\limits_{x \to 2^+} \operatorname{int} x = 2$ (continuous from the right) but $\lim\limits_{x \to 2^-} \operatorname{int} x = 1 \ne 2$ (not from the left). On $[2, 3)$ the function is the constant $2$ and is right-continuous at $2$: continuous. On $[2, 3]$ it fails at $3$: $\lim\limits_{x \to 3^-} \operatorname{int} x = 2 \ne 3 = \operatorname{int} 3$. **Answer:** right yes, left no; continuous on $[2, 3)$ but not on $[2, 3]$.
+  (h) $d(10) = 30$; $\lim\limits_{t \to 10^-} 3t = 30$; $\lim\limits_{t \to 10^+} (30 + 2.5(t - 10)) = 30$. So $\lim\limits_{t \to 10} d(t) = 30 = d(10)$. **Answer:** yes; the runner only changes speed at $t = 10$ — distance can't jump, since she cannot skip over ground.

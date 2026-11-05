@@ -1,0 +1,111 @@
+CA.10.10 — Choosing a Convergence Test
+Calculus BC · Unit 10: Infinite Sequences and Series · Stewart-ET §11.7 · Demana-Calc §10.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.10.10, map: calculus-bc, unit: 10, title: Choosing a Convergence Test, sources: Stewart-ET §11.7 (pp. 779–780); Demana-Calc §10.5 Procedure for Determining Convergence (p. 526), standards: —, prereqs: CA.10.9; CA.10.8, next: CA.10.11, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **convergence test** is a theorem that decides, for series of a certain kind, whether $\sum a_n$ converges or diverges. Its **hypotheses** are the conditions the series must meet before the test may be used (positive terms, decreasing terms, …).
+A test is **inconclusive** when its outcome gives no verdict — the Ratio Test with limit $L = 1$, or the $n$th-Term Test when $a_n \to 0$. Then another test is needed.
+The **form** of a series is what its $n$th term $a_n$ looks like: a power of $n$, a rational or algebraic expression in $n$ (built from polynomials and roots), an exponential $r^n$, a factorial $n!$, a logarithm, a sign factor $(-1)^n$.
+To **justify** a conclusion: name the test, show that its hypotheses hold, compute what it needs, and state the result.
+Stewart calls the $n$th-Term Test the **Test for Divergence**; it is the same test.
+[/box]
+
+[box: Key idea]
+Stewart: "It is not wise to apply a list of the tests in a specific order until one finally works … the main strategy is to classify the series according to its form." Look at $a_n$ first, then pick the test that fits that form (table below). Demana's *Procedure for Determining Convergence* puts the same tests in a sensible order:
+(1) **$n$th-Term Test.** Is $\lim a_n \ne 0$? Then the series diverges. (If $a_n \to 0$, keep going — this proves nothing.)
+(2) **Geometric Series Test.** Is it $\sum a r^n$ (maybe after algebra)? It converges to $\dfrac{\text{first term}}{1 - r}$ if $|r| < 1$ and diverges if $|r| \ge 1$.
+(3) **$p$-Series Test.** Is it $\sum \dfrac{1}{n^p}$? It converges if $p > 1$ and diverges if $p \le 1$.
+(4) **Positive terms, or $\sum |a_n|$.** Use a comparison test, the Integral Test or the Ratio Test, chosen by form. If $\sum |a_n|$ converges, the original series converges (absolutely).
+(5) **Alternating Series Test.** For $\sum (-1)^{n+1} u_n$: it converges if $u_n > 0$, $u_n$ is eventually decreasing, and $u_n \to 0$.
+[/box]
+
+| If $a_n$ looks like … | try … | because … |
+|:---|:---|:---|
+| a term that does not go to $0$ | the $n$th-Term Test | the series diverges |
+| $a r^n$, or a sum of such terms | the Geometric Series Test | it also gives the sum |
+| $\dfrac{1}{n^p}$ | the $p$-Series Test | $p > 1$ converges |
+| rational or algebraic in $n$ | Limit Comparison with $\sum \dfrac{1}{n^p}$ | keep only the highest powers to find $p$ |
+| close to a $p$-series or geometric term, with an easy inequality | Direct Comparison | e.g. $\dfrac{\sin^2 n}{n^2} \le \dfrac{1}{n^2}$ |
+| factorials, $r^n$ or $n^n$ | the Ratio Test | the ratio simplifies |
+| $f(n)$ with an easy antiderivative (often $\ln n$) | the Integral Test | $f$ positive, continuous, decreasing |
+| $(-1)^n u_n$ | the Alternating Series Test | test $\sum u_n$ too, for absolute convergence |
+
+[box gold: Never use the Ratio Test on a rational or algebraic $a_n$]
+Stewart: "$|a_{n+1}/a_n| \to 1$ as $n \to \infty$ for all $p$-series and therefore all rational or algebraic functions of $n$." The Ratio Test is always inconclusive there; compare with a $p$-series instead.
+[/box]
+
+[box gray: Connections]
+Builds on CA.10.9 Absolute and Conditional Convergence and CA.10.8 The Ratio Test, with every test of CA.10.2–CA.10.7 (the $n$th-Term Test, geometric series, the Integral Test, $p$-series, comparison tests, the Alternating Series Test).
+Leads to CA.10.11 The Alternating Series Error Bound and CA.10.14 Radius and Interval of Convergence, where choosing the right endpoint test is the whole job.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (algebraic in $n$: Limit Comparison).** Does $\displaystyle\sum_{n=1}^{\infty} \frac{2n^2 + 1}{\sqrt{n^7} + 3n}$ converge or diverge?
+- **Form:** algebraic in $n$. Keep the highest powers: $\dfrac{2n^2}{n^{7/2}} = \dfrac{2}{n^{3/2}}$, so compare with $b_n = \dfrac{1}{n^{3/2}}$. (The Ratio Test would give $L = 1$.)
+- **Hypotheses:** $a_n > 0$ and $b_n > 0$ for all $n \ge 1$.
+- **Limit Comparison:**
+  $$\lim_{n \to \infty} \frac{a_n}{b_n} = \lim_{n \to \infty} \frac{(2n^2 + 1)\, n^{3/2}}{n^{7/2} + 3n} = \lim_{n \to \infty} \frac{2 + 1/n^2}{1 + 3/n^{5/2}} = 2, \quad 0 < 2 < \infty$$
+- **Conclusion:** $\sum \dfrac{1}{n^{3/2}}$ is a convergent $p$-series ($p = \tfrac{3}{2} > 1$), so the series **converges**.
+- **Check:** at $n = 100$, $\dfrac{a_n}{b_n} = \dfrac{20001 \cdot 1000}{10^7 + 300} \approx 2.000$ ✓
+
+**Example B (factorials and $n^n$: Ratio Test).** Does $\displaystyle\sum_{n=1}^{\infty} \frac{2^n\, n!}{n^n}$ converge or diverge?
+- **Form:** a factorial, an exponential and $n^n$ — the Ratio Test. All terms are positive.
+- **Ratio:**
+  $$\frac{a_{n+1}}{a_n} = \frac{2^{n+1}(n+1)!}{(n+1)^{n+1}} \cdot \frac{n^n}{2^n\, n!} = \frac{2\, n^n}{(n+1)^n} = \frac{2}{\left(1 + \frac{1}{n}\right)^n} \to \frac{2}{e}$$
+- **Conclusion:** $L = \dfrac{2}{e} \approx 0.736 < 1$, so the series **converges**.
+- **Check:** at $n = 100$ the ratio is $\dfrac{2}{1.01^{100}} \approx 0.739$, close to $\tfrac{2}{e}$ ✓
+
+**Example C (a logarithm: Integral Test).** Does $\displaystyle\sum_{n=2}^{\infty} \frac{1}{n(\ln n)^2}$ converge or diverge?
+- **Form:** $f(n)$ with $f(x) = \dfrac{1}{x(\ln x)^2}$, which has an easy antiderivative ($u = \ln x$). The Ratio Test gives $L = 1$, and no single power $\tfrac{1}{n^p}$ compares cleanly.
+- **Hypotheses:** for $x \ge 2$, $f$ is continuous and positive, and decreasing because $x(\ln x)^2$ increases.
+- **Integral:**
+  $$\int_2^{\infty} \frac{dx}{x(\ln x)^2} = \lim_{b \to \infty} \left[-\frac{1}{\ln x}\right]_2^b = \lim_{b \to \infty} \left(\frac{1}{\ln 2} - \frac{1}{\ln b}\right) = \frac{1}{\ln 2}$$
+- **Conclusion:** the integral converges, so the series **converges** (Integral Test). The series' sum is *not* $\tfrac{1}{\ln 2}$; the test only says both converge.
+- **Check:** $\dfrac{d}{dx}\left(-\dfrac{1}{\ln x}\right) = \dfrac{1}{(\ln x)^2} \cdot \dfrac{1}{x}$ ✓
+
+**Example D (geometric after algebra).** Does $\displaystyle\sum_{n=0}^{\infty} \frac{2^n + 3}{5^n}$ converge? If so, find its sum.
+- **Form:** split the fraction: $\dfrac{2^n + 3}{5^n} = \left(\dfrac{2}{5}\right)^n + 3\left(\dfrac{1}{5}\right)^n$ — two geometric series.
+- **Each piece:** $\displaystyle\sum_{n=0}^{\infty} \left(\tfrac{2}{5}\right)^n = \frac{1}{1 - 2/5} = \frac{5}{3}$ and $\displaystyle\sum_{n=0}^{\infty} 3\left(\tfrac{1}{5}\right)^n = \frac{3}{1 - 1/5} = \frac{15}{4}$ (both have $|r| < 1$).
+- **Conclusion:** the series **converges** to $\dfrac{5}{3} + \dfrac{15}{4} = \dfrac{65}{12}$.
+- **Check:** the first $30$ terms add to $5.41666\ldots \approx \tfrac{65}{12} = 5.41\overline{6}$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the $n$th-Term Test to prove convergence.** $a_n \to 0$ is necessary, not enough: $\sum \tfrac{1}{n}$ has $a_n \to 0$ and diverges. The test can only prove *divergence*.
+- **Using the Ratio Test on a rational or algebraic $a_n$.** $L = 1$ every time — inconclusive. Use Limit Comparison with a $p$-series (Example A).
+- **Skipping the hypotheses.** The comparison tests and the Integral Test need positive terms (the Integral Test also needs $f$ continuous and decreasing); the Alternating Series Test needs $u_n$ eventually decreasing. Write the check.
+- **A Direct Comparison facing the wrong way.** $\dfrac{1}{2^n - 1} > \dfrac{1}{2^n}$, and being *larger* than a convergent series proves nothing. Flip to an inequality that works, or use Limit Comparison (Demana's Example 3(b) does).
+- **Reporting the integral as the sum.** The Integral Test decides convergence only; $\sum a_n$ and $\int f(x)\,dx$ usually have different values (Example C).
+[/box]
+
+Section 4. **Practice**
+
+For each series, name a test that decides it, show that its hypotheses hold, and state whether the series converges or diverges. Give the sum of any geometric series.
+(a) $\displaystyle\sum_{n=1}^{\infty} \frac{3n}{5n + 2}$
+(b) $\displaystyle\sum_{n=1}^{\infty} \frac{5}{n\sqrt[4]{n}}$
+(c) $\displaystyle\sum_{n=1}^{\infty} \frac{(-4)^n}{5^{n+1}}$
+(d) $\displaystyle\sum_{n=1}^{\infty} \frac{n^2 + 3}{\sqrt{n^5 + 2n}}$
+(e) $\displaystyle\sum_{n=1}^{\infty} \frac{(n!)^2}{(2n)!}$
+(f) $\displaystyle\sum_{n=1}^{\infty} (-1)^{n+1} \frac{\ln n}{n}$
+(g) $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n\left(1 + (\ln n)^2\right)}$
+(h) A student writes: "For $\sum \dfrac{1}{n^2 + 1}$ the Ratio Test gives $L = 1$, so the series diverges." Explain the error, then decide the series correctly.
+
+Answer Key
+
+4. (a) $n$th-Term Test: $\dfrac{3n}{5n + 2} \to \dfrac{3}{5} \ne 0$. **Answer:** diverges.
+  (b) $\dfrac{5}{n\sqrt[4]{n}} = \dfrac{5}{n^{5/4}}$: five times a $p$-series with $p = \tfrac{5}{4} > 1$. **Answer:** converges ($p$-Series Test).
+  (c) Geometric: $\dfrac{(-4)^n}{5^{n+1}} = \dfrac{1}{5}\left(-\dfrac{4}{5}\right)^n$, with $r = -\tfrac{4}{5}$, $|r| < 1$. First term ($n = 1$): $-\tfrac{4}{25}$. Sum $= \dfrac{-4/25}{1 - (-4/5)} = \dfrac{-4/25}{9/5} = -\dfrac{4}{45}$. **Answer:** converges to $-\dfrac{4}{45}$.
+  (d) Algebraic: highest powers give $\dfrac{n^2}{n^{5/2}} = \dfrac{1}{n^{1/2}}$. Limit Comparison (all terms positive): $\displaystyle\lim_{n \to \infty} \frac{(n^2 + 3)\sqrt{n}}{\sqrt{n^5 + 2n}} = \lim_{n \to \infty} \frac{1 + 3/n^2}{\sqrt{1 + 2/n^4}} = 1$, and $\sum \dfrac{1}{n^{1/2}}$ diverges ($p = \tfrac{1}{2} \le 1$). **Answer:** diverges.
+  (e) Factorials: Ratio Test (positive terms).
+  $$\frac{a_{n+1}}{a_n} = \frac{((n+1)!)^2}{(2n+2)!} \cdot \frac{(2n)!}{(n!)^2} = \frac{(n+1)^2}{(2n+2)(2n+1)} = \frac{n + 1}{2(2n + 1)} \to \frac{1}{4}$$
+  $L = \tfrac{1}{4} < 1$. **Answer:** converges.
+  (f) Alternating Series Test with $u_n = \dfrac{\ln n}{n}$: $u_n > 0$ for $n \ge 2$ (and $u_1 = 0$, which does not affect convergence); $f(x) = \dfrac{\ln x}{x}$ has $f'(x) = \dfrac{1 - \ln x}{x^2} < 0$ for $x > e$, so $u_n$ decreases for $n \ge 3$; and $\dfrac{\ln n}{n} \to 0$ (L'Hôpital: $\tfrac{1/n}{1} \to 0$). **Answer:** converges. (Only conditionally: $\dfrac{\ln n}{n} \ge \dfrac{1}{n}$ for $n \ge 3$, so $\sum |a_n|$ diverges by Direct Comparison with the harmonic series.)
+  (g) Integral Test: $f(x) = \dfrac{1}{x(1 + (\ln x)^2)}$ is continuous, positive and decreasing for $x \ge 1$ (the denominator increases). With $u = \ln x$:
+  $$\int_1^{\infty} \frac{dx}{x(1 + (\ln x)^2)} = \lim_{b \to \infty} \big[\arctan(\ln x)\big]_1^b = \frac{\pi}{2} - 0 = \frac{\pi}{2}$$
+  The integral converges. **Answer:** converges.
+  (h) $L = 1$ means the Ratio Test is *inconclusive*, not that the series diverges (Stewart: the Ratio Test should not be used on rational functions of $n$). Correctly: $0 < \dfrac{1}{n^2 + 1} < \dfrac{1}{n^2}$ and $\sum \dfrac{1}{n^2}$ converges ($p = 2$), so by Direct Comparison **the series converges**.

@@ -1,0 +1,128 @@
+A1.5.5 — Direct Variation
+Algebra I · Unit 5: Linear Functions · Holt-A1 §4-5 · Jacobs-EA Ch. 2 L. 4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.5.5, map: algebra-1, unit: 5, title: Direct Variation, sources: Holt-A1 §4-5 (pp. 260–265); Jacobs-EA Ch. 2 L. 4 (pp. 84–85), standards: SAT S2 Linear functions; TEKS A.2D; TEKS A.3C, prereqs: A1.5.4; PA.9.7, next: A1.5.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **direct variation** is a special type of linear relationship that can be written in the form $y = kx$, where $k$ is a nonzero constant called the **constant of variation**. We say that $y$ **varies directly** with $x$. (Jacobs writes the same equation as $y = ax$ and calls $a$ the constant of variation.) A **proportion** is an equation stating that two ratios are equal, such as $\dfrac{6}{12} = \dfrac{y}{27}$; its **cross products** are equal ($6 \cdot 27 = 12y$).
+[/box]
+
+[box: Key idea]
+In a direct variation, $y$ is always the *same multiple* of $x$: double $x$ and $y$ doubles, triple $x$ and $y$ triples. Solving $y = kx$ for $k$ (with $x \ne 0$) gives
+$$\frac{y}{x} = k$$
+so the ratio $\dfrac{y}{x}$ is the same for every ordered pair. That gives three ways to recognize one:
+(1) **From an equation:** solve for $y$. If the result is $y = kx$ — a number times $x$ and nothing added — it is a direct variation, and $k$ is that number. If a constant is added ($y = kx + 10$), it is not.
+(2) **From ordered pairs or a table:** either write the equation ($y = 6x$ because each $y$ is $6$ times its $x$) or compute $\dfrac{y}{x}$ for each pair (except where $x = 0$); the pairs form a direct variation only if every ratio is the same.
+(3) **From a graph:** the graph of $y = kx$ is a line through $(0, 0)$ with slope $k$. A line that misses the origin is not a direct variation.
+To **write and solve** one: substitute the known pair into $y = kx$ and solve for $k$, write the equation, then substitute the new value. Or set up a proportion $\dfrac{y_1}{x_1} = \dfrac{y_2}{x_2}$ and use cross products.
+[/box]
+
+[box gold: Through the origin, nothing added]
+$y = 2x + 10$ is linear, but it is *not* a direct variation: when $x = 0$, $y = 10 \ne 0$, and doubling $x$ from $1$ to $2$ takes $y$ from $12$ to $14$, not to $24$. Only an equation of the form $y = kx$ qualifies.
+[/box]
+
+[box gray: Connections]
+Builds on A1.5.4 The Slope Formula (the slope of $y = kx$ is $k$) and PA.9.7 (proportions and cross products). Leads to A1.5.6 Slope-Intercept Form, where $y = kx$ is the special case $b = 0$ of $y = mx + b$, and later to inverse variation in Algebra II.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (from equations).** Tell whether each equation represents a direct variation. If so, identify the constant of variation.
+- **$y = -7x$:** already in the form $y = kx$ — a direct variation with $k = -7$.
+- **$4x - 6y = 0$:** solve for $y$. Subtract $4x$: $-6y = -4x$. Divide by $-6$: $y = \tfrac{2}{3}x$. A direct variation with $k = \tfrac{2}{3}$.
+- **$3x + y = 9$:** solve for $y$: $y = -3x + 9$. The $+ 9$ cannot be removed, so it cannot be written as $y = kx$ — **not** a direct variation.
+- **Check:** in $4x - 6y = 0$, the pair $(3, 2)$ works: $12 - 12 = 0$ ✓, and $\tfrac{y}{x} = \tfrac{2}{3} = k$ ✓. In $3x + y = 9$, $(0, 9)$ is a solution, so the graph misses the origin ✓.
+
+**Example B (from ordered pairs).** Tell whether each relationship is a direct variation. Explain.
+
+| $x$ | $2$ | $5$ | $8$ |
+| $y$ | $9$ | $22.5$ | $36$ |
+
+- **Method 1 — write an equation:** each $y$-value is $4.5$ times its $x$-value ($2 \cdot 4.5 = 9$, $5 \cdot 4.5 = 22.5$, $8 \cdot 4.5 = 36$), so $y = 4.5x$. This **is** a direct variation with $k = 4.5$.
+- **Method 2 — compare ratios:** $\dfrac{9}{2} = 4.5$, $\dfrac{22.5}{5} = 4.5$, $\dfrac{36}{8} = 4.5$. The ratio $\dfrac{y}{x}$ is the same for every pair ✓.
+
+| $x$ | $1$ | $2$ | $4$ |
+| $y$ | $3$ | $5$ | $9$ |
+
+- **Compare ratios:** $\dfrac{3}{1} = 3$, $\dfrac{5}{2} = 2.5$, $\dfrac{9}{4} = 2.25$ — not the same. This is **not** a direct variation.
+- **Check:** the pattern is $y = 2x + 1$ (each $y$ is one more than twice $x$); the $+ 1$ is why it fails.
+
+**Example C (writing and solving).** The value of $y$ varies directly with $x$, and $y = 21$ when $x = 6$. Find $y$ when $x = 10$.
+- **Method 1 — find $k$:** $y = kx$ gives $21 = k(6)$, so $k = \dfrac{21}{6} = 3.5$. The equation is $y = 3.5x$.
+- **Substitute $x = 10$:** $y = 3.5(10) = 35$.
+- **Method 2 — proportion:** $\dfrac{y}{x}$ is constant, so $\dfrac{21}{6} = \dfrac{y}{10}$. Cross products: $6y = 210$, so $y = 35$.
+- **Check:** $\dfrac{35}{10} = 3.5 = \dfrac{21}{6}$ ✓.
+
+**Example D (graphing in context).** An office printer prints $12$ pages per minute. Write a direct variation equation for the number of pages $y$ printed in $x$ minutes, then graph it.
+- **Write the equation:** pages $=$ $12$ pages per minute $\times$ minutes, so $y = 12x$. Here $k = 12$.
+- **Generate ordered pairs:** $x = 0, 1, 2, 3$ give $(0, 0)$, $(1, 12)$, $(2, 24)$, $(3, 36)$.
+- **Graph the points and connect:**
+
+[graph]
+size: 1.4in
+x: 0 to 4
+y: 0 to 48
+ystep: 12
+xlabel: Time (min)
+ylabel: Pages
+y = 12x for 0 <= x <= 4
+points (0, 0) (1, 12) (2, 24) (3, 36)
+[/graph]
+
+- **Read the graph:** the line passes through $(0, 0)$ and its slope is $\dfrac{12 - 0}{1 - 0} = 12 = k$. The graph of every direct variation $y = kx$ is a line through the origin with slope $k$.
+- **Check:** doubling the time from $1$ to $2$ minutes doubles the pages from $12$ to $24$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **"It's a line, so it's a direct variation."** Every direct variation is linear, but a linear equation with a constant term ($y = 3x - 2$, $x + y = 5$) is not a direct variation. Test: does $(0, 0)$ satisfy it?
+- **Reading $k$ before solving for $y$.** In $3x = -4y$ the constant is not $3$: solving gives $y = -\tfrac{3}{4}x$, so $k = -\tfrac{3}{4}$. Isolate $y$ first.
+- **Using $\dfrac{x}{y}$ instead of $\dfrac{y}{x}$.** $k = \dfrac{y}{x}$ (from $y = kx$). For $(4, 10)$, $k = \dfrac{10}{4} = 2.5$, not $0.4$.
+- **Dividing by zero to test a pair.** $\dfrac{y}{x}$ is undefined at $x = 0$; skip that pair when comparing ratios (Holt: "except where $x = 0$"). The pair $(0, 0)$ itself is fine — every direct variation contains it.
+- **A crooked proportion.** Keep $y$ over $x$ on both sides: $\dfrac{21}{6} = \dfrac{y}{10}$, not $\dfrac{21}{6} = \dfrac{10}{y}$. Cross-multiply only after both ratios are set up the same way.
+[/box]
+
+Section 4. **Practice**
+
+For each equation or table, decide and justify; show the value of $k$ wherever one exists.
+(a) Tell whether each equation represents a direct variation; if so, give the constant of variation. (i) $y = 2.5x$ $\;$ (ii) $5y = 2x$ $\;$ (iii) $y = x + 4$ $\;$ (iv) $6x + 2y = 0$
+(b) Tell whether the relationship is a direct variation. Explain.
+
+| $x$ | $3$ | $6$ | $9$ |
+| $y$ | $-12$ | $-24$ | $-36$ |
+
+(c) Tell whether the relationship is a direct variation. Explain.
+
+| $x$ | $2$ | $4$ | $6$ |
+| $y$ | $7$ | $11$ | $15$ |
+
+(d) The value of $y$ varies directly with $x$, and $y = 18$ when $x = 4$. Find $y$ when $x = 14$.
+(e) The value of $y$ varies directly with $x$, and $y = -2$ when $x = 5$. Find $x$ when $y = 8$.
+(f) The ordered pair $(6, 15)$ is a solution of a direct variation. Write the equation, and give the slope of its graph.
+(g) A kayak rental costs \$9 per hour. Write a direct variation equation for the cost $y$ of renting for $x$ hours, graph it, and tell what $k$ represents.
+(h) The weight of a stack of identical textbooks varies directly with the number of books. Seven books weigh $24.5$ lb. How much do $20$ of these books weigh?
+
+Answer Key
+
+4. (a) (i) Yes, $k = 2.5$. (ii) Divide by $5$: $y = \tfrac{2}{5}x$ — yes, $k = \tfrac{2}{5}$. (iii) No — the $+ 4$ means it cannot be written as $y = kx$ ($(0, 4)$ is on the graph, not $(0, 0)$). (iv) Subtract $6x$ and divide by $2$: $y = -3x$ — yes, $k = -3$.
+  (b) $\dfrac{-12}{3} = -4$, $\dfrac{-24}{6} = -4$, $\dfrac{-36}{9} = -4$. The ratio $\dfrac{y}{x}$ is the same for every pair, so it is a direct variation: $y = -4x$, $k = -4$.
+  (c) $\dfrac{7}{2} = 3.5$, $\dfrac{11}{4} = 2.75$, $\dfrac{15}{6} = 2.5$. The ratios differ, so it is not a direct variation (the pattern is $y = 2x + 3$, which has a constant term).
+  (d) $18 = k(4)$, so $k = 4.5$ and $y = 4.5x$. When $x = 14$, $y = 4.5(14) = 63$. Check by proportion: $\dfrac{18}{4} = \dfrac{63}{14}$, since $18 \cdot 14 = 252 = 4 \cdot 63$ ✓.
+  (e) $-2 = k(5)$, so $k = -\tfrac{2}{5}$ and $y = -\tfrac{2}{5}x$. Set $y = 8$: $8 = -\tfrac{2}{5}x$, so $x = 8 \cdot \left(-\tfrac{5}{2}\right) = -20$. Check: $-\tfrac{2}{5}(-20) = 8$ ✓.
+  (f) $15 = k(6)$, so $k = \dfrac{15}{6} = 2.5$. **Answer:** $y = 2.5x$; the graph is a line through the origin with slope $2.5$ (from $(0, 0)$ to $(6, 15)$: $\dfrac{15}{6} = 2.5$ ✓).
+  (g) $y = 9x$, with $k = 9$: the cost per hour, \$9, which is also the slope of the line. Points $(0, 0)$, $(1, 9)$, $(2, 18)$, $(3, 27)$ lie on it. Check: $2$ hours cost $\$18$, twice the $1$-hour cost ✓.
+
+[graph]
+size: 1.4in
+x: 0 to 4
+y: 0 to 36
+ystep: 9
+xlabel: Hours
+ylabel: Cost (\$)
+y = 9x for 0 <= x <= 4
+points (0, 0) (1, 9) (2, 18) (3, 27)
+[/graph]
+
+  (h) Let $y$ be the weight (lb) of $x$ books: $24.5 = k(7)$, so $k = 3.5$ lb per book and $y = 3.5x$. For $x = 20$: $y = 3.5(20) = 70$. **Answer:** $70$ lb. Check by proportion: $\dfrac{24.5}{7} = \dfrac{70}{20}$, since $24.5 \cdot 20 = 490 = 7 \cdot 70$ ✓.

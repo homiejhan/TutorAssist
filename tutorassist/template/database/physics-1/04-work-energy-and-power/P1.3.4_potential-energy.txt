@@ -1,0 +1,124 @@
+P1.3.4 — Potential Energy
+AP Physics 1 · Unit 4: Work, Energy, and Power · no uploaded textbook (AP CED 3.3)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.3.4, map: physics-1, unit: 4, title: Potential Energy, sources: none uploaded; CED 3.3, standards: AP Physics 1 CED 3.3 Potential Energy, prereqs: P1.3.3; P1.2.11; P1.2.8, next: P1.3.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+- The **configuration** of a system is the arrangement of its objects: how high a book is above the Earth, how far a spring is stretched.
+- A **conservative force** is a force whose work on an object depends only on where the object starts and ends, not on the path between. Gravity and spring forces are conservative; friction is not.
+- **Potential energy** $U$ is energy stored in the configuration of a system of two or more objects that exert conservative forces on each other. It belongs to the **system** (book and Earth together), not to one object.
+- **Gravitational potential energy** $U_g$ is the potential energy of an object–Earth system. **Elastic (spring) potential energy** $U_s$ is the potential energy of a stretched or compressed spring.
+- The **zero level** (reference level) is the configuration you choose to call $U = 0$, such as "the floor".
+- The **spring constant** $k$ (N/m) measures stiffness, and $\Delta x$ is the stretch or compression from the spring's natural length (P1.2.11).
+- The **universal gravitational constant** is $G = 6.67 \times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$; $r$ is the distance between the two objects' centers (P1.2.8).
+[/box]
+
+[box: Key idea]
+Lift a book and gravity does negative work on it (it pulls down while the book goes up), yet the energy is not gone: let go and gravity gives it back as kinetic energy. Potential energy is that stored energy. When a conservative force inside the system does work $W_c$, the potential energy changes by
+$$\Delta U = -W_c$$
+Lifting a book through $\Delta y$: gravity does $W_c = -mg\,\Delta y$, so $\Delta U_g = +mg\,\Delta y$. The three formulas for this course:
+(1) **Near Earth's surface:** $\Delta U_g = mg\,\Delta y$. With the zero level at $y = 0$, $U_g = mgy$ ($y$ is height above the zero level, negative below it).
+(2) **A spring:** $U_s = \tfrac{1}{2}k(\Delta x)^2$. It is zero at natural length and positive whether the spring is stretched or compressed.
+(3) **Any two masses (gravity in general):** $U_G = -\dfrac{Gm_1m_2}{r}$. The zero is at infinite separation, so $U_G$ is always negative and rises toward zero as the objects move apart. $mg\,\Delta y$ is the near-surface version and fails far from Earth.
+To find a potential energy: (i) name the system, (ii) choose the zero level, (iii) measure $y$, $\Delta x$ or $r$, (iv) use the formula. Only **changes** in $U$ affect motion, so any zero level works if you keep it for the whole problem.
+[/box]
+
+[box gold: The zero is your choice; the change is not]
+Two people with different zero levels get different values of $U_g$ but the same $\Delta U_g$. A negative $U$ is not an error: it means the system has less potential energy than at the zero level.
+[/box]
+
+[box gray: Connections]
+Builds on P1.3.3 The Work–Energy Theorem, P1.2.11 Spring Forces and Hooke's Law and P1.2.8 Universal Gravitation. \\
+Leads to P1.3.5 Conservation of Mechanical Energy, P1.3.6 Energy with Friction and External Work, P1.6.6 Motion of Orbiting Satellites and P1.7.4 Energy of Simple Harmonic Oscillators.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (choosing the zero level).** A $2.0$ kg book sits on a shelf $1.8$ m above the floor. A desk top is $0.80$ m above the floor. Find the gravitational potential energy of the book–Earth system with the zero level (i) at the floor and (ii) at the desk top. Then find $\Delta U_g$ when the book falls to the floor.
+
+[diagram]
+size: small
+ground from (-0.5, 0) to (4.5, 0)
+segment (2.0, 1.8) to (4.2, 1.8) [thick]
+block A [width 0.9 height 0.35] at (3.1, 1.8) [label: book]
+segment (-0.3, 0.8) to (4.4, 0.8) [dashed, gray]
+text (0.7, 2.1) shelf, $1.8$ m
+text (0.7, 1.1) desk top, $0.80$ m
+text (0.7, 0.3) floor
+[/diagram]
+
+- **Zero at the floor:** $y = 1.8$ m, so $U_g = (2.0)(9.8)(1.8) = 35.3$ J.
+- **Zero at the desk top:** $y = 1.8 - 0.80 = 1.0$ m, so $U_g = (2.0)(9.8)(1.0) = 19.6$ J.
+- **Change as it falls:** $\Delta U_g = mg\,\Delta y = (2.0)(9.8)(0 - 1.8) = -35.3$ J with either zero.
+- **Check:** with the desk zero, the floor is at $y = -0.80$ m, where $U_g = -15.7$ J; $-15.7 - 19.6 = -35.3$ J ✓. Also $\Delta U = -W_c$: gravity does $+35.3$ J on the falling book ✓
+
+**Example B (spring potential energy).** A spring with $k = 250$ N/m is compressed $0.12$ m from its natural length by a block. Find the elastic potential energy. How does it compare with a stretch of $0.12$ m, and with a compression of $0.24$ m?
+
+[diagram]
+size: small
+wall at x = 0
+ground
+block A on ground at x = 1.8 [label: $m$]
+spring A to wall [compressed, label: $k$]
+segment (2.4, 0.9) to (2.4, 1.5) [dashed]
+vector (2.4, 1.2) to (1.2, 1.2) [label: $\Delta x$]
+[/diagram]
+
+- **Formula:** $U_s = \tfrac{1}{2}k(\Delta x)^2 = \tfrac{1}{2}(250)(0.12)^2 = 1.8$ J
+- **Stretched $0.12$ m:** $(\Delta x)^2$ is the same, so $U_s = 1.8$ J again.
+- **Compressed $0.24$ m:** twice the compression, so $2^2 = 4$ times the energy: $U_s = 7.2$ J.
+- **Check:** directly, $\tfrac{1}{2}(250)(0.24)^2 = 7.2$ J ✓. Units: $(\text{N/m})(\text{m}^2) = \text{N}\cdot\text{m} = \text{J}$ ✓
+
+**Example C (gravity far from Earth).** A $1000$ kg satellite orbits $400$ km above Earth's surface. Earth's mass is $5.97 \times 10^{24}$ kg and its radius is $6.37 \times 10^6$ m. Find $U_G$ of the satellite–Earth system, and the change in $U_G$ from the surface to the orbit. Compare with $mg\,\Delta y$.
+
+[diagram]
+size: small
+ball E radius 1 at (0, 0) [nolabel]
+text (0, -0.45) $M_E$
+circle E radius 3 [dashed, nocenter]
+ball S radius 0.25 at (2.298, 1.928) [label: $m$]
+segment E S [label: $r$]
+[/diagram]
+
+- **Distance between centers:** $r = 6.37 \times 10^6 + 4.0 \times 10^5 = 6.77 \times 10^6$ m.
+- **At the orbit:**
+  $$U_G = -\frac{(6.67 \times 10^{-11})(5.97 \times 10^{24})(1000)}{6.77 \times 10^6} = -5.88 \times 10^{10}\ \text{J}$$
+- **Change from the surface:**
+  $$\Delta U_G = Gm_Em\left(\frac{1}{R_E} - \frac{1}{r}\right) = +3.69 \times 10^9\ \text{J}$$
+- **Compare:** $mg\,\Delta y = (1000)(9.8)(4.0 \times 10^5) = 3.92 \times 10^9$ J, about $6\%$ too large, because $g$ is smaller up at the orbit.
+- **Check:** $\Delta U_G > 0$: moving apart makes $U_G$ less negative, as lifting should ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **"The book has potential energy."** Potential energy belongs to the book–Earth system. AP answers must name the system.
+- **Measuring $\Delta x$ from the wrong place.** $\Delta x$ is the change from natural length, not the spring's total length: a $0.20$ m spring stretched to $0.26$ m has $\Delta x = 0.06$ m.
+- **Dropping the minus sign in $U_G = -Gm_1m_2/r$**, or thinking a negative $U$ is wrong. It is negative because the zero is at infinite separation.
+- **Using $mg\,\Delta y$ far from Earth.** It assumes $g$ is constant, which is true only for heights much smaller than Earth's radius.
+- **Changing the zero level partway through.** Pick one zero and keep it for the whole problem.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8$ m/s², $G = 6.67 \times 10^{-11}$ N·m²/kg², $M_E = 5.97 \times 10^{24}$ kg and $R_E = 6.37 \times 10^6$ m. Give answers to three significant figures.
+(a) A $55$ kg climber is $12$ m above the base of a cliff. Find $U_g$ of the climber–Earth system with the zero level at the base.
+(b) A $0.30$ kg apple hangs $3.5$ m above the ground; a person's outstretched hand is $1.5$ m above the ground. Find $U_g$ of the apple–Earth system with the zero level (i) at the ground and (ii) at the hand. (iii) Find $\Delta U_g$ when the apple falls to the ground, using each zero level.
+(c) A spring ($k = 400$ N/m) has a natural length of $0.20$ m. It is stretched to a length of $0.26$ m. Find its elastic potential energy.
+(d) A compressed spring with $k = 1600$ N/m stores $3.2$ J. How far is it compressed?
+(e) Spring 2 has twice the spring constant of spring 1 and is compressed half as far. Find the ratio $U_2/U_1$ of their elastic potential energies.
+(f) The Moon ($7.35 \times 10^{22}$ kg) is $3.84 \times 10^8$ m from Earth's center. Find the gravitational potential energy of the Earth–Moon system.
+(g) A $500$ kg space probe moves from $r = 2R_E$ to $r = 4R_E$, measured from Earth's center. Find the change in the probe–Earth system's gravitational potential energy, and say whether it increases or decreases.
+(h) A $1.0$ kg ball rests on a table $1.2$ m high. Student A reports $U_g = 0$; student B reports $U_g = 11.8$ J. Can both be correct? Justify your answer, and state one quantity the two students must agree on.
+
+Answer Key
+
+4. (a) $U_g = mgy = (55)(9.8)(12) = 6468$ J $\approx 6.47 \times 10^3$ J
+  (b) (i) $U_g = (0.30)(9.8)(3.5) = 10.3$ J. (ii) $y = 3.5 - 1.5 = 2.0$ m, so $U_g = (0.30)(9.8)(2.0) = 5.88$ J. (iii) The drop is $3.5$ m either way: $\Delta U_g = (0.30)(9.8)(-3.5) = -10.3$ J for both zero levels (with the hand zero: $-4.41 - 5.88 = -10.3$ J).
+  (c) $\Delta x = 0.26 - 0.20 = 0.06$ m, so $U_s = \tfrac{1}{2}(400)(0.06)^2 = 0.720$ J.
+  (d) $\Delta x = \sqrt{\dfrac{2U_s}{k}} = \sqrt{\dfrac{2(3.2)}{1600}} = \sqrt{0.0040} = 0.0632$ m (about $6.3$ cm).
+  (e) $\dfrac{U_2}{U_1} = \dfrac{k_2}{k_1}\left(\dfrac{\Delta x_2}{\Delta x_1}\right)^2 = (2)\left(\tfrac{1}{2}\right)^2 = \tfrac{1}{2}$
+  (f) $U_G = -\dfrac{(6.67 \times 10^{-11})(5.97 \times 10^{24})(7.35 \times 10^{22})}{3.84 \times 10^8} = -7.62 \times 10^{28}$ J
+  (g) $\Delta U_G = Gm_Em\left(\dfrac{1}{2R_E} - \dfrac{1}{4R_E}\right) = \dfrac{Gm_Em}{4R_E} = \dfrac{(6.67 \times 10^{-11})(5.97 \times 10^{24})(500)}{4(6.37 \times 10^6)} = 7.81 \times 10^9$ J. **Answer:** $+7.81 \times 10^9$ J; it increases (becomes less negative) as the probe moves away.
+  (h) **Claim:** yes, both can be correct. **Evidence:** A put the zero level at the table top ($y = 0$); B put it at the floor ($y = 1.2$ m, $U_g = (1.0)(9.8)(1.2) = 11.8$ J). **Reasoning:** the value of $U_g$ depends on the chosen zero level, but changes do not. Both must agree on $\Delta U_g$ for any motion: if the ball falls to the floor, $\Delta U_g = -11.8$ J for both.

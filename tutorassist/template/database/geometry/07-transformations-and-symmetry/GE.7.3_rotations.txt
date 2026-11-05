@@ -1,0 +1,149 @@
+GE.7.3 — Rotations
+Geometry · Unit 7: Transformations and Symmetry · Jacobs-Geo Ch. 8 L. 2–3 · Kiselev-II §148
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.7.3, map: geometry, unit: 7, title: Rotations, sources: Jacobs-Geo Ch. 8 L. 2 (rotation definition p. 307); Jacobs-Geo Ch. 8 L. 3 (pp. 312–318); Jacobs-Geo Ch. 8 L. 1 (pp. 298–304); Kiselev-II Ch. 4 §148 (p. 154), standards: TEKS G.3A; G.3B, prereqs: GE.7.2, next: GE.7.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **rotation** turns a figure about a fixed point, the **center of the rotation**, like a tracing turned about a pin.
+The **magnitude** of a rotation is the measure of the angle through which a point of the original figure turns to coincide with its image (also called the *angle of rotation*).
+The **direction** is counterclockwise or clockwise. As in Kiselev, angles of rotation are measured **counterclockwise** unless clockwise is stated; so a turn of $90°$ clockwise is the same as $270°$ counterclockwise.
+Two lines **intersect** when they meet in exactly one point.
+[/box]
+
+[box: Key idea]
+Every point of the figure stays the same distance from the center and turns through the same angle: if $P$ is the center, $PA = PA'$ and $\angle APA' = \angle BPB'$ for every pair of points. Jacobs defines the rotation through reflections:
+
+**Definition.** A rotation is the composite of two successive reflections through intersecting lines. The point in which the lines intersect is the center of the rotation.
+
+Reflecting in $l_1$ and then in $l_2$, where the lines meet at $O$ at an angle of $\theta$, turns every point about $O$ through **$2\theta$**, in the direction from $l_1$ toward $l_2$ (Jacobs, Lesson 2 exercises). A rotation is an isometry, and — unlike one reflection — it keeps the orientation of a figure.
+
+**Coordinate rules about the origin.** Kiselev writes the rotation through the angle $\theta$ about the origin as $(x, y) \to (x\cos\theta - y\sin\theta, \; x\sin\theta + y\cos\theta)$. With $\cos\theta$ and $\sin\theta$ equal to $0$ or $\pm 1$ it gives:
+
+| Rotation about $O$ (counterclockwise) | Rule | Example: $(4, 1) \to$ |
+|:-------------------------------------:|:----:|:---------------------:|
+| $90°$ | $(x, y) \to (-y, x)$ | $(-1, 4)$ |
+| $180°$ | $(x, y) \to (-x, -y)$ | $(-4, -1)$ |
+| $270°$ (= $90°$ clockwise) | $(x, y) \to (y, -x)$ | $(1, -4)$ |
+
+To rotate a figure about the origin:
+(1) Pick the rule for the angle and direction.
+(2) Apply it to every vertex; join the images in the same order.
+(3) **Check** one vertex: the distance from $O$ is unchanged, and for $90°$ the segments $\overline{OA}$ and $\overline{OA'}$ are perpendicular (slopes multiply to $-1$).
+[/box]
+
+[figure]
+size: 2.2in
+title: A rotation of 70° about P
+point P (0, 0)
+triangle A(2.5,0.4) B(4.5,1) C(3,2.2)
+triangle A'(0.479,2.486) B'(0.599,4.571) C'(-1.041,3.572) [red]
+segment P A [dashed]
+segment P A' [dashed]
+angle A P A' 70°
+side PA [ticks: 1]
+side PA' [ticks: 1]
+[/figure]
+
+[figure]
+size: 2.3in
+title: Two reflections make a rotation
+point O (0, 0)
+point U (-1, 0) [hidden]
+point X (4.2, 0) [hidden]
+point V (-0.643, -0.766) [hidden]
+point Y (2.7, 3.218) [hidden]
+line U X
+line V Y
+text (4.5, 0.3) $l_1$
+text (3.55, 3.0) $l_2$
+point A (2.598, -1.5)
+point A' (2.598, 1.5)
+point A'' (1.026, 2.819)
+segment A A' [dashed]
+segment A' A'' [dashed]
+segment O A [thin]
+segment O A'' [thin]
+angle X O Y 50°
+[/figure]
+
+The right-hand picture: the mirrors meet at $50°$; $A$ goes to $A'$ in $l_1$ and $A'$ to $A''$ in $l_2$, and $\angle AOA'' = 100°$.
+
+[box gold: The sign of a 90° rotation]
+Counterclockwise $90°$: $(x, y) \to (-y, x)$ — swap, then negate the **new first** coordinate. Clockwise $90°$: $(x, y) \to (y, -x)$ — swap, then negate the **new second** coordinate. Test with $(1, 0)$: counterclockwise it must go to $(0, 1)$, straight up.
+[/box]
+
+[box gray: Connections]
+Builds on GE.7.2 Reflections (a rotation is two of them).
+Leads to GE.7.4 Isometries and Congruence (composites of isometries) and GE.7.5 Symmetry (rotation symmetry); the general rule with $\cos\theta$ and $\sin\theta$ returns with the trigonometry of GE.10.5.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a 90° rotation).** Rotate $\triangle ABC$ with $A(1, 1)$, $B(4, 2)$, $C(2, 4)$ by $90°$ counterclockwise about the origin.
+- **Rule:** $(x, y) \to (-y, x)$.
+- **Images:** $A'(-1, 1)$, $B'(-2, 4)$, $C'(-4, 2)$.
+
+[graph]
+size: 2.3in
+x: -5 to 5
+y: -1 to 5
+polygon A(1, 1) B(4, 2) C(2, 4)
+polygon A'(-1, 1) B'(-2, 4) C'(-4, 2)
+segment (0, 0) to (4, 2) [gray, dashed]
+segment (0, 0) to (-2, 4) [gray, dashed]
+[/graph]
+
+- **Check:** $OB = \sqrt{16 + 4} = \sqrt{20}$ and $OB' = \sqrt{4 + 16} = \sqrt{20}$ ✓; slopes $\frac{2}{4} = \frac{1}{2}$ and $\frac{4}{-2} = -2$ multiply to $-1$, so $\angle BOB' = 90°$ ✓
+
+**Example B (180° and 270°).** Find the image of $P(3, -5)$ under rotations about the origin of $180°$, of $270°$ counterclockwise, and of $90°$ clockwise.
+- **$180°$:** $(-x, -y) = (-3, 5)$.
+- **$270°$ counterclockwise:** $(y, -x) = (-5, -3)$.
+- **$90°$ clockwise:** the same turn as $270°$ counterclockwise, so $(-5, -3)$.
+- **Check:** all three images are $\sqrt{34}$ from $O$, like $P$ ✓; the $180°$ image is on the line through $P$ and $O$, on the other side ($O$ is the midpoint) ✓
+
+**Example C (two reflections).** Reflect $P(4, 1)$ in the $x$-axis, then reflect the image in the line $y = x$. What single transformation maps $P$ to the final image?
+- **First reflection:** $(x, y) \to (x, -y)$: $P'(4, -1)$.
+- **Second reflection:** $(x, y) \to (y, x)$: $P''(-1, 4)$.
+- **In general:** $(x, y) \to (x, -y) \to (-y, x)$, which is the $90°$ counterclockwise rule.
+- **Answer:** a rotation of $90°$ counterclockwise about the origin.
+- **Check with the definition:** the mirrors meet at $O$ at $45°$, and $2 \cdot 45° = 90°$, turning from the $x$-axis toward $y = x$ — counterclockwise ✓
+
+**Example D (naming a rotation from a point and its image).** A rotation about the origin maps $P(2, 5)$ to $P'(5, -2)$. Name the rotation.
+- **Compare with the rules:** $(2, 5) \to (5, -2)$ is $(x, y) \to (y, -x)$.
+- **Answer:** $270°$ counterclockwise, which is $90°$ clockwise.
+- **Check:** $OP = OP' = \sqrt{29}$ and slopes $\frac{5}{2}$ and $-\frac{2}{5}$ multiply to $-1$ ✓; $P$ is in Quadrant I and $P'$ in Quadrant IV — a quarter turn clockwise ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Mixing up the $90°$ rules.** $(-y, x)$ is counterclockwise; $(y, -x)$ is clockwise. Test with $(1, 0)$ when unsure.
+- **Assuming clockwise.** An angle of rotation with no direction stated is counterclockwise.
+- **Forgetting to double the mirror angle.** Two reflections in lines meeting at $\theta$ rotate through $2\theta$, not $\theta$.
+- **Rotating about the wrong center.** These rules are for rotations about the **origin** only; for another center, the distances must be measured from that center.
+- **Confusing a $180°$ rotation with a reflection.** $(x, y) \to (-x, -y)$ turns the figure upside down but keeps its orientation; a reflection reverses it.
+[/box]
+
+Section 4. **Practice**
+
+All rotations are about the origin.
+(a) Rotate $(6, -2)$ by $90°$ counterclockwise.
+(b) Rotate $(-3, 4)$ by $180°$.
+(c) Rotate $(-1, -7)$ by $270°$ counterclockwise.
+(d) Rotate $(5, 3)$ by $90°$ clockwise.
+(e) Rotate $\triangle JKL$ with $J(0, 2)$, $K(3, 2)$, $L(3, 5)$ by $90°$ counterclockwise. Give the image coordinates.
+(f) A $90°$ counterclockwise rotation maps $Q$ to $Q'(-4, 6)$. Find $Q$.
+(g) A point is reflected in the $y$-axis and its image is reflected in the $x$-axis. Write the combined rule and name the single rotation it equals. How does the angle between the mirrors explain the result?
+(h) Two mirrors of a kaleidoscope meet at a $40°$ angle. An object is reflected in the first mirror and that image in the second. Through what angle, and about what point, is the final image turned from the object?
+
+Answer Key
+
+4. (a) $(-y, x) = (2, 6)$.
+  (b) $(-x, -y) = (3, -4)$.
+  (c) $(y, -x) = (-7, 1)$.
+  (d) $90°$ clockwise $= 270°$ counterclockwise: $(y, -x) = (3, -5)$.
+  (e) $(-y, x)$: $J'(-2, 0)$, $K'(-2, 3)$, $L'(-5, 3)$. Check: $OK = OK' = \sqrt{13}$ ✓
+  (f) Undo the turn with $90°$ clockwise, $(y, -x)$: $Q = (6, 4)$. Check: $(-4, 6)$ is $(-y, x)$ for $(6, 4)$ ✓
+  (g) $(x, y) \to (-x, y) \to (-x, -y)$. **Answer:** a rotation of $180°$ about the origin — the mirrors are perpendicular, and $2 \cdot 90° = 180°$.
+  (h) Two successive reflections through intersecting lines make a rotation about their intersection point through twice the angle between them. **Answer:** $80°$, about the point where the mirrors meet.

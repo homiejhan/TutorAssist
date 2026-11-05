@@ -1,0 +1,114 @@
+CA.1.12 — The Intermediate Value Theorem
+Calculus AB · Unit 1: Limits and Continuity · Demana-Calc §2.3 · Stewart-ET §2.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.1.12, map: calculus-ab, unit: 1, title: The Intermediate Value Theorem, sources: Demana-Calc §2.3 (p. 83); Stewart-ET §2.5 (pp. 122–123), standards: CED 1.16, prereqs: CA.1.8, next: CA.2.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **closed interval** $[a, b]$ contains its endpoints $a$ and $b$; the open interval $(a, b)$ does not.
+A number $N$ is an **intermediate value** of $f$ on $[a, b]$ if it lies between $f(a)$ and $f(b)$.
+A function has the **intermediate value property** (Demana) if it never takes on two values without taking on all the values in between.
+A **root** (or **zero**) of $f$ is an input $c$ with $f(c) = 0$; it is a solution of the equation $f(x) = 0$.
+A theorem's **hypothesis** is the condition it needs ("$f$ is continuous on $[a, b]$"); its **conclusion** is what it then guarantees.
+An **existence theorem** promises that a number exists without saying where it is or how many there are.
+[/box]
+
+[box: Key idea]
+An unbroken graph cannot get from one height to another without passing every height in between: a horizontal line $y = N$ drawn between $y = f(a)$ and $y = f(b)$ must meet it (Stewart: the graph "can't jump over the line").
+**Theorem 8 (The Intermediate Value Theorem for Continuous Functions):** A function $y = f(x)$ that is continuous on a closed interval $[a, b]$ takes on every value between $f(a)$ and $f(b)$. In other words, if $y_0$ is between $f(a)$ and $f(b)$, then $y_0 = f(c)$ for some $c$ in $[a, b]$.
+(Stewart states it with $f(a) \ne f(b)$, $N$ strictly between them, and $c$ in the open interval $(a, b)$.)
+To justify that $f(c) = N$ has a solution:
+(1) **Hypothesis:** say why $f$ is continuous on the *closed* interval $[a, b]$ (a polynomial, a sum of continuous functions, "given," …).
+(2) **Values:** compute $f(a)$ and $f(b)$.
+(3) **Between:** show $N$ lies between them. For a root, $N = 0$: show $f(a)$ and $f(b)$ have **opposite signs**.
+(4) **Conclusion:** "By the Intermediate Value Theorem, there is a $c$ in $[a, b]$ with $f(c) = N$."
+To *locate* a root, apply the theorem again on smaller intervals where the sign changes (Stewart's Example 10).
+[/box]
+
+[box gold: No continuity, no guarantee]
+The theorem says nothing about a function with even one break in $[a, b]$ (Demana's Figure 2.25 skips every value between $2$ and $3$). It also never says *where* $c$ is or *how many* such $c$ there are — only that at least one exists.
+[/box]
+
+[box gray: Connections]
+Builds on CA.1.8 Continuity at a Point and over an Interval.
+Leads to CA.2.1 Average and Instantaneous Rates of Change, CA.5.1 The Mean Value Theorem and CA.5.2 Extreme Values and Critical Points — other existence theorems that need continuity on a closed interval.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a root exists — and where).** Show that $x^3 + x = 3$ has a solution between $1$ and $2$, and locate it to within $0.01$.
+
+[graph]
+size: small
+x: 0 to 2.5
+y: -4 to 8
+y = x^3 + x - 3
+point (1, -1)
+point (2, 7)
+[/graph]
+
+- **Rewrite as a root:** let $f(x) = x^3 + x - 3$; we need $f(c) = 0$.
+- **Hypothesis:** $f$ is a polynomial, so it is continuous on $[1, 2]$.
+- **Values:** $f(1) = 1 + 1 - 3 = -1 < 0$ and $f(2) = 8 + 2 - 3 = 7 > 0$.
+- **Conclusion:** $0$ is between $-1$ and $7$, so by the IVT there is a $c$ in $[1, 2]$ with $f(c) = 0$, that is, $c^3 + c = 3$.
+- **Narrow it down:** $f(1.2) = -0.072$ and $f(1.3) = 0.497$ change sign, so $1.2 < c < 1.3$; then $f(1.21) = -0.018439$ and $f(1.22) = 0.035848$, so $1.21 < c < 1.22$.
+- **Check:** the graph crosses the $x$-axis just past $x = 1.2$, between the plotted points $(1, -1)$ and $(2, 7)$ ✓
+
+**Example B (counting guaranteed solutions from a table).** $f$ is continuous on $[0, 7]$ with the values below. What is the least number of solutions of $f(x) = 1$ on $[0, 7]$? Of $f(x) = 5$?
+
+| $x$ | $0$ | $2$ | $5$ | $7$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $f(x)$ | $4$ | $-1$ | $3$ | $6$ |
+
+- **For $N = 1$:** on $[0, 2]$ the values go $4 \to -1$, and $1$ is between: one solution. On $[2, 5]$ they go $-1 \to 3$: another. On $[5, 7]$, $3 \to 6$: $1$ is not between.
+- **Answer for $N = 1$:** at least **two** solutions (one in each of $(0, 2)$ and $(2, 5)$).
+- **For $N = 5$:** only $[5, 7]$, with $3 \to 6$, brackets $5$. **At least one** solution.
+- **Check:** the IVT gives a lower bound only — $f$ could wiggle and take the value $1$ more often between the table's points ✓
+
+**Example C (the hypothesis fails).** Let $f(x) = \dfrac{1}{x - 2}$ on $[1, 3]$. Then $f(1) = -1$ and $f(3) = 1$. Does $f$ take the value $0$ somewhere in $[1, 3]$?
+- **Check the hypothesis:** $f$ is undefined at $x = 2$, inside $[1, 3]$, so $f$ is **not** continuous on $[1, 3]$. The IVT does not apply.
+- **Answer directly:** $\dfrac{1}{x - 2} = 0$ has no solution at all (a fraction is $0$ only when its numerator is). So no such $c$ exists.
+- **Check:** the graph jumps from $-\infty$ to $\infty$ across the vertical asymptote $x = 2$ (CA.1.10) — it skips $0$ rather than passing through it ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Skipping the hypothesis.** A full justification *states* that $f$ is continuous on the closed interval and why. Without it the conclusion is not justified (Example C).
+- **Checking continuity on the wrong interval.** Continuity on $(a, b)$ alone is not enough; the endpoints matter. A function continuous "everywhere except at $x = 4$" is fine on $[0, 3]$ but not on $[0, 5]$.
+- **Claiming exactly one solution.** The IVT promises *at least* one. Saying "exactly one" (or giving a specific $c$) needs other information.
+- **Using the converse.** If $f$ takes every value between $f(a)$ and $f(b)$, that does not prove $f$ is continuous. The theorem runs one way only.
+[/box]
+
+Section 4. **Practice**
+
+Justify each answer: name the function, its continuity, the values you compare, and the theorem.
+(a) Show that $x^3 - 4x + 1 = 0$ has a solution in $[0, 1]$.
+(b) Show that $\cos x = x$ has a solution in $\left[0, \dfrac{\pi}{2}\right]$.
+(c) Show that $x^3 + 2x - 5 = 0$ has a root between $1$ and $2$, then find an interval of length $0.1$ that contains it.
+(d) $g$ is continuous on $[1, 8]$ with the values below. What is the least number of zeros of $g$ on $[1, 8]$?
+
+| $x$ | $1$ | $3$ | $4$ | $6$ | $8$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $g(x)$ | $5$ | $-2$ | $1$ | $4$ | $-1$ |
+
+(e) For $f(x) = \dfrac{x + 2}{x}$, $f(-1) = -1$ and $f(2) = 2$. Explain why the IVT does not show that $f(c) = 0$ for some $c$ in $[-1, 2]$, and decide whether such a $c$ exists.
+(f) Let $f(x) = \begin{cases} x^2, & 0 \le x < 1 \\ 2x, & 1 \le x \le 3 \end{cases}$. Then $f(0) = 0$ and $f(3) = 6$. Does the IVT guarantee a $c$ in $[0, 3]$ with $f(c) = 1.5$? Is there one?
+(g) The temperature $W(t)$, in °F, of a pond is continuous for $0 \le t \le 20$ hours, with the readings below. What is the least number of times in $[0, 20]$ the temperature must equal $57$°F?
+
+| $t$ (hours) | $0$ | $4$ | $9$ | $15$ | $20$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $W(t)$ (°F) | $55$ | $61$ | $58$ | $52$ | $60$ |
+
+(h) A hiker walks up a trail from 6 a.m. to 2 p.m. one day, and walks back down the same trail from 6 a.m. to 2 p.m. the next day (at any speeds, with stops). Use the IVT to explain why there is a time of day at which she is at exactly the same point of the trail on both days.
+
+Answer Key
+
+4. (a) $f(x) = x^3 - 4x + 1$ is a polynomial, so it is continuous on $[0, 1]$. $f(0) = 1 > 0$ and $f(1) = 1 - 4 + 1 = -2 < 0$. Since $0$ is between $-2$ and $1$, the IVT gives a $c$ in $[0, 1]$ with $f(c) = 0$.
+  (b) Let $f(x) = \cos x - x$, continuous on $\left[0, \frac{\pi}{2}\right]$ as a difference of continuous functions. $f(0) = 1 > 0$ and $f\!\left(\frac{\pi}{2}\right) = 0 - \frac{\pi}{2} < 0$. By the IVT some $c$ in $\left[0, \frac{\pi}{2}\right]$ has $f(c) = 0$, that is, $\cos c = c$.
+  (c) $f(x) = x^3 + 2x - 5$ is continuous (a polynomial); $f(1) = -2 < 0$, $f(2) = 7 > 0$, so a root lies in $[1, 2]$. Narrowing: $f(1.3) = -0.203 < 0$ and $f(1.4) = 0.544 > 0$. **Answer:** the root lies in $[1.3, 1.4]$.
+  (d) $g$ changes sign on $[1, 3]$ ($5 \to -2$), on $[3, 4]$ ($-2 \to 1$) and on $[6, 8]$ ($4 \to -1$); on $[4, 6]$ ($1 \to 4$) it need not. **Answer:** at least $3$ zeros.
+  (e) $f$ is undefined at $x = 0$, which lies in $[-1, 2]$, so $f$ is not continuous on $[-1, 2]$ and the IVT does not apply. $f(c) = 0$ only when $c + 2 = 0$, so $c = -2$, which is not in $[-1, 2]$. **Answer:** no such $c$ exists.
+  (f) $\lim\limits_{x \to 1^-} f(x) = 1$ but $f(1) = 2$, so $f$ is not continuous on $[0, 3]$ and the IVT does not apply. On $[0, 1)$, $x^2 < 1$; on $[1, 3]$, $2x \ge 2$. **Answer:** no guarantee — and in fact $f$ never equals $1.5$ (it skips every value from $1$ up to $2$).
+  (g) $W$ is continuous. $57$ is between $55$ and $61$ on $[0, 4]$, between $58$ and $52$ on $[9, 15]$, and between $52$ and $60$ on $[15, 20]$; on $[4, 9]$, $57$ is not between $61$ and $58$. **Answer:** at least $3$ times.
+  (h) Let $u(t)$ and $d(t)$ be her distances from the bottom at time $t$ on the up day and the down day; both are continuous on $[6, 14]$ (hours after midnight), and so is $D(t) = u(t) - d(t)$. At 6 a.m., $D(6) = 0 - L < 0$, where $L$ is the trail's length; at 2 p.m., $D(14) = L - 0 > 0$. By the IVT, $D(c) = 0$ for some $c$ in $[6, 14]$: at time $c$ she is the same distance up the trail on both days.

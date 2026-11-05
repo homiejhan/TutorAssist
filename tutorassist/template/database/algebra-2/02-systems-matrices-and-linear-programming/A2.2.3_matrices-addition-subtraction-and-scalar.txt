@@ -1,0 +1,89 @@
+A2.2.3 — Matrices: Addition, Subtraction, and Scalar Multiplication
+Algebra II · Unit 2: Systems, Matrices, and Linear Programming · Stewart-PC §9.4 · Larson-PWL §7.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.2.3, map: algebra-2, unit: 2, title: Matrices: Addition Subtraction and Scalar Multiplication, sources: Stewart-PC §9.4 (pp. 698–700); Larson-PWL §7.5 (pp. 121–122); Dolciani-AT2 §16-1 and §16-2 linked but have no text layer, standards: AP Precalculus 4.10; TEKS 2A.3B, prereqs: —, next: A2.2.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **matrix** is a rectangular array of numbers in rows and columns, written in brackets; each number is an **entry** (or *element*). A matrix with $m$ **rows** and $n$ **columns** has **dimension** $m \times n$ (read "$m$ by $n$" — rows first). The entry in row $i$, column $j$ is written $a_{ij}$, so a matrix $A$ is $[a_{ij}]$. A **square matrix** has as many rows as columns; a **row matrix** has one row and a **column matrix** one column. Two matrices are **equal** if they have the same dimension and every pair of corresponding entries is equal. A plain number, as opposed to a matrix, is a **scalar**; multiplying a matrix by a scalar gives a **scalar multiple**. The **zero matrix** $O$ has every entry $0$; it is the **additive identity**, since $A + O = A$. A **matrix equation** is an equation whose unknown is a matrix.
+[/box]
+
+[box: Key idea]
+Matrices store data in a grid, and the operations below do to every entry what you would do to the numbers one at a time. Stewart's definitions, for $A = [a_{ij}]$ and $B = [b_{ij}]$ of the same dimension $m \times n$ and a real number $c$:
+(1) **Sum:** $A + B = [a_{ij} + b_{ij}]$ — add corresponding entries.
+(2) **Difference:** $A - B = [a_{ij} - b_{ij}]$ — subtract corresponding entries.
+(3) **Scalar product:** $cA = [c\,a_{ij}]$ — multiply every entry by $c$.
+A sum or difference of matrices with **different dimensions is undefined**. The result of each operation has the same dimension as the matrices you started with.
+These operations obey the familiar rules (Stewart): $A + B = B + A$; $(A + B) + C = A + (B + C)$; $c(dA) = (cd)A$; $(c + d)A = cA + dA$; $c(A + B) = cA + cB$; and $A + O = A$, $A + (-1)A = O$. So a matrix equation such as $2X + A = B$ is solved exactly like $2x + a = b$: subtract $A$ from both sides, then multiply both sides by the scalar $\frac{1}{2}$: $X = \frac{1}{2}(B - A)$.
+**Reading data matrices:** label what the rows and the columns stand for before computing. Adding two months' sales matrices gives the total sales; subtracting gives the change; multiplying by $1.08$ raises every figure by $8\%$.
+[/box]
+
+[box gold: Same dimension or nothing]
+$\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{bmatrix} + \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ is **undefined** — a $2 \times 3$ matrix and a $2 \times 2$ matrix have no "corresponding entries." Scalar multiplication, by contrast, works on a matrix of any dimension.
+[/box]
+
+[box gray: Connections]
+Builds on arithmetic with signed numbers and the properties of real numbers (A2.1.1); no earlier matrix topic is needed. Leads to A2.2.4 Matrix Multiplication, A2.2.5 Solving Systems with Augmented Matrices, A2.2.6 Determinants and A2.2.8 Inverse Matrices.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (data in matrices: dimension, sum, difference).** A shop records T-shirt and hoodie sales by size in two weeks. Rows are T-shirts and hoodies; columns are small, medium, large.
+$$W_1 = \begin{bmatrix} 12 & 20 & 15 \\ 6 & 9 & 10 \end{bmatrix}, \qquad W_2 = \begin{bmatrix} 14 & 18 & 11 \\ 8 & 12 & 7 \end{bmatrix}$$
+Give the dimension of $W_1$ and the entry $w_{23}$; find the two-week total $W_1 + W_2$ and the change $W_2 - W_1$.
+- **Dimension and entry:** $2$ rows, $3$ columns: $2 \times 3$. $w_{23}$ is row $2$, column $3$: $10$ large hoodies in week $1$.
+- **Total:** add corresponding entries:
+  $$W_1 + W_2 = \begin{bmatrix} 12 + 14 & 20 + 18 & 15 + 11 \\ 6 + 8 & 9 + 12 & 10 + 7 \end{bmatrix} = \begin{bmatrix} 26 & 38 & 26 \\ 14 & 21 & 17 \end{bmatrix}$$
+- **Change:** subtract corresponding entries:
+  $$W_2 - W_1 = \begin{bmatrix} 2 & -2 & -4 \\ 2 & 3 & -3 \end{bmatrix}$$
+  Medium hoodie sales rose by $3$; large T-shirt sales fell by $4$.
+- **Check:** the entry in row $1$, column $2$ of the total is $38$, and $20 + 18 = 38$ ✓; adding the change back to $W_1$ returns $W_2$: $12 + 2 = 14$ ✓
+
+**Example B (scalar multiples and combinations).** Let $A = \begin{bmatrix} 3 & -1 \\ 0 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} -2 & 5 \\ 1 & 6 \end{bmatrix}$. Find $-3B$ and $2A - 3B$.
+- **Scalar multiple:** multiply every entry of $B$ by $-3$: $-3B = \begin{bmatrix} 6 & -15 \\ -3 & -18 \end{bmatrix}$.
+- **Combination:** $2A = \begin{bmatrix} 6 & -2 \\ 0 & 8 \end{bmatrix}$, then add $-3B$:
+  $$2A - 3B = \begin{bmatrix} 6 + 6 & -2 - 15 \\ 0 - 3 & 8 - 18 \end{bmatrix} = \begin{bmatrix} 12 & -17 \\ -3 & -10 \end{bmatrix}$$
+- **Check** one entry directly: row $2$, column $2$ is $2(4) - 3(6) = 8 - 18 = -10$ ✓
+
+**Example C (equal matrices).** Find $x$ and $y$ if $\begin{bmatrix} 2x - 1 & 4 \\ y + 3 & 5 \end{bmatrix} = \begin{bmatrix} 7 & 4 \\ -2 & 5 \end{bmatrix}$.
+- **Match corresponding entries:** $2x - 1 = 7$ and $y + 3 = -2$ (the entries $4$ and $5$ already agree).
+- **Solve:** $x = 4$, $y = -5$.
+- **Check:** $2(4) - 1 = 7$ ✓ and $-5 + 3 = -2$ ✓
+
+**Example D (a matrix equation).** Solve $3X - A = B$ for $X$, where $A = \begin{bmatrix} 1 & -4 \\ 2 & 0 \end{bmatrix}$ and $B = \begin{bmatrix} 5 & 1 \\ -8 & 9 \end{bmatrix}$.
+- **Isolate $X$ as with numbers:** add $A$ to both sides, $3X = A + B$; multiply by the scalar $\frac{1}{3}$: $X = \frac{1}{3}(A + B)$.
+- **Compute:** $A + B = \begin{bmatrix} 6 & -3 \\ -6 & 9 \end{bmatrix}$, so $X = \begin{bmatrix} 2 & -1 \\ -2 & 3 \end{bmatrix}$.
+- **Check:** $3X - A = \begin{bmatrix} 6 & -3 \\ -6 & 9 \end{bmatrix} - \begin{bmatrix} 1 & -4 \\ 2 & 0 \end{bmatrix} = \begin{bmatrix} 5 & 1 \\ -8 & 9 \end{bmatrix} = B$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading dimension as columns $\times$ rows.** $\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{bmatrix}$ is $2 \times 3$: two rows, three columns. Likewise $a_{23}$ means row $2$, column $3$.
+- **Adding matrices of different dimensions.** There are no corresponding entries; the sum is undefined, not "add what you can."
+- **Multiplying only the first row or column by the scalar.** $cA$ scales *every* entry — unlike a determinant (A2.2.6), where a factor comes out of a single row.
+- **Dropping a sign in a difference.** $A - B$ subtracts entry by entry, negatives included: $-2 - (-5) = 3$.
+[/box]
+
+Section 4. **Practice**
+
+Use $A = \begin{bmatrix} 4 & -2 & 0 \\ 1 & 3 & -5 \end{bmatrix}$, $B = \begin{bmatrix} -1 & 6 & 2 \\ 0 & -3 & 4 \end{bmatrix}$, $C = \begin{bmatrix} 2 & 7 \\ -1 & 0 \end{bmatrix}$ and $D = \begin{bmatrix} 3 & -4 \\ 5 & 1 \end{bmatrix}$.
+(a) Give the dimension of $A$ and of $C$, and the entries $a_{23}$ and $b_{12}$.
+(b) Find $A + B$ and $A - B$.
+(c) Find $-2B$ and $3A + 2B$.
+(d) Find $x$ and $y$ if $\begin{bmatrix} 3x + 2 & -1 \\ 8 & 5 - y \end{bmatrix} = \begin{bmatrix} 11 & -1 \\ 8 & 12 \end{bmatrix}$.
+(e) Explain why $A + C$ is undefined, and find $C - 2D$.
+(f) Solve $2X + C = D$ for the matrix $X$.
+(g) A café's monthly costs (dollars) are $M_1 = \begin{bmatrix} 820 & 410 \\ 560 & 300 \end{bmatrix}$ and $M_2 = \begin{bmatrix} 900 & 380 \\ 620 & 340 \end{bmatrix}$; rows are the locations (downtown, campus), columns are coffee and pastries. Find the two-month total matrix and the monthly-average matrix, and name the largest average.
+(h) Is matrix subtraction commutative? Use $C$ and $D$ to decide, and state how $C - D$ and $D - C$ are related.
+
+Answer Key
+
+4. (a) $A$ is $2 \times 3$; $C$ is $2 \times 2$. $a_{23} = -5$ (row $2$, column $3$); $b_{12} = 6$.
+  (b) $A + B = \begin{bmatrix} 3 & 4 & 2 \\ 1 & 0 & -1 \end{bmatrix}$; $A - B = \begin{bmatrix} 5 & -8 & -2 \\ 1 & 6 & -9 \end{bmatrix}$.
+  (c) $-2B = \begin{bmatrix} 2 & -12 & -4 \\ 0 & 6 & -8 \end{bmatrix}$. $3A = \begin{bmatrix} 12 & -6 & 0 \\ 3 & 9 & -15 \end{bmatrix}$ and $2B = \begin{bmatrix} -2 & 12 & 4 \\ 0 & -6 & 8 \end{bmatrix}$, so $3A + 2B = \begin{bmatrix} 10 & 6 & 4 \\ 3 & 3 & -7 \end{bmatrix}$.
+  (d) $3x + 2 = 11$ gives $x = 3$; $5 - y = 12$ gives $y = -7$. The other entries already match. Check: $3(3) + 2 = 11$ ✓, $5 - (-7) = 12$ ✓
+  (e) $A$ is $2 \times 3$ and $C$ is $2 \times 2$: different dimensions, so there are no corresponding entries to add. $2D = \begin{bmatrix} 6 & -8 \\ 10 & 2 \end{bmatrix}$, so $C - 2D = \begin{bmatrix} -4 & 15 \\ -11 & -2 \end{bmatrix}$.
+  (f) $2X = D - C = \begin{bmatrix} 1 & -11 \\ 6 & 1 \end{bmatrix}$, so $X = \frac{1}{2}(D - C) = \begin{bmatrix} \frac{1}{2} & -\frac{11}{2} \\ 3 & \frac{1}{2} \end{bmatrix}$. Check: $2X + C = \begin{bmatrix} 1 + 2 & -11 + 7 \\ 6 - 1 & 1 + 0 \end{bmatrix} = \begin{bmatrix} 3 & -4 \\ 5 & 1 \end{bmatrix} = D$ ✓
+  (g) Total $M_1 + M_2 = \begin{bmatrix} 1720 & 790 \\ 1180 & 640 \end{bmatrix}$; average $\frac{1}{2}(M_1 + M_2) = \begin{bmatrix} 860 & 395 \\ 590 & 320 \end{bmatrix}$. The largest average is $\$860$: downtown coffee.
+  (h) No. $C - D = \begin{bmatrix} -1 & 11 \\ -6 & -1 \end{bmatrix}$ but $D - C = \begin{bmatrix} 1 & -11 \\ 6 & 1 \end{bmatrix}$. They are not equal; each is the negative of the other, $D - C = -(C - D)$, exactly as with numbers.

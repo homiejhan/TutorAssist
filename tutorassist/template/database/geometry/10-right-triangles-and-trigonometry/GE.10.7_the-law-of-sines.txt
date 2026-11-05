@@ -1,0 +1,172 @@
+GE.10.7 — The Law of Sines
+Geometry · Unit 10: Right Triangles and Trigonometry · Jacobs-Geo Ch. 11 L. 7 · Gelfand-Trig Ch. 3 §3–§7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.10.7, map: geometry, unit: 10, title: The Law of Sines, sources: Jacobs-Geo Ch. 11 L. 7 (pp. 468–471: Theorem 54 and the area formula); Gelfand-Trig Ch. 3 §3–§5 and §7 (pp. 69–73 and 75: altitudes; the sine of an obtuse angle; the Law of Sines; area); Gelfand-Trig Ch. 1 §8 (p. 32: sin 90° = 1), standards: CCSS G-SRT.9; CCSS G-SRT.10; CCSS G-SRT.11, prereqs: GE.10.6, next: GE.10.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In $\triangle ABC$ the side opposite $\angle A$ is $a$, the side opposite $\angle B$ is $b$, and the side opposite $\angle C$ is $c$. The **included angle** of two sides is the angle between them: $\angle C$ is included by sides $a$ and $b$.
+
+Two angles are **supplementary** when they add to $180°$; the **supplement** of $\theta$ is $180° - \theta$.
+
+So far sine was defined only for acute angles. Gelfand extends it.
+
+**Definition.** $\sin 90° = 1$, and **the sine of an obtuse angle is equal to the sine of its supplement**: $\sin \theta = \sin(180° - \theta)$. For example $\sin 150° = \sin 30° = \frac{1}{2}$. A calculator gives the same values.
+
+**AAS** and **ASA** name the given parts in order around the triangle: two angles and a side not between them, or two angles and the side between them.
+[/box]
+
+[box: Key idea]
+**Area from two sides and the included angle.** Draw altitude $BD$ to side $b$. In right $\triangle CBD$, $\sin C = \frac{BD}{a}$, so $BD = a \sin C$. The area is half the base times the altitude:
+$$\text{area of } \triangle ABC = \frac{1}{2} b \cdot BD = \frac{1}{2} ab \sin C$$
+In Jacobs' words, the area of a triangle is half the product of two of its sides and the sine of the included angle. The same reasoning with the other pairs of sides gives $\frac{1}{2} bc \sin A$ and $\frac{1}{2} ac \sin B$. If $\angle C$ is obtuse, the altitude falls outside the triangle and $BD = a \sin(180° - C)$ — which is $a \sin C$ by Gelfand's definition, so the formula still holds.
+
+**Theorem 54 (The Law of Sines).** If the sides opposite $\angle A$, $\angle B$ and $\angle C$ of $\triangle ABC$ have lengths $a$, $b$ and $c$, then
+$$\frac{\sin A}{a} = \frac{\sin B}{b} = \frac{\sin C}{c}$$
+
+*Why:* the three area expressions are equal, $\frac{1}{2} bc \sin A = \frac{1}{2} ac \sin B = \frac{1}{2} ab \sin C$; divide each by $\frac{1}{2} abc$. Taking reciprocals gives the equivalent form $\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}$ (Gelfand's form); use whichever puts the unknown in the numerator.
+
+The law needs one complete "pair" — a side and the angle opposite it. Two angles and any side (AAS or ASA) give that:
+(1) Find the third angle: the angles add to $180°$.
+(2) Write the known pair as one ratio and the wanted side with its opposite angle as the other: $\frac{x}{\sin X} = \frac{a}{\sin A}$.
+(3) Solve: $x = \frac{a \sin X}{\sin A}$. Repeat for the last side.
+[/box]
+
+[figure]
+size: small
+triangle A(0,0) C(6,0) B(3.8874,3.9733)
+point D (3.8874, 0)
+segment B D [dashed]
+right angle BDC
+side BC $a$
+text (1.9, -0.5) $b$
+side AB $c$
+side BD $h$
+angle C $C$
+[/figure]
+
+[figure]
+size: 2.3in
+triangle A(0,0) C(5,0) B(7.2943,3.2766)
+point D (7.2943, 0)
+segment C D [dashed]
+segment B D [dashed]
+right angle BDC
+side BC $a$
+side AC $b$
+side AB $c$
+side BD $h$
+angle ACB $C$ [noarc]
+angle BCD [arcs: 2]
+[/figure]
+
+Left: $\angle C$ acute, $h = a \sin C$. Right: $\angle C$ obtuse; the altitude falls outside, the angle at $C$ in right $\triangle BDC$ (double arc) is $180° - C$, and $h = a \sin(180° - C) = a \sin C$.
+
+[box gold: Given two sides and an angle opposite one of them (SSA)?]
+That case can give two triangles, one or none — the ambiguous case, left to PC.6.1. In this lesson the Law of Sines finds **sides** from two known angles.
+[/box]
+
+[box gray: Connections]
+Builds on GE.10.6 Solving Right Triangles.
+
+Leads to GE.10.8 The Law of Cosines (for SAS and SSS, where no side–angle pair is known) and PC.6.1 The Ambiguous Case (SSA).
+[/box]
+
+Section 2. **Worked examples**
+
+Round lengths, areas and angles to the nearest tenth.
+
+**Example A (area from SAS).** Two sides of a triangle are $11$ and $14$, and the angle between them is $38°$. Find the area.
+
+[figure]
+size: small
+triangle PQR PQ=14 PR=11 angle P=38
+side PQ 14
+side PR 11
+angle P 38°
+[/figure]
+
+- **Formula:** two sides and the *included* angle: area $= \frac{1}{2}(11)(14) \sin 38°$.
+- **Compute:** $77 \sin 38° \approx 77(0.6157) \approx 47.4$ square units.
+- **Check:** the altitude from $R$ to $PQ$ is $11 \sin 38° \approx 6.77$, and $\frac{1}{2}(14)(6.77) \approx 47.4$ ✓.
+
+**Example B (the sine of an obtuse angle).** Find $\sin 135°$ exactly, then the area of a triangle with sides $6$ and $10$ and included angle $135°$.
+
+[figure]
+size: 2.6in
+triangle PQR PQ=10 PR=6 angle P=135
+side PQ 10
+side PR 6
+angle P 135°
+[/figure]
+
+- **Supplement:** $\sin 135° = \sin(180° - 135°) = \sin 45° = \frac{\sqrt{2}}{2}$.
+- **Area:** $\frac{1}{2}(6)(10) \cdot \frac{\sqrt{2}}{2} = 15\sqrt{2} \approx 21.2$ square units.
+- **Check:** a calculator gives $\sin 135° \approx 0.7071 = \frac{\sqrt{2}}{2}$ ✓, and the altitude from $R$ (outside the triangle) is $6 \sin 45° \approx 4.24$, so the area is $\frac{1}{2}(10)(4.24) \approx 21.2$ ✓.
+
+**Example C (AAS).** In $\triangle ABC$, $A = 40°$, $B = 65°$ and $a = 12$. Solve the triangle.
+
+[figure]
+size: small
+triangle ABC AB=18.0326 angle A=40 angle B=65
+side BC 12
+angle A 40°
+angle B 65°
+side AC $b$
+side AB $c$
+[/figure]
+
+- **Third angle:** $C = 180° - 40° - 65° = 75°$.
+- **Side $b$:** $\frac{b}{\sin 65°} = \frac{12}{\sin 40°}$, so $b = \frac{12 \sin 65°}{\sin 40°} \approx \frac{12(0.9063)}{0.6428} \approx 16.9$.
+- **Side $c$:** $c = \frac{12 \sin 75°}{\sin 40°} \approx 18.0$.
+- **Check:** the longest side $c \approx 18.0$ is opposite the largest angle $75°$ and the shortest $a = 12$ is opposite the smallest $40°$ ✓; every ratio $\frac{\text{side}}{\sin}$ is $\approx 18.67$ ✓.
+
+**Example D (ASA application).** Two observers $P$ and $Q$ stand $500$ m apart on a straight shore. They sight a buoy $B$: $\angle BPQ = 52°$ and $\angle BQP = 71°$. How far is the buoy from $P$?
+
+[figure]
+size: small
+triangle PQB PQ=500 angle P=52 angle Q=71
+side PQ 500 m
+side PB $x$
+angle P 52°
+angle Q 71°
+[/figure]
+
+- **Third angle:** $\angle B = 180° - 52° - 71° = 57°$.
+- **Pair:** the known side $PQ = 500$ is opposite $\angle B$; the wanted side $PB$ is opposite $\angle Q$:
+  $$\frac{x}{\sin 71°} = \frac{500}{\sin 57°} \;\Rightarrow\; x = \frac{500 \sin 71°}{\sin 57°} \approx 563.7 \text{ m}$$
+- **Check:** $QB = \frac{500 \sin 52°}{\sin 57°} \approx 469.8$ m. The buoy's distance from the shore line is $PB \sin 52° \approx 444.2$ m and also $QB \sin 71° \approx 444.2$ m ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Pairing a side with the wrong angle.** Each ratio uses a side and the angle *opposite* it. In Example D, $500$ m pairs with $\angle B$, not with $\angle P$.
+- **Using an angle that is not included.** The area formula $\frac{1}{2} ab \sin C$ needs the angle *between* sides $a$ and $b$.
+- **Treating the Law of Sines as a proportion of angles.** $\frac{b}{a} = \frac{\sin B}{\sin A}$, not $\frac{B}{A}$: doubling an angle does not double the opposite side.
+- **Forgetting the third angle.** In ASA the known side is opposite the *unknown* angle, so find that angle first.
+- **Calculator in radian mode, or rounding too soon.** Keep $\frac{12}{\sin 40°}$ unrounded in memory and use it for every side.
+[/box]
+
+Section 4. **Practice**
+
+Round lengths, areas and angles to the nearest tenth unless an exact answer is asked for.
+(a) Find the exact values of $\sin 150°$, $\sin 120°$ and $\sin 90°$.
+(b) Find the exact area of a triangle with sides $9$ and $16$ and included angle $30°$.
+(c) Find the area of a triangle with sides $7$ and $12$ and included angle $112°$.
+(d) In $\triangle ABC$, $A = 48°$, $C = 77°$ and $c = 20$. Solve the triangle.
+(e) In $\triangle ABC$, $A = 33°$, $B = 102°$ and the included side is $c = 15$. Find $a$ and $b$.
+(f) A triangle has area $50$ square units. Two of its sides meet at a $40°$ angle, and one of them is $10$. Find the other.
+(g) In $\triangle ABC$, $A = 30°$ and $B = 60°$. Is $b = 2a$? Use the Law of Sines to find the ratio $\frac{b}{a}$ exactly.
+(h) Two ranger stations $R$ and $S$ are $8$ km apart. A fire $F$ is spotted with $\angle FRS = 43°$ and $\angle FSR = 61°$. How far is the fire from station $R$?
+
+Answer Key
+
+4. (a) $\sin 150° = \sin 30° = \frac{1}{2}$; $\sin 120° = \sin 60° = \frac{\sqrt{3}}{2}$; $\sin 90° = 1$.
+  (b) $\frac{1}{2}(9)(16) \sin 30° = 72 \cdot \frac{1}{2} = 36$ square units.
+  (c) $\frac{1}{2}(7)(12) \sin 112° = 42 \sin 68° \approx 42(0.9272) \approx 38.9$ square units.
+  (d) $B = 180° - 48° - 77° = 55°$. $a = \frac{20 \sin 48°}{\sin 77°} \approx 15.3$; $b = \frac{20 \sin 55°}{\sin 77°} \approx 16.8$. Check: the largest side $c = 20$ is opposite the largest angle $77°$ ✓.
+  (e) $C = 180° - 33° - 102° = 45°$, and $c = 15$ is opposite it. $a = \frac{15 \sin 33°}{\sin 45°} \approx 11.6$; $b = \frac{15 \sin 102°}{\sin 45°} \approx 20.7$. Check: $b$ is opposite the obtuse angle and is the longest side ✓.
+  (f) $\frac{1}{2}(10)x \sin 40° = 50$, so $x = \frac{10}{\sin 40°} \approx 15.6$.
+  (g) $\frac{b}{a} = \frac{\sin 60°}{\sin 30°} = \frac{\sqrt{3}/2}{1/2} = \sqrt{3}$. **Answer:** no; $b = a\sqrt{3}$. (This is the 30°-60° right triangle: the side twice $a$ is the hypotenuse, opposite $C = 90°$.)
+  (h) $\angle F = 180° - 43° - 61° = 76°$. $RS = 8$ is opposite $\angle F$, and $RF$ is opposite $\angle S$: $RF = \frac{8 \sin 61°}{\sin 76°} \approx 7.2$ km.

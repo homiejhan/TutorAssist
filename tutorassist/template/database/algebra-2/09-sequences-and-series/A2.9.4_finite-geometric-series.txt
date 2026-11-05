@@ -1,0 +1,91 @@
+A2.9.4 — Finite Geometric Series
+Algebra II · Unit 9: Sequences and Series · Foerster-AT §11-3 · Foerster-AT §11-5 · Foerster-AT §11-7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.9.4, map: algebra-2, unit: 9, title: Finite Geometric Series, sources: Foerster-AT §11-3 (pp. 573–574); Foerster-AT §11-5 (pp. 584–585); Foerster-AT §11-7 (pp. 597–599); Blakely-ACA §15.3, standards: TEKS P.5E; AP Precalculus 2.1; SAT S8, prereqs: A2.9.2; A1.13.1, next: A2.9.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **geometric sequence** multiplies each term by the same **common ratio** $r$ to get the next, so its $n$th term is $a_n = a_1 r^{\,n-1}$ (Algebra I). A **geometric series** is the series that results from adding the terms of a geometric sequence (Foerster), and $S_n$ is its **$n$th partial sum**. **Geometric means** between two numbers are numbers which form a geometric sequence with the two given numbers (Foerster): $8$ is *a* geometric mean of $4$ and $16$ because $4, 8, 16$ is geometric with $r = 2$ — and so is $-8$, since $4, -8, 16$ is geometric with $r = -2$. Foerster uses "a" rather than "the" for this reason. An **annuity** is a sequence of equal payments made at regular intervals, each earning compound interest from the time it is paid; its value is a geometric series.
+[/box]
+
+[box: Key idea]
+A geometric partial sum collapses when you subtract $r$ times itself (Foerster's "clever algebraic trick"). Write $S_n = a_1 + a_1 r + a_1 r^2 + \cdots + a_1 r^{\,n-1}$, multiply both sides by $-r$, and add the two equations:
+$$S_n - rS_n = a_1 - a_1 r^{\,n}$$
+Every middle term has its opposite in the other equation and cancels — the sum "telescopes" — leaving only the first term and $-a_1 r^{\,n}$. Factoring gives $(1 - r)S_n = a_1(1 - r^{\,n})$, so (Foerster's **Partial Sum of a Geometric Series**: *the $n$th partial sum equals the first term times the fraction $\dfrac{1 - r^{\,n}}{1 - r}$*)
+$$S_n = a_1 \cdot \frac{1 - r^{\,n}}{1 - r}, \qquad r \ne 1 .$$
+(If $r = 1$ every term is $a_1$ and $S_n = na_1$.) Multiplying top and bottom by $-1$ gives the equivalent $S_n = a_1 \dfrac{r^{\,n} - 1}{r - 1}$, convenient when $r > 1$.
+(1) **To find $S_n$:** identify $a_1$, $r$ (divide any term by the one before it) and $n$; substitute. The exponent is $n$, the number of terms — not $n - 1$ as in the $n$th-term formula.
+(2) **From sigma notation:** $\displaystyle\sum_{k=1}^{n} a_1 r^{\,k-1}$ is a geometric series with $n$ terms; $\displaystyle\sum_{k=0}^{n} a r^{\,k}$ has $n + 1$ terms with first term $a$. Write out the first two terms to read $a_1$ and $r$ before using the formula.
+(3) **Going backwards:** if $S_n$, $a_1$ and $r$ are known, solve $a_1 \dfrac{r^{\,n} - 1}{r - 1} = S_n$ for $r^{\,n}$, then recognize the power (or use a logarithm, A2.6.6).
+(4) **Geometric means:** to insert $m$ means between $a$ and $b$, the sequence has $n = m + 2$ terms; solve $b = a r^{\,n-1}$ for $r$ — an even power gives $\pm$ roots and two sets of means (Foerster's Example 2) — then multiply by $r$ repeatedly.
+(5) **Annuity-style sums** (Foerster §11-7): a deposit $P$ made at the end of each year for $n$ years at rate $i$ is worth $P + P(1 + i) + P(1 + i)^2 + \cdots + P(1 + i)^{n-1}$ just after the last deposit — a geometric series with $a_1 = P$, $r = 1 + i$ and $n$ terms. The oldest deposit has compounded $n - 1$ times, the newest not at all.
+[/box]
+
+[box gold: Count the terms; the exponent is $n$]
+$3 + 6 + 12 + \cdots + 384$ has $a_1 = 3$ and $r = 2$; the last term $3 \cdot 2^{\,n-1} = 384$ gives $2^{\,n-1} = 128$, so $n = 8$ (not $7$), and $S_8 = 3 \cdot \dfrac{2^8 - 1}{2 - 1} = 765$. A quick sanity check for $r > 1$: the sum is a little less than twice the last term when $r = 2$ ($765 \approx 2 \cdot 384 - 3$).
+[/box]
+
+[box gray: Connections]
+Builds on A2.9.2 Series and Sigma Notation and A1.13.1 Geometric Sequences ($a_n = a_1 r^{\,n-1}$). Leads to A2.9.5 Infinite Geometric Series (what $S_n$ approaches when $|r| < 1$) and to the compound-interest and annuity formulas of finance; the telescoping trick returns in Precalculus and Calculus.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a partial sum).** Find $S_8$ for the geometric series $3 + 6 + 12 + \cdots$.
+- **Identify:** $a_1 = 3$, $r = \dfrac63 = 2$, $n = 8$.
+- **Formula:** $S_8 = 3 \cdot \dfrac{1 - 2^8}{1 - 2} = 3 \cdot \dfrac{1 - 256}{-1} = 3(255) = 765$.
+- **Check** by adding: $3 + 6 + 12 + 24 + 48 + 96 + 192 + 384 = 765 \checkmark$
+
+**Example B (sums in sigma notation, including $|r| < 1$ and $r < 0$).** Evaluate $\displaystyle\sum_{k=1}^{6} 48\left(\tfrac12\right)^{k-1}$ and $\displaystyle\sum_{k=0}^{5} 2(-3)^k$.
+- **First sum:** terms $48, 24, 12, \ldots$ so $a_1 = 48$, $r = \tfrac12$, $n = 6$:
+  $$S_6 = 48 \cdot \frac{1 - (1/2)^6}{1 - 1/2} = 48 \cdot \frac{63/64}{1/2} = 96 \cdot \frac{63}{64} = 94.5$$
+- **Second sum:** from $k = 0$ to $5$ is six terms: $2, -6, 18, \ldots$ so $a_1 = 2$, $r = -3$, $n = 6$:
+  $$S_6 = 2 \cdot \frac{1 - (-3)^6}{1 - (-3)} = 2 \cdot \frac{1 - 729}{4} = \frac{-1456}{4} = -364$$
+- **Check:** $48 + 24 + 12 + 6 + 3 + 1.5 = 94.5 \checkmark$; $2 - 6 + 18 - 54 + 162 - 486 = -364 \checkmark$
+
+**Example C (geometric means).** Insert three geometric means between $2$ and $32$.
+- **Count the terms:** $2, \_\_, \_\_, \_\_, 32$: five terms, $a_1 = 2$, $a_5 = 32$.
+- **Find $r$:** $32 = 2r^4$, so $r^4 = 16$ and $r = 2$ or $r = -2$ (the real solutions).
+- **Two sets of means:** $r = 2$: $4, 8, 16$; $r = -2$: $-4, 8, -16$.
+- **Check:** $2, 4, 8, 16, 32$ and $2, -4, 8, -16, 32$ are both geometric and both end at $32 \checkmark$ (Foerster notes that $r = \pm 2i$ would give two more sets with imaginary terms.)
+
+**Example D (an annuity).** You deposit \$500 at the end of every year into an account paying $4\%$ interest compounded annually. How much is in the account just after the tenth deposit?
+- **Model each deposit:** the tenth deposit has earned nothing: \$500. The ninth has compounded once: $500(1.04)$. The first has compounded nine times: $500(1.04)^9$.
+- **Add them:** $500 + 500(1.04) + \cdots + 500(1.04)^9$ is geometric with $a_1 = 500$, $r = 1.04$, $n = 10$:
+  $$S_{10} = 500 \cdot \frac{1.04^{10} - 1}{1.04 - 1} = 500 \cdot \frac{1.480244 - 1}{0.04} \approx 500(12.00611) \approx 6003.05$$
+- **Answer:** about \$6003.05.
+- **Check:** ten deposits total \$5000 of principal, and about \$1003 of interest on top is reasonable for money that earned $4\%$ for up to nine years $\checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using $n - 1$ in the sum formula.** $a_n = a_1 r^{\,n-1}$ but $S_n$ uses $r^{\,n}$. The two formulas count differently.
+- **Reading $n$ wrong from sigma notation.** $\displaystyle\sum_{k=0}^{5}$ has six terms. Always write out the first terms and count.
+- **Forgetting the sign of $r$.** For $2 - 6 + 18 - \cdots$ the ratio is $-3$; then $1 - r = 4$, not $-2$, and $r^6 = +729$.
+- **Giving only one geometric mean.** $a r^2 = b$ has two real roots when $b/a > 0$; both $\pm$ produce valid means (unless the problem asks for the positive one).
+- **Compounding the last annuity deposit.** The payment made at the end of the last period has earned no interest yet; the series starts at $P$, not $P(1 + i)$.
+[/box]
+
+Section 4. **Practice**
+
+Give exact values unless a decimal is requested.
+(a) Find $S_7$ for the geometric series $2 + 6 + 18 + \cdots$.
+(b) Find $S_{10}$ for the geometric series $100 + 50 + 25 + \cdots$ as a fraction and to the nearest hundredth.
+(c) Evaluate $\displaystyle\sum_{k=1}^{5} 4 \cdot 3^{k-1}$ and $\displaystyle\sum_{k=1}^{6} (-2)^k$.
+(d) Insert two geometric means between $3$ and $192$.
+(e) Find both geometric means of $9$ and $16$ (a single number inserted between them).
+(f) $4 + 12 + 36 + \cdots$ has partial sum $4372$. How many terms were added?
+(g) A ball is dropped from $10$ m and on each bounce rises to $60\%$ of its previous height. Find the total distance it has traveled when it hits the floor for the fifth time.
+(h) At the end of each year for $8$ years, \$1200 is deposited into an account paying $3\%$ compounded annually. Write the balance just after the eighth deposit as a geometric series and evaluate it to the nearest cent.
+
+Answer Key
+
+4. (a) $a_1 = 2$, $r = 3$, $n = 7$: $S_7 = 2 \cdot \dfrac{3^7 - 1}{3 - 1} = 2186 \cdot 1$. **Answer:** $2186$
+  (b) $a_1 = 100$, $r = \tfrac12$, $n = 10$: $S_{10} = 100 \cdot \dfrac{1 - (1/2)^{10}}{1/2} = 200 \cdot \dfrac{1023}{1024} = \dfrac{25575}{128}$. **Answer:** $\dfrac{25575}{128} \approx 199.80$
+  (c) First: $a_1 = 4$, $r = 3$, $n = 5$: $4 \cdot \dfrac{3^5 - 1}{2} = 2(242) = 484$. Second: terms $-2, 4, -8, \ldots$, so $a_1 = -2$, $r = -2$, $n = 6$: $-2 \cdot \dfrac{1 - 64}{1 + 2} = -2 \cdot (-21) = 42$. **Answer:** $484$; $42$
+  (d) Four terms: $192 = 3r^3$, $r^3 = 64$, $r = 4$ (the only real cube root). **Answer:** $12, 48$
+  (e) $9, m, 16$ geometric: $m^2 = 9 \cdot 16 = 144$ (equivalently $r^2 = \tfrac{16}{9}$, $r = \pm\tfrac43$). **Answer:** $12$ and $-12$
+  (f) $4 \cdot \dfrac{3^n - 1}{2} = 4372$ gives $3^n - 1 = 2186$, $3^n = 2187 = 3^7$. **Answer:** $7$ terms
+  (g) Down $10$; then each bounce goes up and comes back down: $2(6) + 2(3.6) + 2(2.16) + 2(1.296)$ before the fifth hit. The bounce heights $6, 3.6, 2.16, 1.296$ are geometric with $a_1 = 6$, $r = 0.6$, $n = 4$: sum $6 \cdot \dfrac{1 - 0.6^4}{0.4} = 6 \cdot \dfrac{0.8704}{0.4} = 13.056$. Total $10 + 2(13.056)$. **Answer:** $36.112$ m
+  (h) $1200 + 1200(1.03) + \cdots + 1200(1.03)^7$: $a_1 = 1200$, $r = 1.03$, $n = 8$. $S_8 = 1200 \cdot \dfrac{1.03^8 - 1}{0.03} = 1200 \cdot \dfrac{0.266770}{0.03} \approx 1200(8.89234)$. **Answer:** $\displaystyle\sum_{k=1}^{8} 1200(1.03)^{k-1} \approx \$10670.80$

@@ -1,0 +1,122 @@
+P1.2.4 — Newton's First Law and Equilibrium
+AP Physics 1 · Unit 3: Force and Translational Dynamics · no textbook section (AP CED 2.4)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.2.4, map: physics-1, unit: 3, title: Newton's First Law and Equilibrium, sources: none uploaded; CED 2.4, standards: AP Physics 1 CED 2.4 Newton's First Law, prereqs: P1.2.2, next: P1.2.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Inertia** is an object's tendency to keep its velocity — to stay at rest, or to keep moving at the same speed in the same direction. An object's mass measures its inertia. \\
+**Newton's first law:** an object's velocity stays constant (same speed, same direction — including staying at rest) unless a nonzero net external force acts on it. \\
+An object is in **translational equilibrium** when the net force on it is zero, $\Sigma \vec F = 0$. It is then either at rest or moving with constant velocity. \\
+An **inertial reference frame** is one in which the first law holds — a frame that is not accelerating, such as the ground or a train moving at constant velocity. Inside a braking bus, loose objects slide forward with no force pushing them: the bus is not an inertial frame.
+[/box]
+
+[box: Key idea]
+The first law says a force is needed to *change* an object's velocity, not to keep it. So zero net force and constant velocity go together: if $\Sigma \vec F = 0$, then $\vec a = 0$, and the other way round. In components, equilibrium means
+$$\sum F_x = 0 \qquad \text{and} \qquad \sum F_y = 0$$
+(1) Draw the free-body diagram.
+(2) Choose $x$ and $y$ axes so that as many forces as possible lie along an axis.
+(3) Split every slanted force into components. A force $F$ at angle $\theta$ above the $+x$-axis has $F_x = F\cos\theta$ and $F_y = F\sin\theta$ — check which angle you were given.
+(4) Write $\sum F_x = 0$ and $\sum F_y = 0$, with signs from the directions of the components.
+(5) Solve. With two unknowns, solve one equation for one unknown and substitute into the other.
+[/box]
+
+[box gold: Constant velocity is equilibrium too]
+A car cruising at a steady $25$ m/s along a straight road has $\Sigma \vec F = 0$: the road's forward push on the drive tires exactly balances the drag. Nothing is "left over" to keep it moving — motion needs no net force; *changing* motion does.
+[/box]
+
+[box gray: Connections]
+Builds on P1.2.2 Forces and Free-Body Diagrams (and the components of P1.1.7 Vector Components and Vector Addition).
+Leads to P1.2.5 Newton's Second Law (what happens when $\Sigma \vec F \ne 0$), P1.2.7 Inclined Planes (objects held still on ramps), P1.2.10 Kinetic and Static Friction and P1.5.5 Rotational Equilibrium, which adds $\Sigma \tau = 0$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (equilibrium at constant velocity).** A worker pushes a $40$ kg crate across a level floor at constant velocity with a horizontal $150$ N force. Find the friction force and the normal force on the crate.
+
+[diagram]
+fbd: on
+size: 1.6in
+dot A at (0, 0) [nolabel]
+force on A right length 0.61 label $F_{\text{push}}$
+force on A left length 0.61 label $F_f$
+force on A up length 1.6 label $F_N$
+force on A down length 1.6 label $F_g$
+[/diagram]
+
+- **Equilibrium:** constant velocity means $\vec a = 0$, so $\Sigma \vec F = 0$ (first law).
+- **Horizontal:** $150 - F_f = 0$, so $F_f = 150$ N, opposite the push.
+- **Vertical:** $F_N - mg = 0$, so $F_N = (40)(9.8) = 392$ N.
+- **Check:** if friction were smaller than $150$ N the crate would speed up, and if larger it would slow down — constant velocity demands the exact balance ✓.
+
+**Example B (two symmetric ropes).** A $12$ kg sign hangs from two ropes, each making $30^\circ$ with the horizontal on opposite sides. Find the tension in each rope.
+- **Symmetry:** the tensions are equal, $F_{T1} = F_{T2} = F_T$, and the horizontal components $F_T\cos 30^\circ$ cancel.
+- **Vertical:** $2F_T\sin 30^\circ - mg = 0$, so
+  $$F_T = \frac{mg}{2\sin 30^\circ} = \frac{(12)(9.8)}{2(0.500)} = 118\ \text{N}$$
+- **Answer:** each rope pulls with $118$ N — as much as the sign's entire weight.
+- **Check:** at $90^\circ$ (vertical ropes) the formula gives $mg/2$ each, the expected even split; as the angle shrinks, $\sin\theta$ shrinks and $F_T$ grows ✓.
+
+**Example C (two unequal angles).** A $20$ kg traffic light hangs from two cables: the left one makes $30^\circ$ with the horizontal and the right one $60^\circ$. Find both tensions.
+
+[diagram]
+size: 2.6in
+ceiling at y = 3.4 from x = -4 to 1.8
+block A at (0, 1) [label: $m$]
+rope A to (-3.464, 3.4)
+rope A to (1.155, 3.4)
+point L (-3.464, 3.4) [hidden]
+point R (1.155, 3.4) [hidden]
+point Q (0, 3.4) [hidden]
+angle Q L A 30°
+angle A R Q 60°
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.6in
+dot A at (0, 0) [nolabel]
+force on A dir 150 length 0.8 label $F_{T1}$
+force on A dir 60 length 1.385 label $F_{T2}$
+force on A down length 1.6 label $F_g$
+[/diagram]
+
+- **Components:** left cable $(-F_{T1}\cos 30^\circ,\ F_{T1}\sin 30^\circ)$; right cable $(F_{T2}\cos 60^\circ,\ F_{T2}\sin 60^\circ)$; weight $(0, -196\ \text{N})$.
+- **x-equation:** $-F_{T1}\cos 30^\circ + F_{T2}\cos 60^\circ = 0$, so $F_{T2} = F_{T1}\dfrac{\cos 30^\circ}{\cos 60^\circ} = 1.732\,F_{T1}$.
+- **y-equation:** $F_{T1}\sin 30^\circ + F_{T2}\sin 60^\circ = 196$. Substitute:
+  $$0.500\,F_{T1} + (1.732)(0.866)\,F_{T1} = 2.00\,F_{T1} = 196\ \text{N}$$
+- **Answer:** $F_{T1} = 98.0$ N and $F_{T2} = 1.732(98.0) = 170$ N.
+- **Check:** $x$: $98.0\cos 30^\circ = 84.9$ N and $169.7\cos 60^\circ = 84.9$ N ✓; $y$: $49.0 + 147 = 196$ N ✓. The steeper cable carries more of the load.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **"Moving means there's a net force."** Constant velocity needs zero net force. A net force is needed only to speed up, slow down or turn.
+- **Splitting the weight evenly between unequal ropes.** With unequal angles the steeper rope carries more; write both component equations.
+- **Mixing up sine and cosine.** $F\cos\theta$ is the component along the side of the angle you were given. If the angle is measured from the vertical, the roles swap.
+- **Checking only one direction.** Equilibrium needs $\sum F_x = 0$ *and* $\sum F_y = 0$.
+- **Inventing a force from a lurch.** When a bus brakes and you lurch forward, no forward force acts on you — your body keeps its velocity while the bus slows.
+[/box]
+
+Section 4. **Practice**
+
+Draw a free-body diagram for each part. Use $g = 9.8$ m/s².
+(a) A bus brakes suddenly and a standing passenger lurches forward. Her friend says a force pushed her forward. Explain what really happened, using Newton's first law.
+(b) A $1500$ kg car drives at a constant $20$ m/s on a straight, level road; the total resistive force (air plus rolling) is $600$ N. Find the forward force on the drive tires and the normal force on the car.
+(c) A $5.0$ kg picture hangs from two wires that each make $45^\circ$ with the horizontal. Find the tension in each wire.
+(d) A $10$ kg lamp hangs from two cords: one horizontal, tied to a wall, and one at $50^\circ$ above the horizontal, tied to the ceiling. Find both tensions.
+(e) A $25$ kg sled is pulled at constant velocity across level snow by a rope at $35^\circ$ above the horizontal with tension $80$ N. Find the friction force and the normal force on the sled.
+(f) In part (c), what is the tension if the picture's mass is doubled? What is it if instead the wires are replaced by longer ones, so each makes $60^\circ$ with the horizontal?
+(g) An elevator moves upward at constant speed. Is the tension in its cable greater than, less than, or equal to the elevator's weight? Justify your answer.
+(h) A $2.0$ kg bird feeder hangs from the middle of a clothesline, and each half of the line sags $10^\circ$ below the horizontal. Find the tension in the line. Why can't the line be pulled perfectly straight?
+
+Answer Key
+
+4. (a) She was moving forward along with the bus. When the bus slowed, the friction on her feet slowed her feet, but nothing slowed her upper body as quickly, so it kept moving forward (inertia) while the bus slowed beneath it. No forward force acts on her; the braking bus is accelerating, so it is not an inertial frame.
+  (b) Constant velocity, so $\Sigma \vec F = 0$. Horizontal: forward force $= 600$ N. Vertical: $F_N = (1500)(9.8) = 1.47 \times 10^4$ N.
+  (c) $2F_T\sin 45^\circ = (5.0)(9.8) = 49.0$ N, so $F_T = \dfrac{49.0}{2(0.7071)} = 34.6$ N in each wire.
+  (d) Vertical: only the slanted cord has a vertical component, so $F_{T1}\sin 50^\circ = 98.0$ and $F_{T1} = \dfrac{98.0}{0.7660} = 128$ N. Horizontal: $F_{T2} = F_{T1}\cos 50^\circ = (127.9)(0.6428) = 82.2$ N. **Answer:** slanted cord $128$ N, horizontal cord $82.2$ N.
+  (e) $x$: $80\cos 35^\circ - F_f = 0$, so $F_f = 65.5$ N. $y$: $F_N + 80\sin 35^\circ - (25)(9.8) = 0$, so $F_N = 245 - 45.9 = 199$ N.
+  (f) At a fixed angle $F_T = \dfrac{mg}{2\sin\theta}$ is proportional to $m$: doubling the mass doubles the tension to $69.3$ N. At $60^\circ$: $F_T = \dfrac{49.0}{2\sin 60^\circ} = 28.3$ N — steeper wires need less tension.
+  (g) **Claim:** equal. **Evidence:** constant speed in a straight line means zero acceleration. **Reasoning:** by the first law the net force is zero, so the cable's upward tension exactly balances the downward weight; no extra upward force is needed to keep the elevator moving.
+  (h) $2F_T\sin 10^\circ = (2.0)(9.8) = 19.6$ N, so $F_T = \dfrac{19.6}{2(0.17365)} = 56.4$ N — almost three times the feeder's weight. A perfectly straight line has $\theta = 0$ and $\sin\theta = 0$, so no finite tension could supply the upward component needed to hold the feeder up.

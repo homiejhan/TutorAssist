@@ -1,0 +1,238 @@
+GE.15.3 — Volumes of Prisms and Cavalieri's Principle
+Geometry · Unit 15: Geometric Solids · Jacobs-Geo Ch. 15 L. 4 · Kiselev-II Ch. 2 Sec. 2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.15.3, map: geometry, unit: 15, title: Volumes of Prisms and Cavalieri's Principle, sources: Jacobs-Geo Ch. 15 L. 4 (pp. 640–643) Postulates 13 and 14 and Corollaries 1 and 2; Kiselev-II Ch. 2 Sec. 2 §61–66 (pp. 39–46), standards: SAT S16 Area and volume; TEKS G.11D; CCSS G-GMD.1; CCSS G-GMD.3, prereqs: GE.15.2, next: GE.15.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **volume** of a solid is the amount of space it occupies (Jacobs-Geo). Lengths are measured in linear units, areas in square units, and volumes in **cubic units**: a **cubic centimeter** (cm³) is the space filled by a cube with 1 cm edges. Kiselev-II §61 lists the **main assumptions about volumes**: (i) congruent solids have equal volumes; (ii) a solid cut into parts has a volume equal to the sum of the volumes of the parts; (iii) the unit cube has volume 1. Solids with equal volumes are **equivalent**.
+
+An **altitude** of a prism is a segment that connects the planes of its bases and is perpendicular to both of them; its length $h$ is the prism's height. A **cross section** is the intersection of a solid and a plane. A **composite solid** is made of simpler solids joined together (or with one cut out of another).
+[/box]
+
+[box: Key idea]
+A rectangular solid 3 by 4 by 2 holds a layer of $3 \times 4 = 12$ unit cubes, and there are 2 layers: $2 \times 12 = 24$ cubes. In general the base area $B$ counts the cubes in one layer and the height $h$ counts the layers — and Kiselev-II §62 proves the product works for any dimensions, not just whole numbers.
+
+Now slice a solid like a loaf of bread. Cavalieri saw that two solids whose matching slices always have equal areas must have equal volumes.
+
+**Postulate 13. Cavalieri's Principle.** *Consider two geometric solids and a plane. If every plane parallel to this plane that intersects one of the solids also intersects the other so that the resulting cross sections have equal areas, then the two solids have equal volumes.*
+
+Every cross section of a prism parallel to its bases is congruent to the base. So a prism — right or oblique — has the same slices as a rectangular solid with the same base area and the same altitude, and therefore the same volume:
+
+**Postulate 14.** *The volume of any prism is the product of the area of its base and its altitude:*
+$$V = Bh$$
+
+**Corollary 1 to Postulate 14.** *The volume of a rectangular solid is the product of its length, width, and height:* $V = lwh$.
+
+**Corollary 2 to Postulate 14.** *The volume of a cube is the cube of its edge:* $V = e^3$.
+
+(1) Find the base — the two congruent parallel faces, which need not be on the bottom.
+(2) Find the base area $B$ with a plane-area formula.
+(3) Multiply by the altitude $h$, the perpendicular distance between the base planes.
+(4) For a composite solid, add the volumes of the pieces, or subtract the piece that is removed (assumption (ii)).
+[/box]
+
+[figure]
+size: 1.3in
+labels: off
+point P1 (0, 2) [hidden]
+point P2 (3, 2) [hidden]
+point P3 (4.149, 2.964) [hidden]
+point P4 (1.149, 2.964) [hidden]
+polygon P1 P2 P3 P4 [fill, orange, thin]
+point P5 (4.149, 0.964) [hidden]
+point P6 (1.149, 0.964) [hidden]
+segment P5 P6 [nodots, dashed]
+point P7 (3, 0) [hidden]
+segment P7 P5 [nodots]
+point P8 (0, 0) [hidden]
+segment P8 P7 [nodots]
+segment P8 P6 [nodots, dashed]
+point P9 (0, 5) [hidden]
+point P10 (3, 5) [hidden]
+segment P9 P10 [nodots]
+point P11 (4.149, 5.964) [hidden]
+segment P10 P11 [nodots]
+point P12 (1.149, 5.964) [hidden]
+segment P11 P12 [nodots]
+segment P9 P12 [nodots]
+segment P7 P10 [nodots]
+segment P8 P9 [nodots]
+segment P5 P11 [nodots]
+segment P6 P12 [nodots, dashed]
+[/figure]
+
+[figure]
+size: 1.3in
+labels: off
+point P1 (1, 2) [hidden]
+point P2 (4, 2) [hidden]
+point P3 (5.149, 2.964) [hidden]
+point P4 (2.149, 2.964) [hidden]
+polygon P1 P2 P3 P4 [fill, orange, thin]
+point P5 (4.149, 0.964) [hidden]
+point P6 (1.149, 0.964) [hidden]
+segment P5 P6 [nodots, dashed]
+point P7 (3, 0) [hidden]
+segment P7 P5 [nodots]
+point P8 (0, 0) [hidden]
+segment P8 P7 [nodots]
+segment P8 P6 [nodots, dashed]
+point P9 (2.5, 5) [hidden]
+point P10 (5.5, 5) [hidden]
+segment P9 P10 [nodots]
+point P11 (6.649, 5.964) [hidden]
+segment P10 P11 [nodots]
+point P12 (3.649, 5.964) [hidden]
+segment P11 P12 [nodots]
+segment P9 P12 [nodots]
+segment P7 P10 [nodots]
+segment P8 P9 [nodots]
+segment P5 P11 [nodots]
+segment P6 P12 [nodots, dashed]
+[/figure]
+
+Left: a right prism. Right: an oblique prism with the same base and the same altitude. At every height their cross sections (shaded) are congruent squares, so by Cavalieri's Principle their volumes are equal.
+
+[box gold: Cubic units convert by the cube]
+$1$ ft $= 12$ in, but $1$ ft³ $= 12^3 = 1{,}728$ in³; $1$ yd³ $= 3^3 = 27$ ft³; $1$ m³ $= 100^3 = 1{,}000{,}000$ cm³ (Kiselev-II §62, Remark). A liter is $1{,}000$ cm³, so $1$ m³ holds $1{,}000$ L.
+[/box]
+
+[box gray: Connections]
+Builds on GE.15.2 Prisms and Their Surface Area (bases, altitudes, oblique prisms) and the plane-area formulas of Unit 8 and GE.13.2.
+Leads to GE.15.4 Pyramids, where Cavalieri's Principle shows a pyramid holds one-third of a prism, and to GE.15.5 Cylinders, GE.15.7 Spheres and GE.15.9 Similar Solids.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a rectangular solid and unit conversion).** An aquarium is 30 in long, 12 in wide and 16 in high. Find its volume in cubic inches and in cubic feet.
+- **Corollary 1:** $V = lwh = 30 \cdot 12 \cdot 16 = 5{,}760$ in³.
+- **Convert:** $1$ ft³ $= 1{,}728$ in³, so $V = 5{,}760 \div 1{,}728 = 3\tfrac{1}{3} \approx 3.33$ ft³.
+- **Check:** convert the edges first: $2.5$ ft $\times 1$ ft $\times \tfrac{4}{3}$ ft $= \tfrac{10}{3}$ ft³ ✓.
+
+**Example B (a prism lying on its side).** A feeding trough is a right prism whose ends are trapezoids: 4 ft across the top, 2 ft across the bottom and 1.5 ft deep. The trough is 10 ft long. How much does it hold?
+- **Find the bases:** the two trapezoid ends are the congruent parallel faces, so they are the bases, and the 10 ft length is the altitude.
+- **Base area:** $B = \tfrac{1}{2}(4 + 2)(1.5) = 4.5$ ft².
+- **Postulate 14:** $V = Bh = 4.5 \cdot 10 = 45$ ft³.
+- **Check:** the trough fits inside a 4 by 1.5 by 10 box of volume 60 ft³ and is three-quarters as wide on average ($\tfrac{3}{4}$ of 60 is 45) ✓.
+
+**Example C (an oblique prism).** An oblique prism has a square base 5 cm on a side. Its lateral edges are 13 cm long, and its altitude is 12 cm. Find its volume.
+
+[figure]
+size: 1.7in
+labels: off
+point P1 (6.915, 1.607) [hidden]
+point P2 (1.915, 1.607) [hidden]
+segment P1 P2 [nodots, dashed]
+point P3 (5, 0) [hidden]
+segment P3 P1 [nodots]
+point P4 (0, 0) [hidden]
+segment P4 P3 [nodots]
+segment P4 P2 [nodots, dashed]
+point P5 (5, 12) [hidden]
+point P6 (10, 12) [hidden]
+segment P5 P6 [nodots]
+point P7 (11.915, 13.607) [hidden]
+segment P6 P7 [nodots]
+point P8 (6.915, 13.607) [hidden]
+segment P7 P8 [nodots]
+segment P5 P8 [nodots]
+segment P3 P6 [nodots]
+segment P4 P5 [nodots]
+segment P1 P7 [nodots]
+segment P2 P8 [nodots, dashed]
+segment P5 P3 [nodots, dashed, gray]
+text (5.75, 6.4) $12$
+text (1.55, 6.6) $13$
+text (2.5, -0.55) $5$
+text (6.858, 0.403) $5$
+[/figure]
+
+- **Base area:** $B = 5^2 = 25$ cm².
+- **Postulate 14 with the altitude:** $V = Bh = 25 \cdot 12 = 300$ cm³ — the 13 cm edge is slanted and is not the height.
+- **Check:** Kiselev-II §63 gives the same volume another way: a perpendicular cross section has area $25 \cdot \tfrac{12}{13}$, and multiplying by the lateral edge gives $25 \cdot \tfrac{12}{13} \cdot 13 = 300$ cm³ ✓.
+
+**Example D (a composite solid).** A storage shed is a box 8 ft wide, 10 ft deep and 5 ft high, topped by a roof that rises 3 ft more to an 8 ft high ridge. Find its volume.
+
+[figure]
+size: 1.6in
+labels: off
+point P1 (0, 0) [hidden]
+point P2 (8, 0) [hidden]
+segment P1 P2 [nodots]
+point P3 (8, 5) [hidden]
+segment P2 P3 [nodots]
+point P4 (4, 8) [hidden]
+segment P3 P4 [nodots]
+point P5 (0, 5) [hidden]
+segment P4 P5 [nodots]
+segment P1 P5 [nodots]
+point P6 (2.5, 4.33) [hidden]
+point P7 (2.5, 9.33) [hidden]
+segment P6 P7 [nodots, dashed]
+point P8 (6.5, 12.33) [hidden]
+segment P8 P7 [nodots]
+point P9 (10.5, 9.33) [hidden]
+segment P9 P8 [nodots]
+point P10 (10.5, 4.33) [hidden]
+segment P10 P9 [nodots]
+segment P6 P10 [nodots, dashed]
+segment P2 P10 [nodots]
+segment P1 P6 [nodots, dashed]
+segment P3 P9 [nodots]
+segment P4 P8 [nodots]
+segment P5 P7 [nodots]
+segment P5 P3 [nodots, dashed, gray]
+text (4, -0.6) $8$
+text (-0.55, 2.5) $5$
+point P11 (4, 5) [hidden]
+segment P11 P4 [nodots, dashed, gray]
+text (4.35, 6.5) $3$
+text (9.95, 1.85) $10$
+[/figure]
+
+- **As one prism:** the front wall is a pentagon, and it is a base of a pentagonal prism 10 ft long. Its area is a rectangle plus a triangle: $B = 8 \cdot 5 + \tfrac{1}{2}(8)(3) = 40 + 12 = 52$ ft², so $V = 52 \cdot 10 = 520$ ft³.
+- **As two pieces:** box $8 \cdot 5 \cdot 10 = 400$ ft³ plus triangular prism $\tfrac{1}{2}(8)(3)(10) = 120$ ft³.
+- **Check:** $400 + 120 = 520$ ft³, the same total ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using a slanted edge as the height.** In an oblique prism the altitude is perpendicular to the base planes. Example C uses 12, not 13.
+- **Assuming the base is on the bottom.** The bases are the two congruent parallel faces — for the trough and the shed, the ends.
+- **Converting cubic units with the linear factor.** $1$ ft³ is $1{,}728$ in³, not 12 in³. Cube the conversion factor, or convert the edges before multiplying.
+- **Mixing area and volume.** The total area $T = L + 2B$ (lateral area $L$ plus the two bases, GE.15.2; square units) wraps the prism; $V = Bh$ (cubic units) fills it.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers, and decimals to the nearest tenth where asked.
+(a) Find the volume of a rectangular solid 7 cm by 4 cm by 2.5 cm.
+(b) A cube has a total area of 96 in². Find its volume.
+(c) A right prism is 9 m tall, and its bases are isosceles triangles with sides 13 m, 13 m and 10 m. Find its volume.
+(d) A regular hexagonal prism has base edges of 2 ft and height 5 ft. Find its volume, exactly and to the nearest tenth.
+(e) An oblique prism has a base of area 18 cm², lateral edges 10 cm long, and an altitude of 8 cm. Find its volume.
+(f) A ream of 500 sheets of paper, each 8.5 in by 11 in and 0.004 in thick, is stacked straight, and a second ream is pushed into a slanted stack of the same height. Find the volume of each stack, and name the postulate that says they are equal.
+(g) A sandbox 6 ft by 4 ft is filled with sand 1.5 ft deep. How many cubic yards of sand is that, to the nearest hundredth?
+(h) A pool is 25 m long and 10 m wide. Its floor slopes evenly from 1 m deep at one end to 3 m deep at the other. The picture shows the true shape of a side wall. How many cubic meters of water fill the pool, and how many liters is that?
+
+[figure]
+size: 3.2in
+labels: off
+polygon A(0, 3) B(25, 3) C(25, 0) D(0, 2)
+side AB 25 m
+side DA 1 m
+side BC 3 m
+[/figure]
+
+Answer Key
+
+4. (a) $V = lwh = 7 \cdot 4 \cdot 2.5 = 70$ cm³.
+  (b) $6e^2 = 96$, so $e^2 = 16$ and $e = 4$ in. $V = e^3 = 64$ in³.
+  (c) The altitude to the 10 m side of the triangle bisects it: $\sqrt{13^2 - 5^2} = 12$ m, so $B = \tfrac{1}{2}(10)(12) = 60$ m². **Answer:** $V = Bh = 60 \cdot 9 = 540$ m³.
+  (d) $B = 6 \cdot \tfrac{\sqrt{3}}{4}(2)^2 = 6\sqrt{3}$ ft², so $V = 6\sqrt{3} \cdot 5 = 30\sqrt{3} \approx 52.0$ ft³.
+  (e) $V = Bh = 18 \cdot 8 = 144$ cm³ (the 10 cm lateral edge is not the altitude).
+  (f) Height of each stack: $500(0.004) = 2$ in, so $V = 8.5 \cdot 11 \cdot 2 = 187$ in³ for each. Every sheet is a congruent cross section at the same height in both stacks, so **Cavalieri's Principle** (Postulate 13) says the volumes are equal.
+  (g) $V = 6 \cdot 4 \cdot 1.5 = 36$ ft³, and $36 \div 27 = 1\tfrac{1}{3} \approx 1.33$ yd³.
+  (h) The pool is a prism whose bases are the trapezoid-shaped side walls: $B = \tfrac{1}{2}(1 + 3)(25) = 50$ m², and the altitude is the 10 m width. **Answer:** $V = 50 \cdot 10 = 500$ m³, which is $500 \cdot 1{,}000 = 500{,}000$ L. Check: the average depth is 2 m, and $25 \cdot 10 \cdot 2 = 500$ ✓.

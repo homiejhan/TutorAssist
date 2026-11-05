@@ -1,0 +1,192 @@
+GE.9.4 — SAS and SSS Similarity
+Geometry · Unit 9: Similarity · Jacobs-Geo Ch. 10 L. 5 · Jacobs-Geo Ch. 10 L. 4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.9.4, map: geometry, unit: 9, title: SAS and SSS Similarity, sources: Jacobs-Geo Ch. 10 L. 5 (pp. 412–413: the SAS and SSS Similarity Theorems and their proofs in the Set II exercises); Jacobs-Geo Ch. 10 L. 4 (pp. 399–406: the AA Theorem and similarity proofs), standards: TEKS G.8A, prereqs: GE.9.3, next: GE.9.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **included angle** of two sides of a triangle is the angle formed by those two sides: in $\triangle ABC$, $\angle A$ is included between $\overline{AB}$ and $\overline{AC}$.
+Sides of two triangles are **proportional** when every ratio of corresponding sides is the same number $k$, the scale factor.
+A **similarity proof** shows that two triangles are similar by AA, SAS or SSS, with a reason for every statement; it often goes on to use the similarity (equal angles, proportional sides) to prove something else.
+**CASTS** is a handy reminder: *corresponding angles of similar triangles are equal, and corresponding sides are proportional* — the definition read backward.
+[/box]
+
+[box: Key idea]
+For congruence you learned SAS and SSS. For similarity the same patterns work if "equal sides" becomes "proportional sides." Jacobs proves both by the same trick as the AA Theorem: copy the smaller triangle into a corner of the larger one, show the copy is similar to the large triangle, and then show the copy is congruent to the small one.
+
+**The SAS Similarity Theorem.** If an angle of one triangle is equal to an angle of another triangle and the sides including these angles are proportional, then the triangles are similar.
+$$\angle A = \angle D \ \text{ and } \ \frac{DE}{AB} = \frac{DF}{AC} \implies \triangle ABC \sim \triangle DEF$$
+
+**The SSS Similarity Theorem.** If the sides of one triangle are proportional to the sides of another triangle, then the triangles are similar.
+$$\frac{DE}{AB} = \frac{EF}{BC} = \frac{FD}{CA} \implies \triangle ABC \sim \triangle DEF$$
+
+**Choosing a test:**
+(1) Two pairs of equal angles → **AA**.
+(2) One pair of equal angles and the two sides that *include* them proportional → **SAS**.
+(3) All three pairs of sides proportional → **SSS**. Match shortest with shortest, middle with middle, longest with longest.
+(4) Anything else (for example, an angle that is *not* between the two proportional sides) proves nothing.
+
+**Writing a similarity proof:** give a reason for each pair of equal angles or proportional sides, name the test, and write the similarity in corresponding order. Then CASTS gives the other corresponding parts.
+[/box]
+
+In the figures, $\angle A = \angle D$ and $\frac{6}{4} = \frac{4.5}{3} = 1.5$ (SAS); and every side of $\triangle DEF$ is $1.5$ times the matching side of $\triangle ABC$ (SSS).
+
+[figure]
+size: 2.2in
+title: SAS Similarity
+triangle ABC AB=4 AC=3 angle A=50
+triangle DEF DE=6 DF=4.5 angle D=50 at (6.5, 0)
+side AB 4
+side AC 3
+side DE 6
+side DF 4.5
+angle A [arcs: 1]
+angle D [arcs: 1]
+[/figure]
+
+[figure]
+size: 2.2in
+title: SSS Similarity
+triangle ABC sides 4 5 3
+triangle DEF sides 6 7.5 4.5 at (6.5, 0)
+side AB 4
+side BC 5
+side CA 3
+side DE 6
+side EF 7.5
+side FD 4.5
+[/figure]
+
+[box gold: No SSA similarity]
+Two proportional sides and an angle that is not between them do not force similar triangles — just as SSA does not prove congruence. Check that the angle is the *included* angle.
+[/box]
+
+[box gray: Connections]
+Builds on GE.9.3 AA Similarity (the copy-in-a-corner proof and the AA Theorem).
+Leads to GE.9.5 Dilations, where a dilation produces SSS-similar images, and to GE.10.1 Similarity in Right Triangles, where all three triangles formed by the altitude to the hypotenuse are similar.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (SSS: order the sides).** $\triangle PQR$ has sides $8$, $12$ and $14$. Which triangle is similar to it: $\triangle XYZ$ with sides $21$, $12$ and $18$, or $\triangle JKL$ with sides $12$, $18$ and $20$?
+
+[figure]
+size: 2.1in
+labels: off
+triangle ABC sides 8 12 14
+triangle DEF sides 12 18 21 at (10, 0)
+side AB 8
+side BC 12
+side CA 14
+side DE 12
+side EF 18
+side FD 21
+[/figure]
+- **Order the sides:** $\triangle PQR$: $8, 12, 14$. $\triangle XYZ$: $12, 18, 21$. $\triangle JKL$: $12, 18, 20$.
+- **$\triangle XYZ$:** $\frac{12}{8} = 1.5$, $\frac{18}{12} = 1.5$, $\frac{21}{14} = 1.5$ — all equal, so it **is** similar (SSS), with scale factor $1.5$.
+- **$\triangle JKL$:** $\frac{12}{8} = 1.5$ and $\frac{18}{12} = 1.5$, but $\frac{20}{14} \approx 1.43$ — **not** similar.
+- **Check:** the perimeters $34$ and $51$ are in the ratio $1.5$ too ✓.
+
+**Example B (SAS inside a triangle).** $D$ is on $\overline{AB}$ and $E$ is on $\overline{AC}$, with $AD = 6$, $AB = 15$, $AE = 8$ and $AC = 20$. Show that $\triangle ADE \sim \triangle ABC$, find $DE$ when $BC = 17.5$, and decide whether $\overline{DE} \parallel \overline{BC}$.
+
+[figure]
+size: 1.6in
+triangle ABC AB=15 AC=20 BC=17.5
+point D on A B 0.4
+point E on A C 0.4
+segment D E
+side AD 6
+side DB 9
+side AE 8 [flip]
+side EC 12 [flip]
+side BC 17.5
+side DE $x$ [flip]
+angle A [arcs: 1]
+[/figure]
+- **Included angle:** $\angle A$ is shared, and it is between $\overline{AD}$ and $\overline{AE}$ and between $\overline{AB}$ and $\overline{AC}$.
+- **Ratios of the including sides:** $\frac{AD}{AB} = \frac{6}{15} = 0.4$ and $\frac{AE}{AC} = \frac{8}{20} = 0.4$. By SAS Similarity, $\triangle ADE \sim \triangle ABC$.
+- **Third side:** $\frac{DE}{BC} = 0.4$, so $x = 0.4 \cdot 17.5 = 7$.
+- **Parallel?** Corresponding angles of similar triangles are equal, so $\angle ADE = \angle ABC$; these are corresponding angles for lines $DE$ and $BC$, so $\overline{DE} \parallel \overline{BC}$.
+- **Check:** the side-splitter ratios agree: $\frac{AD}{DB} = \frac{6}{9} = \frac{2}{3}$ and $\frac{AE}{EC} = \frac{8}{12} = \frac{2}{3}$ ✓.
+
+**Example C (choosing a test).** $\triangle JKL$ has $JK = 9$, $KL = 12$ and $\angle K = 70°$. $\triangle MNO$ has $MN = 6$, $NO = 8$ and $\angle N = 70°$. Are the triangles similar? What if instead the $70°$ angles were $\angle J$ and $\angle M$?
+
+[figure]
+size: 2.2in
+triangle KJL KJ=9 KL=12 angle K=70
+triangle NMO NM=6 NO=8 angle N=70 at (12.5, 0)
+side KJ 9
+side KL 12
+side NM 6
+side NO 8
+angle K 70°
+angle N 70°
+[/figure]
+- **Included angles:** $\angle K$ is between $\overline{JK}$ and $\overline{KL}$, and $\angle N$ is between $\overline{MN}$ and $\overline{NO}$.
+- **Ratios:** $\frac{JK}{MN} = \frac{9}{6} = 1.5$ and $\frac{KL}{NO} = \frac{12}{8} = 1.5$. By SAS Similarity, $\triangle JKL \sim \triangle MNO$.
+- **The other case:** with $\angle J = \angle M = 70°$, the $70°$ angle is *not* between the proportional sides — that is SSA, and no conclusion follows.
+- **Check:** as fractions, $\frac{9}{6} = \frac{3}{2} = \frac{12}{8}$ ✓, and in each triangle the $70°$ angle sits at the vertex the two given sides share ($K$ for $JK$ and $KL$, $N$ for $MN$ and $NO$) ✓.
+
+**Example D (a similarity proof).** $\overline{AC}$ and $\overline{BD}$ intersect at $E$, and $\frac{AE}{CE} = \frac{BE}{DE}$. Prove that $\triangle AEB \sim \triangle CED$ and that $\overline{AB} \parallel \overline{CD}$.
+
+[figure]
+size: 1.6in
+point E (0, 0)
+point A (-5.7956, 1.5529)
+point C (3.8637, -1.0353)
+point B (6.1436, 4.3018)
+point D (-4.0958, -2.8679)
+segment A C
+segment B D
+segment A B
+segment C D
+[/figure]
+- **(1)** $\frac{AE}{CE} = \frac{BE}{DE}$ — given.
+- **(2)** $\angle AEB = \angle CED$ — vertical angles are equal.
+- **(3)** $\triangle AEB \sim \triangle CED$ — SAS Similarity (the equal angles are included between the proportional sides).
+- **(4)** $\angle BAE = \angle DCE$ — corresponding angles of similar triangles are equal.
+- **(5)** $\overline{AB} \parallel \overline{CD}$ — lines cut by transversal $AC$ with equal alternate interior angles are parallel.
+- **Check:** the figure is drawn with $AE = 6$, $CE = 4$, $BE = 7.5$ and $DE = 5$, so $\frac{6}{4} = \frac{7.5}{5} = 1.5$ ✓, and in it $AB = 1.5 \cdot CD$, as the similarity predicts.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using an angle that is not included.** SAS Similarity needs the equal angles *between* the two proportional pairs of sides. In Example C, equal angles at $J$ and $M$ prove nothing.
+- **Matching sides out of order in SSS.** Pair shortest with shortest, middle with middle, longest with longest; $\frac{21}{8}$ is not a ratio of corresponding sides.
+- **Checking only two ratios for SSS.** $\triangle JKL$ in Example A passes two ratios and fails the third. All three must agree.
+- **Writing "$\cong$" for "$\sim$".** Similar triangles have proportional sides, not equal ones (unless $k = 1$).
+- **Using CASTS before proving similarity.** Corresponding parts are equal or proportional only after AA, SAS or SSS has been shown.
+[/box]
+
+Section 4. **Practice**
+
+Name the test (AA, SAS, SSS) whenever triangles are similar.
+(a) Are triangles with sides $5$, $7$, $9$ and $27$, $15$, $21$ similar?
+(b) Are triangles with sides $6$, $9$, $12$ and $8$, $12$, $15$ similar?
+(c) In $\triangle ABC$, $AB = 10$, $AC = 14$ and $\angle A = 48°$; in $\triangle DEF$, $DE = 15$, $DF = 21$ and $\angle D = 48°$. Are the triangles similar? If $BC \approx 10.4$, find $EF$.
+(d) For each set of facts about $\triangle ABC$ and $\triangle XYZ$, name the test that proves them similar, or say "not enough": (i) $\angle A = \angle X$ and $\angle B = \angle Y$; (ii) $\frac{AB}{XY} = \frac{BC}{YZ}$ and $\angle A = \angle X$; (iii) $\frac{AB}{XY} = \frac{BC}{YZ} = \frac{CA}{ZX}$.
+(e) One triangle has sides $4$, $6$ and $8$; another has sides $6$, $9$ and $x$, with $x$ its longest side. Find $x$ so that the triangles are similar.
+(f) $D$ is on $\overline{AB}$ and $E$ is on $\overline{AC}$, with $AD = 5$, $DB = 10$, $AE = 6$ and $EC = 12$. Prove that $\triangle ADE \sim \triangle ABC$, find $DE$ when $BC = 21$, and tell whether $\overline{DE} \parallel \overline{BC}$.
+(g) In $\triangle ABC$, $D$ is on $\overline{BC}$ with $BD = 4$ and $DC = 5$, and $AB = 6$. Prove that $\triangle DBA \sim \triangle ABC$.
+[figure]
+size: 1.4in
+triangle ABC AB=6 BC=9 CA=7.5
+point D on B C 0.4444444
+segment A D
+side AB 6
+side BD 4 [flip]
+side DC 5 [flip]
+[/figure]
+(h) A roof truss is a triangle with sides $6$ ft, $8$ ft and $12$ ft. A student builds a model from sticks $4$ in, $5$ in and $8$ in long. Is the model similar to the truss? If not, which one stick should be a different length, and what length?
+
+Answer Key
+
+4. (a) Ordered: $5, 7, 9$ and $15, 21, 27$. Ratios $\frac{15}{5} = \frac{21}{7} = \frac{27}{9} = 3$. **Similar (SSS)**, scale factor $3$.
+  (b) $\frac{8}{6} \approx 1.33$, $\frac{12}{9} \approx 1.33$, $\frac{15}{12} = 1.25$. The ratios differ, so **not similar**.
+  (c) $\angle A = \angle D$ is included in both, and $\frac{DE}{AB} = \frac{15}{10} = 1.5 = \frac{21}{14} = \frac{DF}{AC}$. **Similar (SAS)**, $\triangle ABC \sim \triangle DEF$. Then $EF = 1.5 \cdot BC \approx 1.5 \cdot 10.4 = 15.6$.
+  (d) (i) AA. (ii) Not enough — $\angle A$ is not between $\overline{AB}$ and $\overline{BC}$ (that would be $\angle B$). (iii) SSS.
+  (e) Shortest to shortest: $\frac{6}{4} = 1.5$ and $\frac{9}{6} = 1.5$, so $x = 1.5 \cdot 8 = 12$.
+  (f) $\angle A$ is shared (included in both). $AB = 15$ and $AC = 18$, and $\frac{AD}{AB} = \frac{5}{15} = \frac{1}{3} = \frac{6}{18} = \frac{AE}{AC}$, so $\triangle ADE \sim \triangle ABC$ (SAS). $DE = \frac{1}{3} \cdot 21 = 7$. Then $\angle ADE = \angle ABC$ (CASTS), and equal corresponding angles make $\overline{DE} \parallel \overline{BC}$. **Answer:** $DE = 7$; parallel.
+  (g) **Proof.** $BC = 4 + 5 = 9$. $\frac{DB}{AB} = \frac{4}{6} = \frac{2}{3}$ and $\frac{BA}{BC} = \frac{6}{9} = \frac{2}{3}$, so the sides including $\angle B$ are proportional. $\angle B = \angle B$ (shared, the included angle in both). Therefore $\triangle DBA \sim \triangle ABC$ by SAS Similarity, with $D \leftrightarrow A$, $B \leftrightarrow B$, $A \leftrightarrow C$.
+  (h) Compare in the same units (in): truss $72, 96, 144$; model $4, 5, 8$. Ratios $\frac{4}{72} = \frac{1}{18}$, $\frac{5}{96} \approx \frac{1}{19.2}$, $\frac{8}{144} = \frac{1}{18}$. **Not similar.** The middle stick should be $\frac{96}{18} = 5\frac{1}{3}$ in (about $5.33$ in) long.

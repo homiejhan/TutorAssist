@@ -1,0 +1,131 @@
+A2.10.7 — Binomial Distributions
+Algebra II · Unit 10: Counting and Probability · Foerster-AT §12-7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.10.7, map: algebra-2, unit: 10, title: Binomial Distributions, sources: Foerster-AT §12-7 (pp. 671–674), standards: SAT S13 Probability and conditional probability, prereqs: A2.10.6; A2.9.6; A2.10.5, next: A2.11.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **binomial experiment** is a random experiment performed repeatedly — $n$ **trials** — where each trial has only two possible outcomes (heads or tails, hit or miss, yes or no), the trials are independent, and the probability of one outcome, called a **success**, is the same number $p$ on every trial. The other outcome, a **failure**, then has probability $1 - p$ each time.
+The random variable $x$ is the **number of successes** in the $n$ trials, and $P(x)$ is a **binomial distribution** — its values are the terms of the binomial series $(a + b)^n$ of A2.9.6.
+"**At least** $k$" means $x \ge k$; "**at most** $k$" means $x \le k$; "more than $k$" means $x > k$; "fewer than $k$" means $x < k$.
+[/box]
+
+[box: Key idea]
+Foerster's bent coin lands heads with probability $0.4$ and is flipped 5 times. The one sequence TTTHH has probability $0.6 \cdot 0.6 \cdot 0.6 \cdot 0.4 \cdot 0.4 = 0.6^3 \cdot 0.4^2$ (independent trials multiply). But there are $10$ sequences with exactly 2 heads — one for each choice of *which* 2 of the 5 flips are heads, $_5C_2 = 10$ — and they are mutually exclusive, so their probabilities add: $P(\text{2 heads}) = {}_5C_2 \cdot 0.6^3 \cdot 0.4^2 = 0.3456$. In general, for $n$ trials with success probability $p$,
+$$P(x = k) = {}_nC_k \, p^{k} (1 - p)^{\,n - k} \qquad\text{(Foerster: } {}_nC_x \, a^{n - x} b^{x}\text{, the term with } b^x \text{ in } (a + b)^n\text{)}$$
+(1) Check that the experiment is binomial: fixed $n$, two outcomes per trial, independent trials, the same $p$ each time. The success is whatever the question *counts* — even a defective part or a missed shot. Write $n$ and $p$.
+(2) For "exactly $k$," use the formula once. The $_nC_k$ counts the arrangements of $k$ successes among $n$ trials; the powers give the probability of any one arrangement.
+(3) For "at least" or "at most," add the formula's values for every $k$ in the range — or use the complement when that is shorter: $P(x \ge 1) = 1 - P(0)$.
+(4) To graph the distribution, compute $P(0), P(1), \ldots, P(n)$ and draw a bar of height $P(k)$ over each $k$. The values must add to $1$ — Foerster's check on the arithmetic.
+**Shape.** With $p = 0.5$ the histogram is symmetric; with $p < 0.5$ the tall bars sit at small $k$ and the graph tails off to the right; with $p > 0.5$ the tall bars sit at large $k$. The expected number of successes is $E(x) = np$ (Foerster's Exercise 7).
+[/box]
+
+[box gray: Connections]
+Builds on A2.10.6 Probability Distributions (random variables, histograms, $E(x)$), A2.10.5 (independent trials multiply) and A2.9.6 The Binomial Theorem (the coefficients $_nC_k$). Leads to A2.11.2 The Normal Distribution, which the binomial histogram approaches as $n$ grows, and A2.11.4 Making Inferences from Samples.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (exactly $k$ successes).** A free-throw shooter makes $70\%$ of her shots. In 6 independent shots, what is the probability she makes exactly 4?
+- **Binomial?** $n = 6$ shots, each made or missed, independent, $p = 0.7$ every time ✓. Success $=$ a made shot, $k = 4$.
+- **Formula:**
+  $$P(4) = {}_6C_4 \,(0.7)^4 (0.3)^2 = 15 \cdot 0.2401 \cdot 0.09 = 0.324135 \approx 0.324$$
+- **Check:** $15$ is the number of ways to choose which 4 of the 6 shots go in; each such sequence has probability $0.7^4 \cdot 0.3^2 = 0.021609$, and $15 \cdot 0.021609 = 0.324135$ ✓. Since $E(x) = 6(0.7) = 4.2$, $k = 4$ should be the likeliest count, and it is: $P(5) \approx 0.303$, $P(3) \approx 0.185$.
+
+**Example B (the whole distribution and its graph).** A quiz has 4 multiple-choice questions with 4 choices each. A student guesses every answer. Find the distribution of $x$, the number of correct answers, and draw its histogram.
+- **Set up:** $n = 4$, $p = \tfrac{1}{4} = 0.25$ (success $=$ a correct guess), $1 - p = 0.75$.
+- **Compute each value** with $_4C_k = 1, 4, 6, 4, 1$: $P(0) = (0.75)^4$, $P(1) = 4(0.25)(0.75)^3$, $P(2) = 6(0.25)^2(0.75)^2$, $P(3) = 4(0.25)^3(0.75)$, $P(4) = (0.25)^4$:
+
+| $k$ | 0 | 1 | 2 | 3 | 4 |
+| $P(k)$ | $0.3164$ | $0.4219$ | $0.2109$ | $0.0469$ | $0.0039$ |
+
+[graph]
+size: 1.5in
+x: -1 to 5
+y: 0 to 0.5
+xstep: 1
+ystep: 0.1
+xlabel: $k$
+ylabel: $P(k)$
+polygon (-0.4, 0) (0.4, 0) (0.4, 0.3164) (-0.4, 0.3164) [navy]
+polygon (0.6, 0) (1.4, 0) (1.4, 0.4219) (0.6, 0.4219) [navy]
+polygon (1.6, 0) (2.4, 0) (2.4, 0.2109) (1.6, 0.2109) [navy]
+polygon (2.6, 0) (3.4, 0) (3.4, 0.0469) (2.6, 0.0469) [navy]
+polygon (3.6, 0) (4.4, 0) (4.4, 0.0039) (3.6, 0.0039) [navy]
+[/graph]
+
+- **Check:** $0.3164 + 0.4219 + 0.2109 + 0.0469 + 0.0039 = 1.0000$ ✓. With $p < 0.5$ the tall bars are at small $k$ and the graph tails off to the right; $E(x) = 4(0.25) = 1$ matches the tallest bar.
+
+**Example C ("at least" and "at most"; the complement).** (i) For the guessing student of Example B, find $P(\text{at least 2 correct})$ and $P(\text{at most 1 correct})$. (ii) A factory's parts are defective with probability $0.03$, independently. In a sample of 10, find the probability that at least one is defective.
+- **(i) At least 2 means $k = 2, 3$ or $4$** — add those values: $0.2109 + 0.0469 + 0.0039 = 0.2617$. **At most 1 means $k = 0$ or $1$:** $P(x \le 1) = 0.3164 + 0.4219 = 0.7383$.
+- **Check:** "at least 2" and "at most 1" are complements: $0.2617 + 0.7383 = 1$ ✓, so either could have been found as $1 -$ the other.
+- **(ii) Use the complement:** "at least one" has 10 cases, but its opposite, "none," has one. $n = 10$, success $=$ defective, $p = 0.03$: $P(0) = {}_{10}C_0 (0.03)^0 (0.97)^{10} = 0.97^{10} \approx 0.7374$, so
+  $$P(x \ge 1) = 1 - 0.97^{10} \approx 1 - 0.7374 = 0.2626$$
+- **Check:** adding the direct cases gives $P(1) + P(2) + P(3) + \cdots \approx 0.2281 + 0.0317 + 0.0026 + \cdots \approx 0.2626$ ✓; and with $E(x) = 10(0.03) = 0.3$, "none" being the likeliest outcome is reasonable.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Leaving out $_nC_k$.** $0.7^4 \cdot 0.3^2$ is *one* order of 4 makes and 2 misses; there are $_6C_4 = 15$ orders.
+- **Mismatched exponents.** The exponent on $p$ is $k$ and the exponent on $1 - p$ is $n - k$; they must add to $n$.
+- **Calling a without-replacement draw binomial.** Counting hearts in 5 cards drawn without replacement is not binomial: $p$ changes each draw.
+- **Misreading the range.** "At least 2" includes 2; "more than 2" does not. The complement of "at most 1" is "at least 2."
+[/box]
+
+Section 4. **Practice**
+
+Round probabilities to four decimal places, or give exact fractions.
+(a) Which is a binomial experiment? (i) Roll a die 10 times; count the sixes. (ii) Draw 3 marbles, one at a time without replacement, from a bag of 4 red and 6 blue; count the reds. (iii) Roll a die until the first six; count the rolls.
+(b) For $n = 5$ and $p = 0.6$, find $P(x = 4)$.
+(c) A spinner shows red with probability $\tfrac{1}{3}$; spin it 4 times. Find $P(0)$ to $P(4)$ for the reds; check the sum.
+(d) Using part (c), find $P(\text{at least 2 reds})$ and $P(\text{at most 1 red})$.
+(e) Each of 8 seeds fails to sprout with probability $0.2$, independently. Find the probability exactly 2 fail.
+(f) For the 8 seeds of part (e), find the probability that at least one fails.
+(g) A student guesses all 6 answers on a true-false quiz. Find the probability of at least 5 correct.
+(h) Two binomial histograms with $n = 5$: one has $p = 0.5$, the other $p = 0.8$. Which is which, and why?
+
+[graph]
+size: 0.9in
+x: -1 to 6
+y: 0 to 0.5
+xstep: 1
+ystep: 0.1
+xlabel: $k$
+ylabel: none
+text (0.9, 0.44) A)
+polygon (-0.4, 0) (0.4, 0) (0.4, 0.0003) (-0.4, 0.0003) [navy]
+polygon (0.6, 0) (1.4, 0) (1.4, 0.0064) (0.6, 0.0064) [navy]
+polygon (1.6, 0) (2.4, 0) (2.4, 0.0512) (1.6, 0.0512) [navy]
+polygon (2.6, 0) (3.4, 0) (3.4, 0.2048) (2.6, 0.2048) [navy]
+polygon (3.6, 0) (4.4, 0) (4.4, 0.4096) (3.6, 0.4096) [navy]
+polygon (4.6, 0) (5.4, 0) (5.4, 0.3277) (4.6, 0.3277) [navy]
+[/graph]
+
+[graph]
+size: 0.9in
+x: -1 to 6
+y: 0 to 0.5
+xstep: 1
+ystep: 0.1
+xlabel: $k$
+ylabel: none
+text (0.9, 0.44) B)
+polygon (-0.4, 0) (0.4, 0) (0.4, 0.03125) (-0.4, 0.03125) [navy]
+polygon (0.6, 0) (1.4, 0) (1.4, 0.15625) (0.6, 0.15625) [navy]
+polygon (1.6, 0) (2.4, 0) (2.4, 0.3125) (1.6, 0.3125) [navy]
+polygon (2.6, 0) (3.4, 0) (3.4, 0.3125) (2.6, 0.3125) [navy]
+polygon (3.6, 0) (4.4, 0) (4.4, 0.15625) (3.6, 0.15625) [navy]
+polygon (4.6, 0) (5.4, 0) (5.4, 0.03125) (4.6, 0.03125) [navy]
+[/graph]
+
+Answer Key
+
+4. (a) (i) **Yes**: $n = 10$ fixed, six or not, independent, $p = \tfrac{1}{6}$ each roll. (ii) **No**: without replacement the bag changes after each draw, so the probability of a red changes ($\tfrac{4}{10}$ on the first draw, then $\tfrac{3}{9}$ or $\tfrac{4}{9}$) — the trials are dependent. (iii) **No**: the number of trials is not fixed in advance.
+  (b) $P(4) = {}_5C_4 (0.6)^4 (0.4)^1 = 5 \cdot 0.1296 \cdot 0.4 = 0.2592$.
+  (c) $n = 4$, $p = \tfrac{1}{3}$: $P(0) = (\tfrac{2}{3})^4 = \tfrac{16}{81}$; $P(1) = 4 \cdot \tfrac{1}{3} \cdot (\tfrac{2}{3})^3 = \tfrac{32}{81}$; $P(2) = 6 \cdot (\tfrac{1}{3})^2 (\tfrac{2}{3})^2 = \tfrac{24}{81}$; $P(3) = 4 \cdot (\tfrac{1}{3})^3 \cdot \tfrac{2}{3} = \tfrac{8}{81}$; $P(4) = (\tfrac{1}{3})^4 = \tfrac{1}{81}$. Sum: $\tfrac{16 + 32 + 24 + 8 + 1}{81} = \tfrac{81}{81} = 1$ ✓
+  (d) $P(x \ge 2) = \tfrac{24 + 8 + 1}{81} = \tfrac{33}{81} = \tfrac{11}{27}$; $P(x \le 1) = \tfrac{16 + 32}{81} = \tfrac{48}{81} = \tfrac{16}{27}$. Check: $\tfrac{11}{27} + \tfrac{16}{27} = 1$ ✓
+  (e) Success $=$ a seed fails, $n = 8$, $p = 0.2$, $k = 2$: $_8C_2 (0.2)^2 (0.8)^6 = 28 \cdot 0.04 \cdot 0.262144 = 0.2936$.
+  (f) $P(x \ge 1) = 1 - P(0) = 1 - 0.8^8 = 1 - 0.1678 = 0.8322$.
+  (g) $n = 6$, $p = \tfrac{1}{2}$. At least 5 means 5 or 6: $_6C_5 (\tfrac{1}{2})^6 + {}_6C_6 (\tfrac{1}{2})^6 = \tfrac{6 + 1}{64} = \tfrac{7}{64} \approx 0.1094$.
+  (h) Graph B is symmetric about $k = 2.5$, which happens only when $p = 0.5$ — so **B has $p = 0.5$** ($P(k) = {}_5C_k / 32$). Graph A piles its probability at $k = 4$ and $5$ and tails off to the left, the shape of $p > 0.5$ — so **A has $p = 0.8$**; its tallest bar, $k = 4$, matches $E(x) = 5(0.8) = 4$.

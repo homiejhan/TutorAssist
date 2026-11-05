@@ -1,0 +1,87 @@
+A1.12.4 — Completing the Square
+Algebra I · Unit 12: Solving Quadratic Equations · Holt-A1 §8-8 · Foerster-AT §5-2 · Jacobs-EA Ch. 13 L. 6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.12.4, map: algebra-1, unit: 12, title: Completing the Square, sources: Holt-A1 §8-8 (pp. 575–579); Foerster-AT §5-2 (pp. 176–178); Jacobs-EA Ch. 13 L. 6, standards: SAT S7 Nonlinear equations in one variable; TEKS A.8A, prereqs: A1.12.3; A1.9.5; A1.11.4, next: A1.12.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **perfect-square trinomial** is a trinomial that is the square of a binomial: $x^2 + 6x + 9 = (x + 3)^2$ and $x^2 - 8x + 16 = (x - 4)^2$ (A1.9.5). In each one the constant term is the square of half the coefficient of the $x$-term: $\left(\tfrac{6}{2}\right)^2 = 9$ and $\left(\tfrac{-8}{2}\right)^2 = 16$. **Completing the square** means adding the right constant to an expression $x^2 + bx$ so that it becomes a perfect-square trinomial. **Vertex form** of a quadratic function is $y = a(x - h)^2 + k$, with vertex $(h, k)$ (A1.11.4); Foerster writes it $y - k = a(x - h)^2$.
+[/box]
+
+[box: Key idea]
+$x^2 + bx$ is not a perfect square, but it is one short of being one. Since $\left(x + \tfrac{b}{2}\right)^2 = x^2 + bx + \left(\tfrac{b}{2}\right)^2$, **to complete the square of $x^2 + bx$, add $\left(\dfrac{b}{2}\right)^2$**: half the $x$-coefficient, squared. Then the trinomial factors as $\left(x + \tfrac{b}{2}\right)^2$. That makes *every* quadratic equation solvable by the square-root method of A1.12.3. Holt's six steps:
+(1) **Write the equation as $x^2 + bx = c$** — constant on the right; if $a \ne 1$, first divide every term by $a$.
+(2) **Find $\left(\dfrac{b}{2}\right)^2$.**
+(3) **Add it to both sides** — that completes the square and keeps the equation balanced.
+(4) **Factor** the perfect-square trinomial: $\left(x + \tfrac{b}{2}\right)^2 = $ number.
+(5) **Take the square root of both sides**, with $\pm$. A negative right side means **no real solution**.
+(6) **Write two equations** (plus and minus) and solve each; write irrational answers in simple radical form, as $h \pm \sqrt{k}$.
+**The same move rewrites a function in vertex form.** For $y = x^2 + bx + c$: move $c$ across ($y - c = x^2 + bx$), add $\left(\tfrac{b}{2}\right)^2$ to both sides, factor, and solve for $y$: $y = \left(x + \tfrac{b}{2}\right)^2 + k$. When $a \ne 1$, factor $a$ out of the $x$-terms first — $y - c = a(x^2 + \tfrac{b}{a}x)$ — and remember that adding a number *inside* the parentheses adds $a$ times it to the other side (Foerster's method). The vertex is then read off as $(h, k)$.
+[/box]
+
+[box gold: Add it to both sides]
+Completing the square changes the expression, so it must be done to *both* sides of an equation: $x^2 + 14x = 15$ becomes $x^2 + 14x + 49 = 15 + 49$. Forgetting the $+49$ on the right breaks the equation.
+[/box]
+
+[box gray: Connections]
+Builds on A1.12.3 Solving Quadratic Equations by Using Square Roots, A1.9.5 Factoring Special Products (perfect-square trinomials) and A1.11.4 Transforming Quadratic Functions (vertex form). Leads to A1.12.5 The Quadratic Formula, which is completing the square done once and for all on $ax^2 + bx + c = 0$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (completing the square).** Complete the square to form a perfect-square trinomial, then factor it: (i) $x^2 + 12x + \underline{\quad}$; (ii) $x^2 - 7x + \underline{\quad}$.
+- **(i) Identify $b$ and halve it:** $b = 12$, $\tfrac{12}{2} = 6$, $6^2 = 36$. So $x^2 + 12x + 36 = (x + 6)^2$.
+- **(ii)** $b = -7$, $\tfrac{-7}{2} = -\tfrac{7}{2}$, $\left(-\tfrac{7}{2}\right)^2 = \tfrac{49}{4}$. So $x^2 - 7x + \tfrac{49}{4} = \left(x - \tfrac{7}{2}\right)^2$.
+- **Check:** $(x + 6)^2 = x^2 + 12x + 36$ ✓; $\left(x - \tfrac{7}{2}\right)^2 = x^2 - 7x + \tfrac{49}{4}$ ✓.
+
+**Example B ($x^2 + bx = c$).** Solve by completing the square: (i) $x^2 + 6x = 16$; (ii) $x^2 - 4x - 3 = 0$.
+- **(i) Steps 1–3:** $b = 6$, $\left(\tfrac{6}{2}\right)^2 = 9$; add $9$ to both sides: $x^2 + 6x + 9 = 25$.
+- **(i) Steps 4–6:** $(x + 3)^2 = 25$; $x + 3 = \pm 5$; $x = 2$ or $x = -8$. Check: $4 + 12 = 16$ ✓, $64 - 48 = 16$ ✓.
+- **(ii) Step 1:** $x^2 - 4x = 3$. **Steps 2–4:** $\left(\tfrac{-4}{2}\right)^2 = 4$; $x^2 - 4x + 4 = 7$; $(x - 2)^2 = 7$.
+- **(ii) Steps 5–6:** $x - 2 = \pm\sqrt{7}$, so $x = 2 + \sqrt{7}$ or $x = 2 - \sqrt{7}$ — written together, $2 \pm \sqrt{7}$ ($\approx 4.65$ and $-0.65$).
+- **Check:** $(2 + \sqrt{7})^2 - 4(2 + \sqrt{7}) - 3 = (11 + 4\sqrt{7}) - 8 - 4\sqrt{7} - 3 = 0$ ✓.
+
+**Example C ($a \ne 1$).** Solve by completing the square: (i) $2x^2 + 8x - 10 = 0$; (ii) $3x^2 - 12x + 15 = 0$.
+- **(i) Divide by $a = 2$:** $x^2 + 4x - 5 = 0$, so $x^2 + 4x = 5$. **Complete:** $\left(\tfrac{4}{2}\right)^2 = 4$; $x^2 + 4x + 4 = 9$; $(x + 2)^2 = 9$.
+- **(i) Solve:** $x + 2 = \pm 3$, so $x = 1$ or $x = -5$. Check: $2 + 8 - 10 = 0$ ✓; $50 - 40 - 10 = 0$ ✓.
+- **(ii) Divide by $3$:** $x^2 - 4x + 5 = 0$, so $x^2 - 4x = -5$. **Complete:** $x^2 - 4x + 4 = -5 + 4$; $(x - 2)^2 = -1$.
+- **(ii) Conclude:** no real number has square $-1$, so the equation has **no real solution**. (Its graph, $y = 3x^2 - 12x + 15$, has vertex $(2, 3)$ above the $x$-axis and opens upward ✓.)
+
+**Example D (vertex form).** Write in vertex form and give the vertex: (i) $y = x^2 + 8x + 3$; (ii) $y = 2x^2 - 12x + 7$.
+- **(i) Make room and complete:** $y - 3 = x^2 + 8x$; add $\left(\tfrac{8}{2}\right)^2 = 16$ to both sides: $y - 3 + 16 = (x + 4)^2$, so $y = (x + 4)^2 - 13$. Vertex $(-4, -13)$.
+- **(ii) Factor out $a$ first:** $y - 7 = 2(x^2 - 6x)$. Completing $x^2 - 6x$ needs $+9$ *inside*, which adds $2 \cdot 9 = 18$ to the left: $y - 7 + 18 = 2(x - 3)^2$, so $y = 2(x - 3)^2 - 11$. Vertex $(3, -11)$.
+- **Check:** (i) $-\tfrac{b}{2a} = -4$ and $16 - 32 + 3 = -13$ ✓. (ii) expanding: $2(x^2 - 6x + 9) - 11 = 2x^2 - 12x + 7$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding $\left(\tfrac{b}{2}\right)^2$ to one side only.** The square is completed on both sides of an equation (or balanced on the other side of a function). $x^2 + 6x = 16$ becomes $x^2 + 6x + 9 = 25$, not $= 16$.
+- **Using $b^2$ or $\tfrac{b}{2}$ instead of $\left(\tfrac{b}{2}\right)^2$.** For $x^2 - 7x$ the number is $\left(-\tfrac{7}{2}\right)^2 = \tfrac{49}{4}$ — fractions are normal when $b$ is odd.
+- **Completing the square while $a \ne 1$.** $2x^2 + 8x$ is not completed by adding $16$. Divide the equation by $a$ (or factor $a$ out of the $x$-terms) first.
+- **Forgetting the $\pm$ at the square-root step.** $(x + 3)^2 = 25$ gives $x + 3 = 5$ *and* $x + 3 = -5$.
+- **Mis-signing $h$ in vertex form.** $y = (x + 4)^2 - 13$ has vertex $(-4, -13)$: the $x$-coordinate is the value that makes the parentheses zero.
+[/box]
+
+Section 4. **Practice**
+
+Solve (b)–(f) by completing the square; give exact answers.
+(a) Complete the square and factor: (i) $x^2 + 16x + \underline{\quad}$; (ii) $x^2 - 3x + \underline{\quad}$.
+(b) $x^2 + 10x = 24$
+(c) $x^2 - 6x + 1 = 0$
+(d) $2x^2 - 4x - 16 = 0$
+(e) $4x^2 + 8x - 1 = 0$
+(f) $x^2 + 2x + 6 = 0$
+(g) Write in vertex form and give the vertex: (i) $y = x^2 - 10x + 18$; (ii) $y = 3x^2 + 6x - 2$.
+(h) A rectangular deck has area $120$ ft², and its length is $2$ ft more than its width. Find its dimensions by completing the square.
+
+Answer Key
+
+4. (a) (i) $\left(\tfrac{16}{2}\right)^2 = 64$: $x^2 + 16x + 64 = (x + 8)^2$. (ii) $\left(-\tfrac{3}{2}\right)^2 = \tfrac{9}{4}$: $x^2 - 3x + \tfrac{9}{4} = \left(x - \tfrac{3}{2}\right)^2$.
+  (b) Add $\left(\tfrac{10}{2}\right)^2 = 25$: $x^2 + 10x + 25 = 49$; $(x + 5)^2 = 49$; $x + 5 = \pm 7$; $x = 2$ or $x = -12$. Check: $4 + 20 = 24$ ✓, $144 - 120 = 24$ ✓. **Solutions:** $2$, $-12$
+  (c) $x^2 - 6x = -1$; add $9$: $(x - 3)^2 = 8$; $x - 3 = \pm\sqrt{8} = \pm 2\sqrt{2}$. **Solutions:** $3 \pm 2\sqrt{2}$. Check: $(3 + 2\sqrt{2})^2 - 6(3 + 2\sqrt{2}) + 1 = 17 + 12\sqrt{2} - 18 - 12\sqrt{2} + 1 = 0$ ✓
+  (d) Divide by $2$: $x^2 - 2x - 8 = 0$, so $x^2 - 2x = 8$; add $1$: $(x - 1)^2 = 9$; $x - 1 = \pm 3$; $x = 4$ or $x = -2$. Check: $32 - 16 - 16 = 0$ ✓, $8 + 8 - 16 = 0$ ✓. **Solutions:** $4$, $-2$
+  (e) Divide by $4$: $x^2 + 2x - \tfrac{1}{4} = 0$, so $x^2 + 2x = \tfrac{1}{4}$; add $1$: $(x + 1)^2 = \tfrac{5}{4}$; $x + 1 = \pm\dfrac{\sqrt{5}}{2}$. **Solutions:** $-1 \pm \dfrac{\sqrt{5}}{2}$ (about $0.12$ and $-2.12$). Check: $4(0.118)^2 + 8(0.118) - 1 \approx 0.056 + 0.944 - 1 = 0$ ✓
+  (f) $x^2 + 2x = -6$; add $1$: $(x + 1)^2 = -5$. A square is never negative. **No real solution.**
+  (g) (i) $y - 18 = x^2 - 10x$; add $25$: $y + 7 = (x - 5)^2$, so $y = (x - 5)^2 - 7$; vertex $(5, -7)$. (ii) $y + 2 = 3(x^2 + 2x)$; completing needs $+1$ inside, $+3$ on the left: $y + 5 = 3(x + 1)^2$, so $y = 3(x + 1)^2 - 5$; vertex $(-1, -5)$. Check: $3(x^2 + 2x + 1) - 5 = 3x^2 + 6x - 2$ ✓
+  (h) Width $w$, length $w + 2$: $w(w + 2) = 120$, so $w^2 + 2w = 120$; add $1$: $(w + 1)^2 = 121$; $w + 1 = \pm 11$; $w = 10$ or $w = -12$. Discard the negative. **Answer:** $10$ ft by $12$ ft. Check: $10 \cdot 12 = 120$ ✓

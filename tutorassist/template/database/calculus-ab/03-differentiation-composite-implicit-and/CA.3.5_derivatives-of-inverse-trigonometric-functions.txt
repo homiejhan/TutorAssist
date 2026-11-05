@@ -1,0 +1,86 @@
+CA.3.5 — Derivatives of Inverse Trigonometric Functions
+Calculus AB · Unit 3: Differentiation: Composite, Implicit and Inverse Functions · Demana-Calc §4.3 · Stewart-ET §3.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.3.5, map: calculus-ab, unit: 3, title: Derivatives of Inverse Trigonometric Functions, sources: Demana-Calc §4.3 (pp. 170–176); Stewart-ET §3.6 (pp. 222–223), standards: AP Calculus AB CED 3.4 Differentiating Inverse Trigonometric Functions, prereqs: CA.3.4; PC.4.10, next: CA.3.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Each **inverse trigonometric function** undoes a trig function whose domain has been restricted so that it is one-to-one. $y = \sin^{-1} x$ (also written $\arcsin x$) means $\sin y = x$ with $-\tfrac{\pi}{2} \le y \le \tfrac{\pi}{2}$; its domain is $-1 \le x \le 1$.
+$\cos^{-1} x$ has range $[0, \pi]$; $\tan^{-1} x$ is defined for every real $x$ and has range $\left(-\tfrac{\pi}{2}, \tfrac{\pi}{2}\right)$; $\sec^{-1} x$ is defined for $|x| \ge 1$, with range $\left[0, \tfrac{\pi}{2}\right) \cup \left(\tfrac{\pi}{2}, \pi\right]$ (Demana).
+The **inverse cofunctions** are $\cos^{-1}$, $\cot^{-1}$ and $\csc^{-1}$.
+The $-1$ means *inverse*, not reciprocal: $\sin^{-1} x \ne \dfrac{1}{\sin x}$ (that is $\csc x$).
+[/box]
+
+[box: Key idea]
+Each formula comes from CA.3.4's idea, carried out by implicit differentiation. For the arcsine (Demana):
+(1) $y = \sin^{-1} x$ means $\sin y = x$.
+(2) Differentiate both sides: $\cos y\,\dfrac{dy}{dx} = 1$, so $\dfrac{dy}{dx} = \dfrac{1}{\cos y}$.
+(3) On $-\tfrac{\pi}{2} < y < \tfrac{\pi}{2}$, $\cos y > 0$, so $\cos y = \sqrt{1 - \sin^2 y} = \sqrt{1 - x^2}$.
+The same steps with $\tan y = x$ and $\sec^2 y = 1 + \tan^2 y$ give the arctangent. With an inside function $u$ (Chain Rule), the six formulas are:
+  $$\frac{d}{dx}\sin^{-1} u = \frac{1}{\sqrt{1 - u^2}}\,\frac{du}{dx} \qquad \frac{d}{dx}\cos^{-1} u = -\frac{1}{\sqrt{1 - u^2}}\,\frac{du}{dx} \qquad (|u| < 1)$$
+  $$\frac{d}{dx}\tan^{-1} u = \frac{1}{1 + u^2}\,\frac{du}{dx} \qquad \frac{d}{dx}\cot^{-1} u = -\frac{1}{1 + u^2}\,\frac{du}{dx}$$
+  $$\frac{d}{dx}\sec^{-1} u = \frac{1}{|u|\sqrt{u^2 - 1}}\,\frac{du}{dx} \qquad \frac{d}{dx}\csc^{-1} u = -\frac{1}{|u|\sqrt{u^2 - 1}}\,\frac{du}{dx} \qquad (|u| > 1)$$
+The right-hand column needs no new work. Demana's **inverse function–inverse cofunction identities** $\cos^{-1} x = \tfrac{\pi}{2} - \sin^{-1} x$, $\cot^{-1} x = \tfrac{\pi}{2} - \tan^{-1} x$ and $\csc^{-1} x = \tfrac{\pi}{2} - \sec^{-1} x$ show that each cofunction's derivative is the negative of its partner's.
+[/box]
+
+[box gold: Three things to carry: the minus, the square of the inside, the $|u|$]
+The "co" functions get a minus sign. The radical holds $1 - u^2$, the square of the whole inside ($\sin^{-1} 4x$ gives $1 - 16x^2$). The arcsecant has $|u|$, because the slope of $y = \sec^{-1} x$ is positive on both branches.
+[/box]
+
+[box gray: Connections]
+Builds on CA.3.4 Derivatives of Inverse Functions and PC.4.10 Inverse Trigonometric Functions.
+Leads to CA.3.6 Choosing a Differentiation Strategy, and to CA.6.8 and CA.6.12, where $\displaystyle\int \frac{dx}{1 + x^2} = \tan^{-1} x + C$ and $\displaystyle\int \frac{dx}{\sqrt{1 - x^2}} = \sin^{-1} x + C$ are read backward from these formulas.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (arcsine with an inside function).** Differentiate $y = \sin^{-1}(4x)$, and say where the derivative exists.
+- **Formula with $u = 4x$:** $\dfrac{dy}{dx} = \dfrac{1}{\sqrt{1 - (4x)^2}} \cdot 4 = \dfrac{4}{\sqrt{1 - 16x^2}}$
+- **Where:** we need $|4x| < 1$, so $-\tfrac{1}{4} < x < \tfrac{1}{4}$. At $x = \pm\tfrac{1}{4}$ the graph has vertical tangents.
+- **Check (implicitly, from the definition):** $\sin y = 4x$ gives $\cos y \cdot y' = 4$, and $\cos y = \sqrt{1 - \sin^2 y} = \sqrt{1 - 16x^2}$, so $y' = \dfrac{4}{\sqrt{1 - 16x^2}}$ ✓
+
+**Example B (arctangent and a tangent line).** Find the line tangent to $f(x) = \tan^{-1}(x^2)$ at $x = 1$.
+- **Point:** $f(1) = \tan^{-1} 1 = \tfrac{\pi}{4}$
+- **Slope:** $f'(x) = \dfrac{1}{1 + (x^2)^2} \cdot 2x = \dfrac{2x}{1 + x^4}$, so $f'(1) = \dfrac{2}{2} = 1$.
+- **Tangent:** $y - \tfrac{\pi}{4} = 1(x - 1)$, or $y = x - 1 + \tfrac{\pi}{4}$.
+- **Check (numerical derivative):** $\dfrac{f(1.001) - f(0.999)}{0.002} \approx 1.0000$ ✓
+
+**Example C (arcsecant and its absolute value).** Find $\dfrac{dy}{dx}$ for $y = \sec^{-1}(2x)$ when $x > \tfrac{1}{2}$, and its value at $x = 1$.
+- **Formula with $u = 2x$:** $\dfrac{dy}{dx} = \dfrac{1}{|2x|\sqrt{4x^2 - 1}} \cdot 2$. For $x > \tfrac{1}{2}$, $|2x| = 2x$, so $\dfrac{dy}{dx} = \dfrac{1}{x\sqrt{4x^2 - 1}}$.
+- **At $x = 1$:** $\dfrac{1}{1 \cdot \sqrt{3}} = \dfrac{\sqrt{3}}{3} \approx 0.577$
+- **Check (Demana's calculator identity $\sec^{-1} u = \cos^{-1}(1/u)$):** $y = \cos^{-1}\!\left(\tfrac{1}{2x}\right)$, so
+  $$y' = -\frac{1}{\sqrt{1 - \tfrac{1}{4x^2}}} \cdot \left(-\frac{1}{2x^2}\right), \quad y'(1) = \frac{1}{\sqrt{3/4}} \cdot \frac{1}{2} = \frac{1}{\sqrt{3}} \checkmark$$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading $\sin^{-1}$ as a reciprocal.** $\dfrac{d}{dx}\sin^{-1} x$ is $\dfrac{1}{\sqrt{1 - x^2}}$, not $\dfrac{d}{dx}\dfrac{1}{\sin x} = -\csc x \cot x$.
+- **Dropping the minus on a cofunction.** $\dfrac{d}{dx}\cos^{-1} x = -\dfrac{1}{\sqrt{1 - x^2}}$; the same for $\cot^{-1}$ and $\csc^{-1}$.
+- **Squaring $x$ instead of the inside.** $\dfrac{d}{dx}\tan^{-1}(5x) = \dfrac{5}{1 + 25x^2}$, not $\dfrac{5}{1 + x^2}$ — and don't forget the factor $5$.
+- **Losing the absolute value.** $\dfrac{d}{dx}\sec^{-1} u$ has $|u|$ in the denominator. (Stewart defines $\sec^{-1}$ with a different range and writes $\dfrac{1}{x\sqrt{x^2 - 1}}$; with Demana's range, which we use, the $|u|$ is needed.)
+- **Ignoring the domain.** $\sin^{-1}u$ and $\cos^{-1}u$ are differentiable only for $|u| < 1$, and $\sec^{-1}u$ only for $|u| > 1$.
+[/box]
+
+Section 4. **Practice**
+
+Differentiate, or answer the question.
+(a) $y = \sin^{-1}\!\left(\dfrac{x}{3}\right)$, for $|x| < 3$
+(b) $y = \tan^{-1}(5x)$
+(c) $y = \cos^{-1}(x^3)$
+(d) $y = \cot^{-1}\!\left(\sqrt{x}\right)$, for $x > 0$
+(e) $y = x^2 \tan^{-1} x$
+(f) $y = \sec^{-1}(x^2)$, for $x > 1$
+(g) Find the equation of the line tangent to $y = \sin^{-1}\!\left(\dfrac{x}{2}\right)$ at $x = 1$.
+(h) A security camera stands 20 feet from a straight path. When a jogger is $s$ feet past the point of the path closest to the camera, the camera turns through the angle $\theta = \tan^{-1}\!\left(\dfrac{s}{20}\right)$ radians. Find $\dfrac{d\theta}{ds}$ when $s = 20$, with units, and explain what it means.
+
+Answer Key
+
+4. (a) $u = \tfrac{x}{3}$: $y' = \dfrac{1}{\sqrt{1 - x^2/9}} \cdot \dfrac{1}{3} = \dfrac{1}{3\sqrt{(9 - x^2)/9}} = \dfrac{1}{\sqrt{9 - x^2}}$. **Answer:** $\dfrac{1}{\sqrt{9 - x^2}}$
+  (b) $y' = \dfrac{1}{1 + (5x)^2} \cdot 5$. **Answer:** $\dfrac{5}{1 + 25x^2}$
+  (c) $y' = -\dfrac{1}{\sqrt{1 - (x^3)^2}} \cdot 3x^2$. **Answer:** $-\dfrac{3x^2}{\sqrt{1 - x^6}}$
+  (d) $y' = -\dfrac{1}{1 + (\sqrt{x})^2} \cdot \dfrac{1}{2\sqrt{x}}$. **Answer:** $-\dfrac{1}{2\sqrt{x}\,(1 + x)}$
+  (e) Product Rule: $y' = 2x \tan^{-1} x + x^2 \cdot \dfrac{1}{1 + x^2}$. **Answer:** $2x\tan^{-1} x + \dfrac{x^2}{1 + x^2}$
+  (f) $u = x^2 > 1$, so $|u| = x^2$: $y' = \dfrac{1}{x^2\sqrt{x^4 - 1}} \cdot 2x$. **Answer:** $\dfrac{2}{x\sqrt{x^4 - 1}}$
+  (g) Point: $\sin^{-1}\tfrac{1}{2} = \tfrac{\pi}{6}$. Slope: $y' = \dfrac{1}{\sqrt{1 - x^2/4}} \cdot \dfrac{1}{2} = \dfrac{1}{\sqrt{4 - x^2}}$, which is $\dfrac{1}{\sqrt{3}}$ at $x = 1$. **Answer:** $y - \dfrac{\pi}{6} = \dfrac{1}{\sqrt{3}}(x - 1)$
+  (h) $\dfrac{d\theta}{ds} = \dfrac{1}{1 + (s/20)^2} \cdot \dfrac{1}{20} = \dfrac{20}{400 + s^2}$. At $s = 20$: $\dfrac{20}{800} = \dfrac{1}{40}$. **Answer:** $\tfrac{1}{40}$ radian per foot: when the jogger is 20 feet past the closest point, the camera turns about $0.025$ radian for each additional foot the jogger runs.

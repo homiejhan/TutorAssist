@@ -1,0 +1,130 @@
+CA.11.16 — Simpson's Rule and Error Bounds
+Calculus BC · Unit 11: Beyond AP · Demana-Calc §6.5 · Stewart-ET §7.7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.11.16, map: calculus-bc, unit: 11, title: Simpson's Rule and Error Bounds, sources: Demana-Calc §6.5 (pp. 313–315); Stewart-ET §7.7 (pp. 529–538), standards: —, prereqs: CA.6.3, next: CA.11.17, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+To approximate $\int_a^b f(x)\,dx$, split $[a, b]$ into $n$ **subintervals** of equal width $h = \Delta x = \dfrac{b - a}{n}$ with endpoints $x_i = a + ih$, and write $y_i = f(x_i)$.
+The **Midpoint Rule** $M_n$ uses rectangles whose heights are $f$ at the midpoints $\bar{x}_i$ of the subintervals; the **Trapezoidal Rule** $T_n$ (CA.6.3) uses trapezoids.
+**Simpson's Rule** $S_n$ ($n$ must be **even**) fits a parabola through each three consecutive points.
+The **error** of an approximation is the amount you must add to it to get the exact value (Stewart): $E_T = \int_a^b f(x)\,dx - T_n$, and likewise $E_M$ and $E_S$.
+An **error bound** is a number the size of the error is guaranteed not to exceed. It uses a number $K$ that is at least as large as every value of $|f''(x)|$ (or $|f^{(4)}(x)|$) on $[a, b]$ (Demana calls this maximum $M_{f''}$ or $M_{f^{(4)}}$).
+[/box]
+
+[box: Key idea]
+**Parabolas instead of lines.** The area under the parabola through $(-h, y_0)$, $(0, y_1)$, $(h, y_2)$ is exactly $\dfrac{h}{3}(y_0 + 4y_1 + y_2)$ (Demana's Exploration 1). Applying this to each pair of subintervals and adding gives
+  $$S_n = \frac{h}{3}\left(y_0 + 4y_1 + 2y_2 + 4y_3 + \cdots + 2y_{n-2} + 4y_{n-1} + y_n\right)$$
+The coefficients run $1, 4, 2, 4, 2, \ldots, 4, 1$. For comparison,
+  $$M_n = h\left[f(\bar{x}_1) + \cdots + f(\bar{x}_n)\right] \qquad T_n = \frac{h}{2}\left(y_0 + 2y_1 + \cdots + 2y_{n-1} + y_n\right)$$
+**Error Bounds** (Stewart's (3) and (4)).
+(1) If $|f''(x)| \le K$ for $a \le x \le b$, then
+  $$|E_T| \le \frac{K(b - a)^3}{12n^2} \qquad |E_M| \le \frac{K(b - a)^3}{24n^2}$$
+(2) If $|f^{(4)}(x)| \le K$ for $a \le x \le b$, then
+  $$|E_S| \le \frac{K(b - a)^5}{180n^4}$$
+Demana writes the same bounds with $h$: $|E_T| \le \dfrac{b - a}{12}h^2 M_{f''}$ and $|E_S| \le \dfrac{b - a}{180}h^4 M_{f^{(4)}}$.
+**To choose $n$ for a required accuracy:** (a) find $K$ from the derivative; (b) set the bound less than the tolerance; (c) solve for $n$ and round **up** (to an even number for Simpson's Rule).
+[/box]
+
+The curve $y = 2 + \sin x$ on $[0, 4]$ with $n = 2$: Simpson's Rule replaces it by the dashed parabola through the three marked points and takes the area under the parabola.
+
+[graph]
+x: -0.5 to 4.5
+y: -0.5 to 3.5
+size: small
+y = 2 + sin(x) for 0 <= x <= 4 [label: $f$]
+y = -0.32193x^2 + 1.09851x + 2 for 0 <= x <= 4 [red, dashed]
+points (0, 2) (2, 2.9093) (4, 1.2432)
+[/graph]
+
+[box gold: Simpson needs an even $n$ and the weights $1, 4, 2, \ldots, 4, 1$]
+The first and last values get weight $1$; the odd-numbered points get $4$; the even-numbered interior points get $2$. With an odd $n$ the parabolas cannot pair up the strips, so Simpson's Rule does not apply.
+[/box]
+
+[box gray: Connections]
+Builds on CA.6.3 The Trapezoidal Rule (and the Riemann sums of CA.6.2).
+Leads to CA.11.17 Comparison Test for Improper Integrals; Simpson's Rule also estimates integrals with no elementary antiderivative, such as the surface areas of CA.11.11 and the normal probabilities of CA.11.12, and integrals of measured data.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (Simpson's Rule with a formula).** Use Simpson's Rule with $n = 4$ to approximate $\displaystyle\int_0^1 \frac{dx}{1 + x^2}$, whose exact value is $\tan^{-1}1 = \dfrac{\pi}{4}$.
+- **Grid:** $h = \tfrac{1 - 0}{4} = 0.25$; the points are $0, 0.25, 0.5, 0.75, 1$.
+- **Values:** $y_0 = 1$, $y_1 = \tfrac{16}{17} \approx 0.941176$, $y_2 = 0.8$, $y_3 = 0.64$, $y_4 = 0.5$.
+- **Apply the rule:**
+  $$S_4 = \frac{0.25}{3}\left[1 + 4(0.941176) + 2(0.8) + 4(0.64) + 0.5\right] \approx 0.785392$$
+- **Check:** $\tfrac{\pi}{4} \approx 0.785398$, so $|E_S| \approx 0.000006$. With the same five points the Trapezoidal Rule gives $T_4 \approx 0.782794$, an error of $0.0026$ — about $400$ times larger.
+
+**Example B (choosing $n$ for each rule).** How large must $n$ be to guarantee that $T_n$, $M_n$ and $S_n$ approximate $\displaystyle\int_1^3 \ln x\,dx$ to within $0.001$?
+- **Second derivative:** $f''(x) = -\dfrac{1}{x^2}$, so $|f''(x)| \le 1$ on $[1, 3]$ (largest at $x = 1$). Take $K = 1$, $b - a = 2$.
+- **Trapezoidal:** $\dfrac{1(2)^3}{12n^2} < 0.001 \Rightarrow n^2 > \dfrac{8}{0.012} \approx 666.7 \Rightarrow n > 25.8$, so $n = 26$.
+- **Midpoint:** $\dfrac{8}{24n^2} < 0.001 \Rightarrow n^2 > 333.3 \Rightarrow n > 18.3$, so $n = 19$.
+- **Simpson:** $f^{(4)}(x) = -\dfrac{6}{x^4}$, so $K = 6$: $\dfrac{6(2)^5}{180n^4} < 0.001 \Rightarrow n^4 > \dfrac{192}{0.18} \approx 1066.7 \Rightarrow n > 5.7$, so $n = 6$ (even).
+- **Check:** $n = 6$ gives the bound $\dfrac{192}{180(1296)} \approx 0.00082 < 0.001$ ✓, while $n = 4$ gives $\dfrac{192}{180(256)} \approx 0.0042$, too big ✓.
+
+**Example C (Simpson's Rule with data).** A car's speedometer is read every $2$ seconds. Estimate the distance it travels in the $12$ seconds.
+
+| $t$ (s) | $0$ | $2$ | $4$ | $6$ | $8$ | $10$ | $12$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $v$ (m/s) | $0$ | $9$ | $16$ | $21$ | $24$ | $25$ | $24$ |
+
+- **Set up:** distance $= \int_0^{12} v(t)\,dt$; here $n = 6$ (even) and $h = 2$.
+- **Apply the rule:**
+  $$S_6 = \frac{2}{3}\left[0 + 4(9) + 2(16) + 4(21) + 2(24) + 4(25) + 24\right] = \frac{2}{3}(324) = 216$$
+- **Answer:** about $216$ m.
+- **Check:** the car's speed never exceeds $25$ m/s, so in $12$ s it goes at most $300$ m; it starts from rest, so well under $300$ is right. The Trapezoidal Rule gives $2(9 + 16 + 21 + 24 + 25) + 24 = 214$ m, close to $216$ ✓.
+
+**Example D (a bound versus the actual error).** Use $S_4$ to approximate $\displaystyle\int_0^2 e^{x/2}\,dx$, bound the error, and compare with the exact value.
+- **Approximate:** $h = 0.5$; $y_i = 1, 1.284025, 1.648721, 2.117000, 2.718282$:
+  $$S_4 = \frac{0.5}{3}\left[1 + 4(1.284025) + 2(1.648721) + 4(2.117000) + 2.718282\right] \approx 3.436638$$
+- **Bound:** $f^{(4)}(x) = \tfrac{1}{16}e^{x/2}$ is increasing, so $K = \tfrac{e}{16}$ on $[0, 2]$:
+  $$|E_S| \le \frac{(e/16)(2)^5}{180(4)^4} = \frac{e}{23{,}040} \approx 0.000118$$
+- **Check:** the exact value is $2(e - 1) \approx 3.436564$, so the actual error is $|3.436564 - 3.436638| \approx 0.000074$, below the bound ✓. The bound is a worst case; the true error is often smaller.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using an odd $n$ or the wrong weights in Simpson's Rule.** $n$ must be even, and the pattern is $1, 4, 2, 4, \ldots, 2, 4, 1$: the two end values get $1$ and their neighbors get $4$.
+- **Using $h$ instead of $\tfrac{h}{3}$ (or $\tfrac{h}{2}$).** Simpson's Rule multiplies by $\tfrac{h}{3}$; the Trapezoidal Rule by $\tfrac{h}{2}$.
+- **Taking $K$ from the wrong derivative.** The Trapezoidal and Midpoint bounds use $f''$; Simpson's bound uses $f^{(4)}$. $K$ must bound the *absolute value* over the *whole* interval, so look for its largest size, not its value at one point.
+- **Rounding $n$ down.** If the inequality says $n > 25.8$, then $n = 25$ does not guarantee the accuracy; use $26$ (and for Simpson the next even number).
+- **Treating the bound as the error.** The bound guarantees $|E| \le$ bound; the actual error is usually smaller (Example D).
+[/box]
+
+Section 4. **Practice**
+
+Round approximations to six decimal places.
+(a) Use Simpson's Rule with $n = 4$ to approximate $\displaystyle\int_0^2 \sqrt{1 + x^3}\,dx$.
+(b) Use $S_4$ to approximate $\displaystyle\int_0^{\pi} \sin x\,dx$. Find the actual error and the error bound from the formula.
+(c) How large must $n$ be to guarantee that $T_n$, $M_n$ and $S_n$ approximate $\displaystyle\int_0^1 e^x\,dx$ to within $0.0001$?
+(d) Water flows into a tank at the rates in the table. Use Simpson's Rule to estimate the total amount that flows in during the $30$ minutes.
+
+| $t$ (min) | $0$ | $5$ | $10$ | $15$ | $20$ | $25$ | $30$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $r(t)$ (L/min) | $12$ | $15$ | $17$ | $18$ | $16$ | $13$ | $10$ |
+
+(e) Explain why Simpson's Rule gives the exact value of $\displaystyle\int_0^2 (x^3 - 2x + 1)\,dx$ for every even $n$, then verify it with $n = 2$.
+(f) Use $S_4$ to approximate $\displaystyle\int_0^1 e^{-x^2}\,dx$. Given that $f^{(4)}(x) = (16x^4 - 48x^2 + 12)e^{-x^2}$ and $|f^{(4)}(x)| \le 12$ on $[0, 1]$, bound the error.
+(g) By what factor does each error bound shrink when $n$ is doubled? A Simpson's Rule estimate with $n = 6$ has error bound $0.0048$. What is the bound with $n = 12$?
+
+Answer Key
+
+4. (a) $h = 0.5$; $y = 1, 1.060660, 1.414214, 2.091650, 3$:
+  $$S_4 = \frac{0.5}{3}\left[1 + 4(1.060660) + 2(1.414214) + 4(2.091650) + 3\right] \approx 3.239611$$
+  **Answer:** $S_4 \approx 3.239611$ (a calculator's NINT gives $3.241309$).
+  (b) $h = \tfrac{\pi}{4}$: $S_4 = \dfrac{\pi}{12}\left[0 + 4\left(\tfrac{\sqrt{2}}{2}\right) + 2(1) + 4\left(\tfrac{\sqrt{2}}{2}\right) + 0\right] = \dfrac{\pi}{12}\left(4\sqrt{2} + 2\right) \approx 2.004560$.
+  Exact value $2$, so $|E_S| \approx 0.004560$. $|f^{(4)}(x)| = |\sin x| \le 1$, so $|E_S| \le \dfrac{1\cdot\pi^5}{180(4)^4} \approx 0.006641$.
+  **Answer:** $S_4 \approx 2.004560$; actual error $\approx 0.004560$; bound $\approx 0.006641$.
+  (c) $f'' = f^{(4)} = e^x \le e$ on $[0, 1]$, so $K = e$.
+  $T$: $\dfrac{e}{12n^2} < 0.0001 \Rightarrow n^2 > 2265.2 \Rightarrow n > 47.6$. $M$: $\dfrac{e}{24n^2} < 0.0001 \Rightarrow n^2 > 1132.6 \Rightarrow n > 33.7$. $S$: $\dfrac{e}{180n^4} < 0.0001 \Rightarrow n^4 > 151.0 \Rightarrow n > 3.5$.
+  **Answer:** $n = 48$ for $T_n$, $n = 34$ for $M_n$, $n = 4$ for $S_n$.
+  (d) $n = 6$, $h = 5$: $S_6 = \dfrac{5}{3}\left[12 + 4(15) + 2(17) + 4(18) + 2(16) + 4(13) + 10\right] = \dfrac{5}{3}(272)$.
+  **Answer:** about $453.3$ liters.
+  (e) For a cubic, $f^{(4)}(x) = 0$, so $K = 0$ and the bound says $|E_S| \le 0$: the error is zero for every even $n$.
+  With $n = 2$, $h = 1$: $f(0) = 1$, $f(1) = 0$, $f(2) = 5$, so $S_2 = \tfrac{1}{3}(1 + 0 + 5) = 2$. Exact: $\left[\tfrac{x^4}{4} - x^2 + x\right]_0^2 = 4 - 4 + 2 = 2$ ✓. **Answer:** both equal $2$.
+  (f) $h = 0.25$; $y = 1, 0.939413, 0.778801, 0.569783, 0.367879$:
+  $$S_4 = \frac{0.25}{3}\left[1 + 4(0.939413) + 2(0.778801) + 4(0.569783) + 0.367879\right] \approx 0.746855$$
+  $|E_S| \le \dfrac{12(1)^5}{180(4)^4} = \dfrac{12}{46{,}080} \approx 0.000260$. **Answer:** $S_4 \approx 0.746855$, error at most $0.000260$ (the true value is $0.746824$).
+  (g) The $T$ and $M$ bounds have $n^2$ in the denominator, so doubling $n$ divides them by $4$; Simpson's has $n^4$, so it is divided by $16$.
+  **Answer:** $\tfrac{1}{4}$, $\tfrac{1}{4}$, $\tfrac{1}{16}$; the new Simpson bound is $\tfrac{0.0048}{16} = 0.0003$.

@@ -1,0 +1,139 @@
+P1.2.6 — Connected Objects and Systems
+AP Physics 1 · Unit 3: Force and Translational Dynamics · no textbook section (AP CED 2.5)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.2.6, map: physics-1, unit: 3, title: Connected Objects and Systems, sources: none uploaded; CED 2.5, standards: AP Physics 1 CED 2.5 Newton's Second Law, prereqs: P1.2.5; P1.2.3; A1.6.2, next: P1.2.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Connected objects** are joined by strings or touch each other, so they move together with the same size of acceleration. \\
+An **ideal string** has negligible mass and does not stretch: both ends move together, and the tension is the same all along it. \\
+An **ideal pulley** has negligible mass and friction; it only changes the direction of the string's tension. \\
+An **Atwood machine** is two objects hanging on either side of a pulley from one string. \\
+The **contact force** between two touching blocks is the normal force each exerts on the other — a third-law pair (P1.2.3).
+[/box]
+
+[box: Key idea]
+Connected objects can be seen two ways, and most problems use both.
+(1) **The whole system.** Treat the objects as one system of mass $m_1 + m_2$. The tension or contact force *between* them is internal — a third-law pair — so it drops out. Along the motion:
+$$a = \frac{\text{forces driving the motion} - \text{forces opposing it}}{m_1 + m_2}$$
+(2) **One object.** Draw a single object's free-body diagram. Now the tension or contact force is external to it, and $\sum F = ma$ for that object gives it.
+(3) **Or all at once:** write $\sum F = ma$ for each object with the same $a$, and solve the equations together (add them, or substitute — A1.6.2).
+With a string over a pulley, "the direction of motion" bends with the string: take $+$ downward on the side that falls and $+$ upward (or along the table) on the other side, so one $a$ describes both objects.
+[/box]
+
+[box gold: The tension is not the hanging weight]
+If a hanging block accelerates downward, the net force on it points down, so $F_T < mg$. If it accelerates upward, $F_T > mg$. Only when the system is at rest or moves at constant velocity is $F_T = mg$.
+[/box]
+
+[box gray: Connections]
+Builds on P1.2.5 Newton's Second Law, P1.2.3 Newton's Third Law (internal forces come in pairs) and A1.6.2 Solving Systems by Substitution.
+Leads to P1.2.7 Inclined Planes, P1.2.10 Kinetic and Static Friction (table-edge problems with $\mu$), P1.3.5 Conservation of Mechanical Energy (Atwood machines by energy) and P1.5.6 Newton's Second Law in Rotational Form (a pulley with mass).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (blocks pushed together).** A horizontal $18$ N force pushes a $4.0$ kg block A, which pushes a $2.0$ kg block B across a frictionless floor. Find the acceleration and the contact force between the blocks.
+
+[diagram]
+size: 2.4in
+ground
+block A on ground at x = -0.7 [width 1.2 height 0.9] [label: A]
+block B on ground at x = 0.5 [width 1.2 height 0.6] [label: B]
+force on A right length 1.2 label $F = 18\ \text{N}$ [push]
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.2in
+title: Block B
+dot B at (0, 0) [nolabel]
+force on B up length 0.9 label $F_N$
+force on B down length 0.9 label $F_g$
+force on B right length 0.28 label $F_{\text{A on B}}$
+[/diagram]
+
+- **System A + B:** the contact forces are internal, and only the $18$ N push acts horizontally from outside: $a = \dfrac{18}{4.0 + 2.0} = 3.0$ m/s².
+- **Block B alone:** its only horizontal force is A's push, so $F_{\text{A on B}} = m_B a = (2.0)(3.0) = 6.0$ N.
+- **Check with block A:** A feels $18$ N forward and B's $6.0$ N push backward (third law): $18 - 6.0 = 12 = (4.0)(3.0)$ ✓. Of the $18$ N, $12$ N accelerates A and $6.0$ N is passed along to B.
+
+**Example B (Atwood machine).** Blocks of $3.0$ kg ($m_1$) and $5.0$ kg ($m_2$) hang from an ideal string over an ideal pulley and are released. Find the acceleration and the tension.
+
+[diagram]
+size: 1.5in
+ceiling at y = 5
+pulley P radius 0.4 at (0, 4.2)
+hanging A below P length 2 [label: $m_1$]
+hanging B below P length 3 [label: $m_2$]
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.05in
+title: $m_1$
+dot A at (0, 0) [nolabel]
+force on A up length 1.05 label $F_T$
+force on A down length 0.84 label $m_1 g$
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.36in
+title: $m_2$
+dot B at (0, 0) [nolabel]
+force on B up length 1.05 label $F_T$
+force on B down length 1.4 label $m_2 g$
+[/diagram]
+
+- **System (+ means $m_2$ down, $m_1$ up):** $m_2 g = 49.0$ N drives the motion and $m_1 g = 29.4$ N opposes it:
+  $$a = \frac{49.0 - 29.4}{3.0 + 5.0} = \frac{19.6}{8.0} = 2.45\ \text{m/s}^2$$
+- **Lighter block ($a$ up):** $F_T - m_1 g = m_1 a$, so $F_T = (3.0)(9.8 + 2.45) = 36.8$ N.
+- **Check with the heavier block:** $m_2 g - F_T = 49.0 - 36.75 = 12.25 = (5.0)(2.45)$ ✓, and $29.4 < 36.8 < 49.0$ N — the tension lies between the two weights ✓.
+
+**Example C (a block pulled over a table edge).** A $4.0$ kg block ($M$) on a frictionless table is tied by an ideal string, over a pulley at the table's edge, to a $1.0$ kg hanging block ($m$). Find the acceleration and the tension.
+
+[diagram]
+size: 2.4in
+table from (-4, 2) to (0, 2)
+block A on table at x = -2 [label: $M$]
+pulley P radius 0.3 at end of table
+rope A to P
+hanging B below P length 1.2 [width 0.7, height 0.7] [label: $m$]
+[/diagram]
+
+- **System:** only the hanging block's weight drives the motion (the table block's weight is balanced by the table's normal force): $a = \dfrac{(1.0)(9.8)}{4.0 + 1.0} = 1.96$ m/s².
+- **Table block:** the only horizontal force on it is the tension: $F_T = (4.0)(1.96) = 7.84$ N.
+- **Check with the hanging block:** $9.8 - 7.84 = 1.96 = (1.0)(1.96)$ ✓, and $F_T < 9.8$ N, as the gold box predicts ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Setting the tension equal to the hanging weight.** That holds only when nothing accelerates. Find $a$ first, then get $F_T$ from one object.
+- **Using one mass with the whole system's forces.** In the system equation divide by the *total* mass; in a one-object equation use only that object's mass and only the forces on it.
+- **Including internal forces in the system equation.** The contact force or tension between the objects cancels for the system — leave it out.
+- **Inconsistent signs around a pulley.** Choose $+$ along the string's path (down on the falling side, up on the rising side) so both objects share one $a$.
+- **Thinking the push is "used up" on the first block.** The contact force depends on what is being pushed: pushing the same pair from the other side changes it.
+[/box]
+
+Section 4. **Practice**
+
+Strings and pulleys are ideal; use $g = 9.8$ m/s². Draw a free-body diagram for each object you analyze.
+(a) Blocks of $3.0$ kg and $1.0$ kg sit side by side on a frictionless floor. A $12$ N horizontal force pushes the $3.0$ kg block into the $1.0$ kg block. Find the acceleration and the contact force.
+(b) The same $12$ N force instead pushes on the $1.0$ kg block, which pushes the $3.0$ kg block. Find the contact force now, and explain why it changed.
+(c) Two carts on a frictionless track are joined by a string: $2.0$ kg in front and $6.0$ kg behind. A $24$ N force pulls the front cart forward. Find the acceleration and the tension in the string.
+(d) An Atwood machine holds blocks of $2.0$ kg and $2.5$ kg. Find the acceleration and the tension.
+(e) A $6.0$ kg block on a table is tied by a string over an edge pulley to a $2.0$ kg hanging block. The table exerts a $5.0$ N friction force on the sliding block. Find the acceleration and the tension.
+(f) In the frictionless table-edge setup, the hanging block and the table block both have mass $m$. Find the acceleration. If the table block is replaced by one of mass $3m$, by what factor does the acceleration change?
+(g) In an Atwood machine with unequal masses, a student claims the tension equals the weight of the heavier block. Is the student correct? Justify your answer.
+(h) Three blocks, $1.0$ kg, $2.0$ kg and $3.0$ kg, sit in a row on a frictionless floor. A $30$ N force pushes the $1.0$ kg block, which pushes the others. Find the acceleration and both contact forces.
+
+Answer Key
+
+4. (a) System: $a = \dfrac{12}{3.0 + 1.0} = 3.0$ m/s². The $1.0$ kg block: $F_{\text{contact}} = (1.0)(3.0) = 3.0$ N.
+  (b) The acceleration is still $3.0$ m/s², but now the contact force must accelerate the $3.0$ kg block: $F_{\text{contact}} = (3.0)(3.0) = 9.0$ N. The contact force is whatever the block *being pushed* needs, so it is larger when that block is the heavier one.
+  (c) System: $a = \dfrac{24}{2.0 + 6.0} = 3.0$ m/s². The string is the only horizontal force on the rear cart: $F_T = (6.0)(3.0) = 18$ N. Check front cart: $24 - 18 = 6.0 = (2.0)(3.0)$ ✓.
+  (d) $a = \dfrac{(2.5 - 2.0)(9.8)}{4.5} = \dfrac{4.9}{4.5} = 1.09$ m/s². Lighter block: $F_T = (2.0)(9.8 + 1.089) = 21.8$ N. Check: $(2.5)(9.8) - 21.78 = 2.72 = (2.5)(1.089)$ ✓.
+  (e) System: driving $(2.0)(9.8) = 19.6$ N, opposing $5.0$ N: $a = \dfrac{19.6 - 5.0}{8.0} = 1.83$ m/s². Hanging block: $F_T = (2.0)(9.8 - 1.825) = 16.0$ N. Check table block: $15.95 - 5.0 = 10.95 = (6.0)(1.825)$ ✓.
+  (f) $a = \dfrac{mg}{m + m} = \dfrac{g}{2} = 4.90$ m/s². With $3m$ on the table: $a = \dfrac{mg}{3m + m} = \dfrac{g}{4} = 2.45$ m/s². **Answer:** the acceleration is halved (factor $\tfrac{1}{2}$), because the same driving force now moves twice the total mass.
+  (g) **Claim:** no — the tension is less than the heavier block's weight (and more than the lighter one's). **Evidence:** the heavier block accelerates downward and the lighter one upward. **Reasoning:** a downward acceleration needs a downward net force on the heavy block, so $m_2 g > F_T$; an upward acceleration of the light block needs $F_T > m_1 g$.
+  (h) System: $a = \dfrac{30}{6.0} = 5.0$ m/s². The contact force on the $2.0$ kg block must accelerate both the $2.0$ and $3.0$ kg blocks: $(5.0)(5.0) = 25$ N. The contact force on the $3.0$ kg block: $(3.0)(5.0) = 15$ N. Check the $1.0$ kg block: $30 - 25 = 5.0 = (1.0)(5.0)$ ✓.

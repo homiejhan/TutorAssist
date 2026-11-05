@@ -1,0 +1,139 @@
+PC.8.1 — Parametric Equations
+Precalculus · Unit 8: Parametric Equations and Vector-Valued Functions · Larson-PWL §9.4 · Blitzer-PC §9.5 · Stewart-PC §8.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.8.1, map: precalculus, unit: 8, title: Parametric Equations, sources: Larson-PWL §9.4 (pp. 153–154: plane curves; orientation; eliminating the parameter); Blitzer-PC §9.5 (pp. 1012–1016: graphing plane curves; eliminating the parameter; restricted intervals); Stewart-PC §8.4 (pp. 628–630: plane curves; eliminating the parameter; orientation reversed by replacing t with −t), standards: AP Precalculus 4.1 Parametric Functions, prereqs: PC.1.1; PC.5.1, next: PC.8.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Sometimes $x$ and $y$ are both controlled by a third variable — time, most often. That third variable is a **parameter**, usually $t$.
+
+**Plane curves and parametric equations** (Blitzer). Suppose that $t$ is a number in an interval $I$. A **plane curve** is the set of ordered pairs $(x, y)$, where
+$$x = f(t), \quad y = g(t) \quad \text{for } t \text{ in interval } I$$
+The variable $t$ is called a parameter, and the equations $x = f(t)$ and $y = g(t)$ are called **parametric equations** for the curve. AP Precalculus calls the pair a **parametric function**.
+
+The **orientation** of the curve is the direction it is traced as $t$ increases, shown by arrows on the graph.
+
+**Eliminating the parameter** means combining the two equations into one **rectangular equation** in $x$ and $y$ only.
+[/box]
+
+[box: Key idea]
+A parametric curve records *where* a point is and *when* it is there. The rectangular graph shows only where.
+
+**Graphing a plane curve described by parametric equations** (Blitzer):
+(1) Select some values of $t$ on the given interval.
+(2) For each value of $t$, compute $x$ and $y$ — a table with columns $t$, $x$, $y$.
+(3) Plot the points $(x, y)$ in order of increasing $t$, connect them with a smooth curve, and add arrows for the orientation.
+
+**Eliminating the parameter:**
+(1) Solve one equation for $t$ (choose the simpler one).
+(2) Substitute into the other equation and simplify.
+(3) For trigonometric equations, isolate $\cos t$ and $\sin t$ (or $\sec t$ and $\tan t$) and use an identity instead: $\cos^2 t + \sin^2 t = 1$ or $\sec^2 t - \tan^2 t = 1$ (PC.5.1).
+(4) **Restrict the domain** (and range) of the rectangular equation to the $x$- and $y$-values the parametric equations actually produce on the interval of $t$.
+
+**A restricted parameter interval** gives only part of the rectangular graph. Find the starting point (smallest $t$), the ending point (largest $t$), and one point between them to see which part is traced and in which direction.
+[/box]
+
+[box gold: The rectangular equation can show more than the curve]
+$x = \sqrt{t}$ only ever gives $x \ge 0$, so the curve is only the part of the rectangular graph with $x \ge 0$. After eliminating $t$, always ask: *which $x$ and $y$ values can actually occur?*
+[/box]
+
+[box gray: Connections]
+Builds on PC.1.1 Increasing, Decreasing, and Concavity (reading how outputs change) and PC.5.1 Fundamental Trigonometric Identities (eliminating a trigonometric parameter). Leads to PC.8.2 Parametric Equations for Planar Motion, PC.8.3 Rates of Change for Parametric Functions, PC.8.4 Parametrizing Lines, Circles, and Curves, PC.9.6 Parametric Equations of Conic Sections and CA.9.1 Derivatives of Parametric Equations.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a table and the orientation).** Graph $x = 2 - t$, $y = t^2 - 2t$ for $-1 \le t \le 3$, then eliminate the parameter.
+
+| $t$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $x = 2 - t$ | $3$ | $2$ | $1$ | $0$ | $-1$ |
+| $y = t^2 - 2t$ | $3$ | $0$ | $-1$ | $0$ | $3$ |
+
+[graph]
+x: -2 to 4
+y: -2 to 4
+size: 1.6in
+parametric x = 2 - t, y = t^2 - 2t for -1 <= t <= 3 [arrows, dots]
+text (3.3, 3.5) $t = -1$
+text (-1.2, 3.5) $t = 3$
+[/graph]
+- **Plot in order of $t$:** the point starts at $(3, 3)$, dips to $(1, -1)$ at $t = 1$, and ends at $(-1, 3)$. Because $x = 2 - t$ decreases, the curve is traced **right to left**.
+- **Eliminate:** $t = 2 - x$, so $y = (2 - x)^2 - 2(2 - x) = 4 - 4x + x^2 - 4 + 2x = x^2 - 2x$.
+- **Restrict:** $t$ from $-1$ to $3$ gives $x$ from $3$ down to $-1$. **Answer:** $y = x^2 - 2x$, $-1 \le x \le 3$.
+- **Check:** at $t = 1$, $(x, y) = (1, -1)$, and $1^2 - 2(1) = -1$ ✓.
+
+**Example B (a domain restriction from a square root).** Eliminate the parameter from $x = \sqrt{t - 1}$, $y = 3 - t$ and sketch the curve.
+- **Solve for $t$:** square the first equation: $x^2 = t - 1$, so $t = x^2 + 1$.
+- **Substitute:** $y = 3 - (x^2 + 1) = 2 - x^2$.
+- **Restrict:** $\sqrt{t - 1}$ needs $t \ge 1$ and is never negative, so $x \ge 0$. **Answer:** $y = 2 - x^2$, $x \ge 0$ — the right half of a downward parabola.
+
+[graph]
+x: -3 to 3
+y: -5 to 3
+size: 1.6in
+parametric x = sqrt(t - 1), y = 3 - t for 1 <= t <= 7 [arrows, dots]
+y = 2 - x^2 for x < 0 [gray, dotted]
+[/graph]
+- **Orientation:** as $t$ increases from $1$, $x$ grows and $y$ falls, so the point starts at $(0, 2)$ and moves down to the right. The dotted left half is **not** on the curve.
+- **Check:** $t = 5$ gives $(2, -2)$, and $2 - 2^2 = -2$ ✓.
+
+**Example C (a trigonometric parameter on a restricted interval).** Sketch $x = 4\sin t$, $y = 3\cos t$, $0 \le t \le \pi$, by eliminating the parameter.
+- **Isolate the trig functions:** $\frac{x}{4} = \sin t$ and $\frac{y}{3} = \cos t$.
+- **Square and add:** $\frac{x^2}{16} + \frac{y^2}{9} = \sin^2 t + \cos^2 t = 1$ — an ellipse centered at the origin.
+- **Which part?** $t = 0$: $(0, 3)$. $t = \frac{\pi}{2}$: $(4, 0)$. $t = \pi$: $(0, -3)$. The curve is the **right half** of the ellipse, traced **clockwise** from top to bottom.
+
+[graph]
+x: -5 to 5
+y: -4 to 4
+size: 1.6in
+parametric x = 4sin(t), y = 3cos(t) for 0 <= t <= pi [arrows, dots]
+[/graph]
+- **Check:** $x = 4\sin t \ge 0$ for $0 \le t \le \pi$, so only $x \ge 0$ occurs ✓.
+
+**Example D (a different identity: one branch of a hyperbola).** Eliminate the parameter from $x = \sec t$, $y = 2\tan t$, $-\frac{\pi}{2} < t < \frac{\pi}{2}$.
+- **Isolate:** $\sec t = x$ and $\tan t = \frac{y}{2}$.
+- **Use $\sec^2 t - \tan^2 t = 1$:** $x^2 - \frac{y^2}{4} = 1$ — a hyperbola.
+- **Which part?** On $-\frac{\pi}{2} < t < \frac{\pi}{2}$, $\cos t > 0$, so $x = \sec t \ge 1$: only the **right branch**. $y = 2\tan t$ increases from very negative to very positive, so it is traced **upward**.
+
+[graph]
+x: -4 to 4
+y: -5 to 5
+size: 1.6in
+parametric x = sec(t), y = 2tan(t) for -1.19 <= t <= 1.19 [arrows]
+implicit x^2 - y^2/4 = 1 [gray, dotted]
+[/graph]
+- **Check:** $t = \frac{\pi}{4}$ gives $(\sqrt{2}, 2)$, and $2 - \frac{4}{4} = 1$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Forgetting the domain restriction.** $x = \sqrt{t - 1}$, $y = 3 - t$ is not the whole parabola $y = 2 - x^2$; only $x \ge 0$ occurs. Larson: you may need to alter the domain of the rectangular equation.
+- **Dropping the orientation.** A parametric graph without arrows has lost information. Plot points in order of increasing $t$, and remember a curve can run right to left or clockwise.
+- **Drawing the whole conic for a restricted interval.** $x = 4\sin t$, $y = 3\cos t$ on $[0, \pi]$ is half an ellipse. Check the start, a middle point and the end.
+- **Squaring without isolating.** For $x = 4\sin t$, square $\frac{x}{4}$, not $x$: $x^2 + y^2 = 16\sin^2 t + 9\cos^2 t$ is not a constant.
+[/box]
+
+Section 4. **Practice**
+
+Eliminate the parameter in each part; state any restriction on $x$ or $y$ and the orientation.
+(a) Make a table for $t = -2, -1, 0, 1, 2$ and sketch the curve $x = t + 2$, $y = 1 - t^2$, $-2 \le t \le 2$. Then eliminate the parameter.
+(b) $x = 3t - 1$, $y = 2t + 5$, all real $t$.
+(c) $x = \sqrt{t + 3}$, $y = t - 1$.
+(d) $x = 2\cos t$, $y = 2\sin t$, $\frac{\pi}{2} \le t \le \frac{3\pi}{2}$.
+(e) $x = 2\sin t$, $y = 5\cos t$, $0 \le t \le 2\pi$. Where does the point start, and does it move clockwise or counterclockwise?
+(f) $x = 2\sec t$, $y = 3\tan t$, $-\frac{\pi}{2} < t < \frac{\pi}{2}$.
+(g) $x = t^2$, $y = 2t + 1$, all real $t$. Is the whole rectangular graph traced?
+(h) Do $x = t$, $y = t^2$ and $x = t^2$, $y = t^4$ (both for all real $t$) describe the same curve? Explain.
+
+Answer Key
+
+4. (a) Points for $t = -2, \dots, 2$: $(0, -3)$, $(1, 0)$, $(2, 1)$, $(3, 0)$, $(4, -3)$, traced left to right. $t = x - 2$, so $y = 1 - (x - 2)^2$. **Answer:** $y = 1 - (x - 2)^2$, $0 \le x \le 4$ — a downward parabola with vertex $(2, 1)$.
+  (b) $t = \frac{x + 1}{3}$, so $y = \frac{2(x + 1)}{3} + 5 = \frac{2}{3}x + \frac{17}{3}$ — the whole line, traced left to right (and upward) as $t$ increases.
+  (c) $x^2 = t + 3$, so $t = x^2 - 3$ and $y = x^2 - 4$. Since $x = \sqrt{t + 3} \ge 0$: **Answer:** $y = x^2 - 4$, $x \ge 0$ (the right half, starting at $(0, -4)$ when $t = -3$ and moving up and right).
+  (d) $\left(\frac{x}{2}\right)^2 + \left(\frac{y}{2}\right)^2 = 1$, so $x^2 + y^2 = 4$. $t = \frac{\pi}{2}$: $(0, 2)$; $t = \pi$: $(-2, 0)$; $t = \frac{3\pi}{2}$: $(0, -2)$. **Answer:** the left half of the circle $x^2 + y^2 = 4$ ($x \le 0$), traced counterclockwise from $(0, 2)$ to $(0, -2)$.
+  (e) $\frac{x^2}{4} + \frac{y^2}{25} = 1$, the whole ellipse. It starts at $t = 0$ at $(0, 5)$; at $t = \frac{\pi}{2}$ it is at $(2, 0)$, to the right and below — so it moves **clockwise**, once around.
+  (f) $\frac{x}{2} = \sec t$ and $\frac{y}{3} = \tan t$, so $\frac{x^2}{4} - \frac{y^2}{9} = 1$. On this interval $\sec t \ge 1$, so $x \ge 2$. **Answer:** the right branch of $\frac{x^2}{4} - \frac{y^2}{9} = 1$, traced upward (as $\tan t$ increases).
+  (g) $t = \frac{y - 1}{2}$, so $x = \frac{(y - 1)^2}{4}$ — a parabola opening right with vertex $(0, 1)$. Every real $y$ occurs ($y = 2t + 1$ takes all values), so **the whole parabola is traced**, once, from bottom to top.
+  (h) No. The first is the whole parabola $y = x^2$. In the second, $y = t^4 = (t^2)^2 = x^2$ too, but $x = t^2 \ge 0$, so it is only the right half — traced twice (in from the right for $t < 0$, back out for $t > 0$).

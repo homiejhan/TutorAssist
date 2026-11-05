@@ -1,0 +1,118 @@
+CA.6.15 — Improper Integrals
+Calculus BC · Unit 6: Integration and Accumulation of Change · Demana-Calc §9.4 · Stewart-ET §7.8
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.6.15, map: calculus-bc, unit: 6, title: Improper Integrals, sources: Demana-Calc §9.4 (pp. 463–468); Stewart-ET §7.8 (pp. 542–549), standards: AP Calculus BC CED 6.13 Evaluating Improper Integrals, prereqs: CA.6.9; CA.1.11, next: CA.6.16, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A definite integral $\int_a^b f(x)\,dx$ in CA.6.9 has a finite interval and an integrand that stays bounded. An **improper integral** breaks one of those rules: either a **limit of integration is infinite** ($\infty$ or $-\infty$), or the integrand has an **infinite discontinuity** — a vertical asymptote — at an endpoint or somewhere inside $[a, b]$.
+An improper integral is defined as a limit. If the limit is a finite number, the integral **converges** and that number is its value. If the limit is infinite or does not exist, the integral **diverges** and has no value.
+[/box]
+
+[box: Key idea]
+**Why a limit?** The region under $y = 6/x^3$ to the right of $x = 1$ never ends, but its area up to $x = b$ is $3 - \frac{3}{b^2}$, which settles down to $3$ as $b$ grows. We *define* the area of the whole region to be that limit.
+
+**Definition (infinite integration limits)**, Demana: if $f$ is continuous on $[a, \infty)$, then
+  $$\int_a^\infty f(x)\,dx = \lim_{b \to \infty}\int_a^b f(x)\,dx,$$
+and likewise $\int_{-\infty}^b f(x)\,dx = \lim_{a \to -\infty}\int_a^b f(x)\,dx$. For $\int_{-\infty}^{\infty}$, split at any convenient $c$ into $\int_{-\infty}^{c} + \int_{c}^{\infty}$.
+
+**Definition (infinite discontinuities)**, Demana: if $f$ is continuous on $(a, b]$, then
+  $$\int_a^b f(x)\,dx = \lim_{c \to a^+}\int_c^b f(x)\,dx,$$
+and if $f$ is continuous on $[a, b)$, use $\lim_{c \to b^-}\int_a^c f(x)\,dx$. If the asymptote is at $c$ inside $(a, b)$, split into $\int_a^c + \int_c^b$.
+
+When an integral is split, it **converges only if every piece converges**.
+(1) **Find the trouble spot:** an infinite limit, or a point of $[a, b]$ where the integrand blows up (often a zero of a denominator).
+(2) **Replace it by a variable** and write the limit (split first if needed).
+(3) **Evaluate the ordinary definite integral** with the Fundamental Theorem.
+(4) **Take the limit** (L'Hôpital's Rule often helps) and state *converges to …* or *diverges*.
+
+**The $p$-integrals** (Stewart states the first after its Example 4; Demana's Exploration 1 explores the second): $\displaystyle\int_1^\infty \frac{dx}{x^p}$ converges when $p > 1$ and diverges when $p \le 1$; $\displaystyle\int_0^1 \frac{dx}{x^p}$ converges when $p < 1$ and diverges when $p \ge 1$.
+[/box]
+
+[graph]
+x: 0 to 6
+y: 0 to 4
+size: small
+title: Infinite limit
+y = 6/x^3 for x >= 0.8
+shade y = 6/x^3 from 1 to 6 [label: $\int_1^\infty$]
+[/graph]
+
+[graph]
+x: 0 to 5
+y: 0 to 4
+size: small
+title: Infinite discontinuity
+y = 1/sqrt(4 - x) for x < 4
+x = 4 [dashed, gray]
+shade y = 1/sqrt(4 - x) from 0 to 3.94 [label: $\int_0^4$]
+[/graph]
+
+[box gold: Look for an asymptote *inside* the interval first]
+The Fundamental Theorem needs $f$ continuous on $[a, b]$. "Evaluating" $\int_0^3 \frac{dx}{(x - 1)^2}$ straight through gives $-\frac{3}{2}$ — a negative area for a positive integrand. That integral is improper at $x = 1$, and it diverges (Example D).
+[/box]
+
+[box gray: Connections]
+Builds on CA.6.9 Evaluating Definite Integrals with the Fundamental Theorem and CA.1.11 Limits at Infinity and Horizontal Asymptotes; it also uses CA.4.6 L'Hôpital's Rule, CA.6.13 Integration by Parts and CA.6.14 Partial Fractions.
+Leads to CA.6.16 Choosing an Integration Technique, the Integral Test for series in Unit 10, and, beyond AP, CA.11.17 Comparison Test for Improper Integrals.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (infinite limit: one converges, one diverges).** Decide whether each integral converges: (i) $\displaystyle\int_1^\infty \frac{6}{x^3}\,dx$ (ii) $\displaystyle\int_1^\infty \frac{1}{\sqrt{x}}\,dx$
+- **(i) Write the limit:** $\displaystyle\lim_{b \to \infty}\int_1^b 6x^{-3}\,dx = \lim_{b \to \infty}\left[-\frac{3}{x^2}\right]_1^b = \lim_{b \to \infty}\left(3 - \frac{3}{b^2}\right) = 3$. **Converges to $3$.**
+- **(ii) Write the limit:** $\displaystyle\lim_{b \to \infty}\int_1^b x^{-1/2}\,dx = \lim_{b \to \infty}\left[2\sqrt{x}\right]_1^b = \lim_{b \to \infty}\left(2\sqrt{b} - 2\right) = \infty$. **Diverges.**
+- **Check (the $p$-rule):** (i) has $p = 3 > 1$, so it converges; (ii) has $p = \tfrac{1}{2} \le 1$, so it diverges ✓
+
+**Example B (parts, then L'Hôpital).** Evaluate $\displaystyle\int_0^\infty x e^{-x/3}\,dx$ or state that it diverges.
+- **Antiderivative by parts:** $u = x$, $dv = e^{-x/3}\,dx$, $v = -3e^{-x/3}$:
+  $$\int_0^b xe^{-x/3}\,dx = \left[-3xe^{-x/3}\right]_0^b + 3\int_0^b e^{-x/3}\,dx = -3be^{-b/3} - 9e^{-b/3} + 9$$
+- **The limit of $be^{-b/3}$:** it is $\dfrac{b}{e^{b/3}}$, the form $\dfrac{\infty}{\infty}$; L'Hôpital gives $\displaystyle\lim_{b \to \infty}\frac{1}{\tfrac{1}{3}e^{b/3}} = 0$.
+- **Answer:** $\displaystyle\lim_{b \to \infty}\left(-3be^{-b/3} - 9e^{-b/3} + 9\right) = 0 - 0 + 9$; the integral **converges to $9$**.
+- **Check:** fnInt of $xe^{-x/3}$ from $0$ to $60$ gives $8.99996$ — creeping up to $9$ ✓
+
+**Example C (infinite discontinuity at an endpoint).** Evaluate $\displaystyle\int_0^4 \frac{dx}{\sqrt{4 - x}}$.
+- **Trouble spot:** the denominator is $0$ at $x = 4$; $f$ is continuous on $[0, 4)$.
+- **Limit:** $\displaystyle\lim_{c \to 4^-}\int_0^c (4 - x)^{-1/2}\,dx = \lim_{c \to 4^-}\left[-2\sqrt{4 - x}\right]_0^c = \lim_{c \to 4^-}\left(-2\sqrt{4 - c} + 4\right) = 4$
+- **Answer:** converges to $4$ (the shaded region in the second graph has area $4$).
+- **Check (substitution $w = 4 - x$):** the integral becomes $\int_0^4 w^{-1/2}\,dw$, a $p$-integral on $[0, 4]$ with $p = \tfrac{1}{2} < 1$, equal to $2\sqrt{4} = 4$ ✓
+
+**Example D (an asymptote inside the interval).** Evaluate $\displaystyle\int_0^3 \frac{dx}{(x - 1)^2}$.
+- **Trouble spot:** $x = 1$ is inside $[0, 3]$. Split: $\int_0^1 + \int_1^3$.
+- **Left piece:** $\displaystyle\lim_{c \to 1^-}\left[-\frac{1}{x - 1}\right]_0^c = \lim_{c \to 1^-}\left(-\frac{1}{c - 1} - 1\right) = \infty$, because $c - 1 \to 0^-$.
+- **Answer:** one piece diverges, so the whole integral **diverges** (no need to do the right piece).
+- **Check:** the integrand is positive everywhere, so the "$-\frac{3}{2}$" from evaluating straight through cannot be right ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Missing an asymptote inside $[a, b]$.** Check every zero of a denominator before using the Fundamental Theorem (Example D).
+- **Plugging in $\infty$.** $\infty$ is not a number; write $\lim_{b \to \infty}$ and evaluate a limit.
+- **Using one symmetric limit for $\int_{-\infty}^{\infty}$.** $\int_{-b}^{b} x\,dx = 0$ for every $b$, yet $\int_{-\infty}^{\infty} x\,dx$ *diverges*, because $\int_0^\infty x\,dx$ diverges. Split and test each piece.
+- **"The integrand goes to $0$, so it converges."** $\frac{1}{x} \to 0$, but $\int_1^\infty \frac{dx}{x} = \lim_{b \to \infty}\ln b = \infty$ diverges. It must go to $0$ fast enough ($p > 1$).
+- **Guessing $\lim be^{-b} = 0$ without a reason.** The form is $\infty \cdot 0$; rewrite it as $\frac{b}{e^b}$ and use L'Hôpital's Rule.
+[/box]
+
+Section 4. **Practice**
+
+Evaluate each integral or show that it diverges.
+(a) $\displaystyle\int_2^\infty \frac{5}{x^2}\,dx$
+(b) $\displaystyle\int_0^\infty 6e^{-3x}\,dx$
+(c) $\displaystyle\int_3^\infty \frac{dx}{x - 2}$
+(d) $\displaystyle\int_0^9 \frac{dx}{\sqrt{x}}$
+(e) $\displaystyle\int_{-1}^{8} \frac{dx}{\sqrt[3]{x}}$
+(f) $\displaystyle\int_1^\infty \frac{\ln x}{x^2}\,dx$
+(g) $\displaystyle\int_2^\infty \frac{4}{x^2 - 1}\,dx$
+(h) Water flows from a spring at the rate $r(t) = 120e^{-0.05t}$ liters per hour, $t$ hours after a storm ends. If the flow continued forever, would the total amount of water be finite? If so, how much?
+
+Answer Key
+
+4. (a) $\displaystyle\lim_{b \to \infty}\left[-\frac{5}{x}\right]_2^b = \lim_{b \to \infty}\left(\frac{5}{2} - \frac{5}{b}\right)$. **Answer:** converges to $\tfrac{5}{2}$
+  (b) $\displaystyle\lim_{b \to \infty}\left[-2e^{-3x}\right]_0^b = \lim_{b \to \infty}\left(2 - 2e^{-3b}\right)$. **Answer:** converges to $2$
+  (c) $\displaystyle\lim_{b \to \infty}\left[\ln(x - 2)\right]_3^b = \lim_{b \to \infty}\ln(b - 2) = \infty$. **Answer:** diverges
+  (d) Asymptote at $x = 0$: $\displaystyle\lim_{c \to 0^+}\left[2\sqrt{x}\right]_c^9 = 6 - 0$. **Answer:** converges to $6$
+  (e) Asymptote at $x = 0$, inside $[-1, 8]$; split. Antiderivative $\tfrac{3}{2}x^{2/3}$. Left: $\displaystyle\lim_{c \to 0^-}\left(\tfrac{3}{2}c^{2/3} - \tfrac{3}{2}(-1)^{2/3}\right) = -\tfrac{3}{2}$. Right: $\displaystyle\lim_{c \to 0^+}\left(\tfrac{3}{2}(8)^{2/3} - \tfrac{3}{2}c^{2/3}\right) = 6$. Both converge. **Answer:** converges to $-\tfrac{3}{2} + 6 = \tfrac{9}{2}$
+  (f) Parts: $u = \ln x$, $dv = x^{-2}\,dx$, $v = -\tfrac{1}{x}$: $\displaystyle\int_1^b \frac{\ln x}{x^2}\,dx = \left[-\frac{\ln x}{x}\right]_1^b + \int_1^b x^{-2}\,dx = -\frac{\ln b}{b} + 1 - \frac{1}{b}$. By L'Hôpital $\frac{\ln b}{b} \to \frac{1/b}{1} \to 0$. **Answer:** converges to $1$
+  (g) $\dfrac{4}{(x - 1)(x + 1)} = \dfrac{2}{x - 1} - \dfrac{2}{x + 1}$, so $\displaystyle\int_2^b = \left[2\ln\frac{x - 1}{x + 1}\right]_2^b = 2\ln\frac{b - 1}{b + 1} - 2\ln\frac{1}{3}$. As $b \to \infty$, $\frac{b - 1}{b + 1} \to 1$ and $\ln 1 = 0$. **Answer:** converges to $2\ln 3 \approx 2.197$
+  (h) Total $= \displaystyle\int_0^\infty 120e^{-0.05t}\,dt = \lim_{b \to \infty}\left[-2400e^{-0.05t}\right]_0^b = \lim_{b \to \infty}\left(2400 - 2400e^{-0.05b}\right)$. **Answer:** yes, it is finite: $2400$ liters.

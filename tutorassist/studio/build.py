@@ -15,6 +15,7 @@ are missing from the PDF, and nearly empty last pages.
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import tempfile
@@ -188,6 +189,38 @@ def build_text(ws: Path, rel_source: str, text: str) -> BuildResult:
     src.parent.mkdir(parents=True, exist_ok=True)
     src.write_text(text, encoding="utf-8")
     return build_source(ws, src)
+
+
+# --------------------------------------------------------------------------- lessons
+_GEN_SHA: list[bytes] = []
+
+
+def lesson_pdf(ws: Path, lesson: Path) -> Path:
+    """The PDF of a lesson in ``database/``, compiled on first use and cached in
+    ``.tutor/lessons/`` until the lesson or the generator changes.
+
+    Raises ``worksheet_gen.WorksheetError`` or ``RuntimeError`` (LaTeX) when it can't be built.
+    """
+    if not _GEN_SHA:
+        _GEN_SHA.append(hashlib.sha256(Path(wg.__file__).read_bytes()).digest())
+    text = lesson.read_text(encoding="utf-8")
+    tid = lesson.name.split("_", 1)[0]
+    cache = ws / ".tutor" / "lessons"
+    dest = cache / f"{tid}-{hashlib.sha256(text.encode() + _GEN_SHA[0]).hexdigest()[:12]}.pdf"
+    if dest.exists():
+        return dest
+    data = wg.parse_worksheet(text)
+    st = data.get("settings") or {}
+    tex = _document(data, "full", st.get("spacing") or "standard", st.get("density") or "normal",
+                    st.get("part_spacing") or "none")
+    pdf = _compile(tex)
+    cache.mkdir(parents=True, exist_ok=True)
+    for old in cache.glob(f"{tid}-*.pdf"):
+        old.unlink(missing_ok=True)
+    tmp = dest.with_name(f".{dest.name}.tmp")
+    tmp.write_bytes(pdf)
+    os.replace(tmp, dest)
+    return dest
 
 
 # --------------------------------------------------------------------------- internals

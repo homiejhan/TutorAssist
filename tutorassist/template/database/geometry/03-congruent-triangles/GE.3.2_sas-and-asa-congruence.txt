@@ -1,0 +1,220 @@
+GE.3.2 — SAS and ASA Congruence
+Geometry · Unit 3: Congruent Triangles · Jacobs-Geo Ch. 4 L. 3 · Jacobs-Geo Ch. 6 L. 6 (p. 245)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.3.2, map: geometry, unit: 3, title: SAS and ASA Congruence, sources: Jacobs-Geo Ch. 4 L. 3 (pp. 146–150); Jacobs-Geo Ch. 6 L. 6 (p. 245: the SSA? and AAA? exercises), standards: SAT S17 Lines angles and triangles; TEKS G.6B, prereqs: GE.3.1, next: GE.3.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A triangle has six **parts**: three sides and three angles. Two triangles are **congruent** when there is a correspondence that makes all six pairs of corresponding parts equal (GE.3.1).
+A side is **included** by the two angles at its ends ($AB$ is included by $\angle A$ and $\angle B$). An angle is **included** by the two sides that form it ($\angle A$ is included by $AB$ and $AC$).
+A **postulate** is a statement accepted without proof; theorems are proved from postulates and definitions.
+**ASA** (angle-side-angle) names two angles and the side included by them. **SAS** (side-angle-side) names two sides and the angle included by them. **SSA** names two sides and an angle that is *not* between them; **AAA** names three angles.
+[/box]
+
+[box: Key idea]
+You do not need all six parts to know that two triangles are congruent — three, in the right arrangement, fix the triangle's size and shape. Jacobs's tracing argument:
+(1) Trace side $AB$ with the angles at $A$ and $B$. Extend the sides of the two angles; they can meet at only one point, so the whole triangle is determined.
+(2) Trace $\angle D$ with sides $DE$ and $DF$. Connect $E$ and $F$; again only one triangle is possible.
+Because these two observations are the foundation for reasoning about congruent triangles, Jacobs states them as postulates: \\
+**Postulate 5. The ASA Postulate.** If two angles and the included side of one triangle are equal to two angles and the included side of another triangle, the triangles are congruent. \\
+**Postulate 6. The SAS Postulate.** If two sides and the included angle of one triangle are equal to two sides and the included angle of another triangle, the triangles are congruent.
+
+**To decide whether given facts prove two triangles congruent:**
+(1) Mark every pair of equal parts — the given ones, a side the triangles share ($AC = AC$), and vertical angles.
+(2) Check the arrangement: for ASA the equal side must lie *between* the two equal angles; for SAS the equal angle must lie *between* the two equal sides.
+(3) Write the congruence statement in corresponding order and name the postulate.
+[/box]
+
+ASA (left): $\angle A = \angle D$, $AB = DE$, $\angle B = \angle E$. SAS (right): $AB = DE$, $\angle A = \angle D$, $AC = DF$.
+
+[figure]
+size: 3in
+title: ASA
+triangle ABC AB=5 angle A=50 angle B=65
+triangle DEF DE=5 angle D=50 angle E=65 at (7, 4) [flip]
+side AB [ticks: 1]
+side DE [ticks: 1]
+angle A [arcs: 1]
+angle D [arcs: 1]
+angle B [arcs: 2]
+angle E [arcs: 2]
+[/figure]
+
+[figure]
+size: 3in
+title: SAS
+triangle ABC AB=5 AC=4 angle A=55
+triangle DEF DE=5 DF=4 angle D=55 at (7, 4) [flip]
+side AB [ticks: 1]
+side DE [ticks: 1]
+side AC [ticks: 2]
+side DF [ticks: 2]
+angle A [arcs: 1]
+angle D [arcs: 1]
+[/figure]
+
+[box gold: SSA and AAA do not prove congruence]
+**AAA.** Equal angles fix the shape but not the size (left): both triangles have angles $40°$, $60°$ and $80°$, yet one is larger. \\
+**SSA.** On the right, $\triangle ABC$ and $\triangle ABD$ share $\angle A = 35°$ and $AB = 6$, and $BC = BD = 4$ — two sides and a non-included angle are equal, yet the triangles are clearly different. A circle of radius $4$ about $B$ crosses the side of $\angle A$ twice, so the third vertex is not determined.
+[/box]
+
+[figure]
+size: 2.8in
+title: AAA
+triangle ABC AB=4 angle A=40 angle B=60
+triangle DEF DE=6.5 angle D=40 angle E=60 at (5.5, 0)
+angle A [arcs: 1]
+angle D [arcs: 1]
+angle B [arcs: 2]
+angle E [arcs: 2]
+angle C [arcs: 3]
+angle F [arcs: 3]
+[/figure]
+
+[figure]
+size: 2.6in
+title: SSA
+point A (0, 0)
+point B (4.9149, 3.4415)
+point D (2.8762, 0)
+point C (6.9536, 0)
+polygon ABC
+segment B D [dashed]
+side AB 6
+side BC 4
+side BD 4 [flip]
+angle CAB 35°
+[/figure]
+
+[box gray: Connections]
+Builds on GE.3.1 Congruent Polygons and Corresponding Parts. Leads to GE.3.3 Triangle Congruence Proofs and CPCTC, where ASA and SAS become proof reasons, then GE.3.5 SSS Congruence and GE.5.5 AAS and HL Congruence.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (SAS with vertical angles).** Segments $AE$ and $BD$ intersect at $C$, with $AC = EC$ and $BC = DC$. Are $\triangle ABC$ and $\triangle EDC$ congruent?
+
+[figure]
+size: 2.3in
+point C (0, 0)
+point A from C 4 at 200
+point E from C 4 at 20
+point B from C 3 at 125
+point D from C 3 at 305
+segment A E
+segment B D
+segment A B
+segment E D
+side AC [ticks: 1]
+side CE [ticks: 1]
+side BC [ticks: 2]
+side CD [ticks: 2]
+[/figure]
+
+- **Mark the equal parts:** $AC = EC$ and $BC = DC$ (given); $\angle ACB = \angle ECD$ because they are vertical angles.
+- **Check the arrangement:** the angle at $C$ is formed by $CA$ and $CB$ in one triangle and by $CE$ and $CD$ in the other — it is included, so this is SAS.
+- **Statement:** $A \leftrightarrow E$, $B \leftrightarrow D$, $C \leftrightarrow C$, so $\triangle ABC \cong \triangle EDC$ by the SAS Postulate.
+- **Check:** in the statement, $AC$ pairs with $EC$ and $BC$ with $DC$ — exactly the given equal sides ✓.
+
+**Example B (ASA with a shared side).** In quadrilateral $ABCD$, diagonal $BD$ bisects $\angle ABC$ and $\angle ADC$. Prove $\triangle ABD \cong \triangle CBD$.
+
+[figure]
+size: 2.1in
+point B (0, 0)
+point D (7, 0)
+point A from B 5.3828 at 35
+point C from B 5.3828 at -35
+polygon ABCD
+segment B D
+angle ABD [arcs: 1]
+angle CBD [arcs: 1]
+angle ADB [arcs: 2]
+angle CDB [arcs: 2]
+[/figure]
+
+- **Mark the equal parts:** a bisector makes two equal angles, so $\angle ABD = \angle CBD$ and $\angle ADB = \angle CDB$. The triangles share $BD$, so $BD = BD$.
+- **Check the arrangement:** $BD$ joins the vertices of the two equal angles — it is the included side. This is ASA.
+- **Statement:** $\triangle ABD \cong \triangle CBD$ by the ASA Postulate ($A \leftrightarrow C$, $B \leftrightarrow B$, $D \leftrightarrow D$).
+- **Check:** the statement pairs $\angle ABD$ with $\angle CBD$ and $\angle ADB$ with $\angle CDB$, the two marked pairs ✓.
+
+**Example C (wrong arrangement: SSA).** In $\triangle PQR$ and $\triangle XYZ$, $PQ = XY$, $QR = YZ$ and $\angle P = \angle X$. Are the triangles congruent?
+- **Find the angle between the two sides:** $PQ$ and $QR$ include $\angle Q$, not $\angle P$.
+- **Name the arrangement:** two sides and a non-included angle — SSA.
+- **Conclusion:** the facts do not prove the triangles congruent; the SSA picture above shows two different triangles that fit them.
+- **Check:** SAS would need $\angle Q = \angle Y$; ASA would need a second pair of angles ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using a non-included part.** "Two sides and an angle" is SAS only when the angle is formed by those two sides. Name the shared letter: $AB$ and $BC$ include $\angle B$.
+- **Believing SSA or AAA.** Neither is a congruence postulate. AAA gives the same shape in different sizes; SSA can give two different triangles.
+- **Forgetting free information.** A side shared by both triangles and a pair of vertical angles are equal parts even though nobody marks them.
+- **Naming the postulate but scrambling the statement.** After you find ASA or SAS, the congruence statement must still list matching vertices in matching order.
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(d), tell whether the information proves the triangles congruent. If it does, write the congruence statement and name the postulate.
+(a) The marks show the equal parts.
+[space 0.05in]
+[figure]
+size: 2.5in
+triangle ABC AB=5 BC=6.5 angle B=48
+triangle RTS RT=5 TS=6.5 angle T=48 at (13, 4.5) rotate 165
+side AB [ticks: 1]
+side RT [ticks: 1]
+side BC [ticks: 2]
+side TS [ticks: 2]
+angle B [arcs: 1]
+angle T [arcs: 1]
+[/figure]
+(b) In $\triangle PQR$ and $\triangle STU$: $\angle P = \angle S$, $PQ = ST$ and $\angle Q = \angle T$.
+(c) In $\triangle ABC$ and $\triangle DEF$: $AB = DE$, $\angle B = \angle E$ and $AC = DF$.
+(d) $AD$ and $BE$ intersect at $C$; the marks show the given equal parts.
+[space 0.05in]
+[figure]
+size: 1.9in
+point C (0, 0)
+point A from C 4 at 160
+point D from C 4 at -20
+point B from C 3 at 100
+point E from C 3 at 280
+segment A D
+segment B E
+segment A B
+segment D E
+side AC [ticks: 1]
+side CD [ticks: 1]
+angle CAB [arcs: 1]
+angle CDE [arcs: 1]
+[/figure]
+(e) $\triangle JKL$ and $\triangle MNO$ have $JK = MN$ and $KL = NO$. Which one more pair of equal parts would prove $\triangle JKL \cong \triangle MNO$ by SAS? If instead you knew $\angle J = \angle M$ and $JK = MN$, which pair would you need for ASA?
+(f) In the figure, $AB = AD$ and $\angle BAC = \angle DAC$. Prove $\triangle ABC \cong \triangle ADC$, naming each pair of equal parts.
+[space 0.05in]
+[figure]
+size: 2in
+point A (0, 0)
+point C (7, 0)
+point B from A 4 at 40
+point D from A 4 at -40
+polygon ABCD
+segment A C
+side AB [ticks: 1]
+side AD [ticks: 1]
+angle BAC [arcs: 1]
+angle DAC [arcs: 1]
+[/figure]
+(g) Two triangles each have angles of $45°$, $60°$ and $75°$. Must they be congruent? Explain.
+(h) A builder makes roof trusses three ways. Crew 1 cuts an $8$ m base beam and sets both rafters at $30°$ to it. Crew 2 cuts both rafters $4.6$ m long and joins them at a $120°$ apex angle. Crew 3 is told only that the truss angles are $30°$, $30°$ and $120°$. For each crew, must all of its trusses be congruent? Name the postulate when they must.
+
+Answer Key
+
+4. (a) The marked angle $\angle B$ lies between the marked sides $AB$ and $BC$; in the other triangle $\angle T$ lies between $RT$ and $TS$. **Answer:** SAS; $\triangle ABC \cong \triangle RTS$ ($A \leftrightarrow R$, $B \leftrightarrow T$, $C \leftrightarrow S$).
+  (b) $PQ$ is included by $\angle P$ and $\angle Q$, and $ST$ by $\angle S$ and $\angle T$. **Answer:** ASA; $\triangle PQR \cong \triangle STU$.
+  (c) $AB$ and $AC$ include $\angle A$, but the given angle is $\angle B$ — two sides and a non-included angle (SSA). **Answer:** not proved congruent.
+  (d) Given $\angle A = \angle D$ and $AC = DC$; $\angle ACB = \angle DCE$ (vertical angles). $AC$ is included by $\angle A$ and $\angle ACB$; $DC$ by $\angle D$ and $\angle DCE$. **Answer:** ASA; $\triangle ABC \cong \triangle DEC$.
+  (e) SAS needs the angle between $JK$ and $KL$, and between $MN$ and $NO$: **$\angle K = \angle N$**. ASA with $\angle J$ and side $JK$ needs the angle at the other end of the side: **$\angle K = \angle N$** again.
+  (f) $AB = AD$ (given), $\angle BAC = \angle DAC$ (given), $AC = AC$ (shared side). The angle at $A$ lies between $AB$ and $AC$, and between $AD$ and $AC$. **Answer:** $\triangle ABC \cong \triangle ADC$ by SAS.
+  (g) No. Equal angles (AAA) fix the shape, not the size: a $45°$-$60°$-$75°$ triangle with a $2$ cm side opposite the $45°$ angle and one with a $5$ cm side opposite it have the same angles but are not congruent.
+  (h) Crew 1: two angles and the included side ($30°$, $8$ m, $30°$) — yes, by ASA. Crew 2: two sides and the included angle ($4.6$ m, $120°$, $4.6$ m) — yes, by SAS. Crew 3: three angles only (AAA) — no; the trusses have the same shape but may be different sizes.

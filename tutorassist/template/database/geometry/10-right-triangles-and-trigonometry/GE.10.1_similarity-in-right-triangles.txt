@@ -1,0 +1,192 @@
+GE.10.1 — Similarity in Right Triangles
+Geometry · Unit 10: Right Triangles and Trigonometry · Jacobs-Geo Ch. 11 L. 1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.10.1, map: geometry, unit: 10, title: Similarity in Right Triangles, sources: Jacobs-Geo Ch. 11 L. 1 (pp. 428–433); Jacobs-Geo Ch. 10 L. 1 (p. 380: geometric mean), standards: TEKS G.8B; CCSS G-SRT.4; CCSS G-SRT.5, prereqs: GE.9.3; GE.8.4, next: GE.10.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In a right triangle the two sides that form the right angle are the **legs**, and the side opposite the right angle is the **hypotenuse**.
+
+The **altitude to the hypotenuse** is the segment from the vertex of the right angle perpendicular to the hypotenuse. Its foot cuts the hypotenuse into two segments.
+
+The **projection** of a leg on the hypotenuse is the segment of the hypotenuse between that leg's endpoint and the foot of the altitude — the leg's "shadow" if light fell straight down onto the hypotenuse. In the figure below, $AD$ is the projection of leg $AC$, and $DB$ is the projection of leg $BC$.
+
+The number $b$ is the **geometric mean** between the numbers $a$ and $c$ if $a$, $b$ and $c$ are positive and $\frac{a}{b} = \frac{b}{c}$ (Jacobs Ch. 10 L. 1). Cross-multiplying gives $b^2 = ac$, so $b = \sqrt{ac}$. For example, $6$ is the geometric mean between $4$ and $9$, because $\frac{4}{6} = \frac{6}{9}$.
+
+Two triangles are **similar** ($\sim$) when their corresponding angles are equal and their corresponding sides are proportional. The order of the letters in $\triangle ADC \sim \triangle ACB$ tells which vertices correspond: $A \leftrightarrow A$, $D \leftrightarrow C$, $C \leftrightarrow B$.
+[/box]
+
+[box: Key idea]
+Draw the altitude $CD$ from the right angle of $\triangle ACB$. It cuts the triangle into two smaller right triangles. Each small triangle has a right angle and shares one acute angle with the big triangle — $\triangle ADC$ shares $\angle A$, and $\triangle CDB$ shares $\angle B$ — so by the AA Theorem (Theorem 45) each one is similar to the big triangle. Two triangles similar to a third triangle are similar to each other, so all three have the same shape.
+
+**Theorem 49.** The altitude to the hypotenuse of a right triangle forms two triangles similar to it and to each other.
+$$\triangle ADC \sim \triangle ACB \sim \triangle CDB$$
+
+Reading proportions off these similar triangles gives two corollaries.
+
+**Corollary 1 to Theorem 49.** The altitude to the hypotenuse of a right triangle is the geometric mean between the segments into which it divides the hypotenuse.
+$$\frac{AD}{CD} = \frac{CD}{DB}, \qquad \text{so} \qquad CD^2 = AD \cdot DB$$
+
+**Corollary 2 to Theorem 49.** Each leg of a right triangle is the geometric mean between the hypotenuse and its projection on the hypotenuse.
+$$\frac{AB}{AC} = \frac{AC}{AD} \quad \text{and} \quad \frac{AB}{BC} = \frac{BC}{DB}, \qquad \text{so} \qquad AC^2 = AB \cdot AD \quad \text{and} \quad BC^2 = AB \cdot DB$$
+
+To find a length:
+
+(1) Mark the right angle, the altitude, the two segments of the hypotenuse and the whole hypotenuse.
+(2) Decide which corollary links the unknown to the known lengths: the altitude with the two segments (Corollary 1), or a leg with its own projection and the whole hypotenuse (Corollary 2).
+(3) Write the geometric-mean proportion, cross-multiply and solve. A length is positive, so take the positive square root and write it in simplest radical form.
+[/box]
+
+[figure]
+size: small
+triangle A(0,0) B(13,0) C(4,6)
+point D (4, 0)
+segment C D [dashed]
+right angle ACB
+right angle CDB
+angle A [arcs: 1]
+angle B [arcs: 2]
+[/figure]
+
+[figure]
+size: small
+triangle A(0,0) C(7.2111,0) D(2.2188,3.3282)
+right angle ADC
+angle A [arcs: 1]
+angle C [arcs: 2]
+[/figure]
+
+[figure]
+size: small
+triangle C(0,0) B(10.8167,0) D(3.3282,4.9923)
+right angle CDB
+angle C [arcs: 1]
+angle B [arcs: 2]
+[/figure]
+
+Left: the altitude $CD$ splits right $\triangle ACB$. Middle and right: $\triangle ADC$ and $\triangle CDB$ turned to face the same way as $\triangle ACB$ — one shape, three sizes. The arcs show the equal angles: $\angle ACD = \angle B$ and $\angle DCB = \angle A$, because the acute angles of a right triangle are complementary.
+
+[box gold: Match the right angles before you write a proportion]
+In $\triangle ADC \sim \triangle ACB$ the right angles correspond ($D \leftrightarrow C$), so side $AD$ matches side $AC$ and side $AC$ matches side $AB$. In words: **(altitude)$^2$ = (one segment)(other segment)** and **(leg)$^2$ = (its own projection)(whole hypotenuse)**.
+[/box]
+
+[box gray: Connections]
+Builds on GE.9.3 AA Similarity and GE.8.4 The Pythagorean Theorem: Proof and Applications.
+
+Leads to GE.10.2 The Converse of the Pythagorean Theorem (Jacobs proves the Pythagorean Theorem a second way from Corollary 2) and GE.10.4 The Tangent Ratio, where similar right triangles make a ratio depend only on the angle.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the altitude).** In right $\triangle ACB$, $CD$ is the altitude to hypotenuse $AB$, $AD = 4$ and $DB = 9$. Name the three similar triangles and find $CD$.
+
+[figure]
+size: small
+triangle A(0,0) B(13,0) C(4,6)
+point D (4, 0)
+segment C D [dashed]
+right angle ACB
+right angle CDB
+side AD 4
+side DB 9
+side CD $x$
+[/figure]
+
+- **Similar triangles (Theorem 49):** $\triangle ADC \sim \triangle ACB \sim \triangle CDB$.
+- **Proportion (Corollary 1):** the altitude is the geometric mean between the segments:
+  $$\frac{AD}{CD} = \frac{CD}{DB} \;\Rightarrow\; \frac{4}{x} = \frac{x}{9}$$
+- **Solve:** $x^2 = 36$, so $x = 6$ (a length is positive). $CD = 6$.
+- **Check:** with the Pythagorean Theorem in the two small triangles, $AC^2 = 4^2 + 6^2 = 52$ and $BC^2 = 9^2 + 6^2 = 117$. Then $AC^2 + BC^2 = 169 = 13^2 = AB^2$ ✓, so $\triangle ACB$ really is right.
+
+**Example B (a leg, then the altitude).** In right $\triangle ACB$ with altitude $CD$, the hypotenuse is $AB = 16$ and $AD = 4$. Find $AC$ and $CD$ exactly.
+
+[figure]
+size: small
+triangle A(0,0) B(16,0) C(4,6.9282)
+point D (4, 0)
+segment C D [dashed]
+right angle ACB
+right angle CDB
+side AD 4
+side AC $y$
+side CD $x$
+[/figure]
+
+- **Leg (Corollary 2):** leg $AC$ is the geometric mean between the hypotenuse and its own projection $AD$:
+  $$\frac{AB}{AC} = \frac{AC}{AD} \;\Rightarrow\; AC^2 = 16 \cdot 4 = 64 \;\Rightarrow\; AC = 8$$
+- **Other segment:** $DB = AB - AD = 16 - 4 = 12$.
+- **Altitude (Corollary 1):** $CD^2 = AD \cdot DB = 4 \cdot 12 = 48$, so $CD = \sqrt{48} = 4\sqrt{3}$.
+- **Check:** $\triangle ADC$ is right at $D$: $AD^2 + CD^2 = 16 + 48 = 64 = AC^2$ ✓.
+
+**Example C (the unknown is part of the hypotenuse).** Leg $BC = 6$ and its projection is $DB = 4$. Find $AD$.
+
+[figure]
+size: small
+triangle A(0,0) B(9,0) C(5,4.4721)
+point D (5, 0)
+segment C D [dashed]
+right angle ACB
+right angle CDB
+side BC 6
+side DB 4
+side AD $x$
+[/figure]
+
+- **Set up:** let $AD = x$. The whole hypotenuse is $AB = x + 4$.
+- **Corollary 2 for leg $BC$:** $BC^2 = AB \cdot DB$, so $36 = 4(x + 4) = 4x + 16$.
+- **Solve:** $4x = 20$, so $x = 5$. $AD = 5$ and $AB = 9$.
+- **Check:** by Corollary 1, $CD^2 = AD \cdot DB = 5 \cdot 4 = 20$. In right $\triangle CDB$, $DB^2 + CD^2 = 16 + 20 = 36 = BC^2$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Pairing a leg with the wrong segment.** Leg $AC$ goes with its *own* projection $AD$ — the segment that touches $A$ — not with $DB$. Trace the leg down to the hypotenuse to find its shadow.
+- **Using a piece of the hypotenuse in place of the whole.** In Corollary 2 the other factor is the whole hypotenuse $AB = AD + DB$. In Example C, $36 = 4 \cdot 4$ is wrong; it is $36 = 4(x + 4)$.
+- **Using a segment that is not the altitude.** Corollary 1 needs the segment from the right angle that is *perpendicular* to the hypotenuse. A median or an angle bisector from the right angle is not the geometric mean of the pieces it makes.
+- **Writing the similarity in the wrong order.** Match right angle to right angle and each acute angle to its equal: $\triangle ADC \sim \triangle ACB$, not $\triangle ADC \sim \triangle ABC$. A wrong order gives a false proportion.
+- **Leaving an answer unsimplified or negative.** $x^2 = 48$ gives $x = 4\sqrt{3}$, not $-4\sqrt{3}$ and not $\sqrt{48}$.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers in simplest radical form. In (c)–(g), $CD$ is the altitude to hypotenuse $AB$ of right $\triangle ACB$, as in this figure (drawn for part (c)).
+
+[figure]
+size: small
+triangle A(0,0) B(15,0) C(3,6)
+point D (3, 0)
+segment C D [dashed]
+right angle ACB
+right angle CDB
+[/figure]
+
+(a) Find the geometric mean between $5$ and $20$, and between $3$ and $8$.
+(b) In right $\triangle PQR$, $\angle Q$ is the right angle and $QS$ is the altitude to $PR$. Complete $\triangle PSQ \sim \triangle \,?\, \sim \triangle \,?$, and write the proportion that shows $QS$ is the geometric mean between $PS$ and $SR$.
+[figure]
+size: small
+triangle P(0,0) R(6.5,0) Q(2,3)
+point S (2, 0)
+segment Q S [dashed]
+right angle PQR
+right angle QSR
+[/figure]
+(c) $AD = 3$ and $DB = 12$. Find $CD$.
+(d) With $AD = 3$ and $DB = 12$, find $AC$ and $BC$.
+(e) $CD = 8$ and $AD = 4$. Find $DB$ and $AB$.
+(f) $BC = 10$ and $AB = 25$. Find $DB$, $AD$ and $CD$.
+(g) $AC = 12$, $DB = 10$ and $AD = x$. Find $x$.
+(h) The two rafters of a roof meet at a right angle at the peak. A vertical post runs from the peak down to the horizontal ceiling beam that joins the rafters' lower ends, and meets the beam 6 ft from one end. The post is 9 ft tall. How long is the beam, and how long is the rafter nearer the post's foot?
+
+Answer Key
+
+4. (a) $\sqrt{5 \cdot 20} = \sqrt{100} = 10$ (check: $\frac{5}{10} = \frac{10}{20}$). $\sqrt{3 \cdot 8} = \sqrt{24} = 2\sqrt{6}$.
+  (b) $\triangle PSQ$ is right at $S$ and shares $\angle P$ with $\triangle PQR$; $\triangle QSR$ is right at $S$ and shares $\angle R$. Matching right angles and equal acute angles: **Answer:** $\triangle PSQ \sim \triangle PQR \sim \triangle QSR$. From $\triangle PSQ \sim \triangle QSR$: $\frac{PS}{QS} = \frac{QS}{SR}$.
+  (c) Corollary 1: $CD^2 = AD \cdot DB = 3 \cdot 12 = 36$, so $CD = 6$.
+  (d) $AB = 3 + 12 = 15$. Corollary 2: $AC^2 = AB \cdot AD = 15 \cdot 3 = 45$, so $AC = 3\sqrt{5}$; $BC^2 = AB \cdot DB = 15 \cdot 12 = 180$, so $BC = 6\sqrt{5}$. Check: $45 + 180 = 225 = 15^2$ ✓.
+  (e) Corollary 1: $8^2 = 4 \cdot DB$, so $DB = 16$ and $AB = 4 + 16 = 20$. Check: $AC^2 = 4^2 + 8^2 = 80 = AB \cdot AD = 20 \cdot 4$ ✓.
+  (f) Corollary 2: $BC^2 = AB \cdot DB$, so $100 = 25 \cdot DB$ and $DB = 4$. Then $AD = 25 - 4 = 21$ and $CD^2 = AD \cdot DB = 84$, so $CD = 2\sqrt{21}$. Check: $DB^2 + CD^2 = 16 + 84 = 100 = BC^2$ ✓.
+  (g) Corollary 2 for leg $AC$: $AC^2 = AB \cdot AD$, so $144 = x(x + 10)$.
+  $$x^2 + 10x - 144 = 0 \;\Rightarrow\; (x + 18)(x - 8) = 0$$
+  A length is positive. **Answer:** $x = 8$. Check: $AB = 18$, $CD^2 = 8 \cdot 10 = 80$, $AD^2 + CD^2 = 64 + 80 = 144 = AC^2$ ✓.
+  (h) The rafters are the legs, the beam is the hypotenuse, and the vertical post is the altitude to it (vertical is perpendicular to horizontal). Corollary 1: $9^2 = 6 \cdot DB$, so $DB = 13.5$ ft and the beam is $6 + 13.5 = 19.5$ ft. The nearer rafter has projection $6$ ft: by Corollary 2, $(\text{rafter})^2 = 19.5 \cdot 6 = 117$, so the rafter is $\sqrt{117} = 3\sqrt{13} \approx 10.8$ ft. **Answer:** beam $19.5$ ft; rafter $3\sqrt{13} \approx 10.8$ ft. Check: $6^2 + 9^2 = 117$ ✓.

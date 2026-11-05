@@ -1,0 +1,137 @@
+PC.6.1 — The Ambiguous Case (SSA)
+Precalculus · Unit 6: Oblique Triangles and Vectors · Blitzer-PC §6.1 · Stewart-PC §6.5 · Foerster-AT §15-5, §15-6 · Larson-PWL §6.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.6.1, map: precalculus, unit: 6, title: The Ambiguous Case (SSA), sources: Blitzer-PC §6.1 (pp. 715–718); Stewart-PC §6.5 (pp. 525–528); Foerster-AT §15-5 (pp. 888–892) and §15-6 (pp. 894–895: triangle techniques); Larson-PWL §6.1 (pp. 93–94), standards: TEKS P.4G; TEKS P.4H, prereqs: GE.10.7; A2.12.3, next: PC.6.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **oblique triangle** is a triangle with no right angle. To **solve a triangle** means to find all three sides and all three angles. Labels follow the book: angles $A$, $B$, $C$ and the sides opposite them $a$, $b$, $c$.
+
+Three given parts are named by their order around the triangle: **SAS** (two sides and the angle between them), **SSS**, **ASA**, **AAS**, and **SSA** — two sides and an angle opposite one of them.
+SSA is called the **ambiguous case** because the given information may give one triangle, two triangles, or no triangle at all (Blitzer). *Ambiguous* means "two or more possible meanings" (Foerster).
+The **height** $h$ is the length of the altitude from the vertex between the two given sides to the line of the third side. With $A$, $a$ and $b$ given, $h = b \sin A$.
+
+Two angles are **supplementary** when they add to $180°$; the supplement of $\theta$ is $180° - \theta$.
+[/box]
+
+[box: Key idea]
+Picture the given angle $A$ with side $b$ drawn along one ray, ending at $C$. Side $a$ hangs from $C$ and must reach the other ray to close the triangle. It can be too short to reach, just reach (touching at a right angle), reach it at two points, or be long enough that only one point is on the ray. The height $h = b \sin A$ is the shortest distance from $C$ to that ray, so it decides which.
+
+**The height test, for an acute angle $A$:**
+(1) $a < h$: no triangle.
+(2) $a = h$: one right triangle.
+(3) $h < a < b$: two triangles.
+(4) $a \ge b$: one triangle.
+If $A$ is right or obtuse, $a$ must be the longest side: one triangle when $a > b$, none when $a \le b$.
+
+**The Law of Sines method** decides the same thing with no sketch:
+(1) Solve $\dfrac{\sin B}{b} = \dfrac{\sin A}{a}$ for $\sin B = \dfrac{b \sin A}{a}$.
+(2) If $\sin B > 1$ there is no triangle. If $\sin B = 1$, $B = 90°$.
+(3) If $\sin B < 1$, two angles under $180°$ have that sine: $B_1 = \sin^{-1}(\sin B)$ and its supplement $B_2 = 180° - B_1$, because $\sin(180° - \theta) = \sin \theta$.
+(4) Keep each $B$ for which $A + B < 180°$. For each one, $C = 180° - A - B$ and $c = \dfrac{a \sin C}{\sin A}$.
+[/box]
+
+[box gold: The calculator gives only the acute angle]
+$\sin^{-1}$ returns an angle between $0°$ and $90°$. Whenever you use the Law of Sines to find an *angle*, test the supplement too. Foerster's rule: do not use the Law of Sines to find an angle unless you know in advance whether it is acute or obtuse.
+[/box]
+
+**Choosing a method for any three given parts** (Foerster's *Triangle Techniques*):
+
+| Given | Start with | Then |
+|:-----:|:-----------|:-----|
+| SSS | Law of Cosines for the largest angle | Law of Sines (the other two angles are acute); angle sum |
+| SAS | Law of Cosines for the third side | Law of Sines for the smaller remaining angle; angle sum |
+| ASA or AAS | Angle sum for the third angle | Law of Sines for each missing side |
+| SSA | Height test or $\sin B = \frac{b \sin A}{a}$ | Test $B$ and $180° - B$: zero, one or two triangles |
+| AAA | No unique triangle — only similar ones | — |
+
+[box gray: Connections]
+Builds on GE.10.7 The Law of Sines and A2.12.3 Trigonometric Functions of General Angles (an angle and its supplement have the same sine). Leads to PC.6.2 Heron's Formula and PC.6.3 Triangle Applications: Bearings and Navigation, where the data often arrive as SSA.
+[/box]
+
+Section 2. **Worked examples**
+
+Round sides and angles to the nearest tenth, but keep the unrounded values in the calculator.
+
+**Example A (two triangles).** Solve triangle $ABC$ if $A = 38°$, $a = 9$ and $b = 13$.
+- **Height test:** $h = 13 \sin 38° \approx 8.00$. Since $8.00 < 9 < 13$, i.e. $h < a < b$, expect two triangles.
+- **Law of Sines:**
+  $$\sin B = \frac{13 \sin 38°}{9} \approx 0.8893$$
+- **Both angles:** $B_1 \approx 62.8°$ and $B_2 \approx 180° - 62.8° = 117.2°$. Both pass: $38° + 117.2° < 180°$.
+- **Triangle 1:** $C_1 \approx 180° - 38° - 62.8° = 79.2°$ and $c_1 = \dfrac{9 \sin 79.2°}{\sin 38°} \approx 14.4$.
+- **Triangle 2:** $C_2 \approx 180° - 38° - 117.2° = 24.8°$ and $c_2 = \dfrac{9 \sin 24.8°}{\sin 38°} \approx 6.1$.
+- **Check (Foerster's way, by the Law of Cosines):** $a^2 = b^2 + c^2 - 2bc \cos A$ gives $81 = 169 + c^2 - 26c \cos 38°$, that is $c^2 - 20.49c + 88 = 0$. The Quadratic Formula gives $c \approx 14.4$ or $c \approx 6.1$ — two positive roots, two triangles ✓.
+
+[figure]
+size: 3in
+point A (0, 0)
+point C from A 13 at 38
+point B2 (6.128, 0)
+point B1 (14.36, 0)
+segment A B1
+segment A C
+segment C B1
+segment C B2 [dashed]
+side AC $b = 13$
+side CB1 $a = 9$
+side CB2 $a = 9$ [flip]
+angle CAB1 38°
+[/figure]
+
+The side of length $9$ swings from $C$ and meets the base at two points, $B_1$ and $B_2$.
+
+**Example B (one triangle; the supplement fails).** Solve triangle $ABC$ if $A = 52°$, $a = 15$ and $b = 11$.
+- **Height test:** $a = 15 \ge b = 11$, so exactly one triangle.
+- **Law of Sines:** $\sin B = \dfrac{11 \sin 52°}{15} \approx 0.5779$, so $B_1 \approx 35.3°$ or $B_2 \approx 144.7°$.
+- **Test the supplement:** $52° + 144.7° = 196.7° > 180°$, so $B_2$ is impossible. $B \approx 35.3°$.
+- **Finish:** $C \approx 180° - 52° - 35.3° = 92.7°$ and $c = \dfrac{15 \sin 92.7°}{\sin 52°} \approx 19.0$.
+- **Check:** the largest side $c \approx 19.0$ is opposite the largest angle $C \approx 92.7°$ ✓, and $\dfrac{b}{\sin B} = \dfrac{11}{\sin 35.3°} \approx 19.0 \approx \dfrac{15}{\sin 52°}$ ✓.
+
+**Example C (no triangle).** Solve triangle $ABC$ if $A = 64°$, $a = 7$ and $b = 10$.
+- **Height test:** $h = 10 \sin 64° \approx 8.99$, and $a = 7 < 8.99$. Side $a$ is too short to reach the base.
+- **Law of Sines agrees:** $\sin B = \dfrac{10 \sin 64°}{7} \approx 1.28 > 1$. No angle has a sine greater than $1$.
+- **Conclusion:** no triangle has these measurements.
+- **Check:** Foerster's quadratic $49 = 100 + c^2 - 20c \cos 64°$ becomes $c^2 - 8.77c + 51 = 0$, whose discriminant $8.77^2 - 204 < 0$ — no real $c$ ✓.
+
+**Example D (the given angle is obtuse).** Solve triangle $ABC$ if $A = 118°$, $a = 14$ and $b = 9$.
+- **Size test:** an obtuse angle must face the longest side. $a = 14 > b = 9$, so one triangle. (With $a \le 9$ there would be none.)
+- **Law of Sines:** $\sin B = \dfrac{9 \sin 118°}{14} \approx 0.5676$, so $B \approx 34.6°$. Its supplement $145.4°$ cannot join a $118°$ angle.
+- **Finish:** $C \approx 180° - 118° - 34.6° = 27.4°$ and $c = \dfrac{14 \sin 27.4°}{\sin 118°} \approx 7.3$.
+- **Check:** angles $118 + 34.6 + 27.4 = 180$ ✓; sides in the same order as their angles, $a > b > c$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Stopping at the calculator's angle.** $\sin^{-1}$ never returns an obtuse angle. In Example A, dropping $B_2 = 117.2°$ loses a whole triangle. Always write down $180° - B_1$ and test it.
+- **Keeping an impossible supplement.** In Example B, $B_2 = 144.7°$ would push the angle sum past $180°$. Test $A + B_2 < 180°$ before solving a second triangle.
+- **Reporting an error as an answer.** When $\sin B > 1$ the calculator shows an error. That error *is* the answer: no triangle exists.
+- **Using the height test on an obtuse angle.** The four-way test is for acute $A$. For an obtuse $A$, just compare: one triangle if $a > b$, none if $a \le b$.
+- **Mixing up which side is opposite.** The test compares $a$ (opposite the given angle) with $b$ (adjacent to it). Label the sketch before you compute $h = b \sin A$.
+[/box]
+
+Section 4. **Practice**
+
+Decide how many triangles the data give, then solve each triangle that exists. Round to the nearest tenth.
+(a) $A = 30°$, $a = 8$, $b = 16$
+(b) $A = 58°$, $a = 6$, $b = 9$
+(c) $A = 32°$, $a = 11$, $b = 16$
+(d) $A = 57°$, $a = 20$, $b = 17$
+(e) $A = 124°$, $a = 18$, $b = 11$
+(f) $A = 105°$, $a = 9$, $b = 12$
+(g) For each set of given parts, name the case and the law you would use first: (i) $a = 7$, $b = 9$, $c = 12$; (ii) $A = 40°$, $B = 75°$, $c = 10$; (iii) $a = 5$, $c = 8$, $B = 64°$; (iv) $A = 35°$, $a = 6$, $c = 9$.
+(h) A straight shoreline runs east from a dock $A$. A buoy $B$ is $6$ km from the dock, on a line making a $35°$ angle with the shoreline. A boat on the shoreline is $4$ km from the buoy. How far from the dock could the boat be?
+
+Answer Key
+
+4. (a) $h = 16 \sin 30° = 8 = a$: **one right triangle.** $\sin B = \frac{16 \sin 30°}{8} = 1$, so $B = 90°$, $C = 180° - 30° - 90° = 60°$, $c = 16 \cos 30° = 8\sqrt{3} \approx 13.9$. **Answer:** $B = 90°$, $C = 60°$, $c \approx 13.9$.
+  (b) $h = 9 \sin 58° \approx 7.63 > a = 6$: **no triangle** (and $\sin B = \frac{9 \sin 58°}{6} \approx 1.27 > 1$).
+  (c) $h = 16 \sin 32° \approx 8.48$ and $8.48 < 11 < 16$: **two triangles.** $\sin B = \frac{16 \sin 32°}{11} \approx 0.7708$, so $B_1 \approx 50.4°$, $B_2 \approx 129.6°$ (and $32° + 129.6° < 180°$).
+  Triangle 1: $C_1 \approx 97.6°$, $c_1 = \frac{11 \sin 97.6°}{\sin 32°} \approx 20.6$. Triangle 2: $C_2 \approx 18.4°$, $c_2 = \frac{11 \sin 18.4°}{\sin 32°} \approx 6.6$.
+  (d) $a = 20 \ge b = 17$: **one triangle.** $\sin B = \frac{17 \sin 57°}{20} \approx 0.7129$, $B \approx 45.5°$ (the supplement $134.5°$ fails: $57° + 134.5° > 180°$). $C \approx 77.5°$, $c = \frac{20 \sin 77.5°}{\sin 57°} \approx 23.3$.
+  (e) $A$ is obtuse and $a = 18 > b = 11$: **one triangle.** $\sin B = \frac{11 \sin 124°}{18} \approx 0.5066$, $B \approx 30.4°$, $C \approx 25.6°$, $c = \frac{18 \sin 25.6°}{\sin 124°} \approx 9.4$.
+  (f) $A$ is obtuse and $a = 9 \le b = 12$: **no triangle** (and $\sin B = \frac{12 \sin 105°}{9} \approx 1.29 > 1$).
+  (g) (i) SSS: Law of Cosines for the largest angle $C$. (ii) ASA: angle sum gives $C = 65°$, then the Law of Sines. (iii) SAS: Law of Cosines for $b$. (iv) SSA: the angle $A$ is opposite $a$, so use the height test with $h = c \sin A = 9 \sin 35° \approx 5.16$; since $5.16 < 6 < 9$ there are two triangles.
+  (h) Let the boat be at $C$. In triangle $ABC$: $A = 35°$, the side opposite $A$ is $a = BC = 4$, and $c = AB = 6$. SSA with $h = 6 \sin 35° \approx 3.44 < 4 < 6$: **two positions.** $\sin C = \frac{6 \sin 35°}{4} \approx 0.8604$, so $C_1 \approx 59.4°$ or $C_2 \approx 120.6°$.
+  Then $B_1 \approx 85.6°$, $AC = \frac{4 \sin 85.6°}{\sin 35°} \approx 7.0$; and $B_2 \approx 24.4°$, $AC = \frac{4 \sin 24.4°}{\sin 35°} \approx 2.9$.
+  Check by the Law of Cosines: $16 = x^2 + 36 - 12x \cos 35°$ has roots $x \approx 6.95$ and $x \approx 2.88$ ✓. **Answer:** about $7.0$ km or $2.9$ km from the dock.

@@ -1,0 +1,147 @@
+A1.11.3 — Graphing Quadratic Functions
+Algebra I · Unit 11: Quadratic Functions · Holt-A1 §8-3 · Blakely-ACA §10.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.11.3, map: algebra-1, unit: 11, title: Graphing Quadratic Functions, sources: Holt-A1 §8-3 (pp. 538–543); Blakely-ACA §10.5, standards: SAT S8 Nonlinear functions; TEKS A.7A, prereqs: A1.11.2, next: A1.11.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The graph of a **quadratic function** $y = ax^2 + bx + c$ ($a \ne 0$) is a **parabola**, whose turning point is the **vertex** and whose mirror line is the **axis of symmetry** $x = -\dfrac{b}{2a}$ (A1.11.2). The **$y$-intercept** is the $y$-coordinate of the point where the graph crosses the $y$-axis; the $x$-coordinate of that point is always $0$. The **zeros** of the function are the $x$-intercepts of the graph. To **reflect** a point across the axis of symmetry is to place its mirror image the same distance from the axis on the other side.
+[/box]
+
+[box: Key idea]
+When $x = 0$, $y = a \cdot 0 + b \cdot 0 + c = c$. So **the $y$-intercept of $y = ax^2 + bx + c$ is $c$** — read it straight off the equation ($y = -2x^2 - 6x - 3$ has $y$-intercept $-3$). With the axis of symmetry, the vertex, the $y$-intercept and symmetry you can draw an accurate parabola without a long table. Holt's steps:
+(1) **Find the axis of symmetry** $x = -\dfrac{b}{2a}$ (first solve for $y$ if the equation is not in the form $y = ax^2 + bx + c$).
+(2) **Find the vertex:** substitute that $x$ into the function; write the vertex as an ordered pair.
+(3) **Find the $y$-intercept** $c$; the graph passes through $(0, c)$.
+(4) **Find two more points on the $y$-intercept's side of the axis:** choose $x$-values there and compute $y$.
+(5) **Plot** the axis of symmetry, the vertex, the $y$-intercept point and the other points.
+(6) **Reflect** each point across the axis (same distance, other side — Holt's *Helpful Hint*) and connect the points with a smooth curve.
+For a kicked or thrown ball, the vertex gives the **maximum height** and its time, and the zeros give when the ball is on the ground.
+[/box]
+
+[box gold: Points come in mirror pairs]
+If the axis is $x = 2$ and $(0, -5)$ is on the graph, then so is $(4, -5)$: both are $2$ units from the axis. Every point you compute gives you a second one for free.
+[/box]
+
+[box gray: Connections]
+Builds on A1.11.2 Characteristics of Quadratic Functions. Leads to A1.11.4 Transforming Quadratic Functions, A1.12.1 Solving Quadratic Equations by Graphing (reading the zeros) and A1.12.7 Nonlinear Systems.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the six steps).** Graph $y = x^2 - 6x + 5$.
+- **Axis of symmetry:** $a = 1$, $b = -6$: $x = -\dfrac{-6}{2(1)} = 3$.
+- **Vertex:** $y = 3^2 - 6(3) + 5 = 9 - 18 + 5 = -4$, so the vertex is $(3, -4)$.
+- **$y$-intercept:** $c = 5$; the graph passes through $(0, 5)$.
+- **Two more points on the left of $x = 3$:** $x = 1$ gives $1 - 6 + 5 = 0$ and $x = 2$ gives $4 - 12 + 5 = -3$: $(1, 0)$ and $(2, -3)$.
+- **Reflect across $x = 3$:** $(0, 5) \to (6, 5)$, $(1, 0) \to (5, 0)$, $(2, -3) \to (4, -3)$. Plot and connect with a smooth curve.
+- **Check:** $x = 6$ gives $36 - 36 + 5 = 5$ ✓ and $x = 5$ gives $25 - 30 + 5 = 0$ ✓ — the reflected points are on the graph.
+
+[graph]
+size: 1.1in
+x: -2 to 8
+y: -5 to 6
+y = x^2 - 6x + 5
+points (0, 5) (1, 0) (2, -3) (3, -4) (4, -3) (5, 0) (6, 5)
+x = 3 [gray, dashed]
+[/graph]
+
+**Example B ($a$ negative, and an equation to rearrange).** Graph $y + 4x = -2x^2 + 1$.
+- **Solve for $y$:** $y = -2x^2 - 4x + 1$, so $a = -2$, $b = -4$, $c = 1$.
+- **Axis and vertex:** $x = -\dfrac{-4}{2(-2)} = \dfrac{4}{-4} = -1$; $y = -2(-1)^2 - 4(-1) + 1 = -2 + 4 + 1 = 3$. Vertex $(-1, 3)$; since $a < 0$ the parabola opens downward.
+- **$y$-intercept:** $(0, 1)$. **Another point on the right of $x = -1$:** $x = 1$ gives $-2 - 4 + 1 = -5$: $(1, -5)$.
+- **Reflect:** $(0, 1) \to (-2, 1)$ and $(1, -5) \to (-3, -5)$. Plot, then connect.
+- **Check:** $x = -2$: $-8 + 8 + 1 = 1$ ✓; $x = -3$: $-18 + 12 + 1 = -5$ ✓.
+
+[graph]
+size: 1.1in
+x: -6 to 4
+y: -6 to 4
+y = -2x^2 - 4x + 1
+points (-3, -5) (-2, 1) (-1, 3) (0, 1) (1, -5)
+x = -1 [gray, dashed]
+[/graph]
+
+**Example C (projectile application).** A soccer ball is kicked from the ground; its height in feet after $t$ seconds is $h(t) = -16t^2 + 48t$. Find the maximum height, when it is reached, and how long the ball is in the air.
+- **Axis and vertex (the maximum):** $t = -\dfrac{48}{2(-16)} = 1.5$; $h(1.5) = -16(2.25) + 72 = -36 + 72 = 36$. Vertex $(1.5, 36)$.
+- **More points:** $c = 0$, so $(0, 0)$; $t = 1$ gives $-16 + 48 = 32$: $(1, 32)$. Reflect across $t = 1.5$: $(3, 0)$ and $(2, 32)$.
+- **Read the zeros:** $0$ and $3$. At $0$ s the ball is kicked; at $3$ s it is back on the ground.
+- **Answer:** maximum height $36$ ft at $1.5$ s; the ball is in the air for $3$ s.
+- **Check:** $h(3) = -144 + 144 = 0$ ✓ and $h(1.5) = 36$ ✓.
+
+[graph]
+size: 1.1in
+x: 0 to 4
+y: 0 to 40
+ystep: 10
+xlabel: Time (s)
+ylabel: Height (ft)
+y = -16x^2 + 48x for 0 <= x <= 3
+points (0, 0) (1, 32) (1.5, 36) (2, 32) (3, 0)
+[/graph]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading $c$ before solving for $y$.** In $y + 4x = -2x^2 + 1$ the $y$-intercept is $1$ only after $y$ is isolated; the same goes for $a$ and $b$ in the axis formula.
+- **Choosing extra points on both sides of the axis.** Pick them on the $y$-intercept's side; the other side comes free by reflection.
+- **Reflecting across the $y$-axis instead of the axis of symmetry.** The mirror line is $x = -\dfrac{b}{2a}$, not $x = 0$: $(0, 5)$ reflects across $x = 3$ to $(6, 5)$.
+- **Mixing up the vertex's coordinates in a word problem.** For $h(t)$, the vertex $(1.5, 36)$ means a height of $36$ at time $1.5$ — the maximum is the *second* coordinate.
+[/box]
+
+Section 4. **Practice**
+
+Graph (a)–(d) using the axis of symmetry, vertex, $y$-intercept and reflected points; list the points you plot.
+(a) $y = x^2 + 2x - 3$
+(b) $y = -x^2 + 4x$
+(c) $y = 2x^2 - 8x + 5$
+(d) $y - 2x^2 = 4x - 1$
+(e) A parabola with axis of symmetry $x = -2$ passes through $(1, 6)$ and $(-2, -3)$. Name its vertex and one more point on it; does it open upward or downward?
+(f) A golf ball is hit from the ground; its height in feet after $t$ seconds is $h(t) = -16t^2 + 80t$. Find its maximum height, when it reaches it, and how long it is in the air.
+
+Answer Key
+
+4. (a) Axis $x = -\dfrac{2}{2} = -1$; vertex $y = 1 - 2 - 3 = -4$, so $(-1, -4)$; $y$-intercept $(0, -3)$; another point $x = 1$: $1 + 2 - 3 = 0$, so $(1, 0)$. Reflections: $(-2, -3)$ and $(-3, 0)$.
+  (b) Axis $x = -\dfrac{4}{2(-1)} = 2$; vertex $y = -4 + 8 = 4$, so $(2, 4)$; $y$-intercept $(0, 0)$; $x = 1$: $-1 + 4 = 3$, so $(1, 3)$. Reflections: $(4, 0)$ and $(3, 3)$. Opens downward.
+  (c) Axis $x = -\dfrac{-8}{2(2)} = 2$; vertex $y = 8 - 16 + 5 = -3$, so $(2, -3)$; $y$-intercept $(0, 5)$; $x = 1$: $2 - 8 + 5 = -1$, so $(1, -1)$. Reflections: $(4, 5)$ and $(3, -1)$.
+  (d) Solve for $y$: $y = 2x^2 + 4x - 1$. Axis $x = -\dfrac{4}{2(2)} = -1$; vertex $y = 2 - 4 - 1 = -3$, so $(-1, -3)$; $y$-intercept $(0, -1)$; $x = 1$: $2 + 4 - 1 = 5$, so $(1, 5)$. Reflections: $(-2, -1)$ and $(-3, 5)$.
+
+[graph]
+size: 1.1in
+title: (a)
+x: -5 to 3
+y: -5 to 3
+y = x^2 + 2x - 3
+points (-3, 0) (-2, -3) (-1, -4) (0, -3) (1, 0)
+[/graph]
+
+[graph]
+size: 1.1in
+title: (b)
+x: -1 to 5
+y: -2 to 5
+y = -x^2 + 4x
+points (0, 0) (1, 3) (2, 4) (3, 3) (4, 0)
+[/graph]
+
+[graph]
+size: 1.1in
+title: (c)
+x: -1 to 5
+y: -4 to 6
+y = 2x^2 - 8x + 5
+points (0, 5) (1, -1) (2, -3) (3, -1) (4, 5)
+[/graph]
+
+[graph]
+size: 1.1in
+title: (d)
+x: -4 to 2
+y: -4 to 6
+y = 2x^2 + 4x - 1
+points (-3, 5) (-2, -1) (-1, -3) (0, -1) (1, 5)
+[/graph]
+
+  (e) The vertex lies on the axis, so it is $(-2, -3)$. The point $(1, 6)$ is $3$ units right of the axis; its reflection $(-5, 6)$ is also on the parabola. The graph rises away from the vertex ($6 > -3$), so it opens **upward**.
+  (f) Axis $t = -\dfrac{80}{2(-16)} = 2.5$; $h(2.5) = -16(6.25) + 200 = -100 + 200 = 100$. Vertex $(2.5, 100)$. Zeros: $h = 0$ at $t = 0$, and by symmetry at $t = 5$. **Answer:** maximum height $100$ ft after $2.5$ s; the ball is in the air $5$ s. Check: $h(5) = -400 + 400 = 0$ ✓

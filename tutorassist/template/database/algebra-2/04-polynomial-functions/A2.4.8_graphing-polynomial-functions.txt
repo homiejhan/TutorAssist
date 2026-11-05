@@ -1,0 +1,159 @@
+A2.4.8 — Graphing Polynomial Functions
+Algebra II · Unit 4: Polynomial Functions · Foerster-AT §10-4 · Stewart-PC §3.2 · Blakely-ACA §14.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.4.8, map: algebra-2, unit: 4, title: Graphing Polynomial Functions, sources: Foerster-AT §10-1 (p. 514); Foerster-AT §10-4 (pp. 533–536); Stewart-PC §3.2 (pp. 260–270), standards: AP Precalculus 1.5; SAT S8 Nonlinear functions; TEKS 2A.7I, prereqs: A2.4.6; A2.1.5, next: A2.4.9, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **polynomial function of degree $n$** is $P(x) = a_n x^n + \dots + a_1 x + a_0$ with $a_n \ne 0$; $a_n x^n$ is its **leading term** and $a_n$ its **leading coefficient** (Stewart). Its graph is **continuous** (no breaks or holes) and **smooth** (no corners). **End behavior** is what $y$ does as $x$ grows large in the positive direction ($x \to \infty$) or the negative direction ($x \to -\infty$). A real **zero** $c$ of $P$ is an **$x$-intercept**; its **multiplicity** $m$ is the number of times the factor $x - c$ appears. A **turning point** is where the graph changes from rising to falling or back — a **local maximum** or **local minimum** point (Stewart: *local extrema*; Foerster: the graph's *vertices*). The **parent cubic** $y = x^3$ passes through the origin, where it flattens and changes the direction of its bend at its **point of inflection** (Foerster).
+[/box]
+
+[box: Key idea]
+Three pieces of information fix the shape of a polynomial graph.
+**(1) End behavior comes from the leading term.** When $|x|$ is large, $a_n x^n$ dwarfs every other term, so the ends of the graph look like the ends of $y = a_n x^n$ (Stewart). **Even degree:** both ends go the same way — up when $a_n > 0$ ($y \to \infty$ as $x \to \pm\infty$), down when $a_n < 0$. **Odd degree:** the ends go opposite ways — left down and right up when $a_n > 0$ ($y \to -\infty$ as $x \to -\infty$, $y \to \infty$ as $x \to \infty$), left up and right down when $a_n < 0$.
+**(2) Zeros and their multiplicities fix where the graph meets the $x$-axis and how.** Near a zero $c$ of multiplicity $m$ the graph looks like $y = A(x - c)^m$: if $m$ is **odd** the graph **crosses** the axis (straight through when $m = 1$, flattening like $x^3$ when $m \ge 3$); if $m$ is **even** it **touches** the axis and turns back (like $x^2$). Between consecutive zeros the graph stays on one side of the axis, so one test point there tells you which side.
+**(3) Turning points are limited by the degree.** A polynomial of degree $n$ has at most $n$ real zeros and **at most $n - 1$ turning points** (Stewart); there is at least one turning point between two consecutive zeros.
+To sketch $P(x)$: find the end behavior from the leading term; factor to get the zeros and multiplicities; find the $y$-intercept $P(0)$; compute a test point in each interval between zeros (synthetic substitution is fastest, Foerster §10-4); then draw one smooth curve that honors the end behavior, crosses or touches correctly at each zero, and has no more turning points than allowed.
+**Transformations of $y = x^3$.** The graph of $y = a(x - h)^3 + k$ is the parent cubic shifted $h$ right and $k$ up, stretched vertically by $|a|$, and reflected across the $x$-axis when $a < 0$ (A2.1.5). Its point of inflection moves to $(h, k)$; it has no turning points.
+[/box]
+
+[box gold: Cross or touch?]
+Odd multiplicity crosses, even multiplicity touches. Count multiplicities toward the degree: $P(x) = (x + 1)^2(x - 2)$ has degree $3$, two $x$-intercepts, and at most two turning points — and since its ends go opposite ways and it only touches at $-1$, one turning point sits *on* the axis at $(-1, 0)$.
+[/box]
+
+[box gray: Connections]
+Builds on A2.4.6 The Fundamental Theorem of Algebra (how many zeros there are and what multiplicity means) and A2.1.5 Combining Transformations. Leads to A2.4.9 Locating and Approximating Real Zeros (a sign change between two test points means an $x$-intercept between them) and A2.4.10 Modeling with Polynomial Functions, where turning points are maximum volumes and zeros are break-even values.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a cubic from its zeros).** Sketch $P(x) = x^3 - 7x + 6$.
+- **End behavior:** leading term $x^3$ — odd degree, positive coefficient: $y \to -\infty$ as $x \to -\infty$ and $y \to \infty$ as $x \to \infty$.
+- **Zeros:** candidates $\pm 1, \pm 2, \pm 3, \pm 6$; $P(1) = 0$, and synthetic division gives $P(x) = (x - 1)(x^2 + x - 6) = (x - 1)(x + 3)(x - 2)$. Zeros $-3, 1, 2$, each of multiplicity $1$: the graph crosses at all three.
+- **$y$-intercept:** $P(0) = 6$.
+- **Test points** (by synthetic substitution): $P(-4) = -30$, $P(-2) = 12$, $P(1.5) = -1.125$, $P(3) = 12$.
+- **Sketch:** up through $(-3, 0)$, a local maximum between $-3$ and $1$, down through $(1, 0)$, a local minimum between $1$ and $2$, up through $(2, 0)$ — two turning points, the most a cubic can have.
+
+[graph]
+x: -5 to 5
+y: -15 to 15
+ystep: 5
+size: small
+y = x^3 - 7x + 6 [label: $P$]
+point (-3, 0)
+point (1, 0)
+point (2, 0)
+point (0, 6)
+[/graph]
+
+- **Check:** $(x - 1)(x + 3)(x - 2) = (x - 1)(x^2 + x - 6) = x^3 + x^2 - 6x - x^2 - x + 6 = x^3 - 7x + 6 \checkmark$; and the sign of $P$ at the test points matches the sketch (negative left of $-3$, positive on $(-3, 1)$, negative on $(1, 2)$, positive after $2$) $\checkmark$
+
+**Example B (even degree, negative leading coefficient, a double zero).** Sketch $P(x) = -x^4 + 4x^2$.
+- **End behavior:** leading term $-x^4$ — even degree, negative coefficient: both ends go **down**.
+- **Zeros:** $P(x) = -x^2(x^2 - 4) = -x^2(x - 2)(x + 2)$. Zeros $-2$ and $2$ (multiplicity $1$: cross), and $0$ (multiplicity $2$: touch).
+- **Which side near $0$?** Close to $0$, $P(x) \approx 4x^2 \ge 0$, so the graph sits *above* the axis and dips down to touch it at the origin — a local minimum at $(0, 0)$.
+- **Test points:** $P(\pm 1) = 3$, $P(\pm 1.5) = 3.9375$, $P(\pm 3) = -45$. The local maxima are at $x = \pm\sqrt2$, where $P = 4$.
+- **Sketch:** three turning points (the most for degree $4$), symmetric about the $y$-axis because only even powers appear.
+
+[graph]
+x: -3 to 3
+y: -6 to 6
+step: 1
+size: small
+y = -x^4 + 4x^2 [label: $P$]
+point (-2, 0)
+point (2, 0)
+point (0, 0)
+[/graph]
+
+- **Check:** $-x^2(x - 2)(x + 2) = -x^2(x^2 - 4) = -x^4 + 4x^2 \checkmark$; $P(\sqrt2) = -4 + 8 = 4 \checkmark$
+
+**Example C (a transformed cubic).** Sketch $y = -2(x - 1)^3 + 3$ and describe it in terms of $y = x^3$.
+- **Read the transformation:** $a = -2$, $h = 1$, $k = 3$: the parent cubic is stretched vertically by $2$, reflected across the $x$-axis, then shifted $1$ right and $3$ up.
+- **Point of inflection:** $(h, k) = (1, 3)$. No turning points (a transformed $x^3$ never has any).
+- **End behavior:** the leading term is $-2x^3$: left end up, right end down.
+- **Two more points:** $x = 0$ gives $y = -2(-1) + 3 = 5$; $x = 2$ gives $y = -2(1) + 3 = 1$. The $x$-intercept is where $(x - 1)^3 = \tfrac32$, i.e. $x = 1 + \sqrt[3]{1.5} \approx 2.14$.
+
+[graph]
+x: -2 to 4
+y: -6 to 12
+ystep: 3
+size: small
+y = -2(x-1)^3 + 3 [label: $y$]
+point (1, 3)
+point (0, 5)
+point (2, 1)
+[/graph]
+
+- **Check:** at $x = 2.14$, $-2(1.14)^3 + 3 \approx -2(1.48) + 3 \approx 0.04 \approx 0 \checkmark$; and $(0, 5)$, $(2, 1)$ are symmetric about $(1, 3)$, as every cubic is about its point of inflection $\checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading end behavior from the wrong term.** Only the leading term counts. $P(x) = 5 + 2x - x^3$ has leading term $-x^3$: left end up, right end down, whatever the constant says.
+- **Crossing at every intercept.** At a zero of even multiplicity the graph touches and turns back. $(x - 2)^2$ in a factor means the curve bounces off the axis at $x = 2$.
+- **Drawing too many wiggles.** A cubic has at most two turning points, a quartic at most three. If your sketch turns more often than the degree allows, it is not that polynomial.
+- **Forgetting the $y$-intercept and the scale.** $P(0)$ is free information. And polynomial values grow fast: pick a $y$-window from the actual values (test points, local extrema), not from habit.
+- **Mixing up shifts in $a(x - h)^3 + k$.** $(x - 1)^3$ moves the graph *right* $1$ (the opposite of the sign inside); $+3$ moves it *up* $3$. The point of inflection is $(h, k)$, not $(-h, k)$.
+[/box]
+
+Section 4. **Practice**
+
+Sketch by hand where asked, labeling intercepts and the point of inflection or turning points you can locate exactly.
+(a) Describe the end behavior of $P(x) = -3x^5 + 2x^2 - 7$ using arrow notation.
+(b) Describe the end behavior of $P(x) = 2x^4 - x^3 + 5x$ using arrow notation.
+(c) For $P(x) = x(x + 1)^3(x - 4)^2$, list each real zero with its multiplicity, say whether the graph crosses or touches there, and state the maximum number of turning points.
+(d) Sketch $P(x) = x^3 - 4x^2 - 4x + 16$.
+(e) Sketch $P(x) = -(x + 1)(x - 2)^2$.
+(f) Sketch $y = (x + 2)^3 - 1$, and give the coordinates of its point of inflection and its intercepts.
+(g) Can a polynomial of degree $4$ have exactly two turning points? Explain using end behavior.
+(h) The graph of a cubic polynomial $P$ is shown. Write an equation for $P(x)$ in factored form, then in standard form.
+
+[graph]
+x: -5 to 3
+y: -6 to 12
+ystep: 3
+size: small
+y = x^3 + x^2 - 5x + 3
+point (-3, 0)
+point (1, 0)
+point (0, 3)
+[/graph]
+
+Answer Key
+
+4. (a) Leading term $-3x^5$: odd degree, negative coefficient. **Answer:** $y \to \infty$ as $x \to -\infty$ and $y \to -\infty$ as $x \to \infty$ (left end up, right end down)
+  (b) Leading term $2x^4$: even degree, positive coefficient. **Answer:** $y \to \infty$ as $x \to -\infty$ and $y \to \infty$ as $x \to \infty$ (both ends up)
+  (c) Degree $1 + 3 + 2 = 6$. Zeros: $0$ (multiplicity $1$, crosses), $-1$ (multiplicity $3$, crosses and flattens), $4$ (multiplicity $2$, touches). **Answer:** at most $6 - 1 = 5$ turning points.
+  (d) Group: $x^2(x - 4) - 4(x - 4) = (x - 4)(x^2 - 4) = (x - 4)(x - 2)(x + 2)$. Zeros $-2, 2, 4$, all crossings; $y$-intercept $16$; leading term $x^3$, so left end down, right end up. Test points: $P(-3) = -35$, $P(0) = 16$, $P(3) = -5$, $P(5) = 21$. **Answer:** rises through $(-2, 0)$ to a local maximum between $-2$ and $2$ (near $(0, 16)$), falls through $(2, 0)$ to a local minimum between $2$ and $4$, rises through $(4, 0)$. (Sketch below.)
+  (e) Zeros $-1$ (multiplicity $1$, crosses) and $2$ (multiplicity $2$, touches). Expanded, $P(x) = -x^3 + 3x^2 - 4$: leading term $-x^3$, so left end up, right end down; $y$-intercept $-4$. Near $2$, $P(x) \approx -3(x - 2)^2 \le 0$, so the graph touches from **below**. Test points: $P(-2) = 16$, $P(1) = -2$, $P(3) = -4$. **Answer:** falls through $(-1, 0)$ to a local minimum at $(0, -4)$, rises to touch the axis at $(2, 0)$ (a local maximum), then falls. (Sketch below.)
+  (f) Parent $y = x^3$ shifted $2$ left and $1$ down: point of inflection $(-2, -1)$; no turning points; left end down, right end up. $x$-intercept: $(x + 2)^3 = 1$ gives $x = -1$; $y$-intercept: $y = 8 - 1 = 7$. **Answer:** inflection $(-2, -1)$; intercepts $(-1, 0)$ and $(0, 7)$; the sketch is the $S$-shaped parent cubic centered at $(-2, -1)$, rising through $(-1, 0)$ and $(0, 7)$.
+  (g) Degree $4$ means both ends go the same way (both up or both down). A graph that leaves and returns in the same direction must turn an **odd** number of times — $1$ or $3$ for a quartic. **Answer:** no; exactly two turning points is impossible for degree $4$.
+  (h) The graph crosses at $x = -3$ (multiplicity $1$) and touches at $x = 1$ (multiplicity $2$), so $P(x) = a(x + 3)(x - 1)^2$ — degree $3$ as required. The $y$-intercept $3$ gives $P(0) = a(3)(1) = 3$, so $a = 1$. **Answer:** $P(x) = (x + 3)(x - 1)^2 = (x + 3)(x^2 - 2x + 1) = x^3 + x^2 - 5x + 3$. Check: $P(-3) = -27 + 9 + 15 + 3 = 0 \checkmark$, $P(1) = 1 + 1 - 5 + 3 = 0 \checkmark$
+  Sketches for (d) and (e):
+
+[graph]
+title: (d)
+x: -4 to 6
+y: -10 to 20
+ystep: 5
+size: small
+y = x^3 - 4x^2 - 4x + 16
+point (-2, 0)
+point (2, 0)
+point (4, 0)
+point (0, 16)
+[/graph]
+
+[graph]
+title: (e)
+x: -3 to 4
+y: -8 to 8
+step: 2
+size: small
+y = -(x+1)(x-2)^2
+point (-1, 0)
+point (2, 0)
+point (0, -4)
+[/graph]

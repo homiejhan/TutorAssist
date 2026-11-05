@@ -1,0 +1,113 @@
+A2.8.4 — Solving Nonlinear Systems of Equations
+Algebra II · Unit 8: Conic Sections · Foerster-AT §9-8 · Blakely-ACA §13.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.8.4, map: algebra-2, unit: 8, title: Solving Nonlinear Systems of Equations, sources: Foerster-AT §9-8 (pp. 497–502); Blakely-ACA §13.4 (pp. 670–672), standards: AP Precalculus 4.6; SAT S7 Nonlinear equations in one variable and systems of equations in two variables; TEKS 2A.3C, prereqs: A2.8.3; A2.8.1; A1.12.7, next: A2.9.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **system of equations** is a set of equations to be satisfied at once; its **solution set** is the set of ordered pairs that satisfy every equation, and each solution is a point where the graphs **intersect**. A **quadratic relation** has an equation of degree $2$ in $x$ and $y$ — a circle, ellipse, hyperbola or parabola. A **system of quadratics** (Foerster) has two equations in two variables, at least one of them quadratic (and none of higher degree): a **linear–quadratic** system pairs a line with a conic, a **quadratic–quadratic** system pairs two conics. **Substitution** means solving one equation for a variable (or for $x^2$ or $y^2$) and replacing it in the other; **linear combination** (Foerster; also called **elimination**) means multiplying the equations by constants and adding so that a variable drops out. The **discriminant** $b^2 - 4ac$ of the quadratic you end up with tells how many real solutions survive.
+[/box]
+
+[box: Key idea]
+The strategy is the one you used for two lines (Foerster): *eliminate one variable, solve the resulting equation for the other, then substitute back to find the corresponding value of the first variable.* Only the algebra is heavier.
+(1) **A line and a conic — substitute.** Solve the linear equation for one variable and substitute into the conic. You get one quadratic in one variable: two roots, one repeated root, or none. Back-substitute each root **into the linear equation** to get its partner.
+(2) **Two conics with only squared terms — linear combination.** If both equations contain only $x^2$, $y^2$ and constants, treat $x^2$ and $y^2$ as the unknowns: multiply and add to eliminate one of them, solve for the other's square, take $\pm$ square roots, and finish with the other equation. Up to four solutions appear as $(\pm\, , \pm\, )$ combinations.
+(3) **Any other pair of conics — substitute for a square.** Solve one equation for $x^2$ (or $y^2$) and substitute that expression into the other (Foerster's Example 2); or, when one equation gives $y$ as a function of $x$ (a parabola $y = x^2 - 3$), substitute that. Solve, then back-substitute — and discard any $x^2 = $ negative, which produces no real point.
+(4) **Check by graphing** (Foerster's objective: "show that your answer is reasonable by graphing"). Sketch both graphs and confirm that the points you found are the crossings and that you have found all of them.
+**How many solutions are possible?** A line can meet a conic in $0$, $1$ (tangent) or $2$ points, because substituting produces a quadratic. Two different conics can meet in $0$, $1$, $2$, $3$ or $4$ points — the quadratic–quadratic case can give four (Foerster's Figure 9-8c). Sketch first: the picture tells you how many solutions to expect, and a count that disagrees with the picture means an algebra error.
+[/box]
+
+[box gold: Back-substitute into the *linear* (or simpler) equation]
+After solving the quadratic you get the $x$-values; the matching $y$-values must come from the *line* when there is one (Foerster: "into the linear equation, or better still"). Substituting into the conic instead can produce extra $\pm$ values that are not on the line — points that satisfy one equation but not the system. And always keep the signs paired correctly: in a four-point answer like $(\pm 2, \pm 3)$, check each of the four combinations.
+[/box]
+
+[box gray: Connections]
+Builds on A1.12.7 Nonlinear Systems (a line and a parabola) and the conics of A2.8.1–A2.8.3, whose graphs you sketch to predict the count. Leads to A2.9.1 Sequences (the next unit); in physics and navigation, intersecting orbits and LORAN position fixes are exactly these systems (Foerster).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (line and circle).** Solve the system $x^2 + y^2 = 25$ and $x - y = 1$.
+- **Solve the line for $y$:** $y = x - 1$.
+- **Substitute into the circle:** $x^2 + (x - 1)^2 = 25$, so $2x^2 - 2x + 1 = 25$, $2x^2 - 2x - 24 = 0$, $x^2 - x - 12 = 0$.
+- **Solve:** $(x - 4)(x + 3) = 0$, so $x = 4$ or $x = -3$.
+- **Back-substitute into the line:** $x = 4$ gives $y = 3$; $x = -3$ gives $y = -4$.
+- **Answer:** $\{(4, 3), (-3, -4)\}$ — two points, as a line crossing a circle should give.
+- **Check:** $16 + 9 = 25 \checkmark$ and $4 - 3 = 1 \checkmark$; $9 + 16 = 25 \checkmark$ and $-3 - (-4) = 1 \checkmark$
+
+**Example B (two conics, squared terms only: linear combination).** Solve $x^2 + 4y^2 = 20$ and $x^2 - y^2 = 5$.
+- **Eliminate $x^2$:** subtract the second equation from the first: $5y^2 = 15$, so $y^2 = 3$ and $y = \pm\sqrt3$.
+- **Find $x$:** from the second equation $x^2 = 5 + y^2 = 8$, so $x = \pm 2\sqrt2$.
+- **Answer:** all four sign combinations work, since only squares appear: $\{(2\sqrt2, \sqrt3), (2\sqrt2, -\sqrt3), (-2\sqrt2, \sqrt3), (-2\sqrt2, -\sqrt3)\}$.
+- **Check:** $8 + 4(3) = 20 \checkmark$ and $8 - 3 = 5 \checkmark$. Graphically: an ellipse with $x$-radius $\sqrt{20} \approx 4.5$ and $y$-radius $\sqrt5 \approx 2.2$ meets a hyperbola with vertices $(\pm\sqrt5, 0)$ in four symmetric points $\checkmark$
+
+**Example C (parabola and circle: substitute for $x^2$; three solutions).** Solve $y = x^2 - 3$ and $x^2 + y^2 = 9$.
+- **Substitute:** the parabola gives $x^2 = y + 3$; put it into the circle: $(y + 3) + y^2 = 9$, so $y^2 + y - 6 = 0$.
+- **Solve for $y$:** $(y + 3)(y - 2) = 0$, so $y = -3$ or $y = 2$.
+- **Back-substitute into $x^2 = y + 3$:** $y = -3$ gives $x^2 = 0$, $x = 0$; $y = 2$ gives $x^2 = 5$, $x = \pm\sqrt5$.
+- **Answer:** $\{(0, -3), (\sqrt5, 2), (-\sqrt5, 2)\}$ — three points: the parabola's vertex just touches the bottom of the circle, and its arms cut through higher up.
+- **Check:** $0 + 9 = 9 \checkmark$; $5 + 4 = 9 \checkmark$ and $(\sqrt5)^2 - 3 = 2 \checkmark$
+
+[graph]
+title: A)
+x: -6 to 6
+y: -6 to 6
+step: 2
+size: small
+circle (0, 0) radius 5
+y = x - 1 [red]
+point (4, 3)
+point (-3, -4)
+[/graph]
+
+[graph]
+title: C)
+x: -5 to 5
+y: -5 to 5
+size: small
+circle (0, 0) radius 3
+y = x^2 - 3 [red]
+point (0, -3)
+point (2.236, 2)
+point (-2.236, 2)
+[/graph]
+
+**Example D (no solution: the discriminant decides).** Solve $x^2 + y^2 = 4$ and $y = 2x + 8$.
+- **Substitute:** $x^2 + (2x + 8)^2 = 4$, so $5x^2 + 32x + 60 = 0$.
+- **Discriminant:** $32^2 - 4(5)(60) = 1024 - 1200 = -176 < 0$: no real roots.
+- **Answer:** no solution — the line passes entirely outside the circle of radius $2$.
+- **Check:** the line's closest point to the origin is at distance $\dfrac{|8|}{\sqrt{2^2 + 1^2}} = \dfrac{8}{\sqrt5} \approx 3.6 > 2$, so it never reaches the circle $\checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Substituting back into the conic instead of the line.** $x = 4$ in $x^2 + y^2 = 25$ gives $y = \pm 3$, but only $(4, 3)$ is on the line $x - y = 1$. Use the linear equation.
+- **Losing the $\pm$ on a square root — or adding one that is not there.** $y^2 = 3$ gives *two* values; but when an equation fixes $y = 2x + 8$, there is only one $y$ for each $x$.
+- **Pairing the signs carelessly.** In Example B every combination of signs works because only $x^2$ and $y^2$ appear; in Example C each $y$ has its own $x$-values. Check every pair you write.
+- **Keeping an $x^2 < 0$.** If back-substitution gives $x^2 = -4$, that $y$ produces no real point; drop it and say so.
+- **Expecting two solutions every time.** A line can miss a conic (Example D) or touch it once; two conics can meet up to four times. Sketch to see how many to expect.
+[/box]
+
+Section 4. **Practice**
+
+Solve each system algebraically and state how many points of intersection there are.
+(a) Without solving anything, give every possible number of intersection points for: a line and a parabola; a circle and an ellipse; a line and a hyperbola.
+(b) $x^2 + y^2 = 29$ and $y = x + 3$
+(c) $y = x^2 - 4$ and $y = 2x - 1$
+(d) $x^2 + y^2 = 34$ and $x^2 - y^2 = 16$
+(e) $2x^2 + 3y^2 = 30$ and $x^2 + y^2 = 11$
+(f) $y = x^2$ and $y = 4x - 4$ — and describe the geometric relationship between the graphs.
+(g) $x^2 + y^2 = 9$ and $y = x + 6$
+(h) A rectangular garden has a perimeter of $34$ m and a diagonal of $13$ m. Write a system for its length and width and solve it.
+
+Answer Key
+
+4. (a) Substituting a line into a conic gives a quadratic: $0$, $1$ or $2$ points for the line–parabola and the line–hyperbola. Two different conics: $0$, $1$, $2$, $3$ or $4$ points for the circle–ellipse. **Answer:** $\{0, 1, 2\}$; $\{0, 1, 2, 3, 4\}$; $\{0, 1, 2\}$
+  (b) $x^2 + (x + 3)^2 = 29$, $2x^2 + 6x - 20 = 0$, $x^2 + 3x - 10 = (x + 5)(x - 2) = 0$. $x = 2$: $y = 5$; $x = -5$: $y = -2$. **Answer:** $(2, 5)$ and $(-5, -2)$; two points. Check: $4 + 25 = 29 \checkmark$, $25 + 4 = 29 \checkmark$
+  (c) $x^2 - 4 = 2x - 1$, $x^2 - 2x - 3 = (x - 3)(x + 1) = 0$. $x = 3$: $y = 5$; $x = -1$: $y = -3$. **Answer:** $(3, 5)$ and $(-1, -3)$; two points
+  (d) Add: $2x^2 = 50$, $x = \pm 5$; then $y^2 = 34 - 25 = 9$, $y = \pm 3$. **Answer:** $(5, 3)$, $(5, -3)$, $(-5, 3)$, $(-5, -3)$; four points. Check: $25 - 9 = 16 \checkmark$
+  (e) Multiply the second by $-2$ and add: $y^2 = 30 - 22 = 8$, $y = \pm 2\sqrt2$; $x^2 = 11 - 8 = 3$, $x = \pm\sqrt3$. **Answer:** $(\pm\sqrt3, \pm 2\sqrt2)$, all four combinations; four points. Check: $2(3) + 3(8) = 30 \checkmark$
+  (f) $x^2 = 4x - 4$, $x^2 - 4x + 4 = (x - 2)^2 = 0$: one repeated root $x = 2$, $y = 4$. **Answer:** $(2, 4)$ only; the line is tangent to the parabola there (one point)
+  (g) $x^2 + (x + 6)^2 = 9$, $2x^2 + 12x + 27 = 0$; discriminant $144 - 216 = -72 < 0$. **Answer:** no solution; the line misses the circle (zero points)
+  (h) Length $l$ and width $w$: $2l + 2w = 34$ (so $l + w = 17$) and $l^2 + w^2 = 169$. Substitute $w = 17 - l$: $l^2 + (17 - l)^2 = 169$, $2l^2 - 34l + 120 = 0$, $l^2 - 17l + 60 = (l - 12)(l - 5) = 0$. **Answer:** $12$ m by $5$ m (the two roots are the length and the width). Check: $144 + 25 = 169 \checkmark$, $2(12) + 2(5) = 34 \checkmark$

@@ -1,0 +1,100 @@
+CA.3.7 — Higher-Order Derivatives
+Calculus AB · Unit 3: Differentiation: Composite, Implicit and Inverse Functions · Demana-Calc §3.3 · Demana-Calc §4.2 · Stewart-ET §2.8 · Stewart-ET §3.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.3.7, map: calculus-ab, unit: 3, title: Higher-Order Derivatives, sources: Demana-Calc §3.3 (pp. 122–123); Demana-Calc §4.2 (p. 165); Stewart-ET §2.8 (pp. 159–161); Stewart-ET §3.5 (pp. 209–216), standards: AP Calculus AB CED 3.6 Calculating Higher-Order Derivatives, prereqs: CA.3.3, next: CA.4.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The derivative $y' = \dfrac{dy}{dx}$ is the **first derivative** of $y$ with respect to $x$. If $y'$ is itself differentiable, its derivative is the **second derivative**:
+  $$y'' = \frac{dy'}{dx} = \frac{d}{dx}\left(\frac{dy}{dx}\right) = \frac{d^2y}{dx^2}, \qquad \text{also written } f''(x)$$
+($y''$ is read "$y$ double-prime"). The derivative of $y''$ is the **third derivative** $y''' = \dfrac{d^3y}{dx^3}$.
+After three primes we write the **$n$th derivative** as $y^{(n)}$ or $\dfrac{d^ny}{dx^n}$ ("$y$ super $n$"). Demana: "Do not confuse $y^{(n)}$ with the $n$th power of $y$, which is $y^n$."
+[/box]
+
+[box: Key idea]
+A derivative is a new function, so it can be differentiated again with the same rules. The second derivative is the **rate of change of the slope** of $y = f(x)$ (Stewart: "a rate of change of a rate of change"); for a position function, $s''(t)$ is acceleration and $s'''(t)$ is called **jerk**.
+For an **explicit** function, differentiate repeatedly — simplify each derivative before you differentiate it again.
+For a curve defined **implicitly**, Demana's method (§4.2, Example 5):
+(1) Find $y'$ by implicit differentiation, in terms of $x$ and $y$.
+(2) Differentiate $y'$ with respect to $x$ (usually by the Quotient Rule). Every $y$ in it is still a function of $x$, so new $y'$ factors appear.
+(3) Substitute the formula for $y'$ from step (1).
+(4) Simplify; if a combination from the original equation appears, replace it by its constant value.
+[/box]
+
+[box gold: $y$ and $y'$ are both functions of $x$]
+When you differentiate a formula like $y' = -\dfrac{x}{4y}$, the $y$ in it needs the Chain Rule: $\dfrac{d}{dx}(y) = y'$. Then replace that $y'$ by its formula, so the final $y''$ contains only $x$ and $y$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.3.3 Implicit Differentiation and every rule of CA.3.6 Choosing a Differentiation Strategy.
+Leads to CA.4.1 Interpreting the Derivative in Context, CA.4.2 Straight-Line Motion (acceleration $a = s''$), CA.4.5 Local Linearity (concavity tells over- or underestimates), CA.5.6 Concavity and Points of Inflection and CA.5.7 The Second Derivative Test.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (every derivative of a polynomial).** Find all derivatives of $y = 2x^4 - 3x^3 + x - 7$.
+- **First:** $y' = 8x^3 - 9x^2 + 1$
+- **Second:** $y'' = 24x^2 - 18x$
+- **Third:** $y''' = 48x - 18$
+- **Fourth:** $y^{(4)} = 48$, and $y^{(n)} = 0$ for every $n \ge 5$.
+- **Check:** each derivative lowers the degree by one, and the fourth derivative of $2x^4$ is $2 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 48$ ✓
+
+**Example B (a second derivative with the Product and Chain Rules).** Find $f''(x)$ for $f(x) = x e^{-x^2}$, and $f''(1)$.
+- **First derivative:** $f'(x) = e^{-x^2} + x \cdot e^{-x^2}(-2x) = e^{-x^2}\left(1 - 2x^2\right)$
+- **Differentiate again (Product Rule):**
+  $$f''(x) = e^{-x^2}(-2x)\left(1 - 2x^2\right) + e^{-x^2}(-4x) = e^{-x^2}\left(4x^3 - 6x\right)$$
+- **Evaluate:** $f''(1) = e^{-1}(4 - 6) = -\dfrac{2}{e} \approx -0.7358$
+- **Check (second difference):** $\dfrac{f(1.001) - 2f(1) + f(0.999)}{0.001^2} \approx -0.7358$ ✓
+
+**Example C (an implicit second derivative).** Find $\dfrac{d^2y}{dx^2}$ for $x^2 + 4y^2 = 16$, and its value at $(0, 2)$.
+- **Step (1):** $2x + 8y\,y' = 0$, so $y' = -\dfrac{x}{4y}$.
+- **Step (2), Quotient Rule:** $y'' = -\dfrac{(1)(4y) - x(4y')}{16y^2} = -\dfrac{y - x y'}{4y^2}$
+- **Step (3), substitute $y'$:** $y - x\left(-\dfrac{x}{4y}\right) = \dfrac{4y^2 + x^2}{4y}$
+- **Step (4), use the equation:** $x^2 + 4y^2 = 16$, so the numerator is $\dfrac{16}{4y} = \dfrac{4}{y}$ and
+  $$y'' = -\frac{4/y}{4y^2} = -\frac{1}{y^3}$$
+- **At $(0, 2)$:** $y'' = -\dfrac{1}{8}$
+- **Check (explicitly):** the upper half is $y = \tfrac{1}{2}\sqrt{16 - x^2}$; differentiating twice and setting $x = 0$ gives $-\dfrac{1}{2\sqrt{16}} = -\dfrac{1}{8}$ ✓
+
+**Example D (a pattern of derivatives).** Find $\dfrac{d^{20}}{dx^{20}}\cos(3x)$.
+- **List the first four:** $-3\sin 3x$, $-9\cos 3x$, $27\sin 3x$, $81\cos 3x$.
+- **Pattern:** every four derivatives bring back $\cos 3x$ multiplied by $3^4$, so $y^{(4k)} = 3^{4k}\cos 3x$.
+- **Answer:** $20 = 4 \cdot 5$, so $y^{(20)} = 3^{20}\cos(3x)$.
+- **Check:** the coefficient grows by a factor of $3$ per derivative (twenty factors of $3$), and the sign pattern $-, -, +, +$ repeats with period $4$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Power versus order.** $y^{(3)}$ is the third derivative; $y^3$ is $y$ cubed. Likewise $\dfrac{d^2y}{dx^2}$ is not $\left(\dfrac{dy}{dx}\right)^2$.
+- **Plugging in too early.** To find $f''(1)$, find the formula $f''(x)$ first. $f'(1)$ is a number, and the derivative of a number is $0$.
+- **Forgetting that $y$ depends on $x$.** In $\dfrac{d}{dx}\left(\dfrac{x}{y}\right)$ the Quotient Rule gives $\dfrac{y - x\,y'}{y^2}$, not $\dfrac{1}{y}$.
+- **Leaving $y'$ in the answer.** An implicit $y''$ is finished only after $y'$ is replaced by its formula (and the original equation is used to simplify, if it can).
+- **Not simplifying $f'$ first.** Combine and factor the first derivative; every extra term multiplies the work and the chances of error in the second.
+[/box]
+
+Section 4. **Practice**
+
+Find the indicated derivatives.
+(a) $y = x^5 - 4x^3 + 6x$; find $y''$, $y^{(5)}$ and $y^{(6)}$.
+(b) $y = \sqrt{2x + 1}$; find $y''$.
+(c) $f(x) = x \ln x$; find $f'''(x)$.
+(d) $y = \tan x$; find $\dfrac{d^2y}{dx^2}$.
+(e) $y = e^{-2x}$; find a formula for $\dfrac{d^ny}{dx^n}$.
+(f) $x^3 + y^3 = 8$; find $y''$ in terms of $x$ and $y$, simplified with the original equation.
+(g) $xy + y^2 = 6$; find $y''$ at the point $(1, 2)$.
+(h) An elevator's height is $s(t) = 2t^3 - 15t^2 + 24t$ meters at time $t$ seconds. Find its acceleration at $t = 2$ and its jerk, with units.
+
+Answer Key
+
+4. (a) $y' = 5x^4 - 12x^2 + 6$, $y'' = 20x^3 - 24x$, $y''' = 60x^2 - 24$, $y^{(4)} = 120x$, $y^{(5)} = 120$. **Answer:** $y'' = 20x^3 - 24x$, $y^{(5)} = 120$, $y^{(6)} = 0$
+  (b) $y = (2x + 1)^{1/2}$, $y' = \tfrac{1}{2}(2x + 1)^{-1/2} \cdot 2 = (2x + 1)^{-1/2}$, $y'' = -\tfrac{1}{2}(2x + 1)^{-3/2} \cdot 2$. **Answer:** $y'' = -(2x + 1)^{-3/2} = -\dfrac{1}{(2x + 1)^{3/2}}$
+  (c) $f'(x) = \ln x + x \cdot \tfrac{1}{x} = \ln x + 1$, $f''(x) = \tfrac{1}{x}$. **Answer:** $f'''(x) = -\dfrac{1}{x^2}$
+  (d) $y' = \sec^2 x = (\sec x)^2$, so $y'' = 2\sec x \cdot \sec x \tan x$. **Answer:** $2\sec^2 x \tan x$
+  (e) Each derivative multiplies by $-2$: $y' = -2e^{-2x}$, $y'' = 4e^{-2x}$, $y''' = -8e^{-2x}$. **Answer:** $\dfrac{d^ny}{dx^n} = (-2)^n e^{-2x}$
+  (f) $3x^2 + 3y^2 y' = 0$, so $y' = -\dfrac{x^2}{y^2}$. Then
+  $$y'' = -\frac{2x\,y^2 - x^2 \cdot 2y\,y'}{y^4} = -\frac{2x y^2 + 2x^4/y}{y^4} = -\frac{2x\left(y^3 + x^3\right)}{y^5}$$
+  With $x^3 + y^3 = 8$: **Answer:** $y'' = -\dfrac{16x}{y^5}$
+  (g) $y + x y' + 2y\,y' = 0$, so $y' = -\dfrac{y}{x + 2y}$, which is $-\tfrac{2}{5}$ at $(1, 2)$. Quotient Rule:
+  $$y'' = -\frac{y'(x + 2y) - y(1 + 2y')}{(x + 2y)^2} = \frac{y - x\,y'}{(x + 2y)^2}$$
+  At $(1, 2)$: $y'' = \dfrac{2 + \tfrac{2}{5}}{25} = \dfrac{12}{125}$. **Answer:** $\dfrac{12}{125}$
+  (h) $v(t) = s'(t) = 6t^2 - 30t + 24$, $a(t) = s''(t) = 12t - 30$, so $a(2) = -6$. The jerk is $s'''(t) = 12$. **Answer:** acceleration $-6$ m/s² at $t = 2$; jerk $12$ m/s³ (constant)

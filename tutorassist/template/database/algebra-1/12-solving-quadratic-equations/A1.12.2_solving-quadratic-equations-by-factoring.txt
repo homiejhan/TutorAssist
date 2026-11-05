@@ -1,0 +1,86 @@
+A1.12.2 — Solving Quadratic Equations by Factoring
+Algebra I · Unit 12: Solving Quadratic Equations · Holt-A1 §8-6 · Jacobs-EA Ch. 13 L. 4 · Jacobs-EA Ch. 13 L. 9
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.12.2, map: algebra-1, unit: 12, title: Solving Quadratic Equations by Factoring, sources: Holt-A1 §8-6 (pp. 562–566); Jacobs-EA Ch. 13 L. 4 (pp. 621–625); Jacobs-EA Ch. 13 L. 9; Blakely-ACA §4.7–4.8, standards: SAT S7 Nonlinear equations in one variable; TEKS A.8A, prereqs: A1.9.6; A1.12.1, next: A1.12.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **quadratic equation** in **standard form** is $ax^2 + bx + c = 0$ with $a \ne 0$ (A1.12.1); a **polynomial equation** has a polynomial of any degree on one side and $0$ on the other, so $x^3 - 9x = 0$ is a polynomial equation of degree $3$. To **factor** a polynomial is to write it as a product (Unit 9). A **solution** (Jacobs: **root**) of an equation is a number that makes it true. The **Zero Product Property** (Jacobs: the *zero-product property*) says: **if $ab = 0$, then $a = 0$ or $b = 0$** — if a product of two quantities is zero, at least one of the quantities is zero. A **double root** is a solution that comes from a repeated factor.
+[/box]
+
+[box: Key idea]
+$3 \cdot 0 = 0$ and $0 \cdot 4 = 0$, but no product of two *nonzero* numbers is $0$. That fact turns one quadratic equation into two linear ones: if $(x - 3)(x + 7) = 0$, then $x - 3 = 0$ or $x + 7 = 0$, so $x = 3$ or $x = -7$. Jacobs's steps for solving a quadratic equation by factoring:
+(1) **Write the equation in standard form**, $ax^2 + bx + c = 0$ — every term on one side, $0$ on the other.
+(2) **Factor the polynomial** on the left: $(\quad)(\quad) = 0$. Take out a GCF first (a numerical GCF such as $-2$ can never be $0$, so it gives no solution).
+(3) **Set each factor equal to zero:** $(\quad) = 0$ or $(\quad) = 0$.
+(4) **Solve the resulting equations** and check each solution in the *original* equation.
+The method works only when one side is $0$ — that is what the property is about. It works just as well for higher-degree equations that factor: $x^3 - 9x = x(x - 3)(x + 3) = 0$ has three solutions, one from each factor. If the two factors are the same, as in $(x + 1)(x + 1) = 0$, both give the same number and the equation has one solution. In a word problem, write the equation from the situation, solve, and then **discard any solution that makes no sense** (a negative length or time).
+[/box]
+
+[box gold: Zero on one side — or nothing works]
+From $x(x + 2) = 8$ you may *not* conclude $x = 8$ or $x + 2 = 8$: the property is about products equal to $0$. Rewrite as $x^2 + 2x - 8 = 0$, factor $(x + 4)(x - 2) = 0$, and then set each factor to $0$: $x = -4$ or $x = 2$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.9.6 Choosing a Factoring Method and A1.12.1 Solving Quadratic Equations by Graphing (the solutions are the zeros of $y = ax^2 + bx + c$ — a graph checks a factored answer). Leads to A1.12.3 and A1.12.5, which solve the quadratics that do not factor, and to A1.14.6 Solving Rational Equations.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (already factored).** Solve $(x + 2)(3x - 5) = 0$.
+- **Zero Product Property:** $x + 2 = 0$ or $3x - 5 = 0$.
+- **Solve each:** $x = -2$ or $x = \dfrac{5}{3}$.
+- **Check:** $(-2 + 2)(3(-2) - 5) = (0)(-11) = 0$ ✓ and $\left(\dfrac{5}{3} + 2\right)\left(3 \cdot \dfrac{5}{3} - 5\right) = \left(\dfrac{11}{3}\right)(0) = 0$ ✓. The solutions are $-2$ and $\dfrac{5}{3}$.
+
+**Example B (factor first).** Solve (i) $x^2 - 3x - 10 = 0$; (ii) $x^2 + 6x = -9$.
+- **(i) Factor:** two numbers with product $-10$ and sum $-3$ are $-5$ and $2$: $(x - 5)(x + 2) = 0$.
+- **(i) Set each factor to zero:** $x = 5$ or $x = -2$. Check: $25 - 15 - 10 = 0$ ✓, $4 + 6 - 10 = 0$ ✓.
+- **(ii) Standard form:** add $9$ to both sides: $x^2 + 6x + 9 = 0$.
+- **(ii) Factor:** a perfect-square trinomial, $(x + 3)(x + 3) = 0$. Both factors give $x = -3$: **one solution**, $-3$.
+- **Check:** $(-3)^2 + 6(-3) = 9 - 18 = -9$ ✓. (Graphing $y = x^2 + 6x + 9$ shows a single zero at $-3$, the vertex.)
+
+**Example C (a GCF, and a higher degree).** Solve (i) $2x^2 + 7x = 4$; (ii) $3x^3 = 12x$.
+- **(i) Standard form and factor:** $2x^2 + 7x - 4 = 0$; $ac = -8$, pair $8$ and $-1$: $2x^2 + 8x - x - 4 = 2x(x + 4) - 1(x + 4) = (2x - 1)(x + 4) = 0$.
+- **(i) Solve:** $2x - 1 = 0$ gives $x = \dfrac{1}{2}$; $x + 4 = 0$ gives $x = -4$. Check: $2 \cdot \dfrac{1}{4} + \dfrac{7}{2} = \dfrac{1}{2} + \dfrac{7}{2} = 4$ ✓; $32 - 28 = 4$ ✓.
+- **(ii) Standard form:** $3x^3 - 12x = 0$. **GCF, then the difference of squares:** $3x(x^2 - 4) = 3x(x - 2)(x + 2) = 0$.
+- **(ii) Three factors, three solutions:** $3x = 0$, $x - 2 = 0$, $x + 2 = 0$: $x = 0$, $2$, $-2$. (The $3$ alone is never $0$.) Check: $3(8) = 24 = 12(2)$ ✓; $3(-8) = -24 = 12(-2)$ ✓; $0 = 0$ ✓.
+
+**Example D (an area problem).** A rectangle is $3$ cm longer than it is wide, and its area is $54$ cm². Find its dimensions.
+- **Set up:** let the width be $w$; the length is $w + 3$; area gives $w(w + 3) = 54$.
+- **Standard form and factor:** $w^2 + 3w - 54 = 0$; product $-54$, sum $3$: $9$ and $-6$, so $(w + 9)(w - 6) = 0$.
+- **Solve and interpret:** $w = -9$ or $w = 6$. A width cannot be negative, so $w = 6$: the rectangle is $6$ cm by $9$ cm.
+- **Check:** $6 \cdot 9 = 54$ ✓ and $9 - 6 = 3$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the property when the product is not $0$.** $(x - 1)(x + 4) = 6$ does not give $x - 1 = 6$. Multiply out, bring everything to one side, and factor again.
+- **Dividing both sides by $x$.** From $3x^3 = 12x$, dividing by $x$ gives $x^2 = 4$ and loses the solution $x = 0$. Factor $x$ out instead; every factor is a solution.
+- **Setting the GCF equal to zero.** In $-2(x - 3)(x - 3) = 0$, $-2 \ne 0$; it contributes no solution (Holt's note). Only factors containing the variable do.
+- **Sign slips when reading solutions.** $(x + 5)(x - 2) = 0$ gives $x = -5$ and $x = 2$ — the opposite of the signs inside the parentheses. Check by substituting.
+- **Keeping an impossible answer in a word problem.** A width of $-9$ cm or a time of $-\tfrac{3}{2}$ s solves the equation but not the problem; say why you discard it.
+[/box]
+
+Section 4. **Practice**
+
+Solve each equation by factoring and check your answers.
+(a) $(x - 4)(x + 9) = 0$
+(b) $x(5x + 2) = 0$
+(c) $x^2 + 9x + 14 = 0$
+(d) $x^2 - 5x = 24$
+(e) $4x^2 = 12x - 9$
+(f) $x^3 - 25x = 0$
+(g) The product of two consecutive positive integers is $132$. Find the integers.
+(h) A rectangular garden is $4$ m narrower than it is long and has an area of $96$ m². Find its length and width.
+
+Answer Key
+
+4. (a) $x - 4 = 0$ or $x + 9 = 0$: $x = 4$ or $x = -9$. Check: $(0)(13) = 0$ ✓, $(-13)(0) = 0$ ✓. **Solutions:** $4$, $-9$
+  (b) $x = 0$ or $5x + 2 = 0$: $x = 0$ or $x = -\dfrac{2}{5}$. Check: $-\dfrac{2}{5}(-2 + 2) = 0$ ✓. **Solutions:** $0$, $-\dfrac{2}{5}$
+  (c) Product $14$, sum $9$: $(x + 7)(x + 2) = 0$, so $x = -7$ or $x = -2$. Check: $49 - 63 + 14 = 0$ ✓, $4 - 18 + 14 = 0$ ✓. **Solutions:** $-7$, $-2$
+  (d) Standard form $x^2 - 5x - 24 = 0$; product $-24$, sum $-5$: $(x - 8)(x + 3) = 0$, so $x = 8$ or $x = -3$. Check: $64 - 40 = 24$ ✓, $9 + 15 = 24$ ✓. **Solutions:** $8$, $-3$
+  (e) Standard form $4x^2 - 12x + 9 = 0$, a perfect square: $(2x - 3)(2x - 3) = 0$, so $2x - 3 = 0$ and $x = \dfrac{3}{2}$. Check: $4 \cdot \dfrac{9}{4} = 9$ and $12 \cdot \dfrac{3}{2} - 9 = 9$ ✓. **One solution:** $\dfrac{3}{2}$
+  (f) GCF $x$: $x(x^2 - 25) = x(x - 5)(x + 5) = 0$, so $x = 0$, $5$ or $-5$. Check: $125 - 125 = 0$ ✓, $-125 + 125 = 0$ ✓. **Solutions:** $0$, $5$, $-5$
+  (g) Let the integers be $n$ and $n + 1$: $n(n + 1) = 132$, so $n^2 + n - 132 = 0$; product $-132$, sum $1$: $(n + 12)(n - 11) = 0$, so $n = -12$ or $n = 11$. The integers are positive, so $n = 11$. **Answer:** $11$ and $12$. Check: $11 \cdot 12 = 132$ ✓
+  (h) Let the length be $l$; the width is $l - 4$: $l(l - 4) = 96$, so $l^2 - 4l - 96 = 0$; product $-96$, sum $-4$: $(l - 12)(l + 8) = 0$, so $l = 12$ or $l = -8$. Discard $-8$. **Answer:** length $12$ m, width $8$ m. Check: $12 \cdot 8 = 96$ ✓

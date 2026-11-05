@@ -1,0 +1,182 @@
+GE.6.1 — Polygon Angle Sums
+Geometry · Unit 6: Polygons and Quadrilaterals · Jacobs-Geo Ch. 7 L. 1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.6.1, map: geometry, unit: 6, title: Polygon Angle Sums, sources: Jacobs-Geo Ch. 7 L. 1 (pp. 258–264); Jacobs-Geo Ch. 5 L. 2 (exterior angle p. 191), standards: SAT S17 Lines angles and triangles; TEKS G.5A, prereqs: GE.5.4; GE.1.7, next: GE.6.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **polygon** with $n$ sides is an **$n$-gon** (a 5-gon is a pentagon, a 6-gon a hexagon, an 8-gon an octagon, a 10-gon a decagon).
+A polygon is **convex** if, for each pair of points inside the polygon, the line segment connecting them lies entirely inside the polygon; otherwise it is **concave**. As in Jacobs, every polygon with more than three sides is taken to be convex unless stated otherwise.
+Two sides that share a vertex are **consecutive**; in a quadrilateral, two sides that do not meet are **opposite**. The same words are used for vertices and angles.
+A **diagonal** of a polygon is a line segment that connects any two nonconsecutive vertices.
+The angles of the polygon itself are its **interior angles**. An **exterior angle** is an angle that forms a **linear pair** (a common side, the other sides opposite rays) with an angle of the polygon — you make one by extending a side past a vertex.
+A polygon is **equiangular** if all its angles are equal, and **regular** if it is convex and both equilateral and equiangular.
+[/box]
+
+[box: Key idea]
+Jacobs builds every polygon fact on Theorem 20, the Angle Sum Theorem: *the sum of the angles of a triangle is 180°.* All of the diagonals from one vertex cut a polygon into triangles, and the triangles' angles together make up exactly the polygon's angles.
+
+**Theorem 24.** The sum of the angles of a quadrilateral is 360°.
+
+**Corollary to Theorem 24.** A quadrilateral is equiangular iff it is a rectangle (a quadrilateral each of whose angles is a right angle).
+
+In an $n$-gon, the diagonals from one vertex go to the $n - 3$ vertices that are not next to it, and they form $n - 2$ triangles. So:
+(1) **Angle sum of an $n$-gon:**
+  $$S = (n - 2) \cdot 180^\circ$$
+(2) **Each angle of an equiangular $n$-gon:** divide the sum by $n$.
+  $$\frac{(n - 2) \cdot 180^\circ}{n}$$
+(3) **Exterior angles, one at each vertex, always add to 360°.** Each interior–exterior pair is a linear pair, so it adds to 180° (Theorem 5: *the angles in a linear pair are supplementary*). The $n$ pairs give $n \cdot 180^\circ$; take away the interior sum $(n - 2) \cdot 180^\circ$ and $360^\circ$ is left. Each exterior angle of a regular $n$-gon is therefore $\dfrac{360^\circ}{n}$.
+(4) **To find the number of sides:** from an angle sum, solve $(n - 2) \cdot 180 = S$; from an exterior angle $e$ of a regular polygon, $n = \dfrac{360}{e}$; from an interior angle $a$, first find $e = 180 - a$.
+[/box]
+
+The diagonals from vertex $A$ split a quadrilateral, a pentagon and a hexagon into 2, 3 and 4 triangles:
+
+[figure]
+size: small
+polygon A(0,0) B(4,0) C(4.8,2.8) D(1,3.3)
+segment B D [dashed]
+text (1.67, 1.1) $1$
+text (3.27, 2.03) $2$
+[/figure]
+
+[figure]
+size: small
+pentagon A(0,0) B(4,0) C(5,3) D(2,5) E(-1,3)
+segment A C [dashed]
+segment A D [dashed]
+text (3.0, 1.0) $1$
+text (2.33, 2.67) $2$
+text (0.33, 2.67) $3$
+[/figure]
+
+[figure]
+size: small
+hexagon A(0,0) B(3.5,0) C(5,2.5) D(4,5) E(0.8,5.3) F(-1,2.6)
+segment A C [dashed]
+segment A D [dashed]
+segment A E [dashed]
+text (2.83, 0.83) $1$
+text (3.0, 2.5) $2$
+text (1.6, 3.43) $3$
+text (-0.07, 2.63) $4$
+[/figure]
+
+| Polygon | $n$ | Diagonals from one vertex | Triangles | Angle sum | Each angle if equiangular |
+|:-------:|:---:|:-------------------------:|:---------:|:---------:|:-------------------------:|
+| triangle | 3 | 0 | 1 | 180° | 60° |
+| quadrilateral | 4 | 1 | 2 | 360° | 90° |
+| pentagon | 5 | 2 | 3 | 540° | 108° |
+| hexagon | 6 | 3 | 4 | 720° | 120° |
+| octagon | 8 | 5 | 6 | 1080° | 135° |
+
+Extending one side at each vertex of a pentagon makes five exterior angles; however the pentagon is shaped, $\angle 1 + \angle 2 + \angle 3 + \angle 4 + \angle 5 = 360°$:
+
+[figure]
+size: 2.6in
+pentagon A(0,0) B(4,0) C(5.2,2.6) D(2.4,4.6) E(-0.6,2.6)
+point A1 from A 1.4 at 282.99 [hidden]
+point B1 from B 1.4 at 0 [hidden]
+point C1 from C 1.4 at 65.22 [hidden]
+point D1 from D 1.4 at 144.46 [hidden]
+point E1 from E 1.4 at 213.69 [hidden]
+ray A A1
+ray B B1
+ray C C1
+ray D D1
+ray E E1
+angle A1 A B $1$
+angle B1 B C $2$
+angle C1 C D $3$
+angle D1 D E $4$
+angle E1 E A $5$
+[/figure]
+
+[box gold: The exterior sum never changes]
+The interior sum grows by 180° with every side you add, but the exterior angles — one at each vertex — always total 360°. For a regular polygon, the exterior angle is the quickest road to $n$.
+[/box]
+
+[box gray: Connections]
+Builds on GE.5.4 The Triangle Angle Sum Theorem (180° in every triangle; an exterior angle equals the sum of the remote interior angles) and GE.1.7 Polygons and Polyhedra (polygon names; convex and concave; regular polygons).
+Leads to GE.6.2 Properties of Parallelograms, where consecutive angles of a parallelogram add to 180°, and GE.13.1 Regular Polygons, where the central angle of a regular $n$-gon is $360°/n$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (angle sum and an equiangular polygon).** Find the sum of the angles of a convex octagon, and the measure of each angle if the octagon is equiangular.
+- **Count triangles:** the diagonals from one vertex form $n - 2 = 8 - 2 = 6$ triangles.
+- **Angle sum:** $S = 6 \cdot 180° = 1080°$.
+- **Each angle:** $1080° \div 8 = 135°$.
+- **Check:** each exterior angle is $180° - 135° = 45°$, and $8 \cdot 45° = 360°$ ✓
+
+**Example B (an unknown angle).** In pentagon $ABCDE$, $\angle A = 100°$, $\angle B = 115°$, $\angle C = 95°$, $\angle D = x°$ and $\angle E = (x + 20)°$. Find $x$ and the two unknown angles.
+
+[figure]
+size: small
+pentagon A(0,0) B(4,0) C(5.69,3.625) D(2.226,5.625) E(-0.509,2.889)
+angle A 100°
+angle B 115°
+angle C 95°
+angle D $x^\circ$
+angle E $(x+20)^\circ$
+[/figure]
+
+- **Angle sum of a pentagon:** $(5 - 2) \cdot 180° = 540°$.
+- **Write the equation:**
+  $$100 + 115 + 95 + x + (x + 20) = 540$$
+- **Solve:** $330 + 2x = 540$, so $2x = 210$ and $x = 105$.
+- **Answer:** $\angle D = 105°$ and $\angle E = 125°$.
+- **Check:** $100 + 115 + 95 + 105 + 125 = 540$ ✓
+
+**Example C (number of sides from an angle).** Each interior angle of a regular polygon is 156°. How many sides does it have?
+- **Exterior angle:** the interior and exterior angles form a linear pair, so $e = 180° - 156° = 24°$.
+- **Exterior angles total 360°:** $n = 360 \div 24 = 15$. The polygon is a 15-gon.
+- **Check:** $\dfrac{(15 - 2) \cdot 180°}{15} = \dfrac{2340°}{15} = 156°$ ✓
+
+**Example D (an angle that is impossible).** Can each interior angle of a regular polygon measure 130°?
+- **Exterior angle:** $180° - 130° = 50°$.
+- **Number of sides:** $n = 360 \div 50 = 7.2$.
+- **Conclusion:** a polygon cannot have 7.2 sides, so **no** regular polygon has 130° angles.
+- **Check:** a regular heptagon has angles $\frac{900°}{7} \approx 128.6°$ and a regular octagon $135°$; 130° falls between them ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using $n$ triangles instead of $n - 2$.** The diagonals from one vertex never reach the vertex itself or its two neighbors, so an $n$-gon splits into $n - 2$ triangles, not $n$. A hexagon's sum is $4 \cdot 180° = 720°$, not $1080°$.
+- **Dividing the sum by $n$ when the polygon is not equiangular.** $\frac{(n-2) \cdot 180°}{n}$ is the size of *each* angle only when all the angles are equal. For an irregular polygon, write an equation with the sum.
+- **Counting two exterior angles at a vertex.** Extending either side at a vertex makes an exterior angle; the two are vertical angles, so they are equal. The 360° total uses *one* exterior angle at each vertex.
+- **Mixing up interior and exterior angles.** At each vertex they form a linear pair: $a + e = 180°$. Find $e$ first when the question asks for the number of sides.
+[/box]
+
+Section 4. **Practice**
+
+Show the equation you use for each part.
+(a) Find the sum of the angles of a convex 11-gon.
+(b) Find the measure of each angle of an equiangular decagon.
+(c) The angles of quadrilateral $ABCD$ are $\angle A = 2x°$, $\angle B = 3x°$, $\angle C = (4x - 20)°$ and $\angle D = 110°$. Find $x$ and each angle.
+
+[figure]
+size: small
+polygon A(0,0) B(6,0) C(6,3.6) D(2.441,4.228)
+angle A $2x^\circ$
+angle B $3x^\circ$
+angle C $(4x-20)^\circ$
+angle D 110°
+[/figure]
+
+(d) Five angles of a hexagon measure 112°, 128°, 135°, 104° and 119°. Find the sixth angle.
+(e) Find the measure of each exterior angle and of each interior angle of a regular 20-gon.
+(f) The sum of the angles of a convex polygon is 2340°. How many sides does it have?
+(g) The exterior angles of a pentagon, one at each vertex, measure $x°$, $2x°$, $70°$, $80°$ and $(x + 30)°$. Find $x$ and the largest interior angle of the pentagon.
+(h) A tile maker wants regular tiles whose interior angles measure 150°, 155° or 160°. Which of these angles are possible for a regular polygon, and how many sides would each possible tile have?
+
+Answer Key
+
+4. (a) $S = (11 - 2) \cdot 180° = 9 \cdot 180° = 1620°$.
+  (b) $S = (10 - 2) \cdot 180° = 1440°$; each angle $= 1440° \div 10 = 144°$. Check: exterior $36°$, $10 \cdot 36° = 360°$ ✓
+  (c) Theorem 24: $2x + 3x + (4x - 20) + 110 = 360$, so $9x + 90 = 360$ and $x = 30$. **Answer:** $\angle A = 60°$, $\angle B = 90°$, $\angle C = 100°$, $\angle D = 110°$. Check: $60 + 90 + 100 + 110 = 360$ ✓
+  (d) A hexagon's angles total $(6 - 2) \cdot 180° = 720°$. The five given angles total $112 + 128 + 135 + 104 + 119 = 598$, so the sixth is $720° - 598° = 122°$.
+  (e) Exterior: $360° \div 20 = 18°$. Interior: $180° - 18° = 162°$. Check: $\frac{(20 - 2) \cdot 180°}{20} = \frac{3240°}{20} = 162°$ ✓
+  (f) $(n - 2) \cdot 180 = 2340$, so $n - 2 = 13$ and $n = 15$. **Answer:** 15 sides.
+  (g) The exterior angles total 360°: $x + 2x + 70 + 80 + (x + 30) = 360$, so $4x + 180 = 360$ and $x = 45$. The exterior angles are $45°, 90°, 70°, 80°, 75°$. The largest interior angle sits at the smallest exterior angle: $180° - 45° = 135°$. **Answer:** $x = 45$; largest interior angle $135°$. Check: interior angles $135, 90, 110, 100, 105$ total $540$ ✓
+  (h) Find each exterior angle and divide it into 360°. 150°: $e = 30°$, $n = 12$ — possible (a regular 12-gon). 155°: $e = 25°$, $n = 14.4$ — **not possible**. 160°: $e = 20°$, $n = 18$ — possible (a regular 18-gon).

@@ -1,0 +1,111 @@
+PC.6.7 — The Dot Product and the Angle Between Vectors
+Precalculus · Unit 6: Oblique Triangles and Vectors · Blitzer-PC §6.7 · Stewart-PC §8.6 · Larson-PWL §6.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.6.7, map: precalculus, unit: 6, title: The Dot Product and the Angle Between Vectors, sources: Blitzer-PC §6.7 (pp. 786–788: definition; properties; angle formula; parallel and orthogonal vectors); Stewart-PC §8.6 (pp. 647–649); Larson-PWL §6.4 (pp. 101–102), standards: AP Precalculus 4.8 Vectors, prereqs: PC.6.5, next: PC.6.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **dot product** of $\mathbf{u} = \langle u_1, u_2 \rangle$ and $\mathbf{v} = \langle v_1, v_2 \rangle$ is the number $\mathbf{u} \cdot \mathbf{v} = u_1 v_1 + u_2 v_2$. Adding vectors or scaling them gives a vector; the dot product gives a **scalar** (Blitzer).
+
+The **angle between two nonzero vectors** is the smallest nonnegative angle $\theta$ between them when they are drawn from the same initial point, so $0° \le \theta \le 180°$.
+
+Two vectors are **orthogonal** when the angle between them is $90°$. (*Orthogonal* is the word used for vectors that meet at right angles; Stewart also says *perpendicular*.)
+
+Two vectors are **parallel** when the angle between them is $0°$ (same direction) or $180°$ (opposite directions) — that is, when one is a scalar multiple of the other.
+[/box]
+
+[box: Key idea]
+The dot product multiplies matching components and adds. Its power is a second formula, which Blitzer derives from the Law of Cosines on the triangle formed by $\mathbf{u}$, $\mathbf{v}$ and $\mathbf{u} - \mathbf{v}$:
+$$\mathbf{u} \cdot \mathbf{v} = \|\mathbf{u}\|\,\|\mathbf{v}\|\cos \theta$$
+So the dot product measures how much two vectors point the same way.
+
+**Properties of the dot product** (Blitzer): $\mathbf{u} \cdot \mathbf{v} = \mathbf{v} \cdot \mathbf{u}$; $\mathbf{u} \cdot (\mathbf{v} + \mathbf{w}) = \mathbf{u} \cdot \mathbf{v} + \mathbf{u} \cdot \mathbf{w}$; $\mathbf{0} \cdot \mathbf{v} = 0$; $\mathbf{v} \cdot \mathbf{v} = \|\mathbf{v}\|^2$; $(c\mathbf{u}) \cdot \mathbf{v} = c(\mathbf{u} \cdot \mathbf{v}) = \mathbf{u} \cdot (c\mathbf{v})$.
+
+**The angle between two vectors:**
+(1) Compute $\mathbf{u} \cdot \mathbf{v}$, $\|\mathbf{u}\|$ and $\|\mathbf{v}\|$.
+(2) $\cos \theta = \dfrac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{u}\|\,\|\mathbf{v}\|}$, so $\theta = \cos^{-1}\left(\dfrac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{u}\|\,\|\mathbf{v}\|}\right)$. Because $\cos^{-1}$ returns $0°$ to $180°$, no quadrant fixing is needed.
+
+**Orthogonal or parallel?**
+(1) **Orthogonal** if and only if $\mathbf{u} \cdot \mathbf{v} = 0$. (The zero vector counts as orthogonal to every vector.)
+(2) **Parallel** if $\mathbf{v} = k\mathbf{u}$ for some scalar $k$ — equivalently $\cos \theta = \pm 1$, i.e. $|\mathbf{u} \cdot \mathbf{v}| = \|\mathbf{u}\|\,\|\mathbf{v}\|$. $k > 0$: same direction; $k < 0$: opposite.
+(3) Otherwise **neither**; the sign of $\mathbf{u} \cdot \mathbf{v}$ still tells you the angle is acute ($+$) or obtuse ($-$).
+[/box]
+
+[box gold: The answer is a number, not a vector]
+$\langle 3, 4 \rangle \cdot \langle 2, -1 \rangle = 6 - 4 = 2$, not $\langle 6, -4 \rangle$. Multiplying components and *keeping them separate* is not the dot product.
+[/box]
+
+[box gray: Connections]
+Builds on PC.6.5 Vectors in Component Form (components and magnitudes). Leads to PC.6.8 Vector Projections and Work, where $\mathbf{u} \cdot \mathbf{v}$ measures the part of one vector along another, and to the angle between vectors in space in Unit 12.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (computing dot products and using the properties).** Let $\mathbf{u} = \langle 4, -3 \rangle$, $\mathbf{v} = \langle -2, 5 \rangle$ and $\mathbf{w} = \langle 1, 6 \rangle$. Find $\mathbf{u} \cdot \mathbf{v}$, $\mathbf{u} \cdot \mathbf{u}$ and $\mathbf{u} \cdot (\mathbf{v} + \mathbf{w})$.
+- **Multiply and add:** $\mathbf{u} \cdot \mathbf{v} = 4(-2) + (-3)(5) = -8 - 15 = -23$.
+- **A vector with itself:** $\mathbf{u} \cdot \mathbf{u} = 16 + 9 = 25 = \|\mathbf{u}\|^2$ (so $\|\mathbf{u}\| = 5$).
+- **Distributive property:** $\mathbf{v} + \mathbf{w} = \langle -1, 11 \rangle$, so $\mathbf{u} \cdot (\mathbf{v} + \mathbf{w}) = -4 - 33 = -37$.
+- **Check:** $\mathbf{u} \cdot \mathbf{w} = 4 - 18 = -14$, and $\mathbf{u} \cdot \mathbf{v} + \mathbf{u} \cdot \mathbf{w} = -23 - 14 = -37$ ✓.
+
+**Example B (the angle between two vectors).** Find the angle between $\mathbf{u} = 2\mathbf{i} + 5\mathbf{j}$ and $\mathbf{v} = 6\mathbf{i} - \mathbf{j}$.
+
+[figure]
+size: 1.7in
+grid: 1
+point O (0, 0)
+point U (2, 5)
+point V (6, -1)
+vector O U [label: $\mathbf{u}$]
+vector O V [label: $\mathbf{v}$]
+angle VOU $\theta$
+[/figure]
+- **Pieces:** $\mathbf{u} \cdot \mathbf{v} = 12 - 5 = 7$; $\|\mathbf{u}\| = \sqrt{29}$; $\|\mathbf{v}\| = \sqrt{37}$.
+- **Angle:**
+  $$\cos \theta = \frac{7}{\sqrt{29}\sqrt{37}} = \frac{7}{\sqrt{1073}} \approx 0.2137, \qquad \theta \approx 77.7°$$
+- **Check (direction angles):** $\mathbf{u}$ is at $\tan^{-1}\frac{5}{2} \approx 68.2°$ and $\mathbf{v}$ at $-\tan^{-1}\frac{1}{6} \approx -9.5°$; the difference is $77.7°$ ✓. The dot product is positive and the angle is acute ✓.
+
+**Example C (orthogonal, parallel, or neither).** Classify each pair.
+- **(i) $\langle 3, -4 \rangle$ and $\langle 8, 6 \rangle$:** $24 - 24 = 0$, so they are **orthogonal**.
+- **(ii) $\langle -2, 6 \rangle$ and $\langle 3, -9 \rangle$:** $\langle 3, -9 \rangle = -\frac{3}{2}\langle -2, 6 \rangle$, so they are **parallel**, pointing in opposite directions.
+- **(iii) $\langle 5, 1 \rangle$ and $\langle 2, 3 \rangle$:** the dot product is $13 \ne 0$, and $\frac{2}{5} \ne \frac{3}{1}$, so **neither**; $\cos \theta = \frac{13}{\sqrt{26}\sqrt{13}} = \frac{1}{\sqrt{2}}$, so $\theta = 45°$.
+- **Check (ii) with the angle formula:** dot product $-6 - 54 = -60$ and $\sqrt{40}\sqrt{90} = 60$, so $\cos \theta = -1$ and $\theta = 180°$ ✓.
+
+**Example D (an angle of a triangle).** Find angle $A$ of the triangle with vertices $A(1, 2)$, $B(5, 3)$ and $C(2, 6)$.
+- **Vectors from the vertex:** $\overrightarrow{AB} = \langle 4, 1 \rangle$ and $\overrightarrow{AC} = \langle 1, 4 \rangle$. Both must start at $A$.
+- **Angle:** $\cos A = \dfrac{4 + 4}{\sqrt{17}\sqrt{17}} = \dfrac{8}{17}$, so $A \approx 61.9°$.
+- **Check (Law of Cosines):** $BC = \sqrt{9 + 9} = \sqrt{18}$, and $\cos A = \dfrac{17 + 17 - 18}{2 \cdot 17} = \dfrac{16}{34} = \dfrac{8}{17}$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Writing the dot product as a vector.** $\mathbf{u} \cdot \mathbf{v}$ is a single number: multiply matching components, then *add*.
+- **Forgetting the magnitudes.** $\cos \theta$ is $\mathbf{u} \cdot \mathbf{v}$ divided by $\|\mathbf{u}\|\,\|\mathbf{v}\|$. A "cosine" larger than $1$ means a magnitude was left out.
+- **Using vectors that do not share a tail.** For a triangle's angle at $A$, use $\overrightarrow{AB}$ and $\overrightarrow{AC}$. Using $\overrightarrow{BA}$ with $\overrightarrow{AC}$ gives the supplement.
+- **Calling a zero dot product "parallel."** $\mathbf{u} \cdot \mathbf{v} = 0$ means orthogonal. Parallel vectors have $|\mathbf{u} \cdot \mathbf{v}| = \|\mathbf{u}\|\,\|\mathbf{v}\|$ — as large as possible.
+- **Subtracting direction angles carelessly.** If you find $\theta$ from direction angles, the answer must lie between $0°$ and $180°$; the dot-product formula gives that automatically.
+[/box]
+
+Section 4. **Practice**
+
+Round angles to the nearest tenth of a degree unless an exact value is asked for.
+(a) Let $\mathbf{u} = \langle -3, 7 \rangle$ and $\mathbf{v} = \langle 5, 2 \rangle$. Find $\mathbf{u} \cdot \mathbf{v}$ and $\mathbf{v} \cdot \mathbf{v}$.
+(b) Let $\mathbf{u} = 2\mathbf{i} - \mathbf{j}$, $\mathbf{v} = 3\mathbf{i} + 4\mathbf{j}$ and $\mathbf{w} = -\mathbf{i} + 2\mathbf{j}$. Find $\mathbf{u} \cdot (\mathbf{v} + \mathbf{w})$ and $(3\mathbf{u}) \cdot \mathbf{v}$.
+(c) Find the angle between $\mathbf{v} = 3\mathbf{i} + 2\mathbf{j}$ and $\mathbf{w} = -4\mathbf{i} + \mathbf{j}$.
+(d) Find the exact angle between $\langle 1, \sqrt{3} \rangle$ and $\langle \sqrt{3}, 1 \rangle$.
+(e) Orthogonal, parallel, or neither? (i) $\langle 6, -4 \rangle$ and $\langle 2, 3 \rangle$; (ii) $\langle -4, 10 \rangle$ and $\langle 6, -15 \rangle$; (iii) $\langle 7, 2 \rangle$ and $\langle -1, 5 \rangle$.
+(f) Find the value of $c$ that makes $\langle 2c, 5 \rangle$ orthogonal to $\langle 3, -4 \rangle$.
+(g) $\|\mathbf{u}\| = 6$, $\|\mathbf{v}\| = 10$ and $\mathbf{u} \cdot \mathbf{v} = -30$. Find the angle between $\mathbf{u}$ and $\mathbf{v}$.
+(h) A triangle has vertices $P(-1, 0)$, $Q(4, 2)$ and $R(1, 5)$. Use dot products to find all three angles, and check that they add to $180°$.
+
+Answer Key
+
+4. (a) $\mathbf{u} \cdot \mathbf{v} = -15 + 14 = -1$; $\mathbf{v} \cdot \mathbf{v} = 25 + 4 = 29$.
+  (b) $\mathbf{v} + \mathbf{w} = 2\mathbf{i} + 6\mathbf{j}$, so $\mathbf{u} \cdot (\mathbf{v} + \mathbf{w}) = 4 - 6 = -2$. $(3\mathbf{u}) \cdot \mathbf{v} = 3(\mathbf{u} \cdot \mathbf{v}) = 3(6 - 4) = 6$.
+  (c) $\mathbf{v} \cdot \mathbf{w} = -12 + 2 = -10$; $\|\mathbf{v}\| = \sqrt{13}$, $\|\mathbf{w}\| = \sqrt{17}$. $\cos \theta = \frac{-10}{\sqrt{221}} \approx -0.6727$, so $\theta \approx 132.3°$ (obtuse, as the negative dot product predicts).
+  (d) Dot product $\sqrt{3} + \sqrt{3} = 2\sqrt{3}$; both magnitudes are $2$. $\cos \theta = \frac{2\sqrt{3}}{4} = \frac{\sqrt{3}}{2}$, so $\theta = 30°$ (that is, $\frac{\pi}{6}$).
+  (e) (i) $12 - 12 = 0$: **orthogonal.** (ii) $\langle 6, -15 \rangle = -\frac{3}{2}\langle -4, 10 \rangle$: **parallel** (opposite directions). (iii) $-7 + 10 = 3 \ne 0$ and $\frac{-1}{7} \ne \frac{5}{2}$: **neither.**
+  (f) $2c(3) + 5(-4) = 0$, so $6c = 20$ and $c = \frac{10}{3}$.
+  (g) $\cos \theta = \frac{-30}{6 \cdot 10} = -\frac{1}{2}$, so $\theta = 120°$.
+  (h) At $P$: $\overrightarrow{PQ} = \langle 5, 2 \rangle$, $\overrightarrow{PR} = \langle 2, 5 \rangle$, $\cos P = \frac{20}{29}$, $P \approx 46.4°$. At $Q$: $\overrightarrow{QP} = \langle -5, -2 \rangle$, $\overrightarrow{QR} = \langle -3, 3 \rangle$, $\cos Q = \frac{15 - 6}{\sqrt{29}\sqrt{18}} \approx 0.3939$, $Q \approx 66.8°$.
+  At $R$: $\overrightarrow{RP} = \langle -2, -5 \rangle$, $\overrightarrow{RQ} = \langle 3, -3 \rangle$, $\cos R = \frac{-6 + 15}{\sqrt{29}\sqrt{18}} \approx 0.3939$, $R \approx 66.8°$ (the triangle is isosceles: $PQ = PR = \sqrt{29}$). **Check:** $46.4° + 66.8° + 66.8° = 180.0°$ ✓.

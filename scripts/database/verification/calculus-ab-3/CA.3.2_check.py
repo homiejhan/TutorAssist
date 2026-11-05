@@ -1,0 +1,38 @@
+from sympy import *
+x, t = symbols('x t', real=True)
+def same(a, b): return simplify(a - b) == 0
+out = []
+out.append(("A i", same(diff(exp(x**2 - 3*x), x), exp(x**2 - 3*x)*(2*x - 3))))
+out.append(("A ii", same(diff(3**(2*x + 1), x), 2*log(3)*3**(2*x + 1))))
+out.append(("A ii long way", same(diff(exp((2*x + 1)*log(3)), x), 2*log(3)*3**(2*x + 1))))
+yB = log((x**2 + 1)**3/sqrt(2*x - 1))
+dB = 6*x/(x**2 + 1) - 1/(2*x - 1)
+out.append(("B expand", same(yB.subs(x, Rational(7, 3)), (3*log(x**2 + 1) - Rational(1, 2)*log(2*x - 1)).subs(x, Rational(7, 3)))))
+out.append(("B deriv", all(abs(float((diff(yB, x) - dB).subs(x, v))) < 1e-12 for v in [0.6, 1, 2.5, 7])))
+f = lambdify(x, yB)
+out.append(("B check", dB.subs(x, 1) == 2 and abs((f(1.001) - f(0.999))/0.002 - 2) < 5e-4))
+yC = log(x**3 + 5*x, 2)
+out.append(("C deriv", same(diff(yC, x), (3*x**2 + 5)/((x**3 + 5*x)*log(2)))))
+out.append(("C value", same(diff(yC, x).subs(x, 1), 4/(3*log(2))) and abs(float(4/(3*log(2))) - 1.924) < 5e-4))
+T = 70 + 130*exp(-Rational(4, 100)*t)
+Tp = diff(T, t)
+out.append(("D deriv", same(Tp, -Rational(52, 10)*exp(-Rational(4, 100)*t))))
+out.append(("D value", abs(float(Tp.subs(t, 10)) + 3.49) < 0.005))
+avg = (T.subs(t, 10.5) - T.subs(t, 9.5))/1
+out.append(("D avg", abs(float(avg) + 3.49) < 0.01))
+# practice
+out.append(("a", same(diff(exp(4*x - x**3), x), (4 - 3*x**2)*exp(4*x - x**3))))
+out.append(("b", same(diff(7**(x**2), x), 2*x*log(7)*7**(x**2))))
+out.append(("c", same(diff(log(5*x**2 + 2), x), 10*x/(5*x**2 + 2))))
+out.append(("d", same(diff(log(x**4 + 1, 5), x), 4*x**3/((x**4 + 1)*log(5)))))
+ye = log((2*x + 1)**4/(x**2 + 1))
+de = 8/(2*x + 1) - 2*x/(x**2 + 1)
+out.append(("e", all(abs(float((diff(ye, x) - de).subs(x, v))) < 1e-12 for v in [-0.4, 0, 1, 3.7])))
+out.append(("f", same(diff(x**2*exp(-3*x), x), x*exp(-3*x)*(2 - 3*x))))
+sol = solve(Eq(diff(exp(2*x), x), 6), x)
+out.append(("g", len(sol) == 1 and same(sol[0], log(3)/2) and same(exp(2*sol[0]), 3) and abs(float(log(3)/2) - 0.549) < 5e-4))
+V = 28000*Rational(85, 100)**t
+Vp3 = diff(V, t).subs(t, 3)
+print("  V'(3) =", float(Vp3), float(log(0.85)))
+out.append(("h", abs(float(Vp3) + 2794.6) < 0.1 and round(float(Vp3)) == -2795 and abs(0.85**3 - 0.614125) < 1e-12 and abs(float(log(0.85)) + 0.16252) < 5e-6))
+for n, v in out: print(n, v)

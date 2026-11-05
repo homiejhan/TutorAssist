@@ -1,0 +1,149 @@
+P1.2.13 — Circular Motion Applications
+AP Physics 1 · Unit 3: Force and Translational Dynamics · no textbook section (AP CED 2.9)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.2.13, map: physics-1, unit: 3, title: Circular Motion Applications, sources: none uploaded; CED 2.9, standards: AP Physics 1 CED 2.9 Circular Motion, prereqs: P1.2.12; P1.2.10; P1.2.9, next: P1.3.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+On a **flat curve** (a level road), static friction from the road on the tires points toward the center of the curve. \\
+A **banked curve** is a road tilted at an angle $\theta$, low side toward the center; the normal force then tilts toward the center too. Its **design speed** is the speed at which no friction is needed. \\
+A **vertical circle** lies in a vertical plane — a loop, a bucket swung overhead, the crest of a hill. Gravity is then one of the forces along the radius. \\
+The **minimum speed at the top** of a vertical circle is the slowest speed at which the object stays on its circle (the rope stays taut, the track still pushes). \\
+In a **circular orbit**, a satellite moves in a circle with gravity alone as the inward force. \\
+**Kepler's third law:** for circular orbits around the same central body, the square of the period is proportional to the cube of the orbital radius, $T^2 \propto r^3$.
+[/box]
+
+[box: Key idea]
+Every case uses the method of P1.2.12 — free-body diagram, $+$ toward the center, $\Sigma F_{\text{in}} = mv^2/r$. What changes is which real forces point along the radius (table below the box).
+(1) Draw the free-body diagram at the point of interest (the top, the bottom, the middle of the curve).
+(2) Take $+$ toward the center; a force pointing away from the center is negative.
+(3) Write $\Sigma F_{\text{in}} = mv^2/r$, and $\Sigma F = 0$ in the direction perpendicular to the circle's plane.
+(4) Solve. For an orbit, set gravity equal to $mv^2/r$ and use $v = 2\pi r/T$:
+$$\frac{GMm}{r^2} = \frac{m}{r}\left(\frac{2\pi r}{T}\right)^2 \quad\Rightarrow\quad T^2 = \frac{4\pi^2}{GM}\,r^3$$
+[/box]
+
+The table lists the five cases: which forces lie along the radius, and what $\Sigma F_{\text{in}} = mv^2/r$ then gives.
+
+| Situation | Forces along the radius | Result |
+|:----------|:------------------------|:-------|
+| flat curve | static friction $f_s \le \mu_s mg$ | $v_{\max} = \sqrt{\mu_s g r}$ |
+| banked curve, no friction | $F_N\sin\theta$ inward; $F_N\cos\theta = mg$ | $\tan\theta = \dfrac{v^2}{rg}$ |
+| top of a loop, inside | $F_N + mg$, both toward the center | $F_N \ge 0$ needs $v \ge \sqrt{gr}$ |
+| bottom of a loop | $F_N$ up (in), $mg$ down (out) | $F_N = m\left(g + \dfrac{v^2}{r}\right)$ |
+| circular orbit | $\dfrac{GMm}{r^2}$ | $v = \sqrt{\dfrac{GM}{r}}$ |
+
+[box gold: On a banked curve, keep the axes horizontal and vertical]
+The car's acceleration points horizontally, toward the center of the circle — not down the slope. Tilted axes (P1.2.7) would split $\vec a$ into two pieces. Resolve $F_N$ instead: $F_N\cos\theta$ balances $mg$, and $F_N\sin\theta$ is the inward force.
+[/box]
+
+[box gray: Connections]
+Builds on P1.2.12 Uniform Circular Motion, P1.2.10 Kinetic and Static Friction and P1.2.9 Gravitational Field and Weight.
+Leads to P1.3.1 Translational Kinetic Energy and P1.3.5 Conservation of Mechanical Energy (speeds around a loop), and P1.6.6 Motion of Orbiting Satellites (elliptical orbits and escape speed).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (flat curve).** A $1200$ kg car rounds a level curve of radius $50$ m; $\mu_s = 0.80$ between tires and road. Find the greatest speed at which it can take the curve without skidding.
+
+[diagram]
+fbd: on
+size: 1.3in
+title: Rear view, center to the left
+dot C at (0, 0) [nolabel]
+force on C up length 1.2 label $F_N$
+force on C down length 1.2 label $F_g$
+force on C left length 0.96 label $f_s$
+[/diagram]
+
+- **Vertical:** $F_N = mg$. **Inward:** static friction alone, so $f_s = \dfrac{mv^2}{r}$.
+- **Limit:** skidding begins when $f_s$ reaches $\mu_s F_N = \mu_s mg$: $\mu_s mg = \dfrac{mv_{\max}^2}{r}$, so $v_{\max} = \sqrt{\mu_s g r}$.
+- **Solve:** $v_{\max} = \sqrt{(0.80)(9.8)(50)} = \sqrt{392} = 19.8$ m/s. The mass cancelled: a truck and a bicycle share the same limit.
+- **Check:** at $19.8$ m/s the needed friction is $\dfrac{(1200)(392)}{50} = 9408$ N, and $\mu_s mg = (0.80)(11{,}760) = 9408$ N ✓.
+
+**Example B (banked curve).** A highway curve of radius $120$ m is to be banked so that cars moving at $25$ m/s need no friction. At what angle should it be banked?
+
+[diagram]
+size: 2in
+incline angle 28 base 4 [label: $\theta$]
+block A on incline at 0.5 [label: car]
+force on A normal to incline length 1.6 label $F_N$ [from surface]
+force on A down length 1.41 label $F_g$
+acceleration on A left length 1 label $\vec a_c$
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.5in
+incline angle 28 base 4
+block A on incline at 0.5 [nolabel]
+force on A normal to incline length 1.6 label $F_N$ [components: xy, angle: $\theta$]
+force on A down length 1.41 label $F_g$
+[/diagram]
+
+- **Vertical (no vertical acceleration):** $F_N\cos\theta = mg$.
+- **Horizontal (toward the center, left in the picture):** $F_N\sin\theta = \dfrac{mv^2}{r}$.
+- **Divide the two equations:** $\tan\theta = \dfrac{v^2}{rg} = \dfrac{25^2}{(120)(9.8)} = \dfrac{625}{1176} = 0.531$, so $\theta = 28.0^\circ$.
+- **Check:** $F_N = mg/\cos\theta$ is larger than $mg$ — riders feel pressed into their seats ✓; as $v \to 0$, $\tan\theta \to 0$: a car that is barely moving needs no bank ✓.
+
+**Example C (top of a loop).** A roller coaster runs on the inside of a vertical loop of radius $8.0$ m. (i) Find the minimum speed at the top. (ii) Find the normal force on a $60$ kg rider at the top when the car moves at $12$ m/s.
+
+[diagram]
+size: 1.5in
+circle path O radius 2
+object B on path at 90
+velocity on B length 1.1 label $\vec v$
+[/diagram]
+
+[diagram]
+size: 1.1in
+title: Rider at the top
+dot B at (0, 0) [nolabel]
+vector (-0.09, 0) to (-0.09, -1.0) [navy]
+vector (0.09, 0) to (0.09, -1.2) [navy]
+text (-0.42, -0.95) $F_N$
+text (0.42, -1.15) $F_g$
+[/diagram]
+
+- **At the top both forces point down — toward the center:** the track pushes the rider down, and gravity pulls down. $F_N + mg = \dfrac{mv^2}{r}$.
+- **(i) Minimum speed:** the track can push but not pull, so $F_N \ge 0$. At the limit $F_N = 0$: $mg = \dfrac{mv^2}{r}$, so $v_{\min} = \sqrt{gr} = \sqrt{(9.8)(8.0)} = 8.85$ m/s.
+- **(ii) At $12$ m/s:** $F_N = m\left(\dfrac{v^2}{r} - g\right) = 60\left(\dfrac{144}{8.0} - 9.8\right) = 60(18.0 - 9.8) = 492$ N.
+- **Check:** $12 > 8.85$ m/s, so the track must add a push to gravity ✓; the arrows' lengths are in the ratio $492 : 588$ ✓.
+
+**Example D (a circular orbit and Kepler's third law).** A satellite orbits Earth in a circle of radius $6.77 \times 10^6$ m (an altitude of $400$ km). Find its speed and period. ($GM_E = 3.98 \times 10^{14}$ m³/s².)
+- **Gravity is the inward force:** $\dfrac{GM_Em}{r^2} = \dfrac{mv^2}{r}$, so $v = \sqrt{\dfrac{GM_E}{r}} = \sqrt{\dfrac{3.98 \times 10^{14}}{6.77 \times 10^6}} = 7.67 \times 10^3$ m/s.
+- **Period:** $T = \dfrac{2\pi r}{v} = \dfrac{2\pi(6.77 \times 10^6)}{7.67 \times 10^3} = 5.55 \times 10^3$ s $\approx 92$ min.
+- **Check with Kepler's third law:** $T = 2\pi\sqrt{\dfrac{r^3}{GM_E}} = 2\pi\sqrt{\dfrac{3.10 \times 10^{20}}{3.98 \times 10^{14}}} = 5.55 \times 10^3$ s ✓. The satellite's own mass cancelled — every object in this orbit moves at the same speed.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Tilting the axes on a banked curve.** The acceleration is horizontal; use horizontal and vertical axes and resolve $F_N$.
+- **Getting the sign of gravity wrong in a vertical circle.** At the top gravity points toward the center ($+$); at the bottom it points away ($-$).
+- **Letting $F_N$ go negative.** A track or a seat can only push. If your answer gives $F_N < 0$, the object is below the minimum speed and leaves the circle.
+- **Forgetting that orbiting objects are falling.** In orbit gravity supplies the whole $mv^2/r$; astronauts float because they and the station share that acceleration, not because gravity is gone.
+- **Using altitude for $r$ in an orbit.** $r$ is measured from the planet's center: $r = R + h$.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8$ m/s², $G = 6.67 \times 10^{-11}$ N·m²/kg² and $M_E = 5.97 \times 10^{24}$ kg.
+(a) Find the greatest speed for a car on a level curve of radius $35$ m when $\mu_s = 0.60$ (dry road). Then find it when $\mu_s = 0.15$ (icy road). How does quartering $\mu_s$ change the maximum speed?
+(b) A curve of radius $60$ m is banked at $15^\circ$. For what speed is it designed (no friction needed)?
+(c) A bucket of water is swung in a vertical circle of radius $0.90$ m. What is the slowest speed at the top for which the water stays in the bucket?
+(d) A $60$ kg rider passes the bottom of a vertical loop of radius $8.0$ m at $20$ m/s. Find the normal force from the seat, and compare it with her weight.
+(e) A car drives over the crest of a hill whose top is a circular arc of radius $40$ m. At what speed does the car just lose contact with the road? Find the normal force on a $1000$ kg car crossing the crest at $15$ m/s.
+(f) The Moon orbits Earth at a radius of $3.84 \times 10^8$ m. Use Kepler's third law to find its period, in seconds and in days.
+(g) Satellite B orbits the same planet as satellite A, with an orbital radius $4$ times as large. By what factor is B's period larger than A's?
+(h) An astronaut aboard an orbiting space station stands on a bathroom scale, which reads zero, even though $g$ at that altitude is about $89\%$ of its surface value. Explain the zero reading, using a free-body diagram. Justify your answer.
+
+Answer Key
+
+4. (a) $v_{\max} = \sqrt{\mu_s g r}$. Dry: $\sqrt{(0.60)(9.8)(35)} = \sqrt{205.8} = 14.3$ m/s. Icy: $\sqrt{(0.15)(9.8)(35)} = \sqrt{51.45} = 7.17$ m/s. **Answer:** since $v_{\max} \propto \sqrt{\mu_s}$, quartering $\mu_s$ halves the maximum speed ($\sqrt{205.8}/2 = \sqrt{51.45}$ ✓).
+  (b) $\tan\theta = \dfrac{v^2}{rg}$, so $v = \sqrt{rg\tan\theta} = \sqrt{(60)(9.8)(0.268)} = \sqrt{157.6} = 12.6$ m/s.
+  (c) At the top the water needs $F_N + mg = mv^2/r$ with $F_N \ge 0$ (the bucket's bottom can only push). The slowest speed has $F_N = 0$: $v = \sqrt{gr} = \sqrt{(9.8)(0.90)} = 2.97$ m/s.
+  (d) At the bottom: $F_N - mg = \dfrac{mv^2}{r}$, so $F_N = 60\left(9.8 + \dfrac{20^2}{8.0}\right) = 60(59.8) = 3.59 \times 10^3$ N — about $6.1$ times her weight of $588$ N.
+  (e) At the crest the center is below the car: $mg - F_N = \dfrac{mv^2}{r}$. Contact is lost when $F_N = 0$: $v = \sqrt{gr} = \sqrt{(9.8)(40)} = 19.8$ m/s. At $15$ m/s: $F_N = 1000\left(9.8 - \dfrac{15^2}{40}\right) = 1000(9.8 - 5.625) = 4.18 \times 10^3$ N.
+  (f) $T = 2\pi\sqrt{\dfrac{r^3}{GM_E}} = 2\pi\sqrt{\dfrac{(3.84 \times 10^8)^3}{(6.67 \times 10^{-11})(5.97 \times 10^{24})}} = 2\pi\sqrt{1.42 \times 10^{11}} = 2.37 \times 10^6$ s. In days: $\dfrac{2.37 \times 10^6}{86{,}400} = 27.4$ days.
+  (g) $T^2 \propto r^3$, so $T \propto r^{3/2}$: $\dfrac{T_B}{T_A} = 4^{3/2} = 8$. **Answer:** B's period is $8$ times longer.
+  (h) **Claim:** the scale reads zero because the astronaut and the scale are in free fall together, not because gravity is absent. **Evidence:** the only force on the astronaut is gravity, $F_g = m(0.89\,g_E)$, pointing toward Earth's center — her free-body diagram has one arrow. **Reasoning:** gravity alone provides exactly the inward force $mv^2/r$ her orbit needs, so the scale does not have to push on her: $F_N = 0$. A scale reads the normal force (apparent weight), so it reads zero.

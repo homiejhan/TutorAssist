@@ -1,0 +1,133 @@
+CA.4.2 — Straight-Line Motion: Position, Velocity and Acceleration
+Calculus AB · Unit 4: Contextual Applications of Differentiation · Demana-Calc §3.4 · Stewart-ET §3.7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.4.2, map: calculus-ab, unit: 4, title: Straight-Line Motion: Position Velocity and Acceleration, sources: Demana-Calc §3.4 (pp. 128–133); Stewart-ET §3.7 (pp. 226–227), standards: AP Calculus AB CED 4.2 Straight-Line Motion: Connecting Position Velocity and Acceleration, prereqs: CA.4.1; CA.3.7, next: CA.4.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A particle moving along a number line has **position** $s(t)$ at time $t$; the positive direction is to the right (or up). Its **displacement** from $t = a$ to $t = b$ is $s(b) - s(a)$, and its **average velocity** is displacement divided by elapsed time.
+**Velocity** is the derivative of position, $v(t) = s'(t) = \dfrac{ds}{dt}$. It gives both how fast and which way: $v > 0$ means moving right (or up), $v < 0$ moving left (or down).
+**Speed** is the absolute value of velocity, $|v(t)|$ (Demana: "Speed measures the rate of motion regardless of direction").
+**Acceleration** is the derivative of velocity, $a(t) = v'(t) = s''(t) = \dfrac{d^2s}{dt^2}$.
+The particle is **at rest** when $v(t) = 0$, and it **changes direction** at a time where $v(t)$ changes sign. It is **speeding up** when its speed is increasing and **slowing down** when its speed is decreasing.
+[/box]
+
+[box: Key idea]
+Position, velocity and acceleration are a chain of derivatives: $s \xrightarrow{\;d/dt\;} v \xrightarrow{\;d/dt\;} a$. Units follow: meters, meters per second, meters per second per second (m/s²).
+Whether the particle speeds up depends on *both* signs. If the push ($a$) points the same way as the motion ($v$), speed grows; if it points against the motion, speed shrinks. Stewart: "the particle speeds up when the velocity and acceleration have the same sign."
+To analyze a motion:
+(1) Find $v(t) = s'(t)$ and $a(t) = v'(t)$.
+(2) Solve $v(t) = 0$ and $a(t) = 0$; these times split the time axis into intervals.
+(3) Make a sign chart: the sign of $v$ and of $a$ on each interval.
+(4) Read it: $v > 0$ right, $v < 0$ left; a sign change of $v$ is a change of direction; same signs of $v$ and $a$ mean speeding up, opposite signs mean slowing down.
+[/box]
+
+[box gold: Speeding up is not "$a > 0$"]
+A particle with $v = -5$ and $a = +2$ is slowing down: the acceleration opposes the motion. Compare the signs of $v$ and $a$, every time.
+[/box]
+
+[box gray: Connections]
+Builds on CA.4.1 Interpreting the Derivative in Context and CA.3.7 Higher-Order Derivatives.
+Leads to CA.4.3 Introduction to Related Rates, CA.5.3 Increasing and Decreasing Functions (the same sign-chart reasoning) and CA.8.2 Motion Problems with Integrals (from velocity back to position and total distance).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a complete sign chart).** A particle's position is $s(t) = t^3 - 9t^2 + 24t$ meters at time $t \ge 0$ seconds. Describe its motion.
+- **Derivatives:** $v(t) = 3t^2 - 18t + 24 = 3(t - 2)(t - 4)$ m/s and $a(t) = 6t - 18$ m/s².
+- **Zeros:** $v = 0$ at $t = 2$ and $t = 4$ (at rest); $a = 0$ at $t = 3$.
+- **Sign chart:**
+
+| Interval | $0 < t < 2$ | $2 < t < 3$ | $3 < t < 4$ | $t > 4$ |
+|:---:|:---:|:---:|:---:|:---:|
+| sign of $v$ | $+$ | $-$ | $-$ | $+$ |
+| sign of $a$ | $-$ | $-$ | $+$ | $+$ |
+| motion | right, slowing down | left, speeding up | left, slowing down | right, speeding up |
+
+- **Direction changes:** $v$ changes sign at $t = 2$ and $t = 4$, so the particle turns around at both times.
+- **Check:** $s(2) = 20$ and $s(4) = 16$, so between the two stops it did move left ($20 \to 16$) ✓
+
+> **Figure (to add):** the particle's path drawn above a number line — right from $s = 0$ to $s = 20$ ($0 \le t \le 2$), back left to $s = 16$ ($2 \le t \le 4$), then right again.
+
+The graph shows $v(t)$ (navy) and $a(t)$ (red): $v$ is below the axis exactly on $2 < t < 4$.
+
+[graph]
+x: 0 to 5
+y: -20 to 25
+size: medium
+xlabel: $t$
+ylabel: none
+y = 3x^2 - 18x + 24 [navy, label: $v$]
+y = 6x - 18 [red, label: $a$]
+[/graph]
+
+**Example B (vertical motion).** A ball is thrown upward from a $6$-foot platform; its height is $h(t) = 6 + 48t - 16t^2$ feet after $t$ seconds. Find its maximum height, its velocity and speed when it is $38$ feet up, and its acceleration.
+- **Velocity:** $v(t) = 48 - 32t$ ft/sec, which is $0$ at $t = 1.5$. The highest point is where the ball is momentarily at rest: $h(1.5) = 6 + 72 - 36 = 42$ feet.
+- **At $38$ feet:** $6 + 48t - 16t^2 = 38$ gives $16t^2 - 48t + 32 = 0$, so $t^2 - 3t + 2 = 0$ and $t = 1$ or $t = 2$. Then $v(1) = 16$ ft/sec (rising) and $v(2) = -16$ ft/sec (falling); the speed is $16$ ft/sec both times.
+- **Acceleration:** $a(t) = -32$ ft/sec² for all $t$. On the way up $v > 0$ and $a < 0$, so the ball slows down; on the way down both are negative, so it speeds up.
+- **Check:** $h(1) = 6 + 48 - 16 = 38$ and $h(2) = 6 + 96 - 64 = 38$ ✓
+
+**Example C (reading a velocity graph).** The graph shows the velocity $v(t)$, in m/s, of a particle for $0 \le t \le 8$ seconds; it is made of line segments. When does the particle change direction, and when is it speeding up?
+
+[graph]
+x: 0 to 8
+y: -3 to 5
+size: medium
+xlabel: $t$
+ylabel: $v$
+y = 2x for 0 <= x <= 2 [navy]
+y = 8 - 2x for 2 <= x <= 5 [navy]
+y = -2 for 5 <= x <= 7 [navy]
+y = 2x - 16 for 7 <= x <= 8 [navy]
+[/graph]
+
+- **Direction:** $v$ crosses from positive to negative at $t = 4$ (where $8 - 2t = 0$), so the particle changes direction once, at $t = 4$.
+- **Acceleration = slope of the velocity graph:** $a = 2$ on $(0, 2)$, $a = -2$ on $(2, 5)$, $a = 0$ on $(5, 7)$, $a = 2$ on $(7, 8)$.
+- **Compare signs:** $(0, 2)$: $v > 0, a > 0$ → speeding up. $(2, 4)$: $v > 0, a < 0$ → slowing down. $(4, 5)$: $v < 0, a < 0$ → speeding up. $(5, 7)$: constant speed $2$ m/s. $(7, 8)$: $v < 0, a > 0$ → slowing down.
+- **Check:** the speed $|v|$ rises from $0$ to $4$ on $(0, 2)$, falls to $0$ at $t = 4$, rises to $2$ by $t = 5$, and falls to $0$ at $t = 8$ — matching the four verdicts ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **"Positive acceleration means speeding up."** Only if $v$ is also positive. Speeding up means $v$ and $a$ have the *same* sign.
+- **Every zero of $v$ is a turn.** The particle changes direction only where $v$ *changes sign*. If $v(t) = (t - 1)^2$, it stops for an instant at $t = 1$ but keeps moving right.
+- **Negative speed.** Speed is $|v|$ and is never negative. The fastest moment can be where $v$ is most *negative*.
+- **Displacement versus distance.** Displacement is $s(b) - s(a)$; total distance adds the distances of each leg, split at every change of direction.
+- **Units.** Velocity is in length per time (m/s); acceleration is in length per time per time (m/s²).
+[/box]
+
+Section 4. **Practice**
+
+Positions are in meters and times in seconds unless stated otherwise.
+(a) $s(t) = t^2 - 8t + 12$, $t \ge 0$. Find $v(t)$ and $a(t)$, when the particle is at rest, and when it moves left.
+(b) $s(t) = 2t^3 - 21t^2 + 60t$, $t \ge 0$. When does the particle change direction? On which intervals is it speeding up?
+(c) For the particle in part (b), find its speed at $t = 3$, and decide whether it is speeding up or slowing down then.
+(d) $s(t) = 4\cos\left(\dfrac{\pi t}{2}\right)$ for $0 \le t \le 4$. When does the particle change direction for $0 < t < 4$? Is it speeding up or slowing down at $t = 2.5$?
+(e) A stone is thrown upward from the edge of a $40$-meter cliff, and its height above the base is $h(t) = 40 + 15t - 4.9t^2$. Find its maximum height and its velocity when it hits the ground at the base.
+(f) The graph shows the velocity $v(t)$ of a particle, in m/s, for $0 \le t \le 9$. At what times does the particle change direction? On which intervals is it speeding up?
+
+[graph]
+x: 0 to 9
+y: -4 to 4
+size: medium
+xlabel: $t$
+ylabel: $v$
+y = 2x - 3 for 0 <= x <= 3 [navy]
+y = 3 for 3 <= x <= 6 [navy]
+y = 15 - 2x for 6 <= x <= 9 [navy]
+[/graph]
+
+(g) At $t = 5$ a particle has $v(5) = -4$ m/s and $a(5) = 3$ m/s². Which way is it moving, what is its speed, and is it speeding up or slowing down?
+(h) $s(t) = t^3 - 12t + 5$ for $0 \le t \le 3$. Find the displacement from $t = 0$ to $t = 3$ and the total distance traveled.
+
+Answer Key
+
+4. (a) $v(t) = 2t - 8$, $a(t) = 2$. At rest when $2t - 8 = 0$: $t = 4$. Moves left when $v < 0$: $0 \le t < 4$. **Answer:** $v = 2t - 8$ m/s, $a = 2$ m/s²; at rest at $t = 4$; moves left on $0 \le t < 4$
+  (b) $v(t) = 6t^2 - 42t + 60 = 6(t - 2)(t - 5)$ and $a(t) = 12t - 42$, zero at $t = 3.5$. Signs of $v$, $a$: $(0, 2)$: $+, -$; $(2, 3.5)$: $-, -$; $(3.5, 5)$: $-, +$; $t > 5$: $+, +$. **Answer:** changes direction at $t = 2$ and $t = 5$; speeding up on $2 < t < 3.5$ and $t > 5$
+  (c) $v(3) = 6(1)(-2) = -12$ and $a(3) = 36 - 42 = -6$. **Answer:** speed $12$ m/s; $v$ and $a$ are both negative, so it is speeding up.
+  (d) $v(t) = -2\pi \sin\left(\dfrac{\pi t}{2}\right)$ and $a(t) = -\pi^2 \cos\left(\dfrac{\pi t}{2}\right)$. On $0 < t < 4$, $v = 0$ only at $t = 2$, where $v$ changes from negative to positive. At $t = 2.5$: $\sin\tfrac{5\pi}{4} = \cos\tfrac{5\pi}{4} = -\tfrac{\sqrt{2}}{2}$, so $v = \sqrt{2}\,\pi > 0$ and $a = \tfrac{\sqrt{2}}{2}\pi^2 > 0$. **Answer:** changes direction at $t = 2$; speeding up at $t = 2.5$
+  (e) $v(t) = 15 - 9.8t = 0$ at $t = \tfrac{15}{9.8} \approx 1.531$, and $h(1.531) = 40 + \dfrac{15^2}{4(4.9)} \approx 51.5$ m. Ground: $4.9t^2 - 15t - 40 = 0$, so $t = \dfrac{15 + \sqrt{1009}}{9.8} \approx 4.772$ s (the positive root). Then $v = 15 - 9.8(4.772) = -\sqrt{1009} \approx -31.8$. **Answer:** maximum height $\approx 51.5$ m; velocity at impact $\approx -31.8$ m/s (speed $31.8$ m/s, downward)
+  (f) $v = 2t - 3$ is $0$ at $t = 1.5$ (negative to positive) and $v = 15 - 2t$ is $0$ at $t = 7.5$ (positive to negative). Slopes: $a = 2$ on $(0, 3)$, $0$ on $(3, 6)$, $-2$ on $(6, 9)$. Same signs on $(1.5, 3)$ ($v > 0$, $a > 0$) and $(7.5, 9)$ ($v < 0$, $a < 0$). **Answer:** changes direction at $t = 1.5$ and $t = 7.5$; speeding up on $1.5 < t < 3$ and $7.5 < t < 9$
+  (g) $v < 0$, so it moves left; speed $= |{-4}| = 4$ m/s; $v$ and $a$ have opposite signs. **Answer:** moving left at $4$ m/s and slowing down
+  (h) $v(t) = 3t^2 - 12 = 0$ at $t = 2$ (a change of sign). $s(0) = 5$, $s(2) = -11$, $s(3) = -4$. Displacement $= s(3) - s(0) = -9$ m. Distance $= |{-11} - 5| + |{-4} - (-11)| = 16 + 7 = 23$ m. **Answer:** displacement $-9$ m; total distance $23$ m

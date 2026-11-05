@@ -1,0 +1,208 @@
+CA.7.2 — Slope Fields
+Calculus AB · Unit 7: Differential Equations · Demana-Calc §7.1 · Stewart-ET §9.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.7.2, map: calculus-ab, unit: 7, title: Slope Fields, sources: Demana-Calc §7.1 (pp. 326–329); Stewart-ET §9.2 (pp. 612–616); Stewart-ET §9.3 (p. 623 margin note), standards: AP Calculus AB CED 7.3 Sketching Slope Fields; AP Calculus AB CED 7.4 Reasoning Using Slope Fields, prereqs: CA.7.1, next: CA.7.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+- A first-order differential equation $\dfrac{dy}{dx} = F(x, y)$ gives the **slope** of a solution curve at every point $(x, y)$ — before we know any formula for the solution.
+- A **solution curve** is the graph of one solution.
+- A **slope field** (Demana's name; Stewart calls it a **direction field**) is a picture made of short line segments, one at each of many points $(x, y)$, each with slope $F(x, y)$. The points are usually a grid of **lattice points** (points with integer or evenly spaced coordinates).
+- An **equilibrium solution** is a constant solution $y = c$; in the field it shows up as a whole row of horizontal segments.
+- An equation $\dfrac{dy}{dx} = f(y)$ whose right side has no $x$ is called **autonomous** (Stewart).
+[/box]
+
+[box: Key idea]
+Because the equation gives the slope at a point, we can draw a tiny piece of the tangent line there. By local linearity that piece is almost the solution curve through the point, so many such pieces show the shape of every solution at once (Demana).
+**Sketching a slope field:**
+(1) Choose the lattice points (for example $x, y \in \{-1, 0, 1\}$).
+(2) Compute $\dfrac{dy}{dx}$ at each point; a table keeps the work organized.
+(3) At each point draw a short segment with that slope: horizontal for $0$, rising for a positive slope, falling for a negative one, steeper for a larger size, vertical where the slope is undefined.
+**Sketching a solution curve through a point:**
+(4) Start at the point. Move right, keeping the curve parallel to the nearby segments; then go back to the point and move left the same way (Stewart).
+**Reasoning with the field and the equation** (Demana's *slope analysis*):
+(5) Where is $\dfrac{dy}{dx} = 0$ (horizontal segments) or undefined (vertical segments)? Where is it positive or negative?
+(6) Does the slope change only from column to column ($x$ only), only from row to row ($y$ only), or both?
+(7) For concavity, differentiate $\dfrac{dy}{dx}$ with respect to $x$ (treat $y$ as a function of $x$), substitute the formula for $\dfrac{dy}{dx}$, and read the sign of $\dfrac{d^2y}{dx^2}$ at the point.
+[/box]
+
+[box gold: Columns or rows?]
+If $\dfrac{dy}{dx}$ contains only $x$, every segment in a vertical column has the same slope, and solution curves are vertical shifts of one another. If it contains only $y$ (autonomous), every segment in a horizontal row has the same slope, and solution curves are horizontal shifts of one another.
+[/box]
+
+[box gray: Connections]
+Builds on CA.7.1 Writing and Verifying Differential Equations (an equation that gives $\dfrac{dy}{dx}$ at every point).
+Leads to CA.7.4 Separation of Variables, which finds the formula behind the curves you sketch here; CA.7.5 Particular Solutions; and CA.7.6 Exponential Growth and Decay Models, whose slope fields have an equilibrium row.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (sketching a slope field by hand).** Sketch the slope field for $\dfrac{dy}{dx} = 2y - x$ at the nine points with $x, y \in \{-1, 0, 1\}$.
+- **Compute the slopes:** for example, at $(-1, 1)$ the slope is $2(1) - (-1) = 3$, and at $(1, 0)$ it is $2(0) - 1 = -1$.
+
+| slope $2y - x$ | $x = -1$ | $x = 0$ | $x = 1$ |
+|:---:|:---:|:---:|:---:|
+| $y = 1$ | $3$ | $2$ | $1$ |
+| $y = 0$ | $1$ | $0$ | $-1$ |
+| $y = -1$ | $-1$ | $-2$ | $-3$ |
+
+- **Draw the segments** (left: the nine hand-drawn segments; right: a computer-drawn field with many more points, as in Demana's Figure 7.4):
+
+[graph]
+x: -1.5 to 1.5
+y: -1.5 to 1.5
+step: 1
+size: small
+title: Nine lattice points
+slopefield dy/dx = 2y - x [step: 1]
+[/graph]
+
+[graph]
+x: -2 to 2
+y: -2 to 2
+size: small
+title: Computer-drawn
+slopefield dy/dx = 2y - x [step: 0.5]
+[/graph]
+
+- **Read the pattern:** the slope is $0$ where $2y = x$, along the line $y = \dfrac{x}{2}$; the slopes grow as you move up and shrink as you move right.
+- **Check:** the segment at $(0, 0)$ is horizontal ($2 \cdot 0 - 0 = 0$) and the one at $(1, -1)$ is the steepest falling one ($-2 - 1 = -3$), as drawn ✓
+
+**Example B (matching equations to fields).** Match each equation with its slope field, using slope analysis only: (1) $\dfrac{dy}{dx} = x - 1$, (2) $\dfrac{dy}{dx} = y + 1$, (3) $\dfrac{dy}{dx} = -xy$.
+
+[graph]
+x: -2 to 2
+y: -2 to 2
+size: small
+title: (A)
+slopefield dy/dx = y + 1 [step: 0.5]
+[/graph]
+
+[graph]
+x: -2 to 2
+y: -2 to 2
+size: small
+title: (B)
+slopefield dy/dx = -x*y [step: 0.5]
+[/graph]
+
+[graph]
+x: -2 to 2
+y: -2 to 2
+size: small
+title: (C)
+slopefield dy/dx = x - 1 [step: 0.5]
+[/graph]
+
+- **Equation 1, $x - 1$:** only $x$, so each column is parallel; horizontal segments along $x = 1$; falling to the left of $x = 1$. That is field **(C)**.
+- **Equation 2, $y + 1$:** only $y$, so each row is parallel; horizontal along $y = -1$; rising above it. That is field **(A)**.
+- **Equation 3, $-xy$:** slope $0$ along *both* axes; in the first quadrant $-xy < 0$ (falling), in the second $-xy > 0$ (rising). That is field **(B)**.
+- **Check:** test one point in each field — at $(1, 1)$ the slopes should be $0$, $2$ and $-1$ for equations 1, 2 and 3: (C) is flat there, (A) rises steeply, (B) falls ✓
+
+**Example C (solution curves and reasoning).** The slope field for $\dfrac{dy}{dx} = x(2 - y)$ is shown. Sketch the solutions through $(0, 0)$ and $(0, 3)$, and describe the solution through $(0, 0)$.
+
+[graph]
+x: -3 to 3
+y: -1 to 4
+size: 2.7in
+slopefield dy/dx = x(2 - y) [step: 0.5]
+solution through (0, 0) (0, 3) [red]
+[/graph]
+
+- **Equilibrium:** when $y = 2$, $\dfrac{dy}{dx} = x(0) = 0$ for every $x$ — a row of horizontal segments, so $y = 2$ is an equilibrium solution.
+- **Follow the segments from $(0, 0)$:** the slope there is $0$. To the right ($x > 0$, $y < 2$) slopes are positive, so the curve rises and flattens toward $y = 2$; to the left ($x < 0$) slopes are negative, so moving left the curve also rises toward $2$. From $(0, 3)$ the slopes are negative for $x > 0$, so that curve falls toward $2$ from above.
+- **Concavity at $(0, 0)$:** differentiate with the Product and Chain Rules, then substitute $\dfrac{dy}{dx} = x(2 - y)$:
+  $$\frac{d^2y}{dx^2} = (2 - y) + x\left(-\frac{dy}{dx}\right) = (2 - y) - x^2(2 - y) = (2 - y)(1 - x^2)$$
+- **At $(0, 0)$:** $\dfrac{dy}{dx} = 0$ and $\dfrac{d^2y}{dx^2} = (2)(1) = 2 > 0$, so the solution has a horizontal tangent and is concave up there: a relative minimum at $x = 0$.
+- **Long run:** two solution curves of this equation never cross (Stewart §9.3), so the curve through $(0, 0)$ stays below $y = 2$ and approaches it as $x \to \pm\infty$.
+- **Check:** the formula for this solution (found in CA.7.4) is $y = 2 - 2e^{-x^2/2}$: it gives $y(0) = 0$, $y''(0) = 2$, and $y \to 2$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Swapping $x$ and $y$.** For $\dfrac{dy}{dx} = 2y - x$ at $(1, 0)$, the slope is $2(0) - 1 = -1$, not $2(1) - 0 = 2$. The first coordinate is $x$.
+- **A curve that cuts across the segments.** A solution curve runs parallel to the nearby segments; it never crosses them at a sharp angle.
+- **Drawing only to the right.** Go back to the starting point and continue the curve to the left as well.
+- **Crossing an equilibrium row.** A row of horizontal segments is itself a solution; other solution curves approach it or move away from it, but do not cross it.
+- **Forgetting the Chain Rule in $\dfrac{d^2y}{dx^2}$.** $y$ is a function of $x$, so $\dfrac{d}{dx}(2 - y) = -\dfrac{dy}{dx}$ — then replace $\dfrac{dy}{dx}$ by its formula before you substitute the point.
+[/box]
+
+Section 4. **Practice**
+
+Use slope analysis; no calculator.
+(a) For $\dfrac{dy}{dx} = x + y - 1$, find the slope at the nine points with $x, y \in \{-1, 0, 1\}$ and sketch the nine segments on a grid from $-1$ to $1$.
+(b) For $\dfrac{dy}{dx} = (x - 2)(y + 1)$, where are the segments of the slope field horizontal? In which regions are the slopes positive?
+(c) Match each equation with its slope field: (P) $\dfrac{dy}{dx} = \dfrac{x}{2}$, (Q) $\dfrac{dy}{dx} = 1 - y$, (R) $\dfrac{dy}{dx} = x^2 - y$.
+
+[graph]
+x: -2 to 2
+y: -2 to 2
+size: small
+title: (I)
+slopefield dy/dx = x^2 - y [step: 0.5]
+[/graph]
+
+[graph]
+x: -2 to 2
+y: -2 to 2
+size: small
+title: (II)
+slopefield dy/dx = x/2 [step: 0.5]
+[/graph]
+
+[graph]
+x: -2 to 2
+y: -2 to 2
+size: small
+title: (III)
+slopefield dy/dx = 1 - y [step: 0.5]
+[/graph]
+
+(d) The slope field for $\dfrac{dy}{dx} = y - 1$ is shown. Sketch the solution curves through $(0, 2)$ and $(0, 0)$, and describe what each does as $x$ increases.
+
+[graph]
+x: -3 to 3
+y: -1 to 3
+size: small
+slopefield dy/dx = y - 1 [step: 0.5]
+[/graph]
+
+(e) For $\dfrac{dy}{dx} = y - 2x$, is the solution curve through $(1, 3)$ increasing or decreasing there? Concave up or concave down?
+(f) In a slope field every segment along the line $y = -x$ is horizontal, and the slopes get larger as you move straight up. Which equation could it be: $\dfrac{dy}{dx} = x - y$, $\dfrac{dy}{dx} = x + y$, $\dfrac{dy}{dx} = xy$, or $\dfrac{dy}{dx} = -x - y$?
+(g) Explain, from the slope field alone, why every solution curve of $\dfrac{dy}{dx} = 3x^2$ is a vertical shift of every other one.
+(h) A cup of soup cools according to $\dfrac{dT}{dt} = -0.2(T - 20)$ ($T$ in °C, $t$ in minutes). Find the equilibrium solution. For the solutions with $T(0) = 80$ and with $T(0) = 5$, say whether each is increasing or decreasing, concave up or down, and what it approaches.
+
+Answer Key
+
+4. (a) Slopes $x + y - 1$: row $y = 1$: $-1$, $0$, $1$; row $y = 0$: $-2$, $-1$, $0$; row $y = -1$: $-3$, $-2$, $-1$ (for $x = -1, 0, 1$). The slope is $0$ along the line $x + y = 1$ and is the same along every line $x + y = c$.
+  (b) $\dfrac{dy}{dx} = 0$ when $x = 2$ or $y = -1$: horizontal segments along the vertical line $x = 2$ and the horizontal line $y = -1$. The product is positive when both factors have the same sign. **Answer:** horizontal on $x = 2$ and $y = -1$; positive where $x > 2$ and $y > -1$, or where $x < 2$ and $y < -1$.
+  (c) (P) has only $x$: columns parallel, flat along the $y$-axis — field (II). (Q) has only $y$: rows parallel, flat along $y = 1$ — field (III). (R) is flat along the parabola $y = x^2$ — field (I). **Answer:** P–II, Q–III, R–I
+  (d) $y = 1$ is an equilibrium row. Through $(0, 2)$ the slope is $1$ and grows as $y$ grows, so the curve rises ever more steeply; through $(0, 0)$ the slope is $-1$, so the curve falls ever more steeply. To the left both curves level off toward $y = 1$. **Answer:** as $x$ increases, both move away from $y = 1$ — one up, one down.
+  (e) $\dfrac{dy}{dx} = 3 - 2(1) = 1 > 0$: increasing. $\dfrac{d^2y}{dx^2} = \dfrac{dy}{dx} - 2 = (y - 2x) - 2$, which at $(1, 3)$ is $1 - 2 = -1 < 0$. **Answer:** increasing and concave down at $(1, 3)$.
+  (f) Horizontal along $y = -x$ means $\dfrac{dy}{dx} = 0$ when $x + y = 0$: only $x + y$ and $-x - y$ qualify. Moving up increases $y$, which increases $x + y$ but decreases $-x - y$. **Answer:** $\dfrac{dy}{dx} = x + y$
+  (g) The right side has only $x$, so every segment in a vertical column has the same slope. Sliding a solution curve straight up or down keeps it parallel to every segment it passes, so the shifted curve is still a solution. (Indeed the solutions are $y = x^3 + C$.)
+  (h) $\dfrac{dT}{dt} = 0$ when $T = 20$: equilibrium $T = 20$. Also $\dfrac{d^2T}{dt^2} = -0.2\dfrac{dT}{dt} = 0.04(T - 20)$. From $80$: $\dfrac{dT}{dt} = -12 < 0$ and $\dfrac{d^2T}{dt^2} > 0$, so decreasing and concave up. From $5$: $\dfrac{dT}{dt} = 3 > 0$ and $\dfrac{d^2T}{dt^2} < 0$, so increasing and concave down. **Answer:** both approach $20$°C — the hot soup from above, the cold one from below.
+  Graphs for (d) and (h):
+
+[graph]
+x: -3 to 3
+y: -1 to 3
+size: 2in
+title: (d)
+slopefield dy/dx = y - 1 [step: 0.5]
+solution through (0, 2) (0, 0) [red]
+[/graph]
+
+[graph]
+x: 0 to 12
+y: 0 to 100
+xstep: 2
+ystep: 20
+xlabel: $t$
+ylabel: $T$
+size: 2in
+title: (h)
+slopefield dy/dx = -0.2(y - 20) [density: 2]
+solution through (0, 80) (0, 5) [red]
+[/graph]

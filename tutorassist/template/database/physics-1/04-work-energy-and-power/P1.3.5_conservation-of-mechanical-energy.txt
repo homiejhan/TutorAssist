@@ -1,0 +1,179 @@
+P1.3.5 — Conservation of Mechanical Energy
+AP Physics 1 · Unit 4: Work, Energy, and Power · no uploaded textbook (AP CED 3.4)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.3.5, map: physics-1, unit: 4, title: Conservation of Mechanical Energy, sources: none uploaded; CED 3.4, standards: AP Physics 1 CED 3.4 Conservation of Energy, prereqs: P1.3.4, next: P1.3.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+- The **mechanical energy** of a system is its kinetic energy plus its potential energy: $E_{\text{mech}} = K + U_g + U_s$.
+- A **closed system** is one that no energy enters or leaves: no force from outside the system does work on it.
+- **Conservation of mechanical energy**: in a closed system where only conservative forces (gravity, springs) do work, $K + U$ stays constant.
+- A **state** is the system at one moment you choose to look at ("at the top", "at the bottom").
+- An **energy bar chart** shows each kind of energy in a state as a bar; equal-length blocks stand for equal amounts of energy.
+[/box]
+
+[box: Key idea]
+On a frictionless roller coaster, the car slows as it climbs and speeds up as it falls, but kinetic and potential energy trade places without any being lost. If the system is closed and nothing like friction, drag or an outside push does work, the total stays the same:
+$$K_i + U_{g,i} + U_{s,i} = K_f + U_{g,f} + U_{s,f}$$
+To use it:
+(1) Choose the system so that every force doing work is inside it: the object, the Earth (for $U_g$) and any spring (for $U_s$).
+(2) Choose a zero level for $U_g$.
+(3) Pick two states, an initial and a final one, and sketch an energy bar chart for each.
+(4) Write $K + U_g + U_s$ for each state, set them equal, and solve.
+Heights are measured vertically, so the shape of the path does not matter. The mass often cancels: an object that starts from rest and drops a height $h$ reaches $v = \sqrt{2gh}$ whatever its mass.
+If you leave the Earth out of the system, gravity becomes an outside force and does work $W_g$ on it instead; then the system is not closed. Count gravity once, as $U_g$ or as $W_g$, never both.
+[/box]
+
+[box gold: Energy gives speed, not direction]
+Energy is a scalar, so the equation tells you how fast an object moves, not which way. A ball thrown up at $10$ m/s and one thrown down at $10$ m/s from the same height hit the ground at the same speed.
+[/box]
+
+[box gray: Connections]
+Builds on P1.3.4 Potential Energy and P1.3.1 Translational Kinetic Energy. \\
+Leads to P1.3.6 Energy with Friction and External Work (when the system is not closed), P1.4.4 Elastic and Inelastic Collisions, P1.6.5 Rolling and P1.7.4 Energy of Simple Harmonic Oscillators.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a roller coaster).** A coaster car starts from rest at point $A$, $12$ m above the ground, and coasts without friction along the track shown. How fast is it moving at point $B$, $4.0$ m above the ground?
+
+[graph]
+x: 0 to 14
+y: 0 to 13
+size: 2.3in
+grid: off
+numbers: off
+xlabel: none
+ylabel: none
+y = 6 + 6cos(pi(x - 1)/6) for 1 <= x <= 7 [navy]
+y = 2 - 2cos(pi(x - 7)/6) for 7 <= x <= 13 [navy]
+point A (1, 12)
+point B (13, 4)
+text (4.6, 12.3) $h_A = 12$ m
+text (11.2, 6.4) $h_B = 4.0$ m
+[/graph]
+
+- **System and zero:** car + Earth + track (the normal force is perpendicular to the motion and does no work); zero level at the ground.
+- **Bar charts:** at $A$ all the energy is $U_g$ (call it $6$ blocks, one block $= 2$ m of height). At $B$, $U_g$ is $2$ blocks and the other $4$ blocks are $K$.
+
+[graph]
+x: 0 to 6
+y: 0 to 7
+size: 1.4in
+numbers: off
+xlabel: none
+ylabel: none
+title: At $A$
+polygon (0.5, 0) (1.5, 0) (1.5, 0.04) (0.5, 0.04) [red]
+polygon (2.5, 0) (3.5, 0) (3.5, 6) (2.5, 6) [blue]
+text (1, -0.6) $K$
+text (3, -0.6) $U_g$
+text (5, -0.6) $U_s$
+[/graph]
+
+[graph]
+x: 0 to 6
+y: 0 to 7
+size: 1.4in
+numbers: off
+xlabel: none
+ylabel: none
+title: At $B$
+polygon (0.5, 0) (1.5, 0) (1.5, 4) (0.5, 4) [red]
+polygon (2.5, 0) (3.5, 0) (3.5, 2) (2.5, 2) [blue]
+text (1, -0.6) $K$
+text (3, -0.6) $U_g$
+text (5, -0.6) $U_s$
+[/graph]
+
+- **Equation:** $0 + mg(12) = \tfrac{1}{2}mv_B^2 + mg(4.0)$. The mass cancels.
+- **Solve:**
+  $$v_B = \sqrt{2g(12 - 4.0)} = \sqrt{2(9.8)(8.0)} = \sqrt{156.8} = 12.5\ \text{m/s}$$
+- **Check:** the bar chart says $K_B$ is $\tfrac{4}{6}$ of the starting energy: $\tfrac{1}{2}v_B^2 = 78.4$ and $\tfrac{4}{6}(9.8)(12) = 78.4$ ✓
+
+**Example B (a pendulum).** A pendulum bob hangs from a $1.2$ m string. It is pulled aside until the string makes $35^\circ$ with the vertical and released from rest. Find its speed at the lowest point.
+
+[diagram]
+size: small
+pendulum B from (0, 1.2) length 1.2 angle 35 [label: $35^\circ$, swing]
+[/diagram]
+
+- **Height of the drop:** the bob starts $L\cos 35^\circ$ below the pivot and ends $L$ below it, so
+  $$h = L - L\cos 35^\circ = 1.2(1 - \cos 35^\circ) = 0.217\ \text{m}$$
+- **Equation (zero at the lowest point):** $mgh = \tfrac{1}{2}mv^2$; the tension is perpendicular to the motion and does no work.
+- **Solve:** $v = \sqrt{2gh} = \sqrt{2(9.8)(0.217)} = 2.06$ m/s
+- **Check:** at $\theta = 0^\circ$ the formula gives $h = 0$ and $v = 0$, as it should for a bob that is never pulled aside ✓
+
+**Example C (a spring launch).** A vertical spring ($k = 800$ N/m) is compressed $0.15$ m and launches a $0.20$ kg ball straight up. Taking the compressed position as the zero level, find (i) the ball's speed as it leaves the spring (at the spring's natural length) and (ii) the highest point it reaches.
+
+[graph]
+x: 0 to 6
+y: 0 to 4
+size: 1.4in
+numbers: off
+xlabel: none
+ylabel: none
+title: Compressed
+polygon (0.5, 0) (1.5, 0) (1.5, 0.03) (0.5, 0.03) [red]
+polygon (2.5, 0) (3.5, 0) (3.5, 0.03) (2.5, 0.03) [blue]
+polygon (4.5, 0) (5.5, 0) (5.5, 3) (4.5, 3) [green]
+text (1, -0.4) $K$
+text (3, -0.4) $U_g$
+text (5, -0.4) $U_s$
+[/graph]
+
+[graph]
+x: 0 to 6
+y: 0 to 4
+size: 1.4in
+numbers: off
+xlabel: none
+ylabel: none
+title: Highest point
+polygon (0.5, 0) (1.5, 0) (1.5, 0.03) (0.5, 0.03) [red]
+polygon (2.5, 0) (3.5, 0) (3.5, 3) (2.5, 3) [blue]
+polygon (4.5, 0) (5.5, 0) (5.5, 0.03) (4.5, 0.03) [green]
+text (1, -0.4) $K$
+text (3, -0.4) $U_g$
+text (5, -0.4) $U_s$
+[/graph]
+
+- **Starting energy:** $U_s = \tfrac{1}{2}(800)(0.15)^2 = 9.0$ J, with $K = 0$ and $U_g = 0$.
+- **(i) Leaving the spring:** the ball has risen $0.15$ m and $U_s = 0$:
+  $$9.0 = \tfrac{1}{2}(0.20)v^2 + (0.20)(9.8)(0.15) \Rightarrow v = \sqrt{\frac{2(9.0 - 0.294)}{0.20}} = 9.33\ \text{m/s}$$
+- **(ii) Highest point** ($K = 0$, all $9.0$ J is $U_g$): $9.0 = (0.20)(9.8)h$, so $h = 4.59$ m above the compressed position.
+- **Check:** from the natural length up, free fall in reverse gives a rise of $v^2/2g = (9.33)^2/19.6 = 4.44$ m, and $4.44 + 0.15 = 4.59$ m ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Counting gravity twice.** With the Earth in the system, use $U_g$ and do not also add $W_g$. With the Earth outside, use $W_g$ and no $U_g$.
+- **Using the path length as the height.** Only the vertical drop matters. For a pendulum, $h = L(1 - \cos\theta)$, not $L$ and not the arc length.
+- **Adding speeds instead of energies.** $\tfrac{1}{2}mv_f^2 = \tfrac{1}{2}mv_i^2 + mgh$, so $v_f = \sqrt{v_i^2 + 2gh}$, not $v_i + \sqrt{2gh}$.
+- **Applying conservation when friction, drag or a push does work.** Then the system's mechanical energy changes (P1.3.6).
+- **Mixing zero levels.** Measure every height, and the spring's $\Delta x$, from the same reference in both states.
+[/box]
+
+Section 4. **Practice**
+
+Ignore friction and air resistance; use $g = 9.8$ m/s². Give answers to three significant figures.
+(a) A $0.25$ kg ball is dropped from rest $3.2$ m above the ground. Find its speed just before it lands.
+(b) A skateboarder moves at $3.0$ m/s across the flat bottom of a half-pipe. How high up the side does she rise?
+(c) A roller-coaster car passes a point $25$ m above the ground at $4.0$ m/s. Find its speed at a point $10$ m above the ground.
+(d) The bob of a $0.80$ m pendulum moves at $1.5$ m/s at its lowest point. Find the largest angle the string makes with the vertical.
+(e) A spring ($k = 500$ N/m) on a level, frictionless track is compressed $0.080$ m by a $0.40$ kg cart and released. Find the cart's speed after it leaves the spring.
+(f) A cart starts from rest at height $H$ on a frictionless track and passes point $P$ at height $H/4$. Take the zero level at the ground. Describe the energy bar charts at the start and at $P$, and find the fraction of the total energy that is kinetic at $P$.
+(g) A block released from rest at height $h$ on a frictionless ramp reaches speed $v$ at the bottom. (i) From what height must it be released to reach $2v$? (ii) What speed does a block of twice the mass reach from height $h$?
+(h) Two identical balls start at the same height with the same speed on two frictionless tracks that end at the same lower height. Track 1 is a straight ramp; track 2 dips far below the end height in the middle and then rises again. A student claims the ball on track 2 finishes faster because it went lower. Do you agree? Justify your answer.
+
+Answer Key
+
+4. (a) $mgh = \tfrac{1}{2}mv^2$: $v = \sqrt{2(9.8)(3.2)} = \sqrt{62.7} = 7.92$ m/s (the mass cancels).
+  (b) $\tfrac{1}{2}mv^2 = mgh$: $h = \dfrac{v^2}{2g} = \dfrac{(3.0)^2}{2(9.8)} = 0.459$ m.
+  (c) $\tfrac{1}{2}v_i^2 + g(25) = \tfrac{1}{2}v_f^2 + g(10)$, so $v_f = \sqrt{(4.0)^2 + 2(9.8)(15)} = \sqrt{310} = 17.6$ m/s.
+  (d) The bob rises $h = \dfrac{v^2}{2g} = \dfrac{2.25}{19.6} = 0.115$ m. Since $h = L(1 - \cos\theta)$, $\cos\theta = 1 - \dfrac{0.115}{0.80} = 0.857$, so $\theta = 31.1^\circ$.
+  (e) $\tfrac{1}{2}k(\Delta x)^2 = \tfrac{1}{2}mv^2$: $v = \Delta x\sqrt{k/m} = 0.080\sqrt{500/0.40} = 2.83$ m/s.
+  (f) Start: $U_g$ is $4$ blocks, $K = 0$, $U_s = 0$. At $P$: $U_g$ is $1$ block (one-fourth the height) and $K$ is $3$ blocks, so the total is still $4$ blocks. **Answer:** $K/E = \tfrac{3}{4}$ at $P$.
+  (g) $v = \sqrt{2gh}$, so $h \propto v^2$. (i) Twice the speed needs $2^2 = 4$ times the height: $4h$. (ii) The mass cancels, so the speed is still $v$.
+  (h) **Claim:** I disagree; both balls finish with the same speed. **Evidence:** for each ball, $\tfrac{1}{2}mv_f^2 = \tfrac{1}{2}mv_i^2 + mg(h_i - h_f)$, and $v_i$, $h_i$ and $h_f$ are the same for both tracks. **Reasoning:** on frictionless tracks the ball–Earth system's mechanical energy is conserved, and the final speed depends only on the starting speed and the change in height, not on the shape of the path. The ball on track 2 gains speed in the dip but gives it all back as it climbs out. (It does arrive sooner, but at the same speed.)

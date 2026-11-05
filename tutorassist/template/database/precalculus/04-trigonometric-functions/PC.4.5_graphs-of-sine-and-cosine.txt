@@ -1,0 +1,158 @@
+PC.4.5 — Graphs of Sine and Cosine
+Precalculus · Unit 4: Trigonometric Functions · Blitzer-PC §4.5 · Stewart-PC §5.3 · Larson-PWL §4.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.4.5, map: precalculus, unit: 4, title: Graphs of Sine and Cosine, sources: Blitzer-PC §4.5 (pp. 578–589: y = sin x; y = A sin Bx; y = cos x); Stewart-PC §5.3 (pp. 427–433); Larson-PWL §4.5, standards: AP Precalculus 3.4 Sine and Cosine Function Graphs; AP Precalculus 3.5 Sinusoidal Functions, prereqs: PC.4.4; PC.4.1, next: PC.4.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+From here on the input is called $x$ (measured in radians) and the output $y$, so we graph $y = \sin x$ and $y = \cos x$ (Blitzer, Stewart). The graph of $y = \sin x$ is the **sine curve**; the graph of $y = \cos x$ is the **cosine curve**. Any graph of the form $y = a\sin bx$ or $y = a\cos bx$, or a shift of one, is a **sinusoid**.
+
+For $y = a\sin bx$ or $y = a\cos bx$ with $b > 0$: the **amplitude** is $|a|$, half the distance from the lowest to the highest point (PC.4.1); the **period** is the horizontal length of one **cycle**; and the **midline** is the horizontal line halfway between the maximum and minimum — here the $x$-axis, $y = 0$. Blitzer writes $y = A\sin Bx$ and Stewart $y = a\sin kx$; the letters change, the roles do not.
+
+The **five key points** of one cycle are where the curve crosses its midline, reaches its maximum, and reaches its minimum. The **frequency** is the number of cycles per unit of input, $\frac{1}{\text{period}}$.
+[/box]
+
+[box: Key idea]
+**From the circle to the graph.** As $x$ runs from $0$ to $2\pi$, the terminal point goes once around the unit circle. Its height is $\sin x$: it rises from $0$ to $1$ (at $\frac{\pi}{2}$), falls through $0$ (at $\pi$) to $-1$ (at $\frac{3\pi}{2}$), and climbs back to $0$. Its $x$-coordinate is $\cos x$: it starts at $1$, falls to $-1$ at $\pi$ and returns to $1$. Plotting these heights against $x$ and repeating every $2\pi$ (PC.4.4) gives the sine and cosine curves (graphed below).
+
+**What the graphs show** (Blitzer, Stewart):
+(1) Domain all real numbers; range $[-1, 1]$; period $2\pi$; amplitude $1$; midline $y = 0$.
+(2) $\sin x$ has $x$-intercepts at $x = n\pi$; its graph is symmetric about the origin ($\sin$ is odd). $\cos x$ has $x$-intercepts at $x = \frac{\pi}{2} + n\pi$; its graph is symmetric about the $y$-axis ($\cos$ is even).
+(3) On $[0, 2\pi]$, $\sin x$ increases on $\left(0, \frac{\pi}{2}\right)$ and $\left(\frac{3\pi}{2}, 2\pi\right)$ and decreases on $\left(\frac{\pi}{2}, \frac{3\pi}{2}\right)$; it is concave down on $(0, \pi)$, where it is above the midline, and concave up on $(\pi, 2\pi)$, below it. The points where it crosses the midline are its inflection points.
+(4) The cosine curve is the sine curve shifted left $\frac{\pi}{2}$: $\cos x = \sin\left(x + \frac{\pi}{2}\right)$.
+[/box]
+
+
+[box: Key idea (continued)]
+**Stretching the curves.** In $y = a\sin bx$ (or $a\cos bx$) with $b > 0$:
+- **$a$ stretches vertically.** Every $y$-value is multiplied by $a$, so the curve runs between $-|a|$ and $|a|$; if $a < 0$ the curve is also reflected across the $x$-axis.
+- **$b$ squeezes horizontally.** One cycle happens as $bx$ goes from $0$ to $2\pi$, that is, for $0 \le x \le \frac{2\pi}{b}$.
+$$\text{amplitude} = |a| \qquad\qquad \text{period} = \frac{2\pi}{b}$$
+
+**Graphing one cycle** (Blitzer's steps):
+(1) Find the amplitude $|a|$ and the period $\frac{2\pi}{b}$.
+(2) Start the cycle at $x = 0$ and add quarter-periods, $\frac{\text{period}}{4}$, to get the five key $x$-values.
+(3) Evaluate the function at each: for $a\sin bx$ the pattern of $y$-values is $0, a, 0, -a, 0$; for $a\cos bx$ it is $a, 0, -a, 0, a$.
+(4) Join the points with a smooth curve, then repeat the cycle left and right as needed.
+[/box]
+
+[graph]
+x: -2pi to 2pi
+y: -1.5 to 1.5
+xstep: pi/2
+ystep: 0.5
+size: 3in
+y = sin x [label: $y = \sin x$]
+y = cos x [red, dashed, label: $y = \cos x$]
+[/graph]
+
+[box gold: Period is 2π divided by b]
+The period of $y = \sin 3x$ is $\frac{2\pi}{3}$, not $3$ and not $6\pi$. A bigger $b$ means *more* cycles in the same space — a shorter period.
+[/box]
+
+[box gray: Connections]
+Builds on PC.4.4 Properties of the Circular Functions (domain, range, period, even and odd) and PC.4.1 Periodic Phenomena (cycle, amplitude, midline). Leads to PC.4.6 Sinusoidal Transformations, which shifts these curves horizontally and vertically, PC.4.7 Sinusoidal Models, and PC.4.8–PC.4.9, the graphs of the other four functions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (amplitude and a reflection).** Graph $y = -3\cos x$ for two cycles, $0 \le x \le 4\pi$, and state its amplitude, period and range.
+
+[graph]
+x: 0 to 4pi
+y: -3.5 to 3.5
+xstep: pi/2
+size: 2.8in
+y = -3cos(x) [label: $y = -3\cos x$]
+y = cos x [gray, dashed]
+points (0, -3) (pi/2, 0) (pi, 3) (3pi/2, 0) (2pi, -3)
+[/graph]
+
+- **Amplitude and period:** $a = -3$, so the amplitude is $|-3| = 3$; $b = 1$, so the period is $2\pi$.
+- **Key points:** quarter-period $\frac{\pi}{2}$; $x = 0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}, 2\pi$. With $a = -3$ the cosine pattern $a, 0, -a, 0, a$ gives $y = -3, 0, 3, 0, -3$.
+- **Graph:** the cosine curve stretched by $3$ and flipped, so it starts at its minimum (graph above; $y = \cos x$ dashed). Range $[-3, 3]$.
+- **Check:** at $x = \pi$, $-3\cos\pi = -3(-1) = 3$, the maximum ✓
+
+**Example B (a shorter period).** Graph $y = 2\sin 3x$ on $[0, 2\pi]$.
+- **Amplitude and period:** amplitude $2$; period $\frac{2\pi}{3}$; quarter-period $\frac{2\pi}{3} \div 4 = \frac{\pi}{6}$.
+- **Key points of the first cycle:** $(0, 0)$, $\left(\frac{\pi}{6}, 2\right)$, $\left(\frac{\pi}{3}, 0\right)$, $\left(\frac{\pi}{2}, -2\right)$, $\left(\frac{2\pi}{3}, 0\right)$. The cycle repeats on $\left[\frac{2\pi}{3}, \frac{4\pi}{3}\right]$ and $\left[\frac{4\pi}{3}, 2\pi\right]$: three cycles fit in $2\pi$, which is what $b = 3$ means.
+- **Check:** $x_5 - x_1 = \frac{2\pi}{3} - 0$ equals the period, and $2\sin\left(3 \cdot \frac{\pi}{6}\right) = 2\sin\frac{\pi}{2} = 2$ ✓
+
+[graph]
+title: Example B
+x: 0 to 2pi
+y: -2.5 to 2.5
+xstep: pi/6
+size: 2.6in
+y = 2sin(3x)
+points (0, 0) (pi/6, 2) (pi/3, 0) (pi/2, -2) (2pi/3, 0)
+[/graph]
+
+**Example C (a period that is a whole number).** Find the amplitude and period of $y = \frac{1}{2}\cos\frac{\pi x}{4}$ and list the key points of one cycle.
+- **Amplitude and period:** amplitude $\frac{1}{2}$; $b = \frac{\pi}{4}$, so the period is $\dfrac{2\pi}{\pi/4} = 8$ — when $b$ contains $\pi$, the period often has none.
+- **Key points:** quarter-period $2$: $\left(0, \frac{1}{2}\right)$, $(2, 0)$, $\left(4, -\frac{1}{2}\right)$, $(6, 0)$, $\left(8, \frac{1}{2}\right)$.
+- **Check:** $\frac{1}{2}\cos\frac{4\pi}{4} = \frac{1}{2}\cos\pi = -\frac{1}{2}$ at $x = 4$, the minimum, halfway through the cycle ✓
+
+**Example D (reading $a$ and $b$ from a graph).** The graph below is $y = a\sin bx$. Find $a$ and $b$.
+
+[graph]
+x: 0 to 2pi
+y: -5 to 5
+xstep: pi/4
+size: 2.2in
+y = 4sin(2x)
+[/graph]
+
+- **Amplitude:** the curve runs from $-4$ to $4$, and it goes *up* from the origin, so $a = 4$ (not $-4$).
+- **Period:** one cycle from $x = 0$ to $x = \pi$ (the curve is back at $0$, heading up), so $\frac{2\pi}{b} = \pi$ and $b = 2$.
+- **Equation:** $y = 4\sin 2x$.
+- **Check:** the maximum should be a quarter-period in: $x = \frac{\pi}{4}$, and $4\sin\frac{\pi}{2} = 4$ — matches the graph ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Taking $b$ as the period.** $y = \cos 4x$ has period $\frac{2\pi}{4} = \frac{\pi}{2}$, not $4$.
+- **A negative amplitude.** Amplitude is $|a|$; $y = -3\cos x$ has amplitude $3$. The sign of $a$ only tells you the curve is flipped.
+- **Stepping by the whole period.** The five key $x$-values are a *quarter*-period apart; stepping by $\frac{\pi}{3}$ for $y = 2\sin 3x$ skips the maximum.
+- **Starting a cosine at $0$.** $y = a\cos bx$ starts at $(0, a)$ — a maximum if $a > 0$ — while $y = a\sin bx$ starts on the midline.
+- **A negative $b$.** Blitzer: rewrite first with $\sin(-u) = -\sin u$ (or $\cos(-u) = \cos u$), so $y = 2\sin(-3x) = -2\sin 3x$.
+[/box]
+
+Section 4. **Practice**
+
+(a) State the amplitude and the period: $y = 5\sin x$; $y = -\frac{1}{2}\cos x$; $y = \sin 5x$; $y = 3\cos\frac{x}{2}$; $y = -2\sin \pi x$.
+(b) List the five key points of one cycle of $y = 4\sin\frac{x}{3}$, starting at $x = 0$.
+(c) Graph two cycles of $y = -2\cos 2x$, starting at $x = 0$, and give its range.
+(d) On $[0, 2\pi]$, where is $y = \cos x$ increasing, decreasing, concave up and concave down?
+(e) Write an equation of the form $y = a\sin bx$ with amplitude $6$ and period $\frac{4\pi}{5}$, and one of the form $y = a\cos bx$ with amplitude $\frac{1}{3}$ and period $10$.
+(f) The graph below has the form $y = a\cos bx$. Find $a$ and $b$.
+
+[graph]
+x: 0 to 12
+y: -2 to 2
+size: 2.4in
+y = -1.5cos(pi x/3)
+[/graph]
+
+(g) Rewrite each without a negative coefficient on $x$, then give the amplitude and period: $y = 4\sin(-2x)$; $y = 5\cos(-3x)$.
+(h) The voltage of an outlet is modeled by $V(t) = 170\sin(120\pi t)$, with $V$ in volts and $t$ in seconds. Find the amplitude, the period and the frequency, and the first time $t > 0$ at which the voltage is at its maximum.
+
+Answer Key
+
+4. (a) $5$, $2\pi$; $\frac{1}{2}$, $2\pi$; $1$, $\frac{2\pi}{5}$; $3$, $\frac{2\pi}{1/2} = 4\pi$; $2$, $\frac{2\pi}{\pi} = 2$.
+  (b) Period $\frac{2\pi}{1/3} = 6\pi$, quarter-period $\frac{3\pi}{2}$: $(0, 0)$, $\left(\frac{3\pi}{2}, 4\right)$, $(3\pi, 0)$, $\left(\frac{9\pi}{2}, -4\right)$, $(6\pi, 0)$.
+  (c) Amplitude $2$, period $\pi$, quarter-period $\frac{\pi}{4}$. Key points $(0, -2)$, $\left(\frac{\pi}{4}, 0\right)$, $\left(\frac{\pi}{2}, 2\right)$, $\left(\frac{3\pi}{4}, 0\right)$, $(\pi, -2)$, then repeat to $2\pi$. Range $[-2, 2]$.
+[graph]
+x: 0 to 2pi
+y: -3 to 3
+xstep: pi/4
+size: small
+y = -2cos(2x)
+points (0, -2) (pi/4, 0) (pi/2, 2) (3pi/4, 0) (pi, -2)
+[/graph]
+  (d) Decreasing on $(0, \pi)$, increasing on $(\pi, 2\pi)$. Concave down on $\left(0, \frac{\pi}{2}\right)$ and $\left(\frac{3\pi}{2}, 2\pi\right)$ (above the midline), concave up on $\left(\frac{\pi}{2}, \frac{3\pi}{2}\right)$.
+  (e) $\frac{2\pi}{b} = \frac{4\pi}{5}$ gives $b = \frac{5}{2}$: $y = 6\sin\frac{5x}{2}$. $\frac{2\pi}{b} = 10$ gives $b = \frac{\pi}{5}$: $y = \frac{1}{3}\cos\frac{\pi x}{5}$. (Negative $a$ also works: $y = -6\sin\frac{5x}{2}$.)
+  (f) The curve runs from $-1.5$ to $1.5$ and starts at its *minimum*, so $a = -1.5$. It is back at the minimum at $x = 6$: period $6 = \frac{2\pi}{b}$, so $b = \frac{\pi}{3}$. **Answer:** $y = -1.5\cos\frac{\pi x}{3}$.
+  (g) $4\sin(-2x) = -4\sin 2x$: amplitude $4$, period $\pi$. $5\cos(-3x) = 5\cos 3x$: amplitude $5$, period $\frac{2\pi}{3}$.
+  (h) Amplitude $170$ V. Period $\frac{2\pi}{120\pi} = \frac{1}{60}$ s; frequency $60$ cycles per second. The first maximum is a quarter-period in: $t = \frac{1}{4} \cdot \frac{1}{60} = \frac{1}{240}$ s, where $V = 170\sin\frac{\pi}{2} = 170$ V.

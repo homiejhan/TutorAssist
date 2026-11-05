@@ -1,0 +1,114 @@
+CA.10.5 — Harmonic Series and $p$-Series
+Calculus BC · Unit 10: Infinite Sequences and Series · Demana-Calc §10.5 · Stewart-ET §11.3 · Stewart-ET §11.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.10.5, map: calculus-bc, unit: 10, title: Harmonic Series and p-Series, sources: Demana-Calc §10.5 (p. 518 Harmonic Series and p-series; Example 2); Stewart-ET §11.3 (pp. 754–755 Example 2 and result 1); Stewart-ET §11.2 (pp. 744–745 Example 8), standards: AP Calculus BC 10.5, prereqs: CA.10.4, next: CA.10.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **$p$-series** is a series of the form $\sum\limits_{n=1}^{\infty} \dfrac{1}{n^p} = \dfrac{1}{1^p} + \dfrac{1}{2^p} + \dfrac{1}{3^p} + \cdots$, where $p$ is a real constant. The variable $n$ is in the **base** and the power $p$ is fixed.
+
+The **harmonic series** is the $p$-series with $p = 1$: $\sum\limits_{n=1}^{\infty} \dfrac{1}{n} = 1 + \dfrac{1}{2} + \dfrac{1}{3} + \cdots$. Its $n$th partial sum is written $H_n$ (Demana).
+
+Roots are fractional powers: $\sqrt{n} = n^{1/2}$ and $\sqrt[k]{n^m} = n^{m/k}$, so $\dfrac{1}{n\sqrt{n}} = \dfrac{1}{n^{3/2}}$.
+
+Do not confuse a $p$-series with a **geometric series** such as $\sum \dfrac{1}{2^n}$, where $n$ is in the **exponent** (CA.10.3).
+[/box]
+
+[box: Key idea]
+For $p > 0$, $f(x) = x^{-p}$ is positive, continuous and decreasing on $[1, \infty)$, so the Integral Test (CA.10.4) applies:
+$$\int_1^{\infty} \frac{dx}{x^p} = \lim_{b \to \infty} \left[\frac{x^{1-p}}{1 - p}\right]_1^b = \frac{1}{p - 1} \text{ if } p > 1, \quad \text{and it diverges if } p < 1$$
+For $p = 1$, $\int_1^{b} \dfrac{dx}{x} = \ln b \to \infty$. For $p \le 0$, $\dfrac{1}{n^p}$ does not go to $0$, so the $n$th-Term Test gives divergence. Together (Demana's **$p$-Series Test**; Stewart result 1):
+$$\sum_{n=1}^{\infty} \frac{1}{n^p} \text{ converges if } p > 1 \text{ and diverges if } p \le 1$$
+(1) Rewrite the term as $\dfrac{c}{n^p}$ with exponent rules. A constant $c \ne 0$ does not change convergence.
+(2) Read off $p$: $p > 1$ converges; $p \le 1$ diverges.
+(3) For a sum or difference of $p$-series: convergent $\pm$ convergent converges; convergent $\pm$ divergent diverges (if it converged, subtracting the convergent part would make the divergent part converge).
+[/box]
+
+**The harmonic series diverges very slowly.** The rectangle pictures of the Integral Test trap its partial sums:
+
+[graph]
+x: 0 to 6
+y: 0 to 1.2
+size: small
+title: $H_4 > \ln 5$
+y = 1/x
+riemann left y = 1/x n 4 from 1 to 5
+[/graph]
+
+[graph]
+x: 0 to 6
+y: 0 to 1.2
+size: small
+title: $H_4 - 1 < \ln 4$
+y = 1/x
+riemann right y = 1/x n 3 from 1 to 4
+[/graph]
+
+$$\ln(n + 1) \;\le\; H_n \;\le\; 1 + \ln n$$
+So $H_n \to \infty$, but only as fast as $\ln n$.
+
+[box gold: "Greater than 1" is strict]
+$p = 1$ is the harmonic series, and it **diverges**. $p = 1.01$ converges, and $p = 0.99$ diverges. Write the value of $p$ and compare it with $1$ every time.
+[/box]
+
+[box gray: Connections]
+Builds on CA.10.4 The Integral Test (the proof above) and CA.10.2 Infinite Series and the nth-Term Test (Oresme's grouping proof that the harmonic series diverges).
+Leads to CA.10.6 Comparison Tests, where $p$-series and geometric series are the benchmarks, and CA.10.7 The Alternating Series Test, where the alternating harmonic series converges even though the harmonic series does not.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (rewrite, then read off $p$).** Decide whether each series converges: (i) $\sum\limits_{n=1}^{\infty} \dfrac{1}{n\sqrt{n}}$ (ii) $\sum\limits_{n=1}^{\infty} \dfrac{1}{\sqrt[4]{n^3}}$ (iii) $\sum\limits_{n=1}^{\infty} \dfrac{5}{n^{1.01}}$.
+- **(i)** $n\sqrt{n} = n^1 \cdot n^{1/2} = n^{3/2}$, so $p = \tfrac{3}{2} > 1$: **converges**.
+- **(ii)** $\sqrt[4]{n^3} = n^{3/4}$, so $p = \tfrac{3}{4} \le 1$: **diverges**.
+- **(iii)** $5$ times a $p$-series with $p = 1.01 > 1$: **converges** (barely).
+- **Check (i) with the Integral Test:** $\int_1^{\infty} x^{-3/2}\,dx = \left[-2x^{-1/2}\right]_1^{\infty} = 0 - (-2) = 2$, finite ✓
+
+**Example B (how slowly the harmonic series grows).** About how many terms of the harmonic series are needed before the partial sums pass $10$?
+- **Use the upper bound:** $H_n \le 1 + \ln n$. For $H_n > 10$ we need $1 + \ln n > 10$, so $\ln n > 9$ and $n > e^9 \approx 8103.1$.
+- **Conclusion:** at least $8104$ terms are needed. The series diverges, but a calculator adding one term at a time takes a long time to show it.
+- **Check:** adding the terms on a computer, $H_n$ first passes $10$ at $n = 12367$, which is indeed at least $8104$ ✓
+
+**Example C (sums and differences of $p$-series).** Decide whether each series converges: (i) $\sum\limits_{n=1}^{\infty} \dfrac{n + 1}{n^3}$ (ii) $\sum\limits_{n=1}^{\infty} \dfrac{n - 1}{n^2}$.
+- **(i) Split the fraction:** $\dfrac{n + 1}{n^3} = \dfrac{1}{n^2} + \dfrac{1}{n^3}$. Both are $p$-series with $p > 1$, so their sum **converges**.
+- **(ii) Split the fraction:** $\dfrac{n - 1}{n^2} = \dfrac{1}{n} - \dfrac{1}{n^2}$. The first series diverges ($p = 1$) and the second converges ($p = 2$), so the difference **diverges**.
+- **Check (ii):** the partial sums keep growing — $s_{1000} \approx 5.84$ and $s_{1\,000\,000} \approx 12.75$ — about as fast as $\ln n$ ✓
+
+**Example D ($p$ as an unknown).** For which values of $p$ does $\sum\limits_{n=1}^{\infty} \dfrac{n^3}{n^{2p}}$ converge?
+- **Rewrite:** $\dfrac{n^3}{n^{2p}} = \dfrac{1}{n^{2p - 3}}$, a $p$-series with exponent $2p - 3$.
+- **Apply the $p$-Series Test:** converges when $2p - 3 > 1$, that is, when $p > 2$.
+- **Check the boundary:** $p = 2$ gives $\sum \dfrac{1}{n}$ (diverges) and $p = 2.5$ gives $\sum \dfrac{1}{n^2}$ (converges) ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Counting $p = 1$ as convergent.** The harmonic series diverges; the test needs $p > 1$ strictly.
+- **Reading $p$ before rewriting.** $\dfrac{\sqrt{n}}{n^2}$ is not $p = 2$: it is $n^{1/2 - 2} = n^{-3/2}$, so $p = \tfrac{3}{2}$.
+- **Mixing up $p$-series and geometric series.** $\sum \dfrac{1}{n^2}$ ($n$ in the base) is a $p$-series; $\sum \dfrac{1}{2^n}$ ($n$ in the exponent) is geometric with $r = \tfrac{1}{2}$.
+- **Concluding from "divergent minus divergent."** $\sum \left(\dfrac{1}{n} - \dfrac{1}{n + 1}\right)$ is a difference of two divergent series, yet it telescopes to $1$. Only convergent $\pm$ divergent is sure to diverge.
+- **Taking the integral as the sum.** $\int_1^{\infty} \dfrac{dx}{x^2} = 1$, but $\sum \dfrac{1}{n^2} = \dfrac{\pi^2}{6} \approx 1.645$ (Euler, quoted in Stewart).
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(f), decide whether the series converges or diverges, and give the value of $p$ you used.
+(a) $\sum\limits_{n=1}^{\infty} \dfrac{1}{n^5}$
+(b) $\sum\limits_{n=1}^{\infty} \dfrac{1}{\sqrt[5]{n^2}}$
+(c) $\sum\limits_{n=1}^{\infty} n^{-\pi/3}$
+(d) $\sum\limits_{n=1}^{\infty} \dfrac{3}{\sqrt{n}\,\sqrt[3]{n}}$
+(e) $\sum\limits_{n=1}^{\infty} \dfrac{\sqrt{n} + 1}{n^2}$
+(f) $\sum\limits_{n=1}^{\infty} \dfrac{n^2 - 1}{n^3}$
+(g) For which values of $p$ does $\sum\limits_{n=1}^{\infty} \dfrac{1}{n^{3 - 2p}}$ converge?
+(h) Use $\ln(n + 1) \le H_n \le 1 + \ln n$ to give lower and upper bounds for $H_{100} = 1 + \tfrac{1}{2} + \cdots + \tfrac{1}{100}$. Then use the upper bound to find the least number of terms that could possibly make $H_n > 6$.
+
+Answer Key
+
+4. (a) $p = 5 > 1$. **Answer:** converges.
+  (b) $\sqrt[5]{n^2} = n^{2/5}$, so $p = \tfrac{2}{5} \le 1$. **Answer:** diverges.
+  (c) $n^{-\pi/3} = \dfrac{1}{n^{\pi/3}}$ with $p = \tfrac{\pi}{3} \approx 1.047 > 1$. **Answer:** converges.
+  (d) $\sqrt{n}\,\sqrt[3]{n} = n^{1/2 + 1/3} = n^{5/6}$, so the series is $3\sum \dfrac{1}{n^{5/6}}$ with $p = \tfrac{5}{6} \le 1$. **Answer:** diverges.
+  (e) $\dfrac{\sqrt{n} + 1}{n^2} = \dfrac{1}{n^{3/2}} + \dfrac{1}{n^2}$; $p = \tfrac{3}{2}$ and $p = 2$ both exceed $1$. **Answer:** converges (sum of two convergent series).
+  (f) $\dfrac{n^2 - 1}{n^3} = \dfrac{1}{n} - \dfrac{1}{n^3}$: divergent ($p = 1$) minus convergent ($p = 3$). **Answer:** diverges.
+  (g) Need $3 - 2p > 1$, so $2p < 2$. **Answer:** $p < 1$.
+  (h) $\ln 101 \approx 4.615 \le H_{100} \le 1 + \ln 100 \approx 5.605$ (the actual value is $H_{100} \approx 5.187$). For $H_n > 6$ we need $1 + \ln n > 6$, so $n > e^5 \approx 148.4$. **Answer:** at least $149$ terms (in fact $H_n$ first passes $6$ at $n = 227$).

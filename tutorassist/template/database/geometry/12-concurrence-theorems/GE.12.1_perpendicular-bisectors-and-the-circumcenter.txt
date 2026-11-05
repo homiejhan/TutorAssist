@@ -1,0 +1,203 @@
+GE.12.1 — Perpendicular Bisectors and the Circumcenter
+Geometry · Unit 12: Concurrence Theorems · Jacobs-Geo Ch. 13 L. 1 · Gelfand-Trig Ch. 3 §6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.12.1, map: geometry, unit: 12, title: Perpendicular Bisectors and the Circumcenter, sources: Jacobs-Geo Ch. 13 L. 1 (pp. 530–535); Gelfand-Trig Ch. 3 §6 (p. 74), standards: TEKS G.5C; TEKS G.5A, prereqs: GE.5.1; GE.11.1, next: GE.12.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **perpendicular bisector** of a line segment is the line that is perpendicular to the segment at its midpoint.
+Lines are **concurrent** if they contain the same point (all pass through one point).
+A polygon is **cyclic** iff there exists a circle that contains all of its vertices. ("Iff" means "if and only if.")
+A polygon is **inscribed in** a circle iff each vertex of the polygon lies on the circle; the circle is then **circumscribed about** the polygon.
+The circle circumscribed about a triangle is its **circumcircle**. Its center is the **circumcenter** of the triangle, and its radius is the **circumradius** (Gelfand's word), written $R$.
+[/box]
+
+In the figure (drawn to scale) the three perpendicular bisectors of $\triangle ABC$ (blue) meet at one point $O$, and $OA = OB = OC$ is the radius of the circle through the vertices.
+
+[figure]
+size: 2.3in
+triangle ABC A(0,0) B(7,0) C(2,5)
+point O (3.5, 1.5)
+point M midpoint A B
+point N midpoint B C
+point L midpoint C A
+point P1 (3.5, -1.2) [hidden]
+point P2 (3.5, 3.9) [hidden]
+point P3 (5.3, 3.3) [hidden]
+point P4 (2.2, 0.2) [hidden]
+point P5 (-0.2, 2.9) [hidden]
+point P6 (4.6, 1.06) [hidden]
+line P1 P2 [blue]
+line P3 P4 [blue]
+line P5 P6 [blue]
+right angle OMB
+right angle ONC
+right angle OLA
+side AM [ticks: 1]
+side MB [ticks: 1]
+side BN [ticks: 2]
+side NC [ticks: 2]
+side CL [ticks: 3]
+side LA [ticks: 3]
+circle O through A [dashed]
+segment O A [red, dashed]
+segment O B [red, dashed]
+segment O C [red, dashed]
+[/figure]
+
+[box: Key idea]
+A point on the perpendicular bisector of $\overline{AB}$ is the same distance from $A$ as from $B$, and a point that is the same distance from $A$ and $B$ lies on that bisector (GE.5.1). So where the bisectors of two sides of a triangle cross, the point is equally far from all three vertices — it is the center of a circle through them.
+
+**Theorem 68.** Every triangle is cyclic.
+
+**Corollary to Theorem 68.** The perpendicular bisectors of the sides of a triangle are concurrent.
+
+**Why (Jacobs's proof).** Let the perpendicular bisectors of $\overline{AB}$ and $\overline{BC}$ meet at $P$. By SAS the right triangles on each side of a bisector are congruent, so $PA = PB$ and $PB = PC$. The circle with center $P$ and radius $PA$ therefore contains $A$, $B$ and $C$. Now every side is a chord of that circle, and the perpendicular bisector of a chord contains the center (Theorem 58), so the third bisector passes through $P$ too.
+
+**Construction 9. To circumscribe a circle about a triangle.**
+(1) Construct the perpendicular bisectors of any two sides. (With coordinates: each passes through the side's **midpoint** with slope the **negative reciprocal** of the side's slope.)
+(2) Label the point where they intersect $O$; it is the circumcenter.
+(3) Open the compass to $OA$ and draw the circle with center $O$. It passes through all three vertices.
+[/box]
+
+
+[box gold: Where the circumcenter lies]
+Each angle of the triangle is an inscribed angle of the circumcircle, so it is half the arc it intercepts (Theorem 63).
+- **Acute triangle:** every angle intercepts an arc smaller than a semicircle; the circumcenter is **inside** the triangle.
+- **Right triangle:** the right angle intercepts a semicircle, so the hypotenuse is a **diameter**. The circumcenter is the **midpoint of the hypotenuse**, and $R$ is half the hypotenuse.
+- **Obtuse triangle:** the obtuse angle intercepts more than a semicircle; the circumcenter is **outside**, beyond the longest side.
+To decide from the sides alone, compare the square of the longest side $c$ with $a^2 + b^2$. The Law of Cosines (Theorem 55), $c^2 = a^2 + b^2 - 2ab\cos C$, shows that $c^2 < a^2 + b^2$ means $\angle C$ is acute, $c^2 = a^2 + b^2$ right, and $c^2 > a^2 + b^2$ obtuse.
+[/box]
+
+The three cases, to scale (each circle is the circumcircle, $O$ its center):
+
+[figure]
+size: 1.45in
+title: Acute: inside
+triangle ABC A(0,0) B(6,0) C(2.5,4)
+point O (3, 0.90625)
+circle O through A [dashed]
+[/figure]
+
+[figure]
+size: 1.45in
+title: Right: on the hypotenuse
+triangle ABC A(0,0) B(6,0) C(0,4)
+right angle BAC
+point O midpoint B C
+circle O through A [dashed]
+[/figure]
+
+[figure]
+size: 1.45in
+title: Obtuse: outside
+triangle ABC A(0,0) B(7,0) C(1.4,1.8)
+point O (3.5, -1.27778)
+circle O through A [dashed]
+[/figure]
+
+[box gray: Connections]
+Builds on GE.5.1 The Perpendicular Bisector Theorem and GE.11.1 Circles, Radii, and Chords (Theorem 58). Leads to GE.12.2 Cyclic Quadrilaterals, GE.12.3 Angle Bisectors and the Incenter, GE.12.6 The Euler Line (the circumcenter is one of its three points) and GE.13.1 Regular Polygons; in trigonometry the circumradius gives the extended Law of Sines $\frac{a}{\sin A} = 2R$ (Gelfand-Trig Ch. 3 §6).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (circumcenter from coordinates).** Find the circumcenter and circumradius of the triangle with vertices $A(0, 0)$, $B(8, 0)$ and $C(2, 6)$.
+- **Bisector of $\overline{AB}$:** the midpoint is $(4, 0)$ and $\overline{AB}$ is horizontal, so its perpendicular bisector is the vertical line $x = 4$.
+- **Bisector of $\overline{AC}$:** the midpoint is $(1, 3)$; the slope of $\overline{AC}$ is $\frac{6}{2} = 3$, so the bisector has slope $-\frac{1}{3}$:
+  $$y - 3 = -\tfrac{1}{3}(x - 1)$$
+- **Intersect:** put $x = 4$: $y = 3 - \tfrac{1}{3}(3) = 2$. The circumcenter is $O(4, 2)$.
+- **Radius:** $R = OA = \sqrt{4^2 + 2^2} = \sqrt{20} = 2\sqrt{5}$.
+- **Check:** $OB = \sqrt{(8-4)^2 + (0-2)^2} = \sqrt{20}$ ✓ and $OC = \sqrt{(2-4)^2 + (6-2)^2} = \sqrt{20}$ ✓. The third bisector (midpoint $(5, 3)$, slope $1$, so $y = x - 2$) also passes through $(4, 2)$ ✓, as the corollary promises.
+
+[graph]
+x: -1 to 9
+y: -3 to 7
+size: 2.0in
+polygon A(0, 0) B(8, 0) C(2, 6) [noshade]
+x = 4 [blue, dashed]
+y = -1/3 x + 10/3 [blue, dashed]
+y = x - 2 [blue, dashed]
+circle (4, 2) radius sqrt(20) [red]
+point O (4, 2)
+[/graph]
+
+**Example B (a right triangle).** A right triangle has legs $9$ cm and $12$ cm. Locate its circumcenter and find its circumradius.
+- **Hypotenuse:** $\sqrt{9^2 + 12^2} = \sqrt{225} = 15$ cm.
+- **Locate $O$:** the right angle is inscribed in a semicircle, so the hypotenuse is a diameter; the circumcenter is the midpoint of the hypotenuse.
+- **Radius:** $R = \frac{15}{2} = 7.5$ cm.
+- **Check:** with the right angle at $(0, 0)$, the hypotenuse's midpoint is $(6, 4.5)$, and its distance to $(0, 0)$ is $\sqrt{36 + 20.25} = 7.5$ ✓.
+
+[figure]
+size: 1.5in
+right triangle PQS legs 12 9
+right angle PQS
+side PQ 12 cm
+side QS 9 cm
+point O midpoint P S
+circle O through Q [dashed]
+segment O Q [red, dashed]
+[/figure]
+
+**Example C (an obtuse triangle; the circumcenter is outside).** In $\triangle DEF$, $DE = 24$ and $DF = EF = 13$. Find the circumradius and tell where the circumcenter lies.
+- **Classify:** $24^2 = 576 > 13^2 + 13^2 = 338$, so $\angle F$ is obtuse and the circumcenter is outside, beyond $\overline{DE}$.
+- **Use the base's bisector:** $F$ is equidistant from $D$ and $E$, so the perpendicular bisector of $\overline{DE}$ is line $FM$ ($M$ the midpoint). $DM = 12$ and $FM = \sqrt{13^2 - 12^2} = 5$.
+- **Place $O$ on line $FM$:** let $O$ be $d$ units from $M$ on the far side of $\overline{DE}$. Then $OD^2 = 12^2 + d^2$ and $OF = 5 + d$:
+  $$144 + d^2 = (5 + d)^2 = 25 + 10d + d^2 \quad\Rightarrow\quad d = 11.9$$
+- **Radius:** $R = OF = 5 + 11.9 = 16.9$; $O$ is $11.9$ units below $\overline{DE}$.
+- **Check:** $OD = \sqrt{144 + 11.9^2} = \sqrt{285.61} = 16.9$ ✓.
+
+[figure]
+size: 1.5in
+triangle DEF D(0,0) E(24,0) F(12,5)
+side DF 13
+side EF 13
+side DE 24 [flip]
+point M midpoint D E [nolabel]
+text (13.3, -1.1) $M$
+point O (12, -11.9)
+segment F O [dashed]
+right angle FMD
+circle O through D [dashed]
+segment O D [red, dashed]
+[/figure]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Bisecting the angles instead of the sides.** The circumcenter comes from the perpendicular bisectors of the *sides*. Angle bisectors meet at a different point, the incenter (GE.12.3).
+- **Drawing an altitude instead of a bisector.** An altitude is perpendicular to a side but passes through the opposite vertex. It is the side's perpendicular bisector only when the other two sides are equal, as in Example C.
+- **Assuming the circumcenter is always inside.** It is on the hypotenuse of a right triangle and outside an obtuse one. Test $c^2$ against $a^2 + b^2$ first.
+- **Confusing "equidistant from the vertices" with "equidistant from the sides."** The circumcenter is the same distance from the three *vertices*, not (in general) from the three sides.
+- **Wrong bisector equation.** The bisector goes through the side's *midpoint*, not a vertex, and its slope is the negative reciprocal $-\frac{1}{m}$ of the side's slope.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers unless a part says to round. Figures are drawn to scale.
+(a) In $\triangle JKL$ the perpendicular bisectors of the sides meet at $O$. If $OJ = 2x + 3$ and $OL = 5x - 9$, find $x$ and $OK$.
+[figure]
+size: 1.4in
+triangle JKL J(0,0) K(9,0) L(3,6)
+point O (4.5, 1.5)
+side OJ $2x + 3$
+side OL $5x - 9$
+segment O K [dashed]
+[/figure]
+(b) Find the circumcenter and circumradius of the triangle with vertices $A(-2, 0)$, $B(6, 0)$ and $C(4, 4)$.
+(c) For each set of side lengths, tell whether the circumcenter is inside, on, or outside the triangle: (i) $6, 7, 9$ (ii) $20, 21, 29$ (iii) $5, 9, 11$.
+(d) Find the circumradius of an equilateral triangle with sides $12$.
+(e) In $\triangle XYZ$, $XY = 16$ and $XZ = YZ = 10$. Find the circumradius, and tell how far the circumcenter is from $\overline{XY}$ and on which side of it.
+(f) Three villages sit at $A(0, 0)$, $B(12, 0)$ and $C(4, 8)$ on a map whose units are kilometers. A water tower is to be built the same distance from all three. Where should it go, and how far is it from each village? Round the distance to the nearest tenth.
+(g) Use Theorem 63 to explain why the hypotenuse of every right triangle is a diameter of its circumcircle.
+
+Answer Key
+
+4. (a) $O$ is the circumcenter, so $OJ = OL$: $2x + 3 = 5x - 9$, $3x = 12$, $x = 4$. Then $OK = OJ = 2(4) + 3 = 11$. **Answer:** $x = 4$, $OK = 11$.
+  (b) Bisector of $\overline{AB}$: midpoint $(2, 0)$, so $x = 2$. Bisector of $\overline{AC}$: midpoint $(1, 2)$, slope of $\overline{AC}$ is $\frac{4}{6} = \frac{2}{3}$, so $y - 2 = -\frac{3}{2}(x - 1)$. At $x = 2$: $y = 2 - \frac{3}{2} = \frac{1}{2}$. $R = OA = \sqrt{16 + \frac{1}{4}} = \frac{\sqrt{65}}{2}$. Check: $OC^2 = 2^2 + (\frac{7}{2})^2 = \frac{65}{4}$ ✓. **Answer:** $O(2, \frac{1}{2})$, $R = \frac{\sqrt{65}}{2} \approx 4.03$.
+  (c) (i) $81 < 36 + 49 = 85$: acute, **inside**. (ii) $841 = 400 + 441$: right, **on** (the midpoint of the side $29$). (iii) $121 > 25 + 81 = 106$: obtuse, **outside**.
+  (d) Each side's perpendicular bisector passes through the opposite vertex, which is equidistant from the side's endpoints. The altitude is $\sqrt{12^2 - 6^2} = 6\sqrt{3}$. With $O$ on it $d$ above the base: $36 + d^2 = (6\sqrt{3} - d)^2 = 108 - 12\sqrt{3}\,d + d^2$, so $d = \frac{72}{12\sqrt{3}} = 2\sqrt{3}$ and $R = 6\sqrt{3} - 2\sqrt{3} = 4\sqrt{3}$. **Answer:** $R = 4\sqrt{3} \approx 6.93$.
+  (e) $16^2 = 256 > 100 + 100$: obtuse at $Z$, so $O$ is outside, beyond $\overline{XY}$. The midpoint $M$ of $\overline{XY}$ gives $XM = 8$ and $ZM = \sqrt{100 - 64} = 6$. With $O$ $d$ units past $\overline{XY}$: $64 + d^2 = (6 + d)^2 = 36 + 12d + d^2$, so $d = \frac{28}{12} = \frac{7}{3}$, and $R = 6 + \frac{7}{3} = \frac{25}{3}$. **Answer:** $R = \frac{25}{3}$; the circumcenter is $\frac{7}{3}$ units from $\overline{XY}$, on the side opposite $Z$.
+  (f) Bisector of $\overline{AB}$: $x = 6$. Bisector of $\overline{AC}$: midpoint $(2, 4)$, slope of $\overline{AC}$ is $2$, so $y - 4 = -\frac{1}{2}(x - 2)$; at $x = 6$, $y = 2$. Distance $= \sqrt{6^2 + 2^2} = \sqrt{40} = 2\sqrt{10} \approx 6.3$. **Answer:** at $(6, 2)$, about $6.3$ km from each village.
+  (g) The right angle is an inscribed angle of the circumcircle, so by Theorem 63 its intercepted arc measures $2 \cdot 90^\circ = 180^\circ$, a semicircle. A semicircle's endpoints are the ends of a diameter, so the hypotenuse is a diameter.

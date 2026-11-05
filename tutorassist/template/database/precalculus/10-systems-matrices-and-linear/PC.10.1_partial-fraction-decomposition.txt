@@ -1,0 +1,111 @@
+PC.10.1 — Partial Fraction Decomposition
+Precalculus · Unit 10: Systems, Matrices, and Linear Transformations · Blitzer-PC §7.3 · Stewart-PC §9.7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.10.1, map: precalculus, unit: 10, title: Partial Fraction Decomposition, sources: Blitzer-PC §7.3 (pp. 832–840: the idea; steps in partial fraction decomposition; distinct and repeated linear factors; prime quadratic factors); Stewart-PC §9.7 (pp. 729–733: the four cases; irreducible quadratic factors), standards: —, prereqs: A1.14.4; A2.2.1; A1.8.6, next: PC.10.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **rational expression** $\dfrac{P(x)}{Q(x)}$ is a quotient of polynomials. It is **proper** when the degree of $P$ is less than the degree of $Q$, and **improper** otherwise.
+
+Adding fractions combines them over a common denominator. **Partial fraction decomposition** reverses that: it writes one rational expression as a sum of simpler ones. Each simpler fraction is a **partial fraction**, and the sum is the **partial fraction decomposition** (Blitzer).
+
+A **linear factor** has the form $ax + b$. A quadratic factor $ax^2 + bx + c$ that cannot be factored over the real numbers ($b^2 - 4ac < 0$) is **prime** (Blitzer) or **irreducible** (Stewart). A factor is **repeated** when it appears to a power, as in $(x - 3)^2$.
+
+Two polynomials are equal for every $x$ exactly when their **coefficients of like powers** are equal. That is what turns one identity into a system of equations.
+[/box]
+
+[box: Key idea]
+The denominator's factors decide the form; the numerators are unknown constants to solve for.
+(1) **Distinct linear factor** $ax + b$: one term $\dfrac{A}{ax + b}$.
+(2) **Repeated linear factor** $(ax + b)^n$: one term for each power, $\dfrac{A_1}{ax + b} + \dfrac{A_2}{(ax + b)^2} + \dots + \dfrac{A_n}{(ax + b)^n}$.
+(3) **Prime quadratic factor** $ax^2 + bx + c$: a *linear* numerator, $\dfrac{Ax + B}{ax^2 + bx + c}$.
+(4) **Repeated prime quadratic factor** $(ax^2 + bx + c)^n$: $\dfrac{A_1x + B_1}{ax^2 + bx + c} + \dots + \dfrac{A_nx + B_n}{(ax^2 + bx + c)^n}$.
+
+**Steps in Partial Fraction Decomposition** (Blitzer):
+(1) If the expression is improper, divide first (long division); decompose only the proper remainder fraction. Factor the denominator completely.
+(2) Set up the decomposition with unknown constants $A$, $B$, $C$, … in the numerators.
+(3) Multiply both sides by the least common denominator, and simplify the right side.
+(4) Write both sides in descending powers, equate coefficients of like powers of $x$, and equate constant terms.
+(5) Solve the linear system for $A$, $B$, $C$, … and substitute them back into the form from step (2).
+
+**Shortcut:** in the identity from step (3), substituting a zero of a linear factor (such as $x = 2$ for $x - 2$) makes terms drop out and gives a constant at once. It finds every constant only when the factors are distinct linear ones; otherwise finish by equating coefficients.
+[/box]
+
+[box gold: Count the constants]
+The number of unknown constants always equals the degree of the denominator. A cubic denominator needs exactly three constants — that is a quick check on your setup.
+[/box]
+
+[box gray: Connections]
+Builds on A1.14.4 Adding and Subtracting Rational Expressions, A1.8.6 Dividing Polynomials and A2.2.1 Systems of Linear Equations in Three Variables. Leads to PC.10.2 Systems of Nonlinear Inequalities, to telescoping sums of sequences, and to integration by partial fractions in calculus.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (distinct linear factors).** Find the partial fraction decomposition of $\dfrac{3x + 14}{x^2 + x - 6}$.
+- **Factor and set up:** $x^2 + x - 6 = (x + 3)(x - 2)$, so
+  $$\frac{3x + 14}{(x + 3)(x - 2)} = \frac{A}{x + 3} + \frac{B}{x - 2}$$
+- **Clear fractions:** $3x + 14 = A(x - 2) + B(x + 3) = (A + B)x + (-2A + 3B)$.
+- **Equate coefficients:** $A + B = 3$ and $-2A + 3B = 14$. Doubling the first and adding: $5B = 20$, so $B = 4$ and $A = -1$.
+- **Answer:**
+  $$\frac{3x + 14}{x^2 + x - 6} = -\frac{1}{x + 3} + \frac{4}{x - 2}$$
+- **Check (shortcut):** $x = 2$ gives $20 = 5B$, $B = 4$ ✓; $x = -3$ gives $5 = -5A$, $A = -1$ ✓.
+
+**Example B (a repeated linear factor).** Decompose $\dfrac{2x^2 + 11x + 12}{(x + 1)(x + 2)^2}$.
+- **Set up — one term per power of $x + 2$:**
+  $$\frac{2x^2 + 11x + 12}{(x + 1)(x + 2)^2} = \frac{A}{x + 1} + \frac{B}{x + 2} + \frac{C}{(x + 2)^2}$$
+- **Clear fractions:** $2x^2 + 11x + 12 = A(x + 2)^2 + B(x + 1)(x + 2) + C(x + 1)$.
+- **Shortcut where it works:** $x = -1$: $2 - 11 + 12 = 3 = A$. $x = -2$: $8 - 22 + 12 = -2 = -C$, so $C = 2$.
+- **Equate one coefficient for $B$:** the $x^2$-coefficients give $2 = A + B$, so $B = -1$.
+- **Answer:**
+  $$\frac{3}{x + 1} - \frac{1}{x + 2} + \frac{2}{(x + 2)^2}$$
+- **Check ($x = 0$):** left $\frac{12}{4} = 3$; right $3 - \frac{1}{2} + \frac{2}{4} = 3$ ✓.
+
+**Example C (a prime quadratic factor).** Decompose $\dfrac{3x^2 - 4x + 11}{(x - 1)(x^2 + 4)}$.
+- **Set up:** $x^2 + 4$ is prime ($b^2 - 4ac = -16 < 0$), so it gets a linear numerator:
+  $$\frac{3x^2 - 4x + 11}{(x - 1)(x^2 + 4)} = \frac{A}{x - 1} + \frac{Bx + C}{x^2 + 4}$$
+- **Clear fractions and collect:** $3x^2 - 4x + 11 = A(x^2 + 4) + (Bx + C)(x - 1) = (A + B)x^2 + (-B + C)x + (4A - C)$.
+- **Equate coefficients:** $A + B = 3$, $-B + C = -4$, $4A - C = 11$. Adding all three: $5A = 10$, so $A = 2$, then $B = 1$ and $C = -3$.
+- **Answer:**
+  $$\frac{2}{x - 1} + \frac{x - 3}{x^2 + 4}$$
+- **Check ($x = 0$):** left $\frac{11}{-4}$; right $\frac{2}{-1} + \frac{-3}{4} = -\frac{11}{4}$ ✓.
+
+**Example D (an improper fraction: divide first).** Decompose $\dfrac{x^3 + 2x^2 - 2x + 5}{x^2 + x - 2}$.
+- **Divide:** $x^3 + 2x^2 - 2x + 5 = (x + 1)(x^2 + x - 2) + (-x + 7)$, so the expression is $x + 1 + \dfrac{-x + 7}{(x + 2)(x - 1)}$.
+- **Decompose the remainder:** $-x + 7 = A(x - 1) + B(x + 2)$. $x = 1$: $6 = 3B$, $B = 2$. $x = -2$: $9 = -3A$, $A = -3$.
+- **Answer:**
+  $$x + 1 - \frac{3}{x + 2} + \frac{2}{x - 1}$$
+- **Check ($x = 0$):** left $\frac{5}{-2}$; right $1 - \frac{3}{2} - 2 = -\frac{5}{2}$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **One term for a repeated factor.** $\frac{x - 18}{x(x - 3)^2}$ needs $\frac{A}{x} + \frac{B}{x - 3} + \frac{C}{(x - 3)^2}$, not two copies of $\frac{B}{x - 3}$ (Blitzer's warning). Listing $x - 3$ twice ignores $(x - 3)^2$.
+- **A constant over a prime quadratic.** $\frac{B}{x^2 + 4}$ is not enough; use $\frac{Bx + C}{x^2 + 4}$.
+- **Decomposing an improper fraction.** If the numerator's degree is not less than the denominator's, divide first; the decomposition alone will never match.
+- **Not factoring the denominator first.** $x^2 + x - 6$ hides the factors $x + 3$ and $x - 2$. Factor completely before setting up.
+- **Trusting the shortcut for every constant.** With a repeated or quadratic factor, plugging in zeros finds only some constants. Equate coefficients for the rest.
+[/box]
+
+Section 4. **Practice**
+
+Find each partial fraction decomposition and check it at one value of $x$.
+(a) $\dfrac{x + 22}{(x - 2)(x + 4)}$
+(b) $\dfrac{11x - 1}{2x^2 + x - 1}$
+(c) $\dfrac{x^2 + 10x + 8}{x^3 - 4x}$
+(d) $\dfrac{5x^2 - 7x + 4}{x(x - 1)^2}$
+(e) $\dfrac{2x^2 + 3x + 13}{(x + 2)(x^2 + x + 3)}$
+(f) $\dfrac{2x^3 - x^2 + 2x + 3}{x^2 - 1}$
+(g) Write the *form* of the decomposition of $\dfrac{x^3 + 5}{(x - 3)^2(x^2 + 2)^2}$. Do not solve for the constants. How many constants are there?
+(h) Use partial fractions to find the exact sum $\dfrac{1}{1 \cdot 2} + \dfrac{1}{2 \cdot 3} + \dfrac{1}{3 \cdot 4} + \dots + \dfrac{1}{99 \cdot 100}$.
+
+Answer Key
+
+4. (a) $x + 22 = A(x + 4) + B(x - 2)$. $x = 2$: $24 = 6A$, $A = 4$; $x = -4$: $18 = -6B$, $B = -3$. **Answer:** $\dfrac{4}{x - 2} - \dfrac{3}{x + 4}$. Check $x = 0$: $\frac{22}{-8} = -\frac{11}{4}$ and $-2 - \frac{3}{4} = -\frac{11}{4}$ ✓.
+  (b) $2x^2 + x - 1 = (2x - 1)(x + 1)$; $11x - 1 = A(x + 1) + B(2x - 1)$. $x = \frac{1}{2}$: $\frac{9}{2} = \frac{3}{2}A$, $A = 3$; $x = -1$: $-12 = -3B$, $B = 4$. **Answer:** $\dfrac{3}{2x - 1} + \dfrac{4}{x + 1}$. Check $x = 0$: $1 = -3 + 4$ ✓.
+  (c) $x^3 - 4x = x(x - 2)(x + 2)$; $x^2 + 10x + 8 = A(x^2 - 4) + Bx(x + 2) + Cx(x - 2)$. $x = 0$: $8 = -4A$, $A = -2$; $x = 2$: $32 = 8B$, $B = 4$; $x = -2$: $-8 = 8C$, $C = -1$. **Answer:** $-\dfrac{2}{x} + \dfrac{4}{x - 2} - \dfrac{1}{x + 2}$. Check $x = 1$: $\frac{19}{-3}$ and $-2 - 4 - \frac{1}{3} = -\frac{19}{3}$ ✓.
+  (d) $5x^2 - 7x + 4 = A(x - 1)^2 + Bx(x - 1) + Cx$. $x = 0$: $A = 4$; $x = 1$: $C = 2$; $x^2$-coefficients: $5 = A + B$, $B = 1$. **Answer:** $\dfrac{4}{x} + \dfrac{1}{x - 1} + \dfrac{2}{(x - 1)^2}$. Check $x = 2$: $\frac{10}{2} = 5$ and $2 + 1 + 2 = 5$ ✓.
+  (e) $x^2 + x + 3$ is prime ($1 - 12 < 0$). $2x^2 + 3x + 13 = A(x^2 + x + 3) + (Bx + C)(x + 2)$. $x = -2$: $15 = 5A$, $A = 3$. $x^2$: $2 = A + B$, $B = -1$. Constants: $13 = 3A + 2C$, $C = 2$. **Answer:** $\dfrac{3}{x + 2} + \dfrac{-x + 2}{x^2 + x + 3}$. Check $x = 0$: $\frac{13}{6}$ and $\frac{3}{2} + \frac{2}{3} = \frac{13}{6}$ ✓.
+  (f) Improper. Divide: $2x^3 - x^2 + 2x + 3 = (2x - 1)(x^2 - 1) + (4x + 2)$. Then $4x + 2 = A(x + 1) + B(x - 1)$: $x = 1$: $6 = 2A$, $A = 3$; $x = -1$: $-2 = -2B$, $B = 1$. **Answer:** $2x - 1 + \dfrac{3}{x - 1} + \dfrac{1}{x + 1}$. Check $x = 0$: $\frac{3}{-1} = -3$ and $-1 - 3 + 1 = -3$ ✓.
+  (g) **Answer:** $\dfrac{A}{x - 3} + \dfrac{B}{(x - 3)^2} + \dfrac{Cx + D}{x^2 + 2} + \dfrac{Ex + F}{(x^2 + 2)^2}$ — six constants, matching the denominator's degree $2 + 4 = 6$.
+  (h) $\dfrac{1}{k(k + 1)} = \dfrac{A}{k} + \dfrac{B}{k + 1}$ with $1 = A(k + 1) + Bk$: $A = 1$, $B = -1$. So the sum is $\left(1 - \frac{1}{2}\right) + \left(\frac{1}{2} - \frac{1}{3}\right) + \dots + \left(\frac{1}{99} - \frac{1}{100}\right)$, and every middle term cancels. **Answer:** $1 - \frac{1}{100} = \frac{99}{100}$.

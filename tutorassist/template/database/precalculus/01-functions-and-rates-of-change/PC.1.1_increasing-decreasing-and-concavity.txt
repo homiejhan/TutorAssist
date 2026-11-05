@@ -1,0 +1,115 @@
+PC.1.1 — Increasing, Decreasing, and Concavity
+Precalculus · Unit 1: Functions and Rates of Change · Blitzer-PC §1.3 · Stewart-PC §2.3 · Larson-PWL §1.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.1.1, map: precalculus, unit: 1, title: Increasing Decreasing and Concavity, sources: Blitzer-PC §1.3 (pp. 182–184); Stewart-PC §2.3 (pp. 175–178); Stewart-PC §2.4 Discovery Project (p. 189); Larson-PWL §1.3 (pp. 10–11); concavity and absolute extrema from CED 1.1 and standard practice, standards: AP Precalculus 1.1, prereqs: A2.1.2, next: PC.1.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A function's **input** is $x$ and its **output** is $y = f(x)$; a graph shows how the two **change in tandem** — together. A function is **increasing** on an open interval $I$ if $f(x_1) < f(x_2)$ whenever $x_1 < x_2$ in $I$: as the input goes up, the output goes up, and the graph **rises** from left to right. It is **decreasing** on $I$ if $f(x_1) > f(x_2)$ whenever $x_1 < x_2$ (the graph **falls**), and **constant** if $f(x_1) = f(x_2)$ for all $x_1, x_2$ in $I$ (Blitzer). A function value $f(a)$ is a **relative maximum** of $f$ if there is an open interval containing $a$ on which $f(a) > f(x)$ for every other $x$ — the height of a peak; $f(b)$ is a **relative minimum** if $f(b) < f(x)$ for every other $x$ in some open interval containing $b$ — the height of a valley (Blitzer; Stewart and Larson also say **local**). The **absolute maximum** is the greatest output on the whole domain and the **absolute minimum** the least; together all of these are **extrema**. The **rate of change** of $f$ is how much the output changes per one unit of input — on a graph, its steepness (positive where the graph rises). A graph is **concave up** on an interval where its rate of change is increasing (it bends upward, like a cup) and **concave down** where its rate of change is decreasing (it bends downward, like a cap). A **point of inflection** is a point where the graph changes from concave up to concave down or the other way.
+[/box]
+
+[box: Key idea]
+Read a graph from left to right, the way the input increases, and ask two questions: *which way are the outputs going?* and *how is the speed of that change changing?* Stewart calls the second one "when rates of change change."
+(1) **Increasing or decreasing.** Mark where the graph switches between rising and falling. Report each piece as an open interval of $x$-values (Stewart's convention).
+(2) **Relative extrema.** Where the graph switches from increasing to decreasing there is a relative maximum; from decreasing to increasing, a relative minimum. Report both *where* (the $x$-value) and *what* (the output $f(a)$) — Blitzer's distinction.
+(3) **Absolute extrema.** Compare the relative extrema with the outputs at any endpoints of the domain and with where the ends of the graph go. If the graph rises or falls without bound there is no absolute maximum or minimum.
+(4) **Concavity.** Compare the change in output over **equal** input steps. In a table with equally spaced inputs, compute the differences of consecutive outputs:
+$$\text{differences increasing} \Rightarrow \text{concave up} \qquad \text{differences decreasing} \Rightarrow \text{concave down}$$
+On a graph, picture short secant segments from left to right: if they keep getting steeper upward (or less steep downward) the graph is concave up.
+(5) **Points of inflection** sit where the rate of change stops increasing and starts decreasing, or the reverse — where the graph is rising (or falling) fastest.
+[/box]
+
+[box gold: Direction and bending are separate questions]
+Increasing/decreasing is about the *outputs*; concave up/down is about the *rate of change*. All four pairings happen: a cooling drink is **decreasing and concave up** (it cools more and more slowly), a braking car's distance is **increasing and concave down**.
+[/box]
+
+[box gray: Connections]
+Builds on A2.1.2 Parent Functions and Their Characteristics (domain, range, and increasing/decreasing for the parent graphs). Leads to PC.1.2 Average Rate of Change, which turns "steepness" into the number $\dfrac{f(b) - f(a)}{b - a}$, to PC.1.4 Rates of Change in Linear and Quadratic Functions, and to PC.2.1 Polynomial Functions and Rates of Change.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (reading a graph).** The graph of $f(x) = -x^3 + 3x^2 + 1$ is shown. Find the intervals where $f$ increases and decreases, its relative and absolute extrema, its concavity, and its point of inflection.
+
+[graph]
+x: -2 to 4
+y: -3 to 7
+size: small
+y = -x^3 + 3x^2 + 1 [label: $f$]
+[/graph]
+
+- **Increasing / decreasing:** falling until $x = 0$, rising from $x = 0$ to $x = 2$, falling after. Decreasing on $(-\infty, 0)$ and $(2, \infty)$; increasing on $(0, 2)$.
+- **Relative extrema:** decreasing → increasing at $x = 0$: relative minimum $f(0) = 1$. Increasing → decreasing at $x = 2$: relative maximum $f(2) = 5$.
+- **Absolute extrema:** the left end rises without bound and the right end falls without bound, so there is **no** absolute maximum or minimum.
+- **Concavity:** left of $x = 1$ the graph bends like a cup; right of $x = 1$ like a cap. Concave up on $(-\infty, 1)$, concave down on $(1, \infty)$; point of inflection $(1, 3)$.
+- **Check:** outputs at $x = -1, 0, 1, 2, 3$ are $5, 1, 3, 5, 1$; the changes over these unit steps are $-4, 2, 2, -4$. They grow and then shrink, so the rate of change increases and then decreases, with the switch at $x = 1$ $\checkmark$
+
+**Example B (a table with equal steps).** A cup of cocoa cools on a counter. Is its temperature increasing or decreasing, and is it concave up or concave down?
+
+| Time $t$ (min) | $0$ | $5$ | $10$ | $15$ | $20$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| Temperature $T$ (°F) | $90$ | $72$ | $59$ | $50$ | $44$ |
+
+- **Equal steps?** Yes: every input step is $5$ minutes, so the output differences can be compared directly.
+- **Differences:** $72 - 90 = -18$, then $-13$, $-9$, $-6$. All negative: $T$ is **decreasing**.
+- **How the differences change:** $-18 < -13 < -9 < -6$ — they are increasing (getting closer to $0$). The rate of change is increasing, so $T$ is **concave up**.
+- **In words:** the cocoa cools, but more and more slowly.
+- **Check:** per minute the rates are $-3.6$, $-2.6$, $-1.8$, $-1.2$ °F per minute — still increasing, so dividing by the equal step does not change the conclusion $\checkmark$
+
+**Example C (a closed domain: relative vs. absolute).** The function $f(x) = x^3 - 9x^2 + 24x$ is defined only for $0 \le x \le 6$. Use its graph to find every relative and absolute extremum and the point of inflection.
+
+[graph]
+x: 0 to 6
+y: 0 to 40
+ystep: 4
+size: small
+y = x^3 - 9x^2 + 24x for 0 <= x <= 6 [label: $f$]
+[/graph]
+
+- **Increasing / decreasing:** increasing on $(0, 2)$, decreasing on $(2, 4)$, increasing on $(4, 6)$.
+- **Relative extrema:** relative maximum $f(2) = 20$; relative minimum $f(4) = 16$.
+- **Absolute extrema:** compare with the endpoints $f(0) = 0$ and $f(6) = 36$. The absolute maximum is $36$, at $x = 6$; the absolute minimum is $0$, at $x = 0$. The relative maximum $20$ is *not* the absolute maximum.
+- **Concavity:** concave down on $(0, 3)$, concave up on $(3, 6)$; point of inflection $(3, 18)$.
+- **Check:** outputs at $x = 0, 1, \dots, 6$ are $0, 16, 20, 18, 16, 20, 36$; the unit-step changes $16, 4, -2, -2, 4, 16$ decrease until $x = 3$ and increase after it, so concave down, then concave up $\checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reporting $y$-values as the intervals.** "Increasing on $(1, 5)$" for Example A is wrong — $1$ and $5$ are outputs. Intervals of increase and decrease use $x$-values (Blitzer).
+- **Mixing up *where* and *what*.** In Example C the relative maximum is $20$; it occurs *at* $x = 2$. Give both, and label which is which.
+- **Calling every peak the absolute maximum.** A higher endpoint, or an end of the graph that rises forever, beats a relative maximum. Always check the ends of the domain.
+- **Equating "decreasing" with "concave down".** Concavity asks whether the rate of change is increasing, not whether the outputs are. Example B is decreasing *and* concave up.
+- **Judging concavity from unequal steps.** Output differences can only be compared when the input steps are equal; otherwise divide each difference by its step first.
+[/box]
+
+Section 4. **Practice**
+
+Parts (a)–(c) use the graph of $g(x) = -x^3 + 3x + 1$. Give intervals in interval notation and extrema as values with their locations.
+
+[graph]
+x: -3 to 3
+y: -4 to 6
+size: small
+y = -x^3 + 3x + 1 [label: $g$]
+[/graph]
+
+(a) On which intervals is $g$ increasing? Decreasing?
+(b) Find the relative maximum and relative minimum of $g$. Does $g$ have an absolute maximum?
+(c) On which intervals is $g$ concave up? Concave down? Give the point of inflection.
+(d) A town's population $P$ every $2$ years: $P = 1200, 1290, 1400, 1530, 1680$ for $t = 0, 2, 4, 6, 8$. Is $P$ increasing or decreasing? Concave up or concave down?
+(e) A braking car's distance $D$ (ft) after $t$ seconds: $D = 0, 22, 40, 54, 64$ for $t = 0, 1, 2, 3, 4$. Is $D$ increasing or decreasing? Concave up or concave down? Describe the car's motion in words.
+(f) The function $q(x) = x^3 - 6x^2 + 9x + 1$ is defined for $0 \le x \le 5$, and $q$ turns around at $x = 1$ and $x = 3$. Find its relative extrema and its absolute extrema.
+(g) Give an example of a function that is decreasing and concave down on $(0, 3)$. Is its rate of change there positive or negative? Increasing or decreasing?
+(h) The depth of a reservoir (ft) during a storm, every hour from $t = 0$ to $t = 6$: $2.0, 2.6, 3.6, 5.0, 6.4, 7.4, 8.0$. On what interval is the depth increasing? Where is it concave up and concave down? About when was the water rising fastest?
+
+Answer Key
+
+4. (a) The graph falls until $x = -1$, rises until $x = 1$, then falls. **Answer:** increasing on $(-1, 1)$; decreasing on $(-\infty, -1)$ and $(1, \infty)$.
+  (b) Decreasing → increasing at $x = -1$: relative minimum $g(-1) = 1 - 3 + 1 = -1$. Increasing → decreasing at $x = 1$: relative maximum $g(1) = -1 + 3 + 1 = 3$. The left end rises without bound. **Answer:** relative maximum $3$ at $x = 1$; relative minimum $-1$ at $x = -1$; no absolute maximum (and no absolute minimum, since the right end falls without bound).
+  (c) Cup-shaped left of $x = 0$, cap-shaped right of it; $g(0) = 1$. Check with unit steps from $x = -2$: outputs $3, -1, 1, 3, -1$ change by $-4, 2, 2, -4$ — rising, then falling. **Answer:** concave up on $(-\infty, 0)$, concave down on $(0, \infty)$; point of inflection $(0, 1)$.
+  (d) Steps are equal ($2$ years). Differences $90, 110, 130, 150$: all positive and increasing. **Answer:** increasing and concave up — the town grows faster and faster.
+  (e) Steps are equal ($1$ s). Differences $22, 18, 14, 10$: all positive and decreasing. **Answer:** increasing and concave down — the car keeps moving forward but covers less distance each second; it is slowing down.
+  (f) Values: $q(0) = 1$, $q(1) = 1 - 6 + 9 + 1 = 5$, $q(3) = 27 - 54 + 27 + 1 = 1$, $q(5) = 125 - 150 + 45 + 1 = 21$. $q$ rises on $(0, 1)$, falls on $(1, 3)$, rises on $(3, 5)$. **Answer:** relative maximum $5$ at $x = 1$; relative minimum $1$ at $x = 3$; absolute maximum $21$ at $x = 5$; absolute minimum $1$, reached at both $x = 0$ and $x = 3$.
+  (g) One example is $f(x) = -x^2$: outputs at $x = 0, 1, 2, 3$ are $0, -1, -4, -9$, with changes $-1, -3, -5$. **Answer:** $f(x) = -x^2$ (any graph that falls more and more steeply works); its rate of change is negative and decreasing.
+  (h) Differences: $0.6, 1.0, 1.4, 1.4, 1.0, 0.6$ — all positive, so the depth increases on $(0, 6)$. They grow through the hour ending at $t = 3$ and shrink after it. **Answer:** increasing on $(0, 6)$; concave up on about $(0, 3)$, concave down on about $(3, 6)$; the water rose fastest near $t = 3$ h (depth $5.0$ ft), the point of inflection.

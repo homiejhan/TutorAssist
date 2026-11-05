@@ -1,0 +1,130 @@
+CA.8.7 — Volumes with Triangle and Semicircle Cross Sections
+Calculus AB · Unit 8: Applications of Integration · Demana-Calc §8.3 · Stewart-ET §6.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.8.7, map: calculus-ab, unit: 8, title: Volumes with Triangle and Semicircle Cross Sections, sources: Demana-Calc §8.3 (pp. 408 and 410); Stewart-ET §6.2 (p. 454), standards: AP Calculus AB CED 8.8 Volumes with Cross Sections: Triangles and Semicircles, prereqs: CA.8.6; CA.8.5, next: CA.8.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+As in CA.8.6, a solid stands on a **base** region, and each **cross section** perpendicular to an axis is a known shape whose **side in the base** has length $s$ — the segment where the slice meets the base (top − bottom, or right − left).
+An **equilateral triangle** has three equal sides. An **isosceles right triangle** has two equal **legs** meeting at a right angle; its longest side is the **hypotenuse**, $\sqrt{2}$ times a leg.
+A **semicircle** is half of a disk; when its **diameter** lies in the base, its radius is $\tfrac{s}{2}$.
+[/box]
+
+[box: Key idea]
+Nothing changes from CA.8.6 except the area formula: slice, find the side $s$ of the slice in the base, write the area $A$ of the shape in terms of $s$, then integrate. **Definition (Volume of a Solid, Demana):** $V = \int_a^b A(x)\,dx$, or $V = \int_c^d A(y)\,dy$ for slices perpendicular to the $y$-axis.
+The area formulas in the table below come from plane geometry: an equilateral triangle of side $s$ has height $\tfrac{\sqrt3}{2}s$, so its area is $\tfrac12 \cdot s \cdot \tfrac{\sqrt3}{2}s$ (Stewart, Example 7). With the hypotenuse $s$ on the base, each leg is $\tfrac{s}{\sqrt2}$, so the area is $\tfrac12\left(\tfrac{s}{\sqrt2}\right)^2$.
+To find the volume:
+(1) Sketch the base and one slice; read off the side $s(x)$ (or $s(y)$).
+(2) Choose the formula for the shape, then substitute $s$.
+(3) Find the limits along the slicing axis and integrate. Pull constants such as $\tfrac{\sqrt3}{4}$ or $\tfrac{\pi}{8}$ outside the integral.
+[/box]
+
+The area of each shape in terms of its side $s$ in the base:
+
+| Cross section (side $s$ in the base) | Area $A$ |
+|:---|:---:|
+| equilateral triangle | $\tfrac{\sqrt{3}}{4}s^2$ |
+| isosceles right triangle, a **leg** on the base | $\tfrac12 s^2$ |
+| isosceles right triangle, the **hypotenuse** on the base | $\tfrac14 s^2$ |
+| semicircle, diameter on the base | $\tfrac12\pi\left(\tfrac{s}{2}\right)^2 = \tfrac{\pi}{8}s^2$ |
+
+[box gold: The diameter is $s$, so the radius is $s/2$]
+For a semicircle on the base, $A = \tfrac12\pi r^2$ with $r = \tfrac{s}{2}$ — that is $\tfrac{\pi}{8}s^2$, not $\tfrac{\pi}{2}s^2$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.8.6 Volumes with Square and Rectangle Cross Sections and CA.8.5 Area Between Curves (Functions of y), for slices perpendicular to the $y$-axis.
+Leads to CA.8.8 The Disc Method About the x- or y-Axis, where every slice is a full circle around an axis.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (semicircles).** The base of a solid is the region under $y = \sqrt{x}$ from $x = 0$ to $x = 9$. Cross sections perpendicular to the $x$-axis are semicircles with diameters in the base. Find the volume.
+- **Side:** $s(x) = \sqrt{x} - 0 = \sqrt{x}$, so each semicircle has radius $\tfrac{\sqrt{x}}{2}$.
+- **Area:** $A(x) = \dfrac{\pi}{8}\left(\sqrt{x}\right)^2 = \dfrac{\pi x}{8}$.
+  $$V = \int_0^9 \frac{\pi x}{8}\,dx = \frac{\pi}{8}\left[\frac{x^2}{2}\right]_0^9 = \frac{81\pi}{16} \approx 15.9$$
+- **Check:** the largest semicircle, at $x = 9$, has area $\tfrac{9\pi}{8}$; since $A(x)$ grows linearly from $0$, the average slice is half of that, and $9 \cdot \tfrac{9\pi}{16} = \tfrac{81\pi}{16}$ ✓
+
+[graph3d]
+size: large
+view: 40, 25
+aspect: equal
+cross sections semicircle on region between y = sqrt(x) and y = 0 from 0 to 9 [n: 6]
+[/graph3d]
+
+**Example B (equilateral triangles).** The base of a solid is the region between $y = x^2$ and $y = 4$. Cross sections perpendicular to the $x$-axis are equilateral triangles. Find the volume.
+- **Side:** $x^2 = 4$ at $x = \pm 2$; the line is on top, so $s(x) = 4 - x^2$.
+- **Area:** $A(x) = \dfrac{\sqrt3}{4}(4 - x^2)^2 = \dfrac{\sqrt3}{4}\left(16 - 8x^2 + x^4\right)$.
+  $$V = \frac{\sqrt3}{4}\int_{-2}^{2} (16 - 8x^2 + x^4)\,dx = \frac{\sqrt3}{4} \cdot \frac{512}{15} = \frac{128\sqrt3}{15} \approx 14.8$$
+- **Check:** the integral $\tfrac{512}{15}$ is the volume with *square* slices on the same base (CA.8.6, Example A, uses the same side $4 - x^2$); each triangle is $\tfrac{\sqrt3}{4} \approx 0.43$ of its square ✓
+
+[graph3d]
+size: large
+view: 30, 22
+aspect: equal
+cross sections equilateral on region between y = 4 and y = x^2 from -2 to 2 [n: 5]
+[/graph3d]
+
+**Example C (isosceles right triangles on a circular base).** The base of a solid is the disk $x^2 + y^2 \le 4$. Cross sections perpendicular to the $x$-axis are isosceles right triangles with one leg in the base. Find the volume.
+- **Side:** the slice at $x$ runs from $y = -\sqrt{4 - x^2}$ to $y = \sqrt{4 - x^2}$, so $s(x) = 2\sqrt{4 - x^2}$.
+- **Area (leg on the base):** $A(x) = \tfrac12 s^2 = \tfrac12 \cdot 4(4 - x^2) = 2(4 - x^2)$.
+  $$V = \int_{-2}^{2} 2(4 - x^2)\,dx = 2\left[4x - \frac{x^3}{3}\right]_{-2}^{2} = 2\left(16 - \frac{16}{3}\right) = \frac{64}{3}$$
+- **Check:** with the *hypotenuse* on the base instead, each area is $\tfrac14 s^2$, half as much, so that solid would have volume $\tfrac{32}{3}$ ✓
+
+[graph3d]
+size: large
+view: 30, 22
+aspect: equal
+cross sections isosceles-right on region between y = sqrt(4 - x^2) and y = -sqrt(4 - x^2) from -2 to 2 [n: 5]
+[/graph3d]
+
+**Example D (semicircles perpendicular to the $y$-axis).** The base of a solid is the region enclosed by the parabola $x = y^2$ and the line $x = 4$. Cross sections perpendicular to the $y$-axis are semicircles with diameters in the base. Find the volume.
+- **Side (right − left):** $y^2 = 4$ at $y = \pm 2$, and at height $y$ the base runs from $x = y^2$ to $x = 4$, so $s(y) = 4 - y^2$.
+- **Area and volume:**
+  $$V = \int_{-2}^{2} \frac{\pi}{8}(4 - y^2)^2\,dy = \frac{\pi}{8} \cdot \frac{512}{15} = \frac{64\pi}{15} \approx 13.4$$
+- **Check:** in $y$ the integrand is the same polynomial as in Example B, so the integral $\tfrac{512}{15}$ repeats; only the shape factor $\tfrac{\pi}{8}$ changes ✓
+
+The picture is drawn with the slicing axis — the $y$-axis — toward the reader; each semicircle stands on a segment from $x = y^2$ to $x = 4$.
+
+[graph3d]
+size: large
+view: 30, 22
+aspect: equal
+xlabel: $y$
+ylabel: $x$
+cross sections semicircle on region between y = 4 and y = x^2 from -2 to 2 [n: 5]
+[/graph3d]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using $s$ as the radius of a semicircle.** The side in the base is the *diameter*; the radius is $\tfrac{s}{2}$ and $A = \tfrac{\pi}{8}s^2$.
+- **Mixing up "leg on the base" and "hypotenuse on the base".** A leg $s$ gives $\tfrac12 s^2$; a hypotenuse $s$ gives $\tfrac14 s^2$. Read which side lies in the base.
+- **Forgetting the $\tfrac{\sqrt3}{4}$.** An equilateral triangle of side $s$ is not $\tfrac12 s^2$; its height is $\tfrac{\sqrt3}{2}s$.
+- **Taking half the base as the side.** For a base symmetric about an axis (a disk, Example C) the side is the full chord, $2\sqrt{4 - x^2}$.
+- **Slicing the wrong way.** "Perpendicular to the $y$-axis" means horizontal slices: side right − left in terms of $y$, and $dy$.
+[/box]
+
+Section 4. **Practice**
+
+Each solid stands on the given base, with cross sections perpendicular to the named axis. Give exact volumes.
+(a) Base: the triangle bounded by $y = 2 - x$ and the coordinate axes. Equilateral triangles perpendicular to the $x$-axis.
+(b) Base: the region between $y = x^2$ and $y = 2x$. Semicircles perpendicular to the $x$-axis, diameters in the base.
+(c) Base: the triangle bounded by $y = 4 - x$ and the coordinate axes. Isosceles right triangles perpendicular to the $x$-axis, one leg in the base.
+(d) Base: the region under $y = \sqrt{x}$ for $0 \le x \le 4$. Isosceles right triangles perpendicular to the $x$-axis, hypotenuse in the base.
+(e) Base: the disk $x^2 + y^2 \le 9$. Equilateral triangles perpendicular to the $x$-axis.
+(f) Base: the region between $y = x^2$ and $y = 4$. Semicircles perpendicular to the $y$-axis, diameters in the base.
+(g) Base: the region bounded by $x = 2y - y^2$ and the $y$-axis. Equilateral triangles perpendicular to the $y$-axis.
+(h) Two solids share the same base. One has square cross sections perpendicular to the $x$-axis; the other has semicircles (diameters in the base) on the same slices. What fraction of the square solid's volume is the semicircle solid's volume? Explain why the answer does not depend on the base.
+
+Answer Key
+
+4. (a) $s = 2 - x$ on $[0, 2]$: $V = \tfrac{\sqrt3}{4}\int_0^2 (2 - x)^2\,dx = \tfrac{\sqrt3}{4} \cdot \tfrac83$. **Answer:** $\tfrac{2\sqrt3}{3}$
+  (b) $x^2 = 2x$ at $x = 0, 2$; $s = 2x - x^2$. $\int_0^2 (2x - x^2)^2\,dx = \tfrac{32}{3} - 16 + \tfrac{32}{5} = \tfrac{16}{15}$, so $V = \tfrac{\pi}{8} \cdot \tfrac{16}{15}$. **Answer:** $\tfrac{2\pi}{15}$
+  (c) $s = 4 - x$ on $[0, 4]$, $A = \tfrac12(4 - x)^2$: $V = \tfrac12 \cdot \tfrac{64}{3}$. **Answer:** $\tfrac{32}{3}$
+  (d) $s = \sqrt{x}$, $A = \tfrac14 s^2 = \tfrac{x}{4}$: $V = \int_0^4 \tfrac{x}{4}\,dx = \tfrac{16}{8}$. **Answer:** $2$
+  (e) $s = 2\sqrt{9 - x^2}$, $A = \tfrac{\sqrt3}{4} \cdot 4(9 - x^2) = \sqrt3(9 - x^2)$: $V = \sqrt3\left[9x - \tfrac{x^3}{3}\right]_{-3}^{3} = \sqrt3(36)$. **Answer:** $36\sqrt3$
+  (f) At height $y$ the base runs from $x = -\sqrt{y}$ to $\sqrt{y}$: $s = 2\sqrt{y}$, $A = \tfrac{\pi}{8}(4y) = \tfrac{\pi y}{2}$. $V = \int_0^4 \tfrac{\pi y}{2}\,dy = \tfrac{\pi}{4}(16)$. **Answer:** $4\pi$
+  (g) $2y - y^2 = 0$ at $y = 0, 2$; $s = 2y - y^2$. $\int_0^2 (2y - y^2)^2\,dy = \tfrac{16}{15}$, so $V = \tfrac{\sqrt3}{4} \cdot \tfrac{16}{15}$. **Answer:** $\tfrac{4\sqrt3}{15}$
+  (h) On every slice the semicircle's area is $\tfrac{\pi}{8}s^2$ and the square's is $s^2$, so $A_{\text{semi}}(x) = \tfrac{\pi}{8}A_{\text{square}}(x)$ for every $x$, and the constant comes out of the integral. **Answer:** $\tfrac{\pi}{8} \approx 0.39$ of the square solid's volume, for any base

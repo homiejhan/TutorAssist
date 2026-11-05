@@ -1,0 +1,208 @@
+P1.7.4 — Energy of Simple Harmonic Oscillators
+AP Physics 1 · Unit 8: Oscillations · no textbook uploaded (College Board CED 7.4)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.7.4, map: physics-1, unit: 8, title: Energy of Simple Harmonic Oscillators, sources: none uploaded; CED 7.4, standards: CED 7.4, prereqs: P1.7.3; P1.3.5, next: P1.8.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **system** here is the object together with the spring (or, for a pendulum, the bob together with Earth). With no friction and no outside push or pull doing work, it is a **closed system** whose **mechanical energy** $E$ stays constant (P1.3.5).
+**Kinetic energy** $K = \tfrac12 mv^2$ is the energy of the object's motion.
+**Elastic (spring) potential energy** $U_s = \tfrac12 k(\Delta x)^2$ is the energy stored in a stretched or compressed spring; $\Delta x$ is the distance from the spring's relaxed length, which for a horizontal spring is the equilibrium position, so $U_s = \tfrac12 kx^2$.
+**Gravitational potential energy** $U_g = mgh$, with $h$ the height above the lowest point of the swing, is the pendulum's stored energy.
+An **energy bar chart** shows the amounts of $K$, $U$ and the total $E$ in a system at one instant, as bars of matching heights.
+[/box]
+
+[box: Key idea]
+In SHM the energy sloshes back and forth between motion and storage. At a turning point the object stops, so all the energy is potential; at equilibrium the spring is relaxed, so all the energy is kinetic. In between it is shared, and the total never changes:
+$$E = K + U_s = \tfrac12 mv^2 + \tfrac12 kx^2 = \tfrac12 kA^2 = \tfrac12 mv_{\max}^2$$
+(1) **Total energy from the amplitude:** at $x = \pm A$, $v = 0$, so $E = \tfrac12 kA^2$. It depends on $k$ and $A$, not on the mass.
+(2) **Maximum speed** (at $x = 0$): $\tfrac12 mv_{\max}^2 = \tfrac12 kA^2$, so
+$$v_{\max} = A\sqrt{\frac{k}{m}}$$
+(3) **Speed anywhere:** $K = E - U_s$, so $\tfrac12 mv^2 = \tfrac12 k(A^2 - x^2)$.
+(4) **Pendulum:** $E = mgh_{\max}$ at the turning point, where $h_{\max} = \ell(1 - \cos\theta_{\max})$; at the bottom $E = \tfrac12 mv_{\max}^2$, so $v_{\max} = \sqrt{2gh_{\max}}$.
+[/box]
+
+[box gold: Potential energy grows as the square]
+Because $U_s \propto x^2$, halfway to the turning point the spring holds only **one quarter** of the energy, not half: at $x = A/2$, $U_s = \tfrac14 E$ and $K = \tfrac34 E$. Kinetic and potential energy are equal at $x = A/\sqrt2 \approx 0.71A$.
+[/box]
+
+[box gray: Connections]
+Builds on P1.7.3 Representing and Analyzing SHM (where speed is greatest) and P1.3.5 Conservation of Mechanical Energy ($K + U$ constant in a closed system, energy bar charts).
+Leads to P1.8.1 Density and the Ideal Fluid and the fluids unit, which ends with P1.8.5 Bernoulli's Equation — conservation of energy again, written per unit volume of fluid.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (total energy and maximum speed).** A $0.50$ kg block on a frictionless floor oscillates on a spring with $k = 200$ N/m and amplitude $0.10$ m. Find the total mechanical energy and the maximum speed.
+- **Total energy (at a turning point):** $E = \tfrac12 kA^2 = \tfrac12(200)(0.10)^2 = 1.0$ J.
+- **Maximum speed (at equilibrium):** all of it is kinetic, $\tfrac12(0.50)v_{\max}^2 = 1.0$ J, so $v_{\max} = \sqrt{4.0} = 2.0$ m/s.
+- **Check:** $v_{\max} = A\sqrt{k/m} = (0.10)\sqrt{400} = 2.0$ m/s ✓. Units: J = kg·m²/s², so $\sqrt{\text{J/kg}}$ = m/s ✓.
+
+**Example B (speed at a position, with bar charts).** For the block in Example A, find $U_s$, $K$ and the speed at $x = 0.060$ m, and draw energy bar charts at $x = +A$, $x = 0.060$ m and $x = 0$.
+- **Stored energy:** $U_s = \tfrac12(200)(0.060)^2 = 0.36$ J.
+- **Kinetic energy:** $K = E - U_s = 1.0 - 0.36 = 0.64$ J.
+- **Speed:** $\tfrac12(0.50)v^2 = 0.64$ J, so $v = \sqrt{2.56} = 1.6$ m/s.
+- **Check:** $v = \sqrt{(k/m)(A^2 - x^2)} = \sqrt{400(0.0100 - 0.0036)} = \sqrt{2.56} = 1.6$ m/s ✓. In every chart the $K$ and $U_s$ bars add up to the $E$ bar ✓.
+
+[graph]
+x: 0 to 3.6
+y: 0 to 4.6
+size: small
+grid: off
+numbers: off
+xlabel: none
+ylabel: none
+title: At $x = +A$
+polygon (1.5,0) (2.1,0) (2.1,4) (1.5,4) [red]
+polygon (2.6,0) (3.2,0) (3.2,4) (2.6,4) [gray]
+text (0.7, -0.35) $K$
+text (1.8, -0.35) $U_s$
+text (2.9, -0.35) $E$
+text (0.7, 0.35) $0$
+text (1.8, 4.3) $1.0$ J
+[/graph]
+
+[graph]
+x: 0 to 3.6
+y: 0 to 4.6
+size: small
+grid: off
+numbers: off
+xlabel: none
+ylabel: none
+title: At $x = 0.060$ m
+polygon (0.4,0) (1.0,0) (1.0,2.56) (0.4,2.56) [blue]
+polygon (1.5,0) (2.1,0) (2.1,1.44) (1.5,1.44) [red]
+polygon (2.6,0) (3.2,0) (3.2,4) (2.6,4) [gray]
+text (0.7, -0.35) $K$
+text (1.8, -0.35) $U_s$
+text (2.9, -0.35) $E$
+text (0.7, 2.86) $0.64$
+text (1.8, 1.74) $0.36$
+[/graph]
+
+[graph]
+x: 0 to 3.6
+y: 0 to 4.6
+size: small
+grid: off
+numbers: off
+xlabel: none
+ylabel: none
+title: At $x = 0$
+polygon (0.4,0) (1.0,0) (1.0,4) (0.4,4) [blue]
+polygon (2.6,0) (3.2,0) (3.2,4) (2.6,4) [gray]
+text (0.7, -0.35) $K$
+text (1.8, -0.35) $U_s$
+text (2.9, -0.35) $E$
+text (1.8, 0.35) $0$
+text (0.7, 4.3) $1.0$ J
+[/graph]
+
+**Example C (where are $K$ and $U$ equal?).** For the same oscillator, find the position where $K = U_s$, and show that $x = A/2$ is *not* that position.
+- **Set $U_s = \tfrac12 E$:** $\tfrac12 kx^2 = \tfrac12\left(\tfrac12 kA^2\right)$ gives $x^2 = A^2/2$, so $x = \pm A/\sqrt2 = \pm 0.0707$ m.
+- **At $x = A/2 = 0.050$ m:** $U_s = \tfrac12(200)(0.050)^2 = 0.25$ J $= \tfrac14 E$, and $K = 0.75$ J.
+- **Check:** at $x = 0.0707$ m, $U_s = \tfrac12(200)(0.0707)^2 = 0.50$ J, half of $1.0$ J ✓.
+
+The energy–position graph shows the same story: $U_s$ is a parabola, $E$ is a flat line, and $K$ is the gap between them. The turning points $\pm A$ are where the parabola meets the $E$ line.
+
+[graph]
+x: -0.12 to 0.12
+y: 0 to 1.3
+xstep: 0.02
+ystep: 0.1
+size: medium
+xlabel: $x$ in m
+ylabel: Energy in J
+y = 100x^2 for -0.1 <= x <= 0.1 [red, label: $U_s$]
+y = 1 for -0.1 <= x <= 0.1 [gray, label: $E$]
+y = 1 - 100x^2 for -0.1 <= x <= 0.1 [blue, dashed, label: $K$]
+[/graph]
+
+**Example D (a pendulum).** A $0.20$ kg bob on a $1.5$ m string is released from rest at $12^\circ$. Find its maximum speed.
+- **Height of the release point:** $h = \ell(1 - \cos 12^\circ) = 1.5(1 - 0.9781) = 0.0328$ m above the bottom.
+- **Energy:** $E = mgh = (0.20)(9.8)(0.0328) = 0.0642$ J, all $U_g$ at release and all $K$ at the bottom.
+- **Speed:** $v_{\max} = \sqrt{2gh} = \sqrt{2(9.8)(0.0328)} = 0.80$ m/s.
+- **Check:** from $K$: $\sqrt{2E/m} = \sqrt{2(0.0642)/0.20} = 0.80$ m/s ✓. The mass cancels, as it does in the pendulum's period.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Halfway means half the energy.** $U_s \propto x^2$: at $x = A/2$ the spring holds $\tfrac14 E$, and $K = \tfrac34 E$.
+- **Putting maximum speed at the turning point.** At $x = \pm A$ all the energy is potential and $v = 0$; the speed is greatest at equilibrium.
+- **Thinking a heavier block stores more energy.** With the same $k$ and $A$, $E = \tfrac12 kA^2$ is the same for any mass; a heavier block just moves more slowly.
+- **Using $\ell$ as the height for a pendulum.** The bob rises only $h = \ell(1 - \cos\theta)$ — a few centimeters for a small swing.
+- **Bars that don't add up.** In a closed system $K + U$ must equal the same $E$ bar in every chart. Draw $E$ first, then split it.
+[/box]
+
+Section 4. **Practice**
+
+Surfaces are frictionless unless stated; $g = 9.8$ m/s².
+(a) A $1.5$ kg block oscillates on a spring with $k = 600$ N/m and amplitude $0.050$ m. Find the total mechanical energy and the maximum speed.
+(b) For the block in (a), find $U_s$, $K$ and the speed when $x = 0.030$ m.
+(c) A $0.40$ kg block on a spring with $k = 90$ N/m passes through equilibrium at $1.2$ m/s. Find the amplitude.
+(d) A horizontal spring oscillator has total energy $E = 9$ units. Draw energy bar charts ($K$, $U_s$, $E$) for the instants when the block is at $x = +A$, at $x = 0$ and at $x = A/3$.
+(e) A $0.30$ kg pendulum bob on a $0.90$ m string is released from rest at $10^\circ$. Find its maximum speed.
+(f) **(i)** If the amplitude of a spring oscillator is doubled, by what factor do the total energy and the maximum speed change? **(ii)** If instead the mass is made $4$ times larger (same $k$, same $A$), by what factor do they change?
+(g) A student says that when the block's speed is half of its maximum speed, half of the system's energy is kinetic. Do you agree? Justify your answer.
+(h) A block oscillates on a floor with a little friction. Over several cycles its amplitude drops from $0.10$ m to $0.080$ m. What fraction of the original mechanical energy remains? Where did the rest go?
+
+Answer Key
+
+4. (a) $E = \tfrac12 kA^2 = \tfrac12(600)(0.050)^2 = 0.75$ J. $v_{\max} = A\sqrt{k/m} = 0.050\sqrt{400} = 1.0$ m/s. Check: $\tfrac12(1.5)(1.0)^2 = 0.75$ J ✓.
+  (b) $U_s = \tfrac12(600)(0.030)^2 = 0.27$ J; $K = 0.75 - 0.27 = 0.48$ J; $v = \sqrt{2(0.48)/1.5} = \sqrt{0.64} = 0.80$ m/s.
+  (c) $\tfrac12 mv_{\max}^2 = \tfrac12 kA^2$, so $A = v_{\max}\sqrt{m/k} = 1.2\sqrt{0.40/90} = 1.2(0.0667) = 0.080$ m.
+  (d) $E = 9$ in every chart. At $x = +A$: $U_s = 9$, $K = 0$. At $x = 0$: $K = 9$, $U_s = 0$. At $x = A/3$: $U_s = \left(\tfrac13\right)^2(9) = 1$, $K = 8$.
+[graph]
+x: 0 to 3.6
+y: 0 to 10
+size: small
+grid: off
+numbers: off
+xlabel: none
+ylabel: none
+title: $x = +A$
+polygon (1.5,0) (2.1,0) (2.1,9) (1.5,9) [red]
+polygon (2.6,0) (3.2,0) (3.2,9) (2.6,9) [gray]
+text (0.7, -0.75) $K$
+text (1.8, -0.75) $U_s$
+text (2.9, -0.75) $E$
+[/graph]
+
+[graph]
+x: 0 to 3.6
+y: 0 to 10
+size: small
+grid: off
+numbers: off
+xlabel: none
+ylabel: none
+title: $x = 0$
+polygon (0.4,0) (1.0,0) (1.0,9) (0.4,9) [blue]
+polygon (2.6,0) (3.2,0) (3.2,9) (2.6,9) [gray]
+text (0.7, -0.75) $K$
+text (1.8, -0.75) $U_s$
+text (2.9, -0.75) $E$
+[/graph]
+
+[graph]
+x: 0 to 3.6
+y: 0 to 10
+size: small
+grid: off
+numbers: off
+xlabel: none
+ylabel: none
+title: $x = A/3$
+polygon (0.4,0) (1.0,0) (1.0,8) (0.4,8) [blue]
+polygon (1.5,0) (2.1,0) (2.1,1) (1.5,1) [red]
+polygon (2.6,0) (3.2,0) (3.2,9) (2.6,9) [gray]
+text (0.7, -0.75) $K$
+text (1.8, -0.75) $U_s$
+text (2.9, -0.75) $E$
+[/graph]
+  (e) $h = 0.90(1 - \cos 10^\circ) = 0.90(0.01519) = 0.01367$ m. $v_{\max} = \sqrt{2gh} = \sqrt{2(9.8)(0.01367)} = 0.518$ m/s $\approx 0.52$ m/s.
+  (f) (i) $E = \tfrac12 kA^2 \propto A^2$: $E$ becomes **4 times** larger; $v_{\max} = A\sqrt{k/m} \propto A$: **doubles**. (ii) $E$ does not involve $m$: **unchanged**; $v_{\max} \propto 1/\sqrt{m}$: becomes **half** as large.
+  (g) Disagree. **Claim:** at half the maximum speed only one quarter of the energy is kinetic; the other three quarters is stored in the spring. **Evidence:** $K = \tfrac12 m\left(\tfrac12 v_{\max}\right)^2 = \tfrac14\left(\tfrac12 mv_{\max}^2\right) = \tfrac14 E$, so $U_s = E - K = \tfrac34 E$. **Reasoning:** kinetic energy grows with the *square* of the speed, so halving the speed quarters $K$. Then $\tfrac12 kx^2 = \tfrac34\left(\tfrac12 kA^2\right)$ puts the block at $x = \pm\tfrac{\sqrt3}{2}A \approx \pm 0.87A$. Half-and-half happens at $v = v_{\max}/\sqrt2 \approx 0.71\,v_{\max}$.
+  (h) $E = \tfrac12 kA^2 \propto A^2$, so $E_{\text{now}}/E_{\text{before}} = (0.080/0.10)^2 = 0.64$. **Answer:** $64\%$ remains; the other $36\%$ was converted by friction into internal (thermal) energy of the block and floor, so the block–spring system is no longer closed.

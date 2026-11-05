@@ -1,0 +1,501 @@
+AP Physics 1 — Unit 2: Force and Translational Dynamics
+A complete topic-by-topic study guide · systems and center of mass · free-body diagrams · Newton's three laws · gravity · friction · springs · circular motion · Unit 2 of 8 · 18–23% of the exam · worked examples, try-it-yourself problems, and an answer key
+[settings density: normal, spacing: none, part-spacing: none, nameline: off, keep: off]
+[meta course: AP Physics 1, ced unit: 2, map unit: 3, topics: 2.1; 2.2; 2.3; 2.4; 2.5; 2.6; 2.7; 2.8; 2.9, lessons: P1.2.1–P1.2.13, version: 1]
+
+Section 1. **2.1 Systems and Center of Mass**
+
+[box: Core idea]
+A **system** is the object or group of objects you choose to study; everything else is the **environment**. A force that one part of the system exerts on another part is **internal**; a force exerted by something in the environment is **external**. Internal forces come in equal and opposite pairs (topic 2.3), so they cancel for the system as a whole: only external forces can change how the system moves.
+
+That is why any system can be modeled as a single object located at its **center of mass**, the mass-weighted average position of its parts. A uniform, symmetric object has its center of mass at its geometric center (a uniform rod: its midpoint), and the center of mass need not lie on the material (a ring, an L-shaped plate).
+[/box]
+
+[box gold: Key equations]
+$$x_{cm} = \frac{\sum m_i x_i}{\sum m_i} = \frac{m_1 x_1 + m_2 x_2 + \cdots}{m_1 + m_2 + \cdots} \qquad (\text{and the same for } y_{cm})$$
+Measure every position from one origin, count each uniform piece at its own center, and divide by the total mass. If the net external force on a system is zero, its center of mass keeps the same velocity; a system at rest keeps its center of mass in place, however its parts push on each other.
+[/box]
+
+**Worked Example.** A uniform $1.20$ m rod of mass $2.0$ kg has a $1.0$ kg ball fixed at its left end and a $4.0$ kg ball at its right end. Locate the center of mass of the system.
+
+[figure]
+size: 3.2in
+point A (0, 0) [label: $1.0$ kg]
+point B (1.2, 0) [label: $4.0$ kg]
+segment A B [thick]
+point M (0.6, 0) [nolabel]
+point C (0.857, 0) [red, nolabel]
+text (0.6, 0.07) rod's midpoint
+text (0.857, -0.07) cm
+text (0, -0.12) $x = 0$
+text (1.2, -0.12) $x = 1.20$ m
+[/figure]
+
+- **Origin:** $x = 0$ at the left end, $+x$ to the right.
+- **Positions:** left ball at $0$; the rod counts at its midpoint, $0.60$ m; right ball at $1.20$ m.
+- **Weighted average:**
+  $$x_{cm} = \frac{(1.0)(0) + (2.0)(0.60) + (4.0)(1.20)}{1.0 + 2.0 + 4.0} = \frac{6.0\ \text{kg·m}}{7.0\ \text{kg}} = 0.857\ \text{m}$$
+- **Check:** the result lies between $0$ and $1.20$ m and closer to the heavier ball ✓; the units reduce to meters ✓.
+
+**Try It Yourself.** A $50$ kg student stands at the left end of a uniform $3.0$ m raft of mass $100$ kg, at rest on still water. Take the system to be student + raft.
+(a) Name one internal force and one external force on the system.
+(b) Locate the system's center of mass, measured from the raft's left end.
+(c) The student walks to the right end of the raft. Ignoring the water's horizontal drag, how far does the raft move, and in which direction?
+
+Section 2. **2.2 Forces and Free-Body Diagrams**
+
+[box: Core idea]
+A **force** is a push or pull that one object exerts on another: a vector, measured in newtons ($1\ \text{N} = 1\ \text{kg·m/s}^2$). Every force has an **agent**. Earth pulls on everything near it (gravity, a field force that acts at a distance); everything else must touch the object (a contact force). The contact forces are the **normal force** $F_N$ (a surface pushing perpendicular to itself, as hard as needed to stop the object from sinking in, so not automatically $mg$), **tension** $F_T$ (a rope pulling along itself, away from the object), **friction** $F_f$ (a surface, parallel to itself) and the **spring force** $F_s$.
+
+A **free-body diagram** (FBD) draws the object as a dot with one labeled arrow for each force exerted *on* it, each starting at the dot, with longer arrows for larger forces. The **net force** is the vector sum of all of them.
+[/box]
+
+[box gold: Key definitions]
+**Gravitational force (weight):** $F_g = mg$, straight down, with $g = 9.8$ m/s². \\
+**Drawing an FBD:** dot; gravity down; then go around the object's boundary and add one force for each thing touching it. Draw forces only: never velocity, never "$ma$", never components as extra solid arrows.
+$$F_{net,x} = \sum F_x \qquad F_{net,y} = \sum F_y \qquad F_{net} = \sqrt{F_{net,x}^2 + F_{net,y}^2}$$
+[/box]
+
+**Worked Example.** A $5.0$ kg sled on frictionless ice is pulled by a rope at $30^\circ$ above the horizontal with a tension of $40$ N. Draw its free-body diagram and find the normal force and the net force.
+
+[diagram]
+size: 1.7in
+ground
+block A on ground at x = 0 [label: sled]
+rope A to (2.2, 1.67)
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.45in
+dot A at (0, 0) [nolabel]
+force on A dir 30 length 1.31 label $F_T$ [components: $F_T\cos 30^\circ$ | $F_T\sin 30^\circ$]
+force on A up length 0.95 label $F_N$
+force on A down length 1.6 label $F_g$
+[/diagram]
+
+- **Agents:** Earth (gravity), the ice (normal force) and the rope (tension). Nothing else touches the sled.
+- **Components of the tension:** $F_{T,x} = 40\cos 30^\circ = 34.6$ N; $F_{T,y} = 40\sin 30^\circ = 20.0$ N (dashed).
+- **Vertical:** the sled stays on the ice, so $F_N + 20.0 - (5.0)(9.8) = 0$ and $F_N = 49.0 - 20.0 = 29.0$ N. The rope lifts part of the weight, so $F_N < mg$.
+- **Horizontal:** only $F_{T,x}$ acts. **Answer:** $F_N = 29.0$ N; $F_{net} = 34.6$ N, horizontal, in the direction of the pull.
+- **Check:** $\sqrt{34.6^2 + 20.0^2} = 40.0$ N, the full tension ✓; the arrow lengths follow $F_g > F_T > F_N$ ✓.
+
+**Try It Yourself.** A student pushes a $15$ kg box across a level floor with an $80$ N force directed $25^\circ$ below the horizontal. The floor's friction force on the box is $40$ N.
+(a) Draw the box's free-body diagram and name the agent of each force.
+(b) Find the normal force on the box.
+(c) Find the net force on the box.
+
+Section 3. **2.3 Newton's Third Law**
+
+[box: Core idea]
+An **interaction** between two objects always produces two forces, one on each object: if A pushes or pulls on B, then B pushes or pulls on A with a force of **equal magnitude in the opposite direction**, at the same time and of the same type (both gravitational, both normal, both friction). These two forces form a **third-law pair**. They act on *different* objects, so they belong on different free-body diagrams and never cancel each other. Equal forces do not mean equal effects: the same force changes the velocity of a light object far more than that of a heavy one.
+[/box]
+
+[box gold: Key equations]
+$$\vec F_{\text{A on B}} = -\vec F_{\text{B on A}}$$
+To find a partner, say the force as a sentence ("Earth pulls the book down, gravitationally"), then swap the two objects and reverse the direction ("the book pulls Earth up, gravitationally"). The normal force and the weight of a resting book are **not** a pair: they act on the same object and are different types.
+[/box]
+
+**Worked Example.** A $4.0$ kg book rests on a $2.0$ kg box on the floor. Find the force the book exerts on the box and the force the floor exerts on the box.
+
+[diagram]
+size: 1.3in
+ground
+block B on ground at x = 0 [width 1.6 height 0.8] [label: box]
+block A at (0, 0.8) [width 1.0 height 0.3] [label: book]
+[/diagram]
+
+[diagram]
+fbd: on
+size: 0.9in
+title: Book
+dot A at (0, 0) [nolabel]
+force on A up length 0.8 label $F_{\text{box}}$
+force on A down length 0.8 label $F_g$
+[/diagram]
+
+[diagram]
+size: 1.13in
+title: Box
+dot B at (0, 0) [nolabel]
+vector (0, 0) to (0, 1.2) [navy]
+vector (-0.09, 0) to (-0.09, -0.4) [navy]
+vector (0.09, 0) to (0.09, -0.8) [navy]
+text (0.42, 1.1) $F_{\text{floor}}$
+text (-0.36, -0.42) $F_g$
+text (0.45, -0.8) $F_{\text{book}}$
+[/diagram]
+
+- **Book (at rest, so its forces balance):** $F_{\text{box on book}} = F_g = (4.0)(9.8) = 39.2$ N, up.
+- **Third law:** $F_{\text{book on box}} = 39.2$ N, down: the same interaction, now on the box's diagram.
+- **Box (at rest):** up, the floor; down, its own weight $(2.0)(9.8) = 19.6$ N and the book's push $39.2$ N. So $F_{\text{floor on box}} = 19.6 + 39.2 = 58.8$ N, up.
+- **Check:** the floor supports both objects, $(6.0)(9.8) = 58.8$ N ✓; the box's arrows are in the ratio $58.8 : 19.6 : 39.2 = 3 : 1 : 2$ ✓.
+
+**Try It Yourself.** A $3.0$ kg block rests on top of a $7.0$ kg block on the floor, and a student presses straight down on the top block with a $20$ N force.
+(a) Find the force the top block exerts on the bottom block.
+(b) Find the force the floor exerts on the bottom block.
+(c) Name the third-law partner (agent, object, type, direction) of (i) the floor's force on the bottom block and (ii) Earth's gravitational force on the top block.
+
+Section 4. **2.4 Newton's First Law**
+
+[box: Core idea]
+**Inertia** is an object's tendency to keep its velocity, and an object's mass measures its inertia. **Newton's first law:** an object's velocity stays constant (including staying at rest) unless a nonzero net external force acts on it. So a force is needed to *change* motion, not to keep it: a car cruising at a steady speed on a straight road has zero net force, because the road's forward push on the tires exactly balances the drag.
+
+An object with $\Sigma\vec F = 0$ is in **translational equilibrium**: at rest or moving with constant velocity. The first law holds in **inertial reference frames** (frames that are not accelerating). In a braking bus, loose objects slide forward with no force pushing them, because the bus is not an inertial frame.
+[/box]
+
+[box gold: Key equations]
+$$\sum F_x = 0 \qquad\qquad \sum F_y = 0$$
+Resolve each slanted force: a force $F$ at angle $\theta$ above the $+x$-axis has $F_x = F\cos\theta$ and $F_y = F\sin\theta$. Write both equations, then solve them together. With two supporting ropes at unequal angles, the steeper rope carries more of the load.
+[/box]
+
+**Worked Example.** A $20$ kg traffic light hangs from two cables: the left one makes $30^\circ$ with the horizontal and the right one $60^\circ$. Find both tensions.
+
+[diagram]
+size: 1.9in
+ceiling at y = 3.4 from x = -4 to 1.8
+block A at (0, 1) [label: $m$]
+rope A to (-3.464, 3.4)
+rope A to (1.155, 3.4)
+point L (-3.464, 3.4) [hidden]
+point R (1.155, 3.4) [hidden]
+point Q (0, 3.4) [hidden]
+angle Q L A 30°
+angle A R Q 60°
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.3in
+dot A at (0, 0) [nolabel]
+force on A dir 150 length 0.8 label $F_{T1}$
+force on A dir 60 length 1.385 label $F_{T2}$
+force on A down length 1.6 label $F_g$
+[/diagram]
+
+- **Components:** left cable $(-F_{T1}\cos 30^\circ,\ F_{T1}\sin 30^\circ)$; right cable $(F_{T2}\cos 60^\circ,\ F_{T2}\sin 60^\circ)$; weight $(0,\ -196\ \text{N})$.
+- **$x$:** $-F_{T1}\cos 30^\circ + F_{T2}\cos 60^\circ = 0$, so $F_{T2} = F_{T1}\dfrac{\cos 30^\circ}{\cos 60^\circ} = 1.732\,F_{T1}$.
+- **$y$:** $F_{T1}\sin 30^\circ + F_{T2}\sin 60^\circ = 196$, so $0.500\,F_{T1} + (1.732)(0.866)\,F_{T1} = 2.00\,F_{T1} = 196$ N.
+- **Answer:** $F_{T1} = 98.0$ N and $F_{T2} = 1.732(98.0) = 170$ N.
+- **Check:** $x$: $98.0\cos 30^\circ = 84.9$ N $= 169.7\cos 60^\circ$ ✓; $y$: $49.0 + 147 = 196$ N ✓. The steeper cable carries more.
+
+**Try It Yourself.** A $6.0$ kg lamp hangs at rest from two cords: one is horizontal and tied to a wall; the other makes $37^\circ$ above the horizontal and is tied to the ceiling.
+(a) Find the tension in each cord.
+(b) A car moves at a constant $25$ m/s along a straight, level road. What is the net force on it? Justify your answer with Newton's first law.
+
+Section 5. **2.5 Newton's Second Law**
+
+[box: Core idea]
+When the net force on an object is not zero, the object accelerates in the direction of the net force, by an amount proportional to the net force and inversely proportional to its mass. The same holds for a **system**: internal forces cancel, so the system's acceleration is the net *external* force divided by the total mass.
+
+**Connected objects** (joined by an **ideal string**, which is massless, does not stretch and has the same tension all along it, or pushed together) share one acceleration. Find $a$ from the whole system, then find the tension or contact force from one object's free-body diagram. On a ramp, tilt the axes along the slope: gravity's components are $mg\sin\theta$ down the slope and $mg\cos\theta$ into it.
+[/box]
+
+[box gold: Key equations]
+$$\vec a_{sys} = \frac{\sum \vec F}{m_{sys}} = \frac{\vec F_{net}}{m_{sys}} \qquad\qquad \sum F_x = m a_x, \quad \sum F_y = m a_y$$
+Frictionless ramp: $a = g\sin\theta$ and $F_N = mg\cos\theta$. A hanging block that accelerates downward has $F_T < mg$; one that accelerates upward has $F_T > mg$. The product $ma$ is the *result* of the forces and never appears on a free-body diagram.
+[/box]
+
+**Worked Example.** A $4.0$ kg block $M$ on a frictionless table is tied by an ideal string, over a pulley at the table's edge, to a $1.0$ kg hanging block $m$. Find the acceleration and the tension.
+
+[diagram]
+size: 1.9in
+table from (-4, 2) to (0, 2)
+block A on table at x = -2 [label: $M$]
+pulley P radius 0.3 at end of table
+rope A to P
+hanging B below P length 1.2 [width 0.7, height 0.7] [label: $m$]
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.05in
+title: $M$
+dot A at (0, 0) [nolabel]
+force on A up length 1.2 label $F_N$
+force on A down length 1.2 label $Mg$
+force on A right length 0.24 label $F_T$
+[/diagram]
+
+[diagram]
+fbd: on
+size: 0.85in
+title: $m$
+dot B at (0, 0) [nolabel]
+force on B up length 0.8 label $F_T$
+force on B down length 1.0 label $mg$
+[/diagram]
+
+- **System $M + m$:** the string's pulls are internal; only the hanging block's weight drives the motion ($Mg$ is balanced by $F_N$):
+  $$a = \frac{mg}{M + m} = \frac{(1.0)(9.8)}{4.0 + 1.0} = 1.96\ \text{m/s}^2$$
+- **Table block alone:** the tension is the only horizontal force on it: $F_T = Ma = (4.0)(1.96) = 7.84$ N.
+- **Check with the hanging block:** $mg - F_T = 9.8 - 7.84 = 1.96$ N $= (1.0)(1.96)$ ✓, and $F_T < mg$ because $m$ accelerates downward ✓.
+
+**Try It Yourself.** A block of mass $m_1 = 4.0$ kg on a frictionless ramp inclined at $30^\circ$ is tied to an ideal string that runs up the slope, over an ideal pulley at the top, and down to a hanging block of mass $m_2 = 3.0$ kg.
+
+[diagram]
+size: 1.9in
+incline angle 30 base 5
+block A on incline at 0.4 [label: $m_1$]
+pulley P at top of incline
+rope A to P
+hanging B below P length 1.4 [width 0.7, height 0.7] [label: $m_2$]
+[/diagram]
+
+(a) Draw a free-body diagram for each block.
+(b) Find the acceleration of the blocks. Does the hanging block move up or down?
+(c) Find the tension in the string.
+
+Section 6. **2.6 Gravitational Force**
+
+[box: Core idea]
+Every two objects with mass attract each other along the line joining their centers (**universal gravitation**), and the two pulls are a third-law pair. The force grows with each mass and falls off with the square of the center-to-center distance $r$, an **inverse-square law**: doubling $r$ divides the force by $4$. Dividing by the mass of the object being pulled gives the **gravitational field** $g$, the force per kilogram at that place (N/kg, the same as m/s²). Near Earth's surface the field is nearly uniform, $9.8$ N/kg downward, so weight is $F_g = mg$; mass is the same everywhere, but weight depends on the local $g$.
+
+**Inertial mass** (the $m$ in $F_{net} = ma$) and **gravitational mass** (the $m$ in $F_g$) are equal, which is why every object falls with the same acceleration. **Apparent weight** is the normal force on an object, which is what a scale reads. It differs from $mg$ whenever the vertical acceleration is not zero, and it is zero in free fall (**apparent weightlessness**).
+[/box]
+
+[box gold: Key equations]
+$$|\vec F_g| = G\frac{m_1 m_2}{r^2} \qquad g = \frac{GM}{r^2} \qquad F_g = mg \qquad F_N = m(g + a)\ \ (\text{up positive})$$
+$G = 6.67 \times 10^{-11}\ \text{N·m}^2/\text{kg}^2$. At altitude $h$ above a planet of radius $R$, $r = R + h$. To compare two places: $\dfrac{g_\text{new}}{g_\text{old}} = \dfrac{M_\text{new}}{M_\text{old}}\left(\dfrac{r_\text{old}}{r_\text{new}}\right)^2$.
+[/box]
+
+**Worked Example.** Planet X has twice Earth's mass and $1.5$ times Earth's radius ($g_E = 9.8$ m/s²). A $60$ kg astronaut lands there. (a) Find $g$ at the surface of Planet X. (b) Find her weight there, and her mass. (c) She stands on a scale in a lift that accelerates upward at $2.0$ m/s² on Planet X. What does the scale read?
+
+[diagram]
+fbd: on
+size: 1.0in
+title: In the lift, $\vec a$ up
+dot A at (0, 0) [nolabel]
+force on A up length 1.4 label $F_N$
+force on A down length 1.14 label $F_g$
+[/diagram]
+
+- **(a) Ratio:** $\dfrac{g_X}{g_E} = \dfrac{2}{1}\left(\dfrac{1}{1.5}\right)^2 = \dfrac{2}{2.25} = 0.889$, so $g_X = 0.889(9.8) = 8.71$ m/s².
+- **(b) Weight:** $F_g = mg_X = (60)(8.71) = 523$ N. Her mass is still $60$ kg; only the weight changes.
+- **(c) Apparent weight** (up positive, FBD shown): $F_N - mg_X = ma$, so $F_N = m(g_X + a) = 60(8.71 + 2.0) = 643$ N.
+- **Check:** doubling the mass alone would double $g$, but the larger radius divides it by $2.25$, so $g_X$ lands just below $9.8$ ✓; the scale reads more than her weight because $\vec a$ points up ✓.
+
+**Try It Yourself.**
+(a) An $800$ kg satellite would weigh $7840$ N at Earth's surface. Find Earth's gravitational pull on it when it orbits at an altitude of $2R_E$ above the surface.
+(b) What force does the satellite exert on Earth? Justify your answer.
+(c) A $55$ kg student stands on a scale in an elevator that is moving downward and slowing down at $1.8$ m/s². What does the scale read?
+(d) If the elevator in (c) were in free fall, what would the scale read? Explain.
+
+Section 7. **2.7 Kinetic and Static Friction**
+
+[box: Core idea]
+**Friction** is the contact force a surface exerts parallel to itself. **Kinetic friction** acts while the surfaces slide across each other; it has a definite size, $\mu_k F_N$, and points opposite the sliding. **Static friction** acts while they do not slide; like the normal force it is *responsive*: it takes whatever value keeps the surfaces from sliding, up to a maximum of $\mu_s F_N$. The **coefficients of friction** $\mu_s$ and $\mu_k$ are unitless numbers set by the two surfaces, usually with $\mu_s > \mu_k$ (it is harder to start sliding than to keep sliding). Always find $F_N$ first, from the direction perpendicular to the surface; it is not always $mg$.
+[/box]
+
+[box gold: Key equations]
+$$|\vec F_f| \le |\mu \vec F_N| \qquad\qquad f_k = \mu_k F_N \qquad\qquad f_s \le \mu_s F_N$$
+**Hold or slip?** Find the friction *needed* for equilibrium and compare it with $\mu_s F_N$. On a ramp, slipping starts when $\tan\theta = \mu_s$; sliding down, $a = g(\sin\theta - \mu_k\cos\theta)$.
+[/box]
+
+**Worked Example.** A $5.0$ kg block sits on a ramp with $\mu_s = 0.60$ and $\mu_k = 0.40$. Does it stay put when the ramp is at (i) $25^\circ$; (ii) $35^\circ$? If it slides, find its acceleration.
+
+[diagram]
+size: 1.9in
+incline angle 25 base 6
+block A on incline at 0.45 [label: $m$]
+force on A down length 1.6 label $F_g$
+force on A normal to incline length 1.45 label $F_N$ [from surface]
+force on A along incline up length 0.68 label $f_s$ [from surface, red]
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.3in
+incline angle 25 base 6
+block A on incline at 0.45 [nolabel]
+force on A down length 1.6 label $F_g$
+force on A normal to incline length 1.45 label $F_N$
+force on A along incline up length 0.68 label $f_s$ [red]
+axes on A along incline length 1.5
+[/diagram]
+
+- **(i) $25^\circ$:** $F_N = (49.0)\cos 25^\circ = 44.4$ N. Needed: $(49.0)\sin 25^\circ = 20.7$ N. Available: $(0.60)(44.4) = 26.6$ N. Since $20.7 \le 26.6$, it **holds**, with $f_s = 20.7$ N up the slope.
+- **(ii) $35^\circ$:** $F_N = (49.0)\cos 35^\circ = 40.1$ N. Needed: $(49.0)\sin 35^\circ = 28.1$ N. Available: $(0.60)(40.1) = 24.1$ N $< 28.1$ N, so it **slips**.
+- **Sliding:** $f_k = (0.40)(40.14) = 16.06$ N, so $a = \dfrac{28.11 - 16.06}{5.0} = 2.41$ m/s² down the slope.
+- **Check:** slipping starts at $\tan^{-1}(0.60) = 31.0^\circ$, between $25^\circ$ (holds) and $35^\circ$ (slips) ✓; $9.8(\sin 35^\circ - 0.40\cos 35^\circ) = 2.41$ m/s² ✓.
+
+**Try It Yourself.** A $40$ kg crate rests on a level floor with $\mu_s = 0.45$ and $\mu_k = 0.32$.
+(a) A worker pushes it horizontally with $150$ N. Find the friction force and the crate's acceleration.
+(b) She pushes horizontally with $220$ N instead. Find the friction force and the acceleration.
+(c) While the crate slides, she instead pulls it with a rope at $30^\circ$ above the horizontal with a tension of $200$ N. Find the acceleration.
+
+Section 8. **2.8 Spring Forces**
+
+[box: Core idea]
+An **ideal spring** has negligible mass and exerts a force proportional to its change in length from its **natural length** (its relaxed length). Stretched, it pulls; compressed, it pushes; either way the force points back toward the natural length, so it is a **restoring force**. The **spring constant** $k$, in N/m, measures stiffness: the force needed for each meter of stretch. On a free-body diagram the spring force is one more contact force, directed along the spring. A graph of spring force against stretch is a straight line through the origin, and its slope is $k$.
+[/box]
+
+[box gold: Key equations]
+$$\vec F_s = -k\Delta\vec x \qquad |F_s| = k|\Delta x| \qquad \text{mass hanging at rest: } k\Delta x = mg$$
+$\Delta x$ is the *change* in length (current length minus natural length), in meters. The minus sign says the force points opposite the displacement. Changing the load changes $\Delta x$, not $k$.
+[/box]
+
+**Worked Example.** A spring of natural length $0.200$ m hangs from a ceiling. With a $0.50$ kg mass hanging at rest from it, its length is $0.270$ m. Find $k$, then the spring's length with a $0.80$ kg mass instead.
+
+[diagram]
+size: 1.15in
+ceiling at y = 3 from x = -0.8 to 0.8
+block M at (0, 0) [label: $m$]
+spring ceiling to M [label: $k$, stretched]
+[/diagram]
+
+[diagram]
+fbd: on
+size: 0.95in
+dot M at (0, 0) [nolabel]
+force on M up length 1 label $F_s$
+force on M down length 1 label $F_g$
+[/diagram]
+
+[graph]
+x: 0 to 0.12
+y: 0 to 9
+xstep: 0.04
+ystep: 3
+size: small
+xlabel: Stretch in m
+ylabel: Spring force in N
+y = 70x for 0 <= x <= 0.112
+point (0.07, 4.9)
+point (0.112, 7.84)
+[/graph]
+
+- **Stretch:** $\Delta x = 0.270 - 0.200 = 0.070$ m.
+- **Equilibrium** ($F_s$ up balances $F_g$ down): $k\Delta x = mg$, so $k = \dfrac{(0.50)(9.8)}{0.070} = 70$ N/m.
+- **New mass:** $\Delta x = \dfrac{(0.80)(9.8)}{70} = 0.112$ m, so the length is $0.200 + 0.112 = 0.312$ m.
+- **Check:** both loads lie on one line through the origin with slope $70$ N/m (graph) ✓; the stretch ratio $0.112/0.070 = 1.6$ equals the mass ratio $0.80/0.50 = 1.6$ ✓.
+
+**Try It Yourself.**
+(a) Hanging a $0.40$ kg mass from a spring stretches it from $12.0$ cm to $17.0$ cm. Find $k$.
+(b) The same spring, held horizontal, pulls a $2.0$ kg box across a floor at constant velocity; $\mu_k = 0.20$. How far is the spring stretched?
+(c) The spring is compressed $3.0$ cm. What force does it exert on the object compressing it, and in which direction?
+
+Section 9. **2.9 Circular Motion**
+
+[box: Core idea]
+In **uniform circular motion** an object moves around a circle at constant speed. The direction of its velocity keeps turning, so it accelerates even though its speed is constant: the **centripetal acceleration** points toward the center of the circle. (If the speed also changes, a **tangential acceleration** along the velocity is added.) By the second law, circular motion needs a net force toward the center. This is not a new kind of force: tension, gravity, a normal force or friction supplies it. In an inertial frame there is no outward "centrifugal" force; if the inward force disappears, the object leaves along the tangent, in a straight line.
+[/box]
+
+[box gold: Key equations]
+$$a_c = \frac{v^2}{r} \qquad \Sigma F_\text{toward center} = \frac{mv^2}{r} \qquad v = \frac{2\pi r}{T} \qquad f = \frac{1}{T}$$
+Flat curve (static friction inward): $v_\text{max} = \sqrt{\mu_s g r}$. Top of a vertical circle: $F_N + mg = mv^2/r$, so the slowest speed is $\sqrt{gr}$. Circular orbit (gravity inward): $v = \sqrt{GM/r}$ and $T^2 = \dfrac{4\pi^2}{GM}r^3$ (Kepler's third law).
+[/box]
+
+**Worked Example.** A $1200$ kg car rounds a level curve of radius $50$ m, with $\mu_s = 0.80$ between the tires and the road. Find the greatest speed at which it can take the curve without skidding.
+
+[diagram]
+size: 1.25in
+title: Top view
+circle path O radius 2
+object C on path at 90
+velocity on C length 1.2 label $\vec v$
+force on C toward center length 1 label $f_s$ [red]
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.1in
+title: Rear view (center to the left)
+dot C at (0, 0) [nolabel]
+force on C up length 1.2 label $F_N$
+force on C down length 1.2 label $F_g$
+force on C left length 0.96 label $f_s$
+[/diagram]
+
+- **Vertical:** $F_N = mg$. **Toward the center:** static friction is the only inward force, so $f_s = \dfrac{mv^2}{r}$.
+- **Limit:** skidding begins when $f_s$ reaches $\mu_s F_N = \mu_s mg$: $\mu_s mg = \dfrac{mv_\text{max}^2}{r}$, so $v_\text{max} = \sqrt{\mu_s g r}$.
+- **Solve:** $v_\text{max} = \sqrt{(0.80)(9.8)(50)} = \sqrt{392} = 19.8$ m/s. The mass cancelled: a truck and a bicycle share this limit.
+- **Check:** at $19.8$ m/s the needed friction is $\dfrac{(1200)(392)}{50} = 9408$ N, and $\mu_s mg = (0.80)(11\,760) = 9408$ N ✓.
+
+**Try It Yourself.** A $0.50$ kg ball on a $0.80$ m string is swung in a vertical circle.
+(a) At the top of the circle the ball moves at $3.5$ m/s. Find the tension in the string.
+(b) What is the slowest speed at the top for which the string stays taut?
+(c) At the bottom of the circle the ball moves at $6.0$ m/s. Find the tension.
+(d) If the string broke at the bottom, in which direction would the ball start to move? Explain.
+
+Section 10. **Unit summary**
+
+| Quantity | Symbol | Equation | Units |
+|:---|:---:|:---:|:---:|
+| Center of mass | $x_{cm}$ | $x_{cm} = \sum m_i x_i / \sum m_i$ | m |
+| Newton's second law | $\vec a_{sys}$ | $\vec a_{sys} = \sum \vec F / m_{sys} = \vec F_{net} / m_{sys}$ | m/s² |
+| Equilibrium (first law) | | $\sum F_x = 0$, $\sum F_y = 0$ | N |
+| Third law | | $\vec F_{\text{A on B}} = -\vec F_{\text{B on A}}$ | N |
+| Weight near a surface | $F_g$ | $F_g = mg$ | N |
+| Universal gravitation | $F_g$ | $\lvert\vec F_g\rvert = G m_1 m_2 / r^2$ | N |
+| Gravitational field | $g$ | $g = GM / r^2$ | N/kg = m/s² |
+| Apparent weight | $F_N$ | $F_N = m(g + a)$, up positive | N |
+| Friction | $F_f$ | $\lvert\vec F_f\rvert \le \lvert\mu \vec F_N\rvert$ | N |
+| Spring force | $F_s$ | $\vec F_s = -k\Delta\vec x$ | N |
+| Centripetal acceleration | $a_c$ | $a_c = v^2 / r$ | m/s² |
+| Speed in a circle | $v$ | $v = 2\pi r / T$ | m/s |
+
+> **Exam tips.**
+> - **Free-body diagrams are graded strictly:** a dot, one arrow per force, each starting on the dot, labeled with a standard symbol, with relative lengths that match the situation. No components, velocity or "$ma$" arrows.
+> - **Choose the system out loud.** Say which forces are internal and leave them out; use the whole system for $a$ and a single object for a tension or contact force.
+> - **Derive in symbols first.** Write $\sum F = ma$ along each axis in symbols, solve, then substitute; questions ask for expressions in $m$, $g$, $\theta$, $\mu$ and for what happens when one of them changes.
+> - **Justify with Newton's laws:** claim, evidence (the forces on *that* object), reasoning (which law, which direction). Third-law pairs act on different objects; static friction is only as large as needed.
+> - **Circular motion:** take $+$ toward the center, list the real forces along the radius, and set their sum equal to $mv^2/r$.
+
+Answer Key
+
+1. (a) Internal: the student's feet push on the raft and the raft pushes back on her feet (both objects are inside the system). External: Earth's gravity on the student and raft, or the water's upward push on the raft.
+  (b) $x_{cm} = \dfrac{(50)(0) + (100)(1.5)}{50 + 100} = \dfrac{150}{150} = 1.0$ m from the left end.
+  (c) No horizontal external force acts, so $x_{cm}$ stays at $1.0$ m. If the raft shifts by $s$, the student ends at $3.0 + s$ and the raft's center at $1.5 + s$: $\tfrac{1}{150}[50(3.0 + s) + 100(1.5 + s)] = 2.0 + s = 1.0$, so $s = -1.0$ m. **Answer:** the raft moves $1.0$ m to the left while she moves $2.0$ m to the right relative to the water. Check: $50(2.0) = 100(1.0)$ ✓.
+2. (a) Four forces: $F_g$ down (Earth), $F_N$ up (the floor), the push $F$ at $25^\circ$ below the horizontal (the student), and friction $F_f$ opposite the motion (the floor).
+[diagram]
+fbd: on
+size: 0.85in
+dot A at (0, 0) [nolabel]
+force on A up length 1.6 label $F_N$
+force on A down length 1.3 label $F_g$
+force on A dir -25 length 0.71 label $F$
+force on A left length 0.35 label $F_f$
+[/diagram]
+  (b) Vertical balance: $F_N - mg - F\sin 25^\circ = 0$, so $F_N = (15)(9.8) + 80\sin 25^\circ = 147 + 33.8 = 181$ N. The push presses the box into the floor, so $F_N > mg$.
+  (c) Horizontal: $F_{net} = 80\cos 25^\circ - 40 = 72.5 - 40 = 32.5$ N in the direction of the push (vertical forces balance).
+3. (a) Top block at rest: the bottom block pushes up on it with $(3.0)(9.8) + 20 = 49.4$ N. By the third law the top block pushes **down** on the bottom block with $49.4$ N.
+  (b) Bottom block at rest: $F_\text{floor} = (7.0)(9.8) + 49.4 = 68.6 + 49.4 = 118$ N, up. Check: the floor supports both blocks and the push, $(10)(9.8) + 20 = 118$ N ✓.
+  (c) (i) The bottom block pushes down on the floor with $118$ N (a normal force). (ii) The top block pulls up on Earth with $(3.0)(9.8) = 29.4$ N (a gravitational force).
+4. (a) Let $F_1$ be the slanted cord and $F_2$ the horizontal one. Vertical: only the slanted cord has a vertical component, so $F_1\sin 37^\circ = (6.0)(9.8) = 58.8$ N and $F_1 = 58.8/0.6018 = 97.70$ N. Horizontal: $F_2 = F_1\cos 37^\circ = (97.70)(0.7986) = 78.0$ N. **Answer:** $97.7$ N in the slanted cord, $78.0$ N in the horizontal cord.
+  (b) **Claim:** zero. **Evidence:** constant speed in a straight line is constant velocity, so $\vec a = 0$. **Reasoning:** by the first law the velocity stays constant only if $\Sigma\vec F = 0$: the road's forward push on the tires balances air and rolling resistance.
+5. (a) Ramp block: $m_1 g$ down, $F_N$ perpendicular to the ramp, $F_T$ up the slope. Hanging block: $F_T$ up, $m_2 g$ down.
+[diagram]
+fbd: on
+size: 0.8in
+title: $m_1$
+dot A at (0, 0) [nolabel]
+force on A down length 1.4 label $m_1 g$
+force on A dir 120 length 1.21 label $F_N$
+force on A dir 30 length 0.9 label $F_T$
+[/diagram]
+
+[diagram]
+fbd: on
+size: 0.62in
+title: $m_2$
+dot B at (0, 0) [nolabel]
+force on B up length 0.9 label $F_T$
+force on B down length 1.05 label $m_2 g$
+[/diagram]
+  (b) Take $+$ as $m_2$ down and $m_1$ up the slope. Driving: $m_2 g = 29.4$ N; opposing: $m_1 g\sin 30^\circ = (39.2)(0.500) = 19.6$ N. So $a = \dfrac{29.4 - 19.6}{4.0 + 3.0} = 1.40$ m/s²; the hanging block moves **down**.
+  (c) Hanging block: $m_2 g - F_T = m_2 a$, so $F_T = (3.0)(9.8 - 1.40) = 25.2$ N. Check with the ramp block: $25.2 - 19.6 = 5.6$ N $= (4.0)(1.40)$ ✓.
+6. (a) Altitude $2R_E$ puts it at $r = R_E + 2R_E = 3R_E$: $r \times 3$ gives $F \times \tfrac19$, so $F_g = \dfrac{7840}{9} = 871$ N.
+  (b) $871$ N, toward the satellite: the two pulls are the forces of one gravitational interaction, a third-law pair, so they are equal in size and opposite in direction.
+  (c) Moving down and slowing means $\vec a$ points up: $a = +1.8$ m/s². $F_N = m(g + a) = 55(9.8 + 1.8) = 638$ N, more than her weight of $539$ N.
+  (d) Zero: in free fall $a = -g$, so $F_N = m(g - g) = 0$. She and the scale fall together.
+7. (a) $F_N = (40)(9.8) = 392$ N, so $f_{s,\max} = (0.45)(392) = 176$ N. Since $150 < 176$ N the crate stays at rest: $f_s = 150$ N and $a = 0$.
+  (b) $220 > 176$ N, so it slides: $f_k = (0.32)(392) = 125$ N and $a = \dfrac{220 - 125.4}{40} = 2.36$ m/s².
+  (c) The rope lifts part of the weight: $F_N = 392 - 200\sin 30^\circ = 392 - 100 = 292$ N, so $f_k = (0.32)(292) = 93.44$ N. Then $a = \dfrac{200\cos 30^\circ - 93.44}{40} = \dfrac{173.21 - 93.44}{40} = 1.99$ m/s².
+8. (a) $\Delta x = 17.0 - 12.0 = 5.0$ cm $= 0.050$ m. At rest $k\Delta x = mg$: $k = \dfrac{(0.40)(9.8)}{0.050} = 78.4$ N/m.
+  (b) Constant velocity, so the spring's pull equals kinetic friction: $k\Delta x = \mu_k mg = (0.20)(2.0)(9.8) = 3.92$ N, and $\Delta x = \dfrac{3.92}{78.4} = 0.050$ m $= 5.0$ cm.
+  (c) $|F_s| = (78.4)(0.030) = 2.35$ N, pushing the object away from the spring, back toward its natural length.
+9. (a) At the top both forces point down, toward the center: $F_T + mg = \dfrac{mv^2}{r}$, so $F_T = \dfrac{(0.50)(3.5)^2}{0.80} - (0.50)(9.8) = 7.66 - 4.90 = 2.76$ N.
+  (b) The string can only pull, so $F_T \ge 0$. At the limit $F_T = 0$: $mg = \dfrac{mv^2}{r}$, so $v = \sqrt{gr} = \sqrt{(9.8)(0.80)} = 2.80$ m/s.
+  (c) At the bottom the tension points up (toward the center) and gravity down (away from it): $F_T - mg = \dfrac{mv^2}{r}$, so $F_T = (0.50)(9.8) + \dfrac{(0.50)(6.0)^2}{0.80} = 4.90 + 22.5 = 27.4$ N.
+  (d) Horizontally, along the tangent (its velocity at that instant): with no inward force it keeps that velocity (first law), then falls as a projectile. It does not fly outward along the radius.

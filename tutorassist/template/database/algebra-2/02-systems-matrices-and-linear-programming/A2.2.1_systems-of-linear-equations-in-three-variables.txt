@@ -1,0 +1,94 @@
+A2.2.1 — Systems of Linear Equations in Three Variables
+Algebra II · Unit 2: Systems, Matrices, and Linear Programming · Foerster-AT §4-5 · Foerster-AT §4-6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.2.1, map: algebra-2, unit: 2, title: Systems of Linear Equations in Three Variables, sources: Foerster-AT §4-5 (pp. 133–137); Foerster-AT §4-6 (pp. 138–141), standards: TEKS 2A.3A; TEKS 2A.3B; SAT Algebra (systems), prereqs: A1.6.3, next: A2.2.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **linear equation in three variables** has the form $ax + by + cz = d$. A solution is an **ordered triple** $(x, y, z)$, the numbers listed in alphabetical order of the variables (Foerster's agreement). Its graph is a **plane** in space, drawn on axes $x$, $y$, $z$; the line where the plane cuts a coordinate plane is a **trace** (the $xy$-trace is found by setting $z = 0$), and an **intercept** is the value of one variable when the other two are $0$. A **system** of three such equations is solved by the ordered triple(s) satisfying all three. A **linear combination** of two equations is what you get by multiplying each by a number and adding; it is the tool for **elimination**. A system with no common solution is **inconsistent**; one with infinitely many is **dependent**.
+[/box]
+
+[box: Key idea]
+Three planes usually meet in exactly one point, so a system of three linear equations in three variables usually has exactly one solution. The technique (Foerster) is to eliminate a variable and get down to a system of two equations in two variables — "from here on it is an old problem."
+(1) Choose a variable to eliminate. Linearly combine **two** of the equations to remove it, giving a two-variable equation.
+(2) Combine a **different** pair of the original equations to remove the same variable, giving a second two-variable equation.
+(3) Solve that $2 \times 2$ system (eliminate again).
+(4) Substitute the two values into a two-variable equation to get the third value; check the triple in all three originals.
+When a variable is already alone, or missing from some equations, **substitution** is faster: solve one equation for a variable and replace it in the others.
+**Two special cases.** If elimination produces a false statement such as $0 = 6$, the system is **inconsistent**: the planes have no point in common (for instance, the third plane is parallel to the line where the first two meet). If it produces $0 = 0$, the system is **dependent**: the planes share a whole line (or coincide), and there are infinitely many solutions, which you describe by letting one variable be a parameter $t$ and writing the others in terms of it.
+**Word problems:** name three unknowns, write one equation for each piece of information (a total, a value or cost total, and a relationship), then solve.
+[/box]
+
+> **Figure (to add):** three planes drawn in $xyz$-space: (i) meeting in a single point; (ii) all three containing one line (dependent); (iii) two planes meeting in a line that the third plane is parallel to (inconsistent).
+
+[box gold: Same variable, different pair]
+Both two-variable equations in steps (1) and (2) must have the **same** variable eliminated, from **different** pairs of equations. Eliminating $x$ from equations 1 and 2 and then $y$ from equations 2 and 3 leaves you with two equations in three unknowns — no progress.
+[/box]
+
+[box gray: Connections]
+Builds on A1.6.3 Solving Systems by Elimination (the two-variable case). Leads to A2.2.2 Linear Programming, A2.2.5 Solving Systems with Augmented Matrices (the same elimination written as row operations) and A2.2.7 Cramer's Rule; three-point fits of a parabola (A2.3.2) are $3 \times 3$ systems.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (elimination).** Solve $\;x + 2y - z = -6,\quad 2x - y + 3z = 13,\quad 3x + y - 2z = -5.$
+- **Eliminate $x$ from equations 1 and 2:** multiply equation 1 by $-2$ and add to equation 2:
+  $$(2x - y + 3z) + (-2x - 4y + 2z) = 13 + 12 \quad\Rightarrow\quad -5y + 5z = 25 \quad\Rightarrow\quad -y + z = 5.$$
+- **Eliminate $x$ from equations 1 and 3:** multiply equation 1 by $-3$ and add to equation 3:
+  $$(3x + y - 2z) + (-3x - 6y + 3z) = -5 + 18 \quad\Rightarrow\quad -5y + z = 13.$$
+- **Solve the $2 \times 2$ system:** subtract $-y + z = 5$ from $-5y + z = 13$: $-4y = 8$, so $y = -2$. Then $z = 5 + y = 3$.
+- **Back-substitute:** equation 1: $x + 2(-2) - 3 = -6$, so $x = 1$.
+- **Check in all three:** $1 - 4 - 3 = -6$ ✓; $2 + 2 + 9 = 13$ ✓; $3 - 2 - 6 = -5$ ✓. **Solution:** $(1, -2, 3)$.
+
+**Example B (substitution with missing variables).** Solve $\;2x + y = 7,\quad y - 3z = -8,\quad x + 4z = 15.$
+- **Isolate:** from the first, $y = 7 - 2x$; from the third, $x = 15 - 4z$.
+- **Substitute into the second:** $(7 - 2x) - 3z = -8$ gives $2x + 3z = 15$; with $x = 15 - 4z$: $2(15 - 4z) + 3z = 15$, so $30 - 5z = 15$ and $z = 3$.
+- **Work back:** $x = 15 - 12 = 3$; $y = 7 - 6 = 1$.
+- **Check:** $6 + 1 = 7$ ✓; $1 - 9 = -8$ ✓; $3 + 12 = 15$ ✓. **Solution:** $(3, 1, 3)$.
+
+**Example C (dependent and inconsistent).** Solve each system: (i) $x + y + z = 6$, $x - y + z = 2$, $x + z = 4$; (ii) the same first two equations with $x + z = 5$.
+- **Add the first two equations** (in either system): $2x + 2z = 8$, i.e. $x + z = 4$. Subtracting the first two instead gives $2y = 4$, so $y = 2$.
+- **(i):** the third equation is also $x + z = 4$, so combining gives $0 = 0$. **Dependent:** every point of the line where the first two planes meet lies on the third plane. Let $z = t$; then $x = 4 - t$ and $y = 2$: solutions $(4 - t,\ 2,\ t)$ for every real $t$.
+- **(ii):** $x + z = 4$ and $x + z = 5$ together give $0 = 1$. **Inconsistent:** no solution — the third plane is parallel to that line and never meets it.
+- **Check (i):** $t = 1$ gives $(3, 2, 1)$: $3 + 2 + 1 = 6$ ✓, $3 - 2 + 1 = 2$ ✓, $3 + 1 = 4$ ✓
+
+**Example D (a word problem).** A theater sold $120$ tickets for $\$630$. Adult tickets cost $\$8$, student tickets $\$5$ and child tickets $\$3$, and twice as many student tickets as child tickets were sold. How many of each were sold?
+- **Name the unknowns:** $a$ adult, $s$ student, $c$ child tickets.
+- **Write three equations:** count $a + s + c = 120$; money $8a + 5s + 3c = 630$; relationship $s = 2c$.
+- **Substitute $s = 2c$:** $a + 3c = 120$ and $8a + 13c = 630$. From the first, $a = 120 - 3c$; then $8(120 - 3c) + 13c = 630$, so $960 - 11c = 630$ and $c = 30$.
+- **Finish:** $s = 60$, $a = 120 - 90 = 30$.
+- **Check:** $30 + 60 + 30 = 120$ ✓; $240 + 300 + 90 = 630$ ✓; $60 = 2 \cdot 30$ ✓. **Answer:** $30$ adult, $60$ student, $30$ child tickets.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Eliminating different variables from the two pairs.** Both two-variable equations must lack the *same* variable, or the $2 \times 2$ step is impossible.
+- **Using the same pair twice.** Combining equations 1 and 2 in two different ways gives two equations that carry the same information; the second must come from a different pair.
+- **Forgetting to multiply the whole equation.** When you multiply equation 1 by $-2$, the constant $-6$ becomes $12$ too.
+- **Stopping at two values.** The solution is an ordered triple; after finding $y$ and $z$, go back for $x$, then check all three equations.
+- **Reading $0 = 0$ as "no solution."** $0 = 0$ means dependent (infinitely many solutions); a false statement like $0 = 6$ means inconsistent (none).
+[/box]
+
+Section 4. **Practice**
+
+Solve each system; give solutions as ordered triples. For a dependent system, describe all solutions with a parameter $t$.
+(a) $x + y + z = 4$, $\ 2x - y + z = 8$, $\ x + 2y - 3z = -9$
+(b) $3x - 2y + z = -3$, $\ x + y - z = -3$, $\ 2x + 3y + 2z = 12$
+(c) $x + 2y = 1$, $\ 3y + z = -5$, $\ 2x - z = 9$
+(d) $x + 2y - z = 3$, $\ 2x - y + z = 0$, $\ 3x + y = 7$. Describe the planes.
+(e) $x + 2y - z = 3$, $\ 2x - y + z = 0$, $\ 3x + y = 3$. Describe the planes.
+(f) A jar holds $30$ coins — nickels, dimes and quarters — worth $\$4.50$. There are twice as many dimes as nickels. How many of each coin are there?
+(g) Find $a$, $b$ and $c$ so that the parabola $y = ax^2 + bx + c$ passes through $(1, 2)$, $(2, 9)$ and $(-1, 0)$.
+(h) Two planes of a system meet in a line. Describe the three things the third plane can do relative to that line, and what each means for the number of solutions.
+
+Answer Key
+
+4. (a) Eliminate $y$: Eq. 1 + Eq. 2 gives $3x + 2z = 12$, and $2 \cdot$Eq. 2 + Eq. 3 gives $5x - z = 7$. From the second, $z = 5x - 7$; then $3x + 2(5x - 7) = 12$, so $13x = 26$, $x = 2$, $z = 3$, and $y = 4 - 2 - 3 = -1$. Check: $4 + 1 + 3 = 8$ ✓; $2 - 2 - 9 = -9$ ✓. **Answer:** $(2, -1, 3)$.
+  (b) Eq. 1 + Eq. 2: $4x - y = -6$. $2 \cdot$Eq. 2 + Eq. 3: $4x + 5y = 6$. Subtract: $6y = 12$, $y = 2$; then $4x = -4$, $x = -1$; and $z = x + y + 3 = 4$. Check: $-3 - 4 + 4 = -3$ ✓; $-2 + 6 + 8 = 12$ ✓. **Answer:** $(-1, 2, 4)$.
+  (c) $x = 1 - 2y$ and $z = -5 - 3y$. Then $2(1 - 2y) - (-5 - 3y) = 9$: $2 - 4y + 5 + 3y = 9$, so $y = -2$; $x = 5$, $z = 1$. Check: $5 - 4 = 1$ ✓; $-6 + 1 = -5$ ✓; $10 - 1 = 9$ ✓. **Answer:** $(5, -2, 1)$.
+  (d) Eq. 1 + Eq. 2: $3x + y = 3$, but Eq. 3 says $3x + y = 7$: $0 = 4$. **Inconsistent, no solution.** The first two planes meet in a line; the third plane is parallel to that line and never touches it.
+  (e) Eq. 1 + Eq. 2: $3x + y = 3$, the same as Eq. 3, so $0 = 0$: **dependent.** Let $x = t$; then $y = 3 - 3t$ and, from Eq. 2, $z = y - 2x = 3 - 5t$. **Solutions:** $(t,\ 3 - 3t,\ 3 - 5t)$. All three planes contain this line. Check $t = 1$: $(1, 0, -2)$ in Eq. 1: $1 + 0 + 2 = 3$ ✓
+  (f) $n + d + q = 30$; $5n + 10d + 25q = 450$; $d = 2n$. Substituting: $3n + q = 30$ and $25n + 25q = 450$, i.e. $n + q = 18$. Subtract: $2n = 12$, $n = 6$; $q = 12$; $d = 12$. Check: $30 + 120 + 300 = 450$ ✓. **Answer:** $6$ nickels, $12$ dimes, $12$ quarters.
+  (g) $a + b + c = 2$; $4a + 2b + c = 9$; $a - b + c = 0$. Eq. 1 $-$ Eq. 3: $2b = 2$, $b = 1$. Then $a + c = 1$ and $4a + c = 7$; subtract: $3a = 6$, $a = 2$, $c = -1$. Check $(2, 9)$: $8 + 2 - 1 = 9$ ✓. **Answer:** $y = 2x^2 + x - 1$.
+  (h) The third plane can (i) cross the line at one point — exactly one solution; (ii) contain the whole line — infinitely many solutions (dependent); or (iii) be parallel to the line without containing it — no solution (inconsistent). (If the first two planes are themselves parallel, the system is already inconsistent.)

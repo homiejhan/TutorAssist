@@ -1,0 +1,192 @@
+GE.3.6 — Basic Constructions
+Geometry · Unit 3: Congruent Triangles · Jacobs-Geo Ch. 1 L. 4 · Jacobs-Geo Ch. 4 L. 7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.3.6, map: geometry, unit: 3, title: Basic Constructions, sources: Jacobs-Geo Ch. 1 L. 4 (pp. 24–25: Constructions 1 and 2); Jacobs-Geo Ch. 4 L. 7 (pp. 169–171: Constructions 3–5); Jacobs-Geo Ch. 4 L. 6 (p. 166: why 1 and 2 work), standards: TEKS G.5B; TEKS G.5C, prereqs: GE.3.5; GE.1.3; GE.1.5, next: GE.4.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **construction** is a drawing made with only two tools: a **straightedge** (an unmarked ruler, for drawing lines — really line segments) and a **compass** (for drawing circles or parts of circles, called **arcs**). A ruler's marks and a protractor are not allowed.
+A **circle** is the set of all points in a plane that are a fixed distance from a given point in the plane. The fixed distance is its **radius** and the given point is its **center**.
+To **bisect** something means to divide it into two equal parts. The **midpoint** of a segment divides it into two equal segments; an **angle bisector** divides an angle into two equal angles.
+The **perpendicular bisector** of a segment is the line perpendicular to the segment at its midpoint.
+[/box]
+
+[box: Key idea]
+A compass can only do one thing: copy a distance. Every point of an arc is one radius from the center, so each arc hands you a pair of **equal segments**. Join the points you marked and you get triangles whose sides are those equal segments — and SSS (sometimes SAS too) proves that the construction does what it claims.
+(1) **Construction 3. To copy a line segment.** Set the compass to $AB$; from a point $C$ on a line, mark $D$: $CD = AB$.
+(2) **Construction 4. To copy an angle.** One arc of the same radius at each vertex, then copy the distance between the two points where the first arc crosses the sides. Why: SSS.
+(3) **Construction 2. To bisect an angle.** One arc from the vertex, then two equal arcs from where it crosses the sides. Why: SSS.
+(4) **Construction 1. To bisect a line segment.** Equal arcs from both endpoints meet at two points; the line through them is the perpendicular bisector. Why: SSS, then SAS, then Theorem 8.
+**Theorem 8** (Jacobs Ch. 3), used in (4): If the angles in a linear pair are equal, then their sides are perpendicular.
+[/box]
+
+[box gold: Never change the radius in the middle of a step]
+"Draw an arc of the same radius" is what makes two segments equal. To bisect a segment, the radius must be *more than half* of $AB$, or the two arcs never meet.
+[/box]
+
+[box gray: Connections]
+Builds on GE.3.5 SSS Congruence, GE.1.3 Midpoints and Segment Bisectors and GE.1.5 Measuring and Classifying Angles. Leads to GE.5.1 The Perpendicular Bisector Theorem (Construction 6: a perpendicular through any point), GE.5.2 Proving Lines Parallel (Construction 7) and GE.12.1 Perpendicular Bisectors and the Circumcenter.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (copy a segment and an angle — Constructions 3 and 4).** Copy $\angle A$ so that its vertex is $B$ and one side is ray $BC$.
+
+[figure]
+size: 1.9in
+title: Given angle
+point A (0, 0)
+point X (4, 0) [hidden]
+point Y (2.5712, 3.0642) [hidden]
+ray A X
+ray A Y
+arc A radius 2.2 from -8 to 60 [gray]
+point D (2.2, 0)
+point E (1.4141, 1.6853)
+segment D E [dashed]
+[/figure]
+
+[figure]
+size: 2.1in
+title: The copy
+point B (0, 0)
+point C (4.5, 0)
+ray B C
+arc B radius 2.2 from -8 to 62 [gray]
+point F (2.2, 0)
+arc F radius 1.8595 from 100 to 130 [gray]
+point G (1.4141, 1.6853)
+ray B G [red]
+segment F G [dashed]
+[/figure]
+
+- **Arc at the original:** with center $A$, draw an arc crossing the sides at $D$ and $E$.
+- **Same arc at the copy:** with center $B$ and the *same* radius, draw an arc crossing ray $BC$ at $F$ (above $BC$ is where the copy will go).
+- **Copy the opening:** set the compass to $DE$ (Construction 3). With center $F$, draw an arc crossing the first arc at $G$.
+- **Finish:** draw ray $BG$. Then $\angle B = \angle A$.
+- **Check (why it works):** draw $DE$ and $FG$. $AD = BF$ and $AE = BG$ (same radius), $DE = FG$ (copied). So $\triangle ADE \cong \triangle BFG$ by SSS, and $\angle A = \angle B$ because corresponding parts of congruent triangles are equal ✓.
+
+**Example B (bisect an angle — Construction 2).** Bisect $\angle C$.
+
+[figure]
+size: 2.1in
+point C (0, 0)
+point X (5, 0) [hidden]
+point Y (1.7101, 4.6985) [hidden]
+ray C X
+ray C Y
+arc C radius 3 from -8 to 78 [gray]
+point B (3, 0)
+point A (1.0261, 2.8191)
+arc A radius 2.5 from -25 to 10 [gray]
+arc B radius 2.5 from 62 to 95 [gray]
+point D (3.4986, 2.4498)
+ray C D [red]
+segment A D [dashed]
+segment B D [dashed]
+[/figure]
+
+- **Arc from the vertex:** with center $C$, draw an arc crossing the sides at $A$ and $B$.
+- **Two equal arcs:** with centers $A$ and $B$ and one radius, draw arcs inside the angle that cross at $D$.
+- **Finish:** draw ray $CD$; it bisects $\angle C$.
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $CA = CB$. | Radii of the first arc. |
+| 2. $AD = BD$. | The two arcs have the same radius. |
+| 3. $CD = CD$. | Reflexive. |
+| 4. $\triangle ACD \cong \triangle BCD$. | SSS. |
+| 5. $\angle ACD = \angle BCD$. | Corresponding parts of congruent triangles are equal. |
+
+- **Check:** step 5 says ray $CD$ divides $\angle C$ into two equal angles — the definition of bisecting ✓.
+
+**Example C (bisect a segment — Construction 1).** Find the midpoint of $AB$ and the perpendicular bisector.
+
+[figure]
+size: 2.1in
+point A (0, 0)
+point B (6, 0)
+segment A B
+arc A radius 4 from -50 to 50 [gray]
+arc B radius 4 from 130 to 230 [gray]
+point C (3, 2.6458)
+point D (3, -2.6458)
+line C D [red]
+point M (3, 0)
+segment A C [dashed]
+segment B C [dashed]
+segment A D [dashed]
+segment B D [dashed]
+[/figure]
+
+- **Equal arcs from both ends:** with centers $A$ and $B$ and one radius (more than half of $AB$), draw arcs that cross at $C$ and $D$.
+- **Finish:** draw line $CD$, crossing $AB$ at $M$. Then $AM = MB$ and $CD \perp AB$.
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $CA = CB = DA = DB$. | All four are radii of equal arcs. |
+| 2. $CD = CD$. | Reflexive. |
+| 3. $\triangle ACD \cong \triangle BCD$. | SSS. |
+| 4. $\angle ACM = \angle BCM$. | Corresponding parts of congruent triangles are equal. |
+| 5. $CM = CM$. | Reflexive. |
+| 6. $\triangle ACM \cong \triangle BCM$. | SAS (steps 1, 4, 5). |
+| 7. $AM = BM$ and $\angle AMC = \angle BMC$. | Corresponding parts of congruent triangles are equal. |
+| 8. $CD \perp AB$. | Theorem 8: $\angle AMC$ and $\angle BMC$ are an equal linear pair. |
+
+- **Check:** step 7 makes $M$ the midpoint and step 8 makes $CD$ perpendicular — so $CD$ is the perpendicular bisector ✓.
+
+**Example D (chaining constructions: a $45°$ angle).** Construct a $45°$ angle with straightedge and compass.
+
+[figure]
+size: 2.1in
+point P (0, 0)
+point Q (6, 0)
+segment P Q
+point M (3, 0)
+point K (3, 3.2) [hidden]
+ray M K
+right angle QMK
+arc M radius 2 from -8 to 98 [gray]
+point S (5, 0)
+point T (3, 2)
+arc S radius 1.8 from 82 to 112 [gray]
+arc T radius 1.8 from -22 to 8 [gray]
+point U (4.7874, 1.7874)
+ray M U [red]
+[/figure]
+
+- **Make a right angle:** bisect any segment $PQ$ (Construction 1). The bisector meets $PQ$ at $M$ in a right angle.
+- **Bisect it:** use Construction 2 on the right angle at $M$: arc from $M$ (points $S$ and $T$), equal arcs from $S$ and $T$ meeting at $U$, then ray $MU$.
+- **Answer:** $\angle QMU = 45°$.
+- **Check:** a right angle is $90°$ and the bisector halves it: $90° \div 2 = 45°$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Measuring instead of constructing.** Using the ruler's marks or a protractor makes it a drawing, not a construction. Only the compass may copy a length.
+- **Changing the radius between two arcs that must match.** The equal radii are the equal sides in the SSS proof; change one and the proof — and the result — fails.
+- **Too small a radius when bisecting a segment.** Arcs with radius under half of $AB$ do not meet. Open the compass past the middle.
+- **Using the wrong distance to copy an angle.** The distance to copy is between the two points where the arc crosses the sides ($DE$), not from the vertex.
+[/box]
+
+Section 4. **Practice**
+
+Describe each construction in steps, and justify it where asked.
+(a) Given segment $AB$, explain how to construct a segment $CE$ with $CE = 2AB$, and why it works.
+(b) In Example B, a student uses one radius for the arc at $C$ and a different radius for the two arcs from $A$ and $B$. Does the construction still work? Explain using the proof.
+(c) In the copy of an angle (Example A), which three pairs of equal segments prove $\triangle ADE \cong \triangle BFG$, and where does each come from?
+(d) Arcs of radius $2$ are drawn from both ends of a segment $AB$ of length $5$ to bisect it. What goes wrong? What is the smallest whole-number radius that works?
+(e) Construct an equilateral triangle on a given segment $AB$ (Euclid's first construction) and explain why it is equilateral. Then explain how to construct a $30°$ angle.
+(f) Explain how to construct an angle of $135°$.
+(g) A plywood sheet must be cut along a line through the middle of its bottom edge $AB$, at right angles to that edge, and no tape measure is available. Which construction gives the cut line? Explain why the line it gives is perpendicular to $AB$ and through the middle of $AB$.
+
+Answer Key
+
+4. (a) Draw a line and mark $C$ on it. Set the compass to $AB$ and mark $D$ with $CD = AB$; from $D$, in the same direction, mark $E$ with $DE = AB$ (Construction 3 twice). $C$-$D$-$E$, so $CE = CD + DE = AB + AB = 2AB$ (Betweenness of Points Theorem, substitution).
+  (b) Yes. The proof uses only $CA = CB$ (both from the first arc) and $AD = BD$ (the two arcs share a radius). The two radii never have to equal each other, so $\triangle ACD \cong \triangle BCD$ by SSS still holds. (The second radius must be large enough for the arcs to cross.)
+  (c) $AD = BF$ and $AE = BG$: the arcs at $A$ and at $B$ have the same radius. $DE = FG$: the compass was set to $DE$ and the arc drawn from $F$. **Answer:** SSS gives $\triangle ADE \cong \triangle BFG$, so $\angle A = \angle B$.
+  (d) Two circles of radius $2$ centered $5$ apart do not meet, because $2 + 2 = 4 < 5$. The radius must be more than half of $5$, that is more than $2.5$. **Answer:** the arcs never cross; radius $3$ is the smallest whole number that works.
+  (e) Set the compass to $AB$. Draw an arc with center $A$ and one with center $B$; they cross at $C$. Draw $AC$ and $BC$. $AC = AB$ and $BC = AB$ (radii equal to $AB$), so all three sides are equal and the triangle is equilateral; by the corollary to Theorem 9 it is also equiangular. For $30°$: each angle of an equilateral triangle is $60°$ (GE.5.4), so bisect $\angle A$ (Construction 2): $60° \div 2 = 30°$.
+  (f) Construct the perpendicular bisector of a segment $PQ$ at $M$ (Construction 1), then bisect the right angle $\angle QMK$ with ray $MU$ (Construction 2) as in Example D, so $\angle QMU = 45°$. The angle $\angle PMU$ forms a linear pair with it. **Answer:** $\angle PMU = 180° - 45° = 135°$.
+  (g) Construction 1 (bisect a line segment). Equal arcs from $A$ and $B$ meet at $C$ and $D$; line $CD$ is the cut. By SSS, $\triangle ACD \cong \triangle BCD$; then $\angle ACM = \angle BCM$ and SAS gives $\triangle ACM \cong \triangle BCM$, so $AM = BM$ (through the middle) and $\angle AMC = \angle BMC$. These equal angles form a linear pair, so $CD \perp AB$ by Theorem 8.

@@ -1,0 +1,118 @@
+PC.4.7 — Sinusoidal Models
+Precalculus · Unit 4: Trigonometric Functions · Foerster-AT §13-8 · Blitzer-PC §4.5, §4.8 · Stewart-PC §5.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.4.7, map: precalculus, unit: 4, title: Sinusoidal Models, sources: Foerster-AT §13-8 (pp. 756–758); Blitzer-PC §4.5 (pp. 592–595: modeling periodic behavior); Blitzer-PC §4.8 (pp. 633–636: simple harmonic motion); Stewart-PC §5.6 (pp. 458–460); Larson-PWL §4.8, standards: AP Precalculus 3.7 Sinusoidal Function Context and Data Modeling, prereqs: PC.4.6, next: PC.4.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A quantity **varies sinusoidally** when its graph against time is a sinusoid $y = a\cos\big(b(t - h)\big) + k$ or $y = a\sin\big(b(t - h)\big) + k$ (PC.4.6). Writing such an equation for a real situation, then using it to predict, is building a **mathematical model** (Foerster).
+
+An object is in **simple harmonic motion** if its displacement $d$ from a rest position at time $t$ is $d = a\cos\omega t$ or $d = a\sin\omega t$ with $\omega > 0$ (Blitzer, Stewart). The rest position is the **equilibrium**; $|a|$ is the maximum displacement; the period is $\frac{2\pi}{\omega}$; and the **frequency** $\frac{\omega}{2\pi}$ is the number of cycles per unit of time — the reciprocal of the period.
+
+**Sinusoidal regression** (a calculator's SinReg) fits $y = A\sin(Bx + C) + D$ to data; Blitzer notes it needs at least four data points.
+[/box]
+
+[box: Key idea]
+The four constants come straight out of the situation. Foerster's advice: sketch the graph first, then read the constants off the sketch.
+(1) **Input and output.** Decide what $t$ measures and from when (seconds since boarding, hours after midnight, month number).
+(2) **Midline and amplitude.** From the highest and lowest values: $k = \frac{\max + \min}{2}$ and $|a| = \frac{\max - \min}{2}$. For a wheel, $k$ is the height of the center and $|a|$ is the radius.
+(3) **Period, then $b$.** The time for one full cycle, then $b = \frac{2\pi}{\text{period}}$. A wheel turning $n$ revolutions per minute has period $\frac{1}{n}$ minute, that is $\frac{60}{n}$ seconds.
+(4) **Starting point.** Use $+\cos$ with $h$ at a known maximum, $-\cos$ with $h$ at a known minimum (a rider boarding at the bottom), or $+\sin$ with $h$ where the quantity crosses the midline on its way up.
+(5) **Check and predict.** Test the equation at a second known point, then evaluate it — in radian mode — at the input you want.
+
+**Simple harmonic motion** is the case $k = 0$, $h = 0$: use $d = a\cos\omega t$ when the object starts at its greatest displacement (released from a pulled position) and $d = a\sin\omega t$ when it starts at equilibrium.
+
+**From data**, estimate the maximum, minimum and period from the table (or run a regression), build the model the same way, and compare model values with the data.
+[/box]
+
+[box gold: Revolutions per minute is not the period]
+$6$ revolutions per minute means one revolution every $\frac{60}{6} = 10$ seconds: period $10$, $b = \frac{2\pi}{10} = \frac{\pi}{5}$ — not $b = 6$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.4.6 Sinusoidal Transformations (reading and writing $a$, $b$, $h$, $k$). Leads to PC.4.10 Inverse Trigonometric Functions, which answer "*when* does the model reach this value?" for any value, and to PC.5.3 Solving Basic Trigonometric Equations and Inequalities.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a Ferris wheel, boarding at the bottom).** A Ferris wheel $60$ m in diameter has its center $34$ m above the ground and turns once every $12$ minutes. A rider boards at the bottom at $t = 0$. Model the rider's height $h$ (m) after $t$ minutes, find $h(2)$ and $h(5)$, and find the first time the rider is $49$ m up.
+- **Constants:** center $k = 34$; radius $30$, so the amplitude is $30$; period $12$, so $b = \frac{2\pi}{12} = \frac{\pi}{6}$. The rider starts at a *minimum*, so use $-\cos$ with $h = 0$.
+- **Model:** $h(t) = 34 - 30\cos\dfrac{\pi t}{6}$
+- **Predict:** $h(2) = 34 - 30\cos\frac{\pi}{3} = 34 - 15 = 19$ m; $h(5) = 34 - 30\cos\frac{5\pi}{6} = 34 + 15\sqrt{3} \approx 60.0$ m.
+- **When is $h = 49$?** $34 - 30\cos\frac{\pi t}{6} = 49$ gives $\cos\frac{\pi t}{6} = -\frac{1}{2}$; the first such angle on the unit circle is $\frac{2\pi}{3}$, so $\frac{\pi t}{6} = \frac{2\pi}{3}$ and $t = 4$ minutes.
+- **Check:** $h(0) = 34 - 30 = 4$ m (the bottom) and $h(6) = 34 + 30 = 64$ m (the top, half a turn later) ✓
+
+**Example B (tides from a high and a low).** At a harbor, high tide of $11.2$ ft occurs at 2:00 a.m. and the next low tide, $3.6$ ft, at 8:15 a.m. Model the depth $D$ (ft) $t$ hours after midnight; predict the depth at noon and the time of the next high tide.
+- **Midline and amplitude:** $k = \frac{11.2 + 3.6}{2} = 7.4$; amplitude $11.2 - 7.4 = 3.8$.
+- **Period:** high to low is half a cycle: $8.25 - 2 = 6.25$ h, so the period is $12.5$ h and $b = \frac{2\pi}{12.5} = \frac{4\pi}{25}$.
+- **Model:** a maximum at $t = 2$, so $D(t) = 7.4 + 3.8\cos\left(\dfrac{4\pi}{25}(t - 2)\right)$.
+- **Predict:** $D(12) = 7.4 + 3.8\cos\frac{8\pi}{5} \approx 7.4 + 3.8(0.309) \approx 8.6$ ft. The next high tide is one period after 2:00 a.m.: $t = 14.5$, at 2:30 p.m.
+- **Check:** $D(8.25) = 7.4 + 3.8\cos\pi = 3.6$ ft, the low tide ✓
+
+**Example C (simple harmonic motion).** A weight on a spring is pulled $5$ cm *below* its rest position and released; it makes $3$ complete oscillations per second. Taking up as positive, write $d(t)$ and find the weight's position at $t = 0.1$ s.
+- **Which function:** the weight starts at its greatest displacement, so $d = a\cos\omega t$; it starts below rest, so $a = -5$.
+- **$\omega$ from the frequency:** frequency $3 = \frac{\omega}{2\pi}$, so $\omega = 6\pi$ (period $\frac{1}{3}$ s).
+- **Model:** $d(t) = -5\cos 6\pi t$
+- **Predict:** $d(0.1) = -5\cos 0.6\pi \approx -5(-0.309) \approx 1.55$ cm — already above the rest position.
+- **Check:** $d(0) = -5$ ✓ and half a period later $d\left(\frac{1}{6}\right) = -5\cos\pi = 5$, the top of the motion ✓
+
+**Example D (a model from data).** Average daily high temperatures in a Texas city, by month ($m = 1$ is January):
+
+| Month $m$ | $1$ | $3$ | $5$ | $7$ | $9$ | $11$ |
+| High (°F) | $62$ | $71$ | $87$ | $96$ | $88$ | $70$ |
+
+- **Constants from the table:** highest $96$ (July), lowest $62$ (January): $k = 79$, amplitude $17$. The pattern repeats yearly: period $12$, $b = \frac{\pi}{6}$. Maximum at $m = 7$.
+- **Model:** $T(m) = 79 + 17\cos\left(\dfrac{\pi}{6}(m - 7)\right)$
+- **Predict August:** $T(8) = 79 + 17\cos\frac{\pi}{6} \approx 79 + 14.7 = 93.7$°F.
+- **Check against the data:** $T(9) = 79 + 17\cos\frac{\pi}{3} = 87.5$ (data $88$) and $T(3) = 79 + 17\cos\left(-\frac{2\pi}{3}\right) = 70.5$ (data $71$) — off by half a degree, a good fit. A calculator's sinusoidal regression gives nearly the same curve.
+
+[graph]
+x: 0 to 13
+y: 55 to 100
+xstep: 1
+ystep: 5
+size: 3.2in
+xlabel: Month
+ylabel: High in F
+points (1, 62) (3, 71) (5, 87) (7, 96) (9, 88) (11, 70)
+y = 79 + 17cos(pi/6 (x - 7)) [label: $T$]
+[/graph]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the rpm as $b$.** Convert to a period first (gold box); $b = \frac{2\pi}{\text{period}}$.
+- **Treating high-to-low as a full period.** High tide to the next low tide is half a cycle (Example B).
+- **The wrong starting function.** A rider boarding at the bottom starts at a minimum: $-\cos$, not $\sin$ and not $+\cos$.
+- **Degree mode.** $\cos\frac{8\pi}{5}$ means radians; in degree mode the prediction is wrong.
+- **Forgetting where $t$ starts.** If $t$ is hours after midnight, noon is $t = 12$; if after 6 a.m., noon is $t = 6$.
+- **Trusting the model too far.** A model assumes the pattern repeats exactly; real tides and temperatures drift, so long-range predictions are rough.
+[/box]
+
+Section 4. **Practice**
+
+Use radian mode; round predictions to the nearest tenth.
+(a) A water wheel of radius $4$ ft has its center $1.5$ ft above the water and turns at $5$ revolutions per minute. A paddle is at its highest point at $t = 3$ s. Model the paddle's height $h$ above the water after $t$ seconds, and find $h(7)$. Is the paddle under water then?
+(b) In a northern city the longest day, on day $172$ of the year, has $14.1$ hours of daylight, and the shortest, half a year later, has $10.2$ hours. Model the hours of daylight $L(t)$ on day $t$ (period $365$ days), and predict $L(80)$.
+(c) A buoy bobs up and down. It takes $2.5$ s to go from its highest point to its lowest point, $3$ ft lower. At $t = 0$ it is at its highest point. Write $d(t)$, its displacement from equilibrium, give the frequency, and find $d(4)$.
+(d) A tuning-fork prong vibrates $440$ times per second with amplitude $0.2$ mm, starting at equilibrium and moving in the positive direction. Write $d(t)$ and give its period.
+(e) A spring's length $L$ (cm) is measured every $0.25$ s. Write a model for $L(t)$ and predict $L(2.6)$.
+
+| $t$ (s) | $0$ | $0.25$ | $0.5$ | $0.75$ | $1$ | $1.25$ | $1.5$ |
+| $L$ (cm) | $18$ | $21$ | $24$ | $21$ | $18$ | $21$ | $24$ |
+
+(f) For the Ferris wheel of Example A, find every time in the first $12$ minutes when the rider is $19$ m above the ground, and every time when the rider is $49$ m up.
+(g) The average monthly temperature in a town is modeled by $T(m) = 68 + 22\sin\left(\frac{\pi}{6}(m - 4)\right)$, $m = 1$ for January. Find the warmest and coldest average temperatures and the months they occur.
+(h) A child on a swing stops pumping, and each swing is a little lower than the one before. Is a sinusoidal model of the swing's height a good long-term model? Explain in one sentence.
+
+Answer Key
+
+4. (a) Period $\frac{60}{5} = 12$ s, $b = \frac{\pi}{6}$; maximum at $t = 3$: $h(t) = 1.5 + 4\cos\left(\frac{\pi}{6}(t - 3)\right)$. $h(7) = 1.5 + 4\cos\frac{2\pi}{3} = 1.5 - 2 = -0.5$ ft. **Answer:** yes — $0.5$ ft under the water.
+  (b) $k = \frac{14.1 + 10.2}{2} = 12.15$, amplitude $1.95$, $b = \frac{2\pi}{365}$, maximum at $t = 172$: $L(t) = 12.15 + 1.95\cos\left(\frac{2\pi}{365}(t - 172)\right)$. $L(80) = 12.15 + 1.95\cos\left(\frac{2\pi}{365}(-92)\right) \approx 12.15 + 1.95(-0.013) \approx 12.1$ hours (near the equinox, about $12$ hours ✓).
+  (c) Amplitude $\frac{3}{2} = 1.5$ ft; high to low is half a period, so the period is $5$ s and $\omega = \frac{2\pi}{5}$. $d(t) = 1.5\cos\frac{2\pi t}{5}$; frequency $\frac{1}{5} = 0.2$ cycles per second. $d(4) = 1.5\cos\frac{8\pi}{5} \approx 1.5(0.309) \approx 0.5$ ft.
+  (d) Starts at equilibrium moving up: $d = a\sin\omega t$ with $a = 0.2$ and $\omega = 2\pi(440) = 880\pi$. $d(t) = 0.2\sin 880\pi t$; period $\frac{1}{440}$ s.
+  (e) Minimum $18$ at $t = 0$, maximum $24$ at $t = 0.5$: $k = 21$, amplitude $3$, period $1$ s, $b = 2\pi$; starts at a minimum. **Answer:** $L(t) = 21 - 3\cos 2\pi t$, and $L(2.6) = 21 - 3\cos 5.2\pi = 21 - 3\cos 1.2\pi \approx 21 - 3(-0.809) \approx 23.4$ cm.
+  (f) $19$ m: $34 - 30\cos\frac{\pi t}{6} = 19$ gives $\cos\frac{\pi t}{6} = \frac{1}{2}$, so $\frac{\pi t}{6} = \frac{\pi}{3}$ or $\frac{5\pi}{3}$: $t = 2$ and $t = 10$ min. $49$ m: $\cos\frac{\pi t}{6} = -\frac{1}{2}$, so $\frac{\pi t}{6} = \frac{2\pi}{3}$ or $\frac{4\pi}{3}$: $t = 4$ and $t = 8$ min.
+  (g) Amplitude $22$, midline $68$: warmest $90$°F when $\frac{\pi}{6}(m - 4) = \frac{\pi}{2}$, $m = 7$ (July); coldest $46$°F when $\frac{\pi}{6}(m - 4) = \frac{3\pi}{2}$, $m = 13$, which is $m = 1$ a year later (January).
+  (h) No — the swings shrink, so the motion is not periodic; a sinusoid with a fixed amplitude fits only a few swings (Blitzer's *diminishing motion* needs an amplitude that decreases with time).

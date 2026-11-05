@@ -1,0 +1,120 @@
+CA.7.1 — Writing and Verifying Differential Equations
+Calculus AB · Unit 7: Differential Equations · Demana-Calc §7.1 · Stewart-ET §9.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.7.1, map: calculus-ab, unit: 7, title: Writing and Verifying Differential Equations, sources: Demana-Calc §7.1 (pp. 325–326); Stewart-ET §9.1 (pp. 606–610), standards: AP Calculus AB CED 7.1 Modeling Situations with Differential Equations; AP Calculus AB CED 7.2 Verifying Solutions for Differential Equations, prereqs: CA.4.1; CA.3.7, next: CA.7.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+- A **differential equation** is an equation involving a derivative of an unknown function (Demana's definition). Examples: $\dfrac{dP}{dt} = 0.3P$ and $y'' + 4y = 0$.
+- The **order** of a differential equation is the order of the highest derivative in it: $\dfrac{dP}{dt} = 0.3P$ is first order, $y'' + 4y = 0$ is second order.
+- The **independent variable** is the input (often time $t$); the **dependent variable** is the unknown function ($y$, $P$, $T$, …).
+- A function $f$ is a **solution** of a differential equation if the equation is true when $y = f(x)$ and its derivatives are substituted, for all $x$ in some interval (Stewart).
+- The **general solution** is the whole family of solutions; it contains an arbitrary constant $C$.
+- An **initial condition** gives the function's value at one point, $y(x_0) = y_0$. A differential equation together with an initial condition is an **initial value problem**, and the one solution that meets the condition is the **particular solution** (Demana).
+- A constant solution (a horizontal line) is an **equilibrium solution** (Stewart).
+- "$Q$ is **proportional to** $x$" means $Q = kx$ for some constant $k$, the **proportionality constant**; "$Q$ is **inversely proportional to** $x$" means $Q = \dfrac{k}{x}$.
+[/box]
+
+[box: Key idea]
+A derivative is a rate of change, so a sentence about how fast a quantity changes is an equation about its derivative. Read the sentence in two halves: *the rate of change of $Q$* becomes $\dfrac{dQ}{dt}$, and *is proportional to (something)* becomes $= k\cdot$(something).
+**Writing a differential equation from words:**
+(1) Name the independent variable (usually $t$) and the dependent variable, with units.
+(2) Write the rate as a derivative, $\dfrac{dQ}{dt}$.
+(3) Translate the rest: *proportional to* $\to k(\ )$; *inversely proportional to* $\to \dfrac{k}{(\ )}$; *the difference between $M$ and $Q$* $\to (M - Q)$; *the product of* $\to$ multiply.
+(4) Fix the sign: if the quantity decreases, its rate is negative — write $-k$ with $k > 0$ (or say $k < 0$).
+**Verifying that a function is a solution:**
+(5) Differentiate the function as many times as the order requires.
+(6) Substitute $y$, $y'$, $y''$, … into the left side and the right side separately, and simplify each.
+(7) If the two sides are equal for every $x$ in an interval, the function is a solution; if they differ, it is not. For an initial value problem, also check the initial condition.
+When the equation gives the derivative outright, $\dfrac{dy}{dx} = f(x)$ (Demana calls it *exact*), the general solution is every antiderivative: $\dfrac{dy}{dx} = \cos x$ has general solution $y = \sin x + C$.
+[/box]
+
+[box gold: The rate is the derivative, not the quantity]
+"The rate of change of $P$ is proportional to $P$" is $\dfrac{dP}{dt} = kP$. Writing $P = kP$ or $P = kt$ describes the amount, not how fast it changes.
+[/box]
+
+[box gray: Connections]
+Builds on CA.4.1 Interpreting the Derivative in Context (a derivative is a rate, with units) and CA.3.7 Higher-Order Derivatives ($y''$ in second-order equations).
+Leads to CA.7.2 Slope Fields, where a differential equation is drawn as a field of slopes; CA.7.4 and CA.7.5, which *find* solutions by separation of variables; and CA.7.6 Exponential Growth and Decay Models ($\dfrac{dy}{dt} = ky$).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (from words to an equation).** Write a differential equation for each statement; $t$ is time in minutes.
+- **Statement 1:** the depth $h$ of water in a draining tank decreases at a rate proportional to the square root of the depth.
+- **Translate:** the rate is $\dfrac{dh}{dt}$; "proportional to the square root of the depth" is $k\sqrt{h}$. The depth decreases, so the rate is negative:
+  $$\frac{dh}{dt} = -k\sqrt{h}, \qquad k > 0$$
+- **Statement 2:** in a town of $8000$ people, the number $N$ who have heard a rumor grows at a rate proportional to the number who have not yet heard it.
+- **Translate:** the people who have not heard it number $8000 - N$, and $N$ grows, so
+  $$\frac{dN}{dt} = k(8000 - N), \qquad k > 0$$
+- **Check (does the equation tell the story?):** when $h = 0$ the first rate is $0$ — an empty tank stays empty ✓. When $N$ is near $8000$, $8000 - N$ is near $0$, so the rumor's spread slows as almost everyone has heard it ✓.
+
+**Example B (is it a solution? one yes, one no).** Determine whether $y = x^3 - \dfrac{2}{x}$ is a solution of (1) $xy' + y = 4x^3$ and (2) $y'' = 6x$.
+- **Differentiate:** $y' = 3x^2 + \dfrac{2}{x^2}$ and $y'' = 6x - \dfrac{4}{x^3}$.
+- **Equation 1, left side:**
+  $$x\left(3x^2 + \frac{2}{x^2}\right) + \left(x^3 - \frac{2}{x}\right) = 3x^3 + \frac{2}{x} + x^3 - \frac{2}{x} = 4x^3$$
+- **Compare:** the left side equals the right side $4x^3$ for every $x \ne 0$, so $y$ is a solution of equation 1 (on any interval that avoids $0$).
+- **Equation 2:** $y'' = 6x - \dfrac{4}{x^3}$, which is not $6x$; at $x = 1$ the left side is $2$ and the right side is $6$. So $y$ is **not** a solution of equation 2.
+- **Check:** one $x$-value where the sides differ is enough to say "not a solution", but "is a solution" needs the algebra to hold for all $x$ — as it did in equation 1.
+
+**Example C (a family of solutions and one particular solution).** Show that every function $y = Ce^{3t} + 2$ is a solution of $\dfrac{dy}{dt} = 3y - 6$. Then find the particular solution with $y(0) = 5$ and the equilibrium solution.
+- **Left side:** $\dfrac{dy}{dt} = 3Ce^{3t}$.
+- **Right side:** $3\left(Ce^{3t} + 2\right) - 6 = 3Ce^{3t} + 6 - 6 = 3Ce^{3t}$. The sides agree for every $C$ and every $t$ ✓ — the family is a general solution.
+- **Initial condition:** $y(0) = Ce^{0} + 2 = C + 2 = 5$, so $C = 3$. The particular solution is $y = 3e^{3t} + 2$.
+- **Equilibrium solution:** $C = 0$ gives the constant $y = 2$. Check: its derivative is $0$, and $3(2) - 6 = 0$ ✓.
+- **Picture:** each choice of $C$ gives one curve of the family; the initial condition picks the curve through $(0, 5)$.
+
+[graph]
+x: -1.5 to 0.75
+y: -3 to 9
+xstep: 0.5
+ystep: 2
+xlabel: $t$
+size: medium
+y = 3e^(3x) + 2 [red]
+y = e^(3x) + 2 [navy]
+y = 2 [gray, dashed]
+y = -e^(3x) + 2 [green]
+point (0, 5)
+text (-0.32, 7) $C = 3$ [red]
+text (0.6, 5) $C = 1$ [navy]
+text (0.6, 2.7) $C = 0$ [gray]
+text (0.63, -1.3) $C = -1$ [green]
+[/graph]
+
+- **Check:** $y(0) = 3 + 2 = 5$ ✓, and $\dfrac{dy}{dt} = 9e^{3t} = 3\left(3e^{3t} + 2\right) - 6$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Writing the amount instead of the rate.** "The rate of change of $P$ is proportional to $P$" is $\dfrac{dP}{dt} = kP$ — the derivative goes on the left.
+- **Losing the sign.** A decreasing quantity has a negative rate. Write $\dfrac{dh}{dt} = -k\sqrt{h}$ with $k > 0$, or state that $k < 0$.
+- **Dropping parentheses in a difference.** "Proportional to the number who have not heard" is $k(8000 - N)$, not $8000k - N$.
+- **Checking one point and calling it a solution.** Agreement at $x = 1$ proves nothing; the two sides must be equal as functions. (One point where they differ *does* prove "not a solution".)
+- **Forgetting the initial condition.** A particular solution must satisfy the differential equation *and* pass through the given point — check both.
+[/box]
+
+Section 4. **Practice**
+
+Write a differential equation for (a)–(c) (say the sign of the constant); answer (d)–(h) as asked.
+(a) The height $h$ of a growing sunflower increases at a rate inversely proportional to its height.
+(b) A coasting cart slows down at a rate proportional to the square of its speed $v$.
+(c) A pie at $350$°F is set in a $70$°F kitchen. Its temperature $T$ changes at a rate proportional to the difference between the kitchen temperature and $T$.
+(d) Is $y = e^{-2x} + 3x$ a solution of $y' + 2y = 6x + 3$?
+(e) Is $y = \cos(2x)$ a solution of $y'' + 2y = 0$? Is it a solution of $y'' + 4y = 0$?
+(f) Show that every function $y = Cx^3$ is a solution of $xy' = 3y$. Then find the particular solution with $y(2) = 4$.
+(g) Find the general solution of $\dfrac{dy}{dx} = 4x^3 + e^x$ and the particular solution with $y(0) = 6$.
+(h) A culture is modeled by $\dfrac{dP}{dt} = 0.4P$ ($P$ in thousands of cells, $t$ in hours). Which of these are solutions? Which one describes a culture that starts with $250$ thousand cells?
+  I. $P = e^{0.4t}$ $\qquad$ II. $P = 0.4e^{t}$ $\qquad$ III. $P = 250e^{0.4t}$ $\qquad$ IV. $P = e^{0.4t} + 5$
+
+Answer Key
+
+4. (a) The rate is $\dfrac{dh}{dt}$, and "inversely proportional to $h$" is $\dfrac{k}{h}$; the height increases, so the rate is positive. **Answer:** $\dfrac{dh}{dt} = \dfrac{k}{h}$ with $k > 0$
+  (b) The speed decreases, so the rate is negative. **Answer:** $\dfrac{dv}{dt} = -kv^2$ with $k > 0$
+  (c) "The difference between the kitchen temperature and $T$" is $70 - T$. **Answer:** $\dfrac{dT}{dt} = k(70 - T)$ with $k > 0$. Check: while $T > 70$ the right side is negative, so the pie cools ✓
+  (d) $y' = -2e^{-2x} + 3$, so $y' + 2y = -2e^{-2x} + 3 + 2e^{-2x} + 6x = 6x + 3$, the right side for every $x$. **Answer:** yes, it is a solution.
+  (e) $y'' = -4\cos(2x)$. Then $y'' + 2y = -4\cos(2x) + 2\cos(2x) = -2\cos(2x)$, which is not $0$ (at $x = 0$ it is $-2$): not a solution. And $y'' + 4y = -4\cos(2x) + 4\cos(2x) = 0$: a solution. **Answer:** no; yes
+  (f) $y' = 3Cx^2$, so $xy' = 3Cx^3 = 3(Cx^3) = 3y$ for every $C$ ✓. Initial condition: $C(2)^3 = 8C = 4$, so $C = \dfrac{1}{2}$. **Answer:** $y = \dfrac{1}{2}x^3$
+  (g) Antidifferentiate: $y = x^4 + e^x + C$. Then $y(0) = 0 + 1 + C = 6$, so $C = 5$. **Answer:** general $y = x^4 + e^x + C$; particular $y = x^4 + e^x + 5$
+  (h) I: $P' = 0.4e^{0.4t} = 0.4P$ ✓. II: $P' = 0.4e^t$ but $0.4P = 0.16e^t$ ✗. III: $P' = 100e^{0.4t} = 0.4(250e^{0.4t})$ ✓. IV: $P' = 0.4e^{0.4t}$ but $0.4P = 0.4e^{0.4t} + 2$ ✗. III has $P(0) = 250$. **Answer:** I and III are solutions; III starts at $250$ thousand cells.

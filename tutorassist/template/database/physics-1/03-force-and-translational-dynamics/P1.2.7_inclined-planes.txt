@@ -1,0 +1,119 @@
+P1.2.7 — Inclined Planes
+AP Physics 1 · Unit 3: Force and Translational Dynamics · no textbook section (AP CED 2.5)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.2.7, map: physics-1, unit: 3, title: Inclined Planes, sources: none uploaded; CED 2.5, standards: AP Physics 1 CED 2.5 Newton's Second Law, prereqs: P1.2.5, next: P1.2.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **inclined plane** (ramp) is a flat surface tilted at an angle $\theta$ above the horizontal. \\
+**Tilted axes** put $+x$ parallel to the slope and $+y$ perpendicular to it, out of the surface. \\
+The **parallel component of gravity**, $mg\sin\theta$, points down the slope. \\
+The **perpendicular component of gravity**, $mg\cos\theta$, points into the slope. \\
+A **frictionless** surface exerts only a normal force. (Friction on ramps is P1.2.10.)
+[/box]
+
+[box: Key idea]
+On a ramp an object can only accelerate along the slope. With horizontal and vertical axes, both components of $\vec a$ would be nonzero and every equation would mix them. Tilting the axes along the slope makes $a_y = 0$ and puts $F_N$ on an axis — only gravity needs splitting. The ramp angle reappears between $\vec F_g$ and the $-y$ axis, because $\vec F_g$ is perpendicular to the ground and $F_N$ is perpendicular to the ramp.
+(1) Draw the free-body diagram: $F_g$ straight down, $F_N$ perpendicular to the slope, plus any rope or push.
+(2) Choose $+x$ along the slope (in the direction of the acceleration) and $+y$ perpendicular to it.
+(3) Replace $F_g$ by its components: $mg\sin\theta$ down the slope and $mg\cos\theta$ into the slope.
+(4) Perpendicular: $\sum F_y = 0$. If nothing else pushes across the slope, $F_N = mg\cos\theta$.
+(5) Parallel: $\sum F_x = ma$ (or $= 0$ when the object is held still).
+For a frictionless ramp with no other forces:
+$$a = g\sin\theta \qquad\qquad F_N = mg\cos\theta$$
+[/box]
+
+[box gold: Sine slides, cosine presses — test with $\theta \to 0$]
+On flat ground the down-slope pull must vanish and the normal force must become $mg$. Since $\sin 0^\circ = 0$ and $\cos 0^\circ = 1$, the parallel part is $mg\sin\theta$ and the perpendicular part is $mg\cos\theta$. At $\theta = 90^\circ$ (a vertical wall) they swap: free fall, $a = g$, and $F_N = 0$.
+[/box]
+
+[box gray: Connections]
+Builds on P1.2.5 Newton's Second Law (and the components of P1.1.7 Vector Components and Vector Addition).
+Leads to P1.2.10 Kinetic and Static Friction (friction on ramps), P1.2.13 Circular Motion Applications (banked curves, where the axes are *not* tilted), P1.3.5 Conservation of Mechanical Energy and P1.6.5 Rolling.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (sliding down a frictionless ramp).** A $3.0$ kg block is released from rest on a frictionless $25^\circ$ ramp. Find its acceleration, the normal force, and its speed after it slides $2.0$ m.
+
+[diagram]
+size: 2.6in
+incline angle 25 base 6
+block A on incline at 0.45 [label: $m$]
+force on A down length 1.6 label $F_g$ [components: $mg\sin\theta$ | $mg\cos\theta$, angle: $\theta$]
+force on A normal to incline length 1.45 label $F_N$ [from surface]
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.6in
+incline angle 25 base 6
+block A on incline at 0.45 [nolabel]
+force on A down length 1.6 label $F_g$
+force on A normal to incline length 1.45 label $F_N$
+axes on A along incline length 1.5
+[/diagram]
+
+- **Components of gravity:** $mg\sin 25^\circ = (29.4)(0.4226) = 12.42$ N down the slope; $mg\cos 25^\circ = (29.4)(0.9063) = 26.6$ N into the slope.
+- **Perpendicular ($a_y = 0$):** $F_N = 26.6$ N.
+- **Parallel:** $12.42 = (3.0)a$, so $a = 4.14$ m/s² down the slope — the same as $g\sin 25^\circ$.
+- **Motion:** $v^2 = v_0^2 + 2a\Delta x = 0 + 2(4.14)(2.0)$, so $v = 4.07$ m/s.
+- **Check:** $0 < a < g$ and $F_N < mg$, as a ramp between flat and vertical should give ✓; the mass cancelled, so any block would do the same ✓.
+
+**Example B (held by a rope).** A $20$ kg crate is held at rest on a frictionless $30^\circ$ ramp by a rope parallel to the ramp. Find the tension and the normal force.
+- **Parallel (equilibrium):** $F_T - mg\sin 30^\circ = 0$, so $F_T = (196)(0.500) = 98.0$ N up the slope.
+- **Perpendicular:** $F_N = mg\cos 30^\circ = (196)(0.866) = 170$ N.
+- **Check:** the rope and the ramp together must cancel the weight: $\sqrt{98.0^2 + 169.7^2} = 196$ N $= mg$ ✓.
+
+**Example C (a horizontal push — the normal force changes).** A $5.0$ kg block is held at rest on a frictionless $30^\circ$ ramp by a horizontal push $F$. Find $F$ and the normal force.
+
+[diagram]
+fbd: on
+size: 1.7in
+incline angle 30 base 6
+block A on incline at 0.45 [nolabel]
+force on A down length 1.385 label $F_g$
+force on A normal to incline length 1.6 label $F_N$
+force on A right length 0.8 label $F$
+axes on A along incline length 1.5
+[/diagram]
+
+- **Components of the push:** $F\cos 30^\circ$ up the slope and $F\sin 30^\circ$ *into* the slope.
+- **Parallel:** $F\cos 30^\circ - mg\sin 30^\circ = 0$, so $F = mg\tan 30^\circ = (49.0)(0.5774) = 28.3$ N.
+- **Perpendicular:** $F_N - mg\cos 30^\circ - F\sin 30^\circ = 0$, so $F_N = 42.44 + 14.15 = 56.6$ N.
+- **Answer:** $F = 28.3$ N and $F_N = 56.6$ N — more than $mg\cos\theta = 42.4$ N, because the push presses the block into the ramp.
+- **Check with horizontal and vertical axes:** vertical, $F_N\cos 30^\circ = mg$ gives $F_N = 49.0/0.866 = 56.6$ N ✓; horizontal, $F = F_N\sin 30^\circ = 28.3$ N ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Swapping sine and cosine.** Use the $\theta \to 0$ test: the down-slope component must vanish on flat ground.
+- **Writing $F_N = mg$ on a ramp.** The ramp supports only the perpendicular part, $mg\cos\theta$ — and even that changes when a push or rope has a perpendicular component.
+- **Tilting $F_g$ with the axes.** Gravity always points straight down; only the axes tilt. Resolve $F_g$, not $F_N$.
+- **Measuring the angle from the wrong line.** $\theta$ is between the ramp and the horizontal. If you are given the angle from the vertical, convert first.
+- **Thinking heavier blocks slide faster.** On a frictionless ramp $a = g\sin\theta$ — mass cancels.
+[/box]
+
+Section 4. **Practice**
+
+Ramps are frictionless unless stated otherwise. Use $g = 9.8$ m/s² and tilted axes.
+(a) A $4.0$ kg box slides down a $35^\circ$ ramp. Find its acceleration and the normal force on it.
+(b) A $1200$ kg car is parked on a $12^\circ$ hill. How large a force parallel to the road must the road's static friction supply to hold it? Find the normal force too.
+(c) A $15$ kg crate is pushed up a $20^\circ$ ramp by an $80$ N force parallel to the ramp. Find its acceleration.
+(d) A block released on a ramp accelerates at $3.0$ m/s². Find the ramp's angle.
+(e) A puck is given a speed of $6.0$ m/s up a $10^\circ$ incline. How far up the incline does it slide before stopping?
+(f) On a frictionless ramp, what happens to a block's acceleration and to the normal force if the block's mass is doubled? If instead the angle is increased from $30^\circ$ to $60^\circ$, by what factor does the acceleration change?
+(g) Two blocks of different mass are given the same speed up the same frictionless ramp. Which one slides farther up the ramp before stopping? Justify your answer.
+(h) An $8.0$ kg block is held at rest on a $40^\circ$ ramp by a horizontal push. Find the push and the normal force.
+
+Answer Key
+
+4. (a) $a = g\sin 35^\circ = (9.8)(0.5736) = 5.62$ m/s² down the slope. $F_N = mg\cos 35^\circ = (39.2)(0.8192) = 32.1$ N.
+  (b) Parallel balance: friction $= mg\sin 12^\circ = (11{,}760)(0.2079) = 2.45 \times 10^3$ N, up the slope. $F_N = mg\cos 12^\circ = (11{,}760)(0.9781) = 1.15 \times 10^4$ N.
+  (c) $mg\sin 20^\circ = (147)(0.3420) = 50.3$ N down the slope. $a = \dfrac{80 - 50.3}{15} = 1.98$ m/s² up the ramp.
+  (d) $a = g\sin\theta$, so $\sin\theta = \dfrac{3.0}{9.8} = 0.306$ and $\theta = 17.8^\circ$.
+  (e) Going up, the acceleration is $g\sin 10^\circ = 1.70$ m/s² down the slope. $0 = 6.0^2 - 2(1.70)\Delta x$ gives $\Delta x = \dfrac{36}{3.40} = 10.6$ m.
+  (f) $a = g\sin\theta$ does not depend on $m$, so the acceleration is unchanged, while $F_N = mg\cos\theta$ is proportional to $m$ and doubles. From $30^\circ$ to $60^\circ$: $\dfrac{\sin 60^\circ}{\sin 30^\circ} = \dfrac{0.866}{0.500} = 1.73$. **Answer:** $a$ grows by a factor of $1.73$.
+  (g) **Claim:** they slide the same distance. **Evidence:** both start with the same speed on the same slope, and only $F_g$ and $F_N$ act on each. **Reasoning:** for each block $\sum F_x = -mg\sin\theta = ma$, so $a = -g\sin\theta$ — the mass cancels, and both slow down at the same rate. From $0 = v_0^2 - 2g\sin\theta\,\Delta x$, each travels $\Delta x = \dfrac{v_0^2}{2g\sin\theta}$ before stopping, which does not depend on $m$.
+  (h) Parallel: $F\cos 40^\circ = mg\sin 40^\circ$, so $F = mg\tan 40^\circ = (78.4)(0.8391) = 65.8$ N. Perpendicular: $F_N = mg\cos 40^\circ + F\sin 40^\circ = 60.1 + 42.3 = 102$ N.

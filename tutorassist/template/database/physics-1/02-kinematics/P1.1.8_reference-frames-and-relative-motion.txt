@@ -1,0 +1,111 @@
+P1.1.8 — Reference Frames and Relative Motion
+AP Physics 1 · Unit 2: Kinematics · no uploaded textbook (AP CED 1.4)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.1.8, map: physics-1, unit: 2, title: Reference Frames and Relative Motion, sources: none uploaded; CED 1.4, standards: AP Physics 1 CED 1.4 Reference Frames and Relative Motion, prereqs: P1.1.2; P1.1.7, next: P1.1.9, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **reference frame** is the point of view of an **observer**, together with a coordinate system that moves along with that observer. A person standing on the ground uses the **ground frame**; a passenger uses the train's frame.
+
+The **relative velocity** of A with respect to B, written $\vec v_{AB}$, is the velocity of A as measured by an observer moving with B. Reversing the roles reverses the vector: $\vec v_{BA} = -\vec v_{AB}$.
+
+An **inertial reference frame** is one that is not accelerating — it is at rest or moves at constant velocity. The ground (for everyday motions), a train cruising on a straight track and a plane in level flight at constant speed are all inertial frames.
+[/box]
+
+[box: Key idea]
+Velocity is not a property of an object alone; it depends on who is measuring it. A passenger sitting on a train is at rest in the train's frame but moving at the train's speed in the ground frame. Measurements in two frames are connected by adding the velocity of one frame relative to the other:
+$$\vec v_{AC} = \vec v_{AB} + \vec v_{BC}$$
+Read it as "A relative to C equals A relative to B plus B relative to C." The inner subscripts (the two B's) match and drop out.
+(1) Name the object, the moving carrier (train, water, air) and the ground. Write the velocities you know with their subscripts.
+(2) **One dimension:** add the signed velocities.
+(3) **Two dimensions:** add the vectors by components, or by the Pythagorean theorem when they are perpendicular (P1.1.7).
+(4) To find a time, divide a distance by the velocity measured *in the same frame* as that distance, or by the component that does the job (straight across a river: the across-river component).
+**Acceleration is the same in every inertial frame.** Two such frames differ by a constant velocity, which adds the same amount to $v_0$ and to $v$, so it cancels from $\Delta v$.
+[/box]
+
+[box gold: Chain the subscripts]
+$\vec v_{\text{object, ground}} = \vec v_{\text{object, carrier}} + \vec v_{\text{carrier, ground}}$. If the subscripts do not chain (inner pair matching), the equation is set up wrong.
+[/box]
+
+[box gray: Connections]
+Builds on P1.1.2 Velocity and Speed and P1.1.7 Vector Components and Vector Addition.
+Leads to P1.1.9 Projectile Motion: Horizontal Launch (an object dropped from a moving plane keeps the plane's horizontal velocity) and P1.2.4 Newton's First Law and Equilibrium, which holds in every inertial frame.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (walking on a train).** A train moves east at $20$ m/s relative to the ground. A passenger walks toward the front at $1.5$ m/s relative to the train. Find her velocity relative to the ground. What if she walks toward the back?
+- **Subscripts:** P = passenger, T = train, G = ground; east is $+$. $v_{PT} = +1.5$ m/s, $v_{TG} = +20$ m/s.
+- **Toward the front:** $v_{PG} = v_{PT} + v_{TG} = 1.5 + 20 = +21.5$ m/s.
+- **Toward the back:** $v_{PT} = -1.5$ m/s, so $v_{PG} = -1.5 + 20 = +18.5$ m/s — still east, just slower.
+- **Check:** in each case the two answers differ from $20$ m/s by her walking speed, $1.5$ m/s, as they must ✓.
+
+**Example B (one car passing another).** On a straight highway car P moves at $+28$ m/s and car Q at $+22$ m/s (ground frame). At $t = 0$, P is $30$ m behind Q. Find P's velocity relative to Q, and when P draws level with Q.
+- **Relative velocity:** $v_{PQ} = v_{PG} + v_{GQ} = v_{PG} - v_{QG} = 28 - 22 = +6$ m/s. In Q's frame, P creeps forward at $6$ m/s.
+- **Time to close the gap** (in Q's frame the gap is $30$ m and closes at $6$ m/s): $t = 30/6 = 5.0$ s.
+- **Check in the ground frame:** $x_P = -30 + 28t$ and $x_Q = 22t$ are equal when $6t = 30$, $t = 5.0$ s, at $x = 110$ m — where the two position–time lines cross ✓.
+
+[graph]
+x: 0 to 7
+y: -40 to 180
+ystep: 40
+xlabel: Time t in s
+ylabel: Position x in m
+size: 2.0in
+y = -30 + 28x for 0 <= x <= 7 [label: P]
+y = 22x for 0 <= x <= 7 [red, label: Q]
+point (5, 110)
+[/graph]
+
+**Example C (crossing a river).** A boat crosses a river $120$ m wide. Relative to the water, it heads straight across at $4.0$ m/s. The water flows downstream at $3.0$ m/s relative to the bank. Find the boat's velocity relative to the bank, the crossing time and how far downstream it lands.
+
+[graph]
+x: -1 to 5
+y: -1 to 5
+xlabel: Downstream in m/s
+ylabel: Across in m/s
+size: 1.8in
+vector (0, 0) to (0, 4) [navy, thick, label: $v_{BW}$]
+vector (0, 4) to (3, 4) [green, thick, label: $v_{WG}$]
+vector (0, 0) to (3, 4) [red, thick, label: $v_{BG}$]
+[/graph]
+
+- **Add the perpendicular vectors:** $\vec v_{BG} = \vec v_{BW} + \vec v_{WG}$ with $v_{BW} = 4.0$ m/s across and $v_{WG} = 3.0$ m/s downstream:
+  $$v_{BG} = \sqrt{4.0^2 + 3.0^2} = 5.0\ \text{m/s}, \qquad \tan^{-1}(3.0/4.0) = 37^\circ \text{ downstream of straight across}$$
+- **Crossing time:** only the across component carries the boat across: $t = 120\ \text{m} / 4.0\ \text{m/s} = 30$ s.
+- **Drift:** $3.0\ \text{m/s} \times 30\ \text{s} = 90$ m downstream.
+- **Check:** the boat's path is $\sqrt{120^2 + 90^2} = 150$ m long, and $150 / 30 = 5.0$ m/s ✓ — its speed relative to the bank.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Asking "how fast is it really going?"** There is no single true velocity. Always say which frame a velocity is measured in.
+- **Subtracting when you should add (or the reverse).** Write subscripts and chain them; let the signs do the work. $v_{QP} = -v_{PQ}$.
+- **Adding 2-D relative velocities as numbers.** $4.0$ m/s across plus $3.0$ m/s downstream is $5.0$ m/s, not $7.0$ m/s.
+- **Using the resultant speed for the crossing time.** The width is crossed only by the across component.
+- **Thinking acceleration depends on the frame.** Between inertial frames, velocities differ but accelerations agree.
+[/box]
+
+Section 4. **Practice**
+
+Write each velocity with subscripts (object, frame) and give its direction.
+(a) A moving walkway carries people at $1.2$ m/s. A traveler walks at $1.5$ m/s relative to the walkway. Find her velocity relative to the ground if she walks (i) in the walkway's direction; (ii) against it.
+(b) The walkway in (a) is $54$ m long. How long does each trip in (a) take?
+(c) On parallel tracks, train A moves east at $30$ m/s and train B moves west at $20$ m/s (ground frame). Find B's velocity relative to A. If the trains are $2.0$ km apart and approaching each other, when do they meet?
+(d) Rain falls straight down at $8.0$ m/s relative to the ground. A car drives east at $6.0$ m/s. Find the velocity of the rain relative to the car (speed and angle from the vertical).
+(e) A swimmer swims at $1.5$ m/s relative to the water, aiming straight across a river $60$ m wide whose current is $0.80$ m/s. Find the crossing time, how far downstream she lands, and her speed relative to the bank.
+(f) A pilot wants to fly due north. The plane's speed relative to the air is $200$ m/s, and the wind blows toward the east at $50$ m/s. In what direction must she point the plane, and what is her speed relative to the ground?
+(g) A passenger on a train moving at constant velocity drops a ball. A person on the platform watches too. A student claims they measure different accelerations for the ball, because the passenger sees it fall straight down and the person on the platform sees it curve. Do you agree? Justify your answer.
+(h) For the swimmer in (e), suppose the current were twice as fast. By what factor would the crossing time and the downstream drift change?
+
+Answer Key
+
+4. (a) T = traveler, W = walkway, G = ground. (i) $v_{TG} = v_{TW} + v_{WG} = 1.5 + 1.2 = +2.7$ m/s. (ii) $v_{TW} = -1.5$: $v_{TG} = -1.5 + 1.2 = -0.3$ m/s. **Answer:** $2.7$ m/s with the walkway; $0.3$ m/s against the walkway's direction.
+  (b) $t = 54/2.7 = 20$ s and $t = 54/0.3 = 180$ s (both in the ground frame, using ground-frame speeds). **Answer:** $20$ s; $180$ s.
+  (c) $v_{BA} = v_{BG} + v_{GA} = -20 - 30 = -50$ m/s. **Answer:** $50$ m/s west. The gap closes at $50$ m/s: $t = 2000/50 = 40$ s.
+  (d) $\vec v_{RC} = \vec v_{RG} + \vec v_{GC} = \vec v_{RG} - \vec v_{CG}$: components $(-6.0, -8.0)$ m/s. Speed $\sqrt{6.0^2 + 8.0^2} = 10$ m/s; angle from vertical $\tan^{-1}(6.0/8.0) = 37^\circ$. **Answer:** $10$ m/s, falling at $37^\circ$ from the vertical, slanting toward the back of the car (west).
+  (e) $t = 60/1.5 = 40$ s; drift $= 0.80(40) = 32$ m; speed $= \sqrt{1.5^2 + 0.80^2} = 1.7$ m/s. **Answer:** $40$ s; $32$ m downstream; $1.7$ m/s.
+  (f) The plane's velocity relative to the air must have a westward component that cancels the wind: $200\sin\theta = 50$, $\theta = \sin^{-1}(0.25) = 14^\circ$. Ground speed $= 200\cos 14.5^\circ = \sqrt{200^2 - 50^2} = 194$ m/s. **Answer:** point $14^\circ$ west of north; $194$ m/s due north.
+  (g) **Claim:** no; both measure $9.8\ \text{m/s}^2$ downward. **Evidence:** the train moves at constant velocity, so its frame is inertial; the two frames differ by a constant velocity $\vec v_{TG}$. **Reasoning:** each velocity of the ball in the ground frame is its velocity in the train frame plus the same $\vec v_{TG}$, so the *change* in velocity over any interval — and therefore the acceleration — is the same. They see different paths because they measure different velocities, not different accelerations.
+  (h) The crossing time is width / across-speed; the current does not affect it: unchanged. Drift $=$ current $\times$ time, so it doubles. **Answer:** time $\times 1$; drift $\times 2$.

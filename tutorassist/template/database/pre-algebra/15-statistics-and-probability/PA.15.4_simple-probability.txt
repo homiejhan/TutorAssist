@@ -1,0 +1,89 @@
+PA.15.4 — Simple Probability
+Pre-Algebra · Unit 15: Statistics and Probability · Holt-A1 §10-6 · Holt-A1 §10-5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.15.4, map: pre-algebra, unit: 15, title: Simple Probability, sources: Holt-A1 §10-6 (pp. 734–735); Holt-A1 §10-5 (pp. 727–728) for the vocabulary and the likelihood scale, standards: TEKS 7.6E; TEKS 7.6I; CCSS 7.SP.C.5; CCSS 7.SP.C.7a, prereqs: PA.3.1; PA.6.1, next: PA.15.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **experiment** is "an activity involving chance" — rolling a number cube, spinning a spinner, drawing a marble. Each possible result is an **outcome**, and the **sample space** is "the set of all possible outcomes," written in braces: rolling a number cube has sample space $\{1, 2, 3, 4, 5, 6\}$. An **event** is "an outcome or set of outcomes" — *rolling an even number* is the event $\{2, 4, 6\}$. **Probability** is "the measure of how likely an event is to occur," written $P(\text{event})$; probabilities "are written as fractions or decimals from $0$ to $1$, or as percents from $0\%$ to $100\%$." Outcomes are **equally likely** when they "have the same chance of occurring," and an experiment in which all outcomes are equally likely is **fair** — "you can usually assume that experiments involving coins and number cubes are fair." The **theoretical probability** of an event is "the ratio of the number of ways the event can occur to the total number of equally likely outcomes." The **complement** of an event is "all the outcomes in the sample space that are not included in the event."
+[/box]
+
+[box: Key idea]
+When every outcome is equally likely, probability is just counting: count the outcomes that make the event happen, count all the outcomes, and divide.
+$$P(\text{event}) = \frac{\text{number of ways the event can occur}}{\text{total number of equally likely outcomes}}$$
+(1) **List the sample space** and count its outcomes — the denominator.
+(2) **Count the outcomes in the event** — the numerator.
+(3) **Write the fraction in simplest form**, and convert to a decimal or a percent when asked ($\frac{3}{4} = 0.75 = 75\%$).
+Because one of the outcomes must happen, the probabilities of all the outcomes add up to $1$, and an event and its complement together cover the whole sample space (Holt):
+$$P(\text{event}) + P(\text{complement of event}) = 1$$
+So $P(\text{not } A) = 1 - P(A)$ — often the fastest way to find a "not" probability. Probability also puts words on a number line: $P = 0$ is **impossible**, near $0$ is **unlikely**, $P = \frac{1}{2}$ is **as likely as not**, near $1$ is **likely**, and $P = 1$ is **certain**.
+[/box]
+
+[box gold: The denominator counts outcomes, not kinds of outcomes]
+A bag with $3$ red and $5$ blue marbles has $8$ equally likely outcomes, not $2$ colors: $P(\text{red}) = \frac{3}{8}$, not $\frac{1}{2}$. Count each marble, each face, each equal section of the spinner.
+[/box]
+
+[box gray: Connections]
+Builds on PA.3.1 Equivalent Fractions and Simplest Form (every probability is a fraction to simplify) and PA.6.1 Percents, Fractions, and Decimals (the three ways to write one). Leads to PA.15.5 Experimental Probability and Simulations, which compares these predicted values with real trials, and PA.15.6 Compound Events and Sample Spaces, where the sample space has to be built before it can be counted; A1.15.5 adds odds.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a number cube).** A fair number cube is rolled once. Find each probability as a fraction, a decimal and a percent.
+- **Sample space:** $\{1, 2, 3, 4, 5, 6\}$ — six equally likely outcomes.
+- **$P(\text{rolling a }5)$:** one outcome is a $5$: $\frac{1}{6} = 0.1\overline{6} \approx 16.7\%$.
+- **$P(\text{odd})$:** the event is $\{1, 3, 5\}$, three outcomes: $\frac{3}{6} = \frac{1}{2} = 0.5 = 50\%$ — as likely as not.
+- **$P(\text{greater than }2)$:** the event is $\{3, 4, 5, 6\}$: $\frac{4}{6} = \frac{2}{3} = 0.\overline{6} \approx 66.7\%$.
+- **Check:** "greater than $2$" and "$1$ or $2$" are complements: $\frac{4}{6} + \frac{2}{6} = 1$ ✓
+
+**Example B (marbles, and the complement).** A bag holds $3$ red, $5$ blue and $2$ green marbles. One marble is drawn without looking.
+- **Sample space:** $3 + 5 + 2 = 10$ marbles, each equally likely.
+- **$P(\text{blue})$:** $\frac{5}{10} = \frac{1}{2}$.
+- **$P(\text{red or green})$:** $3 + 2 = 5$ marbles: $\frac{5}{10} = \frac{1}{2}$.
+- **$P(\text{yellow})$:** no yellow marbles: $\frac{0}{10} = 0$ — impossible.
+- **$P(\text{not green})$ by the complement:** $1 - P(\text{green}) = 1 - \frac{2}{10} = \frac{8}{10} = \frac{4}{5}$.
+- **Check:** counting directly, the marbles that are not green number $3 + 5 = 8$, and $\frac{8}{10} = \frac{4}{5}$ ✓
+
+**Example C (a spinner, and the words for likelihood).** A spinner has $8$ equal sections numbered $1$ through $8$. Find $P(\text{multiple of }3)$ and $P(\text{number less than }9)$, and describe each event's likelihood.
+- **Sample space:** $\{1, 2, 3, 4, 5, 6, 7, 8\}$, eight equal sections, so the outcomes are equally likely.
+- **Multiples of $3$:** $\{3, 6\}$: $P = \frac{2}{8} = \frac{1}{4} = 0.25 = 25\%$ — unlikely (well below $\frac{1}{2}$).
+- **Less than $9$:** every number on the spinner qualifies: $P = \frac{8}{8} = 1$ — certain.
+- **Check:** $P(\text{not a multiple of }3) = 1 - \frac{1}{4} = \frac{3}{4}$, and the six sections $1, 2, 4, 5, 7, 8$ give $\frac{6}{8} = \frac{3}{4}$ ✓
+
+**Example D (a complement given as a percent or decimal).** A spinner lands on red, blue, yellow or green. $P(\text{red}) = 0.25$, $P(\text{blue}) = 0.35$ and $P(\text{yellow}) = 0.15$. Find $P(\text{green})$. Then, if a forecast gives a $35\%$ chance of rain, find the probability that it does not rain.
+- **All the outcomes add to $1$:** $0.25 + 0.35 + 0.15 + P(\text{green}) = 1$, so $0.75 + P(\text{green}) = 1$ and $P(\text{green}) = 0.25$.
+- **Rain:** $P(\text{rain}) + P(\text{not rain}) = 100\%$, so $P(\text{not rain}) = 100\% - 35\% = 65\%$.
+- **Check:** $0.25 + 0.35 + 0.15 + 0.25 = 1.00$ ✓ and $35\% + 65\% = 100\%$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dividing by the number of kinds instead of the number of outcomes.** With $3$ red and $5$ blue marbles, $P(\text{red}) = \frac{3}{8}$, not $\frac{1}{2}$. Red and blue are not equally likely because there are more blue marbles.
+- **A probability above $1$ or below $0$.** If you get $\frac{7}{6}$ or $-0.2$, a count is wrong — a probability is always between $0$ and $1$.
+- **Using the formula when outcomes are not equally likely.** A spinner with one big section and three small ones is not fair; the counting formula needs equal sections.
+- **Subtracting the complement from the wrong number.** $P(\text{not }A) = 1 - P(A)$; with percents, subtract from $100\%$, not from $1$. And match the form asked for: $\frac{3}{6}$ is $\frac{1}{2}$, or $50\%$ if a percent is wanted.
+[/box]
+
+Section 4. **Practice**
+
+Write each probability as a fraction in simplest form unless another form is asked for.
+(a) One letter of the word PROBABILITY is chosen at random. Find $P(\text{B})$, $P(\text{vowel})$ and $P(\text{Z})$.
+(b) A fair number cube is rolled. Find $P(\text{prime number})$ as a fraction, a decimal and a percent; then find $P(\text{number less than }7)$ and $P(7)$.
+(c) A bag holds $4$ red, $6$ white and $10$ black marbles. One is drawn. Find $P(\text{white})$ as a percent and $P(\text{not black})$ as a fraction.
+(d) Describe each event as impossible, unlikely, as likely as not, likely, or certain. (i) A spinner numbered $1$ to $8$ lands on a number less than $9$. (ii) A number cube shows a $6$. (iii) A coin lands tails up. (iv) A marble drawn from a bag of $9$ red and $1$ blue marble is red. (v) That marble is purple.
+(e) The probability of rain tomorrow is $0.45$. What is the probability that it does not rain? A game gives $P(\text{win}) = \frac{3}{8}$; what is $P(\text{not win})$?
+(f) A spinner has sections A, B, C and D with $P(\text{A}) = 30\%$, $P(\text{B}) = 45\%$ and $P(\text{C}) = 10\%$. Find $P(\text{D})$.
+(g) Which of these cannot be the probability of an event? Explain. $0.7$, $\frac{5}{4}$, $0$, $110\%$, $\frac{1}{2}$.
+(h) A raffle sells $250$ tickets and one is drawn to win. Maya bought $10$ tickets. Find her probability of winning as a fraction, a decimal and a percent. How many tickets would she need for a $10\%$ chance?
+
+Answer Key
+
+4. (a) PROBABILITY has $11$ letters. B appears twice: $P(\text{B}) = \frac{2}{11}$. Vowels O, A, I, I: $P(\text{vowel}) = \frac{4}{11}$. No Z: $P(\text{Z}) = \frac{0}{11} = 0$.
+  (b) Primes on a cube: $\{2, 3, 5\}$, so $P = \frac{3}{6} = \frac{1}{2} = 0.5 = 50\%$. Every face is less than $7$: $P = \frac{6}{6} = 1$. No face shows $7$: $P(7) = 0$.
+  (c) $4 + 6 + 10 = 20$ marbles. $P(\text{white}) = \frac{6}{20} = \frac{3}{10} = 30\%$. $P(\text{not black}) = 1 - \frac{10}{20} = \frac{10}{20} = \frac{1}{2}$ (the $4 + 6 = 10$ non-black marbles agree).
+  (d) (i) Certain — $P = \frac{8}{8} = 1$. (ii) Unlikely — $P = \frac{1}{6}$. (iii) As likely as not — $P = \frac{1}{2}$. (iv) Likely — $P = \frac{9}{10}$. (v) Impossible — $P = 0$.
+  (e) $P(\text{no rain}) = 1 - 0.45 = 0.55$. $P(\text{not win}) = 1 - \frac{3}{8} = \frac{5}{8}$.
+  (f) $30\% + 45\% + 10\% = 85\%$, so $P(\text{D}) = 100\% - 85\% = 15\%$. Check: $30 + 45 + 10 + 15 = 100$ ✓
+  (g) $\frac{5}{4}$ and $110\%$ cannot — both are greater than $1$ ($100\%$), and no event can be more than certain. $0.7$, $0$ (impossible) and $\frac{1}{2}$ (as likely as not) are all possible probabilities.
+  (h) $P(\text{win}) = \frac{10}{250} = \frac{1}{25} = 0.04 = 4\%$. For $10\%$: $10\%$ of $250$ is $0.10 \times 250 = 25$ tickets. Check: $\frac{25}{250} = \frac{1}{10} = 10\%$ ✓ **Answer:** $\frac{1}{25}$, $0.04$, $4\%$; $25$ tickets

@@ -1,0 +1,92 @@
+A1.10.1 — Simplifying Radical Expressions
+Algebra I · Unit 10: Radical Expressions · Jacobs-EA Ch. 12 L. 2 · Jacobs-EA Ch. 12 L. 3 · Blakely-ACA §8.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.10.1, map: algebra-1, unit: 10, title: Simplifying Radical Expressions, sources: Jacobs-EA Ch. 12 L. 2 (pp. 564–567); Jacobs-EA Ch. 12 L. 3 (pp. 570–574); Blakely-ACA §8.2, standards: SAT S6 Equivalent expressions; TEKS A.11A, prereqs: PA.10.2; A1.7.2, next: A1.10.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **square root** of a number $a$ is a number whose square is $a$: both $7$ and $-7$ are square roots of $49$. The symbol $\sqrt{\phantom{x}}$ is the **radical sign** (from the Latin *radix*, "root"), and $\sqrt{a}$ always means the **positive square root** of $a$ (Blakely calls it the *principal* square root): $\sqrt{49} = 7$, never $-7$. The number or expression under the radical sign is the **radicand** (Jacobs just says "the expression under the radical sign"), and an expression that contains a radical sign is a **radical expression**. A **perfect square** is the square of an integer or of a monomial: $36$, $x^2$, $25y^6$. Negative numbers have no square roots in this course, so **every variable under a radical sign is assumed to represent a nonnegative number**.
+[/box]
+
+[box: Key idea]
+Since $\sqrt{a}$ behaves like the power $a^{1/2}$, the power-of-a-product law $(xy)^{1/2} = x^{1/2} y^{1/2}$ (A1.7.2) gives Jacobs's **product law for square roots**: for any two nonnegative numbers $x$ and $y$,
+$$\sqrt{xy} = \sqrt{x} \cdot \sqrt{y}$$
+and the power-of-a-quotient law gives the matching rule for fractions ($y \ne 0$):
+$$\sqrt{\frac{x}{y}} = \frac{\sqrt{x}}{\sqrt{y}}$$
+(Blakely names these the *Product Property* and *Quotient Property of Radicals*.) They let you pull every perfect-square factor out from under the radical sign. The result is in **simple radical form** (Blakely: *simplest form*) when the radicand has no factor that is a perfect square other than $1$, no fraction is under the radical sign, and no radical is in a denominator.
+**To simplify $\sqrt{n}$ for a whole number $n$:**
+(1) Find the largest perfect-square factor of $n$ (or write the prime factorization and pair up equal primes).
+(2) Write $n = (\text{square}) \cdot (\text{leftover})$ and split with the product law.
+(3) Take the square root of the square; the leftover stays under the radical sign.
+**For a monomial**, split each variable into an even power times at most one leftover factor: $x^7 = x^6 \cdot x$, and $\sqrt{x^6} = x^3$ because $(x^3)^2 = x^6$. In general $\sqrt{x^{2k}} = x^k$.
+**For a fraction**, first make the denominator a perfect square by multiplying numerator and denominator by the same number, then split with the quotient law and simplify the numerator: $\sqrt{\tfrac{5}{12}} = \sqrt{\tfrac{15}{36}} = \tfrac{\sqrt{15}}{6}$.
+[/box]
+
+[box gold: The law is for products only]
+$\sqrt{16 + 9} = \sqrt{25} = 5$, but $\sqrt{16} + \sqrt{9} = 7$. There is no rule for the square root of a sum or a difference — only for products and quotients. Combine inside the radical sign first.
+[/box]
+
+[box gray: Connections]
+Builds on PA.10.2 Estimating Square Roots and Irrational Numbers and A1.7.2 Multiplication Properties of Exponents (the power-of-a-product law). Leads to A1.10.2 Adding and Subtracting Radical Expressions (like radicals appear only after simplifying), A1.10.3 Multiplying and Dividing Radical Expressions, and A1.12.3 and A1.12.5, where the solutions of quadratic equations are written in simple radical form.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a whole number).** Write $\sqrt{288}$ in simple radical form.
+- **Find the largest square factor:** $288 = 144 \cdot 2$, and $144 = 12^2$.
+- **Split with the product law:** $\sqrt{288} = \sqrt{144 \cdot 2} = \sqrt{144} \cdot \sqrt{2} = 12\sqrt{2}$.
+- **Same answer by prime factors:** $288 = 2^5 \cdot 3^2 = (2^4 \cdot 3^2) \cdot 2$, so $\sqrt{288} = 2^2 \cdot 3 \cdot \sqrt{2} = 12\sqrt{2}$. Pairing primes finds the square factor when the largest one is hard to spot.
+- **Check:** $(12\sqrt{2})^2 = 144 \cdot 2 = 288$ ✓, and $2$ has no square factor, so $12\sqrt{2}$ is in simple radical form.
+
+**Example B (a monomial).** Simplify $\sqrt{18x^5y^2}$. Assume $x$ and $y$ are nonnegative.
+- **Separate squares from leftovers:** $18 = 9 \cdot 2$, $x^5 = x^4 \cdot x$, and $y^2$ is already a square.
+  $$\sqrt{18x^5y^2} = \sqrt{9x^4y^2 \cdot 2x}$$
+- **Split and take the roots:** $\sqrt{9x^4y^2} \cdot \sqrt{2x} = 3x^2y\sqrt{2x}$, since $(3x^2y)^2 = 9x^4y^2$.
+- **Check:** $(3x^2y\sqrt{2x})^2 = 9x^4y^2 \cdot 2x = 18x^5y^2$ ✓. Under the radical, $2x$ has no square factor.
+
+**Example C (fractions).** Simplify (i) $\sqrt{\dfrac{7}{25}}$ and (ii) $\sqrt{\dfrac{3}{8}}$, and approximate (ii) to the nearest thousandth.
+- **(i) The denominator is already a square:** $\sqrt{\dfrac{7}{25}} = \dfrac{\sqrt{7}}{\sqrt{25}} = \dfrac{\sqrt{7}}{5}$.
+- **(ii) Make the denominator a square:** $8 \cdot 2 = 16$, so multiply top and bottom by $2$:
+  $$\sqrt{\frac{3}{8}} = \sqrt{\frac{6}{16}} = \frac{\sqrt{6}}{\sqrt{16}} = \frac{\sqrt{6}}{4}$$
+- **Approximate:** $\sqrt{6} \approx 2.449$, so $\dfrac{\sqrt{6}}{4} \approx 0.612$. (Multiplying by $8$ would also work, giving $\dfrac{\sqrt{24}}{8} = \dfrac{2\sqrt{6}}{8}$, which reduces to the same thing — the smallest multiplier saves a step.)
+- **Check:** $\left(\dfrac{\sqrt{6}}{4}\right)^2 = \dfrac{6}{16} = \dfrac{3}{8}$ ✓, and $0.612^2 \approx 0.375 = \dfrac{3}{8}$ ✓.
+
+**Example D (application).** A square patio has area $128$ square feet. Find the exact length of a side in simple radical form, then approximate it to the nearest hundredth of a foot.
+- **Set up:** a side of a square with area $A$ is $\sqrt{A}$, so the side is $\sqrt{128}$ ft.
+- **Simplify:** $128 = 64 \cdot 2$, so $\sqrt{128} = \sqrt{64} \cdot \sqrt{2} = 8\sqrt{2}$ ft.
+- **Approximate:** $\sqrt{2} \approx 1.4142$, so the side is about $8(1.4142) \approx 11.31$ ft.
+- **Check:** $11.31^2 \approx 127.9 \approx 128$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Splitting a sum.** $\sqrt{x^2 + 9}$ is *not* $x + 3$: try $x = 4$, where $\sqrt{25} = 5$ but $4 + 3 = 7$. The product law applies to factors, never to terms.
+- **Stopping too early.** $\sqrt{72} = \sqrt{4 \cdot 18} = 2\sqrt{18}$ is not finished, because $18 = 9 \cdot 2$ still has a square factor: $2\sqrt{18} = 2 \cdot 3\sqrt{2} = 6\sqrt{2}$. If you miss the largest square factor, just simplify again.
+- **Halving the exponent of an odd power.** $\sqrt{x^5}$ is not $x^{2.5}$ or $x^5$; write $x^5 = x^4 \cdot x$ so $\sqrt{x^5} = x^2\sqrt{x}$. Only the even part comes out.
+- **Leaving a fraction under the radical.** $\sqrt{\tfrac{3}{4}}$ is not in simple radical form; it is $\tfrac{\sqrt{3}}{2}$. Make the denominator a square, then split.
+- **Writing $\pm$.** $\sqrt{49}$ means $7$ only. The two square roots of $49$ are written $\sqrt{49}$ and $-\sqrt{49}$.
+[/box]
+
+Section 4. **Practice**
+
+Write each expression in simple radical form. Assume all variables represent nonnegative numbers.
+(a) $\sqrt{112}$
+(b) $\sqrt{180}$
+(c) $\sqrt{x^9}$
+(d) $\sqrt{50a^3b^6}$
+(e) $\sqrt{\dfrac{7}{16}}$
+(f) $\sqrt{\dfrac{5}{8}}$
+(g) Tell whether each expression is in simple radical form. If it is not, simplify it: (i) $\sqrt{15}$; (ii) $2\sqrt{12}$; (iii) $\sqrt{\dfrac{5}{9}}$.
+(h) An object dropped from a height of $h$ feet hits the ground after $t = \sqrt{\dfrac{h}{16}}$ seconds. Write the exact time for a drop of $40$ feet in simple radical form, then approximate it to the nearest hundredth of a second.
+
+Answer Key
+
+4. (a) $112 = 16 \cdot 7$: $\sqrt{112} = \sqrt{16}\sqrt{7} = 4\sqrt{7}$. Check: $(4\sqrt{7})^2 = 16 \cdot 7 = 112$ ✓
+  (b) $180 = 36 \cdot 5$: $\sqrt{180} = 6\sqrt{5}$. Check: $36 \cdot 5 = 180$ ✓
+  (c) $x^9 = x^8 \cdot x$: $\sqrt{x^9} = \sqrt{x^8}\sqrt{x} = x^4\sqrt{x}$. Check: $(x^4)^2 \cdot x = x^9$ ✓
+  (d) $50a^3b^6 = 25a^2b^6 \cdot 2a$: $\sqrt{50a^3b^6} = 5ab^3\sqrt{2a}$. Check: $(5ab^3)^2 \cdot 2a = 25a^2b^6 \cdot 2a = 50a^3b^6$ ✓
+  (e) The denominator is a square: $\sqrt{\dfrac{7}{16}} = \dfrac{\sqrt{7}}{\sqrt{16}} = \dfrac{\sqrt{7}}{4}$.
+  (f) Multiply top and bottom by $2$: $\sqrt{\dfrac{5}{8}} = \sqrt{\dfrac{10}{16}} = \dfrac{\sqrt{10}}{4}$. Check: $\dfrac{10}{16} = \dfrac{5}{8}$ ✓
+  (g) (i) $15 = 3 \cdot 5$ has no square factor, so $\sqrt{15}$ **is** in simple radical form. (ii) Not simple: $12 = 4 \cdot 3$, so $2\sqrt{12} = 2 \cdot 2\sqrt{3} = 4\sqrt{3}$. (iii) Not simple — a fraction is under the radical: $\sqrt{\dfrac{5}{9}} = \dfrac{\sqrt{5}}{\sqrt{9}} = \dfrac{\sqrt{5}}{3}$.
+  (h) $t = \sqrt{\dfrac{40}{16}} = \dfrac{\sqrt{40}}{4} = \dfrac{\sqrt{4 \cdot 10}}{4} = \dfrac{2\sqrt{10}}{4} = \dfrac{\sqrt{10}}{2}$ seconds. With $\sqrt{10} \approx 3.162$, $t \approx 1.58$ s. **Answer:** $\dfrac{\sqrt{10}}{2} \approx 1.58$ seconds. Check: $1.58^2 \cdot 16 \approx 39.9 \approx 40$ ✓

@@ -1,0 +1,161 @@
+GE.16.1 — Geometry on a Sphere
+Geometry · Unit 16: Non-Euclidean Geometries · Jacobs-Geo Ch. 16 L. 1 · Kiselev-II Ch. 4 Sec. 4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.16.1, map: geometry, unit: 16, title: Geometry on a Sphere, sources: Jacobs-Geo Ch. 16 L. 1 (pp. 690–695); Kiselev-II Ch. 4 Sec. 4 §144 (pp. 144–146) spherical geometry and the angle-sum theorem; Kiselev-II Ch. 3 Sec. 2 §106 (pp. 89–90) great circles, standards: TEKS G.4D, prereqs: GE.15.7; GE.5.4, next: GE.16.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Sphere geometry** (Jacobs-Geo; Kiselev-II: *spherical geometry*) is geometry on the surface of a sphere, which we treat as the "plane." Its "lines" are **great circles**: the intersections of the sphere with planes through its center. Every great circle divides the sphere into two **hemispheres**; the equator and the meridians of a globe are great circles, but the other circles of latitude are not.
+
+**Antipodal points** are the two points where a line through the center meets the sphere (like the North and South Poles). The **distance** between two points is measured along the shorter arc of the great circle through them; the **angle** between two great circles at a point where they cross is the angle between their tangent lines there (Kiselev-II §144).
+
+A **spherical triangle** has three vertices joined by arcs of great circles. A **lune** is the region between two great semicircles with the same endpoints. **Euclidean geometry** is the geometry of the plane we have studied until now.
+[/box]
+
+[box: Key idea]
+(1) **Lines are great circles.** A traveler who walks "straight ahead" on the Earth, never turning left or right, follows a great circle, and the shortest path between two points on a sphere is the shorter great-circle arc through them. Its length is the fraction of the circumference given by the central angle $\theta$:
+$$d = \frac{\theta}{360^\circ} \cdot 2\pi R$$
+(2) **Two points and a line.** Through any two points of a sphere that are not antipodal there is exactly one great circle (Kiselev-II §106), so Euclid's "two points determine a line" survives — except for antipodal points, which lie on infinitely many great circles. (Jacobs-Geo repairs this by counting each pair of antipodal points as a single "point.")
+(3) **No parallels.** The planes of two great circles both contain the center, so they meet in a line through the center, and the two great circles cross at the antipodal points where that line meets the sphere. *Every great circle of a sphere intersects all other great circles*: through a point not on a line there is **no** line parallel to it. The Parallel Postulate fails, so sphere geometry is a **non-Euclidean geometry**.
+(4) **Angle sums exceed $180^\circ$.** Two meridians and the equator make a triangle with two right angles at the equator plus the angle at the pole. Kiselev-II §144, Theorem: *The sum of interior angles of a spherical triangle is greater than $180^\circ$*; more precisely, the excess over $180^\circ$ is proportional to the triangle's area $S$:
+$$\frac{\angle A + \angle B + \angle C - 180^\circ}{180^\circ} = \frac{S}{\pi R^2}$$
+Small triangles have angle sums close to $180^\circ$; that is why the Earth looks Euclidean up close.
+(5) **Lunes.** A lune with angle $\alpha$ is the fraction $\tfrac{\alpha}{360^\circ}$ of the sphere: its area is $\tfrac{\alpha}{360^\circ} \cdot 4\pi R^2$.
+[/box]
+
+[graph3d]
+size: 1.75in
+x: -1.25 to 1.25
+y: -1.25 to 1.25
+z: -1.25 to 1.25
+numbers: off
+xlabel: none
+ylabel: none
+zlabel: none
+view: 125, 25
+title: Two lines
+curve x = 0.5736*cos(t) + 0.3462*sin(t), y = -0.8192*cos(t) + 0.2424*sin(t), z = -0.9063*sin(t) for 0 <= t <= 6.2832 [black]
+curve x = -sin(t), y = cos(t), z = 0 for 0 <= t <= 0.6126 [navy]
+curve x = -sin(t), y = cos(t), z = 0 for 0.6126 <= t <= 3.7542 [gray]
+curve x = -sin(t), y = cos(t), z = 0 for 3.7542 <= t <= 6.2832 [navy]
+curve x = -sin(t), y = 0, z = -cos(t) for 0 <= t <= 2.6389 [gray]
+curve x = -sin(t), y = 0, z = -cos(t) for 2.6389 <= t <= 5.7805 [red]
+curve x = -sin(t), y = 0, z = -cos(t) for 5.7805 <= t <= 6.2832 [gray]
+point A (1, 0, 0)
+point P (-1, 0, 0) [nolabel]
+text (-1.1, 0.15, 0.25) $A'$
+[/graph3d]
+
+[graph3d]
+size: 1.75in
+x: -1.25 to 1.25
+y: -1.25 to 1.25
+z: -1.25 to 1.25
+numbers: off
+xlabel: none
+ylabel: none
+zlabel: none
+view: 125, 25
+title: Three right angles
+curve x = 0.5736*cos(t) + 0.3462*sin(t), y = -0.8192*cos(t) + 0.2424*sin(t), z = -0.9063*sin(t) for 0 <= t <= 6.2832 [black]
+curve x = -sin(t), y = cos(t), z = 0 for 0 <= t <= 0.6126 [gray]
+curve x = -sin(t), y = cos(t), z = 0 for 0.6126 <= t <= 3.7542 [gray]
+curve x = -sin(t), y = cos(t), z = 0 for 3.7542 <= t <= 6.2832 [gray]
+curve x = sin(t), y = 0, z = cos(t) for 0 <= t <= 1.5708 [red]
+curve x = cos(t), y = sin(t), z = 0 for 0 <= t <= 1.5708 [red]
+curve x = 0, y = cos(t), z = sin(t) for 0 <= t <= 1.5708 [red]
+point N (0, 0, 1)
+point A (1, 0, 0)
+point B (0, 1, 0)
+[/graph3d]
+
+[graph3d]
+size: 1.75in
+x: -1.25 to 1.25
+y: -1.25 to 1.25
+z: -1.25 to 1.25
+numbers: off
+xlabel: none
+ylabel: none
+zlabel: none
+view: 125, 25
+title: A lune
+curve x = 0.5736*cos(t) + 0.3462*sin(t), y = -0.8192*cos(t) + 0.2424*sin(t), z = -0.9063*sin(t) for 0 <= t <= 6.2832 [black]
+curve x = -sin(t), y = cos(t), z = 0 for 0 <= t <= 0.6126 [gray]
+curve x = -sin(t), y = cos(t), z = 0 for 0.6126 <= t <= 3.7542 [gray]
+curve x = -sin(t), y = cos(t), z = 0 for 3.7542 <= t <= 6.2832 [gray]
+curve x = sin(t), y = 0, z = cos(t) for 0 <= t <= 2.6311 [red]
+curve x = sin(t), y = 0, z = cos(t) for 2.6311 <= t <= 3.1416 [gray]
+curve x = 0.6428*sin(t), y = 0.766*sin(t), z = cos(t) for 0 <= t <= 2.6939 [red]
+curve x = 0.6428*sin(t), y = 0.766*sin(t), z = cos(t) for 2.6939 <= t <= 3.1416 [gray]
+point N (0, 0, 1)
+point S (0, 0, -1)
+[/graph3d]
+
+Left: two "lines" (great circles) always meet, at two antipodal points $A$ and $A'$. Middle: a triangle with three right angles (sum $270^\circ$). Right: a lune between two meridians. Gray arcs are on the back of the sphere.
+
+[box gold: Euclid's theorems that fail on a sphere]
+Two lines perpendicular to the same line are *not* parallel (meridians are perpendicular to the equator and meet at the poles), and the angles of a triangle do *not* add to $180^\circ$. Both theorems depend on the Parallel Postulate (GE.5.3, GE.5.4).
+[/box]
+
+[box gray: Connections]
+Builds on GE.15.7 Spheres (great circles, $4\pi R^2$) and GE.5.4 The Triangle Angle Sum Theorem, whose proof uses the Parallel Postulate.
+Leads to GE.16.2 The Geometries of Lobachevsky and Riemann, where changing the parallel postulate gives angle sums less than or more than $180^\circ$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (distance along a great circle).** Take the Earth's radius to be 3,960 miles. City $P$ is at latitude $30^\circ$ N and city $Q$ is at latitude $45^\circ$ S on the same meridian. How far apart are they along the Earth's surface?
+- **Central angle:** the meridian is a great circle, and the latitudes are measured from the equator on opposite sides: $\theta = 30^\circ + 45^\circ = 75^\circ$.
+- **Arc length:** $d = \tfrac{75}{360} \cdot 2\pi(3{,}960) = 1{,}650\pi \approx 5{,}184$ miles.
+- **Check:** a quarter of the way around ($90^\circ$) would be $\tfrac{1}{4} \cdot 2\pi(3{,}960) \approx 6{,}220$ miles, and $75^\circ$ is a bit less than that ✓.
+
+**Example B (a triangle with three right angles).** On a sphere of radius 6, $N$ is the North Pole and $A$ and $B$ are on the equator, $90^\circ$ of longitude apart (pictured, middle). Find the angles, the side lengths, the perimeter and the area of $\triangle NAB$.
+- **Angles:** the meridians $NA$ and $NB$ cross the equator at right angles, and the angle at $N$ is the $90^\circ$ difference in longitude: $90^\circ + 90^\circ + 90^\circ = 270^\circ$.
+- **Sides:** each side is a quarter of a great circle: $\tfrac{1}{4} \cdot 2\pi(6) = 3\pi$; perimeter $9\pi$. The triangle is **equilateral and right** — impossible in Euclidean geometry.
+- **Area:** three perpendicular great circles cut the sphere into 8 congruent triangles like this one: $S = \tfrac{1}{8} \cdot 4\pi(6)^2 = 18\pi$.
+- **Check (Kiselev-II §144):** $\dfrac{270 - 180}{180} = \dfrac{1}{2}$ and $\dfrac{18\pi}{\pi(36)} = \dfrac{1}{2}$ ✓.
+
+**Example C (perpendiculars and parallels).** In Euclidean geometry, two lines in a plane that are perpendicular to a third line are parallel. Test this in sphere geometry with the equator as the third line.
+- **Two perpendiculars:** any two meridians cross the equator at right angles.
+- **They meet:** every meridian passes through both poles, so the two "perpendiculars" intersect twice, at the antipodal points $N$ and $S$.
+- **Conclusion:** the theorem is false in sphere geometry. It was proved from the Parallel Postulate, which sphere geometry replaces by "there are no parallels."
+- **Check:** this matches (3): no two great circles are parallel.
+
+**Example D (angle sum and area).** A spherical triangle on a sphere of radius 6 cm has angles $100^\circ$, $60^\circ$ and $50^\circ$. Find its area.
+- **Angle sum and excess:** $100^\circ + 60^\circ + 50^\circ = 210^\circ$, which is $30^\circ$ more than $180^\circ$.
+- **Kiselev-II §144:** $\dfrac{S}{\pi R^2} = \dfrac{30}{180} = \dfrac{1}{6}$, so $S = \dfrac{1}{6}\pi(6)^2 = 6\pi \approx 18.8$ cm².
+- **Check:** the triangle of Example B has excess $90^\circ$ and is $\tfrac{1}{8}$ of its sphere. An excess of $30^\circ$ is one-third of that, so this triangle should be $\tfrac{1}{24}$ of the sphere: $\tfrac{1}{24} \cdot 4\pi(6)^2 = 6\pi$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Calling every circle on the sphere a line.** Only great circles (center at the sphere's center) are lines. The circle of latitude $40^\circ$ N is a small circle and is not the shortest path between its points.
+- **Using the Euclidean straight-line distance.** Distance on the sphere is the arc length $\tfrac{\theta}{360^\circ} \cdot 2\pi R$, not the length of the chord through the Earth.
+- **Assuming $180^\circ$.** Every spherical triangle has an angle sum greater than $180^\circ$ (and less than $540^\circ$); how much greater depends on its area.
+- **Adding latitudes on the same side.** Points at $30^\circ$ N and $45^\circ$ N on one meridian are $15^\circ$ apart; at $30^\circ$ N and $45^\circ$ S they are $75^\circ$ apart.
+[/box]
+
+Section 4. **Practice**
+
+Use $R = 3{,}960$ miles for the Earth, and give decimals to the nearest tenth.
+(a) Which of these are "lines" of sphere geometry on a globe: the equator, the circle of latitude $65^\circ$ N, a full meridian circle through both poles? Explain.
+(b) On a globe of radius 30 cm, two points on the equator are at longitudes $10^\circ$ E and $70^\circ$ E. Find the distance between them along the equator.
+(c) Two cities are on the same meridian at latitudes $20^\circ$ N and $50^\circ$ N. How far apart are they along the Earth's surface?
+(d) In sphere geometry, how many lines pass through two antipodal points? Through two points that are not antipodal? How many lines through a point $P$ are parallel to a line not containing $P$?
+(e) Two meridians $20^\circ$ apart and the equator form a spherical triangle on a sphere of radius 3. Find its angles, its angle sum and its area two ways: with Kiselev's formula, and as a fraction of a hemisphere.
+(f) Find the area of a lune with angle $45^\circ$ on a sphere of radius 4.
+(g) Project the 20 faces of a regular icosahedron (GE.15.10) from its center onto the sphere through its vertices: they become 20 congruent equilateral spherical triangles, 5 meeting at each vertex. Find each angle of one triangle, and check that 20 of them cover the sphere's area $4\pi R^2$.
+(h) A plane flies from a point on the equator due north to the North Pole, turns, and flies due south along another meridian to the equator, $60^\circ$ of longitude from where it started; then it flies along the equator back to the start. Find the angle sum of its triangular route and the total distance flown.
+
+Answer Key
+
+4. (a) The **equator** and the **full meridian circle** are lines: their planes pass through the Earth's center, so they are great circles. The $65^\circ$ N circle is not — its plane misses the center, so it is a small circle.
+  (b) $\theta = 70^\circ - 10^\circ = 60^\circ$: $d = \tfrac{60}{360} \cdot 2\pi(30) = 10\pi \approx 31.4$ cm.
+  (c) Same side of the equator: $\theta = 50^\circ - 20^\circ = 30^\circ$, so $d = \tfrac{30}{360} \cdot 2\pi(3{,}960) = 660\pi \approx 2{,}073.5$ miles.
+  (d) Infinitely many (every meridian passes through both poles); exactly one (Kiselev-II §106); **none** — every two great circles intersect.
+  (e) Angles $90^\circ$, $90^\circ$ (at the equator) and $20^\circ$ (at the pole); sum $200^\circ$. Kiselev: $S = \pi(3)^2 \cdot \tfrac{20}{180} = \pi$. As a fraction: the triangle is $\tfrac{20}{360} = \tfrac{1}{18}$ of the northern hemisphere, $\tfrac{1}{18} \cdot 2\pi(3)^2 = \pi \approx 3.1$ ✓.
+  (f) $\tfrac{45}{360} \cdot 4\pi(4)^2 = \tfrac{1}{8} \cdot 64\pi = 8\pi \approx 25.1$ square units.
+  (g) Five equal angles fill $360^\circ$ around a vertex, so each is $72^\circ$; the sum is $216^\circ$, an excess of $36^\circ$. Each triangle has area $\pi R^2 \cdot \tfrac{36}{180} = \tfrac{1}{5}\pi R^2$, and $20 \cdot \tfrac{1}{5}\pi R^2 = 4\pi R^2$ ✓.
+  (h) Angles: $90^\circ$ at each point on the equator and $60^\circ$ at the pole, sum $240^\circ$. Each meridian leg is a quarter great circle, $\tfrac{1}{4} \cdot 2\pi(3{,}960) = 1{,}980\pi$; the equator leg is $\tfrac{60}{360} \cdot 2\pi(3{,}960) = 1{,}320\pi$. **Answer:** $1{,}980\pi + 1{,}980\pi + 1{,}320\pi = 5{,}280\pi \approx 16{,}587.6$ miles.

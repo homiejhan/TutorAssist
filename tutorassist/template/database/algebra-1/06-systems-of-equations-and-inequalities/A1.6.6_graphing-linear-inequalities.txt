@@ -1,0 +1,111 @@
+A1.6.6 — Graphing Linear Inequalities
+Algebra I · Unit 6: Systems of Equations and Inequalities · Holt-A1 §5-5 · Blakely-ACA §6.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.6.6, map: algebra-1, unit: 6, title: Graphing Linear Inequalities, sources: Holt-A1 §5-5 (pp. 360–365); Blakely-ACA §6.4, standards: SAT S5 Linear inequalities in one or two variables; TEKS A.2H; A.3D, prereqs: A1.5.6; A1.3.1, next: A1.6.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **linear inequality** in two variables looks like a linear equation with the equal sign replaced by $<$, $>$, $\le$ or $\ge$: for example $y < 3x + 4$ or $3x + 2y \ge 6$. A **solution of a linear inequality** is any ordered pair $(x, y)$ that makes the inequality true. The solutions fill a region of the coordinate plane called a **half-plane** — everything on one side of a line. That line, the graph of the related equation ($y = 3x + 4$), is the **boundary line**. A **test point** is a point not on the boundary that you substitute to see which side is shaded.
+[/box]
+
+[box: Key idea]
+A linear equation has a line of solutions; a linear inequality has a whole side of the plane. Take $y < 3x + 4$: for each $x$, the points *on* the line $y = 3x + 4$ have $y$ equal to $3x + 4$, and the points *below* have smaller $y$. So the solutions are the half-plane below the line. Holt's steps:
+(1) Solve the inequality for $y$. (Remember from A1.3.1: dividing or multiplying by a negative number reverses the inequality symbol.)
+(2) Graph the boundary line. Use a **solid** line for $\le$ or $\ge$ — points on the line are solutions. Use a **dashed** line for $<$ or $>$ — points on the line are not solutions.
+(3) Shade the half-plane **above** the line for $y >$ or $y \ge$, and **below** it for $y <$ or $y \le$.
+(4) Check with a test point. $(0, 0)$ is the easiest if it is not on the line: if it makes the inequality true, its side should be shaded; if false, the other side should be.
+To **write an inequality from a graph**, read the slope and $y$-intercept of the boundary line to get $y = mx + b$, then replace $=$ with $>$ or $<$ (dashed) or $\ge$ or $\le$ (solid) according to whether the shading is above or below. To write one **from a constraint**, translate the words: "at most" and "no more than" mean $\le$; "at least" means $\ge$.
+[/box]
+
+[box gold: Shade by the solved form, not the original]
+"$\ge$" does not always mean "shade above". $2x - 3y > 6$ becomes $y < \tfrac{2}{3}x - 2$ after dividing by $-3$, so its shading is *below* the line. Solve for $y$ first, or let the test point decide.
+[/box]
+
+[box gray: Connections]
+Builds on A1.5.6 Slope-Intercept Form (graphing the boundary line) and A1.3.1 Inequalities and Interval Notation (reading $<$ vs. $\le$, and reversing the symbol when dividing by a negative). Leads to A1.6.7 Solving Systems of Linear Inequalities, where two or more half-planes overlap, and later to the linear programming of Algebra II.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (is the ordered pair a solution?).** Tell whether each ordered pair is a solution of the inequality.
+- **$(3, 1)$; $y < 2x - 4$:** substitute: $1 < 2(3) - 4$, that is, $1 < 2$. True, so $(3, 1)$ **is** a solution.
+- **$(-1, 4)$; $y \ge -x + 5$:** substitute: $4 \ge -(-1) + 5$, that is, $4 \ge 6$. False, so $(-1, 4)$ is **not** a solution.
+- **Check:** on a graph, $(3, 1)$ lies below the line $y = 2x - 4$ (which passes through $(3, 2)$), and $(-1, 4)$ lies below the line $y = -x + 5$ (which passes through $(-1, 6)$) — on the wrong side for "$\ge$".
+
+**Example B (already solved for $y$).** Graph the solutions of $y \le -2x + 3$.
+- **Step 1:** the inequality is solved for $y$.
+- **Step 2 — boundary line:** $y = -2x + 3$, intercept $3$, slope $-2$. The symbol is $\le$, so the line is **solid**.
+- **Step 3 — shade:** $y \le$ means shade **below** the line.
+[graph]
+size: small
+x: -4 to 4
+y: -4 to 6
+y <= -2x + 3
+[/graph]
+- **Check:** test $(0, 0)$: $0 \le -2(0) + 3$, so $0 \le 3$ ✓. The origin is below the line and the inequality is true there, so the shading is correct.
+
+**Example C (solve for $y$ first — the symbol reverses).** Graph the solutions of $2x - 3y > 6$.
+- **Step 1 — solve for $y$:** subtract $2x$: $-3y > -2x + 6$. Divide by $-3$ and **reverse** the symbol:
+  $$y < \tfrac{2}{3}x - 2$$
+- **Step 2 — boundary line:** $y = \tfrac{2}{3}x - 2$, intercept $-2$, slope $\tfrac{2}{3}$. The symbol is $<$, so the line is **dashed**.
+- **Step 3 — shade:** $y <$ means shade **below**.
+[graph]
+size: small
+x: -4 to 6
+y: -6 to 4
+y < 2/3 x - 2
+[/graph]
+- **Check:** test $(0, 0)$ in the *original* inequality: $2(0) - 3(0) > 6$ gives $0 > 6$, false. So the origin's side must **not** be shaded — and it isn't, since the origin lies above the line. ✓
+
+**Example D (writing an inequality).** (i) Write an inequality for the graph below. (ii) Jamal can spend at most \$24 on snacks: granola bars cost \$2 each and juice boxes cost \$1.50 each. Write an inequality for the combinations he can buy.
+[graph]
+size: small
+x: -4 to 4
+y: -4 to 4
+y > 2x - 1
+[/graph]
+- **(i) Read the boundary:** it crosses the $y$-axis at $-1$ and rises $2$ for each $1$ to the right, so the line is $y = 2x - 1$. It is **dashed** and the shading is **above**, so the inequality is $y > 2x - 1$.
+- **Check (i):** $(0, 2)$ is in the shaded region and $2 > 2(0) - 1$ ✓; $(2, 0)$ is unshaded and $0 > 3$ is false ✓.
+- **(ii) Translate:** let $x$ = granola bars and $y$ = juice boxes. "At most \$24" means the total cost is $\le 24$: $2x + 1.5y \le 24$.
+- **Solve for $y$:** $1.5y \le -2x + 24$, so $y \le -\tfrac{4}{3}x + 16$. Its graph (in Quadrant I only, since he can't buy negative snacks) is the solid line through $(0, 16)$ and $(12, 0)$ with the region below it shaded; only whole-number points count.
+- **Check (ii):** 6 bars and 4 juice boxes cost $12 + 6 = 18 \le 24$ ✓, and $(6, 4)$ is below the line since $4 \le -8 + 16 = 8$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Not reversing the symbol.** Dividing $-3y > -2x + 6$ by $-3$ gives $y < \tfrac{2}{3}x - 2$. Forgetting the reversal shades the wrong side.
+- **Shading by the original symbol.** $-y \ge x + 1$ is "$\ge$", but solved it is $y \le -x - 1$, shaded *below*. Decide after solving for $y$, or use a test point.
+- **Testing a point on the boundary.** If $(0, 0)$ is on the line (as for $y > 3x$), it can't tell you which side is shaded; pick another point such as $(1, 0)$.
+- **Solid and dashed mixed up.** Solid for $\le$ and $\ge$ (the line counts); dashed for $<$ and $>$ (it doesn't). Holt's vocabulary question: a solution can never lie on a dashed boundary.
+- **Writing from a graph and forgetting the symbol's strictness.** A dashed line shaded above is $y > mx + b$, not $y \ge mx + b$.
+[/box]
+
+Section 4. **Practice**
+
+Parts (a)–(b): tell whether the ordered pair is a solution. Parts (c)–(f): graph the solutions of each inequality. Part (g): write an inequality for the graph. Part (h): model the situation.
+(a) $(2, 5)$; $y > 3x - 2$
+(b) $(-3, 0)$; $y \le -x - 4$
+(c) $y \ge \tfrac{1}{2}x - 2$
+(d) $y < -3x + 1$
+(e) $x + 2y > 4$
+(f) $3x - y \ge 3$
+(g) Write an inequality to represent this graph.
+[graph]
+size: small
+x: -4 to 4
+y: -4 to 4
+y >= -x + 2
+[/graph]
+(h) Nadia can spend at most \$18 on fruit for a picnic. Apples cost \$1.50 per pound and grapes cost \$3 per pound. Write an inequality for the pounds of apples $x$ and grapes $y$ she can buy, describe its graph, and give two combinations she can afford.
+
+Answer Key
+
+4. (a) $5 > 3(2) - 2 = 4$ is true. **Answer:** yes, $(2, 5)$ is a solution.
+  (b) $0 \le -(-3) - 4 = -1$ is false. **Answer:** no, $(-3, 0)$ is not a solution.
+  (c) Boundary $y = \tfrac{1}{2}x - 2$ (through $(0, -2)$ and $(4, 0)$), **solid**; shade **above**. Test $(0, 0)$: $0 \ge -2$ ✓, and the origin is above the line.
+  (d) Boundary $y = -3x + 1$ (through $(0, 1)$ and $(1, -2)$), **dashed**; shade **below**. Test $(0, 0)$: $0 < 1$ ✓, origin below the line.
+  (e) Solve: $2y > -x + 4$, so $y > -\tfrac{1}{2}x + 2$. Boundary through $(0, 2)$ and $(4, 0)$, **dashed**; shade **above**. Test $(0, 0)$: $0 > 4$ is false, and the origin is below the line, so shading above is correct.
+  (f) Solve: $-y \ge -3x + 3$, so $y \le 3x - 3$ (symbol reversed). Boundary through $(0, -3)$ and $(1, 0)$, **solid**; shade **below**. Test $(0, 0)$ in the original: $0 \ge 3$ is false; the origin is above the line, so shading below is correct.
+  (g) The boundary crosses the $y$-axis at $2$ with slope $-1$: $y = -x + 2$. It is solid and shaded above. **Answer:** $y \ge -x + 2$. Check: $(2, 2)$ is shaded and $2 \ge 0$ ✓.
+  (h) Cost: $1.5x + 3y \le 18$, so $y \le -\tfrac{1}{2}x + 6$. The graph is the solid line through $(0, 6)$ and $(12, 0)$ with the region below it shaded, in Quadrant I only ($x \ge 0$, $y \ge 0$). Two combinations: 4 lb of apples and 2 lb of grapes ($6 + 6 = 12 \le 18$ ✓) or 6 lb of apples and 3 lb of grapes ($9 + 9 = 18 \le 18$ ✓). **Answer:** $1.5x + 3y \le 18$; e.g. $(4, 2)$ and $(6, 3)$.

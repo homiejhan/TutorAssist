@@ -1,0 +1,126 @@
+CA.8.4 — Area Between Curves (Functions of $x$)
+Calculus AB · Unit 8: Applications of Integration · Demana-Calc §8.2 · Stewart-ET §6.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.8.4, map: calculus-ab, unit: 8, title: Area Between Curves (Functions of x), sources: Demana-Calc §8.2 (pp. 394–397); Stewart-ET §6.1 (pp. 436–439), standards: AP Calculus AB CED 8.4 Finding the Area Between Curves Expressed as Functions of x; CED 8.6 Finding the Area Between Curves That Intersect at More Than Two Points, prereqs: CA.6.9, next: CA.8.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **region between two curves** $y = f(x)$ and $y = g(x)$ from $x = a$ to $x = b$ is the set of points lying between the two graphs over $[a, b]$.
+On an interval where $f(x) \ge g(x)$, $f$ is the **upper curve** (top, $y_T$) and $g$ the **lower curve** (bottom, $y_B$).
+A **representative rectangle** is one thin vertical strip of the region: width $\Delta x$, height $f(x) - g(x)$.
+The **points of intersection** are where the curves meet, found by solving $f(x) = g(x)$; when the region is *enclosed* by the curves, they are the limits of integration.
+[/box]
+
+[box: Key idea]
+Slice the region into vertical strips. A strip at $x$ has area about $[f(x) - g(x)]\,\Delta x$ — top minus bottom, times width — and this is never negative, *even if the region lies below the $x$-axis* (Demana). Adding the strips gives a Riemann sum, and its limit is the area.
+**Definition (Area Between Curves).** If $f$ and $g$ are continuous with $f(x) \ge g(x)$ throughout $[a, b]$, then the area between the curves $y = f(x)$ and $y = g(x)$ from $a$ to $b$ is
+$$A = \int_a^b [f(x) - g(x)]\,dx$$
+When the curves cross inside $[a, b]$, the top and bottom trade places, and the area is $\int_a^b |f(x) - g(x)|\,dx$ (Stewart). To evaluate it, split at the crossings so each piece is "top minus bottom".
+To find an area:
+(1) Sketch both curves and the region; draw one representative vertical rectangle.
+(2) Solve $f(x) = g(x)$ for the points of intersection.
+(3) On each interval between consecutive intersections (or given boundaries), decide which curve is on top — test one $x$-value.
+(4) Integrate (top − bottom) over each interval and add the results.
+If the intersections cannot be found by algebra, find them with a calculator, store them, and integrate numerically (Demana).
+[/box]
+
+[box gold: One integral of $f - g$ across a crossing cancels]
+If the curves cross at $x = c$ inside $[a, b]$, then $\int_a^b [f(x) - g(x)]\,dx$ subtracts the piece where $g$ is on top. Split at $c$ and use top − bottom on each side.
+[/box]
+
+[box gray: Connections]
+Builds on CA.6.9 Evaluating Definite Integrals with the Fundamental Theorem (area under one curve) and CA.8.3 Accumulation in Applied Contexts.
+Leads to CA.8.5 Area Between Curves (Functions of y) and the volume lessons CA.8.6–CA.8.11, which slice a region the same way.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (an enclosed region).** Find the area of the region enclosed by the line $y = x + 4$ and the parabola $y = x^2 - 2x$.
+- **Intersections:** $x^2 - 2x = x + 4$ gives $x^2 - 3x - 4 = 0$, so $(x + 1)(x - 4) = 0$: $x = -1$ and $x = 4$, at the points $(-1, 3)$ and $(4, 8)$.
+- **Top and bottom:** at $x = 0$ the line gives $4$ and the parabola $0$, so the line is on top on $[-1, 4]$.
+- **Integrate top − bottom:**
+  $$A = \int_{-1}^{4} [(x + 4) - (x^2 - 2x)]\,dx = \int_{-1}^{4} (4 + 3x - x^2)\,dx = \left[4x + \frac{3x^2}{2} - \frac{x^3}{3}\right]_{-1}^{4}$$
+- **Evaluate:** $\left(16 + 24 - \tfrac{64}{3}\right) - \left(-4 + \tfrac32 + \tfrac13\right) = \tfrac{56}{3} + \tfrac{13}{6} = \tfrac{125}{6}$ square units.
+- **Check:** part of the region lies below the $x$-axis (where $0 < x < 2$), yet top − bottom stays positive there, and the area $\approx 20.8$ is less than the area $5 \times 9 = 45$ of the box $-1 \le x \le 4$, $-1 \le y \le 8$ around it ✓
+
+[graph]
+x: -2 to 5
+y: -2 to 9
+size: 2.8in
+y = x + 4 [navy, label: $y = x + 4$]
+y = x^2 - 2x [red, label: $y = x^2 - 2x$]
+shade between y = x + 4 and y = x^2 - 2x from -1 to 4
+point (-1, 3)
+point (4, 8)
+[/graph]
+
+**Example B (curves that cross three times).** Find the total area of the regions between $f(x) = x^3 - 2x^2$ and $g(x) = 3x$.
+- **Intersections:** $x^3 - 2x^2 - 3x = x(x - 3)(x + 1) = 0$, so $x = -1, 0, 3$.
+- **Test points:** at $x = -\tfrac12$, $f = -\tfrac58$ and $g = -\tfrac32$, so $f$ is on top on $[-1, 0]$. At $x = 1$, $f = -1$ and $g = 3$, so $g$ is on top on $[0, 3]$.
+- **Two integrals:**
+  $$A_1 = \int_{-1}^{0} (x^3 - 2x^2 - 3x)\,dx = \left[\frac{x^4}{4} - \frac{2x^3}{3} - \frac{3x^2}{2}\right]_{-1}^{0} = \frac{7}{12}$$
+  $$A_2 = \int_{0}^{3} (3x - x^3 + 2x^2)\,dx = \left[\frac{3x^2}{2} - \frac{x^4}{4} + \frac{2x^3}{3}\right]_{0}^{3} = \frac{45}{4}$$
+- **Total:** $A = \tfrac{7}{12} + \tfrac{45}{4} = \tfrac{71}{6} \approx 11.83$ square units.
+- **Check:** a single integral $\int_{-1}^{3} (f - g)\,dx = \tfrac{7}{12} - \tfrac{45}{4} = -\tfrac{32}{3}$ is negative — the cancellation the gold box warns about ✓
+
+[graph]
+x: -1.5 to 3.5
+y: -6 to 10
+size: 3.2in
+y = x^3 - 2x^2 [red, label: $f$]
+y = 3x [navy, label: $g$]
+shade between y = x^3 - 2x^2 and y = 3x from -1 to 0
+text (-1.1, 2.6) $A_1$
+vector (-1.05, 1.9) to (-0.55, -0.85) [black, thin]
+shade between y = x^3 - 2x^2 and y = 3x from 0 to 3 [label: $A_2$]
+[/graph]
+
+**Example C (a boundary that changes).** Find the area of the region $R$ in the first quadrant bounded by $y = x^2$, the line $y = 6 - x$ and the $x$-axis.
+- **Where the top changes:** $x^2 = 6 - x$ gives $x^2 + x - 6 = (x + 3)(x - 2) = 0$, so the curves meet at $(2, 4)$. The line meets the $x$-axis at $x = 6$.
+- **Split the region:** on $[0, 2]$ the top is $y = x^2$; on $[2, 6]$ the top is $y = 6 - x$. The bottom is $y = 0$ throughout.
+  $$A = \int_0^2 x^2\,dx + \int_2^6 (6 - x)\,dx = \frac{8}{3} + \left[6x - \frac{x^2}{2}\right]_2^6 = \frac{8}{3} + 8 = \frac{32}{3}$$
+- **Check:** the second piece is a triangle with base $4$ and height $4$, area $8$ ✓ (CA.8.5 finds this area with a single integral in $y$.)
+
+[graph]
+x: -1 to 7
+y: -1 to 7
+size: 2.8in
+y = x^2 [red, label: $y = x^2$]
+y = 6 - x [navy, label: $y = 6 - x$]
+shade y = x^2 from 0 to 2 [label: $A$]
+shade y = 6 - x from 2 to 6 [label: $B$]
+[/graph]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Skipping the sketch.** Without a picture it is easy to subtract in the wrong order. A negative "area" means top and bottom were swapped.
+- **Not splitting at a crossing.** If the curves cross between the limits, one integral of $f - g$ cancels part of the area. Split at every intersection inside the interval.
+- **Using the wrong limits.** For an enclosed region the limits are the $x$-coordinates of the intersection points, not intercepts of either curve by itself.
+- **Thinking a region below the $x$-axis has negative area.** Top − bottom is positive wherever the region is, so the formula needs no change.
+- **Missing a change of boundary.** If the top (or bottom) is made of two different curves, split where the boundary changes, as in Example C.
+[/box]
+
+Section 4. **Practice**
+
+Sketch each region first. Give exact areas.
+(a) Find the area between $y = x^2 + 2$ and $y = -x$ from $x = 0$ to $x = 2$.
+(b) Find the area of the region enclosed by $y = x^2$ and $y = 2x + 3$.
+(c) Find the area of the region enclosed by $y = x^2 - 4$ and $y = 4 - x^2$.
+(d) Find the area of the region enclosed by $y = \sqrt{x}$ and $y = \dfrac{x}{2}$.
+(e) Find the area between $y = \sin x$ and $y = \cos x$ from $x = 0$ to $x = \pi$.
+(f) Find the total area of the regions enclosed by $y = x^3$ and $y = x^2 + 2x$.
+(g) Find the area of the region in the first quadrant bounded by $y = \sqrt{x}$, the line $y = 2 - x$ and the $x$-axis.
+(h) Two runners start side by side. For $0 \le t \le 16$ seconds their velocities are $v_A(t) = 4\sqrt{t}$ and $v_B(t) = t$ feet per second. Find the area between the two velocity curves on $[0, 16]$ and explain what it means.
+
+Answer Key
+
+4. (a) $x^2 + 2 > -x$ on $[0, 2]$: $\int_0^2 (x^2 + 2 + x)\,dx = \left[\tfrac{x^3}{3} + 2x + \tfrac{x^2}{2}\right]_0^2 = \tfrac83 + 4 + 2$. **Answer:** $\tfrac{26}{3}$
+  (b) $x^2 = 2x + 3$ gives $x = -1, 3$; the line is on top. $\int_{-1}^{3} (2x + 3 - x^2)\,dx = \left[x^2 + 3x - \tfrac{x^3}{3}\right]_{-1}^{3} = 9 - \left(-\tfrac53\right)$. **Answer:** $\tfrac{32}{3}$
+  (c) $x^2 - 4 = 4 - x^2$ gives $x = \pm 2$; $4 - x^2$ is on top. $\int_{-2}^{2} (8 - 2x^2)\,dx = 32 - \tfrac{32}{3}$. **Answer:** $\tfrac{64}{3}$
+  (d) $\sqrt{x} = \tfrac{x}{2}$ gives $x = 0, 4$; at $x = 1$, $\sqrt{x}$ is on top. $\int_0^4 \left(\sqrt{x} - \tfrac{x}{2}\right)dx = \left[\tfrac23 x^{3/2} - \tfrac{x^2}{4}\right]_0^4 = \tfrac{16}{3} - 4$. **Answer:** $\tfrac43$
+  (e) They cross at $x = \tfrac{\pi}{4}$; $\cos x$ is on top on $\left[0, \tfrac{\pi}{4}\right]$, $\sin x$ on $\left[\tfrac{\pi}{4}, \pi\right]$. $\int_0^{\pi/4} (\cos x - \sin x)\,dx = \sqrt2 - 1$ and $\int_{\pi/4}^{\pi} (\sin x - \cos x)\,dx = \left[-\cos x - \sin x\right]_{\pi/4}^{\pi} = 1 + \sqrt2$. **Answer:** $2\sqrt{2}$
+  (f) $x^3 - x^2 - 2x = x(x - 2)(x + 1) = 0$ at $x = -1, 0, 2$. $x^3$ is on top on $[-1, 0]$ (at $x = -\tfrac12$: $-\tfrac18 > -\tfrac34$); $x^2 + 2x$ on $[0, 2]$. $\int_{-1}^{0} (x^3 - x^2 - 2x)\,dx = \tfrac{5}{12}$ and $\int_0^2 (x^2 + 2x - x^3)\,dx = \tfrac{8}{3}$. **Answer:** $\tfrac{5}{12} + \tfrac{32}{12} = \tfrac{37}{12}$
+  (g) $\sqrt{x} = 2 - x$ at $x = 1$; the line meets the axis at $x = 2$. Top is $\sqrt x$ on $[0, 1]$ and $2 - x$ on $[1, 2]$: $\int_0^1 \sqrt{x}\,dx + \int_1^2 (2 - x)\,dx = \tfrac23 + \tfrac12$. **Answer:** $\tfrac76$
+  (h) $4\sqrt{t} \ge t$ on $[0, 16]$ (equal at $t = 0$ and $16$). $\int_0^{16} (4\sqrt{t} - t)\,dt = \left[\tfrac83 t^{3/2} - \tfrac{t^2}{2}\right]_0^{16} = \tfrac{512}{3} - 128 = \tfrac{128}{3}$. **Answer:** $\tfrac{128}{3} \approx 42.7$ feet — how far runner A is ahead of runner B at $t = 16$ (A ran $\tfrac{512}{3}$ ft, B ran $128$ ft)

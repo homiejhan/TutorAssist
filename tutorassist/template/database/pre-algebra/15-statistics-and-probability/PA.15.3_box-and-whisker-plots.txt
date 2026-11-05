@@ -1,0 +1,226 @@
+PA.15.3 — Box-and-Whisker Plots
+Pre-Algebra · Unit 15: Statistics and Probability · Holt-A1 §10-3 · Dolciani-AT2 §15-2 (no text layer)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.15.3, map: pre-algebra, unit: 15, title: Box-and-Whisker Plots, sources: Holt-A1 §10-3 (pp. 704–705); Holt-A1 §10-3 Technology Lab (p. 715); Dolciani-AT2 §15-2 linked but unreadable (no text layer); mean absolute deviation from scope (CCSS 6.SP.B.5c) — not in the linked Holt section, standards: TEKS 6.12A; TEKS 6.12C; TEKS 6.13A; CCSS 6.SP.B.4; CCSS 6.SP.B.5c, prereqs: PA.15.2, next: PA.15.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Besides its center, a data set has a **spread** — "how the data values are spread out from the center" (Holt). **Quartiles** "divide a data set into four equal parts. Each quartile contains one-fourth of the values in the set." The **first quartile** ($Q_1$, also called the *lower quartile*) "is the median of the lower half of the data set"; the **second quartile** ($Q_2$) "is the median of the data set"; the **third quartile** ($Q_3$, the *upper quartile*) "is the median of the upper half." The **interquartile range (IQR)** "is the difference between the third and first quartiles. It represents the range of the middle half of the data." The **minimum** and **maximum** are the least and greatest values; the **five-number summary** is the list minimum, $Q_1$, median, $Q_3$, maximum, and a **box-and-whisker plot** (or **box plot**) is the picture of those five numbers on a number line: a **box** from $Q_1$ to $Q_3$ with a line at the median, and **whiskers** out to the minimum and maximum. The **mean absolute deviation (MAD)** is a second measure of spread: the mean of the distances of the data values from their mean.
+[/box]
+
+[box: Key idea]
+A box plot shows where the middle half of the data lives and how far the rest reaches. The range measures the spread of everything; the IQR measures the spread of the middle half, so an outlier stretches a whisker but not the box. To make a box plot (Holt's three steps):
+(1) **Order the data** from least to greatest.
+(2) **Find the five numbers:** minimum and maximum; the median; $Q_1$ as the median of the lower half and $Q_3$ as the median of the upper half. When the count is odd, the median is not part of either half (this is how Holt's calculator example splits an odd list).
+(3) **Draw a number line and plot a point above each of the five needed values.** "Draw a box through the first and third quartiles and a vertical line through the median. Draw lines from the box to the minimum and maximum."
+Then $\text{IQR} = Q_3 - Q_1$ and $\text{range} = \text{maximum} - \text{minimum}$. To compare two sets, draw their plots on one number line: the median lines compare centers, the box lengths compare IQRs, the whisker ends compare ranges and extremes. Each whisker and each half of the box holds about one-fourth of the data.
+To find the **mean absolute deviation:** find the mean; find each value's distance from the mean (ignore the sign); take the mean of those distances. A small MAD means the values huddle near the mean; a large MAD means they are spread out.
+$$\text{MAD} = \frac{|x_1 - \bar{x}| + |x_2 - \bar{x}| + \cdots + |x_n - \bar{x}|}{n}$$
+[/box]
+
+[box gold: The quartiles are medians too]
+$Q_1$ and $Q_3$ are found exactly like the median, on half the list. If a half has an even number of values, average its two middle values — so a quartile can end in .5 even when every data value is a whole number.
+[/box]
+
+[box gray: Connections]
+Builds on PA.15.1 Mean, Median, Mode, and Range (the median and the range are two of the numbers here) and PA.15.2 Displaying Data (number lines and shape). Leads to PA.15.4 Simple Probability, and later to A1.15.3 Data Distributions, where the same five numbers are read from a calculator and the standard deviation joins the MAD as a measure of spread.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (five-number summary and a box plot, an even count).** A player scored $14, 9, 20, 6, 16, 12, 25, 9, 13, 16, 8, 11$ points in $12$ games. Make a box-and-whisker plot and find the IQR.
+- **Order:** $6, 8, 9, 9, 11, 12, 13, 14, 16, 16, 20, 25$. Minimum $6$, maximum $25$.
+- **Median:** $12$ values, so average the 6th and 7th: $\frac{12 + 13}{2} = 12.5$.
+- **Lower half** ($6$ values): $6, 8, 9, 9, 11, 12$; its median is $\frac{9 + 9}{2} = 9$. So $Q_1 = 9$.
+- **Upper half:** $13, 14, 16, 16, 20, 25$; its median is $\frac{16 + 16}{2} = 16$. So $Q_3 = 16$.
+- **Five-number summary:** $6,\ 9,\ 12.5,\ 16,\ 25$. $\text{IQR} = 16 - 9 = 7$; range $= 25 - 6 = 19$.
+- **Plot:** box from $9$ to $16$, line at $12.5$, whiskers to $6$ and $25$.
+
+[figure]
+size: large
+labels: off
+segment (0, 0) to (30, 0) [nodots]
+segment (0, -0.63) to (0, 0) [nodots]
+text (0, -1.68) 0
+segment (5, -0.63) to (5, 0) [nodots]
+text (5, -1.68) 5
+segment (10, -0.63) to (10, 0) [nodots]
+text (10, -1.68) 10
+segment (15, -0.63) to (15, 0) [nodots]
+text (15, -1.68) 15
+segment (20, -0.63) to (20, 0) [nodots]
+text (20, -1.68) 20
+segment (25, -0.63) to (25, 0) [nodots]
+text (25, -1.68) 25
+segment (30, -0.63) to (30, 0) [nodots]
+text (30, -1.68) 30
+text (15, -3.36) Points scored
+polygon B1(9, 2.1) B2(16, 2.1) B3(16, 5.04) B4(9, 5.04) [fill, navy]
+segment (12.5, 2.1) to (12.5, 5.04) [thick, navy, nodots]
+segment (6, 3.57) to (9, 3.57) [navy, nodots]
+segment (16, 3.57) to (25, 3.57) [navy, nodots]
+segment (6, 2.688) to (6, 4.452) [navy, nodots]
+segment (25, 2.688) to (25, 4.452) [navy, nodots]
+[/figure]
+
+- **Check:** the lowest quarter of the ordered list is $6, 8, 9$ and the highest quarter is $16, 20, 25$ — three values each, a quarter of $12$ ✓ — and the box, $9$ to $16$, covers the middle six values ✓. The long right whisker shows the $25$ stretching the top quarter.
+
+**Example B (an odd count).** Nine campers are $14, 11, 16, 12, 10, 13, 11, 14, 12$ years old. Find the five-number summary and the IQR.
+- **Order:** $10, 11, 11, 12, 12, 13, 14, 14, 16$. Minimum $10$, maximum $16$.
+- **Median:** the 5th of $9$ values, $12$.
+- **Halves, leaving the median out:** lower $10, 11, 11, 12$ gives $Q_1 = \frac{11 + 11}{2} = 11$; upper $13, 14, 14, 16$ gives $Q_3 = \frac{14 + 14}{2} = 14$.
+- **Summary:** $10,\ 11,\ 12,\ 14,\ 16$; $\text{IQR} = 14 - 11 = 3$.
+- **Check:** $Q_1 \le \text{median} \le Q_3$: $11 \le 12 \le 14$ ✓, and the IQR $3$ is less than the range $6$, as the middle half must be ✓.
+
+**Example C (comparing two box plots).** The plots show the minutes Ana and Ben read each day for a month.
+
+[figure]
+size: large
+labels: off
+segment (0, 0) to (80, 0) [nodots]
+segment (0, -1.5) to (0, 0) [nodots]
+text (0, -4) 0
+segment (10, -1.5) to (10, 0) [nodots]
+text (10, -4) 10
+segment (20, -1.5) to (20, 0) [nodots]
+text (20, -4) 20
+segment (30, -1.5) to (30, 0) [nodots]
+text (30, -4) 30
+segment (40, -1.5) to (40, 0) [nodots]
+text (40, -4) 40
+segment (50, -1.5) to (50, 0) [nodots]
+text (50, -4) 50
+segment (60, -1.5) to (60, 0) [nodots]
+text (60, -4) 60
+segment (70, -1.5) to (70, 0) [nodots]
+text (70, -4) 70
+segment (80, -1.5) to (80, 0) [nodots]
+text (80, -4) 80
+text (40, -8) Minutes read per day
+polygon C1(35, 4) C2(50, 4) C3(50, 10) C4(35, 10) [fill, navy]
+segment (45, 4) to (45, 10) [thick, navy, nodots]
+segment (15, 7) to (35, 7) [navy, nodots]
+segment (50, 7) to (60, 7) [navy, nodots]
+segment (15, 5.2) to (15, 8.8) [navy, nodots]
+segment (60, 5.2) to (60, 8.8) [navy, nodots]
+text (-6.4, 7) Ben
+polygon E1(30, 14) E2(50, 14) E3(50, 20) E4(30, 20) [fill, navy]
+segment (40, 14) to (40, 20) [thick, navy, nodots]
+segment (20, 17) to (30, 17) [navy, nodots]
+segment (50, 17) to (75, 17) [navy, nodots]
+segment (20, 15.2) to (20, 18.8) [navy, nodots]
+segment (75, 15.2) to (75, 18.8) [navy, nodots]
+text (-6.4, 17) Ana
+[/figure]
+
+- **Read the five numbers:** Ana: $20, 30, 40, 50, 75$. Ben: $15, 35, 45, 50, 60$.
+- **Who has the greater median?** Ben's median line ($45$) is to the right of Ana's ($40$). Ben.
+- **Whose middle half is more spread out?** Ana's box is longer: $\text{IQR}_{\text{Ana}} = 50 - 30 = 20$ versus $\text{IQR}_{\text{Ben}} = 50 - 35 = 15$. Ana.
+- **Ranges:** Ana $75 - 20 = 55$; Ben $60 - 15 = 45$. Ana's longest day was $75 - 60 = 15$ minutes longer than Ben's.
+- **On about what fraction of days did Ana read more than $50$ minutes?** $50$ is Ana's $Q_3$, so about one-fourth of her days.
+- **Check:** Ben's whole box sits inside Ana's range and his whiskers are shorter, matching the smaller IQR and range ✓.
+
+**Example D (mean absolute deviation).** Find the MAD of $4, 7, 8, 9, 12$.
+- **Mean:** $\frac{4 + 7 + 8 + 9 + 12}{5} = \frac{40}{5} = 8$.
+- **Distances from the mean:** $|4 - 8| = 4$, $|7 - 8| = 1$, $|8 - 8| = 0$, $|9 - 8| = 1$, $|12 - 8| = 4$.
+- **Mean of the distances:** $\frac{4 + 1 + 0 + 1 + 4}{5} = \frac{10}{5} = 2$. The values are, on average, $2$ units from the mean.
+- **Check:** the signed deviations $-4, -1, 0, 1, 4$ add to $0$, as they always do about the mean ✓ — that is why the absolute values are needed.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Finding quartiles from the unsorted list.** Every one of the five numbers depends on order. Sort first, then split.
+- **Putting the median into both halves (or into one).** With an odd count the median belongs to neither half; with an even count the list splits cleanly. Example B's lower half is $10, 11, 11, 12$ — four values, not five.
+- **Confusing the IQR with the range.** The IQR is $Q_3 - Q_1$, the length of the box; the range is maximum minus minimum, the full reach of the whiskers.
+- **Reading a longer whisker as "more data."** Each whisker holds about a quarter of the values whatever its length; a long whisker means that quarter is spread out, not that it is bigger.
+- **Dropping the absolute value in the MAD.** The signed deviations always sum to $0$; use distances, which are never negative.
+[/box]
+
+Section 4. **Practice**
+
+Find what each part asks for; order the data first wherever a quartile is needed.
+(a) Find the five-number summary and the IQR of $18, 26, 15, 22, 30, 18, 20, 26$.
+(b) Find the five-number summary of $7, 3, 9, 12, 5, 8, 10, 4, 6, 15, 8$ and describe the box-and-whisker plot you would draw: where the box starts and ends, where the median line goes, and where the whiskers reach.
+(c) The box plot shows the number of minutes $40$ students took to finish a quiz. Give the five-number summary, the IQR and the range. About how many of the students took more than $34$ minutes?
+
+[figure]
+size: large
+labels: off
+segment (10, 0) to (50, 0) [nodots]
+segment (10, -0.87) to (10, 0) [nodots]
+text (10, -2.32) 10
+segment (15, -0.87) to (15, 0) [nodots]
+text (15, -2.32) 15
+segment (20, -0.87) to (20, 0) [nodots]
+text (20, -2.32) 20
+segment (25, -0.87) to (25, 0) [nodots]
+text (25, -2.32) 25
+segment (30, -0.87) to (30, 0) [nodots]
+text (30, -2.32) 30
+segment (35, -0.87) to (35, 0) [nodots]
+text (35, -2.32) 35
+segment (40, -0.87) to (40, 0) [nodots]
+text (40, -2.32) 40
+segment (45, -0.87) to (45, 0) [nodots]
+text (45, -2.32) 45
+segment (50, -0.87) to (50, 0) [nodots]
+text (50, -2.32) 50
+polygon B1(20, 2.9) B2(34, 2.9) B3(34, 6.96) B4(20, 6.96) [fill, navy]
+segment (26, 2.9) to (26, 6.96) [thick, navy, nodots]
+segment (12, 4.93) to (20, 4.93) [navy, nodots]
+segment (34, 4.93) to (48, 4.93) [navy, nodots]
+segment (12, 3.712) to (12, 6.148) [navy, nodots]
+segment (48, 3.712) to (48, 6.148) [navy, nodots]
+[/figure]
+
+(d) The plots show the test scores of two classes. Which class has the higher median? Which has the smaller IQR, and what does that say about its scores? Which class had the top score, and what was it?
+
+[figure]
+size: large
+labels: off
+segment (50, 0) to (100, 0) [nodots]
+segment (50, -0.99) to (50, 0) [nodots]
+text (50, -2.64) 50
+segment (60, -0.99) to (60, 0) [nodots]
+text (60, -2.64) 60
+segment (70, -0.99) to (70, 0) [nodots]
+text (70, -2.64) 70
+segment (80, -0.99) to (80, 0) [nodots]
+text (80, -2.64) 80
+segment (90, -0.99) to (90, 0) [nodots]
+text (90, -2.64) 90
+segment (100, -0.99) to (100, 0) [nodots]
+text (100, -2.64) 100
+text (75, -5.28) Test scores
+polygon C1(72, 2.64) C2(84, 2.64) C3(84, 6.6) C4(72, 6.6) [fill, navy]
+segment (78, 2.64) to (78, 6.6) [thick, navy, nodots]
+segment (62, 4.62) to (72, 4.62) [navy, nodots]
+segment (84, 4.62) to (100, 4.62) [navy, nodots]
+segment (62, 3.432) to (62, 5.808) [navy, nodots]
+segment (100, 3.432) to (100, 5.808) [navy, nodots]
+text (46, 4.62) Class 2
+polygon E1(70, 9.24) E2(88, 9.24) E3(88, 13.2) E4(70, 13.2) [fill, navy]
+segment (80, 9.24) to (80, 13.2) [thick, navy, nodots]
+segment (55, 11.22) to (70, 11.22) [navy, nodots]
+segment (88, 11.22) to (96, 11.22) [navy, nodots]
+segment (55, 10.032) to (55, 12.408) [navy, nodots]
+segment (96, 10.032) to (96, 12.408) [navy, nodots]
+text (46, 11.22) Class 1
+[/figure]
+
+(e) Find the mean absolute deviation of $10, 13, 15, 18, 19$.
+(f) Set P is $6, 8, 10, 12, 14$ and set Q is $9, 10, 10, 10, 11$. Show that they have the same mean, find each MAD, and tell which set is more spread out.
+(g) Tell whether each statement is true or false, and why. (i) A box plot shows the mean of the data. (ii) The box holds about half of the data values. (iii) A longer whisker means more data values lie in that whisker.
+(h) Two delivery drivers recorded their delivery times in minutes for a month. Driver A's five-number summary is $18, 24, 30, 36, 60$; Driver B's is $20, 27, 31, 34, 40$. A customer wants the driver whose times are more consistent. Which driver is that, and why? Which driver made the single fastest delivery?
+
+Answer Key
+
+4. (a) Ordered: $15, 18, 18, 20, 22, 26, 26, 30$. Median $= \frac{20 + 22}{2} = 21$; lower half $15, 18, 18, 20$ gives $Q_1 = 18$; upper half $22, 26, 26, 30$ gives $Q_3 = 26$. **Answer:** $15, 18, 21, 26, 30$; $\text{IQR} = 26 - 18 = 8$
+  (b) Ordered: $3, 4, 5, 6, 7, 8, 8, 9, 10, 12, 15$ ($11$ values). Median $= 8$ (the 6th). Lower half $3, 4, 5, 6, 7$ gives $Q_1 = 5$; upper half $8, 9, 10, 12, 15$ gives $Q_3 = 10$. **Answer:** $3, 5, 8, 10, 15$. The box runs from $5$ to $10$ with the median line at $8$; the left whisker reaches to $3$ and the right whisker to $15$.
+  (c) Whisker ends $12$ and $48$; box edges $20$ and $34$; median line $26$. **Answer:** $12, 20, 26, 34, 48$; $\text{IQR} = 34 - 20 = 14$; range $= 48 - 12 = 36$. More than $34$ minutes is above $Q_3$, about one-fourth of the students: $\frac{1}{4} \cdot 40 = 10$ students.
+  (d) Class 1: $55, 70, 80, 88, 96$; Class 2: $62, 72, 78, 84, 100$. Higher median: Class 1 ($80 > 78$). Smaller IQR: Class 2 ($84 - 72 = 12$ versus $88 - 70 = 18$), so the middle half of Class 2's scores is bunched more tightly. Top score: Class 2, $100$.
+  (e) Mean $= \frac{75}{5} = 15$. Distances: $5, 2, 0, 3, 4$; sum $14$. **Answer:** $\text{MAD} = \frac{14}{5} = 2.8$
+  (f) Both means are $\frac{50}{5} = 10$. Set P distances $4, 2, 0, 2, 4$ give $\text{MAD} = \frac{12}{5} = 2.4$; set Q distances $1, 0, 0, 0, 1$ give $\text{MAD} = \frac{2}{5} = 0.4$. **Answer:** set P is more spread out — its MAD is six times Q's.
+  (g) (i) False — the five numbers are the minimum, $Q_1$, median, $Q_3$ and maximum; the mean is not one of them. (ii) True — the box runs from $Q_1$ to $Q_3$, which encloses the middle half. (iii) False — each whisker holds about a quarter of the data; a longer whisker means that quarter is spread over a wider stretch.
+  (h) Driver B: $\text{IQR}_{\text{B}} = 34 - 27 = 7$ and range $40 - 20 = 20$, against Driver A's $\text{IQR} = 36 - 24 = 12$ and range $60 - 18 = 42$, so B's times vary less. The fastest single delivery was Driver A's minimum, $18$ minutes.

@@ -1,0 +1,96 @@
+A1.6.2 — Solving Systems by Substitution
+Algebra I · Unit 6: Systems of Equations and Inequalities · Holt-A1 §5-2 · Jacobs-EA Ch. 7 L. 6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.6.2, map: algebra-1, unit: 6, title: Solving Systems by Substitution, sources: Holt-A1 §5-2 (pp. 336–341); Jacobs-EA Ch. 7 L. 6 (pp. 319–327), standards: SAT S4 Systems of two linear equations in two variables; TEKS A.2I; A.5C, prereqs: A1.6.1; A1.2.1, next: A1.6.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **system of linear equations** is two linear equations in the same two variables; its **solution** is the ordered pair $(x, y)$ that makes both equations true. To **substitute** is to replace a variable by an expression that equals it. The **substitution method** solves a system by substituting an expression for one variable so that one equation is left with only *one* variable. The **Distributive Property**, $a(b + c) = ab + ac$, is what you use when the substituted expression is multiplied by a coefficient.
+[/box]
+
+[box: Key idea]
+A graph only shows where two lines cross; substitution finds the crossing exactly, with algebra. The goal is to reduce the system to one equation in one variable. If one equation says $y = x - 4$, then wherever $y$ appears in the *other* equation you may write $x - 4$ instead — the two are equal at the solution. That leaves an equation in $x$ alone, which you already know how to solve (A1.2.1). Holt's five steps:
+(1) Solve for one variable in at least one equation, if necessary. Pick a variable with coefficient $1$ or $-1$ when you can.
+(2) Substitute the resulting expression into the *other* equation.
+(3) Solve that equation to get the value of the first variable.
+(4) Substitute that value into one of the original equations and solve for the other variable.
+(5) Write the values from steps (3) and (4) as an ordered pair $(x, y)$, and check in both original equations.
+[/box]
+
+[box gold: Substitute into the other equation]
+When you solve one equation for a variable, you must substitute into the **other** original equation, not back into the one you just solved. Substituting into the same equation only gives a true statement like $5 = 5$ and tells you nothing.
+[/box]
+
+[box gray: Connections]
+Builds on A1.6.1 Solving Systems by Graphing (what a solution is) and A1.2.1 Solving Multi-Step Equations (solving the one-variable equation). Leads to A1.6.3 Solving Systems by Elimination, A1.6.4 Solving Special Systems (what substitution shows when the lines are parallel or the same) and A1.6.5 Applications of Linear Systems; the same idea solves the linear-quadratic systems of Algebra II.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (both equations solved for $y$).** Solve by substitution: $\begin{cases} y = 3x - 1 \\ y = x + 7 \end{cases}$.
+- **Step 1:** both equations are already solved for $y$.
+- **Step 2 — substitute $3x - 1$ for $y$ in the second equation:** $3x - 1 = x + 7$
+- **Step 3 — solve for $x$:** subtract $x$ from both sides, $2x - 1 = 7$; add $1$, $2x = 8$; so $x = 4$.
+- **Step 4 — find $y$:** in $y = 3x - 1$, $y = 3(4) - 1 = 11$.
+- **Step 5 — write the ordered pair:** $(4, 11)$.
+- **Check:** $11 = 3(4) - 1 = 11$ ✓ and $11 = 4 + 7 = 11$ ✓.
+
+**Example B (neither equation is solved for a variable).** Solve by substitution: $\begin{cases} x + 3y = 1 \\ 2x - 5y = 13 \end{cases}$.
+- **Step 1 — pick the easy variable:** $x$ in the first equation has coefficient $1$. Subtract $3y$ from both sides: $x = 1 - 3y$.
+- **Step 2 — substitute into the other equation:** $2(1 - 3y) - 5y = 13$
+- **Step 3 — distribute and solve for $y$:**
+  $$2 - 6y - 5y = 13 \quad\Rightarrow\quad 2 - 11y = 13 \quad\Rightarrow\quad -11y = 11 \quad\Rightarrow\quad y = -1$$
+- **Step 4 — find $x$:** in $x + 3y = 1$, $x + 3(-1) = 1$, so $x = 4$.
+- **Step 5:** the solution is $(4, -1)$.
+- **Check:** $4 + 3(-1) = 1$ ✓ and $2(4) - 5(-1) = 8 + 5 = 13$ ✓.
+
+**Example C (the substituted expression has a coefficient — use the Distributive Property).** Solve by substitution: $\begin{cases} 2x - 3y = -1 \\ y - 4x = 7 \end{cases}$.
+- **Step 1:** solve the second equation for $y$ (coefficient $1$) by adding $4x$ to both sides: $y = 4x + 7$.
+- **Step 2:** substitute $4x + 7$ for $y$ in the first equation: $2x - 3(4x + 7) = -1$.
+- **Step 3:** distribute the $-3$ to *both* terms, then solve:
+  $$2x - 12x - 21 = -1 \quad\Rightarrow\quad -10x - 21 = -1 \quad\Rightarrow\quad -10x = 20 \quad\Rightarrow\quad x = -2$$
+- **Step 4:** $y = 4(-2) + 7 = -1$.
+- **Step 5:** the solution is $(-2, -1)$.
+- **Check:** $2(-2) - 3(-1) = -4 + 3 = -1$ ✓ and $-1 - 4(-2) = -1 + 8 = 7$ ✓.
+
+**Example D (consumer application).** One streaming service charges a \$36 sign-up fee plus \$8 per month. A second service has no sign-up fee and charges \$12 per month. (a) After how many months will the two services have cost the same? What is that cost? (b) If you plan to cancel after 6 months, which service is cheaper?
+- **Write a system:** let $m$ be months and $t$ the total paid. Service 1: $t = 36 + 8m$. Service 2: $t = 12m$.
+- **Substitute** $12m$ for $t$ in the first equation: $12m = 36 + 8m$.
+- **Solve:** $4m = 36$, so $m = 9$; then $t = 12(9) = 108$.
+- **Answer (a):** after 9 months, both have cost \$108.
+- **Check:** $36 + 8(9) = 36 + 72 = 108$ ✓ and $12(9) = 108$ ✓.
+- **Answer (b):** at $m = 6$: service 1 costs $36 + 8(6) = 84$ dollars and service 2 costs $12(6) = 72$ dollars, so service 2 is cheaper for 6 months. (Before the 9-month break-even the no-fee service wins; after it, the \$8-per-month service wins.)
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Substituting into the equation you just solved.** From $x = 1 - 3y$, putting $1 - 3y$ back into $x + 3y = 1$ gives $1 = 1$ — true but useless. Substitute into the *other* equation.
+- **Distributing to only the first term.** $-3(4x + 7)$ is $-12x - 21$, not $-12x + 7$. Multiply every term inside the parentheses, signs included.
+- **A sign slip when isolating.** From $y - 4x = 7$, adding $4x$ gives $y = 4x + 7$, not $y = -4x + 7$. Move a term by doing the opposite operation on both sides.
+- **Stopping after one variable.** $x = -2$ is half an answer. Go back for $y$ and write the ordered pair $(x, y)$ — $x$ first even if you found $y$ first.
+- **Picking the hard variable.** Solving $2x - 5y = 13$ for $y$ brings in fractions. Look for a coefficient of $1$ or $-1$ first (Holt's tip); if there is none, any choice works, but keep the fractions exact.
+[/box]
+
+Section 4. **Practice**
+
+Solve each system by substitution and check your answer.
+(a) $\begin{cases} y = 2x \\ y = x + 6 \end{cases}$
+(b) $\begin{cases} y = x - 3 \\ 4x + y = 12 \end{cases}$
+(c) $\begin{cases} x = 2y + 1 \\ 3x - 4y = 7 \end{cases}$
+(d) $\begin{cases} x + 2y = 8 \\ 3x - y = 10 \end{cases}$
+(e) $\begin{cases} 2x + y = -3 \\ 5x - 2y = -12 \end{cases}$
+(f) $\begin{cases} 3y - 2x = 11 \\ x - 2y = -6 \end{cases}$
+(g) For the system $\begin{cases} 4x - y = 9 \\ 3x + 5y = 1 \end{cases}$, state which variable in which equation you would solve for first and why. Then solve the system.
+(h) A gym charges a \$45 enrollment fee plus \$25 per month. A second gym has no enrollment fee and charges \$40 per month. After how many months will the total cost be the same, and what is that cost? If you plan to stay for 10 months, which gym is cheaper?
+
+Answer Key
+
+4. (a) $2x = x + 6$, so $x = 6$ and $y = 2(6) = 12$. Check: $12 = 6 + 6$ ✓. **Answer:** $(6, 12)$
+  (b) $4x + (x - 3) = 12 \Rightarrow 5x - 3 = 12 \Rightarrow x = 3$; $y = 3 - 3 = 0$. Check: $4(3) + 0 = 12$ ✓. **Answer:** $(3, 0)$
+  (c) $3(2y + 1) - 4y = 7 \Rightarrow 6y + 3 - 4y = 7 \Rightarrow 2y = 4 \Rightarrow y = 2$; $x = 2(2) + 1 = 5$. Check: $3(5) - 4(2) = 7$ ✓. **Answer:** $(5, 2)$
+  (d) Solve the first for $x$: $x = 8 - 2y$. Then $3(8 - 2y) - y = 10 \Rightarrow 24 - 7y = 10 \Rightarrow y = 2$; $x = 8 - 4 = 4$. Check: $4 + 4 = 8$ ✓ and $12 - 2 = 10$ ✓. **Answer:** $(4, 2)$
+  (e) Solve the first for $y$: $y = -3 - 2x$. Then $5x - 2(-3 - 2x) = -12 \Rightarrow 5x + 6 + 4x = -12 \Rightarrow 9x = -18 \Rightarrow x = -2$; $y = -3 + 4 = 1$. Check: $-4 + 1 = -3$ ✓ and $-10 - 2 = -12$ ✓. **Answer:** $(-2, 1)$
+  (f) Solve the second for $x$: $x = 2y - 6$. Then $3y - 2(2y - 6) = 11 \Rightarrow 3y - 4y + 12 = 11 \Rightarrow -y = -1 \Rightarrow y = 1$; $x = 2 - 6 = -4$. Check: $3 + 8 = 11$ ✓ and $-4 - 2 = -6$ ✓. **Answer:** $(-4, 1)$
+  (g) Solve the first equation for $y$: it is the only variable with coefficient $1$ or $-1$ ($-y$), so no fractions appear. $y = 4x - 9$. Then $3x + 5(4x - 9) = 1 \Rightarrow 23x - 45 = 1 \Rightarrow x = 2$; $y = 8 - 9 = -1$. Check: $8 + 1 = 9$ ✓ and $6 - 5 = 1$ ✓. **Answer:** $(2, -1)$
+  (h) Let $m$ = months, $t$ = total cost: $t = 45 + 25m$ and $t = 40m$. Substitute: $40m = 45 + 25m \Rightarrow 15m = 45 \Rightarrow m = 3$, and $t = 40(3) = 120$. Check: $45 + 25(3) = 120$ ✓. For 10 months: gym 1 costs $45 + 250 = 295$ dollars, gym 2 costs $400$ dollars. **Answer:** equal after 3 months at \$120; for 10 months the first gym is cheaper (\$295 vs. \$400).

@@ -1,0 +1,150 @@
+GE.14.5 — Polyhedral Angles
+Geometry · Unit 14: Lines and Planes in Space · Kiselev-II Ch. 1 Sec. 5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.14.5, map: geometry, unit: 14, title: Polyhedral Angles, sources: Kiselev-II Ch. 1 Sec. 5 §46–50 (pp. 23–27), standards: —, prereqs: GE.14.4; GE.4.3, next: GE.15.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Take several angles $\angle ASB$, $\angle BSC$, $\ldots$ that share the vertex $S$, each sharing a side with the next, and fold them along the shared sides until the last side meets the first. The figure formed is a **polyhedral angle** (Kiselev §46). The folded angles are its **plane angles** (or **faces**), their sides $\overline{SA}$, $\overline{SB}$, $\ldots$ are its **edges**, and $S$ is its **vertex**. Each edge is also the edge of a dihedral angle between two neighboring faces, so a polyhedral angle has as many edges and dihedral angles as plane angles. With three faces it is **trihedral**, with four **tetrahedral**, and so on; it is named $SABC\ldots$ (vertex first). It is **convex** if it lies on one side of the plane of each of its faces; then a plane cutting all its edges makes a convex polygon. Below, every polyhedral angle is convex.
+[/box]
+
+Left: trihedral angle $SABC$ with its three plane angles marked; the dashed triangle is a plane cutting its edges. Right: a five-faced polyhedral angle $SABCDE$, cut by a plane in the convex pentagon $ABCDE$. Both to scale.
+
+[figure]
+size: 1.8in
+title: Trihedral angle SABC
+point S (3.9193, 5.7713)
+point A (0.0000, 0.0000)
+point B (6.1839, 0.1543)
+point C (3.1143, 1.7741)
+segment S A [thick]
+segment S B [thick]
+segment S C [thick]
+segment A B [dashed]
+segment B C [dashed]
+segment C A [dashed]
+angle ASB [arcs: 1]
+angle BSC [arcs: 2]
+angle CSA [arcs: 3]
+[/figure]
+
+[figure]
+size: 1.8in
+title: Polyhedral angle SABCDE
+point S (4.1950, 6.5027)
+point A (2.1324, 0.1330)
+point B (5.7841, 0.4078)
+point C (7.3447, 1.4656)
+point D (4.2055, 1.8725)
+point E (1.1950, 1.0027)
+segment S A [thick]
+segment S B [thick]
+segment S C [thick]
+segment S D [thick]
+segment S E [thick]
+segment A B [dashed]
+segment B C [dashed]
+segment C D [dashed]
+segment D E [dashed]
+segment E A [dashed]
+[/figure]
+
+[box: Key idea]
+A corner of a box, the tip of a pyramid and the vertex of any solid are polyhedral angles. Two inequalities limit the plane angles that can meet at a corner.
+
+**Theorem (Kiselev §47).** In a trihedral angle, each plane angle is smaller than the sum of the other two plane angles.
+
+**Why (Kiselev's proof).** Let $\angle ASC$ be the largest. Inside it draw ray $SD$ with $\angle ASD = \angle ASB$. Choose $A$ and $C$ on their edges so that $\overline{AC}$ crosses ray $SD$ at $D$, and mark $B$ on its edge with $SB = SD$. Then $\triangle ASD \cong \triangle ASB$ (SAS), so $AD = AB$. In $\triangle ABC$, $AD + DC = AC < AB + BC$ (Triangle Inequality, GE.4.3), so $DC < BC$. Triangles $DSC$ and $BSC$ have two pairs of equal sides and $DC < BC$, so $\angle DSC < \angle BSC$ (GE.4.4). Adding $\angle ASD = \angle ASB$: $\angle ASC < \angle ASB + \angle BSC$.
+
+**Corollary.** Each plane angle of a trihedral angle is greater than the difference of the other two.
+
+**Theorem (Kiselev §48).** In a convex polyhedral angle, the sum of all the plane angles is smaller than $360^\circ$.
+
+**Why.** Cut the $n$ edges by a plane, forming a convex $n$-gon whose angles total $(n - 2)180^\circ$. Each polygon angle is a plane angle of a trihedral angle at that polygon vertex, so by §47 it is less than the two side-face angles there. Adding up, $(n - 2)180^\circ$ is less than the sum of the base angles of the $n$ side triangles, which is $180^\circ n$ minus the total $x$ of the angles at $S$. So $(n - 2)180^\circ < 180^\circ n - x$, which gives $x < 360^\circ$.
+
+**Testing whether given plane angles can form a corner:**
+(1) For three angles: the largest must be **less than the sum** of the other two.
+(2) For any number: the total must be **less than $360^\circ$**.
+(3) If both hold (for three angles), a trihedral angle with those plane angles exists.
+[/box]
+
+To scale: four plane angles of $80^\circ$, $70^\circ$, $90^\circ$ and $75^\circ$ laid flat around $S$ total $315^\circ$, leaving a $45^\circ$ gap. Closing the gap — joining $\overline{SE}$ to $\overline{SA}$ — folds them into a tetrahedral angle. With no gap (a total of $360^\circ$) the faces would stay flat.
+
+[figure]
+size: 2.3in
+title: Laid flat
+point S (0, 0)
+point A from S 3 at 0
+point B from S 3 at 80
+point C from S 3 at 150
+point D from S 3 at 240
+point E from S 3 at 315
+point F from S 3 at 360 [hidden]
+segment S A
+segment S B
+segment S C
+segment S D
+segment S E
+angle ASB 80°
+angle BSC 70°
+angle CSD 90°
+angle DSE 75°
+angle ESA $45^\circ$ [red, dashed]
+[/figure]
+
+[box gold: Two different tests]
+§47 compares *one* plane angle with the sum of the *other two* (it applies to trihedral angles); §48 compares the *total* with $360^\circ$. Three angles can pass one test and fail the other: $100^\circ$, $120^\circ$, $150^\circ$ pass §47 ($150 < 220$) but fail §48 ($370 > 360$).
+[/box]
+
+[box gray: Connections]
+Builds on GE.14.4 Dihedral Angles and Perpendicular Planes and GE.4.3 The Triangle Inequality Theorem (its three-dimensional cousin is §47). Leads to GE.15.1 Solids, Nets, and Cross Sections and to GE.15.10 Regular Polyhedra, where §48 shows there are only five regular polyhedra.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (can these angles form a trihedral angle?).** Decide for (i) $50^\circ, 65^\circ, 120^\circ$ and (ii) $50^\circ, 80^\circ, 120^\circ$.
+- **(i):** $120 < 50 + 65 = 115$ is false, so **no** trihedral angle has these plane angles.
+- **(ii):** $120 < 50 + 80 = 130$ ✓, and the total $250 < 360$ ✓, so **yes**.
+- **Check (corollary):** in (ii), each angle exceeds the difference of the other two: $50 > 120 - 80 = 40$ ✓, $80 > 70$ ✓, $120 > 30$ ✓.
+
+**Example B (regular polygons around a vertex).** How many regular polygons of one kind can meet at a vertex of a convex solid?
+- **Equilateral triangles ($60^\circ$):** $3, 4, 5$ of them give $180^\circ, 240^\circ, 300^\circ < 360^\circ$; six give $360^\circ$ — flat. So $3$, $4$ or $5$.
+- **Squares ($90^\circ$):** $3$ give $270^\circ$; four give $360^\circ$. Only $3$.
+- **Regular pentagons ($108^\circ$):** $3$ give $324^\circ$; four give $432^\circ$. Only $3$.
+- **Regular hexagons ($120^\circ$) or more sides:** three already give $360^\circ$ or more. None.
+- **Check:** that makes five possibilities in all — the vertices of the five regular polyhedra (GE.15.10) ✓.
+
+**Example C (the tip of a pyramid).** A regular square pyramid has lateral edges $10$ cm and base edges $12$ cm. Find the plane angles at its apex and check §48.
+- **One face:** an isosceles triangle with sides $10$, $10$, $12$. Half the apex angle has $\sin = \frac{6}{10}$, so the apex angle is $2\arcsin 0.6 \approx 73.74^\circ$.
+- **The tetrahedral angle at the apex:** four equal plane angles, total $4(73.74^\circ) \approx 294.96^\circ < 360^\circ$ ✓.
+- **Check:** by the Law of Cosines, $\cos\theta = \frac{10^2 + 10^2 - 12^2}{2 \cdot 10 \cdot 10} = 0.28$, and $\arccos 0.28 \approx 73.74^\circ$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using $180^\circ$ as the limit.** The plane angles of a polyhedral angle total less than $360^\circ$, not $180^\circ$ — a box corner has $90^\circ + 90^\circ + 90^\circ = 270^\circ$.
+- **Allowing a total of exactly $360^\circ$.** Then the faces lie flat in one plane; there is no corner.
+- **Checking only the total for a trihedral angle.** Also test the largest angle against the sum of the other two.
+- **Confusing plane angles with dihedral angles.** Plane angles are at the vertex, inside the faces; dihedral angles are between faces, along the edges.
+[/box]
+
+Section 4. **Practice**
+
+(a) A polyhedral angle has $7$ plane angles. How many edges and how many dihedral angles does it have?
+(b) Can these be the plane angles of a trihedral angle? (i) $40^\circ, 60^\circ, 90^\circ$ (ii) $30^\circ, 45^\circ, 80^\circ$ (iii) $110^\circ, 115^\circ, 140^\circ$
+(c) Two plane angles of a trihedral angle are $70^\circ$ and $50^\circ$. Between what values must the third plane angle lie?
+(d) Can a convex polyhedral angle have (i) four plane angles of $95^\circ$, (ii) plane angles of $100^\circ$, $110^\circ$ and $130^\circ$?
+(e) Can these regular polygons meet at one vertex of a convex solid? (i) two regular pentagons and a square (ii) two regular octagons and a square
+(f) Every plane angle at the apex of a regular pyramid is $50^\circ$. What is the greatest number of lateral faces it can have?
+(g) A soccer-ball pattern uses regular pentagons and regular hexagons. Explain why two pentagons and two hexagons can never meet at a vertex of the ball, but two hexagons and a pentagon can.
+
+Answer Key
+
+4. (a) $7$ edges and $7$ dihedral angles — one for each plane angle (§46).
+  (b) (i) **Yes**: $90 < 100$ and $190 < 360$. (ii) **No**: $80 > 30 + 45 = 75$. (iii) **No**: $140 < 110 + 115 = 225$, but the total $365 > 360$ (§48).
+  (c) $70 - 50 < x < 70 + 50$ (§47 and its corollary), and $70 + 50 + x < 360$ is then automatic. **Answer:** $20^\circ < x < 120^\circ$.
+  (d) (i) **No**: $4(95) = 380 > 360$. (ii) **Yes**: $130 < 100 + 110 = 210$ and $340 < 360$.
+  (e) (i) **Yes**: $108 + 108 + 90 = 306 < 360$ and $108 < 198$. (ii) **No**: $135 + 135 + 90 = 360$, which lies flat.
+  (f) $50n < 360$ gives $n < 7.2$, so at most $7$ lateral faces.
+  (g) Each pentagon angle is $108^\circ$ and each hexagon angle is $120^\circ$. Two of each make $108 + 108 + 120 + 120 = 456^\circ > 360^\circ$, so they cannot form a corner (§48). Two hexagons and a pentagon make $120 + 120 + 108 = 348 < 360$, and $120 < 228$, so they can.

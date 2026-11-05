@@ -1,0 +1,130 @@
+P1.5.3 — Torque
+AP Physics 1 · Unit 6: Torque and Rotational Dynamics · no textbook uploaded · AP CED 5.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.5.3, map: physics-1, unit: 6, title: Torque, sources: none uploaded; CED 5.3, standards: CED 5.3, prereqs: P1.2.2; P1.1.7, next: P1.5.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **axis** (or **pivot**) is the point or line an object can turn about.
+**Torque** $\tau$ (tau) measures how strongly a force tends to turn an object about an axis. Its unit is the newton-meter, N·m. (Some books call it the *moment* of a force.)
+The **position vector** $\vec r$ runs from the axis to the point where the force is applied; $r$ is its length.
+The **line of action** of a force is the line through the force arrow, extended in both directions.
+The **lever arm** $r_\perp$ is the perpendicular distance from the axis to the line of action.
+A torque is **positive** if the force, acting alone, would turn the object **counterclockwise**, and **negative** if **clockwise**.
+The **net torque** $\Sigma\tau$ (or $\tau_{net}$) is the sum of all the torques, with signs, about one chosen axis.
+An **extended force diagram** draws the object itself (not a dot) with every force arrow starting at the point where that force acts — the place it is exerted matters for torque.
+[/box]
+
+[box: Key idea]
+Push on a door: it turns most easily if you push hard, far from the hinges, and straight into the door. Torque captures all three:
+$$\tau = r_\perp F = rF\sin\theta$$
+Here $\theta$ is the angle between $\vec r$ and $\vec F$. Two readings give the same number:
+**Lever arm:** $r_\perp = r\sin\theta$, so $\tau = (r\sin\theta)F$.
+**Perpendicular component:** only the part of $\vec F$ perpendicular to $\vec r$, $F\sin\theta$, turns the object, so $\tau = r(F\sin\theta)$.
+A force whose line of action passes through the axis ($r_\perp = 0$, or $\theta = 0^\circ$ or $180^\circ$) exerts **no torque**, however large it is.
+(1) Choose the axis and call counterclockwise positive.
+(2) For each force, find $r$ and $\theta$ (or the lever arm $r_\perp$ directly).
+(3) Compute the size $rF\sin\theta$ and give it a sign by asking which way that force alone would turn the object.
+(4) Add the signed torques: $\Sigma\tau = \tau_1 + \tau_2 + \cdots$
+[/box]
+
+[box gold: Which angle?]
+$\theta$ is the angle between $\vec r$ (axis to point of application) and $\vec F$ — not the angle the force makes with the ground. On a horizontal bar the two agree; on a tilted bar or a crank they do not.
+[/box]
+
+[box gray: Connections]
+Builds on P1.2.2 Forces and Free-Body Diagrams and P1.1.7 Vector Components and Vector Addition (the $F\sin\theta$ component).
+Leads to P1.5.4 Rotational Inertia, P1.5.5 Rotational Equilibrium ($\Sigma\tau = 0$), P1.5.6 Newton's Second Law in Rotational Form ($\Sigma\tau = I\alpha$) and P1.6.2 Torque and Work.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a wrench, two angles).** A $0.25$ m wrench is pivoted at the bolt. Find the torque of an $80$ N pull at the end of the handle (i) perpendicular to the handle and (ii) at $60^\circ$ to the handle, as drawn.
+
+[diagram]
+size: small
+bar from (0, 0) to (5, 0) pivot at 0
+force on bar at 5 dir 60 length 2.4 label $80$ N [lever arm: $r_\perp$]
+[/diagram]
+
+- **(i) Perpendicular:** $\theta = 90^\circ$, so $\tau = rF = (0.25)(80) = 20$ N·m
+- **(ii) At $60^\circ$:** $\tau = rF\sin\theta = (0.25)(80)\sin 60^\circ \approx 17.3$ N·m, counterclockwise, so $+17.3$ N·m
+- **Check** with the lever arm drawn in the picture: $r_\perp = 0.25\sin 60^\circ \approx 0.217$ m, and $(0.217)(80) \approx 17.3$ N·m ✓
+
+**Example B (net torque from several forces).** A $3.0$ m board is hinged at its left end. Four forces act on it (drawn on the extended force diagram): $40$ N up at $1.0$ m, $25$ N down at $2.0$ m, $20$ N at the right end at $30^\circ$ above the board, and the hinge force at the axis. Find the net torque about the hinge.
+
+[diagram]
+size: small
+bar from (0, 0) to (3, 0) pivot at 0
+force on bar at 1 up length 1.6 label $40$ N
+force on bar at 2 down length 1.0 label $25$ N
+force on bar at 3 dir 30 length 0.8 label $20$ N
+[/diagram]
+
+- **$40$ N at $1.0$ m, up:** would turn the board counterclockwise: $+(1.0)(40) = +40$ N·m
+- **$25$ N at $2.0$ m, down:** clockwise: $-(2.0)(25) = -50$ N·m
+- **$20$ N at $3.0$ m, $30^\circ$:** $\theta = 30^\circ$, upward tilt, counterclockwise: $+(3.0)(20)\sin 30^\circ = +30$ N·m
+- **Hinge force:** acts at the axis, $r = 0$: $0$ N·m
+- **Net:** $\Sigma\tau = 40 - 50 + 30 + 0 = +20$ N·m (counterclockwise)
+- **Check** the $20$ N force by components: only its vertical part $20\sin 30^\circ = 10$ N turns the board; $(3.0)(10) = 30$ N·m ✓. Its horizontal part points along the board, through the axis: no torque ✓.
+
+**Example C (the same force about different axes).** A $50$ N force pushes straight down on the right end of a $2.0$ m beam. Find its torque about (i) the left end, (ii) the center, (iii) the right end.
+- **(i) Left end:** $r_\perp = 2.0$ m, clockwise: $\tau = -(2.0)(50) = -100$ N·m
+- **(ii) Center:** $r_\perp = 1.0$ m: $\tau = -50$ N·m
+- **(iii) Right end:** the line of action passes through the axis: $\tau = 0$
+- **Check:** torque is always "about" an axis. The force did not change; only the axis did. That is why every torque in one sum must use the same axis.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using $r$ when the force is slanted.** $\tau = rF$ only when $\vec F \perp \vec r$. Otherwise include $\sin\theta$, or use the lever arm.
+- **Using the wrong angle.** Measure $\theta$ between $\vec r$ and $\vec F$, not between $\vec F$ and the horizontal (see Practice (e)).
+- **Adding sizes instead of signed torques.** Clockwise and counterclockwise torques partly cancel. Decide each sign before you add.
+- **Thinking "no torque" means "no force."** A hinge or axle force can be large and still exert zero torque about the hinge, because it acts at the axis.
+- **Switching axes in the middle of a sum.** Every torque in one $\Sigma\tau$ must be about the same axis.
+[/box]
+
+Section 4. **Practice**
+
+Counterclockwise is positive. Give answers to 3 significant figures.
+(a) A $60$ N force is applied perpendicular to the end of a $0.30$ m wrench. Find the torque.
+(b) The same $60$ N force is applied at the end of the same wrench at $40^\circ$ to the handle. Find the torque and the lever arm.
+(c) A door is $0.90$ m wide. Find the torque of a $15$ N push perpendicular to the door at its outer edge. How large a perpendicular push $0.30$ m from the hinges gives the same torque?
+(d) A $4.0$ m bar is pivoted $1.0$ m from its left end. Three forces act on it as shown: $30$ N down at the left end, $20$ N down $3.0$ m from the left end, and $15$ N up at the right end. Find the net torque about the pivot and the way the bar starts to turn.
+
+[diagram]
+size: small
+bar from (0, 0) to (4, 0) pivot at 1
+force on bar at 0 down length 1.2 label $30$ N
+force on bar at 3 down length 0.8 label $20$ N
+force on bar at 4 up length 0.6 label $15$ N
+[/diagram]
+
+(e) A $1.2$ m pole is hinged at the ground and tilted $60^\circ$ above the horizontal. A horizontal $50$ N force pulls its top to the left, as shown. Find the size of the torque about the hinge.
+
+[diagram]
+size: small
+ground
+bar L from (0, 0) to (0.6, 1.0393) pivot at 0
+force on L at 1.2 left length 0.6 label $50$ N
+point O (0, 0) [hidden]
+point T (0.6, 1.0393) [hidden]
+point H (0.9, 0) [hidden]
+angle HOT 60°
+[/diagram]
+
+(f) You double the length of a wrench and halve the force you apply, keeping it perpendicular. What happens to the torque? Then you keep the original length and force but change the angle from $90^\circ$ to $30^\circ$. By what factor does the torque change? Explain using $\tau = rF\sin\theta$.
+(g) A student pushes very hard on the edge of a door, directly toward the hinges, and the door does not turn. Explain why, using torque. Justify your answer.
+(h) A bicycle pedal crank is $0.17$ m long. A rider pushes straight down on the pedal with $500$ N. Find the size of the torque when the crank is (i) horizontal, (ii) $30^\circ$ below the horizontal, (iii) pointing straight down.
+
+Answer Key
+
+4. (a) $\tau = rF = (0.30)(60) = 18.0$ N·m.
+  (b) $\tau = (0.30)(60)\sin 40^\circ \approx 11.6$ N·m. Lever arm $r_\perp = 0.30\sin 40^\circ \approx 0.193$ m. Check: $(0.193)(60) \approx 11.6$ ✓
+  (c) $\tau = (0.90)(15) = 13.5$ N·m. Same torque at $0.30$ m: $F = \dfrac{13.5}{0.30} = 45.0$ N — three times closer needs three times the force.
+  (d) About the pivot ($x = 1.0$ m): $30$ N at $1.0$ m to the left, pushing down, turns the bar counterclockwise: $+30$ N·m. $20$ N at $2.0$ m to the right, down: $-40$ N·m. $15$ N at $3.0$ m to the right, up: $+45$ N·m. **Answer:** $\Sigma\tau = 30 - 40 + 45 = +35.0$ N·m; the bar starts to turn counterclockwise.
+  (e) The force makes $0^\circ$ with the ground, but that is not $\theta$ (using it would give zero torque). $\vec r$ points up the pole, $60^\circ$ above the horizontal to the right; $\vec F$ points left. Tail to tail the angle between them is $\theta = 120^\circ$, and $\sin 120^\circ = \sin 60^\circ$. $\tau = (1.2)(50)\sin 120^\circ \approx 52.0$ N·m (counterclockwise). Check with the lever arm: the horizontal line of action passes $1.2\sin 60^\circ \approx 1.04$ m above the hinge, and $(1.04)(50) \approx 52.0$ ✓
+  (f) $\tau' = (2r)(\tfrac{1}{2}F)\sin 90^\circ = rF$: the torque is **unchanged**. Changing $\theta$ from $90^\circ$ to $30^\circ$ multiplies $\sin\theta$ by $\dfrac{\sin 30^\circ}{\sin 90^\circ} = \tfrac{1}{2}$: the torque **halves**.
+  (g) **Claim:** the push exerts zero torque about the hinges. **Evidence:** the force points straight at the hinge line, so its line of action passes through the axis. **Reasoning:** the lever arm is $r_\perp = 0$ (equivalently $\theta = 180^\circ$, $\sin\theta = 0$), so $\tau = r_\perp F = 0$ no matter how large $F$ is. With no torque the door has no tendency to turn.
+  (h) (i) Crank horizontal: $\vec r \perp \vec F$, $\tau = (0.17)(500) = 85.0$ N·m. (ii) Crank $30^\circ$ below horizontal: the angle between the crank and the downward force is $60^\circ$, so $\tau = (0.17)(500)\sin 60^\circ \approx 73.6$ N·m. (iii) Straight down: $\vec F$ is along $\vec r$, $\tau = 0$.

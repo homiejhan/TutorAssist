@@ -1,0 +1,111 @@
+A1.11.1 — Identifying Quadratic Functions
+Algebra I · Unit 11: Quadratic Functions · Holt-A1 §8-1 · Jacobs-EA Ch. 13 L. 2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.11.1, map: algebra-1, unit: 11, title: Identifying Quadratic Functions, sources: Holt-A1 §8-1 (pp. 522–527); Jacobs-EA Ch. 13 L. 2, standards: SAT S8 Nonlinear functions; TEKS A.6A; TEKS A.7A, prereqs: A1.8.4; A1.5.1, next: A1.11.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **quadratic function** is any function that can be written in the **standard form** $y = ax^2 + bx + c$, where $a$, $b$ and $c$ are real numbers and $a \ne 0$ (Jacobs: a *second-degree polynomial function*). The graph of a quadratic function is a curve called a **parabola**. The highest or lowest point on a parabola is its **vertex**. When the parabola opens upward the $y$-value of the vertex is the **minimum** value of the function; when it opens downward the $y$-value of the vertex is the **maximum** value. In a table with a constant change in $x$, the differences between consecutive $y$-values are the **first differences**, and the differences between consecutive first differences are the **second differences**. The **domain** of a function is the set of its inputs and the **range** the set of its outputs (A1.4.2).
+[/box]
+
+[box: Key idea]
+A linear function (A1.5.1) has constant first differences — each step in $x$ adds the same amount to $y$. For $y = x^2$ with $x = 0, 1, 2, 3, 4$ the $y$-values $0, 1, 4, 9, 16$ have first differences $1, 3, 5, 7$ — not constant — but *those* have differences $2, 2, 2$. **Every quadratic function has constant second differences.** So there are three ways to recognize one:
+(1) **From a table:** check that the $x$-steps are constant, then find the first and second differences; constant second differences (and non-constant first differences) mean quadratic.
+(2) **From an equation:** solve for $y$ and try to write it as $y = ax^2 + bx + c$. It is quadratic exactly when $a \ne 0$ — $b$ and $c$ may be $0$ (Holt's *Helpful Hint*).
+(3) **From a graph:** a parabola — a symmetric U-shaped curve opening upward or downward.
+To graph one, make a table of values with $x$-values on both sides of $0$, plot the points, and connect them with a smooth curve. The sign of $a$ sets the direction: **a parabola opens upward when $a > 0$ and downward when $a < 0$.** The vertex is then the lowest point (minimum) or the highest point (maximum). Unless a domain is given, the domain is all real numbers; the range is $y \ge$ (minimum) for an upward parabola and $y \le$ (maximum) for a downward one.
+[/box]
+
+[box gray: Connections]
+Builds on A1.8.4 Multiplying Binomials and Polynomials (where $ax^2 + bx + c$ first appeared as a product) and A1.5.1 Identifying Linear Functions (first differences). Leads to A1.11.2 Characteristics of Quadratic Functions (zeros, axis of symmetry and the vertex formula), A1.11.3 Graphing Quadratic Functions and A1.13.4 Linear, Quadratic, and Exponential Models.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (is it quadratic?).** Tell whether each function is quadratic. Explain.
+(i) The table below. (ii) $y = 5x - 7$. (iii) $y - 2x^2 = 3x$.
+
+| $x$ | $-3$ | $-1$ | $1$ | $3$ | $5$ |
+| $y$ | $9$ | $1$ | $1$ | $9$ | $25$ |
+
+- **(i) Check the $x$-steps:** $x$ increases by $2$ each time — constant, so differences can be used.
+- **(i) First differences:** $1 - 9 = -8$, $1 - 1 = 0$, $9 - 1 = 8$, $25 - 9 = 16$. Not constant, so not linear.
+- **(i) Second differences:** $0 - (-8) = 8$, $8 - 0 = 8$, $16 - 8 = 8$. Constant, so the function **is quadratic**.
+- **(ii) and (iii):** $y = 5x - 7$ is $y = 0x^2 + 5x - 7$: $a = 0$, so it is **not quadratic** (it is linear). Adding $2x^2$ to both sides of (iii) gives $y = 2x^2 + 3x$, which is $y = ax^2 + bx + c$ with $a = 2$, $b = 3$, $c = 0$, so it **is quadratic** — and since $a > 0$ its graph opens upward. (Solve for $y$ before reading $a$: the $-2x^2$ on the left has the wrong sign.)
+- **Check:** in (i) the $y$-values fit $y = x^2$ ($(-3)^2 = 9$, $5^2 = 25$) ✓.
+
+**Example B (graphing from a table of values).** Use a table of values to graph $y = -x^2 + 3$. Then tell which way it opens, name the vertex, and give the domain and range.
+- **Table:** choose $x$-values on both sides of $0$: $x = -2, -1, 0, 1, 2$ gives $y = -1, 2, 3, 2, -1$.
+
+[graph]
+size: 1.1in
+x: -4 to 4
+y: -3 to 5
+y = -x^2 + 3
+points (-2, -1) (-1, 2) (0, 3) (1, 2) (2, -1)
+[/graph]
+
+- **Plot, connect with a smooth curve, and read the direction:** $a = -1 < 0$, so the parabola opens **downward**.
+- **Vertex:** the highest point is $(0, 3)$; the maximum value of the function is $3$.
+- **Domain and range:** domain all real numbers; range $y \le 3$.
+- **Check:** the table is symmetric about $x = 0$ ($y = 2$ at $x = \pm 1$) and the largest $y$ is $3$ ✓.
+
+**Example C (reading a graph).** Identify the vertex of the parabola, tell whether the function has a maximum or a minimum and give its value, and find the domain and range.
+
+[graph]
+size: 1.1in
+x: -3 to 5
+y: -5 to 4
+y = x^2 - 2x - 3
+[/graph]
+
+- **Direction:** the parabola opens upward, so the vertex is the lowest point.
+- **Vertex:** the lowest point is $(1, -4)$.
+- **Minimum:** the minimum value is $-4$ (the $y$-coordinate of the vertex).
+- **Domain and range:** domain all real numbers; range $y \ge -4$.
+- **Check:** the curve is $y = x^2 - 2x - 3$: $1 - 2 - 3 = -4$ at $x = 1$ ✓, and $x = 0$ and $x = 2$ both give $-3$ (symmetry) ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Taking differences when the $x$-steps are not constant.** Second differences mean nothing unless $x$ changes by the same amount every row. Check the $x$-column first (Holt's *Caution*).
+- **Misreading $a$.** $y = 3x + 1$ is not quadratic (no $x^2$ term: $a = 0$), while $b = 0$ or $c = 0$ is fine. And in $3x^2 + y = 1$ the coefficient of $x^2$ is $-3$ once you solve for $y$ — write $y = ax^2 + bx + c$ before you read the sign.
+- **Giving the vertex as the maximum, or a finite range.** The maximum (or minimum) is the $y$-value of the vertex, not the ordered pair. And the arrows mean the parabola continues forever, so the range is $y \ge$ (min) or $y \le$ (max) — never $-4 \le y \le 3$ — unless the domain was restricted.
+[/box]
+
+Section 4. **Practice**
+
+Explain your answers; the graph is for part (f).
+
+[graph]
+size: 1.1in
+x: -2 to 6
+y: -6 to 4
+y = -x^2 + 4x - 1
+[/graph]
+
+(a) A table lists $x = 0, 1, 2, 3, 4$ and $y = 1, 4, 13, 28, 49$. Tell whether the function is quadratic. Explain.
+(b) Tell whether $\{(-2, -7), (-1, -4), (0, -1), (1, 2), (2, 5)\}$ is quadratic. Explain.
+(c) Tell whether each function is quadratic; if it is, tell whether its graph opens upward or downward: (i) $y + 4x^2 = 7$; (ii) $3x + y = 9$; (iii) $y = -5x^2 + 2x$; (iv) $2x^2 - y = 3$.
+(d) Use a table of values to graph $y = x^2 - 4$. Give the vertex.
+(e) A ball is thrown straight up; its height in feet after $t$ seconds is $h = -16t^2 + 32t + 5$. (i) Make a table of $h$ for $t = 0, 0.5, 1, 1.5, 2$ and show from it that $h$ is quadratic in $t$. (ii) Does the graph open upward or downward? Does the ball's height have a maximum or a minimum, and what is it?
+(f) For the parabola shown above, give the vertex, the maximum or minimum value, and the domain and range.
+
+Answer Key
+
+4. (a) The $x$-steps are constant ($1$). First differences: $3, 9, 15, 21$ — not constant. Second differences: $6, 6, 6$ — constant. **Quadratic.** (The rule is $y = 3x^2 + 1$.)
+  (b) The $x$-steps are constant ($1$). First differences: $3, 3, 3, 3$ — constant, so the function is linear ($y = 3x - 1$), and the second differences are all $0$. **Not quadratic.**
+  (c) (i) $y = -4x^2 + 7$: $a = -4 \ne 0$, **quadratic**, opens **downward**. (ii) $y = -3x + 9$: no $x^2$ term, $a = 0$, **not quadratic**. (iii) $a = -5 < 0$: **quadratic**, opens **downward**. (iv) Solve for $y$: $y = 2x^2 - 3$, $a = 2 > 0$: **quadratic**, opens **upward**.
+  (d) Table: $x = -3, -2, -1, 0, 1, 2, 3$ gives $y = 5, 0, -3, -4, -3, 0, 5$. The parabola opens upward ($a = 1$); the vertex is the lowest point, $(0, -4)$.
+
+[graph]
+size: 1.1in
+x: -4 to 4
+y: -5 to 6
+y = x^2 - 4
+points (-3, 5) (-2, 0) (-1, -3) (0, -4) (1, -3) (2, 0) (3, 5)
+[/graph]
+
+  (e) (i) $t = 0, 0.5, 1, 1.5, 2$ gives $h = 5, 17, 21, 17, 5$. The $t$-steps are constant ($0.5$). First differences: $12, 4, -4, -12$; second differences: $-8, -8, -8$ — constant, so $h$ is quadratic in $t$ (as the $-16t^2$ term says). (ii) $a = -16 < 0$, so the parabola opens **downward**; the heights in the table rise and then fall. The vertex is the highest point: the ball's height has a **maximum** of $21$ feet, reached at $t = 1$ second. Check: the table is symmetric about $t = 1$ ✓.
+  (f) The parabola opens downward, so the vertex is the highest point: $(2, 3)$. Maximum value $3$. Domain: all real numbers; range: $y \le 3$. Check: the curve is $y = -x^2 + 4x - 1$ and $-4 + 8 - 1 = 3$ at $x = 2$ ✓.

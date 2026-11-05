@@ -1,0 +1,253 @@
+GE.3.3 — Triangle Congruence Proofs and CPCTC
+Geometry · Unit 3: Congruent Triangles · Jacobs-Geo Ch. 4 L. 4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.3.3, map: geometry, unit: 3, title: Triangle Congruence Proofs and CPCTC, sources: Jacobs-Geo Ch. 4 L. 4 (pp. 151–154), standards: TEKS G.6B, prereqs: GE.3.2, next: GE.3.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **two-column proof** lists **statements** on the left and the **reason** for each on the right. Every reason is something given, a definition, a postulate, or a theorem already proved.
+The **given** is the information you may assume; the **prove** line is the conclusion you must reach.
+**Reflexive** is the reason for $AC = AC$ or $\angle A = \angle A$: any quantity is equal to itself. It is how you use a side or an angle that two triangles share.
+**CPCTC** is short for Jacobs's brief restatement of the definition of congruent triangles: *Corresponding parts of congruent triangles are equal.*
+**Overlapping triangles** share part of their interior (and often an angle or a side), so their sides cross in the figure.
+[/box]
+
+[box: Key idea]
+ASA and SAS (GE.3.2) give you $\triangle ABC \cong \triangle DEF$ from three equal parts. Once the triangles are congruent, the definition says *all six* pairs of corresponding parts are equal — so the three parts you did not use come for free. That is how congruent triangles prove that two segments or two angles are equal:
+(1) **Mark the given** information on the figure. Add the free facts: a shared side or angle (reflexive), vertical angles, right angles.
+(2) **Choose the triangles** that contain the two parts you want to prove equal. If they overlap, sketch them apart.
+(3) **Write three equations** — two angles and the side between them (ASA), or two sides and the angle between them (SAS) — each with its reason.
+(4) **State the congruence** in corresponding order, with the reason "ASA." or "SAS."
+(5) **Finish** with the wanted parts, reason "Corresponding parts of congruent triangles are equal."
+Common reasons, in Jacobs's words: Given. · Reflexive. · Vertical angles are equal. · All right angles are equal. · Perpendicular lines form right angles. · The midpoint of a line segment divides it into two equal segments. · If an angle is bisected, it is divided into two equal angles.
+[/box]
+
+Below, $\triangle ABC \cong \triangle DEF$ by SAS (black marks). The red marks are the three pairs CPCTC then gives: $BC = EF$, $\angle B = \angle E$, $\angle C = \angle F$.
+
+[figure]
+size: 2.7in
+triangle ABC AB=5 AC=4 angle A=58
+triangle DEF DE=5 DF=4 angle D=58 at (7.5, 0)
+side AB [ticks: 1]
+side DE [ticks: 1]
+side AC [ticks: 2]
+side DF [ticks: 2]
+angle A [arcs: 1]
+angle D [arcs: 1]
+side BC [ticks: 3, red]
+side EF [ticks: 3, red]
+angle B [arcs: 2, red]
+angle E [arcs: 2, red]
+angle C [arcs: 3, red]
+angle F [arcs: 3, red]
+[/figure]
+
+[box gold: Prove the triangles first, then use CPCTC]
+CPCTC is never a reason for the congruence itself. It can be used only *after* a statement $\triangle \ldots \cong \triangle \ldots$ appears in the proof, and only for parts that correspond in that statement.
+[/box]
+
+[box gray: Connections]
+Builds on GE.3.2 SAS and ASA Congruence. Leads to GE.3.4 Isosceles and Equilateral Triangles, whose theorems are proved this way, and to GE.5.1 The Perpendicular Bisector Theorem and GE.6.2 Properties of Parallelograms.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (SAS, then CPCTC for a side).** Given: $M$ is the midpoint of $AB$, and $CM \perp AB$. Prove: $CA = CB$.
+
+[figure]
+size: 1.5in
+point A (0, 0)
+point B (6, 0)
+point M (3, 0)
+point C (3, 4)
+polygon ABC
+segment C M
+right angle CMA
+side AM [ticks: 1]
+side MB [ticks: 1]
+[/figure]
+
+- **Plan:** $CA$ and $CB$ are sides of $\triangle CMA$ and $\triangle CMB$. Those triangles share $CM$ and have right angles at $M$, so look for SAS.
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $M$ is the midpoint of $AB$. | Given. |
+| 2. $AM = MB$. | The midpoint of a line segment divides it into two equal segments. |
+| 3. $CM \perp AB$. | Given. |
+| 4. $\angle CMA$ and $\angle CMB$ are right angles. | Perpendicular lines form right angles. |
+| 5. $\angle CMA = \angle CMB$. | All right angles are equal. |
+| 6. $CM = CM$. | Reflexive. |
+| 7. $\triangle CMA \cong \triangle CMB$. | SAS. |
+| 8. $CA = CB$. | Corresponding parts of congruent triangles are equal. |
+
+- **Check:** the angle in step 5 is between $AM$ and $CM$ in one triangle and between $MB$ and $CM$ in the other — included ✓; $CA$ and $CB$ join corresponding vertices ($C \leftrightarrow C$, $A \leftrightarrow B$) ✓.
+
+**Example B (ASA with a shared side; watch the correspondence).** Given: $\angle ABD = \angle CDB$ and $\angle ADB = \angle CBD$. Prove: $AB = CD$.
+
+[figure]
+size: 1.8in
+point A (0, 0)
+point B (6, 0)
+point C (8, 3.5)
+point D (2, 3.5)
+polygon ABCD
+segment B D
+angle ABD [arcs: 1]
+angle CDB [arcs: 1]
+angle ADB [arcs: 2]
+angle CBD [arcs: 2]
+[/figure]
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $\angle ABD = \angle CDB$. | Given. |
+| 2. $BD = BD$. | Reflexive. |
+| 3. $\angle ADB = \angle CBD$. | Given. |
+| 4. $\triangle ABD \cong \triangle CDB$. | ASA. |
+| 5. $AB = CD$. | Corresponding parts of congruent triangles are equal. |
+
+- **Why this order of letters:** the one-arc angles are at $B$ in $\triangle ABD$ and at $D$ in the other, so $B \leftrightarrow D$; the two-arc angles give $D \leftrightarrow B$; the leftover vertices give $A \leftrightarrow C$.
+- **Check:** $BD$ is between the angles at $B$ and $D$ in both triangles (ASA) ✓, and the statement pairs $AB$ with $CD$ ✓.
+
+**Example C (overlapping triangles).** Given: $AB = AC$ and $AD = AE$, with $D$ on $AB$ and $E$ on $AC$. Prove: $BE = CD$.
+
+[figure]
+size: 1.6in
+point A (3, 6)
+point B (0, 0)
+point C (6, 0)
+point D (1.65, 3.3)
+point E (4.35, 3.3)
+polygon ABC
+segment B E
+segment C D
+side AD [ticks: 1]
+side AE [ticks: 1]
+[/figure]
+
+[figure]
+size: 1.3in
+title: △ABE
+point A (3, 6)
+point B (0, 0)
+point E (4.35, 3.3)
+polygon ABE
+side AB [ticks: 2]
+side AE [ticks: 1]
+angle BAE [arcs: 1]
+[/figure]
+
+[figure]
+size: 1.3in
+title: △ACD
+point A (3, 6)
+point C (6, 0)
+point D (1.65, 3.3)
+polygon ACD
+side AC [ticks: 2]
+side AD [ticks: 1]
+angle CAD [arcs: 1]
+[/figure]
+
+- **Pull the triangles apart:** $BE$ is in $\triangle ABE$ and $CD$ is in $\triangle ACD$. Both contain $\angle A$.
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $AB = AC$. | Given. |
+| 2. $\angle A = \angle A$. | Reflexive. |
+| 3. $AE = AD$. | Given. |
+| 4. $\triangle ABE \cong \triangle ACD$. | SAS. |
+| 5. $BE = CD$. | Corresponding parts of congruent triangles are equal. |
+
+- **Check:** in $\triangle ABE$ the angle $A$ lies between $AB$ and $AE$; in $\triangle ACD$ between $AC$ and $AD$ ✓. $BE$ and $CD$ join corresponding vertices ($B \leftrightarrow C$, $E \leftrightarrow D$) ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using CPCTC before the congruence.** "$CA = CB$ by CPCTC" is invalid until a line $\triangle CMA \cong \triangle CMB$ appears above it.
+- **Leaving out the free equations.** The shared side ($CM = CM$, reflexive) and the right-angle step ("All right angles are equal") must be written as statements; ASA and SAS each need exactly three equations.
+- **Mismatched letters.** In Example B the correspondence is $ABD \leftrightarrow CDB$, not $ABD \leftrightarrow CBD$; the second order would claim $AB = CB$, which is not proved.
+- **Using the wrong triangles in an overlapping figure.** Pick the two triangles that contain the parts you want to prove equal, and sketch them separately before writing.
+[/box]
+
+Section 4. **Practice**
+
+Write the reasons or the complete two-column proof, as asked.
+(a) Given: $AC$ bisects $\angle BAD$ and $AB = AD$. Prove: $BC = DC$. Give the reason for each statement: 1. $AC$ bisects $\angle BAD$. 2. $\angle BAC = \angle DAC$. 3. $AB = AD$. 4. $AC = AC$. 5. $\triangle BAC \cong \triangle DAC$. 6. $BC = DC$.
+[space 0.05in]
+[figure]
+size: 1.6in
+point A (0, 0)
+point C (7, 0)
+point B from A 4.5 at 32
+point D from A 4.5 at -32
+polygon ABCD
+segment A C
+[/figure]
+
+(b) Given: $AC$ and $BD$ bisect each other at $E$. Prove: $AB = CD$.
+[space 0.05in]
+[figure]
+size: 1.6in
+point E (0, 0)
+point A from E 4 at 160
+point C from E 4 at -20
+point B from E 3 at 230
+point D from E 3 at 50
+segment A C
+segment B D
+segment A B
+segment C D
+[/figure]
+(c) Given: $PR$ bisects $\angle QPS$ and $\angle QRS$. Prove: $PQ = PS$.
+[space 0.05in]
+[figure]
+size: 1.6in
+point P (0, 0)
+point R (8, 0)
+point Q from P 5.8564 at 30
+point S from P 5.8564 at -30
+polygon PQRS
+segment P R
+[/figure]
+(d) In the figure for Example C, suppose instead that $AB = AC$ and $\angle ABE = \angle ACD$. Prove $BE = CD$.
+(e) What is wrong with this "proof"? In the figure, $D$ is on $BC$ and $AB = AD$. The proof claims: 1. $AB = AD$ (Given). 2. $AC = AC$ (Reflexive). 3. $\angle C = \angle C$ (Reflexive). 4. $\triangle ABC \cong \triangle ADC$ (SAS).
+[space 0.05in]
+[figure]
+size: 1.8in
+point B (0, 0)
+point C (7, 0)
+point A (2, 3.5)
+point D (4, 0)
+polygon ABC
+segment A D
+side AB [ticks: 1]
+side AD [ticks: 1]
+[/figure]
+(f) A flagpole $TP$ stands perpendicular to level ground. Two guy wires run from the top $T$ to stakes $A$ and $B$ on the ground with $PA = PB$. Prove that the wires are equal ($TA = TB$) and that they make equal angles with the ground ($\angle TAP = \angle TBP$).
+[space 0.05in]
+[figure]
+size: 1.6in
+point A (-5, 0)
+point P (0, 0)
+point B (5, 0)
+point T (0, 6)
+segment A B
+segment T P [thick]
+segment T A [dashed]
+segment T B [dashed]
+right angle TPA
+right angle TPB
+side AP [ticks: 1]
+side PB [ticks: 1]
+[/figure]
+
+Answer Key
+
+4. (a) Reasons, in order: Given. · If an angle is bisected, it is divided into two equal angles. · Given. · Reflexive. · SAS. · Corresponding parts of congruent triangles are equal.
+  (b) 1. $AC$ and $BD$ bisect each other at $E$ (Given). 2. $AE = CE$ and $BE = DE$ (The midpoint of a line segment divides it into two equal segments). 3. $\angle AEB = \angle CED$ (Vertical angles are equal). 4. $\triangle AEB \cong \triangle CED$ (SAS). 5. $AB = CD$ (Corresponding parts of congruent triangles are equal).
+  (c) 1. $PR$ bisects $\angle QPS$ and $\angle QRS$ (Given). 2. $\angle QPR = \angle SPR$ and $\angle QRP = \angle SRP$ (If an angle is bisected, it is divided into two equal angles). 3. $PR = PR$ (Reflexive). 4. $\triangle QPR \cong \triangle SPR$ (ASA). 5. $PQ = PS$ (Corresponding parts of congruent triangles are equal).
+  (d) 1. $\angle A = \angle A$ (Reflexive). 2. $AB = AC$ (Given). 3. $\angle ABE = \angle ACD$ (Given). 4. $\triangle ABE \cong \triangle ACD$ (ASA: $AB$ is between $\angle A$ and $\angle ABE$; $AC$ is between $\angle A$ and $\angle ACD$). 5. $BE = CD$ (Corresponding parts of congruent triangles are equal).
+  (e) Step 4 misuses SAS. In $\triangle ABC$ the angle between sides $AB$ and $AC$ is $\angle BAC$, not $\angle C$; $\angle C$ is not included, so the facts are SSA, which proves nothing. The figure shows the conclusion is false: $\triangle ADC$ is only part of $\triangle ABC$ ($DC = 3$ but $BC = 7$).
+  (f) 1. $\angle TPA$ and $\angle TPB$ are right angles (Perpendicular lines form right angles). 2. $\angle TPA = \angle TPB$ (All right angles are equal). 3. $PA = PB$ (Given). 4. $TP = TP$ (Reflexive). 5. $\triangle TPA \cong \triangle TPB$ (SAS). 6. $TA = TB$ and $\angle TAP = \angle TBP$ (CPCTC).

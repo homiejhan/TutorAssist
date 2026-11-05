@@ -1,0 +1,132 @@
+P1.5.6 — Newton's Second Law in Rotational Form
+AP Physics 1 · Unit 6: Torque and Rotational Dynamics · no textbook uploaded · AP CED 5.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.5.6, map: physics-1, unit: 6, title: Newton's Second Law in Rotational Form, sources: none uploaded; CED 5.6, standards: CED 5.6, prereqs: P1.5.5; P1.5.4; P1.2.6, next: P1.6.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **net torque** $\tau_{net} = \Sigma\tau$ is the sum of all torques on an object about one axis, with signs (P1.5.3).
+The **rotational inertia** $I$ measures how hard the object is to spin up or slow down about that axis (P1.5.4).
+**Newton's second law in rotational form** says the angular acceleration is caused by the net torque and resisted by the rotational inertia.
+A **massive pulley** is a pulley whose rotational inertia is not negligible; the rope's tension can be different on its two sides.
+A rope that **does not slip** on a pulley moves with the pulley's rim, so the rope's acceleration is $a = r\alpha$ (P1.5.2).
+A **free-body diagram** (FBD) draws one object as a dot with every force on it; an **extended force diagram** draws the rotating object with each force where it acts.
+[/box]
+
+[box: Key idea]
+In P1.2.5 a net force caused a linear acceleration, $a = F_{net}/m$. Rotation has the same law, with torque in place of force and rotational inertia in place of mass (as on the AP equation sheet):
+$$\alpha = \frac{\Sigma\tau}{I} = \frac{\tau_{net}}{I}$$
+Twice the net torque gives twice the angular acceleration; twice the rotational inertia gives half. When $\Sigma\tau = 0$ this becomes rotational equilibrium (P1.5.5).
+For blocks hanging from, or pulled over, a pulley with mass:
+(1) Draw an FBD for each block and an extended force diagram for the pulley.
+(2) Choose matching positive directions: if the heavier block moving down counts as positive, the pulley turning the way that block pulls is positive.
+(3) Write $\Sigma F = ma$ for each block and $\Sigma\tau = I\alpha$ for the pulley (each tension acts at the rim, lever arm $R$).
+(4) Link them with the no-slip condition $a = R\alpha$.
+(5) Solve the equations together; check the answer in a limiting case.
+[/box]
+
+[box gold: A massive pulley needs two different tensions]
+If the tensions on both sides of a pulley were equal, their torques would cancel and the pulley could not speed up. The *difference* in tension, times $R$, is the torque that spins it: $(T_2 - T_1)R = I\alpha$. And a hanging block that accelerates downward has $T < mg$.
+[/box]
+
+[box gray: Connections]
+Builds on P1.5.5 Rotational Equilibrium, P1.5.4 Rotational Inertia and P1.2.6 Connected Objects and Systems (the same blocks, with ideal pulleys).
+Leads to P1.6.1 Rotational Kinetic Energy, P1.6.3 Angular Momentum and Angular Impulse ($\tau\Delta t = \Delta L$) and P1.6.5 Rolling.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (torque gives angular acceleration).** A grinding wheel with $I = 0.010$ kg·m² starts from rest. A motor applies a constant net torque of $0.50$ N·m. Find $\alpha$ and the time to reach $200$ rad/s.
+- **Second law:** $\alpha = \dfrac{\tau_{net}}{I} = \dfrac{0.50}{0.010} = 50$ rad/s²
+- **Kinematics (P1.5.1):** $t = \dfrac{\omega - \omega_0}{\alpha} = \dfrac{200 - 0}{50} = 4.0$ s
+- **Check units:** $\dfrac{\text{N·m}}{\text{kg·m}^2} = \dfrac{\text{kg·m}^2/\text{s}^2}{\text{kg·m}^2} = \text{s}^{-2}$, which is rad/s² ✓
+
+**Example B (a block on a string wrapped around a pulley).** A $2.0$ kg block hangs from a light string wrapped around a pulley — a uniform disk of mass $4.0$ kg and radius $0.20$ m on a frictionless axle. The block is released. Find its acceleration, the tension and the pulley's angular acceleration.
+
+[diagram]
+size: small
+ceiling at y = 5
+pulley P radius 0.5 at (0, 4)
+hanging A below P length 2 [right] [label: $m$]
+force on A up length 0.6 label $T$ [from edge]
+force on A down length 1.2 label $mg$ [from edge]
+[/diagram]
+
+[diagram]
+size: 1.1in
+fbd: on
+block A at (0, 0) [nolabel]
+force on A up length 0.6 label $T$
+force on A down length 1.2 label $mg$
+[/diagram]
+
+- **Pulley:** $I = \tfrac{1}{2}MR^2 = \tfrac{1}{2}(4.0)(0.20)^2 = 0.080$ kg·m². Down is positive for the block; the matching turning sense is positive for the pulley.
+- **Block (FBD):** $mg - T = ma$, so $19.6 - T = 2.0a$
+- **Pulley:** only $T$ has a lever arm: $TR = I\alpha = I\dfrac{a}{R}$, so $T = \dfrac{I}{R^2}a = \dfrac{0.080}{0.040}a = 2.0a$
+- **Solve:** $19.6 - 2.0a = 2.0a$, so $a = 4.9$ m/s², $T = 9.8$ N, $\alpha = \dfrac{a}{R} = 24.5$ rad/s²
+- **Check:** $T = 9.8$ N is less than $mg = 19.6$ N, so the block does accelerate down ✓. Limiting case: if the pulley were massless ($I = 0$), $T = 0$ and $a = g$ — free fall ✓.
+
+**Example C (an Atwood machine with a massive pulley).** Blocks of $3.0$ kg and $5.0$ kg hang from a rope over a pulley that is a uniform disk of mass $2.0$ kg and radius $0.10$ m. Find the acceleration and both tensions.
+
+[diagram]
+size: small
+ceiling at y = 5
+pulley P radius 0.5 at (0, 4.2)
+hanging A below P length 2 [label: $m_1$]
+hanging B below P length 3 [label: $m_2$]
+force on A up length 1.1 label $T_1$ [from edge]
+force on B up length 1.2 label $T_2$ [from edge]
+force on A down length 0.9 label $m_1 g$ [from edge]
+force on B down length 1.5 label $m_2 g$ [from edge]
+[/diagram]
+
+- **Positive direction:** $m_2$ down, $m_1$ up, pulley turning the way $m_2$ pulls. $I = \tfrac{1}{2}(2.0)(0.10)^2 = 0.010$ kg·m², so $I/R^2 = 1.0$ kg.
+- **Block 1:** $T_1 - m_1g = m_1a$. **Block 2:** $m_2g - T_2 = m_2a$. **Pulley:** $(T_2 - T_1)R = I\dfrac{a}{R}$, so $T_2 - T_1 = (1.0)a$.
+- **Add all three:** $m_2g - m_1g = (m_1 + m_2 + I/R^2)a$:
+  $$a = \frac{(5.0 - 3.0)(9.8)}{3.0 + 5.0 + 1.0} \approx 2.18 \text{ m/s}^2$$
+- **Tensions:** $T_1 = m_1(g + a) = 3.0(11.98) \approx 35.9$ N; $T_2 = m_2(g - a) = 5.0(7.62) \approx 38.1$ N
+- **Check:** $T_2 - T_1 \approx 2.18$ N $= (1.0 \text{ kg})(2.18 \text{ m/s}^2)$ ✓. With a massless pulley $a$ would be $\dfrac{2(9.8)}{8} = 2.45$ m/s²; the massive pulley slows the system, as it should ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Equal tensions on a massive pulley.** That makes the net torque zero. Keep $T_1$ and $T_2$ separate.
+- **Setting $T = mg$ for an accelerating block.** That is true only in equilibrium. For a block speeding up downward, $T < mg$.
+- **Mismatched signs.** If "block down" is positive, the positive sense of rotation must be the one that block's rope turns the pulley. Otherwise $a = R\alpha$ picks up a wrong sign.
+- **Using $\tau = I\alpha$ with one torque instead of the net torque.** Include friction at the axle and every rope.
+- **Wrong rotational inertia.** A pulley that is a uniform disk has $I = \tfrac{1}{2}MR^2$; a hoop-like wheel has $MR^2$.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8$ m/s². Give answers to 3 significant figures.
+(a) A flywheel with $I = 0.40$ kg·m² feels a net torque of $2.0$ N·m. Find its angular acceleration and its angular velocity after $6.0$ s, starting from rest.
+(b) A motor exerts a $4.0$ N·m torque on a wheel with $I = 0.50$ kg·m², while friction at the axle exerts $1.0$ N·m the other way. Find the wheel's angular acceleration.
+(c) A wheel with $I = 1.2$ kg·m² spins at $15$ rad/s. What constant torque stops it in $5.0$ s?
+(d) A light string is wrapped around a pulley that is a uniform disk ($M = 2.0$ kg, $R = 0.15$ m) on a frictionless axle. The string is pulled with a constant $6.0$ N force. Find the pulley's angular acceleration and the length of string pulled off in the first $2.0$ s.
+(e) A $1.0$ kg block hangs from a light string wrapped around a wheel that acts as a hoop ($M = 3.0$ kg, $R = 0.25$ m). Find the block's acceleration, the tension and the wheel's angular acceleration.
+(f) A $4.0$ kg block on a frictionless table is tied to a rope that passes over a pulley (a uniform disk of mass $2.0$ kg) at the table's edge to a hanging $1.0$ kg block ($m_1 = 4.0$ kg, $m_2 = 1.0$ kg). Find the acceleration and the tension in each part of the rope.
+
+[diagram]
+size: small
+table from (-4, 2) to (0, 2)
+block A on table at x = -2 [label: $m_1$]
+pulley P radius 0.3 at end of table
+rope A to P
+hanging B below P length 1.2 [width 0.7, height 0.7] [label: $m_2$]
+[/diagram]
+
+(g) A uniform rod pivoted at one end is held horizontal and released. Show that its angular acceleration at release is $\alpha = \dfrac{3g}{2L}$ ($I = \tfrac{1}{3}ML^2$). If the rod is replaced by one with the same mass but twice the length, by what factor does $\alpha$ change? What if only the mass doubles?
+(h) Two identical pulleys turn on frictionless axles. On pulley 1, a block of mass $m$ hangs from a string wrapped around it. On pulley 2, a hand pulls the string down with a constant force equal to $mg$. Which pulley has the greater angular acceleration? Justify your answer.
+
+Answer Key
+
+4. (a) $\alpha = \dfrac{2.0}{0.40} = 5.00$ rad/s²; $\omega = \alpha t = (5.00)(6.0) = 30.0$ rad/s.
+  (b) $\tau_{net} = 4.0 - 1.0 = 3.0$ N·m, so $\alpha = \dfrac{3.0}{0.50} = 6.00$ rad/s².
+  (c) $\alpha = \dfrac{0 - 15}{5.0} = -3.00$ rad/s², so $\tau = I\alpha = (1.2)(-3.00) = -3.60$ N·m: a $3.60$ N·m torque opposite the rotation.
+  (d) $I = \tfrac{1}{2}(2.0)(0.15)^2 = 0.0225$ kg·m²; $\tau = (6.0)(0.15) = 0.90$ N·m; $\alpha = \dfrac{0.90}{0.0225} = 40.0$ rad/s². $\Delta\theta = \tfrac{1}{2}(40.0)(2.0)^2 = 80.0$ rad, so the string length is $s = R\Delta\theta = (0.15)(80.0) = 12.0$ m. Check: $a = R\alpha = 6.0$ m/s², $\tfrac{1}{2}(6.0)(4.0) = 12.0$ m ✓
+  (e) $I = MR^2$, so $I/R^2 = M = 3.0$ kg. Block: $mg - T = ma$; wheel: $T = (I/R^2)a = 3.0a$. $a = \dfrac{(1.0)(9.8)}{1.0 + 3.0} = 2.45$ m/s². **Answer:** $a = 2.45$ m/s², $T = 3.0(2.45) = 7.35$ N, $\alpha = \dfrac{2.45}{0.25} = 9.80$ rad/s².
+  (f) Disk pulley: $I/R^2 = \tfrac{1}{2}(2.0) = 1.0$ kg. Table block: $T_1 = 4.0a$. Hanging block: $9.8 - T_2 = 1.0a$. Pulley: $T_2 - T_1 = 1.0a$. Adding: $9.8 = 6.0a$, so $a \approx 1.63$ m/s². **Answer:** $T_1 = 4.0(1.633) \approx 6.53$ N (table side) and $T_2 = 9.8 - 1.633 \approx 8.17$ N (hanging side).
+  (g) Gravity acts at the center, lever arm $L/2$: $\tau = Mg\dfrac{L}{2}$. $\alpha = \dfrac{\tau}{I} = \dfrac{MgL/2}{ML^2/3} = \dfrac{3g}{2L}$. Doubling $L$: the torque doubles but $I$ quadruples, so $\alpha$ **halves** ($\alpha \propto 1/L$). Doubling $M$ doubles both $\tau$ and $I$: $\alpha$ is **unchanged**.
+  (h) **Claim:** pulley 2. **Evidence:** both pulleys have the same $I$ and $R$, so $\alpha = TR/I$ depends only on the string's tension. **Reasoning:** on pulley 2 the tension is exactly $mg$. On pulley 1 the hanging block accelerates downward, so its net force is down and the tension is less than $mg$ ($mg - T = ma > 0$). Less tension means less torque, so pulley 1 has the smaller angular acceleration.

@@ -1,0 +1,87 @@
+A1.2.5 — Solving Absolute-Value Equations
+Algebra I · Unit 2: Solving Linear Equations · Holt-A1 §1-7 · Blakely-ACA §2.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.2.5, map: algebra-1, unit: 2, title: Solving Absolute-Value Equations, sources: Holt-A1 §1-7 (pp. 54–56); Blakely-ACA §2.5, standards: SAT S7 Nonlinear equations in one variable; TEKS 2A.6D; CCSS A-CED.1, prereqs: A1.2.1; PA.7.1, next: A1.2.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **absolute value** of a number is its distance from zero on a number line, written with bars: $|{-5}| = 5$ and $|5| = 5$. Distance is never negative, so an absolute value is always **nonnegative** (zero or positive). An **absolute-value equation** contains the variable inside absolute-value bars, like $|x - 4| = 5$. The **absolute-value expression** is the part between the bars, and it is **isolated** when it stands alone on one side of the equation. Splitting an equation into **two cases** means writing two ordinary equations whose solutions together solve the original.
+[/box]
+
+[box: Key idea]
+The equation $|x| = 5$ asks, "What values of $x$ are 5 units from 0?" There are exactly two: $5$ and $-5$. In general, for $a > 0$ (Holt),
+$$|x| = a \quad\text{means}\quad x = a \ \text{ or }\ x = -a.$$
+The same holds when the bars hold an expression: $|x - 4| = 5$ means the quantity $x - 4$ is $5$ or $-5$.
+(1) **Isolate the absolute-value expression** with inverse operations, exactly as in a multi-step equation: undo anything added, subtracted, multiplied, or divided *outside* the bars.
+(2) **Read the number on the other side.** If it is **positive**, write **two cases**: *expression $=$ number* and *expression $=$ opposite of the number*. If it is **zero**, there is **one case**: *expression $= 0$*. If it is **negative**, **stop** — an absolute value cannot be negative, so there is **no solution**.
+(3) **Solve each case** as a linear equation.
+(4) **Check every solution** in the original equation.
+[/box]
+
+[box gold: Isolate first, then split]
+In $4|x + 2| = 24$ the cases are *not* $x + 2 = 24$ and $x + 2 = -24$. Divide by $4$ first to get $|x + 2| = 6$; only then write $x + 2 = 6$ or $x + 2 = -6$. And the second case negates the *number*, not the expression: $x + 2 = -6$, never $-x + 2 = 6$.
+[/box]
+
+[box gray: Connections]
+Builds on PA.7.1 Integers, Opposites, and Absolute Value and A1.2.1 Solving Multi-Step Equations. Leads to A1.3.5 Solving Absolute-Value Inequalities (the same two cases, with "and" or "or") and A1.5.11 Absolute-Value Functions, whose V-shaped graph shows the two solutions as two crossing points.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (two solutions).** Solve $3|x - 4| = 15$.
+- **Isolate the absolute value:** divide both sides by $3$: $|x - 4| = 5$.
+- **Two cases:** the quantity $x - 4$ is $5$ units from $0$:
+  $$x - 4 = 5 \quad\text{or}\quad x - 4 = -5$$
+- **Solve each:** $x = 9$ or $x = -1$.
+- **Check:** $3|9 - 4| = 3(5) = 15$ ✓ and $3|{-1} - 4| = 3|{-5}| = 15$ ✓. The solutions are $-1$ and $9$.
+
+**Example B (undo addition and a coefficient inside).** Solve $|2x + 1| - 6 = 3$.
+- **Isolate:** add $6$ to both sides: $|2x + 1| = 9$.
+- **Two cases:** $2x + 1 = 9$ or $2x + 1 = -9$.
+- **Solve each:** $2x = 8$, $x = 4$; or $2x = -10$, $x = -5$.
+- **Check:** $|2(4) + 1| - 6 = 9 - 6 = 3$ ✓ and $|2(-5) + 1| - 6 = |{-9}| - 6 = 3$ ✓.
+
+**Example C (special cases).** Solve $|x - 5| + 2 = 2$ and $4 = |3x - 2| + 7$.
+- **First equation — isolate:** subtract $2$: $|x - 5| = 0$. Only $0$ is $0$ units from $0$, so there is **one case**: $x - 5 = 0$, giving $x = 5$.
+- **Second equation — isolate:** subtract $7$: $|3x - 2| = -3$. A distance cannot be $-3$, so the equation has **no solution**.
+- **Check:** $|5 - 5| + 2 = 0 + 2 = 2$ ✓. For the second, $|3x - 2| + 7$ is at least $7$ for every $x$, so it can never equal $4$ ✓.
+
+**Example D (a tolerance).** A machine fills bags with $500$ g of rice, but the actual mass may differ from $500$ g by as much as $8$ g. Write and solve an absolute-value equation for the least and greatest masses a bag may have.
+- **Translate:** "differs from 500 by 8" means the distance between the mass $m$ and $500$ is $8$: $|m - 500| = 8$.
+- **Two cases:** $m - 500 = 8$ or $m - 500 = -8$.
+- **Solve:** $m = 508$ or $m = 492$. The bags range from $492$ g to $508$ g.
+- **Check:** both $492$ and $508$ are exactly $8$ from $500$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Forgetting the negative case.** $|x - 4| = 5$ has *two* solutions, $9$ and $-1$. Dropping $x - 4 = -5$ loses half the answer.
+- **Splitting before isolating.** In $|2x + 1| - 6 = 3$, the cases come from $|2x + 1| = 9$, not from $2x + 1 = 3$. Isolate the bars first.
+- **"Solving" a negative absolute value.** $|x + 2| = -3$ has no solution; writing $x + 2 = \pm 3$ ignores that a distance is never negative.
+- **Giving two answers when the absolute value is 0.** $|x - 5| = 0$ has exactly one solution, $x = 5$, because $0$ and $-0$ are the same number.
+- **Negating the expression instead of the number.** The second case of $|x - 4| = 5$ is $x - 4 = -5$. Writing $-x - 4 = 5$ (or $-x + 4 = 5$ by half-negating) gives wrong solutions.
+[/box]
+
+Section 4. **Practice**
+
+Solve each equation and check. If there is one solution or no solution, say so.
+(a) $|x| = 9$
+(b) $|x + 6| = 2$
+(c) $5|y - 1| = 20$
+(d) $|3t - 7| + 4 = 9$
+(e) $|2k + 3| - 1 = -1$
+(f) $7 + |x - 2| = 3$
+(g) $-2|4m + 1| = -14$
+(h) A bolt is supposed to be $30$ mm long, and a bolt passes inspection if its length differs from $30$ mm by no more than $0.5$ mm. Write and solve an absolute-value equation for the shortest and longest lengths that pass.
+
+Answer Key
+
+4. (a) $x = 9$ or $x = -9$. Check: $|9| = 9$ and $|{-9}| = 9$ ✓
+  (b) $x + 6 = 2$ or $x + 6 = -2$, so $x = -4$ or $x = -8$. Check: $|{-4} + 6| = 2$ and $|{-8} + 6| = |{-2}| = 2$ ✓
+  (c) Divide by $5$: $|y - 1| = 4$. Cases: $y - 1 = 4$ or $y - 1 = -4$, so $y = 5$ or $y = -3$. Check: $5|5 - 1| = 20$ and $5|{-3} - 1| = 5(4) = 20$ ✓
+  (d) Subtract $4$: $|3t - 7| = 5$. Cases: $3t - 7 = 5$ gives $3t = 12$, $t = 4$; $3t - 7 = -5$ gives $3t = 2$, $t = \frac{2}{3}$. Check: $|12 - 7| + 4 = 9$ ✓ and $|2 - 7| + 4 = 5 + 4 = 9$ ✓
+  (e) Add $1$: $|2k + 3| = 0$. One case: $2k + 3 = 0$, so $k = -\frac{3}{2}$. **One solution.** Check: $|{-3} + 3| - 1 = 0 - 1 = -1$ ✓
+  (f) Subtract $7$: $|x - 2| = -4$. An absolute value cannot be negative: **no solution.** Check: $7 + |x - 2| \ge 7$ for every $x$, so it never equals $3$ ✓
+  (g) Divide by $-2$: $|4m + 1| = 7$. Cases: $4m + 1 = 7$ gives $m = \frac{6}{4} = \frac{3}{2}$; $4m + 1 = -7$ gives $m = -2$. Check: $-2|6 + 1| = -14$ ✓ and $-2|{-8} + 1| = -2(7) = -14$ ✓
+  (h) Let $L$ be the length: $|L - 30| = 0.5$. Cases: $L - 30 = 0.5$ or $L - 30 = -0.5$, so $L = 30.5$ or $L = 29.5$. **Answer:** bolts from $29.5$ mm to $30.5$ mm pass. Check: both are $0.5$ mm from $30$ ✓

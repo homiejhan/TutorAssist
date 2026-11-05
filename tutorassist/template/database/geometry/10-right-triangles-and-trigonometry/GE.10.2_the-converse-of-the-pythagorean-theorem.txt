@@ -1,0 +1,168 @@
+GE.10.2 — The Converse of the Pythagorean Theorem
+Geometry · Unit 10: Right Triangles and Trigonometry · Jacobs-Geo Ch. 11 L. 2 · Jacobs-Geo Ch. 9 L. 5 · Gelfand-Trig Ch. 0 §3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.10.2, map: geometry, unit: 10, title: The Converse of the Pythagorean Theorem, sources: Jacobs-Geo Ch. 11 L. 2 (pp. 434–440); Jacobs-Geo Ch. 9 L. 5 (pp. 366–367: Theorem 43); Gelfand-Trig Ch. 0 §3 (pp. 7–8) and Ch. 0 Appendix I (pp. 13–14: classifying triangles), standards: SAT S18 Right triangles and trigonometry; TEKS G.9B; CCSS G-SRT.4, prereqs: GE.8.4; GE.4.3, next: GE.10.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In a right triangle the sides that form the right angle are the **legs**; the side opposite the right angle is the **hypotenuse**, and it is the longest side.
+
+The **converse** of an "if … then" statement swaps the two parts: the converse of "if $p$, then $q$" is "if $q$, then $p$". A true statement can have a false converse, so a converse needs its own proof.
+
+Triangles are named by their largest angle: an **acute triangle** has three acute angles (each less than $90°$), a **right triangle** has one right angle, and an **obtuse triangle** has one obtuse angle (between $90°$ and $180°$).
+
+A **Pythagorean triple** is a set of three integers that can be the lengths of the sides of a right triangle, such as 3-4-5 (Jacobs). Others to know: 5-12-13, 8-15-17, 7-24-25.
+[/box]
+
+[box: Key idea]
+**Theorem 42 (The Pythagorean Theorem).** The square of the hypotenuse of a right triangle is equal to the sum of the squares of its legs.
+
+Jacobs proves it again here with similar triangles. Draw the altitude to hypotenuse $c$; call the projections of legs $a$ and $b$ on it $x$ and $y$. By Corollary 2 to Theorem 49, $a^2 = cx$ and $b^2 = cy$. Adding,
+$$a^2 + b^2 = cx + cy = c(x + y) = c \cdot c = c^2$$
+
+The theorem goes from an angle (a right angle) to the sides. Its converse goes from the sides to the angle — and it is also true.
+
+**Theorem 43 (Converse of the Pythagorean Theorem).** If the square of one side of a triangle is equal to the sum of the squares of the other two sides, the triangle is a right triangle.
+
+*Why:* in $\triangle XYZ$ suppose $z^2 = x^2 + y^2$. Build a right triangle with legs $x$ and $y$. By the Pythagorean Theorem its hypotenuse $h$ has $h^2 = x^2 + y^2 = z^2$, so $h = z$. The two triangles are congruent by SSS, so $\angle Z$ equals the right angle.
+
+**Acute or obtuse?** Picture sides $a$ and $b$ joined by a hinge at $C$ (Gelfand). Close the hinge and the third side $c$ gets shorter; open it and $c$ gets longer. So, with $c$ the longest side:
+$$c^2 < a^2 + b^2 \;\Rightarrow\; \text{acute} \qquad c^2 = a^2 + b^2 \;\Rightarrow\; \text{right} \qquad c^2 > a^2 + b^2 \;\Rightarrow\; \text{obtuse}$$
+and the right or obtuse angle is the one opposite side $c$.
+
+To classify a triangle from its sides:
+(1) Check that the three lengths make a triangle: the two shorter sides must add to more than the longest (the Triangle Inequality).
+(2) Square the longest side, and add the squares of the other two.
+(3) Compare: less means acute, equal means right, greater means obtuse.
+[/box]
+
+[figure]
+size: 5in
+labels: off
+triangle C1(0,0) A1(5,0) B1(2,3.4641)
+triangle C2(8,0) A2(13,0) B2(8,4)
+triangle C3(18,0) A3(23,0) B3(16,3.4641)
+side C1A1 $b$
+side C1B1 $a$
+side A1B1 $c$
+side C2A2 $b$
+side C2B2 $a$
+side A2B2 $c$
+side C3A3 $b$
+side C3B3 $a$
+side A3B3 $c$
+angle A1C1B1 60°
+right angle A2C2B2
+angle A3C3B3 120°
+text (2.5,-1.2) acute: $c^2 < a^2 + b^2$
+text (10.5,-1.2) right: $c^2 = a^2 + b^2$
+text (20,-1.2) obtuse: $c^2 > a^2 + b^2$
+[/figure]
+
+The same sides $a = 4$ and $b = 5$ with the angle between them at $60°$, $90°$ and $120°$: $c^2$ is $21$, $41$ and $61$, against $a^2 + b^2 = 41$.
+
+[box gold: Always square the longest side]
+The right (or obtuse) angle can only be opposite the longest side. Comparing a shorter side's square with the others tells you nothing.
+[/box]
+
+**Multiples of triples.** If $a$-$b$-$c$ is a Pythagorean triple, so is $ka$-$kb$-$kc$ for any positive integer $k$: multiplying every side by $k$ is a dilation, which gives a similar triangle, and $(ka)^2 + (kb)^2 = k^2(a^2 + b^2) = (kc)^2$. So 6-8-10 and 15-20-25 are 3-4-5 triangles. The same scaling works for any positive $k$, which lets you spot a right triangle with decimal sides.
+
+[box gray: Connections]
+Builds on GE.8.4 The Pythagorean Theorem: Proof and Applications and GE.4.3 The Triangle Inequality Theorem.
+
+Leads to GE.10.3 Special Right Triangles and GE.10.8 The Law of Cosines, whose term $-2ab\cos C$ measures how far $c^2$ is from $a^2 + b^2$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (is it a right triangle?).** A triangle has sides $33$, $56$ and $65$. Is it a right triangle? If so, which side is the hypotenuse?
+
+[figure]
+size: small
+triangle ABC sides 33 56 65
+side AB 33
+side BC 56
+side CA 65
+[/figure]
+
+- **Longest side:** $65$, and $33 + 56 = 89 > 65$, so the lengths form a triangle.
+- **Square and add:** $65^2 = 4225$; $33^2 + 56^2 = 1089 + 3136 = 4225$.
+- **Conclude (Theorem 43):** the square of one side equals the sum of the squares of the other two, so the triangle is a right triangle. The right angle is $\angle B$, opposite the side of length $65$, which is the hypotenuse.
+- **Check:** the angle opposite $65$ is the largest angle, as it must be for the right angle; and 33-56-65 is a known Pythagorean triple ✓.
+
+**Example B (acute or obtuse?).** Classify the triangles with sides (i) $7$, $9$, $12$ and (ii) $8$, $9$, $11$.
+
+[figure]
+size: small
+title: (i)
+triangle ABC sides 9 12 7
+side AB 9
+side BC 12
+side CA 7
+[/figure]
+
+[figure]
+size: small
+title: (ii)
+triangle ABC sides 9 11 8
+side AB 9
+side BC 11
+side CA 8
+[/figure]
+
+- **(i) Compare:** $12^2 = 144$ and $7^2 + 9^2 = 49 + 81 = 130$. Since $144 > 130$, the triangle is **obtuse**, with the obtuse angle opposite the side $12$.
+- **(ii) Compare:** $11^2 = 121$ and $8^2 + 9^2 = 64 + 81 = 145$. Since $121 < 145$, the triangle is **acute**.
+- **Check:** both sets pass the Triangle Inequality ($7 + 9 > 12$ and $8 + 9 > 11$). In the to-scale figures the angle opposite $12$ is a little more than a right angle (about $96°$) and the angle opposite $11$ a little less (about $80°$) ✓.
+
+**Example C (a multiple of a triple).** The legs of a right triangle are $15$ and $36$. Find the hypotenuse without a calculator.
+- **Spot the triple:** $15 = 3 \cdot 5$ and $36 = 3 \cdot 12$, so the triangle is a 5-12-13 triangle scaled by $3$.
+- **Answer:** the hypotenuse is $3 \cdot 13 = 39$.
+- **Check:** $15^2 + 36^2 = 225 + 1296 = 1521 = 39^2$ ✓.
+
+**Example D (application: is the corner square?).** A builder marks $6$ ft along one edge of a deck frame and $8$ ft along the other. The diagonal between the marks measures $10$ ft $2$ in. Is the corner a right angle? If not, is it too narrow or too wide?
+
+[figure]
+size: small
+triangle QRP sides 122 72 96
+side RP 6 ft
+side PQ 8 ft
+side QR 10 ft 2 in
+[/figure]
+
+- **Same units:** $6$ ft $= 72$ in, $8$ ft $= 96$ in, $10$ ft $2$ in $= 122$ in.
+- **Compare:** $122^2 = 14\,884$ and $72^2 + 96^2 = 5184 + 9216 = 14\,400$. Since $14\,884 > 14\,400$, the corner angle is obtuse — the corner is opened too wide.
+- **Check:** for a square corner the diagonal would be $10$ ft exactly (a 6-8-10 triangle, twice 3-4-5); $10$ ft $2$ in is longer, so the angle is larger than $90°$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Squaring the wrong side.** For sides $10$, $24$, $25$, testing $10^2$ against $24^2 + 25^2$ always says "acute". Put the longest side alone on one side of the comparison.
+- **Using the theorem when you need the converse.** "The triangle is right, so $a^2 + b^2 = c^2$" is Theorem 42. "$a^2 + b^2 = c^2$, so the triangle is right" is Theorem 43. Name the one you use.
+- **Skipping the Triangle Inequality.** Sides $1$, $2$, $3$ give $9 > 5$, but $1 + 2 = 3$ is not more than $3$, so there is no triangle to call obtuse (Gelfand's warning).
+- **Adding before squaring.** $(a + b)^2$ is not $a^2 + b^2$: square each side first, then add.
+- **Mixing units.** Change feet and inches to one unit before squaring, as in Example D.
+[/box]
+
+Section 4. **Practice**
+
+Tell whether each set of lengths forms a triangle; if it does, classify it as acute, right or obtuse.
+(a) $12$, $35$, $37$
+(b) $10$, $24$, $25$
+(c) $6$, $11$, $14$
+(d) $9$, $10$, $13$
+(e) $4$, $7$, $12$
+(f) Use a Pythagorean triple to show that a triangle with sides $1.6$, $3$ and $3.4$ is a right triangle.
+(g) A triangle has sides $8$, $15$ and $x$, and $x$ is the longest side. For which values of $x$ is the triangle obtuse?
+(h) A groundskeeper lays out the corner of a field by measuring $30$ yd along the sideline and $40$ yd along the goal line. The diagonal between the two marks is $49.5$ yd. Is the corner a right angle? If not, is the angle too small or too large?
+
+Answer Key
+
+4. (a) $37^2 = 1369$ and $12^2 + 35^2 = 144 + 1225 = 1369$. Equal, so by Theorem 43 the triangle is **right**.
+  (b) $25^2 = 625$ and $10^2 + 24^2 = 100 + 576 = 676$. Since $625 < 676$, the triangle is **acute** (it is close to the 10-24-26 right triangle).
+  (c) $6 + 11 = 17 > 14$, so it is a triangle. $14^2 = 196$ and $6^2 + 11^2 = 36 + 121 = 157$. Since $196 > 157$, it is **obtuse**.
+  (d) $13^2 = 169$ and $9^2 + 10^2 = 81 + 100 = 181$. Since $169 < 181$, it is **acute**.
+  (e) $4 + 7 = 11$, which is not more than $12$. **Not a triangle.**
+  (f) Multiply each side by $5$: $8$, $15$, $17$, the 8-15-17 triple, since $8^2 + 15^2 = 64 + 225 = 289 = 17^2$. Scaling by $\frac{1}{5}$ keeps the shape, so the triangle is right. Check directly: $1.6^2 + 3^2 = 2.56 + 9 = 11.56 = 3.4^2$ ✓.
+  (g) Obtuse means $x^2 > 8^2 + 15^2 = 289$, so $x > 17$. For a triangle, $x < 8 + 15 = 23$. **Answer:** $17 < x < 23$.
+  (h) For a square corner the diagonal would be $50$ yd, because $30^2 + 40^2 = 900 + 1600 = 2500 = 50^2$ (a 3-4-5 triangle scaled by $10$). Here $49.5^2 = 2450.25 < 2500$, so the angle is **acute**: the corner is too small (too narrow).

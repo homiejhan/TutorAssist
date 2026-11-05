@@ -1,0 +1,320 @@
+A1.15.3 — Data Distributions
+Algebra I · Unit 15: Data Analysis and Probability · Holt-A1 §10-3 · Holt-A1 Ch. 10 Extension · Foerster-AT §12-9
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.15.3, map: algebra-1, unit: 15, title: Data Distributions, sources: Holt-A1 §10-3 (pp. 702–709); Holt-A1 Ch. 10 Extension Dot Plots and Distributions (pp. 710–713); Foerster-AT §12-9 (pp. 691–693) for standard deviation, standards: SAT S11 One-variable data; CCSS S.ID.2; S.ID.3, prereqs: A1.15.2; PA.15.3, next: A1.15.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **measure of central tendency** is one number that describes the center of a data set. The **mean** is the sum of the values divided by how many there are. The **median** is the middle value when the values are in order (the mean of the two middle values if there is an even number of them). The **mode** is the value that occurs most often; a set may have one mode, several, or none.
+The **range** (greatest value minus least value) measures the **spread** of the data — how far the values are spread out from the center. An **outlier** is a value very different from the others.
+**Quartiles** divide an ordered data set into four equal parts: the **first quartile** $Q_1$ is the median of the lower half, the **second quartile** $Q_2$ is the median of the whole set, and the **third quartile** $Q_3$ is the median of the upper half. The **interquartile range (IQR)** is $Q_3 - Q_1$, the range of the middle half of the data.
+A **box-and-whisker plot** (box plot) draws the five values minimum, $Q_1$, median, $Q_3$, maximum above a number line: a box from $Q_1$ to $Q_3$ with a line at the median, and whiskers out to the minimum and maximum.
+A **dot plot** stacks one dot per data value above a number line. Its shape is the **distribution** of the data: **uniform** (every value about equally often), **symmetric** (a vertical line splits it into mirror images), or **skewed** (a tail trailing off to one side — **skewed left** when the tail points to the smaller values, **skewed right** when it points to the larger ones).
+The **standard deviation** measures spread by how far the values typically sit from the mean; the **deviation** of a value is (value − mean).
+[/box]
+
+[box: Key idea]
+Two numbers summarize a data set: one for its center and one for its spread. Which ones to use depends on the shape of the data and on what you want to say.
+**Center.** Mean when you want the average; median when you want the typical value and the data have an outlier or a skew; mode when you want the most common value. An outlier pulls the mean (and stretches the range) strongly but barely moves the median or mode (Holt-A1 §10-3), so with an outlier the median usually describes the data better.
+**Spread by quartiles — making a box plot:**
+(1) Order the data and find the median.
+(2) Find $Q_1$ and $Q_3$, the medians of the lower and upper halves (with an odd number of values, the median itself is left out of both halves).
+(3) Draw a number line; plot the minimum, $Q_1$, median, $Q_3$, maximum; draw the box from $Q_1$ to $Q_3$ with a line at the median; draw whiskers to the minimum and maximum.
+A longer box means a larger IQR; the median line's position shows the center. Comparing two box plots on one number line compares centers (medians) and spreads (box lengths and whisker-to-whisker ranges).
+[/box]
+
+[box: Key idea — standard deviation and shape]
+**Spread by standard deviation** (Foerster-AT §12-9): find each deviation from the mean, square the deviations, add them, divide by $n - 1$, and take the square root:
+$$s = \sqrt{\dfrac{(x_1 - \bar{x})^2 + (x_2 - \bar{x})^2 + \cdots + (x_n - \bar{x})^2}{n - 1}}$$
+A small $s$ means the values cluster close to the mean; a large $s$ means they are spread out. To compare two data sets you rarely need the number: the set whose values sit farther from its mean has the larger standard deviation.
+**Shape.** Read it off a dot plot or histogram: uniform, symmetric, or skewed. In a skewed-left distribution most values are greater than the mean; in a skewed-right one most values are less than the mean.
+[/box]
+
+[box gold: Order first]
+Every median and quartile is read from the *ordered* list. Writing the data in order from least to greatest is step (1) of every problem in this lesson — a median read from unordered data is wrong.
+[/box]
+
+[box gray: Connections]
+Builds on PA.15.3 Box-and-Whisker Plots, PA.15.1 Mean, Median, Mode, and Range, and A1.15.2 Frequency and Histograms. Leads to A1.15.4 Misleading Graphs and Statistics (which statistic a claim hides behind) and A2.11.1 Measures of Spread: Variance and Standard Deviation.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (an outlier's effect on each measure).** The daily high temperatures (°F) during one week were 12, 15, 13, 41, 14, 13, 11. Identify the outlier and tell how it affects the mean, median, mode, and range.
+- **Order:** 11, 12, 13, 13, 14, 15, 41. The outlier is 41 — far above the rest.
+- **With the outlier:** mean $= \frac{11 + 12 + 13 + 13 + 14 + 15 + 41}{7} = \frac{119}{7} = 17$; median $= 13$ (the 4th of 7); mode $= 13$; range $= 41 - 11 = 30$.
+- **Without it:** mean $= \frac{78}{6} = 13$; median $= \frac{13 + 13}{2} = 13$; mode $= 13$; range $= 15 - 11 = 4$.
+- **Effect:** the outlier raises the mean by 4 and the range by 26; the median and mode do not change at all.
+- **Check:** $17 \times 7 = 119$ and $13 \times 6 = 78$, and $119 - 78 = 41$, the outlier ✓.
+
+**Example B (choosing a measure of central tendency).** Priya scored 82, 85, 85, 59, 88, 87 on six quizzes. Which measure gives her quiz average? Which best describes her typical score?
+- **Order:** 59, 82, 85, 85, 87, 88.
+- **Mean:** $\frac{59 + 82 + 85 + 85 + 87 + 88}{6} = \frac{486}{6} = 81$. An *average* is the mean, so her quiz average is 81.
+- **Median:** the two middle values are 85 and 85, so the median is 85. **Mode:** 85.
+- **Typical score:** the outlier 59 pulls the mean below five of her six scores, so the mean is not typical. The median (or the mode), 85, best describes her typical score.
+- **Check:** $81 \times 6 = 486$ ✓, and 81 is indeed less than 82, 85, 85, 87, 88 ✓.
+
+**Example C (making a box-and-whisker plot).** Thirteen commuters reported their travel times in minutes: 18, 25, 30, 21, 27, 40, 21, 30, 19, 35, 24, 28, 26. Make a box-and-whisker plot and find the IQR.
+- **Order:** 18, 19, 21, 21, 24, 25, 26, 27, 28, 30, 30, 35, 40.
+- **Median:** 13 values, so the median is the 7th: 26.
+- **Quartiles:** leave 26 out. Lower half 18, 19, 21, 21, 24, 25 has median $Q_1 = \frac{21 + 21}{2} = 21$; upper half 27, 28, 30, 30, 35, 40 has median $Q_3 = \frac{30 + 30}{2} = 30$.
+- **Five values:** minimum 18, $Q_1 = 21$, median 26, $Q_3 = 30$, maximum 40. IQR $= 30 - 21 = 9$.
+
+[figure]
+size: 3.4in
+labels: off
+T900 = (-0.25, 0)
+T901 = (15.25, 0)
+line T900 T901 [nodots]
+segment T00(0.00,-0.25) T01(0.00,0.25) [nodots]
+text (0.00, -0.75) 15
+segment T10(2.50,-0.25) T11(2.50,0.25) [nodots]
+text (2.50, -0.75) 20
+segment T20(5.00,-0.25) T21(5.00,0.25) [nodots]
+text (5.00, -0.75) 25
+segment T30(7.50,-0.25) T31(7.50,0.25) [nodots]
+text (7.50, -0.75) 30
+segment T40(10.00,-0.25) T41(10.00,0.25) [nodots]
+text (10.00, -0.75) 35
+segment T50(12.50,-0.25) T51(12.50,0.25) [nodots]
+text (12.50, -0.75) 40
+segment T60(15.00,-0.25) T61(15.00,0.25) [nodots]
+text (15.00, -0.75) 45
+rectangle P1P2P3P4 at (3.00, 1.0) width 4.50 height 1.0 [navy, fill]
+segment P11(5.50,1.0) P12(5.50,2.0) [navy, thick, nodots]
+segment P21(1.50,1.5) P22(3.00,1.5) [navy, nodots]
+segment P23(7.50,1.5) P24(12.50,1.5) [navy, nodots]
+segment P31(1.50,1.25) P32(1.50,1.75) [navy, nodots]
+segment P33(12.50,1.25) P34(12.50,1.75) [navy, nodots]
+[/figure]
+
+- **Check:** six values lie below 26 and six above ✓; $Q_1 = 21$ and $Q_3 = 30$ each have three values of their half on either side ✓.
+
+**Example D (shape and spread; comparing two data sets).** Two classes took the same 10-point quiz. Class A scored 6, 7, 7, 8, 8, 8, 9, 9, 10 and class B scored 3, 5, 7, 8, 8, 9, 9, 9, 9. Describe each distribution, tell which class has the larger standard deviation, and then compute the standard deviation of the small data set 2, 4, 4, 7, 8.
+
+[figure]
+size: 2.7in
+labels: off
+title: Class A
+T900 = (-0.50, 0)
+T901 = (6.50, 0)
+line T900 T901 [nodots]
+segment T00(0.00,-0.25) T01(0.00,0.25) [nodots]
+text (0.00, -0.7) 5
+segment T10(1.00,-0.25) T11(1.00,0.25) [nodots]
+text (1.00, -0.7) 6
+segment T20(2.00,-0.25) T21(2.00,0.25) [nodots]
+text (2.00, -0.7) 7
+segment T30(3.00,-0.25) T31(3.00,0.25) [nodots]
+text (3.00, -0.7) 8
+segment T40(4.00,-0.25) T41(4.00,0.25) [nodots]
+text (4.00, -0.7) 9
+segment T50(5.00,-0.25) T51(5.00,0.25) [nodots]
+text (5.00, -0.7) 10
+segment T60(6.00,-0.25) T61(6.00,0.25) [nodots]
+text (6.00, -0.7) 11
+point D0 (1.00, 0.45) [navy]
+point D1 (2.00, 0.45) [navy]
+point D2 (2.00, 0.95) [navy]
+point D3 (3.00, 0.45) [navy]
+point D4 (3.00, 0.95) [navy]
+point D5 (3.00, 1.45) [navy]
+point D6 (4.00, 0.45) [navy]
+point D7 (4.00, 0.95) [navy]
+point D8 (5.00, 0.45) [navy]
+[/figure]
+
+[figure]
+size: 2.7in
+labels: off
+title: Class B
+T900 = (-0.50, 0)
+T901 = (9.50, 0)
+line T900 T901 [nodots]
+segment T00(0.00,-0.25) T01(0.00,0.25) [nodots]
+text (0.00, -0.7) 2
+segment T10(1.00,-0.25) T11(1.00,0.25) [nodots]
+text (1.00, -0.7) 3
+segment T20(2.00,-0.25) T21(2.00,0.25) [nodots]
+text (2.00, -0.7) 4
+segment T30(3.00,-0.25) T31(3.00,0.25) [nodots]
+text (3.00, -0.7) 5
+segment T40(4.00,-0.25) T41(4.00,0.25) [nodots]
+text (4.00, -0.7) 6
+segment T50(5.00,-0.25) T51(5.00,0.25) [nodots]
+text (5.00, -0.7) 7
+segment T60(6.00,-0.25) T61(6.00,0.25) [nodots]
+text (6.00, -0.7) 8
+segment T70(7.00,-0.25) T71(7.00,0.25) [nodots]
+text (7.00, -0.7) 9
+segment T80(8.00,-0.25) T81(8.00,0.25) [nodots]
+text (8.00, -0.7) 10
+segment T90(9.00,-0.25) T91(9.00,0.25) [nodots]
+text (9.00, -0.7) 11
+point D0 (1.00, 0.45) [navy]
+point D1 (3.00, 0.45) [navy]
+point D2 (5.00, 0.45) [navy]
+point D3 (6.00, 0.45) [navy]
+point D4 (6.00, 0.95) [navy]
+point D5 (7.00, 0.45) [navy]
+point D6 (7.00, 0.95) [navy]
+point D7 (7.00, 1.45) [navy]
+point D8 (7.00, 1.95) [navy]
+[/figure]
+
+- **Shapes:** class A is symmetric about 8 (a mirror image on each side). Class B has a tail trailing toward the low scores, so it is skewed left; most of its scores are above its mean $\frac{67}{9} \approx 7.4$.
+- **Compare spread:** class A's scores all sit within 2 points of its mean of 8; class B's reach 4.4 points below its mean. Class B has the larger standard deviation (and the larger range, $9 - 3 = 6$ versus $10 - 6 = 4$).
+- **Compute $s$ for 2, 4, 4, 7, 8:** mean $\bar{x} = \frac{25}{5} = 5$. Deviations: $-3, -1, -1, 2, 3$. Squares: $9, 1, 1, 4, 9$; sum $24$. Divide by $n - 1 = 4$: $6$. Square root: $s = \sqrt{6} \approx 2.4$.
+- **Check:** the deviations add to $-3 - 1 - 1 + 2 + 3 = 0$, as deviations from the mean always do ✓; "about 2.4 from the mean" matches values that lie 1 to 3 away from 5 ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading the median from unordered data.** For 12, 15, 13, 41, 14, 13, 11 the middle of the *list* is 41, but the median is 13. Order first.
+- **Forgetting the two-middle-values rule.** With an even count the median is the mean of the two middle values (Example B: 85 and 85 give 85; 84 and 85 would give 84.5).
+- **Putting the median into the halves.** With 13 values, the halves have 6 values each — the median is left out — so $Q_1$ and $Q_3$ are each the mean of two values.
+- **Confusing range with IQR.** The range uses the two extremes; the IQR, $Q_3 - Q_1$, uses only the middle half and is not stretched by an outlier.
+[/box]
+
+Section 4. **Practice**
+
+Order every data set before computing.
+(a) Find the mean, median, mode, and range of 7, 9, 9, 12, 13, 16.
+(b) Identify the outlier in 22, 25, 28, 26, 79, 24 and tell how it affects the mean, median, mode, and range.
+(c) Jamal bowled 140, 142, 145, 141, 190 in five games. Which measure best describes his typical score, and what is it? Which measure should he quote to impress a coach, and what is it?
+(d) Make a box-and-whisker plot for 8, 15, 10, 20, 14, 9, 16, 12, 25, 13, 16, 10, and give the IQR.
+(e) The box plots show the points two teams scored per game. (i) Which team has the greater median? (ii) Which has the greater interquartile range? (iii) Which has the greater range?
+
+[figure]
+size: 3.6in
+labels: off
+T900 = (-0.35, 0)
+T901 = (15.75, 0)
+line T900 T901 [nodots]
+segment T00(0.00,-0.25) T01(0.00,0.25) [nodots]
+text (0.00, -0.75) 0
+segment T10(1.40,-0.25) T11(1.40,0.25) [nodots]
+text (1.40, -0.75) 2
+segment T20(2.80,-0.25) T21(2.80,0.25) [nodots]
+text (2.80, -0.75) 4
+segment T30(4.20,-0.25) T31(4.20,0.25) [nodots]
+text (4.20, -0.75) 6
+segment T40(5.60,-0.25) T41(5.60,0.25) [nodots]
+text (5.60, -0.75) 8
+segment T50(7.00,-0.25) T51(7.00,0.25) [nodots]
+text (7.00, -0.75) 10
+segment T60(8.40,-0.25) T61(8.40,0.25) [nodots]
+text (8.40, -0.75) 12
+segment T70(9.80,-0.25) T71(9.80,0.25) [nodots]
+text (9.80, -0.75) 14
+segment T80(11.20,-0.25) T81(11.20,0.25) [nodots]
+text (11.20, -0.75) 16
+segment T90(12.60,-0.25) T91(12.60,0.25) [nodots]
+text (12.60, -0.75) 18
+segment T100(14.00,-0.25) T101(14.00,0.25) [nodots]
+text (14.00, -0.75) 20
+segment T110(15.40,-0.25) T111(15.40,0.25) [nodots]
+text (15.40, -0.75) 22
+rectangle Q1Q2Q3Q4 at (3.50, 0.8) width 4.20 height 1.0 [navy, fill]
+segment Q11(5.60,0.8) Q12(5.60,1.8) [navy, thick, nodots]
+segment Q21(1.40,1.3) Q22(3.50,1.3) [navy, nodots]
+segment Q23(7.70,1.3) Q24(11.20,1.3) [navy, nodots]
+segment Q31(1.40,1.05) Q32(1.40,1.55) [navy, nodots]
+segment Q33(11.20,1.05) Q34(11.20,1.55) [navy, nodots]
+text (-1.12, 1.3) Team X [navy]
+rectangle R1R2R3R4 at (4.20, 2.4000000000000004) width 2.10 height 1.0 [red, fill]
+segment R11(4.90,2.4000000000000004) R12(4.90,3.4000000000000004) [red, thick, nodots]
+segment R21(2.80,2.9000000000000004) R22(4.20,2.9000000000000004) [red, nodots]
+segment R23(6.30,2.9000000000000004) R24(14.00,2.9000000000000004) [red, nodots]
+segment R31(2.80,2.6500000000000004) R32(2.80,3.1500000000000004) [red, nodots]
+segment R33(14.00,2.6500000000000004) R34(14.00,3.1500000000000004) [red, nodots]
+text (-1.12, 2.9000000000000004) Team Y [red]
+[/figure]
+
+(f) The dot plot shows the number of books read by 20 students. Describe the shape of the distribution, and tell whether most of the values are above or below the mean.
+
+[figure]
+size: 2.6in
+labels: off
+T900 = (-0.50, 0)
+T901 = (7.50, 0)
+line T900 T901 [nodots]
+segment T00(0.00,-0.25) T01(0.00,0.25) [nodots]
+text (0.00, -0.7) 1
+segment T10(1.00,-0.25) T11(1.00,0.25) [nodots]
+text (1.00, -0.7) 2
+segment T20(2.00,-0.25) T21(2.00,0.25) [nodots]
+text (2.00, -0.7) 3
+segment T30(3.00,-0.25) T31(3.00,0.25) [nodots]
+text (3.00, -0.7) 4
+segment T40(4.00,-0.25) T41(4.00,0.25) [nodots]
+text (4.00, -0.7) 5
+segment T50(5.00,-0.25) T51(5.00,0.25) [nodots]
+text (5.00, -0.7) 6
+segment T60(6.00,-0.25) T61(6.00,0.25) [nodots]
+text (6.00, -0.7) 7
+segment T70(7.00,-0.25) T71(7.00,0.25) [nodots]
+text (7.00, -0.7) 8
+point D0 (1.00, 0.45) [navy]
+point D1 (2.00, 0.45) [navy]
+point D2 (3.00, 0.45) [navy]
+point D3 (3.00, 0.95) [navy]
+point D4 (4.00, 0.45) [navy]
+point D5 (4.00, 0.95) [navy]
+point D6 (4.00, 1.45) [navy]
+point D7 (4.00, 1.95) [navy]
+point D8 (5.00, 0.45) [navy]
+point D9 (5.00, 0.95) [navy]
+point D10 (5.00, 1.45) [navy]
+point D11 (5.00, 1.95) [navy]
+point D12 (5.00, 2.45) [navy]
+point D13 (5.00, 2.95) [navy]
+point D14 (5.00, 3.45) [navy]
+point D15 (6.00, 0.45) [navy]
+point D16 (6.00, 0.95) [navy]
+point D17 (6.00, 1.45) [navy]
+point D18 (6.00, 1.95) [navy]
+point D19 (6.00, 2.45) [navy]
+[/figure]
+
+(g) Data set P is 10, 12, 12, 13, 13, 14, 16 and data set Q is 4, 8, 12, 13, 14, 17, 22. Show that both have the same mean and the same median, then tell which has the larger standard deviation and why — without computing it.
+(h) Compute the standard deviation of 1, 3, 5, 7, 9, showing the deviations, their squares, and the final root.
+
+Answer Key
+
+4. (a) Already in order. Mean $= \frac{7 + 9 + 9 + 12 + 13 + 16}{6} = \frac{66}{6} = 11$; median $= \frac{9 + 12}{2} = 10.5$; mode $= 9$; range $= 16 - 7 = 9$.
+  (b) Order: 22, 24, 25, 26, 28, 79; the outlier is 79. With it: mean $= \frac{204}{6} = 34$, median $= \frac{25 + 26}{2} = 25.5$, no mode, range $= 57$. Without it: mean $= \frac{125}{5} = 25$, median $= 25$, no mode, range $= 6$. **Answer:** the outlier raises the mean by 9 and the range by 51, moves the median by only 0.5, and leaves the mode (none) unchanged.
+  (c) Order: 140, 141, 142, 145, 190. Mean $= \frac{758}{5} = 151.6$; median $= 142$; no mode. The 190 is an outlier that pulls the mean above four of the five scores, so the median, 142, best describes his typical score. To impress a coach he would quote the mean, 151.6.
+  (d) Order: 8, 9, 10, 10, 12, 13, 14, 15, 16, 16, 20, 25 (12 values). Median $= \frac{13 + 14}{2} = 13.5$. Lower half 8, 9, 10, 10, 12, 13: $Q_1 = \frac{10 + 10}{2} = 10$. Upper half 14, 15, 16, 16, 20, 25: $Q_3 = \frac{16 + 16}{2} = 16$. Five values: 8, 10, 13.5, 16, 25. IQR $= 16 - 10 = 6$.
+
+[figure]
+size: 3in
+labels: off
+T900 = (-0.25, 0)
+T901 = (12.75, 0)
+line T900 T901 [nodots]
+segment T00(0.00,-0.25) T01(0.00,0.25) [nodots]
+text (0.00, -0.75) 5
+segment T10(2.50,-0.25) T11(2.50,0.25) [nodots]
+text (2.50, -0.75) 10
+segment T20(5.00,-0.25) T21(5.00,0.25) [nodots]
+text (5.00, -0.75) 15
+segment T30(7.50,-0.25) T31(7.50,0.25) [nodots]
+text (7.50, -0.75) 20
+segment T40(10.00,-0.25) T41(10.00,0.25) [nodots]
+text (10.00, -0.75) 25
+segment T50(12.50,-0.25) T51(12.50,0.25) [nodots]
+text (12.50, -0.75) 30
+rectangle P1P2P3P4 at (2.50, 1.0) width 3.00 height 1.0 [navy, fill]
+segment P11(4.25,1.0) P12(4.25,2.0) [navy, thick, nodots]
+segment P21(1.50,1.5) P22(2.50,1.5) [navy, nodots]
+segment P23(5.50,1.5) P24(10.00,1.5) [navy, nodots]
+segment P31(1.50,1.25) P32(1.50,1.75) [navy, nodots]
+segment P33(10.00,1.25) P34(10.00,1.75) [navy, nodots]
+[/figure]
+
+  (e) (i) Team X: its median line (8) is to the right of Team Y's (7). (ii) Team X: its box runs from 5 to 11 (IQR 6) while Team Y's runs from 6 to 9 (IQR 3). (iii) Team Y: whiskers from 4 to 20 give a range of 16, versus 2 to 16, a range of 14, for Team X.
+  (f) The dots pile up at 6 and 7 with a tail trailing left toward 2, so the distribution is skewed left. Most values are above the mean: mean $= \frac{2 + 3 + 8 + 20 + 42 + 35}{20} = \frac{110}{20} = 5.5$, and 12 of the 20 values (the 6s and 7s) are above 5.5.
+  (g) Both sums are 90 (P: $10 + 12 + 12 + 13 + 13 + 14 + 16$; Q: $4 + 8 + 12 + 13 + 14 + 17 + 22$), so both means are $\frac{90}{7} \approx 12.9$; both are in order with 7 values, and the 4th value of each is 13, so both medians are 13. Set Q has the larger standard deviation: its values lie as far as 8 or 9 from the mean, while every value of P is within about 3 of the mean.
+  (h) Mean $= \frac{25}{5} = 5$. Deviations: $-4, -2, 0, 2, 4$. Squares: $16, 4, 0, 4, 16$; sum $40$. Divide by $n - 1 = 4$: $10$. **Answer:** $s = \sqrt{10} \approx 3.2$.

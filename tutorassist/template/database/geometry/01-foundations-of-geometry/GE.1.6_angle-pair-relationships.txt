@@ -1,0 +1,172 @@
+GE.1.6 — Angle Pair Relationships
+Geometry · Unit 1: Foundations of Geometry · Jacobs-Geo Ch. 3 L. 5 · Ch. 3 L. 6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.1.6, map: geometry, unit: 1, title: Angle Pair Relationships, sources: Jacobs-Geo Ch. 3 L. 5 (pp. 105–106); Ch. 3 L. 6 (pp. 110–112), standards: SAT S17 Lines angles and triangles; TEKS G.6A, prereqs: GE.1.5, next: GE.1.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Some angle pairs are named for their **measures**:
+**Definition.** Two angles are **complementary** iff their sum is $90°$. Each is the **complement** of the other, so the complement of $x°$ is $(90 - x)°$.
+**Definition.** Two angles are **supplementary** iff their sum is $180°$. Each is the **supplement** of the other, so the supplement of $x°$ is $(180 - x)°$.
+Other pairs are named for their **positions**:
+**Adjacent angles** share a vertex and a side and do not overlap. (Jacobs does not use this word; most books do.)
+A point on a line splits it into two rays that point in opposite directions: **opposite rays**.
+**Definition.** Two angles are a **linear pair** iff they have a common side and their other sides are opposite rays.
+**Definition.** Two angles are **vertical angles** iff the sides of one angle are opposite rays to the sides of the other. (They sit across from each other where two lines cross; "vertical" has nothing to do with up and down.)
+[/box]
+
+[box: Key idea]
+Complementary and supplementary say nothing about where the angles are; they can be far apart. Linear pair and vertical angles say nothing about measures — but two theorems connect position to measure (their proofs are in GE.2.8):
+- **Theorem 5.** The angles in a linear pair are supplementary.
+- **Theorem 6.** Vertical angles are equal.
+When two lines cross, they form four angles. If you know one of them, you know all four:
+(1) The angle across from it (vertical) is equal to it.
+(2) The two angles beside it (each a linear pair with it) are its supplement.
+(3) For an unknown written with a variable, set vertical angles equal, or set a linear pair's sum to $180$, then solve and substitute back.
+[/box]
+
+[figure]
+size: 2.2in
+title: Theorem 5: $\angle 1 + \angle 2 = 180°$
+point O (0, 0)
+point A from O 3.5 at 0
+point C from O 3.5 at 180
+point B from O 3.5 at 55
+line C A
+ray O B
+angle AOB $1$
+angle BOC $2$ [arcs: 2]
+[/figure]
+
+[figure]
+size: 2.2in
+title: Theorem 6: $\angle 1 = \angle 3$
+point O (0, 0) [nolabel]
+point A from O 3.5 at 25 [hidden]
+point C from O 3.5 at 205 [hidden]
+point B from O 3.5 at 120 [hidden]
+point D from O 3.5 at 300 [hidden]
+line C A
+line D B
+angle AOB $1$
+angle BOC $2$ [noarc]
+angle COD $3$
+angle DOA $4$ [noarc]
+[/figure]
+
+In the left picture $\angle 1 = 55°$ and $\angle 2 = 125°$. In the right picture $\angle 1 = \angle 3 = 95°$, and $\angle 2 = \angle 4 = 85°$.
+
+[box gold: "Supplementary" does not mean "linear pair"]
+Every linear pair is supplementary, but two supplementary angles need not touch at all. A $70°$ angle in one corner of the page and a $110°$ angle in another are supplementary but not a linear pair.
+[/box]
+
+[box gray: Connections]
+Builds on GE.1.5 Measuring and Classifying Angles (the Protractor Postulate and Theorem 2).
+Leads to GE.1.7 Polygons and Polyhedra and to GE.2.8 Proving Theorems About Angles, where Theorems 5 and 6 are proved; later GE.5.3 uses these pairs with parallel lines.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (naming pairs and finding every angle).** Lines $AC$ and $BD$ meet at $O$. $\overrightarrow{OE}$ makes a right angle with $\overrightarrow{OC}$, and $\angle AOB = 60°$.
+
+[figure]
+size: 2.8in
+point O (0, 0)
+point C from O 4 at 0
+point A from O 4 at 180
+point B from O 4 at 120
+point D from O 4 at 300
+point E from O 4 at 90
+line A C
+line B D
+ray O E
+right angle EOC
+angle BOA 60°
+[/figure]
+
+- **Linear pairs:** $\angle AOB$ and $\angle BOC$; $\angle AOD$ and $\angle DOC$; also $\angle AOE$ and $\angle EOC$ (common side $\overrightarrow{OE}$; $\overrightarrow{OA}$ and $\overrightarrow{OC}$ are opposite rays).
+- **Vertical angles:** $\angle AOB$ and $\angle COD$; $\angle BOC$ and $\angle AOD$.
+- **Find the angles:** $\angle COD = 60°$ (vertical to $\angle AOB$); $\angle BOC = 180° - 60° = 120°$ (linear pair); $\angle AOD = 120°$ (vertical to $\angle BOC$).
+- **The ray:** $\angle EOB = \angle COB - \angle COE = 120° - 90° = 30°$. So $\angle EOB$ and $\angle BOA$ are adjacent and complementary: $30° + 60° = 90°$.
+- **Check:** around $O$, $60 + 120 + 60 + 120 = 360$ ✓.
+
+**Example B (an angle and its supplement).** An angle measures $24°$ less than twice its supplement. Find the angle.
+- **Name the unknowns:** let the angle be $x°$; its supplement is $(180 - x)°$.
+- **Translate:** $x = 2(180 - x) - 24$.
+- **Solve:** $x = 360 - 2x - 24$, so $3x = 336$ and $x = 112$.
+- **Check:** the supplement is $180 - 112 = 68°$, and $2(68) - 24 = 112$ ✓. (A $112°$ angle has no complement: it is already more than $90°$.)
+
+**Example C (vertical angles, then a linear pair).** Two lines cross. Two vertical angles measure $(5x - 18)°$ and $(3x + 22)°$. Find $x$ and all four angles.
+
+[figure]
+size: small
+point O (0, 0)
+point P from O 4 at 15 [nolabel]
+point Q from O 4 at 195 [nolabel]
+point R from O 4 at 97 [nolabel]
+point S from O 4 at 277 [nolabel]
+line Q P
+line S R
+angle ROP $(5x - 18)°$
+angle SOQ $(3x + 22)°$
+[/figure]
+
+- **Theorem 6:** vertical angles are equal, so $5x - 18 = 3x + 22$.
+- **Solve:** $2x = 40$, so $x = 20$, and each of these angles is $5(20) - 18 = 82°$.
+- **Theorem 5:** each of the other two angles forms a linear pair with an $82°$ angle: $180° - 82° = 98°$.
+- **Check:** $3(20) + 22 = 82$ ✓, and $82 + 98 + 82 + 98 = 360$ ✓.
+
+**Example D (a linear pair with a variable).** $\angle 1$ and $\angle 2$ are a linear pair, with $\angle 1 = (4y + 15)°$ and $\angle 2 = (2y + 3)°$. Find both angles.
+- **Theorem 5:** $(4y + 15) + (2y + 3) = 180$, so $6y + 18 = 180$ and $y = 27$.
+- **Angles:** $\angle 1 = 4(27) + 15 = 123°$ and $\angle 2 = 2(27) + 3 = 57°$.
+- **Check:** $123 + 57 = 180$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Mixing up complement and supplement.** Complement: subtract from $90$. Supplement: subtract from $180$. ("C" comes before "S", and $90$ comes before $180$.)
+- **Setting vertical angles supplementary.** Vertical angles are *equal*; the angles *next to* each other are the supplementary ones.
+- **Calling any two angles that share a vertex "vertical."** The sides of one must be the opposite rays of the sides of the other.
+- **Assuming a right angle from the picture.** Use $90°$ only when the figure has a right-angle mark or the problem says so.
+- **Stopping at the variable.** In Example C, $x = 20$ is not an angle; the angles are $82°$ and $98°$.
+[/box]
+
+Section 4. **Practice**
+
+Use the figure for (a) and (b): lines $AC$ and $BD$ cross at $P$.
+
+[figure]
+size: medium
+point P (0, 0)
+point A from P 4 at 20
+point C from P 4 at 200
+point B from P 4 at 125
+point D from P 4 at 305
+line C A
+line D B
+angle APB $1$ [noarc]
+angle BPC $2$ [noarc]
+angle CPD $3$ [noarc]
+angle DPA $4$ [noarc]
+[/figure]
+
+(a) Name two pairs of vertical angles and two linear pairs, using the numbers.
+(b) If $\angle 1 = 105°$, find $\angle 2$, $\angle 3$ and $\angle 4$.
+(c) Find the complement and the supplement of a $37°$ angle.
+(d) Two angles are complementary, and one is four times as large as the other. Find both angles.
+(e) The supplement of an angle is $30°$ more than twice its complement. Find the angle.
+(f) Two vertical angles measure $(7x - 12)°$ and $(4x + 27)°$. Find $x$ and all four angles the two lines form.
+(g) $\angle Q$ and $\angle R$ are a linear pair, with $\angle Q = (6z + 4)°$ and $\angle R = (3z - 22)°$. Find both angles.
+(h) The blades of open scissors cross like two lines. When the angle between the blades is $34°$, what are the other three angles at the pivot? True or false, with an example: "If two angles are adjacent, they form a linear pair."
+
+Answer Key
+
+4. (a) Vertical: $\angle 1$ and $\angle 3$; $\angle 2$ and $\angle 4$. Linear pairs (any two): $\angle 1$ and $\angle 2$; $\angle 2$ and $\angle 3$; $\angle 3$ and $\angle 4$; $\angle 4$ and $\angle 1$.
+  (b) $\angle 3 = 105°$ (vertical to $\angle 1$); $\angle 2 = 180 - 105 = 75°$ (linear pair); $\angle 4 = 75°$ (vertical to $\angle 2$).
+  (c) Complement $90 - 37 = 53°$; supplement $180 - 37 = 143°$.
+  (d) $x + 4x = 90$, so $5x = 90$ and $x = 18$. **Answer:** $18°$ and $72°$. Check: $72 = 4(18)$ ✓
+  (e) $180 - x = 2(90 - x) + 30$, so $180 - x = 210 - 2x$ and $x = 30$. **Answer:** $30°$. Check: supplement $150°$, complement $60°$, and $2(60) + 30 = 150$ ✓
+  (f) $7x - 12 = 4x + 27$, so $3x = 39$ and $x = 13$. The vertical angles are $7(13) - 12 = 79°$ each; the other two are $180 - 79 = 101°$ each. Check: $4(13) + 27 = 79$ ✓
+  (g) $(6z + 4) + (3z - 22) = 180$, so $9z - 18 = 180$ and $z = 22$. $\angle Q = 6(22) + 4 = 136°$ and $\angle R = 3(22) - 22 = 44°$. Check: $136 + 44 = 180$ ✓
+  (h) Vertical to the $34°$ angle: $34°$; the two linear-pair angles: $180 - 34 = 146°$ each. **Answer:** $34°$, $146°$, $146°$. The statement is false: adjacent angles of $30°$ and $60°$ share a vertex and a side, but their other sides make a $90°$ angle, not a straight line — they are not opposite rays, so the angles are not a linear pair.

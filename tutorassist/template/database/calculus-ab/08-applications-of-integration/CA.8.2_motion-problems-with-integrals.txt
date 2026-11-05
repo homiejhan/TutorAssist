@@ -1,0 +1,137 @@
+CA.8.2 — Motion Problems with Integrals
+Calculus AB · Unit 8: Applications of Integration · Demana-Calc §8.1 · Stewart-ET §5.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.8.2, map: calculus-ab, unit: 8, title: Motion Problems with Integrals, sources: Demana-Calc §8.1 (pp. 383–387); Stewart-ET §5.4 (pp. 412–413), standards: AP Calculus AB CED 8.2 Connecting Position Velocity and Acceleration of Functions Using Integrals, prereqs: CA.6.9; CA.4.2, next: CA.8.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A particle moves along a line with **position** $s(t)$ at time $t$; right (or up) is positive. Its **velocity** is $v(t) = s'(t)$ and its **acceleration** is $a(t) = v'(t)$.
+**Speed** is $|v(t)|$, how fast regardless of direction.
+**Displacement** over $[a, b]$ is the change in position, $s(b) - s(a)$; it can be positive, negative or zero (Demana).
+**Total distance traveled** counts every leg of the trip as positive, whichever way the particle moves.
+An **initial condition** such as $s(0) = 9$ gives the position (or velocity) at one time; it fixes the constant that an antiderivative leaves open.
+[/box]
+
+[box: Key idea]
+In a short time $\Delta t$ the velocity is nearly constant, so the position changes by about $v(t_k)\,\Delta t$ — "rate of change × time". Adding these gives a Riemann sum, and its limit is an integral (Demana's *Strategy for Modeling with Integrals*):
+$$\text{Displacement} = \int_a^b v(t)\,dt = s(b) - s(a) \qquad \text{Total distance} = \int_a^b |v(t)|\,dt$$
+Displacement is the *net* area between the velocity graph and the $t$-axis; total distance is the *total* area (Stewart: $A_1 - A_2 + A_3$ versus $A_1 + A_2 + A_3$).
+The same idea one level down: $\int_a^b a(t)\,dt = v(b) - v(a)$. So
+$$s(t) = s(a) + \int_a^t v(u)\,du \qquad v(t) = v(a) + \int_a^t a(u)\,du$$
+"New position = initial position + displacement" (Demana).
+To find the total distance by hand:
+(1) Solve $v(t) = 0$ and find where $v$ changes sign in $[a, b]$.
+(2) Integrate $v$ separately over each piece where its sign does not change.
+(3) Add the absolute values of the pieces. (With a calculator, integrate $|v(t)|$ directly.)
+[/box]
+
+[box gold: Net versus total]
+$\int_a^b v(t)\,dt$ answers "where did it end up, compared with where it started?" — $\int_a^b |v(t)|\,dt$ answers "how far did it go?". They agree only when the particle never changes direction.
+[/box]
+
+[box gray: Connections]
+Builds on CA.4.2 Straight-Line Motion: Position Velocity and Acceleration (derivatives of $s$) and CA.6.9 Evaluating Definite Integrals with the Fundamental Theorem.
+Leads to CA.8.3 Accumulation in Applied Contexts (the same "initial value + integral of the rate" for any quantity) and CA.8.4 Area Between Curves.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (displacement, position and total distance).** A particle moves along the $s$-axis with velocity $v(t) = t^2 - 4t + 3$ m/s for $0 \le t \le 4$, and $s(0) = 2$. Find its displacement, its final position, and the total distance traveled.
+- **Displacement:**
+  $$\int_0^4 (t^2 - 4t + 3)\,dt = \left[\frac{t^3}{3} - 2t^2 + 3t\right]_0^4 = \frac{64}{3} - 32 + 12 = \frac{4}{3}\text{ m}$$
+- **Final position:** $s(4) = s(0) + \tfrac43 = 2 + \tfrac43 = \tfrac{10}{3}$ m.
+- **Sign of $v$:** $v(t) = (t - 1)(t - 3)$ is positive on $(0, 1)$, negative on $(1, 3)$, positive on $(3, 4)$.
+- **Integrate each piece:** $\int_0^1 v\,dt = \tfrac43$, $\int_1^3 v\,dt = -\tfrac43$, $\int_3^4 v\,dt = \tfrac43$.
+- **Total distance:** $\tfrac43 + \left|-\tfrac43\right| + \tfrac43 = 4$ m.
+- **Check:** the three pieces add to the displacement, $\tfrac43 - \tfrac43 + \tfrac43 = \tfrac43$ ✓ The graph shows the part below the axis in red.
+
+[graph]
+x: 0 to 4
+y: -2 to 4
+size: 2.8in
+xlabel: $t$
+ylabel: $v$
+y = x^2 - 4x + 3 [navy, label: $v$]
+shade y = x^2 - 4x + 3 from 0 to 4 [signed]
+[/graph]
+
+**Example B (velocity and position from acceleration).** A particle has acceleration $a(t) = 6t - 2$ m/s², with $v(0) = -4$ m/s and $s(0) = 1$ m. Find $v(t)$ and $s(3)$.
+- **Velocity:**
+  $$v(t) = v(0) + \int_0^t (6u - 2)\,du = -4 + 3t^2 - 2t$$
+- **Position at $t = 3$:**
+  $$s(3) = s(0) + \int_0^3 (3t^2 - 2t - 4)\,dt = 1 + \left[t^3 - t^2 - 4t\right]_0^3 = 1 + (27 - 9 - 12) = 7\text{ m}$$
+- **Check:** $s(t) = t^3 - t^2 - 4t + 1$ has $s(0) = 1$, $s'(t) = 3t^2 - 2t - 4 = v(t)$ with $v(0) = -4$, and $s''(t) = 6t - 2 = a(t)$ ✓
+
+**Example C (from a velocity graph).** The graph shows the velocity $v(t)$, in m/s, of a particle for $0 \le t \le 8$; it is made of line segments, and the numbers are the areas of the pieces. The particle is at $s = 5$ when $t = 0$. Find $s(8)$, the total distance traveled, and the particle's greatest position.
+
+[graph]
+x: 0 to 8
+y: -3 to 5
+size: 2.8in
+xlabel: $t$
+ylabel: $v$
+y = 2x for 0 <= x <= 2 [navy]
+y = 4 for 2 <= x <= 4 [navy]
+y = 12 - 2x for 4 <= x <= 6 [navy]
+y = 6 - x for 6 <= x <= 8 [navy]
+text (1.4, 1) $4$
+text (3, 2) $8$
+text (4.6, 1) $4$
+text (7.2, -0.6) $2$
+[/graph]
+
+- **Signed areas:** triangle $+4$ on $[0, 2]$, rectangle $+8$ on $[2, 4]$, triangle $+4$ on $[4, 6]$, triangle below the axis $-2$ on $[6, 8]$.
+- **Position at $t = 8$:** $s(8) = 5 + (4 + 8 + 4 - 2) = 19$ m.
+- **Total distance:** $4 + 8 + 4 + 2 = 18$ m.
+- **Greatest position:** the particle moves right until $v$ turns negative at $t = 6$, so the largest $s$ is $s(6) = 5 + 16 = 21$ m.
+- **Check:** from $t = 6$ to $8$ it moves left $2$ m, from $21$ back to $19$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reporting displacement as distance.** If $v$ changes sign, $\int_a^b v\,dt$ is smaller than the distance. Split at the zeros of $v$ and add absolute values.
+- **Forgetting the initial position.** $\int_0^t v(u)\,du$ is the displacement since $t = 0$; the position is $s(0)$ *plus* that.
+- **Splitting at a zero where $v$ does not change sign.** Only sign changes matter; extra splits are harmless, missing ones are not.
+- **Integrating speed with the wrong sign.** On a piece where $v < 0$, $\int v\,dt$ is negative; its distance is $-\int v\,dt$.
+- **Units.** $\int v\,dt$ is in length units (m/s × s = m); $\int a\,dt$ is in velocity units.
+[/box]
+
+Section 4. **Practice**
+
+Velocities are in m/s, times in seconds and positions in meters unless stated otherwise.
+(a) $v(t) = 3t^2 - 6t$ for $0 \le t \le 3$. Find the displacement and the total distance traveled.
+(b) $v(t) = 6 - 2t$ and $s(0) = -3$. Find $s(t)$, the position at $t = 5$, and the total distance traveled from $t = 0$ to $t = 5$.
+(c) $a(t) = 4 - 6t$ ft/s², $v(0) = 5$ ft/s and $s(0) = 0$. Find $v(2)$ and $s(2)$.
+(d) $v(t) = \sin\left(\dfrac{\pi t}{2}\right)$ for $0 \le t \le 3$. Find the displacement and the total distance traveled.
+(e) The graph shows $v(t)$ for $0 \le t \le 7$, and $s(0) = -2$. Find $s(7)$, the total distance traveled, and the time at which the particle is farthest to the right.
+
+[graph]
+x: 0 to 7
+y: -4 to 5
+size: 2.8in
+xlabel: $t$
+ylabel: $v$
+y = 2x - 2 for 0 <= x <= 3 [navy]
+y = 4 for 3 <= x <= 5 [navy]
+y = 24 - 4x for 5 <= x <= 7 [navy]
+[/graph]
+
+(f) A train moving at $4$ m/s accelerates at $a(t) = 0.6t$ m/s² for $10$ seconds. Find its velocity at $t = 10$ and the distance it travels during those $10$ seconds.
+(g) A ball is thrown upward from the top of an $80$-foot building with velocity $v(t) = 64 - 32t$ ft/s. When does it hit the ground, and what total distance has it traveled by then?
+(h) The table gives a particle's velocity, and $s(0) = 10$. Use a trapezoidal sum with four subintervals to estimate $s(8)$. In words, what does $\int_0^8 |v(t)|\,dt$ measure?
+
+| $t$ (s) | $0$ | $2$ | $4$ | $6$ | $8$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $v(t)$ (m/s) | $3$ | $5$ | $2$ | $-1$ | $-4$ |
+
+Answer Key
+
+4. (a) Displacement: $\int_0^3 (3t^2 - 6t)\,dt = \left[t^3 - 3t^2\right]_0^3 = 0$. $v = 3t(t - 2) < 0$ on $(0, 2)$ and $> 0$ on $(2, 3)$: $\int_0^2 v\,dt = 8 - 12 = -4$ and $\int_2^3 v\,dt = 0 - (-4) = 4$. **Answer:** displacement $0$ m; distance $4 + 4 = 8$ m
+  (b) $s(t) = -3 + \int_0^t (6 - 2u)\,du = -3 + 6t - t^2$, so $s(5) = -3 + 30 - 25 = 2$. $v = 0$ at $t = 3$: $\int_0^3 v\,dt = 9$ and $\int_3^5 v\,dt = -4$. **Answer:** $s(t) = -3 + 6t - t^2$; $s(5) = 2$ m; distance $9 + 4 = 13$ m
+  (c) $v(t) = 5 + \int_0^t (4 - 6u)\,du = 5 + 4t - 3t^2$, so $v(2) = 5 + 8 - 12 = 1$ ft/s. $s(2) = \int_0^2 (5 + 4t - 3t^2)\,dt = \left[5t + 2t^2 - t^3\right]_0^2 = 10$ ft. **Answer:** $v(2) = 1$ ft/s; $s(2) = 10$ ft
+  (d) $\int \sin\tfrac{\pi t}{2}\,dt = -\tfrac{2}{\pi}\cos\tfrac{\pi t}{2}$. Displacement $= -\tfrac2\pi\left(\cos\tfrac{3\pi}{2} - \cos 0\right) = \tfrac{2}{\pi}$. $v$ changes sign at $t = 2$: $\int_0^2 v\,dt = \tfrac{4}{\pi}$ and $\int_2^3 v\,dt = -\tfrac{2}{\pi}$. **Answer:** displacement $\tfrac{2}{\pi} \approx 0.637$ m; distance $\tfrac{6}{\pi} \approx 1.910$ m
+  (e) Areas: $[0, 1]$ $-1$; $[1, 3]$ $+4$; $[3, 5]$ $+8$; $[5, 6]$ $+2$ ($24 - 4t$ falls from $4$ to $0$); $[6, 7]$ $-2$. $s(7) = -2 + 11 = 9$; distance $1 + 4 + 8 + 2 + 2 = 17$. $v$ changes from $+$ to $-$ at $t = 6$, and $s(6) = -2 + 13 = 11$ beats $s(0) = -2$ and $s(7) = 9$. **Answer:** $s(7) = 9$ m; distance $17$ m; farthest right at $t = 6$ ($s = 11$ m)
+  (f) $v(t) = 4 + \int_0^t 0.6u\,du = 4 + 0.3t^2$, so $v(10) = 34$ m/s. Since $v > 0$, distance $= \int_0^{10} (4 + 0.3t^2)\,dt = 40 + 0.1(1000) = 140$ m. **Answer:** $34$ m/s; $140$ m
+  (g) $s(t) = 80 + 64t - 16t^2 = 0$ gives $t^2 - 4t - 5 = 0$, so $t = 5$ s. $v = 0$ at $t = 2$: up $\int_0^2 v\,dt = 64$ ft, down $\int_2^5 v\,dt = -144$ ft. **Answer:** hits the ground at $t = 5$ s after traveling $64 + 144 = 208$ ft (displacement $-80$ ft)
+  (h) $\int_0^8 v\,dt \approx 2\cdot\tfrac{3 + 5}{2} + 2\cdot\tfrac{5 + 2}{2} + 2\cdot\tfrac{2 - 1}{2} + 2\cdot\tfrac{-1 - 4}{2} = 8 + 7 + 1 - 5 = 11$, so $s(8) \approx 10 + 11 = 21$. **Answer:** $s(8) \approx 21$ m; $\int_0^8 |v(t)|\,dt$ is the total distance, in meters, the particle travels from $t = 0$ to $t = 8$

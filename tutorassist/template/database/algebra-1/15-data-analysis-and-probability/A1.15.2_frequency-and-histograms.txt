@@ -1,0 +1,238 @@
+A1.15.2 — Frequency and Histograms
+Algebra I · Unit 15: Data Analysis and Probability · Holt-A1 §10-2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.15.2, map: algebra-1, unit: 15, title: Frequency and Histograms, sources: Holt-A1 §10-2 (pp. 695–699); Dolciani-AT2 §15-1 listed but has no text layer, standards: SAT S11 One-variable data; CCSS S.ID.1, prereqs: A1.15.1, next: A1.15.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **frequency** of a data value is the number of times it occurs. A **frequency table** lists each value — or, when the data are spread out, each **interval** (a run of consecutive values such as 30–34) — with its frequency.
+A **histogram** is a bar graph that shows the frequency of data divided into equal intervals. The intervals go on the horizontal axis, the frequencies on the vertical axis, and the bars are the same width and **touch** without overlapping.
+The **cumulative frequency** of an interval is the number of data values less than or equal to the top of that interval — the frequency of that interval plus the frequencies of every interval before it. A **cumulative frequency table** has a third column holding these running totals.
+[/box]
+
+[box: Key idea]
+A list of thirty numbers is hard to read; grouping them into intervals shows at a glance where most values fall.
+**To make a frequency table with intervals** (Holt-A1 §10-2):
+(1) Find the least and greatest values.
+(2) Divide the data into equal intervals that cover both: pick an interval width, start the first interval at or below the least value, and keep going until the greatest value is covered. Intervals never overlap and leave no gaps (30–34, 35–39, 40–44 …).
+(3) List the intervals in the first column, count the values in each interval for the last column, and title the table. The frequencies must add to the number of data values.
+**To make a histogram:** use the table's intervals and scale; draw one bar per interval, all the same width, touching but not overlapping; title the graph and label both axes.
+**To make a cumulative frequency table:** add a third column; each entry is that row's frequency plus the entry above it. The last entry equals the number of data values.
+**To read cumulative frequency:** "how many values are at most $b$" is the cumulative frequency of the interval that ends at $b$; "how many are more than $b$" is the total minus that number.
+[/box]
+
+[box gold: Histogram or bar graph?]
+A bar graph compares categories (Art, Chess, Drama), so its bars are separate. A histogram groups *numbers* into consecutive intervals, so its bars touch — there is no gap between 30–34 and 35–39. Once data are grouped you can no longer read individual values from the histogram; use a stem-and-leaf plot when you need them.
+[/box]
+
+[box gray: Connections]
+Builds on A1.15.1 Organizing and Displaying Data (bar graphs and stem-and-leaf plots). Leads to A1.15.3 Data Distributions (the shape of a histogram or dot plot: symmetric, skewed, uniform) and A1.15.4 Misleading Graphs and Statistics (how a bad choice of intervals or scale distorts a picture).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (making a frequency table with intervals).** Sixteen students recorded the minutes they spent on homework last night: 35, 42, 28, 50, 47, 33, 39, 55, 41, 30, 44, 38, 52, 46, 36, 49. Make a frequency table with intervals.
+- **Least and greatest:** the least value is 28 and the greatest is 55.
+- **Choose intervals:** an interval of 5 values, starting at 28, covers 28 through 57 in six intervals.
+- **Count:** go through the list once, placing each value.
+
+| Minutes | Frequency |
+|:-------:|:---------:|
+| 28–32 | 2 |
+| 33–37 | 3 |
+| 38–42 | 4 |
+| 43–47 | 3 |
+| 48–52 | 3 |
+| 53–57 | 1 |
+
+- **Check:** $2 + 3 + 4 + 3 + 3 + 1 = 16$, one tally per student ✓.
+
+**Example B (making and reading a histogram).** Use the table in Example A to make a histogram. Which interval holds the most students, and how many students worked 43 minutes or more?
+- **Axes:** intervals on the horizontal axis, frequency on the vertical axis with a scale from 0 to 4.
+- **Bars:** one per interval, equal widths, touching.
+
+[graph]
+x: 0 to 12
+y: 0 to 6
+ystep: 1
+xstep: 2
+numbers: off
+size: 2.6in
+xlabel: none
+ylabel: none
+title: Homework Time
+polygon (0,0) (2,0) (2,2) (0,2) [navy]
+polygon (2,0) (4,0) (4,3) (2,3) [navy]
+polygon (4,0) (6,0) (6,4) (4,4) [navy]
+polygon (6,0) (8,0) (8,3) (6,3) [navy]
+polygon (8,0) (10,0) (10,3) (8,3) [navy]
+polygon (10,0) (12,0) (12,1) (10,1) [navy]
+text (1, -0.6) 28–32
+text (3, -0.6) 33–37
+text (5, -0.6) 38–42
+text (7, -0.6) 43–47
+text (9, -0.6) 48–52
+text (11, -0.6) 53–57
+text (6, -1.4) Minutes
+text (-0.8, 1) 1
+text (-0.8, 2) 2
+text (-0.8, 3) 3
+text (-0.8, 4) 4
+text (-0.8, 5) 5
+text (-1.9, 6) Students
+[/graph]
+
+- **Read it:** the tallest bar is 38–42, with 4 students. "43 or more" is the last three bars: $3 + 3 + 1 = 7$ students.
+- **Check:** the six bar heights add to 16 ✓, and 7 of the original values (47, 50, 55, 44, 52, 46, 49) are 43 or more ✓.
+
+**Example C (cumulative frequency).** Twenty students counted the text messages they sent in one day: 12, 25, 31, 8, 19, 22, 27, 35, 14, 20, 29, 33, 17, 23, 26, 38, 11, 24, 30, 21. Make a cumulative frequency table with intervals of 10. How many students sent 20 or fewer messages? How many sent more than 30?
+- **Frequencies:** intervals 1–10, 11–20, 21–30, 31–40 hold 1, 6, 9, 4 values ($1 + 6 + 9 + 4 = 20$ ✓).
+- **Running totals:** $1$, then $1 + 6 = 7$, then $7 + 9 = 16$, then $16 + 4 = 20$.
+
+| Messages | Frequency | Cumulative frequency |
+|:--------:|:---------:|:--------------------:|
+| 1–10 | 1 | 1 |
+| 11–20 | 6 | 7 |
+| 21–30 | 9 | 16 |
+| 31–40 | 4 | 20 |
+
+- **20 or fewer:** the row ending at 20 has cumulative frequency 7, so 7 students.
+- **More than 30:** everyone not counted by the row ending at 30: $20 - 16 = 4$ students.
+- **Check:** the last cumulative frequency is 20, the number of students ✓; the values above 30 are 31, 35, 33, 38 — four of them ✓.
+
+**Example D (reading a histogram).** The histogram shows the ages of the campers at a day camp. How many campers are there, what percent are 12 or older, and how many are exactly 10?
+
+[graph]
+x: 0 to 24
+y: 0 to 14
+ystep: 2
+xstep: 6
+numbers: off
+size: 2.4in
+xlabel: none
+ylabel: none
+title: Camper Ages
+polygon (0,0) (6,0) (6,5) (0,5) [navy]
+polygon (6,0) (12,0) (12,12) (6,12) [navy]
+polygon (12,0) (18,0) (18,9) (12,9) [navy]
+polygon (18,0) (24,0) (24,4) (18,4) [navy]
+text (3, -1.5) 6–8
+text (9, -1.5) 9–11
+text (15, -1.5) 12–14
+text (21, -1.5) 15–17
+text (12, -3.4) Age in years
+text (-1.8, 2) 2
+text (-1.8, 4) 4
+text (-1.8, 6) 6
+text (-1.8, 8) 8
+text (-1.8, 10) 10
+text (-1.8, 12) 12
+text (-1.8, 14) 14
+text (-3.5, 15.3) Campers
+[/graph]
+
+- **Total:** add the bar heights: $5 + 12 + 9 + 4 = 30$ campers.
+- **12 or older:** the last two bars: $9 + 4 = 13$, so $\frac{13}{30} \approx 0.433$, about 43%.
+- **Exactly 10:** the 9–11 bar holds 12 campers aged 9, 10 or 11, but the histogram does not say how many of each. It cannot be determined.
+- **Check:** $13 + 17 = 30$ (the first two bars hold $5 + 12 = 17$) ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Overlapping intervals.** 10–20, 20–30, 30–40 count the value 20 twice. Intervals must end before the next begins: 10–19, 20–29, 30–39.
+- **Unequal intervals.** 0–9, 10–29, 30–39 makes the middle bar look tall only because it is wide. Every interval has the same number of values.
+- **A frequency total that does not match the data.** If the frequencies add to 15 but there are 16 values, one was skipped or one interval is missing (an interval with frequency 0 still gets a row and a gap-height bar).
+- **Reading a histogram as if it listed values.** A bar of height 12 over 9–11 says twelve campers are 9, 10 or 11 — not that twelve are 10.
+- **Confusing frequency with cumulative frequency.** The third column is a running total; "how many are in the 21–30 interval" is the frequency (9), not the cumulative frequency (16).
+[/box]
+
+Section 4. **Practice**
+
+Show every count.
+(a) Fifteen runners finished a 5K in these times, to the nearest minute: 22, 25, 31, 27, 24, 29, 33, 26, 28, 30, 23, 35, 27, 32, 26. Make a frequency table with intervals of 4 minutes, starting at 22.
+(b) Use your table from part (a) to make a histogram. Which interval holds the most runners?
+(c) The table shows the points scored by a team's players. Add a cumulative frequency column. How many players scored 29 or fewer? How many scored 30 or more?
+
+| Points | 0–9 | 10–19 | 20–29 | 30–39 | 40–49 |
+|:------:|:---:|:-----:|:-----:|:-----:|:-----:|
+| Frequency | 3 | 8 | 11 | 6 | 2 |
+
+(d) The histogram shows how many books 40 students read over the summer. (i) How many read 6 or more? (ii) What percent read 2 or fewer? (iii) Can you tell how many read exactly 4? Explain.
+
+[graph]
+x: 0 to 32
+y: 0 to 16
+ystep: 4
+xstep: 8
+numbers: off
+size: 1.8in
+xlabel: none
+ylabel: none
+title: Books Read
+polygon (0,0) (8,0) (8,14) (0,14) [navy]
+polygon (8,0) (16,0) (16,12) (8,12) [navy]
+polygon (16,0) (24,0) (24,8) (16,8) [navy]
+polygon (24,0) (32,0) (32,6) (24,6) [navy]
+text (4, -1.8) 0–2
+text (12, -1.8) 3–5
+text (20, -1.8) 6–8
+text (28, -1.8) 9–11
+text (16, -4) Books
+text (-2.4, 4) 4
+text (-2.4, 8) 8
+text (-2.4, 12) 12
+text (-2.4, 16) 16
+text (-4, 19) Students
+[/graph]
+
+(e) A data set of 25 values runs from 3 to 58. You want about six intervals of equal width. Choose a sensible interval width and list the intervals.
+(f) A student grouped test scores that run from 61 to 98 into the intervals 60–70, 70–80, 80–90, 90–100. Explain what is wrong and rewrite the intervals.
+(g) A cumulative frequency table for 25 quiz scores has intervals 50–59, 60–69, 70–79, 80–89, 90–99 with cumulative frequencies 4, 9, 17, 24, 25. Find the frequency of each interval, and tell how many scores were 70 or higher.
+(h) A stem-and-leaf plot of 16 values has stems 2, 3, 4, 5 holding 3, 7, 5 and 1 leaves. Give the intervals and bar heights of the histogram you could draw from it without seeing the leaves.
+
+Answer Key
+
+4. (a) Least 22, greatest 35. Intervals of 4 from 22: 22–25, 26–29, 30–33, 34–37.
+
+| Time (min) | Frequency |
+|:----------:|:---------:|
+| 22–25 | 4 |
+| 26–29 | 6 |
+| 30–33 | 4 |
+| 34–37 | 1 |
+
+  (22, 25, 24, 23 → 4; 27, 29, 26, 28, 27, 26 → 6; 31, 33, 30, 32 → 4; 35 → 1.) Check: $4 + 6 + 4 + 1 = 15$ ✓.
+  (b) Four touching bars of heights 4, 6, 4, 1 over the intervals above; the 26–29 interval holds the most runners (6).
+
+[graph]
+x: 0 to 14
+y: 0 to 7
+ystep: 1
+xstep: 3.5
+numbers: off
+size: 2.0in
+xlabel: none
+ylabel: none
+title: 5K Finish Times
+polygon (0,0) (3.5,0) (3.5,4) (0,4) [navy]
+polygon (3.5,0) (7,0) (7,6) (3.5,6) [navy]
+polygon (7,0) (10.5,0) (10.5,4) (7,4) [navy]
+polygon (10.5,0) (14,0) (14,1) (10.5,1) [navy]
+text (1.75, -0.8) 22–25
+text (5.25, -0.8) 26–29
+text (8.75, -0.8) 30–33
+text (12.25, -0.8) 34–37
+text (7, -1.9) Minutes
+text (-1.1, 2) 2
+text (-1.1, 4) 4
+text (-1.1, 6) 6
+text (-2.2, 7.7) Runners
+[/graph]
+
+  (c) Running totals: 3, $3 + 8 = 11$, $11 + 11 = 22$, $22 + 6 = 28$, $28 + 2 = 30$ (30 players in all). 29 or fewer: the row ending at 29 → 22 players. 30 or more: $30 - 22 = 8$ players. **Answer:** cumulative column 3, 11, 22, 28, 30; 22 players; 8 players.
+  (d) Bar heights 14, 12, 8, 6 ($14 + 12 + 8 + 6 = 40$ ✓). (i) 6 or more: $8 + 6 = 14$ students. (ii) 2 or fewer: $\frac{14}{40} = 35\%$. (iii) No — the 3–5 bar lumps together students who read 3, 4 or 5 books; a histogram does not show individual values.
+  (e) Range $58 - 3 = 55$; $55 \div 6 \approx 9.2$, so use a width of 10 values: 0–9, 10–19, 20–29, 30–39, 40–49, 50–59 (six intervals covering 3 through 58). **Answer:** width 10; 0–9 through 50–59.
+  (f) The intervals overlap: a score of 70 fits both 60–70 and 70–80, and 80 and 90 would be double-counted the same way. Each interval must end just before the next begins: 60–69, 70–79, 80–89, 90–99 (four equal intervals of ten values that cover 61 through 98).
+  (g) Each frequency is the difference of consecutive cumulative frequencies: $4$, $9 - 4 = 5$, $17 - 9 = 8$, $24 - 17 = 7$, $25 - 24 = 1$ (sum 25 ✓). 70 or higher: $25 - 9 = 16$ scores. **Answer:** 4, 5, 8, 7, 1; 16 scores.
+  (h) Each stem is an interval of ten values: 20–29, 30–39, 40–49, 50–59, with bar heights 3, 7, 5, 1 (the leaf counts; $3 + 7 + 5 + 1 = 16$ ✓). The bars touch, and the leaves themselves are not needed because only the counts matter.

@@ -1,0 +1,88 @@
+A1.9.5 — Factoring Special Products
+Algebra I · Unit 9: Factoring Polynomials · Holt-A1 §7-5 · Jacobs-EA Ch. 10 L. 5–6 · Blakely-ACA §4.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.9.5, map: algebra-1, unit: 9, title: Factoring Special Products, sources: Holt-A1 §7-5 (pp. 490–493); Jacobs-EA Ch. 10 L. 5 (pp. 470–472); Jacobs-EA Ch. 10 L. 6 (pp. 476–478); Blakely-ACA §4.5, standards: SAT S6 Equivalent expressions; TEKS A.10E; TEKS A.10F; CCSS A-SSE.2, prereqs: A1.9.3; A1.8.5, next: A1.9.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **perfect square** is a number or monomial that is the square of something: $49 = 7^2$, $9p^4 = (3p^2)^2$, $x^6 = (x^3)^2$. A **perfect-square trinomial** is a trinomial that is the square of a binomial — $a^2 + 2ab + b^2 = (a + b)^2$ or $a^2 - 2ab + b^2 = (a - b)^2$ (Jacobs calls it a **trinomial square**). A **difference of two squares** is a binomial of the form $a^2 - b^2$, one perfect square subtracted from another; it factors as $(a + b)(a - b)$. **Factoring completely** means continuing until no factor can be factored further.
+[/box]
+
+[box: Key idea]
+In A1.8.5 you multiplied $(a + b)^2$, $(a - b)^2$ and $(a + b)(a - b)$ and got three patterns. Factoring special products is recognizing those patterns in a polynomial and reading the identities right to left.
+$$a^2 + 2ab + b^2 = (a + b)^2 \qquad a^2 - 2ab + b^2 = (a - b)^2 \qquad a^2 - b^2 = (a + b)(a - b)$$
+(1) **A trinomial is a perfect square if** the first and last terms are perfect squares *and* the middle term is two times one factor from the first term and one factor from the last: in $9x^2 + 12x + 4$, $a = 3x$, $b = 2$, and $2(3x)(2) = 12x$ ✓. Then it factors as $(a + b)^2$ or $(a - b)^2$ — the sign of the middle term decides which.
+(2) **A binomial is a difference of two squares if** there are two terms, one subtracted from the other, and both are perfect squares: in $4x^2 - 9$, $a = 2x$ and $b = 3$. Then it factors as $(a + b)(a - b)$.
+(3) **If a pattern does not fit, say why** — a middle term that is not $2ab$, a sum instead of a difference, a term that is not a perfect square — and fall back on A1.9.3 or A1.9.4.
+(4) **Check** by multiplying back (FOIL, or the A1.8.5 pattern).
+[/box]
+
+[box gold: Test the middle term]
+First and last terms being squares is not enough. $x^2 + 9x + 16$ has $x^2$ and $4^2$, but $2(x)(4) = 8x \ne 9x$, so it is **not** a perfect-square trinomial. Always compute $2ab$ and compare.
+[/box]
+
+[box gray: Connections]
+Builds on A1.8.5 Special Products of Binomials (the same identities, multiplied out) and A1.9.3 Factoring $x^2 + bx + c$ (the general method these shortcuts replace). Leads to A1.9.6 Choosing a Factoring Method, A1.12.4 Completing the Square (building a perfect-square trinomial on purpose) and A1.12.3 Solving Quadratic Equations by Using Square Roots.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (perfect-square trinomials).** Determine whether each trinomial is a perfect square. If so, factor it; if not, explain: $x^2 + 16x + 64$; $\;9y^2 - 30y + 25$; $\;4x^2 + 14x + 9$.
+- **$x^2 + 16x + 64$:** $x^2 = (x)^2$ and $64 = 8^2$; middle term $2(x)(8) = 16x$ ✓. It is $(x + 8)^2$.
+- **$9y^2 - 30y + 25$:** $9y^2 = (3y)^2$, $25 = 5^2$; $2(3y)(5) = 30y$ ✓, and the middle term is negative. It is $(3y - 5)^2$.
+- **$4x^2 + 14x + 9$:** $4x^2 = (2x)^2$ and $9 = 3^2$, but $2(2x)(3) = 12x \ne 14x$. Not a perfect-square trinomial.
+- **Check:** $(x + 8)^2 = x^2 + 16x + 64$ ✓; $(3y - 5)^2 = 9y^2 - 30y + 25$ ✓. (And $4x^2 + 14x + 9$ does not factor at all: $ac = 36$ has no factor pair with sum $14$.)
+
+**Example B (differences of two squares).** Determine whether each binomial is a difference of two squares. If so, factor it; if not, explain: $x^2 - 121$; $\;25a^4 - 36b^2$; $\;x^2 + 49$; $\;y^6 - 10$.
+- **$x^2 - 121$:** $a = x$, $b = 11$. Factors as $(x + 11)(x - 11)$.
+- **$25a^4 - 36b^2$:** $25a^4 = (5a^2)^2$ and $36b^2 = (6b)^2$. Factors as $(5a^2 + 6b)(5a^2 - 6b)$.
+- **$x^2 + 49$:** both terms are squares, but they are *added*. A sum of two squares is not a difference of two squares and does not factor over the integers.
+- **$y^6 - 10$:** $y^6 = (y^3)^2$, but $10$ is not a perfect square. Not a difference of two squares.
+- **Check:** $(x + 11)(x - 11) = x^2 - 11x + 11x - 121 = x^2 - 121$ ✓; $(5a^2 + 6b)(5a^2 - 6b) = 25a^4 - 36b^2$ ✓.
+
+**Example C (application: a square with a given area).** A square patio has area $16x^2 + 40x + 25$ square feet. Write an expression for its perimeter, and find the perimeter when $x = 5$.
+- **Area of a square $=$ (side)$^2$, so factor:** $16x^2 = (4x)^2$, $25 = 5^2$, $2(4x)(5) = 40x$ ✓. So $16x^2 + 40x + 25 = (4x + 5)^2$ and the side is $4x + 5$ feet.
+- **Perimeter:** $P = 4s = 4(4x + 5) = 16x + 20$.
+- **Evaluate at $x = 5$:** $16(5) + 20 = 100$.
+- **Answer:** $P = 16x + 20$ feet; $100$ feet when $x = 5$.
+- **Check:** at $x = 5$ the side is $25$ ft, so the area should be $625$: $16(25) + 40(5) + 25 = 400 + 200 + 25 = 625$ ✓.
+
+**Example D (factoring completely).** Factor $1 - 4x^2$ and $x^4 - 16$ completely.
+- **$1 - 4x^2$:** $a = 1$, $b = 2x$. The order is fine — $1$ is a perfect square too: $(1 + 2x)(1 - 2x)$.
+- **$x^4 - 16$:** $a = x^2$, $b = 4$: $(x^2 + 4)(x^2 - 4)$.
+- **Look again:** $x^2 - 4$ is itself a difference of two squares, so factor it: $(x^2 + 4)(x + 2)(x - 2)$. The factor $x^2 + 4$ is a sum of squares and stops there.
+- **Check:** $(x + 2)(x - 2) = x^2 - 4$, and $(x^2 + 4)(x^2 - 4) = x^4 - 16$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Checking the ends only.** $x^2 + 9x + 16$ is not $(x + 4)^2$; the middle term must equal $2ab$, here $8x$.
+- **Factoring a sum of squares.** $x^2 + 49$ has no binomial factors with integers. Only a *difference* of squares factors as $(a + b)(a - b)$.
+- **Wrong sign in the square.** $4x^2 - 12x + 9 = (2x - 3)^2$, not $(2x + 3)^2$. The sign of the middle term is the sign inside the binomial; the last term is positive either way.
+- **Misreading what is a perfect square.** $9p^4 = (3p^2)^2$ (coefficient a square, exponent even), but $7y^2$ and $y^5$ are not perfect squares.
+- **Stopping too early.** $x^4 - 16 = (x^2 + 4)(x^2 - 4)$ is not finished: $x^2 - 4 = (x + 2)(x - 2)$. Factor completely.
+[/box]
+
+Section 4. **Practice**
+
+Factor each polynomial completely. If it is not a special product, say which test it fails.
+(a) $x^2 + 14x + 49$
+(b) $4m^2 - 20m + 25$
+(c) $y^2 - 64$
+(d) $49p^2 - 100q^2$
+(e) $9t^4 - 1$
+(f) Decide whether each is a perfect-square trinomial or a difference of two squares; explain: $x^2 + 6x + 36$; $\;25n^2 + 4$.
+(g) $81 - x^4$
+(h) A square banner has area $36x^2 + 60x + 25$ square inches. Write an expression for its perimeter and find the perimeter when $x = 2$.
+
+Answer Key
+
+4. (a) $x^2 = (x)^2$, $49 = 7^2$, $2(x)(7) = 14x$ ✓. **Answer:** $(x + 7)^2$. Check: $x^2 + 14x + 49$ ✓
+  (b) $4m^2 = (2m)^2$, $25 = 5^2$, $2(2m)(5) = 20m$ ✓, middle term negative. **Answer:** $(2m - 5)^2$. Check: $4m^2 - 20m + 25$ ✓
+  (c) $a = y$, $b = 8$. **Answer:** $(y + 8)(y - 8)$. Check: $y^2 - 64$ ✓
+  (d) $49p^2 = (7p)^2$, $100q^2 = (10q)^2$. **Answer:** $(7p + 10q)(7p - 10q)$. Check: $49p^2 - 100q^2$ ✓
+  (e) $9t^4 = (3t^2)^2$, $1 = 1^2$. **Answer:** $(3t^2 + 1)(3t^2 - 1)$. Check: $9t^4 - 1$ ✓ ($3t^2 - 1$ does not factor further: $3$ is not a perfect square.)
+  (f) $x^2 + 6x + 36$: $x^2$ and $6^2$ are squares, but $2(x)(6) = 12x \ne 6x$ — **not** a perfect-square trinomial (and it does not factor by A1.9.3 either: no factor pair of $36$ sums to $6$). $25n^2 + 4$: both terms are squares, but it is a **sum**, not a difference — it does not factor.
+  (g) $81 = 9^2$, $x^4 = (x^2)^2$: $(9 + x^2)(9 - x^2)$. Then $9 - x^2 = (3 + x)(3 - x)$. **Answer:** $(9 + x^2)(3 + x)(3 - x)$. Check: $(3 + x)(3 - x) = 9 - x^2$ and $(9 + x^2)(9 - x^2) = 81 - x^4$ ✓
+  (h) $36x^2 = (6x)^2$, $25 = 5^2$, $2(6x)(5) = 60x$ ✓, so the area is $(6x + 5)^2$ and the side is $6x + 5$ inches. Perimeter $= 4(6x + 5) = 24x + 20$. At $x = 2$: $48 + 20 = 68$. **Answer:** $24x + 20$ inches; $68$ inches. Check: side $17$, area $289$, and $36(4) + 60(2) + 25 = 144 + 120 + 25 = 289$ ✓

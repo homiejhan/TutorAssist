@@ -1,0 +1,91 @@
+A2.11.4 — Making Inferences from Samples
+Algebra II · Unit 11: Statistics · Foerster-AT §12-9 (sampling) · no linked textbook section
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.11.4, map: algebra-2, unit: 11, title: Making Inferences from Samples, sources: none uploaded for margin of error and simulation; Foerster-AT §12-9 (pp. 690 and 696–697: inference from a sample); SAT S14, standards: SAT S14 Inference from sample statistics and margin of error; SAT S15 Evaluating statistical claims: observational studies and experiments, prereqs: A2.11.3; A2.11.2, next: A2.12.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A number that describes the whole **population** — the proportion $p$ of all voters who favor a measure, the mean $\mu$ of all batteries' lives — is a **parameter**. The same number computed from a **sample** — the sample proportion $\hat{p}$ ("p-hat"), the sample mean $\bar{x}$ — is a **statistic**. Using a statistic to estimate a parameter is **inference**.
+Different random samples give different statistics; this is **sampling variability**. The **margin of error** is how far a sample statistic is likely to be from the parameter: a result reported as "$55\%$ with a margin of error of $5\%$" means the population value is plausibly anywhere in the **interval** from $50\%$ to $60\%$.
+A **simulation** repeats a random process many times — by computer, random digits or cards — to see how much its results vary by chance alone.
+[/box]
+
+[box: Key idea]
+Foerster: "If a sample of 100 people from a given city is asked who they plan to vote for, how well does the information predict the preference of all 200,000 voters?" The honest answer has two parts: the sample statistic is the best single guess, *and* it comes with a margin of error, because another random sample of 100 would give a slightly different number.
+**How big is the margin?** For a random sample of size $n$, the sample proportions from all possible samples are bell-shaped around $p$ with standard deviation $\sqrt{p(1 - p)/n}$, which is at most $0.5/\sqrt{n}$. By the 95% rule of A2.11.2, about $95\%$ of samples land within two of those of $p$:
+$$\text{margin of error (95\%)} \approx 2 \cdot \frac{0.5}{\sqrt{n}} = \frac{1}{\sqrt{n}} \qquad\qquad \text{estimate: } \hat{p} \pm \frac{1}{\sqrt{n}}$$
+For a mean, the same reasoning with the sample's standard deviation $s$ gives $\bar{x} \pm \dfrac{2s}{\sqrt{n}}$.
+(1) Check that the sample is random (A2.11.3). The formulas say nothing about a biased sample.
+(2) Compute the statistic ($\hat{p}$ or $\bar{x}$) and the margin.
+(3) Write the interval, statistic $\pm$ margin, and read it: values inside are plausible for the population, values outside are not. A claim is supported only if every value in the interval agrees with it.
+**The margin depends on $n$, not on the population size.** $1/\sqrt{n}$ shrinks slowly — halving the margin takes *four times* the sample — and a poll of 1000 has a margin of about $3\%$ whether the city has 50,000 voters or 50 million.
+**Comparing treatments by simulation.** In an experiment the treatment group's mean differs from the control group's. Would a difference that large happen by chance, just from which subjects were randomly assigned to which group? Test it: pool all the results, reshuffle them into two groups at random many times, and record the difference each time. If the observed difference (or a larger one) shows up in only a small fraction of the reshuffles — under about $5\%$ — chance is an unlikely explanation and the treatment is credited with the difference.
+[/box]
+
+[box gray: Connections]
+Builds on A2.11.3 Sampling Methods (random samples; random assignment), A2.11.2 The Normal Distribution (the $95\%$ band) and A2.11.1 (standard deviation). Leads to the confidence intervals and significance tests of a statistics course.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a proportion with its margin).** In a random sample of 400 voters, 220 favor a new park. Estimate the proportion of all voters who favor it, with a margin of error, and decide whether the poll shows that a majority favors it.
+- **Statistic:** $\hat{p} = \dfrac{220}{400} = 0.55$.
+- **Margin:** $\dfrac{1}{\sqrt{400}} = \dfrac{1}{20} = 0.05$.
+- **Interval:** $0.55 \pm 0.05$, so the population proportion is plausibly between $0.50$ and $0.60$.
+- **Decide:** a majority means $p > 0.50$; the interval reaches down to $0.50$, so a majority is likely but not established.
+- **Check:** the exact standard deviation $\sqrt{0.55 \cdot 0.45/400} = 0.0249$, doubled, is $0.0497 \approx 0.05$ ✓
+
+**Example B (choosing a sample size).** (i) How large a random sample gives a margin of error of $2\%$? (ii) If the poll of Example A were enlarged from 400 to 1600 voters, what would the margin become?
+- **(i) Solve $1/\sqrt{n} = 0.02$:** $\sqrt{n} = 50$, so $n = 2500$.
+- **(ii) Quadrupling $n$:** $\dfrac{1}{\sqrt{1600}} = \dfrac{1}{40} = 0.025$ — the margin halves, from $5\%$ to $2.5\%$.
+- **Check:** (i) $1/\sqrt{2500} = 1/50 = 0.02$ ✓; (ii) four times the sample, $\sqrt{4} = 2$ times smaller margin ✓
+
+**Example C (a mean with its margin).** A random sample of 64 batteries from a production line lasts $\bar{x} = 41.2$ hours on average, with $s = 4$ hours. Estimate the mean life of all the batteries, and say whether the data are consistent with the advertised mean of 40 hours.
+- **Margin:** $\dfrac{2s}{\sqrt{n}} = \dfrac{2(4)}{\sqrt{64}} = \dfrac{8}{8} = 1$ hour.
+- **Interval:** $41.2 \pm 1$, so $\mu$ is plausibly between $40.2$ and $42.2$ hours.
+- **Decide:** $40$ lies outside the interval, so a mean of $40$ hours is *not* consistent with the sample — the batteries seem to last longer than advertised. (A claim of 42 hours would be consistent.)
+- **Check:** $s/\sqrt{n} = 0.5$, and $41.2$ is $2.4$ of those above $40$ — outside the $95\%$ band ✓
+
+**Example D (comparing treatments by simulation).** Twenty seedlings are randomly split: 10 get fertilizer and 10 do not. After a month the fertilized plants average $23.0$ cm and the others $20.5$ cm, a difference of $2.5$ cm. A computer pooled the 20 heights, reshuffled them into two groups of 10 at random, and recorded the difference "group 1 minus group 2" — 1000 times:
+
+| gap | $-3.5$ | $-3$ | $-2.5$ | $-2$ | $-1.5$ | $-1$ | $-0.5$ | $0$ | $0.5$ | $1$ | $1.5$ | $2$ | $2.5$ | $3$ | $3.5$ | $4$ |
+| count | 4 | 7 | 23 | 36 | 83 | 95 | 179 | 126 | 191 | 90 | 90 | 35 | 28 | 9 | 3 | 1 |
+
+Does the fertilizer make a difference?
+- **The question:** if the fertilizer did nothing, the $2.5$ cm gap would be an accident of the random split; the reshuffles show how big such accidents are.
+- **Count the reshuffles at least as extreme:** the computer reports that $27$ of the $1000$ differences were $2.5$ or more — about $2.7\%$. (The table rounds each difference to the nearest half, which is why its last four bins hold $41$.)
+- **Decide:** a gap this large arises by chance only about $3\%$ of the time — under $5\%$ — so chance is an unlikely explanation; the fertilizer is credited with the growth.
+- **Check:** the simulated differences center on $0$ and mostly lie within $\pm 2$ cm; $2.5$ is in the thin right tail ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Thinking a bigger population needs a bigger sample.** The margin depends on $n$ alone: $1/\sqrt{1000} \approx 3\%$ for a town or a nation.
+- **Expecting doubling $n$ to halve the margin.** Halving takes four times the sample; doubling divides the margin by $\sqrt{2} \approx 1.41$.
+- **Claiming a majority from an interval that includes $50\%$.** "$52\% \pm 3\%$" makes a majority plausible, not established — $49\%$ is inside too. The margin is no mistake; it is the price of measuring a sample.
+- **Applying the formulas to a biased sample.** A convenience or voluntary-response sample has no valid margin of error, however large.
+[/box]
+
+Section 4. **Practice**
+
+Use the margin $1/\sqrt{n}$ for proportions and $2s/\sqrt{n}$ for means.
+(a) In a random sample of 900 residents, 540 support a recycling fee. Give $\hat{p}$, the margin of error and the interval.
+(b) Find the sample size needed for a margin of error of $0.04$, and the margin for a sample of $100$.
+(c) A poll of 3600 voters reports $51\%$ for a candidate. Find the margin; does the poll show that she leads?
+(d) 100 randomly chosen students sleep $\bar{x} = 6.3$ h, $s = 1.5$ h. Give the interval; is a claimed 7-hour mean consistent?
+(e) A poll with a $6\%$ margin of error is repeated with twice as many people. What is the new margin?
+(f) Poll A ($n = 225$) finds $58\%$ approval; poll B ($n = 10{,}000$) finds $52\%$. Give both intervals; do the polls disagree?
+(g) Treatment beat control by 3 points; 180 of 1000 reshuffles gave a gap $\ge 3$. Is the treatment credited?
+(h) Repeat part (g) if only 12 of the 1000 reshuffles gave a gap $\ge 3$.
+
+Answer Key
+
+4. (a) $\hat{p} = 540/900 = 0.60$; margin $1/\sqrt{900} = 1/30 \approx 0.033$; interval $0.567$ to $0.633$, about $57\%$ to $63\%$.
+  (b) $1/\sqrt{n} = 0.04$ gives $\sqrt{n} = 25$, $n = 625$. For $n = 100$: $1/\sqrt{100} = 0.10$, a $10\%$ margin.
+  (c) Margin $1/\sqrt{3600} = 1/60 \approx 0.017$: interval about $49.3\%$ to $52.7\%$. Since $50\%$ is inside, the poll does **not** show that she leads.
+  (d) Margin $2(1.5)/\sqrt{100} = 3/10 = 0.3$ hour: interval $6.0$ to $6.6$ hours. $7$ is outside, so the sample is **not** consistent with a 7-hour average.
+  (e) Doubling $n$ divides the margin by $\sqrt{2}$: $6\%/1.41 \approx 4.2\%$ (not $3\%$).
+  (f) A: margin $1/\sqrt{225} = 1/15 \approx 0.067$, interval about $51.3\%$–$64.7\%$. B: margin $1/\sqrt{10{,}000} = 1/100 = 0.01$, interval $51\%$–$53\%$ (B is the more precise poll). The intervals overlap — $51.3\%$–$53\%$ is inside both — so the polls do not disagree.
+  (g) $180/1000 = 18\%$ of random reshuffles produced a gap at least as large as the observed one, so chance alone explains it easily. The treatment is **not** credited.
+  (h) $12/1000 = 1.2\%$ — under $5\%$. A gap this large is rare by chance, so the treatment **is** credited with the difference.

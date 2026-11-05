@@ -1,0 +1,105 @@
+CA.8.11 — The Washer Method About Other Axes
+Calculus AB · Unit 8: Applications of Integration · Stewart-ET §6.2 · Demana-Calc §8.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.8.11, map: calculus-ab, unit: 8, title: The Washer Method About Other Axes, sources: Stewart-ET §6.2 (pp. 451–453); Demana-Calc §8.3 (p. 405 and exercises on p. 411), standards: AP Calculus AB CED 8.12 Volume with Washer Method: Revolving Around Other Axes, prereqs: CA.8.10; CA.8.9, next: —, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **washer** is a disc with a hole (CA.8.10). Its **outer radius** $R$ reaches from the axis to the edge of the region *farther* from the axis; its **inner radius** $r$ reaches to the *nearer* edge.
+When the axis is a line $y = k$ or $x = h$, each radius is a **distance from that line**: along a vertical slice, larger $y$ − smaller $y$; along a horizontal slice, larger $x$ − smaller $x$.
+[/box]
+
+[box: Key idea]
+Moving the axis moves where you measure from — nothing else. Stewart: when the axis is not a coordinate axis, "we must determine the radii of cross-sections carefully." In his Example 5 the region between $y = x$ and $y = x^2$ is turned about $y = 2$: the curve nearer the axis is now $y = x$, so the inner radius is $2 - x$ and the outer radius is $2 - x^2$.
+**Horizontal axis $y = k$** (vertical slices, integrate in $x$):
+$$V = \pi\int_a^b \left([R(x)]^2 - [r(x)]^2\right)dx, \quad R, r = |k - (\text{curve})|$$
+**Vertical axis $x = h$** (horizontal slices, curves written as $x = \ldots$, integrate in $y$):
+$$V = \pi\int_c^d \left([R(y)]^2 - [r(y)]^2\right)dy, \quad R, r = |h - (\text{curve})|$$
+To find the volume:
+(1) Sketch the region and the axis line. Draw one slice perpendicular to the axis.
+(2) Mark which boundary is farther from the axis line (gives $R$) and which is nearer (gives $r$). This can flip when the axis moves from one side of the region to the other.
+(3) Write each radius as (farther coordinate) − (nearer coordinate): for an axis below, curve − $k$; above, $k$ − curve; to the left, curve − $h$; to the right, $h$ − curve.
+(4) Integrate $\pi(R^2 - r^2)$ between the limits along the axis.
+[/box]
+
+[box gold: Which curve is "outer" depends on the axis]
+For the region between $y = 2x$ and $y = x^2$, the line is the outer curve about $y = -1$ (it is higher, so farther from a line below), but the *inner* curve about $y = 4$ (higher is now nearer). Decide outer and inner from the picture every time.
+[/box]
+
+[box gray: Connections]
+Builds on CA.8.10 The Washer Method About the x- or y-Axis and CA.8.9 The Disc Method About Other Axes.
+This is the last topic of the AB map. Leads to (Calculus BC) CA.8.12 Arc Length of a Curve and CA.9.7 Area of a Polar Region, which use the same slice-and-sum idea, and to CA.11.8 Volumes by Cylindrical Shells, another way to find these volumes.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (axis below the region).** The region between $y = 2x$ and $y = x^2$ is revolved about the line $y = -1$. Find the volume.
+- **Limits and sides:** the curves meet at $x = 0$ and $x = 2$, with the line on top. The axis $y = -1$ is below the region, so the line is farther and the parabola nearer.
+- **Radii (curve − axis):** $R(x) = 2x - (-1) = 2x + 1$ and $r(x) = x^2 - (-1) = x^2 + 1$.
+  $$V = \pi\int_0^2 \left[(2x + 1)^2 - (x^2 + 1)^2\right]dx = \pi\int_0^2 (2x^2 + 4x - x^4)\,dx = \pi\left(\frac{16}{3} + 8 - \frac{32}{5}\right) = \frac{104\pi}{15}$$
+- **Check:** the integrand $2x^2 + 4x - x^4$ is positive on $(0, 2)$ (at $x = 1$ it is $5$), so $R > r$ throughout ✓ It is larger than the $\tfrac{64\pi}{15}$ about the $x$-axis (CA.8.10, Example A), as it should be: the region is now farther from the axis.
+
+[graph3d]
+size: large
+washer between y = 2x and y = x^2 from 0 to 2 about y = -1 [slice at x = 1.2, radii: $R$ | $r$]
+[/graph3d]
+
+**Example B (a vertical axis to the right).** Revolve the same region about the line $x = 3$.
+- **Slice horizontally:** in $y$ the curves are $x = \tfrac{y}{2}$ (the line) and $x = \sqrt{y}$ (the parabola), for $0 \le y \le 4$. At $y = 1$ they give $x = \tfrac12$ and $x = 1$, so the line is on the left.
+- **Radii (axis − curve):** the axis is to the right, so the left curve is farther. $R(y) = 3 - \tfrac{y}{2}$ and $r(y) = 3 - \sqrt{y}$.
+  $$V = \pi\int_0^4 \left[\left(3 - \frac{y}{2}\right)^2 - \left(3 - \sqrt{y}\right)^2\right]dy = \pi\int_0^4 \left(\frac{y^2}{4} - 4y + 6\sqrt{y}\right)dy$$
+- **Evaluate:** $\pi\left[\tfrac{y^3}{12} - 2y^2 + 4y^{3/2}\right]_0^4 = \pi\left(\tfrac{16}{3} - 32 + 32\right) = \tfrac{16\pi}{3}$.
+- **Check:** at $y = 1$, $R = 2.5$ and $r = 2$, so $R > r$ ✓
+
+[graph3d]
+size: large
+washer between y = 2x and y = x^2 from 0 to 2 about x = 3 [slice at y = 2, radii: $R$ | $r$]
+[/graph3d]
+
+**Example C (a vertical axis to the left).** The region bounded by $y = \sqrt{x}$, the $x$-axis and the line $x = 4$ is revolved about the line $x = -2$. Find the volume.
+- **Slice horizontally:** for $0 \le y \le 2$, the slice runs from the curve $x = y^2$ to the line $x = 4$. The axis is to the left, so the line $x = 4$ is farther.
+- **Radii (curve − axis):** $R(y) = 4 - (-2) = 6$ and $r(y) = y^2 - (-2) = y^2 + 2$.
+  $$V = \pi\int_0^2 \left[36 - (y^2 + 2)^2\right]dy = \pi\int_0^2 (32 - 4y^2 - y^4)\,dy = \pi\left(64 - \frac{32}{3} - \frac{32}{5}\right) = \frac{704\pi}{15}$$
+- **Check:** the solid sits inside a cylinder of radius $6$ and height $2$ with a hole of radius at least $2$: $V < \pi(36 - 4)(2) = 64\pi$, and $\tfrac{704}{15} \approx 46.9 < 64$ ✓
+
+The picture stretches the vertical direction (the solid is only $2$ tall but $12$ wide) so that the curved hole and the representative washer show clearly.
+
+[graph3d]
+size: large
+washer between y = sqrt(x) and y = 0 from 0 to 4 about x = -2 [slice at y = 1, radii: $R$ | $r$]
+[/graph3d]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Measuring from the coordinate axis.** About $y = -1$ the radii are $2x + 1$ and $x^2 + 1$, not $2x$ and $x^2$. Add or subtract the distance to the axis line.
+- **Keeping last problem's outer curve.** When the axis moves to the other side of the region, the outer and inner curves trade places (gold box).
+- **Signs with a negative axis.** Distance to $y = -1$ is $y - (-1) = y + 1$; to $x = -2$ it is $x + 2$.
+- **$\pi(R - r)^2$.** Still wrong: the washer's area is $\pi R^2 - \pi r^2$.
+- **Wrong variable for a vertical axis.** About $x = h$ the washers are horizontal: write both curves in $y$ and integrate in $y$.
+[/box]
+
+Section 4. **Practice**
+
+Revolve each region about the given line and find the volume. Give exact answers.
+(a) The region between $y = x$ and $y = x^2$, about the line $y = -2$.
+(b) The region between $y = x^2$ and $y = 2 - x^2$, about the line $y = 3$.
+(c) The region between $y = x^2$ and $y = 4$, about the line $y = -3$.
+(d) The region bounded by $y = \sqrt{x}$, the $x$-axis and the line $x = 4$, about the line $x = 5$.
+(e) The region between $y = x$ and $y = x^2$, about the line $x = 2$.
+(f) The region between $y = 4 - x^2$ and the $x$-axis, about the line $y = -2$.
+(g) The region under one arch of $y = \sin x$ ($0 \le x \le \pi$), about the line $y = -1$. (Use $\sin^2 x = \tfrac12(1 - \cos 2x)$.)
+(h) The region between $y = \sqrt{x}$ and $y = x^2$ is revolved about the line $y = 2$, and then about the line $x = -1$. Set up each integral, then evaluate it.
+
+Answer Key
+
+4. (a) $R = x + 2$, $r = x^2 + 2$ on $[0, 1]$: $V = \pi\int_0^1 (4x - 3x^2 - x^4)\,dx = \pi\left(2 - 1 - \tfrac15\right)$. **Answer:** $\tfrac{4\pi}{5}$
+  (b) $x^2 = 2 - x^2$ at $x = \pm 1$. Axis above: the lower curve $y = x^2$ is farther. $R = 3 - x^2$, $r = 3 - (2 - x^2) = 1 + x^2$: $V = \pi\int_{-1}^{1} (8 - 8x^2)\,dx = 2\pi\left(8 - \tfrac83\right)$. **Answer:** $\tfrac{32\pi}{3}$
+  (c) $R = 4 - (-3) = 7$, $r = x^2 + 3$ on $[-2, 2]$: $V = \pi\int_{-2}^{2} (40 - 6x^2 - x^4)\,dx = 2\pi\left(80 - 16 - \tfrac{32}{5}\right)$. **Answer:** $\tfrac{576\pi}{5}$
+  (d) Horizontal washers for $0 \le y \le 2$, axis to the right: the curve $x = y^2$ is farther. $R = 5 - y^2$, $r = 5 - 4 = 1$: $V = \pi\int_0^2 (24 - 10y^2 + y^4)\,dy = \pi\left(48 - \tfrac{80}{3} + \tfrac{32}{5}\right)$. **Answer:** $\tfrac{416\pi}{15}$
+  (e) In $y$: $x = y$ (left) and $x = \sqrt{y}$ (right), $0 \le y \le 1$; the axis $x = 2$ is to the right, so $R = 2 - y$, $r = 2 - \sqrt{y}$. $V = \pi\int_0^1 (y^2 - 5y + 4\sqrt{y})\,dy = \pi\left(\tfrac13 - \tfrac52 + \tfrac83\right)$. **Answer:** $\tfrac{\pi}{2}$
+  (f) $R = (4 - x^2) + 2 = 6 - x^2$, $r = 0 + 2 = 2$ on $[-2, 2]$: $V = \pi\int_{-2}^{2} (32 - 12x^2 + x^4)\,dx = 2\pi\left(64 - 32 + \tfrac{32}{5}\right)$. **Answer:** $\tfrac{384\pi}{5}$
+  (g) $R = 1 + \sin x$, $r = 1$: $V = \pi\int_0^{\pi} (2\sin x + \sin^2 x)\,dx = \pi\left(4 + \tfrac{\pi}{2}\right)$, since $\int_0^\pi 2\sin x\,dx = 4$ and $\int_0^\pi \tfrac12(1 - \cos 2x)\,dx = \tfrac{\pi}{2}$. **Answer:** $4\pi + \tfrac{\pi^2}{2} \approx 17.50$
+  (h) About $y = 2$ (axis above, so the lower curve $y = x^2$ is farther): $V = \pi\int_0^1 \left[(2 - x^2)^2 - (2 - \sqrt{x})^2\right]dx = \pi\int_0^1 \left(x^4 - 4x^2 - x + 4\sqrt{x}\right)dx = \pi\left(\tfrac15 - \tfrac43 - \tfrac12 + \tfrac83\right) = \tfrac{31\pi}{30}$.
+  About $x = -1$: in $y$ the curves are $x = y^2$ (left) and $x = \sqrt{y}$ (right), $0 \le y \le 1$; the axis is to the left, so $x = \sqrt{y}$ is farther. $V = \pi\int_0^1 \left[(\sqrt{y} + 1)^2 - (y^2 + 1)^2\right]dy = \pi\int_0^1 \left(y + 2\sqrt{y} - 2y^2 - y^4\right)dy = \pi\left(\tfrac12 + \tfrac43 - \tfrac23 - \tfrac15\right) = \tfrac{29\pi}{30}$. **Answer:** $\tfrac{31\pi}{30}$ about $y = 2$; $\tfrac{29\pi}{30}$ about $x = -1$

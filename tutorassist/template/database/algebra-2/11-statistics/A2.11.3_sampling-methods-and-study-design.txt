@@ -1,0 +1,82 @@
+A2.11.3 — Sampling Methods and Study Design
+Algebra II · Unit 11: Statistics · Foerster-AT §12-9 (sampling plans) · no linked textbook section
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.11.3, map: algebra-2, unit: 11, title: Sampling Methods and Study Design, sources: none uploaded for the method names; Foerster-AT §12-9 (pp. 690 and 696–699: sampling plans and bias); SAT S14 and S15, standards: SAT S14 Inference from sample statistics and margin of error; SAT S15 Evaluating statistical claims: observational studies and experiments, prereqs: —, next: A2.11.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **population** is the whole group you want to know about — all 200,000 voters in a city; a **sample** is the part you actually measure. A sample is **representative** when it looks like the population in every way that matters; **bias** is anything in how it is chosen or measured that makes it systematically unrepresentative.
+A **random sample** (**simple random sample**) gives every member — and every group of members — the same chance of being picked, by lot, random digits or a computer. A **stratified sample** splits the population into groups (**strata**) that are alike inside — grades, regions — and draws a random sample from *every* group. A **cluster sample** splits it into groups (**clusters**) that each resemble the whole, picks some clusters at random, and measures everyone in them. A **systematic sample** takes every $k$th member of a list. A **convenience sample** takes whoever is easiest to reach; a **voluntary-response** sample takes whoever chooses to answer.
+A **survey** asks people questions; an **observational study** measures what is already happening without changing anything; an **experiment** imposes a **treatment** on some subjects, ideally assigned at random, and compares them with a **control group** that gets none (or a placebo).
+[/box]
+
+[box: Key idea]
+Foerster calls statistics the converse of probability: probability starts from a known population and predicts a sample; statistics starts from a sample and describes the population — which only works if the sample stands in for the population. His Example 2: Artie estimates the value of all 7468 houses in his city from the 26 on his own block. The flaw is not the size — adding the next block "would do very little" — but that one block is not the city; he "would do much better to select 26 houses at random from the tax rolls."
+**Randomness, not size, makes a sample trustworthy.** A large biased sample is still biased. Random, stratified, cluster and systematic samples use chance to choose; convenience and voluntary-response samples let people or location choose, and are biased almost by definition.
+To judge a sampling plan, ask:
+(1) **Who could never be chosen?** (undercoverage: a phone survey misses people without phones or not at home)
+(2) **Who chooses to answer?** (voluntary response: only people with strong feelings reply to an online poll)
+(3) **Who refuses or drops out?** (nonresponse)
+(4) **How is the question asked?** (leading wording; an interviewer the subject wants to please)
+To judge a conclusion, ask what kind of study produced it. A survey or observational study can show that two things go together (an **association**): "students who eat breakfast have higher grades." It cannot show that one *causes* the other — the families that serve breakfast may also enforce homework. Only an experiment with random assignment and a control group can, because random assignment makes the groups alike in everything but the treatment.
+[/box]
+
+[box gray: Connections]
+Builds on A1.15.3 Data Distributions (describing a data set). Leads to A2.11.4 Making Inferences from Samples, where a random sample's result is turned into an estimate for the population with a margin of error — a step that is only valid for the random samples described here.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (naming the sampling method).** A school of 1200 students wants to estimate how many ride the bus. Name the method in each plan: (i) assign every student a number and have a computer pick 100; (ii) pick 25 students at random from each grade; (iii) pick 4 homerooms at random and ask everyone in them; (iv) ask every 12th student on the alphabetical roll; (v) ask the first 100 students to arrive.
+- **(i)** Every student and every group of 100 is equally likely: a **random sample**.
+- **(ii)** The population is split into grades and each grade is sampled: **stratified** (strata = grades).
+- **(iii)** Whole groups are chosen and everyone in them is asked: **cluster** (clusters = homerooms).
+- **(iv)** Every $k$th name from a list, $k = 12$: **systematic**.
+- **(v)** Whoever is easiest to reach — and early arrivals are likelier to ride the bus: **convenience**, and biased for this question.
+- **Check:** (i)–(iv) use chance to choose; only (v) lets circumstance choose ✓
+
+**Example B (finding the bias; fixing it).** Foerster's Exercise 7: a class estimates how many people in a town work for a living by phoning random numbers from the phone book on a Wednesday afternoon until 100 people answer. $73$ of $100$ say they do not work. Is the plan biased? Which way? Fix it.
+- **Who could never be chosen?** People at work on Wednesday afternoon are not home to answer — exactly the group being counted: undercoverage of workers.
+- **Direction:** the sample over-represents people who do not work, so the $73\%$ estimate of non-workers errs **high**.
+- **Fix:** call at varied times (evenings, weekends) and call back numbers that did not answer. **Check:** this breaks the link between "reachable" and "not working"; a bigger Wednesday-afternoon sample would not ✓
+
+**Example C (observational study or experiment?).** Classify each, and say whether a cause-and-effect conclusion is justified: (i) a clinic records the sleep hours and test scores of 300 volunteers and finds that longer sleepers score higher; (ii) researchers randomly assign 200 volunteers to sleep 6 or 9 hours for a week, then test them, and the 9-hour group scores higher.
+- **(i) Observational study:** nothing was changed, only recorded. Longer sleep is *associated* with higher scores, but the sleepers may differ in other ways (stress, course load). No causal conclusion.
+- **(ii) Experiment:** a treatment (hours of sleep) was imposed, with random assignment and a comparison group. Random assignment balances the other differences, so the higher scores can be attributed to the extra sleep — for people like the volunteers.
+- **Check:** only (ii) changed something on purpose and used chance to decide who got what ✓
+
+**Example D (designing a study).** A district wants to know whether a new reading app raises reading scores among its 3000 fourth-graders. Design (i) a survey to learn how many already use the app, and (ii) an experiment to test the app's effect.
+- **(i) Survey:** the fourth-graders are spread over 20 schools, so stratify by school: draw 15 students at random from each school's roster (300 in all) and ask one neutral question. Every school is represented, and the random draw within each avoids convenience bias.
+- **(ii) Experiment:** recruit 200 students; assign 100 at random to use the app for a semester and 100 to a control group that continues as usual; give both the same reading test before and after; compare the gains. Random assignment makes the groups alike at the start; the control group shows what the gain would have been anyway.
+- **Check:** (i) describes without changing anything; (ii) imposes a treatment with random assignment and a control ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Trusting a large sample.** Size does not remove bias — Artie's second block did not help. A random 100 beats a convenience 10,000.
+- **Calling a convenience sample "random."** "Random people at the mall" is not a random sample — everyone not at the mall had no chance. Random means chosen by a chance mechanism from the whole population.
+- **Mixing up stratified and cluster.** Stratified samples *some from every* group; cluster samples *everyone in some* groups.
+- **Concluding cause from an observational study.** An association can come from a third factor; only random assignment of the treatment supports "causes."
+[/box]
+
+Section 4. **Practice**
+
+Reply in a sentence or two; name the method, the bias, or the study type as asked.
+(a) A city has 50,000 households. Name the method: (i) a computer picks 500 addresses at random; (ii) 100 households are picked at random in each of the city's five districts; (iii) 10 blocks are chosen at random and every household on them is visited.
+(b) Name the method: (i) a factory tests every 50th phone off the line; (ii) a radio host asks listeners to call in with their opinion of a tax.
+(c) A gym surveys its 6 a.m. members about adding evening classes. Identify the bias and which way the result leans.
+(d) A study of 2000 adults finds that heavier coffee drinkers report less depression. Classify it; what can and cannot be concluded?
+(e) Volunteers are randomly split: one group takes a vitamin daily, the other a placebo; colds are counted for a year. Classify it; what makes a causal conclusion possible?
+(f) To estimate the share of a school's 900 students who walk to school, a student asks the 40 track-team members. Explain the flaw; give a better plan.
+(g) A town asks whether a free bus pass increases ridership among its 4000 seniors. Outline an experiment: treatment, control group, assignment.
+
+Answer Key
+
+4. (a) (i) **Random sample** — every household equally likely. (ii) **Stratified** — the districts are the strata, each sampled. (iii) **Cluster** — whole blocks chosen at random, everyone in them measured.
+  (b) (i) **Systematic** — every $k$th item, $k = 50$. (ii) **Voluntary response** — listeners who choose to call, likely those with strong views; biased.
+  (c) Only early-morning members can be chosen (undercoverage); they are the members who do *not* need evening classes, so the result leans **against** adding them.
+  (d) **Observational study** — nothing was imposed. Conclusion: more coffee is *associated* with less reported depression. Not justified: that coffee *prevents* depression; people who feel better may simply drink more coffee, or a third factor (work schedule, health) may drive both.
+  (e) **Experiment** — a treatment (the vitamin) was imposed, with random assignment and a placebo control group. Random assignment makes the groups alike except for the vitamin, so a difference in colds can be attributed to it.
+  (f) The track team is a **convenience sample** and an unrepresentative one — athletes may walk (or be driven to practice) more than others, and the other 860 students had no chance of selection. Better: a random sample of about 100 from the whole roster, or stratified by grade.
+  (g) Take a random sample of seniors (say 400); assign 200 at random to receive a free pass (the **treatment**) and 200 to a **control group** with no pass; count each person's bus trips over the same months; compare the two groups' averages. Random assignment, not choice, decides who gets the pass, so the groups differ only in the treatment.

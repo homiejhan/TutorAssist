@@ -1,0 +1,137 @@
+PC.7.5 — Complex Numbers in Trigonometric Form
+Precalculus · Unit 7: Polar Coordinates and Complex Numbers · Larson-PWL §6.5 · Blitzer-PC §6.5 · Stewart-PC §8.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.7.5, map: precalculus, unit: 7, title: Complex Numbers in Trigonometric Form, sources: Larson-PWL §6.5 (p. 103: complex plane; absolute value; trigonometric form); Blitzer-PC §6.5 (pp. 758–760: complex plane; absolute value; polar form; polar to rectangular); Stewart-PC §8.3 (pp. 618–620: modulus; argument not unique), standards: —, prereqs: PC.7.1; A2.3.4, next: PC.7.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **complex number** has the form $a + bi$, where $i = \sqrt{-1}$ ($i^2 = -1$); $a$ is the **real part** and $b$ the **imaginary part** (A2.3.4). Written this way it is in **rectangular form**.
+
+The **complex plane** pictures $a + bi$ as the point $(a, b)$: the horizontal axis is the **real axis**, the vertical axis is the **imaginary axis**. Showing a number this way is **plotting** it.
+
+The **absolute value** of $z = a + bi$, written $|z|$, is its distance from the origin in the complex plane. Stewart and Blitzer also call it the **modulus** (plural **moduli**):
+$$|z| = |a + bi| = \sqrt{a^2 + b^2}$$
+
+The **trigonometric form** of $z$ (Larson; Blitzer and Stewart also say **polar form**) is
+$$z = r(\cos\theta + i\sin\theta)$$
+where $r = |z|$ is the **modulus** and $\theta$ is an **argument** of $z$: an angle in standard position whose terminal side passes through the point $(a, b)$.
+
+An argument is not unique — any two arguments differ by a multiple of $2\pi$ (Stewart). Blitzer chooses the one with $0 \le \theta < 2\pi$; this lesson does the same unless a problem says otherwise.
+[/box]
+
+[box: Key idea]
+A complex number is a point, and every point has polar coordinates (PC.7.1). Trigonometric form simply writes $a + bi$ with the polar coordinates $(r, \theta)$ of the point $(a, b)$, using $r \ge 0$:
+$$a = r\cos\theta, \quad b = r\sin\theta \quad \Longrightarrow \quad a + bi = r\cos\theta + (r\sin\theta)i = r(\cos\theta + i\sin\theta)$$
+
+**Rectangular form to trigonometric form:**
+(1) Plot $a + bi$ and note its quadrant (or axis).
+(2) Find the modulus: $r = \sqrt{a^2 + b^2}$.
+(3) Find the argument from $\tan\theta = \dfrac{b}{a}$, choosing the angle whose terminal side passes through $(a, b)$. For a number on an axis, read $\theta$ off the plot ($0$, $\frac{\pi}{2}$, $\pi$ or $\frac{3\pi}{2}$).
+(4) Write $z = r(\cos\theta + i\sin\theta)$.
+
+**Trigonometric form to rectangular form:** evaluate $\cos\theta$ and $\sin\theta$ (exactly when $\theta$ is a special angle), then distribute $r$: $a = r\cos\theta$, $b = r\sin\theta$.
+[/box]
+
+[box gold: The modulus is never negative]
+In polar coordinates $r$ may be negative; in trigonometric form it may not. $-2(\cos 30° + i\sin 30°)$ is not in trigonometric form. Since $-(\cos\theta + i\sin\theta) = \cos(\theta + 180°) + i\sin(\theta + 180°)$, it equals $2(\cos 210° + i\sin 210°)$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.7.1 Polar Coordinates (the same $r$ and $\theta$, the same quadrant check) and A2.3.4 Operations with Complex Numbers. Leads to PC.7.6 Multiplying and Dividing Complex Numbers in Trigonometric Form, PC.7.7 De Moivre's Theorem and Powers of Complex Numbers, and PC.7.8 nth Roots of Complex Numbers.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (plotting and absolute value).** Plot $z_1 = 4 - 3i$, $z_2 = -4 + 5i$, $z_3 = -6$ and $z_4 = 3i$, and find each absolute value.
+
+[graph]
+x: -7 to 6
+y: -4 to 6
+size: small
+xlabel: Re
+ylabel: Im
+point (4, -3) [label: $z_1$]
+point (-4, 5) [label: $z_2$]
+point (-6, 0) [label: $z_3$]
+point (0, 3) [label: $z_4$]
+[/graph]
+- **Plot:** $z_1 \to (4, -3)$, $z_2 \to (-4, 5)$, $z_3 = -6 + 0i \to (-6, 0)$ on the real axis, $z_4 = 0 + 3i \to (0, 3)$ on the imaginary axis.
+- **Absolute values:** $|z_1| = \sqrt{16 + 9} = 5$; $|z_2| = \sqrt{16 + 25} = \sqrt{41}$; $|z_3| = \sqrt{36} = 6$; $|z_4| = \sqrt{9} = 3$.
+- **Check:** a number on an axis is as far from $0$ as its one nonzero part says: $|-6| = 6$ and $|3i| = 3$ ✓.
+
+**Example B (trigonometric form with exact values).** Write $z = -3 + 3\sqrt{3}\,i$ and $w = -5i$ in trigonometric form.
+
+[figure]
+size: 1.8in
+grid: 1
+point O (0, 0)
+point X (2.5, 0) [hidden]
+point Z (-3, 5.196) [label: $-3 + 3\sqrt{3}\,i$]
+vector O Z
+ray O X
+side OZ $r$
+angle XOZ $\theta$
+[/figure]
+- **Plot $z$:** the point $(-3, 3\sqrt{3}) \approx (-3, 5.20)$ is in quadrant II.
+- **Modulus:** $r = \sqrt{(-3)^2 + (3\sqrt{3})^2} = \sqrt{9 + 27} = 6$.
+- **Argument:** $\tan\theta = \frac{3\sqrt{3}}{-3} = -\sqrt{3}$. The reference angle is $\frac{\pi}{3}$; in quadrant II, $\theta = \pi - \frac{\pi}{3} = \frac{2\pi}{3}$.
+- **Answer:** $z = 6\left(\cos\frac{2\pi}{3} + i\sin\frac{2\pi}{3}\right)$.
+- **$w = 0 - 5i$:** it lies on the negative imaginary axis, $5$ units from $0$: $r = 5$, $\theta = \frac{3\pi}{2}$, so $w = 5\left(\cos\frac{3\pi}{2} + i\sin\frac{3\pi}{2}\right)$.
+- **Check:** $6\left(-\frac{1}{2} + i \cdot \frac{\sqrt{3}}{2}\right) = -3 + 3\sqrt{3}\,i$ ✓ and $5(0 + i(-1)) = -5i$ ✓.
+
+**Example C (an argument that needs a calculator).** Write $z = -4 - 7i$ in trigonometric form, with $\theta$ in radians and in degrees.
+- **Plot:** $(-4, -7)$ is in quadrant III.
+- **Modulus:** $r = \sqrt{16 + 49} = \sqrt{65} \approx 8.062$.
+- **Argument:** $\tan\theta = \frac{-7}{-4} = \frac{7}{4}$. The calculator gives $\tan^{-1}\frac{7}{4} \approx 1.052$, a quadrant I angle; add $\pi$ for quadrant III: $\theta \approx 4.193$ (about $240.3°$).
+- **Answer:** $z \approx \sqrt{65}\,(\cos 4.193 + i\sin 4.193)$, or $\sqrt{65}\,(\cos 240.3° + i\sin 240.3°)$.
+- **Check:** $\sqrt{65}\cos 4.193 \approx -4.00$ and $\sqrt{65}\sin 4.193 \approx -7.00$ ✓.
+
+**Example D (trigonometric form to rectangular form).** Write $z = 8(\cos 210° + i\sin 210°)$ and $w = 5(\cos 2 + i\sin 2)$ in rectangular form.
+- **Exact values:** $\cos 210° = -\frac{\sqrt{3}}{2}$ and $\sin 210° = -\frac{1}{2}$, so $z = 8\left(-\frac{\sqrt{3}}{2} - \frac{1}{2}i\right) = -4\sqrt{3} - 4i$.
+- **Calculator values** (radian mode): $\cos 2 \approx -0.4161$ and $\sin 2 \approx 0.9093$, so $w \approx -2.081 + 4.546i$.
+- **Check:** $|z| = \sqrt{48 + 16} = 8$ ✓; $w$ should be in quadrant II because $\frac{\pi}{2} < 2 < \pi$, and $-2.081 + 4.546i$ is ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Taking the calculator's angle as the argument.** For $-1 - i$, $\tan^{-1}(1) = \frac{\pi}{4}$ points into quadrant I. The number is in quadrant III, so $\theta = \frac{5\pi}{4}$. Plot first.
+- **Including $i$ in the imaginary part.** For $-3 + 3\sqrt{3}\,i$, $b = 3\sqrt{3}$, not $3\sqrt{3}\,i$; the modulus is $\sqrt{a^2 + b^2}$ with real numbers $a$ and $b$.
+- **A negative modulus.** $-2(\cos\theta + i\sin\theta)$ is not trigonometric form; make $r$ positive by adding $\pi$ (or $180°$) to the argument.
+- **Writing $\sqrt{3}i$ so the $i$ looks under the radical.** Write $i\sqrt{3}$ or $\sqrt{3}\,i$ (Blitzer writes $-1 - i\sqrt{3}$ for this reason).
+- **Mixing degree and radian mode.** $5(\cos 2 + i\sin 2)$ means $2$ radians; in degree mode you would get $4.997 + 0.174i$, a different number.
+[/box]
+
+Section 4. **Practice**
+
+Use $0 \le \theta < 2\pi$ (or $0° \le \theta < 360°$) for arguments.
+(a) Plot each number in the complex plane and find its absolute value: (i) $12 - 5i$ (ii) $-6 - 8i$ (iii) $2 + 7i$ (iv) $-9$
+(b) Write in trigonometric form with exact values: (i) $5 + 5i$ (ii) $\sqrt{3} - i$ (iii) $-4$ (iv) $2i$
+(c) Write in trigonometric form, giving $\theta$ in radians to three decimal places: (i) $-7 + 24i$ (ii) $3 - 2i$
+(d) Write in rectangular form: (i) $6(\cos 150° + i\sin 150°)$ (ii) $10\left(\cos\frac{4\pi}{3} + i\sin\frac{4\pi}{3}\right)$ (iii) $4(\cos 2.5 + i\sin 2.5)$, to three decimal places
+(e) A student wrote $-\sqrt{3} - i = 2\left(\cos\frac{\pi}{6} + i\sin\frac{\pi}{6}\right)$. Find the error and correct it.
+(f) Rewrite $-3(\cos 40° + i\sin 40°)$ in trigonometric form.
+(g) In an AC circuit the impedance is $Z = 6 - 8i$ ohms. Engineers describe it by its magnitude $|Z|$ and its phase angle $\theta$, measured from $-180°$ to $180°$. Find both, with $\theta$ to the nearest tenth of a degree, and write $Z$ in trigonometric form.
+(h) Describe, in words, the set of all complex numbers $z$ with (i) $|z| = 4$; (ii) argument $\frac{\pi}{3}$.
+
+Answer Key
+
+4. (a) (i) the point $(12, -5)$ in quadrant IV; $\sqrt{144 + 25} = 13$. (ii) $(-6, -8)$ in quadrant III; $\sqrt{36 + 64} = 10$. (iii) $(2, 7)$ in quadrant I; $\sqrt{4 + 49} = \sqrt{53}$. (iv) $(-9, 0)$ on the negative real axis; $9$.
+[graph]
+x: -10 to 13
+y: -9 to 8
+size: small
+xlabel: Re
+ylabel: Im
+point (12, -5) [label: i]
+point (-6, -8) [label: ii]
+point (2, 7) [label: iii]
+point (-9, 0) [label: iv]
+[/graph]
+  (b) (i) $r = \sqrt{50} = 5\sqrt{2}$, $\tan\theta = 1$ in quadrant I: $5\sqrt{2}\left(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4}\right)$. (ii) $r = \sqrt{3 + 1} = 2$, $\tan\theta = -\frac{1}{\sqrt{3}}$ in quadrant IV: $2\left(\cos\frac{11\pi}{6} + i\sin\frac{11\pi}{6}\right)$. (iii) negative real axis: $4(\cos\pi + i\sin\pi)$. (iv) positive imaginary axis: $2\left(\cos\frac{\pi}{2} + i\sin\frac{\pi}{2}\right)$.
+  (c) (i) $r = \sqrt{49 + 576} = 25$; $\tan^{-1}\frac{24}{-7} \approx -1.287$, but the number is in quadrant II, so $\theta \approx -1.287 + \pi \approx 1.855$. **Answer:** $25(\cos 1.855 + i\sin 1.855)$. (ii) $r = \sqrt{13} \approx 3.606$; $\tan^{-1}\left(-\frac{2}{3}\right) \approx -0.588$ is in quadrant IV, so add $2\pi$: $\theta \approx 5.695$. **Answer:** $\sqrt{13}(\cos 5.695 + i\sin 5.695)$.
+  (d) (i) $6\left(-\frac{\sqrt{3}}{2} + \frac{1}{2}i\right) = -3\sqrt{3} + 3i$. (ii) $10\left(-\frac{1}{2} - \frac{\sqrt{3}}{2}i\right) = -5 - 5\sqrt{3}\,i$. (iii) $4\cos 2.5 \approx -3.205$ and $4\sin 2.5 \approx 2.394$: $-3.205 + 2.394i$.
+  (e) The modulus $2$ is right, but $-\sqrt{3} - i$ is in quadrant III and $\frac{\pi}{6}$ points into quadrant I (that form equals $\sqrt{3} + i$). **Answer:** $-\sqrt{3} - i = 2\left(\cos\frac{7\pi}{6} + i\sin\frac{7\pi}{6}\right)$.
+  (f) $-(\cos 40° + i\sin 40°) = \cos 220° + i\sin 220°$, so the number is $3(\cos 220° + i\sin 220°)$. Check: both equal about $-2.298 - 1.928i$ ✓
+  (g) $|Z| = \sqrt{36 + 64} = 10$ ohms. $Z$ is in quadrant IV and $\tan^{-1}\left(-\frac{8}{6}\right) \approx -53.1°$, which is already in $(-180°, 180°]$. **Answer:** $|Z| = 10$ ohms, $\theta \approx -53.1°$, and $Z \approx 10(\cos(-53.1°) + i\sin(-53.1°))$ — the same as $10(\cos 306.9° + i\sin 306.9°)$.
+  (h) (i) every point $4$ units from the origin: the circle of radius $4$ centered at $0$. (ii) every nonzero number whose point lies on the terminal side of $\frac{\pi}{3}$: the ray from the origin (origin excluded) at $60°$ to the positive real axis, the numbers $r\left(\frac{1}{2} + \frac{\sqrt{3}}{2}i\right)$ with $r > 0$.

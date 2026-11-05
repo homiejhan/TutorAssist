@@ -1,0 +1,239 @@
+GE.5.5 — AAS and HL Congruence
+Geometry · Unit 5: Parallel and Perpendicular Lines · Jacobs-Geo Ch. 6 L. 6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.5.5, map: geometry, unit: 5, title: AAS and HL Congruence, sources: Jacobs-Geo Ch. 6 L. 6 (pp. 242–246), standards: TEKS G.6B, prereqs: GE.5.4; GE.3.5, next: A1.5.9, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**AAS** (angle-angle-side) names two angles of a triangle and a side opposite one of them — a side that is *not* between the two angles.
+In a right triangle the side opposite the right angle is the **hypotenuse** and the other two sides are the **legs**. **HL** (hypotenuse-leg) names the hypotenuse and one leg of a right triangle. (A Korean geometry book calls it **RHS**: right angle, hypotenuse, side.)
+The **five congruence tests** are SSS, SAS, ASA, AAS and HL. **SSA** and **AAA** are not tests.
+The **distance from a point to a line** is the length of the perpendicular segment from the point to the line (GE.4.2).
+[/box]
+
+[box: Key idea]
+Two new ways to prove triangles congruent. The first follows from the angle sum: if two angles of one triangle equal two angles of another, the third angles are equal too (Corollary 1 of Theorem 20) — so two angles and *any* corresponding side is really ASA: \\
+**Theorem 22. The AAS Theorem.** If two angles and the side opposite one of them in one triangle are equal to the corresponding parts of another triangle, the triangles are congruent.
+
+*Proof.* Given $\angle A = \angle D$, $\angle B = \angle E$ and $BC = EF$: then $\angle C = \angle F$ (Corollary 1), and $\triangle ABC \cong \triangle DEF$ by ASA ($\angle B$, $BC$, $\angle C$).
+
+The second is the one case where "two sides and a non-included angle" works — when the angle is a right angle: \\
+**Theorem 23. The HL Theorem.** If the hypotenuse and a leg of one right triangle are equal to the corresponding parts of another right triangle, the triangles are congruent.
+
+*Proof* (right angles at $C$ and $F$; $AB = DE$, $BC = EF$). Extend $AC$ past $C$ to $P$ with $PC = DF$ and draw $BP$. Then $\triangle PBC \cong \triangle DEF$ (SAS), so $PB = DE = AB$. In isosceles $\triangle ABP$, $\angle A = \angle P$ (Theorem 9). So $\triangle ABC \cong \triangle PBC$ (AAS), and $\triangle ABC \cong \triangle DEF$ (two triangles congruent to a third).
+
+**Choosing a test:** mark the equal parts (given, shared, vertical angles, right angles), then:
+(1) three sides — **SSS**;
+(2) two sides and the angle between them — **SAS**;
+(3) two angles and the side between them — **ASA**;
+(4) two angles and a side not between them — **AAS**;
+(5) right triangles with equal hypotenuses and one pair of equal legs — **HL**.
+If none fits (SSA in a triangle that is not right, or AAA), the facts do not prove congruence.
+[/box]
+
+Left: AAS — $\angle A = \angle D$, $\angle B = \angle E$, $BC = EF$. Middle: HL — hypotenuses $AB = DE$, legs $BC = EF$. Right: the proof of HL ($PC = DF$; $\triangle ABP$ is isosceles).
+
+[figure]
+size: 2in
+triangle ABC AB=5 angle A=48 angle B=64
+triangle DEF DE=5 angle D=48 angle E=64 at (7, 0)
+angle A [arcs: 1]
+angle D [arcs: 1]
+angle B [arcs: 2]
+angle E [arcs: 2]
+side BC [ticks: 1]
+side EF [ticks: 1]
+[/figure]
+
+[figure]
+size: 1.8in
+point C (0, 0)
+point B (0, 4)
+point A (3, 0)
+point F (8, 0)
+point E (8, 4)
+point D (5, 0)
+polygon ABC
+polygon DEF
+right angle ACB
+right angle DFE
+side AB [ticks: 1]
+side DE [ticks: 1]
+side BC [ticks: 2]
+side EF [ticks: 2]
+[/figure]
+
+[figure]
+size: 1.4in
+point A (-3, 0)
+point C (0, 0)
+point P (3, 0)
+point B (0, 4)
+polygon ABC
+segment C P [red]
+segment B P [red]
+right angle ACB
+side AB [ticks: 1]
+side PB [ticks: 1, red]
+angle BAC [arcs: 1]
+angle BPC [arcs: 1, red]
+[/figure]
+
+[box gray: Connections]
+Builds on GE.5.4 The Triangle Angle Sum Theorem (Corollary 1 makes AAS work) and GE.3.5 SSS Congruence. Leads to A1.5.9 Slopes of Parallel and Perpendicular Lines, GE.6.4 Rectangles, Rhombuses, and Squares, GE.12.3 Angle Bisectors and the Incenter (points equidistant from the sides of an angle) and GE.10.1 Similarity in Right Triangles.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (choosing the test).** For each set of equal parts in $\triangle ABC$ and $\triangle DEF$, name the test.
+
+| Equal parts | What the side is | Test |
+|:------------|:-----------------|:----:|
+| $\angle A = \angle D$, $\angle B = \angle E$, $AB = DE$ | between the two angles | ASA |
+| $\angle A = \angle D$, $\angle B = \angle E$, $BC = EF$ | opposite $\angle A$ and $\angle D$ | AAS |
+| $\angle C = \angle F = 90°$, $AB = DE$, $AC = DF$ | hypotenuse and a leg | HL |
+| $AB = DE$, $BC = EF$, $\angle A = \angle D$ ($\angle C$, $\angle F$ not right) | two sides, angle not between | none (SSA) |
+
+- **Method:** for AAS check that the side does not join the two angles' vertices; for HL check both triangles are right and the side pair includes the hypotenuses.
+- **Check row 2:** $BC$ joins $B$ and $C$, so it is not between $\angle A$ and $\angle B$; it is opposite $\angle A$ ✓.
+
+**Example B (an AAS proof).** Given: $AC$ bisects $\angle BAD$ and $\angle B = \angle D$. Prove: $AB = AD$.
+
+[figure]
+size: 1.7in
+point A (0, 0)
+point C (7, 0)
+point B from A 4.5 at 35
+point D from A 4.5 at -35
+polygon ABCD
+segment A C
+angle BAC [arcs: 1]
+angle DAC [arcs: 1]
+angle ABC [arcs: 2]
+angle ADC [arcs: 2]
+[/figure]
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $\angle BAC = \angle DAC$. | If an angle is bisected, it is divided into two equal angles. |
+| 2. $\angle B = \angle D$. | Given. |
+| 3. $AC = AC$. | Reflexive. |
+| 4. $\triangle ABC \cong \triangle ADC$. | AAS ($AC$ is opposite $\angle B$ and $\angle D$). |
+| 5. $AB = AD$. | Corresponding parts of congruent triangles are equal. |
+
+- **Check:** $AC$ is not between $\angle BAC$ and $\angle B$ (the side between them is $AB$), so the test is AAS, not ASA ✓.
+
+**Example C (an HL proof with a shared leg).** Given: $PQ \perp QS$, $RS \perp QS$ and $PS = RQ$. Prove: $PQ = RS$.
+
+[figure]
+size: 1.7in
+point Q (0, 0)
+point S (6, 0)
+point P (0, 3.5)
+point R (6, 3.5)
+segment Q S
+segment P Q
+segment R S
+segment P S
+segment R Q
+right angle PQS
+right angle RSQ
+side PS [ticks: 1]
+side RQ [ticks: 1]
+[/figure]
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $\angle PQS$ and $\angle RSQ$ are right angles. | Perpendicular lines form right angles. |
+| 2. $\triangle PQS$ and $\triangle RSQ$ are right triangles. | Definition of a right triangle. |
+| 3. $PS = RQ$. | Given (the hypotenuses). |
+| 4. $QS = SQ$. | Reflexive (a shared leg). |
+| 5. $\triangle PQS \cong \triangle RSQ$. | HL. |
+| 6. $PQ = RS$. | Corresponding parts of congruent triangles are equal. |
+
+- **Check:** $PS$ is opposite the right angle at $Q$ and $RQ$ is opposite the right angle at $S$, so both are hypotenuses ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Calling AAS "ASA" (or the reverse).** Look at the side: between the two angles is ASA, not between them is AAS. Both work, but the name must match the picture.
+- **Using a non-corresponding side in AAS.** The equal sides must be opposite *equal* angles: $BC$ (opposite $\angle A$) must pair with $EF$ (opposite $\angle D$), not with $DF$.
+- **Using HL without right triangles or without the hypotenuses.** HL needs two right angles and the two hypotenuses equal; two equal legs and a right angle is SAS.
+- **Believing SSA in general.** HL is the special SSA that works because the angle is right. For any other angle, SSA can give two different triangles.
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(d), name the test (SSS, SAS, ASA, AAS, HL) that proves the triangles congruent, or say none.
+(a) $\angle P = \angle X$, $\angle Q = \angle Y$, $PR = XZ$.
+(b) $\angle B = \angle E = 90°$, $AB = DE$, $AC = DF$.
+(c) $\angle C = \angle F = 90°$, $AB = DE$ (hypotenuses), $\angle A = \angle D$.
+(d) $PQ = XY$, $PR = XZ$, $\angle R = \angle Z = 50°$.
+(e) Given: $AE$ and $BD$ intersect at $C$, $\angle A = \angle E$ and $AB = ED$. Prove: $AC = EC$.
+[space 0.05in]
+[figure]
+size: 1.7in
+point C (0, 0)
+point A from C 3.5 at 200
+point E from C 3.5 at 20
+point B from C 2.6 at 120
+point D from C 2.6 at 300
+segment A E
+segment B D
+segment A B
+segment E D
+angle CAB [arcs: 1]
+angle CED [arcs: 1]
+side AB [ticks: 1]
+side ED [ticks: 1]
+[/figure]
+(f) Given: in $\triangle ABC$, $AB = AC$ and $AD \perp BC$ at $D$. Prove: $BD = CD$.
+(g) Two equal ladders lean from opposite sides against a vertical pole $TP$ and touch it at the same point $T$. Their feet $A$ and $B$ are on level ground. Prove that the feet are the same distance from the pole ($PA = PB$).
+[space 0.05in]
+[figure]
+size: 1.5in
+point A (-3, 0)
+point P (0, 0)
+point B (3, 0)
+point T (0, 5)
+segment A B
+segment T P [thick]
+segment T A
+segment T B
+right angle TPA
+right angle TPB
+side TA [ticks: 1]
+side TB [ticks: 1]
+[/figure]
+(h) Point $P$ is inside $\angle ABC$, with $PD \perp BA$ at $D$, $PE \perp BC$ at $E$, and $PD = PE$. Prove that $BP$ bisects $\angle ABC$.
+[space 0.05in]
+[figure]
+size: 1.6in
+point B (0, 0)
+point C (6, 0)
+point A (3, 5.1962)
+point P (3.4641, 2)
+point E (3.4641, 0)
+point D (1.7321, 3)
+segment B C
+segment B A
+segment B P
+segment P D
+segment P E
+right angle PEB
+right angle PDB
+side PD [ticks: 1]
+side PE [ticks: 1]
+[/figure]
+
+Answer Key
+
+4. (a) $PR$ is opposite $\angle Q$ and $XZ$ is opposite $\angle Y$ — a side not between the two angles. **Answer:** AAS.
+  (b) The right angles are at $B$ and $E$, so $AC$ and $DF$ (opposite them) are the hypotenuses and $AB$, $DE$ are legs: equal hypotenuses and one pair of equal legs. **Answer:** HL.
+  (c) Two angles ($90°$ and $\angle A$) and a side opposite one of them (the hypotenuse is opposite the right angle). **Answer:** AAS.
+  (d) $PQ$ and $PR$ meet at $P$, so $\angle R$ is not the angle between them: two sides and a non-included angle, and no right angle is given. **Answer:** none (SSA).
+  (e) 1. $\angle A = \angle E$ (Given). 2. $\angle ACB = \angle ECD$ (Vertical angles are equal). 3. $AB = ED$ (Given; $AB$ is opposite $\angle ACB$ and $ED$ is opposite $\angle ECD$). 4. $\triangle ABC \cong \triangle EDC$ (AAS). 5. $AC = EC$ (Corresponding parts of congruent triangles are equal).
+  (f) 1. $\angle ADB$ and $\angle ADC$ are right angles (Perpendicular lines form right angles), so $\triangle ADB$ and $\triangle ADC$ are right triangles. 2. $AB = AC$ (Given; the hypotenuses). 3. $AD = AD$ (Reflexive; a shared leg). 4. $\triangle ADB \cong \triangle ADC$ (HL). 5. $BD = CD$ (Corresponding parts of congruent triangles are equal).
+  (g) 1. $\angle TPA$ and $\angle TPB$ are right angles (the pole is perpendicular to the ground). 2. $TA = TB$ (the ladders are equal; the hypotenuses). 3. $TP = TP$ (Reflexive). 4. $\triangle TPA \cong \triangle TPB$ (HL). 5. $PA = PB$ (Corresponding parts of congruent triangles are equal).
+  (h) 1. $\angle PDB$ and $\angle PEB$ are right angles (Perpendicular lines form right angles). 2. $BP = BP$ (Reflexive; the common hypotenuse). 3. $PD = PE$ (Given; legs). 4. $\triangle BDP \cong \triangle BEP$ (HL). 5. $\angle DBP = \angle EBP$ (Corresponding parts of congruent triangles are equal), so $BP$ bisects $\angle ABC$.

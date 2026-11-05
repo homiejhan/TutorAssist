@@ -1,0 +1,202 @@
+GE.11.3 — Central Angles and Arcs
+Geometry · Unit 11: Circles · Jacobs-Geo Ch. 12 L. 3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.11.3, map: geometry, unit: 11, title: Central Angles and Arcs, sources: Jacobs-Geo Ch. 12 L. 3 (pp. 497–499: definitions; Postulate 10; Theorems 61–62), standards: SAT S19 Circles; TEKS G.12A; CCSS G-C.2, prereqs: GE.11.1, next: GE.11.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Definition.** A **central angle** of a circle is an angle whose vertex is the center of the circle.
+
+Two points $A$ and $B$ of a circle cut it into two **arcs**. The **minor arc** is the smaller one; it lies inside $\angle AOB$ and is named by its two endpoints, $\overset{\frown}{AB}$. The **major arc** is the larger one; it is named with three letters, the middle letter a third point on it: $\overset{\frown}{ACB}$. If $A$ and $B$ are the endpoints of a diameter, each arc is a **semicircle**, also named with three letters.
+
+**Definition.** A **reflex angle** is an angle whose measure is more than $180°$. The central angle that goes with a major arc is a reflex angle.
+
+**Definition.** The **degree measure of an arc** is the measure of its central angle. It is written $m\overset{\frown}{AB}$. Arcs with equal measures (in the same circle) are called **equal arcs**.
+[/box]
+
+[box: Key idea]
+Angles are measured by dividing a circle into $360$ equal parts, so arcs are measured the same way: an arc gets the degree measure of the central angle that cuts it off. So
+$$m\overset{\frown}{AB} = \angle AOB, \qquad m\overset{\frown}{ACB} = 360° - m\overset{\frown}{AB}, \qquad \text{a semicircle} = 180°$$
+
+**Postulate 10 (The Arc Addition Postulate).** If $C$ is on $\overset{\frown}{AB}$, then $m\overset{\frown}{AC} + m\overset{\frown}{CB} = m\overset{\frown}{ACB}$.
+
+In words: arcs that sit end to end add, just as adjacent angles do. The arcs (and the central angles) all the way around a circle add to $360°$.
+
+**Theorem 61.** In a circle, equal chords have equal arcs.
+
+*Why:* if $AB = CD$, draw radii $OA$, $OB$, $OC$, $OD$. Then $\triangle AOB \cong \triangle COD$ by SSS (radii are equal), so $\angle AOB = \angle COD$ and therefore $m\overset{\frown}{AB} = m\overset{\frown}{CD}$.
+
+**Theorem 62.** In a circle, equal arcs have equal chords.
+
+*Why:* equal arcs mean equal central angles, so $\triangle AOB \cong \triangle COD$ by SAS, and $AB = CD$.
+
+So in one circle, three things go together: **equal central angles, equal arcs and equal chords** — if one pair is equal, so are the other two.
+
+To find an arc:
+(1) Find its central angle. A minor arc equals its central angle; a major arc is $360°$ minus the minor arc with the same endpoints.
+(2) Split or combine arcs with the Arc Addition Postulate; arcs around a whole circle add to $360°$, around a semicircle to $180°$.
+(3) Use equal chords $\leftrightarrow$ equal arcs to turn a length fact into an angle fact (or back).
+[/box]
+
+[figure]
+size: small
+circle O radius 3
+point A from O 3 at 30
+point B from O 3 at 150
+point C from O 3 at 270
+arc O radius 3 from 30 to 150 [red, thick]
+segment O A
+segment O B
+angle AOB 120°
+[/figure]
+
+[figure]
+size: small
+circle O radius 3
+point A from O 3 at 0
+point B from O 3 at 100
+point C from O 3 at 210
+segment O A
+segment O B
+segment O C
+text (2.314, 2.758) $100°$
+text (-3.353, 1.564) $110°$
+text (0.932, -3.477) $150°$
+[/figure]
+
+[figure]
+size: small
+circle O radius 3
+point A from O 3 at 20
+point B from O 3 at 95
+point C from O 3 at 160
+point D from O 3 at 235
+segment O A
+segment O B
+segment O C
+segment O D
+side AB [ticks: 1]
+side CD [ticks: 1]
+angle AOB [arcs: 1]
+angle COD [arcs: 1]
+[/figure]
+
+Left: central $\angle AOB = 120°$ cuts off minor arc $\overset{\frown}{AB}$ (red) of $120°$; major arc $\overset{\frown}{ACB}$ is $240°$. Middle: Arc Addition — $m\overset{\frown}{ABC} = 100° + 110° = 210°$, and the three arcs add to $360°$. Right: Theorems 61 and 62 — equal chords, equal central angles, equal arcs.
+
+[box gold: Arc measure is not arc length]
+$m\overset{\frown}{AB}$ is in degrees and depends only on the angle. A $60°$ arc of a small circle and a $60°$ arc of a large circle have equal *measures* but different *lengths* (GE.13.3). Theorems 61 and 62 are about one circle.
+[/box]
+
+[box gray: Connections]
+Builds on GE.11.1 Circles, Radii, and Chords.
+
+Leads to GE.11.4 Inscribed Angles, which are measured by half their arcs, GE.11.5 Secant and Tangent Angles, and GE.13.3 Circumference and Arc Length and GE.13.4 Areas of Circles and Sectors, which turn arc measures into lengths and areas.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (naming and measuring arcs).** In circle $O$, $\overline{AC}$ is a diameter, $\angle AOB = 64°$ and $\angle COD = 50°$, with $B$ and $D$ on opposite sides of $\overline{AC}$. Find $m\overset{\frown}{AB}$, $m\overset{\frown}{BC}$, $m\overset{\frown}{AD}$, $m\overset{\frown}{ABC}$ and $m\overset{\frown}{ADB}$.
+
+[figure]
+size: small
+circle O radius 3
+point A from O 3 at 180
+point C from O 3 at 0
+point B from O 3 at 116
+point D from O 3 at 310
+segment A C
+segment O B
+segment O D
+angle AOB 64°
+angle COD 50°
+[/figure]
+
+- **Minor arcs = central angles:** $m\overset{\frown}{AB} = 64°$ and $m\overset{\frown}{CD} = 50°$.
+- **Semicircles are $180°$:** $\overset{\frown}{ABC}$ is a semicircle, so $m\overset{\frown}{ABC} = 180°$ and $m\overset{\frown}{BC} = 180° - 64° = 116°$. Likewise $m\overset{\frown}{AD} = 180° - 50° = 130°$.
+- **Major arc:** $\overset{\frown}{ADB}$ has the same endpoints as minor arc $\overset{\frown}{AB}$, so $m\overset{\frown}{ADB} = 360° - 64° = 296°$.
+- **Check (Arc Addition):** $m\overset{\frown}{AD} + m\overset{\frown}{DC} + m\overset{\frown}{CB} = 130° + 50° + 116° = 296°$ ✓.
+
+**Example B (arc addition with algebra).** Three radii divide circle $O$ into arcs whose central angles are $\angle AOB = (3x + 10)°$, $\angle BOC = (2x)°$ and $\angle COA = (5x - 20)°$. Find each arc.
+
+[figure]
+size: 2.5in
+circle O radius 3
+point A from O 3 at 0
+point B from O 3 at 121
+point C from O 3 at 195
+segment O A
+segment O B
+segment O C
+angle AOB $(3x + 10)°$ [noarc]
+angle BOC $(2x)°$ [noarc]
+angle COA $(5x - 20)°$ [noarc]
+[/figure]
+
+- **The whole circle is $360°$:** $(3x + 10) + 2x + (5x - 20) = 360$, so $10x - 10 = 360$ and $x = 37$.
+- **Arcs:** $m\overset{\frown}{AB} = 121°$, $m\overset{\frown}{BC} = 74°$, $m\overset{\frown}{CA} = 165°$.
+- **Check:** $121 + 74 + 165 = 360$ ✓.
+
+**Example C (equal chords, equal arcs).** In circle $O$, chords $\overline{AB}$ and $\overline{CD}$ are equal, $m\overset{\frown}{AB} = (4y - 6)°$ and $m\overset{\frown}{CD} = (2y + 40)°$. Find $y$ and the arcs. If $AB = 9$ cm, how long is $CD$?
+- **Theorem 61:** equal chords have equal arcs, so $4y - 6 = 2y + 40$, $2y = 46$ and $y = 23$.
+- **Arcs:** $m\overset{\frown}{AB} = m\overset{\frown}{CD} = 4(23) - 6 = 86°$.
+- **Chord:** $CD = AB = 9$ cm (given equal).
+- **Check:** $2(23) + 40 = 86$ ✓.
+
+**Example D (application: a circle graph).** In a survey of $240$ students, $54$ chose soccer, $90$ chose basketball and the rest chose other sports. In a circle graph, what central angle does each group get?
+
+[figure]
+size: small
+sector O radius 3 from 0 to 81 [blue, fill]
+sector O radius 3 from 81 to 216 [orange, fill]
+sector O radius 3 from 216 to 360 [green, fill]
+text (1.369, 1.169) soccer
+text (-1.535, 0.94) basketball
+text (0.556, -1.712) other
+[/figure]
+
+- **Fraction of $360°$:** soccer $\frac{54}{240} \cdot 360° = 81°$; basketball $\frac{90}{240} \cdot 360° = 135°$.
+- **The rest:** $240 - 54 - 90 = 96$ students, $\frac{96}{240} \cdot 360° = 144°$.
+- **Check:** $81° + 135° + 144° = 360°$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Naming a major arc with two letters.** $\overset{\frown}{AB}$ always means the minor arc. The major arc needs a third letter: $\overset{\frown}{ADB}$.
+- **Giving a major arc the central angle's measure.** The major arc is $360°$ minus the minor arc, not the minor arc itself.
+- **Adding arcs that overlap or do not touch.** Arc Addition works only for arcs that share one endpoint and no other points.
+- **Using Theorems 61–62 across two circles.** Equal arcs in circles of different sizes have different chords; the theorems are for one circle (or equal circles).
+- **Confusing degrees with length.** An arc's measure is in degrees; its length is in units of distance.
+[/box]
+
+Section 4. **Practice**
+
+(a) In circle $O$, $\overline{PR}$ is a diameter and $\angle POQ = 72°$. Name a minor arc, a major arc and a semicircle with endpoint $Q$ or $P$, and give each measure.
+[figure]
+size: small
+circle O radius 3
+point P from O 3 at 180
+point R from O 3 at 0
+point Q from O 3 at 108
+segment P R
+segment O Q
+angle POQ 72°
+[/figure]
+(b) $m\overset{\frown}{AB} = 47°$. Find the measure of the major arc $\overset{\frown}{ACB}$.
+(c) Point $B$ is on $\overset{\frown}{AC}$, $m\overset{\frown}{AB} = 58°$ and $m\overset{\frown}{ABC} = 141°$. Find $m\overset{\frown}{BC}$.
+(d) Three central angles that fill a circle measure $(x + 20)°$, $(2x)°$ and $(3x + 40)°$. Find each angle. Which arc is a major arc?
+(e) In circle $O$, $m\overset{\frown}{AB} = m\overset{\frown}{CD} = 75°$, $AB = 3z - 2$ and $CD = z + 12$. Find $z$ and $AB$.
+(f) Five points divide a circle into five equal arcs. Find the measure of each arc, and of the minor arc from the first point to the third.
+(g) A circle has radius $10$. Find the length of the chord cut off by a central angle of $60°$, and by a central angle of $90°$.
+(h) In a survey of $300$ people, $105$ prefer the beach and $75$ prefer the mountains. Find the central angle for each group in a circle graph, and for everyone else.
+
+Answer Key
+
+4. (a) Minor arc $\overset{\frown}{PQ}$: $72°$. Major arc $\overset{\frown}{PRQ}$: $360° - 72° = 288°$. Semicircle $\overset{\frown}{PQR}$: $180°$. (Also minor arc $\overset{\frown}{QR}$: $180° - 72° = 108°$.)
+  (b) $360° - 47° = 313°$.
+  (c) Arc Addition: $58° + m\overset{\frown}{BC} = 141°$, so $m\overset{\frown}{BC} = 83°$.
+  (d) $(x + 20) + 2x + (3x + 40) = 360$, so $6x + 60 = 360$ and $x = 50$. The angles are $70°$, $100°$ and $190°$. The $190°$ arc is a major arc (its central angle is a reflex angle).
+  (e) Theorem 62: equal arcs have equal chords, so $3z - 2 = z + 12$, $z = 7$ and $AB = 19$.
+  (f) Each arc is $\frac{360°}{5} = 72°$. From the first point to the third is two arcs: $144°$.
+  (g) A $60°$ central angle makes an isosceles triangle with two $10$-unit radii and a $60°$ vertex angle, so it is equilateral: chord $= 10$. A $90°$ central angle makes an isosceles right triangle: chord $= 10\sqrt{2} \approx 14.1$.
+  (h) Beach: $\frac{105}{300} \cdot 360° = 126°$. Mountains: $\frac{75}{300} \cdot 360° = 90°$. Everyone else: $120$ people, $\frac{120}{300} \cdot 360° = 144°$. Check: $126 + 90 + 144 = 360$ ✓.

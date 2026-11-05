@@ -1,0 +1,128 @@
+PC.3.8 — Logistic Functions and Models
+Precalculus · Unit 3: Exponential and Logarithmic Functions · Larson-PWL §3.5 · Blitzer-PC §3.5 · Stewart-PC §4.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.3.8, map: precalculus, unit: 3, title: Logistic Functions and Models, sources: Larson-PWL §3.5 (p. 52; logistic and sigmoidal curve — outline only); Larson-PWL §3.6 (p. 54; logistic models from data — outline only); Blitzer-PC §3.5 (pp. 497–498; logistic growth model and Example 3); Stewart-PC §4.6 (pp. 383–384; logistic growth and Example 6), standards: —, prereqs: PC.3.3; A2.6.2, next: PC.4.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Nothing grows exponentially forever: food, space or the number of people who can catch a cold runs out. The **logistic growth model** (Blitzer) describes growth that starts out exponential and then levels off:
+  $$f(t) = \frac{c}{1 + a e^{-bt}}, \qquad a > 0,\ b > 0,\ c > 0.$$
+
+$c$ is the **limiting size** (Blitzer) or **carrying capacity** (Stewart, who writes the model $n(t) = \frac{M}{1 + Ae^{-rt}}$ with $M$ the carrying capacity and $r$ the **initial relative growth rate**). The graph is an **S-shaped** (Larson: **sigmoidal**) **logistic curve**.
+
+A graph is **concave up** where it bends upward (its rate of change is increasing) and **concave down** where it bends downward. An **inflection point** is a point where the concavity changes; for a logistic curve it is where the growth is fastest.
+
+**Logistic regression** is a calculator's fit of $y = \frac{c}{1 + ae^{-bx}}$ to data.
+[/box]
+
+[box: Key idea]
+Read each constant from what happens at the ends and at the start.
+
+**Long run.** As $t$ grows, $e^{-bt} \to 0$, so $f(t) \to \frac{c}{1 + 0} = c$: the line $y = c$ is a **horizontal asymptote**, and since the denominator is always more than $1$, $f(t) < c$ — as Blitzer puts it, the value "can never exceed $c$". Far to the left, $ae^{-bt}$ grows without bound and $f(t) \to 0$: $y = 0$ is the other asymptote.
+
+**Start.** $f(0) = \frac{c}{1 + a}$. Solving for $a$ gives Stewart's
+  $$a = \frac{c - f(0)}{f(0)}.$$
+
+**Fastest growth.** The curve is steepest at half the capacity. $f(t) = \frac{c}{2}$ when $ae^{-bt} = 1$, so the **inflection point** is
+  $$\left(\frac{\ln a}{b},\ \frac{c}{2}\right).$$
+
+Before it the curve is concave up (growth speeding up); after it, concave down (growth slowing as $f$ nears $c$). The curve is symmetric about this point.
+
+**Early on** ($ae^{-bt}$ much larger than $1$) the model behaves like the exponential $\frac{c}{a}e^{bt}$: $b$ is the early, nearly exponential growth rate.
+
+**To build a model** from a capacity, a starting value and one more data point:
+(1) $c$ = the capacity (or the limiting value the data level off at).
+(2) $a = \frac{c - f(0)}{f(0)}$.
+(3) Substitute the other point $(t_1, y_1)$, solve $\frac{c}{y_1} - 1 = ae^{-bt_1}$ for $e^{-bt_1}$, and take $\ln$ to get $b$.
+
+**To find when** $f(t) = y_0$: $\frac{c}{y_0} - 1 = ae^{-bt}$, so $t = -\frac{1}{b}\ln\left(\frac{c/y_0 - 1}{a}\right)$.
+[/box]
+
+[box gold: Half the capacity, not half the time]
+The inflection point is where $f = \frac{c}{2}$, at $t = \frac{\ln a}{b}$ — not halfway to some end time, and not where the curve "looks" flattest. The logistic differential equation behind the model is calculus; here you only read and use the formula.
+[/box]
+
+[box gray: Connections]
+Builds on PC.3.3 Exponential Models from Data (the early part of the curve) and A2.6.2 The Natural Base $e$. Leads to PC.4.1 Periodic Phenomena (the next kind of model) and to Calculus, where the logistic differential equation explains the S-shape and why the fastest growth is at $\frac{c}{2}$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (reading a model).** The number of fish in a stocked pond is modeled by $P(t) = \dfrac{1200}{1 + 39e^{-0.6t}}$, $t$ in months. Find the carrying capacity, the initial number, the inflection point, and when the population reaches $1000$.
+- **Capacity:** $c = 1200$ fish; the population approaches but never reaches it.
+- **Initial value:** $P(0) = \frac{1200}{1 + 39} = 30$ fish.
+- **Inflection point:** $t = \frac{\ln 39}{0.6} \approx 6.11$ months, where $P = 600$. Growth is fastest then — about the sixth month — and slows afterward.
+- **When $P = 1000$:** $\frac{1200}{1000} - 1 = 39e^{-0.6t}$, so $e^{-0.6t} = \frac{0.2}{39}$ and $t = \frac{\ln 195}{0.6} \approx 8.79$ months.
+- **Check:** $P(8.79) = \frac{1200}{1 + 39e^{-5.274}} \approx \frac{1200}{1.200} \approx 1000$ ✓
+
+The graph shows $P$ (navy), its asymptote $y = 1200$, the inflection point $(6.11, 600)$, and the exponential $30e^{0.6t}$ (gray) that matches $P$ early on and then races past it.
+
+[graph]
+x: 0 to 14
+y: 0 to 1400
+xstep: 1
+ystep: 200
+xlabel: t
+y = 1200/(1 + 39exp(-0.6x)) [navy, label: $P$]
+y = 1200 [red, dashed]
+y = 30exp(0.6x) [gray, dashed]
+point (6.11, 600)
+[/graph]
+
+**Example B (building a model from three facts).** A wildlife reserve can support $5000$ deer. It was stocked with $200$, and $3$ years later there were $800$. Find a logistic model and the time of fastest growth.
+- **Capacity:** $c = 5000$.
+- **Find $a$:** $a = \frac{5000 - 200}{200} = 24$, so $N(t) = \dfrac{5000}{1 + 24e^{-bt}}$.
+- **Find $b$ from $(3, 800)$:** $\frac{5000}{800} - 1 = 24e^{-3b}$, so $5.25 = 24e^{-3b}$, $e^{-3b} = 0.21875$, and $b = -\frac{\ln 0.21875}{3} \approx 0.5066$.
+- **Fastest growth:** $t = \frac{\ln 24}{0.5066} \approx 6.27$ years, when $N = 2500$.
+- **Check:** $N(3) = \frac{5000}{1 + 24e^{-1.5198}} \approx \frac{5000}{6.25} = 800$ ✓
+
+**Example C (logistic regression).** The table gives the number of homes (thousands) in a region with a new kind of internet service, $t$ months after launch. Fit a logistic model, interpret $c$, find the inflection point and predict $t = 14$.
+
+| $t$ (months) | $0$ | $2$ | $4$ | $6$ | $8$ | $10$ | $12$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| homes (thousands) | $2.1$ | $5.0$ | $11.8$ | $22.5$ | $33.0$ | $39.6$ | $42.8$ |
+
+- **Regression:** logistic regression gives $c \approx 44.7$, $a \approx 21.8$, $b \approx 0.515$: $y \approx \dfrac{44.7}{1 + 21.8e^{-0.515t}}$.
+- **Interpret $c$:** the service levels off at about $44{,}700$ homes — the market's limiting size.
+- **Inflection point:** $t = \frac{\ln 21.77}{0.5148} \approx 5.98$ months, at $y \approx 22.3$ thousand: sign-ups were fastest around month $6$.
+- **Predict:** $y(14) \approx 44.0$ thousand homes — close to, and below, the capacity.
+- **Check:** the model reproduces the table: $y(8) \approx 33.0$ and $y(12) \approx 42.75$ versus $33.0$ and $42.8$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Taking $c$ as the starting value.** The numerator is the *limiting* size. The starting value is $\frac{c}{1 + a}$: $30$, not $1200$, in Example A.
+- **Using $\frac{c}{a}$ or $a$ as the initial value.** $f(0) = \frac{c}{1 + a}$; and $a$ itself is $\frac{c - f(0)}{f(0)}$, the ratio of "room left" to the starting amount.
+- **Putting the inflection point at the wrong height.** Fastest growth happens at $y = \frac{c}{2}$; its time is $\frac{\ln a}{b}$, not $\frac{a}{b}$ and not $\frac{c}{2b}$.
+- **Solving with the denominator still in place.** To solve $\frac{c}{1 + ae^{-bt}} = y_0$, first get $1 + ae^{-bt} = \frac{c}{y_0}$; you cannot take $\ln$ of the fraction term by term.
+- **Predicting past the capacity.** No logistic model ever outputs more than $c$; if your answer does, recheck the algebra.
+[/box]
+
+Section 4. **Practice**
+
+Round times to the nearest hundredth and populations to the nearest whole number.
+(a) For $f(t) = \dfrac{800}{1 + 15e^{-0.4t}}$, find the carrying capacity, the initial value, and $f(5)$.
+(b) Find the inflection point of the function in (a). On which interval of $t \ge 0$ is the graph concave up?
+(c) When does the function in (a) reach $600$?
+(d) A population has carrying capacity $2000$, starts at $50$, and is $400$ after $4$ years. Find a logistic model $P(t) = \dfrac{c}{1 + ae^{-bt}}$.
+(e) A rumor spreads through a school of $1500$ students according to $N(t) = \dfrac{1500}{1 + 299e^{-0.9t}}$, $t$ in days. How many students started the rumor? When are new students hearing it fastest, and how many know it then? Interpret $1500$.
+(f) For $g(t) = \dfrac{90}{1 + 8e^{-0.5t}}$: give both horizontal asymptotes, explain why $g(t) < 90$ for every $t$, and find where the graph changes from concave up to concave down.
+(g) The table gives the number of plants (out of a greenhouse's crop) showing a leaf blight $t$ weeks after it was first noticed. Use logistic regression to find a model, interpret $c$, give the week of fastest spread, and predict $t = 10$.
+
+| $t$ (weeks) | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| plants | $12$ | $21$ | $38$ | $62$ | $95$ | $124$ | $146$ | $160$ | $167$ |
+
+(h) Stewart writes the logistic model as $n(t) = \dfrac{M}{1 + Ae^{-rt}}$ with $A = \frac{M - n_0}{n_0}$. A lake can support $10{,}000$ fish; $400$ are released, and the initial relative growth rate is $r = 0.3$ per year. Write the model and find $n(10)$.
+
+Answer Key
+
+4. (a) Capacity $800$. $f(0) = \frac{800}{1 + 15} = 50$. $f(5) = \frac{800}{1 + 15e^{-2}} \approx \frac{800}{3.030} \approx 264$. **Answer:** $800$; $50$; about $264$
+  (b) $t = \frac{\ln 15}{0.4} \approx 6.77$, where $f = 400$: inflection point $(6.77, 400)$. Concave up for $0 \le t < 6.77$ (and concave down after).
+  (c) $\frac{800}{600} - 1 = 15e^{-0.4t}$, so $e^{-0.4t} = \frac{1/3}{15} = \frac{1}{45}$ and $t = \frac{\ln 45}{0.4} \approx 9.52$. **Answer:** $t \approx 9.52$
+  (d) $c = 2000$; $a = \frac{2000 - 50}{50} = 39$. From $(4, 400)$: $\frac{2000}{400} - 1 = 4 = 39e^{-4b}$, so $e^{-4b} = \frac{4}{39}$, $b = \frac{1}{4}\ln\frac{39}{4} \approx 0.5693$. **Answer:** $P(t) = \dfrac{2000}{1 + 39e^{-0.5693t}}$. Check: $P(4) = \frac{2000}{1 + 39(4/39)} = \frac{2000}{5} = 400$ ✓
+  (e) $N(0) = \frac{1500}{300} = 5$ students. Fastest spread at the inflection point: $t = \frac{\ln 299}{0.9} \approx 6.33$ days, when $\frac{1500}{2} = 750$ students know. $1500$ is the limiting size: in the long run (almost) every student in the school hears the rumor, and no more than $1500$ can. **Answer:** $5$; day $6.33$; $750$ students
+  (f) Asymptotes $y = 0$ (as $t \to -\infty$) and $y = 90$ (as $t \to \infty$). Since $8e^{-0.5t} > 0$, the denominator $1 + 8e^{-0.5t}$ is greater than $1$, so $g(t) < 90$. Inflection at $t = \frac{\ln 8}{0.5} \approx 4.16$, $g = 45$: concave up before, concave down after. **Answer:** $y = 0$ and $y = 90$; inflection point $(4.16, 45)$
+  (g) Logistic regression gives $c \approx 176$, $a \approx 15.3$, $b \approx 0.720$: $y \approx \dfrac{176}{1 + 15.3e^{-0.720t}}$. $c$: the blight levels off at about $176$ plants. Fastest spread at $t = \frac{\ln 15.34}{0.7204} \approx 3.79$ weeks (about week $4$), at $y \approx 88$. $y(10) \approx 174$ plants. Check: the model gives $y(4) \approx 94.4$ and $y(8) \approx 167.5$ versus $95$ and $167$ ✓ **Answer:** $y \approx \dfrac{176}{1 + 15.3e^{-0.720t}}$; capacity $\approx 176$; week $3.79$; about $174$
+  (h) $A = \frac{10000 - 400}{400} = 24$, so $n(t) = \dfrac{10000}{1 + 24e^{-0.3t}}$. $n(10) = \frac{10000}{1 + 24e^{-3}} \approx \frac{10000}{2.195} \approx 4556$ fish. **Answer:** $n(t) = \dfrac{10000}{1 + 24e^{-0.3t}}$; about $4556$ fish

@@ -1,0 +1,113 @@
+CA.5.3 — Increasing and Decreasing Functions
+Calculus AB · Unit 5: Analytical Applications of Differentiation · Demana-Calc §5.2 · Stewart-ET §4.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.5.3, map: calculus-ab, unit: 5, title: Increasing and Decreasing Functions, sources: Demana-Calc §5.2 (pp. 202–203 Corollary 1 and Examples 5–6); Stewart-ET §4.3 (pp. 296–298 Increasing/Decreasing Test), standards: AP Calculus AB 5.3, prereqs: CA.5.2; CA.5.1, next: CA.5.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Let $f$ be defined on an interval $I$, and let $x_1$ and $x_2$ be any two points of $I$. $f$ **increases** on $I$ if $x_1 < x_2$ always gives $f(x_1) < f(x_2)$, and **decreases** on $I$ if $x_1 < x_2$ always gives $f(x_1) > f(x_2)$ (Demana's definitions). A function that is always increasing or always decreasing on an interval is **monotonic** there.
+A **partition point** is a place where the sign of $f'$ may switch: a zero of $f'$, a point where $f'$ is undefined, or a point that is not in the domain of $f$ (such as a vertical asymptote). **Critical points** (CA.5.2) are the partition points that lie in the domain.
+A **sign chart** is a number line cut at the partition points, with the sign of $f'$ written on each piece. A **test value** is one number chosen inside a piece to find its sign.
+[/box]
+
+[box: Key idea]
+The derivative is the slope of the tangent line. Where every tangent slopes up, the graph rises; where every tangent slopes down, it falls. The Mean Value Theorem makes that exact: for $x_1 < x_2$, $f(x_2) - f(x_1) = f'(c)(x_2 - x_1)$, and $x_2 - x_1 > 0$, so $f(x_2) - f(x_1)$ has the sign of $f'(c)$.
+**Corollary 1 — Increasing and Decreasing Functions** (Demana). Let $f$ be continuous on $[a, b]$ and differentiable on $(a, b)$.
+(1) If $f' > 0$ at each point of $(a, b)$, then $f$ increases on $[a, b]$.
+(2) If $f' < 0$ at each point of $(a, b)$, then $f$ decreases on $[a, b]$.
+Stewart calls the same result the **Increasing/Decreasing Test** (**I/D Test**). To find the intervals:
+(1) **Find the domain** of $f$.
+(2) **Find $f'$** and factor it completely.
+(3) **Mark the partition points** on a number line: zeros of $f'$, points where $f'$ is undefined, and points outside the domain.
+(4) **Find the sign of $f'$** on each piece, with a test value or from the signs of the factors. Between two neighboring partition points the sign cannot change.
+(5) **Conclude and justify:** "$f$ is increasing on $\ldots$ because $f'(x) > 0$ there."
+[/box]
+
+[box gold: The sign of $f'$, not of $f$]
+Increasing means $f' > 0$, whether $f$ itself is positive or negative. A justification names $f'$: "because $f'(x) < 0$ on $(-1, 3)$." Words like "the graph goes down" are not a justification.
+[/box]
+
+[box gray: Connections]
+Builds on CA.5.2 Extreme Values and Critical Points (finding the critical points) and CA.5.1 The Mean Value Theorem (which proves Corollary 1). Leads to CA.5.4 The First Derivative Test, which reads a sign change of $f'$ as a local maximum or minimum, to curve sketching in CA.5.8, and to CA.6.7 Behavior of Accumulation Functions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a polynomial, with test values).** Find the intervals on which $f(x) = x^3 - 3x^2 - 9x + 4$ is increasing or decreasing.
+- **Differentiate and factor:** $f'(x) = 3x^2 - 6x - 9 = 3(x - 3)(x + 1)$, defined for all $x$.
+- **Partition points:** $f' = 0$ at $x = -1$ and $x = 3$.
+- **Sign chart** (one test value per piece):
+
+| Interval | $(-\infty, -1)$ | $(-1, 3)$ | $(3, \infty)$ |
+|:---:|:---:|:---:|:---:|
+| Test value | $x = -2$ | $x = 0$ | $x = 4$ |
+| $f'(x)$ | $15 > 0$ | $-9 < 0$ | $15 > 0$ |
+| $f$ | increasing | decreasing | increasing |
+
+- **Conclusion:** $f$ is increasing on $(-\infty, -1]$ and $[3, \infty)$ because $f'(x) > 0$ there, and decreasing on $[-1, 3]$ because $f'(x) < 0$ there.
+- **Picture:** $f$ (navy) rises exactly where $f'$ (red, dashed) is above the $x$-axis, and falls where $f'$ is below it.
+
+[graph]
+x: -3 to 5
+y: -25 to 20
+size: small
+y = x^3 - 3x^2 - 9x + 4 [navy, label: $f$]
+y = 3x^2 - 6x - 9 [red, dashed, label: $f'$]
+[/graph]
+
+- **Check:** $f(-1) = -1 - 3 + 9 + 4 = 9$ and $f(3) = 27 - 27 - 27 + 4 = -23$: the function does fall from $9$ to $-23$ across $[-1, 3]$ ✓
+
+**Example B (a point outside the domain).** Find where $g(x) = \dfrac{x^2 + 3}{x - 1}$ is increasing or decreasing.
+- **Domain:** $x \ne 1$ (a vertical asymptote).
+- **Quotient Rule:**
+  $$g'(x) = \frac{2x(x - 1) - (x^2 + 3)}{(x - 1)^2} = \frac{x^2 - 2x - 3}{(x - 1)^2} = \frac{(x - 3)(x + 1)}{(x - 1)^2}.$$
+- **Partition points:** $x = -1$ and $x = 3$ (zeros), and $x = 1$ (not in the domain).
+- **Signs from the factors:** the denominator is a square, so it is positive; the sign of $g'$ is the sign of $(x - 3)(x + 1)$: $+$ on $(-\infty, -1)$, $-$ on $(-1, 1)$, $-$ on $(1, 3)$, $+$ on $(3, \infty)$.
+- **Conclusion:** $g$ is increasing on $(-\infty, -1]$ and $[3, \infty)$, and decreasing on $[-1, 1)$ and on $(1, 3]$ — two separate intervals, because $x = 1$ is not in the domain.
+- **Check:** $g(0) = -3$ but $g(2) = 7$, so $g$ is *not* decreasing on all of $[-1, 3]$ — the asymptote really does split it ✓
+
+**Example C (a factor that is always positive).** Find where $h(x) = x^2 e^{-x/2}$ is increasing or decreasing.
+- **Product Rule:** $h'(x) = 2x e^{-x/2} - \frac{1}{2}x^2 e^{-x/2} = \frac{1}{2}x(4 - x)e^{-x/2}$.
+- **Signs:** $e^{-x/2} > 0$ for every $x$, so the sign of $h'$ is the sign of $x(4 - x)$: $-$ on $(-\infty, 0)$, $+$ on $(0, 4)$, $-$ on $(4, \infty)$.
+- **Conclusion:** $h$ is increasing on $[0, 4]$ and decreasing on $(-\infty, 0]$ and $[4, \infty)$.
+- **Check:** $h'(1) = \frac{1}{2} \cdot 1 \cdot 3e^{-1/2} > 0$ ✓ and $h'(5) = \frac{1}{2} \cdot 5(-1)e^{-5/2} < 0$ ✓
+
+**Example D (only $f'$ is given; a repeated factor).** The derivative of a function $f$ is $f'(x) = (x + 2)(x - 1)^2$. On what intervals is $f$ increasing? Justify.
+- **Partition points:** $x = -2$ and $x = 1$.
+- **Signs:** $(x - 1)^2 \ge 0$, so the sign of $f'$ is the sign of $x + 2$ except at $x = 1$, where $f' = 0$. That gives $-$ on $(-\infty, -2)$, $+$ on $(-2, 1)$, and $+$ on $(1, \infty)$ — no sign change at the repeated root.
+- **Conclusion:** $f$ is increasing on $[-2, 1]$ and on $[1, \infty)$, hence on $[-2, \infty)$, because $f'(x) > 0$ on $(-2, \infty)$ except at the single point $x = 1$. It is decreasing on $(-\infty, -2]$ because $f'(x) < 0$ there.
+- **Check:** $f'(0) = 2 \cdot 1 = 2 > 0$ ✓, $f'(2) = 4 \cdot 1 = 4 > 0$ ✓, $f'(-3) = -1 \cdot 16 = -16 < 0$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Leaving out points not in the domain.** An asymptote or hole splits the number line even though it is not a critical point (Example B). Never bracket a point where $f$ is undefined.
+- **Joining intervals with $\cup$ across a break.** $\frac{1}{x}$ decreases on $(-\infty, 0)$ and on $(0, \infty)$, but not on their union: $-1 < 1$ while $f(-1) = -1 < f(1) = 1$. Write "on $(-\infty, 0)$ and on $(0, \infty)$."
+- **Assuming the signs alternate.** The sign of $f'$ changes only at a factor of odd power; at a squared factor it stays the same (Example D). Test every piece.
+- **Testing $f$ instead of $f'$.** The test value goes into $f'(x)$; the sign of $f(x)$ says nothing about rising or falling.
+- **Worrying about brackets.** At a partition point where $f$ is continuous, open or closed brackets are both correct (Demana uses closed ones; Stewart notes either is true).
+[/box]
+
+Section 4. **Practice**
+
+Find the intervals on which each function is increasing and decreasing, and justify your answer.
+(a) $f(x) = 2x^3 - 3x^2 - 36x$
+(b) $f(x) = x^4 - 8x^2$
+(c) $f(x) = x + \dfrac{4}{x}$
+(d) $f(x) = x\ln x$
+(e) $f(x) = x - 2\cos x$ on $[0, 2\pi]$
+(f) The derivative of $f$ is $f'(x) = (x - 1)^2(x + 3)(x - 4)$; $f$ itself is not given.
+(g) $f(x) = \sqrt{x}\,(6 - x)$
+(h) The amount of a medicine in a patient's bloodstream $t$ hours after a dose is $A(t) = 12te^{-t/3}$ milligrams, $t \ge 0$. During what time interval is the amount increasing? Justify.
+
+Answer Key
+
+4. (a) $f'(x) = 6x^2 - 6x - 36 = 6(x - 3)(x + 2)$. Signs: $+$ on $(-\infty, -2)$, $-$ on $(-2, 3)$, $+$ on $(3, \infty)$. **Answer:** increasing on $(-\infty, -2]$ and $[3, \infty)$, decreasing on $[-2, 3]$, by the sign of $f'$. Check: $f'(0) = -36 < 0$ ✓
+  (b) $f'(x) = 4x^3 - 16x = 4x(x - 2)(x + 2)$. Signs: $-$ on $(-\infty, -2)$, $+$ on $(-2, 0)$, $-$ on $(0, 2)$, $+$ on $(2, \infty)$. **Answer:** increasing on $[-2, 0]$ and $[2, \infty)$; decreasing on $(-\infty, -2]$ and $[0, 2]$. Check: $f'(1) = 4 - 16 = -12 < 0$ ✓
+  (c) Domain $x \ne 0$. $f'(x) = 1 - \frac{4}{x^2} = \frac{(x - 2)(x + 2)}{x^2}$; partition points $-2$, $0$ (not in the domain), $2$. Signs: $+$, $-$, $-$, $+$. **Answer:** increasing on $(-\infty, -2]$ and $[2, \infty)$; decreasing on $[-2, 0)$ and on $(0, 2]$ (not on one joined interval). Check: $f'(1) = -3 < 0$ ✓
+  (d) Domain $x > 0$. $f'(x) = \ln x + 1 = 0$ at $x = e^{-1}$; $f' < 0$ for $0 < x < \frac{1}{e}$ and $f' > 0$ for $x > \frac{1}{e}$. **Answer:** decreasing on $(0, \frac{1}{e}]$, increasing on $[\frac{1}{e}, \infty)$. Check: $f'(1) = 1 > 0$ ✓
+  (e) $f'(x) = 1 + 2\sin x = 0$ when $\sin x = -\frac{1}{2}$: $x = \frac{7\pi}{6}$, $\frac{11\pi}{6}$. Test: $f'(\frac{\pi}{2}) = 3 > 0$, $f'(\frac{3\pi}{2}) = 1 - 2 = -1 < 0$, $f'(6.2) = 1 + 2\sin 6.2 > 0$. **Answer:** increasing on $[0, \frac{7\pi}{6}]$ and $[\frac{11\pi}{6}, 2\pi]$; decreasing on $[\frac{7\pi}{6}, \frac{11\pi}{6}]$.
+  (f) Partition points $-3$, $1$, $4$. $(x - 1)^2 \ge 0$, so the sign is that of $(x + 3)(x - 4)$: $+$ on $(-\infty, -3)$, $-$ on $(-3, 1)$, $-$ on $(1, 4)$, $+$ on $(4, \infty)$. **Answer:** increasing on $(-\infty, -3]$ and $[4, \infty)$; decreasing on $[-3, 4]$ (no sign change at $x = 1$). Check: $f'(0) = 1 \cdot 3 \cdot (-4) = -12 < 0$ ✓
+  (g) Domain $x \ge 0$. $f(x) = 6x^{1/2} - x^{3/2}$, so $f'(x) = \frac{3}{\sqrt{x}} - \frac{3}{2}\sqrt{x} = \frac{3(2 - x)}{2\sqrt{x}}$. Zero at $x = 2$; undefined at $x = 0$ (an endpoint). **Answer:** increasing on $[0, 2]$, decreasing on $[2, \infty)$. Check: $f'(1) = \frac{3}{2} > 0$ ✓, $f'(4) = -\frac{3}{2} < 0$ ✓
+  (h) $A'(t) = 12e^{-t/3} - 4te^{-t/3} = 4e^{-t/3}(3 - t)$. Since $4e^{-t/3} > 0$, $A'(t) > 0$ for $0 < t < 3$ and $A'(t) < 0$ for $t > 3$. **Answer:** the amount increases on $0 \le t \le 3$ hours (the first 3 hours) because $A'(t) > 0$ there, and decreases after that.

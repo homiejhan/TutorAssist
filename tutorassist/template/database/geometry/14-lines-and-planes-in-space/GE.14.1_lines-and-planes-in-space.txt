@@ -1,0 +1,257 @@
+GE.14.1 — Lines and Planes in Space
+Geometry · Unit 14: Lines and Planes in Space · Jacobs-Geo Ch. 15 L. 1 · Kiselev-II Ch. 1 Sec. 1 · Kiselev-II Ch. 1 Sec. 2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.14.1, map: geometry, unit: 14, title: Lines and Planes in Space, sources: Jacobs-Geo Ch. 15 L. 1 (pp. 618–620); Kiselev-II Ch. 1 Sec. 1 §1–4 (pp. 1–2); Kiselev-II Ch. 1 Sec. 2 §5–18 (pp. 3–8), standards: —, prereqs: GE.1.1; GE.5.3, next: GE.14.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Solid geometry** (Kiselev: *stereometry*) studies figures whose parts do not all lie in one plane. A plane is drawn as a parallelogram and named by one letter ("plane $P$"). Points are **collinear** if one line contains them and **coplanar** if one plane contains them. To **determine** a plane means to fix exactly one plane. Two lines are **skew** iff they are not parallel and do not intersect — they do not lie in one plane. Two planes, or a line and a plane, are **parallel** iff they do not intersect.
+[/box]
+
+[box: Key idea]
+In a plane, two lines either meet or are parallel. In space there is room for a third case, and planes join the cast. Jacobs's postulates:
+
+**Postulate 1.** Two points determine a line. **Postulate 2.** Three noncollinear points determine a plane.
+
+**Postulate 11.** If two points lie in a plane, the line that contains them lies in the plane.
+
+**Postulate 12.** If two planes intersect, they intersect in a line.
+
+**Ways to determine a plane** (Kiselev §3, each from Postulate 2): (1) three noncollinear points; (2) a line and a point not on it; (3) two intersecting lines; (4) two parallel lines.
+
+**Two lines in space** are intersecting, parallel (coplanar, never meeting) or skew (not coplanar). **A line and a plane** can have the line lying in the plane, meeting it in one point, or parallel to it. **Two planes** either coincide, meet in a line, or are parallel.
+
+**Theorems on parallels** (Kiselev):
+(1) **§7.** If a line does not lie in a given plane but is parallel to a line that lies in it, then the line is parallel to the plane.
+(2) **§8.** If a line is parallel to a plane, it is parallel to the line in which any plane containing it cuts the given plane.
+(3) **§12.** If two intersecting lines of one plane are parallel to two lines of another plane, the planes are parallel.
+(4) **§13.** If two parallel planes are cut by a third plane, the lines of intersection are parallel.
+(5) **§14.** The segments of parallel lines cut off between parallel planes are congruent.
+(6) **§18.** Through a point not on a given plane there is exactly one plane parallel to the given one.
+[/box]
+
+The four ways to determine a plane, drawn as Kiselev draws planes:
+
+[figure]
+size: 1.4in
+title: Three points
+point W1 (0.0000, 0.0000) [hidden]
+point W2 (6.0000, 0.0000) [hidden]
+point W3 (8.7578, 2.3140) [hidden]
+point W4 (2.7578, 2.3140) [hidden]
+polygon W1W2W3W4 [fill, gray]
+text (3.0901, 2.0055) $P$
+point A (1.9596, 0.3857)
+point B (5.5354, 0.6171)
+point C (5.1143, 1.7741)
+[/figure]
+
+[figure]
+size: 1.4in
+title: Line and point
+point W1 (0.0000, 0.0000) [hidden]
+point W2 (6.0000, 0.0000) [hidden]
+point W3 (8.7578, 2.3140) [hidden]
+point W4 (2.7578, 2.3140) [hidden]
+polygon W1W2W3W4 [fill, gray]
+text (3.0901, 2.0055) $P$
+point X1 (1.1516, 0.4628) [hidden]
+point X2 (5.9516, 0.4628) [hidden]
+line X1 X2
+point A (5.2224, 1.6970)
+text (1.4000, 0.7500) $a$
+[/figure]
+
+[figure]
+size: 1.4in
+title: Intersecting lines
+point W1 (0.0000, 0.0000) [hidden]
+point W2 (6.0000, 0.0000) [hidden]
+point W3 (8.7578, 2.3140) [hidden]
+point W4 (2.7578, 2.3140) [hidden]
+polygon W1W2W3W4 [fill, gray]
+text (6.9789, 1.1570) $P$
+point X1 (1.2596, 0.3857) [hidden]
+point X2 (7.3901, 2.0055) [hidden]
+line X1 X2
+point Y1 (5.1516, 0.4628) [hidden]
+point Y2 (3.2981, 1.9284) [hidden]
+line Y1 Y2
+point O (4.3248, 1.1956)
+[/figure]
+
+[figure]
+size: 1.4in
+title: Parallel lines
+point W1 (0.0000, 0.0000) [hidden]
+point W2 (6.0000, 0.0000) [hidden]
+point W3 (8.7578, 2.3140) [hidden]
+point W4 (2.7578, 2.3140) [hidden]
+polygon W1W2W3W4 [fill, gray]
+text (6.8410, 1.0413) $P$
+point X1 (1.3516, 0.4628) [hidden]
+point X2 (5.7516, 0.4628) [hidden]
+line X1 X2
+point Y1 (2.7304, 1.6198) [hidden]
+point Y2 (7.1304, 1.6198) [hidden]
+line Y1 Y2
+[/figure]
+
+Left: planes $P$ and $Q$ meet in line $\ell$ (Postulate 12; the dashed part of $Q$ is below $P$). Middle: in box $ABCDEFGH$ (hidden edges dashed), $\overline{AB} \parallel \overline{HG}$ (blue), while $\overline{AB}$ and $\overline{CG}$ (red) are skew. Right: $\overline{AB} \parallel \overline{CD}$ and $\overline{CD}$ lies in $P$, so $\overline{AB} \parallel P$ (§7); plane $R$ (dashed) contains both lines.
+
+[figure]
+size: 1.9in
+title: Two planes meet in a line
+point W1 (0.0000, 0.0000) [hidden]
+point W2 (7.0000, 0.0000) [hidden]
+point W3 (9.7578, 2.3140) [hidden]
+point W4 (2.7578, 2.3140) [hidden]
+polygon W1W2W3W4 [fill, gray]
+text (9.1279, 2.1212) $P$
+point V1 (2.3789, 1.1570) [hidden]
+point V2 (7.3789, 1.1570) [hidden]
+point V3 (8.3901, 5.3055) [hidden]
+point V4 (3.3901, 5.3055) [hidden]
+polygon V1V2V3V4 [fill, blue]
+point V5 (1.8733, -0.9172) [hidden]
+point V6 (6.8733, -0.9172) [hidden]
+segment V1 V5 [blue, dashed, nodots]
+segment V5 V6 [blue, dashed, nodots]
+segment V6 V2 [blue, dashed, nodots]
+segment V1 V2 [red, thick, nodots]
+text (3.7062, 4.5512) $Q$
+text (8.1289, 1.1570) $\ell$
+[/figure]
+
+[figure]
+size: 1.9in
+title: Parallel and skew edges
+point A (0.0000, 0.0000)
+point B (5.0000, 0.0000)
+point C (6.3789, 1.1570)
+point D (1.3789, 1.1570)
+point E (0.0000, 3.0000)
+point F (5.0000, 3.0000)
+point G (6.3789, 4.1570)
+point H (1.3789, 4.1570)
+segment A B [blue, thick]
+segment B C
+segment E F
+segment F G
+segment G H [blue, thick]
+segment H E
+segment A E
+segment B F
+segment C G [red, thick]
+segment A D [dashed]
+segment D C [dashed]
+segment D H [dashed]
+[/figure]
+
+[figure]
+size: 1.9in
+title: A line parallel to a plane
+point W1 (0.0000, 0.0000) [hidden]
+point W2 (7.0000, 0.0000) [hidden]
+point W3 (9.7578, 2.3140) [hidden]
+point W4 (2.7578, 2.3140) [hidden]
+polygon W1W2W3W4 [fill, gray]
+text (8.4981, 1.9284) $P$
+point C (1.6894, 0.5785)
+point D (6.6894, 0.5785)
+segment C D
+point A (2.6087, 3.8499)
+point B (7.6087, 3.8499)
+segment A B [blue, thick]
+polygon C D B A [dashed, noshade]
+text (4.6000, 3.0000) $R$
+[/figure]
+
+[box gold: Not meeting is not the same as parallel]
+For two **lines**, "never meet" allows two cases: parallel (in one plane) or skew (not in one plane). For **planes**, and for a **line and a plane**, "parallel" simply means "never meet." So two lines can each be parallel to a plane and still be skew to each other.
+[/box]
+
+To scale: parallel planes $P$ and $Q$ cut by the plane of parallel segments $\overline{AC}$ and $\overline{BD}$. By §13 the cuts $\overline{AB}$ and $\overline{CD}$ (red) are parallel, so $ABDC$ is a parallelogram and $AC = BD$ (§14).
+
+[figure]
+size: 1.9in
+title: Parallel planes
+point W1 (0.0000, 0.0000) [hidden]
+point W2 (7.0000, 0.0000) [hidden]
+point W3 (9.2981, 1.9284) [hidden]
+point W4 (2.2981, 1.9284) [hidden]
+polygon W1W2W3W4 [fill, gray]
+text (8.3224, 1.6970) $P$
+point U1 (0.0000, 3.0000) [hidden]
+point U2 (7.0000, 3.0000) [hidden]
+point U3 (9.2981, 4.9284) [hidden]
+point U4 (2.2981, 4.9284) [hidden]
+polygon U1U2U3U4 [fill, blue]
+text (1.3000, 3.3000) $Q$
+point A (3.1950, 4.0027)
+point B (7.1950, 4.0027)
+point C (1.9596, 0.3857)
+point D (5.9596, 0.3857)
+segment A B [red, thick]
+segment C D [red, thick]
+segment A C [thick]
+segment B D [thick]
+[/figure]
+
+[box gray: Connections]
+Builds on GE.1.1 Points, Lines, and Planes (Postulates 1 and 2) and GE.5.3 The Parallel Postulate and Angles of Parallel Lines. Leads to GE.14.2 Lines Perpendicular to Planes, GE.14.4 Dihedral Angles and Perpendicular Planes, and the prisms and solids of GE.15.1.
+[/box]
+
+Section 2. **Worked examples**
+
+Examples A and C use the box $ABCDEFGH$ in the figure above: bottom face $ABCD$, top face $EFGH$, with $E$ above $A$, $F$ above $B$, $G$ above $C$ and $H$ above $D$.
+
+**Example A (classifying lines and planes in a box).** Classify every other edge of the box by its relation to $\overline{AB}$, and name a pair of parallel faces.
+- **Intersecting $\overline{AB}$:** $\overline{AD}$, $\overline{AE}$ (at $A$) and $\overline{BC}$, $\overline{BF}$ (at $B$).
+- **Parallel to $\overline{AB}$:** $\overline{DC}$, $\overline{EF}$, $\overline{HG}$ (each pair lies in one face, or in one plane such as $ABGH$, and never meets).
+- **Skew to $\overline{AB}$:** $\overline{CG}$, $\overline{DH}$, $\overline{EH}$, $\overline{FG}$ — no plane contains both.
+- **Parallel faces:** $ABCD \parallel EFGH$ (also $ABFE \parallel DCGH$ and $ADHE \parallel BCGF$).
+- **Check:** $4 + 3 + 4 = 11$, the box's other edges ✓.
+
+**Example B (how many planes?).** Four points $A$, $B$, $C$, $D$ are not coplanar. How many planes and how many lines do they determine?
+- **Lines:** each pair of points determines a line (Postulate 1): $AB, AC, AD, BC, BD, CD$ — $6$ lines.
+- **Planes:** no three are collinear (three collinear points plus the fourth would make all four coplanar), so each set of three determines a plane (Postulate 2): $ABC, ABD, ACD, BCD$ — $4$ planes, the faces of a triangular pyramid.
+- **Check:** $\binom{4}{2} = 6$ and $\binom{4}{3} = 4$ ✓.
+
+**Example C (proving a line is parallel to a plane).** In the box, prove that $\overline{EF}$ is parallel to plane $ABCD$, and explain why plane $ABGH$ cuts faces $ABCD$ and $EFGH$ in parallel lines.
+- **A parallel line in the plane:** $ABFE$ is a rectangle, so $\overline{EF} \parallel \overline{AB}$, and $\overline{AB}$ lies in plane $ABCD$.
+- **Not in the plane:** $E$ is above $A$, off plane $ABCD$, so $\overline{EF}$ does not lie in it.
+- **Conclude (§7):** $\overline{EF} \parallel$ plane $ABCD$.
+- **The cutting plane (§13):** faces $ABCD$ and $EFGH$ are parallel planes, and plane $ABGH$ meets them in $\overline{AB}$ and $\overline{HG}$; so $\overline{AB} \parallel \overline{HG}$ — the same pair marked in blue.
+- **Check:** $\overline{AH}$ and $\overline{BG}$ are parallel segments joining the parallel faces $ABCD$ and $EFGH$, and $AH = BG$ (diagonals of the congruent faces $ADHE$ and $BCGF$), just as §14 says ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Calling non-intersecting lines parallel.** In space, lines that never meet may be skew. Parallel lines must also be coplanar.
+- **Reading a drawing too literally.** Lines that cross on the page may not meet in space (edges $\overline{BF}$ and $\overline{DC}$ cross in the drawing but are skew), and a right angle can look slanted.
+- **"Parallel to a plane" means "parallel to every line in it."** No: $\overline{EF} \parallel$ plane $ABCD$, but $\overline{EF}$ and $\overline{BC}$ are skew.
+- **Forgetting "noncollinear."** Three points on one line lie in infinitely many planes; they determine none.
+[/box]
+
+Section 4. **Practice**
+
+Parts (a) and (e) use box $ABCDEFGH$ above.
+(a) Classify each of the other edges of the box as intersecting, parallel or skew to $\overline{AE}$.
+(b) True or false? Give a reason or a counterexample. (i) Two lines that do not intersect are parallel. (ii) Two planes that do not intersect are parallel. (iii) Two lines parallel to the same plane are parallel to each other. (iv) Through a point not on a plane there is exactly one plane parallel to it.
+(c) Five points are chosen so that no four of them are coplanar. How many planes do they determine?
+(d) Can two different planes meet in exactly one point? Can they share two different lines? Explain each answer with the postulates.
+(e) Prove that $\overline{GH}$ is parallel to plane $ABFE$.
+(f) Plane $R$ cuts parallel planes $P$ and $Q$ in lines $a$ and $b$. Explain why $a \parallel b$. If two parallel lines cross $P$ and $Q$ and the segment of one between the planes is $7.5$ cm, how long is the segment of the other?
+(g) Two straight horizontal cables are strung at different heights, one running north–south and one running east–west. Can they intersect? Can they be parallel? What are they?
+
+Answer Key
+
+4. (a) Intersecting: $\overline{AB}$, $\overline{AD}$ (at $A$), $\overline{EF}$, $\overline{EH}$ (at $E$). Parallel: $\overline{BF}$, $\overline{CG}$, $\overline{DH}$. Skew: $\overline{BC}$, $\overline{CD}$, $\overline{FG}$, $\overline{GH}$. Check: $4 + 3 + 4 = 11$ ✓.
+  (b) (i) **False**: skew lines, such as $\overline{AB}$ and $\overline{CG}$. (ii) **True**: that is the definition. (iii) **False**: $\overline{EF}$ and $\overline{FG}$ are both parallel to plane $ABCD$ (each is parallel to an edge of face $ABCD$ and lies off it), yet they meet at $F$. (iv) **True**: Kiselev §18.
+  (c) Every three of the points are noncollinear and determine a different plane (a fourth point on that plane would make four coplanar points): $\binom{5}{3} = 10$ planes.
+  (d) No: by Postulate 12, two intersecting planes meet in a whole *line*, not a single point. No: two different lines of the planes would supply three noncollinear points common to both, and by Postulate 2 those determine only one plane — so the planes would be the same plane.
+  (e) $EFGH$ is a rectangle, so $\overline{GH} \parallel \overline{EF}$, and $\overline{EF}$ lies in plane $ABFE$. $G$ is not in plane $ABFE$ (it is on the opposite face), so $\overline{GH}$ does not lie in it. By §7, $\overline{GH} \parallel$ plane $ABFE$.
+  (f) $a$ and $b$ lie in one plane, $R$. They cannot meet, because a common point would be a point of both $P$ and $Q$, which do not intersect. Coplanar lines that never meet are parallel (§13). The other segment is also $7.5$ cm (§14).
+  (g) They cannot intersect (they are at different heights) and cannot be parallel (they run in different directions). They are **skew** lines.

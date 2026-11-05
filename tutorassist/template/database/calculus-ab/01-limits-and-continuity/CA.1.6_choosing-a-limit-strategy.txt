@@ -1,0 +1,126 @@
+CA.1.6 — Choosing a Limit Strategy
+Calculus AB · Unit 1: Limits and Continuity · no linked textbook section · methods of Demana-Calc §2.1 and Stewart-ET §2.2–2.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.1.6, map: calculus-ab, unit: 1, title: Choosing a Limit Strategy, sources: none uploaded; CED 1.7; CED 1.9; method language from Demana-Calc §2.1 (pp. 60–64) and Stewart-ET §2.2–2.3 (pp. 84–101), standards: CED 1.7; CED 1.9, prereqs: CA.1.5, next: CA.1.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **strategy** for a limit is the method you choose to find it. Demana names three kinds of method:
+**Analytic** (algebraic): exact work with the formula — substitution, factoring, limit laws, the Sandwich Theorem.
+**Numerical**: a table of values on both sides of $c$.
+**Graphical**: reading where a graph heads.
+**Multiple representations** of a limit are the same limit seen in a formula, a table and a graph; the three should agree. Demana's examples say "Solve Numerically… Confirm Algebraically" and "Solve Analytically… Support Graphically."
+A **clue** is a feature of the expression that points to a method (a $\dfrac{0}{0}$ form, a square root, a break point, a bounded factor).
+[/box]
+
+[box: Key idea]
+Every limit in this unit starts the same way: **try direct substitution**, then let the result tell you what to do next.
+
+| Substitution gives… / the expression has… | Strategy |
+|:---|:---|
+| a real number (function defined at $c$) | that number is the limit (CA.1.3) |
+| a break point, $|x - c|$, or a step function | one-sided limits, then compare (CA.1.2–1.3) |
+| $0/0$ with polynomials | factor and cancel (CA.1.4) |
+| $0/0$ with a square root | multiply by the conjugate (CA.1.4) |
+| $0/0$ with fractions inside a fraction | common denominator (CA.1.4) |
+| $0/0$ with $\sin$, $\cos$, $\tan$ | identity, or $\sin\theta/\theta \to 1$, $(\cos\theta - 1)/\theta \to 0$ (CA.1.5) |
+| a bounded factor like $\sin(1/x)$ times something $\to 0$ | Sandwich Theorem (CA.1.5) |
+| nonzero$/0$ | unbounded: check the sign on each side (CA.1.10) |
+| only a graph or table | estimate; confirm analytically if a formula is known |
+
+(1) Substitute and read the result.
+(2) Pick the strategy from the clue.
+(3) Support the answer with a second representation — a quick table or the graph.
+[/box]
+
+[box gold: A composite needs the side, not just the value]
+For $\lim\limits_{x \to c} f(g(x))$: find what $g(x)$ approaches *and from which side*, then find the matching limit of $f$. Only when $f$ has no break there may you write $f(\lim g(x))$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.1.5 The Squeeze Theorem and every method of CA.1.2–CA.1.5.
+Leads to CA.1.7 Types of Discontinuities, CA.1.10 Infinite Limits and Vertical Asymptotes, and CA.4.6 L'Hôpital's Rule, a new strategy for $\dfrac{0}{0}$ forms.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (one limit, three representations).** Find $\lim\limits_{x \to 2} \dfrac{x^3 - 8}{x - 2}$ numerically, graphically and analytically.
+- **Substitute:** $\dfrac{8 - 8}{0} = \dfrac{0}{0}$ — polynomials, so factoring is the analytic strategy.
+- **Solve numerically:**
+
+| $x$ | $1.9$ | $1.99$ | $1.999$ | $2.001$ | $2.01$ | $2.1$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $\dfrac{x^3 - 8}{x - 2}$ | $11.41$ | $11.9401$ | $11.9940$ | $12.0060$ | $12.0601$ | $12.61$ |
+
+- **Support graphically:** the graph is a parabola with a hole at $(2, 12)$:
+
+[graph]
+size: small
+x: -1 to 4
+y: 0 to 26
+y = x^2 + 2x + 4 for -1 <= x < 2
+y = x^2 + 2x + 4 for 2 < x <= 3.5
+[/graph]
+
+- **Confirm algebraically** (difference of cubes): $\dfrac{(x - 2)(x^2 + 2x + 4)}{x - 2} = x^2 + 2x + 4 \to 4 + 4 + 4 = 12$.
+- **Check:** all three representations give $12$ ✓
+
+**Example B (read the clue, pick the method).** Choose a strategy and find each limit: (i) $\lim\limits_{x \to \pi} x \cos x$ (ii) $\lim\limits_{x \to 0} x \cos\dfrac{1}{x}$ (iii) $\lim\limits_{x \to 0} \dfrac{\sin 3x}{x^2 + 2x}$
+- **(i) Substitution works:** $\pi \cos \pi = -\pi$.
+- **(ii) A bounded factor:** substitution is impossible ($\dfrac{1}{0}$ inside the cosine), and $\cos\dfrac{1}{x}$ has no limit. Squeeze: $\left|x \cos\dfrac{1}{x}\right| \le |x|$, so $-|x| \le x \cos\dfrac{1}{x} \le |x|$, and both bounds $\to 0$. **Limit $0$.**
+- **(iii) $\dfrac{0}{0}$ with sine:** factor the denominator and use the special limit:
+  $$\frac{\sin 3x}{x(x + 2)} = 3 \cdot \frac{\sin 3x}{3x} \cdot \frac{1}{x + 2} \to 3 \cdot 1 \cdot \frac{1}{2} = \frac{3}{2}$$
+- **Check (numerical support for iii):** at $x = 0.01$, $\dfrac{\sin 0.03}{0.0201} \approx 1.4923$; at $x = -0.01$, $\dfrac{\sin(-0.03)}{-0.0199} \approx 1.5073$ — both near $1.5$ ✓
+
+**Example C (a graph and a table together).** The graph of $f$ is shown, and the table gives values of $g$ near $x = 1$. Find $\lim\limits_{x \to 1} \dfrac{f(x)}{g(x)}$ and $\lim\limits_{x \to 1} f(g(x))$.
+
+[graph]
+title: $y = f(x)$
+size: small
+x: -1 to 5
+y: -1 to 6
+y = x + 1 for -1 <= x < 2
+y = 6 - x for 2 <= x <= 5
+[/graph]
+
+| $x$ | $0.9$ | $0.99$ | $0.999$ | $1.001$ | $1.01$ | $1.1$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $g(x)$ | $1.9$ | $1.99$ | $1.999$ | $1.999$ | $1.99$ | $1.9$ |
+
+- **Read each representation:** from the graph, $\lim\limits_{x \to 1} f(x) = 2$; from the table, $\lim\limits_{x \to 1} g(x) = 2$, and every value of $g$ is *less* than $2$.
+- **Quotient Rule:** $\dfrac{2}{2} = 1$.
+- **Composite:** as $x \to 1$, $u = g(x) \to 2$ **from the left**, so $f(g(x)) \to \lim\limits_{u \to 2^-} f(u) = 3$ (the left piece heads for the open circle at height $3$).
+- **Check:** substituting blindly would give $f(\lim g(x)) = f(2) = 4$, the filled dot — wrong, because $f$ jumps at $2$. The side of approach decides: $3$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Skipping substitution.** Factoring a limit that substitution answers in one line wastes time — and stopping at $\dfrac{0}{0}$ is the opposite error. Substitute first; let the result choose the method.
+- **Confusing $\dfrac{0}{0}$ with $\dfrac{\text{nonzero}}{0}$.** The first calls for algebra; the second means the values are unbounded and the limit is not a number.
+- **Trusting a table too close to $c$.** Stewart shows a calculator printing $0$ for $\dfrac{\sqrt{t^2 + 9} - 3}{t^2}$ at tiny $t$ because of round-off. Use moderate values and confirm analytically.
+- **Passing a limit through a function with a jump.** In Example C, $\lim f(g(x)) \ne f(\lim g(x))$. Check the side from which the inside approaches.
+[/box]
+
+Section 4. **Practice**
+
+For each limit, name your strategy, then find the limit or write "DNE" with a reason.
+(a) $\lim\limits_{x \to -2} \dfrac{x^2 - 3x}{x + 5}$
+(b) $\lim\limits_{x \to -4} \dfrac{x^2 + 2x - 8}{x^2 + 4x}$
+(c) $\lim\limits_{x \to 7} \dfrac{x - 7}{\sqrt{x + 2} - 3}$
+(d) $\lim\limits_{x \to 0} \sqrt{|x|} \, \cos\dfrac{1}{x}$
+(e) $\lim\limits_{x \to 0} \dfrac{x + \sin 2x}{x}$
+(f) $\lim\limits_{x \to 3} \dfrac{|x - 3|}{x - 3}$
+(g) Make a table of $\dfrac{1 - \cos x}{x^2}$ at $x = \pm 0.1$ and $\pm 0.01$, estimate the limit as $x \to 0$, then confirm it analytically.
+(h) Suppose $\lim\limits_{x \to 1} g(x) = 3$ with $g(x) > 3$ for all $x \ne 1$, and $f(u) = \begin{cases} u^2, & u \le 3 \\ 2u + 4, & u > 3 \end{cases}$. Find $\lim\limits_{x \to 1} f(g(x))$ and compare it with $f(3)$.
+
+Answer Key
+
+4. (a) Substitution: the denominator is $3 \ne 0$. $\dfrac{4 + 6}{3}$. **Answer:** $\dfrac{10}{3}$
+  (b) $\dfrac{0}{0}$ with polynomials → factor: $\dfrac{(x + 4)(x - 2)}{x(x + 4)} = \dfrac{x - 2}{x} \to \dfrac{-6}{-4}$. **Answer:** $\dfrac{3}{2}$
+  (c) $\dfrac{0}{0}$ with a root → conjugate of the denominator: $\dfrac{(x - 7)(\sqrt{x + 2} + 3)}{(x + 2) - 9} = \sqrt{x + 2} + 3 \to 3 + 3$. **Answer:** $6$
+  (d) Bounded factor → squeeze: $-\sqrt{|x|} \le \sqrt{|x|}\cos\dfrac{1}{x} \le \sqrt{|x|}$, and $\sqrt{|x|} \to 0$. **Answer:** $0$
+  (e) Split, then the special limit: $\dfrac{x + \sin 2x}{x} = 1 + 2 \cdot \dfrac{\sin 2x}{2x} \to 1 + 2$. **Answer:** $3$
+  (f) Absolute value → one-sided limits: for $x > 3$ the quotient is $1$; for $x < 3$ it is $-1$. **Answer:** DNE (right-hand limit $1$, left-hand limit $-1$).
+  (g) The function is even, so $\pm 0.1$ give $0.49958$ and $\pm 0.01$ give $0.49999$; estimate $0.5$. Analytically, $\dfrac{1 - \cos x}{x^2} \cdot \dfrac{1 + \cos x}{1 + \cos x} = \dfrac{\sin^2 x}{x^2(1 + \cos x)} = \left(\dfrac{\sin x}{x}\right)^2 \cdot \dfrac{1}{1 + \cos x} \to 1 \cdot \dfrac{1}{2}$. **Answer:** $\dfrac{1}{2}$
+  (h) $u = g(x) \to 3$ from the right, so use the $u > 3$ piece: $\lim\limits_{u \to 3^+} (2u + 4) = 10$. But $f(3) = 3^2 = 9$. **Answer:** $\lim\limits_{x \to 1} f(g(x)) = 10 \ne f(3) = 9$; $f$ jumps at $3$, so the limit cannot be passed inside.

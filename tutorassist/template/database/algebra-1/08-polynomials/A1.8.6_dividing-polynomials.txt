@@ -1,0 +1,99 @@
+A1.8.6 — Dividing Polynomials
+Algebra I · Unit 8: Polynomials · Jacobs-EA Ch. 9 L. 7 · Blakely-ACA §3.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.8.6, map: algebra-1, unit: 8, title: Dividing Polynomials, sources: Jacobs-EA Ch. 9 L. 7 (pp. 430–434); Blakely-ACA §3.5 (no Holt-A1 section in this edition), standards: SAT S6 Equivalent expressions; TEKS A.10C, prereqs: A1.8.4; A1.7.3, next: A1.9.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In a division $\frac{3x^2 + 11x + 10}{x + 2}$, the polynomial being divided, $3x^2 + 11x + 10$, is the **dividend**; the polynomial you divide by, $x + 2$, is the **divisor**; the result is the **quotient**; and whatever is left over at the end, of lower degree than the divisor, is the **remainder**. **Long division** of polynomials is the same procedure as long division of whole numbers — divide, multiply, subtract, bring down — carried out term by term. A **placeholder** is a term with coefficient $0$, such as $0x^2$, written in for a missing power so that like terms stay lined up. The **Quotient of Powers Property** (A1.7.3) says $\frac{x^m}{x^n} = x^{m-n}$.
+[/box]
+
+[box: Key idea]
+Division undoes multiplication. Jacobs puts it as a rectangle: if the area is $3x^2 + 11x + 10$ and one side is $x + 2$, division finds the other side, $3x + 5$ — and multiplying $(x + 2)(3x + 5)$ back out is the check. Two cases:
+(1) **Dividing by a monomial.** Split the fraction over the terms of the dividend, then reduce each term: divide the coefficients and subtract the exponents.
+$$\frac{12x^4 - 8x^3 + 6x^2}{2x^2} = \frac{12x^4}{2x^2} - \frac{8x^3}{2x^2} + \frac{6x^2}{2x^2} = 6x^2 - 4x + 3$$
+(2) **Dividing by a binomial — long division.** Write both polynomials in standard form, with a placeholder for every missing power. Then repeat: **divide** the leading term of what is left by the leading term of the divisor (that is the next term of the quotient); **multiply** the divisor by it; **subtract** the whole product (change every sign); **bring down** the next term. Stop when what is left has lower degree than the divisor — that is the remainder.
+(3) **Write the remainder as a fraction over the divisor**, added to the quotient (Blakely's *remainder piece*):
+$$\frac{\text{dividend}}{\text{divisor}} = \text{quotient} + \frac{\text{remainder}}{\text{divisor}}$$
+(4) **Check:** divisor $\times$ quotient $+$ remainder must equal the dividend.
+[/box]
+
+[box gold: Subtract the whole line]
+Blakely's reminders: match the leading terms exactly; be careful with the subtraction step; attach the remainder as a new term; make sure every power is present. Subtracting $x^2 + 5x$ from $x^2 + 7x$ flips *both* signs: $x^2 + 7x - x^2 - 5x = 2x$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.8.4 Multiplying Binomials and Polynomials (division reverses it, and the check uses it) and A1.7.3 Division Properties of Exponents (reducing each term). Leads to A1.14.2 Simplifying Rational Expressions; synthetic division and the Remainder Theorem are Algebra II topics.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (dividing by a monomial).** Divide: $\frac{12x^4 - 8x^3 + 6x^2}{2x^2}$ and $(15a^3b^2 - 10a^2b + 5ab) \div 5ab$.
+- **Split the first fraction over its three terms:** $\frac{12x^4}{2x^2} - \frac{8x^3}{2x^2} + \frac{6x^2}{2x^2}$
+- **Reduce each term** — divide coefficients, subtract exponents: $6x^2 - 4x + 3$
+- **Write the second as a fraction and split it:** $\frac{15a^3b^2}{5ab} - \frac{10a^2b}{5ab} + \frac{5ab}{5ab} = 3a^2b - 2a + 1$
+- **Check:** multiply back: $2x^2(6x^2 - 4x + 3) = 12x^4 - 8x^3 + 6x^2$ ✓ and $5ab(3a^2b - 2a + 1) = 15a^3b^2 - 10a^2b + 5ab$ ✓. The last term is $1$, not $0$: a term divided by itself is $1$.
+
+**Example B (long division, no remainder).** Divide $3x^2 + 14x + 8$ by $x + 4$.
+- **Divide** the leading terms: $3x^2 \div x = 3x$. Write $3x$ in the quotient.
+- **Multiply:** $3x(x + 4) = 3x^2 + 12x$. **Subtract** it from the dividend: $(3x^2 + 14x) - (3x^2 + 12x) = 2x$. **Bring down** the $+8$: $2x + 8$.
+- **Divide** again: $2x \div x = 2$. **Multiply:** $2(x + 4) = 2x + 8$. **Subtract:** $0$.
+
+| | $3x$ | $+\;2$ | |
+| $x + 4\;\big)$ | $3x^2$ | $+\;14x$ | $+\;8$ |
+| | $3x^2$ | $+\;12x$ | |
+| | | $2x$ | $+\;8$ |
+| | | $2x$ | $+\;8$ |
+| | | | $0$ |
+
+- **Answer:** $3x + 2$, remainder $0$.
+- **Check:** $(x + 4)(3x + 2) = 3x^2 + 2x + 12x + 8 = 3x^2 + 14x + 8$ ✓
+
+**Example C (long division with a remainder).** Divide $x^2 + 5x - 3$ by $x - 2$.
+- **Divide:** $x^2 \div x = x$. **Multiply:** $x(x - 2) = x^2 - 2x$. **Subtract:** $(x^2 + 5x) - (x^2 - 2x) = 7x$ — the $-2x$ becomes $+2x$. **Bring down** $-3$: $7x - 3$.
+- **Divide:** $7x \div x = 7$. **Multiply:** $7(x - 2) = 7x - 14$. **Subtract:** $(7x - 3) - (7x - 14) = 11$.
+- **Stop:** $11$ has degree $0$, less than the divisor's degree $1$. The remainder is $11$.
+- **Answer:** $x + 7 + \frac{11}{x - 2}$
+- **Check:** $(x - 2)(x + 7) + 11 = x^2 + 5x - 14 + 11 = x^2 + 5x - 3$ ✓
+
+**Example D (placeholder, divisor with a coefficient).** Divide $4x^3 - 7x + 5$ by $2x - 1$.
+- **Insert a placeholder** for the missing $x^2$ term: $4x^3 + 0x^2 - 7x + 5$.
+- **Round 1:** $4x^3 \div 2x = 2x^2$; $\;2x^2(2x - 1) = 4x^3 - 2x^2$; subtract: $0x^2 - (-2x^2) = 2x^2$; bring down: $2x^2 - 7x$.
+- **Round 2:** $2x^2 \div 2x = x$; $\;x(2x - 1) = 2x^2 - x$; subtract: $-7x - (-x) = -6x$; bring down: $-6x + 5$.
+- **Round 3:** $-6x \div 2x = -3$; $\;-3(2x - 1) = -6x + 3$; subtract: $5 - 3 = 2$. Degree $0 < 1$, so stop.
+- **Answer:** $2x^2 + x - 3 + \frac{2}{2x - 1}$
+- **Check:** $(2x - 1)(2x^2 + x - 3) + 2 = 4x^3 + 2x^2 - 6x - 2x^2 - x + 3 + 2 = 4x^3 - 7x + 5$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dividing only the first term by the monomial.** $\frac{12x^4 - 8x^3 + 6x^2}{2x^2}$ is $6x^2 - 4x + 3$; every term of the dividend is divided, and a term equal to the divisor becomes $1$, not $0$.
+- **Subtracting only the first term.** In the subtract step, change the sign of *every* term of the product: $(x^2 + 5x) - (x^2 - 2x) = 7x$, not $3x$.
+- **Skipping the placeholder.** Dividing $x^3 - 27$ by $x - 3$ without $0x^2 + 0x$ misaligns the columns and loses terms.
+- **Writing the remainder as a bare number.** The remainder is attached as $\frac{\text{remainder}}{\text{divisor}}$: $x + 7 + \frac{11}{x - 2}$, not $x + 7 + 11$.
+- **Not knowing when to stop.** Division ends as soon as what is left has lower degree than the divisor; a constant left over is the remainder.
+[/box]
+
+Section 4. **Practice**
+
+Divide. Write any remainder as a fraction over the divisor, and check by multiplying.
+(a) $\frac{18y^5 - 12y^3 + 6y^2}{6y^2}$
+(b) $(20m^3n^2 - 15m^2n^3 + 5mn) \div 5mn$
+(c) $(x^2 + 9x + 20) \div (x + 5)$
+(d) $(6x^2 - 7x - 20) \div (2x - 5)$
+(e) $(x^2 - 3x + 7) \div (x - 1)$
+(f) $(2x^3 + 5x^2 - 4x - 15) \div (x + 3)$
+(g) $(x^3 - 27) \div (x - 3)$
+(h) The area of a rectangular poster is $3x^2 + 17x + 10$ square inches and its width is $x + 5$ inches. Find a polynomial for its length.
+
+Answer Key
+
+4. (a) $\frac{18y^5}{6y^2} - \frac{12y^3}{6y^2} + \frac{6y^2}{6y^2}$. **Answer:** $3y^3 - 2y + 1$
+  (b) $\frac{20m^3n^2}{5mn} - \frac{15m^2n^3}{5mn} + \frac{5mn}{5mn}$. **Answer:** $4m^2n - 3mn^2 + 1$
+  (c) $x^2 \div x = x$; $x(x + 5) = x^2 + 5x$; subtract and bring down: $4x + 20$; $4(x + 5) = 4x + 20$; remainder $0$. **Answer:** $x + 4$. Check: $(x + 5)(x + 4) = x^2 + 9x + 20$ ✓
+  (d) $6x^2 \div 2x = 3x$; $3x(2x - 5) = 6x^2 - 15x$; subtract: $-7x + 15x = 8x$, bring down: $8x - 20$; $8x \div 2x = 4$; $4(2x - 5) = 8x - 20$; remainder $0$. **Answer:** $3x + 4$. Check: $(2x - 5)(3x + 4) = 6x^2 + 8x - 15x - 20 = 6x^2 - 7x - 20$ ✓
+  (e) $x(x - 1) = x^2 - x$; subtract: $-3x + x = -2x$, bring down: $-2x + 7$; $-2(x - 1) = -2x + 2$; subtract: $7 - 2 = 5$. **Answer:** $x - 2 + \frac{5}{x - 1}$. Check: $(x - 1)(x - 2) + 5 = x^2 - 3x + 2 + 5 = x^2 - 3x + 7$ ✓
+  (f) $2x^2(x + 3) = 2x^3 + 6x^2$; subtract: $-x^2$, bring down: $-x^2 - 4x$; $-x(x + 3) = -x^2 - 3x$; subtract: $-x$, bring down: $-x - 15$; $-1(x + 3) = -x - 3$; subtract: $-12$. **Answer:** $2x^2 - x - 1 - \frac{12}{x + 3}$. Check: $(x + 3)(2x^2 - x - 1) - 12 = 2x^3 - x^2 - x + 6x^2 - 3x - 3 - 12 = 2x^3 + 5x^2 - 4x - 15$ ✓
+  (g) Placeholders: $x^3 + 0x^2 + 0x - 27$. $x^2(x - 3) = x^3 - 3x^2$; subtract: $3x^2$, bring down: $3x^2 + 0x$; $3x(x - 3) = 3x^2 - 9x$; subtract: $9x$, bring down: $9x - 27$; $9(x - 3) = 9x - 27$; remainder $0$. **Answer:** $x^2 + 3x + 9$. Check: $(x - 3)(x^2 + 3x + 9) = x^3 + 3x^2 + 9x - 3x^2 - 9x - 27 = x^3 - 27$ ✓
+  (h) Length $=$ area $\div$ width $= (3x^2 + 17x + 10) \div (x + 5)$. $3x(x + 5) = 3x^2 + 15x$; subtract and bring down: $2x + 10$; $2(x + 5) = 2x + 10$; remainder $0$. **Answer:** the length is $3x + 2$ inches. Check: $(x + 5)(3x + 2) = 3x^2 + 2x + 15x + 10 = 3x^2 + 17x + 10$ ✓

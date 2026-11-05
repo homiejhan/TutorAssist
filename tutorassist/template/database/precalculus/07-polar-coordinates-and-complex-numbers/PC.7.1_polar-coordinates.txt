@@ -1,0 +1,153 @@
+PC.7.1 — Polar Coordinates
+Precalculus · Unit 7: Polar Coordinates and Complex Numbers · Blitzer-PC §6.3 · Larson-PWL §9.5 · Stewart-PC §8.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.7.1, map: precalculus, unit: 7, title: Polar Coordinates, sources: Blitzer-PC §6.3 (pp. 733–738: plotting points; multiple representations; point conversion); Larson-PWL §9.5 (pp. 155–156); Stewart-PC §8.1 (pp. 604–606), standards: AP Precalculus 3.13 Trigonometry and Polar Coordinates, prereqs: PC.4.3, next: PC.7.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **polar coordinate system** locates a point by a distance and a direction instead of by "right and up".
+
+Its foundation is a fixed point $O$, the **pole**, and a horizontal ray from the pole extending to the right, the **polar axis**. When polar and rectangular coordinates are used together, the pole is the origin and the polar axis is the positive $x$-axis.
+
+A point $P$ has **polar coordinates** $(r, \theta)$ (Blitzer writes $P = (r, \theta)$):
+- $r$ is a **directed distance** from the pole to $P$ — it can be positive, negative or zero.
+- $\theta$ is an **angle** from the polar axis to the segment from the pole to $P$, in degrees or radians. Positive angles are measured counterclockwise from the polar axis, negative angles clockwise.
+
+A **polar grid** is the graph paper for this system: circles centered at the pole (each one a fixed value of $r$) and rays from the pole (each one a fixed value of $\theta$).
+
+**Rectangular coordinates** $(x, y)$ are the familiar $x$- and $y$-coordinates of the same point.
+[/box]
+
+[box: Key idea]
+To plot $(r, \theta)$, draw the angle first, then count out the distance.
+
+**The sign of $r$** (Blitzer): the point $P = (r, \theta)$ is $|r|$ units from the pole.
+- If $r > 0$, the point lies on the terminal side of $\theta$.
+- If $r < 0$, the point lies along the ray **opposite** the terminal side of $\theta$.
+- If $r = 0$, the point is the pole, whatever $\theta$ is.
+
+**Multiple representations of points.** Adding $2\pi$ to the angle without changing $r$ lands on the same point; so does adding $\pi$ and replacing $r$ with $-r$. If $n$ is any integer,
+$$(r, \theta) = (r, \theta + 2n\pi) \quad \text{or} \quad (r, \theta) = (-r, \theta + \pi + 2n\pi)$$
+So every point has infinitely many polar coordinates, while each point has exactly one pair of rectangular coordinates.
+
+**Relations between polar and rectangular coordinates** (right-triangle trigonometry and the Pythagorean Theorem; they hold in every quadrant and for $r < 0$):
+$$x = r\cos\theta \qquad y = r\sin\theta \qquad x^2 + y^2 = r^2 \qquad \tan\theta = \frac{y}{x}$$
+**Polar to rectangular:** substitute into $x = r\cos\theta$ and $y = r\sin\theta$.
+
+**Rectangular to polar** (Blitzer's procedure, giving $r > 0$ and $0 \le \theta < 2\pi$):
+(1) Plot the point $(x, y)$ and note its quadrant.
+(2) Find $r$, the distance from the origin: $r = \sqrt{x^2 + y^2}$.
+(3) Find $\theta$ using $\tan\theta = \dfrac{y}{x}$, choosing the angle whose terminal side passes through $(x, y)$.
+For a point on an axis, read $\theta$ off the picture: the smallest quadrantal angle ($0$, $\frac{\pi}{2}$, $\pi$ or $\frac{3\pi}{2}$) on that half-axis.
+[/box]
+
+[box gold: The calculator only knows quadrants I and IV]
+$\tan^{-1}\frac{y}{x}$ returns an angle between $-\frac{\pi}{2}$ and $\frac{\pi}{2}$. If $x < 0$ (quadrant II or III), add $\pi$. If the result is negative (quadrant IV), add $2\pi$. Always plot the point first and make sure $\theta$ points at it.
+[/box]
+
+[box gray: Connections]
+Builds on PC.4.3 The Unit Circle: $(\cos\theta, \sin\theta)$ is the point at distance $1$, so $(r\cos\theta, r\sin\theta)$ is the point at distance $r$. Leads to PC.7.2 Converting Equations Between Polar and Rectangular Form, PC.7.3 Graphs of Polar Equations, and PC.7.5 Complex Numbers in Trigonometric Form, where a modulus and an argument are a polar $r$ and $\theta$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (plotting points, including $r < 0$).** Plot $A = \left(3, \frac{5\pi}{6}\right)$, $B = \left(-2, \frac{\pi}{3}\right)$ and $C = \left(-3, -\frac{\pi}{2}\right)$.
+
+[graph]
+x: -4 to 4
+y: -4 to 4
+size: small
+grid: polar 15
+numbers: off
+xlabel: none
+ylabel: none
+text (3.65, 0.3) $0$
+text (0.35, 3.7) $\frac{\pi}{2}$
+text (-3.65, 0.3) $\pi$
+text (0.45, -3.7) $\frac{3\pi}{2}$
+point A (3cos(5pi/6), 3sin(5pi/6))
+point B (-2cos(pi/3), -2sin(pi/3))
+point C (0, 3)
+[/graph]
+- **$A$:** draw $\frac{5\pi}{6}$ counterclockwise from the polar axis ($150°$). Since $r = 3 > 0$, go out $3$ units on that ray (quadrant II).
+- **$B$:** draw $\frac{\pi}{3}$. Since $r = -2 < 0$, go $2$ units along the **opposite** ray, the direction $\frac{\pi}{3} + \pi = \frac{4\pi}{3}$ (quadrant III).
+- **$C$:** draw $-\frac{\pi}{2}$ clockwise — straight down. Since $r < 0$, go $3$ units the opposite way — straight **up**. $C$ is on the positive $y$-axis.
+- **Check:** with the conversion formulas, $B$ is at $x = -2\cos\frac{\pi}{3} = -1$, $y = -2\sin\frac{\pi}{3} = -\sqrt{3}$ — quadrant III ✓; $C$ is at $(0, 3)$ ✓.
+
+**Example B (other representations of one point).** Find another representation of $\left(4, \frac{7\pi}{6}\right)$ in which (i) $r > 0$ and $2\pi < \theta < 4\pi$; (ii) $r < 0$ and $0 < \theta < 2\pi$; (iii) $r > 0$ and $-2\pi < \theta < 0$.
+- **(i) Add $2\pi$, keep $r$:** $\left(4, \frac{7\pi}{6} + \frac{12\pi}{6}\right) = \left(4, \frac{19\pi}{6}\right)$.
+- **(ii) Add or subtract $\pi$, replace $r$ with $-r$:** $\frac{7\pi}{6} + \pi$ is past $2\pi$, so subtract instead: $\left(-4, \frac{7\pi}{6} - \pi\right) = \left(-4, \frac{\pi}{6}\right)$.
+- **(iii) Subtract $2\pi$, keep $r$:** $\left(4, \frac{7\pi}{6} - \frac{12\pi}{6}\right) = \left(4, -\frac{5\pi}{6}\right)$.
+- **Check:** all three convert to the same rectangular point $\left(4\cos\frac{7\pi}{6}, 4\sin\frac{7\pi}{6}\right) = (-2\sqrt{3}, -2)$ ✓.
+
+**Example C (polar to rectangular).** Find the rectangular coordinates of $P = \left(6, \frac{5\pi}{3}\right)$ and $Q = \left(-4, \frac{3\pi}{4}\right)$.
+- **$P$:** $x = 6\cos\frac{5\pi}{3} = 6 \cdot \frac{1}{2} = 3$ and $y = 6\sin\frac{5\pi}{3} = 6\left(-\frac{\sqrt{3}}{2}\right) = -3\sqrt{3}$, so $P = (3, -3\sqrt{3})$.
+- **$Q$:** $x = -4\cos\frac{3\pi}{4} = -4\left(-\frac{\sqrt{2}}{2}\right) = 2\sqrt{2}$ and $y = -4\sin\frac{3\pi}{4} = -4 \cdot \frac{\sqrt{2}}{2} = -2\sqrt{2}$, so $Q = (2\sqrt{2}, -2\sqrt{2})$.
+- **Check:** $x^2 + y^2$ must equal $r^2$: $9 + 27 = 36 = 6^2$ ✓ and $8 + 8 = 16 = (-4)^2$ ✓. $Q$ is in quadrant IV, opposite the quadrant II angle $\frac{3\pi}{4}$, as $r < 0$ predicts ✓.
+
+**Example D (rectangular to polar, exact and calculator angles).** Find polar coordinates with $r > 0$ and $0 \le \theta < 2\pi$ for $(-3, -3\sqrt{3})$ and for $(-5, 12)$.
+- **Plot:** $(-3, -3\sqrt{3})$ is in quadrant III; $(-5, 12)$ is in quadrant II.
+- **First point, $r$:** $r = \sqrt{(-3)^2 + (-3\sqrt{3})^2} = \sqrt{9 + 27} = 6$.
+- **First point, $\theta$:** $\tan\theta = \frac{-3\sqrt{3}}{-3} = \sqrt{3}$. The reference angle is $\frac{\pi}{3}$; in quadrant III, $\theta = \pi + \frac{\pi}{3} = \frac{4\pi}{3}$. **Answer:** $\left(6, \frac{4\pi}{3}\right)$.
+- **Second point:** $r = \sqrt{25 + 144} = 13$, and $\tan\theta = -\frac{12}{5}$. The calculator gives $\tan^{-1}\left(-\frac{12}{5}\right) \approx -1.176$, a quadrant IV angle — wrong quadrant. Add $\pi$: $\theta \approx 1.966$. **Answer:** $(13, 1.966)$, about $(13, 112.6°)$.
+- **Check:** $6\cos\frac{4\pi}{3} = -3$ and $6\sin\frac{4\pi}{3} = -3\sqrt{3}$ ✓; $13\cos(1.966) \approx -5.00$ and $13\sin(1.966) \approx 12.00$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Plotting a negative $r$ on the terminal side.** $\left(-2, \frac{\pi}{3}\right)$ is not in quadrant I. A negative $r$ sends you along the ray opposite the angle, so the point is in quadrant III.
+- **Trusting $\tan^{-1}$ blindly.** For $(-1, -1)$, $\tan^{-1}(1) = \frac{\pi}{4}$ points into quadrant I, but the point is in quadrant III: $\theta = \frac{5\pi}{4}$. Plot first, then fix the angle.
+- **Changing only one coordinate.** $(r, \theta + \pi)$ is the opposite point, not the same one. Adding $\pi$ requires replacing $r$ with $-r$ at the same time; adding $2\pi$ changes nothing else.
+- **Swapping sine and cosine.** $x$ goes with cosine and $y$ with sine: $x = r\cos\theta$, $y = r\sin\theta$ — the same pairing as the unit circle.
+- **Calculator in the wrong mode.** Radian angles need radian mode; $\cos(2.5)$ in degree mode is the cosine of $2.5°$.
+[/box]
+
+Section 4. **Practice**
+
+Use exact values unless a part says to approximate.
+(a) Plot $A = \left(2, \frac{2\pi}{3}\right)$, $B = \left(-3, \frac{\pi}{6}\right)$ and $C = \left(1, -\frac{\pi}{2}\right)$ on the polar grid below, and name the quadrant or axis each lies on.
+
+[graph]
+x: -4 to 4
+y: -4 to 4
+size: small
+grid: polar 15
+numbers: off
+xlabel: none
+ylabel: none
+text (3.65, 0.3) $0$
+text (0.35, 3.7) $\frac{\pi}{2}$
+text (-3.65, 0.3) $\pi$
+text (0.45, -3.7) $\frac{3\pi}{2}$
+[/graph]
+(b) Find another representation of $\left(2, \frac{5\pi}{6}\right)$ in which (i) $r > 0$ and $2\pi < \theta < 4\pi$; (ii) $r < 0$ and $0 < \theta < 2\pi$; (iii) $r > 0$ and $-2\pi < \theta < 0$.
+(c) Which of these name the same point as $\left(-3, \frac{2\pi}{3}\right)$? (i) $\left(3, \frac{5\pi}{3}\right)$ (ii) $\left(3, -\frac{\pi}{3}\right)$ (iii) $\left(-3, -\frac{4\pi}{3}\right)$ (iv) $\left(3, \frac{\pi}{3}\right)$
+(d) Convert to rectangular coordinates: (i) $\left(8, \frac{7\pi}{4}\right)$ (ii) $\left(-2, \frac{5\pi}{6}\right)$ (iii) $(5, \pi)$
+(e) Convert to polar coordinates with $r > 0$ and $0 \le \theta < 2\pi$: (i) $(2\sqrt{3}, -2)$ (ii) $(-4, 4)$ (iii) $(0, -7)$
+(f) Convert $(-7, -24)$ to polar coordinates with $r > 0$ and $0 \le \theta < 2\pi$. Give $\theta$ in radians to three decimal places.
+(g) A lawn sprinkler sits at the origin of a yard grid measured in feet ($x$ east, $y$ north). (i) Its stream lands $15$ ft away in the direction $210°$ from east. Find the landing spot's rectangular coordinates to the nearest tenth. (ii) A flower bed is at $(9, -12)$. What distance and direction in degrees, measured counterclockwise from east, should the sprinkler be set to?
+(h) A point has polar coordinates $(r, \theta)$ with $r < 0$ and $\frac{\pi}{2} < \theta < \pi$. In which quadrant does it lie? Explain.
+
+Answer Key
+
+4. (a) $A$: go $2$ units on the $\frac{2\pi}{3}$ ray — quadrant II, at $(-1, \sqrt{3})$. $B$: the $\frac{\pi}{6}$ ray reversed is the $\frac{7\pi}{6}$ direction — quadrant III, at $\left(-\frac{3\sqrt{3}}{2}, -\frac{3}{2}\right)$. $C$: $1$ unit straight down — the negative $y$-axis, at $(0, -1)$.
+[graph]
+x: -4 to 4
+y: -4 to 4
+size: small
+grid: polar 15
+numbers: off
+xlabel: none
+ylabel: none
+point A (2cos(2pi/3), 2sin(2pi/3))
+point B (-3cos(pi/6), -3sin(pi/6))
+point C (0, -1)
+[/graph]
+  (b) (i) add $2\pi$: $\left(2, \frac{17\pi}{6}\right)$. (ii) add $\pi$ and negate $r$: $\left(-2, \frac{11\pi}{6}\right)$. (iii) subtract $2\pi$: $\left(2, -\frac{7\pi}{6}\right)$. All three convert to $(-\sqrt{3}, 1)$.
+  (c) $\left(-3, \frac{2\pi}{3}\right) = \left(3, \frac{2\pi}{3} + \pi\right) = \left(3, \frac{5\pi}{3}\right)$, so (i) yes; (ii) $-\frac{\pi}{3} = \frac{5\pi}{3} - 2\pi$, yes; (iii) $-\frac{4\pi}{3} = \frac{2\pi}{3} - 2\pi$ with the same $r$, yes; (iv) $\left(3, \frac{\pi}{3}\right)$ is in quadrant I, but the given point is at $\left(\frac{3}{2}, -\frac{3\sqrt{3}}{2}\right)$ in quadrant IV, **no**. **Answer:** (i), (ii) and (iii).
+  (d) (i) $x = 8 \cdot \frac{\sqrt{2}}{2} = 4\sqrt{2}$, $y = 8\left(-\frac{\sqrt{2}}{2}\right) = -4\sqrt{2}$: $(4\sqrt{2}, -4\sqrt{2})$. (ii) $x = -2\left(-\frac{\sqrt{3}}{2}\right) = \sqrt{3}$, $y = -2 \cdot \frac{1}{2} = -1$: $(\sqrt{3}, -1)$. (iii) $x = 5\cos\pi = -5$, $y = 5\sin\pi = 0$: $(-5, 0)$.
+  (e) (i) $r = \sqrt{12 + 4} = 4$; $\tan\theta = -\frac{1}{\sqrt{3}}$, quadrant IV, so $\theta = 2\pi - \frac{\pi}{6} = \frac{11\pi}{6}$: $\left(4, \frac{11\pi}{6}\right)$. (ii) $r = \sqrt{32} = 4\sqrt{2}$; $\tan\theta = -1$, quadrant II, so $\theta = \frac{3\pi}{4}$: $\left(4\sqrt{2}, \frac{3\pi}{4}\right)$. (iii) on the negative $y$-axis, $r = 7$: $\left(7, \frac{3\pi}{2}\right)$.
+  (f) $r = \sqrt{49 + 576} = \sqrt{625} = 25$. $\tan\theta = \frac{24}{7}$; $\tan^{-1}\frac{24}{7} \approx 1.287$ is in quadrant I, but the point is in quadrant III, so add $\pi$: $\theta \approx 4.429$. **Answer:** $(25, 4.429)$. Check: $25\cos(4.429) \approx -7.0$, $25\sin(4.429) \approx -24.0$ ✓
+  (g) (i) $x = 15\cos 210° = 15\left(-\frac{\sqrt{3}}{2}\right) \approx -13.0$ and $y = 15\sin 210° = -7.5$: about $(-13.0, -7.5)$, i.e. $13.0$ ft west and $7.5$ ft south. (ii) $r = \sqrt{81 + 144} = 15$ ft. $\tan\theta = -\frac{12}{9}$; $\tan^{-1}\left(-\frac{4}{3}\right) \approx -53.13°$, quadrant IV, so $\theta \approx 360° - 53.13° = 306.87°$. **Answer:** $15$ ft at about $306.9°$.
+  (h) An angle between $\frac{\pi}{2}$ and $\pi$ has its terminal side in quadrant II. A negative $r$ puts the point on the opposite ray, which points into quadrant IV. **Answer:** quadrant IV.

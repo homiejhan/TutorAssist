@@ -1,0 +1,141 @@
+GE.2.4 — Deductive Reasoning and Direct Proof
+Geometry · Unit 2: Reasoning and Proof · Jacobs-Geo Ch. 2 L. 3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.2.4, map: geometry, unit: 2, title: Deductive Reasoning and Direct Proof, sources: Jacobs-Geo Ch. 2 L. 3 (pp. 50–54); Introduction (p. 6: deductive reasoning), standards: TEKS G.4A, prereqs: GE.2.3, next: GE.2.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Deductive reasoning** uses logic to draw conclusions from statements already accepted as true. (Inductive reasoning, GE.2.1, guesses from examples; deductive reasoning proves.)
+An **argument** starts from statements called its **premises** and ends with a statement called its **conclusion**.
+An argument is **valid** when its form guarantees that the conclusion is true *whenever* the premises are true.
+The **Law of Detachment**: if $a \rightarrow b$ is true and $a$ is true, then $b$ is true.
+A **syllogism** (Jacobs's word; many books call it the **Law of Syllogism**) is an argument of the form: $a \rightarrow b$, $b \rightarrow c$, therefore $a \rightarrow c$.
+A **direct proof** is a chain of conditional statements from the hypothesis to the conclusion, each link justified.
+A **theorem** is a statement that is proved by reasoning deductively from already accepted statements.
+[/box]
+
+[box: Key idea]
+**Two valid patterns.**
+- **Detachment:** $a \rightarrow b$ and $a$; therefore $b$. (The hypothesis happened, so the conclusion happens.)
+- **Syllogism:** $a \rightarrow b$ and $b \rightarrow c$; therefore $a \rightarrow c$. The conclusion of each link must match the hypothesis of the next, and the chain may be as long as you like: $a \rightarrow b \rightarrow c \rightarrow \dots \rightarrow n$ gives $a \rightarrow n$.
+**Two invalid patterns** (they lean on the converse or the inverse, GE.2.2):
+- $a \rightarrow b$ and $b$; therefore $a$. — *affirming the conclusion*
+- $a \rightarrow b$ and not $a$; therefore not $b$. — *denying the hypothesis*
+**Writing a direct proof:**
+(1) Start with the hypothesis (the **given**).
+(2) Write each new statement with its **reason**: the given, a definition, a postulate, or a theorem already proved.
+(3) Link the statements until you reach the conclusion (what you were to **prove**).
+If all of the premises are true and the logic is correct, the conclusion must be true. But "a chain is no stronger than its weakest link": one false premise can give a false conclusion, even with perfect logic.
+[/box]
+
+[figure]
+size: 2.1in
+title: Why a syllogism works
+point O (0, 0) [hidden]
+point K (-0.7, -0.4) [hidden]
+point L (-1.2, -0.7) [hidden]
+circle O radius 3 [nocenter]
+circle K radius 2 [nocenter]
+circle L radius 1 [nocenter]
+text (-1.2, -0.7) $a$
+text (-0.4, 0.85) $b$
+text (0.8, 2.05) $c$
+[/figure]
+
+Circle $a$ is inside $b$ ($a \rightarrow b$) and $b$ is inside $c$ ($b \rightarrow c$), so every point of $a$ is inside $c$: $a \rightarrow c$.
+
+[box gold: The links must match exactly]
+"If $a$ then $b$" and "If $b$ then $c$" chain together. "If $a$ then $b$" and "If $c$ then $b$" do not — the second has $b$ as its conclusion, not its hypothesis.
+[/box]
+
+[box gray: Connections]
+Builds on GE.2.3 Definitions and Biconditional Statements (definitions used as reasons in either direction).
+Leads to GE.2.5 Indirect Proof, GE.2.7 Algebraic Properties and Two-Column Proofs, and every proof in the course.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the Law of Detachment).** Premise: "If two angles are vertical angles, then they are equal."
+- **With "$\angle 1$ and $\angle 2$ are vertical angles":** the hypothesis is true, so by Detachment $\angle 1 = \angle 2$. Valid.
+- **With "$\angle 3 = \angle 4$":** this matches the *conclusion*, not the hypothesis. Concluding "$\angle 3$ and $\angle 4$ are vertical angles" affirms the conclusion — invalid. (Two equal angles can be far apart.)
+- **Check:** Detachment needs the *hypothesis* as the second premise ✓.
+
+**Example B (a syllogism).** Premises: "If an angle measures $40°$, then it is acute." "If an angle is acute, then its supplement is obtuse."
+- **Match the links:** the conclusion of the first ("it is acute") is the hypothesis of the second.
+- **Conclusion:** If an angle measures $40°$, then its supplement is obtuse.
+- **Check:** the supplement of $40°$ is $140°$, which is obtuse ✓.
+
+**Example C (putting a chain in order).** Rearrange the premises and state the conclusion.
+(1) If Maya catches the bus, then she gets to school by 8:00.
+(2) If the alarm rings, then Maya wakes up.
+(3) If she gets to school by 8:00, then she takes the quiz.
+(4) If Maya wakes up, then she catches the bus.
+- **Find the start:** "the alarm rings" is a hypothesis that is no other premise's conclusion: start with (2).
+- **Follow the matches:** (2) wakes up $\rightarrow$ (4) catches the bus $\rightarrow$ (1) school by 8:00 $\rightarrow$ (3) takes the quiz.
+- **Conclusion:** If the alarm rings, then Maya takes the quiz.
+- **Check:** in the order $2, 4, 1, 3$ every conclusion is the next hypothesis ✓.
+
+**Example D (a short direct proof).** Prove: If $M$ is the midpoint of $\overline{AB}$ and $AB = 14$, then $AM = 7$.
+
+[figure]
+size: 2.6in
+point A (0, 0)
+point B (14, 0)
+point M midpoint A B
+side AM [ticks: 1]
+side MB [ticks: 1]
+point A1 (0, -1.6) [hidden]
+point B1 (14, -1.6) [hidden]
+segment A1 B1 [dashed, nodots]
+side A1B1 $AB = 14$
+[/figure]
+
+- **Given:** $M$ is the midpoint of $\overline{AB}$ and $AB = 14$.
+- **Step 1:** $AM = MB$. *Reason:* definition of midpoint.
+- **Step 2:** $AM + MB = AB$. *Reason:* the Betweenness of Points Theorem ($M$ is between $A$ and $B$).
+- **Step 3:** $AM + AM = 14$, so $2AM = 14$. *Reason:* substitution (Steps 1 and 2, and the given).
+- **Step 4:** $AM = 7$. *Reason:* dividing both sides by $2$.
+- **Check:** $MB = 7$ too, and $7 + 7 = 14$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Affirming the conclusion.** "If it is a square, it is a rectangle. This is a rectangle. So it is a square." Invalid — that uses the converse.
+- **Denying the hypothesis.** "If it is a square, it is a rectangle. This is not a square. So it is not a rectangle." Invalid — that uses the inverse.
+- **Links that do not match.** A syllogism needs the *same* middle statement: "acute" in Example B, not "acute" in one and "less than $45°$" in the other.
+- **Trusting a valid argument with a false premise.** Correct logic cannot rescue a false premise (practice (h)).
+- **Steps without reasons.** Each statement in a proof needs its reason; "it looks that way" is not one.
+[/box]
+
+Section 4. **Practice**
+
+Draw a valid conclusion, or explain why an argument is invalid.
+(a) "If a polygon has six sides, then it is a hexagon." Polygon $ABCDEF$ has six sides. What can you conclude, and by which law?
+(b) "If two angles form a linear pair, then they are supplementary. $\angle P$ and $\angle Q$ are supplementary. Therefore $\angle P$ and $\angle Q$ form a linear pair." Valid or invalid? Explain.
+(c) "If a whole number ends in $0$, then it is divisible by $5$. The number $35$ does not end in $0$. Therefore $35$ is not divisible by $5$." Valid or invalid? Is the conclusion true?
+(d) Use a syllogism: "If $x > 5$, then $x > 3$." "If $x > 3$, then $x^2 > 9$."
+(e) Put the premises in order and state the conclusion: (1) If the bridge is closed, then traffic is detoured. (2) If it snows heavily, then the bridge is closed. (3) If traffic is detoured, then the bus is late.
+(f) "If you live in Houston, then you live in Texas." "If you live in Texas, then you live in the United States." "Lena lives in Houston." What two conclusions follow, and by which laws?
+(g) Complete the direct proof. Given: $B$ is between $A$ and $C$, $AB = 9$, and $BC = 2 \cdot AB$. Prove: $AC = 27$. Give a reason for each step.
+(h) "If an animal is a bird, then it can fly. A penguin is a bird. Therefore a penguin can fly." Is the logic valid? Is the conclusion true? What went wrong?
+
+Answer Key
+
+4. (a) Polygon $ABCDEF$ is a hexagon, by the Law of Detachment.
+  (b) **Invalid** — it affirms the conclusion. Supplementary angles need not share a side: a $70°$ and a $110°$ angle in different places are supplementary but not a linear pair.
+  (c) **Invalid** — it denies the hypothesis. The conclusion is also false: $35 = 5 \times 7$ is divisible by $5$.
+  (d) If $x > 5$, then $x^2 > 9$. Check: $x = 6$ gives $36 > 9$ ✓
+  (e) Order $2, 1, 3$: snows $\rightarrow$ bridge closed $\rightarrow$ detoured $\rightarrow$ bus late. **Conclusion:** If it snows heavily, then the bus is late.
+  (f) Syllogism: If you live in Houston, then you live in the United States. Detachment (with "Lena lives in Houston"): Lena lives in Texas, and so Lena lives in the United States.
+  (g) The completed proof:
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $B$ is between $A$ and $C$; $AB = 9$; $BC = 2 \cdot AB$ | Given |
+| 2. $BC = 2 \cdot 9 = 18$ | Substitution (step 1) |
+| 3. $AB + BC = AC$ | Betweenness of Points Theorem |
+| 4. $9 + 18 = AC$ | Substitution (steps 1–3) |
+| 5. $AC = 27$ | Arithmetic |
+
+  (h) The logic is valid (Detachment), but the conclusion is false because the first premise is false: penguins, ostriches and emus are birds that cannot fly. A valid argument with a false premise can reach a false conclusion.

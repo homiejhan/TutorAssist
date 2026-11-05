@@ -1,0 +1,88 @@
+A2.2.5 — Solving Systems with Augmented Matrices
+Algebra II · Unit 2: Systems, Matrices, and Linear Programming · Foerster-AT §4-7 · Foerster-AT §4-8 · Stewart-PC §9.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.2.5, map: algebra-2, unit: 2, title: Solving Systems with Augmented Matrices, sources: Foerster-AT §4-7 (pp. 142–145); Foerster-AT §4-8 (pp. 146–148); Stewart-PC §9.3 (pp. 687–689), standards: TEKS 2A.3B; AP Precalculus 4.10, prereqs: A2.2.1; A2.2.3, next: A2.2.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **augmented matrix** of a linear system holds the coefficients of the variables, in order, with the constants attached ("augmented") to the right of a vertical bar — the part left of the bar is the **coefficient matrix** (Foerster). An **elementary row operation** changes the matrix without changing the system's solutions; there are three (Stewart): add a multiple of one row to another ($R_i + kR_j \to R_i$), multiply a row by a nonzero number ($kR_i$), and interchange two rows ($R_i \leftrightarrow R_j$). The row left unchanged while others are combined with it is the **pivot** row (Foerster). A matrix is in **row-echelon form** if the first nonzero entry of each row (its **leading entry**) is $1$, each leading $1$ sits to the right of the one in the row above, and all-zero rows are at the bottom; it is in **reduced row-echelon form** if, in addition, every entry above and below each leading $1$ is $0$ (Stewart). Foerster calls reaching reduced form **diagonalizing** the matrix. Solving by row-echelon form plus **back-substitution** is **Gaussian elimination**; going all the way to reduced row-echelon form is **Gauss–Jordan elimination**.
+[/box]
+
+[box: Key idea]
+Eliminating a variable by linear combination (A2.2.1) is the same as putting a $0$ in the right place of the augmented matrix — "the operations you can do on the rows of a matrix are the same as the operations you do in linear combination of two equations" (Foerster). The matrix just saves rewriting the variables.
+(1) **Write the augmented matrix**: one row per equation, one column per variable in the same order, constants after the bar. Write $0$ for a missing variable.
+(2) **Get a leading $1$** in the top-left corner (divide the row, or swap rows). Use it as the pivot to put $0$s **below** it: $R_i + kR_1 \to R_i$.
+(3) **Move to the next row**: get its leading $1$, then $0$s below it. Repeat until the matrix is in row-echelon form.
+(4) **Gaussian elimination:** translate the last row back into an equation, solve it, and back-substitute upward. **Gauss–Jordan:** instead keep going, using each leading $1$ to put $0$s **above** it too, until the coefficient part is the identity; the solution then sits in the last column.
+$$\left[\begin{array}{ccc|c} 1 & 0 & 0 & 2 \\ 0 & 1 & 0 & 4 \\ 0 & 0 & 1 & -3 \end{array}\right] \quad\text{says}\quad x = 2,\ y = 4,\ z = -3.$$
+**Reading the special cases.** A row $[\,0\ \ 0\ \ 0 \mid c\,]$ with $c \ne 0$ says $0 = c$: the system is **inconsistent** (no solution). A row of all zeros, $[\,0\ \ 0\ \ 0 \mid 0\,]$, says $0 = 0$: the system is **dependent** (infinitely many solutions). In the dependent case, let the variable without a leading $1$ be $t$ and solve each remaining row for its leading variable in terms of $t$.
+[/box]
+
+[box gold: Write the operation before you do it]
+Label every step ($R_2 - 3R_1 \to R_2$), change **only** that row, and apply the operation to the constant after the bar too. The pivot row itself is copied unchanged.
+[/box]
+
+[box gray: Connections]
+Builds on A2.2.1 Systems of Linear Equations in Three Variables (elimination) and A2.2.3 matrix vocabulary. Leads to A2.2.6 Determinants, A2.2.7 Cramer's Rule and A2.2.8 Inverse Matrices, where the same row operations on $[A \mid I]$ produce $A^{-1}$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (Gauss–Jordan on a $2 \times 2$ system).** Solve $\;x + 2y = 11,\quad 3x - y = 5$.
+- **Augmented matrix, then a $0$ below the leading $1$:**
+  $$\left[\begin{array}{cc|c} 1 & 2 & 11 \\ 3 & -1 & 5 \end{array}\right] \xrightarrow{R_2 - 3R_1 \to R_2} \left[\begin{array}{cc|c} 1 & 2 & 11 \\ 0 & -7 & -28 \end{array}\right] \xrightarrow{-\frac{1}{7}R_2} \left[\begin{array}{cc|c} 1 & 2 & 11 \\ 0 & 1 & 4 \end{array}\right]$$
+- **Now a $0$ above the second leading $1$:**
+  $$\xrightarrow{R_1 - 2R_2 \to R_1} \left[\begin{array}{cc|c} 1 & 0 & 3 \\ 0 & 1 & 4 \end{array}\right]$$
+- **Read off:** $x = 3$, $y = 4$.
+- **Check:** $3 + 8 = 11$ ✓ and $9 - 4 = 5$ ✓
+
+**Example B (Gaussian elimination on a $3 \times 3$ system).** Solve $\;x + y + z = 6,\quad 2x - y + z = 3,\quad x + 2y - z = 2$.
+- **Zeros below the first leading $1$:**
+  $$\left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 2 & -1 & 1 & 3 \\ 1 & 2 & -1 & 2 \end{array}\right] \xrightarrow[R_3 - R_1 \to R_3]{R_2 - 2R_1 \to R_2} \left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & -3 & -1 & -9 \\ 0 & 1 & -2 & -4 \end{array}\right]$$
+- **A leading $1$ in row 2 is already available in row 3 — swap, then clear below it:**
+  $$\xrightarrow{R_2 \leftrightarrow R_3} \left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & 1 & -2 & -4 \\ 0 & -3 & -1 & -9 \end{array}\right] \xrightarrow{R_3 + 3R_2 \to R_3} \left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & 1 & -2 & -4 \\ 0 & 0 & -7 & -21 \end{array}\right] \xrightarrow{-\frac{1}{7}R_3} \left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & 1 & -2 & -4 \\ 0 & 0 & 1 & 3 \end{array}\right]$$
+- **Back-substitute** from the row-echelon form: $z = 3$; row 2 says $y - 2z = -4$, so $y = 2$; row 1 says $x + y + z = 6$, so $x = 1$.
+- **Gauss–Jordan finish (optional):** $R_2 + 2R_3 \to R_2$ and $R_1 - R_3 \to R_1$, then $R_1 - R_2 \to R_1$, give the identity on the left with $1, 2, 3$ on the right — the same answer.
+- **Check:** $1 + 2 + 3 = 6$ ✓; $2 - 2 + 3 = 3$ ✓; $1 + 4 - 3 = 2$ ✓. **Solution:** $(1, 2, 3)$.
+
+**Example C (dependent and inconsistent systems).** Row-reduce (i) $x + y + z = 6$, $x - y + z = 2$, $x + z = 4$ and (ii) the same system with third equation $x + z = 5$.
+- **Clear the first column** (both systems; only the last constant differs):
+  $$\left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 1 & -1 & 1 & 2 \\ 1 & 0 & 1 & c \end{array}\right] \xrightarrow[R_3 - R_1 \to R_3]{R_2 - R_1 \to R_2} \left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & -2 & 0 & -4 \\ 0 & -1 & 0 & c - 6 \end{array}\right] \xrightarrow{-\frac{1}{2}R_2} \left[\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & 1 & 0 & 2 \\ 0 & -1 & 0 & c - 6 \end{array}\right]$$
+- **Clear column 2:** $R_3 + R_2 \to R_3$ gives the last row $[\,0\ \ 0\ \ 0 \mid c - 4\,]$, and $R_1 - R_2 \to R_1$ gives the first row $[\,1\ \ 0\ \ 1 \mid 4\,]$.
+- **(i) $c = 4$:** the last row is $[\,0\ \ 0\ \ 0 \mid 0\,]$ — **dependent**. No leading $1$ in the $z$ column, so let $z = t$: row 1 says $x + z = 4$, so $x = 4 - t$; row 2 says $y = 2$. Solutions $(4 - t,\ 2,\ t)$.
+- **(ii) $c = 5$:** the last row is $[\,0\ \ 0\ \ 0 \mid 1\,]$, i.e. $0 = 1$ — **inconsistent**, no solution.
+- **Check (i):** $t = 0$ gives $(4, 2, 0)$: $4 + 2 + 0 = 6$ ✓, $4 - 2 + 0 = 2$ ✓, $4 + 0 = 4$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Forgetting the constant column.** Every row operation acts on the whole row, bar included; $R_2 - 3R_1$ changes the $11$ as well as the $1$ and $2$.
+- **Changing the pivot row.** In $R_2 - 3R_1 \to R_2$ only row 2 changes. If you also rewrite row 1, you have done two operations and the matrix no longer matches the system.
+- **Leaving out a $0$ for a missing variable.** The system $2x + y = 7$, $y - 3z = -8$, $x + 4z = 15$ has augmented matrix rows $[\,2\ \ 1\ \ 0 \mid 7\,]$, $[\,0\ \ 1\ \ {-3} \mid -8\,]$, $[\,1\ \ 0\ \ 4 \mid 15\,]$ — columns must line up by variable.
+- **Stopping at row-echelon form and reading the last column as the answer.** Only *reduced* row-echelon form shows the solution directly; from row-echelon form you must back-substitute.
+- **Misreading a zero row.** $[\,0\ \ 0\ \ 0 \mid 0\,]$ means infinitely many solutions, not "the solution is $0$"; $[\,0\ \ 0\ \ 0 \mid 4\,]$ means no solution.
+[/box]
+
+Section 4. **Practice**
+
+Show each row operation you use.
+(a) Write the augmented matrix of the system $3x - y + 2z = 4$, $x + 5z = -1$, $2y - z = 7$. Then write the system whose augmented matrix is $\left[\begin{array}{cc|c} 1 & -4 & 9 \\ 0 & 1 & -2 \end{array}\right]$ and solve it.
+(b) Solve by Gauss–Jordan elimination: $x + 3y = 7$, $2x - y = 0$.
+(c) Solve by Gauss–Jordan elimination: $2x + y = 1$, $4x + 3y = -1$.
+(d) Solve by Gaussian elimination (row-echelon form and back-substitution): $x + y - z = 2$, $2x + 3y + z = 8$, $-x + y + 2z = 1$.
+(e) Solve by Gauss–Jordan elimination: $x + 2y + z = 6$, $2x + y - z = -3$, $x - y + z = 0$.
+(f) Row-reduce and describe all solutions: $x + y + 2z = 4$, $2x - y + z = 2$, $3x + 3z = 6$.
+(g) Row-reduce and describe the solutions: $x + y + 2z = 4$, $2x - y + z = 2$, $3x + 3z = 7$.
+(h) A chemist mixes $10\%$, $25\%$ and $40\%$ acid solutions to make $60$ L of $20\%$ acid, using three times as much $10\%$ solution as $40\%$ solution. Set up the augmented matrix and solve for the three amounts.
+
+Answer Key
+
+4. (a) $\left[\begin{array}{ccc|c} 3 & -1 & 2 & 4 \\ 1 & 0 & 5 & -1 \\ 0 & 2 & -1 & 7 \end{array}\right]$. The given matrix is the system $x - 4y = 9$, $y = -2$; so $x = 9 + 4(-2) = 1$: $(1, -2)$.
+  (b) $\left[\begin{array}{cc|c} 1 & 3 & 7 \\ 2 & -1 & 0 \end{array}\right] \xrightarrow{R_2 - 2R_1 \to R_2} \left[\begin{array}{cc|c} 1 & 3 & 7 \\ 0 & -7 & -14 \end{array}\right] \xrightarrow{-\frac{1}{7}R_2} \left[\begin{array}{cc|c} 1 & 3 & 7 \\ 0 & 1 & 2 \end{array}\right] \xrightarrow{R_1 - 3R_2 \to R_1} \left[\begin{array}{cc|c} 1 & 0 & 1 \\ 0 & 1 & 2 \end{array}\right]$. **Answer:** $(1, 2)$. Check: $1 + 6 = 7$ ✓, $2 - 2 = 0$ ✓
+  (c) $\left[\begin{array}{cc|c} 2 & 1 & 1 \\ 4 & 3 & -1 \end{array}\right] \xrightarrow{R_2 - 2R_1 \to R_2} \left[\begin{array}{cc|c} 2 & 1 & 1 \\ 0 & 1 & -3 \end{array}\right] \xrightarrow{R_1 - R_2 \to R_1} \left[\begin{array}{cc|c} 2 & 0 & 4 \\ 0 & 1 & -3 \end{array}\right] \xrightarrow{\frac{1}{2}R_1} \left[\begin{array}{cc|c} 1 & 0 & 2 \\ 0 & 1 & -3 \end{array}\right]$. **Answer:** $(2, -3)$. Check: $4 - 3 = 1$ ✓, $8 - 9 = -1$ ✓
+  (d) $R_2 - 2R_1 \to R_2$ and $R_3 + R_1 \to R_3$: $\left[\begin{array}{ccc|c} 1 & 1 & -1 & 2 \\ 0 & 1 & 3 & 4 \\ 0 & 2 & 1 & 3 \end{array}\right]$; then $R_3 - 2R_2 \to R_3$: last row $[\,0\ \ 0\ \ {-5} \mid -5\,]$, and $-\frac{1}{5}R_3$ gives $[\,0\ \ 0\ \ 1 \mid 1\,]$. Back-substitute: $z = 1$; $y + 3(1) = 4$, $y = 1$; $x + 1 - 1 = 2$, $x = 2$. **Answer:** $(2, 1, 1)$. Check: $4 + 3 + 1 = 8$ ✓, $-2 + 1 + 2 = 1$ ✓
+  (e) $R_2 - 2R_1 \to R_2$, $R_3 - R_1 \to R_3$: $\left[\begin{array}{ccc|c} 1 & 2 & 1 & 6 \\ 0 & -3 & -3 & -15 \\ 0 & -3 & 0 & -6 \end{array}\right]$; $-\frac{1}{3}R_2$: row 2 $= [\,0\ \ 1\ \ 1 \mid 5\,]$; $R_3 + 3R_2 \to R_3$: $[\,0\ \ 0\ \ 3 \mid 9\,]$, then $\frac{1}{3}R_3$: $[\,0\ \ 0\ \ 1 \mid 3\,]$. Upward: $R_2 - R_3 \to R_2$: $[\,0\ \ 1\ \ 0 \mid 2\,]$; $R_1 - R_3 \to R_1$: $[\,1\ \ 2\ \ 0 \mid 3\,]$; $R_1 - 2R_2 \to R_1$: $[\,1\ \ 0\ \ 0 \mid -1\,]$. **Answer:** $(-1, 2, 3)$. Check: $-1 + 4 + 3 = 6$ ✓, $-2 + 2 - 3 = -3$ ✓, $-1 - 2 + 3 = 0$ ✓
+  (f) $R_2 - 2R_1 \to R_2$ and $R_3 - 3R_1 \to R_3$ give rows $[\,0\ \ {-3}\ \ {-3} \mid -6\,]$ and $[\,0\ \ {-3}\ \ {-3} \mid -6\,]$; $-\frac{1}{3}R_2$ gives $[\,0\ \ 1\ \ 1 \mid 2\,]$ and $R_3 - R_2$ (after the same scaling) gives $[\,0\ \ 0\ \ 0 \mid 0\,]$: **dependent**. $R_1 - R_2 \to R_1$: $[\,1\ \ 0\ \ 1 \mid 2\,]$. With $z = t$: $x = 2 - t$, $y = 2 - t$. **Solutions:** $(2 - t,\ 2 - t,\ t)$. Check $t = 1$: $1 + 1 + 2 = 4$ ✓, $2 - 1 + 1 = 2$ ✓, $3 + 3 = 6$ ✓
+  (g) $R_2 - 2R_1 \to R_2$ and $R_3 - 3R_1 \to R_3$ give rows $[\,0\ \ {-3}\ \ {-3} \mid -6\,]$ and $[\,0\ \ {-3}\ \ {-3} \mid -5\,]$ (since $7 - 3(4) = -5$); then $R_3 - R_2 \to R_3$ gives $[\,0\ \ 0\ \ 0 \mid 1\,]$: $0 = 1$, **inconsistent** — no solution.
+  (h) Let $a$, $b$, $c$ be the liters of $10\%$, $25\%$, $40\%$ solution. $a + b + c = 60$; acid: $0.1a + 0.25b + 0.4c = 12$, i.e. $2a + 5b + 8c = 240$; $a = 3c$, i.e. $a - 3c = 0$. $\left[\begin{array}{ccc|c} 1 & 1 & 1 & 60 \\ 2 & 5 & 8 & 240 \\ 1 & 0 & -3 & 0 \end{array}\right] \to$ ($R_2 - 2R_1$, $R_3 - R_1$) $\left[\begin{array}{ccc|c} 1 & 1 & 1 & 60 \\ 0 & 3 & 6 & 120 \\ 0 & -1 & -4 & -60 \end{array}\right] \to$ ($\frac{1}{3}R_2$, then $R_3 + R_2$) $\left[\begin{array}{ccc|c} 1 & 1 & 1 & 60 \\ 0 & 1 & 2 & 40 \\ 0 & 0 & -2 & -20 \end{array}\right]$. So $c = 10$, $b = 40 - 20 = 20$, $a = 60 - 20 - 10 = 30$. **Answer:** $30$ L of $10\%$, $20$ L of $25\%$, $10$ L of $40\%$. Check acid: $3 + 5 + 4 = 12$ L, which is $20\%$ of $60$ ✓

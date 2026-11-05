@@ -1,0 +1,121 @@
+P1.8.5 — Bernoulli's Equation
+AP Physics 1 · Unit 9: Fluids · no textbook uploaded (College Board CED 8.4)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.8.5, map: physics-1, unit: 9, title: Bernoulli's Equation, sources: none uploaded; CED 8.4, standards: CED 8.4, prereqs: P1.8.4; P1.8.2; P1.3.5, next: —, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **streamline** is the path one small parcel of fluid follows in steady flow (P1.8.4).
+The **height** $y$ of a point is measured up from a reference level you choose ($y = 0$), just as for gravitational potential energy.
+**Energy per unit volume** is energy divided by the volume of fluid that has it, in J/m³. Since $1 \text{ J/m}^3 = 1 \text{ N·m/m}^3 = 1 \text{ N/m}^2$, it has the same unit as pressure, the pascal. For fluid of density $\rho$, kinetic energy per volume is $\tfrac12 \rho v^2$ and gravitational potential energy per volume is $\rho g y$.
+**Bernoulli's equation** relates pressure, height and speed at two points on a streamline of an ideal fluid in steady flow.
+**Torricelli's theorem** gives the speed of fluid leaving a small opening a depth $h$ below the open surface of a large tank: $v = \sqrt{2gh}$.
+[/box]
+
+[box: Key idea]
+**Energy conservation for a moving fluid.** Follow a small parcel of fluid, volume $\Delta V$ and mass $\rho\,\Delta V$, from point 1 to point 2. The fluid behind it pushes it forward, doing work $P_1\Delta V$; the fluid ahead pushes back, doing work $-P_2\Delta V$. An ideal fluid has no viscosity, so no energy is lost to friction, and the net work goes into the parcel's kinetic and gravitational potential energy (P1.3.5):
+$$(P_1 - P_2)\,\Delta V = \tfrac12 \rho\,\Delta V\,(v_2^2 - v_1^2) + \rho\,\Delta V\,g\,(y_2 - y_1)$$
+Divide by $\Delta V$ and collect each point's terms on one side — this is Bernoulli's equation:
+$$P_1 + \rho g y_1 + \tfrac12 \rho v_1^2 = P_2 + \rho g y_2 + \tfrac12 \rho v_2^2$$
+
+**What it says.** At the same height, **where the fluid moves faster, its pressure is lower** (the Venturi effect, and why a wind lifts a roof). With no flow at all ($v_1 = v_2 = 0$) it reduces to $P = P_0 + \rho g h$ from P1.8.2.
+
+**Using it:**
+(1) Choose points 1 and 2 on the same streamline and a level for $y = 0$.
+(2) List $P$, $y$ and $v$ at each point. Any point open to the air — a free surface, or a jet in the air — has $P = P_0$. The surface of a **large** tank moves so slowly that $v \approx 0$.
+(3) Use continuity, $A_1v_1 = A_2v_2$, for an unknown speed.
+(4) Substitute and solve. Check that both sides give the same total.
+[/box]
+
+[box gold: Torricelli's theorem]
+For an open tank, take point 1 at the surface ($P_0$, $y = h$, $v \approx 0$) and point 2 at a small hole ($P_0$, $y = 0$). The $P_0$ terms cancel and $\rho g h = \tfrac12 \rho v^2$, so
+$$v = \sqrt{2gh}$$
+— the same speed as an object dropped from rest through height $h$.
+[/box]
+
+[box gray: Connections]
+Builds on P1.8.4 The Continuity Equation (speeds from areas), P1.8.2 Pressure and Pressure with Depth ($P_0 + \rho g h$, the no-flow case) and P1.3.5 Conservation of Mechanical Energy.
+This is the last topic of the AP Physics 1 map. Its ideas — conservation laws applied to a system — run through the whole course.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a horizontal pipe that narrows).** Water flows at $2.0$ m/s through a horizontal pipe where the pressure is $1.80 \times 10^5$ Pa. The pipe narrows to half its diameter. Find the speed and pressure in the narrow part.
+- **Continuity:** half the diameter is a quarter of the area, so $v_2 = 4v_1 = 8.0$ m/s.
+- **Bernoulli, same height** ($y_1 = y_2$, so the $\rho g y$ terms cancel):
+  $$P_2 = P_1 + \tfrac12\rho(v_1^2 - v_2^2) = 1.80 \times 10^5 + \tfrac12(1000)(4.0 - 64) = 1.80 \times 10^5 - 3.0 \times 10^4 = 1.50 \times 10^5 \text{ Pa}$$
+- **Check:** point 1: $180{,}000 + \tfrac12(1000)(2.0)^2 = 182{,}000$ J/m³; point 2: $150{,}000 + \tfrac12(1000)(8.0)^2 = 182{,}000$ J/m³ ✓. Faster flow, lower pressure.
+
+**Example B (a pipe that rises).** Water at $3.0 \times 10^5$ Pa moves at $1.0$ m/s through a ground-floor pipe of area $4.0$ cm². The pipe rises $5.0$ m to the second floor and narrows to $2.0$ cm². Find the pressure upstairs (picture not to scale).
+
+[diagram]
+size: medium
+pipe from width 1.2 to width 0.85 length 9 rise 5 [flow, labels: $v_1$ | $v_2$]
+segment (-0.3, 0) to (-0.3, 5) [dashed]
+text (-1.3, 2.5) $5.0$ m
+text (1.5, -1.0) $P_1$, $A_1$
+text (7.5, 4.0) $P_2$, $A_2$
+[/diagram]
+
+- **Continuity:** $v_2 = v_1(A_1/A_2) = 1.0(4.0/2.0) = 2.0$ m/s.
+- **Bernoulli** with $y_1 = 0$, $y_2 = 5.0$ m:
+  $$P_2 = P_1 + \tfrac12\rho(v_1^2 - v_2^2) - \rho g y_2 = 3.0 \times 10^5 + \tfrac12(1000)(1.0 - 4.0) - (1000)(9.8)(5.0)$$
+  $$P_2 = 300{,}000 - 1500 - 49{,}000 = 2.50 \times 10^5 \text{ Pa}$$
+- **Check:** totals: $300{,}000 + 0 + 500 = 300{,}500$ J/m³ and $249{,}500 + 49{,}000 + 2000 = 300{,}500$ J/m³ ✓. Climbing costs much more pressure ($49$ kPa) than speeding up ($1.5$ kPa).
+
+**Example C (Torricelli's theorem and the jet).** An open tank stands on the ground. Water inside is $1.8$ m above a small hole in the side, and the hole is $0.80$ m above the ground. How fast does the water leave the hole, and how far from the tank does the stream land?
+
+[diagram]
+size: medium
+ground from (-0.6, 0) to (4.6, 0)
+fluid tank width 1.6 height 3.0 level 2.6
+projectile v0 5.94 angle 0 from (1.6, 0.8) g 9.8 steps 0
+segment (-0.25, 0.8) to (-0.25, 2.6) [dashed]
+text (-0.8, 1.7) $1.8$ m
+segment (1.75, 0) to (1.75, 0.8) [dashed]
+text (2.35, 0.3) $0.80$ m
+[/diagram]
+
+- **Speed (Torricelli):** $v = \sqrt{2gh} = \sqrt{2(9.8)(1.8)} = \sqrt{35.28} = 5.94$ m/s, horizontal.
+- **Time to fall $0.80$ m** (a horizontal launch, P1.1.9): $t = \sqrt{2y/g} = \sqrt{2(0.80)/9.8} = 0.404$ s.
+- **Distance:** $x = vt = (5.94)(0.404) = 2.40$ m from the tank.
+- **Check:** combining the two steps, $x = \sqrt{2gh}\sqrt{2y/g} = 2\sqrt{hy} = 2\sqrt{(1.8)(0.80)} = 2(1.2) = 2.40$ m ✓.
+
+**Example D (wind over a roof).** During a storm, wind blows at $30$ m/s across a flat roof of area $200$ m², while the air inside the house is still. Find the net upward force on the roof ($\rho_{\text{air}} = 1.2$ kg/m³).
+- **Bernoulli** between still air inside (point 1) and moving air just above the roof (point 2), at nearly the same height: $P_1 - P_2 = \tfrac12\rho v^2 = \tfrac12(1.2)(30)^2 = 540$ Pa.
+- **Force:** the inside pushes up harder than the outside pushes down: $F = (\Delta P)A = (540)(200) = 1.08 \times 10^5$ N upward — the weight of about $11$ tonnes.
+- **Check:** units: Pa·m² $=$ N ✓; the difference is tiny next to $P_0 = 1.0 \times 10^5$ Pa ($0.5\%$), but spread over a large area it is a large force.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **"Squeezed fluid has higher pressure."** In a narrowing horizontal pipe the fluid speeds up, so its pressure *drops*. Speed and pressure trade off.
+- **Forgetting the height term.** A pipe that rises loses $\rho g \Delta y$ of pressure even if its speed doesn't change — about $1$ atm for every $10$ m of water.
+- **Writing a jet's pressure as zero.** A stream exiting into the air is at atmospheric pressure, $P_0$, not $0$. (Using gauge pressure everywhere is fine, as long as you are consistent.)
+- **Skipping continuity.** If the pipe's area changes, the speed changes; find $v_2$ from $A_1v_1 = A_2v_2$ before using Bernoulli.
+- **Using Torricelli with the wrong $h$.** $h$ is the depth of the hole below the water's *surface*, not the hole's height above the ground.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8$ m/s², $\rho_{\text{water}} = 1000$ kg/m³, $\rho_{\text{air}} = 1.2$ kg/m³. Treat the fluids as ideal.
+(a) A horizontal pipe narrows from an area of $10$ cm² to $4.0$ cm². Water enters at $1.2$ m/s with a pressure of $1.5 \times 10^5$ Pa. Find the speed and the pressure in the narrow part.
+(b) A large open tank has a small hole $3.2$ m below the water's surface. How fast does water leave the hole?
+(c) The hole in (b) has an area of $2.0$ cm². Find the volume flow rate out of it, in L/s.
+(d) Water at $2.5 \times 10^5$ Pa flows at $1.5$ m/s in a ground-level pipe. The pipe keeps the same diameter and climbs $8.0$ m. Find the pressure at the top.
+(e) A $25$ m/s wind blows over a flat roof of area $150$ m² while the air inside is still. Find the net upward force on the roof.
+(f) **(i)** A hole is moved from $0.50$ m to $2.0$ m below the surface of a tank's water. By what factor does the speed of the escaping water change? **(ii)** If the water's speed in a horizontal pipe doubles, by what factor does the $\tfrac12\rho v^2$ term change?
+(g) Water flows from a narrow section of a horizontal pipe into a wider section. A student claims the water's pressure is lower in the wide section, because the water has more room to spread out there. Do you agree? Justify your answer using conservation of energy.
+(h) An open tank stands on the ground with a small hole in its side $0.45$ m above the ground. The water's surface is $1.25$ m above the hole. How far from the tank does the stream hit the ground?
+
+Answer Key
+
+4. (a) Continuity: $v_2 = 1.2(10/4.0) = 3.0$ m/s. Bernoulli at the same height: $P_2 = 1.5 \times 10^5 + \tfrac12(1000)(1.2^2 - 3.0^2) = 1.5 \times 10^5 - 3780 = 1.46 \times 10^5$ Pa.
+  (b) $v = \sqrt{2gh} = \sqrt{2(9.8)(3.2)} = \sqrt{62.72} = 7.92$ m/s.
+  (c) $\Delta V/\Delta t = Av = (2.0 \times 10^{-4})(7.92) = 1.58 \times 10^{-3}$ m³/s $= 1.58$ L/s $\approx 1.6$ L/s.
+  (d) Same diameter, so by continuity $v_2 = v_1$ and the speed terms cancel: $P_2 = P_1 - \rho g \Delta y = 2.5 \times 10^5 - (1000)(9.8)(8.0) = 2.5 \times 10^5 - 78{,}400 = 1.72 \times 10^5$ Pa.
+  (e) $\Delta P = \tfrac12\rho v^2 = \tfrac12(1.2)(25)^2 = 375$ Pa. **Answer:** $F = (375)(150) = 5.6 \times 10^4$ N upward.
+  (f) (i) $v = \sqrt{2gh} \propto \sqrt{h}$; $h$ is $4$ times larger, so $v$ **doubles**. (ii) $\tfrac12\rho v^2 \propto v^2$: it becomes **4 times** larger.
+  (g) Disagree. **Claim:** the pressure is *higher* in the wide section. **Evidence:** by continuity the water slows down there ($A_1v_1 = A_2v_2$ with $A_2 > A_1$), so its kinetic energy per volume $\tfrac12\rho v^2$ is smaller. **Reasoning:** Bernoulli's equation is conservation of energy per volume; at the same height $P + \tfrac12\rho v^2$ is the same at both points, so a smaller $\tfrac12\rho v^2$ requires a larger $P$. The water slows down *because* the higher pressure ahead of it pushes back on it.
+  (h) Torricelli: $v = \sqrt{2(9.8)(1.25)} = 4.95$ m/s. Fall time: $t = \sqrt{2(0.45)/9.8} = 0.303$ s. **Answer:** $x = (4.95)(0.303) = 1.50$ m. Check: $x = 2\sqrt{hy} = 2\sqrt{(1.25)(0.45)} = 2(0.75) = 1.50$ m ✓.

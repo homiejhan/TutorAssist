@@ -1,0 +1,112 @@
+CA.11.17 — Comparison Test for Improper Integrals
+Calculus BC · Unit 11: Beyond AP · Demana-Calc §9.4 · Stewart-ET §7.8
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.11.17, map: calculus-bc, unit: 11, title: Comparison Test for Improper Integrals, sources: Demana-Calc §9.4 (pp. 468–469); Stewart-ET §7.8 (pp. 542–549), standards: —, prereqs: CA.6.15, next: CA.11.18, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **improper integral** has an infinite limit of integration, $\int_a^{\infty} f(x)\,dx = \lim_{b \to \infty}\int_a^b f(x)\,dx$ (Stewart's *Type 1*), or an integrand with an infinite discontinuity, such as $\int_0^1 \frac{dx}{\sqrt{x}}$ (*Type 2*). It **converges** if that limit is a finite number and **diverges** otherwise (CA.6.15).
+A function $g$ **dominates** $f$ on an interval when $f(x) \le g(x)$ there.
+The **$p$-integrals** are the benchmarks we compare with:
+  $$\int_1^{\infty} \frac{dx}{x^p} \text{ converges if } p > 1 \text{ and diverges if } p \le 1 \qquad \int_0^1 \frac{dx}{x^p} \text{ converges if } p < 1 \text{ and diverges if } p \ge 1$$
+Other useful benchmarks: $\int_a^{\infty} e^{-x}\,dx$ converges; $\int_a^{\infty} \frac{dx}{x}$ (any $a > 0$) diverges.
+[/box]
+
+[box: Key idea]
+Often we cannot find an antiderivative (for $e^{-x^2}$ there is no elementary one), but we can still decide **whether** the integral converges. If $f$ is never negative, $\int_a^b f(x)\,dx$ grows as $b$ grows; it converges exactly when it stays below some fixed ceiling. A larger function with finite area supplies that ceiling.
+**Theorem 6, Comparison Test** (Demana). *Let $f$ and $g$ be continuous on $[a, \infty)$ with $0 \le f(x) \le g(x)$ for all $x \ge a$. Then*
+(1) $\displaystyle\int_a^{\infty} f(x)\,dx$ *converges if* $\displaystyle\int_a^{\infty} g(x)\,dx$ *converges.*
+(2) $\displaystyle\int_a^{\infty} g(x)\,dx$ *diverges if* $\displaystyle\int_a^{\infty} f(x)\,dx$ *diverges.*
+Stewart states the same result as the *Comparison Theorem* (with the letters swapped) and notes that it is true for Type 2 integrals too. To use it:
+(1) **Guess** convergence or divergence by keeping only the dominant terms ($\frac{1}{x^3 + 2}$ behaves like $\frac{1}{x^3}$ for large $x$).
+(2) **To show convergence**, find a *larger* function with a convergent integral.
+(3) **To show divergence**, find a *smaller* nonnegative function with a divergent integral.
+(4) **Prove the inequality** for every $x$ in the interval, then state the conclusion with the theorem's name.
+[/box]
+
+[box gold: Bigger than divergent, or smaller than convergent]
+Only these two comparisons decide anything. If your integrand is *smaller* than a divergent one, or *larger* than a convergent one, the test says nothing — choose a different comparison.
+[/box]
+
+[box gray: Connections]
+Builds on CA.6.15 Improper Integrals (the definitions and the $p$-integrals).
+Leads to CA.11.18 Linear First-Order Differential Equations; the same reasoning drives the Comparison Tests for series (CA.10.6) and the Integral Test (CA.10.4), and it shows a pdf's tail area is finite (CA.11.12).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (showing convergence with a larger function).** Does $\displaystyle\int_1^{\infty} \frac{dx}{x^3 + 2}$ converge?
+
+The picture shows the integrand (solid, area shaded from $x = 1$) below the dashed curve $y = \dfrac{1}{x^3}$.
+
+[graph]
+x: 0 to 6
+y: 0 to 1.2
+size: small
+y = 1/x^3 [red, dashed]
+y = 1/(x^3 + 2)
+shade y = 1/(x^3 + 2) from 1 to 6
+[/graph]
+
+- **Guess:** for large $x$ the integrand behaves like $\frac{1}{x^3}$, a $p$-integral with $p = 3 > 1$. Expect convergence.
+- **Inequality:** for $x \ge 1$, $x^3 + 2 > x^3 > 0$, so $0 < \dfrac{1}{x^3 + 2} < \dfrac{1}{x^3}$.
+- **Larger integral converges:** $\displaystyle\int_1^{\infty} \frac{dx}{x^3} = \lim_{b \to \infty}\left[-\frac{1}{2x^2}\right]_1^b = \frac{1}{2}$.
+- **Conclusion:** by the Comparison Test, $\displaystyle\int_1^{\infty} \frac{dx}{x^3 + 2}$ **converges**, and its value is between $0$ and $\tfrac{1}{2}$.
+- **Check:** numerical integration gives about $0.31$, which is indeed below $0.5$ ✓.
+
+**Example B (showing divergence with a smaller function).** Does $\displaystyle\int_1^{\infty} \frac{1 + \cos^2 x}{\sqrt{x}}\,dx$ converge?
+- **Guess:** $1 + \cos^2 x$ stays between $1$ and $2$, so the integrand behaves like $\frac{1}{\sqrt{x}}$, with $p = \tfrac{1}{2} \le 1$. Expect divergence.
+- **Inequality:** $\cos^2 x \ge 0$, so $\dfrac{1 + \cos^2 x}{\sqrt{x}} \ge \dfrac{1}{\sqrt{x}} > 0$ for $x \ge 1$.
+- **Smaller integral diverges:** $\displaystyle\int_1^{\infty} \frac{dx}{\sqrt{x}} = \lim_{b \to \infty}\left(2\sqrt{b} - 2\right) = \infty$.
+- **Conclusion:** by the Comparison Test the given integral **diverges**.
+- **Check:** we could not have found an antiderivative of $\frac{\cos^2 x}{\sqrt{x}}$ by any technique of this unit, yet the question is settled ✓.
+
+**Example C (the first comparison fails; fix it).** Does $\displaystyle\int_1^{\infty} \frac{dx}{x + 1}$ converge?
+- **First try:** $\dfrac{1}{x + 1} < \dfrac{1}{x}$, and $\int_1^{\infty} \frac{dx}{x}$ diverges. This is *smaller than divergent* — **no conclusion**.
+- **Better comparison:** for $x \ge 1$, $x + 1 \le x + x = 2x$, so $\dfrac{1}{x + 1} \ge \dfrac{1}{2x} > 0$.
+- **Smaller integral diverges:** $\displaystyle\int_1^{\infty} \frac{dx}{2x} = \frac{1}{2}\lim_{b \to \infty}\ln b = \infty$.
+- **Conclusion:** the integral **diverges** by the Comparison Test.
+- **Check (direct):** $\displaystyle\int_1^b \frac{dx}{x + 1} = \ln(b + 1) - \ln 2 \to \infty$ ✓.
+
+**Example D (a Type 2 integral).** Does $\displaystyle\int_0^1 \frac{e^x}{\sqrt{x}}\,dx$ converge?
+- **Where is it improper?** The integrand is unbounded as $x \to 0^+$.
+- **Inequality:** on $(0, 1]$, $1 < e^x \le e$, so $0 < \dfrac{e^x}{\sqrt{x}} \le \dfrac{e}{\sqrt{x}}$.
+- **Larger integral converges:** $\displaystyle\int_0^1 \frac{e}{\sqrt{x}}\,dx = e\lim_{c \to 0^+}\left[2\sqrt{x}\right]_c^1 = 2e$ (a $p$-integral with $p = \tfrac{1}{2} < 1$).
+- **Conclusion:** the integral **converges**, with a value less than $2e \approx 5.44$.
+- **Check:** since $e^x > 1$, the integral is also more than $\int_0^1 \frac{dx}{\sqrt{x}} = 2$; numerically it is about $2.93$, between $2$ and $5.44$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Comparing in the useless direction.** "$\frac{1}{x + 1} < \frac{1}{x}$, which diverges, so it diverges" is wrong reasoning: smaller than divergent proves nothing (Example C).
+- **Forgetting the inequality must hold on the whole interval.** $\frac{1}{x - 1} \le \frac{2}{x}$ is true only for $x \ge 2$. Either start the comparison where it holds (the part on a finite interval with a continuous integrand is finite), or choose another function.
+- **Mixing up the two $p$-tests.** On $[1, \infty)$ you need $p > 1$; on $(0, 1]$ you need $p < 1$. $\int_0^1 \frac{dx}{x^2}$ diverges even though $\int_1^{\infty} \frac{dx}{x^2}$ converges.
+- **Using the test on a function that changes sign.** The test needs $0 \le f \le g$. For $\frac{\sin x}{x^2}$ the inequality $\frac{\sin x}{x^2} \le \frac{1}{x^2}$ is not enough by itself.
+- **Reporting the comparison's value as the answer.** In Example A the value is *less than* $\tfrac{1}{2}$, not equal to it.
+[/box]
+
+Section 4. **Practice**
+
+Use the Comparison Test to decide whether each integral converges or diverges. Name the comparison function and prove the inequality.
+(a) $\displaystyle\int_1^{\infty} \frac{dx}{x^4 + x + 1}$
+(b) $\displaystyle\int_4^{\infty} \frac{dx}{\sqrt{x} - 1}$
+(c) $\displaystyle\int_1^{\infty} \frac{\sin^2 x}{x^2}\,dx$
+(d) $\displaystyle\int_3^{\infty} \frac{\ln x}{x}\,dx$
+(e) $\displaystyle\int_1^{\infty} \frac{x}{x^3 + 1}\,dx$
+(f) $\displaystyle\int_0^1 \frac{dx}{\sqrt{x} + x^2}$
+(g) A student writes: "$\dfrac{1}{\sqrt{x} + 3} < \dfrac{1}{\sqrt{x}}$ and $\displaystyle\int_1^{\infty} \frac{dx}{\sqrt{x}}$ diverges, so $\displaystyle\int_1^{\infty} \frac{dx}{\sqrt{x} + 3}$ diverges." Explain what is wrong, then decide correctly.
+(h) Show that $0 < \displaystyle\int_2^{\infty} \frac{dx}{x^4 + 1} < \frac{1}{24}$.
+
+Answer Key
+
+4. (a) For $x \ge 1$, $x^4 + x + 1 > x^4$, so $0 < \dfrac{1}{x^4 + x + 1} < \dfrac{1}{x^4}$, and $\int_1^{\infty} x^{-4}\,dx = \tfrac{1}{3}$ converges ($p = 4 > 1$). **Answer:** converges.
+  (b) For $x \ge 4$, $0 < \sqrt{x} - 1 < \sqrt{x}$, so $\dfrac{1}{\sqrt{x} - 1} > \dfrac{1}{\sqrt{x}} > 0$, and $\int_4^{\infty} x^{-1/2}\,dx = \lim_{b \to \infty}(2\sqrt{b} - 4) = \infty$. **Answer:** diverges.
+  (c) $0 \le \sin^2 x \le 1$, so $0 \le \dfrac{\sin^2 x}{x^2} \le \dfrac{1}{x^2}$, and $\int_1^{\infty} x^{-2}\,dx = 1$ converges. **Answer:** converges (to a value at most $1$).
+  (d) For $x \ge 3 > e$, $\ln x > 1$, so $\dfrac{\ln x}{x} > \dfrac{1}{x} > 0$, and $\int_3^{\infty} \frac{dx}{x} = \lim_{b \to \infty}(\ln b - \ln 3) = \infty$. **Answer:** diverges.
+  (e) For $x \ge 1$, $x^3 + 1 > x^3$, so $0 < \dfrac{x}{x^3 + 1} < \dfrac{x}{x^3} = \dfrac{1}{x^2}$, which has a convergent integral. **Answer:** converges.
+  (f) Type 2 at $x = 0$. On $(0, 1]$, $\sqrt{x} + x^2 > \sqrt{x}$, so $0 < \dfrac{1}{\sqrt{x} + x^2} < \dfrac{1}{\sqrt{x}}$, and $\int_0^1 x^{-1/2}\,dx = 2$ converges ($p = \tfrac{1}{2} < 1$). **Answer:** converges.
+  (g) Being *smaller* than a divergent integral proves nothing. Correct comparison: for $x \ge 9$, $3 \le \sqrt{x}$, so $\sqrt{x} + 3 \le 2\sqrt{x}$ and $\dfrac{1}{\sqrt{x} + 3} \ge \dfrac{1}{2\sqrt{x}}$; $\int_9^{\infty} \frac{dx}{2\sqrt{x}}$ diverges, so $\int_9^{\infty} \frac{dx}{\sqrt{x} + 3}$ diverges. Adding the finite integral over $[1, 9]$ does not change that. **Answer:** diverges (the conclusion was right, the reason was not).
+  (h) The integrand is positive, so the integral is positive. For $x \ge 2$, $\dfrac{1}{x^4 + 1} < \dfrac{1}{x^4}$, so
+  $$\int_2^{\infty} \frac{dx}{x^4 + 1} < \int_2^{\infty} \frac{dx}{x^4} = \lim_{b \to \infty}\left[-\frac{1}{3x^3}\right]_2^b = \frac{1}{24}$$
+  **Answer:** $0 < \int_2^{\infty} \frac{dx}{x^4 + 1} < \frac{1}{24}$ (numerically about $0.0406 < 0.0417$).
