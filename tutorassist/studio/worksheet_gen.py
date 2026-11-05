@@ -7870,7 +7870,7 @@ def build_latex_document(data: dict, spacing: str = "standard", density: str = "
     if data["answers"]:
         key_body = build_answer_key(data["answers"], data["problems"])
         answer_key_tex = (
-            ("\\clearpage\n" if KEEP_TOGETHER else "\\par\\vspace{18pt}\\needspace{8\\baselineskip}\n")
+            ("\\clearpage\n" if KEEP_TOGETHER else "\\par\\vspace{18pt}\\needspace{14\\baselineskip}\n")
             + "\\begin{center}\n"
             "{\\Large\\bfseries\\color{wsnavy} Answer Key}\n"
             "\\end{center}\n"
