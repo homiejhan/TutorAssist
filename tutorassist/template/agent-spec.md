@@ -172,6 +172,32 @@ II, Precalculus, Calculus AB, Calculus BC, SAT Math, AP Physics 1 — and `maps/
   it's taught on; when no subject has days, every session teaches them together.
   `schedule.json` already says which subject(s) each of their sessions teaches.
 
+### The lesson database: one verified lesson per topic
+
+When the workspace has a `database/` folder, it holds a pseudo-textbook per map: one
+Worksheet Studio lesson for every topic, named by the topic's ID
+(`database/algebra-1/09-factoring-polynomials/A1.9.4_factoring-ax2-bx-c.txt`), with
+`database/<map>/book.json` as the table of contents. Each lesson has the same four sections
+— Key ideas (vocabulary, the method, connections), Worked examples, Common mistakes,
+Practice — and an Answer Key, was written from the linked textbook section, and had every
+answer checked by script. `maplib.py lesson ID` gives a topic's lesson (and `maplib.py
+topic` lists it); `maplib.py book "Name"` shows the student's maps as that book, every lesson
+marked covered (✓) or not yet (·) from the same `covered` IDs.
+
+- **Prep:** after reading the textbook section for a topic, read its lesson. Use its
+  vocabulary, method, worked-example style and common mistakes to shape the Guided
+  Worksheet, and its practice as a model of difficulty. Write **new** problems for the
+  student's worksheets (never copy the lesson's practice — the tutor may have handed the
+  lesson out), and run the Verification Standard on them as always.
+- **The textbook still wins.** A lesson is a reference built from the books, not a
+  replacement for them: if the lesson and the student's textbook (or the subject's default
+  book) disagree on a definition, method or notation, follow the book and say so in
+  **Needs your input** with the lesson's path.
+- **Never edit `database/`.** Like `maps/default/`, it is reference content; propose fixes
+  in `open-questions.md`.
+- A lesson is not context: `roster.json` alone says what the student knows. The lesson only
+  says how the topic is taught.
+
 ### Topic-name hygiene: how roster topic names are written and read
 
 Textbook PDFs are usually OCR'd scans, so the skill's index can misname things. These
@@ -477,7 +503,7 @@ sessions rather than guessing or substituting another source.
 **Step 3 — Generate the Guided Worksheet**
 Topic selection:
 - If **Cover Next Session** is non-empty, take topics off the front of the list, in order — it's already sorted by priority, and it's just topic names, so there's no rationale to parse. If it holds fewer topics than the session fits, continue with `maplib.py next "Name" --skip <the queued IDs>`. Use `subject` to calibrate difficulty (e.g. "SAT Math" vs. "Pre-Cal" implies different depth for the same topic name).
-- Resolve each entry per "Topic-name hygiene" (`maplib.py resolve`, then `maplib.py topic` for its scope and sections) and build the conceptual explanation, guided example, and problem style from the textbook section's treatment — the student's `textbook` book first when it has a section for the topic. Teach the **topic's** scope (its map `summary`): one book section can span two topics, and the map's next topic is taught next time. **Read the section's actual pages before writing any content for it** — a section title alone routinely misleads about scope (e.g. Foerster-AT §6-9 teaches the *definition* of a logarithm — finding argument, logarithm, or base from the other two — not change-of-base or log-property equations). The worksheet must teach what the section teaches, at the section's scope, not what the title suggests.
+- Resolve each entry per "Topic-name hygiene" (`maplib.py resolve`, then `maplib.py topic` for its scope, sections and lesson) and build the conceptual explanation, guided example, and problem style from the textbook section's treatment — the student's `textbook` book first when it has a section for the topic. Teach the **topic's** scope (its map `summary`): one book section can span two topics, and the map's next topic is taught next time. **Read the section's actual pages before writing any content for it** — a section title alone routinely misleads about scope (e.g. Foerster-AT §6-9 teaches the *definition* of a logarithm — finding argument, logarithm, or base from the other two — not change-of-base or log-property equations). The worksheet must teach what the section teaches, at the section's scope, not what the title suggests.
 - **Several subjects in one session** (taught together): split the session's topics across them — at least one topic per subject, alternating in roster order, each subject's topics from its own Cover Next Session and then `maplib.py next "Name" --subject "…"`. Pitch each topic at its own subject's level; the worksheet's theme and subtitle name every subject taught. **One subject of several** (a by-day session): take topics from that subject only, exactly as for a one-subject student but with `--subject`.
 - If it's empty, take the next uncovered topics from the student's maps (`maplib.py next "Name"`, with `--subject` for a student with several subjects). For a student with nothing in `covered` either (a new student the tutor hasn't checked off yet), that's the top of their map — **say so in Needs your input** ("started Jordan at the top of the Algebra I map; tick what he already knows on his map in the Students page"), since the tutor may have meant to check topics off first.
 - Take as many topics off the front of the list as reasonably fill the session (see the heuristic below) — don't force the whole list into one sitting if it's longer than that; the untaken remainder simply stays queued for next time (Workflow B handles rewriting the list after today's session).

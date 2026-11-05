@@ -23,6 +23,7 @@ tests or experiments at it.
 | `tutorassist/calendar_ics.py` | Fetches the ICS feed, expands recurring events, and writes `schedule.json` (with the `student` match and `minutes`). Manual sessions are kept in `.tutor/manual_sessions.json`. |
 | `documents.py` | The five-PDF rule. `material/DATE/` holds only `{Name}_{DATE}_{Guided,Eval,Eval_Answers,Homework,Homework_Answers}.pdf`. `tidy()` runs after every run, on workspace sync and on import: it moves anything else into `.work/` (sources to `.work/sources/DATE/`, everything else to `.work/other/DATE/`) and deletes only LaTeX by-products that sit next to their PDF. `student_sessions()` feeds the per-student document tiles. |
 | `tutorassist/studio/` | Worksheet Studio, built in. `worksheet_gen.py` is vendored from the skill (never edit it here; patch it in `scripts/vendor_skills.py`). `build.py` turns `.work/sources/DATE/{Student}_{Guided|Eval|Homework}.txt` into the session PDFs (an Eval/Homework source makes the student copy without its key plus `_Answers` with only the key), compiles in a temp folder, and writes a build report: page counts, which problem is on which page, blank pages, missing problems, and LaTeX errors traced to a source line. `hook.py` is a Claude Code PostToolUse hook that `engine.py` registers with `--settings` on every run, so a source builds the moment the agent saves it and the report goes straight back to the agent. `runs.py` builds anything left stale at the end of a run, and `PUT /api/sources` backs the viewer's **Edit text** tab. |
+| `maps.py` | Subject maps (`maps/default`, `maps/books`, `maps/custom`): loading, lint, search, a student's maps and progress (`covered`), next topics. Copied into every workspace as the `subject-maps` skill's `maplib.py`, so keep it standard-library only. It also indexes the optional lesson database (`database/<map>/<NN-unit>/<ID>_*.txt`, one lesson per topic): `lesson_for()`, `topic_info()["lesson"]`, and the `lesson` / `book` commands. |
 | `roster.py` / `books.py` | Roster schema v4 (exactly 8 student fields; don't add any). `books.json`, the library listing, and the parser for the legacy spec's tables. |
 | `scheduler.py` | Refreshes the calendar every 15 minutes and runs the daily auto-prep, catching up if the computer was asleep. |
 | `doctor.py` | Health checks. Their fix hints point at `tutor setup`; the UI shows failures in a red banner. |
@@ -61,6 +62,11 @@ user's Claude plan, so test with the fake CLI unless the change needs the real o
   unbreakable minipage, so one taller than a page lost its tail (a guided worksheet's
   practice part vanished). It's now measured first and flows when too tall; keep that
   patch when re-vendoring.
+- The generator also draws `[diagram]` (physics), `[solid]` (3-D solids, nets), `[graph3d]`
+  (surfaces, vectors, solids of revolution, cross sections), calculus `[graph]` items
+  (`shade`, `riemann`, `slopefield`, `parametric`, `polar`, `implicit`, `tangent`, `secant`)
+  and `[figure]` number lines; `[settings keep: off, nameline: off]` makes a document flow
+  like a book (lessons). Defaults are unchanged, so session worksheets build as before.
 - The agent must never compile or look at pages; the build report is its only view. If
   you add a check that needs the pages, put it in `studio/build.py:_inspect` so the report
   carries it.

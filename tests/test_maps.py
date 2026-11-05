@@ -171,3 +171,40 @@ def test_maps_api(client):
     s = client.get("/api/roster").json()["students"][0]
     assert s["maps"] == ["sat-math", "algebra-1"] and s["covered"] == [first[0]["id"]]
     assert client.delete("/api/maps/custom/algebra-1").status_code == 400
+
+
+def _lesson(ws, map_id, folder, tid, slug, sources="Holt-A1 §7-4"):
+    f = ws / "database" / map_id / folder / f"{tid}_{slug}.txt"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(f"{tid} — Title\nSub\n[settings keep: off, nameline: off]\n"
+                 f'[meta id: {tid}, map: {map_id}, sources: {sources}, standards: "SAT S6, TEKS A.10E"]\n\n'
+                 "Section 1. **Key ideas**\nText.\n")
+    return f
+
+
+def test_lesson_database_lookup(ws):
+    # no database yet: nothing breaks, nothing found
+    assert maps.lesson_for(ws, "A1.9.4") is None
+    roster.upsert_student(ws, {"name": "Jo", "subject": "Algebra I"})
+    a = _lesson(ws, "algebra-1", "09-factoring-polynomials", "A1.9.4", "factoring-ax2-bx-c")
+    _lesson(ws, "algebra-1", "09-factoring-polynomials", "A1.9.3", "factoring-x2-bx-c")
+    (ws / "database" / "algebra-1" / "book.json").write_text("{}")   # not a lesson
+    (ws / "database" / "tools").mkdir()
+    (ws / "database" / "tools" / "A1.9.4_notes.txt").write_text("x")   # not in a unit folder
+    maps._LESSON_INDEX.clear()
+    assert maps.lesson_for(ws, "A1.9.4") == "database/algebra-1/09-factoring-polynomials/A1.9.4_factoring-ax2-bx-c.txt"
+    assert maps.lesson_meta(a)["standards"] == "SAT S6, TEKS A.10E"   # quoted value keeps its comma
+    cat = maps.load(ws)
+    assert maps.topic_info(cat, "A1.9.4")["lesson"].endswith("A1.9.4_factoring-ax2-bx-c.txt")
+    script = ws / ".claude/skills/subject-maps/scripts/maplib.py"
+    run = lambda *x: subprocess.run([sys.executable, str(script), *x], cwd=ws, capture_output=True, text=True)  # noqa: E731
+    out = run("lesson", "A1.9.4", "Holt-A1 §7-3: Factoring x^2 + bx + c").stdout
+    assert "A1.9.4_factoring-ax2-bx-c.txt" in out and "A1.9.3_factoring-x2-bx-c.txt" in out
+    assert "sources: Holt-A1 §7-4" in out
+    assert "lesson: database/algebra-1/09-factoring-polynomials/A1.9.4" in run("topic", "A1.9.4").stdout
+    assert run("cover", "Jo", "A1.9.3").returncode == 0
+    book = run("book", "Jo").stdout
+    assert f"1/{len(cat.maps['algebra-1'].topic_ids())} lessons covered" in book
+    assert "✓ A1.9.3" in book and "· A1.9.4" in book and "(no lesson)" in book
+    todo = run("book", "Jo", "--todo").stdout
+    assert "A1.9.3" not in todo and "A1.9.4" in todo

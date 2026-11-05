@@ -43,6 +43,8 @@ python3 .claude/skills/subject-maps/scripts/maplib.py <command> …
 | Mark topics taught / undo | `maplib.py cover "Name" A1.9.4 A1.9.5` · `maplib.py uncover "Name" A1.9.5` |
 | Set a student's maps (first = main) / back to the subject's map | `maplib.py use "Name" sat-math algebra-2` · `maplib.py use "Name"` |
 | Put a new map first and keep the ones they follow now | `maplib.py use "Name" lincoln-alg2-2026 --keep` |
+| A topic's lesson in `database/` (path, sources, standards) | `maplib.py lesson A1.9.4 [P1.2.7 …]` (a roster entry works too) |
+| A student's maps as a textbook: every lesson, ✓ covered / · not yet | `maplib.py book "Name"` (`--todo` for what's left, `--subject` for one subject) |
 | Check every map and link (run after writing a map) | `maplib.py lint` |
 
 `cover`, `uncover` and `use` edit `roster.json` themselves (and bump `lastUpdated`); don't
