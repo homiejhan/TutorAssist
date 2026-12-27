@@ -1,0 +1,146 @@
+A1.4.5 — Scatter Plots and Trend Lines
+Algebra I · Unit 4: Relations and Functions · Holt-A1 §3-5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.4.5, map: algebra-1, unit: 4, title: Scatter Plots and Trend Lines, sources: Holt-A1 §3-5 (pp. 196–199), standards: SAT S12 Two-variable data: models and scatterplots; TEKS A.4C, prereqs: A1.4.4, next: A1.4.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **scatter plot** is a graph with points plotted to show a possible relationship between two sets of data: each point is one pair of measurements, such as (hours studied, quiz score). A **correlation** describes a relationship between two data sets: in a **positive correlation** both sets of values increase together, so the points drift upward from left to right; in a **negative correlation** one set increases as the other decreases, so the points drift downward; with **no correlation** there is no relationship and the points form no pattern. A **trend line** is a line drawn on a scatter plot to show the correlation more clearly and to make predictions; here it is sketched by eye (its equation comes in A1.5.8). Predicting *between* the data points is **interpolation**; predicting *beyond* them is **extrapolation** (later lessons' names, not Holt's here).
+[/box]
+
+[box: Key idea]
+Plot each data pair as a point, read the cloud of points from left to right, and name its correlation: rising means positive, falling means negative, a shapeless cloud means none. To decide what correlation to *expect*, ask what happens to one quantity when the other grows: more students in a room, fewer empty seats (negative); more rain, a fuller reservoir (positive); a person's pets say nothing about the books they read (none). A correlation lets you predict, and a trend line is the tool:
+(1) Draw a line that follows the drift of the points, with about the same number of points above it as below it. It may or may not pass through any data point.
+(2) To predict $y$ for a given $x$, find the point *on the line* with that $x$-value and read its $y$-value (and the reverse to predict $x$ from $y$).
+(3) Report the prediction as "about," because a line drawn by eye gives an estimate.
+Real-world scatter plots usually use only nonnegative values, so they sit in Quadrant I, and the axes may start above 0 to spread the points out.
+[/box]
+
+[box gray: Connections]
+Builds on A1.4.4 Graphing Functions (plotting ordered pairs, Quadrant I graphs). Leads to A1.5.8 Line of Best Fit, where the trend line gets an equation and a correlation coefficient, and to A1.15.x data analysis.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (make a scatter plot and describe its correlation).** The table shows how long seven students studied for a quiz and their scores. Graph a scatter plot and describe the correlation.
+
+| Hours studied | $1$ | $2$ | $2$ | $3$ | $4$ | $5$ | $6$ |
+| Quiz score | $62$ | $70$ | $75$ | $78$ | $85$ | $88$ | $95$ |
+
+- **Make ordered pairs:** $(1, 62)$, $(2, 70)$, …, $(6, 95)$ — hours on the $x$-axis, score on the $y$-axis. Scores run from 62 to 95, so the $y$-axis starts at 50 to spread the points out.
+- **Plot the points** without connecting them:
+[graph]
+x: 0 to 7
+y: 50 to 100
+ystep: 10
+xlabel: Hours studied
+ylabel: Quiz score
+size: 1.6in
+points (1, 62) (2, 70) (2, 75) (3, 78) (4, 85) (5, 88) (6, 95)
+[/graph]
+- **Describe:** as the hours increase, the scores increase. There is a **positive correlation** between hours studied and quiz score.
+- **Check:** read left to right, every point sits higher than the ones before it (both 2-hour points are above the 1-hour point and below the 3-hour point) ✓.
+
+**Example B (the correlation you would expect).** Identify the correlation you would expect between each pair of data sets, and explain.
+- **(i) The outdoor temperature and the number of cups of hot chocolate a café sells:** as it gets warmer, fewer people want hot chocolate. **Negative** correlation.
+- **(ii) A student's shoe size and the student's score on a history quiz:** shoe size has nothing to do with history knowledge. **No** correlation.
+- **(iii) The hours a taxi drives in a day and the fuel it uses:** more driving burns more fuel. **Positive** correlation.
+- **Check:** each answer comes from asking "when one quantity goes up, does the other go up, go down, or do nothing?" ✓.
+
+**Example C (a trend line and a prediction).** The scatter plot shows the number of hours eight students practiced typing each week and their typing speeds. Draw a trend line and use it to predict the speed of a student who practices 10 hours a week.
+- **Draw the line by eye:** the points drift upward, so the line rises. The red line below leaves four points above it and four below, which is the balance we want.
+[graph]
+x: 0 to 12
+xstep: 2
+y: 20 to 70
+ystep: 10
+xlabel: Hours of practice per week
+ylabel: Words per minute
+size: 1.9in
+points (1, 29) (2, 31) (3, 37) (4, 39) (5, 43) (6, 49) (7, 51) (8, 57)
+y = 4x + 24 for 0 <= x <= 11 [red]
+segment (10, 20) to (10, 64) [red, dashed]
+segment (0, 64) to (10, 64) [red, dashed]
+[/graph]
+- **Read the line, not a dot:** go up from 10 on the $x$-axis to the line, then across: about 64 words per minute.
+- **Answer:** a student who practices 10 hours a week can be expected to type about 64 words per minute.
+- **Check:** the line rises about 4 words per minute per hour, and the data climb about 28 over 7 hours ✓. Ten hours is just past the data (the last point is 8), so this extrapolation is rough but reasonable.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Connecting the dots.** A scatter plot is not a line graph; the points stay separate, and the only line drawn is the trend line.
+- **Calling a negative correlation "no correlation."** Points that fall steadily from left to right are strongly related — negatively. "No correlation" means no pattern at all.
+- **Forcing the trend line through the first and last points.** The line should follow the whole cloud, with about as many points above as below; the ends of the data get no special treatment.
+- **Predicting from the nearest dot instead of the line.** A prediction is read off the trend line at the given $x$-value, even where there is a data point nearby.
+- **Trusting a far extrapolation, or reading a cause into a correlation.** The line describes the range of the data: predicting at 10 hours from data that stop at 8 is reasonable, predicting at 100 hours is not. And moving together is not causing: ice-cream sales and sunburns both rise in summer because of hot weather.
+[/box]
+
+Section 4. **Practice**
+
+Plot every scatter plot with separate points, and describe each correlation with one of the three words.
+(a) The table shows the temperature on six afternoons and the number of cups of hot chocolate a stand sold. Graph a scatter plot and describe the correlation.
+
+| Temperature (°F) | $30$ | $35$ | $42$ | $50$ | $58$ | $65$ |
+| Cups sold | $48$ | $42$ | $36$ | $30$ | $22$ | $15$ |
+
+(b) Describe the correlation illustrated by the scatter plot.
+[graph]
+x: 0 to 10
+xstep: 2
+y: 0 to 40
+ystep: 10
+xlabel: Shoe size
+ylabel: Quiz score
+size: 1.5in
+points (1, 30) (2, 12) (3, 25) (4, 8) (5, 28) (6, 15) (7, 22) (8, 10) (9, 31)
+[/graph]
+(c) Identify the correlation you would expect between each pair of data sets, and explain: (i) the number of workers painting a fence and the time it takes to finish; (ii) the outdoor temperature and a shop's ice-cream sales; (iii) a person's height and the last digit of their phone number.
+(d) The scatter plot shows the calories a runner burned in workouts of different lengths. Draw a trend line and use it to predict the calories burned in a 50-minute workout.
+[graph]
+x: 0 to 80
+xstep: 10
+y: 0 to 350
+ystep: 50
+xlabel: Minutes of exercise
+ylabel: Calories burned
+size: 1.9in
+points (10, 58) (15, 82) (20, 97) (25, 124) (30, 138) (35, 163) (40, 178)
+[/graph]
+(e) Use your trend line from (d) to predict how long a workout must be to burn 300 calories.
+(f) A scatter plot of the number of swimmers at a beach each day and the number of ice-cream cones a beach shop sold that day shows a positive correlation. Which statement does the plot support, and what is wrong with the other two? (i) Buying ice cream makes people go swimming. (ii) Days with more swimmers tend to have more cone sales. (iii) Every day with more swimmers had more cone sales than every day with fewer.
+
+Answer Key
+
+4. (a) Pairs $(30, 48)$, $(35, 42)$, $(42, 36)$, $(50, 30)$, $(58, 22)$, $(65, 15)$ with temperature on the $x$-axis. As the temperature increases, the cups sold decrease: **negative correlation**.
+[graph]
+x: 0 to 80
+xstep: 10
+y: 0 to 60
+ystep: 10
+xlabel: Temperature (°F)
+ylabel: Cups sold
+size: 1.6in
+points (30, 48) (35, 42) (42, 36) (50, 30) (58, 22) (65, 15)
+[/graph]
+  (b) The points form no pattern — a high score occurs with small and large shoe sizes alike. **No correlation.**
+  (c) (i) **Negative** — more workers means less time. (ii) **Positive** — hotter days sell more ice cream. (iii) **None** — a phone number's last digit has nothing to do with height.
+  (d) A line following the drift with about half the points on each side passes near $(0, 20)$ and $(40, 180)$ — it rises about 4 calories per minute. At $x = 50$ the line gives about 220. **Answer:** about 220 calories (any estimate from roughly 210 to 230 is reasonable for a line drawn by eye). The data stop at 40 minutes, so this is an extrapolation.
+[graph]
+x: 0 to 80
+xstep: 10
+y: 0 to 350
+ystep: 50
+xlabel: Minutes of exercise
+ylabel: Calories burned
+size: 2in
+points (10, 58) (15, 82) (20, 97) (25, 124) (30, 138) (35, 163) (40, 178)
+y = 4x + 20 for 0 <= x <= 75 [red]
+segment (50, 0) to (50, 220) [red, dashed]
+segment (0, 220) to (50, 220) [red, dashed]
+segment (0, 300) to (70, 300) [navy, dashed]
+segment (70, 0) to (70, 300) [navy, dashed]
+[/graph]
+  (e) Start at 300 on the $y$-axis, go across to the trend line, then down: about 70 minutes. **Answer:** about 70 minutes (roughly 65 to 75). This is an extrapolation past the data, so it is a rough estimate.
+  (f) **Statement (ii).** A positive correlation says the two quantities *tend* to rise together. (i) reads a cause into the correlation — warm, sunny weather brings both swimmers and ice-cream buyers. (iii) is too strong — the points only drift upward, so a day with more swimmers can still have fewer sales than a day with fewer swimmers.

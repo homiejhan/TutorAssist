@@ -1,0 +1,126 @@
+P1.5.4 — Rotational Inertia
+AP Physics 1 · Unit 6: Torque and Rotational Dynamics · no textbook uploaded · AP CED 5.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.5.4, map: physics-1, unit: 6, title: Rotational Inertia, sources: none uploaded; CED 5.4, standards: CED 5.4, prereqs: P1.5.2, next: P1.5.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Inertia** is resistance to a change in motion; for straight-line motion it is the mass $m$.
+**Rotational inertia** $I$ is an object's resistance to a change in its *rotation* about a given axis. Its unit is kg·m². (Many books call it the **moment of inertia**.)
+A **point mass** is an object small enough that all of its mass sits at one distance $r$ from the axis.
+The **center of mass** (cm) is the balance point of an object (P1.2.1). $I_{cm}$ is the rotational inertia about an axis through the center of mass.
+The **parallel-axis theorem** gives the rotational inertia $I'$ about any axis parallel to one through the center of mass; $d$ is the distance between the two axes and $M$ is the total mass.
+[/box]
+
+[box: Key idea]
+A point mass $m$ at distance $r$ from the axis moves at $v = r\omega$ (P1.5.2). Mass far from the axis has to move faster for the same $\omega$, so it is harder to start or stop. Each point mass contributes $mr^2$, and the rotational inertia of a system of point masses is the sum:
+$$I = \Sigma m r^2$$
+(1) Identify the axis.
+(2) For each mass, measure $r$ as its perpendicular distance from that axis.
+(3) Add up $mr^2$ for every mass.
+Rotational inertia depends on **how the mass is distributed** about the axis, not just on how much mass there is. The same object has a different $I$ about a different axis. For solid objects, adding up $mr^2$ over every bit of mass gives these standard results (a problem will state the one it needs):
+
+| Object (uniform), axis | $I$ |
+|:---|:---:|
+| Thin hoop or ring, central axis | $MR^2$ |
+| Solid disk or cylinder, central axis | $\tfrac{1}{2}MR^2$ |
+| Solid sphere, through its center | $\tfrac{2}{5}MR^2$ |
+| Thin hollow sphere, through its center | $\tfrac{2}{3}MR^2$ |
+| Thin rod of length $L$, through its center | $\tfrac{1}{12}ML^2$ |
+| Thin rod of length $L$, through one end | $\tfrac{1}{3}ML^2$ |
+
+To move the axis away from the center of mass, use the **parallel-axis theorem** (as on the AP equation sheet):
+$$I' = I_{cm} + Md^2$$
+[/box]
+
+[box gold: Measure r from the axis]
+In $I = \Sigma mr^2$, $r$ is the distance from *the axis you were given* — not from an end of the rod, not from the origin of your coordinates. And $I_{cm}$ is the smallest rotational inertia for any axis in that direction: moving the axis away from the center of mass only adds $Md^2$.
+[/box]
+
+[box gray: Connections]
+Builds on P1.5.2 Connecting Linear and Rotational Motion ($v = r\omega$) and P1.2.1 Systems and Center of Mass.
+Leads to P1.5.5 Rotational Equilibrium, P1.5.6 Newton's Second Law in Rotational Form ($\alpha = \tau_{net}/I$), P1.6.1 Rotational Kinetic Energy ($K = \tfrac{1}{2}I\omega^2$) and P1.6.4 Conservation of Angular Momentum.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (point masses, two axes).** Two $2.0$ kg balls are fixed to the ends of a light $1.0$ m rod (its mass is negligible). Find $I$ about an axis perpendicular to the rod (i) through its center and (ii) through one end.
+
+[diagram]
+size: small
+title: (i) axis at the center
+bar from (0, 0) to (4, 0)
+ball A radius 0.3 at (0, 0) [label: $m$]
+ball B radius 0.3 at (4, 0) [label: $m$]
+point M (2, -1.2) [hidden]
+point N (2, 1.2) [hidden]
+segment M N [dashed]
+point Y (-1, 0) [hidden]
+point Z (5, 0) [hidden]
+[/diagram]
+
+[diagram]
+size: small
+title: (ii) axis at one end
+bar from (0, 0) to (4, 0)
+ball A radius 0.3 at (0, 0) [label: $m$]
+ball B radius 0.3 at (4, 0) [label: $m$]
+point M (0, -1.2) [hidden]
+point N (0, 1.2) [hidden]
+segment M N [dashed]
+point Y (-1, 0) [hidden]
+point Z (5, 0) [hidden]
+[/diagram]
+
+- **(i) Center axis:** each ball is $0.50$ m away: $I = (2.0)(0.50)^2 + (2.0)(0.50)^2 = 1.0$ kg·m²
+- **(ii) End axis:** one ball sits on the axis ($r = 0$), the other is $1.0$ m away: $I = (2.0)(0)^2 + (2.0)(1.0)^2 = 2.0$ kg·m²
+- **Check** with the parallel-axis theorem: $I_{cm} = 1.0$ kg·m², $M = 4.0$ kg, $d = 0.50$ m: $I' = 1.0 + (4.0)(0.50)^2 = 2.0$ kg·m² ✓
+
+**Example B (same mass, different distribution).** A thin hoop and a solid disk each have mass $2.0$ kg and radius $0.30$ m. Compare their rotational inertias about their central axes.
+- **Hoop:** all the mass is at $R$: $I = MR^2 = (2.0)(0.30)^2 = 0.18$ kg·m²
+- **Disk:** much of the mass is close to the axis: $I = \tfrac{1}{2}MR^2 = 0.090$ kg·m²
+- **Check:** the ratio is $0.18 / 0.090 = 2$, the ratio of the coefficients $1$ and $\tfrac{1}{2}$ ✓. Same mass, same size — the hoop is twice as hard to spin up.
+
+**Example C (parallel-axis theorem for a rod).** A uniform rod has mass $0.90$ kg and length $1.2$ m. Find its rotational inertia about its center and about one end.
+- **About the center:** $I_{cm} = \tfrac{1}{12}ML^2 = \tfrac{1}{12}(0.90)(1.2)^2 = 0.108$ kg·m²
+- **About the end:** the end is $d = L/2 = 0.60$ m from the center: $I' = I_{cm} + Md^2 = 0.108 + (0.90)(0.60)^2 = 0.432$ kg·m²
+- **Check** with the table: $\tfrac{1}{3}ML^2 = \tfrac{1}{3}(0.90)(1.44) = 0.432$ kg·m² ✓. Indeed $\tfrac{1}{12} + \tfrac{1}{4} = \tfrac{1}{3}$ ✓.
+
+**Example D (a composite object).** A small $0.20$ kg lump of clay sticks to the rim of a uniform $1.5$ kg disk of radius $0.20$ m. Find $I$ of the disk-plus-clay about the disk's axle.
+- **Add the parts** — rotational inertias about the same axis simply add:
+  $$I = \tfrac{1}{2}(1.5)(0.20)^2 + (0.20)(0.20)^2 = 0.030 + 0.008 = 0.038 \text{ kg·m}^2$$
+- **Check:** the clay is only $12\%$ of the mass but adds $27\%$ to $I$, because it sits as far out as possible ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Forgetting to square $r$.** $I = \Sigma mr^2$: a mass twice as far out counts four times as much.
+- **Measuring $r$ from the wrong point.** For an axis through the center of a rod, the end masses are $L/2$ from the axis, not $L$.
+- **Thinking $I$ depends only on mass.** A hoop and a disk of the same $M$ and $R$ have different $I$; so does one rod about two different axes.
+- **Misusing the parallel-axis theorem.** Start from $I_{cm}$ (the center-of-mass axis), add $Md^2$, and never subtract. $\tfrac{1}{3}ML^2 + Md^2$ is wrong because $\tfrac{1}{3}ML^2$ is already about the end.
+- **Using the diameter for $R$.** The formulas use the radius.
+[/box]
+
+Section 4. **Practice**
+
+Give answers to 3 significant figures.
+(a) Three point masses sit on a light rod along the $x$-axis: $1.0$ kg at $x = 0$, $2.0$ kg at $x = 0.50$ m and $3.0$ kg at $x = 1.0$ m. Find $I$ about a perpendicular axis through $x = 0$.
+(b) For the same three masses, find $I$ about a perpendicular axis through $x = 0.50$ m.
+(c) Find $I$ for a solid disk of mass $4.0$ kg and radius $0.25$ m about its central axis, and for a thin hoop with the same mass and radius.
+(d) A uniform rod has mass $1.5$ kg and length $2.0$ m. Find $I$ about (i) its center, (ii) one end, (iii) a perpendicular axis $0.50$ m from one end.
+(e) A solid sphere of mass $5.0$ kg and radius $0.10$ m turns about an axis tangent to its surface. Find $I$.
+(f) A disk's radius is doubled while its mass stays the same. By what factor does its rotational inertia change? What if instead its mass is doubled at the same radius? Explain using the formula.
+(g) A solid cylinder and a hollow pipe have the same mass and the same outer radius. Which is harder to start spinning about its central axis? Justify your answer.
+(h) A barbell is a uniform $1.2$ m bar of mass $10$ kg with a $20$ kg plate at each end. Treating each plate as a point mass $0.60$ m from the center, find the barbell's rotational inertia about a perpendicular axis through its center.
+
+Answer Key
+
+4. (a) $I = (1.0)(0)^2 + (2.0)(0.50)^2 + (3.0)(1.0)^2 = 0 + 0.50 + 3.0 = 3.50$ kg·m².
+  (b) Distances from $x = 0.50$ m: $0.50$, $0$, $0.50$ m. $I = (1.0)(0.25) + 0 + (3.0)(0.25) = 1.00$ kg·m².
+  (c) Disk: $\tfrac{1}{2}(4.0)(0.25)^2 = 0.125$ kg·m². Hoop: $(4.0)(0.25)^2 = 0.250$ kg·m² — twice the disk's.
+  (d) (i) $\tfrac{1}{12}(1.5)(2.0)^2 = 0.500$ kg·m². (ii) $0.500 + (1.5)(1.0)^2 = 2.00$ kg·m² (check: $\tfrac{1}{3}(1.5)(4.0) = 2.00$ ✓). (iii) The axis is $0.50$ m from the center: $0.500 + (1.5)(0.50)^2 = 0.875$ kg·m².
+  (e) $I_{cm} = \tfrac{2}{5}(5.0)(0.10)^2 = 0.0200$ kg·m². A tangent axis is $d = R = 0.10$ m from the center. **Answer:** $I' = 0.0200 + (5.0)(0.10)^2 = 0.0700$ kg·m².
+  (f) $I = \tfrac{1}{2}MR^2$, so $I \propto R^2$: doubling $R$ multiplies $I$ by $2^2 = $ **4**. $I \propto M$: doubling $M$ multiplies $I$ by **2**.
+  (g) **Claim:** the hollow pipe. **Evidence:** all of the pipe's mass is at the outer radius, while much of the cylinder's mass is close to the axis ($I_{pipe} \approx MR^2$ versus $I_{cyl} = \tfrac{1}{2}MR^2$). **Reasoning:** each bit of mass contributes $mr^2$, so mass farther out gives a larger rotational inertia; the larger $I$ means more resistance to a change in rotation, so the pipe is harder to start spinning.
+  (h) Bar: $\tfrac{1}{12}(10)(1.2)^2 = 1.20$ kg·m². Plates: $2(20)(0.60)^2 = 14.4$ kg·m². **Answer:** $I = 1.20 + 14.4 = 15.6$ kg·m².

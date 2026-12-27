@@ -1,0 +1,138 @@
+GE.12.6 — The Euler Line and Napoleon's Theorem
+Geometry · Unit 12: Concurrence Theorems · Jacobs-Geo Ch. 13 L. 6 · Kiselev-II Ch. 4 Sec. 2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.12.6, map: geometry, unit: 12, title: The Euler Line and Napoleon's Theorem, sources: Jacobs-Geo Ch. 13 L. 6 (pp. 561–565); Kiselev-II Ch. 4 Sec. 2 §126 (pp. 117–118), standards: TEKS G.5A; TEKS G.2B, prereqs: GE.12.4, next: GE.13.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Recall the three centers: the **circumcenter** $O$ (where the perpendicular bisectors of the sides meet; equidistant from the vertices), the **centroid** $G$ (where the medians meet; two-thirds of the way along each median) and the **orthocenter** $H$ (where the lines containing the altitudes meet). Points are **collinear** if one line contains them all. The **Euler line** of a triangle is the line that contains $O$, $G$ and $H$ (Kiselev). The **center** of an equilateral triangle is the one point that is its circumcenter, centroid, incenter and orthocenter at once. Equilateral triangles drawn on the sides of a triangle, pointing away from it, are drawn **outward**; their centers form the **outer Napoleon triangle** (pointing in: the **inner Napoleon triangle**).
+[/box]
+
+[box: Key idea]
+**Euler's discovery.** In every triangle the circumcenter, centroid and orthocenter are collinear, and $G$ lies between $O$ and $H$ with
+$$GH = 2\,OG \qquad (OG : GH = 1 : 2).$$
+**Why (Kiselev's proof, §126).** Measure positions from $O$, writing $\vec a$, $\vec b$, $\vec c$ for the vectors from $O$ to $A$, $B$, $C$; they have equal lengths because $O$ is the circumcenter. Let $H$ be the point with $\overrightarrow{OH} = \vec a + \vec b + \vec c$. Then $\overrightarrow{CH} = \vec a + \vec b$ and $\overrightarrow{AB} = \vec b - \vec a$, and
+$$\overrightarrow{CH} \cdot \overrightarrow{AB} = (\vec a + \vec b)\cdot(\vec b - \vec a) = |\vec b|^2 - |\vec a|^2 = 0,$$
+so $\overline{CH} \perp \overline{AB}$: $H$ is on the altitude from $C$, and in the same way on the other two. So $H$ is the orthocenter. The centroid is the average, $\overrightarrow{OG} = \frac{1}{3}(\vec a + \vec b + \vec c) = \frac{1}{3}\overrightarrow{OH}$ — on segment $OH$, one-third of the way from $O$.
+
+**In coordinates** the same fact reads
+$$H = 3G - 2O, \qquad G = \frac{2O + H}{3}, \qquad O = \frac{3G - H}{2},$$
+applied to the $x$- and $y$-coordinates separately.
+(1) To find the Euler line, find any two of $O$, $G$, $H$ (the centroid is the easiest) and use the formula for the third.
+(2) The line through them is the Euler line; check that the third point lies on it.
+[/box]
+
+To scale: in $\triangle ABC$ the circumcenter $O$ lies on the perpendicular bisector of $\overline{AB}$, the orthocenter $H$ on the altitude from $C$, and the centroid $G$ on the median from $C$ (all dotted). The Euler line (red) passes through all three, and the ticks show $GH = 2\,OG$.
+
+[figure]
+size: 2.4in
+triangle ABC A(0,0) B(10,0) C(7,6)
+point M midpoint A B [nolabel]
+point K (7, 0) [hidden]
+point T (5, 6.5) [hidden]
+segment C M [dotted, nodots]
+segment C K [dotted, nodots]
+segment M T [dotted, nodots]
+right angle CKB
+point O (5, 1.25)
+point G (5.66667, 2)
+point H (7, 3.5)
+point J midpoint G H [hidden]
+point E1 (3.4, -0.55) [hidden]
+point E2 (8.4, 5.075) [hidden]
+line E1 E2 [red]
+side OG [ticks: 1, red]
+side GJ [ticks: 1, red]
+side JH [ticks: 1, red]
+circle O through A [dashed]
+[/figure]
+
+**Napoleon's Theorem.** If equilateral triangles are drawn outward on the sides of any triangle, their centers are the vertices of an equilateral triangle. (The same is true when they are drawn inward.)
+
+In the figure (to scale) the outward equilateral triangles on the sides of a scalene $\triangle ABC$ have centers $X$, $Y$, $Z$, and $\triangle XYZ$ (red) has three equal sides even though $\triangle ABC$ has no special shape.
+
+[figure]
+size: 2.3in
+triangle ABC A(0,0) B(7,0) C(2,4)
+point F (3.5, -6.0622) [hidden]
+point D (7.9641, 6.3301) [hidden]
+point E (-2.4641, 3.7321) [hidden]
+segment A F [gray, nodots]
+segment F B [gray, nodots]
+segment B D [gray, nodots]
+segment D C [gray, nodots]
+segment C E [gray, nodots]
+segment E A [gray, nodots]
+point Z (3.5, -2.0207)
+point X (5.6547, 3.4434)
+point Y (-0.1547, 2.5774)
+polygon XYZ [red, noshade]
+side XY [ticks: 1, red]
+side YZ [ticks: 1, red]
+side ZX [ticks: 1, red]
+[/figure]
+
+[box gold: The center of an equilateral triangle]
+For an equilateral triangle with side $s$, the altitude is $\frac{\sqrt{3}}{2}s$ (Jacobs's Corollary to Theorem 51), and the center is one-third of the way up it. So the center is $\frac{s}{2\sqrt{3}} = \frac{\sqrt{3}}{6}s$ from each side and $\frac{s}{\sqrt{3}} = \frac{\sqrt{3}}{3}s$ from each vertex. To place it in coordinates, start at the midpoint of the side and move that distance along the perpendicular, *away* from the original triangle.
+[/box]
+
+[box gray: Connections]
+Builds on GE.12.1 (circumcenter) and GE.12.4 Medians, Altitudes, Centroid, and Orthocenter. Leads to GE.13.1 Regular Polygons (the equilateral triangle's center is the center of a regular polygon) and to vector proofs in Precalculus.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the Euler line from coordinates).** For $A(0, 0)$, $B(12, 0)$, $C(8, 8)$, find $O$, $G$ and $H$, show they are collinear with $GH = 2\,OG$, and write the Euler line's equation.
+- **Centroid:** $G = \left(\frac{0 + 12 + 8}{3}, \frac{0 + 0 + 8}{3}\right) = \left(\frac{20}{3}, \frac{8}{3}\right)$.
+- **Circumcenter:** the bisector of $\overline{AB}$ is $x = 6$; the bisector of $\overline{AC}$ passes through $(4, 4)$ with slope $-1$, so $y = -x + 8$. At $x = 6$, $y = 2$: $O(6, 2)$.
+- **Orthocenter:** $H = 3G - 2O = (20 - 12, 8 - 4) = (8, 4)$.
+- **Check $H$ directly:** the altitude from $C$ is $x = 8$, and the altitude from $A$ (perpendicular to $\overline{BC}$, slope $-2$) is $y = \frac{1}{2}x$, which gives $y = 4$ at $x = 8$ ✓.
+- **Collinear, ratio 1 : 2:** slope of $\overline{OG} = \frac{2/3}{2/3} = 1$ and slope of $\overline{OH} = \frac{2}{2} = 1$ ✓. $OG = \frac{2}{3}\sqrt{2}$ and $GH = \sqrt{(\frac{4}{3})^2 + (\frac{4}{3})^2} = \frac{4}{3}\sqrt{2} = 2\,OG$ ✓.
+- **Euler line:** slope $1$ through $(6, 2)$: $y = x - 4$.
+
+**Example B (using the ratio).** On the Euler line of a triangle, $O(1, 2)$ and $G(3, 1)$. Find $H$ and the distance $OH$.
+- **Formula:** $H = 3G - 2O = (9 - 2, 3 - 4) = (7, -1)$.
+- **Distance:** $OH = \sqrt{6^2 + 3^2} = \sqrt{45} = 3\sqrt{5}$.
+- **Check:** $OG = \sqrt{4 + 1} = \sqrt{5}$, and $OH = 3\,OG$ ✓ (since $OH = OG + GH = OG + 2\,OG$).
+
+**Example C (Napoleon's Theorem in coordinates).** Equilateral triangles are drawn outward on the sides of the right triangle $A(0, 0)$, $B(6, 0)$, $C(0, 6)$. Find their centers and show they form an equilateral triangle.
+- **On $\overline{AB}$ (side $6$):** midpoint $(3, 0)$; outward is down; the center is $\frac{6}{2\sqrt{3}} = \sqrt{3}$ below: $Z(3, -\sqrt{3})$.
+- **On $\overline{CA}$ (side $6$):** midpoint $(0, 3)$; outward is left: $Y(-\sqrt{3}, 3)$.
+- **On $\overline{BC}$ (side $6\sqrt{2}$):** midpoint $(3, 3)$; outward is along $\frac{1}{\sqrt{2}}(1, 1)$; the distance is $\frac{6\sqrt{2}}{2\sqrt{3}} = \sqrt{6}$, so the center moves $\sqrt{6} \cdot \frac{1}{\sqrt{2}} = \sqrt{3}$ in each direction: $X(3 + \sqrt{3}, 3 + \sqrt{3})$.
+- **Side lengths:**
+  $$ZY^2 = (3 + \sqrt{3})^2 + (3 + \sqrt{3})^2 = 24 + 12\sqrt{3}$$
+  $$ZX^2 = (\sqrt{3})^2 + (3 + 2\sqrt{3})^2 = 3 + 21 + 12\sqrt{3} = 24 + 12\sqrt{3}$$
+  $$YX^2 = (3 + 2\sqrt{3})^2 + (\sqrt{3})^2 = 24 + 12\sqrt{3}$$
+- **Conclusion:** all three sides equal $\sqrt{24 + 12\sqrt{3}} = \sqrt{2}\,(3 + \sqrt{3}) \approx 6.69$, so $\triangle XYZ$ is equilateral ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Putting the wrong point in the middle.** The centroid is always *between* $O$ and $H$, and closer to $O$: $OG : GH = 1 : 2$, not $2 : 1$.
+- **Expecting the incenter on the Euler line.** The incenter is generally *not* on it (it is only when the triangle is isosceles).
+- **Using $H = 3G - 2O$ on distances.** The formula combines *coordinates* (or vectors), one coordinate at a time — not lengths.
+- **Placing a Napoleon center on the wrong side.** "Outward" means on the far side of the side from the third vertex; an inward center gives the inner Napoleon triangle instead.
+- **Using the vertex distance for the side distance.** The center is $\frac{s}{\sqrt{3}}$ from the vertices but only $\frac{s}{2\sqrt{3}}$ from the side.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers.
+(a) On the Euler line of a triangle, $OG = 4$. Find $GH$ and $OH$.
+(b) A triangle has circumcenter $O(2, -1)$ and centroid $G(4, 1)$. Find its orthocenter.
+(c) A triangle has orthocenter $H(7, 9)$ and centroid $G(5, 5)$. Find its circumcenter.
+(d) For $A(0, 0)$, $B(10, 0)$, $C(2, 6)$, find $O$, $G$ and $H$, and write an equation of the Euler line.
+(e) Explain why the Euler line of an isosceles triangle is its line of symmetry, and what happens to the Euler line in an equilateral triangle.
+(f) Equilateral triangles are drawn outward on the sides of $\triangle ABC$, where $AB = 6$, $BC = 8$ and $CA = 10$. Find the distance from the center of each equilateral triangle to the side of $\triangle ABC$ it is drawn on.
+(g) Equilateral triangles are drawn outward on the sides of the triangle $A(0, 0)$, $B(3, 0)$, $C(0, 3)$. Find their centers and the side length of the outer Napoleon triangle.
+
+Answer Key
+
+4. (a) $GH = 2\,OG = 8$, and $OH = OG + GH = 12$.
+  (b) $H = 3G - 2O = (12 - 4, 3 + 2) = (8, 5)$. Check: $G = \frac{2O + H}{3} = \left(\frac{4 + 8}{3}, \frac{-2 + 5}{3}\right) = (4, 1)$ ✓.
+  (c) $O = \frac{3G - H}{2} = \left(\frac{15 - 7}{2}, \frac{15 - 9}{2}\right) = (4, 3)$. Check: $3G - 2O = (15 - 8, 15 - 6) = (7, 9)$ ✓.
+  (d) $G = (4, 2)$. Circumcenter: bisector of $\overline{AB}$ is $x = 5$; bisector of $\overline{AC}$ through $(1, 3)$ with slope $-\frac{1}{3}$: at $x = 5$, $y = 3 - \frac{4}{3} = \frac{5}{3}$, so $O(5, \frac{5}{3})$. $H = 3G - 2O = (12 - 10, 6 - \frac{10}{3}) = (2, \frac{8}{3})$. Check: the altitude from $C$ is $x = 2$, and the altitude from $A$ (slope $\frac{4}{3}$) gives $y = \frac{8}{3}$ at $x = 2$ ✓. Slope of the line $= \frac{2 - 5/3}{4 - 5} = -\frac{1}{3}$. **Answer:** $O(5, \frac{5}{3})$, $G(4, 2)$, $H(2, \frac{8}{3})$; Euler line $y = -\frac{1}{3}x + \frac{10}{3}$.
+  (e) In an isosceles triangle the altitude from the vertex angle to the base is also the median and the perpendicular bisector of the base, so $O$, $G$ and $H$ all lie on it — it is the Euler line, and it is the line of symmetry. In an equilateral triangle this happens from every vertex, so $O = G = H$ (one point, the center) and there is no single Euler line.
+  (f) The distance is $\frac{s}{2\sqrt{3}} = \frac{\sqrt{3}}{6}s$: for $AB = 6$, $\sqrt{3}$; for $BC = 8$, $\frac{4\sqrt{3}}{3}$; for $CA = 10$, $\frac{5\sqrt{3}}{3}$.
+  (g) On $\overline{AB}$: $\left(\frac{3}{2}, -\frac{\sqrt{3}}{2}\right)$. On $\overline{CA}$: $\left(-\frac{\sqrt{3}}{2}, \frac{3}{2}\right)$. On $\overline{BC}$ (side $3\sqrt{2}$, outward along $\frac{1}{\sqrt{2}}(1, 1)$, distance $\frac{3\sqrt{2}}{2\sqrt{3}}$): $\left(\frac{3}{2} + \frac{\sqrt{3}}{2}, \frac{3}{2} + \frac{\sqrt{3}}{2}\right)$. Each side squared is $\left(\frac{3 + \sqrt{3}}{2}\right)^2 \cdot 2 = 6 + 3\sqrt{3}$. **Answer:** side $\sqrt{6 + 3\sqrt{3}} = \frac{\sqrt{2}}{2}(3 + \sqrt{3}) \approx 3.35$ — half of Example C's, since the triangle is half as large.

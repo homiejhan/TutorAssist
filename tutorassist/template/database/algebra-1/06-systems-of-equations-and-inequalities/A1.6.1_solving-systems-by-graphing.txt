@@ -1,0 +1,115 @@
+A1.6.1 — Solving Systems by Graphing
+Algebra I · Unit 6: Systems of Equations and Inequalities · Holt-A1 §5-1 · Jacobs-EA Ch. 7 L. 4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.6.1, map: algebra-1, unit: 6, title: Solving Systems by Graphing, sources: Holt-A1 §5-1 (pp. 329–334); Jacobs-EA Ch. 7 L. 4 (pp. 304–310), standards: SAT S4 Systems of two linear equations in two variables; TEKS A.3F; A.5C, prereqs: A1.5.6, next: A1.6.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **system of linear equations** is a set of two or more linear equations containing two or more variables (Jacobs calls a pair of them **simultaneous equations**). In this course a system has two equations and two variables, $x$ and $y$. A **solution of a system of linear equations** is an ordered pair $(x, y)$ that satisfies *each* equation in the system — it makes both equations true at once. The **point of intersection** of two lines is the one point that lies on both of them. **Slope-intercept form** is $y = mx + b$, where $m$ is the slope and $b$ is the $y$-intercept.
+[/box]
+
+[box: Key idea]
+Every point on the graph of a linear equation is a solution of that equation. A solution of a *system* must be a solution of both equations, so it must be a point on both lines — the point where the lines cross. That is why graphing solves a system: draw both lines on one grid and read off their intersection.
+(1) Write each equation in slope-intercept form, $y = mx + b$, so it is easy to graph.
+(2) Graph both lines on the same coordinate plane.
+(3) Read the coordinates of the point where the lines intersect. That ordered pair is the solution.
+(4) Check by substituting the pair into *both* original equations.
+To test whether a given ordered pair is a solution, skip the graph: substitute it into each equation and see whether both come out true.
+[/box]
+
+[box gold: A graph gives an estimate; the check makes it certain]
+When the lines cross exactly on a grid point, the graph gives the exact solution and the check confirms it. When they cross between grid lines, the graph gives only an *estimate*, such as "about $(0.7, 2.3)$". Report the estimate as an estimate; an exact answer needs the algebra of the next two lessons.
+[/box]
+
+[box gray: Connections]
+Builds on A1.5.6 Slope-Intercept Form and A1.5.2 Using Intercepts, which give the two ways to graph a line. Leads to A1.6.2 Solving Systems by Substitution and A1.6.3 Solving Systems by Elimination (exact answers without a graph), A1.6.4 Solving Special Systems (lines that never cross or that coincide), and A1.6.7 Solving Systems of Linear Inequalities.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (is the ordered pair a solution?).** Tell whether each ordered pair is a solution of the system $\begin{cases} 3x - y = 7 \\ x + 2y = 0 \end{cases}$.
+- **Test $(2, -1)$ in the first equation:** $3(2) - (-1) = 6 + 1 = 7$ ✓
+- **Test $(2, -1)$ in the second equation:** $2 + 2(-1) = 2 - 2 = 0$ ✓
+- **Conclusion:** $(2, -1)$ makes both equations true, so it is a solution of the system.
+- **Test $(3, 2)$ in the first equation:** $3(3) - 2 = 7$ ✓
+- **Test $(3, 2)$ in the second equation:** $3 + 2(2) = 7$, but the equation needs $0$. ✗
+- **Conclusion:** $(3, 2)$ makes one equation true but not the other, so it is *not* a solution of the system.
+- **Check:** a point is a solution only when every equation checks; one ✓ is never enough.
+
+**Example B (solve by graphing).** Solve by graphing: $\begin{cases} y = 2x - 4 \\ y = -x + 5 \end{cases}$. Check your answer.
+- **Graph the first line:** $y$-intercept $-4$, slope $2$ (up 2, right 1).
+- **Graph the second line:** $y$-intercept $5$, slope $-1$ (down 1, right 1).
+[graph]
+size: small
+x: -2 to 7
+y: -5 to 6
+y = 2x - 4 [label: $y = 2x - 4$]
+y = -x + 5 [red, label: $y = -x + 5$]
+point (3, 2)
+[/graph]
+- **Read the intersection:** the lines appear to cross at $(3, 2)$.
+- **Check:** in $y = 2x - 4$: $2 = 2(3) - 4 = 2$ ✓. In $y = -x + 5$: $2 = -3 + 5 = 2$ ✓.
+- **Answer:** the solution is $(3, 2)$.
+
+**Example C (rewrite in slope-intercept form first).** Solve by graphing: $\begin{cases} 2x + y = 1 \\ x - 2y = 8 \end{cases}$.
+- **Rewrite the first equation:** subtract $2x$ from both sides: $y = -2x + 1$.
+- **Rewrite the second equation:** subtract $x$, then divide by $-2$:
+  $$-2y = -x + 8 \quad\Rightarrow\quad y = \tfrac{1}{2}x - 4$$
+- **Graph both lines:** $y = -2x + 1$ has intercept $1$ and slope $-2$; $y = \tfrac{1}{2}x - 4$ has intercept $-4$ and slope $\tfrac{1}{2}$.
+[graph]
+size: small
+x: -4 to 6
+y: -6 to 4
+y = -2x + 1 [label: $2x + y = 1$]
+y = 1/2 x - 4 [red, label: $x - 2y = 8$]
+point (2, -3)
+[/graph]
+- **Read the intersection:** $(2, -3)$.
+- **Check in the original equations:** $2(2) + (-3) = 1$ ✓ and $2 - 2(-3) = 2 + 6 = 8$ ✓.
+- **Answer:** $(2, -3)$.
+
+**Example D (the lines cross between grid points).** Solve by graphing: $\begin{cases} y = 2x + 1 \\ y = -x + 3 \end{cases}$.
+[graph]
+size: small
+x: -3 to 5
+y: -2 to 6
+y = 2x + 1 [label: $y = 2x + 1$]
+y = -x + 3 [red, label: $y = -x + 3$]
+[/graph]
+- **Read the intersection:** the lines cross to the right of $x = 0.5$ and below $y = 2.5$, roughly at $(0.7, 2.3)$. This is an estimate, not an exact reading.
+- **Check the estimate:** $2(0.7) + 1 = 2.4$ and $-0.7 + 3 = 2.3$ — close to each other and to $2.3$, so the estimate is reasonable.
+- **Answer:** the solution is approximately $(0.7, 2.3)$. (The exact solution, $\left(\tfrac{2}{3}, \tfrac{7}{3}\right)$, comes from substitution in A1.6.2.)
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Checking only one equation.** $(3, 2)$ satisfies $3x - y = 7$ but not $x + 2y = 0$, so it is not a solution of that system. A solution must make *every* equation true. (If a pair fails the first equation, you may stop — it is already not a solution.)
+- **Graphing from the wrong form.** $x - 2y = 8$ does not have slope $1$ and intercept $8$. Solve for $y$ first ($y = \tfrac{1}{2}x - 4$), or plot the two intercepts $(8, 0)$ and $(0, -4)$.
+- **Trusting a rough reading.** Holt's caution: it can be hard to tell exactly where the lines cross. Always substitute the point into *both* equations; if either fails, re-read the graph.
+- **Reporting one number.** The solution of a system in two variables is an ordered pair $(x, y)$, not just $x$. Write the $x$-coordinate first.
+- **Plotting the slope upside down.** Slope $\tfrac{1}{2}$ means up 1 and right 2 — rise over run — not up 2 and right 1.
+[/box]
+
+Section 4. **Practice**
+
+Parts (a)–(b): tell whether the ordered pair is a solution of the system. Parts (c)–(h): solve each system by graphing on grid paper and check your answer.
+(a) $(-2, 3)$; $\begin{cases} x + y = 1 \\ 2x - y = -7 \end{cases}$
+(b) $(4, -1)$; $\begin{cases} 3x + 2y = 10 \\ x - y = 3 \end{cases}$
+(c) $\begin{cases} y = x - 1 \\ y = -x + 3 \end{cases}$
+(d) $\begin{cases} y = \tfrac{1}{2}x + 2 \\ y = -2x - 3 \end{cases}$
+(e) $\begin{cases} x + y = 4 \\ 3x - y = 0 \end{cases}$
+(f) $\begin{cases} 2x - y = -6 \\ x + 2y = 2 \end{cases}$
+(g) $\begin{cases} y = x + 2 \\ y = -3x + 5 \end{cases}$ — the lines cross between grid lines; estimate the solution to the nearest tenth.
+(h) A bike shop charges \$9 for a helmet rental plus \$2 per hour for the bike. A second shop charges \$3 for the helmet plus \$4 per hour. Write a system (let $x$ be hours and $y$ the total cost) and solve it by graphing. For how many hours is the cost the same at both shops, and what is that cost?
+
+Answer Key
+
+4. (a) $-2 + 3 = 1$ ✓ and $2(-2) - 3 = -7$ ✓. Both equations are true, so $(-2, 3)$ **is** a solution.
+  (b) $3(4) + 2(-1) = 12 - 2 = 10$ ✓, but $4 - (-1) = 5 \ne 3$ ✗. Only one equation is true, so $(4, -1)$ is **not** a solution.
+  (c) Intercepts $-1$ and $3$, slopes $1$ and $-1$. The lines cross at $(2, 1)$. Check: $1 = 2 - 1$ ✓ and $1 = -2 + 3$ ✓. **Answer:** $(2, 1)$
+  (d) Intercepts $2$ and $-3$, slopes $\tfrac{1}{2}$ and $-2$. The lines cross at $(-2, 1)$. Check: $\tfrac{1}{2}(-2) + 2 = 1$ ✓ and $-2(-2) - 3 = 1$ ✓. **Answer:** $(-2, 1)$
+  (e) Rewrite: $y = -x + 4$ and $y = 3x$. The lines cross at $(1, 3)$. Check in the originals: $1 + 3 = 4$ ✓ and $3(1) - 3 = 0$ ✓. **Answer:** $(1, 3)$
+  (f) Rewrite: $y = 2x + 6$ and $y = -\tfrac{1}{2}x + 1$. The lines cross at $(-2, 2)$. Check: $2(-2) - 2 = -6$ ✓ and $-2 + 2(2) = 2$ ✓. **Answer:** $(-2, 2)$
+  (g) Intercepts $2$ and $5$, slopes $1$ and $-3$. The lines cross between $x = 0.5$ and $x = 1$, a little below $y = 3$: about $(0.8, 2.8)$. Check: $0.8 + 2 = 2.8$ ✓ and $-3(0.8) + 5 = 2.6$, close. Any estimate near $(0.75, 2.75)$, the exact crossing, is acceptable. **Answer:** approximately $(0.8, 2.8)$
+  (h) First shop: $y = 2x + 9$ (intercept $9$, slope $2$). Second shop: $y = 4x + 3$ (intercept $3$, slope $4$). Graph both for $x \ge 0$ with a window of $0$ to $6$ hours and \$0 to \$30; the lines cross at $(3, 15)$. Check: $2(3) + 9 = 15$ ✓ and $4(3) + 3 = 15$ ✓. **Answer:** the costs are equal for a 3-hour rental, at \$15.

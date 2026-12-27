@@ -1,0 +1,140 @@
+A2.5.6 — Graphing Square Root and Cube Root Functions
+Algebra II · Unit 5: Rational Exponents, Inverses, and Radical Functions · Foerster-AT §8-1 · Foerster-AT §8-2 · Blitzer-PC §1.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.5.6, map: algebra-2, unit: 5, title: Graphing Square Root and Cube Root Functions, sources: Foerster-AT §8-1 (p. 413); Foerster-AT §8-2 (pp. 414–415); Blitzer-PC §1.6 (Table 1.4 and Table 1.5), standards: TEKS 2A.2A; TEKS 2A.4C; TEKS 2A.6A; TEKS 2A.7I, prereqs: A2.5.5; A2.1.5; A2.5.1, next: A2.5.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **irrational algebraic function** (Foerster) is a function in which the variable appears under a radical sign or in a power with a rational exponent; these lessons also call them **radical functions**. The two parents (Blitzer's Table 1.4) are the **square root function** $f(x) = \sqrt{x}$ and the **cube root function** $f(x) = \sqrt[3]{x}$. The **domain** is the set of allowed inputs and the **range** the set of outputs. In the **transformation form** $y = a\sqrt{x - h} + k$ or $y = a\sqrt[3]{x - h} + k$, the parent's **key point** — the **endpoint** $(0, 0)$ of $\sqrt{x}$, the **center** $(0, 0)$ of $\sqrt[3]{x}$ — moves to $(h, k)$, and $a$ stretches the graph vertically (and flips it across the $x$-axis when $a < 0$).
+[/box]
+
+[box: Key idea]
+**The square root parent.** $y = \sqrt{x}$ exists only where the radicand is not negative (Foerster: a negative radicand gives an imaginary number, which "will not show up on the graph"), and $\sqrt{\;}$ means the positive root. So the graph starts at the endpoint $(0, 0)$ and rises to the right through $(1, 1)$, $(4, 2)$ and $(9, 3)$, flattening as it goes. Domain $[0, \infty)$, range $[0, \infty)$, increasing. It is the **inverse of $y = x^2$ with $x \ge 0$** — the right half of the parabola reflected in $y = x$.
+**The cube root parent.** Every real number has one real cube root, so $y = \sqrt[3]{x}$ exists for all $x$: through $(-8, -2)$, $(-1, -1)$, $(0, 0)$, $(1, 1)$, $(8, 2)$, steep near the center and flattening both ways, symmetric about the origin (an odd function). Domain and range both $(-\infty, \infty)$, increasing. It is the **inverse of $y = x^3$**.
+**To graph $y = a\sqrt{x - h} + k$ or $y = a\sqrt[3]{x - h} + k$** (the transformations of A2.1.5 applied to these parents):
+(1) Read $h$ and $k$ from the rule — $x - h$ inside, $+k$ outside — and plot the moved key point $(h, k)$. If the radicand is $-(x - h)$, the square-root graph opens to the **left** instead.
+(2) From $(h, k)$, step out the parent's pattern scaled by $a$: for a square root, right $1$ and up $a$, right $4$ and up $2a$, right $9$ and up $3a$. For a cube root, right $1$ and up $a$, right $8$ and up $2a$, and the mirror steps left $1$ and down $a$, left $8$ and down $2a$. A negative $a$ sends the "up" steps down.
+(3) Draw the parent's shape through the points: a square root is a half-curve from its endpoint; a cube root is an S through its center with a vertical tangent there.
+(4) State the domain and range. Square root: domain $x \ge h$ (or $x \le h$ if it opens left); range $y \ge k$ when $a > 0$, $y \le k$ when $a < 0$. Cube root: both all real numbers.
+[/box]
+
+[box gold: The sign under the radical moves the endpoint, and tells you which way]
+$y = \sqrt{x + 4}$ starts at $x = -4$, not $4$: the endpoint is where the radicand is $0$. And $y = \sqrt{2 - x}$ starts at $x = 2$ and runs to the **left**, because $2 - x \ge 0$ means $x \le 2$. Solve "radicand $\ge 0$" rather than guessing from the sign you see.
+[/box]
+
+[box gray: Connections]
+Builds on A2.1.5 Combining Transformations (the $a$, $h$, $k$ recipe), A2.5.5 Inverse Functions (reflection in $y = x$) and A2.5.1 $n$th Roots (why a square root needs a non-negative radicand and a cube root does not). Leads to A2.5.7 Solving Equations with $n$th Roots, where a graph shows which solutions are real and which are extraneous (Foerster §8-2's point), and to A2.6.4 Logarithmic Functions and Their Graphs, the next family graphed as an inverse.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a square root, shifted and stretched).** Graph $y = 2\sqrt{x - 3} + 1$ and state its domain and range.
+- **Key point:** $h = 3$, $k = 1$: the endpoint moves to $(3, 1)$.
+- **Step out with $a = 2$:** right $1$, up $2$: $(4, 3)$; right $4$, up $4$: $(7, 5)$; right $9$, up $6$: $(12, 7)$.
+- **Domain and range:** radicand $x - 3 \ge 0$ gives $x \ge 3$; the smallest output is $k = 1$ and $a > 0$, so $y \ge 1$. Domain $[3, \infty)$, range $[1, \infty)$.
+
+[graph]
+x: -1 to 13
+y: -1 to 8
+size: small
+y = sqrt(x) [gray, dashed]
+y = 2 sqrt(x - 3) + 1 [navy]
+point (3, 1)
+point (4, 3)
+point (7, 5)
+[/graph]
+
+- **Check:** substitute $x = 7$: $2\sqrt{4} + 1 = 5 \checkmark$; and $x = 2$ gives $\sqrt{-1}$, not real — the graph really does stop at $x = 3$.
+
+**Example B (reflected across the $x$-axis).** Graph $y = -\sqrt{x + 4} + 2$ and state its domain and range.
+- **Key point:** $x + 4 = x - (-4)$, so $h = -4$ and $k = 2$: endpoint $(-4, 2)$.
+- **Step out with $a = -1$ — the "up" steps go down:** right $1$, down $1$: $(-3, 1)$; right $4$, down $2$: $(0, 0)$; right $9$, down $3$: $(5, -1)$.
+- **Domain and range:** $x + 4 \ge 0$ gives $x \ge -4$; outputs start at $2$ and go down, so $y \le 2$. Domain $[-4, \infty)$, range $(-\infty, 2]$.
+
+[graph]
+x: -6 to 7
+y: -3 to 4
+size: small
+y = -sqrt(x + 4) + 2 [navy]
+point (-4, 2)
+point (0, 0)
+[/graph]
+
+- **Check:** the graph passes through the origin: $-\sqrt{4} + 2 = 0 \checkmark$
+
+**Example C (a cube root).** Graph $y = \sqrt[3]{x + 1} - 2$ and state its domain and range.
+- **Key point:** $h = -1$, $k = -2$: the center moves to $(-1, -2)$.
+- **Step out both ways with $a = 1$:** right $1$, up $1$: $(0, -1)$; right $8$, up $2$: $(7, 0)$; left $1$, down $1$: $(-2, -3)$; left $8$, down $2$: $(-9, -4)$.
+- **Domain and range:** a cube root takes any radicand, so both are $(-\infty, \infty)$. No endpoint — the S-curve continues in both directions.
+
+[graph]
+x: -10 to 8
+y: -5 to 2
+size: small
+y = cbrt(x + 1) - 2 [navy]
+point (-1, -2)
+point (7, 0)
+point (-9, -4)
+[/graph]
+
+- **Check:** $x$-intercept: $\sqrt[3]{x + 1} = 2$ gives $x + 1 = 8$, $x = 7 \checkmark$; $y$-intercept: $\sqrt[3]{1} - 2 = -1 \checkmark$
+
+**Example D (radical graphs as inverses).** Let $f(x) = x^2 - 3$ with domain $x \ge 0$, and $g(x) = x^3 + 2$. Find $f^{-1}$ and $g^{-1}$, and describe each graph.
+- **Invert $f$:** $x = y^2 - 3 \to y = \sqrt{x + 3}$, taking the $+$ root because the range of $f^{-1}$ is the domain of $f$, $y \ge 0$. So $f^{-1}(x) = \sqrt{x + 3}$: a square-root graph with endpoint $(-3, 0)$, domain $x \ge -3$ — the range of $f$.
+- **Invert $g$:** $x = y^3 + 2 \to y = \sqrt[3]{x - 2}$. So $g^{-1}(x) = \sqrt[3]{x - 2}$: a cube-root graph with center $(2, 0)$, domain all reals — no restriction was needed, because $y = x^3$ is already one-to-one.
+- **The pictures:** each inverse is the original graph reflected in the line $y = x$; the half-parabola's vertex $(0, -3)$ becomes the endpoint $(-3, 0)$, and the cubic's center $(0, 2)$ becomes the center $(2, 0)$.
+- **Check:** $f(2) = 1$ and $f^{-1}(1) = \sqrt{4} = 2 \checkmark$; $g(1) = 3$ and $g^{-1}(3) = \sqrt[3]{1} = 1 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Shifting the wrong way.** $y = \sqrt{x + 4}$ has its endpoint at $x = -4$. Set the radicand equal to $0$ to find $h$; don't copy the sign in the rule.
+- **Drawing the whole parabola for a square root.** $y = \sqrt{x}$ is only the *top half* of $x = y^2$, because $\sqrt{\;}$ means the positive root. A square-root graph never doubles back below its endpoint.
+- **Giving a cube root a restricted domain.** $\sqrt[3]{x - 2}$ is defined for every $x$, including $x < 2$, since negative numbers have real cube roots. Only even roots need "radicand $\ge 0$."
+- **Writing the range from $h$ instead of $k$.** For $y = -\sqrt{x + 4} + 2$ the range is $y \le 2$: the vertical shift $k$ and the sign of $a$ set the range; $h$ only sets where the domain starts.
+- **Applying $a$ before reading the parent's steps.** The second point is $4$ right and $2a$ up, not $2$ right and $2a$ up — the parent's points are $(1, 1)$, $(4, 2)$, $(9, 3)$, perfect squares in $x$.
+[/box]
+
+Section 4. **Practice**
+
+Graph each function by transformations (plot the key point and two more points) and state its domain and range. For (f) and (g), write the rule.
+(a) $y = \sqrt{x + 2} - 3$
+(b) $y = -2\sqrt{x - 1} + 4$
+(c) $y = \sqrt{3 - x}$
+(d) $y = \sqrt[3]{x - 2} + 1$
+(e) $y = 2\sqrt[3]{x + 3}$
+(f) The graph is a transformed square root function. Its endpoint is $A$ and it passes through $B$. Write its rule.
+
+[graph]
+x: -5 to 7
+y: -1 to 5
+size: small
+y = sqrt(x + 3) + 1 [navy]
+point A (-3, 1)
+point B (1, 3)
+[/graph]
+
+(g) The graph is a transformed cube root function with center $C$ passing through $D$. Write its rule.
+
+[graph]
+x: -6 to 10
+y: -5 to 3
+size: small
+y = 2 cbrt(x - 2) - 1 [navy]
+point C (2, -1)
+point D (3, 1)
+[/graph]
+
+(h) Let $f(x) = (x - 1)^2 + 2$ with domain $x \ge 1$. Find $f^{-1}(x)$, state its domain, and name the key point of its graph.
+
+Answer Key
+
+4. (a) Endpoint $(-2, -3)$; $a = 1$: points $(-1, -2)$, $(2, -1)$, $(7, 0)$. Half-curve rising to the right. **Answer:** domain $[-2, \infty)$, range $[-3, \infty)$. Check: $\sqrt{7 + 2} - 3 = 0 \checkmark$
+  (b) Endpoint $(1, 4)$; $a = -2$: right $1$ down $2$: $(2, 2)$; right $4$ down $4$: $(5, 0)$; right $9$ down $6$: $(10, -2)$. Falls to the right from the endpoint. **Answer:** domain $[1, \infty)$, range $(-\infty, 4]$. Check: $-2\sqrt{4} + 4 = 0 \checkmark$
+  (c) $3 - x \ge 0$ means $x \le 3$: endpoint $(3, 0)$, opening **left**; $a = 1$: left $1$ up $1$: $(2, 1)$; left $4$ up $2$: $(-1, 2)$; left $9$ up $3$: $(-6, 3)$. **Answer:** domain $(-\infty, 3]$, range $[0, \infty)$. Check: $\sqrt{3 - (-1)} = 2 \checkmark$
+  (d) Center $(2, 1)$; $a = 1$: $(3, 2)$, $(10, 3)$, $(1, 0)$, $(-6, -1)$. S-curve through the center. **Answer:** domain and range both $(-\infty, \infty)$. Check: $\sqrt[3]{10 - 2} + 1 = 3 \checkmark$
+  (e) Center $(-3, 0)$; $a = 2$: right $1$ up $2$: $(-2, 2)$; right $8$ up $4$: $(5, 4)$; left $1$ down $2$: $(-4, -2)$; left $8$ down $4$: $(-11, -4)$. **Answer:** domain and range both $(-\infty, \infty)$. Check: $2\sqrt[3]{5 + 3} = 4 \checkmark$
+  (f) Endpoint $A(-3, 1)$ gives $h = -3$, $k = 1$: $y = a\sqrt{x + 3} + 1$. Substitute $B(1, 3)$: $3 = a\sqrt{4} + 1$, so $2a = 2$, $a = 1$. **Answer:** $y = \sqrt{x + 3} + 1$. Check: $x = 1$: $\sqrt{4} + 1 = 3 \checkmark$
+  (g) Center $C(2, -1)$ gives $y = a\sqrt[3]{x - 2} - 1$. Substitute $D(3, 1)$: $1 = a\sqrt[3]{1} - 1$, so $a = 2$. **Answer:** $y = 2\sqrt[3]{x - 2} - 1$. Check: $x = 10$: $2\sqrt[3]{8} - 1 = 3$, and the graph passes through $(10, 3) \checkmark$
+  (h) $x = (y - 1)^2 + 2 \to (y - 1)^2 = x - 2 \to y - 1 = \sqrt{x - 2}$ (the $+$ root, since the range of $f^{-1}$ is $y \ge 1$) $\to y = \sqrt{x - 2} + 1$. Domain of $f^{-1}$ = range of $f$ = $[2, \infty)$. Its key point is the endpoint $(2, 1)$ — the vertex $(1, 2)$ of $f$ reflected in $y = x$. Check: $f(3) = 6$, $f^{-1}(6) = \sqrt{4} + 1 = 3 \checkmark$ **Answer:** $f^{-1}(x) = \sqrt{x - 2} + 1$, domain $[2, \infty)$, endpoint $(2, 1)$

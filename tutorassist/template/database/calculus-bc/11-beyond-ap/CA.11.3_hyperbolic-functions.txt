@@ -1,0 +1,125 @@
+CA.11.3 — Hyperbolic Functions
+Calculus BC · Unit 11: Beyond AP · Stewart-ET §3.11 · Stewart-ET §5.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.11.3, map: calculus-bc, unit: 11, title: Hyperbolic Functions, sources: Stewart-ET §3.11 (pp. 261–266); Stewart-ET §5.4 Table of Indefinite Integrals (p. 410), standards: — beyond AP (no CED topic), prereqs: CA.3.2; CA.6.8, next: CA.11.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **hyperbolic functions** are combinations of $e^x$ and $e^{-x}$ with names borrowed from trigonometry (Stewart, *Definition of the Hyperbolic Functions*):
+  $$\sinh x = \frac{e^x - e^{-x}}{2} \qquad \cosh x = \frac{e^x + e^{-x}}{2} \qquad \tanh x = \frac{\sinh x}{\cosh x}$$
+  $$\operatorname{csch} x = \frac{1}{\sinh x} \qquad \operatorname{sech} x = \frac{1}{\cosh x} \qquad \coth x = \frac{\cosh x}{\sinh x}$$
+They are read **hyperbolic sine** ("sinch"), **hyperbolic cosine** ("cosh"), **hyperbolic tangent**, and so on.
+A **catenary** is the curve $y = c + a\cosh(x/a)$: the shape of a heavy flexible cable hanging between two points at the same height (Latin *catena*, "chain").
+The **inverse hyperbolic functions** $\sinh^{-1}$, $\cosh^{-1}$, $\tanh^{-1}$ undo them. Because $\cosh$ is not one-to-one, $\cosh^{-1}$ inverts $\cosh$ restricted to $[0, \infty)$:
+  $$y = \cosh^{-1} x \iff \cosh y = x \text{ and } y \ge 0$$
+[/box]
+
+[box: Key idea]
+**Why "hyperbolic."** The identity $\cosh^2 t - \sinh^2 t = 1$ puts the point $(\cosh t, \sinh t)$ on the hyperbola $x^2 - y^2 = 1$, just as $(\cos t, \sin t)$ lies on the circle $x^2 + y^2 = 1$.
+**Graphs.** $\sinh$ has domain $\mathbb{R}$ and range $\mathbb{R}$ and is odd: $\sinh(-x) = -\sinh x$. $\cosh$ has domain $\mathbb{R}$ and range $[1, \infty)$ and is even: $\cosh(-x) = \cosh x$. $\tanh$ has horizontal asymptotes $y = \pm 1$. For large $x$, both $\sinh x$ and $\cosh x$ look like $\tfrac{1}{2}e^x$.
+**Hyperbolic Identities** (Stewart):
+  $$\cosh^2 x - \sinh^2 x = 1 \qquad 1 - \tanh^2 x = \operatorname{sech}^2 x$$
+  $$\sinh(x + y) = \sinh x\cosh y + \cosh x\sinh y \qquad \cosh(x + y) = \cosh x\cosh y + \sinh x\sinh y$$
+**Derivatives** (Stewart, Table 1), each found from the definitions:
+  $$\frac{d}{dx}\sinh x = \cosh x \qquad \frac{d}{dx}\cosh x = \sinh x \qquad \frac{d}{dx}\tanh x = \operatorname{sech}^2 x$$
+  $$\frac{d}{dx}\operatorname{csch} x = -\operatorname{csch} x\coth x \qquad \frac{d}{dx}\operatorname{sech} x = -\operatorname{sech} x\tanh x \qquad \frac{d}{dx}\coth x = -\operatorname{csch}^2 x$$
+**Integrals** come from reading the derivatives backward (Stewart's Table of Indefinite Integrals lists the first two):
+  $$\int \sinh x\,dx = \cosh x + C \qquad \int \cosh x\,dx = \sinh x + C \qquad \int \operatorname{sech}^2 x\,dx = \tanh x + C$$
+**Inverse functions as logarithms** (Stewart, Formulas 3–5), with their derivatives (Table 6):
+  $$\sinh^{-1}x = \ln\left(x + \sqrt{x^2 + 1}\right) \qquad \frac{d}{dx}\sinh^{-1}x = \frac{1}{\sqrt{1 + x^2}}$$
+  $$\cosh^{-1}x = \ln\left(x + \sqrt{x^2 - 1}\right),\ x \ge 1 \qquad \frac{d}{dx}\cosh^{-1}x = \frac{1}{\sqrt{x^2 - 1}}$$
+  $$\tanh^{-1}x = \tfrac{1}{2}\ln\frac{1 + x}{1 - x},\ -1 < x < 1 \qquad \frac{d}{dx}\tanh^{-1}x = \frac{1}{1 - x^2}$$
+[/box]
+
+The left graph shows $\cosh x$ and $\sinh x$ approaching $\tfrac{1}{2}e^x$ (dashed) on the right; the right graph shows $\tanh x$ between its asymptotes $y = \pm 1$.
+
+[graph]
+x: -2.5 to 2.5
+y: -4 to 4
+size: small
+title: $y = \cosh x$ and $y = \sinh x$
+y = (exp(x) + exp(-x))/2 [label: $\cosh x$]
+y = (exp(x) - exp(-x))/2 [red, label: $\sinh x$]
+y = exp(x)/2 [dashed, gray]
+[/graph]
+
+[graph]
+x: -3 to 3
+y: -2 to 2
+size: small
+title: $y = \tanh x$
+y = (exp(x) - exp(-x))/(exp(x) + exp(-x)) [green, label: $\tanh x$]
+y = 1 [dashed, gray]
+y = -1 [dashed, gray]
+[/graph]
+
+[box gold: The signs differ from trigonometry]
+$\dfrac{d}{dx}\cosh x = +\sinh x$ (compare $\dfrac{d}{dx}\cos x = -\sin x$), and the basic identity has a **minus**: $\cosh^2 x - \sinh^2 x = 1$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.3.2 Derivatives of $a^x$ and $\log_a x$ (every hyperbolic function is built from $e^x$) and CA.6.8 Antiderivatives and Indefinite Integrals.
+Leads to CA.11.4 Differentials and Error Estimation (next on the map), the arc length of a catenary, and integrals such as $\displaystyle\int \frac{dx}{\sqrt{1 + x^2}}$ that CA.11.14 Trigonometric Substitution also handles.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (exact values and an identity).** Find $\sinh(\ln 3)$, $\cosh(\ln 3)$ and $\tanh(\ln 3)$, then prove that $\sinh 2x = 2\sinh x\cosh x$.
+- **Use $e^{\ln 3} = 3$ and $e^{-\ln 3} = \tfrac{1}{3}$:**
+  $$\sinh(\ln 3) = \frac{3 - \frac{1}{3}}{2} = \frac{4}{3} \qquad \cosh(\ln 3) = \frac{3 + \frac{1}{3}}{2} = \frac{5}{3} \qquad \tanh(\ln 3) = \frac{4/3}{5/3} = \frac{4}{5}$$
+- **Check the identity on these values:** $\left(\tfrac{5}{3}\right)^2 - \left(\tfrac{4}{3}\right)^2 = \tfrac{25 - 16}{9} = 1$ ✓
+- **Prove the double-angle formula from the definitions:**
+  $$2\sinh x\cosh x = 2 \cdot \frac{e^x - e^{-x}}{2} \cdot \frac{e^x + e^{-x}}{2} = \frac{e^{2x} - e^{-2x}}{2} = \sinh 2x$$
+- **Check:** at $x = \ln 3$, $2 \cdot \tfrac{4}{3} \cdot \tfrac{5}{3} = \tfrac{40}{9}$, and $\sinh(2\ln 3) = \sinh(\ln 9) = \dfrac{9 - \frac{1}{9}}{2} = \tfrac{40}{9}$ ✓
+
+**Example B (derivatives with the Chain Rule).** Differentiate (i) $y = x^2\cosh 3x$ and (ii) $y = \ln(\cosh x)$.
+- **(i) Product Rule, then Chain Rule:** $y' = 2x\cosh 3x + x^2 \cdot \sinh 3x \cdot 3 = 2x\cosh 3x + 3x^2\sinh 3x$
+- **(ii) Chain Rule:** $y' = \dfrac{1}{\cosh x} \cdot \sinh x = \tanh x$
+- **Check (ii) from the definitions:** $\ln(\cosh x) = \ln(e^x + e^{-x}) - \ln 2$, whose derivative is $\dfrac{e^x - e^{-x}}{e^x + e^{-x}} = \tanh x$ ✓
+
+**Example C (integrals).** Evaluate (i) $\displaystyle\int_0^{\ln 2} \sinh x\,dx$ and (ii) $\displaystyle\int \operatorname{sech}^2(3x)\,dx$.
+- **(i) Antiderivative $\cosh x$:**
+  $$\int_0^{\ln 2} \sinh x\,dx = \cosh(\ln 2) - \cosh 0 = \frac{2 + \frac{1}{2}}{2} - 1 = \frac{5}{4} - 1 = \frac{1}{4}$$
+- **(ii) Substitute $u = 3x$, $du = 3\,dx$:** $\displaystyle\int \operatorname{sech}^2(3x)\,dx = \frac{1}{3}\int \operatorname{sech}^2 u\,du = \frac{1}{3}\tanh 3x + C$
+- **Check (ii) by differentiating:** $\dfrac{d}{dx}\left[\tfrac{1}{3}\tanh 3x\right] = \tfrac{1}{3}\operatorname{sech}^2(3x) \cdot 3 = \operatorname{sech}^2(3x)$ ✓
+
+**Example D (inverse hyperbolic functions).** Find (i) $\tanh^{-1}(0.6)$ exactly and (ii) $\displaystyle\int_0^{3/4} \frac{dx}{\sqrt{1 + x^2}}$.
+- **(i) Formula 5:** $\tanh^{-1}(0.6) = \tfrac{1}{2}\ln\dfrac{1.6}{0.4} = \tfrac{1}{2}\ln 4 = \ln 2$
+- **Check (i):** $\tanh(\ln 2) = \dfrac{2 - \frac{1}{2}}{2 + \frac{1}{2}} = \dfrac{1.5}{2.5} = 0.6$ ✓
+- **(ii) The integrand is the derivative of $\sinh^{-1}x$:**
+  $$\int_0^{3/4} \frac{dx}{\sqrt{1 + x^2}} = \sinh^{-1}\tfrac{3}{4} - \sinh^{-1}0 = \ln\left(\tfrac{3}{4} + \sqrt{\tfrac{9}{16} + 1}\right) - 0 = \ln\left(\tfrac{3}{4} + \tfrac{5}{4}\right) = \ln 2$$
+- **Check (ii):** a midpoint sum with $n = 100$ gives $0.69315$, and $\ln 2 \approx 0.69315$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Copying trig signs.** $(\cosh x)' = \sinh x$ with no minus sign, and $\cosh^2 x - \sinh^2 x = 1$, not $+$. (The derivatives of $\operatorname{sech}$, $\operatorname{csch}$ and $\coth$ *do* carry minus signs.)
+- **Mixing up which is even.** $\cosh$ is even and its graph has a minimum value $1$ at $x = 0$; $\sinh$ is odd and passes through the origin.
+- **Reading $\sinh^{-1}x$ as $\dfrac{1}{\sinh x}$.** The $-1$ means the inverse function; the reciprocal is $\operatorname{csch} x$.
+- **Forgetting the restriction on $\cosh^{-1}$.** $\cosh^{-1}x$ is defined only for $x \ge 1$ and its value is never negative: the equation $\cosh y = \tfrac{5}{3}$ has two solutions $y = \pm\ln 3$, but $\cosh^{-1}\tfrac{5}{3} = \ln 3$.
+- **Dropping the Chain Rule factor in an integral.** $\int \cosh 2x\,dx = \tfrac{1}{2}\sinh 2x + C$, not $\sinh 2x + C$.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers unless a decimal is asked for.
+(a) Find $\sinh(\ln 5)$, $\cosh(\ln 5)$ and $\tanh(\ln 5)$.
+(b) Prove that $\cosh 2x = \cosh^2 x + \sinh^2 x$, then use $\cosh^2 x - \sinh^2 x = 1$ to show $\cosh 2x = 1 + 2\sinh^2 x$.
+(c) Differentiate $f(x) = \sinh(x^3)$.
+(d) Differentiate $g(x) = \cosh^2(4x)$ and write the answer as a single hyperbolic function.
+(e) Differentiate $h(x) = \tanh^{-1}\left(\dfrac{x}{2}\right)$ for $-2 < x < 2$, and simplify.
+(f) Find $\displaystyle\int x\cosh(x^2)\,dx$.
+(g) Evaluate $\displaystyle\int_0^{\ln 4} \cosh x\,dx$.
+(h) A power line hangs between two poles $20$ m apart in the shape $y = 20\cosh\left(\dfrac{x}{20}\right)$ for $-10 \le x \le 10$ ($x$ and $y$ in meters). How far does the middle of the line sag below the attachment points? What is the slope of the line where it meets the right-hand pole? Give decimals to three places.
+
+Answer Key
+
+4. (a) $e^{\ln 5} = 5$ and $e^{-\ln 5} = \tfrac{1}{5}$, so $\sinh(\ln 5) = \dfrac{5 - \frac{1}{5}}{2} = \tfrac{12}{5}$, $\cosh(\ln 5) = \dfrac{5 + \frac{1}{5}}{2} = \tfrac{13}{5}$, and $\tanh(\ln 5) = \dfrac{12/5}{13/5} = \tfrac{12}{13}$. **Answer:** $\tfrac{12}{5}$, $\tfrac{13}{5}$, $\tfrac{12}{13}$
+  (b) $\cosh^2 x + \sinh^2 x = \dfrac{e^{2x} + 2 + e^{-2x}}{4} + \dfrac{e^{2x} - 2 + e^{-2x}}{4} = \dfrac{e^{2x} + e^{-2x}}{2} = \cosh 2x$. Then replace $\cosh^2 x$ by $1 + \sinh^2 x$: $\cosh 2x = 1 + \sinh^2 x + \sinh^2 x = 1 + 2\sinh^2 x$. ✓
+  (c) Chain Rule: $f'(x) = \cosh(x^3) \cdot 3x^2$. **Answer:** $f'(x) = 3x^2\cosh(x^3)$
+  (d) $g'(x) = 2\cosh(4x) \cdot \sinh(4x) \cdot 4 = 8\sinh 4x\cosh 4x$, and by $\sinh 2u = 2\sinh u\cosh u$ this is $4\sinh 8x$. **Answer:** $g'(x) = 4\sinh 8x$
+  (e) $h'(x) = \dfrac{1}{1 - (x/2)^2} \cdot \dfrac{1}{2} = \dfrac{1}{2} \cdot \dfrac{4}{4 - x^2}$. **Answer:** $h'(x) = \dfrac{2}{4 - x^2}$
+  (f) Let $u = x^2$, $du = 2x\,dx$: $\displaystyle\int x\cosh(x^2)\,dx = \frac{1}{2}\int \cosh u\,du$. **Answer:** $\tfrac{1}{2}\sinh(x^2) + C$
+  (g) $\displaystyle\int_0^{\ln 4} \cosh x\,dx = \sinh(\ln 4) - \sinh 0 = \frac{4 - \frac{1}{4}}{2} - 0$. **Answer:** $\tfrac{15}{8}$
+  (h) The lowest point is at $x = 0$, height $20\cosh 0 = 20$ m. At the poles ($x = \pm 10$) the height is $20\cosh(0.5) \approx 22.553$ m. Sag $= 20\cosh(0.5) - 20 \approx 2.553$ m. Slope: $y' = 20\sinh\left(\tfrac{x}{20}\right) \cdot \tfrac{1}{20} = \sinh\left(\tfrac{x}{20}\right)$, so at $x = 10$ the slope is $\sinh(0.5) \approx 0.521$. **Answer:** sag $\approx 2.553$ m; slope $\approx 0.521$

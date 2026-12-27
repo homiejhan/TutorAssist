@@ -1,0 +1,169 @@
+GE.6.7 — Coordinate Proofs
+Geometry · Unit 6: Polygons and Quadrilaterals · none uploaded · Jacobs-Geo Ch. 11 L. 6 (tools)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.6.7, map: geometry, unit: 6, title: Coordinate Proofs, sources: none uploaded for coordinate proof; Jacobs-Geo Ch. 4 L. 1 (Distance Formula p. 134); Jacobs-Geo Ch. 11 L. 6 (Theorems 52–53 p. 463), standards: TEKS G.2B; G.6E, prereqs: GE.1.4; A1.5.9; GE.6.4, next: GE.7.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **coordinate proof** proves a geometric statement by placing the figure on coordinate axes and computing with the coordinates of its vertices.
+**General coordinates** are letters ($a$, $b$, $c$) instead of numbers. With them, one computation covers *every* figure of that kind; a numerical example only checks one figure.
+**Placing a figure conveniently** means choosing axes so the coordinates are simple — a vertex at the origin, a side along an axis — without assuming anything that is not given.
+Three tools, all from earlier lessons:
+- **Distance Formula** (Jacobs): the distance between the points $P_1(x_1, y_1)$ and $P_2(x_2, y_2)$ is $\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$.
+- **Midpoint formula:** the midpoint of $\overline{P_1P_2}$ is $\left(\frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}\right)$.
+- **Slope** (Jacobs): the slope $m$ of a nonvertical line that contains $P_1(x_1, y_1)$ and $P_2(x_2, y_2)$ is $\frac{y_2 - y_1}{x_2 - x_1}$.
+[/box]
+
+[box: Key idea]
+Every claim in Unit 6 — equal sides, parallel sides, right angles, bisected diagonals — turns into a computation:
+
+**Theorem 52.** Two nonvertical lines are parallel iff their slopes are equal.
+
+**Theorem 53.** Two nonvertical lines are perpendicular iff the product of their slopes is $-1$. (A horizontal and a vertical line are also perpendicular.)
+
+| To show that … | compute … |
+|:---------------|:----------|
+| two segments are equal | both lengths (Distance Formula) |
+| two lines are parallel | both slopes — equal (Theorem 52) |
+| two lines are perpendicular | both slopes — product $-1$ (Theorem 53) |
+| two segments bisect each other | both midpoints — the same point |
+
+To **write a coordinate proof:**
+(1) Place the figure: a vertex at the origin, a side on the positive $x$-axis.
+(2) Give the other vertices general coordinates that build in **only** what is given (below). Use $2a$, $2b$, $2c$ when midpoints are needed, so no fractions appear.
+(3) Compute the lengths, slopes or midpoints the statement is about.
+(4) Conclude with the definition or theorem that the computations satisfy.
+To **classify** a figure given by numbers, compute all side lengths and slopes (and the diagonals if needed), then name the most specific figure whose definition they fit.
+[/box]
+
+[graph]
+size: 1.9in
+title: Rectangle
+x: -1 to 6
+y: -1 to 4
+numbers: off
+grid: off
+polygon (0, 0) (4, 0) (4, 2.5) (0, 2.5)
+point (0, 0) [label: $A(0, 0)$]
+point (4, 0) [label: $B(a, 0)$]
+point (4, 2.5) [label: $C(a, b)$]
+point (0, 2.5) [label: $D(0, b)$]
+[/graph]
+
+[graph]
+size: 2.5in
+title: Parallelogram
+x: -1 to 8
+y: -1 to 4
+numbers: off
+grid: off
+polygon (0, 0) (4.5, 0) (6.5, 2.5) (2, 2.5)
+point (0, 0) [label: $A(0, 0)$]
+point (4.5, 0) [label: $B(a, 0)$]
+point (6.5, 2.5) [label: $C(a + b, c)$]
+point (2, 2.5) [label: $D(b, c)$]
+[/graph]
+
+[graph]
+size: 1.9in
+title: Triangle, with midpoints
+x: -1 to 6
+y: -1 to 4
+numbers: off
+grid: off
+polygon (0, 0) (5, 0) (1.6, 3)
+point (0, 0) [label: $A(0, 0)$]
+point (5, 0) [label: $B(2a, 0)$]
+point (1.6, 3) [label: $C(2b, 2c)$]
+[/graph]
+
+In the parallelogram placement, $\overline{AB}$ and $\overline{DC}$ both have slope $0$ and $\overline{AD}$ and $\overline{BC}$ both have slope $\frac{c}{b}$, so the opposite sides are parallel — exactly what "parallelogram" gives, and nothing more.
+
+[box gold: A picture with numbers is not a proof]
+Checking one triangle with numbers shows the statement *for that triangle*. A proof uses general coordinates, so the same algebra works for every triangle.
+[/box]
+
+[box gray: Connections]
+Builds on GE.1.4 The Distance Formula, A1.5.9 Slopes of Parallel and Perpendicular Lines, and GE.6.4 Rectangles, Rhombuses, and Squares (the definitions and tests you classify with).
+Leads to GE.7.1 Transformations and Translations (coordinate rules for moving figures), GE.11.7 Equations of Circles and GE.12.4 (the centroid in coordinates).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (classifying a triangle).** Classify $\triangle PQR$ with $P(-1, 1)$, $Q(3, 2)$, $R(2, 6)$ by its sides and its angles.
+
+[graph]
+size: 2.1in
+x: -2 to 4
+y: 0 to 7
+polygon P(-1, 1) Q(3, 2) R(2, 6)
+[/graph]
+
+- **Lengths:** $PQ = \sqrt{4^2 + 1^2} = \sqrt{17}$, $QR = \sqrt{(-1)^2 + 4^2} = \sqrt{17}$, $PR = \sqrt{3^2 + 5^2} = \sqrt{34}$. Two sides are equal: **isosceles**.
+- **Slopes:** $\overline{PQ}$: $\frac{1}{4}$; $\overline{QR}$: $\frac{4}{-1} = -4$. Product $\frac{1}{4}(-4) = -1$, so $\overline{PQ} \perp \overline{QR}$ (Theorem 53): a **right** angle at $Q$.
+- **Answer:** an isosceles right triangle.
+- **Check:** $PQ^2 + QR^2 = 17 + 17 = 34 = PR^2$ ✓ (Pythagorean Theorem)
+
+**Example B (classifying a quadrilateral).** Classify $JKLM$ with $J(-3, -2)$, $K(1, 1)$, $L(6, 1)$, $M(2, -2)$.
+
+[graph]
+size: 2.4in
+x: -4 to 7
+y: -3 to 2
+polygon J(-3, -2) K(1, 1) L(6, 1) M(2, -2)
+segment (-3, -2) to (6, 1) [gray, dashed]
+segment (1, 1) to (2, -2) [gray, dashed]
+[/graph]
+
+- **Sides:** $JK = \sqrt{4^2 + 3^2} = 5$, $KL = 5$, $LM = \sqrt{4^2 + 3^2} = 5$, $MJ = 5$. All four sides are equal: a **rhombus** (so also a parallelogram, Theorem 32).
+- **Is it a square?** Slope of $\overline{JK}$ is $\frac{3}{4}$, slope of $\overline{KL}$ is $0$. They are not perpendicular, so there is no right angle.
+- **Answer:** a rhombus that is not a square.
+- **Check:** diagonal slopes $\overline{JL}$: $\frac{3}{9} = \frac{1}{3}$ and $\overline{KM}$: $\frac{-3}{1} = -3$; product $-1$, perpendicular — as Theorem 34 says a rhombus's diagonals must be ✓
+
+**Example C (proving the Midsegment Theorem with coordinates).** Prove that the segment joining the midpoints of two sides of a triangle is parallel to the third side and half as long.
+- **Place the figure:** $A(0, 0)$, $B(2a, 0)$, $C(2b, 2c)$, as in the third placement above.
+- **Midpoints:** $M$, the midpoint of $\overline{AC}$, is $\left(\frac{0 + 2b}{2}, \frac{0 + 2c}{2}\right) = (b, c)$; $N$, the midpoint of $\overline{BC}$, is $\left(\frac{2a + 2b}{2}, \frac{0 + 2c}{2}\right) = (a + b, c)$.
+- **Parallel:** slope of $\overline{MN} = \frac{c - c}{(a + b) - b} = 0$ = slope of $\overline{AB}$, so $\overline{MN} \parallel \overline{AB}$ (Theorem 52).
+- **Half as long:** $MN = \sqrt{a^2 + 0^2} = a$ and $AB = 2a$, so $MN = \frac{1}{2}AB$.
+- **Check:** with $a = 3$, $b = 1$, $c = 2$: $M(1, 2)$, $N(4, 2)$, $MN = 3 = \frac{1}{2}(6)$ ✓
+
+**Example D (diagonals of a parallelogram).** Prove with coordinates that the diagonals of a parallelogram bisect each other.
+- **Place the figure:** $A(0, 0)$, $B(a, 0)$, $C(a + b, c)$, $D(b, c)$.
+- **Midpoint of $\overline{AC}$:** $\left(\frac{a + b}{2}, \frac{c}{2}\right)$. **Midpoint of $\overline{BD}$:** $\left(\frac{a + b}{2}, \frac{c}{2}\right)$.
+- **Conclusion:** the diagonals have the same midpoint, so each bisects the other (Theorem 26, proved again).
+- **Check:** the parallelogram of GE.6.2 Example C, $A(-2, -1)$, $B(4, 0)$, $C(6, 4)$, $D(0, 3)$, has both midpoints $(2, 1.5)$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Calling a rhombus a square.** Four equal sides is a rhombus. A square also needs a right angle (perpendicular consecutive sides), as Example B shows.
+- **Using the reciprocal instead of the negative reciprocal.** Slopes $\frac{2}{3}$ and $\frac{3}{2}$ are not perpendicular; $\frac{2}{3}$ and $-\frac{3}{2}$ are (product $-1$).
+- **Building in more than is given.** Placing a "parallelogram" at $(0, 0)$, $(a, 0)$, $(a, b)$, $(0, b)$ makes it a rectangle, so the proof covers only rectangles.
+- **Proving with numbers.** A numerical example is a check, not a proof; use general coordinates.
+- **Mixing the order in a slope.** Subtract in the same order on top and bottom: $\frac{y_2 - y_1}{x_2 - x_1}$, never $\frac{y_2 - y_1}{x_1 - x_2}$.
+[/box]
+
+Section 4. **Practice**
+
+(a) Classify $\triangle ABC$ with $A(-2, 1)$, $B(4, -1)$, $C(5, 2)$ by its sides and angles.
+(b) Classify $\triangle DEF$ with $D(-3, 0)$, $E(3, 0)$, $F(0, 4)$ by its sides and angles.
+(c) Show that $P(-2, 3)$, $Q(3, 5)$, $R(5, 0)$, $S(0, -2)$ are the vertices of a square.
+(d) Give the most specific name for $ABCD$ with $A(0, 0)$, $B(5, 0)$, $C(7, 4)$, $D(2, 4)$.
+(e) Give the most specific name for $EFGH$ with $E(0, 0)$, $F(4, 2)$, $G(3, 4)$, $H(-1, 2)$.
+(f) Show that $A(0, 0)$, $B(8, 0)$, $C(6, 3)$, $D(1, 3)$ form a trapezoid. Is it isosceles?
+(g) Prove with coordinates that the diagonals of a rhombus are perpendicular. Place it at $A(0, 0)$, $B(a, 0)$, $C(a + b, c)$, $D(b, c)$.
+(h) Prove with coordinates that the midpoint of the hypotenuse of a right triangle is the same distance from all three vertices. Place it at $A(0, 0)$, $B(2a, 0)$, $C(0, 2b)$.
+
+Answer Key
+
+4. (a) $AB = \sqrt{6^2 + 2^2} = \sqrt{40}$, $BC = \sqrt{1^2 + 3^2} = \sqrt{10}$, $AC = \sqrt{7^2 + 1^2} = \sqrt{50}$ — all different. Slopes $\overline{AB}$: $-\frac{2}{6} = -\frac{1}{3}$, $\overline{BC}$: $3$; product $-1$. **Answer:** a scalene right triangle (right angle at $B$). Check: $40 + 10 = 50$ ✓
+  (b) $DF = \sqrt{3^2 + 4^2} = 5$, $EF = \sqrt{3^2 + 4^2} = 5$, $DE = 6$: isosceles. Slopes $\overline{DF}$: $\frac{4}{3}$, $\overline{EF}$: $-\frac{4}{3}$, $\overline{DE}$: $0$ — no product is $-1$ and no side is vertical, so no right angle; the largest side gives $6^2 = 36 < 5^2 + 5^2 = 50$, so every angle is acute. **Answer:** an isosceles acute triangle.
+  (c) Every side has length $\sqrt{29}$: $PQ = \sqrt{5^2 + 2^2}$, $QR = \sqrt{2^2 + 5^2}$, $RS = \sqrt{5^2 + 2^2}$, $SP = \sqrt{2^2 + 5^2}$, so $PQRS$ is a rhombus. Slopes $\overline{PQ}$: $\frac{2}{5}$, $\overline{QR}$: $-\frac{5}{2}$; product $-1$, so $\angle Q$ is a right angle. A rhombus with a right angle is a square.
+  (d) Slopes: $\overline{AB}$ and $\overline{DC}$ are $0$; $\overline{AD}$ and $\overline{BC}$ are $2$ — a parallelogram. $AB = 5$ but $BC = \sqrt{2^2 + 4^2} = \sqrt{20}$, so not a rhombus; slopes $0$ and $2$ are not perpendicular, so not a rectangle. **Answer:** just a parallelogram.
+  (e) $EF = GH = \sqrt{20}$ and $FG = HE = \sqrt{5}$, so a parallelogram (Theorem 27) and not a rhombus. Slopes $\overline{EF}$: $\frac{1}{2}$, $\overline{FG}$: $\frac{2}{-1} = -2$; product $-1$, a right angle. **Answer:** a rectangle (not a square).
+  (f) Slopes: $\overline{AB}$ and $\overline{DC}$ are both $0$ (parallel); $\overline{AD}$: $3$ and $\overline{BC}$: $\frac{3}{-2}$ (not parallel). Exactly one pair of parallel sides: a trapezoid. Legs: $AD = \sqrt{1 + 9} = \sqrt{10}$, $BC = \sqrt{4 + 9} = \sqrt{13}$ — unequal. **Answer:** a trapezoid that is not isosceles.
+  (g) A rhombus has $AD = AB$: $\sqrt{b^2 + c^2} = a$, so $b^2 + c^2 = a^2$. Slope of $\overline{AC} = \frac{c}{a + b}$ and slope of $\overline{BD} = \frac{c}{b - a}$. Product:
+  $$\frac{c}{a + b} \cdot \frac{c}{b - a} = \frac{c^2}{b^2 - a^2} = \frac{c^2}{-c^2} = -1$$
+  so $\overline{AC} \perp \overline{BD}$ (Theorem 53). ($b \ne \pm a$, because $b = \pm a$ would force $c = 0$, a flat figure.)
+  (h) The right angle is at $A$; the hypotenuse is $\overline{BC}$, with midpoint $M(a, b)$. $MA = \sqrt{a^2 + b^2}$, $MB = \sqrt{(2a - a)^2 + (0 - b)^2} = \sqrt{a^2 + b^2}$, $MC = \sqrt{(0 - a)^2 + (2b - b)^2} = \sqrt{a^2 + b^2}$. All three are equal.

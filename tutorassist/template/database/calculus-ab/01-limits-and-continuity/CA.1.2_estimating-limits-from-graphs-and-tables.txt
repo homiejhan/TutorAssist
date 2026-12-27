@@ -1,0 +1,135 @@
+CA.1.2 — Estimating Limits from Graphs and Tables
+Calculus AB · Unit 1: Limits and Continuity · Demana-Calc §2.1 · Stewart-ET §2.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.1.2, map: calculus-ab, unit: 1, title: Estimating Limits from Graphs and Tables, sources: Demana-Calc §2.1 (pp. 64–65); Stewart-ET §2.2 (pp. 83–88), standards: CED 1.3; CED 1.4; CED 1.9, prereqs: CA.1.1, next: CA.1.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **limit** $\lim\limits_{x \to c} f(x) = L$ means the values $f(x)$ approach $L$ as $x$ approaches $c$ from **both** sides (but $x \ne c$). Demana calls it the **two-sided limit** when it must be told apart from the one-sided ones.
+The **right-hand limit** $\lim\limits_{x \to c^+} f(x)$ uses only $x > c$ (approach from the right). The **left-hand limit** $\lim\limits_{x \to c^-} f(x)$ uses only $x < c$ (approach from the left). Together they are the **one-sided limits**.
+A limit **does not exist** (DNE) when there is no single number the values approach.
+**Grows without bound** (unbounded): the values $|f(x)|$ become larger than any number you name.
+**Oscillates**: the values keep swinging between different numbers, however close $x$ gets to $c$.
+[/box]
+
+[box: Key idea]
+A limit is a statement about where the graph is *heading*, so you can read it off a picture or a table.
+**From a graph:** trace the curve toward $x = c$ from the left and note the height it heads for; then do the same from the right. A filled dot at $x = c$ shows $f(c)$, which plays no part in the limit.
+**From a table:** read the values on each side of $c$ as $x$ moves closer to $c$, and look for the number they close in on. A table only *suggests* a limit; take $x$ close enough, on both sides.
+The two sides decide the limit — Demana's **Theorem 3 (One-Sided and Two-Sided Limits):**
+$$\lim_{x \to c} f(x) = L \iff \lim_{x \to c^+} f(x) = L \text{ and } \lim_{x \to c^-} f(x) = L$$
+A two-sided limit therefore fails to exist in three typical ways:
+(1) **Jump:** both one-sided limits exist but are different numbers.
+(2) **Unbounded:** the values grow without bound on one or both sides (studied in CA.1.10).
+(3) **Oscillation:** the values never settle near one number.
+[/box]
+
+[box gold: The dot is not the limit]
+On a graph, the open circle where the curve heads is the limit; the filled dot is the function value. Read limits from the curve, values from the dot. A limit can exist where $f(c)$ is undefined, and $f(c)$ can exist where the limit does not.
+[/box]
+
+[box gray: Connections]
+Builds on CA.1.1 Introduction to Limits (the meaning of $\lim\limits_{x \to c} f(x) = L$).
+Leads to CA.1.3 Limit Laws and Direct Substitution (confirming estimates exactly), CA.1.7 Types of Discontinuities (jumps and holes) and CA.1.10 Infinite Limits and Vertical Asymptotes.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (reading one-sided limits off a graph).** The graph of $f$ is shown. Find the one-sided limits, the two-sided limit and the value of $f$ at $x = 0$ and at $x = 2$.
+
+[graph]
+title: $y = f(x)$
+size: medium
+x: -3 to 5
+y: -1 to 6
+y = x + 2 for -3 <= x < 0
+y = 4 - x for 0 <= x < 2
+y = x for 2 < x <= 5
+point (2, 1)
+[/graph]
+
+- **At $x = 0$, from the left:** the left piece heads for the open circle at height $2$, so $\lim\limits_{x \to 0^-} f(x) = 2$.
+- **At $x = 0$, from the right:** the middle piece starts at the filled dot at height $4$, so $\lim\limits_{x \to 0^+} f(x) = 4$.
+- **Two-sided at $0$:** $2 \ne 4$, so by Theorem 3, $\lim\limits_{x \to 0} f(x)$ does not exist (a jump). The filled dot gives $f(0) = 4$.
+- **At $x = 2$:** both pieces head for the open circle at height $2$, so $\lim\limits_{x \to 2^-} f(x) = \lim\limits_{x \to 2^+} f(x) = 2$ and $\lim\limits_{x \to 2} f(x) = 2$ — even though the dot shows $f(2) = 1$.
+- **Check:** the formulas agree: $x + 2 \to 2$ and $4 - x \to 4$ as $x \to 0$; $4 - x \to 2$ and $x \to 2$ as $x \to 2$ ✓
+
+**Example B (one-sided limits from a table).** Use a table to investigate $\lim\limits_{x \to 1} g(x)$ for $g(x) = \dfrac{x^2 + x - 2}{|x - 1|}$.
+
+| $x$ | $0.9$ | $0.99$ | $0.999$ | $1.001$ | $1.01$ | $1.1$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $g(x)$ | $-2.9$ | $-2.99$ | $-2.999$ | $3.001$ | $3.01$ | $3.1$ |
+
+- **Left side:** as $x \to 1^-$ the values $-2.9, -2.99, -2.999$ approach $-3$: $\lim\limits_{x \to 1^-} g(x) = -3$.
+- **Right side:** as $x \to 1^+$ the values $3.1, 3.01, 3.001$ approach $3$: $\lim\limits_{x \to 1^+} g(x) = 3$.
+- **Conclusion:** the one-sided limits differ, so $\lim\limits_{x \to 1} g(x)$ does not exist.
+- **Check (connect to the formula):** $x^2 + x - 2 = (x + 2)(x - 1)$. For $x < 1$, $|x - 1| = -(x - 1)$, so $g(x) = -(x + 2) \to -3$; for $x > 1$, $g(x) = x + 2 \to 3$ ✓
+
+**Example C (oscillation — a table can fool you).** Investigate $\lim\limits_{x \to 0} \cos\!\left(\dfrac{\pi}{x}\right)$.
+
+[graph]
+title: $y = \cos(\pi/x)$
+size: small
+x: -1 to 1
+y: -1.5 to 1.5
+y = cos(pi/x)
+[/graph]
+
+- **A misleading table:** at $x = 0.1,\ 0.01,\ 0.001$ the angle $\pi/x$ is $10\pi,\ 100\pi,\ 1000\pi$, so every value is $\cos(\text{even} \cdot \pi) = 1$. It looks as if the limit is $1$.
+- **Other inputs just as close:** at $x = \tfrac{1}{3},\ \tfrac{1}{5},\ \tfrac{1}{1001}$ the angle is an odd multiple of $\pi$, so $\cos(\pi/x) = -1$; at $x = \tfrac{2}{3}$ or $\tfrac{2}{1001}$ it is $0$.
+- **Conclusion:** arbitrarily close to $0$ the function takes the values $1$, $-1$ and $0$ (the graph swings between $-1$ and $1$ faster and faster). The values approach no single number, so the limit does not exist.
+- **Check:** $\cos(1001\pi) = \cos(\pi) = -1$ and $\cos(1000\pi) = 1$ for inputs $\tfrac{1}{1001}$ and $\tfrac{1}{1000}$, which differ by less than $0.000001$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading the dot instead of the curve.** In Example A, $f(2) = 1$ but $\lim\limits_{x \to 2} f(x) = 2$. The limit is where the curve heads; the dot is the value.
+- **Checking only one side.** In Example B, the right side alone suggests $3$. A two-sided limit needs both one-sided limits, and they must be equal.
+- **Trusting a table built from "nice" inputs.** Inputs like $0.1, 0.01, 0.001$ can line up with a pattern (Example C). Stewart's caution: try other values, and look at a graph.
+- **Writing "the limit is DNE because $f(c)$ is undefined."** Undefined at $c$ does not stop a limit from existing (Example B of CA.1.1). Give the real reason: jump, unbounded, or oscillation.
+[/box]
+
+Section 4. **Practice**
+
+Use the graph of $h$ for parts (a)–(c). Write "DNE" for a limit that does not exist, and say why.
+
+[graph]
+title: $y = h(x)$
+size: medium
+x: -3 to 4
+y: -1 to 4
+y = -x for -3 <= x < -1
+y = x + 2 for -1 < x <= 1
+y = x - 1 for 1 < x <= 4
+[/graph]
+
+(a) Find $\lim\limits_{x \to -1^-} h(x)$, $\lim\limits_{x \to -1^+} h(x)$, $\lim\limits_{x \to -1} h(x)$ and $h(-1)$.
+(b) Find $\lim\limits_{x \to 1^-} h(x)$, $\lim\limits_{x \to 1^+} h(x)$, $\lim\limits_{x \to 1} h(x)$ and $h(1)$.
+(c) Find $\lim\limits_{x \to 3} h(x)$ and $h(3)$.
+(d) Estimate $\lim\limits_{x \to 0} \dfrac{2^x - 1}{x}$ to two decimal places from the table.
+
+| $x$ | $-0.1$ | $-0.01$ | $-0.001$ | $0.001$ | $0.01$ | $0.1$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $\dfrac{2^x - 1}{x}$ | $0.6697$ | $0.6908$ | $0.6929$ | $0.6934$ | $0.6956$ | $0.7177$ |
+
+(e) The table gives values of $r(x)$ near $x = 2$. Does $\lim\limits_{x \to 2} r(x)$ exist?
+
+| $x$ | $1.9$ | $1.99$ | $1.999$ | $2.001$ | $2.01$ | $2.1$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $r(x)$ | $100$ | $10{,}000$ | $1{,}000{,}000$ | $1{,}000{,}000$ | $10{,}000$ | $100$ |
+
+(f) Evaluate $q(x) = \sin\!\left(\dfrac{2\pi}{x}\right)$ at $x = \tfrac{1}{10}$, $x = \tfrac{4}{41}$ and $x = \tfrac{4}{43}$, and use the results to explain whether $\lim\limits_{x \to 0} q(x)$ exists.
+(g) Which statement is true for the function $f$ of Example A? (i) $\lim\limits_{x \to 0} f(x) = 4$ (ii) $\lim\limits_{x \to 0^+} f(x) = f(0)$ (iii) $\lim\limits_{x \to 2} f(x) = f(2)$
+(h) A parking garage charges \$3 for each hour or part of an hour, so parking for $t$ hours costs $C(t)$ dollars (for example $C(1.2) = 6$). Find $\lim\limits_{t \to 2^-} C(t)$, $\lim\limits_{t \to 2^+} C(t)$ and $C(2)$, and say whether $\lim\limits_{t \to 2} C(t)$ exists.
+
+Answer Key
+
+4. (a) From the left the piece $y = -x$ heads to height $1$; from the right $y = x + 2$ also heads to height $1$; both end in an open circle and no dot sits above $x = -1$. **Answer:** $1$, $1$, $1$; $h(-1)$ is undefined.
+  (b) From the left $y = x + 2$ reaches the filled dot at height $3$; from the right $y = x - 1$ starts at the open circle at height $0$. **Answer:** $3$, $0$, DNE (jump: $3 \ne 0$); $h(1) = 3$.
+  (c) Near $x = 3$ the graph is $y = x - 1$ with no break. **Answer:** $\lim\limits_{x \to 3} h(x) = 2$ and $h(3) = 2$.
+  (d) The left values $0.6697, 0.6908, 0.6929$ rise and the right values $0.7177, 0.6956, 0.6934$ fall; both close in between $0.6929$ and $0.6934$. **Answer:** about $0.69$. (The exact value is $\ln 2 \approx 0.6931$.)
+  (e) On both sides the values grow without bound ($100$, $10{,}000$, $1{,}000{,}000$, …); they approach no number. **Answer:** DNE (unbounded).
+  (f) $q(\tfrac{1}{10}) = \sin(20\pi) = 0$; $q(\tfrac{4}{41}) = \sin(\tfrac{41\pi}{2}) = \sin(20\pi + \tfrac{\pi}{2}) = 1$; $q(\tfrac{4}{43}) = \sin(\tfrac{43\pi}{2}) = \sin(20\pi + \tfrac{3\pi}{2}) = -1$. The same values $0, 1, -1$ recur at inputs $\tfrac{1}{n}$, $\tfrac{4}{4n + 1}$, $\tfrac{4}{4n + 3}$ as close to $0$ as we like, so the values oscillate. **Answer:** the limit does not exist.
+  (g) (i) is false (the left-hand limit is $2$, so the limit DNE). (ii) is true: $\lim\limits_{x \to 0^+} f(x) = 4 = f(0)$. (iii) is false: the limit is $2$ but $f(2) = 1$. **Answer:** (ii) only.
+  (h) Just under $2$ hours (between $1$ and $2$ hours) the charge is $2 \cdot 3 = 6$; just over $2$ hours a third hour has started, so the charge is $9$. Exactly $2$ hours is two full hours: $C(2) = 6$. **Answer:** $\lim\limits_{t \to 2^-} C(t) = 6$, $\lim\limits_{t \to 2^+} C(t) = 9$, $C(2) = 6$; the two-sided limit does not exist (jump).

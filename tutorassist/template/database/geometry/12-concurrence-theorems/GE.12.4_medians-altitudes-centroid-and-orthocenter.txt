@@ -1,0 +1,165 @@
+GE.12.4 — Medians, Altitudes, Centroid, and Orthocenter
+Geometry · Unit 12: Concurrence Theorems · Jacobs-Geo Ch. 13 L. 4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.12.4, map: geometry, unit: 12, title: Medians Altitudes Centroid and Orthocenter, sources: Jacobs-Geo Ch. 13 L. 4 (pp. 548–553), standards: TEKS G.6D; TEKS G.5A, prereqs: GE.6.6; GE.12.1, next: GE.12.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **median** of a triangle is a line segment that joins a vertex to the midpoint of the opposite side. An **altitude** of a triangle is the perpendicular line segment from a vertex to the line of the opposite side; it may lie inside the triangle, on a side, or outside it. Lines are **concurrent** if they contain the same point. The **centroid** of a triangle is the point in which its medians are concurrent; it is the triangle's **center of gravity**, the point where a uniform triangular board balances. The **orthocenter** is the point in which the lines containing its altitudes are concurrent ("ortho" is Greek for "right," as in right angle).
+[/box]
+
+Left: the medians of $\triangle ABC$ meet at the centroid $G$ (equal halves of each side ticked). Middle: the 2 : 1 proof below — $EDNM$ is a parallelogram, so $AM = MG = GD$. Right: the altitudes of the same triangle meet at the orthocenter $H$. All drawn to scale.
+
+[figure]
+size: 1.75in
+triangle ABC A(0,0) B(8,0) C(5,6)
+point D midpoint B C
+point E midpoint C A
+point F midpoint A B
+segment A D [blue]
+segment B E [blue]
+segment C F [blue]
+side BD [ticks: 1]
+side DC [ticks: 1]
+side CE [ticks: 2]
+side EA [ticks: 2]
+side AF [ticks: 3]
+side FB [ticks: 3]
+point G (4.33333, 2)
+[/figure]
+
+[figure]
+size: 1.75in
+triangle ABC A(0,0) B(8,0) C(5,6)
+point D midpoint B C
+point E midpoint C A
+point G (4.33333, 2)
+point M midpoint A G
+point N midpoint B G
+segment A D [blue]
+segment B E [blue]
+polygon EDNM [green, dashed]
+side AM [ticks: 1]
+side MG [ticks: 1]
+side GD [ticks: 1]
+[/figure]
+
+[figure]
+size: 1.75in
+triangle ABC A(0,0) B(8,0) C(5,6)
+point P (6.4, 3.2)
+point Q (3.2787, 3.9344)
+point R (5, 0)
+segment A P [red]
+segment B Q [red]
+segment C R [red]
+right angle APB
+right angle BQC
+right angle CRB
+point H (5, 2.5)
+[/figure]
+
+[box: Key idea]
+**Theorem 71.** The medians of a triangle are concurrent.
+
+**The 2 : 1 property.** Let medians $\overline{AD}$ and $\overline{BE}$ meet at $G$, and let $M$ and $N$ be the midpoints of $\overline{AG}$ and $\overline{BG}$. By the Midsegment Theorem (Theorem 37), $\overline{ED}$ and $\overline{MN}$ are both parallel to $\overline{AB}$ and half as long, so $EDNM$ is a parallelogram (Theorem 29). Its diagonals bisect each other (Theorem 26), so $AM = MG = GD$. The centroid is therefore **two-thirds of the way from each vertex to the midpoint of the opposite side**:
+$$AG = 2\,GD, \qquad AG = \tfrac{2}{3}AD, \qquad GD = \tfrac{1}{3}AD.$$
+**Theorem 72.** The lines containing the altitudes of a triangle are concurrent.
+
+**Why (Jacobs's proof).** Through each vertex draw the line parallel to the opposite side; the three lines form a larger triangle. Each vertex of $\triangle ABC$ is the midpoint of a side of the large triangle (opposite sides of parallelograms are equal), and each altitude of $\triangle ABC$ is perpendicular to that side. So the altitudes are the perpendicular bisectors of the large triangle's sides, which are concurrent (Corollary to Theorem 68).
+
+**With coordinates:**
+(1) **Centroid:** average the vertices, $G = \left(\frac{x_1 + x_2 + x_3}{3}, \frac{y_1 + y_2 + y_3}{3}\right)$.
+(2) **Orthocenter:** write two altitude lines — each passes through a vertex with slope equal to the negative reciprocal of the opposite side's slope — and solve them together.
+[/box]
+
+[box gold: Where the orthocenter lies]
+The centroid is always inside the triangle. The orthocenter is **inside** an acute triangle, **at the right-angle vertex** of a right triangle (the two legs are altitudes), and **outside** an obtuse triangle, where two altitudes fall outside and only the *lines* containing them meet.
+[/box]
+
+An obtuse triangle (obtuse at $B$), to scale: the altitudes from $A$ and $C$ meet the *extensions* of the opposite sides, and the lines containing the three altitudes (dashed beyond the triangle) meet at $H$, outside.
+
+[figure]
+size: 2.0in
+triangle ABC A(0,0) B(6,0) C(7.5,3)
+point P (4.8, -2.4) [nolabel]
+point R (7.5, 0) [nolabel]
+point Q (5.1724, 2.069) [nolabel]
+point H (7.5, -3.75)
+segment B P [dotted]
+segment B R [dotted]
+segment A P [red, nodots]
+segment C R [red, nodots]
+segment B Q [red, nodots]
+segment P H [red, dashed, nodots]
+segment R H [red, dashed, nodots]
+segment B H [red, dashed, nodots]
+right angle APB
+right angle CRB
+right angle BQC
+[/figure]
+
+[box gray: Connections]
+Builds on GE.6.6 The Midsegment Theorem and GE.12.1 Perpendicular Bisectors and the Circumcenter. Leads to GE.12.5 Ceva's Theorem (medians and altitudes are cevians) and GE.12.6 The Euler Line, which joins the circumcenter, centroid and orthocenter.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the 2 : 1 property).** $G$ is the centroid of $\triangle ABC$ and $\overline{AD}$ is a median, with $AG = 4x + 2$ and $GD = 3x - 4$. Find $x$, $AG$, $GD$ and $AD$.
+- **Set up the ratio:** the centroid makes $AG = 2\,GD$: $4x + 2 = 2(3x - 4) = 6x - 8$.
+- **Solve:** $10 = 2x$, so $x = 5$. Then $AG = 22$, $GD = 11$ and $AD = 33$.
+- **Check:** $AG = \frac{2}{3}AD$: $\frac{2}{3}(33) = 22$ ✓.
+
+**Example B (centroid from coordinates).** Find the centroid of the triangle with vertices $A(-2, 1)$, $B(6, -3)$ and $C(2, 8)$.
+- **Average the coordinates:**
+  $$G = \left(\frac{-2 + 6 + 2}{3}, \frac{1 + (-3) + 8}{3}\right) = (2, 2)$$
+- **Check the 2 : 1 property:** the midpoint of $\overline{BC}$ is $D(4, 2.5)$. From $A$ to $G$ the change is $(4, 1)$; from $G$ to $D$ it is $(2, 0.5)$ — exactly half ✓.
+
+**Example C (orthocenter from coordinates).** Find the orthocenter of the triangle with vertices $A(0, 0)$, $B(9, 0)$ and $C(3, 6)$.
+- **Altitude from $C$:** $\overline{AB}$ is horizontal, so this altitude is the vertical line $x = 3$.
+- **Altitude from $A$:** slope of $\overline{BC} = \frac{6 - 0}{3 - 9} = -1$, so the altitude has slope $1$ and passes through $A$: $y = x$.
+- **Intersect:** $x = 3$ gives $y = 3$, so $H(3, 3)$.
+- **Check with the third altitude:** slope of $\overline{AC} = 2$, so the altitude from $B$ is $y = -\frac{1}{2}(x - 9)$; at $x = 3$, $y = 3$ ✓.
+
+[graph]
+x: -1 to 10
+y: -1 to 7
+size: 2.6in
+polygon A(0, 0) B(9, 0) C(3, 6) [noshade]
+x = 3 [red, dashed]
+y = x [red, dashed]
+y = -1/2 x + 9/2 [red, dashed]
+point H (3, 3)
+[/graph]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reversing the ratio.** The longer piece of a median is next to the *vertex*: $AG = 2\,GD$, not $GD = 2\,AG$.
+- **Using $\frac{1}{2}$ instead of $\frac{2}{3}$.** The centroid is not the midpoint of a median; it is two-thirds of the way from the vertex.
+- **Drawing the altitude to the midpoint.** An altitude is perpendicular to the opposite side; a median goes to the midpoint. They coincide only when the two sides at that vertex are equal.
+- **Wrong slope for an altitude.** Use the negative reciprocal of the slope of the *opposite side*, and pass the line through the *vertex*.
+- **Looking for the orthocenter inside an obtuse triangle.** It is outside; extend the sides and the altitudes.
+[/box]
+
+Section 4. **Practice**
+
+$G$ is the centroid in (a) and (b). Give exact answers.
+(a) $\overline{CF}$ is a median of $\triangle ABC$ and $CG = 14$. Find $GF$ and $CF$.
+(b) $\overline{BE}$ is a median with $GE = x + 4$ and $BE = 4x - 3$. Find $x$, $GE$, $BG$ and $BE$.
+(c) Find the centroid of the triangle with vertices $P(1, 4)$, $Q(7, -2)$ and $R(1, 7)$.
+(d) Find the orthocenter of the triangle with vertices $J(0, 0)$, $K(10, 0)$ and $L(4, 6)$.
+(e) Where is the orthocenter of a right triangle? Which of the four centers — incenter, orthocenter, centroid, circumcenter — can lie outside a triangle?
+(f) A triangular metal plate of uniform thickness has corners at $(0, 0)$, $(12, 0)$ and $(3, 9)$, in centimeters. At what point will it balance on a pencil tip, and how far is that point from the corner $(3, 9)$?
+(g) Find the orthocenter of the triangle with vertices $A(0, 0)$, $B(8, 0)$ and $C(10, 4)$, and tell whether it is inside or outside the triangle.
+
+Answer Key
+
+4. (a) $CG = 2\,GF$, so $GF = 7$ and $CF = 14 + 7 = 21$.
+  (b) $BE = 3\,GE$: $4x - 3 = 3(x + 4) = 3x + 12$, so $x = 15$. $GE = 19$, $BE = 57$, $BG = 57 - 19 = 38$. Check: $38 = 2(19)$ ✓.
+  (c) $G = \left(\frac{1 + 7 + 1}{3}, \frac{4 - 2 + 7}{3}\right) = (3, 3)$.
+  (d) Altitude from $L$: $x = 4$. Slope of $\overline{KL} = \frac{6}{4 - 10} = -1$, so the altitude from $J$ is $y = x$. Intersect: $H(4, 4)$. Check: slope of $\overline{JL} = \frac{3}{2}$, altitude from $K$: $y = -\frac{2}{3}(x - 10)$, which gives $y = 4$ at $x = 4$ ✓.
+  (e) At the vertex of the right angle, because each leg is the altitude to the other leg. The **orthocenter** and the **circumcenter** can lie outside (for an obtuse triangle); the incenter and centroid are always inside.
+  (f) The balancing point is the centroid: $\left(\frac{0 + 12 + 3}{3}, \frac{0 + 0 + 9}{3}\right) = (5, 3)$. Its distance from $(3, 9)$ is $\sqrt{2^2 + 6^2} = \sqrt{40} = 2\sqrt{10} \approx 6.3$ cm. Check: the median from $(3, 9)$ to the midpoint $(6, 0)$ has length $\sqrt{90} = 3\sqrt{10}$, and $\frac{2}{3}(3\sqrt{10}) = 2\sqrt{10}$ ✓. **Answer:** at $(5, 3)$, $2\sqrt{10} \approx 6.3$ cm from that corner.
+  (g) Altitude from $C$: $x = 10$. Slope of $\overline{BC} = \frac{4}{2} = 2$, so the altitude from $A$ is $y = -\frac{1}{2}x$; at $x = 10$, $y = -5$. Check: slope of $\overline{AC} = \frac{2}{5}$, altitude from $B$: $y = -\frac{5}{2}(x - 8)$, giving $y = -5$ at $x = 10$ ✓. **Answer:** $H(10, -5)$, outside the triangle (below $\overline{AB}$), because $\angle B$ is obtuse.

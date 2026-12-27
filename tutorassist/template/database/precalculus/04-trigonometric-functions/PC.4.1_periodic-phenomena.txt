@@ -1,0 +1,138 @@
+PC.4.1 — Periodic Phenomena
+Precalculus · Unit 4: Trigonometric Functions · Foerster-AT §13-1 · Blitzer-PC §4.2 · Stewart-PC §5.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.4.1, map: precalculus, unit: 4, title: Periodic Phenomena, sources: Foerster-AT §13-1 (pp. 710–711); Blitzer-PC §4.2 (p. 544: definition of a periodic function); Stewart-PC §5.3 (pp. 427–428: period and one complete period), standards: AP Precalculus 3.1 Periodic Phenomena, prereqs: PC.1.1, next: PC.4.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **periodic phenomenon** is a real situation that repeats itself at regular intervals: the tide at a beach, a seat on a Ferris wheel, a swinging pendulum. Foerster describes the function behind it as one whose dependent variable "takes on the same set of values over and over again as the independent variable changes."
+
+A function $f$ is **periodic** if there is a positive number $p$ with $f(t + p) = f(t)$ for every $t$ in the domain of $f$. The smallest such $p$ is the **period** of $f$ (Blitzer, Stewart). The period is a horizontal length — it is measured in input units (hours, seconds, days).
+
+One **cycle** is the part of the graph over any input interval one period long; Stewart calls it *one complete period*. The whole graph is that one cycle copied over and over, left and right.
+
+The **maximum** $M$ and **minimum** $m$ are the greatest and least output values. The **midline** is the horizontal line halfway between them, and the **amplitude** is the vertical distance from the midline to a maximum — half the distance from a minimum to a maximum.
+[/box]
+
+[box: Key idea]
+Because the outputs repeat, a single cycle tells you everything. Adding the period any whole number of times changes nothing: $f(t + np) = f(t)$ for every integer $n$ (positive or negative). So a periodic function is read in four moves:
+(1) **Period:** find two consecutive points where the pattern starts over — two neighboring peaks, two neighboring valleys, or the two ends of one copy of the pattern. The horizontal distance between them is the period $p$.
+(2) **Midline and amplitude:** read the maximum $M$ and the minimum $m$, then
+  $$\text{midline: } y = \frac{M + m}{2} \qquad\qquad \text{amplitude} = \frac{M - m}{2}$$
+(3) **Predict:** to find $f(t)$ at an input far away, subtract (or add) whole periods until you land in the cycle you know: $f(t) = f(t - np)$.
+(4) **Rate of change repeats too.** The intervals where $f$ increases or decreases, and where it is concave up or down (PC.1.1), repeat every period. Since $f(t + p) = f(t)$, the average rate of change over any interval exactly one period long (or a whole number of periods long) is $0$.
+[/box]
+
+[box gold: The whole pattern must repeat]
+Two equal outputs do not make a period. To test a candidate $p$, ask whether $f(t + p) = f(t)$ for *every* $t$ — the entire cycle has to come back, not just one height.
+[/box]
+
+[box gray: Connections]
+Builds on PC.1.1 Increasing, Decreasing, and Concavity (intervals of increase, extrema, concavity) and average rate of change. Leads to PC.4.2 Radian Measure, Arc Length, and Sector Area (measuring rotation, the simplest periodic motion), PC.4.3 The Unit Circle, PC.4.5 Graphs of Sine and Cosine — where period, amplitude and midline get exact formulas — and PC.4.7 Sinusoidal Models.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (reading a periodic graph).** The graph shows the depth $d$ of the water at a pier, in feet, $t$ hours after midnight. Find the period, midline and amplitude, describe where $d$ increases, and predict the depth at $t = 51$.
+
+[graph]
+x: 0 to 24
+y: 0 to 10
+xstep: 3
+size: 2.5in
+xlabel: Hours after midnight
+ylabel: Depth in feet
+y = 6 + 3sin(pi x/6)
+[/graph]
+
+- **Period:** the high tides are at $t = 3$ and $t = 15$, so the period is $15 - 3 = 12$ hours. The low tides, at $t = 9$ and $t = 21$, agree: $21 - 9 = 12$.
+- **Midline and amplitude:** $M = 9$ and $m = 3$, so the midline is $d = \frac{9 + 3}{2} = 6$ ft and the amplitude is $\frac{9 - 3}{2} = 3$ ft.
+- **Increasing and decreasing:** $d$ increases on $(0, 3)$, $(9, 15)$ and $(21, 24)$ and decreases on $(3, 9)$ and $(15, 21)$ — each interval is the one before it shifted by $12$.
+- **Predict:** $51 = 4 \cdot 12 + 3$, so $d(51) = d(51 - 48) = d(3) = 9$ ft — high tide again, at 3 a.m. two days later.
+- **Check:** $d(15) = 9$ on the graph, and $15 = 3 + 12$ ✓
+
+**Example B (building a periodic graph from words).** A pump fills an empty tank at a steady $2$ gallons per minute until it holds $10$ gallons; a valve then drains it at $10$ gallons per minute until it is empty, and the cycle starts again. Sketch the volume $V$ for three cycles, and find the period, the midline, the amplitude and $V(40)$.
+- **One cycle:** filling $10$ gallons at $2$ gal/min takes $5$ minutes; draining at $10$ gal/min takes $1$ minute. One cycle runs from $t = 0$ to $t = 6$: a line from $(0, 0)$ up to $(5, 10)$, then a steep line down to $(6, 0)$.
+- **Sketch:** copy that cycle every $6$ minutes.
+
+[graph]
+x: 0 to 18
+y: 0 to 12
+step: 1
+ystep: 2
+size: 2.5in
+xlabel: Minutes
+ylabel: Gallons
+y = 30 - 4(x - 6floor(x/6)) - |6(x - 6floor(x/6)) - 30|
+[/graph]
+
+- **Period, midline, amplitude:** $p = 6$ minutes; $M = 10$, $m = 0$, so the midline is $V = 5$ gallons and the amplitude is $5$ gallons. This graph is not a smooth wave — periodic only means *repeating*.
+- **Predict:** $40 = 6 \cdot 6 + 4$, so $V(40) = V(4)$. At $t = 4$ the pump has run $4$ minutes: $V(4) = 2 \cdot 4 = 8$ gallons.
+- **Check:** average rate of change over one cycle: $\frac{V(6) - V(0)}{6 - 0} = \frac{0 - 0}{6} = 0$ ✓ — rising at $2$ gal/min for $5$ minutes is undone by falling at $10$ gal/min for $1$ minute.
+
+**Example C (a period from data, and the equal-values trap).** A rider's height $h$ above the ground, in meters, was recorded every $10$ seconds after boarding a Ferris wheel turning at a steady speed.
+
+| $t$ (s) | $0$ | $10$ | $20$ | $30$ | $40$ | $50$ | $60$ | $70$ | $80$ |
+| $h$ (m) | $2$ | $9$ | $16$ | $9$ | $2$ | $9$ | $16$ | $9$ | $2$ |
+
+- **Period:** the values from $t = 40$ to $80$ copy those from $0$ to $40$, so $p = 40$ s. It is *not* $20$: $h(10) = h(30)$, but $h(0 + 20) = 16 \ne h(0) = 2$.
+- **Midline and amplitude:** $M = 16$, $m = 2$: midline $h = 9$ m, amplitude $7$ m (the wheel's radius).
+- **Predict:** $h(130) = h(130 - 3 \cdot 40) = h(10) = 9$ m, and $h(1000) = h(1000 - 25 \cdot 40) = h(0) = 2$ m.
+- **At the top:** $h = 16$ at $t = 20$, then every $40$ s: $t = 20, 60, 100, 140, 180$ during the first $3$ minutes.
+- **Check:** the steady turning is what lets us assume the pattern keeps repeating; $180 = 20 + 4 \cdot 40$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading the period vertically.** The period is a horizontal distance in input units (hours, seconds); the amplitude is the vertical one, in output units.
+- **Calling peak-to-valley the period.** From high tide ($t = 3$) to low tide ($t = 9$) is $6$ hours — half a period. Go peak to *next peak*.
+- **Taking the maximum as the amplitude.** The tide reaches $9$ ft, but the amplitude is $\frac{9 - 3}{2} = 3$ ft, measured from the midline.
+- **Stopping at the first repeated value.** Equal outputs are not enough (Example C); the whole cycle must come back.
+- **Calling every wavy pattern periodic.** A bouncing ball whose bounces get lower, or sales that rise and fall but grow every year, never satisfy $f(t + p) = f(t)$.
+[/box]
+
+Section 4. **Practice**
+
+Parts (a)–(d) use the graph of the periodic function $f$ below.
+
+[graph]
+x: 0 to 12
+y: -2 to 6
+size: 2.5in
+y = 3|x - 4floor(x/4) - 2| - 1 [label: $f$]
+[/graph]
+
+(a) State the period, the maximum, the minimum, the midline and the amplitude of $f$.
+(b) Use the period to find $f(37)$, $f(50)$ and $f(-3)$.
+(c) On which intervals in $[0, 12]$ is $f$ increasing? Decreasing?
+(d) Find the average rate of change of $f$ on $[0, 2]$, on $[0, 4]$ and on $[5, 17]$.
+(e) A periodic function $g$ has period $5$, with $g(1) = 4$ and $g(3) = -2$. Find $g(11)$, $g(-2)$ and $g(28)$.
+(f) A pendulum bob's distance $d$ from a wall, in centimeters, is recorded every half second. Find the period, the midline and the amplitude, then predict $d(7.5)$ and $d(11)$.
+
+| $t$ (s) | $0$ | $0.5$ | $1$ | $1.5$ | $2$ | $2.5$ | $3$ | $3.5$ | $4$ |
+| $d$ (cm) | $30$ | $22$ | $14$ | $22$ | $30$ | $22$ | $14$ | $22$ | $30$ |
+
+(g) Which of these are periodic? Give the period of each one that is. (i) The height of a bicycle pedal above the road while the rider pedals at a steady $80$ turns per minute. (ii) The total distance the bicycle has traveled. (iii) The height of a dropped ball that bounces lower each time. (iv) The angle, in degrees from $0$ to $360$, that a clock's minute hand has turned past the 12.
+(h) A Ferris wheel $50$ m across has its lowest point $3$ m above the ground and turns once every $8$ minutes. A rider boards at the bottom at $t = 0$. Find the maximum and minimum heights, the midline, the amplitude and the period; find the rider's height at $t = 20$ and $t = 26$ minutes; and sketch two cycles of height against time.
+
+Answer Key
+
+4. (a) Peaks at $x = 0, 4, 8, 12$, so the period is $4$. $M = 5$, $m = -1$; midline $y = \frac{5 + (-1)}{2} = 2$; amplitude $\frac{5 - (-1)}{2} = 3$.
+  (b) $f(37) = f(37 - 9 \cdot 4) = f(1) = 2$; $f(50) = f(50 - 12 \cdot 4) = f(2) = -1$; $f(-3) = f(-3 + 4) = f(1) = 2$.
+  (c) Increasing on $(2, 4)$, $(6, 8)$, $(10, 12)$; decreasing on $(0, 2)$, $(4, 6)$, $(8, 10)$.
+  (d) $[0, 2]$: $\frac{f(2) - f(0)}{2} = \frac{-1 - 5}{2} = -3$. $[0, 4]$: one full period, $\frac{5 - 5}{4} = 0$. $[5, 17]$: $12$ units $= 3$ periods, so $f(17) = f(5)$ and the average rate of change is $0$.
+  (e) $g(11) = g(11 - 2 \cdot 5) = g(1) = 4$; $g(-2) = g(-2 + 5) = g(3) = -2$; $g(28) = g(28 - 5 \cdot 5) = g(3) = -2$.
+  (f) The pattern $30, 22, 14, 22$ restarts at $t = 2$: period $2$ s. $M = 30$, $m = 14$: midline $d = 22$ cm, amplitude $8$ cm. $d(7.5) = d(7.5 - 3 \cdot 2) = d(1.5) = 22$ cm; $d(11) = d(11 - 5 \cdot 2) = d(1) = 14$ cm.
+  (g) (i) Periodic: one pedal turn takes $\frac{1}{80}$ min $= 0.75$ s, the period. (ii) Not periodic — the distance only grows. (iii) Not periodic — the peaks shrink, so no $p$ gives $h(t + p) = h(t)$. (iv) Periodic with period $60$ minutes.
+  (h) Radius $25$ m; the hub is $3 + 25 = 28$ m up. $M = 53$ m, $m = 3$ m, midline $h = 28$ m, amplitude $25$ m, period $8$ min. $t = 20$: $20 - 2 \cdot 8 = 4$, half a turn — the top, $53$ m. $t = 26$: $26 - 3 \cdot 8 = 2$, a quarter turn — level with the hub, $28$ m. The sketch starts at the bottom, peaks at $t = 4$ and $t = 12$, and is back at the bottom at $t = 8$ and $16$:
+[graph]
+x: 0 to 16
+y: 0 to 60
+xstep: 2
+ystep: 10
+size: small
+xlabel: Minutes
+ylabel: Height in m
+y = 28 - 25cos(pi x/4)
+[/graph]

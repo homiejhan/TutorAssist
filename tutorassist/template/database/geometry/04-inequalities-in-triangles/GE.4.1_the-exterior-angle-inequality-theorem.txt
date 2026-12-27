@@ -1,0 +1,204 @@
+GE.4.1 — The Exterior Angle Inequality Theorem
+Geometry · Unit 4: Inequalities in Triangles · Jacobs-Geo Ch. 5 L. 1 · Jacobs-Geo Ch. 5 L. 2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.4.1, map: geometry, unit: 4, title: The Exterior Angle Inequality Theorem, sources: Jacobs-Geo Ch. 5 L. 1 (pp. 184–186); Jacobs-Geo Ch. 5 L. 2 (pp. 190–192), standards: TEKS G.5A, prereqs: GE.3.3; GE.2.7, next: GE.4.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+$a > b$ means $a$ is greater than $b$; $a < b$ means $a$ is less than $b$. Angles and segments are compared by their measures: $\angle 3 > \angle 4$, $AB < CD$.
+An **interior angle** of a triangle is one of its three angles. Two angles form a **linear pair** when they share a side and their other sides are opposite rays; their measures add to $180°$. An **exterior angle** of a triangle is an angle that forms a linear pair with an angle of the triangle — extend one side past a vertex. With respect to an exterior angle, the two angles of the triangle at the *other* vertices are its **remote interior angles**.
+The **Betweenness of Rays Theorem**: if $OA$-$OB$-$OC$ (ray $OB$ is between rays $OA$ and $OC$), then $\angle AOB + \angle BOC = \angle AOC$.
+Jacobs calls Theorem 12 "The Exterior Angle Theorem." Many books call it the **Exterior Angle Inequality Theorem**, keeping "Exterior Angle Theorem" for the equality version you will meet in GE.5.4.
+[/box]
+
+[box: Key idea]
+Inequalities get their own reasons in proofs, just as equations do. For real numbers $a$, $b$, $c$, $d$ (Jacobs Ch. 5 L. 1; the ones marked † work with $<$ too):
+(1) **The "Three Possibilities" Property.** Either $a > b$, $a = b$, or $a < b$.
+(2) **The Transitive Property†.** If $a > b$ and $b > c$, then $a > c$.
+(3) **The Addition Property†.** If $a > b$, then $a + c > b + c$. **The Subtraction Property†.** If $a > b$, then $a - c > b - c$.
+(4) **The Multiplication Property.** If $a > b$ and $c > 0$, then $ac > bc$. **The Division Property.** If $a > b$ and $c > 0$, then $\frac{a}{c} > \frac{b}{c}$.
+(5) **The Addition Theorem of Inequality†.** If $a > b$ and $c > d$, then $a + c > b + d$.
+(6) **The "Whole Greater than Part" Theorem.** If $a > 0$, $b > 0$, and $a + b = c$, then $c > a$ and $c > b$.
+With these, Euclid proved that the angle outside a triangle beats each far-away angle inside it: \\
+**Theorem 12. The Exterior Angle Theorem.** An exterior angle of a triangle is greater than either remote interior angle.
+[/box]
+
+Left: $\angle ACD$ is an exterior angle of $\triangle ABC$; its remote interior angles are $\angle A$ and $\angle B$, and $\angle ACD > \angle A$, $\angle ACD > \angle B$. Right: Euclid's proof — the red parts are added.
+
+[figure]
+size: 2.4in
+point B (0, 0)
+point C (5, 0)
+point D (8, 0)
+point A (1.5, 3.5)
+polygon ABC
+segment C D
+angle ACD [arcs: 2, red]
+angle BAC [arcs: 1]
+angle ABC [arcs: 1]
+[/figure]
+
+[figure]
+size: 2.4in
+point B (0, 0)
+point C (5, 0)
+point D (8, 0)
+point A (1.5, 3.5)
+polygon ABC
+segment C D
+point M (3.25, 1.75)
+point P (6.5, 3.5)
+segment B P [red, dashed]
+segment C P [red]
+side AM [ticks: 1]
+side MC [ticks: 1]
+side BM [ticks: 2, red]
+side MP [ticks: 2, red]
+angle ACP $3$ [noarc]
+angle PCD $4$ [noarc]
+[/figure]
+
+**Euclid's proof that $\angle ACD > \angle A$** (Jacobs's two-column proof, condensed):
+(1) Let $M$ be the midpoint of $AC$, so $AM = MC$. Draw line $BM$ and choose $P$ on it so that $BM = MP$ (the Ruler Postulate). Draw $CP$.
+(2) $\angle AMB = \angle CMP$ (vertical angles are equal), so $\triangle AMB \cong \triangle CMP$ (SAS), and $\angle A = \angle 3$ (corresponding parts of congruent triangles are equal).
+(3) $\angle ACD = \angle 3 + \angle 4$ (Betweenness of Rays Theorem), so $\angle ACD > \angle 3$ ("Whole Greater than Part" Theorem), and $\angle ACD > \angle A$ (substitution).
+The same idea with the midpoint of $BC$ proves $\angle ACD > \angle B$.
+
+[box gray: Connections]
+Builds on GE.3.3 Triangle Congruence Proofs and CPCTC (the proof's key step) and GE.2.7 Algebraic Properties and Two-Column Proofs. Leads to GE.4.2 Side and Angle Inequalities in a Triangle, GE.5.2 Proving Lines Parallel and GE.5.4 The Triangle Angle Sum Theorem (an exterior angle *equals* the sum of the remote interior angles).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (naming properties of inequality).** Name the property that justifies each statement.
+- **(1)** If $\angle 1 > \angle 2$ and $\angle 2 > \angle 3$, then $\angle 1 > \angle 3$. — the Transitive Property.
+- **(2)** If $3x > 18$, then $x > 6$. — the Division Property (divide by $3 > 0$).
+- **(3)** If $AB + BC = AC$ with $AB, BC > 0$, then $AC > AB$. — the "Whole Greater than Part" Theorem.
+- **(4)** If $\angle P > \angle Q$, then $\angle P + 20° > \angle Q + 20°$. — the Addition Property.
+- **Check:** each conclusion follows from the property's *if* part with nothing else assumed ✓.
+
+**Example B (which angles must be smaller?).** In the figure, $Q$-$R$-$S$ and $\angle PRS = 115°$. Which angles of $\triangle PQR$ does Theorem 12 say must be less than $115°$? Could $\angle Q$ be $120°$?
+
+[figure]
+size: 2.2in
+point Q (0, 0)
+point R (5, 0)
+point S (8, 0)
+point P from Q 5.9155 at 65
+polygon PQR
+segment R S
+angle PRS 115°
+[/figure]
+
+- **Find the exterior angle:** $\angle PRS$ forms a linear pair with $\angle PRQ$, so it is an exterior angle of $\triangle PQR$.
+- **Its remote interior angles:** the angles at the other two vertices, $\angle P$ and $\angle Q$.
+- **Answer:** by Theorem 12, $\angle P < 115°$ and $\angle Q < 115°$; so $\angle Q$ cannot be $120°$. (Theorem 12 says nothing about $\angle PRQ$; it is $180° - 115° = 65°$ for a different reason — it forms a linear pair with $\angle PRS$.)
+- **Check:** in the to-scale figure $\angle Q = 65°$ and $\angle P = 50°$, both less than $115°$ ✓.
+
+**Example C (an inequality with algebra).** An exterior angle of a triangle is $(3x + 10)°$ and one of its remote interior angles is $(5x - 30)°$. What values can $x$ have?
+- **Theorem 12:** $5x - 30 < 3x + 10$.
+- **Solve:** $2x - 30 < 10$ (Subtraction Property, subtract $3x$); $2x < 40$ (Addition Property); $x < 20$ (Division Property).
+- **The angle must be positive:** $5x - 30 > 0$, so $x > 6$.
+- **Answer:** $6 < x < 20$.
+- **Check:** $x = 10$ gives $20° < 40°$ ✓; $x = 20$ gives $70° = 70°$, which the theorem forbids ✓.
+
+**Example D (two exterior angles and the Transitive Property).** Given: $\triangle ABC$ with $D$ on $AC$ and $E$ on $BD$. Prove: $\angle AEB > \angle C$.
+
+[figure]
+size: 2.4in
+point A (0, 0)
+point C (7, 0)
+point B (2, 4)
+point D (4.5, 0)
+point E (3, 2.4)
+polygon ABC
+segment B D
+segment A E
+angle AEB [arcs: 1]
+angle ADB [arcs: 2]
+angle ACB [arcs: 3]
+[/figure]
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $\angle AEB$ is an exterior angle of $\triangle AED$. | $B$-$E$-$D$, so $\angle AEB$ and $\angle AED$ are a linear pair. |
+| 2. $\angle AEB > \angle ADE$. | The Exterior Angle Theorem. |
+| 3. $\angle ADB$ is an exterior angle of $\triangle BDC$. | $A$-$D$-$C$, so $\angle ADB$ and $\angle BDC$ are a linear pair. |
+| 4. $\angle ADB > \angle C$. | The Exterior Angle Theorem. |
+| 5. $\angle AEB > \angle C$. | The Transitive Property ($\angle ADE$ and $\angle ADB$ are the same angle). |
+
+- **Check:** in the figure, $\angle AEB \approx 96.7°$, $\angle ADB \approx 58.0°$, $\angle C \approx 38.7°$, so $96.7 > 58.0 > 38.7$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Comparing with the wrong angle.** The exterior angle is greater than the two *remote* angles, not its own neighbor. $\angle PRS$ and $\angle PRQ$ form a linear pair and can be in either order.
+- **Calling any outside angle "exterior."** An exterior angle must form a linear pair with an angle of the triangle; the angle between two extended sides at a vertex is a vertical angle, not an exterior angle.
+- **Writing "=" where the theorem gives ">".** Theorem 12 never gives a measure — only a bound. The equality "exterior = sum of the remote interior angles" needs the angle sum, GE.5.4.
+- **Flipping an inequality by subtraction or addition.** Adding or subtracting the same number keeps the direction; only multiplying or dividing by a *negative* number would reverse it — and the properties here allow only $c > 0$.
+[/box]
+
+Section 4. **Practice**
+
+Work each part; in proofs give a reason for every statement.
+(a) Name the property: (1) If $AB > 7$ and $7 > CD$, then $AB > CD$. (2) If $\angle 1 > \angle 2$ and $\angle 3 > \angle 4$, then $\angle 1 + \angle 3 > \angle 2 + \angle 4$. (3) If $x + 15 > 40$, then $x > 25$.
+(b) The sides of $\triangle JKL$ are extended as shown. Name the exterior angle at each vertex, and the remote interior angles of the exterior angle at $K$.
+[space 0.05in]
+[figure]
+size: 2.2in
+point J (0, 0)
+point K (5, 0)
+point L (1.8, 3.2)
+point M (7, 0)
+point N (0.2, 4.8)
+point O (-1.08, -1.92)
+polygon JKL
+segment K M
+segment L N
+segment J O
+[/figure]
+(c) An exterior angle of a triangle measures $128°$. Which of these could be a remote interior angle: $40°$, $128°$, $135°$?
+(d) An exterior angle of a triangle is $(4x - 5)°$ and one of its remote interior angles is $(2x + 25)°$. Find the possible values of $x$. (An exterior angle is less than $180°$, because it forms a linear pair with an angle of the triangle.)
+(e) Given: $D$ is on $BC$ of $\triangle ABC$ ($B$-$D$-$C$). Prove: $\angle ADC > \angle B$.
+(f) Given: in the figure, $B$-$C$-$D$, and $E$ is on $AC$. Prove: $\angle ACD > \angle EBC$ and $\angle ACD > \angle ABE$.
+[space 0.05in]
+[figure]
+size: 2.2in
+point B (0, 0)
+point C (5, 0)
+point D (7.5, 0)
+point A (1.5, 3.5)
+point E (3.25, 1.75)
+polygon ABC
+segment C D
+segment B E
+[/figure]
+(g) Use Theorem 12 to explain why a triangle cannot have two right angles.
+(h) A boat at $B$ sees the top $T$ of a lighthouse at a $15°$ angle of elevation. It sails straight toward the lighthouse's foot $F$ and stops at $C$. Explain why the angle of elevation $\angle TCF$ from $C$ must be greater than $15°$.
+[space 0.05in]
+[figure]
+size: 3in
+point B (0, 0)
+point C (5, 0)
+point F (10, 0)
+point T (10, 2.6795)
+segment B F
+segment F T [thick]
+segment T B [dashed]
+segment T C [dashed]
+right angle TFC
+angle TBF 15°
+angle TCF $?$
+[/figure]
+
+Answer Key
+
+4. (a) (1) the Transitive Property; (2) the Addition Theorem of Inequality; (3) the Subtraction Property (subtract $15$).
+  (b) $\angle KJO$ at $J$, $\angle LKM$ at $K$, $\angle JLN$ at $L$ (each forms a linear pair with an angle of the triangle). **Answer:** the remote interior angles of $\angle LKM$ are $\angle J$ ($\angle LJK$) and $\angle L$ ($\angle JLK$).
+  (c) A remote interior angle must be less than $128°$. **Answer:** only $40°$.
+  (d) Theorem 12: $2x + 25 < 4x - 5$, so $30 < 2x$ and $x > 15$. The exterior angle is less than $180°$ (its linear-pair partner is a positive angle of the triangle): $4x - 5 < 180$, $x < 46.25$. (For $x > 15$ the remote angle $2x + 25$ is positive.) **Answer:** $15 < x < 46.25$.
+  (e) 1. $B$-$D$-$C$, so $\angle ADC$ and $\angle ADB$ are a linear pair (Given; definition of linear pair). 2. $\angle ADC$ is an exterior angle of $\triangle ABD$ (definition of exterior angle). 3. $\angle ADC > \angle B$ (The Exterior Angle Theorem; $\angle B$ is a remote interior angle).
+  (f) $\angle ACD$ forms a linear pair with $\angle ECB$, so it is an exterior angle of $\triangle EBC$: $\angle ACD > \angle EBC$ (The Exterior Angle Theorem). It is also an exterior angle of $\triangle ABC$: $\angle ACD > \angle ABC$. Since $BA$-$BE$-$BC$, $\angle ABC = \angle ABE + \angle EBC$, so $\angle ABC > \angle ABE$ ("Whole Greater than Part"). **Answer:** $\angle ACD > \angle ABC > \angle ABE$, so $\angle ACD > \angle ABE$ (Transitive Property).
+  (g) Suppose $\angle B = \angle C = 90°$. The exterior angle at $C$ forms a linear pair with $\angle C$, so it is $180° - 90° = 90°$. Theorem 12 says it must be greater than the remote interior angle $\angle B = 90°$ — but $90° > 90°$ is false. So no triangle has two right angles.
+  (h) $B$-$C$-$F$, so $\angle TCF$ forms a linear pair with $\angle TCB$ and is an exterior angle of $\triangle TBC$. Its remote interior angles include $\angle TBC = 15°$. **Answer:** $\angle TCF > 15°$ by the Exterior Angle Theorem (in the figure it is about $28.2°$).

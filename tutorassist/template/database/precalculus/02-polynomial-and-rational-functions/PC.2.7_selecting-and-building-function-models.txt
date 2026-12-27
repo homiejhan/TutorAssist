@@ -1,0 +1,123 @@
+PC.2.7 — Selecting and Building Function Models
+Precalculus · Unit 2: Polynomial and Rational Functions · Larson-PWL §3.6 · Stewart-ET §1.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.2.7, map: precalculus, unit: 2, title: Selecting and Building Function Models, sources: Larson-PWL §3.6 (p. 53); Stewart-ET §1.2 (pp. 21–25); model-selection criteria from CED 1.13–1.14 and standard practice, standards: AP Precalculus 1.13; AP Precalculus 1.14, prereqs: PC.2.6; PC.2.1; A2.3.2, next: PC.3.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **mathematical model** is "a mathematical description (often by means of a function or an equation) of a real-world phenomenon" (Stewart). Building one means naming the variables and making **assumptions** that simplify the situation; a model is "never a completely accurate representation ... it is an idealization" (Stewart). A **scatter plot** graphs data pairs as points; Larson's first step in choosing a model is to look at one. **Regression** finds the function of a chosen type that fits the data best; a graphing utility uses the **method of least squares**, which makes the sum of the squares of the vertical distances from the points to the graph as small as possible (Stewart). A **piecewise-defined** model uses different rules on different intervals of the input. Estimating a value *between* observed inputs is **interpolation**; predicting *outside* them is **extrapolation**, which is far less certain (Stewart).
+[/box]
+
+[box: Key idea]
+Choose the model type from what you know about the situation, confirm it with the data, then build it and limit it.
+(1) **Clues for the type.**
+  - **Linear:** a constant rate of change; equal first differences over equal steps (PC.1.4).
+  - **Quadratic:** a rate that changes at a constant rate; equal second differences; one maximum or minimum (projectiles, area, revenue).
+  - **Higher-degree polynomial:** several turning points, or known zeros.
+  - **Rational:** a quantity that levels off toward a limiting value, an inverse relationship ("doubling the workers halves the time"), an average cost, a concentration after mixing — anything with an asymptote.
+  - **Piecewise:** different rules on different input intervals (rates that change at a threshold, a fee then a per-unit charge).
+(2) **Build it.** From exact information, use key features (a rate and a starting value, a vertex, zeros, asymptotes) or solve for coefficients from data points. From measured data, use regression on a graphing utility (LinReg, QuadReg, CubicReg).
+(3) **State assumptions and the domain.** Say what the model ignores (air resistance, price changes) and restrict the input to where the context and the data support it.
+(4) **Interpret and test.** Answer with units; trust interpolation more than extrapolation; reject a prediction that the context makes impossible (a negative height, a score above $100$%).
+[/box]
+
+[box gold: A good fit inside the data says nothing about outside it]
+A model can match every data point and still predict nonsense beyond them. Before extrapolating, ask whether the pattern can plausibly continue.
+[/box]
+
+[box gray: Connections]
+Builds on PC.2.6 Writing Functions from Verbal Descriptions, PC.2.1 Polynomial Functions and Rates of Change and A2.3.2 Quadratic Models and Regression. Leads to PC.3.1 Linear and Exponential Change and the exponential and logarithmic models of Unit 3, where PC.3.4 Comparing Models with Residuals judges fits more carefully.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (exact data: choose, build, limit).** An arrow is shot upward. Its height $h$ (m) after $t$ seconds:
+
+| $t$ (s) | $0$ | $1$ | $2$ | $3$ | $4$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $h$ (m) | $6$ | $41$ | $66$ | $81$ | $86$ |
+
+Choose a model type, write the model, give its domain, and state an assumption.
+- **Choose:** first differences $35, 25, 15, 5$; second differences $-10, -10, -10$ — constant, so **quadratic**.
+- **Build:** with step $1$, $2a = -10$ gives $a = -5$. From $h(0) = 6$, $c = 6$; from $h(1) = 41$: $-5 + b + 6 = 41$, so $b = 40$. $h(t) = -5t^2 + 40t + 6$.
+- **Domain:** from launch until it lands: $-5t^2 + 40t + 6 = 0$ gives $t = \dfrac{40 + \sqrt{1720}}{10} \approx 8.15$, so $0 \le t \le 8.15$.
+- **Assumption:** air resistance is ignored (only gravity acts).
+- **Check:** $h(4) = -80 + 160 + 6 = 86$ $\checkmark$; the vertex $t = 4$, $h = 86$ m is the highest point, matching the shrinking first differences $\checkmark$
+
+**Example B (measured data: regression, interpolation, extrapolation).** Stopping distances for a car on dry pavement:
+
+| Speed $s$ (mph) | $20$ | $30$ | $40$ | $50$ | $60$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| Distance $d$ (ft) | $42$ | $74$ | $116$ | $168$ | $228$ |
+
+- **Choose:** first differences $32, 42, 52, 60$ grow; second differences $10, 10, 8$ are nearly constant, and the scatter plot curves upward. A **quadratic** model fits the pattern (a line would run above the points at both ends and below them in the middle).
+- **Regression (QuadReg):** $d(s) \approx 0.0471s^2 + 0.889s + 5.2$.
+
+[graph]
+x: 0 to 70
+y: 0 to 260
+xstep: 10
+ystep: 40
+size: small
+xlabel: Speed in mph
+ylabel: Distance in ft
+points (20, 42) (30, 74) (40, 116) (50, 168) (60, 228)
+y = 0.0471x^2 + 0.889x + 5.2 [label: $d$]
+[/graph]
+
+- **Interpolate:** $d(45) \approx 140.7$ ft — inside the data, trustworthy.
+- **Extrapolate:** $d(90) \approx 467$ ft — far outside the data; road, tires and brakes may behave differently, so treat it as a rough guess.
+- **Check:** $d(40) \approx 0.0471(1600) + 0.889(40) + 5.2 = 75.36 + 35.56 + 5.2 \approx 116.1$, close to the measured $116$ $\checkmark$
+
+**Example C (a piecewise model from a description).** A bike rental costs \$8 for up to $2$ hours, then \$3 per hour (charged by the minute) beyond that, with a $6$-hour limit. Write the cost $B(t)$ for $t$ hours and find the cost of $4.5$ hours.
+- **Two rules:** a flat \$8 while $0 < t \le 2$; after that, \$8 plus \$3 for each hour past $2$.
+  $$B(t) = \begin{cases} 8, & 0 < t \le 2 \\ 8 + 3(t - 2), & 2 < t \le 6 \end{cases}$$
+- **Domain:** $0 < t \le 6$ (the rental limit).
+- **Evaluate:** $4.5 > 2$, so $B(4.5) = 8 + 3(2.5) = \$15.50$.
+
+[graph]
+x: 0 to 7
+y: 0 to 24
+ystep: 4
+size: small
+xlabel: Hours
+ylabel: Cost in dollars
+y = 8 for 0 < x <= 2
+y = 8 + 3(x - 2) for 2 < x <= 6
+[/graph]
+
+- **Check:** the two rules agree at $t = 2$ ($8 + 0 = 8$), so the cost does not jump; the maximum charge is $B(6) = \$20$ $\checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Choosing a type by habit.** Look at the context and the differences or scatter plot first; a line through curved data hides a pattern.
+- **Trusting extrapolation.** Stewart's warning: predictions far from the observations are "risky". Say so when you extrapolate.
+- **Leaving out the domain.** The arrow model is only valid on $0 \le t \le 8.15$; outside it, it predicts negative heights.
+- **Forgetting the assumptions.** State what the model ignores; that is what limits its use.
+- **Mis-joining piecewise rules.** Check each piece at the boundary, and use $\le$ on exactly one side so each input has one output.
+[/box]
+
+Section 4. **Practice**
+
+Justify each model choice in a sentence.
+(a) Name the best model type (linear, quadratic, rational or piecewise) for each situation: (i) a taxi charges \$3.50 plus \$2.25 per mile; (ii) the height of a ball thrown upward over time; (iii) the time for $n$ equally fast workers to paint a house; (iv) shipping costs \$5 up to $1$ lb and \$1.50 per extra pound.
+(b) For $x = 0, 1, 2, 3, 4$ the data are $y = 3.0, 4.5, 6.0, 7.5, 9.0$. Choose a model type and write the model.
+(c) For $x = 1, 2, 3, 4, 5$ the data are $y = 2, 9, 20, 35, 54$. Choose a model type and write the model.
+(d) A tank holds $10$ L of a solution that is $30$% acid. Pure water is added, $x$ L at a time. Write the concentration $C(x)$, give its domain and horizontal asymptote, and find how much water makes it $10$% acid.
+(e) Hours studied $x$ and quiz scores $y$: $(1, 62)$, $(2, 68)$, $(3, 71)$, $(4, 79)$, $(5, 82)$, $(6, 88)$. Find the linear regression model, predict the score for $3.5$ hours and for $15$ hours, and comment on each prediction.
+(f) Write the shipping cost in (a)(iv) as a piecewise model $S(w)$ for packages up to $20$ lb, and find the cost of a $7.5$-lb package.
+(g) The stopping-distance model in Example B gives $d(0) \approx 5.2$ ft. Is that a sensible prediction? What does it tell you about the model's domain?
+(h) A medicine's concentration (mg/L) at $t = 1, 2, 4, 8, 12$ hours is $4.0, 5.0, 4.0, 2.35, 1.62$. A quadratic regression fits these points, but a rational model $C(t) = \dfrac{20t}{t^2 + 4}$ also fits them. Which is the better choice for predicting the concentration at $t = 20$ hours, and why?
+
+Answer Key
+
+4. (a) (i) Linear: a constant rate of \$2.25 per mile. (ii) Quadratic: gravity makes the rate change at a constant rate; one maximum. (iii) Rational: $T(n) = \dfrac{k}{n}$ — doubling the workers halves the time, and $T$ approaches $0$ but never reaches it. (iv) Piecewise: the rule changes at $1$ lb. **Answer:** linear, quadratic, rational, piecewise.
+  (b) First differences all $1.5$: linear, rate $1.5$ per unit, starting value $3$. **Answer:** $y = 1.5x + 3$
+  (c) First differences $7, 11, 15, 19$; second differences $4$: quadratic with $2a = 4$, $a = 2$. Then $2 + b + c = 2$ and $8 + 2b + c = 9$ give $b = 1$, $c = -1$. **Answer:** $y = 2x^2 + x - 1$ (check $x = 5$: $50 + 5 - 1 = 54$ ✓).
+  (d) Acid stays $0.3(10) = 3$ L while the volume becomes $10 + x$ L. $C(x) = \dfrac{3}{10 + x}$, domain $x \ge 0$, horizontal asymptote $C = 0$ (the solution gets ever weaker but never pure water). $\dfrac{3}{10 + x} = 0.1$ gives $10 + x = 30$. **Answer:** $C(x) = \dfrac{3}{10 + x}$; add $20$ L of water.
+  (e) LinReg: $y \approx 5.14x + 57.0$ ($r \approx 0.994$, a strong linear pattern). $y(3.5) \approx 75$: interpolation, reasonable. $y(15) \approx 134$: extrapolation, and impossible on a $100$-point quiz. **Answer:** $y \approx 5.14x + 57.0$; about $75$ points for $3.5$ h; the $15$-hour prediction is meaningless — the model reaches $100$ near $8.4$ h, so its domain must stop well before that.
+  (f) $S(w) = 5$ for $0 < w \le 1$, and $S(w) = 5 + 1.5(w - 1)$ for $1 < w \le 20$. **Answer:** $S(7.5) = 5 + 1.5(6.5) = \$14.75$
+  (g) A car moving at $0$ mph needs $0$ ft to stop, so $5.2$ ft is not sensible. The model was fitted to speeds from $20$ to $60$ mph. **Answer:** no; the model should be used only on about $20 \le s \le 60$ mph (and cautiously a little beyond).
+  (h) A concentration cannot be negative and should fade toward $0$. The rational model has horizontal asymptote $C = 0$ and gives $C(20) = \dfrac{400}{404} \approx 0.99$ mg/L. A quadratic must eventually turn and go negative; this one predicts about $-1.4$ mg/L at $t = 20$ (it crosses $0$ near $t = 16.3$). **Answer:** the rational model, because its end behavior matches how the medicine leaves the body.

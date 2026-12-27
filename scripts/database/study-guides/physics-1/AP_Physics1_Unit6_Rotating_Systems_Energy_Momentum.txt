@@ -1,0 +1,338 @@
+AP Physics 1 — Unit 6: Energy and Momentum of Rotating Systems
+A complete topic-by-topic study guide · rotational kinetic energy · torque and work · angular momentum and impulse · conservation of angular momentum · rolling · orbits · Unit 6 of 8 · 5–8% of the exam · worked examples, try-it-yourself problems, and an answer key
+[settings density: normal, spacing: none, part-spacing: none, nameline: off, keep: off]
+[meta course: AP Physics 1, ced unit: 6, map unit: 7, topics: 6.1; 6.2; 6.3; 6.4; 6.5; 6.6, lessons: P1.6.1–P1.6.6, version: 1]
+
+Section 1. **6.1 Rotational Kinetic Energy**
+
+[box: Core idea]
+**Kinetic energy** is energy of motion. A spinning wheel can stay in one place and still have kinetic energy, because every bit of it is moving. A bit of mass $m$ at distance $r$ from the axis moves at $v = r\omega$, so it has $\tfrac{1}{2}m(r\omega)^2 = \tfrac{1}{2}(mr^2)\omega^2$. Every bit shares the same $\omega$, and the $mr^2$ terms add up to the rotational inertia $I$ (Unit 5). That sum is the **rotational kinetic energy**.
+
+An object that spins **and** moves through space (a thrown disc, a rolling ball) has both kinds: the **translational kinetic energy** of its center of mass (cm) plus the rotational kinetic energy of its spin about the center of mass.
+
+For an object turning about a **fixed axis**, use $\tfrac{1}{2}I\omega^2$ with $I$ about that axis and stop there. Adding $\tfrac{1}{2}Mv_{cm}^2$ as well would count the motion twice. Kinetic energy is a scalar and never negative, and it grows with $\omega^2$: twice the $\omega$ is four times the energy.
+[/box]
+
+[box gold: Key equations]
+$$K_{rot} = \tfrac{1}{2}I\omega^2 \qquad K_{total} = \tfrac{1}{2}Mv_{cm}^2 + \tfrac{1}{2}I_{cm}\omega^2$$
+$\omega$ in rad/s; energy in joules (J).
+[/box]
+
+**Worked Example.** A uniform rod of mass $1.2$ kg and length $1.0$ m swings about a pivot at one end at $3.0$ rad/s. Find its kinetic energy (a) using the rotational inertia about the pivot and (b) by splitting it into center-of-mass motion plus spin. The arrows show that the far end moves twice as fast as the center.
+
+[diagram]
+size: small
+bar from (0, 0) to (4, 0) pivot at 0
+velocity on bar at 2 up length 0.75 label $v_{cm}$
+velocity on bar at 4 up length 1.5 label $v_{end}$
+[/diagram]
+
+- **(a) About the pivot:** $I_{end} = \tfrac{1}{3}ML^2 = \tfrac{1}{3}(1.2)(1.0)^2 = 0.40$ kg·m², so $K = \tfrac{1}{2}(0.40)(3.0)^2 = 1.8$ J
+- **(b) Split:** $v_{cm} = (0.50)(3.0) = 1.5$ m/s and $I_{cm} = \tfrac{1}{12}(1.2)(1.0)^2 = 0.10$ kg·m²:
+  $$K = \tfrac{1}{2}(1.2)(1.5)^2 + \tfrac{1}{2}(0.10)(3.0)^2 = 1.35 + 0.45 = 1.8 \text{ J}$$
+- **Check:** the two ways agree ✓. Adding $\tfrac{1}{2}Mv_{cm}^2$ to the answer in (a) would double-count and give $3.15$ J ✗.
+
+**Try It Yourself.**
+(a) A uniform solid disk of mass $3.0$ kg and radius $0.20$ m turns at $150$ rpm about its central axis ($I = \tfrac{1}{2}MR^2$). Find its kinetic energy.
+(b) A thin hoop of mass $0.80$ kg and radius $0.30$ m ($I = MR^2$) slides across ice at $2.0$ m/s while spinning at $10$ rad/s. It is not rolling. Find its total kinetic energy.
+
+Section 2. **6.2 Torque and Work**
+
+[box: Core idea]
+**Work** is energy transferred by a force acting through a displacement. Pull a rope wrapped around a wheel of radius $r$ with a force $F$: as the wheel turns through $\Delta\theta$, the rope moves $s = r\Delta\theta$, so the force does work $Fs = (Fr)\Delta\theta$. But $Fr$ is the torque, so the **work done by a torque** is the torque times the angle turned.
+
+The work is **positive** when the torque acts in the same sense as the rotation (it speeds the object up) and **negative** when it opposes the rotation (friction, a brake). When the torque changes as the object turns, the work is the **area under the $\tau$–$\theta$ graph**.
+
+The **rotational work–energy theorem**: the net work done by all the torques on an object turning about a fixed axis equals the change in its rotational kinetic energy. Only the *net* work counts; a motor working against friction gives the wheel less energy than the motor's own work.
+[/box]
+
+[box gold: Key equations]
+$$W = \tau\Delta\theta \quad (\text{constant } \tau, \ \Delta\theta \text{ in radians}) \qquad W = \text{area under } \tau\text{–}\theta$$
+$$W_{net} = \Delta K = \tfrac{1}{2}I\omega^2 - \tfrac{1}{2}I\omega_0^2$$
+[/box]
+
+**Worked Example.** The graph shows the net torque on a wheel with $I = 0.25$ kg·m² as it turns from rest. Find the work done from $0$ to $6$ rad and the wheel's final angular velocity.
+
+[graph]
+size: small
+x: 0 to 7
+y: 0 to 10
+xlabel: $\theta$ (rad)
+ylabel: $\tau$ (N·m)
+polygon (0, 0) (4, 8) (6, 8) (6, 0) [navy]
+[/graph]
+
+- **Area = work:** triangle $+$ rectangle $= \tfrac{1}{2}(4)(8) + (2)(8) = 16 + 16 = 32$ J
+- **Work–energy theorem:** $\tfrac{1}{2}(0.25)\omega^2 - 0 = 32$, so
+  $$\omega = \sqrt{\frac{2(32)}{0.25}} = 16 \text{ rad/s}$$
+- **Check:** over the first $4$ rad the torque rises steadily from $0$ to $8$ N·m, so its average is $4$ N·m, and $(4)(4) = 16$ J — the same as the triangle ✓.
+
+**Try It Yourself.** A wheel with $I = 0.80$ kg·m² spins at $25$ rad/s.
+(a) A brake applies a constant $4.0$ N·m friction torque. How many revolutions does the wheel turn before it stops?
+(b) Later, starting from rest, a motor applies a constant $6.0$ N·m torque while the same $4.0$ N·m friction torque acts. Through what angle must the wheel turn to get back to $25$ rad/s, and how much work does the motor do?
+
+Section 3. **6.3 Angular Momentum and Angular Impulse**
+
+[box: Core idea]
+**Linear momentum** $p = mv$ measures straight-line motion, and an impulse $F\Delta t$ changes it (Unit 4). **Angular momentum** $L$ is the rotational version: it measures rotation about a chosen point or axis.
+- A **rigid object** turning about a fixed axis has $L = I\omega$.
+- A **point object** (a small ball, a planet) moving at speed $v$ has $L = mvr_\perp$ about a point, where $r_\perp$ is the perpendicular distance from the point to the object's **line of motion**. So a ball moving in a straight line has angular momentum about any point not on its line, even though it is not "going around" it.
+The sign follows the sense of rotation: counterclockwise positive.
+
+A net torque acting for a time changes angular momentum, just as a net force acting for a time changes momentum. The product $\tau\Delta t$ is the **angular impulse**. When the torque changes with time, the angular impulse is the **area under the $\tau$–$t$ graph**.
+[/box]
+
+[box gold: Key equations]
+$$L = I\omega \qquad L = rmv\sin\theta = mvr_\perp \qquad \Delta L = \tau_{net}\Delta t$$
+$\theta$ is the angle between $\vec r$ and $\vec v$. Units: kg·m²/s, the same as N·m·s.
+[/box]
+
+**Worked Example.**
+(a) A $0.40$ kg ball moves to the right at $5.0$ m/s along a straight line whose closest distance to a post O is $1.2$ m. Find its angular momentum about O when it is at Q, $2.0$ m from O.
+
+[figure]
+size: large
+point O (0, 0)
+point A (-3, 1.2) [hidden]
+point B (3, 1.2) [hidden]
+line A B [dashed]
+point F (0, 1.2) [hidden]
+right angle OFB
+segment O F
+side OF $r_\perp$
+point Q (1.6, 1.2)
+segment O Q [dotted]
+side OQ $r$ [flip]
+vector (1.6, 1.2) to (2.8, 1.2) [label: $\vec v$]
+[/figure]
+
+(b) A wheel with $I = 0.30$ kg·m² spins at $4.0$ rad/s. A $0.80$ N·m net torque in the same sense acts for $3.0$ s. Find its final angular momentum and angular velocity.
+- **(a) Perpendicular distance:** the line of motion is $r_\perp = 1.2$ m from O, so $L = mvr_\perp = (0.40)(5.0)(1.2) = 2.4$ kg·m²/s. The ball passes above O moving right, which is clockwise about O: $L = -2.4$ kg·m²/s.
+- **(a) Check** with $rmv\sin\theta$ at Q: $r = 2.0$ m and $\sin\theta = \dfrac{1.2}{2.0} = 0.60$, so $(2.0)(0.40)(5.0)(0.60) = 2.4$ kg·m²/s ✓ — the same at every point of the line.
+- **(b) Start:** $L_0 = I\omega_0 = (0.30)(4.0) = 1.2$ kg·m²/s. **Angular impulse:** $\tau\Delta t = (0.80)(3.0) = 2.4$ N·m·s.
+- **(b) Finish:** $L = 1.2 + 2.4 = 3.6$ kg·m²/s, so $\omega = \dfrac{3.6}{0.30} = 12$ rad/s.
+- **(b) Check** with $\tau = I\alpha$: $\alpha = \dfrac{0.80}{0.30} \approx 2.67$ rad/s², and $\omega = 4.0 + (2.67)(3.0) = 12$ rad/s ✓
+
+**Try It Yourself.**
+(a) A $0.20$ kg ball moves at $6.0$ m/s along a straight line that passes $0.75$ m from a pivot P. Find the size of its angular momentum about P.
+(b) A merry-go-round with $I = 180$ kg·m² turns at $0.50$ rad/s. A parent pushes tangentially on its rim, $1.5$ m from the axis, with a constant $30$ N force in the direction of rotation for $4.0$ s. Find the angular impulse and the final angular velocity.
+
+Section 4. **6.4 Conservation of Angular Momentum**
+
+[box: Core idea]
+A **system** is the set of objects you choose to study. Torques between objects inside it are **internal**; torques from outside it are **external**. Since $\Delta L = \tau_{net}\Delta t$, when the net **external** torque on a system is zero, its total angular momentum cannot change: **angular momentum is conserved**. Internal torques can move angular momentum from one part to another (a skater's arms, a person walking on a turntable) but cannot change the total.
+
+A frictionless axle or pin pushes on the object *at the axis*, so it exerts no torque about it. That is why angular momentum about a pivot is conserved in a collision even though the pivot's force changes the linear momentum.
+
+Kinetic energy is a separate quantity and usually changes. When clay sticks to a rotating rod, $L$ stays the same but some kinetic energy becomes thermal energy. When a skater pulls in her arms, $L$ stays the same but $K$ *increases*, because her muscles do work.
+
+(1) Choose a system and an axis with no net external torque about it.
+(2) Add up $L$ just before ($I\omega$ for spinning parts, $mvr_\perp$ for moving points), with signs.
+(3) Add up $L$ just after; objects that stick together share one $\omega$, and their rotational inertias about the axis add.
+(4) Set $L_i = L_f$, then compute $K$ before and after separately if asked.
+[/box]
+
+[box gold: Key equations]
+$$L_i = L_f \text{ when } \Sigma\tau_{ext} = 0 \qquad \text{one object: } I_i\omega_i = I_f\omega_f$$
+Something that sticks at distance $r$ adds $mr^2$ to $I_f$. Never set $K_i = K_f$ unless the collision is stated to be elastic.
+[/box]
+
+**Worked Example.** A uniform rod of mass $0.30$ kg and length $0.60$ m lies at rest on a frictionless table, free to turn about a pin through its center O. A $0.050$ kg lump of clay slides at $4.0$ m/s perpendicular to the rod, hits one end and sticks. Find the angular velocity afterward and the fraction of kinetic energy lost. The arrows in the top views are drawn to scale; the bar charts compare the system before and after.
+
+[diagram]
+size: 1.7in
+title: before (top view)
+bar from (-3, 0) to (3, 0)
+point O (0, 0) [nolabel]
+text (0, 0.5) $O$
+ball C radius 0.3 at (3, -3.0) [nolabel]
+velocity on C up length 2.4 label $\vec v$ [from edge]
+[/diagram]
+
+[diagram]
+size: 1.7in
+title: after (top view)
+bar from (-3, 0) to (3, 0)
+point O (0, 0) [nolabel]
+text (0, 0.5) $O$
+ball C radius 0.3 at (3, 0) [nolabel]
+velocity on C up length 0.8 label $\vec v_f$ [from edge]
+vector (-3, 0) to (-3, -0.8) [green]
+[/diagram]
+
+[graph]
+size: 1.2in
+title: $L$ (kg·m²/s)
+x: 0 to 4
+y: 0 to 0.08
+grid: off
+numbers: off
+xlabel: none
+ylabel: none
+polygon (0.5, 0) (1.5, 0) (1.5, 0.06) (0.5, 0.06) [navy]
+polygon (2.5, 0) (3.5, 0) (3.5, 0.06) (2.5, 0.06) [navy]
+text (1, 0.068) $0.060$
+text (3, 0.068) $0.060$
+text (1, 0.03) $L_i$
+text (3, 0.03) $L_f$
+[/graph]
+
+[graph]
+size: 1.2in
+title: $K$ (J)
+x: 0 to 4
+y: 0 to 0.5
+grid: off
+numbers: off
+xlabel: none
+ylabel: none
+polygon (0.5, 0) (1.5, 0) (1.5, 0.40) (0.5, 0.40) [red]
+polygon (2.5, 0) (3.5, 0) (3.5, 0.133) (2.5, 0.133) [red]
+text (1, 0.44) $0.40$
+text (3, 0.17) $0.13$
+text (1, 0.2) $K_i$
+text (3, 0.066) $K_f$
+[/graph]
+
+- **System:** rod $+$ clay. The pin acts at the axis and exerts no torque about O, so angular momentum about O is conserved. (Linear momentum is *not* conserved: the pin pushes on the rod.)
+- **Before:** only the clay moves: $L_i = mvr_\perp = (0.050)(4.0)(0.30) = 0.060$ kg·m²/s, counterclockwise.
+- **After:** $I_f = \tfrac{1}{12}(0.30)(0.60)^2 + (0.050)(0.30)^2 = 0.0090 + 0.0045 = 0.0135$ kg·m², so
+  $$\omega_f = \frac{L_i}{I_f} = \frac{0.060}{0.0135} \approx 4.44 \text{ rad/s}$$
+- **Energy:** $K_i = \tfrac{1}{2}(0.050)(4.0)^2 = 0.40$ J and $K_f = \tfrac{1}{2}(0.0135)(4.44)^2 \approx 0.133$ J, so about $67\%$ is lost to deformation and heat.
+- **Check:** $I_f\omega_f = (0.0135)(4.444) = 0.060$ ✓, and $K_f < K_i$, as a sticky collision must give ✓.
+
+**Try It Yourself.** A turntable with $I = 0.050$ kg·m² spins at $30$ rad/s on a frictionless axle. A ring with $I = 0.025$ kg·m² about the same axis, not spinning, is dropped onto it, and the two turn together.
+(a) Find their final angular velocity.
+(b) What fraction of the kinetic energy is lost?
+
+Section 5. **6.5 Rolling**
+
+[box: Core idea]
+An object **rolls** when it turns about its own center while its center moves across a surface. **Rolling without slipping** means the point touching the surface is momentarily at rest — the surface does not slide under it. Then the distance the center moves equals the arc length that unrolls onto the surface: one full turn moves the center one circumference.
+
+A rolling object has both translational and rotational kinetic energy. Write its rotational inertia as $I_{cm} = \beta MR^2$, where the **shape factor** $\beta$ (beta) is $1$ for a hoop, $\tfrac{1}{2}$ for a solid disk or cylinder, $\tfrac{2}{5}$ for a solid sphere and $\tfrac{2}{3}$ for a hollow sphere.
+
+On a ramp, **static friction** points up the slope; it is the only force with a torque about the center, so it is what spins the object up. Because the contact point does not move, static friction does **no work**, and mechanical energy is conserved. Mass and radius cancel: only the shape matters, and the smallest $\beta$ wins a race down a ramp.
+
+**Rolling with slipping** (skidding, or spinning in place) means the contact point slides, so $v_{cm} \ne R\omega$. Kinetic friction then acts against the sliding, changes $v_{cm}$ and $\omega$ until $v_{cm} = R\omega$, and turns mechanical energy into thermal energy.
+[/box]
+
+[box gold: Key equations]
+Rolling without slipping:
+$$\Delta x_{cm} = R\Delta\theta \qquad v_{cm} = R\omega \qquad a_{cm} = R\alpha$$
+$$K = \tfrac{1}{2}Mv_{cm}^2 + \tfrac{1}{2}I_{cm}\omega^2 = \tfrac{1}{2}(1 + \beta)Mv_{cm}^2$$
+$$\text{from rest down a height } h: \ v = \sqrt{\frac{2gh}{1 + \beta}} \qquad \text{on an incline: } a = \frac{g\sin\theta}{1 + \beta}$$
+[/box]
+
+**Worked Example.** A solid cylinder ($\beta = \tfrac{1}{2}$) of mass $2.0$ kg rolls without slipping from rest down a $30^\circ$ incline. (a) Find its acceleration, the friction force, and the smallest coefficient of static friction that allows it to roll. (b) Find its speed after it has rolled $1.5$ m along the incline.
+
+[diagram]
+size: medium
+incline angle 30 base 6
+ball A radius 0.45 on incline at 0.5 [nolabel]
+force on A down length 1.6 label $Mg$
+force on A normal to incline length 1.386 label $F_N$ [from surface]
+force on A along incline up length 0.45 label $f_s$ [from surface, red]
+[/diagram]
+
+[diagram]
+size: small
+fbd: on
+dot A at (0, 0) [nolabel]
+force on A down length 1.6 label $Mg$
+force on A dir 120 length 1.386 label $F_N$
+force on A dir 30 length 0.45 label $f_s$ [red]
+[/diagram]
+
+- **(a) Along the slope** (down the slope positive): $Mg\sin\theta - f_s = Ma$
+- **(a) Torque about the center:** only friction has a lever arm: $f_sR = I\alpha = \tfrac{1}{2}MR^2\dfrac{a}{R}$, so $f_s = \tfrac{1}{2}Ma$
+- **(a) Solve:** $Mg\sin\theta = \tfrac{3}{2}Ma$, so $a = \tfrac{2}{3}g\sin 30^\circ \approx 3.27$ m/s² and $f_s = \tfrac{1}{2}(2.0)(3.27) \approx 3.27$ N
+- **(a) Friction needed:** $F_N = Mg\cos 30^\circ \approx 17.0$ N, and $f_s \le \mu_sF_N$, so $\mu_s \ge \dfrac{3.27}{17.0} \approx 0.192$
+- **(b) Energy:** the cylinder drops $h = 1.5\sin 30^\circ = 0.75$ m, so $v = \sqrt{\dfrac{2(9.8)(0.75)}{1 + 0.5}} = \sqrt{9.8} \approx 3.13$ m/s
+- **Check:** kinematics gives $v^2 = 2ad = 2(3.27)(1.5) \approx 9.8$ ✓, and $a = \dfrac{g\sin\theta}{1 + \beta} = \dfrac{4.9}{1.5} \approx 3.27$ m/s² ✓.
+
+**Try It Yourself.** A hollow sphere ($\beta = \tfrac{2}{3}$) rolls without slipping from rest down a ramp $1.2$ m high. Use $g = 9.8$ m/s².
+(a) Find its speed at the bottom.
+(b) What fraction of its kinetic energy at the bottom is rotational?
+
+Section 6. **6.6 Motion of Orbiting Satellites**
+
+[box: Core idea]
+A **satellite** of mass $m$ orbits a much heavier **central body** of mass $M$ (a planet or star) under gravity alone. Its distance $r$ is measured between the two **centers**: a satellite at altitude $h$ above a planet of radius $R$ has $r = R + h$.
+
+Gravity on the satellite always points at the center of the planet, so it has **zero lever arm** about that center. With no torque, the satellite's **angular momentum about the center is conserved**. Gravity is also a conservative force, so the **mechanical energy** $E = K + U_G$ of the satellite–planet system is conserved. These two laws describe every orbit.
+- In a **circular orbit**, $r$ and $v$ stay constant, so $K$, $U_G$ and $L$ are all constant; gravity supplies the centripetal force.
+- In an **elliptical orbit**, $L$ and $E$ stay constant but $K$ and $U_G$ trade off. The satellite moves fastest at **perigee** (its closest point, $r_p$) and slowest at **apogee** (its farthest point, $r_a$). At those two points $\vec v \perp \vec r$, so $L = mvr$ there.
+- The **escape speed** is the smallest launch speed that lets an object move infinitely far away: the speed that makes $E = 0$.
+
+The gravitational potential energy $U_G = -GMm/r$ is zero at infinite separation, so it is negative for every orbit. The satellite's own mass cancels from $v$, $T$ and $v_{esc}$.
+[/box]
+
+[box gold: Key equations]
+$$U_G = -\frac{GMm}{r} \qquad v = \sqrt{\frac{GM}{r}} \qquad T = \frac{2\pi r}{v} \qquad E = -\frac{GMm}{2r} \text{ (circular)}$$
+$$v_pr_p = v_ar_a \text{ (ellipse)} \qquad v_{esc} = \sqrt{\frac{2GM}{r}}$$
+$G = 6.67 \times 10^{-11}$ N·m²/kg²; Earth: $M_E = 5.97 \times 10^{24}$ kg, $R_E = 6.37 \times 10^6$ m.
+[/box]
+
+**Worked Example.** A satellite's orbit has perigee $r_p = 7.0 \times 10^6$ m and apogee $r_a = 2.1 \times 10^7$ m from Earth's center. At perigee it moves at $9.24 \times 10^3$ m/s. Find its speed at apogee, and check that the mechanical energy per kilogram is the same at both points. (The graph is drawn to scale in units of $10^6$ m; Earth is the gray circle.)
+
+[graph]
+size: medium
+x: -10 to 24
+y: -14 to 14
+xlabel: $x$ ($10^6$ m)
+ylabel: none
+parametric x = 14cos(t) + 7, y = 12.124sin(t) for 0 <= t <= 2pi [arrows]
+circle (0, 0) radius 6.37 [gray]
+point P (-7, 0)
+point A (21, 0)
+vector (-7, 0) to (-7, -4.62) [green, label: $v_p$]
+vector (21, 0) to (21, 1.54) [green, label: $v_a$]
+[/graph]
+
+- **Angular momentum is conserved**, and at perigee and apogee $\vec v \perp \vec r$: $mv_pr_p = mv_ar_a$
+- **Solve:**
+  $$v_a = v_p\frac{r_p}{r_a} = (9.24 \times 10^3)\frac{7.0 \times 10^6}{2.1 \times 10^7} = 3.08 \times 10^3 \text{ m/s}$$
+- **Check with energy** (per kilogram; $GM_E = 3.98 \times 10^{14}$ m³/s²): perigee $\tfrac{1}{2}(9.24 \times 10^3)^2 - \dfrac{GM_E}{7.0 \times 10^6} \approx -1.42 \times 10^7$ J/kg; apogee $\tfrac{1}{2}(3.08 \times 10^3)^2 - \dfrac{GM_E}{2.1 \times 10^7} \approx -1.42 \times 10^7$ J/kg ✓ — both conservation laws agree, and the satellite is three times faster where it is three times closer.
+
+**Try It Yourself.** A satellite circles Earth $600$ km above the surface.
+(a) Find its orbital speed and its period.
+(b) Find the escape speed from that height, and the extra speed the satellite would need in order to escape.
+
+Section 7. **Unit summary**
+
+| Quantity | Symbol | Equation | Units |
+|:---|:---:|:---|:---:|
+| Rotational kinetic energy | $K_{rot}$ | $K = \tfrac{1}{2}I\omega^2$ | J |
+| Kinetic energy of an object that moves and spins | $K$ | $K = \tfrac{1}{2}Mv_{cm}^2 + \tfrac{1}{2}I_{cm}\omega^2$ | J |
+| Work done by a torque | $W$ | $W = \tau\Delta\theta$ (area under $\tau$–$\theta$) | J |
+| Rotational work–energy theorem | — | $W_{net} = \Delta K_{rot}$ | J |
+| Angular momentum | $L$ | $L = I\omega$ (rigid object); $L = rmv\sin\theta$ (point object) | kg·m²/s |
+| Angular impulse | $\tau\Delta t$ | $\Delta L = \tau_{net}\Delta t$ (area under $\tau$–$t$) | N·m·s |
+| Conservation of angular momentum | — | $L_i = L_f$ when $\Sigma\tau_{ext} = 0$ | — |
+| Rolling without slipping | $v_{cm}$ | $\Delta x = R\Delta\theta$, $v = R\omega$, $a = R\alpha$; $v = \sqrt{2gh/(1 + \beta)}$ | m, m/s, m/s² |
+| Gravitational potential energy | $U_G$ | $U_G = -GMm/r$ | J |
+| Circular orbit | $v$, $T$, $E$ | $v = \sqrt{GM/r}$, $T = 2\pi r/v$, $E = -GMm/2r$ | m/s, s, J |
+| Escape speed | $v_{esc}$ | $v_{esc} = \sqrt{2GM/r}$ | m/s |
+
+> **Exam tips.**
+> - Before writing an equation, say which quantity is conserved and why: angular momentum when the net external torque is zero (a pivot or axle force acts at the axis); mechanical energy only when no friction does work and nothing sticks.
+> - Sticky rotational collisions conserve $L$ but not $K$. Show both calculations when asked about energy.
+> - For rolling, state "rolls without slipping, so $v = R\omega$" and include both kinetic energies; explain that static friction does no work.
+> - Ranking tasks (which object reaches the bottom first?): derive $v = \sqrt{2gh/(1 + \beta)}$ and argue from $\beta$; mass and radius cancel.
+> - Energy bar charts must keep the total the same when energy is conserved; for orbits, measure $r$ from the planet's center and use angular momentum to compare speeds at perigee and apogee.
+
+Answer Key
+
+1. (a) $I = \tfrac{1}{2}(3.0)(0.20)^2 = 0.060$ kg·m² and $\omega = 150 \times \dfrac{2\pi}{60} = 5\pi \approx 15.7$ rad/s. **Answer:** $K = \tfrac{1}{2}(0.060)(5\pi)^2 \approx 7.40$ J.
+  (b) Sliding and spinning are separate here (not rolling). Translational: $\tfrac{1}{2}(0.80)(2.0)^2 = 1.60$ J. Rotational: $I = (0.80)(0.30)^2 = 0.072$ kg·m², so $\tfrac{1}{2}(0.072)(10)^2 = 3.60$ J. **Answer:** $K = 1.60 + 3.60 = 5.20$ J.
+2. (a) $K_0 = \tfrac{1}{2}(0.80)(25)^2 = 250$ J and $K = 0$. The brake does work $-\tau\Delta\theta = 0 - 250$, so $\Delta\theta = \dfrac{250}{4.0} = 62.5$ rad. **Answer:** $\dfrac{62.5}{2\pi} \approx 9.95$ rev. Check: $\alpha = -\dfrac{4.0}{0.80} = -5.0$ rad/s² and $\Delta\theta = \dfrac{0 - 25^2}{2(-5.0)} = 62.5$ rad ✓
+  (b) The net torque is $6.0 - 4.0 = 2.0$ N·m, and the net work must supply $\Delta K = 250$ J: $(2.0)\Delta\theta = 250$, so $\Delta\theta = 125$ rad. **Answer:** $125$ rad ($\approx 19.9$ rev); the motor does $W = (6.0)(125) = 750$ J, of which friction removes $(4.0)(125) = 500$ J.
+3. (a) $L = mvr_\perp = (0.20)(6.0)(0.75) = 0.900$ kg·m²/s.
+  (b) Torque $\tau = rF = (1.5)(30) = 45$ N·m, so the angular impulse is $\tau\Delta t = (45)(4.0) = 180$ N·m·s. $L_0 = (180)(0.50) = 90$ kg·m²/s, so $L = 90 + 180 = 270$ kg·m²/s. **Answer:** $\omega = \dfrac{270}{180} = 1.50$ rad/s. Check: $\alpha = \dfrac{45}{180} = 0.25$ rad/s² and $0.50 + (0.25)(4.0) = 1.50$ rad/s ✓
+4. (a) No external torque about the axle: $L_i = (0.050)(30) = 1.50$ kg·m²/s $= (0.050 + 0.025)\omega_f$. **Answer:** $\omega_f = \dfrac{1.50}{0.075} = 20.0$ rad/s.
+  (b) $K_i = \tfrac{1}{2}(0.050)(30)^2 = 22.5$ J; $K_f = \tfrac{1}{2}(0.075)(20.0)^2 = 15.0$ J. **Answer:** $\dfrac{22.5 - 15.0}{22.5} = \tfrac{1}{3} \approx 33.3\%$ is lost (to friction between the ring and the turntable while they come to a common speed).
+5. (a) Energy: $Mgh = \tfrac{1}{2}(1 + \beta)Mv^2$ with $1 + \beta = \tfrac{5}{3}$. **Answer:** $v = \sqrt{\dfrac{2(9.8)(1.2)}{5/3}} = \sqrt{14.1} \approx 3.76$ m/s.
+  (b) $K_{rot} = \tfrac{1}{2}(\beta MR^2)\left(\dfrac{v}{R}\right)^2 = \beta \cdot \tfrac{1}{2}Mv^2$, so $\dfrac{K_{rot}}{K} = \dfrac{\beta}{1 + \beta} = \dfrac{2/3}{5/3} = \tfrac{2}{5}$. **Answer:** $40\%$ of its kinetic energy is rotational.
+6. (a) $r = 6.37 \times 10^6 + 6.0 \times 10^5 = 6.97 \times 10^6$ m. $v = \sqrt{\dfrac{(6.67 \times 10^{-11})(5.97 \times 10^{24})}{6.97 \times 10^6}} \approx 7.56 \times 10^3$ m/s. **Answer:** $v \approx 7.56 \times 10^3$ m/s and $T = \dfrac{2\pi(6.97 \times 10^6)}{7.56 \times 10^3} \approx 5.79 \times 10^3$ s $\approx 96.6$ min.
+  (b) $v_{esc} = \sqrt{\dfrac{2GM_E}{r}} = \sqrt{2} \times 7.56 \times 10^3 \approx 1.07 \times 10^4$ m/s. **Answer:** it needs about $1.069 \times 10^4 - 7.56 \times 10^3 \approx 3.13 \times 10^3$ m/s more.

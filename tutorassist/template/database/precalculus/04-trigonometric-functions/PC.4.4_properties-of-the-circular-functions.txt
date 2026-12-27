@@ -1,0 +1,141 @@
+PC.4.4 — Properties of the Circular Functions
+Precalculus · Unit 4: Trigonometric Functions · Blitzer-PC §4.2 · Stewart-PC §5.2 · Gelfand-Trig Ch. 4 §5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.4.4, map: precalculus, unit: 4, title: Properties of the Circular Functions, sources: Blitzer-PC §4.2 (pp. 539–545: domain and range; even and odd; periodic properties); Stewart-PC §5.2 (pp. 419–423: domains; signs; evaluating for any real number; even-odd properties); Gelfand-Trig Ch. 4 §5 (pp. 101–102), standards: —, prereqs: PC.4.3; PC.1.5, next: PC.4.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+For a real number $t$, its **terminal point** $P(x, y)$ on the unit circle gives $\cos t = x$ and $\sin t = y$ (PC.4.3). The **domain** of a function is the set of inputs where it is defined; its **range** is the set of outputs it actually produces.
+
+A function is **even** if $f(-t) = f(t)$ for every $t$ in its domain, and **odd** if $f(-t) = -f(t)$ (PC.1.5): an even graph is symmetric about the $y$-axis, an odd graph about the origin.
+
+A function is **periodic** with **period** $p$ when $p$ is the smallest positive number with $f(t + p) = f(t)$ for all $t$ (PC.4.1).
+
+The **reference number** $\bar{t}$ is the shortest distance along the unit circle from the terminal point of $t$ to the $x$-axis (Stewart). Throughout, $n$ stands for any integer.
+[/box]
+
+[figure]
+size: 2.3in
+point X1 (-1.4,0) [hidden]
+point X2 (1.4,0) [hidden]
+point Y1 (0,-1.3) [hidden]
+point Y2 (0,1.3) [hidden]
+line X1 X2 [gray]
+line Y1 Y2 [gray]
+circle O radius 1 [navy, nocenter]
+point P (0.7660, 0.6428) [nolabel]
+point Q (0.7660, -0.6428) [nolabel]
+point R (-0.7660, -0.6428) [nolabel]
+segment P Q [dashed]
+segment P R [dashed]
+arc O radius 0.3 from 0 to 40 [nocenter]
+arc O radius 0.42 from -40 to 0 [nocenter]
+text (0.42, 0.13) $t$
+text (0.66, -0.24) $-t$
+text (1.22, 0.78) $P(x, y)$
+text (1.38, -0.78) $Q(x, -y)$
+text (-1.25, -0.88) $R(-x, -y)$
+[/figure]
+
+[box: Key idea]
+Everything in this lesson is read off the picture above: $P$ is the terminal point of $t$, its mirror image $Q$ across the $x$-axis is the terminal point of $-t$, and the opposite point $R$ is the terminal point of $t + \pi$.
+
+**Domain and range** (Blitzer, Stewart). $\sin t$ and $\cos t$ are coordinates of a point on a circle of radius $1$, so they are defined for every real $t$ and never leave $[-1, 1]$. Tangent and secant divide by $x = \cos t$, which is $0$ at the top and bottom of the circle; cotangent and cosecant divide by $y = \sin t$, which is $0$ at $(\pm 1, 0)$. Since $|x| \le 1$, $\sec t = \frac{1}{x}$ always has $|\sec t| \ge 1$ (likewise $\csc t$).
+[/box]
+
+| Function | Domain | Range | Period |
+|:---:|:---:|:---:|:---:|
+| $\sin t$, $\cos t$ | all real numbers | $[-1, 1]$ | $2\pi$ |
+| $\tan t$ | $t \ne \frac{\pi}{2} + n\pi$ | all real numbers | $\pi$ |
+| $\cot t$ | $t \ne n\pi$ | all real numbers | $\pi$ |
+| $\sec t$ | $t \ne \frac{\pi}{2} + n\pi$ | $(-\infty, -1] \cup [1, \infty)$ | $2\pi$ |
+| $\csc t$ | $t \ne n\pi$ | $(-\infty, -1] \cup [1, \infty)$ | $2\pi$ |
+
+[box: Key idea (continued)]
+**Periodic properties** (Blitzer). Traveling $2\pi$ along the circle returns you to $P$, so
+$$\sin(t + 2\pi) = \sin t \qquad \cos(t + 2\pi) = \cos t$$
+
+and the same holds for $\csc$ and $\sec$. Traveling only $\pi$ takes $P(x, y)$ to $R(-x, -y)$. Both coordinates change sign, so $\sin(t + \pi) = -\sin t$ and $\cos(t + \pi) = -\cos t$ — but their quotient does not:
+$$\tan(t + \pi) = \frac{-y}{-x} = \frac{y}{x} = \tan t \qquad \cot(t + \pi) = \cot t$$
+
+Tangent and cotangent have period $\pi$.
+
+**Even and odd** (Blitzer's box; Stewart calls them the *Even-Odd Properties*). $P$ and $Q$ share their $x$-coordinate and have opposite $y$-coordinates:
+$$\cos(-t) = \cos t \qquad \sec(-t) = \sec t \qquad \text{(even)}$$
+$$\sin(-t) = -\sin t \quad \csc(-t) = -\csc t \quad \tan(-t) = -\tan t \quad \cot(-t) = -\cot t \qquad \text{(odd)}$$
+
+**Evaluating at any real number** (Stewart's steps):
+(1) **Reduce:** add or subtract a multiple of the period ($2\pi$, or $\pi$ for $\tan$ and $\cot$) — or use even/odd to make a negative input positive.
+(2) **Reference number:** find $\bar{t}$ for the reduced input.
+(3) **Sign:** the quadrant of the terminal point fixes the sign — All are positive in QI, Sine (and $\csc$) in QII, Tangent (and $\cot$) in QIII, Cosine (and $\sec$) in QIV.
+(4) **Value:** the function of $t$ equals $\pm$ the function of $\bar{t}$, with that sign.
+[/box]
+
+[box gold: Half a turn flips sine and cosine]
+Subtracting $\pi$ is allowed only for tangent and cotangent. For sine and cosine, $\pi$ is half a period: $\cos(t + \pi) = -\cos t$. Reduce sine, cosine, secant and cosecant by multiples of $2\pi$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.4.3 The Unit Circle (terminal points, special values) and PC.1.5 Even and Odd Functions (symmetry tests). Leads to PC.4.5 Graphs of Sine and Cosine, where period, range and symmetry become the shape of the graph, PC.4.8–PC.4.9 (the graphs of the other four functions, with their asymptotes at the excluded inputs) and PC.5.1 Fundamental Trigonometric Identities, which includes the even-odd identities.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (domain and range).** Decide whether each statement is possible, and why: (i) $\sin t = -1.3$; (ii) $\sec t = 0.8$; (iii) $\tan t = 1000$; (iv) $\cot 4\pi$ has a value; (v) $\sec\frac{7\pi}{2}$ has a value.
+- **(i) Impossible:** the range of sine is $[-1, 1]$.
+- **(ii) Impossible:** $|\sec t| \ge 1$ always; $\sec t = 0.8$ would need $\cos t = 1.25$.
+- **(iii) Possible:** the range of tangent is all real numbers (near $t = \frac{\pi}{2}$, $\tan t$ is huge).
+- **(iv) No value:** $4\pi = n\pi$ with $n = 4$; its terminal point is $(1, 0)$, so $\cot 4\pi = \frac{1}{0}$ is undefined.
+- **(v) No value:** $\frac{7\pi}{2} = \frac{\pi}{2} + 3\pi$; the terminal point is $(0, -1)$, and $\sec = \frac{1}{0}$.
+- **Check:** $\sec t = 0.8$ means $\cos t = \frac{1}{0.8} = 1.25 > 1$ — no point of the unit circle has $x = 1.25$ ✓
+
+**Example B (periodicity).** Find (i) $\sin\frac{25\pi}{6}$, (ii) $\cos\left(-\frac{17\pi}{3}\right)$, (iii) $\tan\frac{13\pi}{4}$.
+- **(i)** $\frac{25\pi}{6} = \frac{\pi}{6} + 4\pi$ (two full turns), so $\sin\frac{25\pi}{6} = \sin\frac{\pi}{6} = \frac{1}{2}$.
+- **(ii) Even first:** $\cos\left(-\frac{17\pi}{3}\right) = \cos\frac{17\pi}{3}$. Then $\frac{17\pi}{3} - 4\pi = \frac{5\pi}{3}$: Quadrant IV, $\bar{t} = \frac{\pi}{3}$, cosine positive, so the value is $\cos\frac{\pi}{3} = \frac{1}{2}$.
+- **(iii) Period $\pi$:** $\frac{13\pi}{4} - 3\pi = \frac{\pi}{4}$, so $\tan\frac{13\pi}{4} = \tan\frac{\pi}{4} = 1$.
+- **Check (iii) with $2\pi$ instead:** $\frac{13\pi}{4} - 2\pi = \frac{5\pi}{4}$, Quadrant III, where tangent is positive: $\tan\frac{5\pi}{4} = 1$ ✓
+
+**Example C (even, odd and half turns from known values).** Suppose $\sin t = 0.6$ and $\cos t = 0.8$. Find $\sin(-t)$, $\cos(-t)$, $\tan(-t)$, $\sin(t + \pi)$, $\cos(t + 2\pi)$ and $\tan(t + \pi)$.
+- **Even/odd:** $\sin(-t) = -\sin t = -0.6$; $\cos(-t) = \cos t = 0.8$; $\tan t = \frac{0.6}{0.8} = 0.75$, so $\tan(-t) = -0.75$.
+- **Half and full turns:** $\sin(t + \pi) = -\sin t = -0.6$; $\cos(t + 2\pi) = \cos t = 0.8$; $\tan(t + \pi) = \tan t = 0.75$.
+- **Check:** $R(-0.8, -0.6)$ is the terminal point of $t + \pi$, and $\frac{-0.6}{-0.8} = 0.75$ ✓
+
+**Example D (a non-special real number).** A point travels $100$ units counterclockwise around the unit circle from $(1, 0)$. In which quadrant does it stop, and what are its coordinates?
+- **Reduce:** $\frac{100}{2\pi} \approx 15.9$, so subtract $15$ full turns: $100 - 30\pi \approx 100 - 94.248 = 5.752$.
+- **Quadrant:** $\frac{3\pi}{2} \approx 4.712 < 5.752 < 2\pi \approx 6.283$, so Quadrant IV: $\cos 100 > 0$ and $\sin 100 < 0$.
+- **Calculator (radian mode):** $\cos 100 \approx 0.862$, $\sin 100 \approx -0.506$, so the point is about $(0.862, -0.506)$.
+- **Check:** the signs match Quadrant IV, and $0.862^2 + 0.506^2 \approx 0.999$, which is $1$ up to rounding ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Subtracting $\pi$ from a sine or cosine input.** $\cos\frac{4\pi}{3} \ne \cos\frac{\pi}{3}$; a half turn flips the sign: $\cos\frac{4\pi}{3} = -\frac{1}{2}$.
+- **Mixing up even and odd.** Cosine is the even one: $\cos\left(-\frac{\pi}{4}\right) = +\frac{\sqrt{2}}{2}$, while $\sin\left(-\frac{\pi}{4}\right) = -\frac{\sqrt{2}}{2}$.
+- **Excluding the wrong inputs for tangent.** $\tan t$ is undefined where $\cos t = 0$ ($t = \frac{\pi}{2} + n\pi$); at $t = n\pi$ it is $0$, perfectly defined.
+- **Putting secant values between $-1$ and $1$.** $\sec t$ and $\csc t$ are never strictly between $-1$ and $1$.
+- **Degree mode for real numbers.** $\sin 100$ means $100$ *radians*; in degree mode a calculator gives $\sin 100° \approx 0.985$.
+[/box]
+
+Section 4. **Practice**
+
+Give exact values unless a decimal is asked for.
+(a) For which $t$ in $[0, 2\pi]$ is each function undefined: $\tan t$, $\cot t$, $\sec t$, $\csc t$?
+(b) Which of these equations can be true for some real $t$? $\sin t = -0.9$, $\cos t = \frac{4}{3}$, $\tan t = -250$, $\csc t = 0.5$, $\sec t = -1$.
+(c) Use periodicity: $\sin\frac{17\pi}{4}$, $\cos\frac{31\pi}{6}$, $\tan\frac{10\pi}{3}$.
+(d) Use even-odd properties: $\cos\left(-\frac{5\pi}{6}\right)$, $\sin\left(-\frac{7\pi}{4}\right)$, $\tan\left(-\frac{\pi}{3}\right)$, $\csc\left(-\frac{\pi}{2}\right)$.
+(e) Evaluate $\sin\left(-\frac{37\pi}{6}\right)$ and $\sec\frac{29\pi}{3}$.
+(f) $\sin t = \frac{12}{13}$ and $\cos t = -\frac{5}{13}$. Find $\cos(-t)$, $\sin(-t)$, $\tan(t + \pi)$, $\sin(t + 2\pi)$ and $\cos(t + \pi)$.
+(g) Is each function even, odd or neither? $f(t) = \sin t \cos t$; $g(t) = t^2 + \cos t$; $h(t) = \sin t + 1$; $k(t) = \frac{\tan t}{t}$.
+(h) A point travels $50$ units counterclockwise around the unit circle from $(1, 0)$. Find the quadrant where it stops, then its coordinates to three decimal places.
+
+Answer Key
+
+4. (a) $\tan t$ and $\sec t$ (where $\cos t = 0$): $t = \frac{\pi}{2}, \frac{3\pi}{2}$. $\cot t$ and $\csc t$ (where $\sin t = 0$): $t = 0, \pi, 2\pi$.
+  (b) $\sin t = -0.9$: yes. $\cos t = \frac{4}{3}$: no ($> 1$). $\tan t = -250$: yes (range all reals). $\csc t = 0.5$: no ($|\csc t| \ge 1$). $\sec t = -1$: yes, at $t = \pi$.
+  (c) $\frac{17\pi}{4} - 4\pi = \frac{\pi}{4}$: $\sin\frac{17\pi}{4} = \frac{\sqrt{2}}{2}$. $\frac{31\pi}{6} - 4\pi = \frac{7\pi}{6}$, QIII: $\cos\frac{31\pi}{6} = -\frac{\sqrt{3}}{2}$. $\frac{10\pi}{3} - 3\pi = \frac{\pi}{3}$ (period $\pi$): $\tan\frac{10\pi}{3} = \sqrt{3}$.
+  (d) $\cos\left(-\frac{5\pi}{6}\right) = \cos\frac{5\pi}{6} = -\frac{\sqrt{3}}{2}$. $\sin\left(-\frac{7\pi}{4}\right) = -\sin\frac{7\pi}{4} = -\left(-\frac{\sqrt{2}}{2}\right) = \frac{\sqrt{2}}{2}$. $\tan\left(-\frac{\pi}{3}\right) = -\sqrt{3}$. $\csc\left(-\frac{\pi}{2}\right) = -\csc\frac{\pi}{2} = -1$.
+  (e) $\sin\left(-\frac{37\pi}{6}\right) = -\sin\frac{37\pi}{6} = -\sin\left(\frac{37\pi}{6} - 6\pi\right) = -\sin\frac{\pi}{6} = -\frac{1}{2}$. $\frac{29\pi}{3} - 8\pi = \frac{5\pi}{3}$, QIV, $\cos\frac{5\pi}{3} = \frac{1}{2}$, so $\sec\frac{29\pi}{3} = 2$.
+  (f) $\cos(-t) = \cos t = -\frac{5}{13}$; $\sin(-t) = -\frac{12}{13}$; $\tan(t + \pi) = \tan t = \frac{12/13}{-5/13} = -\frac{12}{5}$; $\sin(t + 2\pi) = \frac{12}{13}$; $\cos(t + \pi) = -\cos t = \frac{5}{13}$.
+  (g) $f(-t) = \sin(-t)\cos(-t) = (-\sin t)(\cos t) = -f(t)$: **odd**. $g(-t) = t^2 + \cos t = g(t)$: **even**. $h(-t) = -\sin t + 1$, which is neither $h(t)$ nor $-h(t)$: **neither**. $k(-t) = \frac{-\tan t}{-t} = k(t)$: **even**.
+  (h) $\frac{50}{2\pi} \approx 7.96$, so subtract $7$ turns: $50 - 14\pi \approx 50 - 43.982 = 6.018$. Since $4.712 < 6.018 < 6.283$, the point is in **Quadrant IV**. **Answer:** $(\cos 50, \sin 50) \approx (0.965, -0.262)$.

@@ -1,0 +1,226 @@
+GE.8.3 — Areas of Parallelograms, Trapezoids, and Kites
+Geometry · Unit 8: Area · Jacobs-Geo Ch. 9 L. 4 · Jacobs-Geo Ch. 9 L. 3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.8.3, map: geometry, unit: 8, title: Areas of Parallelograms Trapezoids and Kites, sources: Jacobs-Geo Ch. 9 L. 4 (pp. 358–364: Theorems 40 and 41); Jacobs-Geo Ch. 9 L. 3 (p. 356: Kite Geometry exercises — area from the diagonals), standards: SAT S16 Area and volume; TEKS G.11B, prereqs: GE.8.2; GE.6.5, next: GE.8.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Any side of a parallelogram can be its **base**, $b$.
+An **altitude** of a quadrilateral that has parallel sides is the distance between them (Jacobs). The word also means any perpendicular segment that joins the lines of the two parallel sides; its length is $h$.
+A **trapezoid** is a quadrilateral that has exactly one pair of parallel sides. The parallel sides are its **bases**, $b_1$ and $b_2$; the other two sides are its **legs**.
+A **kite** is a quadrilateral with two pairs of consecutive equal sides ($AB = AD$ and $CB = CD$). Its **diagonals** $d_1$ and $d_2$ are perpendicular, and the diagonal joining the vertices between the equal sides bisects the other one (GE.6.5).
+A **rhombus** has four equal sides; it is a parallelogram *and* a kite, and its diagonals are perpendicular bisectors of each other.
+A **composite figure** is a region made of nonoverlapping simpler figures.
+[/box]
+
+[box: Key idea]
+Each new formula comes from Theorem 39 ($\alpha\triangle = \frac{1}{2}bh$): a diagonal cuts the figure into two triangles, and the Area Postulate adds them.
+In a parallelogram the two triangles are congruent (SSS), each $\frac{1}{2}bh$, so the area is $bh$:
+
+**Theorem 40.** The area of a parallelogram is the product of any base and corresponding altitude.
+$$\alpha\,\text{parallelogram} = bh$$
+
+In a trapezoid the two triangles have the *same* altitude $h$ but different bases, $b_1$ and $b_2$, so the area is $\frac{1}{2}b_1h + \frac{1}{2}b_2h$:
+
+**Theorem 41.** The area of a trapezoid is half the product of its altitude and the sum of its bases.
+$$\alpha\,\text{trapezoid} = \tfrac{1}{2}h(b_1 + b_2)$$
+
+In a kite, the diagonal $d_1$ splits it into two triangles with base $d_1$ whose altitudes are the two halves of $d_2$. They add to $\frac{1}{2}d_1 \cdot \frac{d_2}{2} \cdot 2$:
+
+**Area of a kite** (Jacobs proves it in the Kite Geometry exercises of Ch. 9 L. 3). The area of a kite is half the product of its diagonals. A rhombus is a kite, so the same is true for a rhombus.
+$$\alpha\,\text{kite} = \tfrac{1}{2}d_1d_2$$
+
+**A composite figure:**
+(1) Split it into nonoverlapping rectangles, triangles, parallelograms and trapezoids — or enclose it and subtract the missing pieces.
+(2) Find each piece's base and altitude from the given lengths.
+(3) Add (or subtract) the areas.
+[/box]
+
+In the figures, dashed $DE$ is an altitude and dashed $BD$ is the diagonal of each proof; in the kite the diagonals meet at right angles at $E$.
+
+[figure]
+size: 1.7in
+title: Theorem 40
+parallelogram ABCD base 6 side 3.5 angle 60
+point E foot D A B
+segment D E [dashed]
+segment B D [dashed]
+right angle DEB
+side AB $b$
+side DE $h$ [flip]
+[/figure]
+
+[figure]
+size: 1.7in
+title: Theorem 41
+trapezoid ABCD bottom 7 top 4 height 3 offset 1
+point E foot D A B
+segment D E [dashed]
+segment B D [dashed]
+right angle DEB
+side AB $b_1$
+side DC $b_2$
+side DE $h$ [flip]
+[/figure]
+
+[figure]
+size: 1.7in
+title: Kite
+polygon A(0,0) B(2,1.5) C(6,0) D(2,-1.5)
+point E (2, 0)
+segment A C [dashed]
+segment B D [dashed]
+right angle BEC
+side AB [ticks: 1]
+side DA [ticks: 1]
+side BC [ticks: 2]
+side CD [ticks: 2]
+text (4.2, 0.3) $d_1$
+text (2.35, 0.8) $d_2$
+[/figure]
+
+[box gold: Bases are parallel; altitudes are perpendicular]
+The altitude of a parallelogram or trapezoid is never a slanted side. And the bases of a trapezoid are the two *parallel* sides — never a leg.
+[/box]
+
+[box gray: Connections]
+Builds on GE.8.2 Area of Triangles (Theorem 39) and GE.6.5 Trapezoids and Kites (the bases and legs of a trapezoid; a kite's perpendicular diagonals).
+Leads to GE.8.4 The Pythagorean Theorem, whose proof adds the areas of a square's pieces, and to GE.9.6 Perimeters and Areas of Similar Figures and GE.13.2's area of a regular polygon.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a parallelogram, two bases).** Parallelogram $ABCD$ has $AB = 10$ and $AD = 6.5$, and the altitude to $\overline{AB}$ is $DE = 5.2$. Find its area and the altitude $h$ to $\overline{BC}$.
+
+[figure]
+size: 2.1in
+parallelogram ABCD base 10 side 6.5 angle 53.130102
+point E foot D A B
+segment D E [dashed]
+right angle DEB
+point G foot D B C [nolabel]
+segment D G [dashed]
+right angle DGC
+side AB 10
+side AD 6.5
+side DE 5.2
+side DG $h$ [flip]
+[/figure]
+- **Theorem 40 with base $AB$:** $\alpha ABCD = bh = 10 \cdot 5.2 = 52$.
+- **Now use $BC$ as the base:** $BC = AD = 6.5$ (opposite sides of a parallelogram), so $6.5h = 52$ and $h = 8$.
+- **Check:** $10 \cdot 5.2 = 6.5 \cdot 8 = 52$ ✓. Using the slanted side, $10 \cdot 6.5 = 65$, would give the area of a rectangle, not this parallelogram.
+
+**Example B (a trapezoid).** A trapezoid has bases $14$ cm and $8$ cm and altitude $5$ cm. Find its area.
+
+[figure]
+size: 2.1in
+trapezoid ABCD bottom 14 top 8 height 5 offset 2
+point E foot D A B
+segment D E [dashed]
+segment B D [dashed]
+right angle DEB
+side AB 14 cm
+side DC 8 cm
+side DE 5 cm [flip]
+[/figure]
+- **Theorem 41:** $\alpha = \frac{1}{2}h(b_1 + b_2) = \frac{1}{2}(5)(14 + 8) = \frac{1}{2}(5)(22) = 55$ cm².
+- **Check (Jacobs's proof — the two triangles cut off by diagonal $BD$):** $\alpha\triangle ABD + \alpha\triangle BCD = \frac{1}{2}(14)(5) + \frac{1}{2}(8)(5) = 35 + 20 = 55$ ✓.
+
+**Example C (a kite, then a rhombus).** (i) Kite $ABCD$ has diagonals $AC = 12$ in and $BD = 7$ in. Find its area. (ii) A rhombus has diagonals $10$ and $24$ and sides $13$. Find its area and its altitude.
+
+[figure]
+size: 2in
+polygon A(0,0) B(4,3.5) C(12,0) D(4,-3.5)
+point E (4, 0)
+segment A C [dashed]
+segment B D [dashed]
+right angle BEC
+side AB [ticks: 1]
+side DA [ticks: 1]
+side BC [ticks: 2]
+side CD [ticks: 2]
+text (8, 0.45) $12$
+text (4.45, 1.9) $7$
+[/figure]
+- **(i) Diagonals:** $\alpha = \frac{1}{2}d_1d_2 = \frac{1}{2}(12)(7) = 42$ in².
+- **Check (i):** $AC$ splits the kite into $\triangle ABC$ and $\triangle ADC$, each with base $12$ and altitude $\frac{7}{2} = 3.5$: $2 \cdot \frac{1}{2}(12)(3.5) = 42$ ✓.
+- **(ii) Diagonals:** $\alpha = \frac{1}{2}(10)(24) = 120$.
+- **(ii) As a parallelogram:** $\alpha = bh$ with $b = 13$, so $h = \frac{120}{13} \approx 9.23$.
+- **Check (ii):** the diagonals bisect each other at right angles, making four right triangles with legs $5$ and $12$: $4 \cdot \frac{1}{2}(5)(12) = 120$ ✓.
+
+**Example D (a composite figure, two ways).** The end wall of a shed is a rectangle $10$ ft wide and $6$ ft tall under a triangular gable whose peak $D$ is centered, $4$ ft above the top of the rectangle. Find the area of the wall.
+
+[figure]
+size: 1.7in
+polygon A(0,0) B(10,0) C(10,6) D(5,10) E(0,6)
+point G (5, 6)
+segment D G [dashed]
+segment E C [dotted]
+side AB 10 ft
+side BC 6 ft
+side DG 4 ft [flip]
+[/figure]
+- **Rectangle + triangle:** the rectangle $ABCE$ is $10 \cdot 6 = 60$ ft². The triangle $ECD$ has base $EC = 10$ and altitude $DG = 4$: $\frac{1}{2}(10)(4) = 20$ ft². Total $80$ ft².
+- **Check (two trapezoids):** a vertical cut from $D$ to the ground splits the wall into two trapezoids, each with parallel sides $6$ and $6 + 4 = 10$ and altitude $5$: $2 \cdot \frac{1}{2}(5)(6 + 10) = 80$ ft² ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the slanted side as the altitude.** In Example A, $10 \cdot 6.5 = 65$ is wrong; the altitude is the perpendicular $DE = 5.2$. Parallelograms with equal bases and equal altitudes have equal areas however slanted they are.
+- **Taking a leg of a trapezoid as a base.** Only the two parallel sides are bases. A leg is perpendicular to the bases only in a right trapezoid, and then it is the altitude.
+- **Forgetting the $\frac{1}{2}$ in the trapezoid or kite formula.** $h(b_1 + b_2)$ is two copies of the trapezoid, and $d_1d_2$ is the rectangle that encloses the kite.
+- **Using a piece of a diagonal as $d_1$ or $d_2$.** If $AE = 4$ and $EC = 9$, then $d_1 = AC = 13$, not $9$.
+- **Overlapping or missing pieces in a composite figure.** Check that the pieces exactly fill the region; then confirm the total by cutting it a second way, as in Example D.
+[/box]
+
+Section 4. **Practice**
+
+Find each area or length. Give units when the problem has them.
+(a) A parallelogram has base $13$ cm and corresponding altitude $6$ cm.
+(b) A trapezoid has bases $9$ in and $15$ in and altitude $8$ in.
+(c) A rhombus has diagonals $16$ m and $30$ m.
+(d) Find the area of kite $ABCD$, whose diagonals meet at $E$.
+[figure]
+size: 1.7in
+polygon A(0,0) B(4,5) C(13,0) D(4,-5)
+point E (4, 0)
+segment A C [dashed]
+segment B D [dashed]
+right angle BEC
+side AB [ticks: 1]
+side DA [ticks: 1]
+side BC [ticks: 2]
+side CD [ticks: 2]
+side AE 4 [flip]
+side EC 9 [flip]
+side BE 5 [flip]
+side ED 5 [flip]
+[/figure]
+(e) A parallelogram has sides $15$ and $9$, and the altitude to the side of length $15$ is $7.2$. Find its area and the altitude to the side of length $9$.
+(f) A trapezoid has area $84$ m², altitude $7$ m and one base $10$ m. Find the other base.
+(g) Find the area of the arrow. Its tail is a $4$-cm-wide strip $8$ cm long, and its head is a triangle whose base is the $8$-cm right edge.
+[figure]
+size: 2in
+labels: off
+polygon P(0,2) Q(8,2) R(8,0) S(13,4) T(8,8) U(8,6) V(0,6)
+point W (8, 4) [hidden]
+segment W S [dashed]
+side PQ 8 cm
+side VP 4 cm
+side QR 2 cm
+side TU 2 cm
+side WS 5 cm [flip]
+[/figure]
+(h) A city lot is a trapezoid whose parallel sides, $120$ ft and $80$ ft long, are $90$ ft apart. Land sells for \$12 per square foot. What does the lot cost?
+
+Answer Key
+
+4. (a) Theorem 40: $\alpha = 13 \cdot 6 = 78$ cm².
+  (b) Theorem 41: $\alpha = \frac{1}{2}(8)(9 + 15) = \frac{1}{2}(8)(24) = 96$ in².
+  (c) $\alpha = \frac{1}{2}d_1d_2 = \frac{1}{2}(16)(30) = 240$ m².
+  (d) $d_1 = AC = 4 + 9 = 13$ and $d_2 = BD = 5 + 5 = 10$, so $\alpha = \frac{1}{2}(13)(10) = 65$. Check: $\triangle ABC$ and $\triangle ADC$ each have base $13$ and altitude $5$: $2 \cdot \frac{1}{2}(13)(5) = 65$ ✓
+  (e) $\alpha = 15 \cdot 7.2 = 108$. With the side $9$ as base: $9h = 108$, so $h = 12$. Check: $15 \cdot 7.2 = 9 \cdot 12 = 108$ ✓ **Answer:** area $108$, altitude $12$
+  (f) $84 = \frac{1}{2}(7)(10 + b)$, so $10 + b = \frac{2 \cdot 84}{7} = 24$ and $b = 14$ m. Check: $\frac{1}{2}(7)(24) = 84$ ✓
+  (g) The head's base is $2 + 4 + 2 = 8$ cm (the whole right edge) and its altitude is $5$ cm. Tail: $8 \cdot 4 = 32$ cm²; head: $\frac{1}{2}(8)(5) = 20$ cm². **Answer:** $52$ cm²
+  (h) $\alpha = \frac{1}{2}(90)(120 + 80) = 9{,}000$ ft². Cost: $9{,}000 \cdot \$12 = \$108{,}000$.

@@ -1,0 +1,105 @@
+PC.1.2 — Average Rate of Change
+Precalculus · Unit 1: Functions and Rates of Change · Blitzer-PC §1.5 · Stewart-PC §2.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.1.2, map: precalculus, unit: 1, title: Average Rate of Change, sources: Blitzer-PC §1.5 (pp. 221–225); Stewart-PC §2.4 (pp. 185–188), standards: AP Precalculus 1.2, prereqs: PC.1.1; A1.5.3, next: PC.1.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **net change** of $f$ between $x = a$ and $x = b$ is the change in output, $f(b) - f(a)$ (Stewart). The **average rate of change** (AROC) of $f$ from $a$ to $b$ is the net change divided by the change in input:
+$$\text{AROC} = \frac{\Delta y}{\Delta x} = \frac{f(b) - f(a)}{b - a}$$
+(Blitzer writes $\dfrac{\Delta y}{\Delta x}$, read "delta $y$ divided by delta $x$" — "change in $y$ divided by change in $x$"). A **secant line** is the line through two points of a graph, $(a, f(a))$ and $(b, f(b))$; the AROC is its **slope**. The **units** of a rate are *the unit of $y$ per the unit of $x$* (Blitzer). The **rate of change at a point** (the *instantaneous* rate) is how fast $f$ is changing at one input value $x = c$; it is **estimated** by AROCs over shorter and shorter intervals containing $c$. When the position $s(t)$ of a moving object is the function, the AROC is its **average velocity** (Blitzer).
+[/box]
+
+[box: Key idea]
+A rate answers "how much output change per one unit of input?" Over an interval the honest answer is an average: total change in output, shared out over the change in input. That number is the slope of the secant line, so a straight line through the two endpoints shows it.
+(1) Evaluate the function at both ends: $f(a)$ and $f(b)$ (or read them from the graph or table).
+(2) Subtract in the same order on top and bottom: $f(b) - f(a)$ over $b - a$.
+(3) Attach units: *output units per input unit* (feet per hour, °F per minute, dollars per item).
+(4) Interpret the sign. Positive: on average the output increased; negative: it decreased; zero: it ended where it started. Stewart: if $f$ is increasing on an interval, every AROC there is positive; if decreasing, negative.
+(5) **To compare rates**, compare the numbers: a larger AROC means a steeper secant line, so faster average increase. A rate of $-300$ is a *faster* decrease than $-200$.
+(6) **To estimate the rate at a point** $x = c$, compute AROCs over small intervals that contain $c$ — e.g. $[c, c + 0.1]$ and $[c - 0.1, c]$, then $[c, c + 0.01]$ — and watch the values settle. An interval centered on $c$, $[c - h, c + h]$, usually gives the best single estimate.
+[/box]
+
+[box gold: An average hides what happens inside]
+A negative AROC on $[a, b]$ does not mean $f$ decreases the whole way — only that $f(b) < f(a)$. And an AROC of $0$ does not mean $f$ is constant. The secant line sees only the two endpoints.
+[/box]
+
+[box gray: Connections]
+Builds on PC.1.1 Increasing, Decreasing, and Concavity (rising and falling graphs) and A1.5.3 Slope (rise over run). Leads to PC.1.3 The Difference Quotient, which is the AROC from $x$ to $x + h$, to PC.1.4 Rates of Change in Linear and Quadratic Functions, and in Calculus to the derivative, the exact rate at a point.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (from a formula, with a secant line).** For $f(x) = x^3 - 4x$, find the average rate of change on $[-2, 1]$ and on $[1, 3]$, and compare them.
+- **Endpoints:** $f(-2) = -8 + 8 = 0$, $f(1) = 1 - 4 = -3$, $f(3) = 27 - 12 = 15$.
+- **On $[-2, 1]$:**
+  $$\frac{f(1) - f(-2)}{1 - (-2)} = \frac{-3 - 0}{3} = -1$$
+- **On $[1, 3]$:**
+  $$\frac{f(3) - f(1)}{3 - 1} = \frac{15 - (-3)}{2} = 9$$
+- **Compare:** on $[-2, 1]$ the outputs fell on average $1$ unit per unit of $x$; on $[1, 3]$ they rose on average $9$ units per unit. The second secant line is far steeper.
+
+[graph]
+x: -3 to 4
+y: -6 to 16
+ystep: 2
+size: small
+y = x^3 - 4x [label: $f$]
+segment A(-2, 0) to B(1, -3) [red]
+segment B(1, -3) to C(3, 15) [green]
+[/graph]
+
+- **Check:** the slope of the red secant from $A(-2, 0)$ to $B(1, -3)$ is $\dfrac{-3}{3} = -1$; the green one from $B$ to $C(3, 15)$ is $\dfrac{18}{2} = 9$ $\checkmark$. Notice that $f$ actually *rises* at first on $[-2, 1]$ (up to about $x = -1.15$) — the AROC of $-1$ is only an average.
+
+**Example B (from a table, with units).** A hiker's elevation $E$ (ft) $t$ hours after starting:
+
+| $t$ (h) | $0$ | $0.5$ | $1.5$ | $2$ | $3.5$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $E$ (ft) | $5200$ | $5650$ | $6400$ | $6550$ | $6100$ |
+
+Find the AROC of $E$ on $[0, 1.5]$ and on $[2, 3.5]$, with units, and interpret each.
+- **On $[0, 1.5]$:** $\dfrac{6400 - 5200}{1.5 - 0} = \dfrac{1200}{1.5} = 800$ ft per hour. She climbed, on average, $800$ feet each hour.
+- **On $[2, 3.5]$:** $\dfrac{6100 - 6550}{3.5 - 2} = \dfrac{-450}{1.5} = -300$ ft per hour. She descended, on average, $300$ feet each hour.
+- **Note:** the time steps are unequal ($0.5$, $1$, $0.5$, $1.5$ h); that is fine, because each AROC divides by its own $\Delta t$.
+- **Check:** $800 \times 1.5 = 1200$ ft gained and $-300 \times 1.5 = -450$ ft lost match the table $\checkmark$
+
+**Example C (estimating a rate at a point).** A stone is dropped from a bridge; after $t$ seconds it has fallen $s(t) = 4.9t^2$ meters. Estimate its velocity at $t = 2$ s.
+- **Intervals to the right:** $[2, 2.1]$: $\dfrac{4.9(2.1)^2 - 4.9(2)^2}{0.1} = \dfrac{21.609 - 19.6}{0.1} = 20.09$ m/s. $[2, 2.01]$: $19.649$ m/s.
+- **Intervals to the left:** $[1.9, 2]$: $\dfrac{19.6 - 17.689}{0.1} = 19.11$ m/s. $[1.99, 2]$: $19.551$ m/s.
+- **Settle:** the right-hand values come down and the left-hand values go up toward the same number. The centered interval $[1.9, 2.1]$ gives
+  $$\frac{s(2.1) - s(1.9)}{2.1 - 1.9} = \frac{21.609 - 17.689}{0.2} = 19.6 \text{ m/s}$$
+- **Answer:** about $19.6$ m/s at $t = 2$ s.
+- **Check:** every estimate lies between $19.11$ and $20.09$, and the shorter intervals ($19.551$ and $19.649$) are within $0.05$ of $19.6$ $\checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Subtracting in opposite orders.** $\dfrac{f(b) - f(a)}{a - b}$ flips the sign. Whatever you put first on top goes first on the bottom.
+- **Dividing by the wrong change.** Rate of change of $y$ *with respect to* $x$ is $\Delta y \div \Delta x$. In Example B, "$1.5 \div 1200$" hours per foot answers a different question.
+- **Units in the wrong order or missing.** Output unit *per* input unit: "ft per hour", not "hours per ft"; a bare $800$ is not an answer in context.
+- **Reading an average as the whole story.** A negative AROC allows the function to rise for part of the interval (Example A). Say "on average".
+- **Estimating a rate at a point from one long interval.** Use short intervals on both sides, or one centered on the point, and see that the values agree.
+[/box]
+
+Section 4. **Practice**
+
+Give every rate in context with its units.
+(a) Find the average rate of change of $f(x) = 2x^2 - 5x + 1$ on $[1, 4]$.
+(b) Find the average rate of change of $g(x) = \dfrac{12}{x}$ from $x = 2$ to $x = 6$. Is $g$ increasing or decreasing on average there?
+(c) A phone's battery level $B$ (%) after $t$ minutes of video: $B = 100, 88, 70, 64, 40$ at $t = 0, 20, 45, 60, 90$. Find the AROC of $B$ on $[0, 45]$ and on $[60, 90]$. On which interval did the battery drain faster?
+(d) For $h(x) = x^3$, compare the average rate of change on $[0, 2]$ with that on $[-1, 1]$.
+(e) The area of a circle is $A(r) = \pi r^2$ (cm², $r$ in cm). Estimate the rate at which the area changes with respect to the radius when $r = 5$ cm, using the interval $[4.9, 5.1]$.
+(f) A function has average rate of change $0$ on $[-3, 3]$. Must it be constant on that interval? Explain with an example.
+(g) A company's revenue is $R(x) = -0.5x^2 + 40x$ thousand dollars when it sells $x$ thousand units. Find the AROC of $R$ from $x = 10$ to $x = 20$ and from $x = 40$ to $x = 50$, and interpret both.
+(h) A plant's height (cm) on days $10, 12, 14, 16$ is $8.2, 9.6, 11.4, 13.0$. Estimate its growth rate on day $14$ with the interval centered on day $14$, and compare it with the two one-sided estimates.
+
+Answer Key
+
+4. (a) $f(1) = 2 - 5 + 1 = -2$ and $f(4) = 32 - 20 + 1 = 13$. $\dfrac{13 - (-2)}{4 - 1} = \dfrac{15}{3}$. **Answer:** $5$ (output units per input unit).
+  (b) $g(2) = 6$, $g(6) = 2$: $\dfrac{2 - 6}{6 - 2} = \dfrac{-4}{4} = -1$. **Answer:** $-1$; on average $g$ decreases $1$ unit per unit of $x$.
+  (c) $[0, 45]$: $\dfrac{70 - 100}{45} = -\dfrac23 \approx -0.67$ % per minute. $[60, 90]$: $\dfrac{40 - 64}{30} = -0.8$ % per minute. **Answer:** $-0.67$ and $-0.8$ % per minute; the battery drained faster on $[60, 90]$, since $-0.8$ is a faster decrease.
+  (d) $[0, 2]$: $\dfrac{8 - 0}{2} = 4$. $[-1, 1]$: $\dfrac{1 - (-1)}{2} = 1$. **Answer:** $4$ versus $1$ — the cube grows four times as fast on average on $[0, 2]$, where its graph is steeper.
+  (e) $A(5.1) = 26.01\pi$ and $A(4.9) = 24.01\pi$, so $\dfrac{26.01\pi - 24.01\pi}{0.2} = \dfrac{2\pi}{0.2} = 10\pi$. **Answer:** about $10\pi \approx 31.4$ cm² per cm of radius.
+  (f) No. AROC $0$ only says $f(3) = f(-3)$. For $f(x) = x^2$: $f(-3) = f(3) = 9$, so the AROC is $\dfrac{9 - 9}{6} = 0$, yet $f$ falls to $0$ and rises again. **Answer:** not necessarily; $f(x) = x^2$ is an example.
+  (g) $R(10) = -50 + 400 = 350$, $R(20) = -200 + 800 = 600$: $\dfrac{250}{10} = 25$. $R(40) = -800 + 1600 = 800$, $R(50) = -1250 + 2000 = 750$: $\dfrac{-50}{10} = -5$. **Answer:** $25$ thousand dollars per thousand units (revenue rises about \$25 per extra unit sold) from $10$ to $20$; $-5$ thousand dollars per thousand units (revenue *falls* about \$5 per extra unit) from $40$ to $50$.
+  (h) Centered on day $14$: $\dfrac{13.0 - 9.6}{16 - 12} = \dfrac{3.4}{4} = 0.85$. One-sided: $[12, 14]$ gives $\dfrac{1.8}{2} = 0.9$; $[14, 16]$ gives $\dfrac{1.6}{2} = 0.8$. **Answer:** about $0.85$ cm per day, halfway between the one-sided estimates $0.9$ and $0.8$.

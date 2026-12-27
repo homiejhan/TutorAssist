@@ -1,0 +1,191 @@
+GE.6.5 — Trapezoids and Kites
+Geometry · Unit 6: Polygons and Quadrilaterals · Jacobs-Geo Ch. 7 L. 5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.6.5, map: geometry, unit: 6, title: Trapezoids and Kites, sources: Jacobs-Geo Ch. 7 L. 5 (pp. 281–285); kites: none uploaded (Jacobs-Geo Theorem 16 p. 212 used for the proof), standards: TEKS G.5A; G.6E, prereqs: GE.6.4, next: GE.6.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **trapezoid** is a quadrilateral that has exactly one pair of parallel sides (Jacobs's definition — so a parallelogram is *not* a trapezoid here). The parallel sides are the **bases** of the trapezoid and the nonparallel sides are its **legs**. The pairs of angles that include each base are **base angles**: in trapezoid $ABCD$ with bases $\overline{AB}$ and $\overline{DC}$, one pair is $\angle A$ and $\angle B$, the other $\angle D$ and $\angle C$.
+An **isosceles trapezoid** is a trapezoid whose legs are equal.
+A **kite** is a quadrilateral with two pairs of equal consecutive sides whose opposite sides are not equal: in kite $ABCD$, $AB = AD$ and $CB = CD$. The diagonal $\overline{AC}$ joining the vertices where equal sides meet is its **main diagonal**. (Jacobs uses kites only in exercises; the facts below are proved with his theorems.)
+[/box]
+
+[box: Key idea]
+**Every trapezoid.** Each leg is a transversal of the two parallel bases, so the two angles along a leg are supplementary: $\angle A + \angle D = 180°$ and $\angle B + \angle C = 180°$.
+**Isosceles trapezoids** look as if they have line symmetry — fold one leg onto the other and the halves coincide. That symmetry suggests Jacobs's two theorems:
+
+**Theorem 35.** The base angles of an isosceles trapezoid are equal.
+
+**Theorem 36.** The diagonals of an isosceles trapezoid are equal.
+
+*Why (Jacobs's proofs).* For Theorem 35, draw $\overline{CE} \parallel \overline{DA}$ with $E$ on $\overline{AB}$. $AECD$ is a parallelogram, so $CE = DA = CB$; $\triangle CEB$ is isosceles, so $\angle CEB = \angle B$; and $\angle A = \angle CEB$ (corresponding angles). The upper base angles are supplements of equal angles. For Theorem 36, $\triangle DAB \cong \triangle CBA$ by SAS, so $DB = CA$.
+
+**Kites.** $A$ is equidistant from $B$ and $D$, and so is $C$. *In a plane, two points each equidistant from the endpoints of a line segment determine the perpendicular bisector of the line segment* (Jacobs's Theorem 16). So:
+(1) The diagonals of a kite are **perpendicular**, and the main diagonal $\overline{AC}$ **bisects** the other diagonal $\overline{BD}$.
+(2) $\triangle ABC \cong \triangle ADC$ (SSS), so **one pair of opposite angles is equal** — $\angle B = \angle D$, the angles between unequal sides — and $\overline{AC}$ bisects $\angle A$ and $\angle C$.
+[/box]
+
+[figure]
+size: 1.6in
+title: Trapezoid
+trapezoid ABCD bottom 6 top 3.4 height 2.4 offset 0.6
+side AB base [parallel: 1]
+side DC base [parallel: 1]
+side AD leg
+side BC leg
+[/figure]
+
+[figure]
+size: 1.6in
+title: Theorem 35
+trapezoid ABCD bottom 6 top 3.4 height 2.4
+side AD [ticks: 1]
+side BC [ticks: 1]
+angle A [arcs: 1]
+angle B [arcs: 1]
+angle C [arcs: 2]
+angle D [arcs: 2]
+[/figure]
+
+[figure]
+size: 1.6in
+title: Theorem 36
+trapezoid ABCD bottom 6 top 3.4 height 2.4
+side AD [ticks: 1]
+side BC [ticks: 1]
+side AC [ticks: 2]
+side BD [ticks: 2]
+[/figure]
+
+[figure]
+size: 1.4in
+title: Kite
+polygon A(0,-3.2) B(1.6,0) C(0,1.4) D(-1.6,0)
+point E intersect A C B D
+segment A C
+segment B D
+side AB [ticks: 1]
+side AD [ticks: 1]
+side CB [ticks: 2]
+side CD [ticks: 2]
+right angle CEB
+angle B [arcs: 1]
+angle D [arcs: 1]
+[/figure]
+
+[box gold: Which angles are equal?]
+In an isosceles trapezoid the equal angles share a **base** ($\angle A = \angle B$); angles that share a **leg** add to 180°. In a kite the equal angles are the two between **unequal** sides.
+[/box]
+
+[box gray: Connections]
+Builds on GE.6.4 Rectangles, Rhombuses, and Squares, GE.6.2 Properties of Parallelograms (used in the proof of Theorem 35) and GE.5.1 The Perpendicular Bisector Theorem (the kite facts).
+Leads to GE.6.6 The Midsegment Theorem (the midsegment of a trapezoid), GE.7.5 Symmetry (an isosceles trapezoid and a kite each have one line of symmetry) and GE.8.3 Areas of Parallelograms, Trapezoids, and Kites.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (angles of an isosceles trapezoid).** $ABCD$ is an isosceles trapezoid with bases $\overline{AB}$ and $\overline{DC}$, $\angle A = (2x + 10)°$ and $\angle D = (4x - 10)°$. Find all four angles.
+
+[figure]
+size: 2.4in
+trapezoid ABCD bottom 8 top 5.088 height 4
+side AD [ticks: 1]
+side BC [ticks: 1]
+angle A $(2x+10)^\circ$
+angle D $(4x-10)^\circ$
+[/figure]
+
+- **Angles along a leg:** $\angle A$ and $\angle D$ share leg $\overline{AD}$, so they are supplementary: $(2x + 10) + (4x - 10) = 180$, $6x = 180$, $x = 30$.
+- **Compute:** $\angle A = 70°$ and $\angle D = 110°$.
+- **Theorem 35:** $\angle B = \angle A = 70°$ and $\angle C = \angle D = 110°$.
+- **Check:** $70 + 70 + 110 + 110 = 360$ ✓
+
+**Example B (diagonals of an isosceles trapezoid).** In isosceles trapezoid $ABCD$, $AC = 4x - 3$ and $BD = 2x + 9$. Find each diagonal.
+- **Theorem 36:** $4x - 3 = 2x + 9$, so $2x = 12$ and $x = 6$.
+- **Answer:** $AC = BD = 21$.
+- **Check:** $4(6) - 3 = 21$ and $2(6) + 9 = 21$ ✓
+
+**Example C (a kite).** In kite $ABCD$, $AB = AD$ and $CB = CD$; the diagonals meet at $E$, $BD = 12$, $AE = 8$ and $EC = 4.5$. Find $AB$, $CB$ and the perimeter.
+
+[figure]
+size: small
+polygon A(0,-8) B(6,0) C(0,4.5) D(-6,0)
+point E intersect A C B D
+segment A C
+segment B D
+side AB [ticks: 1]
+side AD [ticks: 1]
+side CB [ticks: 2]
+side CD [ticks: 2]
+text (3, -0.55) $6$
+text (0.55, -4) $8$
+text (0.75, 2.25) $4.5$
+[/figure]
+
+- **Main diagonal bisects $\overline{BD}$:** $BE = ED = 6$.
+- **Right angles at $E$:** the diagonals are perpendicular, so $AB = \sqrt{6^2 + 8^2} = 10$ and $CB = \sqrt{6^2 + 4.5^2} = \sqrt{56.25} = 7.5$.
+- **Perimeter:** $2(10) + 2(7.5) = 35$.
+- **Check:** $6^2 + 4.5^2 = 36 + 20.25 = 56.25 = 7.5^2$ ✓
+
+**Example D (two equal sides is not enough).** Trapezoid $ABCD$ has bases $AB = 9$ and $DC = 5$, and leg $AD = 5$. Is it isosceles?
+
+[figure]
+size: small
+polygon A(0,0) B(9,0) C(8,4) D(3,4)
+side AB 9 [parallel: 1]
+side DC 5 [parallel: 1]
+side AD 5
+side BC $?$
+[/figure]
+
+- **Look at which sides are equal:** $AD = DC$ is a leg and a base, not the two legs.
+- **Compute the other leg** for the trapezoid drawn ($D(3, 4)$, $C(8, 4)$, $B(9, 0)$): $BC = \sqrt{1^2 + 4^2} = \sqrt{17} \approx 4.1 \ne 5$.
+- **Conclusion:** not isosceles — "two equal sides" must be the **legs**.
+- **Check:** $\angle A \ne \angle B$ here (slopes of the legs are $\frac{4}{3}$ and $-4$), as Theorem 35 would require of an isosceles trapezoid ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Calling a parallelogram a trapezoid.** With Jacobs's definition a trapezoid has *exactly* one pair of parallel sides. (Some books allow "at least one pair"; this course does not.)
+- **Pairing the wrong angles.** Base angles share a base. In an isosceles trapezoid $\angle A = \angle B$, while $\angle A + \angle D = 180°$.
+- **Using isosceles facts for every trapezoid.** Equal base angles and equal diagonals need equal legs.
+- **Equal angles in the wrong place in a kite.** The equal opposite angles are between *unequal* sides ($\angle B = \angle D$); $\angle A$ and $\angle C$ are usually different, and only the main diagonal bisects the other.
+- **Expecting a trapezoid's diagonals to bisect each other.** If they did, it would be a parallelogram (Theorem 30).
+[/box]
+
+Section 4. **Practice**
+
+(a) $PQRS$ is an isosceles trapezoid with bases $\overline{PQ}$ and $\overline{SR}$, and $\angle P = 58°$. Find $\angle Q$, $\angle R$ and $\angle S$.
+(b) $ABCD$ is a trapezoid with $\overline{AB} \parallel \overline{DC}$, $\angle A = 71°$ and $\angle B = 48°$. Find $\angle C$ and $\angle D$.
+(c) $ABCD$ is an isosceles trapezoid with bases $\overline{AB}$ and $\overline{DC}$, $\angle A = (3x + 15)°$ and $\angle B = (5x - 25)°$. Find all four angles.
+(d) In isosceles trapezoid $JKLM$, the diagonals are $JL = 7y - 4$ and $KM = 3y + 16$. Find $y$ and the length of each diagonal.
+(e) In kite $ABCD$, $AB = AD$, $CB = CD$, $\angle A = 72°$ and $\angle C = 46°$. Find $\angle B$ and $\angle D$.
+(f) In kite $WXYZ$, $WX = WZ$ and $YX = YZ$. The diagonals meet at $E$, $XZ = 16$, $WE = 6$ and $EY = 15$. Find the perimeter of the kite.
+(g) The bases of an isosceles trapezoid are 14 cm and 24 cm, and each leg is 13 cm. Find the height of the trapezoid.
+
+[figure]
+size: small
+trapezoid ABCD bottom 24 top 14 height 12
+side AB 24
+side DC 14
+side AD 13
+side BC 13
+point H foot D A B
+segment D H [dashed]
+right angle DHB
+side DH $h$
+[/figure]
+
+(h) Explain why the diagonals of a trapezoid cannot bisect each other.
+
+Answer Key
+
+4. (a) Theorem 35: $\angle Q = \angle P = 58°$. Angles along a leg are supplementary: $\angle S = 180° - 58° = 122°$, and $\angle R = \angle S = 122°$.
+  (b) Angles along each leg are supplementary: $\angle D = 180° - 71° = 109°$ and $\angle C = 180° - 48° = 132°$. (The trapezoid is not isosceles, so $\angle A \ne \angle B$.)
+  (c) Base angles are equal: $3x + 15 = 5x - 25$, so $x = 20$ and $\angle A = \angle B = 75°$. **Answer:** $\angle A = \angle B = 75°$, $\angle C = \angle D = 105°$. Check: $2(75) + 2(105) = 360$ ✓
+  (d) Theorem 36: $7y - 4 = 3y + 16$, so $4y = 20$ and $y = 5$. **Answer:** $JL = KM = 31$.
+  (e) $\angle B = \angle D$ (the angles between unequal sides), and the angles total 360°: $2\angle B = 360° - 72° - 46° = 242°$. **Answer:** $\angle B = \angle D = 121°$.
+  (f) The main diagonal $\overline{WY}$ bisects $\overline{XZ}$ at right angles, so $XE = 8$. $WX = \sqrt{8^2 + 6^2} = 10$ and $XY = \sqrt{8^2 + 15^2} = 17$. **Answer:** perimeter $= 2(10) + 2(17) = 54$.
+  (g) Drop altitudes from both ends of the top base. They cut off $\frac{24 - 14}{2} = 5$ cm at each end of the bottom base, so each leg is the hypotenuse of a right triangle with legs 5 and $h$: $h = \sqrt{13^2 - 5^2} = \sqrt{144} = 12$. **Answer:** 12 cm.
+  (h) Suppose the diagonals of trapezoid $ABCD$ did bisect each other. Then $ABCD$ would be a parallelogram (Theorem 30), so both pairs of opposite sides would be parallel. That contradicts the definition: a trapezoid has *exactly* one pair of parallel sides. So the diagonals cannot bisect each other.

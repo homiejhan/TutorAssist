@@ -1,0 +1,104 @@
+A2.3.1 — Standard, Vertex, and Intercept Forms of Quadratic Functions
+Algebra II · Unit 3: Quadratic Functions and Complex Numbers · Foerster-AT §5-2 · Foerster-AT §5-6 · Blakely-ACA §10.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.3.1, map: algebra-2, unit: 3, title: Standard Vertex and Intercept Forms of Quadratic Functions, sources: Foerster-AT §5-2 (pp. 175–180); Foerster-AT §5-5 (pp. 195–197); Foerster-AT §5-6 (pp. 200–203); Blakely-ACA §10.5, standards: SAT S8 Nonlinear functions; TEKS 2A.4A; TEKS 2A.4D, prereqs: A2.1.5; A2.2.1; A1.11.4, next: A2.3.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **quadratic function** has an equation that can be written $y = ax^2 + bx + c$ with $a \ne 0$. Its graph is a U-shaped curve called a **parabola**. The lowest point (if $a > 0$) or highest point (if $a < 0$) is the **vertex**, and the vertical line through it is the **axis of symmetry**: fold the graph along it and the halves match. The same quadratic can be written three ways, each showing something different:
+- **Standard form** $y = ax^2 + bx + c$ shows the $y$-intercept, $c$. (Foerster calls this the *general equation*.)
+- **Vertex form** $y = a(x - h)^2 + k$ shows the vertex $(h, k)$. Foerster writes it $y - k = a(x - h)^2$; Blakely, Larson and Blitzer call this form *standard form*, so check which form a book means.
+- **Intercept form** $y = a(x - p)(x - q)$ shows the $x$-intercepts $p$ and $q$ (also called *factored form*).
+In every form $a$ is the same number: it says whether the parabola opens up ($a > 0$) or down ($a < 0$) and how wide it is. The **particular equation** (Foerster) is the one equation fitting given facts about a graph.
+[/box]
+
+[box: Key idea]
+**Converting between forms.** Vertex or intercept form to standard form: multiply out and collect terms. Standard form to intercept form: factor $ax^2 + bx + c$. Standard form to vertex form: **complete the square**, Foerster's way:
+(1) Subtract $c$ from both sides "to make room": $y - c = ax^2 + bx$.
+(2) Factor $a$ out of the right side so the $x^2$-coefficient is $1$: $y - c = a\left(x^2 + \frac{b}{a}x\right)$.
+(3) Square half the $x$-coefficient inside the parentheses. Add it inside; add $a$ times it on the left to balance.
+(4) Factor the perfect square and solve for $y$: $y = a(x - h)^2 + k$. The vertex is $(h, k)$: the $x$ that makes the square zero, and the $y$ that goes with it.
+**Writing the equation from the graph** takes three facts (a line needs only two):
+(5) **Vertex $(h, k)$ and one other point:** put $h$, $k$ into vertex form, substitute the point, solve for $a$.
+(6) **Both $x$-intercepts $p$, $q$ and one other point:** put $p$, $q$ into intercept form, substitute the point, solve for $a$.
+(7) **Any three points:** substitute each into $y = ax^2 + bx + c$ to get three linear equations in $a$, $b$, $c$; solve the $3 \times 3$ system (if one point is $(0, c)$, $c$ is known at once).
+[/box]
+
+[box gold: Signs flip inside the parentheses]
+$y = 3(x + 2)^2 - 5$ has vertex $(-2, -5)$, not $(2, -5)$; $y = (x + 4)(x - 1)$ has intercepts $-4$ and $1$. The number *outside* keeps its sign; the number *inside* flips.
+[/box]
+
+[box gray: Connections]
+Builds on A1.11.4 Transforming Quadratic Functions, A2.1.5 Combining Transformations and A2.2.1 Systems of Linear Equations in Three Variables (the three-point method). Leads to A2.3.2 Quadratic Models and Regression, where these forms model projectiles, areas and revenue, and A2.3.6 Writing Quadratic Equations from Their Roots.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (one function, all three forms).** Write $y = 2x^2 - 4x - 6$ in vertex form and in intercept form, then sketch the graph.
+- **Make room and factor out $a$:** $y + 6 = 2x^2 - 4x$, so $y + 6 = 2(x^2 - 2x)$.
+- **Complete the square:** half of $-2$ is $-1$, squared is $1$. Add $1$ inside and $2 \cdot 1 = 2$ on the left:
+  $$y + 6 + 2 = 2(x^2 - 2x + 1) \quad\Longrightarrow\quad y + 8 = 2(x - 1)^2$$
+- **Vertex form:** $y = 2(x - 1)^2 - 8$; vertex $(1, -8)$, axis $x = 1$, opens up (minimum value $-8$).
+- **Intercept form:** factor the standard form: $2x^2 - 4x - 6 = 2(x^2 - 2x - 3) = 2(x - 3)(x + 1)$. The $x$-intercepts are $3$ and $-1$.
+- **Sketch:** plot the vertex, the intercepts, and the $y$-intercept's mirror image $(2, -6)$ across $x = 1$.
+
+[graph]
+x: -4 to 6
+y: -9 to 1
+size: small
+y = 2x^2 - 4x - 6
+point (1, -8)
+point (3, 0)
+point (-1, 0)
+point (0, -6)
+point (2, -6)
+[/graph]
+
+- **Check:** expand both: $2(x^2 - 2x + 1) - 8 = 2x^2 - 4x - 6$ ✓ and $2(x^2 - 2x - 3) = 2x^2 - 4x - 6$ ✓.
+
+**Example B (vertex and one point).** Find the particular equation of the quadratic function with vertex $(-3, 4)$ that contains $(-1, -4)$. Give the answer in standard form.
+- **Start from vertex form:** $h = -3$, $k = 4$: $y = a(x + 3)^2 + 4$.
+- **Substitute the other point:** $-4 = a(-1 + 3)^2 + 4$, so $-8 = 4a$ and $a = -2$.
+- **Expand:** $y = -2(x + 3)^2 + 4 = -2(x^2 + 6x + 9) + 4 = -2x^2 - 12x - 14$.
+- **Check:** at $x = -1$: $-2 + 12 - 14 = -4$ ✓; at $x = -3$: $-18 + 36 - 14 = 4$ ✓ (the vertex).
+
+**Example C (two intercepts and one point).** A parabola crosses the $x$-axis at $-2$ and $5$ and passes through $(3, -20)$. Find its equation in standard form.
+- **Start from intercept form:** $y = a(x + 2)(x - 5)$.
+- **Substitute $(3, -20)$:** $-20 = a(5)(-2) = -10a$, so $a = 2$: $y = 2(x + 2)(x - 5)$.
+- **Standard form:** $2(x^2 - 3x - 10) = 2x^2 - 6x - 20$.
+- **Check:** $x = 3$: $18 - 18 - 20 = -20$ ✓; $x = -2$: $8 + 12 - 20 = 0$ ✓.
+
+**Example D (three points: a $3 \times 3$ system).** Find the quadratic function containing $(-1, 6)$, $(1, 0)$ and $(3, 10)$.
+- **Substitute each point into $y = ax^2 + bx + c$:** $a - b + c = 6$ (1), $a + b + c = 0$ (2), $9a + 3b + c = 10$ (3).
+- **Eliminate $c$ by linear combinations:** $(2) - (1)$: $2b = -6$, so $b = -3$. $(3) - (2)$: $8a + 2b = 10$, so $8a - 6 = 10$ and $a = 2$.
+- **Back-substitute:** from $(2)$, $2 - 3 + c = 0$, so $c = 1$. The equation is $y = 2x^2 - 3x + 1$.
+- **Check all three points:** $x = -1$: $2 + 3 + 1 = 6$ ✓; $x = 1$: $2 - 3 + 1 = 0$ ✓; $x = 3$: $18 - 9 + 1 = 10$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading the vertex with the wrong sign.** $y = 2(x + 1)^2 - 8$ has vertex $(-1, -8)$. Ask "what $x$ makes the square zero?" — that is $h$.
+- **Forgetting to multiply by $a$ when completing the square.** In $y + 6 = 2(x^2 - 2x + \square)$, adding $1$ inside adds $2 \cdot 1 = 2$ to the right side, so $2$ (not $1$) goes on the left to balance.
+- **Writing intercept form with the intercepts' signs copied.** Intercepts $-2$ and $5$ give $(x + 2)(x - 5)$, not $(x - 2)(x + 5)$. Check by substituting an intercept: $y$ must come out $0$.
+- **Dropping $a$, or using too little information.** $y = (x + 2)(x - 5)$ is only one of infinitely many parabolas through those intercepts; the extra point fixes $a$. Two points determine a line, not a parabola: a quadratic needs three facts.
+[/box]
+
+Section 4. **Practice**
+
+Write each function in the form asked for and give the information requested; show a check.
+(a) Write $y = -3x^2 + 12x - 5$ in vertex form. Is the vertex a maximum or a minimum, and what is that value?
+(b) Write $y = 2x^2 - 2x - 24$ in intercept form. State the $x$-intercepts and the vertex.
+(c) Find the particular equation (standard form) of the quadratic function with vertex $(2, -9)$ that contains $(5, 9)$.
+(d) Find the quadratic function whose graph has $x$-intercepts $-4$ and $1$ and passes through $(-2, 12)$. Give it in standard form.
+(e) Find the quadratic function containing $(1, 4)$, $(2, 5)$ and $(4, 1)$.
+(f) A parabolic arch is $12$ m wide at ground level and $9$ m high at its center. With the origin at the left end of the base and the $x$-axis along the ground, write its equation in intercept form and in standard form.
+
+Answer Key
+
+4. (a) $y + 5 = -3(x^2 - 4x)$; add $4$ inside and $-3 \cdot 4 = -12$ on the left: $y + 5 - 12 = -3(x - 2)^2$, so $y = -3(x - 2)^2 + 7$. Since $a = -3 < 0$ the parabola opens down: **maximum value $7$**, at $x = 2$. Check: $-3(x^2 - 4x + 4) + 7 = -3x^2 + 12x - 12 + 7 = -3x^2 + 12x - 5$ ✓
+  (b) $2x^2 - 2x - 24 = 2(x^2 - x - 12) = 2(x - 4)(x + 3)$. $x$-intercepts $4$ and $-3$. Axis midway: $x = \frac{4 + (-3)}{2} = \frac{1}{2}$; $y = 2\left(\frac{1}{2} - 4\right)\left(\frac{1}{2} + 3\right) = 2(-3.5)(3.5) = -24.5$. **Vertex** $\left(\frac{1}{2}, -24.5\right)$. Check: $2(x^2 + 3x - 4x - 12) = 2x^2 - 2x - 24$ ✓
+  (c) $y = a(x - 2)^2 - 9$; at $(5, 9)$: $9 = a(9) - 9$, $18 = 9a$, $a = 2$. $y = 2(x - 2)^2 - 9 = 2x^2 - 8x + 8 - 9$. **Answer:** $y = 2x^2 - 8x - 1$. Check: $x = 5$: $50 - 40 - 1 = 9$ ✓
+  (d) $y = a(x + 4)(x - 1)$; at $(-2, 12)$: $12 = a(2)(-3) = -6a$, $a = -2$. $y = -2(x + 4)(x - 1) = -2(x^2 + 3x - 4)$. **Answer:** $y = -2x^2 - 6x + 8$. Check: $x = -2$: $-8 + 12 + 8 = 12$ ✓; $x = -4$: $-32 + 24 + 8 = 0$ ✓
+  (e) $a + b + c = 4$ (1); $4a + 2b + c = 5$ (2); $16a + 4b + c = 1$ (3). $(2) - (1)$: $3a + b = 1$. $(3) - (2)$: $12a + 2b = -4$, i.e. $6a + b = -2$. Subtracting: $3a = -3$, $a = -1$; then $b = 1 - 3(-1) = 4$; then $c = 4 - (-1) - 4 = 1$. **Answer:** $y = -x^2 + 4x + 1$. Check: $x = 1$: $-1 + 4 + 1 = 4$ ✓; $x = 2$: $-4 + 8 + 1 = 5$ ✓; $x = 4$: $-16 + 16 + 1 = 1$ ✓
+  (f) The arch meets the ground at $x = 0$ and $x = 12$, so $y = a(x - 0)(x - 12) = ax(x - 12)$. The vertex is at the center, $(6, 9)$: $9 = a(6)(-6) = -36a$, so $a = -\frac{1}{4}$. **Intercept form:** $y = -\frac{1}{4}x(x - 12)$. **Standard form:** $y = -\frac{1}{4}x^2 + 3x$. Check: $x = 6$: $-9 + 18 = 9$ ✓; $x = 12$: $-36 + 36 = 0$ ✓

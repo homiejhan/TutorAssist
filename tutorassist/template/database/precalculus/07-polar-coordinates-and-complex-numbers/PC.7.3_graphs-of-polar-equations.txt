@@ -1,0 +1,272 @@
+PC.7.3 — Graphs of Polar Equations
+Precalculus · Unit 7: Polar Coordinates and Complex Numbers · Blitzer-PC §6.4 · Larson-PWL §9.6 · Stewart-PC §8.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.7.3, map: precalculus, unit: 7, title: Graphs of Polar Equations, sources: Blitzer-PC §6.4 (pp. 745–752: point plotting; symmetry tests; limaçons; rose curves; lemniscates); Larson-PWL §9.6 (pp. 157–158: symmetry and zeros; special polar graphs); Stewart-PC §8.2 (pp. 611–615: r graphed against θ; zeros; spiral), standards: AP Precalculus 3.14 Polar Function Graphs, prereqs: PC.7.2; PC.4.6, next: PC.7.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **graph of a polar equation** is the set of all points whose polar coordinates satisfy the equation (Blitzer). When the equation has the form $r = f(\theta)$, it is a **polar function**: the input is the angle $\theta$, the output is the directed distance $r$.
+
+The **point-plotting method**: make a table of values $(r, \theta)$, plot the points on a polar grid, and join them with a smooth curve in order of increasing $\theta$.
+
+A graph is **symmetric with respect to the polar axis** (the $x$-axis) if folding along that line matches the two halves; **symmetric with respect to the line $\theta = \frac{\pi}{2}$** (the $y$-axis) likewise; **symmetric with respect to the pole** (the origin) if a half-turn about the pole leaves it unchanged.
+
+The **zeros** of $r = f(\theta)$ are the angles where $r = 0$ — where the curve passes through the pole (Stewart).
+
+Some curves have names (Blitzer): **circles**; **limaçons** (French for snail), with the heart-shaped **cardioid** as a special case; **rose curves**, whose loops are **petals**; propeller-shaped **lemniscates**; and **spirals** (Stewart). Their equations and shape rules are in the Key idea box.
+[/box]
+
+[box: Key idea]
+Read $r = f(\theta)$ as a function first. Sketching $r$ against $\theta$ on ordinary $\theta r$-axes (Stewart's method) shows at a glance where $r$ is large, where it is $0$, and where it is negative. Then transfer it to the polar grid: as $\theta$ sweeps counterclockwise, $|r|$ is the distance from the pole, and a negative $r$ is drawn on the opposite ray.
+
+**Tests for symmetry in polar coordinates** (Blitzer):
+- **Polar axis:** replace $\theta$ with $-\theta$.
+- **Line $\theta = \frac{\pi}{2}$:** replace $(r, \theta)$ with $(-r, -\theta)$. Stewart's equivalent test: replace $\theta$ with $\pi - \theta$.
+- **Pole:** replace $r$ with $-r$.
+If an equivalent equation results, the graph has that symmetry. If a test fails, the graph **may or may not** have that symmetry — try the other form of the test or look at the graph.
+
+**Graphing a polar equation:**
+(1) Test for symmetry.
+(2) Find the zeros (where the curve meets the pole) and the angles where $|r|$ is largest (the farthest points, petal tips).
+(3) Make a table of $(r, \theta)$ over one period — or over half of it when a symmetry lets you reflect the rest.
+(4) Plot the points in order of increasing $\theta$, join them smoothly, and complete the graph with the symmetry.
+
+**The named curves and their shape rules:**
+- **Circles:** $r = a$ (center the pole, radius $|a|$); $r = a\cos\theta$ and $r = a\sin\theta$ (through the pole, diameter $|a|$).
+- **Limaçons:** $r = a \pm b\sin\theta$ and $r = a \pm b\cos\theta$, $a > 0$, $b > 0$. The ratio $\frac{a}{b}$ sets the shape: $\frac{a}{b} < 1$ inner loop; $\frac{a}{b} = 1$ cardioid; $1 < \frac{a}{b} < 2$ dimpled, no inner loop; $\frac{a}{b} \ge 2$ no dimple and no inner loop. The farthest point is $a + b$ from the pole.
+- **Rose curves:** $r = a\sin n\theta$ and $r = a\cos n\theta$, $a \ne 0$, $n \ge 2$ an integer. If $n$ is even the rose has $2n$ petals; if $n$ is odd it has $n$ petals. Each petal has length $|a|$; the tips are where $r = \pm a$.
+- **Lemniscates:** $r^2 = a^2\sin 2\theta$ and $r^2 = a^2\cos 2\theta$, $a \ne 0$. There is a graph only where $\sin 2\theta \ge 0$ (or $\cos 2\theta \ge 0$), since $r^2$ cannot be negative. The $\sin 2\theta$ form is symmetric with respect to the pole; the $\cos 2\theta$ form with respect to the polar axis, the line $\theta = \frac{\pi}{2}$ and the pole.
+- **Spirals:** $r = a\theta$, $\theta \ge 0$ — each full turn moves $2\pi|a|$ farther from the pole.
+[/box]
+
+The gallery below shows one of each kind, drawn on polar grids (circles every unit, rays every $30°$).
+
+[graph]
+x: -2 to 2
+y: -1 to 3
+size: 1.2in
+grid: polar
+numbers: off
+xlabel: none
+ylabel: none
+title: Circle r = 2sin θ
+polar r = 2sin(theta) for 0 <= theta <= pi
+[/graph]
+
+[graph]
+x: -1 to 2.5
+y: -1.75 to 1.75
+size: 1.2in
+grid: polar
+numbers: off
+xlabel: none
+ylabel: none
+title: Cardioid r = 1 + cos θ
+polar r = 1 + cos(theta)
+[/graph]
+
+[graph]
+x: -2.25 to 2.25
+y: -0.75 to 3.5
+size: 1.2in
+grid: polar
+numbers: off
+xlabel: none
+ylabel: none
+title: Inner loop r = 1 + 2sin θ
+polar r = 1 + 2sin(theta)
+[/graph]
+
+[graph]
+x: -3 to 3
+y: -1.25 to 4
+size: 1.2in
+grid: polar
+numbers: off
+xlabel: none
+ylabel: none
+title: Dimpled r = 2 + 1.5sin θ
+polar r = 2 + 1.5sin(theta)
+[/graph]
+
+[graph]
+x: -2.25 to 2.25
+y: -2.25 to 2.25
+size: 1.2in
+grid: polar
+numbers: off
+xlabel: none
+ylabel: none
+title: 3-petal rose r = 2cos 3θ
+polar r = 2cos(3theta) for 0 <= theta <= pi
+[/graph]
+
+[graph]
+x: -2.25 to 2.25
+y: -2.25 to 2.25
+size: 1.2in
+grid: polar
+numbers: off
+xlabel: none
+ylabel: none
+title: 4-petal rose r = 2sin 2θ
+polar r = 2sin(2theta)
+[/graph]
+
+[graph]
+x: -2.25 to 2.25
+y: -2.25 to 2.25
+size: 1.2in
+grid: polar
+numbers: off
+xlabel: none
+ylabel: none
+title: Lemniscate r² = 4sin 2θ
+polar r = 2sqrt(sin(2theta))
+[/graph]
+
+[graph]
+x: -3.5 to 3.5
+y: -3.5 to 3.5
+size: 1.2in
+grid: polar
+numbers: off
+xlabel: none
+ylabel: none
+title: Spiral r = θ/4
+polar r = theta/4 for 0 <= theta <= 4pi
+[/graph]
+
+[box gray: Connections]
+Builds on PC.7.2 Converting Equations Between Polar and Rectangular Form (a conversion identifies a circle exactly) and PC.4.6 Sinusoidal Transformations (each $r = a + b\sin\theta$ or $r = a\cos n\theta$ is a sinusoid in $\theta$). Leads to PC.7.4 Rates of Change in Polar Functions, PC.9.7 Polar Equations of Conics, and CA.9.7 Area of a Polar Region.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (symmetry and a table: a cardioid).** Graph $r = 3 - 3\sin\theta$.
+- **Polar axis test:** $r = 3 - 3\sin(-\theta) = 3 + 3\sin\theta$ — not equivalent; the test fails.
+- **Line $\theta = \frac{\pi}{2}$:** Blitzer's test gives $-r = 3 + 3\sin\theta$ — fails. Stewart's test: $3 - 3\sin(\pi - \theta) = 3 - 3\sin\theta$ ✓, so the graph **is** symmetric about the $y$-axis.
+- **Pole test:** $-r = 3 - 3\sin\theta$ — fails.
+- **Table for the right half,** $-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}$:
+
+| $\theta$ | $-\frac{\pi}{2}$ | $-\frac{\pi}{3}$ | $-\frac{\pi}{6}$ | $0$ | $\frac{\pi}{6}$ | $\frac{\pi}{3}$ | $\frac{\pi}{2}$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| $r$ | $6$ | $5.60$ | $4.5$ | $3$ | $1.5$ | $0.40$ | $0$ |
+
+- **Plot and reflect:** $r$ shrinks from $6$ (straight down) to $0$ (at the pole, $\theta = \frac{\pi}{2}$); reflect across the $y$-axis. Since $\frac{a}{b} = \frac{3}{3} = 1$, it is a **cardioid** with its point at the pole.
+
+[graph]
+x: -4.5 to 4.5
+y: -6.5 to 1.5
+size: small
+grid: polar
+polar r = 3 - 3sin(theta)
+[/graph]
+- **Check:** $\theta = \frac{5\pi}{6}$ should mirror $\theta = \frac{\pi}{6}$: $r = 3 - 3 \cdot \frac{1}{2} = 1.5$ ✓, the point $(-1.30, 0.75)$ opposite $(1.30, 0.75)$.
+
+**Example B (reading $r$ as a function of $\theta$: an inner loop).** Use the graph of $r = 2 - 4\cos\theta$ against $\theta$ to sketch the polar graph.
+
+[graph]
+x: 0 to 2pi
+y: -3 to 7
+size: small
+xlabel: θ
+ylabel: r
+y = 2 - 4cos(x)
+point (pi/3, 0)
+point (5pi/3, 0)
+[/graph]
+
+[graph]
+x: -7 to 1.5
+y: -4 to 4
+size: small
+grid: polar
+polar r = 2 - 4cos(theta)
+point (-2, 0)
+[/graph]
+- **Symmetry:** $\cos(-\theta) = \cos\theta$, so the graph is symmetric about the polar axis.
+- **Zeros:** $2 - 4\cos\theta = 0$ gives $\cos\theta = \frac{1}{2}$: $\theta = \frac{\pi}{3}$ and $\frac{5\pi}{3}$ — the curve passes through the pole twice.
+- **Negative $r$:** on $0 \le \theta < \frac{\pi}{3}$ (and $\frac{5\pi}{3} < \theta \le 2\pi$), $r$ runs between $-2$ and $0$. Those points lie on the rays opposite small angles, on the left: the **inner loop**, reaching $(-2, 0)$.
+- **Positive $r$:** on $\frac{\pi}{3} < \theta < \frac{5\pi}{3}$, $r$ climbs to $6$ at $\theta = \pi$ and falls back: the outer loop, farthest at $(-6, 0)$.
+- **Name it:** $\frac{a}{b} = \frac{2}{4} = \frac{1}{2} < 1$ — a limaçon with an inner loop.
+- **Check:** $\theta = \frac{\pi}{2}$ gives $r = 2$, the point $(0, 2)$, on both pictures ✓.
+
+**Example C (a rose curve).** Graph $r = 5\sin 3\theta$: number of petals, their length, and where the tips point.
+- **Symmetry:** Blitzer's $\theta = \frac{\pi}{2}$ test: $-r = 5\sin(-3\theta) = -5\sin 3\theta$, so $r = 5\sin 3\theta$ ✓ — symmetric about the $y$-axis.
+- **Petals:** $n = 3$ is odd, so $3$ petals, each of length $|a| = 5$.
+- **Tips:** $|r| = 5$ when $\sin 3\theta = \pm 1$: $3\theta = \frac{\pi}{2} + k\pi$, so $\theta = \frac{\pi}{6}, \frac{\pi}{2}, \frac{5\pi}{6}$. At $\frac{\pi}{2}$, $r = 5\sin\frac{3\pi}{2} = -5$, so that tip points the opposite way, toward $\frac{3\pi}{2}$. **Tips point toward $\frac{\pi}{6}$, $\frac{5\pi}{6}$ and $\frac{3\pi}{2}$.**
+- **Zeros:** $\sin 3\theta = 0$ at $\theta = 0, \frac{\pi}{3}, \frac{2\pi}{3}, \pi$ — each petal starts and ends at the pole. For odd $n$ the whole rose is traced once as $\theta$ runs from $0$ to $\pi$.
+
+[graph]
+x: -5.5 to 5.5
+y: -5.5 to 3.5
+size: small
+grid: polar
+polar r = 5sin(3theta) for 0 <= theta <= pi
+[/graph]
+- **Check:** the tip at $\theta = \frac{\pi}{6}$ is $(5\cos 30°, 5\sin 30°) \approx (4.33, 2.5)$, at distance $5$ ✓.
+
+**Example D (a lemniscate).** Graph $r^2 = 9\cos 2\theta$.
+- **Symmetry:** $\cos(-2\theta) = \cos 2\theta$ and $(-r)^2 = r^2$, so all three tests pass: polar axis, line $\theta = \frac{\pi}{2}$ and pole.
+- **Where the graph exists:** $r^2 \ge 0$ needs $\cos 2\theta \ge 0$, i.e. $-\frac{\pi}{4} \le \theta \le \frac{\pi}{4}$ (and the opposite angles). No points lie strictly between $\theta = \frac{\pi}{4}$ and $\frac{3\pi}{4}$.
+- **Table** ($r = \pm 3\sqrt{\cos 2\theta}$): $\theta = 0, \frac{\pi}{12}, \frac{\pi}{8}, \frac{\pi}{6}, \frac{\pi}{4}$ give $r = \pm 3, \pm 2.79, \pm 2.52, \pm 2.12, 0$.
+- **Complete it:** plot $r \ge 0$, reflect across the polar axis for the right loop, then use the pole symmetry for the left loop. The farthest points are $(\pm 3, 0)$; the curve crosses itself at the pole.
+
+[graph]
+x: -3.5 to 3.5
+y: -2 to 2
+size: small
+grid: polar
+polar r = 3sqrt(cos(2theta))
+[/graph]
+- **Check:** $(3, 0)$ in rectangular form: $r^2 = 9$ and $9\cos 0 = 9$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Plotting a negative $r$ at its own angle.** For $r = 2 - 4\cos\theta$ at $\theta = 0$, $r = -2$: the point is $(-2, 0)$ on the left, not the right. Every negative $r$ goes on the opposite ray — that is how inner loops and the extra petals of a rose appear.
+- **Deciding "no symmetry" from one failed test.** $r = 3 - 3\sin\theta$ fails $(-r, -\theta)$ but is symmetric about the $y$-axis. A failed test means "maybe"; try $\theta \to \pi - \theta$ or look at the finished graph.
+- **Miscounting rose petals, or stopping too soon.** $r = 3\cos 2\theta$ has $4$ petals, not $2$: an even $n$ gives $2n$ and needs $0 \le \theta \le 2\pi$. An odd $n$ gives $n$, all traced by $\theta = \pi$.
+- **Reading the limaçon ratio upside down.** It is $\frac{a}{b}$ with $a$ the constant: $r = 2 + 5\cos\theta$ has $\frac{2}{5} < 1$, an inner loop.
+[/box]
+
+Section 4. **Practice**
+
+Use exact values where they exist; round table values to two decimal places.
+(a) Apply the three symmetry tests (Blitzer's form) to (i) $r = 5 - 2\cos\theta$ and (ii) $r^2 = 16\sin 2\theta$. State which symmetries the tests prove.
+(b) Name each graph, with its type of limaçon or number of petals: (i) $r = 4 + 4\sin\theta$ (ii) $r = 3 + 5\cos\theta$ (iii) $r = 5 + 3\sin\theta$ (iv) $r = 7 - 2\cos\theta$ (v) $r = 3\cos 4\theta$ (vi) $r = 6\sin 5\theta$ (vii) $r^2 = 25\sin 2\theta$ (viii) $r = -6\cos\theta$
+(c) Make a table for $r = 3 + 2\cos\theta$ at $\theta = 0, \frac{\pi}{6}, \frac{\pi}{3}, \frac{\pi}{2}, \frac{2\pi}{3}, \frac{5\pi}{6}, \pi$, then use symmetry to graph it. Name the curve.
+(d) For $r = 2\sin 4\theta$, give the number of petals, their length, and the angles in $[0, 2\pi)$ where $r = 2$.
+(e) For $r^2 = 16\sin 2\theta$: in which quadrants does the graph lie, and what are the polar coordinates (with $r > 0$) of the points farthest from the pole?
+(f) For the spiral $r = \theta$, $\theta \ge 0$, find the rectangular coordinates of the points at $\theta = \frac{\pi}{2}$, $\pi$, $2\pi$ and $4\pi$. How far apart are the crossings of the positive $x$-axis at $\theta = 2\pi$ and $\theta = 4\pi$?
+(g) The graph shows $r = 2 + 4\sin\theta$ against $\theta$. (i) On which interval is $r < 0$? (ii) Where is the polar graph farthest from the pole, and how far? (iii) Name the polar curve.
+
+[graph]
+x: 0 to 2pi
+y: -3 to 7
+size: 1.4in
+xlabel: θ
+ylabel: r
+y = 2 + 4sin(x)
+[/graph]
+(h) A cardioid microphone picks up sound with sensitivity $r = 3 + 3\cos\theta$, where $\theta$ is the direction of the sound ($\theta = 0$ is straight ahead). (i) In which direction is it most sensitive, and in which is it deaf? (ii) Compare its sensitivity to sound from the side ($\theta = \frac{\pi}{2}$) with sound from straight ahead.
+
+Answer Key
+
+4. (a) (i) $\theta \to -\theta$: $r = 5 - 2\cos(-\theta) = 5 - 2\cos\theta$ ✓. $(r, \theta) \to (-r, -\theta)$: $-r = 5 - 2\cos\theta$ ✗. $r \to -r$: $-r = 5 - 2\cos\theta$ ✗. **Proved:** symmetric about the polar axis. (ii) $\theta \to -\theta$: $r^2 = -16\sin 2\theta$ ✗. $(-r, -\theta)$: $r^2 = -16\sin 2\theta$ ✗. $r \to -r$: $(-r)^2 = 16\sin 2\theta$ ✓. **Proved:** symmetric about the pole.
+  (b) (i) $\frac{a}{b} = 1$: cardioid. (ii) $\frac{3}{5} < 1$: limaçon with an inner loop. (iii) $1 < \frac{5}{3} < 2$: dimpled limaçon. (iv) $\frac{7}{2} \ge 2$: limaçon with no dimple and no inner loop. (v) $n = 4$ even: rose with $8$ petals. (vi) $n = 5$ odd: rose with $5$ petals. (vii) lemniscate. (viii) circle through the pole, center $(-3, 0)$, radius $3$ (since $r^2 = -6r\cos\theta$ gives $(x + 3)^2 + y^2 = 9$).
+  (c) Values: $5$, $3 + \sqrt{3} \approx 4.73$, $4$, $3$, $2$, $3 - \sqrt{3} \approx 1.27$, $1$. The equation is unchanged by $\theta \to -\theta$, so reflect the upper half across the polar axis. Farthest point $(5, 0)$, nearest $(1, \pi)$. Since $1 < \frac{3}{2} < 2$: **a dimpled limaçon**.
+[graph]
+x: -2 to 5.5
+y: -3.75 to 3.75
+size: 1.4in
+grid: polar
+polar r = 3 + 2cos(theta)
+[/graph]
+  (d) $n = 4$ is even: $8$ petals of length $2$. $r = 2$ when $\sin 4\theta = 1$: $4\theta = \frac{\pi}{2} + 2k\pi$, so $\theta = \frac{\pi}{8} + \frac{k\pi}{2}$. **Answer:** $\theta = \frac{\pi}{8}, \frac{5\pi}{8}, \frac{9\pi}{8}, \frac{13\pi}{8}$. (The other four tips come from $r = -2$ at $\frac{3\pi}{8}, \frac{7\pi}{8}, \frac{11\pi}{8}, \frac{15\pi}{8}$.)
+  (e) $r^2 \ge 0$ needs $\sin 2\theta \ge 0$: $0 \le \theta \le \frac{\pi}{2}$ or $\pi \le \theta \le \frac{3\pi}{2}$ — **quadrants I and III**. $r^2$ is largest, $16$, when $\sin 2\theta = 1$: $\theta = \frac{\pi}{4}$ or $\frac{5\pi}{4}$. **Answer:** $\left(4, \frac{\pi}{4}\right)$ and $\left(4, \frac{5\pi}{4}\right)$.
+  (f) $x = \theta\cos\theta$, $y = \theta\sin\theta$: $\left(0, \frac{\pi}{2}\right)$, $(-\pi, 0)$, $(2\pi, 0)$, $(4\pi, 0)$. The crossings are $4\pi - 2\pi = 2\pi \approx 6.28$ apart — one full turn adds $2\pi$ to $r$.
+  (g) (i) $2 + 4\sin\theta < 0$ when $\sin\theta < -\frac{1}{2}$: $\frac{7\pi}{6} < \theta < \frac{11\pi}{6}$ (where the curve dips below the $\theta$-axis). (ii) $r$ runs from $-2$ to $6$, so the largest $|r|$ is $6$, at $\theta = \frac{\pi}{2}$: the point $(0, 6)$, $6$ units from the pole. (iii) $\frac{a}{b} = \frac{2}{4} < 1$: a limaçon with an inner loop.
+  (h) (i) $r$ is largest, $6$, when $\cos\theta = 1$: straight ahead, $\theta = 0$. $r = 0$ when $\cos\theta = -1$: deaf to sound from directly behind, $\theta = \pi$. (ii) $r\left(\frac{\pi}{2}\right) = 3$, half of the $6$ straight ahead.

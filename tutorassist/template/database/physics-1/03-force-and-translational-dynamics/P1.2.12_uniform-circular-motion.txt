@@ -1,0 +1,119 @@
+P1.2.12 — Uniform Circular Motion
+AP Physics 1 · Unit 3: Force and Translational Dynamics · no textbook section (AP CED 2.9)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.2.12, map: physics-1, unit: 3, title: Uniform Circular Motion, sources: none uploaded; CED 2.9, standards: AP Physics 1 CED 2.9 Circular Motion, prereqs: P1.2.5; PA.12.4, next: P1.2.13, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Uniform circular motion** is motion around a circle at constant speed. \\
+The **period** $T$ is the time for one full revolution, in seconds. The **frequency** $f = 1/T$ is the number of revolutions per second, in hertz (Hz). \\
+In one period the object travels one circumference, so its **speed** is $v = 2\pi r / T$. \\
+**Centripetal acceleration** $a_c = v^2/r$ is an acceleration directed toward the center of the circle. It changes the *direction* of the velocity, not its size. \\
+The **net inward (centripetal) force** is the net force toward the center that circular motion requires, $\Sigma F_{\text{in}} = mv^2/r$. It is not a new kind of force: tension, gravity, a normal force or friction supplies it. \\
+**Tangential acceleration** is the part of an acceleration along the velocity, which changes the speed. In *uniform* circular motion it is zero.
+[/box]
+
+[box: Key idea]
+Velocity is a vector. Around a circle its direction keeps turning toward the center, so even at constant speed the velocity changes — the object accelerates, and the acceleration points to the center:
+$$a_c = \frac{v^2}{r} \qquad\qquad v = \frac{2\pi r}{T}$$
+By Newton's second law, that acceleration needs a net force toward the center:
+$$\Sigma F_{\text{toward center}} = \frac{mv^2}{r}$$
+(1) Draw the free-body diagram with real forces only — tension, gravity, normal force, friction.
+(2) Choose $+$ toward the center of the circle.
+(3) Write $\Sigma F_{\text{in}} = mv^2/r$. Perpendicular to the plane of the circle, $\Sigma F = 0$.
+(4) If a period or frequency is given, find $v = 2\pi r / T$ first (or use $a_c = 4\pi^2 r / T^2$).
+At a fixed radius, $a_c \propto v^2$: doubling the speed takes four times the inward force. At a fixed speed, $a_c \propto 1/r$: a tighter circle takes more.
+[/box]
+
+[box gold: There is no centrifugal force]
+In the ground's (inertial) frame nothing pushes a turning passenger outward. Her body tends to keep going straight (first law), and the car door pushes her *inward* to make her turn. If the inward force disappears, an object leaves along the tangent — straight ahead — not outward along a radius.
+[/box]
+
+[box gray: Connections]
+Builds on P1.2.5 Newton's Second Law and PA.12.4 Circles and Circumference ($C = 2\pi r$).
+Leads to P1.2.13 Circular Motion Applications (curves, loops and orbits), P1.5.2 Connecting Linear and Rotational Motion ($v = r\omega$) and P1.6.6 Motion of Orbiting Satellites.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (from the period to the force).** A $0.40$ kg puck on a frictionless table is tied to a string and moves in a horizontal circle of radius $0.60$ m, making one revolution every $1.2$ s. Find its speed, its acceleration, and the tension in the string.
+
+[diagram]
+size: 1.6in
+title: Top view
+circle path O radius 2
+object B on path at 90
+velocity on B length 1.2 label $\vec v$
+force on B toward center length 1 label $F_T$ [red]
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.4in
+title: Side view
+dot B at (0, 0) [nolabel]
+force on B left length 0.94 label $F_T$
+force on B up length 0.56 label $F_N$
+force on B down length 0.56 label $F_g$
+text (-0.5, -0.22) toward center
+[/diagram]
+
+- **Speed:** $v = \dfrac{2\pi r}{T} = \dfrac{2\pi(0.60)}{1.2} = 3.14$ m/s.
+- **Acceleration:** $a_c = \dfrac{v^2}{r} = \dfrac{(3.14)^2}{0.60} = 16.4$ m/s², toward the center.
+- **Forces:** vertically $F_N = mg$; horizontally the string is the only force, so it supplies the whole inward force: $F_T = ma_c = (0.40)(16.45) = 6.58$ N.
+- **Check:** $a_c = \dfrac{4\pi^2 r}{T^2} = \dfrac{4\pi^2(0.60)}{(1.2)^2} = 16.4$ m/s² ✓. The velocity in the top view is tangent and the force points to the center — perpendicular, so the speed stays constant ✓.
+
+**Example B (the fastest safe speed).** A $1.2$ kg ball on a frictionless table is whirled in a horizontal circle on a $0.90$ m string that breaks at $60$ N. Find the greatest speed the ball can have.
+- **Set up:** the tension is the inward force: $F_T = \dfrac{mv^2}{r}$, so $v = \sqrt{\dfrac{F_T r}{m}}$.
+- **Solve:** $v_{\max} = \sqrt{\dfrac{(60)(0.90)}{1.2}} = \sqrt{45} = 6.71$ m/s.
+- **Check:** $\dfrac{(1.2)(6.71)^2}{0.90} = 60$ N ✓; units $\sqrt{\text{N}\cdot\text{m}/\text{kg}} = \sqrt{\text{m}^2/\text{s}^2} = \text{m/s}$ ✓.
+
+**Example C (when the string breaks).** The puck in Example A is at the top of its circle (top view), moving to the left, when the string breaks. Describe its path afterward.
+
+[diagram]
+size: 1.6in
+circle path O radius 2
+object B on path at 90
+velocity on B length 1.2 label $\vec v$
+point T (-3.2, 2) [hidden]
+segment B T [dashed]
+[/diagram]
+
+- **Forces after the break:** only $F_g$ and $F_N$, which balance; no horizontal force acts.
+- **First law:** with zero net force the velocity stays constant — $3.14$ m/s to the left, the velocity it had at that instant.
+- **Answer:** the puck slides in a straight line along the tangent (dashed), at constant speed — not outward along the radius, and not along a curve.
+- **Check:** the inward force was what bent the path; take it away and the path straightens ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Thinking constant speed means no acceleration.** In a circle the direction of the velocity changes, so $a_c = v^2/r \neq 0$.
+- **Adding a "centripetal force" to the diagram.** The net inward force is the result of real forces (tension, gravity, normal force, friction), not an extra arrow.
+- **Drawing an outward "centrifugal force."** In an inertial frame there is none; the outward "feeling" is your own inertia.
+- **Using the diameter for $r$, or forgetting to square $v$.** $a_c = v^2/r$ with $r$ the radius.
+- **Sending a released object outward.** It leaves along the tangent, in the direction of its velocity at that instant.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8$ m/s². Tables are frictionless unless stated otherwise.
+(a) A runner goes around a circular track of radius $50$ m at a constant $6.0$ m/s. Find her centripetal acceleration.
+(b) The tip of a fan blade is $0.25$ m from the axle and makes $4.0$ revolutions per second. Find the period, the speed of the tip and its acceleration.
+(c) A $0.25$ kg puck moves in a circle of radius $1.2$ m at $3.0$ m/s, held by a horizontal string. Find the tension.
+(d) A $30$ kg child rides a merry-go-round $2.0$ m from its center; the ride turns once every $4.0$ s. Find the child's speed and the net inward force on her. What real force could supply it?
+(e) An object moves in a circle at constant speed. By what factor does the required inward force change if the speed doubles at the same radius? If instead the radius is halved at the same speed?
+(f) A $0.10$ kg ball on a $0.50$ m horizontal string moves in a circle with a tension of $2.0$ N. Find its speed and its period.
+(g) A passenger in a car turning left feels pressed against the right door. Her friend says a centrifugal force pushes her outward. Evaluate the claim. Justify your answer.
+(h) A $1000$ kg car drives around a circular track at a constant $15$ m/s; the net inward force on it is $4500$ N. Find the radius of the track.
+
+Answer Key
+
+4. (a) $a_c = \dfrac{v^2}{r} = \dfrac{6.0^2}{50} = 0.720$ m/s², toward the center.
+  (b) $T = \dfrac{1}{f} = \dfrac{1}{4.0} = 0.25$ s. $v = \dfrac{2\pi(0.25)}{0.25} = 6.28$ m/s. $a_c = \dfrac{6.28^2}{0.25} = 158$ m/s².
+  (c) $F_T = \dfrac{mv^2}{r} = \dfrac{(0.25)(3.0)^2}{1.2} = 1.88$ N.
+  (d) $v = \dfrac{2\pi(2.0)}{4.0} = 3.14$ m/s and $\Sigma F_{\text{in}} = \dfrac{(30)(3.14)^2}{2.0} = 148$ N. It comes from a real horizontal force: the pull of the handle she holds, or static friction from the platform on her feet.
+  (e) $\Sigma F_{\text{in}} = mv^2/r$. Doubling $v$: $2^2 = 4$ times the force. Halving $r$: $\dfrac{1}{1/2} = 2$ times the force.
+  (f) $v = \sqrt{\dfrac{F_T r}{m}} = \sqrt{\dfrac{(2.0)(0.50)}{0.10}} = \sqrt{10} = 3.16$ m/s. $T = \dfrac{2\pi r}{v} = \dfrac{2\pi(0.50)}{\sqrt{10}} = 0.993$ s.
+  (g) **Claim:** the friend is wrong; no outward force acts. **Evidence:** the door is the only thing touching her side, and it pushes on her toward the left — toward the center of the turn. **Reasoning:** by the first law her body tends to keep moving straight while the car turns left beneath her, so the door presses into her and supplies the inward force $mv^2/r$ that makes her turn. The "pressed outward" feeling is her inertia, not a force.
+  (h) $\Sigma F_{\text{in}} = \dfrac{mv^2}{r}$, so $r = \dfrac{mv^2}{\Sigma F_{\text{in}}} = \dfrac{(1000)(15)^2}{4500} = 50.0$ m.

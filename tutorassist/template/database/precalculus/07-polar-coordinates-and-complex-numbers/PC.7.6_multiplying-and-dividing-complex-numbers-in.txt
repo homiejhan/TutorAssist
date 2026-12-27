@@ -1,0 +1,108 @@
+PC.7.6 — Multiplying and Dividing Complex Numbers in Trigonometric Form
+Precalculus · Unit 7: Polar Coordinates and Complex Numbers · Larson-PWL §6.5 · Blitzer-PC §6.5 · Stewart-PC §8.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.7.6, map: precalculus, unit: 7, title: Multiplying and Dividing Complex Numbers in Trigonometric Form, sources: Larson-PWL §6.5 (p. 104: multiplication and division); Blitzer-PC §6.5 (pp. 761–762: products and quotients in polar form); Stewart-PC §8.3 (pp. 621–622: multiplication and division formulas with proof), standards: —, prereqs: PC.7.5; PC.5.5, next: PC.7.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A complex number in **trigonometric form** is $z = r(\cos\theta + i\sin\theta)$, with **modulus** $r = |z| \ge 0$ and **argument** $\theta$ (PC.7.5).
+
+**cis notation** is a common shorthand (not used by the three textbooks): $\operatorname{cis}\theta$ means $\cos\theta + i\sin\theta$, so $z = r\operatorname{cis}\theta$.
+
+A **rotation** about the origin by an angle $\varphi$ turns every point through $\varphi$ — counterclockwise if $\varphi > 0$ — keeping its distance from the origin.
+
+A **dilation** from the origin by a factor $s > 0$ multiplies every point's distance from the origin by $s$, keeping its direction (a stretch if $s > 1$, a shrink if $s < 1$).
+[/box]
+
+[box: Key idea]
+In rectangular form, multiplying means FOIL and dividing means multiplying by the conjugate. In trigonometric form both become one line, because the sum and difference formulas (PC.5.5) do the work. FOIL the trigonometric forms and group the real and imaginary parts:
+$$(\cos\theta_1 + i\sin\theta_1)(\cos\theta_2 + i\sin\theta_2) = (\cos\theta_1\cos\theta_2 - \sin\theta_1\sin\theta_2) + i(\sin\theta_1\cos\theta_2 + \cos\theta_1\sin\theta_2)$$
+The two groups are exactly $\cos(\theta_1 + \theta_2)$ and $\sin(\theta_1 + \theta_2)$.
+
+**Product and quotient in trigonometric form** (Blitzer; Stewart). Let $z_1 = r_1(\cos\theta_1 + i\sin\theta_1)$ and $z_2 = r_2(\cos\theta_2 + i\sin\theta_2)$. Then
+$$z_1 z_2 = r_1 r_2\left[\cos(\theta_1 + \theta_2) + i\sin(\theta_1 + \theta_2)\right]$$
+$$\frac{z_1}{z_2} = \frac{r_1}{r_2}\left[\cos(\theta_1 - \theta_2) + i\sin(\theta_1 - \theta_2)\right], \quad z_2 \ne 0$$
+**To multiply two complex numbers, multiply moduli and add arguments. To divide, divide moduli and subtract arguments.**
+
+**The procedure:**
+(1) Write each number in trigonometric form (PC.7.5) if it is not already.
+(2) Multiply (or divide) the moduli; add (or subtract, first minus second) the arguments.
+(3) Bring the argument into $[0, 2\pi)$ or $[0°, 360°)$ by adding or subtracting a full turn.
+(4) If rectangular form is asked for, evaluate the cosine and sine and distribute.
+
+**What multiplication does to the picture.** Multiplying $z$ by $w = s(\cos\varphi + i\sin\varphi)$ multiplies $|z|$ by $s$ and adds $\varphi$ to the argument: it **rotates** $z$ by $\varphi$ about the origin and **dilates** it by the factor $s$. Dividing by $w$ undoes it — rotate by $-\varphi$ and dilate by $\frac{1}{s}$. For example, multiplying by $i = \cos 90° + i\sin 90°$ is a quarter-turn counterclockwise.
+[/box]
+
+[box gold: Arguments add — they do not multiply]
+In $z_1 z_2$ the moduli multiply but the angles add: $3\operatorname{cis}20° \cdot 2\operatorname{cis}40° = 6\operatorname{cis}60°$, not $6\operatorname{cis}800°$. In $\frac{z_1}{z_2}$ subtract in order, $\theta_1 - \theta_2$; a negative result is fine — add $360°$ (or $2\pi$) to report it in the usual range.
+[/box]
+
+[box gray: Connections]
+Builds on PC.7.5 Complex Numbers in Trigonometric Form and PC.5.5 Sum and Difference Formulas (which prove the product rule). Leads to PC.7.7 De Moivre's Theorem and Powers of Complex Numbers (multiply $z$ by itself $n$ times) and PC.7.8 nth Roots of Complex Numbers.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a product in degrees).** Find $z_1 z_2$ for $z_1 = 3(\cos 65° + i\sin 65°)$ and $z_2 = 4(\cos 85° + i\sin 85°)$, in trigonometric and rectangular form.
+- **Multiply moduli, add arguments:** $z_1 z_2 = (3 \cdot 4)[\cos(65° + 85°) + i\sin(65° + 85°)] = 12(\cos 150° + i\sin 150°)$.
+- **Rectangular form:** $12\left(-\frac{\sqrt{3}}{2} + \frac{1}{2}i\right) = -6\sqrt{3} + 6i$.
+- **Check:** in rectangular form $z_1 \approx 1.268 + 2.719i$ and $z_2 \approx 0.349 + 3.985i$; FOIL gives $z_1 z_2 \approx -10.392 + 6.000i$, and $-6\sqrt{3} \approx -10.392$ ✓.
+
+**Example B (a quotient in radians).** Find $\dfrac{z_1}{z_2}$ for $z_1 = 15\left(\cos\frac{7\pi}{6} + i\sin\frac{7\pi}{6}\right)$ and $z_2 = 5\left(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\right)$.
+- **Divide moduli, subtract arguments:** $\frac{15}{5} = 3$ and $\frac{7\pi}{6} - \frac{\pi}{3} = \frac{7\pi}{6} - \frac{2\pi}{6} = \frac{5\pi}{6}$.
+- **Answer:** $\dfrac{z_1}{z_2} = 3\left(\cos\frac{5\pi}{6} + i\sin\frac{5\pi}{6}\right) = -\frac{3\sqrt{3}}{2} + \frac{3}{2}i$.
+- **Check:** multiply back — $3\operatorname{cis}\frac{5\pi}{6} \cdot 5\operatorname{cis}\frac{\pi}{3} = 15\operatorname{cis}\left(\frac{5\pi}{6} + \frac{2\pi}{6}\right) = 15\operatorname{cis}\frac{7\pi}{6} = z_1$ ✓.
+
+**Example C (start from rectangular form).** Let $z = 1 + \sqrt{3}\,i$ and $w = -2 + 2i$. Find $zw$ and $\dfrac{z}{w}$ in trigonometric form.
+- **Trigonometric forms:** $|z| = \sqrt{1 + 3} = 2$ with $\theta = \frac{\pi}{3}$ (quadrant I); $|w| = \sqrt{8} = 2\sqrt{2}$ with $\theta = \frac{3\pi}{4}$ (quadrant II).
+- **Product:** $zw = 2 \cdot 2\sqrt{2}\operatorname{cis}\left(\frac{\pi}{3} + \frac{3\pi}{4}\right) = 4\sqrt{2}\left(\cos\frac{13\pi}{12} + i\sin\frac{13\pi}{12}\right)$.
+- **Quotient:** $\frac{2}{2\sqrt{2}} = \frac{\sqrt{2}}{2}$ and $\frac{\pi}{3} - \frac{3\pi}{4} = -\frac{5\pi}{12}$; add $2\pi$: $\dfrac{z}{w} = \frac{\sqrt{2}}{2}\left(\cos\frac{19\pi}{12} + i\sin\frac{19\pi}{12}\right)$.
+- **Check:** FOIL gives $zw = -2 + 2i - 2\sqrt{3}\,i + 2\sqrt{3}\,i^2 = (-2 - 2\sqrt{3}) + (2 - 2\sqrt{3})i \approx -5.464 - 1.464i$, and $4\sqrt{2}\cos 195° \approx -5.464$, $4\sqrt{2}\sin 195° \approx -1.464$ ✓.
+
+**Example D (rotation and dilation).** Describe what multiplying by $w = 2(\cos 90° + i\sin 90°)$ does to $z = 3 + i$, and find $wz$.
+
+[graph]
+x: -3 to 4
+y: -1 to 7
+size: small
+xlabel: Re
+ylabel: Im
+vector (0, 0) to (3, 1) [navy, label: $z$]
+vector (0, 0) to (-2, 6) [red, label: $wz$]
+[/graph]
+- **Read $w$:** modulus $2$, argument $90°$ — so $wz$ is $z$ turned $90°$ counterclockwise and twice as far from the origin.
+- **Compute:** $w = 2i$, so $wz = 2i(3 + i) = 6i + 2i^2 = -2 + 6i$.
+- **Check:** $|z| = \sqrt{10}$ and $|wz| = \sqrt{4 + 36} = \sqrt{40} = 2\sqrt{10}$ ✓; the dot product of $\langle 3, 1 \rangle$ and $\langle -2, 6 \rangle$ is $-6 + 6 = 0$, so the arrows are perpendicular ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Multiplying the arguments.** Products add the angles: $\theta_1 + \theta_2$. Only the moduli multiply.
+- **Subtracting in the wrong order.** $\frac{z_1}{z_2}$ uses $\theta_1 - \theta_2$. Using $\theta_2 - \theta_1$ with $\frac{r_1}{r_2}$ gives the conjugate of the right answer — its reflection across the real axis.
+- **Using the rules on rectangular numbers.** $\frac{1 + \sqrt{3}\,i}{-2 + 2i}$ cannot be done by "dividing moduli" until both numbers are rewritten in trigonometric form with the correct quadrants.
+- **Leaving a modulus negative or an argument out of range.** $-5\operatorname{cis}20°$ and $5\operatorname{cis}(-30°)$ are not finished; write $5\operatorname{cis}200°$ and $5\operatorname{cis}330°$.
+[/box]
+
+Section 4. **Practice**
+
+Give arguments in $[0°, 360°)$ or $[0, 2\pi)$; give rectangular forms exactly where the angle is special.
+(a) Multiply: $5(\cos 110° + i\sin 110°) \cdot 2(\cos 70° + i\sin 70°)$. Give the answer in rectangular form.
+(b) Multiply: $4\left(\cos\frac{5\pi}{8} + i\sin\frac{5\pi}{8}\right) \cdot 3\left(\cos\frac{7\pi}{8} + i\sin\frac{7\pi}{8}\right)$.
+(c) Divide: $\dfrac{20\left(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4}\right)}{4\left(\cos\frac{2\pi}{3} + i\sin\frac{2\pi}{3}\right)}$. Give trigonometric form and rectangular form to three decimal places.
+(d) Divide: $\dfrac{18(\cos 300° + i\sin 300°)}{6(\cos 75° + i\sin 75°)}$, in rectangular form.
+(e) Let $z = \sqrt{3} + i$ and $w = -1 - i$. Write each in trigonometric form, then find $zw$ and $\dfrac{z}{w}$ in trigonometric form.
+(f) Find the complex number $w$ such that multiplying by $w$ rotates every point $45°$ counterclockwise about the origin and triples its distance from the origin. Then find $w \cdot (2 + 2i)$.
+(g) $z_1$ has modulus $6$ and argument $100°$, and $z_1 z_2$ has modulus $18$ and argument $40°$. Find $z_2$ in trigonometric and rectangular form.
+(h) A robot arm's gripper sits at $z = 5(\cos 20° + i\sin 20°)$, in feet from the base. A command multiplies its position by $w = 0.8(\cos 35° + i\sin 35°)$. Where is the gripper now (rectangular form, to the nearest hundredth), and how did its distance and direction from the base change?
+
+Answer Key
+
+4. (a) $10[\cos(110° + 70°) + i\sin(110° + 70°)] = 10(\cos 180° + i\sin 180°) = -10$.
+  (b) $12\operatorname{cis}\left(\frac{5\pi}{8} + \frac{7\pi}{8}\right) = 12\left(\cos\frac{3\pi}{2} + i\sin\frac{3\pi}{2}\right) = -12i$.
+  (c) $\frac{20}{4} = 5$ and $\frac{\pi}{4} - \frac{2\pi}{3} = -\frac{5\pi}{12}$, so $5\operatorname{cis}\left(-\frac{5\pi}{12}\right) = 5\left(\cos\frac{19\pi}{12} + i\sin\frac{19\pi}{12}\right)$. Rectangular: $5\cos 285° \approx 1.294$, $5\sin 285° \approx -4.830$. **Answer:** $5\operatorname{cis}\frac{19\pi}{12} \approx 1.294 - 4.830i$.
+  (d) $\frac{18}{6} = 3$ and $300° - 75° = 225°$: $3(\cos 225° + i\sin 225°) = 3\left(-\frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2}i\right) = -\frac{3\sqrt{2}}{2} - \frac{3\sqrt{2}}{2}i$.
+  (e) $z = 2\operatorname{cis}\frac{\pi}{6}$ (quadrant I) and $w = \sqrt{2}\operatorname{cis}\frac{5\pi}{4}$ (quadrant III). $zw = 2\sqrt{2}\operatorname{cis}\left(\frac{\pi}{6} + \frac{5\pi}{4}\right) = 2\sqrt{2}\operatorname{cis}\frac{17\pi}{12}$. $\frac{z}{w} = \frac{2}{\sqrt{2}}\operatorname{cis}\left(\frac{\pi}{6} - \frac{5\pi}{4}\right) = \sqrt{2}\operatorname{cis}\left(-\frac{13\pi}{12}\right) = \sqrt{2}\operatorname{cis}\frac{11\pi}{12}$. Check: FOIL gives $zw = (1 - \sqrt{3}) + (-1 - \sqrt{3})i \approx -0.732 - 2.732i$, and $2\sqrt{2}\operatorname{cis}255° \approx -0.732 - 2.732i$ ✓
+  (f) $w = 3(\cos 45° + i\sin 45°) = \frac{3\sqrt{2}}{2} + \frac{3\sqrt{2}}{2}i$. Since $2 + 2i = 2\sqrt{2}\operatorname{cis}45°$, $w(2 + 2i) = 6\sqrt{2}\operatorname{cis}90° = 6\sqrt{2}\,i$. Check: $\frac{3\sqrt{2}}{2}(1 + i) \cdot 2(1 + i) = 3\sqrt{2}(1 + i)^2 = 3\sqrt{2}(2i) = 6\sqrt{2}\,i$ ✓
+  (g) $z_2 = \frac{z_1 z_2}{z_1}$: modulus $\frac{18}{6} = 3$, argument $40° - 100° = -60°$, i.e. $300°$. **Answer:** $z_2 = 3(\cos 300° + i\sin 300°) = \frac{3}{2} - \frac{3\sqrt{3}}{2}i$.
+  (h) $wz = (0.8)(5)\operatorname{cis}(20° + 35°) = 4(\cos 55° + i\sin 55°) \approx 2.29 + 3.28i$. The distance from the base shrank from $5$ ft to $4$ ft (dilation by $0.8$) and the gripper turned $35°$ counterclockwise, from direction $20°$ to $55°$.

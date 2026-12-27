@@ -1,0 +1,153 @@
+PC.4.3 — The Unit Circle
+Precalculus · Unit 4: Trigonometric Functions · Blitzer-PC §4.2 · Stewart-PC §5.1–5.2 · Larson-PWL §4.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.4.3, map: precalculus, unit: 4, title: The Unit Circle, sources: Blitzer-PC §4.2 (pp. 535–539); Stewart-PC §5.1 (pp. 410–415); Stewart-PC §5.2 (pp. 417–419); Larson-PWL §4.2 (pp. 59–60), standards: AP Precalculus 3.3 Sine and Cosine Function Values, prereqs: PC.4.2; A2.12.3, next: PC.4.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **unit circle** is the circle of radius $1$ centered at the origin; its equation is $x^2 + y^2 = 1$.
+
+On the unit circle, $s = r\theta$ becomes $s = \theta$: the length of an arc *equals* the radian measure of its central angle. So one real number $t$ names both an angle of $t$ radians and an arc of length $t$.
+
+The **terminal point determined by $t$** (Stewart) is the point $P(x, y)$ you reach by starting at $(1, 0)$ and moving a distance $|t|$ along the circle — counterclockwise if $t > 0$, clockwise if $t < 0$. Larson pictures this as wrapping the real number line around the circle. It is also where the terminal side of an angle of $t$ radians in standard position crosses the circle.
+
+The six **trigonometric functions of the real number $t$** use the coordinates of $P(x, y)$. Because they are defined by a circle, they are also called the **circular functions** (Blitzer, Stewart).
+
+The **reference number** $\bar{t}$ (Stewart) is the shortest distance along the circle from the terminal point to the $x$-axis — the reference angle of A2.12.3, measured in radians.
+[/box]
+
+[box: Key idea]
+**The definition** (Blitzer, Stewart). If $t$ is a real number and $P(x, y)$ is its terminal point on the unit circle, then
+$$\sin t = y \qquad \cos t = x \qquad \tan t = \frac{y}{x}\ (x \ne 0)$$
+$$\csc t = \frac{1}{y}\ (y \ne 0) \qquad \sec t = \frac{1}{x}\ (x \ne 0) \qquad \cot t = \frac{x}{y}\ (y \ne 0)$$
+
+In one line: the terminal point of $t$ is $(\cos t, \sin t)$. This agrees with the $\frac{y}{r}$, $\frac{x}{r}$ definitions of A2.12.3, because here $r = 1$.
+
+**The special points in Quadrant I.** For $t = \frac{\pi}{4}$ the point lies on the line $y = x$, so $x^2 + x^2 = 1$ gives $x = y = \frac{\sqrt{2}}{2}$. For $t = \frac{\pi}{6}$ and $\frac{\pi}{3}$, drop a perpendicular to the $x$-axis: it makes a $30°$-$60°$-$90°$ triangle with hypotenuse $1$, whose legs are $\frac{1}{2}$ (opposite $30°$) and $\frac{\sqrt{3}}{2}$.
+[/box]
+
+| $t$ | $0$ | $\frac{\pi}{6}$ | $\frac{\pi}{4}$ | $\frac{\pi}{3}$ | $\frac{\pi}{2}$ |
+| $\cos t$ | $1$ | $\frac{\sqrt{3}}{2}$ | $\frac{\sqrt{2}}{2}$ | $\frac{1}{2}$ | $0$ |
+| $\sin t$ | $0$ | $\frac{1}{2}$ | $\frac{\sqrt{2}}{2}$ | $\frac{\sqrt{3}}{2}$ | $1$ |
+
+[figure]
+size: 2.8in
+point X1 (-1.35,0) [hidden]
+point X2 (1.35,0) [hidden]
+point Y1 (0,-1.35) [hidden]
+point Y2 (0,1.35) [hidden]
+line X1 X2 [gray]
+line Y1 Y2 [gray]
+circle O radius 1 [navy, nocenter]
+point A (1.0000, 0.0000) [nolabel]
+text (1.150, 0.100) $0$
+point B (0.8660, 0.5000) [nolabel]
+text (1.057, 0.610) $\frac{\pi}{6}$
+point C (0.7071, 0.7071) [nolabel]
+text (0.863, 0.863) $\frac{\pi}{4}$
+point D (0.5000, 0.8660) [nolabel]
+text (0.610, 1.057) $\frac{\pi}{3}$
+point E (0.0000, 1.0000) [nolabel]
+text (0.130, 1.130) $\frac{\pi}{2}$
+point F (-0.5000, 0.8660) [nolabel]
+text (-0.610, 1.057) $\frac{2\pi}{3}$
+point G (-0.7071, 0.7071) [nolabel]
+text (-0.863, 0.863) $\frac{3\pi}{4}$
+point H (-0.8660, 0.5000) [nolabel]
+text (-1.057, 0.610) $\frac{5\pi}{6}$
+point J (-1.0000, 0.0000) [nolabel]
+text (-1.130, 0.100) $\pi$
+point K (-0.8660, -0.5000) [nolabel]
+text (-1.057, -0.610) $\frac{7\pi}{6}$
+point L (-0.7071, -0.7071) [nolabel]
+text (-0.863, -0.863) $\frac{5\pi}{4}$
+point M (-0.5000, -0.8660) [nolabel]
+text (-0.610, -1.057) $\frac{4\pi}{3}$
+point N (-0.0000, -1.0000) [nolabel]
+text (0.160, -1.130) $\frac{3\pi}{2}$
+point P (0.5000, -0.8660) [nolabel]
+text (0.610, -1.057) $\frac{5\pi}{3}$
+point Q (0.7071, -0.7071) [nolabel]
+text (0.863, -0.863) $\frac{7\pi}{4}$
+point R (0.8660, -0.5000) [nolabel]
+text (1.057, -0.610) $\frac{11\pi}{6}$
+[/figure]
+
+[box: Key idea (continued)]
+**The rest of the circle by symmetry.** Twelve equal arcs of $\frac{\pi}{6}$ and eight equal arcs of $\frac{\pi}{4}$ mark the special points (figure above). Every one of them is a reflection of a Quadrant I point, so it has the same coordinates up to sign:
+(1) **Locate $t$:** count steps of $\frac{\pi}{6}$ or $\frac{\pi}{4}$ from $(1, 0)$ — counterclockwise for $t > 0$, clockwise for $t < 0$ — and note the quadrant.
+(2) **Find the reference number:** $\bar{t} = t$ (QI), $\pi - t$ (QII), $t - \pi$ (QIII) or $2\pi - t$ (QIV), for $0 \le t < 2\pi$.
+(3) **Copy the Quadrant I point for $\bar{t}$ and attach signs:** $(+, +)$ in QI, $(-, +)$ in QII, $(-, -)$ in QIII, $(+, -)$ in QIV.
+(4) **Read off** $\cos t = x$, $\sin t = y$, then $\tan t = \frac{y}{x}$ and the reciprocals.
+
+**Any circle centered at the origin.** Scaling the unit circle by $r$: the point where the terminal side of $\theta$ meets the circle of radius $r$ is
+$$(x, y) = (r\cos\theta,\ r\sin\theta)$$
+[/box]
+
+[box gold: Cosine first]
+The point is $(\cos t, \sin t)$ — cosine is the $x$-coordinate, sine the $y$-coordinate, in the same order as $(x, y)$. Near the $x$-axis ($t = \frac{\pi}{6}$) the *sine* is the small value $\frac{1}{2}$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.4.2 Radian Measure, Arc Length, and Sector Area ($s = r\theta$) and A2.12.3 Trigonometric Functions of General Angles (the $x$, $y$, $r$ definitions, reference angles, signs by quadrant). Leads to PC.4.4 Properties of the Circular Functions (domain, range, period, even and odd), PC.4.5 Graphs of Sine and Cosine, which plot these coordinates against $t$, and PC.5.1 Fundamental Trigonometric Identities, which start from $x^2 + y^2 = 1$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (from a terminal point to all six functions).** The terminal point determined by $t$ is $P\left(-\frac{8}{17}, -\frac{15}{17}\right)$. Show that $P$ is on the unit circle and find the six trigonometric functions of $t$.
+- **On the circle:** $\left(-\frac{8}{17}\right)^2 + \left(-\frac{15}{17}\right)^2 = \frac{64 + 225}{289} = \frac{289}{289} = 1$ ✓
+- **Sine and cosine:** $\sin t = y = -\dfrac{15}{17}$ and $\cos t = x = -\dfrac{8}{17}$.
+- **Tangent:** $\tan t = \dfrac{y}{x} = \dfrac{-15/17}{-8/17} = \dfrac{15}{8}$.
+- **Reciprocals:** $\csc t = -\dfrac{17}{15}$, $\sec t = -\dfrac{17}{8}$, $\cot t = \dfrac{8}{15}$.
+- **Check:** $P$ is in Quadrant III, where only tangent and cotangent are positive ✓
+
+**Example B (multiples of $\frac{\pi}{6}$).** Find the terminal point and the values of $\sin t$, $\cos t$ and $\tan t$ for (i) $t = \frac{5\pi}{6}$, (ii) $t = \frac{4\pi}{3}$, (iii) $t = \frac{11\pi}{6}$.
+- **(i)** $\frac{5\pi}{6}$ is five steps of $\frac{\pi}{6}$: Quadrant II, $\bar{t} = \pi - \frac{5\pi}{6} = \frac{\pi}{6}$. The QI point $\left(\frac{\sqrt{3}}{2}, \frac{1}{2}\right)$ becomes $\left(-\frac{\sqrt{3}}{2}, \frac{1}{2}\right)$: $\cos\frac{5\pi}{6} = -\frac{\sqrt{3}}{2}$, $\sin\frac{5\pi}{6} = \frac{1}{2}$, $\tan\frac{5\pi}{6} = \frac{1/2}{-\sqrt{3}/2} = -\frac{\sqrt{3}}{3}$.
+- **(ii)** $\frac{4\pi}{3}$ is Quadrant III, $\bar{t} = \frac{4\pi}{3} - \pi = \frac{\pi}{3}$. Point $\left(-\frac{1}{2}, -\frac{\sqrt{3}}{2}\right)$: $\cos = -\frac{1}{2}$, $\sin = -\frac{\sqrt{3}}{2}$, $\tan = \frac{-\sqrt{3}/2}{-1/2} = \sqrt{3}$.
+- **(iii)** $\frac{11\pi}{6}$ is Quadrant IV, $\bar{t} = 2\pi - \frac{11\pi}{6} = \frac{\pi}{6}$. Point $\left(\frac{\sqrt{3}}{2}, -\frac{1}{2}\right)$: $\cos = \frac{\sqrt{3}}{2}$, $\sin = -\frac{1}{2}$, $\tan = -\frac{\sqrt{3}}{3}$.
+- **Check:** in each case $x^2 + y^2 = \frac{3}{4} + \frac{1}{4} = 1$ ✓
+
+**Example C (multiples of $\frac{\pi}{4}$, a negative $t$, an axis point).** Find the terminal point of (i) $t = \frac{3\pi}{4}$, (ii) $t = -\frac{\pi}{4}$, and (iii) find all six functions of $t = \frac{3\pi}{2}$.
+- **(i)** Three steps of $\frac{\pi}{4}$ counterclockwise: Quadrant II, $\bar{t} = \frac{\pi}{4}$, so $P\left(-\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}\right)$.
+- **(ii)** One step of $\frac{\pi}{4}$ *clockwise* from $(1, 0)$: Quadrant IV, $P\left(\frac{\sqrt{2}}{2}, -\frac{\sqrt{2}}{2}\right)$.
+- **(iii)** Three quarter turns land on $(0, -1)$: $\sin\frac{3\pi}{2} = -1$, $\cos\frac{3\pi}{2} = 0$, $\csc\frac{3\pi}{2} = -1$, $\cot\frac{3\pi}{2} = \frac{0}{-1} = 0$; $\tan$ and $\sec$ have $x = 0$ in the denominator, so they are **undefined**.
+- **Check (ii):** going clockwise $\frac{\pi}{4}$ ends where going counterclockwise $\frac{7\pi}{4}$ does, and $\frac{7\pi}{4}$ is in Quadrant IV ✓
+
+**Example D (a circle of radius $r$).** A sprinkler arm $6$ ft long pivots at the origin. It starts along the positive $x$-axis and turns $\frac{2\pi}{3}$ radians counterclockwise. Find the coordinates of its tip.
+- **Unit-circle point:** $\frac{2\pi}{3}$ is in Quadrant II with $\bar{t} = \frac{\pi}{3}$: $\left(\cos\frac{2\pi}{3}, \sin\frac{2\pi}{3}\right) = \left(-\frac{1}{2}, \frac{\sqrt{3}}{2}\right)$.
+- **Scale by $r = 6$:** $(6\cos\theta, 6\sin\theta) = \left(-3, 3\sqrt{3}\right) \approx (-3, 5.20)$ ft.
+- **Check:** distance from the origin $\sqrt{9 + 27} = \sqrt{36} = 6$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Swapping sine and cosine.** $\sin\frac{\pi}{6} = \frac{1}{2}$ (the $y$-coordinate), $\cos\frac{\pi}{6} = \frac{\sqrt{3}}{2}$; the point is $(\cos t, \sin t)$.
+- **Mixing up $\frac{\pi}{6}$ and $\frac{\pi}{3}$.** $\frac{\pi}{6}$ is the point nearer the $x$-axis, so its height is the smaller value $\frac{1}{2}$; $\frac{\pi}{3}$ is nearer the $y$-axis.
+- **Forgetting the quadrant's sign.** The reference number gives the size; $\cos\frac{2\pi}{3} = -\frac{1}{2}$, not $\frac{1}{2}$.
+- **Going the wrong way for negative $t$.** $t = -\frac{\pi}{4}$ moves *clockwise* into Quadrant IV, not into Quadrant II.
+- **Writing $0$ for a zero denominator.** At $(0, -1)$, $\tan t = \frac{-1}{0}$ is undefined, while $\cot t = \frac{0}{-1} = 0$.
+[/box]
+
+Section 4. **Practice**
+
+Give exact values; write "undefined" where a function has no value.
+(a) The point $P\left(\frac{20}{29}, y\right)$ lies on the unit circle in Quadrant IV. Find $y$, then $\sin t$, $\cos t$ and $\tan t$ for the $t$ that determines $P$.
+(b) The terminal point of $t$ is $\left(-\frac{\sqrt{5}}{3}, -\frac{2}{3}\right)$. Find all six trigonometric functions of $t$.
+(c) Find the terminal point determined by $\frac{7\pi}{6}$, $\frac{5\pi}{3}$, $\frac{9\pi}{4}$ and $\frac{5\pi}{4}$.
+(d) Evaluate $\sin\frac{5\pi}{3}$, $\cos\frac{5\pi}{4}$, $\tan\frac{7\pi}{6}$, $\sec\frac{7\pi}{6}$ and $\csc\frac{5\pi}{4}$.
+(e) Find $\sin t$, $\cos t$ and $\tan t$ for $t = \pi$, $t = -\frac{\pi}{2}$ and $t = 3\pi$.
+(f) Find the terminal point determined by $-\frac{2\pi}{3}$ and by $-\frac{7\pi}{6}$.
+(g) Use the unit circle to find every $t$ in $[0, 2\pi)$ with $\cos t = -\frac{1}{2}$, and every $t$ in $[0, 2\pi)$ with $\sin t = -\frac{\sqrt{2}}{2}$.
+(h) A Ferris wheel of radius $20$ m has its hub at the origin. A car starts at $(20, 0)$ and the wheel turns $\frac{7\pi}{6}$ radians counterclockwise. Find the car's coordinates, and say how far above or below the hub it is.
+
+Answer Key
+
+4. (a) $\left(\frac{20}{29}\right)^2 + y^2 = 1$ gives $y^2 = \frac{841 - 400}{841} = \frac{441}{841}$, and $y < 0$ in Quadrant IV, so $y = -\frac{21}{29}$. Then $\sin t = -\frac{21}{29}$, $\cos t = \frac{20}{29}$, $\tan t = -\frac{21}{20}$.
+  (b) $\sin t = -\frac{2}{3}$, $\cos t = -\frac{\sqrt{5}}{3}$, $\tan t = \frac{-2/3}{-\sqrt{5}/3} = \frac{2}{\sqrt{5}} = \frac{2\sqrt{5}}{5}$, $\csc t = -\frac{3}{2}$, $\sec t = -\frac{3}{\sqrt{5}} = -\frac{3\sqrt{5}}{5}$, $\cot t = \frac{\sqrt{5}}{2}$.
+  (c) $\frac{7\pi}{6}$: QIII, $\bar{t} = \frac{\pi}{6}$, $\left(-\frac{\sqrt{3}}{2}, -\frac{1}{2}\right)$. $\frac{5\pi}{3}$: QIV, $\bar{t} = \frac{\pi}{3}$, $\left(\frac{1}{2}, -\frac{\sqrt{3}}{2}\right)$. $\frac{9\pi}{4} = 2\pi + \frac{\pi}{4}$: one full turn and then $\frac{\pi}{4}$, QI, $\left(\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}\right)$. $\frac{5\pi}{4}$: QIII, $\left(-\frac{\sqrt{2}}{2}, -\frac{\sqrt{2}}{2}\right)$.
+  (d) $\sin\frac{5\pi}{3} = -\frac{\sqrt{3}}{2}$; $\cos\frac{5\pi}{4} = -\frac{\sqrt{2}}{2}$; $\tan\frac{7\pi}{6} = \frac{-1/2}{-\sqrt{3}/2} = \frac{\sqrt{3}}{3}$; $\sec\frac{7\pi}{6} = \frac{1}{-\sqrt{3}/2} = -\frac{2\sqrt{3}}{3}$; $\csc\frac{5\pi}{4} = \frac{1}{-\sqrt{2}/2} = -\sqrt{2}$.
+  (e) $t = \pi$: point $(-1, 0)$, so $\sin\pi = 0$, $\cos\pi = -1$, $\tan\pi = 0$. $t = -\frac{\pi}{2}$: a quarter turn clockwise to $(0, -1)$: $\sin = -1$, $\cos = 0$, $\tan$ undefined. $t = 3\pi$: one and a half turns, back at $(-1, 0)$: $\sin 3\pi = 0$, $\cos 3\pi = -1$, $\tan 3\pi = 0$.
+  (f) $-\frac{2\pi}{3}$: four steps of $\frac{\pi}{6}$ clockwise, into QIII with $\bar{t} = \frac{\pi}{3}$: $\left(-\frac{1}{2}, -\frac{\sqrt{3}}{2}\right)$. $-\frac{7\pi}{6}$: seven steps clockwise, past $(-1, 0)$ into QII with $\bar{t} = \frac{\pi}{6}$: $\left(-\frac{\sqrt{3}}{2}, \frac{1}{2}\right)$.
+  (g) $x = -\frac{1}{2}$ at the reference number $\frac{\pi}{3}$ in QII and QIII: $t = \frac{2\pi}{3}$ and $t = \frac{4\pi}{3}$. $y = -\frac{\sqrt{2}}{2}$ at the reference number $\frac{\pi}{4}$ in QIII and QIV: $t = \frac{5\pi}{4}$ and $t = \frac{7\pi}{4}$.
+  (h) $\left(20\cos\frac{7\pi}{6}, 20\sin\frac{7\pi}{6}\right) = \left(20 \cdot \left(-\frac{\sqrt{3}}{2}\right), 20 \cdot \left(-\frac{1}{2}\right)\right) = \left(-10\sqrt{3}, -10\right) \approx (-17.32, -10)$. **Answer:** the car is $10$ m below the hub.

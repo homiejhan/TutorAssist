@@ -1,0 +1,105 @@
+CA.10.8 — The Ratio Test
+Calculus BC · Unit 10: Infinite Sequences and Series · Demana-Calc §10.4 · Stewart-ET §11.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.10.8, map: calculus-bc, unit: 10, title: The Ratio Test, sources: Demana-Calc §10.4 (pp. 510–513 Theorem 9 The Ratio Test; Example 6; Exploration 1); Stewart-ET §11.6 (pp. 774–776 Examples 1–3), standards: AP Calculus BC 10.8, prereqs: CA.10.3, next: CA.10.9, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**$n$ factorial** is $n! = 1 \cdot 2 \cdot 3 \cdots n$, with $0! = 1$. Consecutive factorials share almost every factor: $(n + 1)! = (n + 1) \cdot n!$, and $(2n + 2)! = (2n + 2)(2n + 1) \cdot (2n)!$.
+
+The **ratio of consecutive terms** of $\sum a_n$ is $\left|\dfrac{a_{n+1}}{a_n}\right|$: the next term divided by the current one, sign ignored. To get $a_{n+1}$, replace **every** $n$ in $a_n$ by $n + 1$.
+
+A test is **inconclusive** when it gives no information; another test must decide.
+
+A limit used below (Stewart, Equation 3.6.6): $\lim\limits_{n \to \infty} \left(1 + \dfrac{1}{n}\right)^n = e$.
+[/box]
+
+[box: Key idea]
+In a geometric series every ratio $\left|\dfrac{a_{n+1}}{a_n}\right|$ equals $|r|$, and the series converges exactly when $|r| < 1$ (CA.10.3). Many series are *eventually almost* geometric: their ratios settle down to a limit $L$. Then, far out, each term is about $L$ times the one before, so the tail behaves like a geometric series with ratio $L$ (Demana proves (a) by comparing with $a_N(1 + r + r^2 + \cdots)$ for a number $r$ between $L$ and $1$).
+
+**The Ratio Test.** Let $L = \lim\limits_{n \to \infty} \left|\dfrac{a_{n+1}}{a_n}\right|$.
+- **(a)** If $L < 1$, the series converges (in fact absolutely — CA.10.9).
+- **(b)** If $L > 1$ or $L = \infty$, the series diverges (its terms do not go to $0$).
+- **(c)** If $L = 1$, the test is inconclusive.
+(Demana's Theorem 9 states it for series with positive terms, using $\dfrac{a_{n+1}}{a_n}$; the absolute value extends it to any series with nonzero terms, as in Stewart.)
+(1) Write $a_{n+1}$ by replacing every $n$ with $n + 1$.
+(2) Form the ratio as a product: $\left|a_{n+1} \cdot \dfrac{1}{a_n}\right|$, and drop the signs.
+(3) Cancel: $\dfrac{(n + 1)!}{n!} = n + 1$, $\dfrac{3^{n+1}}{3^n} = 3$, $\dfrac{(2n + 2)!}{(2n)!} = (2n + 2)(2n + 1)$.
+(4) Take the limit and compare it with $1$.
+The test is usually conclusive when $a_n$ contains an **exponential** $b^n$, a **factorial**, or $n^n$. It always gives $L = 1$ for a $p$-series and for any fraction built from powers of $n$ — use a comparison test there.
+[/box]
+
+[box gold: L = 1 tells you nothing]
+$\sum \dfrac{1}{n}$ diverges and $\sum \dfrac{1}{n^2}$ converges, yet both give $L = 1$ (Demana, Exploration 1). When the limit is $1$, say "inconclusive" and switch tests.
+[/box]
+
+[box gray: Connections]
+Builds on CA.10.3 Geometric Series (the series the Ratio Test compares with) and CA.10.2 Infinite Series and the nth-Term Test.
+Leads to CA.10.9 Absolute and Conditional Convergence, CA.10.10 Choosing a Convergence Test, and CA.10.14 Radius and Interval of Convergence, where the Ratio Test finds where a power series converges.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a power over an exponential).** Does $\sum\limits_{n=1}^{\infty} \dfrac{n^2}{3^n}$ converge?
+- **Next term:** $a_{n+1} = \dfrac{(n + 1)^2}{3^{n+1}}$.
+- **Ratio:**
+  $$\frac{a_{n+1}}{a_n} = \frac{(n + 1)^2}{3^{n+1}} \cdot \frac{3^n}{n^2} = \frac{1}{3}\left(\frac{n + 1}{n}\right)^2 = \frac{1}{3}\left(1 + \frac{1}{n}\right)^2$$
+- **Limit:** $L = \dfrac{1}{3}(1 + 0)^2 = \dfrac{1}{3} < 1$.
+- **Conclusion:** the series converges by the Ratio Test.
+- **Check:** the partial sums level off: $s_{10} \approx 1.4989$ and $s_{20} \approx 1.4999999$ (the sum is $\tfrac{3}{2}$) ✓
+
+**Example B (a factorial that wins).** Does $\sum\limits_{n=1}^{\infty} \dfrac{n!}{5^n}$ converge?
+- **Ratio:**
+  $$\frac{a_{n+1}}{a_n} = \frac{(n + 1)!}{5^{n+1}} \cdot \frac{5^n}{n!} = \frac{(n + 1) \cdot n!}{5 \cdot 5^n} \cdot \frac{5^n}{n!} = \frac{n + 1}{5}$$
+- **Limit:** $L = \lim\limits_{n \to \infty} \dfrac{n + 1}{5} = \infty$.
+- **Conclusion:** the series diverges by the Ratio Test.
+- **Check:** from $n = 4$ on the ratio $\tfrac{n + 1}{5}$ is at least $1$, so the terms never shrink ($a_4 = a_5 = 0.0384$, $a_{10} \approx 0.37$, $a_{15} \approx 42.8$) — they cannot go to $0$ ✓
+
+**Example C (alternating signs and $(2n)!$).** Does $\sum\limits_{n=0}^{\infty} \dfrac{(-1)^n 4^n}{(2n)!}$ converge?
+- **Next term:** replace $n$ by $n + 1$ everywhere, so $(2n)!$ becomes $(2(n + 1))! = (2n + 2)!$.
+- **Ratio (signs dropped):**
+  $$\left|\frac{a_{n+1}}{a_n}\right| = \frac{4^{n+1}}{(2n + 2)!} \cdot \frac{(2n)!}{4^n} = \frac{4}{(2n + 2)(2n + 1)}$$
+- **Limit:** $L = 0 < 1$.
+- **Conclusion:** the series converges by the Ratio Test.
+- **Check:** at $n = 1$, $\dfrac{(2n + 2)!}{(2n)!} = \dfrac{4!}{2!} = 12 = 4 \cdot 3$ ✓. (The sum is $\cos 2 \approx -0.4161$; CA.10.15 shows why.)
+
+**Example D (an inconclusive ratio).** Apply the Ratio Test to $\sum\limits_{n=1}^{\infty} \dfrac{n + 1}{n^3}$, then decide convergence.
+- **Ratio:**
+  $$\frac{a_{n+1}}{a_n} = \frac{n + 2}{(n + 1)^3} \cdot \frac{n^3}{n + 1} = \frac{(n + 2)\,n^3}{(n + 1)^4} \to 1$$
+  The degrees of the top and bottom match (both $4$) with leading coefficients $1$, so $L = 1$: **inconclusive**.
+- **Another test:** $\dfrac{n + 1}{n^3} = \dfrac{1}{n^2} + \dfrac{1}{n^3}$, a sum of two convergent $p$-series ($p = 2$, $p = 3$).
+- **Conclusion:** the series converges — by the $p$-Series Test, not the Ratio Test.
+- **Check:** at $n = 1000$ the ratio is $\dfrac{1002 \cdot 1000^3}{1001^4} \approx 0.998$, very close to $1$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the Ratio Test on a $p$-series or a rational expression.** It always returns $L = 1$ there. Reach for a comparison test or the $p$-Series Test first.
+- **Building $a_{n+1}$ wrongly.** Every $n$ changes: $(2n)!$ becomes $(2n + 2)!$, not $(2n)! + 1$ or $(2n + 1)!$; $3^{2n}$ becomes $3^{2n + 2}$.
+- **Drawing a conclusion from $L = 1$.** "The limit is $1$, so it diverges" is wrong (Example D converges). $L = 1$ means *inconclusive*.
+- **Flipping the ratio.** $\dfrac{a_n}{a_{n+1}}$ gives the reciprocal limit and reverses the verdict. Always put the **next** term on top.
+[/box]
+
+Section 4. **Practice**
+
+Use the Ratio Test to decide whether each series converges or diverges. If the test is inconclusive, say so and settle the question with another test.
+(a) $\sum\limits_{n=1}^{\infty} \dfrac{7^n}{n!}$
+(b) $\sum\limits_{n=1}^{\infty} \dfrac{n \cdot 5^n}{4^{n+1}}$
+(c) $\sum\limits_{n=0}^{\infty} \dfrac{(n + 2)!}{n! \, 3^n}$
+(d) $\sum\limits_{n=1}^{\infty} (-1)^n \dfrac{3^n}{n \cdot 2^n}$
+(e) $\sum\limits_{n=1}^{\infty} \dfrac{(n!)^2}{(2n)!}$
+(f) $\sum\limits_{n=1}^{\infty} (-1)^{n+1} \dfrac{10^n}{(n + 1)!}$
+(g) $\sum\limits_{n=1}^{\infty} \dfrac{2n + 1}{n^2 + 1}$
+(h) $\sum\limits_{n=1}^{\infty} \dfrac{n^n}{3^n \, n!}$
+
+Answer Key
+
+4. (a) $\dfrac{a_{n+1}}{a_n} = \dfrac{7^{n+1}}{(n + 1)!} \cdot \dfrac{n!}{7^n} = \dfrac{7}{n + 1} \to 0$. **Answer:** $L = 0 < 1$, converges.
+  (b) $\dfrac{a_{n+1}}{a_n} = \dfrac{(n + 1)5^{n+1}}{4^{n+2}} \cdot \dfrac{4^{n+1}}{n \cdot 5^n} = \dfrac{5}{4} \cdot \dfrac{n + 1}{n} \to \dfrac{5}{4}$. **Answer:** $L = \tfrac{5}{4} > 1$, diverges.
+  (c) $a_n = \dfrac{(n + 2)!}{n!\,3^n}$, so $\dfrac{a_{n+1}}{a_n} = \dfrac{(n + 3)!}{(n + 1)!\,3^{n+1}} \cdot \dfrac{n!\,3^n}{(n + 2)!} = \dfrac{n + 3}{3(n + 1)} \to \dfrac{1}{3}$. **Answer:** $L = \tfrac{1}{3} < 1$, converges.
+  (d) $\left|\dfrac{a_{n+1}}{a_n}\right| = \dfrac{3^{n+1}}{(n + 1)2^{n+1}} \cdot \dfrac{n \cdot 2^n}{3^n} = \dfrac{3}{2} \cdot \dfrac{n}{n + 1} \to \dfrac{3}{2}$. **Answer:** $L = \tfrac{3}{2} > 1$, diverges.
+  (e) $\dfrac{a_{n+1}}{a_n} = \dfrac{((n + 1)!)^2}{(2n + 2)!} \cdot \dfrac{(2n)!}{(n!)^2} = \dfrac{(n + 1)^2}{(2n + 2)(2n + 1)} = \dfrac{n + 1}{2(2n + 1)} \to \dfrac{1}{4}$. **Answer:** $L = \tfrac{1}{4} < 1$, converges.
+  (f) $\left|\dfrac{a_{n+1}}{a_n}\right| = \dfrac{10^{n+1}}{(n + 2)!} \cdot \dfrac{(n + 1)!}{10^n} = \dfrac{10}{n + 2} \to 0$. **Answer:** $L = 0 < 1$, converges.
+  (g) $\dfrac{a_{n+1}}{a_n} = \dfrac{2n + 3}{(n + 1)^2 + 1} \cdot \dfrac{n^2 + 1}{2n + 1} \to 1$ (top and bottom both degree $3$, leading coefficients $2$): **inconclusive**. LCT with $b_n = \dfrac{1}{n}$: $\lim \dfrac{n(2n + 1)}{n^2 + 1} = 2$, and the harmonic series diverges. **Answer:** diverges (by the Limit Comparison Test).
+  (h) $\dfrac{a_{n+1}}{a_n} = \dfrac{(n + 1)^{n+1}}{3^{n+1}(n + 1)!} \cdot \dfrac{3^n\,n!}{n^n} = \dfrac{1}{3} \cdot \dfrac{(n + 1)^{n+1}}{(n + 1)\,n^n} = \dfrac{1}{3}\left(\dfrac{n + 1}{n}\right)^n = \dfrac{1}{3}\left(1 + \dfrac{1}{n}\right)^n \to \dfrac{e}{3}$. **Answer:** $L = \tfrac{e}{3} \approx 0.906 < 1$, converges.

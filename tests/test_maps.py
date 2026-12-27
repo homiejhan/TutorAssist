@@ -1,5 +1,6 @@
 """Subject maps: the shipped maps, the engine, the roster fields, the API and the agent's script."""
 import json
+import shutil
 import subprocess
 import sys
 
@@ -171,3 +172,94 @@ def test_maps_api(client):
     s = client.get("/api/roster").json()["students"][0]
     assert s["maps"] == ["sat-math", "algebra-1"] and s["covered"] == [first[0]["id"]]
     assert client.delete("/api/maps/custom/algebra-1").status_code == 400
+
+
+def _lesson(ws, map_id, folder, tid, slug, sources="Holt-A1 §7-4"):
+    f = ws / "database" / map_id / folder / f"{tid}_{slug}.txt"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(f"{tid} — Title\nSub\n[settings keep: off, nameline: off]\n"
+                 f'[meta id: {tid}, map: {map_id}, sources: {sources}, standards: "SAT S6, TEKS A.10E"]\n\n'
+                 "Section 1. **Key ideas**\nText.\n")
+    return f
+
+
+def test_lesson_database_lookup(ws):
+    # no database (an old workspace): nothing breaks, nothing found
+    shutil.rmtree(ws / "database")
+    assert maps.lesson_for(ws, "A1.9.4") is None
+    roster.upsert_student(ws, {"name": "Jo", "subject": "Algebra I"})
+    a = _lesson(ws, "algebra-1", "09-factoring-polynomials", "A1.9.4", "factoring-ax2-bx-c")
+    _lesson(ws, "algebra-1", "09-factoring-polynomials", "A1.9.3", "factoring-x2-bx-c")
+    (ws / "database" / "algebra-1" / "book.json").write_text("{}")   # not a lesson
+    (ws / "database" / "tools").mkdir()
+    (ws / "database" / "tools" / "A1.9.4_notes.txt").write_text("x")   # not in a unit folder
+    maps._LESSON_INDEX.clear()
+    assert maps.lesson_for(ws, "A1.9.4") == "database/algebra-1/09-factoring-polynomials/A1.9.4_factoring-ax2-bx-c.txt"
+    assert maps.lesson_meta(a)["standards"] == "SAT S6, TEKS A.10E"   # quoted value keeps its comma
+    cat = maps.load(ws)
+    assert maps.topic_info(cat, "A1.9.4")["lesson"].endswith("A1.9.4_factoring-ax2-bx-c.txt")
+    script = ws / ".claude/skills/subject-maps/scripts/maplib.py"
+    run = lambda *x: subprocess.run([sys.executable, str(script), *x], cwd=ws, capture_output=True, text=True)  # noqa: E731
+    out = run("lesson", "A1.9.4", "Holt-A1 §7-3: Factoring x^2 + bx + c").stdout
+    assert "A1.9.4_factoring-ax2-bx-c.txt" in out and "A1.9.3_factoring-x2-bx-c.txt" in out
+    assert "sources: Holt-A1 §7-4" in out
+    assert "lesson: database/algebra-1/09-factoring-polynomials/A1.9.4" in run("topic", "A1.9.4").stdout
+    assert run("cover", "Jo", "A1.9.3").returncode == 0
+    book = run("book", "Jo").stdout
+    assert f"1/{len(cat.maps['algebra-1'].topic_ids())} lessons covered" in book
+    assert "✓ A1.9.3" in book and "· A1.9.4" in book and "(no lesson)" in book
+    todo = run("book", "Jo", "--todo").stdout
+    assert "A1.9.3" not in todo and "A1.9.4" in todo
+
+
+def test_shipped_lesson_database(ws):
+    """Every topic on every default map has its lesson, named by its ID, and each book's
+    table of contents points at real files."""
+    cat = maps.load(ws)
+    idx = maps.lesson_index(ws)
+    default_topics = {t for m in cat.maps.values() if m.kind == "default" for t in m.topic_ids()}
+    assert len(default_topics) >= 590
+    assert sorted(default_topics - set(idx)) == []          # a new map topic needs its lesson
+    assert sorted(set(idx) - set(cat.topics)) == []         # and no lesson is for a topic that's gone
+    books = sorted((ws / "database").glob("*/book.json"))
+    assert len(books) >= 9
+    for bj in books:
+        for u in json.loads(bj.read_text())["units"]:
+            for t in u["topics"]:
+                assert (ws / "database" / t["file"]).is_file(), t["file"]
+    m = maps.lesson_meta(idx["A1.9.4"])
+    assert m["id"] == "A1.9.4" and m["map"] == "algebra-1" and "Holt-A1 §7-4" in m["sources"]
+    # the Students page and the Maps page see each topic's lesson
+    roster.upsert_student(ws, {"name": "Jo", "subject": "Algebra I", "covered": ["A1.1.1"]})
+    prog = maps.progress(cat, roster.load(ws)["students"][-1])[0]
+    first = prog["units"][0]["topics"][0]
+    assert first["covered"] and first["lesson"] is True
+    assert maps.map_view(cat, "physics-1")["units"][0]["topics"][0]["lesson"].startswith("database/physics-1/")
+
+
+def test_sync_replaces_the_database(ws):
+    lesson = ws / maps.lesson_for(ws, "A1.9.4")
+    shipped = lesson.read_text()
+    lesson.write_text("edited by hand")
+    stray = ws / "database" / "algebra-1" / "99-old" / "A1.99.1_old.txt"
+    stray.parent.mkdir(parents=True)
+    stray.write_text("x")
+    before = maps.lesson_index(ws)
+    workspace.sync_managed(ws)
+    assert lesson.read_text() == shipped and not stray.exists()
+    assert not (ws / ".tutor" / "database.new").exists()
+    after = maps.lesson_index(ws)
+    assert after is not before and set(after) == set(before)   # the index notices the new folder
+
+
+@pytest.mark.skipif(not shutil.which("pdflatex"), reason="needs pdflatex")
+def test_lesson_pdf_api(client):
+    r = client.get("/api/lessons/A1.9.4/pdf")
+    assert r.status_code == 200 and r.headers["content-type"] == "application/pdf" and r.content[:4] == b"%PDF"
+    cached = list((client.ws / ".tutor" / "lessons").glob("A1.9.4-*.pdf"))
+    assert len(cached) == 1
+    assert client.get("/api/lessons/A1.9.4/pdf").content == r.content     # served from the cache
+    assert client.get("/api/lessons/ZZ.1.1/pdf").status_code == 404
+    topic = client.get("/api/students/Ana/maps").json()["maps"][0]["units"][0]["topics"][0]
+    assert topic["lesson"] is True
+    assert client.get("/api/maps/algebra-1").json()["units"][0]["topics"][0]["lesson"].startswith("database/")

@@ -1,0 +1,190 @@
+GE.5.2 — Proving Lines Parallel
+Geometry · Unit 5: Parallel and Perpendicular Lines · Jacobs-Geo Ch. 6 L. 2 · Ch. 6 L. 3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.5.2, map: geometry, unit: 5, title: Proving Lines Parallel, sources: Jacobs-Geo Ch. 6 L. 2 (pp. 219–221); Jacobs-Geo Ch. 6 L. 3 (p. 225: Construction 7), standards: TEKS G.5A; TEKS G.5B, prereqs: GE.4.1; GE.2.8, next: GE.5.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Two lines are **parallel** iff they lie in the same plane and do not intersect. We write $\ell_1 \parallel \ell_2$.
+A **transversal** is a line that intersects two or more lines in different points (Latin *transversus*, "turned across"). Two lines cut by a transversal make eight angles. The four between the two lines are **interior angles**; the other four are **exterior angles**.
+In the figure below, for lines $\ell_1$, $\ell_2$ and transversal $t$: \\
+**Corresponding angles** are in matching positions at the two crossings: $\angle 1$ and $\angle 5$, $\angle 2$ and $\angle 6$, $\angle 3$ and $\angle 7$, $\angle 4$ and $\angle 8$. \\
+**Alternate interior angles** are interior angles on opposite sides of $t$: $\angle 3$ and $\angle 6$, $\angle 4$ and $\angle 5$. \\
+**Interior angles on the same side of the transversal** (Jacobs's name; other books say *same-side* or *consecutive interior angles*): $\angle 3$ and $\angle 5$, $\angle 4$ and $\angle 6$. \\
+**Alternate exterior angles** (a name other books use) are exterior angles on opposite sides of $t$: $\angle 1$ and $\angle 8$, $\angle 2$ and $\angle 7$.
+[/box]
+
+[figure]
+size: 2.6in
+point A (-3, 3) [hidden]
+point B (6, 3) [hidden]
+point C (-3, 0) [hidden]
+point D (6, 0) [hidden]
+point T (3.7, 4.8) [hidden]
+point U (-0.7, -1.8) [hidden]
+point P (2.5, 3) [nolabel]
+point Q (0.5, 0) [nolabel]
+line A B
+line C D
+line U T
+text (6.4, 3.3) $\ell_1$
+text (6.4, 0.3) $\ell_2$
+text (4.1, 5) $t$
+angle APT $1$ [noarc]
+angle TPB $2$ [noarc]
+angle APQ $3$ [noarc]
+angle QPB $4$ [noarc]
+angle CQP $5$ [noarc]
+angle PQD $6$ [noarc]
+angle CQU $7$ [noarc]
+angle UQD $8$ [noarc]
+[/figure]
+
+[box: Key idea]
+We can never look along the whole of two lines to see that they do not meet. Instead we look at the angles a transversal makes with them. If the lines *did* meet, they would make a triangle with the transversal, and an exterior angle of that triangle would have to be bigger than a remote interior angle (Theorem 12). So equal angles in the right positions rule out a meeting: \\
+**Theorem 17.** Equal corresponding angles mean that lines are parallel. \\
+**Corollary 1.** Equal alternate interior angles mean that lines are parallel. \\
+**Corollary 2.** Supplementary interior angles on the same side of a transversal mean that lines are parallel. \\
+**Corollary 3.** In a plane, two lines perpendicular to a third line are parallel.
+
+Equal alternate exterior angles also mean the lines are parallel: each is a vertical angle of an interior angle, so the alternate interior angles are equal too.
+
+**To prove two lines parallel:** (1) find a transversal; (2) name the pair of angles you know; (3) show they are equal (corresponding, alternate interior, alternate exterior) or supplementary (same side interior); (4) cite Theorem 17 or the matching corollary.
+[/box]
+
+[box gold: The pair must come from the two lines in question]
+Both angles must be formed by the *same transversal* with the two lines you are proving parallel. A pair from a different transversal, or a linear pair at one crossing, proves nothing about parallel lines.
+[/box]
+
+**Construction 7. To construct a line parallel to a given line through a given point.** Equal corresponding angles mean parallel lines, so copy an angle:
+(1) Let $\ell$ be the given line and $P$ the given point. Choose any point $O$ on $\ell$ and draw line $PO$. Call the angle at $O$ between $\ell$ and $OP$ $\angle 1$.
+(2) Copy $\angle 1$ at $P$ (Construction 4), in the corresponding position. Call it $\angle 2$; its new side is line $m$.
+(3) $\angle 1$ and $\angle 2$ are equal corresponding angles formed by $m$, $\ell$ and transversal $PO$, so $m \parallel \ell$ (Theorem 17).
+
+[figure]
+size: 2.4in
+point L1 (-2, 0) [hidden]
+point L2 (5, 0) [hidden]
+point M1 (-1, 3) [hidden]
+point M2 (5, 3) [hidden]
+point O (0, 0)
+point P (2, 3)
+point K (3, 4.5) [hidden]
+point E (1.5, 0) [hidden]
+point G (3.5, 3) [hidden]
+line L1 L2
+line O K
+line M1 M2 [red]
+text (5.3, 0.3) $\ell$
+text (5.3, 3.3) $m$
+arc O radius 1.5 from -5 to 62 [gray]
+arc P radius 1.5 from -5 to 62 [gray]
+point H (2.8321, 4.2481) [hidden]
+arc H radius 1.4156 from -75 to -50 [gray, nocenter]
+angle EOK $1$ [noarc]
+angle GPK $2$ [noarc]
+[/figure]
+
+[box gray: Connections]
+Builds on GE.4.1 The Exterior Angle Inequality Theorem (the proof of Theorem 17) and GE.2.8 Proving Theorems About Angles (vertical angles, linear pairs). Leads to GE.5.3 The Parallel Postulate and Angles of Parallel Lines (the converses), GE.6.3 Proving a Quadrilateral Is a Parallelogram and A1.5.9 Slopes of Parallel and Perpendicular Lines.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (naming angle pairs).** In the transversal figure, name the kind of pair: (1) $\angle 2$ and $\angle 6$ (2) $\angle 4$ and $\angle 5$ (3) $\angle 4$ and $\angle 6$ (4) $\angle 2$ and $\angle 7$.
+- **(1)** Both above their line, right of $t$: corresponding angles.
+- **(2)** Both between the lines, on opposite sides of $t$: alternate interior angles.
+- **(3)** Both between the lines, right of $t$: interior angles on the same side of the transversal.
+- **(4)** Both outside the lines, on opposite sides of $t$: alternate exterior angles.
+- **Check:** each pair uses one angle from each crossing, $P$ (angles $1$–$4$) and $Q$ (angles $5$–$8$) ✓.
+
+**Example B (which facts prove $\ell_1 \parallel \ell_2$?).**
+
+| Given | Pair | Conclusion |
+|:------|:-----|:-----------|
+| $\angle 3 = 72°$, $\angle 6 = 72°$ | alternate interior, equal | $\ell_1 \parallel \ell_2$ (Corollary 1) |
+| $\angle 4 = 115°$, $\angle 6 = 65°$ | same side interior, $115° + 65° = 180°$ | $\ell_1 \parallel \ell_2$ (Corollary 2) |
+| $\angle 1 = 110°$, $\angle 8 = 110°$ | alternate exterior, equal | $\ell_1 \parallel \ell_2$ (vertical angles, then Corollary 1) |
+| $\angle 3 = 64°$, $\angle 4 = 116°$ | a linear pair at one crossing | nothing about parallel lines |
+
+- **Check row 3:** $\angle 8 = \angle 5$ (vertical) and $\angle 1 = \angle 4$ (vertical), so $\angle 4 = \angle 5 = 110°$ — equal alternate interior angles ✓.
+
+**Example C (find $x$ that makes the lines parallel).** Corresponding angles measure $(3x + 12)°$ and $(5x - 20)°$. For what $x$ are the lines parallel?
+- **Theorem 17:** the lines are parallel if the corresponding angles are equal: $3x + 12 = 5x - 20$.
+- **Solve:** $32 = 2x$, so $x = 16$.
+- **Answer:** $x = 16$; each angle is $3(16) + 12 = 60°$.
+- **Check:** $5(16) - 20 = 60$ ✓.
+
+**Example D (congruent triangles, then parallel lines).** Given: in quadrilateral $ABCD$, $AB = CD$ and $AD = CB$. Prove: $AB \parallel CD$.
+
+[figure]
+size: 2.2in
+point A (0, 0)
+point B (6, 0)
+point C (8, 3.5)
+point D (2, 3.5)
+polygon ABCD
+segment A C [dashed]
+side AB [ticks: 1]
+side CD [ticks: 1]
+side AD [ticks: 2]
+side BC [ticks: 2]
+angle BAC [arcs: 1]
+angle DCA [arcs: 1]
+[/figure]
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $AB = CD$ and $AD = CB$. | Given. |
+| 2. $AC = CA$. | Reflexive. |
+| 3. $\triangle ABC \cong \triangle CDA$. | SSS. |
+| 4. $\angle BAC = \angle DCA$. | Corresponding parts of congruent triangles are equal. |
+| 5. $AB \parallel CD$. | Equal alternate interior angles mean that lines are parallel (transversal $AC$). |
+
+- **Check:** $\angle BAC$ and $\angle DCA$ lie between lines $AB$ and $CD$ on opposite sides of $AC$ — alternate interior ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Assuming lines are parallel because they look parallel.** Parallel must be given or proved from angles; "looks parallel" is not a reason.
+- **Using equal same-side interior angles.** Same side interior angles prove lines parallel when they are *supplementary*, not equal (unless both are $90°$).
+- **Mixing transversals.** In Example D, $AC$ is the transversal for $AB$ and $CD$; the same angles say nothing about $AD$ and $BC$.
+- **Running the theorem backwards too early.** Theorem 17 goes from angles to parallel lines. "Parallel lines make equal angles" is its converse — it needs the Parallel Postulate (GE.5.3).
+[/box]
+
+Section 4. **Practice**
+
+Use the transversal figure in Key ideas for (a)–(d); give the theorem or corollary you use.
+(a) Name the kind of pair: (1) $\angle 3$ and $\angle 7$ (2) $\angle 3$ and $\angle 6$ (3) $\angle 3$ and $\angle 5$ (4) $\angle 1$ and $\angle 8$.
+(b) Which of these facts prove $\ell_1 \parallel \ell_2$? (1) $\angle 1 = \angle 5$ (2) $\angle 6 + \angle 8 = 180°$ (3) $\angle 3 + \angle 5 = 180°$ (4) $\angle 2 = \angle 8$
+(c) Alternate interior angles measure $(2x + 31)°$ and $(4x - 7)°$. Find $x$ so that the lines are parallel, and the angle measure.
+(d) $\angle 3 = (3y + 10)°$ and $\angle 5 = (2y - 5)°$. Find $y$ so that $\ell_1 \parallel \ell_2$, and both angle measures.
+(e) Given: $AD$ and $BC$ intersect at $M$, the midpoint of both. Prove: $AB \parallel CD$.
+[space 0.05in]
+[figure]
+size: 2in
+point M (0, 0)
+point A from M 3.5 at 160
+point D from M 3.5 at -20
+point B from M 2.5 at 230
+point C from M 2.5 at 50
+segment A D
+segment B C
+segment A B
+segment C D
+[/figure]
+(f) Describe how to construct a line through a point $P$ parallel to a line $\ell$, and explain why it works.
+(g) Stripe 1 in a parking lot meets the curb at a $62°$ angle on its right side. Stripe 2, farther along the curb, meets it at a $118°$ angle on its left side. Are the stripes parallel? Explain.
+(h) Corollary 2 says that supplementary interior angles on the same side of a transversal mean that lines are parallel. Write its converse. Does Corollary 2 prove the converse too? Explain.
+
+Answer Key
+
+4. (a) (1) corresponding angles; (2) alternate interior angles; (3) interior angles on the same side of the transversal; (4) alternate exterior angles.
+  (b) (1) yes — equal corresponding angles (Theorem 17). (2) no — $\angle 6$ and $\angle 8$ are a linear pair at $Q$; they always add to $180°$. (3) yes — supplementary interior angles on the same side (Corollary 2). (4) no — $\angle 2 = \angle 3$ and $\angle 8 = \angle 5$ (vertical angles), so this says $\angle 3 = \angle 5$, *equal* same side interior angles, which proves nothing unless both are $90°$. **Answer:** (1) and (3).
+  (c) Corollary 1 needs $2x + 31 = 4x - 7$, so $2x = 38$ and $x = 19$. **Answer:** $x = 19$; each angle is $69°$ (check $4(19) - 7 = 69$ ✓).
+  (d) $\angle 3$ and $\angle 5$ are interior angles on the same side, so by Corollary 2 they must be supplementary: $(3y + 10) + (2y - 5) = 180$, $5y + 5 = 180$, $y = 35$. **Answer:** $y = 35$; $\angle 3 = 115°$, $\angle 5 = 65°$.
+  (e) 1. $AM = DM$ and $BM = CM$ (The midpoint of a line segment divides it into two equal segments). 2. $\angle AMB = \angle DMC$ (Vertical angles are equal). 3. $\triangle AMB \cong \triangle DMC$ (SAS). 4. $\angle BAM = \angle CDM$ (Corresponding parts of congruent triangles are equal). 5. $AB \parallel CD$ (Equal alternate interior angles mean that lines are parallel, transversal $AD$).
+  (f) Construction 7: choose $O$ on $\ell$, draw line $PO$, and copy the angle that $PO$ makes with $\ell$ at $O$ onto $P$, in the corresponding position (Construction 4). The new line $m$ makes equal corresponding angles with $\ell$ along transversal $PO$, so $m \parallel \ell$ by Theorem 17.
+  (g) The curb is a transversal. Stripe 2's right-side angle forms a linear pair with its $118°$ left-side angle, so it is $180° - 118° = 62°$. Both stripes then make $62°$ on the right side, in corresponding positions. **Answer:** yes, by Theorem 17.
+  (h) Converse: if two lines are parallel, then the interior angles they make on the same side of a transversal are supplementary. Corollary 2 does not prove it — a converse must be proved on its own, since its *if* and *then* parts are swapped. It is true, but its proof needs the Parallel Postulate; it is Corollary 2 of Theorem 19 (GE.5.3).

@@ -1,0 +1,114 @@
+CA.5.7 — The Second Derivative Test
+Calculus AB · Unit 5: Analytical Applications of Differentiation · Demana-Calc §5.3 · Stewart-ET §4.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.5.7, map: calculus-ab, unit: 5, title: The Second Derivative Test, sources: Demana-Calc §5.3 (pp. 215–217 Theorem 5 and Examples 7–8); Stewart-ET §4.3 (pp. 302–303 The Second Derivative Test), standards: AP Calculus AB 5.7, prereqs: CA.5.6; CA.5.4, next: CA.5.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **stationary point** is a critical point $c$ where $f'(c) = 0$ — the graph has a horizontal tangent there.
+**Concave up** near $c$ (cup-shaped, $f'' > 0$) and **concave down** near $c$ (cap-shaped, $f'' < 0$) are as in CA.5.6.
+A test is **inconclusive** when it gives no answer — not "no extremum," but "this test cannot tell; use another one."
+The **First Derivative Test** (CA.5.4) classifies a critical point by the sign change of $f'$; the **Second Derivative Test** classifies it with one number, $f''(c)$.
+[/box]
+
+[box: Key idea]
+At a horizontal tangent, the bend of the graph tells you which way it turns. If the graph is shaped like a cup there, the flat spot is the bottom of the cup: a minimum. If it is shaped like a cap, the flat spot is the top: a maximum.
+**Theorem 5 — Second Derivative Test for Local Extrema** (Demana).
+(1) If $f'(c) = 0$ and $f''(c) < 0$, then $f$ has a local maximum at $x = c$.
+(2) If $f'(c) = 0$ and $f''(c) > 0$, then $f$ has a local minimum at $x = c$.
+(Stewart adds the hypothesis "$f''$ is continuous near $c$.") The test needs $f''$ only *at* $c$, which makes it quick. But, in Demana's words, "the test fails if $f''(c) = 0$ or if $f''(c)$ fails to exist. When this happens, go back to the First Derivative Test." It also cannot be used at a critical point where $f'(c)$ is undefined (a corner or cusp).
+(1) **Find the stationary points:** solve $f'(x) = 0$.
+(2) **Evaluate $f''(c)$** at each one.
+(3) **Read the sign:** $f''(c) < 0$ — local maximum; $f''(c) > 0$ — local minimum; $f''(c) = 0$ or undefined — inconclusive.
+(4) **When inconclusive,** make a sign chart of $f'$ around $c$ (First Derivative Test).
+(5) **Justify:** "$f$ has a relative maximum at $x = c$ because $f'(c) = 0$ and $f''(c) < 0$."
+[/box]
+
+[box gold: $f''(c) = 0$ means "no conclusion," not "no extremum"]
+At $c = 0$: $x^4$ has a minimum, $-x^4$ has a maximum, and $x^3$ has neither — yet all three have $f'(0) = 0$ and $f''(0) = 0$. Only the First Derivative Test can sort them out.
+[/box]
+
+[box gray: Connections]
+Builds on CA.5.6 Concavity and Points of Inflection (the sign of $f''$) and CA.5.4 The First Derivative Test (the fallback). Leads to CA.5.8 Sketching Graphs of Functions and Their Derivatives and to CA.5.10 Optimization Problems, where $f'' > 0$ (or $< 0$) on the whole domain turns one critical point into an absolute minimum (or maximum).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a polynomial).** Use the Second Derivative Test to find the local extreme values of $f(x) = 2x^3 + 3x^2 - 36x + 1$.
+- **Stationary points:** $f'(x) = 6x^2 + 6x - 36 = 6(x + 3)(x - 2) = 0$ at $x = -3$ and $x = 2$.
+- **Second derivative:** $f''(x) = 12x + 6$.
+- **At $x = -3$:** $f''(-3) = -30 < 0$, so a local maximum: $f(-3) = -54 + 27 + 108 + 1 = 82$.
+- **At $x = 2$:** $f''(2) = 30 > 0$, so a local minimum: $f(2) = 16 + 12 - 72 + 1 = -43$.
+- **Check with the First Derivative Test:** $f'(-4) = 36 > 0$, $f'(0) = -36 < 0$, $f'(3) = 36 > 0$: $+ \to -$ at $-3$ and $- \to +$ at $2$ ✓
+
+**Example B (a trigonometric function).** Find the local extrema of $g(x) = 2\sin x - x$ on $(0, 2\pi)$.
+- **Stationary points:** $g'(x) = 2\cos x - 1 = 0$ when $\cos x = \frac{1}{2}$: $x = \frac{\pi}{3}$ and $x = \frac{5\pi}{3}$.
+- **Second derivative:** $g''(x) = -2\sin x$.
+- **At $\frac{\pi}{3}$:** $g''(\frac{\pi}{3}) = -2 \cdot \frac{\sqrt{3}}{2} = -\sqrt{3} < 0$: local maximum $g(\frac{\pi}{3}) = \sqrt{3} - \frac{\pi}{3} \approx 0.685$.
+- **At $\frac{5\pi}{3}$:** $g''(\frac{5\pi}{3}) = -2 \cdot \left(-\frac{\sqrt{3}}{2}\right) = \sqrt{3} > 0$: local minimum $g(\frac{5\pi}{3}) = -\sqrt{3} - \frac{5\pi}{3} \approx -6.968$.
+- **Check:** $g(1) \approx 0.683$ and $g(1.1) \approx 0.682$ are just below $0.685$ (with $\frac{\pi}{3} \approx 1.047$ between them) ✓
+
+**Example C (all three outcomes, one inconclusive).** Classify the critical points of $f(x) = 3x^5 - 5x^3$.
+- **Stationary points:** $f'(x) = 15x^4 - 15x^2 = 15x^2(x - 1)(x + 1) = 0$ at $x = -1$, $0$, $1$.
+- **Second derivative:** $f''(x) = 60x^3 - 30x = 30x(2x^2 - 1)$.
+- **Evaluate:** $f''(-1) = -30 < 0$: local maximum $f(-1) = -3 + 5 = 2$. $f''(1) = 30 > 0$: local minimum $f(1) = 3 - 5 = -2$. $f''(0) = 0$: **inconclusive**.
+- **First Derivative Test at $0$:** for $0 < |x| < 1$, $15x^2 > 0$ and $x^2 - 1 < 0$, so $f' < 0$ on both sides. No sign change: no extremum at $x = 0$.
+- **Picture:** a cap at $x = -1$, a cup at $x = 1$, and a flat spot at the origin where the graph keeps falling.
+
+[graph]
+x: -1.6 to 1.6
+y: -3 to 3
+size: small
+y = 3x^5 - 5x^3 [navy]
+point (-1, 2)
+point (0, 0)
+point (1, -2)
+[/graph]
+
+- **Check:** $f(-0.5) = -0.09375 + 0.625 > 0 = f(0) > f(0.5) = 0.09375 - 0.625$: the graph keeps falling through $0$ ✓
+
+**Example D (values only, AP style).** A twice-differentiable function $f$ has the values below. At each $x$, does $f$ have a local maximum, a local minimum, neither, or can you not tell?
+
+| $x$ | $-2$ | $0$ | $4$ |
+|:---:|:---:|:---:|:---:|
+| $f'(x)$ | $0$ | $0$ | $3$ |
+| $f''(x)$ | $5$ | $0$ | $-2$ |
+
+- **At $x = -2$:** $f'(-2) = 0$ and $f''(-2) = 5 > 0$: a local minimum.
+- **At $x = 0$:** $f'(0) = 0$ but $f''(0) = 0$: the Second Derivative Test is inconclusive, and the table gives no signs of $f'$ nearby. **Cannot tell.**
+- **At $x = 4$:** $f'(4) = 3 \ne 0$, so $x = 4$ is not a critical point. **Neither** — the graph is rising there; its concave-down shape does not make it a maximum.
+- **Check:** each conclusion used both conditions of Theorem 5, $f'(c) = 0$ *and* the sign of $f''(c)$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading $f''(c) = 0$ as "no extremum."** It means the test is inconclusive (the gold box). Switch to the First Derivative Test.
+- **Skipping the condition $f'(c) = 0$.** $f''(c) < 0$ alone does not make a maximum (Example D at $x = 4$).
+- **Using the test at a cusp or corner.** If $f'(c)$ does not exist, Theorem 5 does not apply; use the First Derivative Test.
+- **Swapping the signs.** Negative second derivative, cap shape, **max**; positive second derivative, cup shape, **min**.
+- **A weak justification.** "Because $f''(c) < 0$" is incomplete; write "because $f'(c) = 0$ and $f''(c) < 0$."
+[/box]
+
+Section 4. **Practice**
+
+Use the Second Derivative Test where it applies (and the First Derivative Test where it does not) to find each local extreme value and where it occurs.
+(a) $f(x) = x^3 - 3x^2 - 24x + 2$
+(b) $f(x) = 2x + \dfrac{18}{x}$
+(c) $f(x) = xe^x$
+(d) $f(x) = \cos 2x + 2\cos x$ on $(0, 2\pi)$
+(e) $f(x) = x^6 - 6x^5$
+(f) $f(x) = (x - 2)^4 + 1$
+(g) A twice-differentiable function $f$ has $f'(-1) = 0$, $f''(-1) = -4$; $f'(2) = 0$, $f''(2) = 0$; $f'(5) = 0$, $f''(5) = 6$; and $f'(7) = 4$, $f''(7) = 0$. Classify each of $x = -1$, $2$, $5$ and $7$ as a local maximum, a local minimum, neither, or cannot be determined.
+(h) A workshop's average cost per chair, when it makes $x$ chairs a month, is $A(x) = 0.02x + 50 + \dfrac{800}{x}$ dollars ($x > 0$). Find the number of chairs that minimizes the average cost, and justify with the Second Derivative Test. What is the minimum average cost?
+
+Answer Key
+
+4. (a) $f'(x) = 3x^2 - 6x - 24 = 3(x - 4)(x + 2)$; $f''(x) = 6x - 6$. $f''(-2) = -18 < 0$: local maximum $f(-2) = -8 - 12 + 48 + 2 = 30$. $f''(4) = 18 > 0$: local minimum $f(4) = 64 - 48 - 96 + 2 = -78$.
+  (b) $f'(x) = 2 - \frac{18}{x^2} = 0$ at $x = \pm 3$; $f''(x) = \frac{36}{x^3}$. $f''(3) = \frac{36}{27} > 0$: local minimum $f(3) = 6 + 6 = 12$. $f''(-3) = -\frac{36}{27} < 0$: local maximum $f(-3) = -12$.
+  (c) $f'(x) = (x + 1)e^x = 0$ at $x = -1$; $f''(x) = (x + 2)e^x$, $f''(-1) = e^{-1} > 0$. **Answer:** local minimum $f(-1) = -\frac{1}{e} \approx -0.368$; no local maximum.
+  (d) $f'(x) = -2\sin 2x - 2\sin x = -2\sin x(2\cos x + 1)$: zero at $x = \pi$ ($\sin x = 0$) and at $x = \frac{2\pi}{3}$, $\frac{4\pi}{3}$ ($\cos x = -\frac{1}{2}$). $f''(x) = -4\cos 2x - 2\cos x$. $f''(\pi) = -4 + 2 = -2 < 0$: local maximum $f(\pi) = 1 - 2 = -1$. $f''(\frac{2\pi}{3}) = -4(-\frac{1}{2}) - 2(-\frac{1}{2}) = 3 > 0$, and likewise $f''(\frac{4\pi}{3}) = 3 > 0$: local minima $f(\frac{2\pi}{3}) = f(\frac{4\pi}{3}) = -\frac{1}{2} - 1 = -\frac{3}{2}$.
+  (e) $f'(x) = 6x^5 - 30x^4 = 6x^4(x - 5)$: stationary at $0$ and $5$. $f''(x) = 30x^4 - 120x^3 = 30x^3(x - 4)$. $f''(5) = 30 \cdot 125 > 0$: local minimum $f(5) = 15625 - 18750 = -3125$. $f''(0) = 0$: inconclusive; $6x^4 \ge 0$ and $x - 5 < 0$ near $0$, so $f' < 0$ on both sides — **no extremum at $x = 0$**.
+  (f) $f'(x) = 4(x - 2)^3 = 0$ at $x = 2$; $f''(x) = 12(x - 2)^2$, $f''(2) = 0$: inconclusive. First Derivative Test: $f' < 0$ for $x < 2$ and $f' > 0$ for $x > 2$. **Answer:** local minimum $f(2) = 1$ at $x = 2$.
+  (g) $x = -1$: $f' = 0$, $f'' < 0$ — local maximum. $x = 2$: $f' = 0$, $f'' = 0$ — cannot be determined from this information. $x = 5$: $f' = 0$, $f'' > 0$ — local minimum. $x = 7$: $f'(7) = 4 \ne 0$, not a critical point — neither.
+  (h) $A'(x) = 0.02 - \frac{800}{x^2} = 0$ gives $x^2 = 40000$, $x = 200$ (with $x > 0$). $A''(x) = \frac{1600}{x^3}$, so $A''(200) > 0$: a local minimum, and since $A'' > 0$ for every $x > 0$ (concave up everywhere) it is the absolute minimum. $A(200) = 4 + 50 + 4 = 58$. **Answer:** $200$ chairs, at an average cost of $\$58$ per chair.

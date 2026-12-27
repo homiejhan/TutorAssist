@@ -11,6 +11,9 @@ through a few small hooks that `scripts/vendor_skills.py` patches in:
 * ``region`` / ``slice`` items inside an ordinary 2-D ``[graph]``: the shaded region R
   and a representative rectangle.
 
+The generator has its own ``[solid]`` (geometry solids, nets) and ``[graph3d]`` notation,
+which the lesson database uses; ``claims()`` decides who draws a block.
+
 Everything is projected and depth-sorted here, in Python, and comes out as plain TikZ
 paths. Hidden edges can then be dashed, and see-through solids keep an even tint (each
 solid is one transparency group). No LaTeX packages beyond the generator's own are needed.
@@ -2184,6 +2187,40 @@ def _solid_axes(sc, sp, pts, plane, numbers_default):
 # =====================================================================
 # Entry point from render_graph_row
 # =====================================================================
+
+# Lines only the generator's own [solid] / [graph3d] notation has (used to pick whose error
+# message to show when neither module can read a block).
+_GEN_SOLID_RE = re.compile(
+    r"^(rectangular\s+prism|cuboid|box|cube|prism|pyramid|cylinder|cone|sphere|hemisphere|frustum|label|net)\b",
+    re.IGNORECASE)
+_GEN_GRAPH3D_RE = re.compile(
+    r"^(surface\s+(z|f\s*\()|line\b|revolve\b|washer\s+between\b|cross[\s-]*sections?\b|curve\s+[xyz]\s*=|"
+    r"sphere\s+center\b|(grid|box)\s*:)", re.IGNORECASE)
+
+
+def claims(kind: str, lines: list) -> bool:
+    """Whether this module draws a [solid] / [graph3d] block, or the generator does.
+
+    Two notations share those tags. This module's is what `graphs_3d.md` teaches the agent;
+    the generator's draws geometry solids and nets, and is what the lessons in `database/`
+    use. A block belongs to this module if it can read it, and otherwise to the generator.
+    A block both can read (only points and vectors) is drawn here, so a lesson says
+    `grid: off` to keep its own view angles. When neither can read it, its other lines
+    decide, so the error explains the notation the writer was using.
+    """
+    mine, theirs = ((parse_solid, wg.parse_solid) if kind == "solid" else (parse_graph3d, wg.parse_graph3d))
+    try:
+        mine(lines)
+        return True
+    except wg.WorksheetError:
+        pass
+    try:
+        theirs(lines)
+        return False
+    except wg.WorksheetError:
+        gen = _GEN_SOLID_RE if kind == "solid" else _GEN_GRAPH3D_RE
+        return not any(gen.match(ln.strip()) for ln in lines)
+
 
 def render_block(kind: str, lines: list) -> str:
     if kind == "solid":

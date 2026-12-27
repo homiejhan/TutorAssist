@@ -1,0 +1,118 @@
+A2.11.2 — The Normal Distribution
+Algebra II · Unit 11: Statistics · Foerster-AT §12-9 · Dolciani-AT2 §15-3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.11.2, map: algebra-2, unit: 11, title: The Normal Distribution, sources: Foerster-AT §12-9 (pp. 693–696: the curve and the area rule only); Dolciani-AT2 §15-3 (no text layer); 68–95–99.7 rule and z-scores from standard practice, standards: SAT S11 One-variable data: distributions and measures of center and spread; TEKS A.4A, prereqs: A2.11.1, next: A2.11.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **frequency distribution** is a graph showing how often each data value occurred. When its outline is a smooth, symmetric **bell-shaped curve** — most values near the mean, fewer farther away, very few far out — the data are **normally distributed**, and the curve is the **normal distribution curve** (the **normal curve**). It is fixed by two numbers: the **mean** $\mu$ (center and high point) and the **standard deviation** $\sigma$ (width of the bell) — Greek letters because they describe a whole population.
+The **z-score** of a value $x$ is the number of standard deviations it lies from the mean, $z = (x - \mu)/\sigma$. The **standard normal distribution** has $\mu = 0$ and $\sigma = 1$ — it is the distribution of z-scores. A value's **percentile** is the percent of the distribution at or below it; $90\%$ of the data fall below the 90th percentile.
+[/box]
+
+[box: Key idea]
+**Area means proportion.** Foerster draws each data point as a unit square, so the area under the normal curve equals the number of data points; as a fraction of the whole, *the area over an interval is the fraction of the data — the probability — in that interval.* The total area is $1$, and by symmetry half lies on each side of $\mu$.
+**The 68–95–99.7 rule.** For every normal distribution, about $68\%$ of the data lie within one standard deviation of the mean (Foerster's "roughly $\tfrac{2}{3}$"), about $95\%$ within two, and about $99.7\%$ within three. Halving each band by symmetry gives the picture below ($0.15\%$ remains beyond $3\sigma$ on each side). The rule handles boundaries at exactly $\mu \pm \sigma$, $\mu \pm 2\sigma$ or $\mu \pm 3\sigma$; for others, convert to z-scores and use the table.
+[/box]
+
+[graph]
+size: 2.4in
+x: -3.5 to 3.5
+y: 0 to 0.42
+grid: off
+numbers: off
+xlabel: none
+ylabel: none
+y = exp(-x^2/2)/2.5066 [navy, thick]
+x = -1 [dashed, gray]
+x = 1 [dashed, gray]
+x = -2 [dashed, gray]
+x = 2 [dashed, gray]
+x = -3 [dashed, gray]
+x = 3 [dashed, gray]
+text (0, -0.06) $\mu$
+text (1, -0.06) $+\sigma$
+text (-1, -0.06) $-\sigma$
+text (2, -0.06) $+2\sigma$
+text (-2, -0.06) $-2\sigma$
+text (3, -0.06) $+3\sigma$
+text (-3, -0.06) $-3\sigma$
+text (0.5, 0.14) 34%
+text (-0.5, 0.14) 34%
+text (1.5, 0.09) 13.5%
+text (-1.5, 0.09) 13.5%
+text (2.55, 0.035) 2.35%
+text (-2.55, 0.035) 2.35%
+[/graph]
+
+[box: z-scores and the standard normal table]
+Converting $x$ to $z = (x - \mu)/\sigma$ turns every normal distribution into the standard one, so one table (below, giving the area to the **left** of $z$) or a calculator's normalcdf serves all of them.
+(1) Sketch the bell, mark $\mu$, and shade the region asked about; check the answer against it.
+(2) Convert each boundary to $z$; for negative $z$, area left of $-z$ is $1 -$ area left of $z$.
+(3) Left of $z$: table. Right of $z$: $1 -$ (area left). Between: subtract the two left areas.
+(4) Percentile: find the $z$ whose left area is the percentile; then $x = \mu + z\sigma$.
+[/box]
+
+| $z$ | 0.0 | 0.2 | 0.4 | 0.6 | 0.8 | 1.0 | 1.2 | 1.4 | 1.6 | 1.8 | 2.0 | 2.2 | 2.4 | 2.6 | 2.8 | 3.0 |
+| area | .5000 | .5793 | .6554 | .7257 | .7881 | .8413 | .8849 | .9192 | .9452 | .9641 | .9772 | .9861 | .9918 | .9953 | .9974 | .9987 |
+
+Common percentiles: 80th $z \approx 0.84$ · 90th $z \approx 1.28$ · 95th $z \approx 1.645$ · 99th $z \approx 2.33$.
+
+[box gray: Connections]
+Builds on A2.11.1 Measures of Spread (mean and standard deviation) and A2.10.7 Binomial Distributions, whose histograms become bell-shaped as $n$ grows. Leads to A2.11.4 Making Inferences from Samples, where the $95\%$ band becomes a margin of error.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the 68–95–99.7 rule).** Adult heights in a region are normally distributed with $\mu = 170$ cm and $\sigma = 8$ cm. Find the percent of adults (i) between 162 and 178 cm; (ii) taller than 186 cm; (iii) between 154 and 178 cm.
+- **Mark the boundaries in standard deviations:** $162 = \mu - \sigma$, $178 = \mu + \sigma$, $186 = \mu + 2\sigma$, $154 = \mu - 2\sigma$.
+- **(i)** Within one standard deviation: $68\%$.
+- **(ii)** Beyond $\mu + 2\sigma$ on the right: half of the $5\%$ outside two standard deviations, $2.5\%$.
+- **(iii)** From $\mu - 2\sigma$ to $\mu + \sigma$: $13.5\% + 34\% + 34\% = 81.5\%$.
+- **Check:** (iii) contains the whole middle band, so it exceeds $68\%$ but not $95\%$ ✓; (ii) is a small tail ✓
+
+**Example B (z-scores compare different scales).** Nia scored 1300 on a test with $\mu = 1050$, $\sigma = 200$; Owen scored 29 on a different test with $\mu = 21$, $\sigma = 5.4$. Who did relatively better?
+- **Convert each to a z-score:** Nia $z = \dfrac{1300 - 1050}{200} = \dfrac{250}{200} = 1.25$; Owen $z = \dfrac{29 - 21}{5.4} = \dfrac{8}{5.4} \approx 1.48$.
+- **Compare:** Owen's score is $1.48$ standard deviations above his test's mean, Nia's $1.25$ above hers. Owen did relatively better.
+- **Check:** $z = 1.25$ is about the 89th percentile ($.8944$) and $z = 1.48$ about the 93rd ($.9306$) ✓
+
+**Example C (the table: left, right, between).** Scores on an exam are normal with $\mu = 500$ and $\sigma = 100$. Find the probability that a random score is (i) below 640; (ii) above 640; (iii) between 380 and 640.
+- **(i) z-score and table:** $z = \dfrac{640 - 500}{100} = 1.4$; area left $= .9192$. $P(x < 640) \approx 0.919$.
+- **(ii) Right tail:** $1 - .9192 = .0808$. $P(x > 640) \approx 0.081$.
+- **(iii) Between:** $380$ has $z = -1.2$; area left of $-1.2$ is $1 - .8849 = .1151$. Subtract: $.9192 - .1151 = .8041$. $P(380 < x < 640) \approx 0.804$.
+- **Check:** (i) $640$ is above the mean, so more than half the area is to its left ✓; (iii) $-1.2\sigma$ to $+1.4\sigma$ is a bit wider than $\pm 1\sigma$, so a bit more than $68\%$ ✓; normalcdf$(380, 640, 500, 100) = 0.8041$ ✓
+
+**Example D (a percentile, backward).** For the exam of Example C, what score is at the 90th percentile?
+- **Find the z with left area 0.90:** from the common percentiles, $z \approx 1.28$ (the table's $.8849$ at $1.2$ and $.9192$ at $1.4$ bracket it).
+- **Convert back:** $x = \mu + z\sigma = 500 + 1.28(100) = 628$: about $90\%$ of scores are below $628$ and $10\%$ above.
+- **Check:** $628$ lies between $\mu + \sigma = 600$ (84th percentile) and $\mu + 2\sigma = 700$ (97.5th) ✓; invNorm$(0.90, 500, 100) = 628.2$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading the table as "area to the right."** The table gives area to the *left* of $z$. For $P(x > 640)$ subtract from $1$.
+- **Using $34\%$ for a whole band.** $68\%$ is the band from $\mu - \sigma$ to $\mu + \sigma$; $34\%$ is one half of it. Count halves from the picture.
+- **Mixing up percentile and z-score.** The 90th percentile is not $z = 0.90$; it is the $z$ whose left area is $0.90$, about $1.28$.
+- **Applying the rule to data that are not normal.** The 68–95–99.7 rule describes bell-shaped data only; a skewed distribution (incomes, house prices) does not obey it.
+[/box]
+
+Section 4. **Practice**
+
+Use the 68–95–99.7 rule where the boundaries allow it, the table otherwise; four decimal places.
+(a) IQ scores are normal with $\mu = 100$ and $\sigma = 15$. Find the percent of people with IQ (i) between 85 and 115; (ii) above 130; (iii) between 70 and 115.
+(b) For the IQ distribution, find the z-scores of $112$ and $76$.
+(c) Ana scored 82 on a test with $\mu = 70$, $\sigma = 8$; Ben scored 90 where $\mu = 80$, $\sigma = 10$. Who did relatively better?
+(d) Women's heights are normal with $\mu = 64$ in, $\sigma = 2.5$ in. Find $P(x < 68)$ and $P(x > 68)$.
+(e) For the heights of part (d), find $P(59 < x < 68)$.
+(f) Find the 90th-percentile height for the distribution of part (d).
+(g) Battery life is normal with $\mu = 40$ h, $\sigma = 4$ h. (i) What percent last less than the guaranteed 32 h? (ii) What guarantee would only $1\%$ fail to meet?
+
+Answer Key
+
+4. (a) (i) $85 = \mu - \sigma$ and $115 = \mu + \sigma$: $68\%$. (ii) $130 = \mu + 2\sigma$: half of $5\%$, so $2.5\%$. (iii) $70 = \mu - 2\sigma$ to $\mu + \sigma$: $13.5 + 34 + 34 = 81.5\%$.
+  (b) $z = \dfrac{112 - 100}{15} = 0.8$; $z = \dfrac{76 - 100}{15} = -1.6$.
+  (c) Ana: $z = \dfrac{82 - 70}{8} = 1.5$. Ben: $z = \dfrac{90 - 80}{10} = 1.0$. **Ana** did relatively better (1.5 standard deviations above her mean).
+  (d) $z = \dfrac{68 - 64}{2.5} = 1.6$; area left $.9452$. $P(x < 68) \approx 0.9452$; $P(x > 68) = 1 - .9452 = 0.0548$.
+  (e) $59$ has $z = -2$; area left $= 1 - .9772 = .0228$. $P(59 < x < 68) = .9452 - .0228 = 0.9224$.
+  (f) $z \approx 1.28$: $x = 64 + 1.28(2.5) = 67.2$ in.
+  (g) (i) $32 = \mu - 2\sigma$, $z = -2$: left area $.0228$, about $2.3\%$ (the rule's $2.5\%$ is the same answer to its precision). (ii) Left area $0.01$ needs $z \approx -2.33$: $x = 40 - 2.33(4) = 30.7$ h. **Answer:** guarantee about $30.7$ hours.

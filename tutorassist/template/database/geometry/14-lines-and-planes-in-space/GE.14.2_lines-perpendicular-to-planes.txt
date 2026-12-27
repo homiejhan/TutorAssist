@@ -1,0 +1,224 @@
+GE.14.2 — Lines Perpendicular to Planes
+Geometry · Unit 14: Lines and Planes in Space · Kiselev-II Ch. 1 Sec. 3 · Jacobs-Geo Ch. 15 L. 1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.14.2, map: geometry, unit: 14, title: Lines Perpendicular to Planes, sources: Kiselev-II Ch. 1 Sec. 3 §19–35 (pp. 9–15); Jacobs-Geo Ch. 15 L. 1 (p. 620), standards: —, prereqs: GE.14.1; GE.5.1, next: GE.14.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A line and a plane are **perpendicular** iff they intersect and the line is perpendicular to every line in the plane that passes through the point of intersection (Jacobs; Kiselev §20). The point where a line meets a plane is its **foot**. A line that meets a plane but is not perpendicular to it is **oblique** to the plane, or a **slant**. When a perpendicular $\overline{AB}$ and a slant $\overline{AC}$ are drawn to a plane from the same point $A$, the segment $\overline{BC}$ joining their feet is the **projection** of the slant on the plane (Kiselev §25). The **distance from a point to a plane** is the length of the perpendicular segment from the point to the plane. "Perpendicular" and "slant" also name the *segments* from $A$ to their feet.
+[/box]
+
+Left: $\overline{AO}$ is perpendicular to two lines $\overline{OB}$ and $\overline{OC}$ of plane $M$ through its foot, so it is perpendicular to every line of $M$ through $O$, such as $\overline{OD}$. Right: from $A$, the perpendicular $\overline{AB}$ (blue) and slants $\overline{AC}$, $\overline{AD}$, $\overline{AE}$ (red), with their projections dashed. Here $BC = BD$, so $AC = AD$; $BE$ is longer, so $AE$ is longer. To scale.
+
+[figure]
+size: 2.0in
+title: Perpendicular to two lines
+point W1 (0.0000, 0.0000) [hidden]
+point W2 (7.0000, 0.0000) [hidden]
+point W3 (9.7578, 2.3140) [hidden]
+point W4 (2.7578, 2.3140) [hidden]
+polygon W1W2W3W4 [fill, gray]
+text (6.5758, 0.2314) $M$
+point O (4.6491, 0.9642)
+point A (4.6491, 5.1642)
+segment O A [blue, thick]
+point B (7.4491, 0.9642)
+point C (3.0683, 1.7355)
+point D (7.8062, 1.8512)
+segment O B
+segment O C
+segment O D [dashed]
+right angle AOB
+right angle AOC
+[/figure]
+
+[figure]
+size: 2.0in
+title: Perpendicular and slants
+point W1 (0.0000, 0.0000) [hidden]
+point W2 (7.0000, 0.0000) [hidden]
+point W3 (9.7578, 2.3140) [hidden]
+point W4 (2.7578, 2.3140) [hidden]
+polygon W1W2W3W4 [fill, gray]
+text (1.0596, 0.3857) $P$
+point A (4.8789, 5.1570)
+point B (4.8789, 1.1570)
+point C (2.3789, 1.1570)
+point D (6.1894, 0.5785)
+point E (8.2658, 2.2369)
+segment A B [blue, thick]
+segment A C [red]
+segment A D [red]
+segment A E [red]
+segment B C [dashed]
+segment B D [dashed]
+segment B E [dashed]
+right angle ABC
+[/figure]
+
+[box: Key idea]
+To check that a line stands "straight up" from a plane, the definition asks about *every* line through the foot — infinitely many checks. Kiselev shows that two are enough.
+
+**Theorem (Kiselev §19).** If a line intersecting a plane is perpendicular to two lines drawn in the plane through its intersection point, then it is perpendicular to any other line drawn in the plane through the same point.
+
+**Why (Kiselev's proof).** Extend $\overline{AO}$ to $A'$ with $OA' = OA$, and draw any line in $M$ crossing $\overline{OB}$, $\overline{OD}$, $\overline{OC}$ at $B$, $D$, $C$. Since $\overline{OB}$ and $\overline{OC}$ are perpendicular bisectors of $\overline{AA'}$, $BA = BA'$ and $CA = CA'$; so $\triangle ABC \cong \triangle A'BC$ (SSS), then $\triangle ABD \cong \triangle A'BD$ (SAS), so $DA = DA'$. In isosceles $\triangle ADA'$ the median $\overline{DO}$ is perpendicular to $\overline{AA'}$.
+
+So: **a line perpendicular to two intersecting lines of a plane, at their intersection point, is perpendicular to the plane.** Through any point there is exactly one line perpendicular to a given plane (§24, §35).
+
+**Theorem (Kiselev §26).** If from the same point not lying in a plane a perpendicular and any slants to this plane are drawn, then (1) slants with congruent projections are congruent; (2) the slant with the greater projection is greater. **Converse (§27):** congruent slants have congruent projections, and greater slants have greater projections.
+
+Each slant is the hypotenuse of a right triangle whose legs are the perpendicular $h$ and the projection $p$, so
+$$\text{slant}^2 = h^2 + p^2.$$
+Every slant is longer than the perpendicular: the perpendicular is the **shortest** segment from the point to the plane, and its length is the distance from the point to the plane.
+
+**Perpendiculars and parallels** (§31–34): if a plane is perpendicular to one of two parallel lines, it is perpendicular to the other; two lines perpendicular to the same plane are parallel; two planes perpendicular to the same line are parallel.
+[/box]
+
+[box gold: One right angle is not enough]
+A line can be perpendicular to *one* line of a plane and still be a slant (lean a pencil sideways along a crack in the table: it is perpendicular to a line across the crack). The test needs **two intersecting** lines through the foot.
+[/box]
+
+[box gray: Connections]
+Builds on GE.14.1 Lines and Planes in Space and GE.5.1 The Perpendicular Bisector Theorem (used twice in the proof). Leads to GE.14.3 The Theorem of the Three Perpendiculars (projections) and GE.14.4 Dihedral Angles and Perpendicular Planes, and to the heights of prisms, pyramids and cones in Unit 15.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the two-line test).** A carpenter sets a post on a level floor and checks it with a square in two different directions along the floor through the post's base. Why are two checks enough, and why is one not?
+- **Two checks:** the two floor lines meet at the post's foot, and the post is perpendicular to both, so by §19 it is perpendicular to every line of the floor through its foot — perpendicular to the floor.
+- **One check is not enough:** a post that leans within the vertical plane perpendicular to the first floor line still makes a right angle with that line, yet it is a slant. A second check along a different floor line catches the lean.
+- **Check:** the two floor lines must be different and both must pass through the post's foot, as §19 requires ✓.
+
+**Example B (perpendicular and slants).** Point $A$ is $12$ cm from plane $P$, and $B$ is the foot of the perpendicular from $A$. (i) A slant $\overline{AC}$ has projection $BC = 5$ cm; find $AC$. (ii) A slant $\overline{AD}$ is $15$ cm long; find its projection. (iii) Which is longer, and why?
+- **(i):** $AC = \sqrt{12^2 + 5^2} = \sqrt{169} = 13$ cm.
+- **(ii):** $BD = \sqrt{15^2 - 12^2} = \sqrt{81} = 9$ cm.
+- **(iii):** $\overline{AD}$, because its projection is greater ($9 > 5$) — §26(2).
+- **Check:** both slants exceed the distance $12$ cm ✓.
+
+**Example C (distance to a plane in a box).** A box has $AB = 4$, $BC = 3$ and height $CG = 12$. Find the distance from $G$ to the base plane $ABCD$, and the length of $\overline{GA}$.
+- **Perpendicular:** $\overline{GC}$ is perpendicular to $\overline{CB}$ and $\overline{CD}$ (the side faces are rectangles), two intersecting lines of the base through $C$. By §19, $\overline{GC} \perp$ plane $ABCD$, so the distance is $GC = 12$.
+- **Projection of the slant $\overline{GA}$:** it is $\overline{CA}$, a diagonal of the base: $CA = \sqrt{4^2 + 3^2} = 5$.
+- **Slant:** $GA = \sqrt{12^2 + 5^2} = 13$.
+- **Check:** $\sqrt{4^2 + 3^2 + 12^2} = \sqrt{169} = 13$ ✓ (the space diagonal of the box).
+
+[figure]
+size: 1.9in
+point A (0.0000, 0.0000)
+point B (4.0000, 0.0000)
+point C (5.3789, 1.1570)
+point D (1.3789, 1.1570)
+point E (0.0000, 12.0000)
+point F (4.0000, 12.0000)
+point G (5.3789, 13.1570)
+point H (1.3789, 13.1570)
+segment A B
+segment B C
+segment E F
+segment F G
+segment G H
+segment H E
+segment A E
+segment B F
+segment C G [blue, thick]
+segment A D [dashed]
+segment D C [dashed]
+segment D H [dashed]
+segment A C [dashed, red]
+segment G A [red]
+right angle GCB
+right angle GCD
+[/figure]
+
+**Example D (equal slants).** From point $A$, $6$ units above plane $P$, three slants of length $3\sqrt{5}$ reach points $C$, $D$, $E$ of $P$. Show that the foot $B$ of the perpendicular is the circumcenter of $\triangle CDE$, and find the circumradius.
+- **Equal slants, equal projections (§27):** $BC = BD = BE = \sqrt{(3\sqrt{5})^2 - 6^2} = \sqrt{45 - 36} = 3$.
+- **Circumcenter:** $B$ is equidistant from $C$, $D$, $E$, so it is the center of the circle through them (GE.12.1), with radius $3$.
+- **Check:** $3^2 + 6^2 = 45 = (3\sqrt{5})^2$ ✓.
+
+[figure]
+size: 1.9in
+point W1 (0.0000, 0.0000) [hidden]
+point W2 (8.0000, 0.0000) [hidden]
+point W3 (11.2174, 2.6997) [hidden]
+point W4 (3.2174, 2.6997) [hidden]
+polygon W1W2W3W4 [fill, gray]
+text (7.4758, 0.2314) $P$
+point A (5.6087, 7.3499)
+point B (5.6087, 1.3499)
+point C (2.3212, 0.7713)
+segment A C [red]
+segment B C [dashed]
+point D (7.0205, 0.6061)
+segment A D [red]
+segment B D [dashed]
+point E (7.4876, 2.4893)
+segment A E [red]
+segment B E [dashed]
+point K0 (8.6087, 1.3499) [hidden]
+point K1 (8.8026, 1.5508) [hidden]
+point K2 (8.8994, 1.7456) [hidden]
+point K3 (8.8962, 1.9284) [hidden]
+point K4 (8.7932, 2.0936) [hidden]
+point K5 (8.5933, 2.2362) [hidden]
+point K6 (8.3028, 2.3519) [hidden]
+point K7 (7.9305, 2.4371) [hidden]
+point K8 (7.4876, 2.4893) [hidden]
+point K9 (6.9876, 2.5069) [hidden]
+point K10 (6.4457, 2.4893) [hidden]
+point K11 (5.8784, 2.4371) [hidden]
+point K12 (5.3028, 2.3519) [hidden]
+point K13 (4.7366, 2.2362) [hidden]
+point K14 (4.1969, 2.0936) [hidden]
+point K15 (3.7001, 1.9284) [hidden]
+point K16 (3.2612, 1.7456) [hidden]
+point K17 (2.8937, 1.5508) [hidden]
+point K18 (2.6087, 1.3499) [hidden]
+point K19 (2.4148, 1.1489) [hidden]
+point K20 (2.3180, 0.9541) [hidden]
+point K21 (2.3212, 0.7713) [hidden]
+point K22 (2.4242, 0.6061) [hidden]
+point K23 (2.6240, 0.4635) [hidden]
+point K24 (2.9145, 0.3478) [hidden]
+point K25 (3.2869, 0.2626) [hidden]
+point K26 (3.7298, 0.2104) [hidden]
+point K27 (4.2298, 0.1928) [hidden]
+point K28 (4.7717, 0.2104) [hidden]
+point K29 (5.3390, 0.2626) [hidden]
+point K30 (5.9145, 0.3478) [hidden]
+point K31 (6.4808, 0.4635) [hidden]
+point K32 (7.0205, 0.6061) [hidden]
+point K33 (7.5173, 0.7713) [hidden]
+point K34 (7.9562, 0.9541) [hidden]
+point K35 (8.3237, 1.1489) [hidden]
+polygon K0K1K2K3K4K5K6K7K8K9K10K11K12K13K14K15K16K17K18K19K20K21K22K23K24K25K26K27K28K29K30K31K32K33K34K35 [blue, noshade, thin]
+segment A B [blue, thick]
+[/figure]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Testing with one line, or two parallel lines.** The two lines must intersect at the foot.
+- **Measuring distance along a slant.** The distance from a point to a plane is the *perpendicular*, the shortest segment.
+- **Confusing slant and projection.** The projection lies *in the plane*, from foot to foot; the slant is the hypotenuse.
+- **Trusting the right-angle marks' shape.** In a space drawing a right angle in a horizontal plane looks slanted; reason from the facts, not the picture.
+[/box]
+
+Section 4. **Practice**
+
+(a) Line $\ell$ meets plane $P$ at $O$ and is perpendicular to two different lines of $P$ through $O$. Is it perpendicular to every line of $P$ through $O$? Would one line be enough?
+(b) A point is $9$ m from a plane. Find the slant with projection $12$ m, and the projection of a $41$ m slant.
+(c) From point $A$, $8$ cm above plane $P$, slants $\overline{AC} = 17$ cm and $\overline{AD} = 10$ cm are drawn. Find both projections and check that the longer slant has the longer projection.
+(d) A box has $AB = 6$, $BC = 8$, $AE = 24$ ($E$ above $A$). Find the distance from $E$ to plane $ABCD$, and $EC$.
+(e) Three slants of length $13$ are drawn from a point $5$ units above a plane. Where do their feet lie? Find the radius.
+(f) True or false, with a reason? (i) Two lines perpendicular to one plane are parallel. (ii) Two planes perpendicular to one line are parallel. (iii) A line perpendicular to one line of a plane is perpendicular to the plane.
+(g) A vertical pole $6$ m tall has guy wires from its top to stakes $2.5$ m from its base on level ground. How long is each wire? What shape do the stakes lie on?
+
+Answer Key
+
+4. (a) Yes (§19). One line is not enough: a slant can be perpendicular to one line of the plane through its foot.
+  (b) Slant $= \sqrt{9^2 + 12^2} = 15$ m. Projection $= \sqrt{41^2 - 9^2} = \sqrt{1600} = 40$ m.
+  (c) $BC = \sqrt{17^2 - 8^2} = 15$ cm and $BD = \sqrt{10^2 - 8^2} = 6$ cm. $17 > 10$ and $15 > 6$ ✓ (§27).
+  (d) $\overline{EA} \perp \overline{AB}$ and $\overline{AD}$, so the distance is $EA = 24$. Projection $AC = \sqrt{36 + 64} = 10$, so $EC = \sqrt{24^2 + 10^2} = 26$.
+  (e) Each projection is $\sqrt{13^2 - 5^2} = 12$ (§27), so the feet lie on a circle of radius $12$ centered at the foot of the perpendicular.
+  (f) (i) **True** (§32). (ii) **True** (§34). (iii) **False** (§19 needs two lines).
+  (g) $\sqrt{6^2 + 2.5^2} = 6.5$ m. Equal slants have equal projections (§27): a **circle** of radius $2.5$ m about the base.

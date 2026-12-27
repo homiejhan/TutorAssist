@@ -1,0 +1,97 @@
+CA.10.9 — Absolute and Conditional Convergence
+Calculus BC · Unit 10: Infinite Sequences and Series · Demana-Calc §10.4 · §10.5 · Stewart-ET §11.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.10.9, map: calculus-bc, unit: 10, title: Absolute and Conditional Convergence, sources: Demana-Calc §10.4 (p. 510); Demana-Calc §10.5 (pp. 521–523); Stewart-ET §11.5 (pp. 769–771), standards: AP Calculus AB and BC 10.9 Determining Absolute or Conditional Convergence, prereqs: CA.10.7; CA.10.6, next: CA.10.10, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A series $\sum a_n$ may have terms of both signs. Its **series of absolute values** is $\sum |a_n| = |a_1| + |a_2| + |a_3| + \cdots$, the same series with every negative term made positive.
+$\sum a_n$ **converges absolutely** (is **absolutely convergent**) if the series of absolute values $\sum |a_n|$ converges.
+$\sum a_n$ **converges conditionally** (is **conditionally convergent**) if $\sum a_n$ converges but $\sum |a_n|$ diverges.
+A series that does not converge **diverges**. Every series is exactly one of these three: absolutely convergent, conditionally convergent, or divergent.
+An **alternating series** $\sum (-1)^{n+1} u_n$ (with every $u_n > 0$) has terms that switch sign every time; for it, $\sum |a_n| = \sum u_n$.
+[/box]
+
+[box: Key idea]
+Making some terms negative can only help a series settle down, because positive and negative terms partly cancel. So if the all-positive version converges, the original must too:
+**Theorem 8, Absolute Convergence Implies Convergence** (Demana): *If $\sum |a_n|$ converges, then $\sum a_n$ converges.*
+The converse is false. The alternating harmonic series $1 - \tfrac{1}{2} + \tfrac{1}{3} - \tfrac{1}{4} + \cdots$ converges by the Alternating Series Test, but its series of absolute values is the harmonic series $\sum \tfrac{1}{n}$, which diverges — so it converges conditionally.
+To classify a series:
+(1) **Check the $n$th term.** If $\lim a_n \ne 0$ (or does not exist), the series diverges by the $n$th-Term Test. Stop.
+(2) **Test $\sum |a_n|$** with a positive-term test: $p$-series, geometric, Direct or Limit Comparison, Integral Test, or the Ratio Test. If $\sum |a_n|$ converges, $\sum a_n$ **converges absolutely**. Stop.
+(3) **If $\sum |a_n|$ diverges, test $\sum a_n$ itself** — usually with the Alternating Series Test (Theorem 12): $u_n > 0$, $u_n \ge u_{n+1}$ for all $n \ge N$, and $u_n \to 0$. If it converges, it **converges conditionally**.
+[/box]
+
+[box gold: "$\sum |a_n|$ diverges" is not a verdict on $\sum a_n$]
+A divergent series of absolute values only rules out *absolute* convergence. You must still test the original series (step 3). And "converges conditionally" needs two facts written down: $\sum a_n$ converges **and** $\sum |a_n|$ diverges.
+[/box]
+
+[box gray: Connections]
+Builds on CA.10.7 The Alternating Series Test and CA.10.6 Comparison Tests (with CA.10.5 $p$-series and CA.10.8 the Ratio Test, used on $\sum |a_n|$).
+Leads to CA.10.10 Choosing a Convergence Test, CA.10.11 The Alternating Series Error Bound, and CA.10.14 Radius and Interval of Convergence, where each endpoint of a power series converges absolutely, converges conditionally, or diverges.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (absolutely convergent: Ratio Test on $|a_n|$).** Classify $\displaystyle\sum_{n=1}^{\infty} (-1)^{n+1} \frac{n^2}{3^n}$.
+- **$n$th term:** $\dfrac{n^2}{3^n} \to 0$ (the exponential wins), so the $n$th-Term Test gives no verdict.
+- **Test the absolute values** $|a_n| = \dfrac{n^2}{3^n}$ with the Ratio Test:
+  $$\lim_{n \to \infty} \frac{|a_{n+1}|}{|a_n|} = \lim_{n \to \infty} \frac{(n+1)^2}{3^{n+1}} \cdot \frac{3^n}{n^2} = \lim_{n \to \infty} \frac{1}{3}\left(\frac{n+1}{n}\right)^2 = \frac{1}{3} < 1$$
+- **Conclusion:** $\sum |a_n|$ converges, so the series **converges absolutely** (and therefore converges, by Theorem 8).
+- **Check:** $\dfrac{|a_{11}|}{|a_{10}|} = \dfrac{121}{3 \cdot 100} \approx 0.40$ and $\dfrac{|a_{101}|}{|a_{100}|} \approx 0.34$, heading to $\tfrac{1}{3}$ ✓
+
+**Example B (conditionally convergent).** Classify $\displaystyle\sum_{n=1}^{\infty} (-1)^{n+1} \frac{n}{n^2 + 4}$.
+- **Absolute values:** $\dfrac{n}{n^2 + 4}$ behaves like $\dfrac{n}{n^2} = \dfrac{1}{n}$. Limit Comparison with $\sum \tfrac{1}{n}$:
+  $$\lim_{n \to \infty} \frac{n/(n^2 + 4)}{1/n} = \lim_{n \to \infty} \frac{n^2}{n^2 + 4} = 1, \quad 0 < 1 < \infty$$
+  The harmonic series diverges, so $\sum |a_n|$ diverges: **not** absolutely convergent.
+- **Alternating Series Test on the original**, $u_n = \dfrac{n}{n^2 + 4}$: each $u_n > 0$. For $f(x) = \dfrac{x}{x^2 + 4}$, $f'(x) = \dfrac{4 - x^2}{(x^2 + 4)^2} < 0$ for $x > 2$, so $u_n \ge u_{n+1}$ for all $n \ge 2$ (that is, $N = 2$). And $u_n \to 0$.
+- **Conclusion:** the series converges, but not absolutely: it **converges conditionally**.
+- **Check:** $u_1 = 0.2$, $u_2 = 0.25$, $u_3 \approx 0.231$, $u_4 = 0.2$ — not decreasing at first, decreasing from $n = 2$ on, exactly as $f'$ predicts ✓
+
+**Example C (signs that do not alternate).** Classify $\displaystyle\sum_{n=1}^{\infty} \frac{\cos(n\pi/3)}{n\sqrt{n}}$.
+- **Look at the signs:** $\cos(n\pi/3)$ runs $\tfrac{1}{2}, -\tfrac{1}{2}, -1, -\tfrac{1}{2}, \tfrac{1}{2}, 1, \ldots$ — the signs go $+ - - - + +$, so this is **not** an alternating series and the Alternating Series Test cannot be used.
+- **Absolute values:** $|\cos(n\pi/3)| \le 1$, so
+  $$0 \le \frac{|\cos(n\pi/3)|}{n^{3/2}} \le \frac{1}{n^{3/2}}$$
+  and $\sum \dfrac{1}{n^{3/2}}$ is a convergent $p$-series ($p = \tfrac{3}{2} > 1$). By the Direct Comparison Test, $\sum |a_n|$ converges.
+- **Conclusion:** the series **converges absolutely**, so it converges.
+- **Check (numerically):** the first $1000$ absolute values add to about $1.515$, below the whole $p$-series sum $\sum \tfrac{1}{n^{3/2}} \approx 2.612$, and the partial sums of $\sum |a_n|$ only increase toward a limit ✓
+
+**Example D (divergent).** Classify $\displaystyle\sum_{n=1}^{\infty} (-1)^{n} \frac{2n}{3n + 1}$.
+- **$n$th term:** $\dfrac{2n}{3n + 1} \to \dfrac{2}{3}$, so the terms swing between values near $\tfrac{2}{3}$ and $-\tfrac{2}{3}$ and $\lim a_n$ does not exist.
+- **Conclusion:** the series **diverges** by the $n$th-Term Test. (The Alternating Series Test does not apply: its third condition, $u_n \to 0$, fails.)
+- **Check:** $a_{100} = \dfrac{200}{301} \approx 0.664$ and $a_{101} = -\dfrac{202}{304} \approx -0.664$: the terms stay far from $0$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Calling a series divergent because $\sum |a_n|$ diverges.** That only rules out absolute convergence. Test $\sum a_n$ itself (Example B).
+- **Using the Alternating Series Test to claim absolute convergence.** The test proves convergence only. "Absolutely" is a statement about $\sum |a_n|$ and needs its own test.
+- **Comparing a series that has negative terms.** Demana: "For the Direct Comparison Test to apply, the terms of the unknown series must be nonnegative." The same holds for the Limit Comparison and Integral Tests and $p$-series facts. Apply them to $\sum |a_n|$.
+- **Checking only $u_n \to 0$.** The Alternating Series Test also needs $u_n$ eventually decreasing; show it (compare $u_{n+1}$ with $u_n$, or use $f'(x) < 0$).
+- **Expecting the Ratio Test to show conditional convergence.** For any series whose terms behave like a power of $n$, the ratio limit is $1$ — inconclusive. Conditional convergence is shown with a comparison (for $\sum |a_n|$) plus the Alternating Series Test.
+[/box]
+
+Section 4. **Practice**
+
+Classify each series as absolutely convergent, conditionally convergent, or divergent. Name the test(s) you use.
+(a) $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^4}$
+(b) $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{\sqrt{n + 3}}$
+(c) $\displaystyle\sum_{n=1}^{\infty} (-1)^{n} \frac{n + 1}{4n - 1}$
+(d) $\displaystyle\sum_{n=0}^{\infty} \frac{(-2)^n}{n!}$
+(e) $\displaystyle\sum_{n=2}^{\infty} \frac{(-1)^{n}}{n \ln n}$
+(f) $\displaystyle\sum_{n=1}^{\infty} (-1)^{n+1} \frac{n}{n^3 + 2}$
+(g) A series $\sum a_n$ converges, and $\sum |a_n|$ diverges. Which of these must be true?
+  I. $\sum a_n$ converges conditionally.   II. $\lim_{n \to \infty} a_n = 0$.   III. $\sum a_n$ is an alternating series.
+(h) For which values of $p > 0$ does $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^p}$ converge absolutely? For which does it converge conditionally?
+
+Answer Key
+
+4. (a) $\sum |a_n| = \sum \dfrac{1}{n^4}$ is a $p$-series with $p = 4 > 1$, so it converges. **Answer:** absolutely convergent.
+  (b) $\sum |a_n| = \sum \dfrac{1}{\sqrt{n + 3}}$; Limit Comparison with $\sum \dfrac{1}{\sqrt{n}}$ ($p = \tfrac{1}{2}$, divergent): $\lim \dfrac{\sqrt{n}}{\sqrt{n + 3}} = 1$, so $\sum |a_n|$ diverges. Alternating Series Test: $u_n = \dfrac{1}{\sqrt{n + 3}} > 0$, decreasing (the denominator grows), and $u_n \to 0$, so the series converges. **Answer:** conditionally convergent.
+  (c) $\dfrac{n + 1}{4n - 1} \to \dfrac{1}{4} \ne 0$, so $\lim a_n$ does not exist. **Answer:** divergent by the $n$th-Term Test.
+  (d) Ratio Test on $|a_n| = \dfrac{2^n}{n!}$: $\dfrac{2^{n+1}}{(n+1)!} \cdot \dfrac{n!}{2^n} = \dfrac{2}{n + 1} \to 0 < 1$. **Answer:** absolutely convergent (its sum is $e^{-2}$, as CA.10.15 shows).
+  (e) $\sum |a_n| = \sum \dfrac{1}{n \ln n}$: $f(x) = \dfrac{1}{x \ln x}$ is continuous, positive and decreasing for $x \ge 2$, and $\displaystyle\int_2^{\infty} \frac{dx}{x \ln x} = \lim_{b \to \infty} \big[\ln(\ln x)\big]_2^b = \infty$, so by the Integral Test $\sum |a_n|$ diverges. Alternating Series Test: $u_n = \dfrac{1}{n \ln n} > 0$, decreasing ($n \ln n$ increases), $u_n \to 0$, so the series converges. **Answer:** conditionally convergent.
+  (f) $|a_n| = \dfrac{n}{n^3 + 2}$ behaves like $\dfrac{1}{n^2}$: $\lim \dfrac{n/(n^3 + 2)}{1/n^2} = \lim \dfrac{n^3}{n^3 + 2} = 1$, and $\sum \dfrac{1}{n^2}$ converges ($p = 2$), so $\sum |a_n|$ converges by Limit Comparison. **Answer:** absolutely convergent.
+  (g) I is the definition of conditional convergence, so it must be true. II must be true because every convergent series has $a_n \to 0$ (the $n$th-Term Test). III need not be true: Demana's Example 5 rearranges the alternating harmonic series so that it converges to $\pi$; that rearranged series converges, its absolute values still form the divergent harmonic series, and its signs do not alternate one by one. **Answer:** I and II only.
+  (h) $\sum |a_n| = \sum \dfrac{1}{n^p}$ converges exactly when $p > 1$. For $0 < p \le 1$ it diverges, but the Alternating Series Test applies ($\dfrac{1}{n^p} > 0$, decreasing, $\to 0$), so the series converges. **Answer:** absolutely for $p > 1$; conditionally for $0 < p \le 1$.

@@ -1,0 +1,4026 @@
+{
+ "id": "algebra-2",
+ "name": "Algebra II",
+ "description": "High-school Algebra II from transformations and three-variable systems through polynomial, radical, exponential, logarithmic and rational functions, conics, sequences, probability, statistics and introductory trigonometry, following Foerster-AT and Dolciani-AT2 with Larson-style mainstream ordering.",
+ "map": "maps/default/algebra-2.json",
+ "books": [
+  "Foerster-AT",
+  "Dolciani-AT2",
+  "Blakely-ACA",
+  "Gelfand-FG",
+  "Larson-PWL"
+ ],
+ "cedFile": null,
+ "units": [
+  {
+   "n": 1,
+   "title": "Functions and Transformations",
+   "note": "Parent functions and the transformation toolkit used in every later unit.",
+   "folder": "algebra-2/01-functions-and-transformations",
+   "topics": [
+    {
+     "id": "A2.1.1",
+     "title": "Field Axioms and Algebraic Proof",
+     "summary": "Real-number field axioms (closure, identity, inverse, commutative, associative, distributive) and two-column proofs of simple properties, incl. order and absolute value.",
+     "prereqs": [
+      "A1.1.3"
+     ],
+     "aliases": [
+      "field properties",
+      "properties provable from the axioms",
+      "theorems and proofs",
+      "axioms of the real numbers"
+     ],
+     "file": "algebra-2/01-functions-and-transformations/A2.1.1_field-axioms-and-algebraic-proof.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Dolciani-AT2 §1-3",
+       "title": "Basic Properties of Real Numbers",
+       "pdfPage": 32
+      },
+      {
+       "cite": "Dolciani-AT2 §2-6",
+       "title": "Theorems and Proofs",
+       "pdfPage": 99
+      },
+      {
+       "cite": "Dolciani-AT2 §2-7",
+       "title": "Theorems about Order and Absolute Value",
+       "pdfPage": 106
+      },
+      {
+       "cite": "Dolciani-AT2 §A-6",
+       "title": "Checking the Validity of a Proof",
+       "pdfPage": 889
+      },
+      {
+       "cite": "Foerster-AT §1-2",
+       "title": "The Field Axioms",
+       "pdfPage": 21
+      },
+      {
+       "cite": "Foerster-AT §1-7",
+       "title": "Properties Provable from the Axioms",
+       "pdfPage": 50
+      }
+     ]
+    },
+    {
+     "id": "A2.1.2",
+     "title": "Parent Functions and Their Characteristics",
+     "summary": "Graphs of linear, quadratic, cubic, absolute value, square root, cube root and reciprocal parents; domain/range in interval notation, intercepts, increasing/decreasing.",
+     "prereqs": [
+      "A1.4.2",
+      "A1.3.1"
+     ],
+     "aliases": [
+      "library of parent functions",
+      "families of functions",
+      "domain and range",
+      "interval notation",
+      "power functions"
+     ],
+     "file": "algebra-2/01-functions-and-transformations/A2.1.2_parent-functions-and-their-characteristics.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §9.3",
+       "title": "Graphing Functions by Plotting Points, The Domain and Range of Functions",
+       "pdfPage": 422
+      },
+      {
+       "cite": "Blitzer-PC §1.2",
+       "title": "Basics of Functions and Their Graphs",
+       "pdfPage": 187
+      },
+      {
+       "cite": "Demana-Calc §1.2",
+       "title": "Functions and Graphs",
+       "pdfPage": 39
+      },
+      {
+       "cite": "Foerster-AT §2-4",
+       "title": "Graphs of Functions and Relations",
+       "pdfPage": 82
+      },
+      {
+       "cite": "Gelfand-FG Ch. 6",
+       "title": "Power Functions",
+       "pdfPage": 78
+      },
+      {
+       "cite": "Stewart-ET §1.2",
+       "title": "Mathematical Models: A Catalog of Essential Functions",
+       "pdfPage": 56
+      },
+      {
+       "cite": "Stewart-PC §2.2",
+       "title": "Graphs of Functions",
+       "pdfPage": 190
+      },
+      {
+       "cite": "Stewart-PC §2.3",
+       "title": "Getting Information from the Graph of a Function",
+       "pdfPage": 203
+      }
+     ]
+    },
+    {
+     "id": "A2.1.3",
+     "title": "Translations of Functions",
+     "summary": "Vertical and horizontal shifts y = f(x − h) + k from graphs, tables and equations; describe a shift and write the shifted rule.",
+     "prereqs": [
+      "A2.1.2"
+     ],
+     "aliases": [
+      "shifting graphs",
+      "horizontal and vertical shifts",
+      "translating functions"
+     ],
+     "file": "algebra-2/01-functions-and-transformations/A2.1.3_translations-of-functions.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.12 Transformations of Functions",
+      "SAT Math (digital SAT) S8 Nonlinear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §9.4",
+       "title": "Graphing by Shifting, Reflecting and Dilation",
+       "pdfPage": 432
+      },
+      {
+       "cite": "Blitzer-PC §1.6",
+       "title": "Transformations of Functions",
+       "pdfPage": 254
+      },
+      {
+       "cite": "Larson-PWL §1.4",
+       "title": "Shifting, Reflecting, and Stretching Graphs",
+       "pdfPage": 19
+      },
+      {
+       "cite": "Stewart-PC §2.6",
+       "title": "Transformations of Functions",
+       "pdfPage": 232
+      }
+     ]
+    },
+    {
+     "id": "A2.1.4",
+     "title": "Reflections, Stretches, and Compressions",
+     "summary": "Effects of −f(x), f(−x), a·f(x) and f(bx) on a graph; vertical vs. horizontal stretch and compression factors.",
+     "prereqs": [
+      "A2.1.3"
+     ],
+     "aliases": [
+      "reflecting graphs",
+      "dilations",
+      "vertical stretch",
+      "horizontal compression"
+     ],
+     "file": "algebra-2/01-functions-and-transformations/A2.1.4_reflections-stretches-and-compressions.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.12 Transformations of Functions",
+      "SAT Math (digital SAT) S8 Nonlinear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §9.4",
+       "title": "Graphing by Shifting, Reflecting and Dilation",
+       "pdfPage": 432
+      },
+      {
+       "cite": "Blitzer-PC §1.6",
+       "title": "Transformations of Functions",
+       "pdfPage": 254
+      },
+      {
+       "cite": "Larson-PWL §1.4",
+       "title": "Shifting, Reflecting, and Stretching Graphs",
+       "pdfPage": 19
+      },
+      {
+       "cite": "Stewart-PC §2.6",
+       "title": "Transformations of Functions",
+       "pdfPage": 232
+      }
+     ]
+    },
+    {
+     "id": "A2.1.5",
+     "title": "Combining Transformations",
+     "summary": "Graph y = a·f(b(x − h)) + k in the correct order and write the rule for a transformed graph of any parent function.",
+     "prereqs": [
+      "A2.1.4"
+     ],
+     "aliases": [
+      "transformations of functions",
+      "shifting, reflecting, and stretching graphs",
+      "graphing by shifting, reflecting and dilation"
+     ],
+     "file": "algebra-2/01-functions-and-transformations/A2.1.5_combining-transformations.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.12 Transformations of Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §9.4",
+       "title": "Graphing by Shifting, Reflecting and Dilation",
+       "pdfPage": 432
+      },
+      {
+       "cite": "Blitzer-PC §1.6",
+       "title": "Transformations of Functions",
+       "pdfPage": 254
+      },
+      {
+       "cite": "Foerster-AT §8-2",
+       "title": "Graphs of Irrational Functions",
+       "pdfPage": 432
+      },
+      {
+       "cite": "Larson-PWL §1.4",
+       "title": "Shifting, Reflecting, and Stretching Graphs",
+       "pdfPage": 19
+      },
+      {
+       "cite": "Stewart-ET §1.3",
+       "title": "New Functions from Old Functions",
+       "pdfPage": 71
+      },
+      {
+       "cite": "Stewart-PC §2.6",
+       "title": "Transformations of Functions",
+       "pdfPage": 232
+      }
+     ]
+    },
+    {
+     "id": "A2.1.6",
+     "title": "Absolute Value Functions and Their Graphs",
+     "summary": "Graph y = a|b(x − h)| + k with stretches and reflections (vertex, axis, slopes of the arms), write the rule from a graph, solve absolute value equations graphically.",
+     "prereqs": [
+      "A2.1.5",
+      "A1.5.11",
+      "A1.2.5"
+     ],
+     "aliases": [
+      "absolute value functions",
+      "graphing absolute value",
+      "y = |x|",
+      "absolute value sentences graphically"
+     ],
+     "file": "algebra-2/01-functions-and-transformations/A2.1.6_absolute-value-functions-and-their-graphs.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Gelfand-FG Ch. 3",
+       "title": "The Function y = |x|",
+       "pdfPage": 38
+      }
+     ]
+    },
+    {
+     "id": "A2.1.7",
+     "title": "Piecewise-Defined Functions",
+     "summary": "Evaluate, graph and write piecewise functions from graphs or contexts; absolute value written piecewise; step functions such as the greatest integer function ⌊x⌋.",
+     "prereqs": [
+      "A2.1.2"
+     ],
+     "aliases": [
+      "piecewise functions",
+      "step functions",
+      "greatest integer function",
+      "graphing piecewise functions"
+     ],
+     "file": "algebra-2/01-functions-and-transformations/A2.1.7_piecewise-defined-functions.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §9.5",
+       "title": "Piecewise Defined Functions",
+       "pdfPage": 441
+      },
+      {
+       "cite": "Blitzer-PC §1.3",
+       "title": "More on Functions and Their Graphs",
+       "pdfPage": 206
+      },
+      {
+       "cite": "Demana-Calc §1.2",
+       "title": "Functions and Graphs",
+       "pdfPage": 39
+      },
+      {
+       "cite": "Gelfand-FG Ch. 3",
+       "title": "The Function y = |x|",
+       "pdfPage": 38
+      },
+      {
+       "cite": "Larson-PWL §1.3",
+       "title": "Graphs of Functions",
+       "pdfPage": 15
+      },
+      {
+       "cite": "Stewart-ET §1.1",
+       "title": "Four Ways to Represent a Function",
+       "pdfPage": 43
+      },
+      {
+       "cite": "Stewart-PC §2.1",
+       "title": "Functions",
+       "pdfPage": 179
+      },
+      {
+       "cite": "Stewart-PC §2.2",
+       "title": "Graphs of Functions",
+       "pdfPage": 190
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Systems, Matrices, and Linear Programming",
+   "note": "Two-variable systems are Algebra I; this unit starts at three variables.",
+   "folder": "algebra-2/02-systems-matrices-and-linear-programming",
+   "topics": [
+    {
+     "id": "A2.2.1",
+     "title": "Systems of Linear Equations in Three Variables",
+     "summary": "Solve 3×3 linear systems by elimination and substitution; interpret no-solution and infinitely-many cases as planes; set up and solve 3-variable word problems.",
+     "prereqs": [
+      "A1.6.3"
+     ],
+     "aliases": [
+      "three-variable systems",
+      "linear equations in three variables",
+      "3×3 systems",
+      "systems of linear equations with three or more variables"
+     ],
+     "file": "algebra-2/02-systems-matrices-and-linear-programming/A2.2.1_systems-of-linear-equations-in-three-variables.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §13.2",
+       "title": "Solving Larger Systems by Gaussian Elimination",
+       "pdfPage": 651
+      },
+      {
+       "cite": "Blitzer-PC §7.2",
+       "title": "Systems of Linear Equations in Three Variables",
+       "pdfPage": 849
+      },
+      {
+       "cite": "Dolciani-AT2 §9-9",
+       "title": "Systems of Linear Equations in Three Variables",
+       "pdfPage": 462
+      },
+      {
+       "cite": "Foerster-AT §4-5",
+       "title": "Linear Equations with Three or More Variables",
+       "pdfPage": 151
+      },
+      {
+       "cite": "Foerster-AT §4-6",
+       "title": "Systems of Linear Equations with Three or More Variables",
+       "pdfPage": 156
+      },
+      {
+       "cite": "Larson-PWL §7.3",
+       "title": "Multivariable Linear Systems",
+       "pdfPage": 119
+      },
+      {
+       "cite": "Stewart-PC §9.2",
+       "title": "Systems of Linear Equations in Several Variables",
+       "pdfPage": 708
+      }
+     ]
+    },
+    {
+     "id": "A2.2.2",
+     "title": "Linear Programming",
+     "summary": "Write constraints and an objective function, graph the feasible region, and find the maximum or minimum at its vertices.",
+     "prereqs": [
+      "A1.6.7"
+     ],
+     "aliases": [
+      "feasible region",
+      "objective function",
+      "optimization with constraints",
+      "vertex principle"
+     ],
+     "file": "algebra-2/02-systems-matrices-and-linear-programming/A2.2.2_linear-programming.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §7.6",
+       "title": "Linear Programming",
+       "pdfPage": 891
+      },
+      {
+       "cite": "Foerster-AT §4-11",
+       "title": "Linear Programming",
+       "pdfPage": 175
+      }
+     ]
+    },
+    {
+     "id": "A2.2.3",
+     "title": "Matrices: Addition, Subtraction, and Scalar Multiplication",
+     "summary": "Matrix vocabulary (dimensions, entries, equal matrices) and data in matrices; add, subtract and scalar-multiply; solve simple matrix equations.",
+     "prereqs": [],
+     "aliases": [
+      "matrix operations",
+      "dimensions of a matrix",
+      "scalar multiplication",
+      "adding matrices"
+     ],
+     "file": "algebra-2/02-systems-matrices-and-linear-programming/A2.2.3_matrices-addition-subtraction-and-scalar.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.10 Matrices"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §8.3",
+       "title": "Matrix Operations and Their Applications",
+       "pdfPage": 930
+      },
+      {
+       "cite": "Dolciani-AT2 §16-1",
+       "title": "Definition of Terms",
+       "pdfPage": 785
+      },
+      {
+       "cite": "Dolciani-AT2 §16-2",
+       "title": "Addition and Scalar Multiplication",
+       "pdfPage": 788
+      },
+      {
+       "cite": "Larson-PWL §7.5",
+       "title": "Operations with Matrices",
+       "pdfPage": 127
+      },
+      {
+       "cite": "Stewart-PC §9.4",
+       "title": "The Algebra of Matrices",
+       "pdfPage": 729
+      }
+     ]
+    },
+    {
+     "id": "A2.2.4",
+     "title": "Matrix Multiplication",
+     "summary": "When a product is defined, row-by-column multiplication, non-commutativity, the identity matrix; applications such as price × quantity totals.",
+     "prereqs": [
+      "A2.2.3"
+     ],
+     "aliases": [
+      "multiplying matrices",
+      "matrix products",
+      "identity matrix",
+      "applications of matrices"
+     ],
+     "file": "algebra-2/02-systems-matrices-and-linear-programming/A2.2.4_matrix-multiplication.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.10 Matrices"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §8.3",
+       "title": "Matrix Operations and Their Applications",
+       "pdfPage": 930
+      },
+      {
+       "cite": "Dolciani-AT2 §16-3",
+       "title": "Matrix Multiplication",
+       "pdfPage": 792
+      },
+      {
+       "cite": "Dolciani-AT2 §16-4",
+       "title": "Applications of Matrices",
+       "pdfPage": 797
+      },
+      {
+       "cite": "Larson-PWL §7.5",
+       "title": "Operations with Matrices",
+       "pdfPage": 127
+      },
+      {
+       "cite": "Stewart-PC §9.4",
+       "title": "The Algebra of Matrices",
+       "pdfPage": 729
+      }
+     ]
+    },
+    {
+     "id": "A2.2.5",
+     "title": "Solving Systems with Augmented Matrices",
+     "summary": "Write a system as an augmented matrix; Gaussian and Gauss–Jordan elimination with row operations to (reduced) row-echelon form; inconsistent and dependent systems.",
+     "prereqs": [
+      "A2.2.1",
+      "A2.2.3"
+     ],
+     "aliases": [
+      "Gaussian elimination",
+      "Gauss-Jordan elimination",
+      "row-echelon form",
+      "row operations",
+      "augmented matrix"
+     ],
+     "file": "algebra-2/02-systems-matrices-and-linear-programming/A2.2.5_solving-systems-with-augmented-matrices.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §13.2",
+       "title": "Solving Larger Systems by Gaussian Elimination",
+       "pdfPage": 651
+      },
+      {
+       "cite": "Blitzer-PC §8.1",
+       "title": "Matrix Solutions to Linear Systems",
+       "pdfPage": 907
+      },
+      {
+       "cite": "Blitzer-PC §8.2",
+       "title": "Inconsistent and Dependent Systems and Their Applications",
+       "pdfPage": 921
+      },
+      {
+       "cite": "Foerster-AT §4-7",
+       "title": "Solution of Second-Order Systems by Augmented Matrices",
+       "pdfPage": 160
+      },
+      {
+       "cite": "Foerster-AT §4-8",
+       "title": "Solution of Higher-Order Systems by Augmented Matrices",
+       "pdfPage": 164
+      },
+      {
+       "cite": "Larson-PWL §7.4",
+       "title": "Matrices and Systems of Equations",
+       "pdfPage": 123
+      },
+      {
+       "cite": "Stewart-PC §9.3",
+       "title": "Matrices and Systems of Linear Equations",
+       "pdfPage": 716
+      }
+     ]
+    },
+    {
+     "id": "A2.2.6",
+     "title": "Determinants of 2×2 and 3×3 Matrices",
+     "summary": "Evaluate 2×2 and 3×3 determinants by the diagonal rule and expansion by minors; basic properties; area of a triangle from its vertices.",
+     "prereqs": [
+      "A2.2.3"
+     ],
+     "aliases": [
+      "determinant",
+      "expansion by minors",
+      "cofactor expansion",
+      "second-order determinants",
+      "higher-order determinants"
+     ],
+     "file": "algebra-2/02-systems-matrices-and-linear-programming/A2.2.6_determinants-of-22-and-33-matrices.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.11 The Inverse and Determinant of a Matrix"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §13.3",
+       "title": "Using Cramer's Rule to Solve Systems",
+       "pdfPage": 660
+      },
+      {
+       "cite": "Blitzer-PC §8.5",
+       "title": "Determinants and Cramer’s Rule",
+       "pdfPage": 960
+      },
+      {
+       "cite": "Dolciani-AT2 §16-5",
+       "title": "Determinants",
+       "pdfPage": 805
+      },
+      {
+       "cite": "Dolciani-AT2 §16-7",
+       "title": "Expansion of Determinants by Minors",
+       "pdfPage": 812
+      },
+      {
+       "cite": "Dolciani-AT2 §16-8",
+       "title": "Properties of Determinants",
+       "pdfPage": 816
+      },
+      {
+       "cite": "Foerster-AT §4-3",
+       "title": "Second-Order Determinants",
+       "pdfPage": 138
+      },
+      {
+       "cite": "Foerster-AT §4-9",
+       "title": "Higher-Order Determinants",
+       "pdfPage": 168
+      },
+      {
+       "cite": "Larson-PWL §7.7",
+       "title": "The Determinant of a Square Matrix",
+       "pdfPage": 133
+      },
+      {
+       "cite": "Larson-PWL §7.8",
+       "title": "Applications of Matrices and Determinants",
+       "pdfPage": 135
+      },
+      {
+       "cite": "Stewart-PC §9.6",
+       "title": "Determinants and Cramer’s Rule",
+       "pdfPage": 749
+      }
+     ]
+    },
+    {
+     "id": "A2.2.7",
+     "title": "Cramer's Rule",
+     "summary": "Solve 2×2 and 3×3 linear systems with determinants; recognize that D = 0 means no unique solution.",
+     "prereqs": [
+      "A2.2.6",
+      "A2.2.1"
+     ],
+     "aliases": [
+      "solving systems with determinants",
+      "Cramer's rule for 3×3 systems"
+     ],
+     "file": "algebra-2/02-systems-matrices-and-linear-programming/A2.2.7_cramer-s-rule.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §13.3",
+       "title": "Using Cramer's Rule to Solve Systems",
+       "pdfPage": 660
+      },
+      {
+       "cite": "Blitzer-PC §8.5",
+       "title": "Determinants and Cramer’s Rule",
+       "pdfPage": 960
+      },
+      {
+       "cite": "Dolciani-AT2 §16-9",
+       "title": "Cramer's Rule",
+       "pdfPage": 819
+      },
+      {
+       "cite": "Foerster-AT §4-3",
+       "title": "Second-Order Determinants",
+       "pdfPage": 138
+      },
+      {
+       "cite": "Foerster-AT §4-6",
+       "title": "Systems of Linear Equations with Three or More Variables",
+       "pdfPage": 156
+      },
+      {
+       "cite": "Foerster-AT §4-9",
+       "title": "Higher-Order Determinants",
+       "pdfPage": 168
+      },
+      {
+       "cite": "Larson-PWL §7.8",
+       "title": "Applications of Matrices and Determinants",
+       "pdfPage": 135
+      },
+      {
+       "cite": "Stewart-PC §9.6",
+       "title": "Determinants and Cramer’s Rule",
+       "pdfPage": 749
+      }
+     ]
+    },
+    {
+     "id": "A2.2.8",
+     "title": "Inverse Matrices and Matrix Equations",
+     "summary": "Inverse of a 2×2 matrix by formula (det ≠ 0), larger inverses by row reduction or technology; solve AX = B; singular matrices.",
+     "prereqs": [
+      "A2.2.4",
+      "A2.2.6"
+     ],
+     "aliases": [
+      "inverse of a matrix",
+      "multiplicative inverse matrix",
+      "matrix equations",
+      "AX = B"
+     ],
+     "file": "algebra-2/02-systems-matrices-and-linear-programming/A2.2.8_inverse-matrices-and-matrix-equations.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.11 The Inverse and Determinant of a Matrix"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §8.4",
+       "title": "Multiplicative Inverses of Matrices and Matrix Equations",
+       "pdfPage": 946
+      },
+      {
+       "cite": "Dolciani-AT2 §16-6",
+       "title": "Inverses of Matrices",
+       "pdfPage": 808
+      },
+      {
+       "cite": "Larson-PWL §7.6",
+       "title": "The Inverse of a Square Matrix",
+       "pdfPage": 131
+      },
+      {
+       "cite": "Stewart-PC §9.5",
+       "title": "Inverses of Matrices and Matrix Equations",
+       "pdfPage": 739
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Quadratic Functions and Complex Numbers",
+   "note": "Graphing, vertex form, completing the square, the quadratic formula and the discriminant are Algebra I.",
+   "folder": "algebra-2/03-quadratic-functions-and-complex-numbers",
+   "topics": [
+    {
+     "id": "A2.3.1",
+     "title": "Standard, Vertex, and Intercept Forms of Quadratic Functions",
+     "summary": "Convert among standard, vertex and intercept forms; write a quadratic from its vertex and a point, its x-intercepts and a point, or three points (3×3 system).",
+     "prereqs": [
+      "A2.1.5",
+      "A2.2.1",
+      "A1.11.4"
+     ],
+     "aliases": [
+      "equations of quadratic functions from their graphs",
+      "intercept form",
+      "quadratic through three points",
+      "writing quadratic functions"
+     ],
+     "file": "algebra-2/03-quadratic-functions-and-complex-numbers/A2.3.1_standard-vertex-and-intercept-forms-of.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S8 Nonlinear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §10.5",
+       "title": "Graphing Quadratic Functions",
+       "pdfPage": 514
+      },
+      {
+       "cite": "Blitzer-PC §2.2",
+       "title": "Quadratic Functions",
+       "pdfPage": 341
+      },
+      {
+       "cite": "Dolciani-AT2 §7-5",
+       "title": "Graphing y − k = a(x − h)²",
+       "pdfPage": 344
+      },
+      {
+       "cite": "Dolciani-AT2 §7-6",
+       "title": "Quadratic Functions",
+       "pdfPage": 351
+      },
+      {
+       "cite": "Dolciani-AT2 §7-7",
+       "title": "Writing Quadratic Equations and Functions",
+       "pdfPage": 356
+      },
+      {
+       "cite": "Foerster-AT §5-2",
+       "title": "Graphs of Quadratic Functions",
+       "pdfPage": 193
+      },
+      {
+       "cite": "Foerster-AT §5-5",
+       "title": "Evaluating Quadratic Functions",
+       "pdfPage": 213
+      },
+      {
+       "cite": "Foerster-AT §5-6",
+       "title": "Equations of Quadratic Functions from Their Graphs",
+       "pdfPage": 218
+      },
+      {
+       "cite": "Gelfand-FG Ch. 4",
+       "title": "The Quadratic Trinomial",
+       "pdfPage": 51
+      },
+      {
+       "cite": "Larson-PWL §2.1",
+       "title": "Quadratic Functions",
+       "pdfPage": 29
+      },
+      {
+       "cite": "Stewart-PC §3.1",
+       "title": "Quadratic Functions and Models",
+       "pdfPage": 283
+      }
+     ]
+    },
+    {
+     "id": "A2.3.2",
+     "title": "Quadratic Models and Regression",
+     "summary": "Model projectile, area and revenue problems with quadratics; find and interpret maxima/minima; fit a quadratic to data by second differences or regression.",
+     "prereqs": [
+      "A2.3.1",
+      "A1.13.4"
+     ],
+     "aliases": [
+      "quadratic regression",
+      "quadratic modeling",
+      "maximum and minimum problems",
+      "projectile motion"
+     ],
+     "file": "algebra-2/03-quadratic-functions-and-complex-numbers/A2.3.2_quadratic-models-and-regression.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §2.2",
+       "title": "Quadratic Functions",
+       "pdfPage": 341
+      },
+      {
+       "cite": "Dolciani-AT2 §7-6",
+       "title": "Quadratic Functions",
+       "pdfPage": 351
+      },
+      {
+       "cite": "Foerster-AT §5-7",
+       "title": "Quadratic and Linear Functions as Mathematical Models",
+       "pdfPage": 222
+      },
+      {
+       "cite": "Larson-PWL §2.8",
+       "title": "Quadratic Models",
+       "pdfPage": 45
+      },
+      {
+       "cite": "Stewart-PC §3.1",
+       "title": "Quadratic Functions and Models",
+       "pdfPage": 283
+      }
+     ]
+    },
+    {
+     "id": "A2.3.3",
+     "title": "Imaginary Numbers and Powers of i",
+     "summary": "Define i = √−1, simplify square roots of negative numbers, compute powers of i, and solve equations like x² = −k.",
+     "prereqs": [
+      "A1.10.1"
+     ],
+     "aliases": [
+      "imaginary unit",
+      "the number i",
+      "square roots of negative numbers",
+      "pure imaginary numbers"
+     ],
+     "file": "algebra-2/03-quadratic-functions-and-complex-numbers/A2.3.3_imaginary-numbers-and-powers-of-i.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §8.6",
+       "title": "The Complex Number System",
+       "pdfPage": 331
+      },
+      {
+       "cite": "Blitzer-PC §2.1",
+       "title": "Complex Numbers",
+       "pdfPage": 333
+      },
+      {
+       "cite": "Dolciani-AT2 §6-7",
+       "title": "The Imaginary Number i",
+       "pdfPage": 306
+      },
+      {
+       "cite": "Foerster-AT §5-4",
+       "title": "Imaginary and Complex Numbers",
+       "pdfPage": 206
+      },
+      {
+       "cite": "Larson-PWL §2.4",
+       "title": "Complex Numbers",
+       "pdfPage": 37
+      },
+      {
+       "cite": "Stewart-PC §1.6",
+       "title": "Complex Numbers",
+       "pdfPage": 90
+      }
+     ]
+    },
+    {
+     "id": "A2.3.4",
+     "title": "Operations with Complex Numbers",
+     "summary": "Standard form a + bi; add, subtract and multiply; complex conjugates; divide by multiplying by the conjugate; equality of complex numbers.",
+     "prereqs": [
+      "A2.3.3"
+     ],
+     "aliases": [
+      "complex numbers",
+      "complex conjugate",
+      "dividing complex numbers",
+      "a + bi"
+     ],
+     "file": "algebra-2/03-quadratic-functions-and-complex-numbers/A2.3.4_operations-with-complex-numbers.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §8.6",
+       "title": "The Complex Number System",
+       "pdfPage": 331
+      },
+      {
+       "cite": "Blitzer-PC §2.1",
+       "title": "Complex Numbers",
+       "pdfPage": 333
+      },
+      {
+       "cite": "Dolciani-AT2 §6-8",
+       "title": "The Complex Numbers",
+       "pdfPage": 310
+      },
+      {
+       "cite": "Foerster-AT §5-4",
+       "title": "Imaginary and Complex Numbers",
+       "pdfPage": 206
+      },
+      {
+       "cite": "Foerster-AT §10-2",
+       "title": "Complex Number Review",
+       "pdfPage": 533
+      },
+      {
+       "cite": "Larson-PWL §2.4",
+       "title": "Complex Numbers",
+       "pdfPage": 37
+      },
+      {
+       "cite": "Stewart-PC §1.6",
+       "title": "Complex Numbers",
+       "pdfPage": 90
+      }
+     ]
+    },
+    {
+     "id": "A2.3.5",
+     "title": "Solving Quadratic Equations with Complex Solutions",
+     "summary": "Solve any quadratic over the complex numbers by square roots, completing the square or the quadratic formula; classify roots with the discriminant.",
+     "prereqs": [
+      "A2.3.4",
+      "A1.12.5",
+      "A1.12.6"
+     ],
+     "aliases": [
+      "complex roots",
+      "nonreal solutions",
+      "the discriminant",
+      "imaginary solutions"
+     ],
+     "file": "algebra-2/03-quadratic-functions-and-complex-numbers/A2.3.5_solving-quadratic-equations-with-complex.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Dolciani-AT2 §7-1",
+       "title": "Completing the Square",
+       "pdfPage": 325
+      },
+      {
+       "cite": "Dolciani-AT2 §7-2",
+       "title": "The Quadratic Formula",
+       "pdfPage": 329
+      },
+      {
+       "cite": "Dolciani-AT2 §7-3",
+       "title": "The Discriminant",
+       "pdfPage": 335
+      },
+      {
+       "cite": "Foerster-AT §5-4",
+       "title": "Imaginary and Complex Numbers",
+       "pdfPage": 206
+      },
+      {
+       "cite": "Stewart-PC §1.6",
+       "title": "Complex Numbers",
+       "pdfPage": 90
+      }
+     ]
+    },
+    {
+     "id": "A2.3.6",
+     "title": "Writing Quadratic Equations from Their Roots",
+     "summary": "Sum and product of the roots (−b/a and c/a); write a quadratic with given real or complex roots; check roots without solving.",
+     "prereqs": [
+      "A2.3.5"
+     ],
+     "aliases": [
+      "sum and product of roots",
+      "Vieta's theorem",
+      "quadratic equations from their solutions",
+      "complex number factors"
+     ],
+     "file": "algebra-2/03-quadratic-functions-and-complex-numbers/A2.3.6_writing-quadratic-equations-from-their-roots.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S7 Nonlinear equations in one variable and systems of equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Dolciani-AT2 §7-7",
+       "title": "Writing Quadratic Equations and Functions",
+       "pdfPage": 356
+      },
+      {
+       "cite": "Foerster-AT §10-3",
+       "title": "Quadratic Equations from Their Solutions — Complex Number Factors",
+       "pdfPage": 541
+      },
+      {
+       "cite": "Gelfand-Alg §52",
+       "title": "Vieta's Theorem",
+       "pdfPage": 107
+      }
+     ]
+    },
+    {
+     "id": "A2.3.7",
+     "title": "Quadratic Inequalities",
+     "summary": "Solve ax² + bx + c > 0 (and ≥, <, ≤) with a sign chart or graph, answer in interval notation; graph y < ax² + bx + c in two variables.",
+     "prereqs": [
+      "A2.3.1",
+      "A1.3.4"
+     ],
+     "aliases": [
+      "solving quadratic inequalities",
+      "sign chart",
+      "graphing quadratic inequalities"
+     ],
+     "file": "algebra-2/03-quadratic-functions-and-complex-numbers/A2.3.7_quadratic-inequalities.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §10.7",
+       "title": "Polynomial and Rational Inequalities",
+       "pdfPage": 532
+      },
+      {
+       "cite": "Blitzer-PC §2.7",
+       "title": "Polynomial and Rational Inequalities",
+       "pdfPage": 428
+      },
+      {
+       "cite": "Dolciani-AT2 §4-9",
+       "title": "Solving Polynomial Inequalities",
+       "pdfPage": 220
+      },
+      {
+       "cite": "Gelfand-Alg §58",
+       "title": "Quadratic Inequalities",
+       "pdfPage": 119
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Polynomial Functions",
+   "note": "",
+   "folder": "algebra-2/04-polynomial-functions",
+   "topics": [
+    {
+     "id": "A2.4.1",
+     "title": "Factoring Sums and Differences of Cubes",
+     "summary": "Factor a³ + b³ and a³ − b³ and combine with GCF, grouping and difference of squares to factor higher-degree polynomials completely.",
+     "prereqs": [
+      "A1.9.5"
+     ],
+     "aliases": [
+      "sum of cubes",
+      "difference of cubes",
+      "factoring higher-degree polynomials",
+      "special factoring patterns"
+     ],
+     "file": "algebra-2/04-polynomial-functions/A2.4.1_factoring-sums-and-differences-of-cubes.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §4.5",
+       "title": "Factoring Binomials",
+       "pdfPage": 136
+      },
+      {
+       "cite": "Blitzer-PC §P.5",
+       "title": "Factoring Polynomials",
+       "pdfPage": 83
+      },
+      {
+       "cite": "Dolciani-AT2 §4-5",
+       "title": "Factoring Polynomials",
+       "pdfPage": 201
+      },
+      {
+       "cite": "Foerster-AT §7-4",
+       "title": "More Factoring and Graphing",
+       "pdfPage": 354
+      }
+     ]
+    },
+    {
+     "id": "A2.4.2",
+     "title": "Solving Higher-Degree Equations by Factoring and Substitution",
+     "summary": "Solve equations in quadratic form by substitution (x⁴ − 5x² + 4 = 0, x − 3√x + 2 = 0) and higher-degree equations needing cubes or grouping.",
+     "prereqs": [
+      "A2.4.1",
+      "A1.12.2"
+     ],
+     "aliases": [
+      "equations in quadratic form",
+      "biquadratic equations",
+      "polynomial equations",
+      "equations reducible to quadratics"
+     ],
+     "file": "algebra-2/04-polynomial-functions/A2.4.2_solving-higher-degree-equations-by-factoring.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §10.4",
+       "title": "Solving Equations in Quadratic Form, Equations Reducible to Quadratics",
+       "pdfPage": 507
+      },
+      {
+       "cite": "Blakely-ACA §14.1",
+       "title": "Polynomial Functions",
+       "pdfPage": 692
+      },
+      {
+       "cite": "Dolciani-AT2 §4-7",
+       "title": "Solving Polynomial Equations",
+       "pdfPage": 212
+      },
+      {
+       "cite": "Dolciani-AT2 §7-4",
+       "title": "Equations in Quadratic Form",
+       "pdfPage": 340
+      },
+      {
+       "cite": "Foerster-AT §7-6",
+       "title": "Factoring Higher-Degree Polynomials — The Factor Theorem",
+       "pdfPage": 365
+      },
+      {
+       "cite": "Gelfand-Alg §60",
+       "title": "Biquadratic Equations",
+       "pdfPage": 121
+      },
+      {
+       "cite": "Gelfand-Alg §61",
+       "title": "Symmetric Equations",
+       "pdfPage": 122
+      },
+      {
+       "cite": "Gelfand-Alg §62",
+       "title": "How to Confuse Students on an Exam",
+       "pdfPage": 123
+      },
+      {
+       "cite": "Holt-A1 Ch. 8 EXT p. 600",
+       "title": "Cubic Functions and Equations",
+       "pdfPage": 678
+      },
+      {
+       "cite": "Jacobs-EA Ch. 13 L. 9",
+       "title": "Solving Higher-Degree Equations",
+       "pdfPage": 669
+      }
+     ]
+    },
+    {
+     "id": "A2.4.3",
+     "title": "Synthetic Division and Synthetic Substitution",
+     "summary": "Divide by x − c with synthetic division and write P(x) = (x − c)Q(x) + R; evaluate P(c) by synthetic substitution. Long division is Algebra I.",
+     "prereqs": [
+      "A1.8.6"
+     ],
+     "aliases": [
+      "synthetic division",
+      "synthetic substitution",
+      "dividing by x − c"
+     ],
+     "file": "algebra-2/04-polynomial-functions/A2.4.3_synthetic-division-and-synthetic-substitution.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.11 Equivalent Representations of Polynomial and Rational Expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §3.6",
+       "title": "Synthetic Division",
+       "pdfPage": 110
+      },
+      {
+       "cite": "Blitzer-PC §2.4",
+       "title": "Dividing Polynomials; Remainder and Factor Theorems",
+       "pdfPage": 378
+      },
+      {
+       "cite": "Dolciani-AT2 §8-4",
+       "title": "Synthetic Division",
+       "pdfPage": 386
+      },
+      {
+       "cite": "Foerster-AT §10-4",
+       "title": "Graphs of Higher-Degree Functions — Synthetic Substitution",
+       "pdfPage": 548
+      },
+      {
+       "cite": "Larson-PWL §2.3",
+       "title": "Real Zeros of Polynomial Functions",
+       "pdfPage": 33
+      },
+      {
+       "cite": "Stewart-PC §3.3",
+       "title": "Dividing Polynomials",
+       "pdfPage": 306
+      }
+     ]
+    },
+    {
+     "id": "A2.4.4",
+     "title": "The Remainder and Factor Theorems",
+     "summary": "P(c) is the remainder on division by x − c; x − c is a factor iff P(c) = 0; use a known zero to factor a polynomial completely.",
+     "prereqs": [
+      "A2.4.3"
+     ],
+     "aliases": [
+      "remainder theorem",
+      "factor theorem",
+      "depressed polynomial"
+     ],
+     "file": "algebra-2/04-polynomial-functions/A2.4.4_the-remainder-and-factor-theorems.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.11 Equivalent Representations of Polynomial and Rational Expressions",
+      "SAT Math (digital SAT) S8 Nonlinear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §2.4",
+       "title": "Dividing Polynomials; Remainder and Factor Theorems",
+       "pdfPage": 378
+      },
+      {
+       "cite": "Dolciani-AT2 §8-5",
+       "title": "The Remainder and Factor Theorems",
+       "pdfPage": 390
+      },
+      {
+       "cite": "Foerster-AT §7-6",
+       "title": "Factoring Higher-Degree Polynomials — The Factor Theorem",
+       "pdfPage": 365
+      },
+      {
+       "cite": "Gelfand-Alg §37",
+       "title": "The Remainder When Dividing by x - a",
+       "pdfPage": 73
+      },
+      {
+       "cite": "Larson-PWL §2.3",
+       "title": "Real Zeros of Polynomial Functions",
+       "pdfPage": 33
+      },
+      {
+       "cite": "Stewart-PC §3.3",
+       "title": "Dividing Polynomials",
+       "pdfPage": 306
+      }
+     ]
+    },
+    {
+     "id": "A2.4.5",
+     "title": "The Rational Root Theorem",
+     "summary": "List possible rational zeros ±p/q, test them with synthetic division, and find all rational zeros of a polynomial with integer coefficients.",
+     "prereqs": [
+      "A2.4.4"
+     ],
+     "aliases": [
+      "rational zero theorem",
+      "possible rational roots",
+      "finding rational roots",
+      "real zeros of polynomial functions"
+     ],
+     "file": "algebra-2/04-polynomial-functions/A2.4.5_the-rational-root-theorem.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §14.2",
+       "title": "Rational and Irrational Roots of Polynomials",
+       "pdfPage": 698
+      },
+      {
+       "cite": "Blitzer-PC §2.5",
+       "title": "Zeros of Polynomial Functions",
+       "pdfPage": 391
+      },
+      {
+       "cite": "Dolciani-AT2 §8-7",
+       "title": "Finding Rational Roots",
+       "pdfPage": 400
+      },
+      {
+       "cite": "Larson-PWL §2.3",
+       "title": "Real Zeros of Polynomial Functions",
+       "pdfPage": 33
+      },
+      {
+       "cite": "Stewart-PC §3.4",
+       "title": "Real Zeros of Polynomials",
+       "pdfPage": 312
+      }
+     ]
+    },
+    {
+     "id": "A2.4.6",
+     "title": "The Fundamental Theorem of Algebra",
+     "summary": "A degree-n polynomial has n complex zeros counting multiplicity; complex and irrational conjugate pairs; find all zeros and write a polynomial from given zeros.",
+     "prereqs": [
+      "A2.4.5",
+      "A2.3.5"
+     ],
+     "aliases": [
+      "complex conjugate root theorem",
+      "finding all zeros",
+      "multiplicity",
+      "complex zeros"
+     ],
+     "file": "algebra-2/04-polynomial-functions/A2.4.6_the-fundamental-theorem-of-algebra.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.5 Polynomial Functions and Complex Zeros"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §2.5",
+       "title": "Zeros of Polynomial Functions",
+       "pdfPage": 391
+      },
+      {
+       "cite": "Dolciani-AT2 §8-6",
+       "title": "Some Useful Theorems",
+       "pdfPage": 395
+      },
+      {
+       "cite": "Foerster-AT §10-3",
+       "title": "Quadratic Equations from Their Solutions — Complex Number Factors",
+       "pdfPage": 541
+      },
+      {
+       "cite": "Larson-PWL §2.5",
+       "title": "The Fundamental Theorem of Algebra",
+       "pdfPage": 39
+      },
+      {
+       "cite": "Stewart-PC §3.5",
+       "title": "Complex Zeros and the Fundamental Theorem of Algebra",
+       "pdfPage": 324
+      }
+     ]
+    },
+    {
+     "id": "A2.4.7",
+     "title": "Descartes' Rule of Signs and Bounds on Zeros",
+     "summary": "Predict the possible numbers of positive and negative real zeros from sign changes; use the upper and lower bound theorem to limit the search for zeros.",
+     "prereqs": [
+      "A2.4.5"
+     ],
+     "aliases": [
+      "Descartes' rule of signs",
+      "upper bound theorem",
+      "lower bound theorem",
+      "sign changes"
+     ],
+     "file": "algebra-2/04-polynomial-functions/A2.4.7_descartes-rule-of-signs-and-bounds-on-zeros.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §2.5",
+       "title": "Zeros of Polynomial Functions",
+       "pdfPage": 391
+      },
+      {
+       "cite": "Dolciani-AT2 §8-6",
+       "title": "Some Useful Theorems",
+       "pdfPage": 395
+      },
+      {
+       "cite": "Foerster-AT §10-5",
+       "title": "Descartes' Rule of Signs and the Upper Bound Theorem",
+       "pdfPage": 562
+      },
+      {
+       "cite": "Larson-PWL §2.3",
+       "title": "Real Zeros of Polynomial Functions",
+       "pdfPage": 33
+      },
+      {
+       "cite": "Stewart-PC §3.4",
+       "title": "Real Zeros of Polynomials",
+       "pdfPage": 312
+      }
+     ]
+    },
+    {
+     "id": "A2.4.8",
+     "title": "Graphing Polynomial Functions",
+     "summary": "Sketch polynomial graphs from end behavior (leading term), real zeros and their multiplicity (cross vs. touch) and turning points; transformations of y = x³.",
+     "prereqs": [
+      "A2.4.6",
+      "A2.1.5"
+     ],
+     "aliases": [
+      "graphs of higher-degree functions",
+      "end behavior",
+      "multiplicity of zeros",
+      "turning points",
+      "cubic functions"
+     ],
+     "file": "algebra-2/04-polynomial-functions/A2.4.8_graphing-polynomial-functions.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.5 Polynomial Functions and Complex Zeros",
+      "SAT Math (digital SAT) S8 Nonlinear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §14.1",
+       "title": "Polynomial Functions",
+       "pdfPage": 692
+      },
+      {
+       "cite": "Blakely-ACA §14.3",
+       "title": "Graphing Polynomials",
+       "pdfPage": 706
+      },
+      {
+       "cite": "Blitzer-PC §2.3",
+       "title": "Polynomial Functions and Their Graphs",
+       "pdfPage": 360
+      },
+      {
+       "cite": "Foerster-AT §10-1",
+       "title": "Introduction to Higher-Degree Functions",
+       "pdfPage": 532
+      },
+      {
+       "cite": "Foerster-AT §10-4",
+       "title": "Graphs of Higher-Degree Functions — Synthetic Substitution",
+       "pdfPage": 548
+      },
+      {
+       "cite": "Holt-A1 Ch. 8 EXT p. 600",
+       "title": "Cubic Functions and Equations",
+       "pdfPage": 678
+      },
+      {
+       "cite": "Larson-PWL §2.2",
+       "title": "Polynomial Functions of Higher Degree",
+       "pdfPage": 31
+      },
+      {
+       "cite": "Stewart-PC §3.2",
+       "title": "Polynomial Functions and Their Graphs",
+       "pdfPage": 291
+      }
+     ]
+    },
+    {
+     "id": "A2.4.9",
+     "title": "Locating and Approximating Real Zeros",
+     "summary": "Use the location principle (a sign change means a zero between), tables, bisection, linear interpolation or a graphing calculator to approximate irrational zeros.",
+     "prereqs": [
+      "A2.4.8"
+     ],
+     "aliases": [
+      "location principle",
+      "approximating irrational roots",
+      "linear interpolation",
+      "intermediate value property"
+     ],
+     "file": "algebra-2/04-polynomial-functions/A2.4.9_locating-and-approximating-real-zeros.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Dolciani-AT2 §8-8",
+       "title": "Approximating Irrational Roots",
+       "pdfPage": 404
+      },
+      {
+       "cite": "Dolciani-AT2 §8-9",
+       "title": "Linear Interpolation",
+       "pdfPage": 409
+      },
+      {
+       "cite": "Larson-PWL §2.2",
+       "title": "Polynomial Functions of Higher Degree",
+       "pdfPage": 31
+      },
+      {
+       "cite": "Stewart-PC §1.11",
+       "title": "Solving Equations and Inequalities Graphically",
+       "pdfPage": 148
+      }
+     ]
+    },
+    {
+     "id": "A2.4.10",
+     "title": "Modeling with Polynomial Functions",
+     "summary": "Build polynomial models from geometry (open-box volume) and data (finite differences, cubic regression); interpret zeros and turning points in context.",
+     "prereqs": [
+      "A2.4.8"
+     ],
+     "aliases": [
+      "polynomial models",
+      "cubic regression",
+      "finite differences",
+      "higher-degree functions as mathematical models"
+     ],
+     "file": "algebra-2/04-polynomial-functions/A2.4.10_modeling-with-polynomial-functions.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Foerster-AT §10-6",
+       "title": "Higher-Degree Functions as Mathematical Models",
+       "pdfPage": 567
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Rational Exponents, Inverses, and Radical Functions",
+   "note": "Square-root radicals, the definition of rational exponents and simple radical equations are Algebra I.",
+   "folder": "algebra-2/05-rational-exponents-inverses-and-radical",
+   "topics": [
+    {
+     "id": "A2.5.1",
+     "title": "nth Roots and Properties of Rational Exponents",
+     "summary": "Real nth roots (odd vs. even index, negative radicands, |x| for even roots); simplify variable expressions with rational exponents, e.g. (27x⁶)^(2/3).",
+     "prereqs": [
+      "A1.7.4"
+     ],
+     "aliases": [
+      "principal nth root",
+      "properties of rational exponents",
+      "fractional exponents",
+      "roots of real numbers"
+     ],
+     "file": "algebra-2/05-rational-exponents-inverses-and-radical/A2.5.1_nth-roots-and-properties-of-rational-exponents.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S6 Equivalent expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §8.1",
+       "title": "The Principal nth Root",
+       "pdfPage": 308
+      },
+      {
+       "cite": "Dolciani-AT2 §6-1",
+       "title": "Roots of Real Numbers",
+       "pdfPage": 277
+      },
+      {
+       "cite": "Dolciani-AT2 §10-1",
+       "title": "Rational Exponents",
+       "pdfPage": 473
+      },
+      {
+       "cite": "Foerster-AT §6-4",
+       "title": "Exponentiation for Rational Exponents",
+       "pdfPage": 259
+      },
+      {
+       "cite": "Foerster-AT §6-5",
+       "title": "Powers and Radicals Without Calculators",
+       "pdfPage": 266
+      },
+      {
+       "cite": "Gelfand-Alg §63",
+       "title": "Roots",
+       "pdfPage": 125
+      },
+      {
+       "cite": "Gelfand-Alg §64",
+       "title": "Non-Integer Powers",
+       "pdfPage": 128
+      },
+      {
+       "cite": "Stewart-PC §1.2",
+       "title": "Exponents and Radicals",
+       "pdfPage": 44
+      }
+     ]
+    },
+    {
+     "id": "A2.5.2",
+     "title": "Simplifying and Operating with nth-Root Radicals",
+     "summary": "Simplify, add, subtract, multiply and divide radicals of index 3 or more, and rationalize denominators with cube and higher roots; square-root cases are Algebra I.",
+     "prereqs": [
+      "A2.5.1",
+      "A1.10.3"
+     ],
+     "aliases": [
+      "cube roots",
+      "simplifying nth roots",
+      "rationalizing the denominator",
+      "properties of radicals",
+      "sums of radicals"
+     ],
+     "file": "algebra-2/05-rational-exponents-inverses-and-radical/A2.5.2_simplifying-and-operating-with-nth-root-radicals.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §8.2",
+       "title": "Simplifying Radicals",
+       "pdfPage": 315
+      },
+      {
+       "cite": "Blakely-ACA §8.3",
+       "title": "Addition and Subtraction of Radicals",
+       "pdfPage": 320
+      },
+      {
+       "cite": "Blakely-ACA §8.4",
+       "title": "Multiplication of Radicals",
+       "pdfPage": 322
+      },
+      {
+       "cite": "Blakely-ACA §8.5",
+       "title": "Division of Radicals",
+       "pdfPage": 325
+      },
+      {
+       "cite": "Blakely-ACA §R.6",
+       "title": "Radical Expressions and Equations",
+       "pdfPage": 383
+      },
+      {
+       "cite": "Blitzer-PC §P.3",
+       "title": "Radicals and Rational Exponents",
+       "pdfPage": 57
+      },
+      {
+       "cite": "Dolciani-AT2 §6-2",
+       "title": "Properties of Radicals",
+       "pdfPage": 282
+      },
+      {
+       "cite": "Dolciani-AT2 §6-3",
+       "title": "Sums of Radicals",
+       "pdfPage": 288
+      },
+      {
+       "cite": "Foerster-AT §6-5",
+       "title": "Powers and Radicals Without Calculators",
+       "pdfPage": 266
+      },
+      {
+       "cite": "Foerster-AT §8-3",
+       "title": "Radicals, and Simple Radical Form",
+       "pdfPage": 434
+      }
+     ]
+    },
+    {
+     "id": "A2.5.3",
+     "title": "Operations on Functions",
+     "summary": "Sum, difference, product and quotient of functions (f + g, f − g, fg, f/g) from rules, graphs and tables, with the domain of each.",
+     "prereqs": [
+      "A2.1.2"
+     ],
+     "aliases": [
+      "algebra of functions",
+      "combinations of functions",
+      "arithmetic of functions",
+      "sum, difference, product, and quotient of functions"
+     ],
+     "file": "algebra-2/05-rational-exponents-inverses-and-radical/A2.5.3_operations-on-functions.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §9.6",
+       "title": "The Algebra of Functions",
+       "pdfPage": 450
+      },
+      {
+       "cite": "Blitzer-PC §1.7",
+       "title": "Combinations of Functions; Composite Functions",
+       "pdfPage": 271
+      },
+      {
+       "cite": "Dolciani-AT2 §A-7",
+       "title": "The Sum, Difference, Product, and Quotient of Functions",
+       "pdfPage": 891
+      },
+      {
+       "cite": "Larson-PWL §1.5",
+       "title": "Combinations of Functions",
+       "pdfPage": 23
+      },
+      {
+       "cite": "Stewart-ET §1.3",
+       "title": "New Functions from Old Functions",
+       "pdfPage": 71
+      },
+      {
+       "cite": "Stewart-PC §2.7",
+       "title": "Combining Functions",
+       "pdfPage": 245
+      }
+     ]
+    },
+    {
+     "id": "A2.5.4",
+     "title": "Composition of Functions",
+     "summary": "Evaluate and form f(g(x)) from rules, tables and graphs; domain of a composite; order matters; decompose a function into simpler ones.",
+     "prereqs": [
+      "A2.5.3"
+     ],
+     "aliases": [
+      "composite functions",
+      "f(g(x))",
+      "function composition",
+      "decomposing functions"
+     ],
+     "file": "algebra-2/05-rational-exponents-inverses-and-radical/A2.5.4_composition-of-functions.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.7 Composition of Functions",
+      "SAT Math (digital SAT) S8 Nonlinear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §9.6",
+       "title": "The Algebra of Functions",
+       "pdfPage": 450
+      },
+      {
+       "cite": "Blitzer-PC §1.7",
+       "title": "Combinations of Functions; Composite Functions",
+       "pdfPage": 271
+      },
+      {
+       "cite": "Demana-Calc §1.2",
+       "title": "Functions and Graphs",
+       "pdfPage": 39
+      },
+      {
+       "cite": "Dolciani-AT2 §10-3",
+       "title": "Composition and Inverses of Functions",
+       "pdfPage": 481
+      },
+      {
+       "cite": "Larson-PWL §1.5",
+       "title": "Combinations of Functions",
+       "pdfPage": 23
+      },
+      {
+       "cite": "Stewart-ET §1.3",
+       "title": "New Functions from Old Functions",
+       "pdfPage": 71
+      },
+      {
+       "cite": "Stewart-PC §2.7",
+       "title": "Combining Functions",
+       "pdfPage": 245
+      }
+     ]
+    },
+    {
+     "id": "A2.5.5",
+     "title": "Inverse Functions",
+     "summary": "Find inverses algebraically and graphically (reflection in y = x); one-to-one functions and the horizontal line test; restrict domains; verify by composition.",
+     "prereqs": [
+      "A2.5.4"
+     ],
+     "aliases": [
+      "inverse relations",
+      "one-to-one functions",
+      "horizontal line test",
+      "f⁻¹(x)",
+      "inverses of functions"
+     ],
+     "file": "algebra-2/05-rational-exponents-inverses-and-radical/A2.5.5_inverse-functions.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.8 Inverse Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §9.7",
+       "title": "Inverse Functions",
+       "pdfPage": 456
+      },
+      {
+       "cite": "Blitzer-PC §1.8",
+       "title": "Inverse Functions",
+       "pdfPage": 286
+      },
+      {
+       "cite": "Demana-Calc §1.5",
+       "title": "Functions and Logarithms",
+       "pdfPage": 63
+      },
+      {
+       "cite": "Dolciani-AT2 §10-3",
+       "title": "Composition and Inverses of Functions",
+       "pdfPage": 481
+      },
+      {
+       "cite": "Foerster-AT §6-12",
+       "title": "Inverses of Functions — The Logarithmic Function",
+       "pdfPage": 307
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 9 §1",
+       "title": "Functions and Inverse Functions",
+       "pdfPage": 212
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 9 §3",
+       "title": "Graphing inverse functions",
+       "pdfPage": 219
+      },
+      {
+       "cite": "Larson-PWL §1.6",
+       "title": "Inverse Functions",
+       "pdfPage": 25
+      },
+      {
+       "cite": "Stewart-ET §1.5",
+       "title": "Inverse Functions and Logarithms",
+       "pdfPage": 89
+      },
+      {
+       "cite": "Stewart-PC §2.8",
+       "title": "One-to-One Functions and Their Inverses",
+       "pdfPage": 255
+      }
+     ]
+    },
+    {
+     "id": "A2.5.6",
+     "title": "Graphing Square Root and Cube Root Functions",
+     "summary": "Graph y = a√(x − h) + k and y = a∛(x − h) + k by transformations; domain and range; as inverses of y = x² (x ≥ 0) and y = x³.",
+     "prereqs": [
+      "A2.5.5",
+      "A2.1.5",
+      "A2.5.1"
+     ],
+     "aliases": [
+      "radical functions",
+      "square root function",
+      "cube root function",
+      "graphs of irrational functions"
+     ],
+     "file": "algebra-2/05-rational-exponents-inverses-and-radical/A2.5.6_graphing-square-root-and-cube-root-functions.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Foerster-AT §8-1",
+       "title": "Introduction to Irrational Algebraic Functions",
+       "pdfPage": 431
+      },
+      {
+       "cite": "Foerster-AT §8-2",
+       "title": "Graphs of Irrational Functions",
+       "pdfPage": 432
+      }
+     ]
+    },
+    {
+     "id": "A2.5.7",
+     "title": "Solving Equations with nth Roots and Rational Exponents",
+     "summary": "Isolate and raise to a power to solve equations with square roots, cube roots, two radicals or rational exponents; check for extraneous solutions.",
+     "prereqs": [
+      "A2.5.1",
+      "A2.4.2",
+      "A1.10.4"
+     ],
+     "aliases": [
+      "equations containing radicals",
+      "extraneous solutions",
+      "rational exponent equations",
+      "irrational equations"
+     ],
+     "file": "algebra-2/05-rational-exponents-inverses-and-radical/A2.5.7_solving-equations-with-nth-roots-and-rational.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §8.7",
+       "title": "Solving Radical Equations",
+       "pdfPage": 338
+      },
+      {
+       "cite": "Blitzer-PC §P.7",
+       "title": "Equations",
+       "pdfPage": 113
+      },
+      {
+       "cite": "Dolciani-AT2 §6-5",
+       "title": "Equations Containing Radicals",
+       "pdfPage": 295
+      },
+      {
+       "cite": "Foerster-AT §8-4",
+       "title": "Radical Equations",
+       "pdfPage": 443
+      },
+      {
+       "cite": "Larson-PWL §C.3",
+       "title": "Solving Equations Algebraically and Graphically",
+       "pdfPage": 195
+      },
+      {
+       "cite": "Stewart-PC §1.5",
+       "title": "Equations",
+       "pdfPage": 76
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Exponential and Logarithmic Functions",
+   "note": "Basic exponential graphs and growth/decay models (incl. compound interest and half-life) are Algebra I.",
+   "folder": "algebra-2/06-exponential-and-logarithmic-functions",
+   "topics": [
+    {
+     "id": "A2.6.1",
+     "title": "Exponential Functions and Their Graphs",
+     "summary": "Graph f(x) = a·b^(x − h) + k: growth (b > 1) vs. decay (0 < b < 1), horizontal asymptote, domain, range and intercept; transformations.",
+     "prereqs": [
+      "A2.1.5",
+      "A2.5.1",
+      "A1.13.2"
+     ],
+     "aliases": [
+      "graphs of exponential functions",
+      "exponential parent function",
+      "exponential growth and decay graphs"
+     ],
+     "file": "algebra-2/06-exponential-and-logarithmic-functions/A2.6.1_exponential-functions-and-their-graphs.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.3 Exponential Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §11.1",
+       "title": "Exponential Functions",
+       "pdfPage": 547
+      },
+      {
+       "cite": "Blitzer-PC §3.1",
+       "title": "Exponential Functions",
+       "pdfPage": 463
+      },
+      {
+       "cite": "Demana-Calc §1.3",
+       "title": "Exponential Functions",
+       "pdfPage": 49
+      },
+      {
+       "cite": "Dolciani-AT2 §10-2",
+       "title": "Real Number Exponents",
+       "pdfPage": 477
+      },
+      {
+       "cite": "Foerster-AT §6-1",
+       "title": "Introduction to Exponential Functions",
+       "pdfPage": 247
+      },
+      {
+       "cite": "Larson-PWL §3.1",
+       "title": "Exponential Functions and Their Graphs",
+       "pdfPage": 47
+      },
+      {
+       "cite": "Stewart-ET §1.4",
+       "title": "Exponential Functions",
+       "pdfPage": 80
+      },
+      {
+       "cite": "Stewart-PC §4.1",
+       "title": "Exponential Functions",
+       "pdfPage": 369
+      }
+     ]
+    },
+    {
+     "id": "A2.6.2",
+     "title": "The Natural Base e",
+     "summary": "e as the limit of (1 + 1/n)ⁿ from compounding more often; graph y = eˣ; continuous growth and continuous compounding A = Peʳᵗ.",
+     "prereqs": [
+      "A2.6.1",
+      "A1.13.3"
+     ],
+     "aliases": [
+      "the number e",
+      "natural exponential function",
+      "continuous compounding",
+      "A = Pe^(rt)"
+     ],
+     "file": "algebra-2/06-exponential-and-logarithmic-functions/A2.6.2_the-natural-base-e.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §11.1",
+       "title": "Exponential Functions",
+       "pdfPage": 547
+      },
+      {
+       "cite": "Blitzer-PC §3.1",
+       "title": "Exponential Functions",
+       "pdfPage": 463
+      },
+      {
+       "cite": "Demana-Calc §1.3",
+       "title": "Exponential Functions",
+       "pdfPage": 49
+      },
+      {
+       "cite": "Dolciani-AT2 §10-8",
+       "title": "The Natural Logarithm Function",
+       "pdfPage": 507
+      },
+      {
+       "cite": "Larson-PWL §3.1",
+       "title": "Exponential Functions and Their Graphs",
+       "pdfPage": 47
+      },
+      {
+       "cite": "Stewart-ET §1.4",
+       "title": "Exponential Functions",
+       "pdfPage": 80
+      },
+      {
+       "cite": "Stewart-PC §4.2",
+       "title": "The Natural Exponential Function",
+       "pdfPage": 377
+      }
+     ]
+    },
+    {
+     "id": "A2.6.3",
+     "title": "Logarithms and Their Definition",
+     "summary": "log_b x = y means bʸ = x; convert between forms, evaluate logs (incl. common log and ln), and find the argument, log or base from the other two.",
+     "prereqs": [
+      "A2.6.1",
+      "A2.6.2"
+     ],
+     "aliases": [
+      "definition of logarithm",
+      "logarithmic form and exponential form",
+      "common logarithm",
+      "natural logarithm",
+      "logarithms with other bases"
+     ],
+     "file": "algebra-2/06-exponential-and-logarithmic-functions/A2.6.3_logarithms-and-their-definition.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.9 Logarithmic Expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §11.2",
+       "title": "Logarithmic Functions",
+       "pdfPage": 555
+      },
+      {
+       "cite": "Blitzer-PC §3.2",
+       "title": "Logarithmic Functions",
+       "pdfPage": 477
+      },
+      {
+       "cite": "Demana-Calc §1.5",
+       "title": "Functions and Logarithms",
+       "pdfPage": 63
+      },
+      {
+       "cite": "Dolciani-AT2 §10-4",
+       "title": "Definition of Logarithms",
+       "pdfPage": 486
+      },
+      {
+       "cite": "Dolciani-AT2 §10-8",
+       "title": "The Natural Logarithm Function",
+       "pdfPage": 507
+      },
+      {
+       "cite": "Foerster-AT §6-8",
+       "title": "Exponential Equations Solved by Logarithms",
+       "pdfPage": 281
+      },
+      {
+       "cite": "Foerster-AT §6-9",
+       "title": "Logarithms with Other Bases",
+       "pdfPage": 287
+      },
+      {
+       "cite": "Larson-PWL §3.2",
+       "title": "Logarithmic Functions and Their Graphs",
+       "pdfPage": 49
+      },
+      {
+       "cite": "Stewart-PC §4.3",
+       "title": "Logarithmic Functions",
+       "pdfPage": 383
+      }
+     ]
+    },
+    {
+     "id": "A2.6.4",
+     "title": "Logarithmic Functions and Their Graphs",
+     "summary": "y = log_b x as the inverse of y = bˣ: graph, vertical asymptote, domain and range; transformations of log and ln graphs.",
+     "prereqs": [
+      "A2.6.3",
+      "A2.5.5"
+     ],
+     "aliases": [
+      "graphs of logarithmic functions",
+      "the logarithmic function as an inverse",
+      "logarithmic parent function"
+     ],
+     "file": "algebra-2/06-exponential-and-logarithmic-functions/A2.6.4_logarithmic-functions-and-their-graphs.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.10 Inverses of Exponential Functions",
+      "AP Precalculus 2.11 Logarithmic Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §11.3",
+       "title": "Graphing Logarithmic Functions",
+       "pdfPage": 560
+      },
+      {
+       "cite": "Blitzer-PC §3.2",
+       "title": "Logarithmic Functions",
+       "pdfPage": 477
+      },
+      {
+       "cite": "Foerster-AT §6-12",
+       "title": "Inverses of Functions — The Logarithmic Function",
+       "pdfPage": 307
+      },
+      {
+       "cite": "Larson-PWL §3.2",
+       "title": "Logarithmic Functions and Their Graphs",
+       "pdfPage": 49
+      },
+      {
+       "cite": "Stewart-ET §1.5",
+       "title": "Inverse Functions and Logarithms",
+       "pdfPage": 89
+      },
+      {
+       "cite": "Stewart-PC §4.3",
+       "title": "Logarithmic Functions",
+       "pdfPage": 383
+      }
+     ]
+    },
+    {
+     "id": "A2.6.5",
+     "title": "Properties of Logarithms",
+     "summary": "Product, quotient and power properties; expand and condense log expressions; the change-of-base formula to evaluate any logarithm.",
+     "prereqs": [
+      "A2.6.3"
+     ],
+     "aliases": [
+      "laws of logarithms",
+      "expanding and condensing logarithms",
+      "change of base formula",
+      "log rules"
+     ],
+     "file": "algebra-2/06-exponential-and-logarithmic-functions/A2.6.5_properties-of-logarithms.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.12 Logarithmic Function Manipulation"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §11.4",
+       "title": "Properties of Logarithms",
+       "pdfPage": 564
+      },
+      {
+       "cite": "Blitzer-PC §3.3",
+       "title": "Properties of Logarithms",
+       "pdfPage": 492
+      },
+      {
+       "cite": "Demana-Calc §1.5",
+       "title": "Functions and Logarithms",
+       "pdfPage": 63
+      },
+      {
+       "cite": "Dolciani-AT2 §10-5",
+       "title": "Laws of Logarithms",
+       "pdfPage": 491
+      },
+      {
+       "cite": "Foerster-AT §6-10",
+       "title": "Properties of Logarithms",
+       "pdfPage": 292
+      },
+      {
+       "cite": "Foerster-AT §6-11",
+       "title": "Proofs of Properties of Logarithms",
+       "pdfPage": 300
+      },
+      {
+       "cite": "Larson-PWL §3.3",
+       "title": "Properties of Logarithms",
+       "pdfPage": 53
+      },
+      {
+       "cite": "Stewart-ET §1.5",
+       "title": "Inverse Functions and Logarithms",
+       "pdfPage": 89
+      },
+      {
+       "cite": "Stewart-PC §4.4",
+       "title": "Laws of Logarithms",
+       "pdfPage": 393
+      }
+     ]
+    },
+    {
+     "id": "A2.6.6",
+     "title": "Solving Exponential Equations",
+     "summary": "Solve by rewriting with a common base or by taking logs of both sides, incl. quadratic-form equations like e²ˣ − 3eˣ + 2 = 0.",
+     "prereqs": [
+      "A2.6.5"
+     ],
+     "aliases": [
+      "exponential equations",
+      "solving with logarithms",
+      "common base method",
+      "exponential equations solved by logarithms"
+     ],
+     "file": "algebra-2/06-exponential-and-logarithmic-functions/A2.6.6_solving-exponential-equations.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.13 Exponential and Logarithmic Equations and Inequalities"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §11.5",
+       "title": "Exponential and Logarithmic Equations",
+       "pdfPage": 568
+      },
+      {
+       "cite": "Blitzer-PC §3.4",
+       "title": "Exponential and Logarithmic Equations",
+       "pdfPage": 503
+      },
+      {
+       "cite": "Dolciani-AT2 §10-6",
+       "title": "Applications of Logarithms",
+       "pdfPage": 496
+      },
+      {
+       "cite": "Foerster-AT §6-7",
+       "title": "Exponential Equations Solved by Brute Force",
+       "pdfPage": 278
+      },
+      {
+       "cite": "Foerster-AT §6-8",
+       "title": "Exponential Equations Solved by Logarithms",
+       "pdfPage": 281
+      },
+      {
+       "cite": "Larson-PWL §3.4",
+       "title": "Solving Exponential and Logarithmic Equations",
+       "pdfPage": 55
+      },
+      {
+       "cite": "Stewart-PC §4.5",
+       "title": "Exponential and Logarithmic Equations",
+       "pdfPage": 400
+      }
+     ]
+    },
+    {
+     "id": "A2.6.7",
+     "title": "Solving Logarithmic Equations",
+     "summary": "Solve by condensing, then converting to exponential form or using the one-to-one property; reject extraneous solutions outside the domain.",
+     "prereqs": [
+      "A2.6.5"
+     ],
+     "aliases": [
+      "logarithmic equations",
+      "extraneous solutions of log equations"
+     ],
+     "file": "algebra-2/06-exponential-and-logarithmic-functions/A2.6.7_solving-logarithmic-equations.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.13 Exponential and Logarithmic Equations and Inequalities"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §11.5",
+       "title": "Exponential and Logarithmic Equations",
+       "pdfPage": 568
+      },
+      {
+       "cite": "Blitzer-PC §3.4",
+       "title": "Exponential and Logarithmic Equations",
+       "pdfPage": 503
+      },
+      {
+       "cite": "Larson-PWL §3.4",
+       "title": "Solving Exponential and Logarithmic Equations",
+       "pdfPage": 55
+      },
+      {
+       "cite": "Stewart-PC §4.5",
+       "title": "Exponential and Logarithmic Equations",
+       "pdfPage": 400
+      }
+     ]
+    },
+    {
+     "id": "A2.6.8",
+     "title": "Exponential and Logarithmic Models",
+     "summary": "Solve growth/decay, compound-interest (time to double), half-life, Newton's law of cooling and pH problems; fit exponential data by regression.",
+     "prereqs": [
+      "A2.6.6",
+      "A2.6.7"
+     ],
+     "aliases": [
+      "applications of logarithms",
+      "exponential regression",
+      "Newton's law of cooling",
+      "exponential and logarithmic modeling"
+     ],
+     "file": "algebra-2/06-exponential-and-logarithmic-functions/A2.6.8_exponential-and-logarithmic-models.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.5 Exponential Function Context and Data Modeling",
+      "AP Precalculus 2.14 Logarithmic Function Context and Data Modeling"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §11.6",
+       "title": "Applications of Exponentials and Logarithms",
+       "pdfPage": 574
+      },
+      {
+       "cite": "Blitzer-PC §3.5",
+       "title": "Exponential Growth and Decay; Modeling Data",
+       "pdfPage": 518
+      },
+      {
+       "cite": "Dolciani-AT2 §10-6",
+       "title": "Applications of Logarithms",
+       "pdfPage": 496
+      },
+      {
+       "cite": "Dolciani-AT2 §10-7",
+       "title": "Problem Solving: Exponential Growth and Decay",
+       "pdfPage": 501
+      },
+      {
+       "cite": "Foerster-AT §6-14",
+       "title": "Exponential and Other Functions as Mathematical Models",
+       "pdfPage": 318
+      },
+      {
+       "cite": "Larson-PWL §3.5",
+       "title": "Exponential and Logarithmic Models",
+       "pdfPage": 57
+      },
+      {
+       "cite": "Stewart-PC §4.6",
+       "title": "Modeling with Exponential Functions",
+       "pdfPage": 410
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Rational Functions",
+   "note": "Rational-expression operations, complex fractions and rational equations are Algebra I.",
+   "folder": "algebra-2/07-rational-functions",
+   "topics": [
+    {
+     "id": "A2.7.1",
+     "title": "Joint and Combined Variation",
+     "summary": "Extend direct and inverse variation to joint (y = kxz), combined (y = kx/z²) and power variation y = kxⁿ, incl. non-integer n; write and solve problems.",
+     "prereqs": [
+      "A1.5.5",
+      "A1.14.1"
+     ],
+     "aliases": [
+      "joint variation",
+      "combined variation",
+      "variation functions",
+      "modeling using variation",
+      "functions of more than one independent variable"
+     ],
+     "file": "algebra-2/07-rational-functions/A2.7.1_joint-and-combined-variation.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §2.8",
+       "title": "Modeling Using Variation",
+       "pdfPage": 441
+      },
+      {
+       "cite": "Dolciani-AT2 §8-1",
+       "title": "Direct Variation and Proportion",
+       "pdfPage": 369
+      },
+      {
+       "cite": "Dolciani-AT2 §8-2",
+       "title": "Inverse and Joint Variation",
+       "pdfPage": 376
+      },
+      {
+       "cite": "Foerster-AT §7-11",
+       "title": "Variation Functions",
+       "pdfPage": 401
+      },
+      {
+       "cite": "Foerster-AT §8-5",
+       "title": "Variation Functions with Non-Integer Exponents",
+       "pdfPage": 450
+      },
+      {
+       "cite": "Foerster-AT §8-6",
+       "title": "Functions of More Than One Independent Variable",
+       "pdfPage": 460
+      },
+      {
+       "cite": "Stewart-PC §1.12",
+       "title": "Modeling Variation",
+       "pdfPage": 155
+      }
+     ]
+    },
+    {
+     "id": "A2.7.2",
+     "title": "Graphing Reciprocal Functions",
+     "summary": "Graph y = a/(x − h) + k as a transformation of y = 1/x, incl. rewriting (ax + b)/(cx + d) in that form; vertical and horizontal asymptotes, domain and range.",
+     "prereqs": [
+      "A2.1.5",
+      "A2.7.1"
+     ],
+     "aliases": [
+      "reciprocal function",
+      "y = 1/x",
+      "linear fractional functions",
+      "graphs of inverse variation",
+      "translating y = a/x"
+     ],
+     "file": "algebra-2/07-rational-functions/A2.7.2_graphing-reciprocal-functions.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Foerster-AT §7-2",
+       "title": "Rational Function Graphs — Discontinuities and Asymptotes",
+       "pdfPage": 342
+      },
+      {
+       "cite": "Gelfand-FG Ch. 5",
+       "title": "The Linear Fractional Function",
+       "pdfPage": 67
+      }
+     ]
+    },
+    {
+     "id": "A2.7.3",
+     "title": "Rational Functions: Asymptotes and Holes",
+     "summary": "Find the domain, vertical asymptotes, holes (removable discontinuities) and horizontal asymptote of p(x)/q(x) by factoring and comparing degrees.",
+     "prereqs": [
+      "A2.7.2",
+      "A1.14.2"
+     ],
+     "aliases": [
+      "vertical asymptotes",
+      "horizontal asymptotes",
+      "holes in graphs",
+      "discontinuities and asymptotes"
+     ],
+     "file": "algebra-2/07-rational-functions/A2.7.3_rational-functions-asymptotes-and-holes.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.7 Rational Functions and End Behavior",
+      "AP Precalculus 1.8 Rational Functions and Zeros",
+      "AP Precalculus 1.9 Rational Functions and Vertical Asymptotes"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §14.4",
+       "title": "Graphing Rational Functions",
+       "pdfPage": 714
+      },
+      {
+       "cite": "Blitzer-PC §2.6",
+       "title": "Rational Functions and Their Graphs",
+       "pdfPage": 407
+      },
+      {
+       "cite": "Foerster-AT §7-1",
+       "title": "Introduction to Rational Algebraic Functions",
+       "pdfPage": 341
+      },
+      {
+       "cite": "Foerster-AT §7-2",
+       "title": "Rational Function Graphs — Discontinuities and Asymptotes",
+       "pdfPage": 342
+      },
+      {
+       "cite": "Foerster-AT §7-3",
+       "title": "Special Products and Factoring",
+       "pdfPage": 346
+      },
+      {
+       "cite": "Gelfand-FG Ch. 7",
+       "title": "Rational Functions",
+       "pdfPage": 92
+      },
+      {
+       "cite": "Larson-PWL §2.6",
+       "title": "Rational Functions and Asymptotes",
+       "pdfPage": 41
+      },
+      {
+       "cite": "Stewart-PC §3.6",
+       "title": "Rational Functions",
+       "pdfPage": 332
+      }
+     ]
+    },
+    {
+     "id": "A2.7.4",
+     "title": "Graphing Rational Functions",
+     "summary": "Sketch rational graphs from intercepts, asymptotes, holes and the sign of f between key x-values; slant asymptotes are Precalculus.",
+     "prereqs": [
+      "A2.7.3"
+     ],
+     "aliases": [
+      "graphs of rational functions",
+      "sketching rational functions",
+      "rational algebraic functions"
+     ],
+     "file": "algebra-2/07-rational-functions/A2.7.4_graphing-rational-functions.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.8 Rational Functions and Zeros"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §14.4",
+       "title": "Graphing Rational Functions",
+       "pdfPage": 714
+      },
+      {
+       "cite": "Blitzer-PC §2.6",
+       "title": "Rational Functions and Their Graphs",
+       "pdfPage": 407
+      },
+      {
+       "cite": "Foerster-AT §7-9",
+       "title": "Graphs of Rational Algebraic Functions, Again",
+       "pdfPage": 388
+      },
+      {
+       "cite": "Gelfand-FG Ch. 5",
+       "title": "The Linear Fractional Function",
+       "pdfPage": 67
+      },
+      {
+       "cite": "Gelfand-FG Ch. 7",
+       "title": "Rational Functions",
+       "pdfPage": 92
+      },
+      {
+       "cite": "Larson-PWL §2.7",
+       "title": "Graphs of Rational Functions",
+       "pdfPage": 43
+      },
+      {
+       "cite": "Stewart-PC §3.6",
+       "title": "Rational Functions",
+       "pdfPage": 332
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Conic Sections",
+   "note": "Introduction: parabolas and origin-centered ellipses and hyperbolas (circles are Geometry); translated and rotated conics are Precalculus.",
+   "folder": "algebra-2/08-conic-sections",
+   "topics": [
+    {
+     "id": "A2.8.1",
+     "title": "Parabolas with Focus and Directrix",
+     "summary": "Conics as slices of a double cone; locus definition; write and graph (x − h)² = 4p(y − k) and (y − k)² = 4p(x − h) from vertex, focus, directrix and axis.",
+     "prereqs": [
+      "A1.11.4",
+      "GE.1.4"
+     ],
+     "aliases": [
+      "focus and directrix",
+      "conic sections",
+      "locus definition of a parabola",
+      "equations from geometrical definitions",
+      "parabolas"
+     ],
+     "file": "algebra-2/08-conic-sections/A2.8.1_parabolas-with-focus-and-directrix.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.6 Conic Sections"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §12.2",
+       "title": "The Parabola",
+       "pdfPage": 593
+      },
+      {
+       "cite": "Blakely-ACA §12.6",
+       "title": "Further Topics in Conic Sections",
+       "pdfPage": 617
+      },
+      {
+       "cite": "Blitzer-PC §9.3",
+       "title": "The Parabola",
+       "pdfPage": 1010
+      },
+      {
+       "cite": "Dolciani-AT2 §9-3",
+       "title": "Parabolas",
+       "pdfPage": 430
+      },
+      {
+       "cite": "Foerster-AT §9-5",
+       "title": "Parabolas",
+       "pdfPage": 504
+      },
+      {
+       "cite": "Foerster-AT §9-6",
+       "title": "Equations from Geometrical Definitions",
+       "pdfPage": 508
+      },
+      {
+       "cite": "Larson-PWL §9.1",
+       "title": "Circles and Parabolas",
+       "pdfPage": 149
+      },
+      {
+       "cite": "Stewart-ET §10.5",
+       "title": "Conic Sections",
+       "pdfPage": 737
+      },
+      {
+       "cite": "Stewart-PC §10.1",
+       "title": "Parabolas",
+       "pdfPage": 797
+      }
+     ]
+    },
+    {
+     "id": "A2.8.2",
+     "title": "Ellipses Centered at the Origin",
+     "summary": "Locus definition; x²/a² + y²/b² = 1 with vertices, co-vertices, foci (c² = a² − b²) and major/minor axes; graph and write equations.",
+     "prereqs": [
+      "GE.11.7"
+     ],
+     "aliases": [
+      "ellipse",
+      "foci of an ellipse",
+      "major and minor axes",
+      "central conics"
+     ],
+     "file": "algebra-2/08-conic-sections/A2.8.2_ellipses-centered-at-the-origin.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.6 Conic Sections"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §12.4",
+       "title": "The Ellipse",
+       "pdfPage": 603
+      },
+      {
+       "cite": "Blakely-ACA §12.6",
+       "title": "Further Topics in Conic Sections",
+       "pdfPage": 617
+      },
+      {
+       "cite": "Blitzer-PC §9.1",
+       "title": "The Ellipse",
+       "pdfPage": 979
+      },
+      {
+       "cite": "Dolciani-AT2 §9-4",
+       "title": "Ellipses",
+       "pdfPage": 436
+      },
+      {
+       "cite": "Foerster-AT §9-3",
+       "title": "Ellipses",
+       "pdfPage": 486
+      },
+      {
+       "cite": "Foerster-AT §9-6",
+       "title": "Equations from Geometrical Definitions",
+       "pdfPage": 508
+      },
+      {
+       "cite": "Larson-PWL §9.2",
+       "title": "Ellipses",
+       "pdfPage": 153
+      },
+      {
+       "cite": "Stewart-ET §10.5",
+       "title": "Conic Sections",
+       "pdfPage": 737
+      },
+      {
+       "cite": "Stewart-PC §10.2",
+       "title": "Ellipses",
+       "pdfPage": 806
+      }
+     ]
+    },
+    {
+     "id": "A2.8.3",
+     "title": "Hyperbolas Centered at the Origin",
+     "summary": "Locus definition; x²/a² − y²/b² = 1 and y²/a² − x²/b² = 1 with vertices, foci (c² = a² + b²), asymptotes and the central box; graph and write equations.",
+     "prereqs": [
+      "A2.8.2"
+     ],
+     "aliases": [
+      "hyperbola",
+      "asymptotes of a hyperbola",
+      "transverse axis",
+      "foci of a hyperbola"
+     ],
+     "file": "algebra-2/08-conic-sections/A2.8.3_hyperbolas-centered-at-the-origin.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 4.6 Conic Sections"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §12.5",
+       "title": "The Hyperbola",
+       "pdfPage": 609
+      },
+      {
+       "cite": "Blakely-ACA §12.6",
+       "title": "Further Topics in Conic Sections",
+       "pdfPage": 617
+      },
+      {
+       "cite": "Blitzer-PC §9.2",
+       "title": "The Hyperbola",
+       "pdfPage": 994
+      },
+      {
+       "cite": "Dolciani-AT2 §9-5",
+       "title": "Hyperbolas",
+       "pdfPage": 444
+      },
+      {
+       "cite": "Foerster-AT §9-4",
+       "title": "Hyperbolas",
+       "pdfPage": 495
+      },
+      {
+       "cite": "Foerster-AT §9-6",
+       "title": "Equations from Geometrical Definitions",
+       "pdfPage": 508
+      },
+      {
+       "cite": "Larson-PWL §9.3",
+       "title": "Hyperbolas and Rotation of Conics",
+       "pdfPage": 155
+      },
+      {
+       "cite": "Stewart-ET §10.5",
+       "title": "Conic Sections",
+       "pdfPage": 737
+      },
+      {
+       "cite": "Stewart-PC §10.3",
+       "title": "Hyperbolas",
+       "pdfPage": 815
+      }
+     ]
+    },
+    {
+     "id": "A2.8.4",
+     "title": "Solving Nonlinear Systems of Equations",
+     "summary": "Solve line–conic and conic–conic systems by substitution or elimination; predict the possible number of intersection points from the graphs.",
+     "prereqs": [
+      "A2.8.3",
+      "A2.8.1",
+      "A1.12.7"
+     ],
+     "aliases": [
+      "quadratic systems",
+      "systems of quadratics",
+      "nonlinear systems",
+      "linear-quadratic systems",
+      "the geometry of quadratic systems"
+     ],
+     "file": "algebra-2/08-conic-sections/A2.8.4_solving-nonlinear-systems-of-equations.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §13.4",
+       "title": "Nonlinear Systems",
+       "pdfPage": 670
+      },
+      {
+       "cite": "Blitzer-PC §7.4",
+       "title": "Systems of Nonlinear Equations in Two Variables",
+       "pdfPage": 868
+      },
+      {
+       "cite": "Dolciani-AT2 §9-7",
+       "title": "The Geometry of Quadratic Systems",
+       "pdfPage": 454
+      },
+      {
+       "cite": "Dolciani-AT2 §9-8",
+       "title": "Solving Quadratic Systems",
+       "pdfPage": 457
+      },
+      {
+       "cite": "Foerster-AT §9-8",
+       "title": "Systems of Quadratics",
+       "pdfPage": 515
+      },
+      {
+       "cite": "Larson-PWL §7.1",
+       "title": "Solving Systems of Equations",
+       "pdfPage": 111
+      },
+      {
+       "cite": "Stewart-PC §9.8",
+       "title": "Systems of Nonlinear Equations",
+       "pdfPage": 766
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Sequences and Series",
+   "note": "",
+   "folder": "algebra-2/09-sequences-and-series",
+   "topics": [
+    {
+     "id": "A2.9.1",
+     "title": "Sequences: Explicit and Recursive Formulas",
+     "summary": "Generate terms of any sequence from explicit and recursive rules, write rules for non-arithmetic patterns (squares, Fibonacci), and view sequences as functions.",
+     "prereqs": [
+      "A1.4.6"
+     ],
+     "aliases": [
+      "recursive formulas",
+      "explicit formulas",
+      "nth term",
+      "types of sequences",
+      "recursion"
+     ],
+     "file": "algebra-2/09-sequences-and-series/A2.9.1_sequences-explicit-and-recursive-formulas.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.1 Change in Arithmetic and Geometric Sequences"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §15.1",
+       "title": "Sequences and Series Basics",
+       "pdfPage": 727
+      },
+      {
+       "cite": "Blitzer-PC §10.1",
+       "title": "Sequences and Summation Notation",
+       "pdfPage": 1065
+      },
+      {
+       "cite": "Dolciani-AT2 §11-1",
+       "title": "Types of Sequences",
+       "pdfPage": 519
+      },
+      {
+       "cite": "Foerster-AT §11-1",
+       "title": "Introduction to Sequences",
+       "pdfPage": 578
+      },
+      {
+       "cite": "Jacobs-EA Ch. 17 L. 1",
+       "title": "Number Sequences",
+       "pdfPage": 792
+      },
+      {
+       "cite": "Larson-PWL §8.1",
+       "title": "Sequences and Series",
+       "pdfPage": 137
+      },
+      {
+       "cite": "Stewart-PC §11.1",
+       "title": "Sequences and Summation Notation",
+       "pdfPage": 859
+      }
+     ]
+    },
+    {
+     "id": "A2.9.2",
+     "title": "Series and Sigma Notation",
+     "summary": "Write series in Σ notation, expand and evaluate finite sums, and find partial sums; index and limits of summation.",
+     "prereqs": [
+      "A2.9.1"
+     ],
+     "aliases": [
+      "summation notation",
+      "sigma notation",
+      "partial sums",
+      "series"
+     ],
+     "file": "algebra-2/09-sequences-and-series/A2.9.2_series-and-sigma-notation.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §15.1",
+       "title": "Sequences and Series Basics",
+       "pdfPage": 727
+      },
+      {
+       "cite": "Blitzer-PC §10.1",
+       "title": "Sequences and Summation Notation",
+       "pdfPage": 1065
+      },
+      {
+       "cite": "Dolciani-AT2 §11-4",
+       "title": "Series and Sigma Notation",
+       "pdfPage": 536
+      },
+      {
+       "cite": "Foerster-AT §11-4",
+       "title": "Introduction to Series",
+       "pdfPage": 595
+      },
+      {
+       "cite": "Larson-PWL §8.1",
+       "title": "Sequences and Series",
+       "pdfPage": 137
+      },
+      {
+       "cite": "Stewart-PC §11.1",
+       "title": "Sequences and Summation Notation",
+       "pdfPage": 859
+      }
+     ]
+    },
+    {
+     "id": "A2.9.3",
+     "title": "Arithmetic Series",
+     "summary": "Arithmetic means and partial sums Sₙ = n(a₁ + aₙ)/2 = n[2a₁ + (n − 1)d]/2, in and out of Σ notation; nth-term rules are Algebra I.",
+     "prereqs": [
+      "A2.9.2",
+      "A1.4.6"
+     ],
+     "aliases": [
+      "arithmetic progression",
+      "common difference",
+      "arithmetic means",
+      "sum of an arithmetic series"
+     ],
+     "file": "algebra-2/09-sequences-and-series/A2.9.3_arithmetic-series.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §15.2",
+       "title": "Arithmetic Sequences and Series",
+       "pdfPage": 733
+      },
+      {
+       "cite": "Blitzer-PC §10.2",
+       "title": "Arithmetic Sequences",
+       "pdfPage": 1076
+      },
+      {
+       "cite": "Dolciani-AT2 §11-2",
+       "title": "Arithmetic Sequences",
+       "pdfPage": 525
+      },
+      {
+       "cite": "Dolciani-AT2 §11-5",
+       "title": "Sums of Arithmetic and Geometric Series",
+       "pdfPage": 543
+      },
+      {
+       "cite": "Foerster-AT §11-3",
+       "title": "Arithmetic and Geometric Means",
+       "pdfPage": 590
+      },
+      {
+       "cite": "Foerster-AT §11-5",
+       "title": "Arithmetic and Geometric Series",
+       "pdfPage": 599
+      },
+      {
+       "cite": "Foerster-AT §11-7",
+       "title": "Sequences and Series as Mathematical Models",
+       "pdfPage": 615
+      },
+      {
+       "cite": "Gelfand-Alg §40",
+       "title": "The Sum of an Arithmetic Progression",
+       "pdfPage": 84
+      },
+      {
+       "cite": "Gelfand-Alg §43",
+       "title": "Different Problems About Progressions",
+       "pdfPage": 90
+      },
+      {
+       "cite": "Larson-PWL §8.2",
+       "title": "Arithmetic Sequences and Partial Sums",
+       "pdfPage": 139
+      },
+      {
+       "cite": "Stewart-PC §11.2",
+       "title": "Arithmetic Sequences",
+       "pdfPage": 869
+      }
+     ]
+    },
+    {
+     "id": "A2.9.4",
+     "title": "Finite Geometric Series",
+     "summary": "Geometric means and finite sums Sₙ = a₁(1 − rⁿ)/(1 − r), in and out of Σ notation; annuity-style applications; nth-term rules are Algebra I.",
+     "prereqs": [
+      "A2.9.2",
+      "A1.13.1"
+     ],
+     "aliases": [
+      "geometric progression",
+      "common ratio",
+      "geometric means",
+      "sum of a geometric series"
+     ],
+     "file": "algebra-2/09-sequences-and-series/A2.9.4_finite-geometric-series.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §15.3",
+       "title": "Geometric Sequences and Series",
+       "pdfPage": 738
+      },
+      {
+       "cite": "Blitzer-PC §10.3",
+       "title": "Geometric Sequences and Series",
+       "pdfPage": 1087
+      },
+      {
+       "cite": "Dolciani-AT2 §11-3",
+       "title": "Geometric Sequences",
+       "pdfPage": 528
+      },
+      {
+       "cite": "Dolciani-AT2 §11-5",
+       "title": "Sums of Arithmetic and Geometric Series",
+       "pdfPage": 543
+      },
+      {
+       "cite": "Foerster-AT §11-3",
+       "title": "Arithmetic and Geometric Means",
+       "pdfPage": 590
+      },
+      {
+       "cite": "Foerster-AT §11-5",
+       "title": "Arithmetic and Geometric Series",
+       "pdfPage": 599
+      },
+      {
+       "cite": "Foerster-AT §11-7",
+       "title": "Sequences and Series as Mathematical Models",
+       "pdfPage": 615
+      },
+      {
+       "cite": "Gelfand-Alg §42",
+       "title": "The Sum of a Geometric Progression",
+       "pdfPage": 88
+      },
+      {
+       "cite": "Gelfand-Alg §43",
+       "title": "Different Problems About Progressions",
+       "pdfPage": 90
+      },
+      {
+       "cite": "Larson-PWL §8.3",
+       "title": "Geometric Sequences and Series",
+       "pdfPage": 141
+      },
+      {
+       "cite": "Stewart-PC §11.3",
+       "title": "Geometric Sequences",
+       "pdfPage": 875
+      }
+     ]
+    },
+    {
+     "id": "A2.9.5",
+     "title": "Infinite Geometric Series",
+     "summary": "An infinite geometric series converges iff |r| < 1, with sum a₁/(1 − r); write repeating decimals as fractions; recognize divergence.",
+     "prereqs": [
+      "A2.9.4"
+     ],
+     "aliases": [
+      "convergent geometric series",
+      "sum of an infinite geometric series",
+      "repeating decimals as fractions"
+     ],
+     "file": "algebra-2/09-sequences-and-series/A2.9.5_infinite-geometric-series.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §15.3",
+       "title": "Geometric Sequences and Series",
+       "pdfPage": 738
+      },
+      {
+       "cite": "Blitzer-PC §10.3",
+       "title": "Geometric Sequences and Series",
+       "pdfPage": 1087
+      },
+      {
+       "cite": "Dolciani-AT2 §11-6",
+       "title": "Infinite Geometric Series",
+       "pdfPage": 549
+      },
+      {
+       "cite": "Foerster-AT §11-6",
+       "title": "Convergent Geometric Series",
+       "pdfPage": 607
+      },
+      {
+       "cite": "Gelfand-Alg §45",
+       "title": "The Sum of an Infinite Geometric Progression",
+       "pdfPage": 96
+      },
+      {
+       "cite": "Jacobs-EA Ch. 17 L. 4",
+       "title": "Infinite Geometric Sequences",
+       "pdfPage": 818
+      },
+      {
+       "cite": "Larson-PWL §8.3",
+       "title": "Geometric Sequences and Series",
+       "pdfPage": 141
+      },
+      {
+       "cite": "Stewart-PC §11.3",
+       "title": "Geometric Sequences",
+       "pdfPage": 875
+      }
+     ]
+    },
+    {
+     "id": "A2.9.6",
+     "title": "The Binomial Theorem",
+     "summary": "Expand (a + b)ⁿ with Pascal's triangle and binomial coefficients C(n, k) = n!/(k!(n − k)!); find a specific term; factorial notation.",
+     "prereqs": [
+      "A2.9.2",
+      "A1.8.4"
+     ],
+     "aliases": [
+      "Pascal's triangle",
+      "binomial expansion",
+      "binomial coefficients",
+      "factorials",
+      "the binomial formula"
+     ],
+     "file": "algebra-2/09-sequences-and-series/A2.9.6_the-binomial-theorem.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §15.4",
+       "title": "The Binomial Theorem",
+       "pdfPage": 745
+      },
+      {
+       "cite": "Blitzer-PC §10.5",
+       "title": "The Binomial Theorem",
+       "pdfPage": 1112
+      },
+      {
+       "cite": "Dolciani-AT2 §11-7",
+       "title": "Powers of Binomials",
+       "pdfPage": 555
+      },
+      {
+       "cite": "Dolciani-AT2 §11-8",
+       "title": "The General Binomial Expansion",
+       "pdfPage": 558
+      },
+      {
+       "cite": "Foerster-AT §11-9",
+       "title": "Introduction to Binomial Series",
+       "pdfPage": 635
+      },
+      {
+       "cite": "Foerster-AT §11-10",
+       "title": "The Binomial Formula",
+       "pdfPage": 637
+      },
+      {
+       "cite": "Gelfand-Alg §25",
+       "title": "The Cube of the Sum Formula",
+       "pdfPage": 44
+      },
+      {
+       "cite": "Gelfand-Alg §26",
+       "title": "The Formula for (a + b)^4",
+       "pdfPage": 45
+      },
+      {
+       "cite": "Gelfand-Alg §27",
+       "title": "Formulas for (a + b)^5, (a + b)^6, ... and Pascal's Triangle",
+       "pdfPage": 47
+      },
+      {
+       "cite": "Gelfand-Alg §31",
+       "title": "Coefficients and Values",
+       "pdfPage": 54
+      },
+      {
+       "cite": "Larson-PWL §8.4",
+       "title": "The Binomial Theorem",
+       "pdfPage": 143
+      },
+      {
+       "cite": "Stewart-PC §11.5",
+       "title": "The Binomial Theorem",
+       "pdfPage": 890
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Counting and Probability",
+   "note": "Experimental and theoretical probability basics are Algebra I.",
+   "folder": "algebra-2/10-counting-and-probability",
+   "topics": [
+    {
+     "id": "A2.10.1",
+     "title": "Permutations",
+     "summary": "Factorials, P(n, r) = n!/(n − r)!, arrangements with repeated objects and circular arrangements, built on the fundamental counting principle.",
+     "prereqs": [
+      "PA.15.6"
+     ],
+     "aliases": [
+      "permutations",
+      "factorial",
+      "arrangements",
+      "nPr"
+     ],
+     "file": "algebra-2/10-counting-and-probability/A2.10.1_permutations.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §10.6",
+       "title": "Counting Principles, Permutations, and Combinations",
+       "pdfPage": 1120
+      },
+      {
+       "cite": "Dolciani-AT2 §15-5",
+       "title": "Fundamental Counting Principles",
+       "pdfPage": 748
+      },
+      {
+       "cite": "Dolciani-AT2 §15-6",
+       "title": "Permutations",
+       "pdfPage": 752
+      },
+      {
+       "cite": "Foerster-AT §11-8",
+       "title": "Factorials",
+       "pdfPage": 630
+      },
+      {
+       "cite": "Foerster-AT §12-3",
+       "title": "Two Counting Principles",
+       "pdfPage": 654
+      },
+      {
+       "cite": "Foerster-AT §12-4",
+       "title": "Probabilities of Various Permutations",
+       "pdfPage": 660
+      },
+      {
+       "cite": "Larson-PWL §8.5",
+       "title": "Counting Principles",
+       "pdfPage": 145
+      }
+     ]
+    },
+    {
+     "id": "A2.10.2",
+     "title": "Combinations",
+     "summary": "Count unordered selections with C(n, r); decide permutation vs. combination; combine counts with 'and' and 'or'.",
+     "prereqs": [
+      "A2.10.1"
+     ],
+     "aliases": [
+      "nCr",
+      "choosing",
+      "combinations formula",
+      "selections"
+     ],
+     "file": "algebra-2/10-counting-and-probability/A2.10.2_combinations.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §10.6",
+       "title": "Counting Principles, Permutations, and Combinations",
+       "pdfPage": 1120
+      },
+      {
+       "cite": "Dolciani-AT2 §15-7",
+       "title": "Combinations",
+       "pdfPage": 756
+      },
+      {
+       "cite": "Foerster-AT §12-3",
+       "title": "Two Counting Principles",
+       "pdfPage": 654
+      },
+      {
+       "cite": "Foerster-AT §12-5",
+       "title": "Probabilities of Various Combinations",
+       "pdfPage": 669
+      },
+      {
+       "cite": "Larson-PWL §8.5",
+       "title": "Counting Principles",
+       "pdfPage": 145
+      }
+     ]
+    },
+    {
+     "id": "A2.10.3",
+     "title": "Probability Using Permutations and Combinations",
+     "summary": "Sample spaces and events; compute theoretical probabilities by counting favorable and total outcomes with permutations and combinations.",
+     "prereqs": [
+      "A2.10.2",
+      "A1.15.5"
+     ],
+     "aliases": [
+      "probabilities of permutations",
+      "probabilities of combinations",
+      "sample spaces and events"
+     ],
+     "file": "algebra-2/10-counting-and-probability/A2.10.3_probability-using-permutations-and-combinations.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §10.7",
+       "title": "Probability",
+       "pdfPage": 1131
+      },
+      {
+       "cite": "Dolciani-AT2 §15-8",
+       "title": "Sample Spaces and Events",
+       "pdfPage": 761
+      },
+      {
+       "cite": "Dolciani-AT2 §15-9",
+       "title": "Probability",
+       "pdfPage": 763
+      },
+      {
+       "cite": "Dolciani-AT2 §A-5",
+       "title": "Using Permutations and Combinations to Compute Probabilities",
+       "pdfPage": 887
+      },
+      {
+       "cite": "Foerster-AT §12-2",
+       "title": "Words Associated with Probability",
+       "pdfPage": 651
+      },
+      {
+       "cite": "Foerster-AT §12-4",
+       "title": "Probabilities of Various Permutations",
+       "pdfPage": 660
+      },
+      {
+       "cite": "Foerster-AT §12-5",
+       "title": "Probabilities of Various Combinations",
+       "pdfPage": 669
+      },
+      {
+       "cite": "Larson-PWL §8.6",
+       "title": "Probability",
+       "pdfPage": 147
+      }
+     ]
+    },
+    {
+     "id": "A2.10.4",
+     "title": "Compound Events: Mutually Exclusive and Overlapping",
+     "summary": "Addition rule P(A or B) = P(A) + P(B) − P(A and B), mutually exclusive events, complements and Venn diagrams.",
+     "prereqs": [
+      "A2.10.3"
+     ],
+     "aliases": [
+      "addition rule",
+      "mutually exclusive events",
+      "complement of an event",
+      "properties of probability"
+     ],
+     "file": "algebra-2/10-counting-and-probability/A2.10.4_compound-events-mutually-exclusive-and.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S13 Probability and conditional probability"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §10.7",
+       "title": "Probability",
+       "pdfPage": 1131
+      },
+      {
+       "cite": "Dolciani-AT2 §15-10",
+       "title": "Mutually Exclusive and Independent Events",
+       "pdfPage": 772
+      },
+      {
+       "cite": "Foerster-AT §12-2",
+       "title": "Words Associated with Probability",
+       "pdfPage": 651
+      },
+      {
+       "cite": "Foerster-AT §12-6",
+       "title": "Properties of Probability",
+       "pdfPage": 679
+      },
+      {
+       "cite": "Larson-PWL §8.6",
+       "title": "Probability",
+       "pdfPage": 147
+      }
+     ]
+    },
+    {
+     "id": "A2.10.5",
+     "title": "Conditional Probability and Independence",
+     "summary": "P(B | A) from two-way tables, tree diagrams and the formula; the multiplication rule; test independence with P(B | A) = P(B).",
+     "prereqs": [
+      "A2.10.4",
+      "A1.15.6"
+     ],
+     "aliases": [
+      "conditional probability",
+      "two-way tables",
+      "independent events",
+      "dependent events",
+      "multiplication rule"
+     ],
+     "file": "algebra-2/10-counting-and-probability/A2.10.5_conditional-probability-and-independence.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S13 Probability and conditional probability"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §10.7",
+       "title": "Probability",
+       "pdfPage": 1131
+      },
+      {
+       "cite": "Dolciani-AT2 §15-10",
+       "title": "Mutually Exclusive and Independent Events",
+       "pdfPage": 772
+      },
+      {
+       "cite": "Foerster-AT §12-6",
+       "title": "Properties of Probability",
+       "pdfPage": 679
+      },
+      {
+       "cite": "Larson-PWL §8.6",
+       "title": "Probability",
+       "pdfPage": 147
+      }
+     ]
+    },
+    {
+     "id": "A2.10.6",
+     "title": "Probability Distributions and Expected Value",
+     "summary": "Random variables, discrete probability distributions (tables and histograms) and expected value; fair games and insurance-style decisions.",
+     "prereqs": [
+      "A2.10.3"
+     ],
+     "aliases": [
+      "random variables",
+      "expected value",
+      "mathematical expectation",
+      "probability distribution"
+     ],
+     "file": "algebra-2/10-counting-and-probability/A2.10.6_probability-distributions-and-expected-value.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Foerster-AT §12-8",
+       "title": "Mathematical Expectation",
+       "pdfPage": 699
+      }
+     ]
+    },
+    {
+     "id": "A2.10.7",
+     "title": "Binomial Distributions",
+     "summary": "Binomial experiments; P(k successes) = C(n, k)pᵏ(1 − p)ⁿ⁻ᵏ; 'at least' and 'at most' probabilities; graphs of binomial distributions.",
+     "prereqs": [
+      "A2.10.6",
+      "A2.9.6",
+      "A2.10.5"
+     ],
+     "aliases": [
+      "binomial probability",
+      "Bernoulli trials",
+      "functions of a random variable",
+      "binomial experiments"
+     ],
+     "file": "algebra-2/10-counting-and-probability/A2.10.7_binomial-distributions.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Foerster-AT §12-7",
+       "title": "Functions of a Random Variable",
+       "pdfPage": 689
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Statistics",
+   "note": "Center, displays, distributions and lines of best fit are Algebra I.",
+   "folder": "algebra-2/11-statistics",
+   "topics": [
+    {
+     "id": "A2.11.1",
+     "title": "Measures of Spread: Variance and Standard Deviation",
+     "summary": "Compute and interpret variance and standard deviation (technology for large sets); compare data sets; effects of outliers and of adding or scaling data.",
+     "prereqs": [
+      "A1.15.3"
+     ],
+     "aliases": [
+      "standard deviation",
+      "variance",
+      "analyzing statistical data",
+      "dispersion"
+     ],
+     "file": "algebra-2/11-statistics/A2.11.1_measures-of-spread-variance-and-standard.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S11 One-variable data: distributions and measures of center and spread"
+     ],
+     "sections": [
+      {
+       "cite": "Dolciani-AT2 §15-2",
+       "title": "Analyzing Statistical Data",
+       "pdfPage": 731
+      },
+      {
+       "cite": "Foerster-AT §12-9",
+       "title": "Statistics and Data Analysis",
+       "pdfPage": 708
+      }
+     ]
+    },
+    {
+     "id": "A2.11.2",
+     "title": "The Normal Distribution",
+     "summary": "Normal curves, the 68–95–99.7 rule, z-scores, and standard normal tables or technology for probabilities and percentiles.",
+     "prereqs": [
+      "A2.11.1"
+     ],
+     "aliases": [
+      "normal curve",
+      "empirical rule",
+      "z-scores",
+      "bell curve",
+      "standard normal distribution"
+     ],
+     "file": "algebra-2/11-statistics/A2.11.2_the-normal-distribution.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Dolciani-AT2 §15-3",
+       "title": "The Normal Distribution",
+       "pdfPage": 737
+      },
+      {
+       "cite": "Foerster-AT §12-9",
+       "title": "Statistics and Data Analysis",
+       "pdfPage": 708
+      }
+     ]
+    },
+    {
+     "id": "A2.11.3",
+     "title": "Sampling Methods and Study Design",
+     "summary": "Populations vs. samples; random, stratified, cluster, systematic and convenience samples; sources of bias; surveys, experiments and observational studies.",
+     "prereqs": [],
+     "aliases": [
+      "sampling methods",
+      "bias in surveys",
+      "experiments vs. observational studies",
+      "random sampling",
+      "study design"
+     ],
+     "file": "algebra-2/11-statistics/A2.11.3_sampling-methods-and-study-design.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S14 Inference from sample statistics and margin of error",
+      "SAT Math (digital SAT) S15 Evaluating statistical claims: observational studies and experiments"
+     ],
+     "sections": []
+    },
+    {
+     "id": "A2.11.4",
+     "title": "Making Inferences from Samples",
+     "summary": "Estimate population proportions and means from samples, margin of error ≈ 1/√n, and compare treatments in experiments using simulation.",
+     "prereqs": [
+      "A2.11.3",
+      "A2.11.2"
+     ],
+     "aliases": [
+      "margin of error",
+      "sample proportion",
+      "confidence interval",
+      "simulations"
+     ],
+     "file": "algebra-2/11-statistics/A2.11.4_making-inferences-from-samples.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S14 Inference from sample statistics and margin of error",
+      "SAT Math (digital SAT) S15 Evaluating statistical claims: observational studies and experiments"
+     ],
+     "sections": []
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Introduction to Trigonometry",
+   "note": "Degree-based angles and ratios; radians, the unit circle and all later trigonometry are Precalculus.",
+   "folder": "algebra-2/12-introduction-to-trigonometry",
+   "topics": [
+    {
+     "id": "A2.12.1",
+     "title": "Angles in Standard Position and Coterminal Angles",
+     "summary": "Angles as rotations in degrees (negative and beyond 360°), standard position, coterminal angles, quadrant of the terminal side; degrees-minutes-seconds.",
+     "prereqs": [
+      "GE.1.5"
+     ],
+     "aliases": [
+      "angles and degree measure",
+      "rotation angles",
+      "coterminal angles",
+      "standard position",
+      "initial and terminal sides"
+     ],
+     "file": "algebra-2/12-introduction-to-trigonometry/A2.12.1_angles-in-standard-position-and-coterminal.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.1",
+       "title": "Angles and Radian Measure",
+       "pdfPage": 543
+      },
+      {
+       "cite": "Dolciani-AT2 §12-1",
+       "title": "Angles and Degree Measure",
+       "pdfPage": 567
+      },
+      {
+       "cite": "Foerster-AT §13-2",
+       "title": "Measurement of Arcs and Rotation",
+       "pdfPage": 729
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 4 §1",
+       "title": "Measuring rotations",
+       "pdfPage": 98
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 4 §2",
+       "title": "Rotation and angles",
+       "pdfPage": 100
+      },
+      {
+       "cite": "Larson-PWL §4.1",
+       "title": "Radian and Degree Measure",
+       "pdfPage": 61
+      },
+      {
+       "cite": "Stewart-PC §6.1",
+       "title": "Angle Measure",
+       "pdfPage": 517
+      }
+     ]
+    },
+    {
+     "id": "A2.12.2",
+     "title": "The Six Trigonometric Ratios",
+     "summary": "Sine, cosine, tangent and the reciprocals cosecant, secant, cotangent of acute angles; reciprocal relationships; exact values of all six for 30°, 45°, 60°.",
+     "prereqs": [
+      "GE.10.5",
+      "GE.10.3"
+     ],
+     "aliases": [
+      "trigonometric functions of acute angles",
+      "secant, cosecant, cotangent",
+      "reciprocal trig functions",
+      "SOH CAH TOA",
+      "cofunctions"
+     ],
+     "file": "algebra-2/12-introduction-to-trigonometry/A2.12.2_the-six-trigonometric-ratios.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.2 Sine, Cosine, and Tangent"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.3",
+       "title": "Right Triangle Trigonometry",
+       "pdfPage": 575
+      },
+      {
+       "cite": "Dolciani-AT2 §12-2",
+       "title": "Trigonometric Functions of Acute Angles",
+       "pdfPage": 573
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §11",
+       "title": "More names for ratios",
+       "pdfPage": 43
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §1",
+       "title": "The sine and its relatives",
+       "pdfPage": 48
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §2",
+       "title": "Algebra or geometry?",
+       "pdfPage": 51
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §3",
+       "title": "A remark about names",
+       "pdfPage": 52
+      },
+      {
+       "cite": "Larson-PWL §4.3",
+       "title": "Right Triangle Trigonometry",
+       "pdfPage": 69
+      },
+      {
+       "cite": "Stewart-PC §6.2",
+       "title": "Trigonometry of Right Triangles",
+       "pdfPage": 527
+      }
+     ]
+    },
+    {
+     "id": "A2.12.3",
+     "title": "Trigonometric Functions of General Angles",
+     "summary": "Define the six functions from a point (x, y) on the terminal side; reference angles; signs by quadrant; quadrantal angles; exact values at multiples of 30° and 45°.",
+     "prereqs": [
+      "A2.12.1",
+      "A2.12.2"
+     ],
+     "aliases": [
+      "trigonometric functions of any angle",
+      "reference angles",
+      "ASTC",
+      "quadrantal angles",
+      "values of trigonometric functions"
+     ],
+     "file": "algebra-2/12-introduction-to-trigonometry/A2.12.3_trigonometric-functions-of-general-angles.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.2 Sine, Cosine, and Tangent"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.4",
+       "title": "Trigonometric Functions of Any Angle",
+       "pdfPage": 589
+      },
+      {
+       "cite": "Dolciani-AT2 §12-3",
+       "title": "Trigonometric Functions of General Angles",
+       "pdfPage": 579
+      },
+      {
+       "cite": "Dolciani-AT2 §12-4",
+       "title": "Values of Trigonometric Functions",
+       "pdfPage": 586
+      },
+      {
+       "cite": "Foerster-AT §13-3",
+       "title": "Definitions of Trigonometric and Circular Functions",
+       "pdfPage": 735
+      },
+      {
+       "cite": "Foerster-AT §13-4",
+       "title": "Approximate Values of Trigonometric and Circular Functions",
+       "pdfPage": 747
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 4 §3",
+       "title": "Trigonometric functions for all angles",
+       "pdfPage": 101
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 4 §4",
+       "title": "Calculations with angles of rotations",
+       "pdfPage": 105
+      },
+      {
+       "cite": "Larson-PWL §4.4",
+       "title": "Trigonometric Functions of Any Angle",
+       "pdfPage": 73
+      },
+      {
+       "cite": "Stewart-PC §6.3",
+       "title": "Trigonometric Functions of Angles",
+       "pdfPage": 536
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

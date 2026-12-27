@@ -1,0 +1,151 @@
+PC.8.2 — Parametric Equations for Planar Motion
+Precalculus · Unit 8: Parametric Equations and Vector-Valued Functions · Blitzer-PC §9.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.8.2, map: precalculus, unit: 8, title: Parametric Equations for Planar Motion, sources: Blitzer-PC §9.5 (pp. 1012–1013: the thrown-ball model; p. 1017: advantages of parametric equations; p. 1020: projectile equations before Exercises 69–70), standards: AP Precalculus 4.2 Parametric Functions Modeling Planar Motion, prereqs: PC.8.1; PC.6.5, next: PC.8.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Planar motion** is the motion of an object (often called a **particle**) in a plane. With time $t$ as the parameter, its **position** at time $t$ is the point $(x(t), y(t))$; $(x(0), y(0))$ is its **initial position**.
+
+The **path** is the curve the object traces — what a rectangular equation shows. The parametric equations also say *when* the object is at each point (Blitzer: "the where and the when of motion").
+
+A **velocity vector** $\langle a, b \rangle$ (PC.6.5) gives the change in position per unit of time: $a$ units in $x$ and $b$ units in $y$ each second (or hour). Its magnitude $\sqrt{a^2 + b^2}$ is the **speed**.
+
+A **projectile** is an object launched and then moved only by gravity. Its **initial velocity** $v_0$ is the launch speed, and the **launch angle** $\theta$ is measured up from the horizontal. The **horizontal component** of the initial velocity is $v_0\cos\theta$ and the **vertical component** is $v_0\sin\theta$ (resolving a vector, PC.6.5).
+
+The **range** is the horizontal distance traveled before landing; the **time of flight** is the time until landing.
+[/box]
+
+[box: Key idea]
+Treat the two coordinates as two separate stories told on one clock.
+
+**Straight-line (constant-velocity) motion.** Starting at $(x_0, y_0)$ with velocity vector $\langle a, b \rangle$:
+$$x = x_0 + at, \qquad y = y_0 + bt$$
+The path is a line, and the speed is $\sqrt{a^2 + b^2}$.
+
+**Projectile motion** (Blitzer). The path of a projectile launched $h$ feet above the ground with an initial velocity of $v_0$ feet per second at an angle $\theta$ with the horizontal is given by
+$$x = (v_0\cos\theta)t \qquad y = h + (v_0\sin\theta)t - 16t^2$$
+where $t$ is the time in seconds after launch, $x$ the horizontal distance and $y$ the height, both in feet. Horizontally the object coasts at the constant rate $v_0\cos\theta$; vertically gravity pulls it down. In meters, the gravity term is $-4.9t^2$.
+
+**Answering questions about the motion:**
+(1) **Where is it at time $t$?** Substitute that $t$ into *both* equations.
+(2) **When does an event happen?** Write the event as an equation in the one coordinate it is about — "lands" means $y = 0$, "reaches the wall" means $x = d$, "crosses the $y$-axis" means $x = 0$ — and solve for $t$. Keep only values in the allowed time interval.
+(3) **Where does it happen?** Put that $t$ into the other equation.
+(4) **Highest point:** $y(t)$ is a quadratic in $t$, so its vertex is at $t = \dfrac{v_0\sin\theta}{32}$ (from $t = -\frac{b}{2a}$); substitute to get the maximum height.
+[/box]
+
+The launch velocity splits into a horizontal and a vertical component, the legs of a right triangle (PC.6.5):
+
+[figure]
+size: 1.5in
+point O (0, 0) [nolabel]
+point P (3.2, 2.4) [nolabel]
+point Q (3.2, 0) [hidden]
+vector O P
+segment O Q [dashed, nodots]
+segment Q P [dashed, nodots]
+side OP $v_0$
+side OQ $v_0\cos\theta$
+side QP $v_0\sin\theta$
+angle QOP $\theta$
+right angle OQP
+[/figure]
+
+[box gold: One clock for both coordinates]
+"Where" and "when" are tied together by $t$. To find the height when the ball reaches a fence, get $t$ from the $x$-equation first, then use *that same* $t$ in the $y$-equation. Two paths that cross are not a collision unless the objects arrive at the same $t$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.8.1 Parametric Equations and PC.6.5 Vectors in Component Form (the components $v_0\cos\theta$ and $v_0\sin\theta$). Leads to PC.8.3 Rates of Change for Parametric Functions, PC.8.5 Vector-Valued Functions, and CA.9.5 Planar Motion with Parametric and Vector Functions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (constant velocity).** A drone leaves the point $(2, -1)$, in kilometers, flying with velocity $\langle 3, 4 \rangle$ km per hour. Write its position, find where it is after $1.5$ hours, when and where it crosses the $x$-axis, and its speed.
+
+[graph]
+x: -1 to 8
+y: -2 to 7
+size: 1.6in
+parametric x = 2 + 3t, y = -1 + 4t for 0 <= t <= 1.8 [arrows, dots]
+point (6.5, 5) [label: $t = 1.5$]
+point (2.75, 0)
+text (6, 0.7) $t = 0.25$
+[/graph]
+- **Position:** $x = 2 + 3t$, $y = -1 + 4t$, $t \ge 0$.
+- **Where at $t = 1.5$:** $x = 2 + 4.5 = 6.5$, $y = -1 + 6 = 5$: the point $(6.5, 5)$.
+- **When it crosses the $x$-axis:** $y = 0$ gives $-1 + 4t = 0$, $t = 0.25$ h (15 minutes). **Where:** $x = 2 + 3(0.25) = 2.75$, the point $(2.75, 0)$.
+- **Speed:** $\sqrt{3^2 + 4^2} = 5$ km per hour.
+- **Check:** from $t = 0.25$ to $t = 1.5$ it moves $\sqrt{(6.5 - 2.75)^2 + 5^2} = \sqrt{39.0625} = 6.25$ km in $1.25$ h — that is $5$ km/h ✓.
+
+**Example B (a projectile: positions, highest point, landing).** A ball is hit $4$ ft above the ground at $100$ ft per second at an angle of $30°$. Write its equations, then find its maximum height, its time of flight and its range.
+- **Components:** $v_0\cos 30° = 100 \cdot \frac{\sqrt{3}}{2} = 50\sqrt{3} \approx 86.60$ and $v_0\sin 30° = 50$.
+- **Equations:** $x = 50\sqrt{3}\,t$, $y = 4 + 50t - 16t^2$.
+- **Highest point:** $t = \frac{50}{32} = 1.5625$ s, where $y = 4 + 50(1.5625) - 16(1.5625)^2 = 43.0625$ — about **$43.1$ ft**.
+- **Landing:** $y = 0$ gives $16t^2 - 50t - 4 = 0$, so
+  $$t = \frac{50 + \sqrt{2500 + 256}}{32} = \frac{50 + \sqrt{2756}}{32} \approx 3.203 \text{ s}$$
+  (the other root is negative, before launch).
+- **Range:** $x \approx 86.60(3.203) \approx 277.4$ ft.
+
+[graph]
+x: 0 to 300
+y: 0 to 50
+size: medium
+xlabel: Distance in feet
+ylabel: Height in feet
+parametric x = 50sqrt(3)t, y = 4 + 50t - 16t^2 for 0 <= t <= 3.2031 [arrows]
+points (86.6, 38) (173.2, 40) (259.8, 10)
+segment (250, 0) to (250, 10) [thick, black]
+text (86.6, 44) $t = 1$
+text (173.2, 46) $t = 2$
+text (275, 15) $t = 3$
+[/graph]
+- **Check:** the dots at $t = 1, 2, 3$ are $(86.6, 38)$, $(173.2, 40)$, $(259.8, 10)$ — rising then falling, with the peak between $t = 1$ and $t = 2$ ✓.
+
+**Example C (does it clear the fence?).** The fence in the picture is $250$ ft from home plate and $10$ ft tall. Does the ball of Example B clear it?
+- **When is the ball at the fence?** $x = 250$: $t = \frac{250}{50\sqrt{3}} = \frac{5}{\sqrt{3}} \approx 2.887$ s.
+- **How high is it then?** $y = 4 + 50(2.887) - 16(2.887)^2 \approx 15.0$ ft.
+- **Answer:** yes — about $5$ ft above the $10$-ft fence.
+- **Check:** $t = 2.887$ is between $t = 2$ (height $40$) and $t = 3$ (height $10$), so a height of $15$ ft is reasonable ✓.
+
+**Example D (motion around a circle).** A particle moves with $x = 3\cos\frac{\pi t}{2}$, $y = 3\sin\frac{\pi t}{2}$, $t \ge 0$ in seconds. Describe its path and direction, how long one lap takes, where it is at $t = 3$, and when it first reaches $(-3, 0)$.
+- **Path:** $x^2 + y^2 = 9\left(\cos^2\frac{\pi t}{2} + \sin^2\frac{\pi t}{2}\right) = 9$ — the circle of radius $3$ about the origin.
+- **Direction:** at $t = 0$ it is at $(3, 0)$ and at $t = 1$ at $(0, 3)$: **counterclockwise**.
+- **One lap:** $\frac{\pi t}{2} = 2\pi$ when $t = 4$ s.
+- **At $t = 3$:** $\left(3\cos\frac{3\pi}{2}, 3\sin\frac{3\pi}{2}\right) = (0, -3)$.
+- **First at $(-3, 0)$:** $\frac{\pi t}{2} = \pi$, so $t = 2$ s.
+- **Check:** a quarter-lap per second — $t = 1, 2, 3$ land on the top, left and bottom of the circle in order ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using different times in the two equations.** The height at the fence uses the $t$ found from $x = 250$, not some other $t$.
+- **Swapping sine and cosine.** The horizontal component is $v_0\cos\theta$ (adjacent side) and the vertical is $v_0\sin\theta$. Check: a steep angle should give a large vertical part.
+- **Keeping the negative root.** $16t^2 - 50t - 4 = 0$ has a negative solution, which is before launch. Time of flight is the positive root.
+- **Calculator in radian mode for degree angles.** $\cos 30$ in radian mode is $\cos(30 \text{ rad}) \approx 0.154$, not $0.866$.
+- **Mixing units.** $-16t^2$ goes with feet and seconds; with meters use $-4.9t^2$.
+[/box]
+
+Section 4. **Practice**
+
+Round distances to the nearest tenth and times to the nearest thousandth of a second unless told otherwise.
+(a) A boat starts at $(-4, 2)$, in miles, with velocity $\langle 2, -1 \rangle$ miles per hour. Write its position equations. Where is it after $3$ hours? When and where does it cross the $y$-axis? What is its speed?
+(b) A ball is kicked from the ground at $80$ ft per second at an angle of $60°$. Write its parametric equations and find its position after $2$ seconds.
+(c) For the ball in (b), find the maximum height and when it occurs, the time of flight and the range.
+(d) A football is punted from $3$ ft above the ground at $70$ ft per second at an angle of $50°$. When does it hit the ground, and how far away?
+(e) A golf ball is hit from the ground at $120$ ft per second at an angle of $25°$. A $20$-ft tree stands $300$ ft away on its line of flight. Does the ball clear the tree?
+(f) A bead moves by $x = 2\sin(\pi t)$, $y = 2\cos(\pi t)$, $t \ge 0$ seconds. Where does it start, which way does it go around, how long is one lap, and when is it first at $(-2, 0)$?
+(g) Object A moves by $x = 1 + 2t$, $y = 3 + t$ and object B by $x = 7 - t$, $y = -3 + 3t$, for $t \ge 0$. Do their paths cross? Do the objects collide?
+(h) A ball is thrown from $1.5$ m above the ground at $20$ m per second at an angle of $45°$, so $x = (20\cos 45°)t$ and $y = 1.5 + (20\sin 45°)t - 4.9t^2$ in meters. Find its maximum height to the nearest hundredth of a meter.
+
+Answer Key
+
+4. (a) $x = -4 + 2t$, $y = 2 - t$. At $t = 3$: $(2, -1)$. Crossing the $y$-axis means $x = 0$: $t = 2$ h, at $y = 2 - 2 = 0$ — the origin $(0, 0)$. Speed $\sqrt{4 + 1} = \sqrt{5} \approx 2.2$ mi/h.
+  (b) $v_0\cos 60° = 40$ and $v_0\sin 60° = 40\sqrt{3}$: $x = 40t$, $y = 40\sqrt{3}\,t - 16t^2$. At $t = 2$: $x = 80$, $y = 80\sqrt{3} - 64 \approx 74.6$. **Answer:** about $(80, 74.6)$.
+  (c) Peak at $t = \frac{40\sqrt{3}}{32} = \frac{5\sqrt{3}}{4} \approx 2.165$ s, height $40\sqrt{3}\left(\frac{5\sqrt{3}}{4}\right) - 16\left(\frac{5\sqrt{3}}{4}\right)^2 = 150 - 75 = 75$ ft. Landing: $t(40\sqrt{3} - 16t) = 0$ gives $t = \frac{5\sqrt{3}}{2} \approx 4.330$ s (twice the peak time, since $h = 0$). Range $40(4.330) \approx 173.2$ ft.
+  (d) $70\cos 50° \approx 44.995$ and $70\sin 50° \approx 53.623$, so $y = 3 + 53.623t - 16t^2$. $y = 0$: $t = \frac{53.623 + \sqrt{53.623^2 + 192}}{32} \approx 3.406$ s. Then $x \approx 44.995(3.406) \approx 153.3$ ft. **Answer:** after about $3.406$ s, about $153.3$ ft away.
+  (e) $120\cos 25° \approx 108.757$ and $120\sin 25° \approx 50.714$. At the tree, $x = 300$: $t = \frac{300}{108.757} \approx 2.758$ s. Then $y \approx 50.714(2.758) - 16(2.758)^2 \approx 18.1$ ft. **Answer:** no — at the tree the ball is only about $18.1$ ft high, below the $20$-ft top.
+  (f) At $t = 0$: $(0, 2)$. At $t = 0.5$: $(2, 0)$ — to the right and down, so **clockwise**. $x^2 + y^2 = 4$, radius $2$. One lap: $\pi t = 2\pi$, $t = 2$ s. $(-2, 0)$ needs $\sin(\pi t) = -1$, $\cos(\pi t) = 0$: $\pi t = \frac{3\pi}{2}$, $t = 1.5$ s.
+  (g) Paths: set $1 + 2s = 7 - u$ and $3 + s = -3 + 3u$ (times $s$ for A and $u$ for B). Then $u = 6 - 2s$ and $3 + s = 15 - 6s$, so $s = \frac{12}{7}$, $u = \frac{18}{7}$: the paths cross at $\left(\frac{31}{7}, \frac{33}{7}\right)$. A is there at $t \approx 1.714$, B at $t \approx 2.571$. **Answer:** the paths cross, but the objects do not collide. (At the same time, $1 + 2t = 7 - t$ gives $t = 2$, where A is at $(5, 5)$ and B at $(5, 3)$ — different points.)
+  (h) $20\sin 45° = 10\sqrt{2} \approx 14.142$. Peak at $t = \frac{14.142}{9.8} \approx 1.443$ s; height $1.5 + \frac{(10\sqrt{2})^2}{2(9.8)} = 1.5 + \frac{200}{19.6} \approx 11.70$ m.

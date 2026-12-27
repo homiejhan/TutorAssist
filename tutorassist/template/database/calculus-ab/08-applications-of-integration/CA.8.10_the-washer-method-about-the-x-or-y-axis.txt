@@ -1,0 +1,103 @@
+CA.8.10 — The Washer Method About the $x$- or $y$-Axis
+Calculus AB · Unit 8: Applications of Integration · Demana-Calc §8.3 · Stewart-ET §6.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.8.10, map: calculus-ab, unit: 8, title: The Washer Method About the x- or y-Axis, sources: Demana-Calc §8.3 (p. 405); Stewart-ET §6.2 (pp. 451–453), standards: AP Calculus AB CED 8.11 Volume with Washer Method: Revolving Around the x- or y-Axis, prereqs: CA.8.8, next: CA.8.11, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+When a region does not reach the axis of revolution, the solid has a hole down its middle, and each slice perpendicular to the axis is a **washer** (Stewart: *an annular ring*): "a circular region with a circular region cut from its center" (Demana).
+The **outer radius** $R$ is the distance from the axis to the *farther* edge of the region; the **inner radius** $r$ is the distance to the *nearer* edge, where the hole begins.
+Demana writes the radii $R$ and $r$; Stewart writes $r_{\text{out}}$ and $r_{\text{in}}$.
+[/box]
+
+[box: Key idea]
+A washer is a big disc with a small disc removed, so its area is the difference of two disc areas: $A = \pi R^2 - \pi r^2$. Then $V = \int A$, exactly as before.
+**About the $x$-axis** (region between an outer curve and an inner curve, $a \le x \le b$):
+$$V = \pi\int_a^b \left([R(x)]^2 - [r(x)]^2\right)dx$$
+**About the $y$-axis** (horizontal washers, curves written as $x = \ldots$ in $y$, $c \le y \le d$):
+$$V = \pi\int_c^d \left([R(y)]^2 - [r(y)]^2\right)dy$$
+To find a volume by washers:
+(1) Sketch the region and the axis; draw one slice perpendicular to the axis. It crosses the region from the near curve to the far curve.
+(2) $R$ = distance from the axis to the far curve; $r$ = distance from the axis to the near curve. Write both in the variable along the axis.
+(3) Find the limits along the axis (usually intersection points).
+(4) Integrate $\pi(R^2 - r^2)$.
+A disc is the special case $r = 0$.
+[/box]
+
+[box gold: $R^2 - r^2$ is not $(R - r)^2$]
+Demana's Caution: "The area of a washer is $\pi R^2 - \pi r^2$, which you can simplify to $\pi(R^2 - r^2)$, but not to $\pi(R - r)^2$. No matter how tempting it is to make the latter simplification, it's wrong. Don't do it."
+[/box]
+
+[box gray: Connections]
+Builds on CA.8.8 The Disc Method About the x- or y-Axis and CA.8.4–CA.8.5 Area Between Curves (the far and near curves are the top and bottom, or right and left).
+Leads to CA.8.11 The Washer Method About Other Axes.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (about the $x$-axis).** The region between $y = 2x$ and $y = x^2$ is revolved about the $x$-axis. Find the volume.
+- **Limits:** $2x = x^2$ at $x = 0$ and $x = 2$; on $(0, 2)$ the line is above the parabola.
+- **Radii:** a vertical slice at $x$ runs from $y = x^2$ up to $y = 2x$. The far edge gives $R(x) = 2x$; the near edge gives $r(x) = x^2$.
+  $$V = \pi\int_0^2 \left[(2x)^2 - (x^2)^2\right]dx = \pi\int_0^2 (4x^2 - x^4)\,dx = \pi\left[\frac{4x^3}{3} - \frac{x^5}{5}\right]_0^2 = \pi\left(\frac{32}{3} - \frac{32}{5}\right) = \frac{64\pi}{15}$$
+- **Check:** this is (the solid from $y = 2x$, a cone of radius $4$ and height $2$, volume $\tfrac{32\pi}{3}$) minus (the solid from $y = x^2$, $\tfrac{32\pi}{5}$, CA.8.8 Example A) ✓
+
+[graph3d]
+size: large
+washer between y = 2x and y = x^2 from 0 to 2 about x-axis [slice at x = 1.2, radii: $R$ | $r$]
+[/graph3d]
+
+**Example B (the same region about the $y$-axis).** Revolve the region of Example A about the $y$-axis instead.
+- **Slice horizontally:** write both curves in $y$: $y = 2x$ becomes $x = \tfrac{y}{2}$ and $y = x^2$ becomes $x = \sqrt{y}$. The region runs from $y = 0$ to $y = 4$.
+- **Radii:** at height $y$ the slice runs from $x = \tfrac{y}{2}$ (nearer the $y$-axis) to $x = \sqrt{y}$ (farther). So $R(y) = \sqrt{y}$ and $r(y) = \tfrac{y}{2}$.
+  $$V = \pi\int_0^4 \left[y - \frac{y^2}{4}\right]dy = \pi\left[\frac{y^2}{2} - \frac{y^3}{12}\right]_0^4 = \pi\left(8 - \frac{16}{3}\right) = \frac{8\pi}{3}$$
+- **Check:** at $y = 1$, $\sqrt{1} = 1 > \tfrac12$, so $R \ge r$ as it must be; the answer differs from Example A because the axis changed ✓
+
+[graph3d]
+size: large
+washer between y = 2x and y = x^2 from 0 to 2 about y-axis [slice at y = 2, radii: $R$ | $r$]
+[/graph3d]
+
+**Example C (a constant inner radius).** The region bounded by $y = \sqrt{x}$, the line $y = 1$ and the line $x = 4$ is revolved about the $x$-axis. Find the volume.
+- **Limits:** $\sqrt{x} = 1$ at $x = 1$, so the region runs from $x = 1$ to $x = 4$, between $y = 1$ (below) and $y = \sqrt{x}$ (above).
+- **Radii:** $R(x) = \sqrt{x}$ and $r(x) = 1$ — the line $y = 1$ makes a hole of radius $1$ all the way along.
+  $$V = \pi\int_1^4 (x - 1)\,dx = \pi\left[\frac{x^2}{2} - x\right]_1^4 = \pi\left(4 - \left(-\frac12\right)\right) = \frac{9\pi}{2}$$
+- **Check:** the solid is the disc solid of $y = \sqrt{x}$ on $[1, 4]$, $\pi\int_1^4 x\,dx = \tfrac{15\pi}{2}$, minus a cylinder of radius $1$ and length $3$, $3\pi$: $\tfrac{15\pi}{2} - 3\pi = \tfrac{9\pi}{2}$ ✓
+
+[graph3d]
+size: large
+washer between y = sqrt(x) and y = 1 from 1 to 4 about x-axis [slice at x = 2.5, radii: $R$ | $r$]
+[/graph3d]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Squaring the difference.** $\pi(R - r)^2$ is the area of a disc of radius $R - r$, not of a washer. Use $\pi(R^2 - r^2)$ (Demana's Caution).
+- **Swapping $R$ and $r$.** The outer radius goes to the curve *farther* from the axis. A negative integrand means they are swapped.
+- **Mixing variables about the $y$-axis.** Both radii must be written in $y$, with $y$-limits and $dy$ (Example B).
+- **Using discs when there is a gap.** If any part of each slice lies away from the axis, subtract the hole: the near curve gives $r$.
+- **Forgetting a constant boundary.** A line such as $y = 1$ is a boundary too; in Example C it is the inner radius, $r = 1$.
+[/box]
+
+Section 4. **Practice**
+
+Revolve each region about the given axis and find the volume. Give exact answers.
+(a) The region in the first quadrant between $y = x$ and $y = x^3$, about the $x$-axis.
+(b) The region between $y = \sqrt{x}$ and $y = x^2$, about the $x$-axis.
+(c) The region between $y = x^2$ and $y = 4$, about the $x$-axis.
+(d) The region bounded by $y = \sqrt{x}$, the $x$-axis and the line $x = 4$, about the $y$-axis.
+(e) The region between $y = x$ and $y = x^2$, about the $y$-axis.
+(f) The region bounded by $y = e^x$, the line $y = e$ and the $y$-axis, about the $x$-axis.
+(g) The region between $y = \sec x$ and $y = 1$ for $0 \le x \le \dfrac{\pi}{4}$, about the $x$-axis.
+(h) For the region between $y = x$ and $y = \dfrac{x^2}{2}$ revolved about the $x$-axis, a student writes $V = \pi\int_0^2 \left(x - \tfrac{x^2}{2}\right)^2 dx$. Find the student's value and the correct volume, and explain the error.
+
+Answer Key
+
+4. (a) $x = x^3$ at $x = 0, 1$; $R = x$, $r = x^3$. $V = \pi\int_0^1 (x^2 - x^6)\,dx = \pi\left(\tfrac13 - \tfrac17\right)$. **Answer:** $\tfrac{4\pi}{21}$
+  (b) $\sqrt{x} = x^2$ at $x = 0, 1$; $R = \sqrt{x}$, $r = x^2$. $V = \pi\int_0^1 (x - x^4)\,dx = \pi\left(\tfrac12 - \tfrac15\right)$. **Answer:** $\tfrac{3\pi}{10}$
+  (c) $R = 4$, $r = x^2$ on $[-2, 2]$. $V = \pi\int_{-2}^{2} (16 - x^4)\,dx = \pi\left(64 - \tfrac{64}{5}\right)$. **Answer:** $\tfrac{256\pi}{5}$
+  (d) Horizontal washers for $0 \le y \le 2$: the slice runs from $x = y^2$ to $x = 4$, so $R = 4$, $r = y^2$. $V = \pi\int_0^2 (16 - y^4)\,dy = \pi\left(32 - \tfrac{32}{5}\right)$. **Answer:** $\tfrac{128\pi}{5}$
+  (e) In $y$: $x = \sqrt{y}$ (farther) and $x = y$ (nearer), $0 \le y \le 1$. $V = \pi\int_0^1 (y - y^2)\,dy = \pi\left(\tfrac12 - \tfrac13\right)$. **Answer:** $\tfrac{\pi}{6}$
+  (f) $e^x = e$ at $x = 1$; $R = e$, $r = e^x$ on $[0, 1]$. $V = \pi\int_0^1 (e^2 - e^{2x})\,dx = \pi\left(e^2 - \tfrac{e^2 - 1}{2}\right)$. **Answer:** $\tfrac{\pi(e^2 + 1)}{2} \approx 13.18$
+  (g) $R = \sec x$, $r = 1$: $V = \pi\int_0^{\pi/4} (\sec^2 x - 1)\,dx = \pi\left[\tan x - x\right]_0^{\pi/4} = \pi\left(1 - \tfrac{\pi}{4}\right)$. **Answer:** $\pi - \tfrac{\pi^2}{4} \approx 0.674$
+  (h) $x = \tfrac{x^2}{2}$ at $x = 0, 2$. Student: $\pi\int_0^2 \left(x^2 - x^3 + \tfrac{x^4}{4}\right)dx = \pi\left(\tfrac83 - 4 + \tfrac85\right) = \tfrac{4\pi}{15}$. Correct: $R = x$, $r = \tfrac{x^2}{2}$, $V = \pi\int_0^2 \left(x^2 - \tfrac{x^4}{4}\right)dx = \pi\left(\tfrac83 - \tfrac85\right) = \tfrac{16\pi}{15}$. **Answer:** the student squared $R - r$ instead of subtracting $r^2$ from $R^2$; correct volume $\tfrac{16\pi}{15}$ (the student's $\tfrac{4\pi}{15}$ is too small)

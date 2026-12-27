@@ -1,0 +1,165 @@
+PC.6.4 — Vectors and Their Geometric Representation
+Precalculus · Unit 6: Oblique Triangles and Vectors · Blitzer-PC §6.6 · Stewart-PC §8.5 · Foerster-AT §15-7 · Larson-PWL §6.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.6.4, map: precalculus, unit: 6, title: Vectors and Their Geometric Representation, sources: Blitzer-PC §6.6 (pp. 770–773: directed segments and geometric operations); Stewart-PC §8.5 (pp. 637–638: parallelogram sum and difference); Foerster-AT §15-7 (pp. 899–902: resultants by the Law of Cosines); Larson-PWL §6.3 (pp. 97–98), standards: AP Precalculus 4.8 Vectors; TEKS P.4I; TEKS P.4J, prereqs: GE.10.8; A2.12.3, next: PC.6.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **scalar** is a quantity with size only: a temperature of $75°$, a mass of $5$ kg. A **vector** (vector quantity) has both a **magnitude** (its size) and a **direction**: a force of $100$ lb pulling $30°$ above horizontal, a velocity of $50$ mi/h due north.
+
+Geometrically a vector is a **directed line segment** — an arrow. The arrow from $P$ to $Q$ is written $\overrightarrow{PQ}$; $P$ is its **initial point** (tail) and $Q$ its **terminal point** (head). In print vectors are bold, $\mathbf{v}$; by hand, write $\vec{v}$.
+
+The **magnitude** $\|\mathbf{v}\|$ is the length of the arrow (Blitzer's notation; Foerster and Stewart write $|\mathbf{v}|$). It is never negative.
+
+Two vectors are **equal** if and only if they have the same magnitude and the same direction — where the arrow sits does not matter (Foerster).
+
+A **scalar multiple** $k\mathbf{v}$ is $\mathbf{v}$ stretched by the real number $k$. The **opposite** of $\mathbf{v}$ is $-\mathbf{v}$: same length, reversed. The **zero vector** $\mathbf{0}$ has magnitude $0$ (no displacement).
+
+The sum $\mathbf{u} + \mathbf{v}$ is called the **resultant** of $\mathbf{u}$ and $\mathbf{v}$.
+[/box]
+
+[box: Key idea]
+Think of a vector as a *displacement*: "move this far in this direction." Walking $\mathbf{u}$ and then walking $\mathbf{v}$ lands you where the single walk $\mathbf{u} + \mathbf{v}$ would.
+
+**Scalar multiplication:** $\|k\mathbf{v}\| = |k|\,\|\mathbf{v}\|$. The direction of $k\mathbf{v}$ is the direction of $\mathbf{v}$ if $k > 0$ and the opposite direction if $k < 0$.
+
+**Adding two vectors:**
+(1) **Head-to-tail (triangle) method:** slide $\mathbf{v}$, without turning it, so that its tail sits at the head of $\mathbf{u}$. Then $\mathbf{u} + \mathbf{v}$ runs from the tail of $\mathbf{u}$ to the head of $\mathbf{v}$.
+(2) **Parallelogram method:** draw $\mathbf{u}$ and $\mathbf{v}$ from the same tail and complete the parallelogram. $\mathbf{u} + \mathbf{v}$ is the diagonal from that common tail.
+
+**Subtracting:** $\mathbf{u} - \mathbf{v} = \mathbf{u} + (-\mathbf{v})$. In the parallelogram it is the other diagonal, running from the head of $\mathbf{v}$ to the head of $\mathbf{u}$.
+
+**Magnitude of a resultant.** If the angle between $\mathbf{u}$ and $\mathbf{v}$ (drawn tail to tail) is $\theta$, the head-to-tail triangle has the angle $180° - \theta$ between them, so by the Law of Cosines
+$$\|\mathbf{u} + \mathbf{v}\|^2 = \|\mathbf{u}\|^2 + \|\mathbf{v}\|^2 - 2\|\mathbf{u}\|\|\mathbf{v}\|\cos(180° - \theta)$$
+and, from the triangle formed by $\mathbf{u}$, $\mathbf{v}$ and $\mathbf{u} - \mathbf{v}$ (included angle $\theta$),
+$$\|\mathbf{u} - \mathbf{v}\|^2 = \|\mathbf{u}\|^2 + \|\mathbf{v}\|^2 - 2\|\mathbf{u}\|\|\mathbf{v}\|\cos \theta$$
+The direction of the resultant is the angle it makes with $\mathbf{u}$; find it with the Law of Cosines or the Law of Sines in the same triangle.
+[/box]
+
+[box gold: The angle in the triangle is not the angle between the vectors]
+Vectors drawn tail to tail at angle $\theta$ become a head-to-tail triangle with angle $180° - \theta$ — the two angles are supplementary (Foerster). For the difference $\mathbf{u} - \mathbf{v}$ the triangle keeps $\theta$ itself.
+[/box]
+
+[box gray: Connections]
+Builds on GE.10.8 The Law of Cosines (and the Law of Sines) and A2.12.3 Trigonometric Functions of General Angles (directions as angles). Leads to PC.6.5 Vectors in Component Form, where the same operations become arithmetic on coordinates, and PC.6.6 Vector Applications: Forces and Velocities.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (showing two vectors are equal).** $\mathbf{u}$ runs from $P(-4, 1)$ to $Q(-1, 5)$ and $\mathbf{v}$ runs from $R(1, -3)$ to $S(4, 1)$. Show that $\mathbf{u} = \mathbf{v}$.
+
+[graph]
+x: -5 to 5
+y: -4 to 6
+size: small
+vector P(-4, 1) to Q(-1, 5) [navy, label: $\mathbf{u}$]
+vector R(1, -3) to S(4, 1) [red, label: $\mathbf{v}$]
+[/graph]
+- **Same magnitude** (distance formula):
+  $$\|\mathbf{u}\| = \sqrt{(-1 + 4)^2 + (5 - 1)^2} = 5, \qquad \|\mathbf{v}\| = \sqrt{(4 - 1)^2 + (1 + 3)^2} = 5$$
+- **Same direction:** both lie on lines of slope $\frac{4}{3}$ and both point up and to the right.
+- **Conclusion:** same magnitude and same direction, so $\mathbf{u} = \mathbf{v}$ (Blitzer's method).
+- **Check:** sliding $\mathbf{u}$ $5$ units right and $4$ units down moves $P$ onto $R$ and $Q$ onto $S$ ✓.
+
+**Example B (head-to-tail and the parallelogram).** On the grid, $\mathbf{u}$ moves $4$ right and $1$ up; $\mathbf{v}$ moves $1$ right and $3$ up. Draw $\mathbf{u} + \mathbf{v}$ both ways.
+
+[graph]
+x: -1 to 6
+y: -1 to 5
+size: small
+title: Head-to-tail
+vector (0, 0) to (4, 1) [navy, label: $\mathbf{u}$]
+vector (4, 1) to (5, 4) [red, label: $\mathbf{v}$]
+vector (0, 0) to (5, 4) [green, thick, label: $\mathbf{u} + \mathbf{v}$]
+[/graph]
+
+[graph]
+x: -1 to 6
+y: -1 to 5
+size: small
+title: Parallelogram
+vector (0, 0) to (4, 1) [navy, label: $\mathbf{u}$]
+vector (0, 0) to (1, 3) [red, label: $\mathbf{v}$]
+segment (4, 1) to (5, 4) [gray, dashed]
+segment (1, 3) to (5, 4) [gray, dashed]
+vector (0, 0) to (5, 4) [green, thick]
+text (2.1, 2.5) $\mathbf{u} + \mathbf{v}$ [green]
+[/graph]
+- **Head-to-tail:** put the tail of $\mathbf{v}$ at the head of $\mathbf{u}$; the resultant goes from the start of $\mathbf{u}$ to the end of $\mathbf{v}$: $5$ right and $4$ up.
+- **Parallelogram:** with both tails at the origin, the diagonal of the parallelogram is the same arrow.
+- **Check:** doing the moves in the other order ($\mathbf{v}$ then $\mathbf{u}$) ends at the same point, so $\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}$ ✓.
+
+**Example C (magnitude and direction of a resultant).** Vectors $\mathbf{a}$ and $\mathbf{b}$ have magnitudes $7$ and $11$, and the angle between them is $48°$. Find $\|\mathbf{a} + \mathbf{b}\|$, the angle $\mathbf{a} + \mathbf{b}$ makes with $\mathbf{a}$, and $\|\mathbf{a} - \mathbf{b}\|$.
+
+[figure]
+size: 2.2in
+point O (0, 0)
+point A from O 7 at 0
+point B from O 11 at 48
+point C from A 11 at 48
+vector O A
+side OA $\mathbf{a}$
+vector A C [label: $\mathbf{b}$]
+vector O C [thick, label: $\mathbf{a} + \mathbf{b}$]
+vector O B [dashed]
+segment B C [dashed]
+angle AOB 48°
+angle OAC 132°
+[/figure]
+- **Triangle angle:** head-to-tail, the angle at the head of $\mathbf{a}$ is $180° - 48° = 132°$.
+- **Law of Cosines:**
+  $$\|\mathbf{a} + \mathbf{b}\|^2 = 7^2 + 11^2 - 2(7)(11)\cos 132° \approx 273.05, \quad \|\mathbf{a} + \mathbf{b}\| \approx 16.52$$
+- **Direction:** the angle $\varphi$ at $O$ is opposite the side of length $11$ (not the longest), so it is acute: $\sin \varphi = \dfrac{11 \sin 132°}{16.52} \approx 0.4947$, $\varphi \approx 29.7°$.
+- **Difference:** the triangle for $\mathbf{a} - \mathbf{b}$ keeps the $48°$ angle: $\|\mathbf{a} - \mathbf{b}\|^2 = 49 + 121 - 154 \cos 48° \approx 66.95$, so $\|\mathbf{a} - \mathbf{b}\| \approx 8.18$.
+- **Check:** by the Law of Cosines instead, $\cos \varphi = \dfrac{7^2 + 16.52^2 - 11^2}{2(7)(16.52)} \approx 0.8691$, $\varphi \approx 29.7°$ ✓. Also $\|\mathbf{a} + \mathbf{b}\| > \|\mathbf{a} - \mathbf{b}\|$, as it must be for an acute $\theta$ ✓.
+
+**Example D (a scalar multiple inside a sum — a trap).** $\|\mathbf{u}\| = 3$, $\|\mathbf{v}\| = 4$ and the angle between them is $60°$. Find $\|2\mathbf{u} - \mathbf{v}\|$.
+- **Scale first:** $2\mathbf{u}$ has magnitude $6$ and the *same* direction as $\mathbf{u}$, so the angle between $2\mathbf{u}$ and $\mathbf{v}$ is still $60°$.
+- **Difference formula:**
+  $$\|2\mathbf{u} - \mathbf{v}\|^2 = 6^2 + 4^2 - 2(6)(4)\cos 60° = 28, \quad \|2\mathbf{u} - \mathbf{v}\| = 2\sqrt{7} \approx 5.29$$
+- **Check:** it is *not* $2\|\mathbf{u}\| - \|\mathbf{v}\| = 2$; magnitudes do not subtract unless the vectors are parallel. The answer lies between $6 - 4 = 2$ and $6 + 4 = 10$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding magnitudes.** $\|\mathbf{u} + \mathbf{v}\| = \|\mathbf{u}\| + \|\mathbf{v}\|$ only when $\mathbf{u}$ and $\mathbf{v}$ point the same way. In Example C, $16.52 \ne 7 + 11$.
+- **Using $\theta$ instead of $180° - \theta$.** With $\cos 48°$ in place of $\cos 132°$, Example C gives $8.18$ — that is $\|\mathbf{a} - \mathbf{b}\|$, not $\|\mathbf{a} + \mathbf{b}\|$. Sketch the head-to-tail triangle and read its angle.
+- **Joining heads or tails.** Head-to-tail means the tail of the second vector at the head of the first. Joining the two heads gives a difference, not a sum.
+- **Reading $\|k\mathbf{v}\|$ as $k\|\mathbf{v}\|$ for negative $k$.** $\|-3\mathbf{v}\| = 3\|\mathbf{v}\|$: magnitude uses $|k|$, and the minus sign only reverses the direction.
+- **Calling vectors equal because they look alike.** Equal needs both the same length and the same direction; parallel arrows of equal length pointing opposite ways are opposites, not equal.
+[/box]
+
+Section 4. **Practice**
+
+Round to the nearest hundredth and angles to the nearest tenth of a degree.
+(a) Use the grid: $\mathbf{u} = \overrightarrow{AB}$, $\mathbf{v} = \overrightarrow{CD}$, $\mathbf{w} = \overrightarrow{EF}$, $\mathbf{z} = \overrightarrow{GH}$. Which vector equals $\mathbf{u}$? Which is a scalar multiple of $\mathbf{u}$, and with what scalar? Which has the same magnitude as $\mathbf{u}$ but is not equal to it?
+
+[graph]
+x: -6 to 6
+y: -6 to 5
+size: medium
+vector A(-5, 2) to B(-2, 4) [navy]
+vector C(1, 1) to D(4, 3) [red]
+vector E(-4, -1) to F(-1, -3) [green]
+vector G(5, -1) to H(-1, -5) [purple]
+[/graph]
+
+(b) In parallelogram $OACB$, $\overrightarrow{OA} = \mathbf{a}$ and $\overrightarrow{OB} = \mathbf{b}$. Write $\overrightarrow{OC}$, $\overrightarrow{BA}$, $\overrightarrow{AB}$ and $\overrightarrow{CB}$ in terms of $\mathbf{a}$ and $\mathbf{b}$.
+(c) $\|\mathbf{u}\| = 6$, $\|\mathbf{v}\| = 8$ and $\mathbf{u}$ is perpendicular to $\mathbf{v}$. Find $\|\mathbf{u} + \mathbf{v}\|$ and the angle $\mathbf{u} + \mathbf{v}$ makes with $\mathbf{u}$.
+(d) $\|\mathbf{a}\| = 12$, $\|\mathbf{b}\| = 5$ and the angle between them is $70°$. Find $\|\mathbf{a} + \mathbf{b}\|$ and the angle it makes with $\mathbf{a}$.
+(e) For the vectors in (d), find $\|\mathbf{a} - \mathbf{b}\|$.
+(f) $\|\mathbf{u}\| = \|\mathbf{v}\| = 4$ and the angle between them is $120°$. Find $\|\mathbf{u} + \mathbf{v}\|$ without a calculator.
+(g) $\|\mathbf{v}\| = 2.5$. Describe $-0.4\mathbf{v}$: its magnitude and its direction compared with $\mathbf{v}$.
+(h) A hiker walks $3.0$ km, then turns through $75°$ and walks $2.0$ km. How far is she from her start, and what angle does her net displacement make with her first leg?
+
+Answer Key
+
+4. (a) $\mathbf{u}$: $3$ right, $2$ up, magnitude $\sqrt{13}$. $\mathbf{v}$: $3$ right, $2$ up — **$\mathbf{v} = \mathbf{u}$.** $\mathbf{z}$: $6$ left, $4$ down — twice as long, opposite way: **$\mathbf{z} = -2\mathbf{u}$.** $\mathbf{w}$: $3$ right, $2$ down, magnitude $\sqrt{13}$ but a different direction — **same magnitude, not equal.**
+  (b) $\overrightarrow{OC} = \mathbf{a} + \mathbf{b}$ (the diagonal from the common tail); $\overrightarrow{BA} = \mathbf{a} - \mathbf{b}$ (from the head of $\mathbf{b}$ to the head of $\mathbf{a}$); $\overrightarrow{AB} = \mathbf{b} - \mathbf{a}$; $\overrightarrow{CB} = -\mathbf{a}$ (parallel to $\overrightarrow{OA}$, reversed).
+  (c) Right triangle: $\|\mathbf{u} + \mathbf{v}\| = \sqrt{36 + 64} = 10$; angle with $\mathbf{u}$: $\tan^{-1}\frac{8}{6} \approx 53.1°$.
+  (d) Triangle angle $180° - 70° = 110°$: $\|\mathbf{a} + \mathbf{b}\|^2 = 144 + 25 - 120 \cos 110° \approx 210.04$, so $\|\mathbf{a} + \mathbf{b}\| \approx 14.49$. The angle with $\mathbf{a}$ is opposite the side $5$, so acute: $\sin \varphi = \frac{5 \sin 110°}{14.49} \approx 0.3242$, $\varphi \approx 18.9°$.
+  (e) $\|\mathbf{a} - \mathbf{b}\|^2 = 144 + 25 - 120 \cos 70° \approx 127.96$, so $\|\mathbf{a} - \mathbf{b}\| \approx 11.31$.
+  (f) Triangle angle $180° - 120° = 60°$ between two sides of length $4$: $\|\mathbf{u} + \mathbf{v}\|^2 = 16 + 16 - 32 \cos 60° = 16$, so $\|\mathbf{u} + \mathbf{v}\| = 4$ (the triangle is equilateral).
+  (g) $\|-0.4\mathbf{v}\| = |-0.4|(2.5) = 1$: $0.4$ times as long as $\mathbf{v}$ (shorter), pointing in the opposite direction. **Answer:** magnitude $1$, opposite to $\mathbf{v}$.
+  (h) Turning through $75°$ makes the angle between the two displacement vectors $75°$, so the triangle angle is $105°$: $d^2 = 3^2 + 2^2 - 2(3)(2)\cos 105° \approx 16.11$, $d \approx 4.01$ km. The angle with the first leg is opposite the $2.0$-km side: $\sin \varphi = \frac{2 \sin 105°}{4.01} \approx 0.4814$, $\varphi \approx 28.8°$. **Answer:** about $4.01$ km, at $28.8°$ to her first leg.

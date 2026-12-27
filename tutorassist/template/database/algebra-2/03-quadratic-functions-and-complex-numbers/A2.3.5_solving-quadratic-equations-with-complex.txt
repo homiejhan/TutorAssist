@@ -1,0 +1,87 @@
+A2.3.5 — Solving Quadratic Equations with Complex Solutions
+Algebra II · Unit 3: Quadratic Functions and Complex Numbers · Foerster-AT §5-4 · Foerster-AT §5-3 · Stewart-PC §1.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.3.5, map: algebra-2, unit: 3, title: Solving Quadratic Equations with Complex Solutions, sources: Foerster-AT §5-4 (pp. 188–193); Foerster-AT §5-3 (pp. 182–184); Stewart-PC §1.6 (pp. 62–63), standards: SAT S7 Nonlinear equations in one variable; TEKS 2A.4F, prereqs: A2.3.4; A1.12.5; A1.12.6, next: A2.3.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **quadratic equation** can be written $ax^2 + bx + c = 0$ with $a \ne 0$; its **solutions** (or **roots**) are the numbers that make it true. In Algebra I a negative number under the radical meant "no real solution." Now that $\sqrt{-k} = i\sqrt{k}$, every quadratic equation has solutions in the complex numbers: the solutions are **real** or **non-real complex** (Foerster says the equation "has solutions with imaginary numbers"). The quantity $b^2 - 4ac$ under the radical in the quadratic formula is the **discriminant** (Foerster's definition), named because it *discriminates* between equations with real solutions and those without. When the discriminant is $0$ the two solutions coincide: a **double root**. Non-real solutions of an equation with real coefficients always come as a pair of **complex conjugates**, $p + qi$ and $p - qi$ (Stewart).
+[/box]
+
+[box: Key idea]
+Three methods solve any quadratic equation over the complex numbers; pick by the shape of the equation.
+(1) **Square roots** — when there is no $x$-term, or the equation is already a square: from $(x - h)^2 = k$ take square roots of both sides, $x = h \pm \sqrt{k}$; if $k < 0$ this is $x = h \pm i\sqrt{-k}$.
+(2) **Completing the square** — move the constant across, divide by $a$, add $\left(\frac{b}{2}\right)^2$ of the new $x$-coefficient to both sides, factor the perfect square, then use (1).
+(3) **The quadratic formula** — first make one side equal zero, then
+$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+Write a negative radicand as $i\sqrt{\;}$, simplify the radical, and divide *every* term by $2a$.
+**Nature of the solutions** (Foerster's conclusion, for real $a$, $b$, $c$): if $b^2 - 4ac < 0$ the two solutions are non-real complex conjugates; if $b^2 - 4ac = 0$ there is one real solution (a double root); if $b^2 - 4ac > 0$ there are two real solutions — rational when $a$, $b$, $c$ are rational and the discriminant is a perfect square, irrational otherwise.
+**Check** a solution by substituting it and simplifying with $i^2 = -1$ (Foerster's objective for this section).
+[/box]
+
+[box gold: One side must be zero first]
+The formula and the discriminant read $a$, $b$, $c$ from $ax^2 + bx + c = 0$. For $7x^2 + 8x + 25 = 5x + 6$, subtract $5x$ and $6$ to get $7x^2 + 3x + 19 = 0$ *before* you touch the formula — otherwise $b$ and $c$ are wrong and so is everything after.
+[/box]
+
+[box gray: Connections]
+Builds on A1.12.5 The Quadratic Formula, A1.12.6 The Discriminant and A2.3.4 Operations with Complex Numbers (the substitution check). Leads to A2.3.6 Writing Quadratic Equations from Their Roots and A2.4.6 The Fundamental Theorem of Algebra, where every polynomial equation gets its full set of complex solutions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (square roots).** Solve $2(x - 3)^2 + 50 = 0$ and check one solution.
+- **Isolate the square:** $2(x - 3)^2 = -50$, so $(x - 3)^2 = -25$.
+- **Take square roots:** $x - 3 = \pm\sqrt{-25} = \pm 5i$, so $x = 3 \pm 5i$. Solution set $\{3 + 5i, 3 - 5i\}$.
+- **Check $3 + 5i$:** $2(3 + 5i - 3)^2 + 50 = 2(5i)^2 + 50 = 2(-25) + 50 = 0$ ✓.
+
+**Example B (completing the square, $a \ne 1$).** Solve $2x^2 + 8x + 11 = 0$.
+- **Clear space and divide by $a$:** $2x^2 + 8x = -11$, so $x^2 + 4x = -\frac{11}{2}$.
+- **Complete the square:** half of $4$ is $2$, $2^2 = 4$: $x^2 + 4x + 4 = -\frac{11}{2} + 4$, so $(x + 2)^2 = -\frac{3}{2}$.
+- **Square roots:** $x + 2 = \pm i\sqrt{\tfrac{3}{2}} = \pm \dfrac{i\sqrt{6}}{2}$, so $x = -2 \pm \dfrac{\sqrt{6}}{2}i$.
+- **Check:** working backward, $(x + 2)^2 = -\frac{3}{2}$ means $2(x + 2)^2 = -3$, i.e. $2x^2 + 8x + 8 = -3$, which is the original equation ✓.
+
+**Example C (quadratic formula; one side zero first).** Solve $2x^2 - 3x + 5 = x - 2$ and check one solution.
+- **Make one side zero:** $2x^2 - 4x + 7 = 0$, so $a = 2$, $b = -4$, $c = 7$.
+- **Formula:** $x = \dfrac{4 \pm \sqrt{16 - 56}}{4} = \dfrac{4 \pm \sqrt{-40}}{4} = \dfrac{4 \pm 2i\sqrt{10}}{4} = 1 \pm \dfrac{\sqrt{10}}{2}i$.
+- **Check $x = 1 + \frac{\sqrt{10}}{2}i$:** $x^2 = 1 + \sqrt{10}\,i + \frac{10}{4}i^2 = -\frac{3}{2} + \sqrt{10}\,i$. Then $2x^2 - 4x + 7 = (-3 + 2\sqrt{10}\,i) - (4 + 2\sqrt{10}\,i) + 7 = 0$ ✓.
+- **Nature:** the discriminant $-40 < 0$ predicted a conjugate pair, and $1 \pm \frac{\sqrt{10}}{2}i$ is one ✓.
+
+**Example D (the discriminant alone).** Without solving, tell what kind of solutions each equation has.
+- **$5x^2 - 7x + 3 = 0$:** $b^2 - 4ac = 49 - 60 = -11 < 0$: two non-real complex conjugate solutions.
+- **$9x^2 + 12x + 4 = 0$:** $144 - 144 = 0$: one real rational solution, a double root. Check: $9x^2 + 12x + 4 = (3x + 2)^2$ ✓.
+- **$2x^2 + 5x - 4 = 0$:** $25 + 32 = 57 > 0$, not a perfect square: two real irrational solutions.
+- **$6x^2 - x - 2 = 0$:** $1 + 48 = 49 = 7^2$: two real rational solutions. Check: it factors, $(3x - 2)(2x + 1)$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading $a$, $b$, $c$ before one side is zero.** In $x^2 + 5 = 4x - 3$, $b$ is $-4$ and $c$ is $8$, not $0$ and $5$. Rearrange first (gold box).
+- **Dividing only one term by $2a$.** $\dfrac{4 \pm 2i\sqrt{10}}{4}$ is $1 \pm \dfrac{\sqrt{10}}{2}i$, not $1 \pm 2i\sqrt{10}$. The $2a$ divides both the $-b$ and the radical.
+- **Losing the $i$ or the $\pm$.** $\sqrt{-40}$ is $2i\sqrt{10}$, not $-2\sqrt{10}$; and a negative discriminant still gives *two* solutions, a conjugate pair.
+- **Mismatched "conjugates."** If your two answers are $3 + 2i$ and $-3 - 2i$, one of them is wrong: conjugates share the real part and differ only in the sign of the imaginary part.
+- **Calling a double root "no solution."** Discriminant $0$ means one real solution (counted twice), not none; "none" is for the discriminant being negative in the *real* numbers only.
+[/box]
+
+Section 4. **Practice**
+
+Solve over the complex numbers (parts (a)–(f)) and check one solution of (a), (c) and (f); answer (g) and (h) without solving.
+(a) $(x + 4)^2 = -49$
+(b) $3x^2 + 27 = 0$
+(c) $x^2 - 8x + 25 = 0$, by completing the square
+(d) $x^2 + 2x + 6 = 0$
+(e) $2x^2 - 6x + 7 = 0$
+(f) $x^2 + 7 = 6x - 6$
+(g) Find the discriminant of each equation and describe its solutions: $4x^2 - 12x + 9 = 0$; $3x^2 + 2x + 4 = 0$; $x^2 - 3x - 1 = 0$.
+(h) For what values of $k$ does $x^2 + 6x + k = 0$ have non-real solutions?
+
+Answer Key
+
+4. (a) $x + 4 = \pm\sqrt{-49} = \pm 7i$, so $x = -4 \pm 7i$. Check $-4 + 7i$: $(7i)^2 = 49i^2 = -49$ ✓
+  (b) $3x^2 = -27$, $x^2 = -9$, $x = \pm 3i$
+  (c) $x^2 - 8x = -25$; add $16$: $(x - 4)^2 = -9$, so $x - 4 = \pm 3i$ and $x = 4 \pm 3i$. Check $4 + 3i$: $(4 + 3i)^2 - 8(4 + 3i) + 25 = (16 + 24i - 9) - 32 - 24i + 25 = 0$ ✓
+  (d) $x = \dfrac{-2 \pm \sqrt{4 - 24}}{2} = \dfrac{-2 \pm \sqrt{-20}}{2} = \dfrac{-2 \pm 2i\sqrt{5}}{2} = -1 \pm i\sqrt{5}$
+  (e) $x = \dfrac{6 \pm \sqrt{36 - 56}}{4} = \dfrac{6 \pm \sqrt{-20}}{4} = \dfrac{6 \pm 2i\sqrt{5}}{4} = \dfrac{3}{2} \pm \dfrac{\sqrt{5}}{2}i$
+  (f) One side zero: $x^2 - 6x + 13 = 0$. $x = \dfrac{6 \pm \sqrt{36 - 52}}{2} = \dfrac{6 \pm 4i}{2} = 3 \pm 2i$. Check $3 + 2i$: left side $(3 + 2i)^2 + 7 = (9 + 12i - 4) + 7 = 12 + 12i$; right side $6(3 + 2i) - 6 = 12 + 12i$ ✓
+  (g) $4x^2 - 12x + 9$: $144 - 144 = 0$, one real rational (double) solution. $3x^2 + 2x + 4$: $4 - 48 = -44$, two non-real complex conjugate solutions. $x^2 - 3x - 1$: $9 + 4 = 13$, two real irrational solutions.
+  (h) Non-real solutions need $b^2 - 4ac < 0$: $36 - 4k < 0$, so $4k > 36$. **Answer:** $k > 9$. Check: $k = 10$ gives $x^2 + 6x + 10 = 0$, discriminant $-4$ ✓; $k = 9$ gives $(x + 3)^2 = 0$, a real double root, so $9$ itself is excluded ✓

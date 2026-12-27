@@ -1,0 +1,133 @@
+CA.2.8 — The Product Rule
+Calculus AB · Unit 2: Differentiation: Definition and Basic Rules · Demana-Calc §3.3 · Stewart-ET §3.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.2.8, map: calculus-ab, unit: 2, title: The Product Rule, sources: Demana-Calc §3.3 (pp. 119–121 Rule 5 and Examples 4 and 6); Stewart-ET §3.2 (pp. 185–187), standards: AP Calculus AB 2.8 The Product Rule, prereqs: CA.2.7, next: CA.2.9, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **product** is two expressions multiplied together; each is a **factor**. In $x^3 \sin x$ the factors are $x^3$ and $\sin x$.
+
+In a differentiation rule Demana names the factors $u$ and $v$ (functions of $x$), so the letters $f$ and $g$ stay free for the problem itself. Then $u'$ and $v'$ (or $\frac{du}{dx}$ and $\frac{dv}{dx}$) are their derivatives.
+
+A **table of values** lists $f(a)$, $f'(a)$, $g(a)$ and $g'(a)$ at a few inputs when no formulas are given; a rule that uses only those four numbers can still give the derivative of a product at $a$.
+[/box]
+
+[box: Key idea]
+The derivative of a sum is the sum of the derivatives, but **the derivative of a product is not the product of the derivatives**: $\frac{d}{dx}(x \cdot x) = \frac{d}{dx}(x^2) = 2x$, while $\frac{d}{dx}(x) \cdot \frac{d}{dx}(x) = 1 \cdot 1 = 1$.
+
+**Why a product changes in two ways.** Picture $uv$ as the area of a rectangle with sides $u$ and $v$. When $x$ changes a little, $u$ grows by $\Delta u$ and $v$ by $\Delta v$, and the area grows by
+$$\Delta(uv) = u\,\Delta v + v\,\Delta u + \Delta u\,\Delta v.$$
+Divide by $\Delta x$ and let $\Delta x \to 0$: the last term goes to $0 \cdot v'$, leaving two terms (Stewart §3.2; Demana proves it by subtracting and adding $u(x + h)v(x)$).
+
+**Rule 5 (The Product Rule).** The product of two differentiable functions $u$ and $v$ is differentiable, and
+$$\frac{d}{dx}(uv) = u\frac{dv}{dx} + v\frac{du}{dx}, \qquad \text{in prime notation} \quad (uv)' = u'v + uv'.$$
+In words (Demana's Formula Tip): *the first times the derivative of the second, plus the second times the derivative of the first.* The order of the two terms does not matter; both terms must be there.
+
+**The routine:**
+(1) Name the factors $u$ and $v$.
+(2) Find $u'$ and $v'$ with the rules you know (CA.2.6, CA.2.7).
+(3) Assemble $u'v + uv'$.
+(4) Simplify: factor out anything common (often $e^x$ or a power of $x$), especially if you will set the derivative equal to $0$.
+
+**From a table:** if $h(x) = f(x)g(x)$, then $h'(a) = f'(a)g(a) + f(a)g'(a)$; read the four numbers from the row $x = a$.
+[/box]
+
+In the picture the original rectangle has area $uv$. The growth is the blue strip $v\,\Delta u$, the green strip $u\,\Delta v$ and the small red corner $\Delta u\,\Delta v$, which shrinks out of the limit.
+
+[figure]
+size: small
+labels: off
+polygon A(0,0) B(4,0) C(4,3) D(0,3)
+polygon B E(5,0) F(5,3) C [blue, fill]
+polygon D C H(4,4) I(0,4) [green, fill]
+polygon C F G(5,4) H [red, fill]
+side AB $u$
+side BE $\Delta u$
+side AD $v$
+side DI $\Delta v$
+text (2, 1.5) $uv$
+text (4.5, 1.5) $v\,\Delta u$
+text (2, 3.5) $u\,\Delta v$
+[/figure]
+
+[box gold: Two terms, every time]
+$(uv)' \ne u'v'$. Each term of $u'v + uv'$ has exactly one factor differentiated. If you wrote only one product, a term is missing.
+[/box]
+
+[box gray: Connections]
+Builds on CA.2.7 Derivatives of $\sin x$, $\cos x$, $e^x$ and $\ln x$ (the factors) and CA.2.6 The Power Rule.
+Leads to CA.2.9 The Quotient Rule, CA.2.10 (where $\sec x \tan x$ needs this rule), CA.3.1 The Chain Rule and CA.3.7 Higher-Order Derivatives.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a power times a trig function).** Find $\dfrac{dy}{dx}$ for $y = x^3 \sin x$.
+- **Factors:** $u = x^3$, $v = \sin x$; $u' = 3x^2$, $v' = \cos x$.
+- **Assemble $u'v + uv'$:**
+  $$\frac{dy}{dx} = 3x^2 \sin x + x^3 \cos x$$
+- **Factor (optional):** $x^2(3\sin x + x\cos x)$.
+- **Check:** at $x = 1$ the formula gives $3\sin 1 + \cos 1 \approx 3.0647$, and $\dfrac{y(1.001) - y(0.999)}{0.002} \approx 3.0647$ ✓
+
+**Example B (an exponential factor: factor it out).** Differentiate $f(x) = (2x + 1)e^x$ and find where $f'(x) = 0$.
+- **Factors:** $u = 2x + 1$, $v = e^x$; $u' = 2$, $v' = e^x$.
+- **Assemble:** $f'(x) = 2e^x + (2x + 1)e^x$.
+- **Factor out $e^x$:** $f'(x) = e^x(2x + 3)$.
+- **Solve $f'(x) = 0$:** $e^x$ is never $0$, so $2x + 3 = 0$ and $x = -\frac{3}{2}$.
+- **Check:** $f'(0) = e^0(3) = 3$; numerically $\dfrac{f(0.001) - f(-0.001)}{0.002} \approx 3.0000$ ✓
+
+**Example C (a root times a logarithm).** Differentiate $g(x) = \sqrt{x}\,\ln x$.
+- **Factors:** $u = x^{1/2}$, $v = \ln x$; $u' = \frac{1}{2}x^{-1/2} = \frac{1}{2\sqrt{x}}$, $v' = \frac{1}{x}$.
+- **Assemble:** $g'(x) = \dfrac{\ln x}{2\sqrt{x}} + \sqrt{x} \cdot \dfrac{1}{x} = \dfrac{\ln x}{2\sqrt{x}} + \dfrac{1}{\sqrt{x}}$.
+- **Common denominator:** $g'(x) = \dfrac{\ln x + 2}{2\sqrt{x}}$, for $x > 0$.
+- **Check:** $g'(1) = \frac{0 + 2}{2} = 1$; numerically $\dfrac{g(1.001) - g(0.999)}{0.002} \approx 1.0000$ ✓
+
+**Example D (from a table of values).** Use the table to find $h'(2)$ for $h(x) = f(x)g(x)$ and $k'(2)$ for $k(x) = x^2 f(x)$.
+
+| $x$ | $f(x)$ | $f'(x)$ | $g(x)$ | $g'(x)$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $2$ | $3$ | $-1$ | $4$ | $5$ |
+| $3$ | $0$ | $2$ | $-2$ | $1$ |
+
+- **$h'(2)$:** $f'(2)g(2) + f(2)g'(2) = (-1)(4) + (3)(5) = -4 + 15 = 11$.
+- **$k'(2)$:** $u = x^2$, $v = f(x)$, so $k'(x) = 2x\,f(x) + x^2 f'(x)$ and $k'(2) = 2(2)(3) + (2)^2(-1) = 12 - 4 = 8$.
+- **Check:** every number came from the row $x = 2$, and each answer has two terms with one factor differentiated in each ✓. (The product of derivatives, $(-1)(5) = -5$, is not $h'(2)$.)
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Multiplying the derivatives.** $\frac{d}{dx}(x^2 e^x) \ne 2x \cdot e^x$. The Product Rule gives $2xe^x + x^2e^x$.
+- **Losing a sign inside a term.** $\frac{d}{dx}(x\cos x) = \cos x + x(-\sin x) = \cos x - x\sin x$. Write $v'$ in parentheses before multiplying.
+- **Mixing rows of a table.** $h'(2)$ uses $f(2)$, $f'(2)$, $g(2)$, $g'(2)$ only; a value from the row $x = 3$ does not belong.
+- **Solving $f'(x) = 0$ without factoring.** Factor out $e^x$ (never $0$) or a power of $x$ first; then set each remaining factor to $0$.
+- **Reaching for the Product Rule for a constant multiple.** $\frac{d}{dx}(5\sin x) = 5\cos x$ by the Constant Multiple Rule; the Product Rule gives the same answer, with an extra $0$ term.
+[/box]
+
+Section 4. **Practice**
+
+Differentiate (a)–(d) and simplify.
+(a) $y = x^4 \cos x$
+(b) $f(x) = (x^2 - 1)e^x$
+(c) $g(t) = t^2 \ln t$
+(d) $y = e^x \sin x$
+(e) Differentiate $h(x) = 3\sqrt{x}\,(x^2 + 1)$ two ways, by the Product Rule and by multiplying out first, and show that the answers agree.
+(f) Suppose $f(1) = 2$, $f'(1) = -3$, $g(1) = 5$ and $g'(1) = 4$. Find $h'(1)$ for $h(x) = f(x)g(x)$ and $k'(1)$ for $k(x) = 4x\,f(x)$.
+(g) Find the equation of the tangent line to $y = x\sin x$ at $x = \frac{\pi}{2}$.
+(h) Find every point where the curve $y = x^2 e^x$ has a horizontal tangent line.
+
+Answer Key
+
+4. (a) $u = x^4$, $v = \cos x$. **Answer:** $y' = 4x^3\cos x - x^4 \sin x$
+  (b) $f'(x) = 2xe^x + (x^2 - 1)e^x$. **Answer:** $f'(x) = e^x(x^2 + 2x - 1)$
+  (c) $g'(t) = 2t \ln t + t^2 \cdot \frac{1}{t}$. **Answer:** $g'(t) = 2t\ln t + t = t(2\ln t + 1)$
+  (d) $y' = e^x \sin x + e^x \cos x$. **Answer:** $y' = e^x(\sin x + \cos x)$
+  (e) Product Rule with $u = 3x^{1/2}$, $v = x^2 + 1$:
+  $$h'(x) = \frac{3}{2\sqrt{x}}(x^2 + 1) + 3\sqrt{x}(2x) = \frac{3x^2 + 3 + 12x^2}{2\sqrt{x}} = \frac{15x^2 + 3}{2\sqrt{x}}$$
+  Multiplying out: $h(x) = 3x^{5/2} + 3x^{1/2}$, so $h'(x) = \frac{15}{2}x^{3/2} + \frac{3}{2}x^{-1/2} = \frac{15x^2 + 3}{2\sqrt{x}}$.
+  **Answer:** both give $h'(x) = \dfrac{15x^2 + 3}{2\sqrt{x}}$
+  (f) $h'(1) = f'(1)g(1) + f(1)g'(1) = (-3)(5) + (2)(4) = -7$. With $u = 4x$, $v = f(x)$: $k'(1) = 4f(1) + 4(1)f'(1) = 8 - 12 = -4$.
+  **Answer:** $h'(1) = -7$, $k'(1) = -4$
+  (g) $y\left(\frac{\pi}{2}\right) = \frac{\pi}{2} \cdot 1 = \frac{\pi}{2}$; $y' = \sin x + x\cos x$, so $y'\left(\frac{\pi}{2}\right) = 1 + 0 = 1$. Tangent: $y - \frac{\pi}{2} = 1\left(x - \frac{\pi}{2}\right)$.
+  **Answer:** $y = x$
+  (h) $y' = 2xe^x + x^2e^x = xe^x(x + 2)$. Since $e^x \ne 0$, $y' = 0$ at $x = 0$ and $x = -2$; $y(0) = 0$, $y(-2) = 4e^{-2}$.
+  **Answer:** $(0, 0)$ and $\left(-2, \dfrac{4}{e^2}\right)$

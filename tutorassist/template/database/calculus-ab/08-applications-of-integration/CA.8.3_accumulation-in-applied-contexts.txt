@@ -1,0 +1,120 @@
+CA.8.3 — Accumulation in Applied Contexts
+Calculus AB · Unit 8: Applications of Integration · Demana-Calc §8.1 · Stewart-ET §5.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.8.3, map: calculus-ab, unit: 8, title: Accumulation in Applied Contexts, sources: Demana-Calc §8.1 (pp. 386–388); Stewart-ET §5.4 (pp. 412–415), standards: AP Calculus AB CED 8.3 Using Accumulation Functions and Definite Integrals in Applied Contexts, prereqs: CA.8.2, next: CA.8.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **rate of change** tells how fast a quantity changes per unit of time (or per unit of another variable): gallons per minute, people per year, dollars per item.
+The **net change** of a quantity $Q$ from $t = a$ to $t = b$ is $Q(b) - Q(a)$: what was gained minus what was lost.
+The **Net Change Theorem** (Stewart) says *the integral of a rate of change is the net change*: $\int_a^b Q'(t)\,dt = Q(b) - Q(a)$.
+An **accumulation function** $Q(t) = Q(a) + \int_a^t Q'(u)\,du$ gives the amount at every time $t$ from the starting amount and the rate.
+When a quantity is filled and drained at once, the **rate in** minus the **rate out** is its **net rate**, $Q'(t) = (\text{rate in}) - (\text{rate out})$.
+[/box]
+
+[box: Key idea]
+Demana: "Whenever you want to find the cumulative effect of a varying rate of change, integrate it." Over a short time $\Delta t$ the rate is nearly constant, so the change is about $\text{rate} \times \Delta t$; adding the pieces gives a Riemann sum whose limit is the integral of the rate.
+$$Q(b) = Q(a) + \int_a^b Q'(t)\,dt$$
+The **units** of $\int_a^b r(t)\,dt$ are (units of $r$) × (units of $t$): (gallons/hour)(hours) = gallons.
+To solve an accumulation problem:
+(1) Name the rate(s) and write the net rate (rate in − rate out).
+(2) Amount at time $b$ = starting amount + $\int$ (net rate) from the start to $b$. From a table, estimate the integral with a Riemann or trapezoidal sum.
+(3) For "when is the amount greatest (or least)?", find where the net rate changes sign, then compare the amount there with the amounts at the endpoints (the Candidates Test).
+(4) Answer in a sentence, with units.
+[/box]
+
+[box gold: The integral of a rate is a change, not an amount]
+$\int_a^b Q'(t)\,dt$ is how much $Q$ *changed*. To get how much there *is*, add the starting amount.
+[/box]
+
+[box gray: Connections]
+Builds on CA.8.2 Motion Problems with Integrals (position = initial position + $\int v$), CA.6.3 The Trapezoidal Rule and CA.5.5 The Candidates Test for Absolute Extrema.
+Leads to CA.8.4 Area Between Curves (Functions of x); the region between a rate-in curve and a rate-out curve is the amount gained or lost.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (amount = starting amount + integral of the rate).** A reservoir holds $4000$ m³ of water at $t = 0$. Water flows in at $r(t) = 300 - 20t$ m³ per hour for $0 \le t \le 10$. Write an expression for the amount at time $t$ and find the amount at $t = 10$.
+- **Accumulation function:**
+  $$W(t) = 4000 + \int_0^t (300 - 20u)\,du = 4000 + 300t - 10t^2$$
+- **At $t = 10$:** $W(10) = 4000 + 3000 - 1000 = 6000$ m³.
+- **Check:** $W'(t) = 300 - 20t = r(t)$ and $W(0) = 4000$ ✓ Units: (m³/hour)(hours) = m³ ✓
+
+**Example B (rate in − rate out, and the greatest amount).** Water enters a tank at $R(t) = 20 + 6t$ liters per minute and drains at $D(t) = t^2 + 4$ liters per minute, $0 \le t \le 10$. The tank holds $100$ liters at $t = 0$. Is the amount of water increasing or decreasing at $t = 9$? When is the amount greatest, and how much is there then?
+- **Net rate:** $A'(t) = R(t) - D(t) = 16 + 6t - t^2 = -(t - 8)(t + 2)$.
+- **At $t = 9$:** $A'(9) = 16 + 54 - 81 = -11 < 0$, so the amount is decreasing (at $11$ L/min).
+- **Critical point:** $A'(t) = 0$ at $t = 8$, where $A'$ changes from positive to negative.
+- **Candidates:** $A(0) = 100$;
+  $$A(8) = 100 + \int_0^8 (16 + 6t - t^2)\,dt = 100 + \left(128 + 192 - \frac{512}{3}\right) = \frac{748}{3} \approx 249.3$$
+  $$A(10) = 100 + \left(160 + 300 - \frac{1000}{3}\right) = \frac{680}{3} \approx 226.7$$
+- **Answer:** the amount is greatest at $t = 8$ minutes, about $249.3$ liters.
+- **Check:** on the graph, the green region (rate in above rate out, $0 < t < 8$) is water gained; the red region ($8 < t < 10$) is water lost, so the peak comes at $t = 8$ ✓
+
+[graph]
+x: 0 to 10
+y: 0 to 110
+size: 3in
+xlabel: $t$
+ylabel: L/min
+y = 20 + 6x [navy, label: $R$]
+y = x^2 + 4 [red, label: $D$]
+shade between y = 20 + 6x and y = x^2 + 4 from 0 to 8 [green]
+shade between y = 20 + 6x and y = x^2 + 4 from 8 to 10 [red]
+[/graph]
+
+**Example C (from a table of rates).** Oil leaks from a tanker at a rate of $L(t)$ gallons per hour. The tanker held $5000$ gallons at $t = 0$. Use a trapezoidal sum with the four subintervals of the table to estimate $\int_0^8 L(t)\,dt$, explain its meaning, and estimate the oil left at $t = 8$.
+
+| $t$ (hours) | $0$ | $2$ | $3$ | $6$ | $8$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $L(t)$ (gal/hr) | $40$ | $36$ | $30$ | $22$ | $18$ |
+
+- **Trapezoidal sum (unequal widths):**
+  $$\int_0^8 L(t)\,dt \approx 2\cdot\frac{40 + 36}{2} + 1\cdot\frac{36 + 30}{2} + 3\cdot\frac{30 + 22}{2} + 2\cdot\frac{22 + 18}{2} = 76 + 33 + 78 + 40 = 227$$
+- **Meaning:** about $227$ gallons of oil leaked out during the first $8$ hours.
+- **Oil left:** $5000 - 227 = 4773$ gallons (the leak is a rate *out*, so it subtracts).
+- **Check:** the rates fall from $40$ to $18$, so $8$ hours should lose between $8 \cdot 18 = 144$ and $8 \cdot 40 = 320$ gallons; $227$ is in range ✓
+
+**Example D (the variable need not be time).** The marginal cost of producing $x$ bicycles is $C'(x) = 50 - 0.04x$ dollars per bicycle. By how much does the cost rise when production goes from $200$ to $500$ bicycles?
+- **Net Change Theorem:**
+  $$C(500) - C(200) = \int_{200}^{500} (50 - 0.04x)\,dx = \left[50x - 0.02x^2\right]_{200}^{500} = 20{,}000 - 9200 = 10{,}800$$
+- **Answer:** the cost rises by \$10,800.
+- **Check:** units are (dollars per bicycle)(bicycles) = dollars, and the average marginal cost, $\tfrac{10{,}800}{300} = \$36$, equals $C'$ at the midpoint $x = 350$ (as it must for a linear rate) ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Leaving out the starting amount.** $\int_0^8 L(t)\,dt$ is what leaked, not what is left. Amount = start + net change.
+- **Adding a rate out.** A drain, leak or removal rate subtracts: integrate (rate in − rate out).
+- **Treating $A'(t) = 0$ as the answer to "how much".** The critical time says *when*; plug it into the accumulation function to get *how much*, and compare with the endpoints.
+- **Equal widths in a table that has unequal widths.** Use each subinterval's own width in a Riemann or trapezoidal sum.
+- **Wrong units.** The integral's units are rate units times the variable's units — gallons, not gallons per hour.
+[/box]
+
+Section 4. **Practice**
+
+Give each answer in a sentence with units; round decimals to the nearest tenth.
+(a) A bacteria culture has $2000$ cells at $t = 0$ and grows at $P'(t) = 300e^{0.1t}$ cells per hour. How many cells are there at $t = 10$?
+(b) Snow falls on a parking lot at $s(t) = 1.2 + 0.3t$ inches per hour for $0 \le t \le 6$, while a plow removes it at a constant $1.5$ inches per hour. The snow is $4$ inches deep at $t = 0$. How deep is it at $t = 6$?
+(c) For the parking lot in part (b), when on $0 \le t \le 6$ is the snow shallowest, and how deep is it then?
+(d) Water flows into a pool at $R(t)$ gallons per hour. Use a trapezoidal sum with four subintervals to estimate the water added from $t = 0$ to $t = 7$. If the pool held $2000$ gallons at $t = 0$, about how much does it hold at $t = 7$?
+
+| $t$ (hours) | $0$ | $1$ | $3$ | $4$ | $7$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $R(t)$ (gal/hr) | $120$ | $150$ | $170$ | $160$ | $100$ |
+
+(e) The marginal revenue from selling $x$ concert tickets is $R'(x) = 120 - 0.6x$ dollars per ticket. Find the change in revenue when sales go from $50$ to $100$ tickets.
+(f) Cars enter a parking garage at $E(t) = 60 + 30t - 3t^2$ cars per hour and leave at $X(t) = 24 + 18t$ cars per hour, $0 \le t \le 10$. There are $50$ cars in the garage at $t = 0$. How many cars are there at $t = 4$?
+(g) For the garage in part (f), at what time on $0 \le t \le 10$ is the number of cars greatest, and how many cars are there then? Justify your answer.
+(h) $P(t)$ is the population of a town $t$ years after 2010, and $\int_5^9 P'(t)\,dt = 1240$. Explain what this means in context. Does it tell you the population in 2019?
+
+Answer Key
+
+4. (a) $\int_0^{10} 300e^{0.1t}\,dt = \left[3000e^{0.1t}\right]_0^{10} = 3000(e - 1) \approx 5154.8$. **Answer:** $2000 + 3000(e - 1) \approx 7154.8$, so about $7155$ cells at $t = 10$
+  (b) Net rate $= 1.2 + 0.3t - 1.5 = 0.3t - 0.3$ in/hr. $\int_0^6 (0.3t - 0.3)\,dt = \left[0.15t^2 - 0.3t\right]_0^6 = 5.4 - 1.8 = 3.6$. **Answer:** $4 + 3.6 = 7.6$ inches deep at $t = 6$
+  (c) The net rate $0.3t - 0.3$ is negative for $t < 1$ and positive for $t > 1$. Depth at $t = 1$: $4 + \int_0^1 (0.3t - 0.3)\,dt = 4 + (0.15 - 0.3) = 3.85$. Candidates: $4$ at $t = 0$, $3.85$ at $t = 1$, $7.6$ at $t = 6$. **Answer:** shallowest at $t = 1$ hour, $3.85$ inches deep
+  (d) $1\cdot\tfrac{120 + 150}{2} + 2\cdot\tfrac{150 + 170}{2} + 1\cdot\tfrac{170 + 160}{2} + 3\cdot\tfrac{160 + 100}{2} = 135 + 320 + 165 + 390 = 1010$. **Answer:** about $1010$ gallons were added, so the pool holds about $3010$ gallons at $t = 7$
+  (e) $\int_{50}^{100} (120 - 0.6x)\,dx = \left[120x - 0.3x^2\right]_{50}^{100} = 9000 - 5250 = 3750$. **Answer:** revenue rises by \$3750
+  (f) Net rate $= E - X = 36 + 12t - 3t^2$. $\int_0^4 (36 + 12t - 3t^2)\,dt = \left[36t + 6t^2 - t^3\right]_0^4 = 144 + 96 - 64 = 176$. **Answer:** $50 + 176 = 226$ cars at $t = 4$
+  (g) $36 + 12t - 3t^2 = -3(t - 6)(t + 2) = 0$ at $t = 6$, where the net rate changes from positive to negative. Candidates: $50$ at $t = 0$; $50 + (216 + 216 - 216) = 266$ at $t = 6$; $50 + (360 + 600 - 1000) = 10$ at $t = 10$. **Answer:** greatest at $t = 6$ hours, with $266$ cars
+  (h) From 2015 ($t = 5$) to 2019 ($t = 9$) the town's population increased by a net $1240$ people (births and arrivals minus deaths and departures). **Answer:** it gives only the change, $P(9) - P(5) = 1240$; the 2019 population needs $P(5)$ as well

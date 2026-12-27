@@ -1,0 +1,129 @@
+CA.5.10 — Optimization Problems
+Calculus AB · Unit 5: Analytical Applications of Differentiation · Demana-Calc §5.4 · Stewart-ET §4.7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.5.10, map: calculus-ab, unit: 5, title: Optimization Problems, sources: Demana-Calc §5.4 (pp. 223–228 Strategy for Solving Max-Min Problems; Examples 1–4; Theorem 6); Stewart-ET §4.7 (pp. 336–339 First Derivative Test for Absolute Extreme Values), standards: AP Calculus AB 5.10; AP Calculus AB 5.11, prereqs: CA.5.5; CA.5.4, next: CA.5.11, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+To **optimize** a quantity is to find its greatest or least possible value. The quantity is the **objective function** (area, volume, cost, distance, profit).
+A **constraint** is a fixed condition that ties the variables together ("$240$ ft of fence," "volume $4000$ cm³"); it is used to write the objective in terms of **one** variable.
+The **feasible domain** is the set of values of that variable that make sense in the problem (lengths $\ge 0$, no more fence than you have).
+In business, **marginal revenue** $R'(x)$ and **marginal cost** $C'(x)$ are the derivatives of revenue and cost; **profit** is $P(x) = R(x) - C(x)$.
+[/box]
+
+[box: Key idea]
+Every optimization problem is a Candidates Test (CA.5.5) hidden inside a word problem: build the function, find its domain, then find its absolute extremum and *prove* it is absolute. Demana's **Strategy for Solving Max-Min Problems**:
+(1) **Understand the problem.** Identify the information you need.
+(2) **Develop a mathematical model.** Draw a picture and label it. Name the quantity to be maximized or minimized and write it as a function of one variable, using the constraint to eliminate the others.
+(3) **Find the domain** — the values that make sense in the problem.
+(4) **Identify the critical points and endpoints.** Find where the derivative is zero or fails to exist.
+(5) **Solve the model**, and confirm the answer is an *absolute* extremum (below).
+(6) **Interpret the solution** in the problem's words and units, and check that it makes sense.
+**Justifying "absolute"** — use the one that fits the domain:
+(1) **Closed interval:** a candidates table of the critical points and endpoints (CA.5.5).
+(2) **Any interval, one critical point** — Stewart's **First Derivative Test for Absolute Extreme Values**: suppose $c$ is a critical number of a continuous function $f$ defined on an interval. If $f'(x) > 0$ for all $x < c$ and $f'(x) < 0$ for all $x > c$, then $f(c)$ is the absolute maximum value of $f$; if $f'(x) < 0$ for all $x < c$ and $f'(x) > 0$ for all $x > c$, then $f(c)$ is the absolute minimum value.
+(3) **Concavity on the whole domain:** if $f'(c) = 0$ and $f'' < 0$ on the entire interval, $f(c)$ is the absolute maximum ($f'' > 0$: absolute minimum).
+**Theorem 6 — Maximum Profit** (Demana): maximum profit (if any) occurs at a production level at which marginal revenue equals marginal cost.
+[/box]
+
+[box gold: $f'(c) = 0$ is not a justification]
+A critical point is only a candidate. The answer must say *why* it is the absolute maximum or minimum: a candidates table, the sign of $f'$ on each side of the only critical point, or the sign of $f''$ on the whole domain.
+[/box]
+
+[box gray: Connections]
+Builds on CA.5.5 The Candidates Test for Absolute Extrema and CA.5.4 The First Derivative Test. Leads to CA.5.11 Behaviors of Implicit Relations and, in Unit 8, to optimizing accumulated quantities (CA.8.3); related rates (CA.4.4) used the same "picture, variables, equation" modeling.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a closed interval).** A rectangular pen is built against a long barn wall, which serves as one side. $240$ ft of fence make the other three sides and one divider parallel to the two ends. What dimensions give the largest total area?
+
+[figure]
+size: small
+labels: off
+points A(0, 0) B(6, 0) C(6, 2) D(0, 2) M(3, 0) N(3, 2) [hidden]
+segment D C [thick, gray, nodots]
+segment A B [nodots]
+segment B C [nodots]
+segment D A [nodots]
+segment M N [nodots]
+text (3, 2.4) barn wall
+text (-0.4, 1) $x$
+text (6.4, 1) $x$
+text (3.4, 1) $x$
+text (3, -0.4) $y$
+[/figure]
+
+- **Model:** let $x$ = the length of each end (and the divider) and $y$ = the side parallel to the wall. Constraint: $3x + y = 240$, so $y = 240 - 3x$. Objective: $A = xy = x(240 - 3x) = 240x - 3x^2$.
+- **Domain:** $x \ge 0$ and $y \ge 0$ give $0 \le x \le 80$ — a closed interval.
+- **Critical point:** $A'(x) = 240 - 6x = 0$ at $x = 40$.
+- **Candidates:** $A(0) = 0$, $A(40) = 40 \cdot 120 = 4800$, $A(80) = 0$.
+- **Answer:** ends $40$ ft long and the side along the wall $120$ ft, for a maximum area of $4800$ ft².
+- **Check:** fence used $= 3(40) + 120 = 240$ ft ✓
+
+**Example B (one critical point on an open interval).** An open-top box with a square base must hold $4000$ cm³. Find the dimensions that use the least material.
+> **Figure (to add):** an open-top box with a square base of side $x$ and height $h$.
+- **Model:** base $x$ by $x$, height $h$. Constraint: $x^2h = 4000$, so $h = \frac{4000}{x^2}$. Objective (the base plus four sides): $S = x^2 + 4xh = x^2 + \dfrac{16000}{x}$.
+- **Domain:** $x > 0$ — open, with no endpoints to test.
+- **Critical point:** $S'(x) = 2x - \dfrac{16000}{x^2} = 0$ gives $x^3 = 8000$, $x = 20$.
+- **Justify:** $S'(x) < 0$ for $0 < x < 20$ and $S'(x) > 0$ for $x > 20$, so by the First Derivative Test for Absolute Extreme Values, $S(20)$ is the absolute minimum. (Also $S''(x) = 2 + \frac{32000}{x^3} > 0$ for all $x > 0$.)
+- **Answer:** base $20$ cm by $20$ cm, height $h = \frac{4000}{400} = 10$ cm, using $S = 400 + 800 = 1200$ cm².
+- **Check:** volume $= 20 \cdot 20 \cdot 10 = 4000$ cm³ ✓; $S(10) = 100 + 1600 = 1700$ and $S(40) = 1600 + 400 = 2000$ are both larger ✓
+
+**Example C (a distance: minimize its square).** Find the point on the curve $y = \sqrt{2x}$ closest to the point $(5, 0)$.
+- **Model:** a point of the curve is $(x, \sqrt{2x})$. Its distance to $(5, 0)$ is $D = \sqrt{(x - 5)^2 + 2x}$. A distance is smallest exactly where its square is, so minimize $D^2 = f(x) = (x - 5)^2 + 2x = x^2 - 8x + 25$, with domain $x \ge 0$.
+- **Critical point:** $f'(x) = 2x - 8 = 0$ at $x = 4$.
+- **Justify:** $f' < 0$ for $0 \le x < 4$ and $f' > 0$ for $x > 4$: an absolute minimum.
+- **Answer:** the closest point is $(4, \sqrt{8}) = (4, 2\sqrt{2}) \approx (4, 2.828)$, at distance $D = \sqrt{16 - 32 + 25} = \sqrt{9} = 3$.
+
+[graph]
+x: -0.5 to 6
+y: -0.5 to 4
+size: small
+y = sqrt(2x) [navy]
+point (5, 0)
+segment P(5, 0) to Q(4, 2.828)
+[/graph]
+
+- **Check:** the endpoint $x = 0$ gives $D = 5$, larger ✓; the segment to the closest point meets the curve at a right angle (slope of the curve $\frac{1}{\sqrt{2x}} = \frac{1}{\sqrt{8}} \approx 0.354$, slope of the segment $\frac{2.828}{-1} \approx -2.83$, product $-1$) ✓
+
+**Example D (profit).** A company sells $x$ units a week at the price $p = 60 - 0.02x$ dollars, and the weekly cost is $C(x) = 10x + 5000$ dollars. Find the production level and price that maximize profit.
+- **Model:** revenue $R(x) = xp = 60x - 0.02x^2$; profit $P(x) = R(x) - C(x) = 50x - 0.02x^2 - 5000$, for $0 \le x \le 3000$ (the price must stay $\ge 0$).
+- **Critical point:** $P'(x) = 50 - 0.04x = 0$ at $x = 1250$ — exactly where marginal revenue $R'(x) = 60 - 0.04x = 10$ equals marginal cost $C'(x) = 10$ (Theorem 6).
+- **Justify:** $P''(x) = -0.04 < 0$ on the whole domain, so $P(1250)$ is the absolute maximum.
+- **Answer:** $1250$ units at a price of $60 - 0.02(1250) = \$35$, for a weekly profit of $P(1250) = 62500 - 31250 - 5000 = \$26{,}250$.
+- **Check:** $P(1200) = 60000 - 28800 - 5000 = 26200 < 26250$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Differentiating before reducing to one variable.** $A = xy$ cannot be maximized until the constraint replaces $y$ (Example A).
+- **Ignoring the domain.** Negative lengths, more fence than you own, or a negative price are not allowed; on a closed domain the endpoints are candidates too.
+- **Stopping at $f'(c) = 0$.** Always justify that the critical point gives the *absolute* extremum (the gold box).
+- **Answering the wrong question.** If the problem asks for dimensions, give both dimensions; if it asks for the maximum area, give the area — with units.
+- **Forgetting the square root.** Minimizing $D^2$ finds the right point, but the distance itself is $\sqrt{D^2}$.
+[/box]
+
+Section 4. **Practice**
+
+Model each problem with a function of one variable, give its domain, and justify that your answer is an absolute maximum or minimum.
+(a) Two positive numbers have product $64$. Find the numbers for which the first number plus four times the second is as small as possible.
+(b) A rectangle has its base on the $x$-axis and its two upper vertices on the parabola $y = 12 - x^2$. Find the largest possible area and the rectangle's dimensions.
+(c) A closed cylindrical can must hold $16\pi$ in³. Find the radius and height that use the least metal, and that amount of metal.
+(d) Find the points on the parabola $y = x^2$ closest to the point $(0, 2)$, and the least distance.
+(e) A theater sells $300$ tickets at \$20 each. For every \$1 increase in price, it sells $10$ fewer tickets. What price maximizes revenue, and what is the maximum revenue?
+(f) A factory is on one bank of a straight river $300$ m wide. A power station is on the other bank, $800$ m downstream. A cable runs from the station underwater in a straight line to a point $P$ on the factory's bank, then along the bank to the factory. Underwater cable costs \$50 per meter and cable on land \$30 per meter. Where should $P$ be to minimize the cost?
+(g) A rectangular photo with area $150$ in² is mounted on a rectangular mat that leaves borders of $3$ in above and below the photo and $2$ in on each side. Find the dimensions of the smallest possible mat.
+(h) A student finds that a differentiable function $S$ on $(0, \infty)$ has $S'(x) = 0$ only at $x = 5$, and that $S''(5) > 0$. Is $S(5)$ the absolute minimum of $S$ on $(0, \infty)$? Explain.
+
+Answer Key
+
+4. (a) With $xy = 64$: $T(x) = x + 4 \cdot \frac{64}{x} = x + \frac{256}{x}$, $x > 0$. $T'(x) = 1 - \frac{256}{x^2} = 0$ at $x = 16$; $T' < 0$ for $x < 16$ and $T' > 0$ for $x > 16$: absolute minimum. **Answer:** $16$ and $4$ (sum $16 + 16 = 32$).
+  (b) Upper right vertex $(x, 12 - x^2)$: $A(x) = 2x(12 - x^2) = 24x - 2x^3$, $0 \le x \le \sqrt{12}$. $A'(x) = 24 - 6x^2 = 0$ at $x = 2$. Candidates: $A(0) = 0$, $A(2) = 32$, $A(\sqrt{12}) = 0$. **Answer:** maximum area $32$, width $2x = 4$ by height $12 - 4 = 8$.
+  (c) $\pi r^2h = 16\pi$ gives $h = \frac{16}{r^2}$. $S(r) = 2\pi r^2 + 2\pi rh = 2\pi r^2 + \frac{32\pi}{r}$, $r > 0$. $S'(r) = 4\pi r - \frac{32\pi}{r^2} = 0$ gives $r^3 = 8$, $r = 2$. $S''(r) = 4\pi + \frac{64\pi}{r^3} > 0$ for all $r > 0$: absolute minimum. **Answer:** $r = 2$ in, $h = 4$ in, $S = 8\pi + 16\pi = 24\pi \approx 75.4$ in².
+  (d) $D^2 = f(x) = x^2 + (x^2 - 2)^2 = x^4 - 3x^2 + 4$, all real $x$. $f'(x) = 4x^3 - 6x = 2x(2x^2 - 3) = 0$ at $x = 0$, $\pm\sqrt{\frac{3}{2}}$. Signs of $f'$: $-$, $+$, $-$, $+$, so the minima are at $x = \pm\sqrt{\frac{3}{2}}$ with $f = \frac{9}{4} - \frac{9}{2} + 4 = \frac{7}{4}$ (and $f(0) = 4$ is a local maximum); as $|x| \to \infty$, $f \to \infty$, so these are absolute. **Answer:** $\left(\pm\sqrt{\frac{3}{2}}, \frac{3}{2}\right)$, distance $\frac{\sqrt{7}}{2} \approx 1.32$.
+  (e) After $n$ one-dollar increases: $R(n) = (20 + n)(300 - 10n) = 6000 + 100n - 10n^2$, $0 \le n \le 30$. $R'(n) = 100 - 20n = 0$ at $n = 5$. Candidates: $R(0) = 6000$, $R(5) = 25 \cdot 250 = 6250$, $R(30) = 0$. **Answer:** price \$25, revenue \$6250.
+  (f) Let $x$ = distance from the point directly across from the station to $P$. Cost $C(x) = 50\sqrt{300^2 + x^2} + 30(800 - x)$, $0 \le x \le 800$. $C'(x) = \frac{50x}{\sqrt{90000 + x^2}} - 30 = 0$ gives $5x = 3\sqrt{90000 + x^2}$, $16x^2 = 810000$, $x = 225$. Candidates: $C(0) = 15000 + 24000 = 39000$; $C(225) = 50(375) + 30(575) = 36000$; $C(800) = 50\sqrt{730000} \approx 42720$. **Answer:** $P$ is $225$ m downstream of the point directly across from the station ($575$ m from the factory); minimum cost \$36,000.
+  (g) Photo $x$ wide by $\frac{150}{x}$ tall; mat area $(x + 4)\left(\frac{150}{x} + 6\right) = 174 + 6x + \frac{600}{x}$, $x > 0$. Derivative $6 - \frac{600}{x^2} = 0$ at $x = 10$; second derivative $\frac{1200}{x^3} > 0$ for all $x > 0$: absolute minimum. **Answer:** the photo is $10$ by $15$, so the mat is $14$ in wide by $21$ in tall ($294$ in²).
+  (h) Yes. $x = 5$ is the only critical point on the interval, and $S''(5) > 0$ makes it a local minimum, so $S' < 0$ just left of $5$ and $S' > 0$ just right. Since $S'$ is never $0$ anywhere else, it cannot change sign anywhere else (derivatives have the Intermediate Value Property, Demana p. 212), so $S' < 0$ on all of $(0, 5)$ and $S' > 0$ on all of $(5, \infty)$. By the First Derivative Test for Absolute Extreme Values, $S(5)$ is the absolute minimum.

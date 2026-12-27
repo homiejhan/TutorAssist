@@ -1,0 +1,112 @@
+P1.4.1 — Linear Momentum
+AP Physics 1 · Unit 5: Linear Momentum · no uploaded textbook (AP CED 4.1)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.4.1, map: physics-1, unit: 5, title: Linear Momentum, sources: none uploaded; CED 4.1, standards: AP Physics 1 CED 4.1 Linear Momentum, prereqs: P1.3.1; P1.2.1, next: P1.4.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+- The **linear momentum** $\vec p$ of an object is its mass times its velocity, $\vec p = m\vec v$. It is a **vector**: it points the same way as the velocity.
+- The unit of momentum is the **kilogram meter per second**, $\text{kg}\cdot\text{m/s}$ (there is no special name for it).
+- A **sign convention** is your choice of which direction along a line counts as positive. In one dimension, a velocity or momentum in the other direction gets a minus sign.
+- The **total momentum of a system** is the vector sum of the momenta of all its objects: $\vec p_{\text{sys}} = m_1\vec v_1 + m_2\vec v_2 + \dots$
+- The **center of mass** of a system is the mass-weighted average position of its objects (P1.2.1). Its velocity, $\vec v_{\text{cm}}$, is how fast and which way the system moves as a whole.
+[/box]
+
+[box: Key idea]
+A bowling ball and a tennis ball rolling at the same speed are not equally hard to stop; neither are a slow truck and a fast bullet. Momentum combines how much mass is moving with how fast and which way:
+$$\vec p = m\vec v$$
+Because momentum is a vector, momenta in opposite directions cancel when you add them, unlike kinetic energies (P1.3.1). To find the momentum of a system:
+(1) Choose a positive direction (or $x$- and $y$-axes in two dimensions).
+(2) Write each object's velocity with its sign (or its components).
+(3) Add $m\vec v$ for every object, keeping the signs: $p_{\text{sys}} = m_1v_1 + m_2v_2 + \dots$ In two dimensions, add the $x$-components and the $y$-components separately, then combine them with the Pythagorean theorem (P1.1.7).
+(4) The system moves as if all its mass were at the center of mass, with
+$$\vec v_{\text{cm}} = \frac{\vec p_{\text{sys}}}{m_{\text{total}}} = \frac{m_1\vec v_1 + m_2\vec v_2 + \dots}{m_1 + m_2 + \dots}$$
+Compare the two "quantities of motion": $p \propto v$ but $K \propto v^2$, and $p$ has a direction while $K$ does not. A system can have zero momentum and plenty of kinetic energy.
+[/box]
+
+[box gold: Signs first]
+Before you add momenta, choose a positive direction and give every velocity its sign. Adding magnitudes for objects that move in opposite directions is the most common momentum error.
+[/box]
+
+[box gray: Connections]
+Builds on P1.3.1 Translational Kinetic Energy (the other quantity of motion) and P1.2.1 Systems and Center of Mass. \\
+Leads to P1.4.2 Impulse and Change in Momentum, P1.4.3 Conservation of Linear Momentum and P1.6.3 Angular Momentum and Angular Impulse.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (one object).** Find the momentum of (i) a $1500$ kg car driving north at $20$ m/s and (ii) a $0.0080$ kg bullet flying east at $450$ m/s.
+- **Car:** $p = mv = (1500)(20) = 3.0 \times 10^4\ \text{kg}\cdot\text{m/s}$, north.
+- **Bullet:** $p = (0.0080)(450) = 3.6\ \text{kg}\cdot\text{m/s}$, east.
+- **Check:** units $\text{kg} \times \text{m/s}$ ✓. The fast bullet has less than one eight-thousandth of the car's momentum, because its mass is so small.
+
+**Example B (a system in one dimension).** On a level track, cart 1 ($2.0$ kg) moves right at $3.0$ m/s and cart 2 ($3.0$ kg) moves left at $1.5$ m/s. Find the total momentum of the two-cart system and the velocity of its center of mass. Take right as positive.
+
+[diagram]
+size: medium
+ground from (-0.5, 0) to (6.5, 0)
+cart A [width 1.6 height 0.7] at (1.2, 0) [label: $2.0$ kg]
+cart B [width 1.6 height 0.7] at (4.8, 0) [label: $3.0$ kg]
+vector (0.6, 1.5) to (1.9, 1.5) [green, label: $3.0$ m/s]
+vector (5.4, 1.5) to (4.75, 1.5) [green, label: $1.5$ m/s]
+[/diagram]
+
+- **Signs:** $v_1 = +3.0$ m/s and $v_2 = -1.5$ m/s.
+- **Total momentum:** $p_{\text{sys}} = (2.0)(3.0) + (3.0)(-1.5) = 6.0 - 4.5 = +1.5\ \text{kg}\cdot\text{m/s}$ (to the right).
+- **Center of mass:** $v_{\text{cm}} = \dfrac{1.5}{2.0 + 3.0} = +0.30$ m/s
+- **Check (track the center of mass):** put cart 1 at $x = 0$ and cart 2 at $x = 6.0$ m. One second later (before they meet) they are at $3.0$ m and $4.5$ m. The center of mass moves from
+  $$x_{\text{cm}} = \frac{(2.0)(0) + (3.0)(6.0)}{5.0} = 3.6\ \text{m} \quad\text{to}\quad x_{\text{cm}} = \frac{(2.0)(3.0) + (3.0)(4.5)}{5.0} = 3.9\ \text{m}$$
+  It moved $0.30$ m in $1$ s ✓
+
+**Example C (a system in two dimensions).** A $0.50$ kg puck slides east at $4.0$ m/s while a $0.25$ kg puck slides north at $6.0$ m/s. Find the total momentum of the two pucks and the velocity of their center of mass.
+
+[graph]
+x: -0.5 to 3
+y: -0.5 to 2.5
+size: small
+xlabel: $p_x$
+ylabel: $p_y$
+vector (0, 0) to (2, 0) [navy, label: $\vec p_1$]
+vector (2, 0) to (2, 1.5) [green, label: $\vec p_2$]
+vector (0, 0) to (2, 1.5) [red, label: $\vec p_{\text{sys}}$]
+[/graph]
+
+- **Components** ($x$ east, $y$ north): $p_x = (0.50)(4.0) = 2.0$ and $p_y = (0.25)(6.0) = 1.5$, in $\text{kg}\cdot\text{m/s}$.
+- **Magnitude and direction:**
+  $$p_{\text{sys}} = \sqrt{2.0^2 + 1.5^2} = 2.5\ \text{kg}\cdot\text{m/s}, \quad \theta = \tan^{-1}\frac{1.5}{2.0} = 36.9^\circ \text{ north of east}$$
+- **Center of mass:** $v_{\text{cm}} = \dfrac{2.5}{0.75} = 3.33$ m/s, in the same direction ($36.9^\circ$ north of east).
+- **Check:** $v_{\text{cm},x} = 2.0/0.75 = 2.67$ m/s and $v_{\text{cm},y} = 1.5/0.75 = 2.0$ m/s; $\sqrt{2.67^2 + 2.0^2} = 3.33$ m/s ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dropping the sign.** Carts moving in opposite directions have momenta of opposite sign: in Example B the total is $1.5$, not $6.0 + 4.5 = 10.5\ \text{kg}\cdot\text{m/s}$.
+- **Adding perpendicular momenta as numbers.** $2.0$ east and $1.5$ north make $2.5$, not $3.5$. Add components, then use the Pythagorean theorem.
+- **Averaging the velocities for $v_{\text{cm}}$.** Divide the total momentum by the total mass; a plain average of $3.0$ and $-1.5$ ignores that cart 2 is heavier.
+- **Mixing up $p$ and $K$.** $p = mv$ is a vector and doubles when $v$ doubles; $K = \tfrac{1}{2}mv^2$ is a scalar and quadruples.
+- **Grams.** Convert to kilograms first: $8.0$ g $= 0.0080$ kg.
+[/box]
+
+Section 4. **Practice**
+
+Take right (or east, or north) as positive.
+(a) Find the momentum of a $0.057$ kg tennis ball served at $50$ m/s.
+(b) A $65$ kg runner has a momentum of $455\ \text{kg}\cdot\text{m/s}$. Find her speed.
+(c) A $0.40$ kg ball rolls to the left at $8.0$ m/s. Find its momentum.
+(d) A $1.2$ kg cart moves right at $2.5$ m/s and a $0.80$ kg cart moves left at $4.0$ m/s. Find the total momentum of the two carts and the velocity of their center of mass.
+(e) A $3.0$ kg ball moves east at $2.0$ m/s and a $2.0$ kg ball moves south at $4.0$ m/s. Find the magnitude and direction of the system's total momentum, and the speed of its center of mass.
+(f) A truck has three times the mass of a car and moves at half the car's speed. Find (i) the ratio $p_{\text{truck}}/p_{\text{car}}$ and (ii) the ratio $K_{\text{truck}}/K_{\text{car}}$.
+(g) Cart A ($2.0$ kg) moves right at $3.0$ m/s and cart B moves left at $2.0$ m/s. The center of mass of the two carts is at rest. Find the mass of cart B.
+(h) Two identical $1.5$ kg carts roll toward each other, each at $2.0$ m/s. A student claims that because the system's momentum is zero, its kinetic energy must be zero too. Do you agree? Justify your answer.
+
+Answer Key
+
+4. (a) $p = (0.057)(50) = 2.85\ \text{kg}\cdot\text{m/s}$
+  (b) $v = p/m = 455/65 = 7.0$ m/s.
+  (c) $p = (0.40)(-8.0) = -3.2\ \text{kg}\cdot\text{m/s}$ ($3.2\ \text{kg}\cdot\text{m/s}$ to the left).
+  (d) $p_{\text{sys}} = (1.2)(2.5) + (0.80)(-4.0) = 3.0 - 3.2 = -0.20\ \text{kg}\cdot\text{m/s}$. $v_{\text{cm}} = -0.20/2.0 = -0.10$ m/s ($0.10$ m/s to the left).
+  (e) $p_x = (3.0)(2.0) = 6.0$; $p_y = (2.0)(-4.0) = -8.0$. $p_{\text{sys}} = \sqrt{6.0^2 + 8.0^2} = 10\ \text{kg}\cdot\text{m/s}$ at $\tan^{-1}(8.0/6.0) = 53.1^\circ$ south of east. $v_{\text{cm}} = 10/5.0 = 2.0$ m/s.
+  (f) (i) $\dfrac{p_t}{p_c} = \dfrac{(3m)(v/2)}{mv} = 1.5$. (ii) $\dfrac{K_t}{K_c} = \dfrac{(3m)(v/2)^2}{mv^2} = 0.75$. The truck has more momentum but less kinetic energy.
+  (g) $v_{\text{cm}} = 0$ means $p_{\text{sys}} = 0$: $(2.0)(3.0) + m_B(-2.0) = 0$, so $m_B = 3.0$ kg.
+  (h) **Claim:** I disagree. **Evidence:** $p_{\text{sys}} = (1.5)(2.0) + (1.5)(-2.0) = 0$, but $K_{\text{sys}} = 2 \times \tfrac{1}{2}(1.5)(2.0)^2 = 6.0$ J. **Reasoning:** momentum is a vector, so equal and opposite momenta cancel. Kinetic energy is a scalar that is never negative, so the carts' kinetic energies add instead of canceling.

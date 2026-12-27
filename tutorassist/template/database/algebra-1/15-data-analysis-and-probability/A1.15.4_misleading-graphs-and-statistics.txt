@@ -1,0 +1,183 @@
+A1.15.4 — Misleading Graphs and Statistics
+Algebra I · Unit 15: Data Analysis and Probability · Holt-A1 §10-4 · Holt-A1 Sampling and Bias (pp. 722–723)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.15.4, map: algebra-1, unit: 15, title: Misleading Graphs and Statistics, sources: Holt-A1 §10-4 (pp. 716–721); Holt-A1 Connecting Algebra to Data Analysis: Sampling and Bias (pp. 722–723), standards: SAT S11 One-variable data (evaluating statistical claims); CCSS S.IC.1; S.IC.6, prereqs: A1.15.3, next: A1.15.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A graph or statistic is **misleading** when true numbers lead a reader to a false conclusion. The usual tools: a vertical **scale** that does not start at 0 (a **broken axis**), **unequal intervals** on an axis, a circle graph whose sectors do not add to 100%, and pictures whose **area** grows faster than the numbers they stand for.
+A statistic can mislead by the **measure of center** it quotes (a mean pulled up by an outlier), by a **sample** that is too small, or by a sample that is **biased**.
+The **population** is the whole group you want to know about; a **sample** is the smaller group you actually survey. In a **random sample** every member of the population has an equal chance of being chosen, so the sample is **unbiased**. Three ways to choose one: a **simple random sample** (names drawn from a hat), a **stratified random sample** (split the population into similar groups, then choose at random from each), and a **systematic random sample** (choose every $n$th member).
+In a **biased sample** some part of the population has a better chance of being chosen. A **convenience sample** takes whoever is easiest to reach; a **voluntary response sample** takes whoever chooses to answer.
+[/box]
+
+[box: Key idea]
+Graphs persuade because readers compare *pictures* — heights, slopes, slices — not numbers. Before believing a graph, check the picture against the numbers, and always ask who made it and what they want you to believe.
+(1) **Does the vertical scale start at 0?** If it starts at 80, a bar for 83 looks three times a bar for 81 though they differ by 2.
+(2) **Are the intervals equal?** Unequal steps on either axis change the slopes of a line graph, so a fast change can look steady, or a small one large.
+(3) **Do the sectors of a circle graph add to 100%?** A category left out makes every other slice look bigger than its share.
+(4) **Do pictures grow in area?** Doubling a picture's height *and* width makes its area four times as large, so a doubled value looks quadrupled.
+For a statistic, ask three questions:
+(5) **Which measure of center is this?** An "average" may be a mean one outlier has dragged far from the typical value; ask for the median too.
+(6) **How many were asked?** Three out of four is 75%, but four people say nothing about a town.
+(7) **Who was asked?** Only a random sample represents the population. People at a basketball game, visitors who choose to answer a poll, or the reporter's own friends are not a random sample.
+[/box]
+
+[box gold: Truthful data can still mislead]
+Nothing in a misleading graph has to be false. The numbers are real; the scale, the intervals, the missing category or the picture does the lying. That is why you check the axes before the bars.
+[/box]
+
+[box gray: Connections]
+Builds on A1.15.1 Organizing and Displaying Data (reading scales) and A1.15.3 Data Distributions (mean versus median with an outlier). Leads to A1.15.5 Experimental and Theoretical Probability (predictions from a sample) and A2.11.3 Sampling Methods and Study Design.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a scale that does not start at 0).** Both graphs show the same data: last month a store sold 48 thousand bottles of Brand A and 52 thousand of Brand B. Explain why Graph 2 is misleading, what it might lead someone to believe, and who might want to use it.
+
+[graph]
+x: 0 to 30
+y: 0 to 60
+ystep: 10
+xstep: 10
+numbers: off
+size: 1.9in
+xlabel: none
+ylabel: none
+title: Graph 1 (thousands)
+polygon (5,0) (13,0) (13,48) (5,48) [navy]
+polygon (17,0) (25,0) (25,52) (17,52) [orange]
+text (9, -5) Brand A
+text (21, -5) Brand B
+text (-2.5, 0) 0
+text (-2.5, 20) 20
+text (-2.5, 40) 40
+text (-2.5, 60) 60
+[/graph]
+
+[graph]
+x: 0 to 30
+y: 46 to 54
+ystep: 2
+xstep: 10
+numbers: off
+size: 1.9in
+xlabel: none
+ylabel: none
+title: Graph 2 (thousands)
+polygon (5,46) (13,46) (13,48) (5,48) [navy]
+polygon (17,46) (25,46) (25,52) (17,52) [orange]
+text (9, 45.3) Brand A
+text (21, 45.3) Brand B
+text (-2.5, 46) 46
+text (-2.5, 48) 48
+text (-2.5, 50) 50
+text (-2.5, 52) 52
+text (-2.5, 54) 54
+[/graph]
+
+- **Why it misleads:** the vertical scale of Graph 2 begins at 46, not 0. Brand B's bar is drawn from 46 to 52 (6 units tall) and Brand A's from 46 to 48 (2 units tall), so B's bar looks three times as tall as A's.
+- **What someone might believe:** that Brand B outsells Brand A three to one. In fact B sold only $52 - 48 = 4$ thousand more, about $\frac{4}{48} \approx 8\%$ more.
+- **Who might use it:** Brand B's makers, or a store trying to convince a supplier that Brand A does not sell.
+- **Check:** in Graph 1, whose scale starts at 0, the bars are 48 and 52 units tall — nearly equal, as the numbers are ✓.
+
+**Example B (unequal intervals on an axis).** The line graph shows a town's population (thousands) in 2010, 2015, 2020, 2021 and 2022: 20, 25, 30, 38, 42. Explain why the graph is misleading and what someone might believe.
+
+[graph]
+x: 0 to 6
+y: 0 to 50
+ystep: 10
+xstep: 1
+numbers: off
+size: 2.1in
+xlabel: none
+ylabel: none
+title: Population (thousands)
+segment (1, 20) to (2, 25) [navy]
+segment (2, 25) to (3, 30) [navy]
+segment (3, 30) to (4, 38) [navy]
+segment (4, 38) to (5, 42) [navy]
+text (1, -4) 2010
+text (2, -4) 2015
+text (3, -4) 2020
+text (4, -4) 2021
+text (5, -4) 2022
+text (-0.6, 10) 10
+text (-0.6, 20) 20
+text (-0.6, 30) 30
+text (-0.6, 40) 40
+text (-0.6, 50) 50
+[/graph]
+
+- **Why it misleads:** the years are spaced equally on the horizontal axis, but the first two gaps are 5 years and the last two are 1 year each. Equal spacing makes every segment look like the same length of time.
+- **What someone might believe:** that growth has been fairly steady, a little faster lately. In fact 2010–2015 added 5 thousand in five years (1 thousand per year) while 2020–2021 added 8 thousand in one year — eight times the rate. Drawn to scale, the last two segments would be almost vertical.
+- **Check:** rates per year: $\frac{5}{5} = 1$, $\frac{5}{5} = 1$, $\frac{8}{1} = 8$, $\frac{4}{1} = 4$ ✓ — the picture hides a jump the numbers show.
+
+**Example C (a circle graph that does not add up; a picture that grows in area).** (i) A poster says: "Favorite sport at Lincoln High — soccer 40%, basketball 30%, baseball 15%," and draws those three as the whole circle. (ii) A newsletter shows donations with a drawing of a coin: the 2022 coin is 1 cm across and the 2024 coin, "because donations doubled," is 2 cm across. Explain why each is misleading.
+- **Circle graph:** $40 + 30 + 15 = 85\%$, so 15% of the students (another sport, or no favorite) are missing. Drawn as the whole circle, soccer's slice becomes $\frac{40}{85} \approx 47\%$ of the circle — it looks like nearly half the school, when 40% is well short of a majority.
+- **Picture:** doubling the diameter doubles the height *and* the width, so the area is $2 \times 2 = 4$ times as large. A reader sees "four times the donations" for a value that doubled. The honest picture is two coins of the same size with "×2" beside them, or a bar graph.
+- **Check:** area of a circle is $\pi r^2$; with $r$ doubled, $\pi (2r)^2 = 4\pi r^2$ ✓.
+
+**Example D (samples and statistics).** For each statement, identify the population and the sample, classify the sample, and say whether the conclusion is justified.
+(i) "Every tenth shopper leaving the mall was asked whether parking is adequate; 62% said no." (ii) "Visitors to a gaming website who clicked the poll said, 85% to 15%, that teens should get more screen time." (iii) "At our company the average salary is \$95,000," said the owner, who earns \$500,000 while the other nine employees earn \$50,000 each.
+- **(i)** Population: all shoppers at the mall that day; sample: every tenth shopper leaving. Choosing at a regular interval is a **systematic random sample**, so it is unbiased and the 62% is a fair estimate for the mall's shoppers.
+- **(ii)** Population: all website visitors (and certainly not all teens); sample: the visitors who chose to click. That is a **voluntary response sample** — people who feel strongly answer — so it is biased and the 85% proves nothing about teens in general.
+- **(iii)** The numbers are true: mean $= \frac{500{,}000 + 9(50{,}000)}{10} = \frac{950{,}000}{10} = 95{,}000$. But nine of the ten people earn \$50,000; the median is \$50,000. The "average" is a mean dragged up by one outlier, so it misleads about a typical salary.
+- **Check:** (iii) $9 \times 50{,}000 = 450{,}000$ and $450{,}000 + 500{,}000 = 950{,}000$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Judging bars by height, or slopes by steepness, before reading the scales.** First read where the vertical axis starts and how big its steps are; then check that the labels along each axis are spaced in proportion to their values.
+- **Assuming a circle graph is complete.** Add the percents. If they do not reach 100%, a slice is missing and every other slice is overstated.
+- **Calling any sample "random" because it was not planned.** Stopping people at one door is convenient, not random — some shoppers had no chance of being chosen. Random means every member had an equal chance.
+- **Accepting "average" without asking which one.** With an outlier the mean and median can be far apart; ask which was used, and how many values it came from.
+[/box]
+
+Section 4. **Practice**
+
+Explain what misleads and what a careful reader should conclude.
+(a) The bar graph shows the mean test score of three classes: 92, 94, 97. Explain why the graph is misleading, what someone might believe, and who might want to use it.
+
+[graph]
+x: 0 to 40
+y: 90 to 98
+ystep: 2
+xstep: 10
+numbers: off
+size: 1.75in
+xlabel: none
+ylabel: none
+title: Mean Test Score
+polygon (3,90) (11,90) (11,92) (3,92) [navy]
+polygon (16,90) (24,90) (24,94) (16,94) [navy]
+polygon (29,90) (37,90) (37,97) (29,97) [navy]
+text (7, 89.3) Class 1
+text (20, 89.3) Class 2
+text (33, 89.3) Class 3
+text (-3, 90) 90
+text (-3, 92) 92
+text (-3, 94) 94
+text (-3, 96) 96
+text (-3, 98) 98
+[/graph]
+
+(b) A line graph of a stock's price spaces the dates Jan 2, Jan 9, Jan 16, Jun 30 and Dec 31 equally along the horizontal axis, with prices \$40, \$41, \$42, \$55, \$58. Why is it misleading, and what might someone believe?
+(c) A circle graph of how students get to school shows bus 45%, car 30% and walk 15% as the whole circle. What is wrong, and what might a reader believe about students who ride the bus?
+(d) A chart shows a 2 cm tall house for the 1,000 homes built in 2020 and a 4 cm tall house of the same shape for the 2,000 built in 2024. By what factor does the picture's area grow? Why is that misleading, and how would you fix it?
+(e) For each sample, name the population and classify the sample (simple, stratified, systematic, convenience, or voluntary response): (i) every 20th fan leaving a stadium is asked about ticket prices; (ii) three employees from each department are chosen by lottery; (iii) a radio host asks listeners to call in and vote; (iv) all 300 employee names go in a box and 25 are drawn.
+(f) A survey taken inside a gym found that 90% of the adults asked exercise at least three times a week. Explain why "90% of adults exercise at least three times a week" is misleading.
+(g) A store asked six customers about its new hours; five liked them. Its sign says "83% of our customers love the new hours!" Give two reasons the claim is misleading.
+(h) A landlord's five apartments rent for \$900, \$950, \$950, \$1,000 and \$3,200 a month. He advertises "average rent \$1,400." Find the mean and the median, and tell which better describes a typical apartment.
+
+Answer Key
+
+4. (a) The vertical scale starts at 90, so the bars are 2, 4 and 7 units tall and Class 3's bar looks more than three times Class 1's. Someone might believe Class 3 scored far above the others; the scores actually differ by at most 5 points out of about 95. Class 3's teacher or students might use it. A scale from 0 would show three nearly equal bars.
+  (b) The gaps between the dates are 7 days, 7 days, about 5½ months and 6 months, but they are drawn the same width. Someone might believe the price rose steadily all year; in fact it rose \$2 in the first two weeks and \$16 over the rest of the year, so the last two segments should be about 25 times as wide as the first two. The graph hides how slowly the price moved per day late in the year and exaggerates the January rise.
+  (c) $45 + 30 + 15 = 90\%$; 10% of students (bikes, other) are missing. Drawn as a full circle, the bus slice is $\frac{45}{90} = 50\%$ of the picture, so a reader might believe half the students ride the bus. The true share is 45%.
+  (d) Doubling the height of the same shape doubles its width too, so the area grows by $2 \times 2 = 4$. The number of homes doubled, but the picture suggests it quadrupled. Fix: use pictures of the same size (two houses for 2024, one for 2020) or a bar graph with a scale from 0.
+  (e) (i) Population: all fans at the game; every 20th fan is a systematic random sample. (ii) Population: all employees of the company; a lottery within each department is a stratified random sample. (iii) Population: all listeners; callers who choose to vote are a voluntary response sample (biased). (iv) Population: the 300 employees; names drawn from a box are a simple random sample.
+  (f) The population is all adults, but the sample is adults at a gym — a convenience sample made up of people who are there to exercise. They are far more likely than other adults to exercise three times a week, so the 90% applies to gym-goers, not to adults in general.
+  (g) First, the sample is tiny: 5 out of 6 is $\frac{5}{6} \approx 83\%$, but six people cannot represent all customers (one more "no" would make it 71%). Second, the six were chosen by the store, not at random, so the sample may be biased toward friendly regulars.
+  (h) Mean $= \frac{900 + 950 + 950 + 1{,}000 + 3{,}200}{5} = \frac{7{,}000}{5} = 1{,}400$ dollars; median $= 950$ dollars (the middle of 900, 950, 950, 1,000, 3,200). The \$3,200 outlier drags the mean above four of the five rents, so the median, \$950, better describes a typical apartment. **Answer:** mean \$1,400; median \$950; the median.

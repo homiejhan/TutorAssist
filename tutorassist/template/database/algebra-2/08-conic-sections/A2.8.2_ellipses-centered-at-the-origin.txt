@@ -1,0 +1,131 @@
+A2.8.2 — Ellipses Centered at the Origin
+Algebra II · Unit 8: Conic Sections · Foerster-AT §9-3 · Stewart-PC §10.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.8.2, map: algebra-2, unit: 8, title: Ellipses Centered at the Origin, sources: Foerster-AT §9-3 (pp. 468–474); Stewart-PC §10.2 (pp. 776–777); Blakely-ACA §12.4 (p. 604), standards: AP Precalculus 4.6, prereqs: GE.11.7, next: A2.8.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **ellipse** looks like a flattened circle (Foerster). Its **geometrical definition** (Foerster): *an ellipse is a set of points in a plane; for each point, the sum of its distances $d_1 + d_2$ from two fixed points $F_1$ and $F_2$ is constant.* Each fixed point is a **focus** (plural **foci**). The midpoint of the foci is the **center**. The longest chord through the center is the **major axis**; its endpoints are the **vertices**. The chord through the center perpendicular to it is the **minor axis**; its endpoints are often called the **co-vertices** (none of our books uses that word — Foerster measures them by the **$x$-radius** and **$y$-radius**, the distances from the center to the ellipse in the $x$- and $y$-directions; Stewart simply names the points $(0, \pm b)$). Half the major axis is the **semi-major axis** $a$, half the minor axis the **semi-minor axis** $b$, and the distance from the center to a focus is the **focal radius** $c$ (Foerster).
+[/box]
+
+[box: Key idea]
+Tie a string of length $2a$ to two pins at the foci and draw with the pencil keeping it tight: you get an ellipse, because $d_1 + d_2$ is always the string's length (Foerster's construction). Two positions of the pencil give the whole algebra. At a vertex the string runs along the major axis, so $d_1 + d_2 = 2a$, the length of the major axis. At an endpoint of the minor axis the two halves of the string are equal, each $a$, and they form right triangles with legs $b$ and $c$ (Foerster's Figure 9-3g), so
+$$a^2 = b^2 + c^2, \qquad \text{that is} \qquad c^2 = a^2 - b^2 .$$
+With the center at the origin and the axes along the coordinate axes (Stewart's *Ellipse with Center at the Origin*):
+$$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 \ \ (\text{horizontal major axis}) \qquad\qquad \frac{x^2}{b^2} + \frac{y^2}{a^2} = 1 \ \ (\text{vertical major axis}), \quad a > b > 0$$
+**Horizontal:** vertices $(\pm a, 0)$, co-vertices $(0, \pm b)$, foci $(\pm c, 0)$. **Vertical:** vertices $(0, \pm a)$, co-vertices $(\pm b, 0)$, foci $(0, \pm c)$. The major axis has length $2a$ and the minor axis $2b$; $a^2$ is always the **larger** denominator, and it sits under the variable of the major axis.
+(1) **To read an equation:** divide so the right side is $1$ (Foerster); the numbers under $x^2$ and $y^2$ are the squares of the $x$-radius and $y$-radius. The larger one is $a^2$. Then $c = \sqrt{a^2 - b^2}$.
+(2) **To sketch:** plot the four points $(\pm r_x, 0)$ and $(0, \pm r_y)$ and draw the oval through them (Foerster: "plot the center and $x$- and $y$-radii, sketch the ellipse"); mark the foci on the major axis $c$ from the center.
+(3) **To write an equation:** decide which axis is major from the given points, find $a$ and $b$ (using $c^2 = a^2 - b^2$ when a focus is given), and fill the matching form.
+(Replacing $x$ and $y$ by $x - h$ and $y - k$ moves the center to $(h, k)$ — Foerster; that case is Precalculus.)
+[/box]
+
+[box gold: The foci lie on the major axis — and $c$ is *subtracted*]
+$c^2 = a^2 - b^2$ for an ellipse (for a hyperbola, next lesson, it is $a^2 + b^2$). Since $c < a$, the foci are *inside* the ellipse, on the longer axis, never at the ends of it. Check: in $\dfrac{x^2}{16} + \dfrac{y^2}{49} = 1$ the larger denominator is under $y^2$, so the major axis is vertical, $a = 7$, $b = 4$, and the foci are $(0, \pm\sqrt{33})$.
+[/box]
+
+[box gray: Connections]
+Builds on GE.11.7 Equations of Circles — a circle is the ellipse with $a = b$ (both foci at the center) — and on A2.8.1's locus idea. Leads to A2.8.3 Hyperbolas Centered at the Origin (difference of distances; $c^2 = a^2 + b^2$) and A2.8.4 Solving Nonlinear Systems; planetary orbits in physics are ellipses with the Sun at one focus (Stewart).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (horizontal major axis).** Find the vertices, co-vertices, foci and axis lengths of $16x^2 + 25y^2 = 1600$, and sketch it.
+- **Divide by 1600:** $\dfrac{x^2}{100} + \dfrac{y^2}{64} = 1$.
+- **Read the radii:** $x$-radius $10$, $y$-radius $8$. The larger is under $x^2$, so the major axis is horizontal: $a = 10$, $b = 8$.
+- **Foci:** $c^2 = 100 - 64 = 36$, $c = 6$: foci $(\pm 6, 0)$.
+- **Answer:** vertices $(\pm 10, 0)$; co-vertices $(0, \pm 8)$; foci $(\pm 6, 0)$; major axis $20$, minor axis $16$.
+- **Check:** by the definition, the co-vertex $(0, 8)$ should be $a = 10$ from each focus: $\sqrt{6^2 + 8^2} = 10 \checkmark$
+
+**Example B (vertical major axis).** Sketch $9x^2 + 4y^2 = 36$ and find its foci.
+- **Divide by 36:** $\dfrac{x^2}{4} + \dfrac{y^2}{9} = 1$. Larger denominator under $y^2$: vertical major axis, $a = 3$, $b = 2$.
+- **Points:** vertices $(0, \pm 3)$; co-vertices $(\pm 2, 0)$.
+- **Foci:** $c^2 = 9 - 4 = 5$, $c = \sqrt5 \approx 2.24$: foci $(0, \pm\sqrt5)$.
+- **Check:** $(2, 0)$ satisfies $9(4) + 0 = 36 \checkmark$; the distance from $(2, 0)$ to each focus is $\sqrt{4 + 5} = 3 = a \checkmark$
+
+[graph]
+title: A)
+x: -12 to 12
+y: -10 to 10
+step: 2
+size: small
+y = 8 sqrt(1 - x^2/100)
+y = -8 sqrt(1 - x^2/100)
+point (-6, 0)
+point (6, 0)
+point (10, 0)
+point (0, 8)
+[/graph]
+
+[graph]
+title: B)
+x: -4 to 4
+y: -4 to 4
+size: small
+y = 3 sqrt(1 - x^2/4)
+y = -3 sqrt(1 - x^2/4)
+point (0, 2.236)
+point (0, -2.236)
+point (0, 3)
+point (2, 0)
+[/graph]
+
+**Example C (equation from foci and co-vertices).** Write the equation of the ellipse with foci $(0, \pm 6)$ and co-vertices $(\pm 8, 0)$.
+- **Which axis is major?** The foci are on the $y$-axis, so the major axis is vertical: form $\dfrac{x^2}{b^2} + \dfrac{y^2}{a^2} = 1$.
+- **Find $a$ and $b$:** $b = 8$ (co-vertices) and $c = 6$, so $a^2 = b^2 + c^2 = 64 + 36 = 100$.
+- **Answer:** $\dfrac{x^2}{64} + \dfrac{y^2}{100} = 1$; vertices $(0, \pm 10)$.
+- **Check:** $a = 10 > b = 8 \checkmark$; the co-vertex $(8, 0)$ is $\sqrt{64 + 36} = 10 = a$ from the focus $(0, 6) \checkmark$
+
+**Example D (equation from the definition).** An ellipse has foci $(\pm 3, 0)$ and passes through $(3, 3.2)$. Find its equation.
+- **Use $d_1 + d_2 = 2a$:** distance to $(3, 0)$ is $3.2$; distance to $(-3, 0)$ is $\sqrt{6^2 + 3.2^2} = \sqrt{36 + 10.24} = \sqrt{46.24} = 6.8$. So $2a = 3.2 + 6.8 = 10$ and $a = 5$.
+- **Find $b$:** $b^2 = a^2 - c^2 = 25 - 9 = 16$.
+- **Answer:** $\dfrac{x^2}{25} + \dfrac{y^2}{16} = 1$ (horizontal major axis, since the foci are on the $x$-axis).
+- **Check:** $\dfrac{9}{25} + \dfrac{10.24}{16} = 0.36 + 0.64 = 1 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading $a$ from the position instead of the size.** $a^2$ is the *larger* denominator wherever it sits. In $\dfrac{x^2}{4} + \dfrac{y^2}{9} = 1$, $a = 3$ goes with $y$ and the major axis is vertical.
+- **Adding to find $c$.** For an ellipse $c^2 = a^2 - b^2$; adding gives the hyperbola's relation and puts the foci outside the curve.
+- **Forgetting to take square roots.** The denominators are $a^2$ and $b^2$. $\dfrac{x^2}{100} + \dfrac{y^2}{64} = 1$ has vertices at $\pm 10$, not $\pm 100$.
+- **Dividing only one side.** $16x^2 + 25y^2 = 1600$ becomes $\dfrac{x^2}{100} + \dfrac{y^2}{64} = 1$ only after dividing *every* term by $1600$.
+- **Using $2a$ where $a$ is needed.** The major axis is $2a$ long; the vertex is $a$ from the center and the string (the constant sum) is $2a$.
+[/box]
+
+Section 4. **Practice**
+
+Give exact values; for each ellipse give the vertices, co-vertices, foci and axis lengths unless the question says otherwise.
+(a) $\dfrac{x^2}{36} + \dfrac{y^2}{11} = 1$
+(b) $\dfrac{x^2}{25} + \dfrac{y^2}{64} = 1$
+(c) Sketch $25x^2 + 4y^2 = 100$, marking the vertices, co-vertices and foci.
+(d) Write the equation of the ellipse with vertices $(\pm 13, 0)$ and foci $(\pm 5, 0)$.
+(e) Write the equation of the ellipse with foci $(0, \pm 3)$ and major axis of length $10$.
+(f) Write the equation of the ellipse centered at the origin with co-vertices $(\pm 3, 0)$ that passes through $(1.8, 4)$, and give its foci.
+(g) An ellipse has foci $(\pm 4, 0)$ and vertices $(\pm 5, 0)$. Show that $(-3, 2.4)$ is on it, first by the geometrical definition and then by the equation.
+(h) A whispering gallery has an elliptical ceiling $60$ m long and $40$ m wide. Two people standing at the foci can hear each other whisper. How far apart are they? Round to the nearest tenth of a meter.
+
+Answer Key
+
+4. (a) $a^2 = 36$ under $x^2$: horizontal, $a = 6$, $b = \sqrt{11}$, $c = \sqrt{36 - 11} = 5$. **Answer:** vertices $(\pm 6, 0)$; co-vertices $(0, \pm\sqrt{11})$; foci $(\pm 5, 0)$; major axis $12$, minor axis $2\sqrt{11}$
+  (b) $a^2 = 64$ under $y^2$: vertical, $a = 8$, $b = 5$, $c = \sqrt{64 - 25} = \sqrt{39}$. **Answer:** vertices $(0, \pm 8)$; co-vertices $(\pm 5, 0)$; foci $(0, \pm\sqrt{39})$; major axis $16$, minor axis $10$
+  (c) $\dfrac{x^2}{4} + \dfrac{y^2}{25} = 1$: vertical, $a = 5$, $b = 2$, $c = \sqrt{21} \approx 4.58$. **Answer:** vertices $(0, \pm 5)$, co-vertices $(\pm 2, 0)$, foci $(0, \pm\sqrt{21})$ (sketch below)
+  (d) Horizontal, $a = 13$, $c = 5$, $b^2 = 169 - 25 = 144$. **Answer:** $\dfrac{x^2}{169} + \dfrac{y^2}{144} = 1$
+  (e) Vertical (foci on the $y$-axis), $2a = 10$ so $a = 5$, $c = 3$, $b^2 = 25 - 9 = 16$. **Answer:** $\dfrac{x^2}{16} + \dfrac{y^2}{25} = 1$
+  (f) Co-vertices on the $x$-axis mean a vertical major axis with $b = 3$: $\dfrac{x^2}{9} + \dfrac{y^2}{a^2} = 1$. Substitute $(1.8, 4)$: $\dfrac{3.24}{9} + \dfrac{16}{a^2} = 1$, so $\dfrac{16}{a^2} = 0.64$ and $a^2 = 25$. $c^2 = 25 - 9 = 16$. **Answer:** $\dfrac{x^2}{9} + \dfrac{y^2}{25} = 1$; foci $(0, \pm 4)$
+  (g) Definition: $d_1 = \sqrt{(-3 + 4)^2 + 2.4^2} = \sqrt{1 + 5.76} = 2.6$ and $d_2 = \sqrt{(-3 - 4)^2 + 2.4^2} = \sqrt{49 + 5.76} = 7.4$; $d_1 + d_2 = 10 = 2a \checkmark$. Equation: $a = 5$, $b^2 = 25 - 16 = 9$, $\dfrac{9}{25} + \dfrac{5.76}{9} = 0.36 + 0.64 = 1 \checkmark$. **Answer:** both tests give exactly $10$ and $1$, so the point is on the ellipse
+  (h) $2a = 60$, $2b = 40$: $a = 30$, $b = 20$, $c = \sqrt{900 - 400} = \sqrt{500} = 10\sqrt5 \approx 22.36$. **Answer:** the foci are $2c \approx 44.7$ m apart
+  Sketch for (c):
+
+[graph]
+x: -6 to 6
+y: -6 to 6
+step: 2
+size: 1.4in
+y = 5 sqrt(1 - x^2/4)
+y = -5 sqrt(1 - x^2/4)
+point (0, 4.583)
+point (0, -4.583)
+point (0, 5)
+point (2, 0)
+[/graph]

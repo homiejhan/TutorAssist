@@ -1,0 +1,204 @@
+GE.15.2 — Prisms and Their Surface Area
+Geometry · Unit 15: Geometric Solids · Jacobs-Geo Ch. 15 L. 2–3 · Kiselev-II Ch. 2 Sec. 1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.15.2, map: geometry, unit: 15, title: Prisms and Their Surface Area, sources: Jacobs-Geo Ch. 15 L. 2 (pp. 628–629) Theorem 79 and its corollary; Jacobs-Geo Ch. 15 L. 3 (pp. 634–635) prism and lateral and total area; Kiselev-II Ch. 2 Sec. 1 §52–53 and §56–57 and §59 (pp. 29–36), standards: SAT S16 Area and volume; TEKS G.11C, prereqs: GE.15.1; GE.8.3; GE.8.4, next: GE.15.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **prism** has two congruent **bases** in parallel planes, joined by **lateral faces** that are parallelograms; the edges between lateral faces are the **lateral edges**. It is **right** when the lateral edges are perpendicular to the bases (then the lateral faces are rectangles) and **oblique** otherwise. An **altitude** is a segment perpendicular to both base planes; in a right prism every lateral edge is an altitude. A **regular prism** is a right prism whose bases are regular polygons (Kiselev-II §52).
+
+A **parallelepiped** is a prism whose bases are parallelograms, so all six of its faces are parallelograms (Kiselev-II §53). A **rectangular solid** has six rectangular faces (Kiselev-II: *rectangular parallelepiped*, also called a box). The lengths of the three edges that meet at a vertex are its **dimensions**, $l$, $w$ and $h$; if all three are equal it is a **cube** with edge $e$.
+
+A **diagonal** of a solid joins two vertices that are not on the same face (Jacobs: *opposite vertices*); a diagonal of one face is a **face diagonal**.
+
+The **lateral area** $L$ of a prism is the sum of the areas of its lateral faces. The **total area** $T$ (surface area) is the lateral area plus the areas of both bases (Jacobs-Geo). A **perpendicular cross section** is the cross section by a plane perpendicular to the lateral edges (Kiselev-II §59).
+[/box]
+
+[box: Key idea]
+A net (GE.15.1) turns surface area into plane area: unfold the prism, find the area of each flat piece, and add.
+(1) **Lateral area of a right prism.** Each lateral face is a rectangle whose height is the prism's height $h$ and whose width is one side of the base. Adding the widths gives the perimeter $p$ of the base (Kiselev-II §59, Corollary: *the product of the perimeter of the base and the altitude*):
+$$L = ph$$
+(2) **Total area.** Add the two congruent bases, each of area $B$:
+$$T = L + 2B$$
+(3) **Oblique prisms.** Kiselev-II §59, Theorem: *The lateral surface area of a prism is equal to the product of a lateral edge and the perimeter of a perpendicular cross section.* For a right prism the base itself is a perpendicular cross section, which gives (1).
+
+(4) **The diagonal of a rectangular solid.** The face diagonal $y$ of the base satisfies $y^2 = l^2 + w^2$. The vertical edge $h$ is perpendicular to the base, so the diagonal $x$ is the hypotenuse of a right triangle with legs $y$ and $h$: $x^2 = y^2 + h^2 = l^2 + w^2 + h^2$.
+
+Jacobs-Geo **Theorem 79**: *The length of a diagonal of a rectangular solid with dimensions $l$, $w$, and $h$ is $\sqrt{l^2 + w^2 + h^2}$.*
+
+**Corollary to Theorem 79**: *The length of a diagonal of a cube with edges of length $e$ is $e\sqrt{3}$.*
+(5) Kiselev-II §56: *In a parallelepiped, opposite faces are congruent and parallel, and all four diagonals intersect at their midpoints.* In a rectangular solid the four diagonals are also equal (§57, Corollary).
+[/box]
+
+[figure]
+size: 1.7in
+labels: off
+point P1 (0, 0) [hidden]
+point P2 (1.149, 0.964) [hidden]
+segment P1 P2 [nodots, dashed]
+point P3 (7.149, 0.964) [hidden]
+segment P3 P2 [nodots, dashed]
+point P4 (6, 0) [hidden]
+segment P4 P3 [nodots]
+segment P1 P4 [nodots]
+point P5 (0, 3) [hidden]
+point P6 (6, 3) [hidden]
+segment P5 P6 [nodots]
+point P7 (7.149, 3.964) [hidden]
+segment P6 P7 [nodots]
+point P8 (1.149, 3.964) [hidden]
+segment P7 P8 [nodots]
+segment P5 P8 [nodots]
+segment P4 P6 [nodots]
+segment P1 P5 [nodots]
+segment P3 P7 [nodots]
+segment P2 P8 [nodots, dashed]
+segment P1 P3 [nodots, dashed, gray]
+segment P1 P7 [nodots, dashed, red, thick]
+segment P3 P7 [nodots, gray]
+text (-0.35, -0.25) $A$
+text (6.3, -0.3) $B$
+text (7.599, 0.914) $C$
+text (7.499, 4.214) $G$
+text (3, -0.4) $l$
+text (7.125, 0.232) $w$
+text (6.3, 1.5) $h$
+text (3.875, 0.132) $y$
+text (3.375, 2.382) $x$
+[/figure]
+
+The diagonal $x = AG$ (red) is the hypotenuse of right triangle $ACG$, whose legs are the face diagonal $y = AC$ and the edge $CG = h$.
+
+[box gold: Perimeter for the sides, area for the ends]
+$L = ph$ multiplies the *perimeter* of the base by the height; the base *area* $B$ appears only in $T = L + 2B$, and it is counted twice — a prism has two bases.
+[/box]
+
+[box gray: Connections]
+Builds on GE.15.1 Solids, Nets, and Cross Sections, GE.8.3 Areas of Parallelograms, Trapezoids, and Kites, and GE.8.4 The Pythagorean Theorem (used twice for the diagonal).
+Leads to GE.15.3 Volumes of Prisms and Cavalieri's Principle, then to the lateral areas of pyramids (GE.15.4) and cylinders (GE.15.5), which follow the same "unfold and add" plan.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a right triangular prism).** A right prism has bases that are right triangles with legs 6 cm and 8 cm, and its height is 12 cm. Find its lateral area and total area.
+
+[solid]
+size: 1.5in
+prism base triangle 6 8 10 height 12
+label edge AB 6
+label edge BC 8
+label height 12
+[/solid]
+
+- **Third side of the base:** $\sqrt{6^2 + 8^2} = 10$ cm, so the perimeter is $p = 6 + 8 + 10 = 24$ cm.
+- **Lateral area:** $L = ph = 24 \cdot 12 = 288$ cm².
+- **Base area:** $B = \tfrac{1}{2}(6)(8) = 24$ cm².
+- **Total area:** $T = L + 2B = 288 + 2(24) = 336$ cm².
+- **Check:** add the three rectangles one at a time: $6 \cdot 12 + 8 \cdot 12 + 10 \cdot 12 = 72 + 96 + 120 = 288$ ✓.
+
+**Example B (diagonals; Theorem 79).** (i) Find the length of a diagonal of a rectangular solid with dimensions 2, 3 and 6. (ii) A cube has a diagonal 12 inches long. Find the length of its edge.
+- **(i) Theorem 79:** $\sqrt{2^2 + 3^2 + 6^2} = \sqrt{4 + 9 + 36} = \sqrt{49} = 7$.
+- **(ii) Corollary:** $e\sqrt{3} = 12$, so $e = \dfrac{12}{\sqrt{3}} = 4\sqrt{3} \approx 6.93$ in.
+- **Check:** (i) in two steps: the face diagonal of the 2-by-3 face is $\sqrt{13}$, and $\sqrt{13 + 36} = 7$ ✓. (ii) $\sqrt{3(4\sqrt{3})^2} = \sqrt{3 \cdot 48} = \sqrt{144} = 12$ ✓.
+
+**Example C (a regular hexagonal prism).** A regular hexagonal prism has base edges of 4 m and height 10 m. Find its total area.
+- **Lateral area:** $p = 6 \cdot 4 = 24$, so $L = 24 \cdot 10 = 240$ m².
+- **Base area (GE.13.2):** a regular hexagon is six equilateral triangles of side 4, each of area $\tfrac{\sqrt{3}}{4}(4)^2 = 4\sqrt{3}$, so $B = 24\sqrt{3}$ m².
+- **Total area:** $T = 240 + 2(24\sqrt{3}) = 240 + 48\sqrt{3} \approx 323.1$ m².
+- **Check:** with the apothem $a = 2\sqrt{3}$, $B = \tfrac{1}{2}ap = \tfrac{1}{2}(2\sqrt{3})(24) = 24\sqrt{3}$ ✓.
+
+**Example D (an oblique prism).** A parallelepiped leans so that its lateral edges are 10 in long, and its perpendicular cross section (shaded) is a 3 in by 4 in rectangle. Find its lateral area.
+
+[figure]
+size: 1.6in
+labels: off
+point P1 (3, 4) [hidden]
+point P2 (5.4, 2.2) [hidden]
+point P3 (6.932, 3.486) [hidden]
+point P4 (4.532, 5.286) [hidden]
+polygon P1 P2 P3 P4 [fill, orange, thin]
+point P5 (0, 0) [hidden]
+point P6 (1.532, 1.286) [hidden]
+segment P5 P6 [nodots, dashed]
+point P7 (5.282, 1.286) [hidden]
+segment P7 P6 [nodots, dashed]
+point P8 (3.75, 0) [hidden]
+segment P8 P7 [nodots]
+segment P5 P8 [nodots]
+point P9 (6, 8) [hidden]
+point P10 (9.75, 8) [hidden]
+segment P9 P10 [nodots]
+point P11 (11.282, 9.286) [hidden]
+segment P10 P11 [nodots]
+point P12 (7.532, 9.286) [hidden]
+segment P11 P12 [nodots]
+segment P9 P12 [nodots]
+segment P8 P10 [nodots]
+segment P5 P9 [nodots]
+segment P7 P11 [nodots]
+segment P6 P12 [nodots, dashed]
+text (7.7, 3.9) $10$
+[/figure]
+
+- **Kiselev-II §59:** $L = (\text{lateral edge}) \times (\text{perimeter of the perpendicular cross section}) = 10 \cdot (3 + 4 + 3 + 4) = 140$ in².
+- **Why it works:** each lateral face is a parallelogram whose base is a lateral edge (10 in) and whose height is a side of the perpendicular cross section (3 in or 4 in).
+- **Check:** face by face, $2(10 \cdot 3) + 2(10 \cdot 4) = 60 + 80 = 140$ ✓. The prism's altitude (here 8 in) would give the wrong answer — only a right prism has its lateral edge equal to its altitude.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the base area in $L$.** Lateral area is perimeter times height, $L = ph$. Writing $L = Bh$ mixes up surface area with volume (GE.15.3).
+- **Counting one base.** Total area needs both bases: $T = L + 2B$. A box with an open top is the exception — then subtract one base, and say so.
+- **Using a face diagonal for the solid's diagonal.** $\sqrt{l^2 + w^2}$ is only the diagonal of the base; the diagonal of the solid needs all three dimensions.
+- **Multiplying by the altitude of an oblique prism.** The lateral faces of an oblique prism are parallelograms: use the lateral edge and the *perpendicular* cross section, not the altitude and the base.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers, and decimals to the nearest tenth where asked.
+(a) Find the lateral area and total area of a right rectangular prism that is 8 in long, 5 in wide and 3 in high.
+(b) Find the length of a diagonal of a rectangular solid with dimensions 3, 4 and 12.
+(c) A cube has a total area of 150 cm². Find its edge and the length of its diagonal (exact and to the nearest tenth).
+(d) A right prism has bases that are right triangles with legs 5 m and 12 m, and its height is 10 m. Find its lateral area and total area.
+(e) A regular hexagonal prism has base edges of 2 ft and height 6 ft. Find its total area, exactly and to the nearest tenth.
+(f) A rectangular box has a 6 by 8 base, and its diagonal is 26 long. How tall is the box?
+(g) The lateral edges of an oblique prism are 12 cm long, and its perpendicular cross section is an equilateral triangle with sides of 5 cm. Find its lateral area.
+(h) A pup tent is a right triangular prism lying on one of its rectangular faces. Each triangular end has a 6 ft base and is 4 ft tall, with 5 ft sloping sides, and the tent is 9 ft long. How many square feet of canvas cover the two ends and the two sloping sides (there is no floor)?
+
+[figure]
+size: 1.7in
+labels: off
+point P1 (0, 0) [hidden]
+point P2 (6, 0) [hidden]
+segment P1 P2 [nodots]
+point P3 (3, 4) [hidden]
+segment P2 P3 [nodots]
+segment P1 P3 [nodots]
+point P4 (3.447, 2.893) [hidden]
+point P5 (6.447, 6.893) [hidden]
+segment P4 P5 [nodots, dashed]
+point P6 (9.447, 2.893) [hidden]
+segment P6 P5 [nodots]
+segment P4 P6 [nodots, dashed]
+segment P1 P4 [nodots, dashed]
+segment P2 P6 [nodots]
+segment P3 P5 [nodots]
+text (3, -0.45) 6 ft
+text (8.924, 1.296) 9 ft
+text (5.25, 2.15) 5 ft
+point P7 (3, 0) [hidden]
+segment P7 P3 [nodots, dashed, gray]
+text (3.25, 1.8) $4$
+[/figure]
+
+Answer Key
+
+4. (a) $p = 2(8 + 5) = 26$, so $L = ph = 26 \cdot 3 = 78$ in². $B = 8 \cdot 5 = 40$, so $T = 78 + 2(40) = 158$ in². Check: $2(8 \cdot 5 + 8 \cdot 3 + 5 \cdot 3) = 2(79) = 158$ ✓.
+  (b) $\sqrt{3^2 + 4^2 + 12^2} = \sqrt{9 + 16 + 144} = \sqrt{169} = 13$.
+  (c) $6e^2 = 150$, so $e^2 = 25$ and $e = 5$ cm. Diagonal: $e\sqrt{3} = 5\sqrt{3} \approx 8.7$ cm.
+  (d) Hypotenuse $\sqrt{5^2 + 12^2} = 13$, so $p = 5 + 12 + 13 = 30$ and $L = 30 \cdot 10 = 300$ m². $B = \tfrac{1}{2}(5)(12) = 30$, so $T = 300 + 2(30) = 360$ m².
+  (e) $L = (6 \cdot 2)(6) = 72$ ft². $B = 6 \cdot \tfrac{\sqrt{3}}{4}(2)^2 = 6\sqrt{3}$ ft². **Answer:** $T = 72 + 12\sqrt{3} \approx 92.8$ ft².
+  (f) Theorem 79: $6^2 + 8^2 + h^2 = 26^2$, so $100 + h^2 = 676$, $h^2 = 576$ and $h = 24$. Check: $\sqrt{36 + 64 + 576} = \sqrt{676} = 26$ ✓.
+  (g) Kiselev-II §59: $L = 12 \cdot (5 + 5 + 5) = 180$ cm².
+  (h) Two triangular ends: $2 \cdot \tfrac{1}{2}(6)(4) = 24$ ft². Two sloping rectangles: $2(5 \cdot 9) = 90$ ft². **Answer:** $24 + 90 = 114$ ft². Check: the whole surface is $T = (6 + 5 + 5)(9) + 24 = 168$ ft², and removing the $6 \cdot 9 = 54$ ft² floor leaves $114$ ✓.

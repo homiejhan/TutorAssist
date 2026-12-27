@@ -1,0 +1,136 @@
+A1.13.2 — Exponential Functions
+Algebra I · Unit 13: Exponential Functions · Holt-A1 §9-2 · Jacobs-EA Ch. 8 L. 7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.13.2, map: algebra-1, unit: 13, title: Exponential Functions, sources: Holt-A1 §9-2 (pp. 624–630); Jacobs-EA Ch. 8 L. 7 (pp. 376–378), standards: SAT S8 Nonlinear functions; TEKS A.9A; TEKS A.9B; TEKS A.9D, prereqs: A1.13.1; A1.4.4, next: A1.13.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **exponential function** is a function in which the independent variable appears in an exponent. It has the form $f(x) = ab^x$, where $a \ne 0$, $b > 0$ and $b \ne 1$ (Jacobs writes $y = a \cdot b^x$ and takes $a$ and $b$ both positive). The number $a$ is the **starting value** — it is $f(0)$, so $(0, a)$ is the **$y$-intercept** — and $b$ is the **constant ratio**: each time $x$ increases by $1$, the output is *multiplied* by $b$. An **asymptote** is a line that a graph gets closer and closer to as the value of a variable becomes extremely large or small (Holt's glossary); the graph of $f(x) = ab^x$ has the $x$-axis, $y = 0$, as a **horizontal asymptote**. The **domain** is the set of all inputs $x$ and the **range** is the set of all outputs $y$ (A1.4.2).
+[/box]
+
+[box: Key idea]
+In a linear function a fixed amount is *added* for every unit step in $x$; in an exponential function a fixed ratio *multiplies* the output for every unit step. That is why the terms of a geometric sequence (A1.13.1) are exponential: $a_n = a_1 r^{n-1}$ is $ab^x$ with $b = r$. To work with $f(x) = ab^x$:
+(1) **Evaluate:** substitute the value of $x$, evaluate the power $b^x$ first, then multiply by $a$. Round only at the end, to what the context allows (a whole number of animals).
+(2) **Recognize exponential data in a table:** first check that the $x$-values increase by a constant amount. Then divide each $y$-value by the one before it. If every quotient is the same number, the data are exponential and that quotient is $b$. (Constant *differences* mean linear, not exponential.)
+(3) **Graph:** choose several $x$-values (negative, zero and positive), make a table of ordered pairs, plot them, and connect them with a smooth curve. The curve never touches the $x$-axis.
+(4) **Read the key features:** the $y$-intercept is $(0, a)$ because $b^0 = 1$; the asymptote is $y = 0$; the domain is all real numbers; the range is $y > 0$ when $a > 0$ and $y < 0$ when $a < 0$. When $b > 1$ the graph of $y = ab^x$ with $a > 0$ rises from left to right (**growth**); when $0 < b < 1$ it falls (**decay**). A negative $a$ flips the graph below the $x$-axis.
+[/box]
+
+[box gold: It is $b$ to the $x$, not $x$ to the $b$]
+$y = 3x^4$ is *not* exponential — the variable is the base, so it is a polynomial. $y = 3(4)^x$ *is*: the variable is the exponent. And $b^x$ is evaluated before multiplying by $a$: $2(3)^4 = 2 \cdot 81 = 162$, not $(2 \cdot 3)^4 = 1296$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.13.1 Geometric Sequences (a constant ratio between terms) and A1.4.4 Graphing Functions (tables of ordered pairs; domain and range). Leads to A1.13.3 Exponential Growth and Decay, where $b$ is written as $1 + r$ or $1 - r$, and to A1.13.4 Linear, Quadratic, and Exponential Models, which chooses between the three kinds of function from a table.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (evaluating).** (i) The function $f(x) = 4(3)^x$ models the number of bacteria, in thousands, in a dish after $x$ hours. How many bacteria are there after $5$ hours? (ii) The function $g(x) = 2400(0.95)^x$ models the number of trout in a lake $x$ years from now. How many trout will there be in $8$ years?
+- **(i) Substitute $x = 5$:** $f(5) = 4(3)^5$.
+- **Evaluate the power, then multiply:** $3^5 = 243$, so $f(5) = 4 \cdot 243 = 972$ — about $972{,}000$ bacteria.
+- **(ii) Substitute $x = 8$:** $g(8) = 2400(0.95)^8 \approx 2400(0.6634) \approx 1592.2$.
+- **Round to the context:** there can only be a whole number of trout: about $1592$ trout.
+- **Check:** (i) $f(0) = 4$, and multiplying by $3$ five times gives $4 \to 12 \to 36 \to 108 \to 324 \to 972$ ✓. (ii) since $0.95 < 1$ the population should shrink, and $1592 < 2400$ ✓.
+
+**Example B (recognizing exponential data).** Tell whether each set of ordered pairs satisfies an exponential function. Explain.
+
+| $x$ | $-1$ | $0$ | $1$ | $2$ |
+| $y$ | $2.5$ | $5$ | $10$ | $20$ |
+
+- **$x$-values:** they increase by $1$ each time ✓.
+- **Ratios of successive $y$-values:** $\dfrac{5}{2.5} = 2$, $\dfrac{10}{5} = 2$, $\dfrac{20}{10} = 2$. As $x$ increases by a constant amount, $y$ is multiplied by a constant amount, so these pairs **do** satisfy an exponential function: $y = 5(2)^x$ (the value at $x = 0$ is $a = 5$).
+
+| $x$ | $0$ | $2$ | $4$ | $6$ |
+| $y$ | $1$ | $5$ | $9$ | $13$ |
+
+- **$x$-values:** they increase by $2$ each time ✓.
+- **Ratios:** $\dfrac{5}{1} = 5$, $\dfrac{9}{5} = 1.8$, $\dfrac{13}{9} \approx 1.44$ — not constant. These pairs do **not** satisfy an exponential function. (The *differences* $4, 4, 4$ are constant: the data are linear.)
+- **Check:** $y = 5(2)^x$ at $x = -1$ gives $5 \cdot \tfrac{1}{2} = 2.5$ ✓ and at $x = 2$ gives $5 \cdot 4 = 20$ ✓.
+
+**Example C (graphing $y = ab^x$: $a > 0$ with $b > 1$, and $a < 0$ with $0 < b < 1$).** Graph $y = 2(3)^x$ and $y = -2(0.5)^x$. Give the $y$-intercept, asymptote, domain and range of each.
+- **Make a table** with negative, zero and positive $x$-values for each function:
+
+| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |
+| $y = 2(3)^x$ | $\frac{2}{9}$ | $\frac{2}{3}$ | $2$ | $6$ | $18$ |
+| $y = -2(0.5)^x$ | $-8$ | $-4$ | $-2$ | $-1$ | $-0.5$ |
+
+- **Plot the points and connect them with a smooth curve:**
+
+[graph]
+size: 1.5in
+title: $y = 2(3)^x$
+x: -3 to 3
+y: 0 to 20
+ystep: 4
+y = 2(3)^x
+points (-2, 0.2222) (-1, 0.6667) (0, 2) (1, 6) (2, 18)
+[/graph]
+
+[graph]
+size: 1.5in
+title: $y = -2(0.5)^x$
+x: -3 to 3
+y: -10 to 2
+ystep: 2
+y = -2(0.5)^x
+points (-2, -8) (-1, -4) (0, -2) (1, -1) (2, -0.5)
+[/graph]
+
+- **Features of $y = 2(3)^x$:** the $y$-intercept is $(0, 2)$ — the value of $a$. Going left, the $y$-values $\tfrac{2}{3}, \tfrac{2}{9}, \tfrac{2}{27}, \ldots$ get closer and closer to $0$ without reaching it, so the asymptote is $y = 0$. Any real number can be an exponent, so the domain is all real numbers; every output is positive, so the range is $y > 0$. Since $b = 3 > 1$, the graph rises from left to right.
+- **Features of $y = -2(0.5)^x$:** the $y$-intercept is $(0, -2)$. Because $a < 0$ every output is negative, so the range is $y < 0$; the curve approaches the asymptote $y = 0$ from below as $x$ grows. The domain is still all real numbers. With $0 < b < 1$ the outputs shrink in size as $x$ increases.
+- **Check:** each step right multiplies $y$ by $b$: $2 \to 6 \to 18$ ✓ and $-2 \to -1 \to -0.5$ ✓; both rules give $a$ at $x = 0$ ✓. The negative sign in the second function stays because $a$ is negative, not the base.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Multiplying $a$ and $b$ before raising to the power.** $f(2) = 5(3)^2 = 5 \cdot 9 = 45$, not $15^2 = 225$. Exponents come before multiplication in the order of operations.
+- **Reading a negative sign as part of the base.** In $y = -2(0.5)^x$ the base is $0.5$ and $a = -2$: $-2(0.5)^2 = -0.5$. Only a base in parentheses, like $(-2)^x$, is negative — and a negative base is not allowed ($b > 0$).
+- **Testing ratios when the $x$-values are not evenly spaced.** For $(0, 3)$, $(1, 6)$, $(3, 24)$ the ratios $2$ and $4$ are *not* evidence against an exponential function — $x$ jumped by $2$ in the last step (and $y = 3(2)^x$ fits). Check the $x$-spacing first, as Holt's table does.
+- **Letting the graph touch or cross the $x$-axis.** $ab^x$ is never $0$: the curve flattens toward $y = 0$ but never reaches it. A sketch that hits the axis is wrong.
+- **Writing the range as all real numbers.** The domain is all real numbers; the range is only $y > 0$ (or $y < 0$ when $a < 0$).
+[/box]
+
+Section 4. **Practice**
+
+Show a table of values for every graph, and state the features asked for.
+(a) For $f(x) = 5(2)^x$, find $f(6)$ and $f(-2)$.
+(b) The function $m(x) = 900(0.8)^x$ gives the mass in grams of a substance left after $x$ hours. How much is left after $4$ hours? Round to the nearest tenth of a gram.
+(c) Tell whether the ordered pairs $\{(-1, 0.5), (0, 1.5), (1, 4.5), (2, 13.5)\}$ satisfy an exponential function. Explain.
+(d) Tell whether each set of ordered pairs satisfies an exponential function. Explain. (i) $\{(0, 3), (1, 5), (2, 7), (3, 9)\}$ $\;$ (ii) $\{(-2, 32), (0, 8), (2, 2), (4, 0.5)\}$
+(e) Graph $y = 6(2)^x$. Give its $y$-intercept, its asymptote, its domain and its range.
+(f) Graph $y = 8\left(\dfrac{1}{2}\right)^x$. Is the function increasing or decreasing? Give its $y$-intercept and range.
+(g) Without graphing, tell whether the graph of each function rises or falls from left to right, and give its $y$-intercept and its range. (i) $y = 0.5(4)^x$ $\;$ (ii) $y = 7(0.3)^x$ $\;$ (iii) $y = -2(5)^x$
+(h) A store's unclaimed-prize coupon is worth $c(x) = 25(1.2)^x$ dollars after $x$ weeks of going unclaimed. (i) What is the coupon worth at the start? (ii) What is it worth after $3$ weeks? (iii) What do the numbers $25$ and $1.2$ mean in this situation?
+
+Answer Key
+
+4. (a) $f(6) = 5(2)^6 = 5 \cdot 64 = 320$. $f(-2) = 5(2)^{-2} = 5 \cdot \dfrac{1}{4} = \dfrac{5}{4} = 1.25$.
+  (b) $m(4) = 900(0.8)^4 = 900(0.4096) = 368.64$. **Answer:** about $368.6$ g. Check: $900 \to 720 \to 576 \to 460.8 \to 368.64$ ✓.
+  (c) The $x$-values increase by $1$. Ratios: $\dfrac{1.5}{0.5} = 3$, $\dfrac{4.5}{1.5} = 3$, $\dfrac{13.5}{4.5} = 3$ — constant, so yes, the pairs satisfy an exponential function ($y = 1.5(3)^x$).
+  (d) (i) The $x$-values increase by $1$; ratios $\dfrac{5}{3}$, $\dfrac{7}{5}$, $\dfrac{9}{7}$ are not constant, so no. (The differences are a constant $2$: the function is linear.) (ii) The $x$-values increase by $2$ each time; ratios $\dfrac{8}{32} = \dfrac{2}{8} = \dfrac{0.5}{2} = \dfrac{1}{4}$ are constant, so yes.
+  (e) Table: $x = -2, -1, 0, 1, 2$ gives $y = 1.5, 3, 6, 12, 24$. $y$-intercept $(0, 6)$; asymptote $y = 0$; domain all real numbers; range $y > 0$. Check: $6(2)^0 = 6$ ✓, and each step right doubles $y$ ✓.
+
+[graph]
+size: 1.4in
+x: -3 to 3
+y: 0 to 26
+ystep: 4
+y = 6(2)^x
+points (-2, 1.5) (-1, 3) (0, 6) (1, 12) (2, 24)
+[/graph]
+
+  (f) Table: $x = -1, 0, 1, 2, 3$ gives $y = 16, 8, 4, 2, 1$. Since $0 < b < 1$ the function is decreasing (the graph falls from left to right). $y$-intercept $(0, 8)$; range $y > 0$. Check: each step right halves $y$: $8 \to 4 \to 2 \to 1$ ✓.
+
+[graph]
+size: 1.4in
+x: -2 to 4
+y: 0 to 18
+ystep: 2
+y = 8(1/2)^x
+points (-1, 16) (0, 8) (1, 4) (2, 2) (3, 1)
+[/graph]
+
+  (g) (i) $a = 0.5 > 0$ and $b = 4 > 1$: rises; $y$-intercept $(0, 0.5)$; range $y > 0$. (ii) $a = 7 > 0$ and $b = 0.3 < 1$: falls; $y$-intercept $(0, 7)$; range $y > 0$. (iii) $a = -2 < 0$ and $b = 5 > 1$: the outputs are negative and get larger in size, so the graph falls; $y$-intercept $(0, -2)$; range $y < 0$. Check (iii): $-2(5)^1 = -10 < -2$ ✓.
+  (h) (i) $c(0) = 25(1.2)^0 = 25$: \$25. (ii) $c(3) = 25(1.2)^3 = 25(1.728) = 43.2$: \$43.20. (iii) $25$ is the starting value, the coupon's worth before any week passes; $1.2$ is the constant ratio — each unclaimed week multiplies the value by $1.2$, a $20\%$ increase. Check: $25 \to 30 \to 36 \to 43.20$ ✓.

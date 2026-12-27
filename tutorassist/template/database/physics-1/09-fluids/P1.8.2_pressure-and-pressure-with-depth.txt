@@ -1,0 +1,155 @@
+P1.8.2 — Pressure and Pressure with Depth
+AP Physics 1 · Unit 9: Fluids · no textbook uploaded (College Board CED 8.2)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.8.2, map: physics-1, unit: 9, title: Pressure and Pressure with Depth, sources: none uploaded; CED 8.2, standards: CED 8.2, prereqs: P1.8.1; P1.2.4, next: P1.8.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Pressure** is the perpendicular force per unit area on a surface: $P = F_\perp/A$. It is a scalar — a fluid at rest pushes perpendicular to every surface it touches, and at any one point it pushes equally in all directions.
+The SI unit of pressure is the **pascal**: $1 \text{ Pa} = 1 \text{ N/m}^2$.
+**Atmospheric pressure** $P_0$ is the pressure of the air at Earth's surface, about $1.0 \times 10^5$ Pa ($1$ atmosphere, more precisely $1.01 \times 10^5$ Pa).
+The **depth** $h$ of a point is how far it is below the fluid's surface.
+**Absolute pressure** $P$ is the total pressure at a point. **Gauge pressure** is the amount by which it exceeds atmospheric pressure: $P_{\text{gauge}} = P - P_0$. Tire gauges and blood-pressure cuffs read gauge pressure.
+A fluid is **enclosed** when it is sealed in a container, as in a hydraulic system of pipes and **pistons** (movable plugs that fit the pipe).
+[/box]
+
+[box: Key idea]
+**Force spread over area.** The same force on a smaller area makes a greater pressure, $P = F_\perp/A$ — that is why a knife edge cuts and snowshoes don't sink.
+
+**Pressure grows with depth.** Take as the system a column of fluid with top area $A$ at the surface and bottom at depth $h$ (picture below). Three vertical forces act on it: the air pushes down on the top with $P_0A$; gravity pulls down with $F_g = mg = (\rho A h)g$; the fluid underneath pushes up on the bottom with $PA$. The side forces cancel. The column is at rest, so by Newton's first law (P1.2.4) $\Sigma F_y = 0$:
+$$PA = P_0A + \rho A h g \quad\Longrightarrow\quad P = P_0 + \rho g h \qquad\qquad P_{\text{gauge}} = \rho g h$$
+
+The pressure depends only on depth (for a given fluid): it does not depend on the shape of the container, and all points at the same depth in a connected fluid at rest have the same pressure.
+
+**Pascal's principle.** A change in pressure applied to an enclosed fluid is transmitted undiminished to every part of the fluid and to the walls of its container. In a **hydraulic lift**, a small force $F_1$ on a small piston of area $A_1$ raises the pressure everywhere by $F_1/A_1$, so the large piston of area $A_2$ receives
+$$\frac{F_1}{A_1} = \frac{F_2}{A_2} \qquad\Longrightarrow\qquad F_2 = F_1\,\frac{A_2}{A_1}$$
+
+The fluid is incompressible, so the volume pushed out of one cylinder enters the other: $A_1 d_1 = A_2 d_2$. The small piston moves farther; the work in, $F_1d_1$, equals the work out, $F_2d_2$.
+[/box]
+
+[diagram]
+size: small
+fluid tank width 3 height 3 level 2.6
+block C in fluid depth 0 [width 0.9 height 1.4] [nolabel]
+force on C down length 0.8 label $P_0A$ [push]
+force on C down length 0.5 label $F_g$
+force on C up length 0.9 label $PA$ [push]
+segment (2.6, 2.6) to (2.6, 1.2) [dashed]
+text (2.8, 1.9) $h$
+[/diagram]
+
+[figure]
+size: medium
+labels: off
+polygon A(0,0) B(6,0) C(6,3) D(5,3) E(5,0.8) F(1,0.8) G(1,2) H(0,2) [blue, fill, nodots]
+polygon P1(0,2) P2(1,2) P3(1,2.25) P4(0,2.25) [gray, fill, nodots]
+polygon Q1(5,3) Q2(6,3) Q3(6,3.25) Q4(5,3.25) [gray, fill, nodots]
+vector (0.5, 3.3) to (0.5, 2.3)
+vector (5.5, 3.3) to (5.5, 4.3)
+text (0.9, 3.0) $F_1$
+text (5.95, 3.9) $F_2$
+text (0.5, 1.4) $A_1$
+text (5.5, 2.0) $A_2$
+[/figure]
+
+[box gold: Absolute or gauge?]
+$P = P_0 + \rho g h$ is the **absolute** pressure; $\rho g h$ alone is the **gauge** pressure. Ten meters of water adds about $1$ atm ($\rho g h = 9.8 \times 10^4$ Pa), so $10$ m down in a lake the absolute pressure is about $2$ atm but the gauge pressure is about $1$ atm. Read the question for which one it wants.
+[/box]
+
+[box gray: Connections]
+Builds on P1.8.1 Density and the Ideal Fluid (constant $\rho$) and P1.2.4 Newton's First Law and Equilibrium ($\Sigma F = 0$ for the fluid column).
+Leads to P1.8.3 Buoyancy and Archimedes' Principle, where the pressure difference between the bottom and top of an object is the buoyant force, and P1.8.5 Bernoulli's Equation, where $P$ and $\rho g y$ return as energy per volume.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (pressure from a force).** A $60$ kg person stands on flat shoes with a total contact area of $0.040$ m². Find the pressure on the floor. Then find the pressure if, for a moment, all of the weight rests on one shoe heel of area $1.0$ cm².
+- **Force:** the perpendicular force is the weight, $F = mg = (60)(9.8) = 588$ N.
+- **Flat shoes:** $P = F/A = 588/0.040 = 1.47 \times 10^4$ Pa.
+- **One heel:** $A = 1.0 \text{ cm}^2 = 1.0 \times 10^{-4}$ m², so $P = 588/(1.0 \times 10^{-4}) = 5.88 \times 10^6$ Pa — about $60$ atmospheres.
+- **Check:** the area is $0.040/(1.0 \times 10^{-4}) = 400$ times smaller, and $400 \times 1.47 \times 10^4 = 5.88 \times 10^6$ Pa ✓.
+
+**Example B (pressure at depth).** Find the gauge pressure and the absolute pressure $12$ m below the surface of a freshwater lake.
+- **Gauge pressure:** $P_{\text{gauge}} = \rho g h = (1000)(9.8)(12) = 1.18 \times 10^5$ Pa.
+- **Absolute pressure:** $P = P_0 + \rho g h = 1.0 \times 10^5 + 1.18 \times 10^5 = 2.18 \times 10^5$ Pa, about $2.2$ atm.
+- **Check:** units (kg/m³)(m/s²)(m) $=$ (kg·m/s²)/m² $=$ N/m² ✓; and "$10$ m of water ≈ $1$ atm" predicts $1.2$ atm of gauge pressure ✓.
+
+**Example C (a hydraulic lift).** In a garage lift the small piston has radius $2.0$ cm and the large piston radius $20$ cm, at the same height. A car and the large piston together weigh $1.2 \times 10^4$ N. What force on the small piston holds them up? How far must the small piston move to raise the car $0.10$ m?
+- **Area ratio:** $A_2/A_1 = \pi(20)^2/\pi(2.0)^2 = (20/2.0)^2 = 100$.
+- **Force:** $F_1 = F_2\,(A_1/A_2) = 1.2 \times 10^4/100 = 120$ N.
+- **Distance:** $A_1 d_1 = A_2 d_2$ gives $d_1 = d_2 (A_2/A_1) = (0.10)(100) = 10$ m (in practice, many short pumping strokes).
+- **Check:** work in $= (120)(10) = 1200$ J and work out $= (1.2 \times 10^4)(0.10) = 1200$ J ✓ — the lift multiplies force, not energy.
+- **Free-body diagram** of the car and large piston (the system): gravity down and the fluid's upward force $PA_2$, equal in size while the car is held still.
+
+[diagram]
+fbd: on
+size: small
+ground
+block A on ground at x = 3
+force on A up length 1.2 label $PA_2$
+force on A down length 1.2 label $F_g = 1.2 \times 10^4$ N
+[/diagram]
+
+**Example D (layers of liquid).** A container holds $0.20$ m of oil ($\rho = 800$ kg/m³) floating on $0.30$ m of water. Find the gauge pressure at the oil–water boundary and at the bottom.
+- **Through the oil:** $P_{\text{gauge}} = (800)(9.8)(0.20) = 1568$ Pa $\approx 1.57 \times 10^3$ Pa at the boundary.
+- **Add the water layer:** each layer adds its own $\rho g h$: $1568 + (1000)(9.8)(0.30) = 1568 + 2940 = 4508$ Pa $\approx 4.51 \times 10^3$ Pa at the bottom.
+- **Check:** the answer lies between the values for $0.50$ m of pure oil ($3920$ Pa) and $0.50$ m of pure water ($4900$ Pa) ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Forgetting the atmosphere — or adding it twice.** $P_0 + \rho g h$ is absolute; $\rho g h$ is gauge. Decide which one the question asks for before you add.
+- **Thinking a wider container means more pressure.** Pressure at the bottom depends only on depth, not on how much fluid there is or the container's shape. (The *force* on a larger bottom is larger, because $F = PA$.)
+- **Using the wrong area units.** $1$ cm² $= 10^{-4}$ m², not $10^{-2}$ m².
+- **Comparing radii instead of areas.** In a hydraulic lift the force ratio is $A_2/A_1 = (r_2/r_1)^2$: ten times the radius is a hundred times the force.
+- **"The lift gives free energy."** The output force is larger, but the large piston moves a proportionally smaller distance; work in equals work out.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8$ m/s², $P_0 = 1.0 \times 10^5$ Pa, $\rho_{\text{water}} = 1000$ kg/m³ and $\rho_{\text{seawater}} = 1025$ kg/m³.
+(a) A $1500$ kg car rests on four tires, each touching the road over $0.020$ m². Find the pressure the tires exert on the road.
+(b) Find the gauge pressure and the absolute pressure $25$ m below the surface of the ocean.
+(c) At what depth in fresh water is the absolute pressure $3.0 \times 10^5$ Pa?
+(d) A tank holds a $0.15$ m layer of oil ($\rho = 900$ kg/m³) on top of $0.40$ m of water. Find the gauge pressure at the oil–water boundary and at the bottom of the tank.
+(e) A submarine's hatch has an area of $0.50$ m² and is $50$ m below the ocean surface. The air inside the submarine is at $1.0 \times 10^5$ Pa. Find the net force that the water and the inside air together exert on the hatch.
+(f) A hydraulic lift has a small piston of area $5.0$ cm² and a large piston of area $250$ cm², at the same height. **(i)** What force on the small piston holds up a $900$ kg load on the large piston? **(ii)** To raise the load $4.0$ cm, how far must the small piston be pushed? **(iii)** Draw a free-body diagram of the load (with the large piston) while it is held at rest.
+(g) **(i)** If a diver goes from $15$ m to $30$ m deep in a lake, by what factor does the gauge pressure change? Does the absolute pressure change by the same factor? **(ii)** If the large piston in (f) were replaced by one with three times the diameter, by what factor would the output force change for the same input force?
+(h) Open container X is a wide tank filled with water to a depth of $0.30$ m. Open container Y is a narrow tube filled with water to a depth of $0.50$ m; it holds far less water than X. A student claims the water presses harder on the bottom of X because X holds more water. Do you agree? Justify your answer.
+
+[figure]
+size: medium
+labels: off
+polygon A(0,0) B(3,0) C(3,1.2) D(0,1.2) [blue, fill, nodots]
+polygon E(4.4,0) F(5,0) G(5,2) H(4.4,2) [blue, fill, nodots]
+segment (0, 1.2) to (0, 2.6) [nodots]
+segment (3, 1.2) to (3, 2.6) [nodots]
+segment (4.4, 2) to (4.4, 2.6) [nodots]
+segment (5, 2) to (5, 2.6) [nodots]
+segment (-0.4, 0) to (-0.4, 1.2) [dashed, nodots]
+text (-1.1, 0.6) $0.30$ m
+segment (5.4, 0) to (5.4, 2) [dashed, nodots]
+text (6.1, 1) $0.50$ m
+text (1.5, -0.35) X
+text (4.7, -0.35) Y
+[/figure]
+
+Answer Key
+
+4. (a) $F = mg = (1500)(9.8) = 14{,}700$ N, spread over $4(0.020) = 0.080$ m². **Answer:** $P = 14{,}700/0.080 = 1.84 \times 10^5$ Pa.
+  (b) $P_{\text{gauge}} = \rho g h = (1025)(9.8)(25) = 2.51 \times 10^5$ Pa; $P = 1.0 \times 10^5 + 2.51 \times 10^5 = 3.51 \times 10^5$ Pa.
+  (c) $\rho g h = P - P_0 = 3.0 \times 10^5 - 1.0 \times 10^5 = 2.0 \times 10^5$ Pa, so $h = 2.0 \times 10^5/(1000 \cdot 9.8) = 20.4$ m.
+  (d) Boundary: $(900)(9.8)(0.15) = 1323$ Pa $\approx 1.32 \times 10^3$ Pa. Bottom: $1323 + (1000)(9.8)(0.40) = 1323 + 3920 = 5243$ Pa $\approx 5.24 \times 10^3$ Pa.
+  (e) Outside, the water pushes in with $P_0 + \rho g h$; inside, the air pushes out with $P_0$. The net pressure is $\rho g h = (1025)(9.8)(50) = 5.02 \times 10^5$ Pa. **Answer:** $F_{\text{net}} = (5.02 \times 10^5)(0.50) = 2.51 \times 10^5$ N, inward.
+  (f) (i) $F_2 = mg = (900)(9.8) = 8820$ N; $F_1 = F_2(A_1/A_2) = 8820(5.0/250) = 176$ N. (ii) $d_1 = d_2(A_2/A_1) = (4.0 \text{ cm})(50) = 200$ cm $= 2.0$ m. (iii) Two forces, equal in size: the fluid's upward force $PA_2 = 8820$ N and gravity $F_g = 8820$ N down.
+[diagram]
+fbd: on
+size: small
+ground
+block A on ground at x = 3
+force on A up length 1.2 label $PA_2 = 8820$ N
+force on A down length 1.2 label $F_g = 8820$ N
+[/diagram]
+  (g) (i) $P_{\text{gauge}} = \rho g h \propto h$: it **doubles** (from $1.47 \times 10^5$ to $2.94 \times 10^5$ Pa). The absolute pressure goes from $2.47 \times 10^5$ to $3.94 \times 10^5$ Pa — only about $1.6$ times, because the $P_0$ part does not change. (ii) Area $\propto$ diameter², so $A_2$ is $9$ times larger and $F_2 = F_1 A_2/A_1$ becomes **9 times** larger.
+  (h) Disagree. **Claim:** the water presses harder on the bottom of Y. **Evidence:** the gauge pressure on a bottom is $\rho g h$, which depends only on the fluid's density and the depth: for X, $(1000)(9.8)(0.30) = 2.94 \times 10^3$ Pa; for Y, $(1000)(9.8)(0.50) = 4.90 \times 10^3$ Pa (absolute: $1.03 \times 10^5$ Pa and $1.05 \times 10^5$ Pa). **Reasoning:** each square meter of a bottom holds up only the column of water directly above it (plus the air above that), so the deeper column presses harder, however much water there is beside it. Only the *force* on the bottom, $F = PA$, can be larger for X, because its bottom has a much larger area.

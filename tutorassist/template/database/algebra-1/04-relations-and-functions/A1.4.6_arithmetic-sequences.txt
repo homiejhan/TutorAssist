@@ -1,0 +1,88 @@
+A1.4.6 — Arithmetic Sequences
+Algebra I · Unit 4: Relations and Functions · Holt-A1 §3-6 · Holt-A1 Ch. 9 Extension
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.4.6, map: algebra-1, unit: 4, title: Arithmetic Sequences, sources: Holt-A1 §3-6 (pp. 206–209); Holt-A1 Ch. 9 Extension Patterns and Recursion (p. 644), standards: TEKS A.12C; TEKS A.12D, prereqs: A1.4.3, next: A1.5.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **sequence** is a list of numbers that may form a pattern; each number in the list is a **term**. Terms are named by position with a subscript: $a_1$ is the first term, $a_2$ the second, and $a_n$ (read "$a$ sub $n$") is the **$n$th term**, where $n$ is any positive integer. The three dots at the end of a list, $5, 8, 11, 14, \ldots$, are an **ellipsis**, read "and so on." When the terms of a sequence differ by the same nonzero number $d$, the sequence is an **arithmetic sequence** and $d$ is its **common difference**. A rule that gives each term from the term before it — "add $d$ to the previous term," $a_n = a_{n-1} + d$ — is a **recursive rule** (Holt's Ch. 9 Extension calls a pattern defined from previous terms *recursive*; other books say *recursive formula*). A rule that gives any term directly from its position $n$, $a_n = a_1 + (n - 1)d$, is an **explicit rule** (Holt: "the rule for the $n$th term").
+[/box]
+
+[box: Key idea]
+An arithmetic sequence climbs (or falls) by the same step every time, so once you know the first term and the step, you know every term. A sequence is a function whose input is the position $n$ and whose output is the term — which is why it sits in this unit.
+(1) **Test for arithmetic:** subtract each term from the one after it. If every difference is the same number $d$, the sequence is arithmetic with common difference $d$; if the differences change, it is not.
+(2) **Extend:** add $d$ to the last term, again and again.
+(3) **Recursive rule:** state the first term and the step: $a_1 = \text{(first term)}$, $a_n = a_{n-1} + d$. It needs the previous term, so it is good for the *next* term and slow for the 50th.
+(4) **Explicit rule:** the 2nd term is $a_1$ plus one $d$, the 3rd is $a_1$ plus two $d$'s, and the $n$th term is $a_1$ plus $(n - 1)$ $d$'s:
+$$a_n = a_1 + (n - 1)d$$
+(5) **Find a term:** substitute $n$ into the explicit rule and simplify. To find *which* term has a given value, set $a_n$ equal to that value and solve for $n$.
+[/box]
+
+[box gold: It is $(n - 1)$, not $n$]
+The first term already has zero steps added, so the $n$th term has only $n - 1$ steps: $a_{22} = a_1 + 21d$, not $a_1 + 22d$. Check the rule on $n = 1$ — it must give back $a_1$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.4.3 Writing Functions (a rule in terms of the input $n$). Leads to A1.5.1 Identifying Linear Functions — the points $(n, a_n)$ of an arithmetic sequence lie on a line whose slope is $d$ — and, in Unit 13, to A1.13.1 Geometric Sequences, where terms are multiplied instead of added.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (is it arithmetic? extend it).** Determine whether each sequence appears to be arithmetic. If so, find the common difference and the next three terms. (i) $7, 3, -1, -5, \ldots$ (ii) $2, 6, 18, 54, \ldots$
+- **(i) Find the differences:** $3 - 7 = -4$, $-1 - 3 = -4$, $-5 - (-1) = -4$. Every difference is $-4$, so the sequence appears arithmetic with $d = -4$.
+- **(i) Extend by adding $d$:** $-5 + (-4) = -9$, then $-13$, then $-17$. Next three terms: $-9, -13, -17$.
+- **(ii) Find the differences:** $6 - 2 = 4$, $18 - 6 = 12$, $54 - 18 = 36$. The differences are not the same, so this is **not** an arithmetic sequence (each term is 3 *times* the one before — a geometric sequence, Unit 13).
+- **Check:** in (i) the differences $-9 - (-5)$, $-13 - (-9)$ and $-17 - (-13)$ are all $-4$ ✓.
+
+**Example B (both rules, and a far-off term).** For the sequence $4, 11, 18, 25, \ldots$, write a recursive rule and an explicit rule, then find the 30th term.
+- **Common difference:** $11 - 4 = 7$, $18 - 11 = 7$, $25 - 18 = 7$, so $d = 7$ and $a_1 = 4$.
+- **Recursive rule:** $a_1 = 4$ and $a_n = a_{n-1} + 7$ — "start at 4, add 7 each time."
+- **Explicit rule:** $a_n = a_1 + (n - 1)d = 4 + (n - 1)7$. Simplified: $4 + 7n - 7 = 7n - 3$, so $a_n = 7n - 3$.
+- **The 30th term:** $a_{30} = 7(30) - 3 = 210 - 3 = 207$. (From the unsimplified rule: $4 + 29 \cdot 7 = 4 + 203 = 207$, the same.)
+- **Check:** the rule must reproduce the given terms: $a_1 = 7 - 3 = 4$ ✓, $a_4 = 28 - 3 = 25$ ✓.
+
+**Example C (an application).** A theater has 26 seats in its first row, and each row has 3 more seats than the row in front of it. How many seats are in row 15?
+- **Recognize the sequence:** the row sizes $26, 29, 32, \ldots$ are arithmetic with $a_1 = 26$ and $d = 3$; row 15 is the 15th term.
+- **Explicit rule and substitute:** $a_{15} = 26 + (15 - 1)3 = 26 + 14 \cdot 3 = 26 + 42 = 68$.
+- **Answer:** row 15 has 68 seats.
+- **Check:** from row 1 to row 15 there are 14 steps of 3 seats, $14 \times 3 = 42$ extra seats, and $26 + 42 = 68$ ✓.
+
+**Example D (which term is it?).** Which term of the sequence $3, 8, 13, 18, \ldots$ is 98?
+- **Write the explicit rule:** $d = 5$, $a_1 = 3$, so $a_n = 3 + (n - 1)5$.
+- **Set it equal to 98 and solve for $n$:** $3 + (n - 1)5 = 98$, so $(n - 1)5 = 95$, $n - 1 = 19$, $n = 20$.
+- **Answer:** 98 is the 20th term.
+- **Check:** $a_{20} = 3 + 19 \cdot 5 = 3 + 95 = 98$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using $n$ instead of $n - 1$.** $a_{22} = a_1 + 21d$. Test any rule with $n = 1$: it has to return the first term.
+- **Subtracting in the wrong order.** $d$ is *later term minus earlier term*: for $7, 3, -1, \ldots$ it is $3 - 7 = -4$, not $+4$. A falling sequence has a negative $d$.
+- **Checking only one difference.** $1, 4, 9, 16$ has differences $3, 5, 7$ — it only looks arithmetic if you stop after the first gap. Check every gap you are given.
+- **Leaving $a_1$ out of a recursive rule.** "$a_n = a_{n-1} + 7$" alone describes every sequence with step 7; the rule needs its starting value, $a_1 = 4$.
+- **Reaching for the recursive rule to find a far term.** To get $a_{30}$ recursively you would compute 29 terms first. Use the explicit rule.
+[/box]
+
+Section 4. **Practice**
+
+Write every common difference with its sign, and simplify explicit rules.
+(a) Determine whether $15, 9, 3, -3, \ldots$ appears to be arithmetic. If so, find the common difference and the next three terms.
+(b) Determine whether $2, 5, 10, 17, \ldots$ appears to be arithmetic. If so, find the common difference and the next three terms.
+(c) Determine whether $1.5, 2.25, 3, 3.75, \ldots$ appears to be arithmetic. If so, find the common difference and the next three terms.
+(d) Write a recursive rule and an explicit rule for $9, 14, 19, 24, \ldots$
+(e) Find the 40th term of $6, 2, -2, -6, \ldots$
+(f) Find the 18th term of the arithmetic sequence with $a_1 = 3.5$ and $d = 1.5$.
+(g) A savings jar holds \$12 at the end of week 1, and \$7 is added every week. How much is in the jar at the end of week 26?
+(h) Which term of the sequence $5, 13, 21, 29, \ldots$ is 293?
+
+Answer Key
+
+4. (a) Differences: $9 - 15 = -6$, $3 - 9 = -6$, $-3 - 3 = -6$. Arithmetic with $d = -6$; next three terms $-9, -15, -21$.
+  (b) Differences: $5 - 2 = 3$, $10 - 5 = 5$, $17 - 10 = 7$ — not constant. **Not arithmetic.**
+  (c) Differences: $2.25 - 1.5 = 0.75$, $3 - 2.25 = 0.75$, $3.75 - 3 = 0.75$. Arithmetic with $d = 0.75$; next three terms $4.5, 5.25, 6$.
+  (d) $d = 14 - 9 = 5$, $a_1 = 9$. Recursive: $a_1 = 9$, $a_n = a_{n-1} + 5$. Explicit: $a_n = 9 + (n - 1)5 = 5n + 4$. Check: $a_4 = 5(4) + 4 = 24$ ✓.
+  (e) $d = 2 - 6 = -4$, $a_1 = 6$: $a_{40} = 6 + (40 - 1)(-4) = 6 + 39(-4) = 6 - 156 = -150$. **Answer:** $-150$.
+  (f) $a_{18} = 3.5 + (18 - 1)(1.5) = 3.5 + 17(1.5) = 3.5 + 25.5 = 29$. **Answer:** $29$.
+  (g) $a_1 = 12$, $d = 7$, $n = 26$: $a_{26} = 12 + (26 - 1)7 = 12 + 175 = 187$. **Answer:** \$187. Check: 25 weekly additions of \$7 is \$175, plus the first \$12 ✓.
+  (h) $d = 8$, $a_1 = 5$: $5 + (n - 1)8 = 293$, so $(n - 1)8 = 288$, $n - 1 = 36$, $n = 37$. **Answer:** the 37th term. Check: $5 + 36 \cdot 8 = 5 + 288 = 293$ ✓.

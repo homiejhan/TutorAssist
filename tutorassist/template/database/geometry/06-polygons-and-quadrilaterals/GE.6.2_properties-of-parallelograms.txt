@@ -1,0 +1,231 @@
+GE.6.2 — Properties of Parallelograms
+Geometry · Unit 6: Polygons and Quadrilaterals · Jacobs-Geo Ch. 7 L. 2 · Jacobs-Geo Ch. 7 L. 1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.6.2, map: geometry, unit: 6, title: Properties of Parallelograms, sources: Jacobs-Geo Ch. 7 L. 2 (pp. 265–269); Jacobs-Geo Ch. 7 L. 1 (pp. 258–264), standards: TEKS G.5A; G.6E, prereqs: GE.6.1; GE.5.3; GE.3.3, next: GE.6.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A quadrilateral is named by its vertices **in order** around the figure: in $ABCD$, side $\overline{AB}$ is opposite $\overline{DC}$, $\angle A$ is opposite $\angle C$, and the **diagonals** are $\overline{AC}$ and $\overline{BD}$.
+The **quadrilateral family** (Jacobs's definitions):
+- A **parallelogram** is a quadrilateral whose opposite sides are parallel.
+- A **rectangle** is a quadrilateral each of whose angles is a right angle; a **rhombus** is a quadrilateral all of whose sides are equal; a **square** is a quadrilateral all of whose sides and angles are equal (GE.6.4).
+- A **trapezoid** is a quadrilateral that has exactly one pair of parallel sides; a **kite** has two pairs of equal consecutive sides (GE.6.5).
+Two points are **symmetric with respect to a point** iff it is the midpoint of the line segment joining them. A figure has **point symmetry** if it looks exactly the same when it is turned upside down (turned 180°) about a point, its **center of symmetry**.
+[/box]
+
+[figure]
+size: 0.95in
+title: Parallelogram
+labels: off
+parallelogram ABCD base 4 side 2.5 angle 65
+side AB [parallel: 1]
+side DC [parallel: 1]
+side AD [parallel: 2]
+side BC [parallel: 2]
+[/figure]
+
+[figure]
+size: 0.95in
+title: Rectangle
+labels: off
+rectangle ABCD width 4 height 2.5
+right angle DAB
+right angle ABC
+right angle BCD
+right angle CDA
+[/figure]
+
+[figure]
+size: 0.95in
+title: Rhombus
+labels: off
+rhombus ABCD side 3 angle 60
+side AB [ticks: 1]
+side BC [ticks: 1]
+side CD [ticks: 1]
+side DA [ticks: 1]
+[/figure]
+
+[figure]
+size: 0.95in
+title: Square
+labels: off
+square ABCD side 2.5
+side AB [ticks: 1]
+side BC [ticks: 1]
+side CD [ticks: 1]
+side DA [ticks: 1]
+right angle DAB
+[/figure]
+
+[figure]
+size: 0.95in
+title: Trapezoid
+labels: off
+trapezoid ABCD bottom 4 top 2.4 height 2.2 offset 0.4
+side AB [parallel: 1]
+side DC [parallel: 1]
+[/figure]
+
+[figure]
+size: 0.95in
+title: Kite
+labels: off
+polygon A(0,-2.5) B(1.4,0) C(0,1.2) D(-1.4,0)
+side AB [ticks: 1]
+side DA [ticks: 1]
+side BC [ticks: 2]
+side CD [ticks: 2]
+[/figure]
+
+Rectangles, rhombuses and squares are all parallelograms (Theorems 31 and 32, GE.6.4), so every property in this lesson is true of them too.
+
+[box: Key idea]
+In a parallelogram each pair of opposite sides is a pair of parallel lines, and each other side is a transversal of them. Jacobs proves the properties with what parallel lines already give: a diagonal $\overline{BD}$ makes equal alternate interior angles ($\angle ABD = \angle CDB$ and $\angle ADB = \angle CBD$, because *parallel lines form equal alternate interior angles*), $BD = BD$, so $\triangle ABD \cong \triangle CDB$ by ASA and their corresponding parts are equal.
+
+**Theorem 25.** The opposite sides and angles of a parallelogram are equal.
+
+**Consecutive angles are supplementary.** $\angle A$ and $\angle B$ are interior angles on the same side of transversal $\overline{AB}$ between $\overline{AD} \parallel \overline{BC}$, and *parallel lines form supplementary interior angles on the same side of a transversal* (Corollary 2 to Theorem 19). So $\angle A + \angle B = 180°$, and the same for every pair of consecutive angles.
+
+**Theorem 26.** The diagonals of a parallelogram bisect each other.
+
+**Point symmetry.** Because the diagonals bisect each other at $E$, each vertex is symmetric to the opposite vertex with respect to $E$. Turning a parallelogram 180° about $E$ makes it coincide with itself: every parallelogram has point symmetry, and its center of symmetry is the point in which its diagonals intersect.
+
+To use the properties:
+(1) Opposite sides equal, opposite angles equal: set the two expressions **equal**.
+(2) Consecutive angles: write a sum of **180°**.
+(3) Diagonals: each diagonal is cut into two **equal halves** — $AE = EC$ and $BE = ED$.
+[/box]
+
+[figure]
+size: small
+title: Theorem 25
+parallelogram ABCD base 4.5 side 2.8 angle 62
+side AB [ticks: 1]
+side DC [ticks: 1]
+side AD [ticks: 2]
+side BC [ticks: 2]
+angle A [arcs: 1]
+angle C [arcs: 1]
+angle B [arcs: 2]
+angle D [arcs: 2]
+[/figure]
+
+[figure]
+size: small
+title: Theorem 26
+parallelogram ABCD base 4.5 side 2.8 angle 62
+point E intersect A C B D
+segment A C
+segment B D
+side AE [ticks: 1]
+side EC [ticks: 1]
+side BE [ticks: 2]
+side ED [ticks: 2]
+[/figure]
+
+[box gold: Opposite → equal, consecutive → 180°]
+Opposite sides and opposite angles are **equal**; consecutive angles add to **180°**. Before you write an equation, check which kind of pair the two angles are.
+[/box]
+
+[box gray: Connections]
+Builds on GE.6.1 Polygon Angle Sums (a quadrilateral's angles total 360°), GE.5.3 The Parallel Postulate and Angles of Parallel Lines, and GE.3.3 Triangle Congruence Proofs and CPCTC.
+Leads to GE.6.3 Proving a Quadrilateral Is a Parallelogram (the converses of these theorems), GE.6.4 Rectangles, Rhombuses, and Squares, GE.7.5 Symmetry and GE.8.3 Areas of Parallelograms, Trapezoids, and Kites.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (consecutive angles).** In parallelogram $ABCD$, $\angle A = (3x + 11)°$ and $\angle B = (5x - 7)°$. Find $x$ and all four angles.
+
+[figure]
+size: small
+parallelogram ABCD base 5 side 3.2 angle 77
+angle A $(3x+11)^\circ$
+angle B $(5x-7)^\circ$
+[/figure]
+
+- **Identify the pair:** $\angle A$ and $\angle B$ are consecutive, so they are supplementary.
+- **Equation:** $(3x + 11) + (5x - 7) = 180$, so $8x + 4 = 180$ and $x = 22$.
+- **Angles:** $\angle A = 3(22) + 11 = 77°$ and $\angle B = 5(22) - 7 = 103°$. Opposite angles are equal (Theorem 25), so $\angle C = 77°$ and $\angle D = 103°$.
+- **Check:** $77 + 103 + 77 + 103 = 360$ ✓ (Theorem 24)
+
+**Example B (diagonals bisect each other).** The diagonals of parallelogram $ABCD$ meet at $E$, with $AE = 2x + 1$, $EC = 3x - 4$, $BE = y + 3$ and $ED = 3y - 9$. Find $AC$ and $BD$.
+
+[figure]
+size: 2.8in
+polygon A(0,0) B(17,0) C(19.353,10.462) D(2.353,10.462)
+point E intersect A C B D
+segment A C
+segment B D
+side AE $2x+1$ [flip]
+side EC $3x-4$ [flip]
+side BE $y+3$
+side ED $3y-9$
+[/figure]
+
+- **Halves of $\overline{AC}$ are equal (Theorem 26):** $2x + 1 = 3x - 4$, so $x = 5$ and $AE = EC = 11$.
+- **Halves of $\overline{BD}$ are equal:** $y + 3 = 3y - 9$, so $2y = 12$ and $y = 6$; $BE = ED = 9$.
+- **Answer:** $AC = 22$ and $BD = 18$.
+- **Check:** $EC = 3(5) - 4 = 11$ and $ED = 3(6) - 9 = 9$ ✓. The diagonals are *not* equal — they need not be in a parallelogram.
+
+**Example C (the fourth vertex from point symmetry).** Three vertices of parallelogram $ABCD$ are $A(-2, -1)$, $B(4, 0)$ and $C(6, 4)$. Find $D$ and the center of symmetry.
+- **Center:** the diagonals bisect each other, so the center is the midpoint of $\overline{AC}$:
+  $$E = \left(\frac{-2 + 6}{2}, \frac{-1 + 4}{2}\right) = (2, 1.5)$$
+- **Fourth vertex:** $D$ is symmetric to $B$ with respect to $E$, so $E$ is also the midpoint of $\overline{BD}$: $\frac{4 + x}{2} = 2$ and $\frac{0 + y}{2} = 1.5$ give $D(0, 3)$.
+- **Check with slopes:** $\overline{AB}$ and $\overline{DC}$ both have slope $\frac{1}{6}$; $\overline{AD}$ and $\overline{BC}$ both have slope $2$. Opposite sides are parallel ✓
+
+[graph]
+size: 2.4in
+x: -3 to 7
+y: -2 to 5
+polygon A(-2, -1) B(4, 0) C(6, 4) D(0, 3)
+segment (-2, -1) to (6, 4) [gray, dashed]
+segment (4, 0) to (0, 3) [gray, dashed]
+point E (2, 1.5)
+[/graph]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Setting consecutive angles equal.** $\angle A$ and $\angle B$ share side $\overline{AB}$; they add to 180°. Only *opposite* angles are equal.
+- **Assuming the diagonals are equal.** Theorem 26 says each diagonal is cut in half, $AE = EC$ — not that $AE = BE$. Equal diagonals happen only in a rectangle (GE.6.4).
+- **Assuming a diagonal bisects the angles.** That is a rhombus property. In a general parallelogram $\angle BAC \ne \angle CAD$.
+- **Reading the vertices out of order.** $ABCD$ goes around the figure, so $A$ is opposite $C$. Writing $AB = BC$ "because they are opposite" is wrong — $\overline{AB}$ and $\overline{BC}$ are consecutive.
+[/box]
+
+Section 4. **Practice**
+
+Each figure named is a parallelogram. Show the property you use.
+(a) In $ABCD$, $\angle B = 117°$. Find $\angle A$, $\angle C$ and $\angle D$.
+(b) In $PQRS$, $\angle P = (4x - 6)°$ and $\angle R = (2x + 40)°$. Find $x$ and $\angle Q$.
+(c) In $JKLM$, $\angle J = (6x + 4)°$ and $\angle K = (3x - 4)°$. Find all four angles.
+(d) In $ABCD$, $AB = 3x - 4$, $CD = x + 10$ and $BC = 2x - 3$. Find the perimeter of $ABCD$.
+(e) The diagonals of $WXYZ$ meet at $M$. Find $WY$ and $XZ$.
+
+[figure]
+size: 2.8in
+polygon W(0,0) X(30,0) Y(28.833,18.018) Z(-1.167,18.018)
+point M intersect W Y X Z
+segment W Y
+segment X Z
+side WM $4a-3$ [flip]
+side MY $2a+7$ [flip]
+side XM $3b$
+side MZ $b+12$
+[/figure]
+
+(f) Three vertices of parallelogram $ABCD$ are $A(1, 2)$, $B(7, 3)$ and $D(2, 6)$. Find $C$ and the center of symmetry.
+(g) In $ABCD$, $\angle DAB = 70°$. The bisectors of $\angle DAB$ and $\angle ABC$ meet at $E$. Find $\angle AEB$. Would the answer change if $\angle DAB$ were a different size? Explain.
+(h) The diagonals of $ABCD$ meet at $E$. Which statements must be true for **every** parallelogram? (i) $AC = BD$  (ii) $\angle A + \angle D = 180°$  (iii) $AE = EC$  (iv) $\overline{AC} \perp \overline{BD}$  (v) $A$ and $C$ are symmetric with respect to $E$
+
+Answer Key
+
+4. (a) Consecutive angles are supplementary: $\angle A = 180° - 117° = 63°$. Opposite angles are equal (Theorem 25): $\angle C = \angle A = 63°$, $\angle D = \angle B = 117°$.
+  (b) $\angle P$ and $\angle R$ are opposite, so they are equal: $4x - 6 = 2x + 40$, $2x = 46$, $x = 23$. Then $\angle P = 86°$, and $\angle Q$ is consecutive to it: $\angle Q = 180° - 86° = 94°$. **Answer:** $x = 23$, $\angle Q = 94°$.
+  (c) $\angle J$ and $\angle K$ are consecutive: $(6x + 4) + (3x - 4) = 180$, $9x = 180$, $x = 20$. **Answer:** $\angle J = \angle L = 124°$ and $\angle K = \angle M = 56°$. Check: $124 + 56 = 180$ ✓
+  (d) Opposite sides are equal: $3x - 4 = x + 10$, so $x = 7$. Then $AB = CD = 17$ and $BC = AD = 2(7) - 3 = 11$. **Answer:** perimeter $= 2(17) + 2(11) = 56$.
+  (e) Theorem 26: $4a - 3 = 2a + 7$ gives $a = 5$, so $WM = MY = 17$ and $WY = 34$. Also $3b = b + 12$ gives $b = 6$, so $XM = MZ = 18$ and $XZ = 36$. **Answer:** $WY = 34$, $XZ = 36$.
+  (f) The center is the midpoint of $\overline{BD}$: $\left(\frac{7 + 2}{2}, \frac{3 + 6}{2}\right) = (4.5, 4.5)$. It is also the midpoint of $\overline{AC}$: $\frac{1 + x}{2} = 4.5$ and $\frac{2 + y}{2} = 4.5$ give $C(8, 7)$. Check: $\overline{AB}$ and $\overline{DC}$ both have slope $\frac{1}{6}$; $\overline{AD}$ and $\overline{BC}$ both have slope $4$ ✓ **Answer:** $C(8, 7)$, center $(4.5, 4.5)$.
+  (g) Consecutive angles are supplementary, so $\angle ABC = 110°$. The bisectors make $\angle EAB = 35°$ and $\angle EBA = 55°$. In $\triangle AEB$: $\angle AEB = 180° - 35° - 55° = 90°$. **Answer:** $90°$, for any parallelogram: the two half-angles always add to $\frac{1}{2}(180°) = 90°$, so the third angle of $\triangle AEB$ is always $90°$.
+  (h) (ii), (iii) and (v). (ii): $\angle A$ and $\angle D$ are consecutive. (iii): the diagonals bisect each other. (v): $E$ is the midpoint of $\overline{AC}$. (i) and (iv) are true only for rectangles and rhombuses.

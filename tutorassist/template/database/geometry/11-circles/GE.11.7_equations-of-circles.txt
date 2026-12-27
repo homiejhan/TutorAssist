@@ -1,0 +1,131 @@
+GE.11.7 — Equations of Circles
+Geometry · Unit 11: Circles · Blitzer-PC §1.9 · Jacobs-Geo Ch. 12 L. 6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.11.7, map: geometry, unit: 11, title: Equations of Circles, sources: Blitzer-PC §1.9 (pp. 275–279: standard form from the distance formula; general form; completing the square); Jacobs-Geo Ch. 12 L. 6 (exercises pp. 519–520: equations of circles from the Distance Formula), standards: SAT S19 Circles; TEKS G.12E; CCSS G-GPE.1, prereqs: GE.1.4; GE.11.1; A1.12.4, next: GE.12.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A circle is the set of all points in a plane at a given distance (the **radius** $r$) from a given point (the **center**). In the coordinate plane the center is a point $(h, k)$.
+
+The **Distance Formula** gives the distance $d$ between $(x_1, y_1)$ and $(x_2, y_2)$:
+$$d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$
+
+The **standard form** of the equation of a circle is $(x - h)^2 + (y - k)^2 = r^2$; the **general form** is $x^2 + y^2 + Dx + Ey + F = 0$, where $D$, $E$ and $F$ are real numbers (Blitzer).
+
+**Completing the square** on $x^2 + bx$ means adding $\left(\frac{b}{2}\right)^2$, which makes the perfect square $\left(x + \frac{b}{2}\right)^2$ (A1.12.4).
+[/box]
+
+[box: Key idea]
+A point $P(x, y)$ is on the circle exactly when its distance from the center $(h, k)$ is $r$. The Distance Formula turns that sentence into an equation:
+$$\sqrt{(x - h)^2 + (y - k)^2} = r$$
+Squaring both sides gives the standard form.
+
+**The Standard Form of the Equation of a Circle.** The circle with center $(h, k)$ and radius $r$ is
+$$(x - h)^2 + (y - k)^2 = r^2$$
+A circle centered at the origin is $x^2 + y^2 = r^2$.
+
+*Reading it:* $h$ and $k$ are the numbers that follow the subtraction signs. $(x + 2)^2 = (x - (-2))^2$, so $h = -2$. The right side is $r^2$, so $r$ is its square root.
+
+**From general form to standard form.** Squaring out a standard form gives the general form, for example $(x - 2)^2 + (y + 4)^2 = 9$ becomes $x^2 + y^2 - 4x + 8y + 11 = 0$. To go back:
+(1) Group the $x$-terms and the $y$-terms, and move the constant to the right side.
+(2) Complete the square on $x$ and on $y$, adding each square to **both** sides.
+(3) Factor into $(x - h)^2 + (y - k)^2 = r^2$ and read the center and radius. (If the right side comes out $0$ or negative, the graph is a single point or nothing.)
+
+**Writing an equation:**
+(1) Find the center $(h, k)$ — given, or the midpoint of a diameter.
+(2) Find $r^2$ — from the radius, or from the Distance Formula from the center to a point on the circle (keep $r^2$; you do not need the square root).
+(3) Substitute into $(x - h)^2 + (y - k)^2 = r^2$.
+[/box]
+
+[graph]
+x: -4 to 7
+y: -4 to 8
+size: 2.8in
+circle (1, 2) radius 5
+point C (1, 2)
+point P (5, 5)
+segment (1, 2) to (5, 5) [navy]
+segment (1, 2) to (5, 2) [dashed, red]
+segment (5, 2) to (5, 5) [dashed, red]
+text (3, 1.4) $x - h$
+text (6, 3.5) $y - k$
+text (2.6, 4.2) $r$
+[/graph]
+
+A point $P(x, y)$ on the circle with center $C(h, k)$: its horizontal and vertical distances from the center are the legs $x - h$ and $y - k$ of a right triangle with hypotenuse $r$. Here $C(1, 2)$, $P(5, 5)$ and $4^2 + 3^2 = 5^2$.
+
+[box gold: Watch the signs of the center]
+$(x - 3)^2 + (y + 5)^2 = 25$ has center $(3, -5)$, not $(-3, 5)$. And $25$ is $r^2$: the radius is $5$.
+[/box]
+
+[box gray: Connections]
+Builds on GE.1.4 The Distance Formula, GE.11.1 Circles, Radii, and Chords and A1.12.4 Completing the Square.
+
+Leads to GE.12.1 Perpendicular Bisectors and the Circumcenter (the center of a circle through three points) and to the conic sections of Precalculus.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (center and radius given).** Write the equation of the circle with center $(-3, 4)$ and radius $6$.
+- **Substitute** $h = -3$, $k = 4$, $r = 6$:
+  $$(x - (-3))^2 + (y - 4)^2 = 6^2 \;\Rightarrow\; (x + 3)^2 + (y - 4)^2 = 36$$
+- **Check:** the point $6$ units to the right of the center, $(3, 4)$, should be on the circle: $(3 + 3)^2 + (4 - 4)^2 = 36$ ✓.
+
+**Example B (center and a point on the circle).** A circle has center $(2, -1)$ and passes through $(5, 3)$. Write its equation.
+- **Radius squared (Distance Formula):** $r^2 = (5 - 2)^2 + (3 - (-1))^2 = 9 + 16 = 25$.
+- **Equation:** $(x - 2)^2 + (y + 1)^2 = 25$.
+- **Check:** $(5, 3)$ gives $3^2 + 4^2 = 25$ ✓; and so does $(-1, -5)$: $(-3)^2 + (-4)^2 = 25$, another point $5$ from the center.
+
+**Example C (read the center and radius).** Find the center and radius of $(x - 5)^2 + (y + 2)^2 = 18$.
+- **Center:** the numbers after the subtraction signs: $(x - 5)^2 + (y - (-2))^2$, so the center is $(5, -2)$.
+- **Radius:** $r^2 = 18$, so $r = \sqrt{18} = 3\sqrt{2} \approx 4.24$.
+- **Check:** the point $(5 + 3\sqrt{2}, -2)$ gives $(3\sqrt{2})^2 + 0 = 18$ ✓.
+
+**Example D (complete the square).** Find the center and radius of $x^2 + y^2 - 6x + 10y + 9 = 0$, and graph the circle.
+- **Group and move the constant:** $(x^2 - 6x \quad) + (y^2 + 10y \quad) = -9$.
+- **Complete both squares:** half of $-6$ is $-3$ and $(-3)^2 = 9$; half of $10$ is $5$ and $5^2 = 25$. Add $9$ and $25$ to both sides:
+  $$(x^2 - 6x + 9) + (y^2 + 10y + 25) = -9 + 9 + 25$$
+- **Factor:** $(x - 3)^2 + (y + 5)^2 = 25$. **Answer:** center $(3, -5)$, radius $5$.
+- **Check:** $(3, 0)$ should be on the circle ($5$ above the center): $9 + 0 - 18 + 0 + 9 = 0$ ✓.
+
+[graph]
+x: -3 to 9
+y: -11 to 1
+size: 2.4in
+circle (3, -5) radius 5
+point (3, -5) [label: $(3, -5)$]
+point (3, 0)
+[/graph]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Taking the signs of the center from the equation as written.** $(x + 3)^2$ means $h = -3$. Rewrite it as $(x - (-3))^2$ if that helps.
+- **Using $r^2$ as the radius.** In $(x - 5)^2 + (y + 2)^2 = 18$ the radius is $\sqrt{18}$, not $18$.
+- **Completing the square on one side only.** Whatever you add on the left must be added on the right: in Example D, $+9$ and $+25$ on both sides.
+- **Squaring the radius twice.** In Example B the Distance Formula already gives $r^2 = 25$; write $25$, not $625$.
+- **Forgetting to divide out a leading coefficient.** If the equation starts $2x^2 + 2y^2 + \dots$, divide every term by $2$ before completing the square.
+[/box]
+
+Section 4. **Practice**
+
+(a) Write the equation of the circle with center $(0, 0)$ and radius $7$.
+(b) Write the equation of the circle with center $(4, -2)$ and radius $2.5$.
+(c) A circle has center $(-1, 3)$ and passes through $(5, 11)$. Write its equation.
+(d) Find the center and radius of $(x + 6)^2 + y^2 = 20$.
+(e) Find the center and radius of $x^2 + y^2 + 4x - 2y - 20 = 0$.
+(f) Find the center and radius of $x^2 + y^2 - 10x + 16 = 0$.
+(g) The endpoints of a diameter of a circle are $(-3, 2)$ and $(5, 8)$. Write the equation of the circle.
+(h) On a map grid in miles, a cell tower at $(3, -2)$ reaches every point within $4$ miles. Write the equation of the edge of its coverage. Is a house at $(6, 1)$ covered? A house at $(5, 1)$?
+
+Answer Key
+
+4. (a) $x^2 + y^2 = 49$.
+  (b) $(x - 4)^2 + (y + 2)^2 = 6.25$.
+  (c) $r^2 = (5 + 1)^2 + (11 - 3)^2 = 36 + 64 = 100$. **Answer:** $(x + 1)^2 + (y - 3)^2 = 100$.
+  (d) Center $(-6, 0)$; $r = \sqrt{20} = 2\sqrt{5} \approx 4.47$.
+  (e) $(x^2 + 4x + 4) + (y^2 - 2y + 1) = 20 + 4 + 1$, so $(x + 2)^2 + (y - 1)^2 = 25$. **Answer:** center $(-2, 1)$, radius $5$.
+  (f) $(x^2 - 10x + 25) + y^2 = -16 + 25$, so $(x - 5)^2 + y^2 = 9$. **Answer:** center $(5, 0)$, radius $3$.
+  (g) The center is the midpoint, $\left(\frac{-3 + 5}{2}, \frac{2 + 8}{2}\right) = (1, 5)$. $r^2 = (5 - 1)^2 + (8 - 5)^2 = 16 + 9 = 25$. **Answer:** $(x - 1)^2 + (y - 5)^2 = 25$. Check: $(-3, 2)$ gives $16 + 9 = 25$ ✓.
+  (h) Edge: $(x - 3)^2 + (y + 2)^2 = 16$. For $(6, 1)$: $3^2 + 3^2 = 18 > 16$, so it is outside — **not covered**. For $(5, 1)$: $2^2 + 3^2 = 13 < 16$, so it is inside — **covered**.

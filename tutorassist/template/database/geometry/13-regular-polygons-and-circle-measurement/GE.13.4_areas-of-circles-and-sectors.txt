@@ -1,0 +1,139 @@
+GE.13.4 — Areas of Circles and Sectors
+Geometry · Unit 13: Regular Polygons and Circle Measurement · Jacobs-Geo Ch. 14 L. 5 · Jacobs-Geo Ch. 14 L. 6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.13.4, map: geometry, unit: 13, title: Areas of Circles and Sectors, sources: Jacobs-Geo Ch. 14 L. 5 (pp. 598–604); Jacobs-Geo Ch. 14 L. 6 (pp. 605–611), standards: SAT S19 Circles; TEKS G.12C; TEKS G.11B, prereqs: GE.13.3, next: GE.14.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **area of a circle** means the area of the region it encloses (defined below as a limit). A **sector** of a circle is a region bounded by an arc of the circle and the two radii to the endpoints of the arc — a pizza slice. A **segment of a circle** is the region between a chord and the arc it cuts off (Jacobs does not name it; the word is standard). Circles with the same center are **concentric**, and the ring between two concentric circles is an **annulus**. A **shaded region** in a problem is usually a sum or difference of these simpler regions (Postulate 8: the area of a region is the sum of the areas of its nonoverlapping parts).
+[/box]
+
+From left to right, to scale: a sector (the whole blue slice); a segment (the blue part above chord $\overline{AB}$, once the gray triangle $OAB$ is removed); an annulus (the blue ring outside the gray inner circle).
+
+[figure]
+size: 1.55in
+title: Sector
+point O (0, 0)
+point A from O 3 at 20
+point B from O 3 at 110
+circle O radius 3 [gray]
+sector O radius 3 from 20 to 110 [blue]
+side OA $r$
+angle AOB $m^\circ$
+[/figure]
+
+[figure]
+size: 1.55in
+title: Segment
+point O (0, 0)
+point A from O 3 at 30
+point B from O 3 at 150
+circle O radius 3 [gray]
+sector O radius 3 from 30 to 150 [blue]
+polygon O A B [fill, gray]
+[/figure]
+
+[figure]
+size: 1.55in
+title: Annulus
+point O (0, 0)
+circle O radius 3 [fill, blue]
+circle O radius 1.8 [fill, gray]
+point P from O 3 at 20 [hidden]
+point Q from O 1.8 at 200 [hidden]
+side OP $R$
+side OQ $r$
+[/figure]
+
+[box: Key idea]
+Inscribe regular polygons with more and more sides. Their areas grow, but they never pass the circle. By Theorem 76 each area is $Mr^2$ with $M = n\sin\frac{180^\circ}{n}\cos\frac{180^\circ}{n}$, and $M$ closes in on $\pi$:
+
+| $n$ (sides) | $6$ | $12$ | $24$ | $48$ | $96$ |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| $M$ | $2.5980762$ | $3$ | $3.1058285$ | $3.1326286$ | $3.1393502$ |
+
+**Definition.** The area of a circle is the limit of the areas of the inscribed regular polygons.
+
+**Theorem 78.** If the radius of a circle is $r$, its area is $\pi r^2$.
+
+**Sectors.** If a sector is a certain fraction of a circle, its area is the same fraction of the circle's area. A sector whose arc measures $m^\circ$ is $\frac{m}{360}$ of the circle:
+$$\text{sector area} = \frac{m}{360}\,\pi r^2 \qquad \left(= \tfrac{1}{2}\cdot\text{arc length}\cdot r\right).$$
+The second form is the circle's version of $A = \frac{1}{2}ap$: the arc is the "perimeter" and the radius is the "apothem."
+
+**Regions built from these:**
+(1) **Segment** $=$ sector $-$ triangle formed by the two radii and the chord.
+(2) **Annulus** $= \pi R^2 - \pi r^2 = \pi(R^2 - r^2)$ for outer radius $R$, inner radius $r$.
+(3) **Shaded region** $=$ (whole figure) $-$ (unshaded parts), or the sum of its pieces.
+[/box]
+
+[box gold: Square the radius, not the diameter]
+$\pi r^2$ uses the **radius**. If you are given a diameter, halve it first: a circle with diameter $10$ has area $25\pi$, not $100\pi$.
+[/box]
+
+[box gray: Connections]
+Builds on GE.13.3 Circumference and Arc Length (the same fraction-of-the-circle idea) and on GE.13.2 Perimeter and Area of Regular Polygons (Theorem 76). Leads to GE.14.1 Lines and Planes in Space and on to the surface areas and volumes of cylinders, cones and spheres (GE.15.5–GE.15.7), whose bases and cross sections are circles.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (circle area both ways).** (i) Find the area of a circle of radius $6$ cm. (ii) A circle has circumference $20\pi$ in; find its area.
+- **(i):** $A = \pi(6)^2 = 36\pi \approx 113.10$ cm$^2$.
+- **(ii):** $2\pi r = 20\pi$, so $r = 10$ and $A = 100\pi \approx 314.16$ in$^2$.
+- **Check:** the circle in (i) fits inside a $12 \times 12$ square ($144$) and contains an inscribed square of area $72$; $113.1$ is between ✓.
+
+**Example B (a sector).** Find the area of a $72^\circ$ sector of a circle of radius $10$ m.
+- **Fraction:** $\frac{72}{360} = \frac{1}{5}$.
+- **Area:** $\frac{1}{5}\pi(10)^2 = 20\pi \approx 62.83$ m$^2$.
+- **Check with arc length:** the arc is $\frac{1}{5} \cdot 20\pi = 4\pi$, and $\frac{1}{2}(4\pi)(10) = 20\pi$ ✓.
+
+**Example C (a segment).** A chord cuts off a $60^\circ$ arc of a circle with radius $6$ cm. Find the area of the segment between the chord and the arc.
+- **Sector:** $\frac{60}{360}\pi(6)^2 = 6\pi$.
+- **Triangle:** the two radii and the chord form a triangle with two sides $6$ and a $60^\circ$ angle between them, so it is equilateral with side $6$; its area is $\frac{\sqrt{3}}{4}(6)^2 = 9\sqrt{3}$ (Jacobs's Corollary to Theorem 51).
+- **Segment:** $6\pi - 9\sqrt{3} \approx 18.850 - 15.588 = 3.26$ cm$^2$.
+- **Check:** the segment is a thin sliver, small next to the $18.85$ cm$^2$ sector ✓.
+
+**Example D (an annulus).** A metal washer has outer diameter $10$ mm and a hole of diameter $6$ mm. Find the area of metal on one face.
+- **Radii:** $R = 5$, $r = 3$.
+- **Annulus:** $\pi(5^2 - 3^2) = 16\pi \approx 50.27$ mm$^2$.
+- **Check:** $25\pi - 9\pi = 16\pi$ ✓; note $\pi(5 - 3)^2 = 4\pi$ would be wrong — subtract the *areas*, not the radii.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the diameter in $\pi r^2$.** Halve it first.
+- **Subtracting radii before squaring.** An annulus is $\pi(R^2 - r^2)$, not $\pi(R - r)^2$.
+- **Mixing up sector and arc.** A sector's *area* uses $\pi r^2$ and is in square units; an arc's *length* uses $2\pi r$ and is in units.
+- **Calling a segment a sector.** A segment is bounded by a chord, a sector by two radii; for a segment, subtract the triangle.
+- **Forgetting square units.** Areas are cm$^2$, m$^2$, $\ldots$
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers in terms of $\pi$, and decimals to the nearest hundredth.
+(a) Find the area of a circle with diameter $18$ ft.
+(b) A circle has area $49\pi$ cm$^2$. Find its radius and its circumference.
+(c) Find the area of a $135^\circ$ sector of a circle with radius $8$ in.
+(d) A sector of a circle with radius $6$ has area $15\pi$. Find the measure of its arc.
+(e) A chord cuts off a $90^\circ$ arc of a circle with radius $10$. Find the area of the segment.
+(f) A circle is inscribed in a square with side $8$ cm. Find the area inside the square but outside the circle.
+[figure]
+size: 1.4in
+square ABCD side 8 [fill, blue]
+point O (4, 4) [hidden]
+circle O radius 4 [fill, gray]
+side AB 8 cm
+[/figure]
+(g) A circular garden of radius $5$ m is surrounded by a gravel path $1.5$ m wide. Find the area of the path.
+(h) A 14-inch pizza (diameter) is cut into $8$ equal slices and a 10-inch pizza into $6$ equal slices. Which slice has more pizza, and by how much?
+
+Answer Key
+
+4. (a) $r = 9$: $A = 81\pi \approx 254.47$ ft$^2$.
+  (b) $\pi r^2 = 49\pi$, so $r = 7$ cm and $c = 14\pi \approx 43.98$ cm.
+  (c) $\frac{135}{360}\pi(8)^2 = \frac{3}{8} \cdot 64\pi = 24\pi \approx 75.40$ in$^2$.
+  (d) $\frac{m}{360}\pi(6)^2 = 15\pi$, so $\frac{m}{360} = \frac{15}{36}$ and $m = 150^\circ$. Check: $\frac{150}{360} \cdot 36\pi = 15\pi$ ✓.
+  (e) Sector: $\frac{90}{360}\pi(10)^2 = 25\pi$. Triangle: a right triangle with legs $10$ and $10$, area $50$. Segment: $25\pi - 50 \approx 28.54$.
+  (f) The circle's diameter is the side, so $r = 4$. Area $= 8^2 - \pi(4)^2 = 64 - 16\pi \approx 13.73$ cm$^2$.
+  (g) $R = 5 + 1.5 = 6.5$ and $r = 5$: $\pi(6.5^2 - 5^2) = \pi(42.25 - 25) = 17.25\pi \approx 54.19$ m$^2$.
+  (h) Large slice: $\frac{1}{8}\pi(7)^2 = \frac{49}{8}\pi \approx 19.24$ in$^2$. Small slice: $\frac{1}{6}\pi(5)^2 = \frac{25}{6}\pi \approx 13.09$ in$^2$. **Answer:** the 14-inch slice, by $\frac{49}{8}\pi - \frac{25}{6}\pi = \frac{47}{24}\pi \approx 6.15$ in$^2$.

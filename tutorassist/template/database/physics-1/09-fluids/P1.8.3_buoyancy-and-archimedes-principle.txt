@@ -1,0 +1,143 @@
+P1.8.3 — Buoyancy and Archimedes' Principle
+AP Physics 1 · Unit 9: Fluids · no textbook uploaded (College Board CED 8.3)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.8.3, map: physics-1, unit: 9, title: Buoyancy and Archimedes' Principle, sources: none uploaded; CED 8.3, standards: CED 8.3, prereqs: P1.8.2; P1.2.5, next: P1.8.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **buoyant force** $F_b$ is the upward force a fluid exerts on an object that is partly or wholly immersed in it.
+An object **displaces** fluid: it pushes aside a volume of fluid equal to the part of the object below the surface. That is the **displaced volume** $V$ (the **submerged volume**). For a fully submerged object it is the object's whole volume.
+**Archimedes' principle:** the buoyant force on an object equals the weight of the fluid it displaces.
+An object **floats** when it rests at the surface, partly submerged; it **sinks** when it accelerates to the bottom; it is **neutrally buoyant** when it stays put, fully submerged, wherever it is released.
+The **apparent weight** of a submerged object is what a scale holding it reads: its weight minus the buoyant force.
+[/box]
+
+[box: Key idea]
+**Where the force comes from.** Pressure grows with depth (P1.8.2), so the fluid pushes up on the bottom of an immersed block harder than it pushes down on the top (picture below). The side pushes cancel. For a block of face area $A$ and height $H$, the net upward push is
+$$F_b = (P_{\text{bottom}} - P_{\text{top}})A = (\rho g H)A = \rho V g$$
+where $\rho$ is the density of the **fluid** and $V = AH$ is the displaced volume. $\rho V$ is the mass of the displaced fluid, so $\rho V g$ is its weight — Archimedes' principle.
+
+**Using it.** The buoyant force is one more force in Newton's laws:
+(1) Choose the object as the system and draw its free-body diagram: $F_g$ down, $F_b$ up, plus any string tension, scale or normal force.
+(2) Compute $F_b = \rho_{\text{fluid}}\,V_{\text{displaced}}\,g$.
+(3) Apply Newton's second law, $\Sigma F = ma$ ($\Sigma F = 0$ if the object floats or is held still).
+
+**Float or sink.** Released fully submerged, an object of density $\rho_{\text{obj}}$ has $F_g = \rho_{\text{obj}} V g$ and $F_b = \rho_{\text{fluid}} V g$. It rises if $\rho_{\text{obj}} < \rho_{\text{fluid}}$, sinks if $\rho_{\text{obj}} > \rho_{\text{fluid}}$, and is neutrally buoyant if they are equal. A floating object sinks just far enough that $F_b = F_g$, which gives
+$$\frac{V_{\text{submerged}}}{V_{\text{object}}} = \frac{\rho_{\text{obj}}}{\rho_{\text{fluid}}}$$
+[/box]
+
+[diagram]
+size: small
+fluid tank width 3 height 3 level 2.6
+block C in fluid depth 0.9 [width 1.0 height 0.9] [nolabel]
+force on C down length 0.5 label $P_{\text{top}}A$ [push]
+force on C up length 0.7 label $P_{\text{bottom}}A$ [push]
+[/diagram]
+
+[box gold: Whose density?]
+In $F_b = \rho V g$, $\rho$ is the density of the **fluid**, and $V$ is the volume **below the surface** — not the object's density, and not its whole volume unless it is fully submerged. For a fully submerged object, $F_b$ does not change with depth.
+[/box]
+
+[box gray: Connections]
+Builds on P1.8.2 Pressure and Pressure with Depth (the pressure difference) and P1.2.5 Newton's Second Law ($\Sigma F = ma$ with the buoyant force on the free-body diagram).
+Leads to P1.8.4 The Continuity Equation and P1.8.5 Bernoulli's Equation, which move from fluids at rest to fluids in motion.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a submerged block on a string).** A $0.54$ kg aluminum block with volume $2.0 \times 10^{-4}$ m³ hangs from a string, fully under water and at rest. Find the buoyant force and the tension in the string (the block's apparent weight).
+- **Free-body diagram:** $F_T$ and $F_b$ up, $F_g$ down (drawn to scale below; the two upward forces are drawn side by side).
+- **Buoyant force:** $F_b = \rho V g = (1000)(2.0 \times 10^{-4})(9.8) = 1.96$ N.
+- **Weight:** $F_g = mg = (0.54)(9.8) = 5.29$ N.
+- **Equilibrium:** $F_T + F_b = F_g$, so $F_T = 5.29 - 1.96 = 3.33$ N. Under water the block "weighs" only $3.33$ N.
+- **Check:** $F_b/F_g = \rho_{\text{water}}/\rho_{\text{Al}} = 1000/2700 = 0.370$, and $1.96/5.29 = 0.370$ ✓.
+
+[diagram]
+size: small
+ceiling at y = 4
+fluid tank width 3 height 2.6 level 2.3
+block A in fluid depth 0.6 [width 0.9 height 0.7] [label: $m$]
+rope A to ceiling
+[/diagram]
+
+[diagram]
+fbd: on
+size: small
+ground
+block A on ground at x = 3
+force on A down length 1.59 label $F_g$
+vector (2.9, 0.4) to (2.9, 1.4) [navy, thick]
+vector (3.1, 0.4) to (3.1, 0.99) [navy, thick]
+text (2.68, 1.25) $F_T$
+text (3.32, 0.85) $F_b$
+[/diagram]
+
+**Example B (a floating block).** A wooden cube $0.20$ m on a side with density $600$ kg/m³ floats in fresh water. How deep does it sit, and what is the buoyant force?
+- **Floating means $F_b = F_g$:** the fraction submerged is $\rho_{\text{obj}}/\rho_{\text{fluid}} = 600/1000 = 0.60$, so the cube sits $0.60(0.20) = 0.12$ m deep.
+- **Buoyant force:** $F_b = F_g = \rho_{\text{obj}} V g = (600)(0.20)^3(9.8) = (600)(0.0080)(9.8) = 47.0$ N.
+- **Check:** from the displaced water, $F_b = (1000)(0.20 \cdot 0.20 \cdot 0.12)(9.8) = 47.0$ N ✓.
+
+**Example C (a sinking rock).** A $2.0$ kg rock of volume $8.0 \times 10^{-4}$ m³ is released from rest under water. Find its initial acceleration (ignore water resistance).
+- **Forces:** $F_g = (2.0)(9.8) = 19.6$ N down; $F_b = (1000)(8.0 \times 10^{-4})(9.8) = 7.84$ N up.
+- **Newton's second law (down positive):** $a = \dfrac{19.6 - 7.84}{2.0} = \dfrac{11.76}{2.0} = 5.88$ m/s² downward.
+- **Check:** the rock's density is $2.0/8.0 \times 10^{-4} = 2500$ kg/m³, and $a = g(1 - \rho_{\text{fluid}}/\rho_{\text{obj}}) = 9.8(1 - 0.40) = 5.88$ m/s² ✓ — less than $g$, as it should be.
+
+[diagram]
+fbd: on
+size: small
+ground
+block A on ground at x = 3
+force on A down length 1.4 label $F_g = 19.6$ N
+force on A up length 0.56 label $F_b = 7.84$ N
+[/diagram]
+
+**Example D (density from apparent weight).** A metal sample weighs $12.0$ N in air and $10.5$ N when hung fully under water. Find its volume and density.
+- **Buoyant force:** the scale reading drops by $F_b$: $F_b = 12.0 - 10.5 = 1.5$ N.
+- **Volume:** $V = \dfrac{F_b}{\rho_{\text{water}} g} = \dfrac{1.5}{(1000)(9.8)} = 1.53 \times 10^{-4}$ m³.
+- **Density:** $m = 12.0/9.8 = 1.22$ kg, so $\rho = 1.22/1.53 \times 10^{-4} = 8.0 \times 10^3$ kg/m³ (steel, for instance).
+- **Check:** $g$ cancels: $\rho_{\text{obj}}/\rho_{\text{water}} = F_g/F_b = 12.0/1.5 = 8.0$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the object's density in $F_b = \rho V g$.** The buoyant force uses the density of the *fluid*; the object's density goes into its weight.
+- **Using the whole volume for a floating object.** Only the submerged part displaces fluid. A floating object's buoyant force equals its weight, whatever its size.
+- **"Deeper means more buoyant force."** For a fully submerged object, both $P_{\text{top}}$ and $P_{\text{bottom}}$ grow with depth, but their difference does not. $F_b$ is the same at every depth.
+- **Leaving the buoyant force off the free-body diagram, or adding it twice.** Draw $F_b$ as one upward force. Don't also draw separate "pressure forces" on the same diagram.
+- **Treating apparent weight as a real change of mass.** The mass and $F_g$ don't change underwater; the scale reads less because the fluid carries part of the load.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8$ m/s², $\rho_{\text{water}} = 1000$ kg/m³, $\rho_{\text{seawater}} = 1025$ kg/m³, $\rho_{\text{air}} = 1.2$ kg/m³, $\rho_{\text{ice}} = 917$ kg/m³.
+(a) A sealed container of volume $0.0050$ m³ is held fully under the surface of the ocean. Find the buoyant force on it.
+(b) A $3.0$ kg block of volume $1.2 \times 10^{-3}$ m³ hangs from a spring scale, fully under water. Draw its free-body diagram and find the scale reading.
+(c) What fraction of an iceberg floating in seawater is below the surface? What percent shows above it?
+(d) A foam board $0.40$ m by $0.25$ m by $0.10$ m thick has density $50$ kg/m³ and floats flat in fresh water. What is the greatest mass of cargo it can carry without going completely under?
+(e) A $0.75$ kg object of volume $2.5 \times 10^{-4}$ m³ hangs from a scale, fully submerged in an unknown liquid; the scale reads $5.39$ N. Find the density of the liquid.
+(f) A helium balloon has volume $0.020$ m³, and the balloon plus its helium have a mass of $0.010$ kg. It is held at rest by a string tied to the ground. Find the tension in the string.
+(g) A block is held fully under water. By what factor does the buoyant force change if **(i)** the block is moved twice as deep; **(ii)** a block of twice the volume is used; **(iii)** the water is replaced by a liquid $1.2$ times as dense?
+(h) A student notices that a toy boat rides higher in salt water than in fresh water and claims this is because salt water pushes up on the boat with a greater buoyant force. Do you agree? Justify your answer.
+
+Answer Key
+
+4. (a) $F_b = \rho V g = (1025)(0.0050)(9.8) = 50.2$ N.
+  (b) Forces: scale force $F_T$ and $F_b$ up, $F_g$ down. $F_g = (3.0)(9.8) = 29.4$ N; $F_b = (1000)(1.2 \times 10^{-3})(9.8) = 11.76$ N. **Answer:** $F_T = 29.4 - 11.76 = 17.6$ N.
+[diagram]
+fbd: on
+size: small
+ground
+block A on ground at x = 3
+force on A down length 1.47 label $F_g = 29.4$ N
+vector (2.9, 0.4) to (2.9, 1.28) [navy, thick]
+vector (3.1, 0.4) to (3.1, 0.99) [navy, thick]
+text (2.68, 1.15) $F_T$
+text (3.32, 0.85) $F_b$
+[/diagram]
+  (c) Fraction submerged $= \rho_{\text{ice}}/\rho_{\text{seawater}} = 917/1025 = 0.895$. **Answer:** about $89.5\%$ is below the surface and $10.5\%$ shows above.
+  (d) Volume $= (0.40)(0.25)(0.10) = 0.010$ m³. Fully submerged, $F_b = (1000)(0.010)(9.8) = 98$ N, which can support $98/9.8 = 10.0$ kg in all. The board itself is $(50)(0.010) = 0.50$ kg. **Answer:** up to $10.0 - 0.50 = 9.5$ kg of cargo.
+  (e) $F_g = (0.75)(9.8) = 7.35$ N, so $F_b = 7.35 - 5.39 = 1.96$ N. **Answer:** $\rho = \dfrac{F_b}{Vg} = \dfrac{1.96}{(2.5 \times 10^{-4})(9.8)} = 800$ kg/m³.
+  (f) $F_b = \rho_{\text{air}} V g = (1.2)(0.020)(9.8) = 0.235$ N up; $F_g = (0.010)(9.8) = 0.098$ N down; the string pulls down with $F_T$. Equilibrium: $F_T = F_b - F_g = 0.235 - 0.098 = 0.137 \approx 0.14$ N.
+  (g) $F_b = \rho V g$. (i) Depth does not appear: **unchanged** ($\times 1$). (ii) $\propto V$: **doubles**. (iii) $\propto \rho$: **1.2 times** larger.
+  (h) Disagree. **Claim:** the buoyant force is the same in both waters. **Evidence:** a floating boat is in equilibrium, so $F_b = F_g$, and the boat's weight is the same in either water. **Reasoning:** $F_b = \rho V g$; salt water has a greater $\rho$, so a *smaller* displaced volume $V$ produces the same buoyant force. The boat sinks less deeply, so it rides higher — the force is the same, the submerged volume is smaller.

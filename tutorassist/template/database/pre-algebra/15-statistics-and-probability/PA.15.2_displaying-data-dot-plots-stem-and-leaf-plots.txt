@@ -1,0 +1,197 @@
+PA.15.2 — Displaying Data: Dot Plots, Stem-and-Leaf Plots, and Histograms
+Pre-Algebra · Unit 15: Statistics and Probability · Holt-A1 Ch. 10 Extension (p. 710) · Holt-A1 §10-2 · Holt-A1 §10-1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.15.2, map: pre-algebra, unit: 15, title: Displaying Data: Dot Plots Stem-and-Leaf Plots and Histograms, sources: Holt-A1 Ch. 10 Extension Dot Plots and Distributions (pp. 710–711); Holt-A1 §10-2 (pp. 695–697); Holt-A1 §10-1 (p. 686), standards: TEKS 6.12A; TEKS 6.13A; CCSS 6.SP.B.4, prereqs: PA.15.1, next: PA.15.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **frequency** of a data value is "the number of times it occurs." A **frequency table** lists each value, or each **interval** (a run of values such as 30–39), with its frequency. A **dot plot** (Holt: "sometimes called a line plot") "uses a number line and x's, dots, or other symbols to show frequency" — one dot per data value, stacked above the value. A **bar graph** "displays data with vertical or horizontal bars" and suits data sorted into **categories** (pizza, tacos, …) rather than numbers. A **stem-and-leaf plot** "arranges data by dividing each data value into two parts": the **leaf** is the last digit, the **stem** is the digits before it, and a **key** (such as $2 \mid 3$ means $23$) tells how to read them. A **histogram** is "a bar graph used to display the frequency of data divided into equal intervals. The bars must be of equal width and should touch, but not overlap." The overall shape of the data is its **distribution**: **uniform** (every value about equally often), **symmetric** (the two halves are near mirror images), or **skewed** — a tail of sparse values stretching to the right (**skewed right**) or to the left (**skewed left**).
+[/box]
+
+[box: Key idea]
+Every display answers the same question — how often does each value occur? — at a different level of detail. A dot plot and a stem-and-leaf plot keep every individual value; a histogram trades the individual values for a cleaner picture of many values; a bar graph is for categories, which have no number line at all.
+(1) **Dot plot:** find the least and greatest values, draw a number line that covers them, and place one dot above the line for each data value, stacking repeats.
+(2) **Stem-and-leaf plot:** split each value into stem and leaf; list the stems in order in a column (every consecutive stem, even one with no leaves); write each leaf in its stem's row, "from least to greatest within each row"; add a title and a key.
+(3) **Frequency table with intervals:** find the least and greatest values; divide the data into equal intervals (choose the width so there are about 4 to 8 intervals); count the values in each interval.
+(4) **Histogram:** one bar per interval, all the same width, touching; bar height $=$ frequency; label both axes and give a title.
+(5) **Describe the shape:** read the dot plot or histogram as a silhouette — uniform, symmetric, or skewed toward the side with the long tail. Then read off what you can: the mode is the tallest stack; count dots to find the median; least and greatest give the range.
+[/box]
+
+[box gold: Histogram bars touch; bar-graph bars do not]
+A histogram's intervals cover a continuous number line, so its bars share edges. A bar graph compares separate categories, so its bars stand apart. If you could reorder the bars without changing the meaning, it is a bar graph.
+[/box]
+
+[box gray: Connections]
+Builds on PA.15.1 Mean, Median, Mode, and Range (the values read off a plot) and PA.1.1 Place Value (stems and leaves are place-value digits). Leads to PA.15.3 Box-and-Whisker Plots, a fifth display built on the median, and later to A1.15.1 Organizing and Displaying Data and A1.15.2 Frequency and Histograms, which add line graphs, circle graphs and cumulative frequency.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a dot plot, and its shape).** A soccer team scored $2, 1, 3, 1, 0, 2, 1, 4, 2, 1, 3, 2, 1, 0, 0$ goals in $15$ games. Make a dot plot and describe the distribution; then give the mode, the median and the range.
+- **Number line:** least $0$, greatest $4$; draw $0$ through $5$.
+- **Count each value:** $0$ occurs $3$ times, $1$ five times, $2$ four times, $3$ twice, $4$ once — $3 + 5 + 4 + 2 + 1 = 15$ dots.
+- **Plot:** one dot per game, stacked above its value.
+
+[figure]
+size: medium
+labels: off
+segment (0, 0) to (5, 0) [nodots]
+segment (0, -0.3) to (0, 0) [nodots]
+text (0, -0.8) 0
+segment (1, -0.3) to (1, 0) [nodots]
+text (1, -0.8) 1
+segment (2, -0.3) to (2, 0) [nodots]
+text (2, -0.8) 2
+segment (3, -0.3) to (3, 0) [nodots]
+text (3, -0.8) 3
+segment (4, -0.3) to (4, 0) [nodots]
+text (4, -0.8) 4
+segment (5, -0.3) to (5, 0) [nodots]
+text (5, -0.8) 5
+text (2.5, -1.6) Goals per game
+points D1(0,0.5) D2(0,1) D3(0,1.5) D4(1,0.5) D5(1,1) D6(1,1.5) D7(1,2) D8(1,2.5)
+points D9(2,0.5) D10(2,1) D11(2,1.5) D12(2,2) D13(3,0.5) D14(3,1) D15(4,0.5)
+[/figure]
+
+- **Shape:** the tallest stack is near the left and the dots thin out toward $4$ on the right — a distribution **skewed right**.
+- **Read the measures:** mode $= 1$ (tallest stack). For the median, count dots from the left: the 8th of $15$ dots is the middle one; $3 + 5 = 8$, so the 8th dot is the last dot above $1$. Median $= 1$. Range $= 4 - 0 = 4$.
+- **Check:** the dots total $15$ ✓, and counting from the right, $1 + 2 + 4 = 7$ dots sit above $2$, $3$, $4$, so the 8th from the right is also above $1$ ✓.
+
+**Example B (a stem-and-leaf plot).** Fourteen students scored $38, 42, 27, 45, 31, 38, 50, 44, 29, 36, 41, 33, 48, 38$ on a $50$-point quiz. Make a stem-and-leaf plot; then find the mode and the median.
+- **Stems and leaves:** the tens digits $2, 3, 4, 5$ are the stems; the ones digits are the leaves.
+- **Fill the rows, leaves in increasing order:**
+
+| Stem | Leaves |
+|:----:|:-------|
+| 2 | 7 9 |
+| 3 | 1 3 6 8 8 8 |
+| 4 | 1 2 4 5 8 |
+| 5 | 0 |
+
+Quiz scores. Key: $3 \mid 1$ means $31$.
+- **Read:** the leaf $8$ appears three times in row $3$, so the mode is $38$. With $14$ values the median is the mean of the 7th and 8th; counting leaves in order, $2 + 6 = 8$, so the 7th and 8th are the last two leaves of row $3$: $38$ and $38$. Median $= 38$.
+- **Check:** the leaves count $2 + 6 + 5 + 1 = 14$, the number of students ✓.
+
+**Example C (a frequency table and a histogram).** Twenty students spent $35, 48, 52, 61, 30, 44, 57, 38, 42, 33, 65, 37, 46, 55, 31, 47, 59, 36, 40, 70$ minutes on homework. Make a frequency table with intervals and a histogram, and describe the shape.
+- **Least and greatest:** $30$ and $70$. Intervals of width $10$ give five rows.
+- **Count:** $30$–$39$: $35, 30, 38, 33, 37, 31, 36$ → $7$; $40$–$49$: $48, 44, 42, 46, 47, 40$ → $6$; $50$–$59$: $52, 57, 55, 59$ → $4$; $60$–$69$: $61, 65$ → $2$; $70$–$79$: $70$ → $1$.
+
+| Minutes | 30–39 | 40–49 | 50–59 | 60–69 | 70–79 |
+| Frequency | 7 | 6 | 4 | 2 | 1 |
+
+- **Histogram:** one touching bar per interval, height $=$ frequency.
+
+[graph]
+x: 30 to 80
+y: 0 to 8
+xstep: 10
+ystep: 1
+grid: off
+ylabel: Frequency
+xlabel: Minutes
+size: small
+polygon (30, 0) (40, 0) (40, 7) (30, 7) [navy]
+polygon (40, 0) (50, 0) (50, 6) (40, 6) [navy]
+polygon (50, 0) (60, 0) (60, 4) (50, 4) [navy]
+polygon (60, 0) (70, 0) (70, 2) (60, 2) [navy]
+polygon (70, 0) (80, 0) (80, 1) (70, 1) [navy]
+[/graph]
+
+- **Shape:** the tallest bar is at the left and the bars shrink toward the right — skewed right. Most students spent under $50$ minutes; one spent far more.
+- **Check:** $7 + 6 + 4 + 2 + 1 = 20$ students ✓. The histogram cannot tell us the exact values — only that, say, four students fall somewhere in $50$–$59$.
+
+**Example D (reading a bar graph).** Forty students named their favorite lunch.
+
+[graph]
+x: 0 to 8
+y: 0 to 20
+grid: off
+numbers: off
+xlabel: none
+ylabel: Students
+size: small
+polygon (0.5, 0) (1.9, 0) (1.9, 16) (0.5, 16) [navy]
+polygon (2.5, 0) (3.9, 0) (3.9, 10) (2.5, 10) [navy]
+polygon (4.5, 0) (5.9, 0) (5.9, 6) (4.5, 6) [navy]
+polygon (6.5, 0) (7.9, 0) (7.9, 8) (6.5, 8) [navy]
+text (1.2, 17.4) 16
+text (3.2, 11.4) 10
+text (5.2, 7.4) 6
+text (7.2, 9.4) 8
+text (1.2, -2) Pizza
+text (3.2, -2) Tacos
+text (5.2, -2) Salad
+text (7.2, -2) Pasta
+[/graph]
+
+- **Most popular:** the tallest bar — pizza, $16$ students.
+- **How many more chose pizza than pasta?** $16 - 8 = 8$.
+- **What percent chose salad?** $\frac{6}{40} = \frac{3}{20} = 15\%$.
+- **Check:** $16 + 10 + 6 + 8 = 40$, all the students ✓. The bars stand apart because the categories have no order — this is a bar graph, not a histogram.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Skipping an empty stem.** Holt: "Stems are always consecutive numbers." If no score is in the $40$s, the row $4$ still appears, with no leaves — otherwise the gap in the data disappears.
+- **Leaving the leaves in the order the data came.** Leaves go least to greatest within a row; an unordered row hides the median and the mode.
+- **Unequal or overlapping intervals.** $30$–$39$ and $40$–$50$ are different widths, and $30$–$40$ and $40$–$50$ both contain $40$. Choose one width and make each interval end just before the next begins.
+- **Reading a histogram as if it listed the values.** A bar of height $4$ over $50$–$59$ says four values lie in that interval; it does not say which four.
+- **Counting the number line's tick marks instead of the dots.** The number of data values is the number of dots. A value with no dot above it still has a tick.
+[/box]
+
+Section 4. **Practice**
+
+Make or read each display as directed.
+(a) The numbers of pets in $12$ households are $1, 0, 2, 1, 3, 1, 0, 2, 1, 5, 2, 1$. Make a dot plot and give the mode, the range and the shape of the distribution.
+(b) The dot plot shows how many books each student in a reading club read over the summer. How many students are in the club? What is the median number of books? Describe the shape.
+
+[figure]
+size: small
+labels: off
+segment (1, 0) to (7, 0) [nodots]
+segment (1, -0.3) to (1, 0) [nodots]
+text (1, -0.8) 1
+segment (2, -0.3) to (2, 0) [nodots]
+text (2, -0.8) 2
+segment (3, -0.3) to (3, 0) [nodots]
+text (3, -0.8) 3
+segment (4, -0.3) to (4, 0) [nodots]
+text (4, -0.8) 4
+segment (5, -0.3) to (5, 0) [nodots]
+text (5, -0.8) 5
+segment (6, -0.3) to (6, 0) [nodots]
+text (6, -0.8) 6
+segment (7, -0.3) to (7, 0) [nodots]
+text (7, -0.8) 7
+text (4, -1.6) Books read
+points D1(2,0.5) D2(3,0.5) D3(3,1) D4(4,0.5) D5(4,1) D6(4,1.5) D7(4,2) D8(5,0.5)
+points D9(5,1) D10(6,0.5)
+[/figure]
+
+(c) The heights in centimeters of $12$ sunflower seedlings are $23, 31, 17, 28, 35, 22, 19, 30, 27, 23, 41, 36$. Make a stem-and-leaf plot with a key.
+(d) The stem-and-leaf plot shows the ages of the volunteers at a food bank. How many volunteers are there? What is the age of the oldest? Find the mode and the median age.
+
+| Stem | Leaves |
+|:----:|:-------|
+| 1 | 6 8 |
+| 2 | 0 1 1 1 5 9 |
+| 3 | 2 4 |
+| 4 | 7 |
+
+Volunteer ages. Key: $2 \mid 1$ means $21$.
+(e) A basketball player scored $9, 12, 18, 21, 8, 14, 17, 27, 11, 16, 13, 22, 10, 19, 30, 12$ points in $16$ games. Make a frequency table using the intervals $5$–$9$, $10$–$14$, $15$–$19$, $20$–$24$, $25$–$29$ and $30$–$34$.
+(f) Draw the histogram for the table in (e) and describe the shape of the distribution.
+(g) Which display fits each situation best — a bar graph, a dot plot, a stem-and-leaf plot, or a histogram? (i) The favorite sport of each of $30$ students. (ii) The exact two-digit quiz scores of $20$ students, so that every score can still be read. (iii) The finishing times of $200$ runners in a race.
+(h) Use your histogram from (f). In what fraction of the games did the player score fewer than $15$ points? Can the histogram tell you his highest score? Explain.
+
+Answer Key
+
+4. (a) Number line $0$ to $6$; dots: two above $0$, five above $1$, three above $2$, one above $3$, none above $4$, one above $5$ ($12$ dots). Mode $= 1$ (tallest stack); range $= 5 - 0 = 5$; the tall stacks sit at the left with a tail toward $5$ — skewed right.
+  (b) Count the dots: $1 + 2 + 4 + 2 + 1 = 10$ students. The 5th and 6th dots from the left are both above $4$ ($1 + 2 = 3$ dots come before the stack of four), so the median is $\frac{4 + 4}{2} = 4$ books. The stacks $1, 2, 4, 2, 1$ mirror each other about $4$: symmetric. **Answer:** $10$ students; median $4$; symmetric
+  (c) Stems $1$ to $4$, leaves in order: row $1 \mid 7\ 9$; row $2 \mid 2\ 3\ 3\ 7\ 8$; row $3 \mid 0\ 1\ 5\ 6$; row $4 \mid 1$. Title "Seedling heights (cm)"; key: $2 \mid 3$ means $23$. Check: $2 + 5 + 4 + 1 = 12$ leaves ✓
+  (d) Leaves: $2 + 6 + 2 + 1 = 11$ volunteers. Oldest: $47$. Mode: $21$ (leaf $1$ three times in row $2$). Median: the 6th of $11$ values; reading the rows gives $16, 18, 20, 21, 21, 21, \ldots$, so the 6th is $21$. **Answer:** $11$ volunteers; $47$; mode $21$; median $21$
+  (e) Sort into intervals: $5$–$9$: $9, 8$ → $2$; $10$–$14$: $12, 14, 11, 13, 10, 12$ → $6$; $15$–$19$: $18, 17, 16, 19$ → $4$; $20$–$24$: $21, 22$ → $2$; $25$–$29$: $27$ → $1$; $30$–$34$: $30$ → $1$. Check: $2 + 6 + 4 + 2 + 1 + 1 = 16$ games ✓
+  (f) Six touching bars over $5$–$9$, $10$–$14$, $15$–$19$, $20$–$24$, $25$–$29$, $30$–$34$ with heights $2, 6, 4, 2, 1, 1$; axes labeled Points and Games. The peak is at $10$–$14$ and the bars taper off to the right: skewed right.
+  (g) (i) Bar graph — sports are categories, not numbers. (ii) Stem-and-leaf plot (a dot plot also keeps every value, but two-digit scores spread over a long number line). (iii) Histogram — $200$ values are too many to show one by one; intervals summarize them.
+  (h) Fewer than $15$ points means the first two bars: $2 + 6 = 8$ games out of $16$, so $\frac{8}{16} = \frac{1}{2}$ of the games. No — the histogram shows only that one game is in $30$–$34$; the exact highest score ($30$) can be read from the list in (e), not from the bars.

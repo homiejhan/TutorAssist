@@ -1,0 +1,100 @@
+A1.6.3 — Solving Systems by Elimination
+Algebra I · Unit 6: Systems of Equations and Inequalities · Holt-A1 §5-3 · Jacobs-EA Ch. 7 L. 2–3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.6.3, map: algebra-1, unit: 6, title: Solving Systems by Elimination, sources: Holt-A1 §5-3 (pp. 343–348); Jacobs-EA Ch. 7 L. 2 (pp. 291–296); Jacobs-EA Ch. 7 L. 3 (pp. 297–303), standards: SAT S4 Systems of two linear equations in two variables; TEKS A.2I; A.5C, prereqs: A1.6.2, next: A1.6.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **system of linear equations** is two linear equations in the same two variables; its **solution** is the ordered pair $(x, y)$ that satisfies both. **Like terms** are terms with the same variable ($3x$ and $-5x$) or two constants. Two coefficients are **opposites** when they have the same size and opposite signs ($-2y$ and $2y$). The **elimination method** (Jacobs: *solving by addition and subtraction*; also called the *addition method* or *linear combination*) adds or subtracts the two equations so that one variable is **eliminated** — it disappears, leaving one equation in one variable.
+[/box]
+
+[box: Key idea]
+An equation stays balanced when you add equal amounts to both sides. If the second equation says $5x + 2y = 1$, then $5x + 2y$ and $1$ are equal amounts, so you may add $5x + 2y$ to the left side of the first equation and $1$ to its right side. When the coefficients of one variable are opposites — say $-2y$ in one equation and $2y$ in the other — adding the equations makes that variable vanish, and what is left is an equation in $x$ alone. Holt's steps:
+(1) Write the system so that like terms are aligned (both equations in the form $Ax + By = C$).
+(2) Eliminate one variable and solve for the other. If a variable's coefficients are opposites, **add** the equations. If they are the same, **subtract** (add the opposite of each term of one equation). If they are neither, first **multiply** one or both equations by numbers that make the coefficients opposites.
+(3) Substitute the value into one of the original equations and solve for the other variable.
+(4) Write the answer as an ordered pair $(x, y)$ and check in both original equations.
+Graphing, substitution and elimination always give the same solution; the skill is choosing the quickest one:
+
+| Method | Use when… |
+|:------:|:----------|
+| Graphing | both equations are solved for $y$, or you only need an estimate |
+| Substitution | a variable has coefficient $1$ or $-1$, or an equation is already solved for a variable |
+| Elimination | the same variable has the same or opposite coefficients, or one variable term is a multiple of the other |
+[/box]
+
+[box gold: Subtracting means changing every sign]
+To subtract an equation, add the opposite of *each* of its terms — the constant too. Subtracting $3x + y = 3$ from $x + y = -3$ gives $-2x = -6$, not $-2x = 0$. And when you multiply an equation, multiply *every* term on both sides.
+[/box]
+
+[box gray: Connections]
+Builds on A1.6.2 Solving Systems by Substitution (the other exact method) and A1.6.1 Solving Systems by Graphing. Leads to A1.6.4 Solving Special Systems (when elimination wipes out *both* variables), A1.6.5 Applications of Linear Systems, and the three-variable systems and matrices of Algebra II.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (elimination using addition).** Solve by elimination: $\begin{cases} 3x - 4y = 10 \\ 5x + 4y = 6 \end{cases}$.
+- **Step 1 — align like terms:** both equations are already in the form $Ax + By = C$, and $-4y$ and $4y$ are opposites.
+- **Step 2 — add the equations to eliminate $y$:**
+  $$(3x - 4y) + (5x + 4y) = 10 + 6 \quad\Rightarrow\quad 8x = 16 \quad\Rightarrow\quad x = 2$$
+- **Step 3 — find $y$:** in $3x - 4y = 10$: $3(2) - 4y = 10$, so $-4y = 4$ and $y = -1$.
+- **Step 4 — ordered pair:** $(2, -1)$.
+- **Check:** $3(2) - 4(-1) = 6 + 4 = 10$ ✓ and $5(2) + 4(-1) = 10 - 4 = 6$ ✓.
+
+**Example B (elimination using subtraction).** Solve by elimination: $\begin{cases} 2x + 5y = 4 \\ 2x - 3y = 20 \end{cases}$.
+- **Step 1:** both equations contain $2x$ — the same term, not opposites.
+- **Step 2 — subtract the second equation from the first** (add the opposite of each term: $-2x + 3y = -20$):
+  $$(2x + 5y) + (-2x + 3y) = 4 + (-20) \quad\Rightarrow\quad 8y = -16 \quad\Rightarrow\quad y = -2$$
+- **Step 3:** in $2x + 5y = 4$: $2x + 5(-2) = 4$, so $2x = 14$ and $x = 7$.
+- **Step 4:** $(7, -2)$.
+- **Check:** $2(7) + 5(-2) = 14 - 10 = 4$ ✓ and $2(7) - 3(-2) = 14 + 6 = 20$ ✓.
+
+**Example C (multiply one equation first).** Solve by elimination: $\begin{cases} 3x + 2y = 7 \\ x - 4y = 7 \end{cases}$.
+- **Step 1 — look for a multiple:** $-4y$ is $-2$ times $2y$. Multiply every term of the first equation by $2$ so the $y$-coefficients become opposites: $6x + 4y = 14$.
+- **Step 2 — add:**
+  $$(6x + 4y) + (x - 4y) = 14 + 7 \quad\Rightarrow\quad 7x = 21 \quad\Rightarrow\quad x = 3$$
+- **Step 3:** in $x - 4y = 7$: $3 - 4y = 7$, so $-4y = 4$ and $y = -1$.
+- **Step 4:** $(3, -1)$.
+- **Check:** $3(3) + 2(-1) = 9 - 2 = 7$ ✓ and $3 - 4(-1) = 7$ ✓. (You could instead multiply the second equation by $-3$ to eliminate $x$; the solution is the same.)
+
+**Example D (multiply both equations).** Solve by elimination: $\begin{cases} 5x + 3y = -1 \\ 4x + 7y = 13 \end{cases}$.
+- **Step 1 — make the $x$-coefficients opposites:** neither coefficient is a multiple of the other, so use the product $20$. Multiply the first equation by $4$ and the second by $-5$:
+  $$20x + 12y = -4 \qquad\text{and}\qquad -20x - 35y = -65$$
+- **Step 2 — add:** $-23y = -69$, so $y = 3$.
+- **Step 3:** in $5x + 3y = -1$: $5x + 9 = -1$, so $5x = -10$ and $x = -2$.
+- **Step 4:** $(-2, 3)$.
+- **Check:** $5(-2) + 3(3) = -10 + 9 = -1$ ✓ and $4(-2) + 7(3) = -8 + 21 = 13$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Subtracting only the variable terms.** In Holt's error-analysis exercise, $x + y = -3$ minus $3x + y = 3$ was written as $-2x = 0$. The constants subtract too: $-3 - 3 = -6$, so $-2x = -6$ and $x = 3$.
+- **Multiplying only one side.** To use $2 \times (3x + 2y = 7)$ you must write $6x + 4y = 14$; leaving the $7$ alone changes the equation and the answer.
+- **Adding when the coefficients are the same.** $2x + 2x = 4x$ eliminates nothing. Same coefficients → subtract; opposite coefficients → add.
+- **Unaligned terms.** Rewrite $y + 3x = -2$ as $3x + y = -2$ before stacking the equations, so that $x$ sits under $x$ and $y$ under $y$.
+- **Stopping at one variable, or skipping the check.** Finish with the ordered pair and substitute it into *both* original equations.
+[/box]
+
+Section 4. **Practice**
+
+Parts (a)–(f): solve each system by elimination and check. Part (g): choose a method. Part (h): write a system and solve it.
+(a) $\begin{cases} x + 3y = 7 \\ -x + 2y = 3 \end{cases}$
+(b) $\begin{cases} 2x - 5y = -4 \\ 3x + 5y = 19 \end{cases}$
+(c) $\begin{cases} 4x + y = 14 \\ 4x - 3y = -10 \end{cases}$
+(d) $\begin{cases} 3x + 2y = 12 \\ x + 2y = 8 \end{cases}$
+(e) $\begin{cases} 2x + 3y = 5 \\ 4x - y = -11 \end{cases}$
+(f) $\begin{cases} 3x - 4y = 25 \\ 2x + 3y = -6 \end{cases}$
+(g) Without solving, name the most efficient method for each system and explain your choice: (i) $\begin{cases} y = 4x - 1 \\ 3x + 2y = 9 \end{cases}$ and (ii) $\begin{cases} 6x - 5y = 8 \\ 6x + 7y = -4 \end{cases}$.
+(h) The perimeter of a rectangle is 54 cm, and its length is 7 cm more than its width. Write a system of two equations and solve it by elimination to find the length and the width.
+
+Answer Key
+
+4. (a) Add: $5y = 10$, so $y = 2$; then $x + 6 = 7$, $x = 1$. Check: $-1 + 4 = 3$ ✓. **Answer:** $(1, 2)$
+  (b) Add: $5x = 15$, so $x = 3$; then $6 - 5y = -4$, $y = 2$. Check: $9 + 10 = 19$ ✓. **Answer:** $(3, 2)$
+  (c) Subtract: $(4x + y) - (4x - 3y) = 14 - (-10)$ gives $4y = 24$, so $y = 6$; then $4x + 6 = 14$, $x = 2$. Check: $8 - 18 = -10$ ✓. **Answer:** $(2, 6)$
+  (d) Subtract: $2x = 4$, so $x = 2$; then $2 + 2y = 8$, $y = 3$. Check: $6 + 6 = 12$ ✓. **Answer:** $(2, 3)$
+  (e) Multiply the second equation by $3$: $12x - 3y = -33$. Add to the first: $14x = -28$, so $x = -2$; then $-8 - y = -11$, $y = 3$. Check: $-4 + 9 = 5$ ✓. **Answer:** $(-2, 3)$
+  (f) Multiply the first by $3$ and the second by $4$: $9x - 12y = 75$ and $8x + 12y = -24$. Add: $17x = 51$, so $x = 3$; then $6 + 3y = -6$, $y = -4$. Check: $9 + 16 = 25$ ✓ and $6 - 12 = -6$ ✓. **Answer:** $(3, -4)$
+  (g) (i) Substitution — the first equation is already solved for $y$, so replace $y$ with $4x - 1$ in the second. (ii) Elimination by subtraction — both equations contain $6x$, so subtracting removes $x$ at once. (Other methods work; these need the fewest steps.)
+  (h) Let $l$ = length and $w$ = width. Perimeter: $2l + 2w = 54$. Length: $l - w = 7$. Multiply the second by $2$: $2l - 2w = 14$. Add: $4l = 68$, so $l = 17$; then $17 - w = 7$, $w = 10$. Check: $2(17) + 2(10) = 54$ ✓. **Answer:** length 17 cm and width 10 cm.

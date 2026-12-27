@@ -155,8 +155,77 @@ def test_3d_blocks_build_and_get_previews(ws):
     assert "Problem 2" in r.outputs[0].layout
     # the questions have 3-D blocks, the key doesn't: previews of the student copy only
     assert r.previews and all("Eval-p" in p and (ws / p).exists() for p in r.previews)
-    assert "3-D blocks" in r.message()
+    assert "page previews" in r.message()
     assert "Answer Key" not in text(ws / "material/2026-10-16/Ana_2026-10-16_Eval.pdf")
+
+
+MIXED = r"""Ana — Homework: Both notations
+Precalculus · October 16, 2026
+
+Problem 1. A cone (the skill's notation).
+[solid]
+cone radius 2 height 4
+label height $h$
+[/solid]
+
+Problem 2. The same surface in both notations.
+[graph3d]
+z = x^2 + y^2
+[/graph3d]
+
+[graph3d]
+surface z = x^2 + y^2
+[/graph3d]
+
+Problem 3. Forces on a block.
+[diagram]
+incline angle 30 base 6
+block A on incline at 0.45 [label: $m$]
+force on A down length 1.8 label $mg$
+[/diagram]
+
+Answer Key
+1. $\frac{16\pi}{3}$
+2. A paraboloid.
+3. $mg\sin 30^\circ$
+"""
+
+
+def test_both_3d_notations_draw_in_one_document(ws):
+    r = studio.build_source(ws, write(ws, "Ana_Homework.txt", MIXED), previews=True)
+    assert r.ok, r.message()
+    assert len(r.previews) == r.outputs[0].pages
+
+
+@pytest.mark.parametrize("kind, block, mine", [
+    ("solid", "region under y = x for 0 <= x <= 1\nrevolve about the x-axis", True),
+    ("solid", "cone radius 2 height 4\nlabel height $h$", False),
+    ("graph3d", "z = x^2 - y^2", True),
+    ("graph3d", "surface z = x^2 - y^2", False),
+    ("graph3d", "revolve y = sqrt(x) from 0 to 4 about x-axis", False),
+    ("graph3d", "point P (1, 2, 3) [guides]", True),
+    ("graph3d", "point P (1, 2, 3) [drop]", False),
+    ("graph3d", "vector (1, 2, 3)", True),               # both read it: the app's own wins
+    ("graph3d", "grid: off\nvector (1, 2, 3)", False),   # ... unless it asks for the lessons'
+    ("solid", "region under y = for 0 <= x <= 1", True),  # broken: whose error to show
+    ("solid", "cone radius two", False),
+    ("graph3d", "line through (1, 0) dir (1, 2, 3)", False),
+])
+def test_who_draws_a_3d_block(kind, block, mine):
+    from tutorassist.studio import worksheet_gen as wg
+    assert wg._x3d().claims(kind, block.split("\n")) is mine
+
+
+def test_lessons_keep_the_notation_they_were_checked_in():
+    import re
+    from tutorassist.studio import worksheet_gen as wg
+    base, n = Path(workspace.__file__).parent / "template" / "database", 0
+    for f in sorted(base.glob("*/*/*.txt")):
+        for m in re.finditer(r"(?ms)^[ \t]*\[(solid|graph3d|3d)\][ \t]*\n(.*?)^[ \t]*\[/", f.read_text()):
+            kind = "solid" if m.group(1) == "solid" else "graph3d"
+            assert not wg._x3d().claims(kind, m.group(2).splitlines()), f"{f.name}: add `grid: off` to its [{kind}]"
+            n += 1
+    assert n > 60
 
 
 def test_bundled_3d_example_builds(ws):

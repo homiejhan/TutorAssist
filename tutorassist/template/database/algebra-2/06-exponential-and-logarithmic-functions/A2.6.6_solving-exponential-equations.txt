@@ -1,0 +1,91 @@
+A2.6.6 — Solving Exponential Equations
+Algebra II · Unit 6: Exponential and Logarithmic Functions · Foerster-AT §6-7 · Foerster-AT §6-8 · Blakely-ACA §11.5 · Stewart-PC §4.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.6.6, map: algebra-2, unit: 6, title: Solving Exponential Equations, sources: Foerster-AT §6-7 (pp. 260–262); Foerster-AT §6-8 (pp. 263–268); Foerster-AT §6-10 (Example 3); Blakely-ACA §11.5; Stewart-PC §4.5, standards: AP Precalculus 2.13; SAT S7 Nonlinear equations in one variable; TEKS 2A.5D, prereqs: A2.6.5, next: A2.6.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **exponential equation** is an equation in which the variable occurs in an exponent (Stewart), such as $7^x = 83$ or $5e^{2x} - 3 = 42$. Because an exponential function is one-to-one, it has the **one-to-one property**: $b^x = b^y$ if and only if $x = y$ (Blakely's Property 1; Stewart). An equation is of **quadratic type** when a substitution such as $u = e^x$ turns it into a quadratic: $e^{2x} - 3e^x + 2 = 0$ is $u^2 - 3u + 2 = 0$. To **isolate** the exponential expression is to get $b^{(\ldots)}$ alone on one side, with its coefficient divided off. A solution written with logarithms, like $x = \dfrac{\log 83}{\log 7}$, is the **exact solution**; its decimal is the **approximate solution** (Stewart).
+[/box]
+
+[box: Key idea]
+Foerster first solved $10^x = 3$ by trial and error ("brute force," §6-7): $10^{0.4} \approx 2.51$, $10^{0.5} \approx 3.16$, $10^{0.48} \approx 3.02$, … closing in on $0.4771$. Logarithms give that exponent directly, because $\log 10^x = x$ — the log "cancels out" the base. Three methods, in the order to try them:
+**Method 1 — a common base.** If both sides can be written as powers of the same base, set the exponents equal (one-to-one property): $8^{x - 1} = 32$ becomes $2^{3(x - 1)} = 2^5$, so $3(x - 1) = 5$. Exact and fast — try it first.
+**Method 2 — take the logarithm of each member** (Foerster §6-8, Stewart's Guidelines):
+(1) **Isolate** the exponential expression: divide off its coefficient, move added constants.
+(2) **Take the log of each side** — common log for base 10, natural log for base $e$, either one for any other base.
+(3) **Bring down the exponent** with the power property: $\log 7^x = x \log 7$. For base $10$ or $e$ this is simply $\log 10^{(\ldots)} = (\ldots)$ and $\ln e^{(\ldots)} = (\ldots)$.
+(4) **Solve for the variable** — it is now in an ordinary linear equation — and keep the exact form before computing the decimal. Store the unrounded value and **check** by substituting into the original equation (Foerster).
+**Method 3 — quadratic type.** When the equation has $e^{2x}$ and $e^x$ (or $b^{2x}$ and $b^x$), note $e^{2x} = (e^x)^2$, substitute $u = e^x$, solve the quadratic by factoring, then solve each $e^x = u$ by Method 2. **Reject any $u \le 0$:** $e^x = -2$ has no solution, because $e^x > 0$ for every $x$ (Stewart Example 5).
+[/box]
+
+[box gold: Isolate before you log]
+Taking the log of $5e^{2x} - 3$ gives $\log(5e^{2x} - 3)$, which no property can simplify — there is no rule for the log of a difference. Get $e^{2x} = 9$ *first*; then $\ln$ both sides. Likewise $17 \times 10^{-0.4x} = 29$: divide by $17$ first (Foerster §6-8 Example 2).
+[/box]
+
+[box gray: Connections]
+Builds on A2.6.5 Properties of Logarithms (the power property brings down the exponent; change of base evaluates $\frac{\log 83}{\log 7}$) and A2.6.3 ($\log 10^x = x$, $\ln e^x = x$). Leads to A2.6.7 Solving Logarithmic Equations (the mirror-image procedure) and A2.6.8 Exponential and Logarithmic Models, where every doubling-time and half-life question is one of these equations.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (common base).** Solve (i) $8^{x - 1} = 32$ and (ii) $\left(\frac{1}{9}\right)^x = 27^{x + 2}$.
+- **(i) Both sides are powers of 2:** $8 = 2^3$ and $32 = 2^5$, so $2^{3(x - 1)} = 2^5$.
+- **Equate exponents:** $3x - 3 = 5$, so $x = \dfrac{8}{3}$.
+- **(ii) Powers of 3:** $\frac{1}{9} = 3^{-2}$ and $27 = 3^3$, so $3^{-2x} = 3^{3(x + 2)} = 3^{3x + 6}$.
+- **Equate exponents:** $-2x = 3x + 6$, so $x = -\dfrac{6}{5}$.
+- **Check:** (i) $8^{5/3} = (\sqrt[3]{8})^5 = 2^5 = 32 \checkmark$ (ii) $\left(\frac{1}{9}\right)^{-6/5} = 9^{6/5} = 3^{12/5}$ and $27^{4/5} = 3^{12/5} \checkmark$
+
+**Example B (take the log of each member).** Solve (i) $4^{x + 1} = 50$ and (ii) $25 \times 10^{-0.3x} = 4$, giving exact and approximate solutions.
+- **(i) Log both sides, bring down the exponent:** $(x + 1)\log 4 = \log 50$.
+- **Solve:** $x + 1 = \dfrac{\log 50}{\log 4}$, so $x = \dfrac{\log 50}{\log 4} - 1 \approx 2.8219 - 1 = 1.8219$.
+- **(ii) Isolate first:** $10^{-0.3x} = \dfrac{4}{25} = 0.16$.
+- **Log of a power of 10:** $-0.3x = \log 0.16 \approx -0.7959$, so $x = \dfrac{\log 0.16}{-0.3} \approx 2.6529$.
+- **Check:** (i) $4^{2.8219} \approx 50.0 \checkmark$ — and reasonable, since $4^2 = 16 < 50 < 64 = 4^3$ puts $x + 1$ between $2$ and $3$. (ii) $25 \times 10^{-0.3(2.6529)} = 25 \times 10^{-0.7959} \approx 25(0.16) = 4 \checkmark$
+
+**Example C (base $e$).** Solve $5e^{2x} - 3 = 42$.
+- **Isolate:** $5e^{2x} = 45$, so $e^{2x} = 9$.
+- **Natural log of each side:** $\ln e^{2x} = \ln 9$, so $2x = \ln 9$.
+- **Exact and approximate:** $x = \dfrac{\ln 9}{2} = \ln 3 \approx 1.0986$ (since $\ln 9 = \ln 3^2 = 2\ln 3$).
+- **Check:** $5e^{2 \ln 3} - 3 = 5e^{\ln 9} - 3 = 5(9) - 3 = 42 \checkmark$
+
+**Example D (quadratic type).** Solve (i) $e^{2x} - 5e^x + 6 = 0$ and (ii) $2^{2x} - 2^x - 12 = 0$.
+- **(i) Substitute $u = e^x$:** $u^2 - 5u + 6 = 0$, so $(u - 2)(u - 3) = 0$ and $u = 2$ or $u = 3$.
+- **Back to $x$:** $e^x = 2 \Rightarrow x = \ln 2 \approx 0.6931$; $e^x = 3 \Rightarrow x = \ln 3 \approx 1.0986$. Two solutions.
+- **(ii) Substitute $u = 2^x$:** $u^2 - u - 12 = 0$, so $(u - 4)(u + 3) = 0$ and $u = 4$ or $u = -3$.
+- **Reject $u = -3$:** $2^x = -3$ is impossible. From $2^x = 4$, $x = 2$. One solution.
+- **Check:** (i) at $x = \ln 2$: $e^{2\ln 2} - 5e^{\ln 2} + 6 = 4 - 10 + 6 = 0 \checkmark$ (ii) $2^4 - 2^2 - 12 = 16 - 4 - 12 = 0 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Logging before isolating.** $\log(5e^{2x} - 3)$ cannot be simplified. Divide and subtract until the exponential expression is alone, then take the log.
+- **"Canceling" the log and the base in the wrong place.** $\log 4^{x+1} = (x + 1)\log 4$, and the $\log 4$ stays — only $\log 10^{(\ldots)}$ and $\ln e^{(\ldots)}$ disappear completely. Then *divide* by $\log 4$; don't subtract it.
+- **Dividing logs as if they were numbers to cancel.** $\dfrac{\log 50}{\log 4}$ is not $\log \dfrac{50}{4}$ and not $\log 50 - \log 4$. Evaluate the two logs and divide (it is $\log_4 50$, by change of base).
+- **Keeping a negative or zero value of $b^x$ in a quadratic-type equation.** $2^x = -3$ has no solution; discard it rather than writing $x = \log_2(-3)$.
+- **Rounding too early.** Carry $\log 50 / \log 4 = 2.82193\ldots$ in the calculator; rounding to $2.8$ before subtracting $1$ gives $1.8$ instead of $1.8219$. Foerster: "do all the algebra first, before you evaluate," and store the result for the check.
+[/box]
+
+Section 4. **Practice**
+
+Solve each equation. Give exact solutions, and decimals to four places where the exact form involves a logarithm. Check each answer in the original equation.
+(a) $3^{2x} = 81$
+(b) $2^{x + 3} = \left(\frac{1}{16}\right)^{x}$
+(c) $5^x = 72$
+(d) $3 \cdot 2^{x - 1} = 96$
+(e) $12 \times 10^{0.2x} = 60$
+(f) $e^{3x} + 4 = 20$
+(g) $e^{2x} - 7e^x + 12 = 0$
+(h) A bacteria culture starts with $500$ cells and doubles every $3$ hours, so $N(t) = 500 \cdot 2^{t/3}$ after $t$ hours. After how many hours, to the nearest tenth, does the culture reach $20{,}000$ cells?
+
+Answer Key
+
+4. (a) $81 = 3^4$, so $2x = 4$ and $x = 2$. Check: $3^4 = 81 \checkmark$ **Answer:** $x = 2$
+  (b) $\frac{1}{16} = 2^{-4}$: $2^{x + 3} = 2^{-4x}$, so $x + 3 = -4x$, $5x = -3$, $x = -\frac{3}{5}$. Check: $2^{12/5}$ and $\left(\frac{1}{16}\right)^{-3/5} = 2^{12/5} \checkmark$ **Answer:** $x = -\dfrac{3}{5}$
+  (c) $x \ln 5 = \ln 72$, so $x = \dfrac{\ln 72}{\ln 5} \approx \dfrac{4.2767}{1.6094} \approx 2.6572$. Reasonable: $5^2 = 25 < 72 < 125 = 5^3$. Check: $5^{2.6572} \approx 72.0 \checkmark$ **Answer:** $x = \dfrac{\ln 72}{\ln 5} \approx 2.6572$
+  (d) Isolate: $2^{x - 1} = 32 = 2^5$, so $x - 1 = 5$, $x = 6$. Check: $3 \cdot 2^5 = 96 \checkmark$ **Answer:** $x = 6$
+  (e) Isolate: $10^{0.2x} = 5$. Log of a power of 10: $0.2x = \log 5 \approx 0.69897$, so $x = \dfrac{\log 5}{0.2} = 5\log 5 \approx 3.4949$. Check: $12 \times 10^{0.69897} = 12(5) = 60 \checkmark$ **Answer:** $x = 5\log 5 \approx 3.4949$
+  (f) Isolate: $e^{3x} = 16$. $3x = \ln 16$, so $x = \dfrac{\ln 16}{3} \approx \dfrac{2.7726}{3} \approx 0.9242$. Check: $e^{2.7726} + 4 \approx 16 + 4 = 20 \checkmark$ **Answer:** $x = \dfrac{\ln 16}{3} \approx 0.9242$
+  (g) $u = e^x$: $u^2 - 7u + 12 = (u - 3)(u - 4) = 0$, so $e^x = 3$ or $e^x = 4$: $x = \ln 3 \approx 1.0986$ or $x = \ln 4 \approx 1.3863$. Check at $x = \ln 4$: $16 - 28 + 12 = 0 \checkmark$ **Answer:** $x = \ln 3 \approx 1.0986$ or $x = \ln 4 \approx 1.3863$
+  (h) $500 \cdot 2^{t/3} = 20000 \Rightarrow 2^{t/3} = 40 \Rightarrow \dfrac{t}{3}\log 2 = \log 40 \Rightarrow t = \dfrac{3\log 40}{\log 2} \approx 3(5.3219) \approx 15.97$. Check: $2^{15.97/3} = 2^{5.32} \approx 40 \checkmark$ **Answer:** about $16.0$ hours

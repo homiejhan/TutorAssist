@@ -1,0 +1,83 @@
+PA.3.4 — Adding and Subtracting Fractions
+Pre-Algebra · Unit 3: Fractions and Mixed Numbers · Jacobs-EA Ch. 11 L. 3 · Gelfand-Alg §15
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.3.4, map: pre-algebra, unit: 3, title: Adding and Subtracting Fractions, sources: Jacobs-EA Ch. 11 L. 3 (pp. 513–515); Gelfand-Alg §15 (p. 21; no text layer so the rule is taken from Jacobs), standards: TEKS 5.3H; TEKS 5.3K, prereqs: PA.3.3, next: PA.3.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Fractions with the same denominator have **like denominators**; fractions with different denominators have **unlike denominators**. A **common denominator** is a denominator both fractions can be rewritten with, and the **least common denominator (LCD)** is the smallest one — the least common multiple of the denominators (PA.3.3). The result of adding is the **sum**; the result of subtracting is the **difference**. A result is in **simplest form** when it is in lowest terms (PA.3.1) and, if it is an improper fraction, also written as a mixed number (PA.3.2).
+[/box]
+
+[box: Key idea]
+Jacobs starts with pie. Two fifths of a pie at lunch and one fifth at dinner is three fifths altogether: when the pieces are the same kind, you just count them. That is the whole rule for like denominators — **add the numerators and write the sum over the denominator**:
+$$\frac{a}{b} + \frac{c}{b} = \frac{a + c}{b}$$
+Half a pie at lunch and a third at dinner cannot be counted that way, because halves and thirds are different-sized pieces. So first **replace one or both fractions with equivalent ones that have the same denominator**, then add as before. Jacobs writes the general case with the product of the denominators, $\frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd}$; any common denominator works, and the LCD keeps the numbers smallest. Subtraction follows the same steps with a minus sign.
+(1) Like denominators: add or subtract the numerators; keep the denominator.
+(2) Unlike denominators: find the LCD, rewrite each fraction with it (multiply top and bottom by the same number), then do step (1).
+(3) Write the result in simplest form: reduce, and change an improper fraction to a mixed number.
+[/box]
+
+[box gold: Denominators are never added]
+$\frac{1}{2} + \frac{1}{3}$ is not $\frac{2}{5}$ — that would make the sum smaller than $\frac{1}{2}$. The denominator names the piece size; adding more pieces does not change their size.
+[/box]
+
+[box gray: Connections]
+Builds on PA.3.3 Comparing and Ordering Fractions (the LCD) and PA.3.1 Equivalent Fractions and Simplest Form. Leads to PA.3.5 Adding and Subtracting Mixed Numbers, PA.4.2 Adding and Subtracting Decimals, and in Algebra I to adding algebraic fractions (A1.14.4).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (like denominators).** Add $\frac{5}{12} + \frac{11}{12}$.
+- **Add the numerators:** $\frac{5 + 11}{12} = \frac{16}{12}$.
+- **Simplest form:** GCF of $16$ and $12$ is $4$, so $\frac{16}{12} = \frac{4}{3}$; as a mixed number, $4 \div 3 = 1$ R $1$, so $1\frac{1}{3}$.
+- **Check:** subtracting one addend back, $\frac{16}{12} - \frac{11}{12} = \frac{5}{12}$ ✓
+
+**Example B (unlike denominators, the LCD).** Add $\frac{3}{8} + \frac{5}{6}$.
+- **Find the LCD:** multiples of $8$: $8, 16, 24$; $6$ divides $24$, so the LCD is $24$.
+- **Rewrite each fraction:** $\frac{3}{8} = \frac{3 \cdot 3}{8 \cdot 3} = \frac{9}{24}$ and $\frac{5}{6} = \frac{5 \cdot 4}{6 \cdot 4} = \frac{20}{24}$.
+- **Add:** $\frac{9}{24} + \frac{20}{24} = \frac{29}{24} = 1\frac{5}{24}$.
+- **Check (Jacobs's product denominator):** $\frac{3 \cdot 6 + 8 \cdot 5}{8 \cdot 6} = \frac{18 + 40}{48} = \frac{58}{48} = \frac{29}{24}$, the same ✓
+
+**Example C (subtraction, unlike denominators).** Subtract $\frac{7}{10} - \frac{4}{15}$.
+- **LCD:** $10 = 2 \cdot 5$ and $15 = 3 \cdot 5$, so the LCD is $2 \cdot 3 \cdot 5 = 30$.
+- **Rewrite:** $\frac{7}{10} = \frac{21}{30}$ and $\frac{4}{15} = \frac{8}{30}$.
+- **Subtract:** $\frac{21}{30} - \frac{8}{30} = \frac{13}{30}$. GCF of $13$ and $30$ is $1$, so it is in lowest terms.
+- **Check:** $\frac{13}{30} + \frac{4}{15} = \frac{13}{30} + \frac{8}{30} = \frac{21}{30} = \frac{7}{10}$ ✓
+
+**Example D (a whole number in the problem).** Jada ran $\frac{2}{3}$ mile, then $\frac{1}{4}$ mile. How much farther must she run to finish $1$ mile?
+- **Add what she ran:** LCD $12$: $\frac{2}{3} + \frac{1}{4} = \frac{8}{12} + \frac{3}{12} = \frac{11}{12}$ mile.
+- **Subtract from the whole:** write $1$ as $\frac{12}{12}$: $\frac{12}{12} - \frac{11}{12} = \frac{1}{12}$ mile.
+- **Check:** $\frac{8}{12} + \frac{3}{12} + \frac{1}{12} = \frac{12}{12} = 1$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding the denominators.** $\frac{3}{8} + \frac{5}{6} \ne \frac{8}{14}$. Rewrite with a common denominator first; the denominator of the answer is that common denominator.
+- **Changing the denominator but not the numerator.** $\frac{3}{8}$ written in $24$ths is $\frac{9}{24}$, not $\frac{3}{24}$ — multiply top and bottom by the same number.
+- **Stopping at $\frac{16}{12}$.** An answer is finished only in simplest form: $\frac{16}{12} = \frac{4}{3} = 1\frac{1}{3}$.
+- **Subtracting in the wrong order.** $\frac{7}{10} - \frac{4}{15}$ is $\frac{21}{30} - \frac{8}{30}$; the first fraction stays first after rewriting.
+[/box]
+
+Section 4. **Practice**
+
+Add or subtract. Write each answer in simplest form.
+(a) $\frac{2}{9} + \frac{5}{9}$
+(b) $\frac{11}{15} - \frac{2}{15}$
+(c) $\frac{1}{4} + \frac{2}{3}$
+(d) $\frac{5}{6} - \frac{4}{9}$
+(e) $\frac{5}{12} + \frac{3}{4}$
+(f) $\frac{1}{2} + \frac{1}{6} + \frac{2}{9}$
+(g) A pizza is shared: Theo eats $\frac{3}{8}$ of it and Mia eats $\frac{1}{4}$ of it. What fraction of the pizza is left?
+(h) A recipe needs $\frac{3}{4}$ cup of flour and $\frac{2}{3}$ cup of oats, mixed together. Will the mixture fit in a bowl that holds $1\frac{1}{2}$ cups?
+
+Answer Key
+
+4. (a) Like denominators: $\frac{2 + 5}{9} = \frac{7}{9}$.
+  (b) $\frac{11 - 2}{15} = \frac{9}{15} = \frac{3}{5}$ (GCF $3$).
+  (c) LCD $12$: $\frac{3}{12} + \frac{8}{12} = \frac{11}{12}$.
+  (d) LCD $18$: $\frac{15}{18} - \frac{8}{18} = \frac{7}{18}$ (GCF of $7$ and $18$ is $1$).
+  (e) LCD $12$: $\frac{5}{12} + \frac{9}{12} = \frac{14}{12} = \frac{7}{6} = 1\frac{1}{6}$.
+  (f) LCD of $2, 6, 9$ is $18$: $\frac{9}{18} + \frac{3}{18} + \frac{4}{18} = \frac{16}{18} = \frac{8}{9}$.
+  (g) Eaten: LCD $8$, $\frac{3}{8} + \frac{2}{8} = \frac{5}{8}$. Left: $1 - \frac{5}{8} = \frac{8}{8} - \frac{5}{8} = \frac{3}{8}$ of the pizza.
+  (h) LCD $12$: $\frac{3}{4} + \frac{2}{3} = \frac{9}{12} + \frac{8}{12} = \frac{17}{12} = 1\frac{5}{12}$ cups. The bowl holds $1\frac{1}{2} = 1\frac{6}{12}$ cups, and $1\frac{5}{12} < 1\frac{6}{12}$, so yes, it fits — with $\frac{1}{12}$ cup to spare.

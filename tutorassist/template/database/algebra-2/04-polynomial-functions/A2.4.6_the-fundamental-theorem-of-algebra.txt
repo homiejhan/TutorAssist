@@ -1,0 +1,92 @@
+A2.4.6 — The Fundamental Theorem of Algebra
+Algebra II · Unit 4: Polynomial Functions · Foerster-AT §10-4 · Stewart-PC §3.5 · Blakely-ACA §14.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.4.6, map: algebra-2, unit: 4, title: The Fundamental Theorem of Algebra, sources: Foerster-AT §10-4 (pp. 535–536); Foerster-AT §10-3 (p. 526); Stewart-PC §3.5 (pp. 293–298); Blakely-ACA §14.2, standards: AP Precalculus 1.5; TEKS 2A.7E, prereqs: A2.4.5; A2.3.5, next: A2.4.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **complex number** is $a + bi$ with $a$, $b$ real and $i^2 = -1$; every real number is one with $b = 0$. Its **complex conjugate** is $a - bi$. A **zero** of $P(x)$ is a number, real or complex, with $P(x) = 0$. If the factor $x - c$ appears exactly $k$ times in the factored form of $P(x)$, then $c$ is a zero of **multiplicity** $k$ (Stewart); multiplicity $2$ is a **double zero**, and **counting multiplicity** means counting such a zero $k$ times. A **linear factor** has degree $1$, $x - c$; the **complete factorization** of $P(x)$ is a constant times linear factors only. **Rational coefficients** are fractions of integers; the **radical conjugate** of $1 + \sqrt{3}$ is $1 - \sqrt{3}$.
+[/box]
+
+[box: Key idea]
+Every quadratic has two zeros once complex numbers are allowed. The same is true in every degree:
+**The Fundamental Theorem of Algebra** (Foerster §10-4): *A polynomial $P(x)$ has at least one zero, if you allow zeros to be complex numbers.*
+One zero is all it takes. If $c_1$ is a zero, the Factor Theorem gives $P(x) = (x - c_1)\,Q_1(x)$ with $Q_1$ of degree $n - 1$; the theorem gives $Q_1$ a zero $c_2$; after $n$ steps only a constant $a$ is left (Stewart's proof). Hence the corollary Foerster states as a theorem: *If $P(x)$ is an $n$th-degree polynomial, then $P(x)$ has exactly $n$ linear factors,*
+$$P(x) = a\,(x - c_1)(x - c_2)\cdots(x - c_n),$$
+and so **exactly $n$ zeros, counting multiplicity** (Stewart's *Zeros Theorem*); the $c_k$ need not be different.
+Zeros that are not real never come alone. **Conjugate Zeros Theorem** (Stewart; Blakely's *Conjugate Roots Theorem*): *If the polynomial $P$ has real coefficients and if the complex number $z$ is a zero of $P$, then its complex conjugate $\bar z$ is also a zero of $P$.* The same pairing holds for radicals when the coefficients are **rational**: if $a + b\sqrt{c}$ is a zero (with $\sqrt{c}$ irrational), so is $a - b\sqrt{c}$. So non-real zeros come in pairs — a real-coefficient polynomial of **odd** degree always has at least one real zero — and a known zero $a + bi$ hands you a quadratic factor with real coefficients:
+$$\big(x - (a + bi)\big)\big(x - (a - bi)\big) = (x - a)^2 - (bi)^2 = (x - a)^2 + b^2.$$
+**To find all zeros:** factor what you can, find the rational zeros (A2.4.5), finish any quadratic with the quadratic formula, and **count** — zeros with multiplicity must equal the degree. **To build a polynomial from zeros:** (1) list every zero, adding the conjugate of each non-real or irrational one; (2) write $a(x - c_1)\cdots(x - c_n)$, repeating a factor for multiplicity; (3) multiply conjugate pairs first with the formula above; (4) choose $a$ from any extra condition, otherwise $a = 1$.
+[/box]
+
+[box gold: What the graph cannot show]
+Only *real* zeros are $x$-intercepts. A degree-4 polynomial whose graph crosses the $x$-axis twice still has four zeros — the other two are a non-real conjugate pair, or the crossings hide double zeros. Count to the degree, always.
+[/box]
+
+[box gray: Connections]
+Builds on A2.4.5 The Rational Root Theorem (finding the rational zeros first) and A2.3.5 Solving Quadratic Equations with Complex Solutions. Leads to A2.4.7 Descartes' Rule of Signs and Bounds on Zeros (how many of the $n$ zeros are positive or negative reals) and to A2.4.8 Graphing Polynomial Functions, where multiplicity decides whether the graph crosses or touches at a zero.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (all four zeros of a quartic, with multiplicity).** Find all zeros of $P(x) = x^4 - 2x^3 + 5x^2 - 8x + 4$ and write its complete factorization.
+- **Expect four zeros** counting multiplicity (degree $4$). Rational candidates: $\pm 1, \pm 2, \pm 4$; $P(1) = 1 - 2 + 5 - 8 + 4 = 0$.
+- **Divide out $x - 1$:** $c = 1$ on $1, -2, 5, -8, 4$: $1, -1, 4, -4 \mid 0$, so $P(x) = (x - 1)(x^3 - x^2 + 4x - 4)$.
+- **Test $1$ again** on $1, -1, 4, -4$: $1, 0, 4 \mid 0$. It repeats: $P(x) = (x - 1)^2(x^2 + 4)$, and $x^2 + 4 = 0$ gives $x = \pm 2i$.
+- **Answer:** zeros $1$ (multiplicity $2$), $2i$, $-2i$ — four in all; $P(x) = (x - 1)^2(x - 2i)(x + 2i)$.
+- **Check:** $(x - 2i)(x + 2i) = x^2 + 4$, and $(x^2 - 2x + 1)(x^2 + 4) = x^4 - 2x^3 + x^2 + 4x^2 - 8x + 4 = x^4 - 2x^3 + 5x^2 - 8x + 4 \checkmark$
+
+**Example B (a given complex zero finds the rest).** $2 + i$ is a zero of $P(x) = x^3 - 3x^2 + x + 5$. Find the other zeros.
+- **Conjugate pair:** the coefficients are real, so $2 - i$ is also a zero.
+- **Their quadratic factor:** $\big(x - (2 + i)\big)\big(x - (2 - i)\big) = (x - 2)^2 + 1 = x^2 - 4x + 5$.
+- **The remaining factor is linear:** $P(x) = (x^2 - 4x + 5)(x - r)$; comparing constant terms, $5 \cdot (-r) = 5$, so $r = -1$.
+- **Answer:** the other zeros are $2 - i$ and $-1$.
+- **Check:** $(x^2 - 4x + 5)(x + 1) = x^3 + x^2 - 4x^2 - 4x + 5x + 5 = x^3 - 3x^2 + x + 5 \checkmark$
+
+**Example C (a polynomial from its zeros — multiplicity and a complex pair).** Find a polynomial of lowest degree with integer coefficients whose zeros are $3$ (multiplicity $2$) and $1 - 2i$.
+- **Complete the list:** real coefficients force the conjugate $1 + 2i$ in too. Zeros: $3, 3, 1 - 2i, 1 + 2i$ — degree $4$.
+- **Conjugate pair first:** $\big(x - (1 - 2i)\big)\big(x - (1 + 2i)\big) = (x - 1)^2 + 4 = x^2 - 2x + 5$.
+- **Repeated factor, then multiply** (take $a = 1$): $(x - 3)^2 = x^2 - 6x + 9$, and $(x^2 - 6x + 9)(x^2 - 2x + 5) = x^4 - 2x^3 + 5x^2 - 6x^3 + 12x^2 - 30x + 9x^2 - 18x + 45$.
+- **Answer:** $P(x) = x^4 - 8x^3 + 26x^2 - 48x + 45$
+- **Check:** $P(3) = 81 - 216 + 234 - 144 + 45 = 0 \checkmark$; at $x = 1 - 2i$: $(1 - 2i)^2 - 2(1 - 2i) + 5 = (-3 - 4i) - 2 + 4i + 5 = 0 \checkmark$
+
+**Example D (an irrational pair and a leading-coefficient condition).** Find the polynomial $P(x)$ of degree $3$ with rational coefficients, zeros $2$ and $1 + \sqrt{3}$, and $P(0) = -8$.
+- **Complete the list:** rational coefficients force $1 - \sqrt{3}$ in. Zeros $2$, $1 + \sqrt3$, $1 - \sqrt3$ — exactly three, matching the degree.
+- **Radical pair first:** $\big(x - (1 + \sqrt3)\big)\big(x - (1 - \sqrt3)\big) = (x - 1)^2 - 3 = x^2 - 2x - 2$.
+- **Form with unknown $a$:** $P(x) = a(x - 2)(x^2 - 2x - 2) = a(x^3 - 4x^2 + 2x + 4)$.
+- **Use the condition:** $P(0) = a \cdot 4 = -8$, so $a = -2$.
+- **Answer:** $P(x) = -2x^3 + 8x^2 - 4x - 8$
+- **Check:** $P(2) = -16 + 32 - 8 - 8 = 0 \checkmark$ and $P(0) = -8 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Counting distinct zeros instead of zeros with multiplicity.** $x^2 - 10x + 25 = (x - 5)^2$ has *one distinct* zero but *two* zeros counting multiplicity. "Exactly $n$ zeros" always means with multiplicity.
+- **Pairing conjugates when the coefficients are not real (or not rational).** $x^2 - ix$ has zeros $0$ and $i$, with no $-i$; $x^2 - \sqrt2\,x$ has zeros $0$ and $\sqrt2$, with no $-\sqrt2$. The theorem needs real coefficients for $a \pm bi$ and rational coefficients for $a \pm b\sqrt{c}$.
+- **Leaving out the conjugate when building a polynomial.** $(x - 2)(x - (1 + 2i))$ has the non-real coefficient $-(3 + 2i)$. Include $1 - 2i$ too.
+- **Multiplying a conjugate pair term by term.** Regroup first: $\big((x - 1) - 2i\big)\big((x - 1) + 2i\big) = (x - 1)^2 - (2i)^2 = (x - 1)^2 + 4$; since $(2i)^2 = -4$, the sign flips to $+$.
+[/box]
+
+Section 4. **Practice**
+
+Count to the degree before you finish each part.
+(a) State the degree of $P(x) = (x + 2)^3(x - 5)(x^2 + 9)$, then list its zeros with their multiplicities.
+(b) Find all zeros of $P(x) = x^3 + x^2 + 4x + 4$.
+(c) Find all zeros of $P(x) = x^4 - 6x^3 + 13x^2 - 12x + 4$, stating multiplicities.
+(d) $3i$ is a zero of $P(x) = x^3 - 2x^2 + 9x - 18$. Find the other two zeros.
+(e) $1 + 2i$ is a zero of $P(x) = x^3 + x^2 - x + 15$. Find the other two zeros.
+(f) Write a polynomial of lowest degree with integer coefficients and zeros $-1$, $2$ and $i$.
+(g) Write a polynomial of lowest degree with rational coefficients and zeros $4$ (multiplicity $2$) and $2 - \sqrt{5}$.
+(h) A polynomial with real coefficients has degree $5$. Why must it have a real zero? Could it have exactly two non-real zeros? Exactly three?
+
+Answer Key
+
+4. (a) Degree $3 + 1 + 2 = 6$. Zeros: $-2$ (multiplicity $3$), $5$ (multiplicity $1$), and from $x^2 + 9 = 0$, $3i$ and $-3i$ (multiplicity $1$ each). **Answer:** degree $6$; six zeros counting multiplicity: $-2, -2, -2, 5, 3i, -3i$
+  (b) Group: $x^2(x + 1) + 4(x + 1) = (x + 1)(x^2 + 4)$. **Answer:** $-1,\ 2i,\ -2i$. Check: $P(-1) = -1 + 1 - 4 + 4 = 0 \checkmark$
+  (c) Candidates $\pm 1, \pm 2, \pm 4$. $P(1) = 1 - 6 + 13 - 12 + 4 = 0$; $c = 1$ on $1, -6, 13, -12, 4$: $1, -5, 8, -4 \mid 0$. Again $c = 1$ on $1, -5, 8, -4$: $1, -4, 4 \mid 0$, leaving $x^2 - 4x + 4 = (x - 2)^2$. **Answer:** $P(x) = (x - 1)^2(x - 2)^2$; zeros $1$ (multiplicity $2$) and $2$ (multiplicity $2$). Check: $(x^2 - 2x + 1)(x^2 - 4x + 4) = x^4 - 6x^3 + 13x^2 - 12x + 4 \checkmark$
+  (d) Real coefficients, so $-3i$ is a zero too; $(x - 3i)(x + 3i) = x^2 + 9$. Then $P(x) = (x^2 + 9)(x - r)$ with $9(-r) = -18$, so $r = 2$. **Answer:** $-3i$ and $2$. Check: $(x^2 + 9)(x - 2) = x^3 - 2x^2 + 9x - 18 \checkmark$
+  (e) $1 - 2i$ is also a zero; $\big(x - (1 + 2i)\big)\big(x - (1 - 2i)\big) = (x - 1)^2 + 4 = x^2 - 2x + 5$. Then $P(x) = (x^2 - 2x + 5)(x - r)$ with $5(-r) = 15$, so $r = -3$. **Answer:** $1 - 2i$ and $-3$. Check: $(x^2 - 2x + 5)(x + 3) = x^3 + 3x^2 - 2x^2 - 6x + 5x + 15 = x^3 + x^2 - x + 15 \checkmark$
+  (f) Add the conjugate $-i$: zeros $-1, 2, i, -i$. $(x + 1)(x - 2) = x^2 - x - 2$ and $(x - i)(x + i) = x^2 + 1$. $(x^2 - x - 2)(x^2 + 1) = x^4 - x^3 - 2x^2 + x^2 - x - 2$. **Answer:** $P(x) = x^4 - x^3 - x^2 - x - 2$ (any nonzero integer multiple also works). Check: $P(2) = 16 - 8 - 4 - 2 - 2 = 0 \checkmark$
+  (g) Add $2 + \sqrt5$: $\big(x - (2 - \sqrt5)\big)\big(x - (2 + \sqrt5)\big) = (x - 2)^2 - 5 = x^2 - 4x - 1$; $(x - 4)^2 = x^2 - 8x + 16$. $(x^2 - 8x + 16)(x^2 - 4x - 1) = x^4 - 4x^3 - x^2 - 8x^3 + 32x^2 + 8x + 16x^2 - 64x - 16$. **Answer:** $P(x) = x^4 - 12x^3 + 47x^2 - 56x - 16$. Check: $P(4) = 256 - 768 + 752 - 224 - 16 = 0 \checkmark$
+  (h) It has exactly $5$ zeros counting multiplicity. Non-real zeros come in conjugate pairs (real coefficients), so their number is even: $0$, $2$ or $4$. Since $5$ is odd, at least one zero is real. **Answer:** yes, exactly two non-real zeros is possible (then three are real); exactly three is impossible, because an odd number of non-real zeros cannot be split into conjugate pairs.

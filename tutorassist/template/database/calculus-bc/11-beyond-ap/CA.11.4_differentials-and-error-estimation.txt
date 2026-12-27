@@ -1,0 +1,117 @@
+CA.11.4 — Differentials and Error Estimation
+Calculus BC · Unit 11: Beyond AP · Demana-Calc §5.5 · Stewart-ET §3.10
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.11.4, map: calculus-bc, unit: 11, title: Differentials and Error Estimation, sources: Demana-Calc §5.5 (pp. 239–244); Stewart-ET §3.10 (pp. 256–258), standards: — beyond AP (no CED topic), prereqs: CA.4.5, next: CA.11.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **linearization** of $f$ at $a$ (CA.4.5) is the tangent-line function $L(x) = f(a) + f'(a)(x - a)$.
+**Differentials** (Demana's definition): *let $y = f(x)$ be a differentiable function. The differential $dx$ is an independent variable. The differential $dy$ is*
+  $$dy = f'(x)\,dx.$$
+We also write $df = f'(x)\,dx$, the **differential of $f$**. Every derivative rule has a **differential form**, such as $d(u + v) = du + dv$ and $d(\sin u) = \cos u\,du$.
+$\Delta y$ (or $\Delta f$) $= f(a + dx) - f(a)$ is the **true change** in $y$ when $x$ moves from $a$ to $a + dx$; $dy$ is the **estimated change**. Their difference $|\Delta f - df|$ is the **approximation error**.
+Demana's three ways to describe a change: the **absolute change** $\Delta f$ (estimated by $df$), the **relative change** $\dfrac{\Delta f}{f(a)}$ (estimated by $\dfrac{df}{f(a)}$), and the **percentage change**, the relative change $\times 100$.
+When $x$ is a *measurement*, $dx$ is its possible error. The resulting error in a computed quantity is the **propagated error**; Stewart divides it by the quantity to get the **relative error**, and multiplies by $100$ for the **percentage error**.
+[/box]
+
+[box: Key idea]
+**What $dy$ measures.** Move from $x = a$ to $x = a + dx$. The curve rises by $\Delta y$; the tangent line rises by $f'(a)\,dx = dy$. Near $a$ the curve and its tangent line almost coincide (local linearity), so $\Delta y \approx dy$ — and $dy$ is far easier to compute. Stewart: "$dy$ represents the amount that the tangent line rises or falls (the change in the linearization), whereas $\Delta y$ represents the amount that the curve $y = f(x)$ rises or falls."
+**Differential Estimate of Change** (Demana): *let $f(x)$ be differentiable at $x = a$. The approximate change in the value of $f$ when $x$ changes from $a$ to $a + dx$ is $df = f'(a)\,dx$.*
+To estimate a change or an error:
+(1) Write the formula for the quantity, $y = f(x)$.
+(2) Differentiate: $dy = f'(x)\,dx$.
+(3) Substitute the measured (or starting) value for $x$ and the change or possible error for $dx$. Angles must be in **radians**.
+(4) For a relative or percentage error, divide $dy$ by $y$ (and multiply by $100$). For a power $y = kx^n$ this gives the shortcut $\dfrac{dy}{y} = n\,\dfrac{dx}{x}$: the relative error is multiplied by the exponent.
+**Determining tolerance** runs the steps backward: set $|dy|$ (or $|dy/y|$) at most the allowed amount and solve for $|dx|$.
+[/box]
+
+The picture shows one step $dx$ from $P$: the tangent line rises $dy$ (to $R$), the curve rises $\Delta y$ (to $Q$).
+
+[graph]
+x: 0 to 5
+y: 0 to 6
+size: small
+y = x^2/4 + 1 [label: $y = f(x)$]
+tangent y = x^2/4 + 1 at x = 2 [red]
+point P (2, 2)
+point Q (4, 5)
+point R (4, 4)
+segment (2, 2) to (4, 2) [dashed, gray]
+segment (3.9, 2) to (3.9, 4) [red, thick]
+segment (4.2, 2) to (4.2, 5) [green, thick]
+text (3, 1.6) $dx$
+text (3.5, 3) $dy$
+text (4.6, 3.5) $\Delta y$
+[/graph]
+
+[box gold: $dx$ in radians, and $dy$ is only an estimate]
+For a trigonometric formula, convert the angle's error to radians before using $dy = f'(\theta)\,d\theta$ — the derivative rules for $\sin$, $\cos$ and $\tan$ assume radians. And $dy$ estimates $\Delta y$; it equals $\Delta y$ only when $f$ is linear.
+[/box]
+
+[box gray: Connections]
+Builds on CA.4.5 Local Linearity and Linearization ($dy$ is the change in $L$).
+Leads to CA.11.5 Newton's Method (next on the map, the same tangent line used to find zeros), and to error bounds for Taylor polynomials (CA.10.13 Lagrange Error Bound) and for numerical integration (CA.11.16 Simpson's Rule and Error Bounds).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (comparing $dy$ with $\Delta y$).** Let $y = x^3 - 2x$. Find $dy$, then compare $dy$ and $\Delta y$ when $x$ changes from $2$ to $2.1$.
+- **Differential:** $dy = (3x^2 - 2)\,dx$
+- **Evaluate at $x = 2$, $dx = 0.1$:** $dy = (12 - 2)(0.1) = 1$
+- **True change:** $\Delta y = f(2.1) - f(2) = (9.261 - 4.2) - (8 - 4) = 5.061 - 4 = 1.061$
+- **Approximation error:** $|\Delta y - dy| = 0.061$, about $6\%$ of the change; the estimate improves as $dx$ shrinks.
+- **Check (smaller step):** for $dx = 0.01$, $dy = 0.1$ and $\Delta y = 0.100601$, an error of only $0.0006$ ✓
+
+**Example B (absolute, relative and percentage change).** The edge of a metal cube expands from $5$ cm to $5.02$ cm when heated. Use differentials to estimate the absolute, relative and percentage change in its volume.
+- **Formula and differential:** $V = s^3$, so $dV = 3s^2\,ds$.
+- **Absolute change:** $dV = 3(5)^2(0.02) = 1.5$ cm³
+- **Relative change:** $\dfrac{dV}{V} = \dfrac{1.5}{125} = 0.012$; **percentage change:** $1.2\%$
+- **Shortcut check:** the edge changed by $\dfrac{0.02}{5} = 0.4\%$, and $V = s^3$ triples a relative change: $3 \times 0.4\% = 1.2\%$ ✓
+- **Check (true change):** $5.02^3 - 125 = 1.506008$ cm³, very close to $1.5$ ✓
+
+**Example C (propagated error with an angle).** From a point $50$ m from the base of a building, the angle of elevation of the top is measured as $60°$, with a possible error of $0.5°$. Estimate the maximum error in the computed height, and the percentage error.
+- **Formula:** $h = 50\tan\theta$, so $dh = 50\sec^2\theta\,d\theta$.
+- **Convert the error to radians:** $d\theta = 0.5 \cdot \dfrac{\pi}{180} = \dfrac{\pi}{360} \approx 0.008727$
+- **Propagated error:** $\sec^2 60° = \dfrac{1}{(1/2)^2} = 4$, so $dh = 50(4)\left(\dfrac{\pi}{360}\right) = \dfrac{5\pi}{9} \approx 1.745$ m.
+- **Percentage error:** $h = 50\tan 60° = 50\sqrt{3} \approx 86.60$ m, so $\dfrac{dh}{h} \approx \dfrac{1.745}{86.60} \approx 0.0202$, about $2.0\%$.
+- **Check (true change):** $50\tan 60.5° - 50\tan 60° \approx 88.37 - 86.60 = 1.77$ m, close to $1.745$ ✓
+
+**Example D (determining tolerance).** About how accurately must the edge of a cube be measured for its computed volume to be within $3\%$ of the true value?
+- **Relative error of a power:** $V = s^3$ gives $\dfrac{dV}{V} = \dfrac{3s^2\,ds}{s^3} = 3\,\dfrac{ds}{s}$.
+- **Require at most $3\%$:** $3\left|\dfrac{ds}{s}\right| \le 0.03$, so $\left|\dfrac{ds}{s}\right| \le 0.01$.
+- **Answer:** measure the edge with an error of no more than $1\%$ of its length.
+- **Check:** a $1\%$ error in $s$ gives $1.01^3 \approx 1.0303$, a $3.03\%$ true change — matching the $3\%$ estimate to first order ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using degrees for $d\theta$.** In Example C, $d\theta = 0.5$ would give an error of $100$ m. Always convert to radians first.
+- **Confusing $dy$ with $\Delta y$.** $dy$ comes from the tangent line, $\Delta y$ from the function. Say "estimate" for $dy$, and compute $f(a + dx) - f(a)$ when the true change is asked for.
+- **Dividing by the wrong value.** A relative change is $\dfrac{dy}{y}$ with $y$ at the *starting* (measured) value — $\dfrac{1.5}{125}$, not $\dfrac{1.5}{126.5}$.
+- **Forgetting the factor from the exponent.** For $y = kx^n$, a $1\%$ error in $x$ is about an $n\%$ error in $y$, not $1\%$.
+- **Plugging in before differentiating.** Find $dy = f'(x)\,dx$ as a formula, then substitute; substituting the number first turns $f$ into a constant with differential $0$.
+[/box]
+
+Section 4. **Practice**
+
+Use differentials unless the part asks for a true change. Round decimals to four significant digits.
+(a) For $y = \sqrt{x^2 + 9}$, find $dy$ and evaluate it at $x = 4$, $dx = -0.2$.
+(b) For $f(x) = x^4$, $a = 2$ and $dx = 0.05$, find the true change $\Delta f$, the estimate $df$, and the approximation error $|\Delta f - df|$.
+(c) The radius of a can of height $12$ cm grows from $4$ cm to $4.05$ cm. Estimate the absolute, relative and percentage change in its volume $V = \pi r^2 h$.
+(d) The side of a square plot is measured as $12.0$ m with a possible error of $0.05$ m. Estimate the maximum error in its area, and the percentage error.
+(e) A cone has height $9$ cm, and its base radius is measured as $4$ cm with a possible error of $0.1$ cm. Estimate the propagated error in its volume $V = \tfrac{1}{3}\pi r^2 h$ and the relative error.
+(f) How accurately must the radius of a circle be measured for its computed area to be within $1\%$ of the true value?
+(g) A pendulum's period is $T = 2\pi\sqrt{L/g}$ with $g = 9.8$ m/s². Its length is increased by $1\%$ from $L = 1.2$ m. Estimate the percentage change in $T$ and the change in seconds.
+(h) In a circuit with a fixed $12$-volt battery, the current is $I = \dfrac{12}{R}$ amperes. The resistance is measured as $R = 40$ ohms with a possible error of $0.5$ ohm. Estimate the propagated error in $I$ and the percentage error.
+
+Answer Key
+
+4. (a) $dy = \dfrac{x}{\sqrt{x^2 + 9}}\,dx$. At $x = 4$: $\dfrac{4}{5}(-0.2)$. **Answer:** $dy = -0.16$
+  (b) $\Delta f = 2.05^4 - 2^4 = 17.66100625 - 16 = 1.66100625$; $df = 4(2)^3(0.05) = 1.6$; error $= 0.06100625$. **Answer:** $\Delta f \approx 1.661$, $df = 1.6$, error $\approx 0.0610$
+  (c) $dV = 2\pi r h\,dr = 2\pi(4)(12)(0.05) = 4.8\pi \approx 15.08$ cm³. $V = \pi(16)(12) = 192\pi$, so $\dfrac{dV}{V} = \dfrac{4.8\pi}{192\pi} = 0.025$. **Answer:** about $15.08$ cm³; relative change $0.025$; $2.5\%$
+  (d) $A = s^2$, $dA = 2s\,ds = 2(12)(0.05) = 1.2$ m². $\dfrac{dA}{A} = \dfrac{1.2}{144} \approx 0.008333$. **Answer:** about $1.2$ m², about $0.8333\%$
+  (e) $dV = \tfrac{2}{3}\pi r h\,dr = \tfrac{2}{3}\pi(4)(9)(0.1) = 2.4\pi \approx 7.540$ cm³. $V = \tfrac{1}{3}\pi(16)(9) = 48\pi$, so $\dfrac{dV}{V} = \dfrac{2.4\pi}{48\pi} = 0.05$ (also $2\,\dfrac{dr}{r} = 2 \cdot \dfrac{0.1}{4}$). **Answer:** about $7.540$ cm³; relative error $0.05$ ($5\%$)
+  (f) $A = \pi r^2$, so $\dfrac{dA}{A} = \dfrac{2\pi r\,dr}{\pi r^2} = 2\,\dfrac{dr}{r}$. Require $2\left|\dfrac{dr}{r}\right| \le 0.01$. **Answer:** $\left|\dfrac{dr}{r}\right| \le 0.005$: within $0.5\%$ of the radius
+  (g) $T = \dfrac{2\pi}{\sqrt{g}}L^{1/2}$, so $\dfrac{dT}{T} = \dfrac{1}{2}\,\dfrac{dL}{L} = \dfrac{1}{2}(0.01) = 0.005$, a $0.5\%$ change. $T = 2\pi\sqrt{1.2/9.8} \approx 2.199$ s, so $dT \approx 0.005(2.199) \approx 0.01099$ s. **Answer:** about $0.5\%$, about $0.011$ s longer
+  (h) $dI = -\dfrac{12}{R^2}\,dR = -\dfrac{12}{1600}(0.5) = -0.00375$ A, so the error is at most about $0.00375$ A in size. $I = \dfrac{12}{40} = 0.3$ A, so $\left|\dfrac{dI}{I}\right| = \dfrac{0.00375}{0.3} = 0.0125$ (also $\left|\dfrac{dR}{R}\right| = \dfrac{0.5}{40}$, since $I = 12R^{-1}$ has exponent $-1$). **Answer:** about $\pm 0.00375$ A; $1.25\%$

@@ -1,0 +1,209 @@
+GE.3.5 — SSS Congruence
+Geometry · Unit 3: Congruent Triangles · Jacobs-Geo Ch. 4 L. 6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.3.5, map: geometry, unit: 3, title: SSS Congruence, sources: Jacobs-Geo Ch. 4 L. 6 (pp. 163–166), standards: TEKS G.6B, prereqs: GE.3.4, next: GE.3.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**SSS** (side-side-side) names the three sides of a triangle.
+A shape is **rigid** when its side lengths fix its shape: a triangle made of drinking straws holds its shape, but a quadrilateral made the same way collapses. The triangle is the simplest rigid shape, which is why bridge **trusses** are built from triangles.
+Jacobs proves SSS from SAS and Theorem 9, so in his book it is a **theorem**; some books take it as a postulate ("the SSS Postulate"). It is used the same way either way.
+$A$-$B$-$C$ means $B$ is **between** $A$ and $C$ on a line; then $AB + BC = AC$ (the Betweenness of Points Theorem).
+[/box]
+
+[box: Key idea]
+A triangle's shape is completely determined by the lengths of its sides. So if the sides of one triangle are equal to the sides of another, the triangles must be congruent: \\
+**Theorem 11. The SSS Theorem.** If the three sides of one triangle are equal to the three sides of another triangle, the triangles are congruent.
+
+**Why it is true** (Jacobs's proof, after Euclid). Given $AB = DF$, $BC = FE$, $AC = DE$:
+(1) Copy $\triangle DFE$ onto side $AC$, on the other side from $B$: draw $\angle CAX = \angle D$ and choose $P$ on ray $AX$ with $AP = DF$. Then $\triangle APC \cong \triangle DFE$ (SAS).
+(2) Draw $BP$. Now $AP = AB$ and $PC = BC$, so $\triangle ABP$ and $\triangle CBP$ are isosceles, and Theorem 9 gives $\angle 1 = \angle 2$ and $\angle 3 = \angle 4$.
+(3) Adding, $\angle ABC = \angle 1 + \angle 3 = \angle 2 + \angle 4 = \angle APC$. So $\triangle ABC \cong \triangle APC$ (SAS), and $\triangle ABC \cong \triangle DFE$ — two triangles congruent to a third are congruent to each other.
+
+**Choosing a method in a proof:** list the equal pairs you have (given, reflexive, vertical angles, sums of equal segments), then match the arrangement:
+(1) three pairs of sides — **SSS**;
+(2) two sides and the angle between them — **SAS**;
+(3) two angles and the side between them — **ASA**;
+(4) anything else (SSA, AAA, or two angles and a non-included side) — not yet; AAS comes in GE.5.5.
+[/box]
+
+Left: the SSS Theorem, $\triangle ABC \cong \triangle DFE$. Right: the proof's picture, with the copy $\triangle APC$ drawn below $AC$ and $BP$ joining the two apexes.
+
+[figure]
+size: 2.6in
+triangle ABC AB=4 BC=5 CA=7
+triangle DFE DF=4 FE=5 ED=7 at (14, 4.899) rotate 180
+side AB [ticks: 1]
+side DF [ticks: 1]
+side BC [ticks: 2]
+side FE [ticks: 2]
+side CA [ticks: 3]
+side ED [ticks: 3]
+[/figure]
+
+[figure]
+size: 1.8in
+point A (0, 0)
+point C (7, 0)
+point B (2.8571, 2.7994)
+point P (2.8571, -2.7994)
+polygon ABC
+polygon APC [dashed]
+segment A C
+segment B P
+side AB [ticks: 1]
+side AP [ticks: 1]
+side BC [ticks: 2]
+side PC [ticks: 2]
+angle ABP $1$ [noarc]
+angle APB $2$ [noarc]
+angle CBP $3$ [noarc]
+angle CPB $4$ [noarc]
+[/figure]
+
+[box gray: Connections]
+Builds on GE.3.4 Isosceles and Equilateral Triangles (Theorem 9 is the heart of the proof) and GE.3.2 SAS and ASA Congruence. Leads to GE.3.6 Basic Constructions, which SSS justifies, and to GE.4.4 Inequalities in Two Triangles and GE.5.5 AAS and HL Congruence.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (SSS with a shared side, then CPCTC).** Given: $AB = CB$ and $AD = CD$. Prove: $\angle A = \angle C$.
+
+[figure]
+size: 1.9in
+point B (0, 0)
+point D (8, 0)
+point A (2.5, 3)
+point C (2.5, -3)
+polygon ABCD
+segment B D
+side AB [ticks: 1]
+side CB [ticks: 1]
+side AD [ticks: 2]
+side CD [ticks: 2]
+[/figure]
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $AB = CB$. | Given. |
+| 2. $AD = CD$. | Given. |
+| 3. $BD = BD$. | Reflexive. |
+| 4. $\triangle ABD \cong \triangle CBD$. | SSS. |
+| 5. $\angle A = \angle C$. | Corresponding parts of congruent triangles are equal. |
+
+- **Check:** the statement pairs $A$ with $C$, so $\angle A$ and $\angle C$ are corresponding angles ✓. No angle was given — only SSS could have worked here.
+
+**Example B (choosing the method).** Which method, if any, proves $\triangle ABC \cong \triangle DEF$?
+
+| Equal pairs given | Arrangement | Method |
+|:------------------|:------------|:------:|
+| $AB = DE$, $BC = EF$, $AC = DF$ | three sides | SSS |
+| $AB = DE$, $\angle B = \angle E$, $BC = EF$ | $\angle B$ is between $AB$ and $BC$ | SAS |
+| $\angle A = \angle D$, $AC = DF$, $\angle C = \angle F$ | $AC$ is between $\angle A$ and $\angle C$ | ASA |
+| $AB = DE$, $AC = DF$, $\angle C = \angle F$ | $\angle C$ is not between $AB$ and $AC$ | none (SSA) |
+
+- **Method:** for each row, name the vertex shared by two given sides (for SAS) or the side joining two given angles (for ASA).
+- **Check:** in row 4 the angle between $AB$ and $AC$ is $\angle A$, which is not given ✓.
+
+**Example C (SSS after adding segments).** Points $A$, $F$, $C$, $D$ lie on a line in that order. Given: $AB = DE$, $BC = EF$ and $AF = DC$. Prove: $\triangle ABC \cong \triangle DEF$.
+
+[figure]
+size: 2.4in
+point A (0, 0)
+point F (2, 0)
+point C (6, 0)
+point D (8, 0)
+point B (2.5, 3)
+point E (5.5, -3)
+segment A D
+polygon ABC
+polygon DEF
+side AB [ticks: 1]
+side DE [ticks: 1]
+side BC [ticks: 2]
+side EF [ticks: 2]
+side AF [ticks: 3]
+side CD [ticks: 3]
+[/figure]
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $AF = DC$. | Given. |
+| 2. $AF + FC = DC + FC$. | Addition. |
+| 3. $AF + FC = AC$ and $DC + FC = DF$. | Betweenness of Points Theorem ($A$-$F$-$C$ and $F$-$C$-$D$). |
+| 4. $AC = DF$. | Substitution. |
+| 5. $AB = DE$ and $BC = EF$. | Given. |
+| 6. $\triangle ABC \cong \triangle DEF$. | SSS. |
+
+- **Check:** $AC$ and $DF$ are the third sides, joining the first and third letters of each triangle ✓. Numerically, $AF = DC = 2$ and $FC = 4$ give $AC = DF = 6$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the overlapping pieces instead of the sides.** In Example C the given $AF = DC$ is not a side of either triangle; add the shared $FC$ to get the sides $AC$ and $DF$.
+- **Forgetting the shared side.** Two triangles with a common side need the statement $BD = BD$ (reflexive) as one of the three SSS equations.
+- **Scrambling the correspondence.** Match each side to the side it equals, then read off the vertices: in Example A, $AB = CB$ and $AD = CD$ force $A \leftrightarrow C$.
+- **Expecting SSS for other polygons.** Four equal sides do not make two quadrilaterals congruent — a quadrilateral is not rigid.
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(c), tell which method — SSS, SAS or ASA — proves the two triangles congruent, or say that none of them does.
+(a) $AB = DE$, $BC = EF$, $CA = FD$.
+(b) $PQ = XY$, $\angle Q = \angle Y$, $QR = YZ$.
+(c) $\angle J = \angle M$, $\angle K = \angle N$, $KL = NO$.
+(d) In quadrilateral $PQRS$, $PQ = RS$ and $QR = SP$. Name the two congruent triangles made by diagonal $PR$, in corresponding order, and the method.
+[space 0.05in]
+[figure]
+size: 1.8in
+point P (0, 0)
+point Q (6, 0)
+point R (8, 3.5)
+point S (2, 3.5)
+polygon PQRS
+segment P R
+side PQ [ticks: 1]
+side RS [ticks: 1]
+side QR [ticks: 2]
+side SP [ticks: 2]
+[/figure]
+(e) Use the distance formula to show that $\triangle ABC$ with $A(0, 0)$, $B(4, 0)$, $C(1, 3)$ is congruent to $\triangle DEF$ with $D(6, 1)$, $E(6, 5)$, $F(3, 2)$.
+[graph]
+x: -1 to 7
+y: -1 to 6
+size: 2.2in
+polygon A(0, 0) B(4, 0) C(1, 3)
+polygon D(6, 1) E(6, 5) F(3, 2) [red]
+[/graph]
+(f) Given: $AB = AC$ and $M$ is the midpoint of $BC$. Prove: $AM$ bisects $\angle BAC$.
+(g) Given: $AD = BC$ and $AC = BD$, where $AC$ and $BD$ cross. Prove: $\angle D = \angle C$.
+[space 0.05in]
+[figure]
+size: 1.8in
+point A (0, 0)
+point B (6, 0)
+point C (5, 3.5)
+point D (1, 3.5)
+segment A B
+segment A C
+segment B D
+segment A D
+segment B C
+side AD [ticks: 1]
+side BC [ticks: 1]
+side AC [ticks: 2]
+side BD [ticks: 2]
+[/figure]
+(h) Two students each cut sticks $30$ cm, $40$ cm and $50$ cm long and pin them into a triangle. Must their triangles be congruent? Why? Then each adds a fourth stick and builds a quadrilateral with sides $30$, $40$, $50$ and $60$ cm in that order. Must the quadrilaterals be congruent?
+
+Answer Key
+
+4. (a) Three pairs of sides. **Answer:** SSS.
+  (b) $\angle Q$ is between $PQ$ and $QR$; $\angle Y$ between $XY$ and $YZ$. **Answer:** SAS.
+  (c) $KL$ is not between $\angle J$ and $\angle K$ (the side between them is $JK$). **Answer:** none of SSS, SAS, ASA (this is AAS, proved in GE.5.5).
+  (d) $PQ = RS$, $QR = SP$, $PR = RP$ (reflexive). Matching the sides gives $P \leftrightarrow R$, $Q \leftrightarrow S$, $R \leftrightarrow P$. **Answer:** $\triangle PQR \cong \triangle RSP$ by SSS.
+  (e) $AB = 4$, $BC = \sqrt{3^2 + 3^2} = 3\sqrt{2}$, $CA = \sqrt{1^2 + 3^2} = \sqrt{10}$. $DE = \sqrt{0^2 + 4^2} = 4$, $EF = \sqrt{3^2 + 3^2} = 3\sqrt{2}$, $FD = \sqrt{3^2 + 1^2} = \sqrt{10}$. **Answer:** the three pairs of sides are equal, so $\triangle ABC \cong \triangle DEF$ by SSS.
+  (f) 1. $AB = AC$ (Given). 2. $BM = CM$ (The midpoint of a line segment divides it into two equal segments). 3. $AM = AM$ (Reflexive). 4. $\triangle ABM \cong \triangle ACM$ (SSS). 5. $\angle BAM = \angle CAM$ (Corresponding parts of congruent triangles are equal). 6. $AM$ bisects $\angle BAC$ (a ray that divides an angle into two equal angles bisects it).
+  (g) Use the overlapping triangles $\triangle ABD$ and $\triangle BAC$. 1. $AD = BC$ (Given). 2. $BD = AC$ (Given). 3. $AB = BA$ (Reflexive). 4. $\triangle ABD \cong \triangle BAC$ (SSS; $A \leftrightarrow B$, $B \leftrightarrow A$, $D \leftrightarrow C$). 5. $\angle D = \angle C$ (Corresponding parts of congruent triangles are equal).
+  (h) Yes: the three sides of one triangle equal the three sides of the other, so they are congruent by the SSS Theorem (a triangle is rigid). No: a quadrilateral is not rigid — the same four sticks can be pushed into many different shapes, so equal sides do not force congruence.

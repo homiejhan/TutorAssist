@@ -1,0 +1,123 @@
+P1.6.5 — Rolling
+AP Physics 1 · Unit 7: Energy and Momentum of Rotating Systems · no textbook uploaded · AP CED 6.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.6.5, map: physics-1, unit: 7, title: Rolling, sources: none uploaded; CED 6.5, standards: CED 6.5, prereqs: P1.6.1; P1.3.5; P1.5.2, next: P1.6.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An object **rolls** when it turns about its own center while its center moves across a surface. Its **center of mass** (cm) moves with speed $v_{cm}$ and it spins with angular velocity $\omega$.
+**Rolling without slipping** means the point touching the surface is momentarily at rest: the surface does not slide under the object. Then the distance the center moves equals the arc length that rolls out along the surface.
+**Rolling with slipping** (skidding or spinning in place) means the contact point slides, so $v_{cm} \ne R\omega$.
+**Static friction** acts at a contact point that does not slide; **kinetic friction** acts at one that slides (P1.2.10).
+A **shape factor** $\beta$ (beta) writes the rotational inertia of a round object as $I_{cm} = \beta MR^2$: $\beta = 1$ for a hoop, $\tfrac{1}{2}$ for a solid disk or cylinder, $\tfrac{2}{5}$ for a solid sphere, $\tfrac{2}{3}$ for a hollow sphere.
+[/box]
+
+[box: Key idea]
+When a wheel rolls one full turn without slipping, its center moves one circumference, $2\pi R$. In general (as on the AP equation sheet):
+$$\Delta x_{cm} = R\Delta\theta \qquad v_{cm} = R\omega \qquad a_{cm} = R\alpha$$
+A rolling object has **both** kinds of kinetic energy (P1.6.1). With $\omega = v_{cm}/R$:
+$$K = \tfrac{1}{2}Mv_{cm}^2 + \tfrac{1}{2}I_{cm}\omega^2 = \tfrac{1}{2}(1 + \beta)Mv_{cm}^2$$
+In rolling without slipping the contact point does not move, so **static friction does no work** and mechanical energy is conserved (P1.3.5). From rest down a height $h$:
+$$Mgh = \tfrac{1}{2}(1 + \beta)Mv^2 \quad\Rightarrow\quad v = \sqrt{\frac{2gh}{1 + \beta}}$$
+Mass and radius cancel: only the *shape* matters. The object with the smallest $\beta$ puts the least energy into spinning and wins a race down a ramp: solid sphere, then solid cylinder, then hollow sphere, then hoop. (A block sliding without friction, $\beta = 0$, beats them all.)
+(1) Check that the object rolls without slipping, so $v_{cm} = R\omega$.
+(2) For speeds, use energy: $U_g$ at the top $= K_{trans} + K_{rot}$ at the bottom.
+(3) For accelerations or the friction force, use $\Sigma F = Ma_{cm}$ for the center, $\Sigma\tau = I_{cm}\alpha$ about the center, and $a_{cm} = R\alpha$.
+**Rolling with slipping:** kinetic friction at the sliding contact point acts against the sliding. It changes $v_{cm}$ and $\omega$ in opposite ways until $v_{cm} = R\omega$, and it dissipates mechanical energy as heat.
+[/box]
+
+[box gold: Friction makes it roll — but takes no energy]
+On a ramp, static friction points up the slope. It is the only force with a torque about the center, so it is what spins the object up. Because the contact point is at rest, that friction does no work: rolling without slipping loses no energy to friction.
+[/box]
+
+[box gray: Connections]
+Builds on P1.6.1 Rotational Kinetic Energy, P1.3.5 Conservation of Mechanical Energy and P1.5.2 Connecting Linear and Rotational Motion.
+Leads to P1.6.6 Motion of Orbiting Satellites (energy and angular momentum together) and back to P1.5.6 Newton's Second Law in Rotational Form for rolling with forces.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (speed at the bottom of a ramp).** A solid sphere rolls without slipping from rest down a ramp $1.5$ m high. Find its speed at the bottom and compare it with a block sliding down a frictionless ramp of the same height.
+- **Energy:** $Mgh = \tfrac{1}{2}(1 + \tfrac{2}{5})Mv^2$, and $M$ cancels.
+- **Solve:** $v = \sqrt{\dfrac{2(9.8)(1.5)}{1.4}} = \sqrt{21} \approx 4.58$ m/s
+- **Sliding block:** $v = \sqrt{2gh} = \sqrt{29.4} \approx 5.42$ m/s — faster, because none of its energy goes into spinning.
+- **Check:** at the bottom $K_{rot}/K_{total} = \dfrac{\beta}{1 + \beta} = \dfrac{0.4}{1.4} \approx 29\%$ of the $Mgh$ is spin energy, and $\sqrt{1/1.4} \times 5.42 \approx 4.58$ ✓
+
+**Example B (the race).** A hoop, a solid disk and a solid sphere are released together from the top of the same $1.5$ m ramp and roll without slipping. Rank their speeds at the bottom.
+- **Formula:** $v = \sqrt{2gh/(1 + \beta)}$ with $2gh = 29.4$ m²/s².
+- **Hoop** ($\beta = 1$): $v = \sqrt{14.7} \approx 3.83$ m/s. **Disk** ($\beta = \tfrac{1}{2}$): $v = \sqrt{19.6} \approx 4.43$ m/s. **Sphere** ($\beta = \tfrac{2}{5}$): $v \approx 4.58$ m/s.
+- **Ranking:** sphere $>$ disk $>$ hoop, whatever their masses and radii.
+- **Check:** the hoop stores half its kinetic energy as spin ($\tfrac{1}{1+1}$), the disk a third, the sphere $\tfrac{2}{7}$ — less spin, more speed ✓
+
+**Example C (forces on a rolling cylinder).** A solid cylinder of mass $2.0$ kg rolls without slipping down a $30^\circ$ incline. Find its acceleration, the friction force, and the smallest coefficient of static friction that allows rolling.
+
+[diagram]
+size: medium
+incline angle 30 base 6
+ball A radius 0.45 on incline at 0.5 [nolabel]
+force on A down length 1.6 label $Mg$
+force on A normal to incline length 1.39 label $F_N$ [from surface]
+force on A along incline up length 0.55 label $f_s$ [from surface, red]
+[/diagram]
+
+[diagram]
+size: small
+fbd: on
+dot A at (0, 0) [nolabel]
+point X1 (-1.299, -0.75) [hidden]
+point X2 (1.299, 0.75) [hidden]
+point Y1 (0.75, -1.299) [hidden]
+point Y2 (-0.75, 1.299) [hidden]
+segment X1 X2 [dashed, gray]
+segment Y1 Y2 [dashed, gray]
+force on A down length 1.6 label $Mg$
+force on A dir 120 length 1.39 label $F_N$
+force on A dir 30 length 0.55 label $f_s$ [red]
+[/diagram]
+
+- **Along the slope (down positive):** $Mg\sin\theta - f_s = Ma$
+- **Torque about the center:** only friction has a lever arm: $f_sR = I\alpha = \tfrac{1}{2}MR^2 \dfrac{a}{R}$, so $f_s = \tfrac{1}{2}Ma$
+- **Solve:** $Mg\sin\theta = \tfrac{3}{2}Ma$, so $a = \tfrac{2}{3}g\sin 30^\circ \approx 3.27$ m/s², and $f_s = \tfrac{1}{2}(2.0)(3.27) \approx 3.27$ N
+- **Friction needed:** $F_N = Mg\cos 30^\circ \approx 17.0$ N, so $\mu_s \ge \dfrac{3.27}{17.0} \approx 0.192$
+- **Check** with energy: the general result $a = \dfrac{g\sin\theta}{1 + \beta}$ gives $\dfrac{4.9}{1.5} \approx 3.27$ m/s² ✓
+
+**Example D (rolling with slipping).** A bowling ball (a solid sphere) is launched along a lane at $8.0$ m/s with no spin; $\mu_k = 0.20$. Find its speed when it starts rolling without slipping, and the fraction of kinetic energy lost.
+- **Friction:** the bottom slides forward, so kinetic friction $\mu_kMg$ points backward. It slows the center, $a = -\mu_kg = -1.96$ m/s², and its torque spins the ball up, $\alpha = \dfrac{\mu_kMgR}{\tfrac{2}{5}MR^2} = \dfrac{5\mu_kg}{2R}$.
+- **When does slipping stop?** $v = 8.0 - \mu_kgt$ and $R\omega = \tfrac{5}{2}\mu_kgt$. Setting them equal: $8.0 = \tfrac{7}{2}\mu_kgt$, so $t = \dfrac{16}{7(1.96)} \approx 1.17$ s.
+- **Speed then:** $v = 8.0 - (1.96)(1.17) \approx 5.71$ m/s ($= \tfrac{5}{7}$ of $8.0$, whatever $\mu_k$ is)
+- **Energy:** $K_i = \tfrac{1}{2}M(8.0)^2 = 32M$; $K_f = \tfrac{1}{2}(1.4)M(5.71)^2 \approx 22.9M$. The fraction lost is $\dfrac{32 - 22.9}{32} \approx 0.286 = \tfrac{2}{7}$.
+- **Check:** once $v = R\omega$ the contact point stops sliding, friction becomes static and the ball rolls on with no further loss ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Forgetting the spin energy.** $v = \sqrt{2gh}$ is for sliding without friction; a rolling object is slower, $\sqrt{2gh/(1+\beta)}$.
+- **Thinking heavier or bigger balls roll down faster.** $M$ and $R$ cancel; only $\beta$ (the shape) matters.
+- **Saying friction wastes energy in rolling without slipping.** Static friction at a contact point that does not move does no work.
+- **Using $v = R\omega$ while the object slips.** During skidding treat $v_{cm}$ and $\omega$ separately; $v = R\omega$ holds only once slipping stops.
+- **Setting $f_s = \mu_sF_N$.** Static friction is only as large as needed; $\mu_sF_N$ is its maximum.
+[/box]
+
+Section 4. **Practice**
+
+Objects roll without slipping unless stated. Use $g = 9.8$ m/s². Give answers to 3 significant figures.
+(a) A solid cylinder ($M = 2.0$ kg, $R = 0.10$ m) rolls at $3.0$ m/s. Find its angular velocity, its total kinetic energy, and how much of that is rotational.
+(b) A hoop rolls from rest down a ramp $2.0$ m high. Find its speed at the bottom.
+(c) A solid sphere, a solid cylinder, a hollow sphere and a box sliding without friction start together from the top of the same ramp. Rank their arrival order and explain.
+(d) A solid sphere rolls from rest down a $20^\circ$ incline. Find its acceleration and the time it takes to roll $3.0$ m.
+(e) A solid ball rolling at $4.0$ m/s on level ground reaches a ramp and rolls up it. How high does it rise before stopping?
+(f) The height of a ramp is made four times larger. By what factor does a rolling disk's speed at the bottom change? What if the disk's mass is doubled instead? Explain.
+(g) A solid sphere and a hollow sphere with the same mass and radius are released together at the top of a ramp. Which reaches the bottom first? Justify your answer using energy.
+(h) A bowling ball (solid sphere) slides onto a lane at $7.0$ m/s with no spin; $\mu_k = 0.10$. Which way does kinetic friction act on the ball, and what does it do to $v_{cm}$ and to $\omega$? Find the ball's speed when it begins to roll without slipping and how long the sliding lasts.
+
+Answer Key
+
+4. (a) $\omega = \dfrac{v}{R} = \dfrac{3.0}{0.10} = 30.0$ rad/s. $K_{trans} = \tfrac{1}{2}(2.0)(3.0)^2 = 9.00$ J; $I = \tfrac{1}{2}(2.0)(0.10)^2 = 0.010$ kg·m², $K_{rot} = \tfrac{1}{2}(0.010)(30.0)^2 = 4.50$ J. **Answer:** $K = 13.5$ J, of which $4.50$ J is rotational.
+  (b) $\beta = 1$: $v = \sqrt{\dfrac{2gh}{2}} = \sqrt{(9.8)(2.0)} \approx 4.43$ m/s.
+  (c) Smaller $\beta$ means less energy spent on spinning and more speed at every height: box ($\beta = 0$), then solid sphere ($\tfrac{2}{5}$), then solid cylinder ($\tfrac{1}{2}$), then hollow sphere ($\tfrac{2}{3}$).
+  (d) $a = \dfrac{g\sin 20^\circ}{1 + 2/5} \approx 2.39$ m/s². From rest $3.0 = \tfrac{1}{2}(2.39)t^2$, so **Answer:** $a \approx 2.39$ m/s², $t \approx 1.58$ s.
+  (e) All the kinetic energy becomes $U_g$: $\tfrac{1}{2}(1.4)Mv^2 = Mgh$, so $h = \dfrac{1.4(4.0)^2}{2(9.8)} \approx 1.14$ m. (A frictionless sliding block would rise only $0.816$ m — the ball's spin energy also lifts it.)
+  (f) $v = \sqrt{2gh/(1 + \beta)} \propto \sqrt{h}$: four times the height gives $\sqrt{4} = $ **2** times the speed. $M$ does not appear: doubling the mass leaves the speed **unchanged**.
+  (g) **Claim:** the solid sphere. **Evidence:** both start with the same $Mgh$; the solid sphere has $\beta = \tfrac{2}{5}$ and the hollow sphere $\beta = \tfrac{2}{3}$. **Reasoning:** energy conservation gives $\tfrac{1}{2}(1 + \beta)Mv^2 = Mg\Delta h$ at every point. With the smaller $\beta$, the solid sphere puts a smaller fraction of its energy into rotation, so it is moving faster at every height and arrives first.
+  (h) The bottom of the ball slides forward, so kinetic friction acts **backward** on the ball: it decreases $v_{cm}$ and its torque increases $\omega$ (in the forward-rolling sense). Rolling starts at $v = \tfrac{5}{7}v_0 = \tfrac{5}{7}(7.0) = 5.00$ m/s. The center decelerates at $\mu_kg = 0.98$ m/s², so **Answer:** $v = 5.00$ m/s after $t = \dfrac{7.0 - 5.00}{0.98} \approx 2.04$ s.

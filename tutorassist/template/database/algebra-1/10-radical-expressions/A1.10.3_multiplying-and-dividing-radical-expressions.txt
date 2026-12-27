@@ -1,0 +1,90 @@
+A1.10.3 — Multiplying and Dividing Radical Expressions
+Algebra I · Unit 10: Radical Expressions · Jacobs-EA Ch. 12 L. 5 · Jacobs-EA Ch. 12 L. 6 · Blakely-ACA §8.4–8.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.10.3, map: algebra-1, unit: 10, title: Multiplying and Dividing Radical Expressions, sources: Jacobs-EA Ch. 12 L. 5 (pp. 582–586); Jacobs-EA Ch. 12 L. 6 (pp. 587–591); Blakely-ACA §8.4; Blakely-ACA §8.5, standards: SAT S6 Equivalent expressions; TEKS A.11A, prereqs: A1.10.2; A1.8.5, next: A1.10.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **radical expression** contains a square root; the expression under the radical sign is the **radicand**, and the number in front is the **coefficient**. **Like radicals** have the same radicand and combine by adding coefficients (A1.10.2). A **binomial** is a two-term expression such as $3 - \sqrt{2}$. Two expressions of the form $\sqrt{x} + y$ and $\sqrt{x} - y$ (or $\sqrt{x} + \sqrt{y}$ and $\sqrt{x} - \sqrt{y}$) are **conjugates** of each other: the same two terms with the sign between them changed. **Rationalizing the denominator** is Jacobs's name for the procedure of removing square roots from the denominator of a fraction. An expression is in **simple radical form** when the radicand has no perfect-square factor, no fraction is under a radical sign, and no radical is in a denominator (A1.10.1).
+[/box]
+
+[box: Key idea]
+Although $\sqrt{2} + \sqrt{3}$ is not $\sqrt{5}$, it *is* true that $\sqrt{2} \cdot \sqrt{3} = \sqrt{6}$. The product law of A1.10.1 read from right to left, and its quotient partner, are the whole story: for nonnegative $x$ and $y$ ($y \ne 0$ in the quotient),
+$$\sqrt{x}\sqrt{y} = \sqrt{xy} \qquad\qquad \frac{\sqrt{x}}{\sqrt{y}} = \sqrt{\frac{x}{y}}$$
+(Blakely: the *Product* and *Quotient Property of Radicals*.) Multiply coefficients with coefficients and radicands with radicands, then simplify. When a factor has more than one term, the polynomial patterns do the work — the distributive rule, FOIL, the square of a binomial $(a \pm b)^2 = a^2 \pm 2ab + b^2$, and the sum-times-difference pattern $(a + b)(a - b) = a^2 - b^2$ (A1.8.5). That last pattern is why conjugates matter: $(\sqrt{x} + y)(\sqrt{x} - y) = (\sqrt{x})^2 - y^2 = x - y^2$, which contains no square root at all. It gives the method for **dividing**:
+(1) If the denominator is a single radical, divide the radicands with the quotient law, or multiply the numerator and denominator by that radical (so the denominator becomes $\sqrt{y}\sqrt{y} = y$).
+(2) If the denominator is a binomial with a square root, multiply the numerator and denominator by its conjugate; the denominator becomes $x - y^2$ (or $x - y$).
+(3) Simplify the numerator, write every radical in simple radical form, and reduce the fraction.
+[/box]
+
+[box gold: Squaring a square root undoes it]
+$(\sqrt{x})^2 = \sqrt{x}\sqrt{x} = \sqrt{x^2} = x$ for $x \ge 0$. So $(\sqrt{7})^2 = 7$, and $\sqrt{3}\sqrt{3} = 3$ — not $\sqrt{9}$ left unsimplified, and not $9$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.10.2 Adding and Subtracting Radical Expressions and A1.8.5 Special Products of Binomials. Leads to A1.10.4 Solving Radical Equations (squaring both sides) and to A1.12.5 The Quadratic Formula, whose answers must be left in simple radical form; conjugates return in Algebra II with complex numbers.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (products of single radicals).** Multiply and simplify: (i) $\sqrt{6} \cdot \sqrt{8}$; (ii) $3\sqrt{2x} \cdot 5\sqrt{10x}$, where $x \ge 0$.
+- **(i) Multiply the radicands:** $\sqrt{6}\sqrt{8} = \sqrt{48}$.
+- **(i) Simplify:** $\sqrt{48} = \sqrt{16 \cdot 3} = 4\sqrt{3}$.
+- **(ii) Coefficients with coefficients, radicands with radicands:** $3 \cdot 5 \cdot \sqrt{2x \cdot 10x} = 15\sqrt{20x^2}$.
+- **(ii) Simplify:** $\sqrt{20x^2} = \sqrt{4x^2 \cdot 5} = 2x\sqrt{5}$, so the product is $15 \cdot 2x\sqrt{5} = 30x\sqrt{5}$.
+- **Check:** (i) $\sqrt{6}\sqrt{8} \approx 2.449 \cdot 2.828 = 6.928$ and $4\sqrt{3} \approx 6.928$ ✓. (ii) At $x = 1$: $3\sqrt{2} \cdot 5\sqrt{10} \approx 4.243 \cdot 15.811 = 67.08$ and $30\sqrt{5} \approx 67.08$ ✓.
+
+**Example B (distributing and FOIL).** Multiply: (i) $\sqrt{3}\,(\sqrt{6} - 2)$; (ii) $(2 + \sqrt{5})(3 - \sqrt{5})$.
+- **(i) Distribute:** $\sqrt{3}\sqrt{6} - 2\sqrt{3} = \sqrt{18} - 2\sqrt{3}$.
+- **(i) Simplify:** $\sqrt{18} = 3\sqrt{2}$, so the product is $3\sqrt{2} - 2\sqrt{3}$ — unlike radicals, so it stays as two terms.
+- **(ii) FOIL:** $2 \cdot 3 + 2(-\sqrt{5}) + 3\sqrt{5} - \sqrt{5}\sqrt{5} = 6 - 2\sqrt{5} + 3\sqrt{5} - 5$.
+- **(ii) Combine like terms:** $(6 - 5) + (-2 + 3)\sqrt{5} = 1 + \sqrt{5}$.
+- **Check:** (ii) $(2 + 2.236)(3 - 2.236) = 4.236 \cdot 0.764 = 3.236$ and $1 + \sqrt{5} \approx 3.236$ ✓.
+
+**Example C (a square and a pair of conjugates).** Find: (i) $(\sqrt{x} + 3)^2$ for $x \ge 0$; (ii) $(\sqrt{7} + \sqrt{2})(\sqrt{7} - \sqrt{2})$.
+- **(i) Square of a binomial:** $(\sqrt{x})^2 + 2 \cdot 3\sqrt{x} + 3^2 = x + 6\sqrt{x} + 9$. Note that it is *not* $x + 9$: the middle term is there, just as in $(a + b)^2$.
+- **(ii) Sum times difference:** $(\sqrt{7})^2 - (\sqrt{2})^2 = 7 - 2 = 5$. The conjugates multiply to a number with no square root.
+- **Check:** (i) at $x = 4$: $(2 + 3)^2 = 25$ and $4 + 6 \cdot 2 + 9 = 25$ ✓. (ii) $(2.646 + 1.414)(2.646 - 1.414) = 4.060 \cdot 1.232 \approx 5.00$ ✓.
+
+**Example D (dividing and rationalizing).** Simplify: (i) $\dfrac{\sqrt{40}}{\sqrt{5}}$; (ii) $\dfrac{6}{\sqrt{3}}$; (iii) $\dfrac{4}{3 + \sqrt{7}}$.
+- **(i) Divide the radicands:** $\sqrt{\dfrac{40}{5}} = \sqrt{8} = 2\sqrt{2}$.
+- **(ii) Multiply top and bottom by $\sqrt{3}$:**
+  $$\frac{6}{\sqrt{3}} = \frac{6\sqrt{3}}{\sqrt{3}\sqrt{3}} = \frac{6\sqrt{3}}{3} = 2\sqrt{3}$$
+- **(iii) Multiply top and bottom by the conjugate $3 - \sqrt{7}$:**
+  $$\frac{4}{3 + \sqrt{7}} = \frac{4(3 - \sqrt{7})}{(3 + \sqrt{7})(3 - \sqrt{7})} = \frac{4(3 - \sqrt{7})}{9 - 7} = \frac{4(3 - \sqrt{7})}{2} = 6 - 2\sqrt{7}$$
+- **Check:** (ii) $6 \div 1.732 = 3.464$ and $2\sqrt{3} \approx 3.464$ ✓. (iii) $4 \div (3 + 2.646) = 4 \div 5.646 = 0.708$ and $6 - 2(2.646) = 0.708$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dropping the middle term of a square.** $(\sqrt{x} + 3)^2$ is $x + 6\sqrt{x} + 9$, not $x + 9$. Square a binomial with the pattern $a^2 + 2ab + b^2$, never term by term.
+- **Multiplying a radical by a number into the radicand.** $2\sqrt{5}$ is not $\sqrt{10}$; if you want it under one radical sign, square the coefficient first: $2\sqrt{5} = \sqrt{4 \cdot 5} = \sqrt{20}$.
+- **Rationalizing with the wrong sign, or only on the bottom.** For $\dfrac{4}{3 + \sqrt{7}}$ the multiplier is the conjugate $3 - \sqrt{7}$ — multiplying by $3 + \sqrt{7}$ again gives $(3 + \sqrt{7})^2 = 16 + 6\sqrt{7}$, radical and all — and whatever multiplies the bottom must multiply the top too.
+- **Stopping with a radical in the denominator.** $\dfrac{5}{\sqrt{2}}$ is not in simple radical form; it is $\dfrac{5\sqrt{2}}{2}$. And after rationalizing, reduce: $\dfrac{6\sqrt{3}}{3} = 2\sqrt{3}$.
+[/box]
+
+Section 4. **Practice**
+
+Perform the indicated operation and write the result in simple radical form. Assume all variables represent nonnegative numbers.
+(a) $\sqrt{3} \cdot \sqrt{27}$
+(b) $2\sqrt{6} \cdot 5\sqrt{3}$
+(c) $\sqrt{5}\,(\sqrt{10} + \sqrt{5})$
+(d) $(4 - \sqrt{3})(2 + \sqrt{3})$
+(e) $(\sqrt{x} - 5)^2$
+(f) (i) $\dfrac{\sqrt{72}}{\sqrt{6}}$; (ii) $\dfrac{10}{\sqrt{5}}$
+(g) $\dfrac{6}{\sqrt{6} + 2}$
+(h) A rectangle has area $18$ cm² and width $(\sqrt{3} + 1)$ cm. Find its exact length in simple radical form, then approximate the length to the nearest hundredth of a centimeter.
+
+Answer Key
+
+4. (a) $\sqrt{3 \cdot 27} = \sqrt{81} = 9$.
+  (b) $2 \cdot 5\sqrt{6 \cdot 3} = 10\sqrt{18} = 10 \cdot 3\sqrt{2} = 30\sqrt{2}$. Check: $4.899 \cdot 8.660 = 42.43 \approx 30(1.414)$ ✓
+  (c) $\sqrt{5}\sqrt{10} + \sqrt{5}\sqrt{5} = \sqrt{50} + 5 = 5\sqrt{2} + 5$.
+  (d) FOIL: $8 + 4\sqrt{3} - 2\sqrt{3} - (\sqrt{3})^2 = 8 + 2\sqrt{3} - 3 = 5 + 2\sqrt{3}$. Check: $(4 - 1.732)(2 + 1.732) = 2.268 \cdot 3.732 = 8.464$ and $5 + 3.464 = 8.464$ ✓
+  (e) $(\sqrt{x})^2 - 2 \cdot 5\sqrt{x} + 25 = x - 10\sqrt{x} + 25$. Check with $x = 9$: $(3 - 5)^2 = 4$ and $9 - 30 + 25 = 4$ ✓
+  (f) (i) $\sqrt{\dfrac{72}{6}} = \sqrt{12} = 2\sqrt{3}$. (ii) $\dfrac{10}{\sqrt{5}} \cdot \dfrac{\sqrt{5}}{\sqrt{5}} = \dfrac{10\sqrt{5}}{5} = 2\sqrt{5}$. Check: $10 \div 2.236 = 4.472 = 2(2.236)$ ✓
+  (g) Multiply by the conjugate $\sqrt{6} - 2$: $\dfrac{6(\sqrt{6} - 2)}{(\sqrt{6} + 2)(\sqrt{6} - 2)} = \dfrac{6(\sqrt{6} - 2)}{6 - 4} = \dfrac{6(\sqrt{6} - 2)}{2} = 3\sqrt{6} - 6$. Check: $6 \div (2.449 + 2) = 1.348$ and $3(2.449) - 6 = 1.348$ ✓
+  (h) Length $= \dfrac{\text{area}}{\text{width}} = \dfrac{18}{\sqrt{3} + 1}$. Multiply by the conjugate $\sqrt{3} - 1$:
+  $$\frac{18(\sqrt{3} - 1)}{(\sqrt{3} + 1)(\sqrt{3} - 1)} = \frac{18(\sqrt{3} - 1)}{3 - 1} = 9(\sqrt{3} - 1) = 9\sqrt{3} - 9$$
+  **Answer:** $(9\sqrt{3} - 9)$ cm $\approx 6.59$ cm. Check: $(\sqrt{3} + 1)(9\sqrt{3} - 9) = 27 - 9\sqrt{3} + 9\sqrt{3} - 9 = 18$ ✓

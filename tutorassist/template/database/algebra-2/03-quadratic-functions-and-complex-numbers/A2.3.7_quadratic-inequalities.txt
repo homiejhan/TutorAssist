@@ -1,0 +1,105 @@
+A2.3.7 — Quadratic Inequalities
+Algebra II · Unit 3: Quadratic Functions and Complex Numbers · Blakely-ACA §10.7 · Blitzer-PC §2.7 · Blitzer-PC §7.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.3.7, map: algebra-2, unit: 3, title: Quadratic Inequalities, sources: Blakely-ACA §10.7; Blitzer-PC §2.7 (pp. 404–406); Blitzer-PC §7.5 (pp. 857–858), standards: SAT S7 Nonlinear equations in one variable; TEKS 2A.4H, prereqs: A2.3.1; A1.3.4, next: A2.4.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **quadratic inequality** in one variable can be put in the form $ax^2 + bx + c > 0$ (or $<$, $\le$, $\ge$) with $a \ne 0$. Its **solution set** is every $x$ that makes it true — usually one or two intervals, written in **interval notation**: parentheses for an endpoint *not* included, brackets for one that is, $\infty$ always with a parenthesis, and $\cup$ ("union") joining two pieces (A1.3.4). The **critical numbers** (Blakely; Blitzer says **boundary points**) are the values where the polynomial equals zero — the $x$-intercepts of the parabola. A **sign chart** is a number line with the critical numbers marked and the sign of the polynomial ($+$ or $-$) above each interval between them, found from one **test value** in the interval. A quadratic inequality in **two variables**, such as $y < ax^2 + bx + c$, has as its graph a region of the plane whose **boundary** is the parabola $y = ax^2 + bx + c$, drawn solid when included ($\le$, $\ge$) and dashed when not ($<$, $>$).
+[/box]
+
+[box: Key idea]
+A polynomial cannot change sign between two consecutive zeros (it would have to cross zero), so the critical numbers cut the number line into intervals of constant sign, and one test value settles each. Blakely's sign chart, with Blitzer's first step:
+(1) Get $0$ on one side: $f(x) > 0$, $f(x) < 0$, etc.
+(2) Solve $f(x) = 0$ by factoring or the quadratic formula. The real solutions are the critical numbers; plot them on a number line.
+(3) Test one value from each interval (the factored form makes the sign quick to read). Write $+$ or $-$ above the interval.
+(4) Read off the intervals with the sign you want ($+$ for $>$, $\ge$; $-$ for $<$, $\le$), in interval notation: brackets at the critical numbers for $\le$, $\ge$; parentheses for $<$, $>$.
+**The graph says the same thing:** $f(x) > 0$ where the parabola is above the $x$-axis, $f(x) < 0$ where it is below (Blitzer). With $a > 0$ and intercepts $p < q$ it is below *between* them, on $(p, q)$, and above *outside*, on $(-\infty, p) \cup (q, \infty)$; for $a < 0$ the reverse.
+**No real zeros** (discriminant $< 0$): the sign never changes, so one test value decides — the solution is all real numbers $(-\infty, \infty)$ or no solution, $\varnothing$. **One (double) zero**: the sign is the same on both sides of it.
+**Two variables.** To graph $y < ax^2 + bx + c$ (or $\le$, $>$, $\ge$): draw the boundary parabola, dashed or solid; test a point not on it; shade its region if the inequality is true there, the other region if not (Blitzer §7.5). In short, $y >$ shades above the parabola, $y <$ below.
+[/box]
+
+[box gold: Never divide by $x$ or by a negative without thinking]
+Dividing an inequality by a negative reverses it: $-x^2 + 6x - 5 > 0$ becomes $x^2 - 6x + 5 < 0$. And $x^2 > 4x$ is *not* $x > 4$: dividing by $x$ is illegal because $x$ may be negative or zero. Move everything to one side, $x^2 - 4x > 0$, and use the sign chart: $(-\infty, 0) \cup (4, \infty)$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.3.4 Solving Compound Inequalities (interval notation, unions) and A2.3.1 Standard, Vertex, and Intercept Forms (the zeros and the direction of opening). Leads to A2.4.1 Factoring Sums and Differences of Cubes, PC.2.4 Polynomial and Rational Inequalities (the same sign chart with more factors and with denominators), and the domain questions of A2.5.6 Graphing Square Root Functions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (sign chart, strict inequality).** Solve $x^2 - 2x - 15 < 0$. Give the answer in interval notation.
+- **Zero on one side:** already done. **Factor:** $(x - 5)(x + 3) < 0$. Critical numbers $-3$ and $5$.
+- **Test each interval:**
+
+| Interval | Test value | $(x - 5)(x + 3)$ | Sign |
+|:---:|:---:|:---:|:---:|
+| $(-\infty, -3)$ | $-4$ | $(-9)(-1) = 9$ | $+$ |
+| $(-3, 5)$ | $0$ | $(-5)(3) = -15$ | $-$ |
+| $(5, \infty)$ | $6$ | $(1)(9) = 9$ | $+$ |
+
+- **Read off:** we want $< 0$, the $-$ interval, endpoints excluded. **Answer:** $(-3, 5)$.
+- **Check:** $x = 1$ gives $1 - 2 - 15 = -16 < 0$ ✓; $x = 6$ gives $9$, not $< 0$ ✓; and an upward parabola is below the axis between its intercepts ✓.
+
+**Example B (zero on one side first; $\ge$).** Solve $2x^2 + 5x \ge 3$.
+- **Zero on one side:** $2x^2 + 5x - 3 \ge 0$. **Factor:** $(2x - 1)(x + 3) \ge 0$; critical numbers $-3$ and $\frac{1}{2}$.
+- **Sign chart:** test $-4$: $(-9)(-1) > 0$, so $+$; test $0$: $(-1)(3) < 0$, so $-$; test $1$: $(1)(4) > 0$, so $+$. The pattern is $+ \; - \; +$.
+- **Read off:** we want $\ge 0$: the two $+$ intervals, *including* the critical numbers (brackets). **Answer:** $(-\infty, -3] \cup \left[\tfrac{1}{2}, \infty\right)$.
+- **Check:** $x = -3$: $18 - 15 = 3 \ge 3$ ✓ (equality: the endpoint belongs); $x = 0$: $0 \ge 3$ false ✓.
+
+**Example C (no real zeros; a double zero).** Solve (i) $-x^2 + 4x - 7 > 0$ and (ii) $x^2 - 6x + 9 > 0$.
+- **(i) Look for zeros:** the discriminant is $16 - 28 = -12 < 0$: no critical numbers, so the sign never changes.
+- **One test value:** $x = 0$ gives $-7$, negative, so the expression is negative for *every* $x$ and never $> 0$. **Answer:** no solution, $\varnothing$ (the parabola, vertex $(2, -3)$, lies entirely below the axis).
+- **(ii) Factor:** $(x - 3)^2 > 0$. The only critical number is $3$, and a square is positive on both sides of it, zero only at $3$. **Answer:** $(-\infty, 3) \cup (3, \infty)$.
+- **Check:** $x = 3$ gives $0 > 0$, false, so $3$ is excluded ✓; $x = 2$ and $4$ give $1 > 0$ ✓.
+
+**Example D (two variables).** Graph $y \ge x^2 - 4x + 1$.
+- **Boundary:** $y = x^2 - 4x + 1$ has vertex $(2, -3)$, $y$-intercept $1$ and $x$-intercepts $2 \pm \sqrt{3} \approx 0.3$, $3.7$. Draw it **solid** because of $\ge$.
+- **Test point:** $(2, 0)$ is not on the parabola: $0 \ge 4 - 8 + 1 = -3$ is true, so shade the region containing $(2, 0)$: inside the cup, above the parabola.
+
+[graph]
+x: -2 to 6
+y: -4 to 3
+size: small
+y >= x^2 - 4x + 1
+point (2, -3)
+[/graph]
+
+- **Check:** outside, $(0, -2)$: $-2 \ge 1$ is false, unshaded ✓; on the boundary, $(0, 1)$: $1 \ge 1$ ✓ (solid).
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Solving it like an equation.** From $(x - 5)(x + 3) < 0$ you cannot write "$x < 5$ and $x < -3$": a product is negative when the factors have *opposite* signs; the sign chart sorts that out.
+- **Factoring before the $0$ is there.** $2x^2 + 5x \ge 3$ has critical numbers $-3$ and $\frac{1}{2}$, not the zeros of $2x^2 + 5x$.
+- **Wrong brackets, dashes, or a memorized pattern.** Strict ($<$, $>$) means parentheses in the answer and a dashed boundary in two variables; $\le$, $\ge$ mean brackets and a solid boundary; $\infty$ always gets a parenthesis. And for $a < 0$ the quadratic is *positive* between its zeros — trust the test values, not "between means negative."
+[/box]
+
+Section 4. **Practice**
+
+Solve each inequality and write the solution in interval notation; graph (e) in two variables.
+(a) $x^2 - x - 12 < 0$
+(b) $x^2 + 3x - 10 \ge 0$
+(c) $x^2 + 2x + 5 < 0$
+(d) $x^2 - 6x + 4 \le 0$
+(e) Graph $y < -x^2 + 4$.
+(f) A ball's height is $h = -16t^2 + 64t$ feet $t$ seconds after it is thrown. When is it higher than $48$ feet?
+
+Answer Key
+
+4. (a) $(x - 4)(x + 3) < 0$; critical numbers $-3$, $4$; signs $+ \; - \; +$ (test $-4$, $0$, $5$). Want $-$: **Answer:** $(-3, 4)$. Check: $x = 0$: $-12 < 0$ ✓
+  (b) $(x + 5)(x - 2) \ge 0$; critical numbers $-5$, $2$; signs $+ \; - \; +$. Want $+$ with endpoints: **Answer:** $(-\infty, -5] \cup [2, \infty)$. Check: $x = 3$: $9 + 9 - 10 = 8 \ge 0$ ✓
+  (c) Discriminant $4 - 20 = -16 < 0$: no critical numbers. Test $x = 0$: $5 < 0$ is false, so it is false everywhere. **Answer:** no solution, $\varnothing$
+  (d) Zeros by the formula: $x = \frac{6 \pm \sqrt{36 - 16}}{2} = \frac{6 \pm 2\sqrt{5}}{2} = 3 \pm \sqrt{5}$ (about $0.76$ and $5.24$); $a > 0$ so the quadratic is $\le 0$ between them, endpoints included. **Answer:** $\left[3 - \sqrt{5},\; 3 + \sqrt{5}\right]$. Check: $x = 3$: $9 - 18 + 4 = -5 \le 0$ ✓; $x = 0$: $4 \le 0$ is false ✓
+  (e) Boundary $y = -x^2 + 4$: vertex $(0, 4)$, $x$-intercepts $\pm 2$, **dashed** (strict). Test $(0, 0)$: $0 < 4$ is true, so shade the side containing the origin — below the parabola, inside the downward arch. Check: $(0, 5)$: $5 < 4$ false, unshaded ✓
+
+[graph]
+x: -4 to 4
+y: -4 to 6
+size: small
+y < -x^2 + 4
+[/graph]
+
+  (f) $-16t^2 + 64t > 48$; divide by $-16$ and flip: $t^2 - 4t + 3 < 0$; $(t - 1)(t - 3) < 0$; critical numbers $1$, $3$; the quadratic is negative between them. **Answer:** $1 < t < 3$, i.e. $(1, 3)$: the ball is above $48$ ft between $1$ and $3$ seconds after the throw. Check: $t = 2$: $-64 + 128 = 64 > 48$ ✓; $t = 1$: $48$, exactly at $48$, so the endpoint is excluded ✓

@@ -1,0 +1,99 @@
+A1.11.2 — Characteristics of Quadratic Functions
+Algebra I · Unit 11: Quadratic Functions · Holt-A1 §8-2 · Blakely-ACA §10.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.11.2, map: algebra-1, unit: 11, title: Characteristics of Quadratic Functions, sources: Holt-A1 §8-2 (pp. 531–537); Blakely-ACA §10.6, standards: SAT S8 Nonlinear functions; TEKS A.7A, prereqs: A1.11.1, next: A1.11.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **quadratic function** is one that can be written $y = ax^2 + bx + c$ with $a \ne 0$; its graph is a **parabola** and the highest or lowest point of the parabola is the **vertex** (A1.11.1). An **$x$-intercept** of a graph is an $x$-value where $y = 0$. A **zero of a function** is an $x$-value that makes the function equal to $0$ — so a zero of a function is the same thing as an $x$-intercept of its graph. The **axis of symmetry** is the vertical line that divides a parabola into two mirror-image halves; it always passes through the vertex. The $y$-value of the vertex is the **minimum** value of the function if the parabola opens upward ($a > 0$) and the **maximum** value if it opens downward ($a < 0$).
+[/box]
+
+[box: Key idea]
+A parabola crosses the $x$-axis where its function is $0$, so you can **read the zeros off the graph** (then check each by substituting). A quadratic function may have **two zeros** (the graph crosses the axis twice), **one zero** (the vertex sits on the axis), or **no zeros** (the graph never reaches the axis).
+Because the two halves of a parabola are mirror images, the axis of symmetry sits exactly halfway between two zeros. That gives two ways to find it:
+(1) **From the zeros:** with two zeros, the axis is $x = $ their average; with one zero, the axis passes through it (Holt's *Helpful Hint*: that zero is the $x$-coordinate of the vertex).
+(2) **From the formula** — it works for every quadratic function, including one with no zeros: for $y = ax^2 + bx + c$ the axis of symmetry is the vertical line
+$$x = -\frac{b}{2a}$$
+**To find the vertex** (Holt's three steps):
+(1) Find the $x$-coordinate — the axis of symmetry, by zeros or by the formula.
+(2) Substitute that $x$ into the function to get the $y$-coordinate.
+(3) Write the vertex as an ordered pair $(x, y)$.
+In a real situation — an arch, a ball, a water jet — the vertex is the **maximum or minimum**: its $y$-coordinate is the greatest (or least) value and its $x$-coordinate says where or when it occurs.
+[/box]
+
+[box gold: Watch the signs in the formula]
+$x = -\dfrac{b}{2a}$ has a minus sign built in: for $y = 5x^2 - 10x + 3$, $b = -10$ and $x = -\dfrac{-10}{2(5)} = 1$. Then compute $y$ with the order of operations: $-(-1)^2 = -1$, not $+1$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.11.1 Identifying Quadratic Functions. Leads to A1.11.3 Graphing Quadratic Functions (axis, vertex and $y$-intercept draw the parabola) and A1.12.1 Solving Quadratic Equations by Graphing — the zeros *are* the solutions of $ax^2 + bx + c = 0$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (zeros from a graph).** Find the zeros of $y = x^2 - 2x - 3$ from its graph. Check your answer.
+
+[graph]
+size: 1.4in
+x: -3 to 5
+y: -5 to 5
+y = x^2 - 2x - 3
+[/graph]
+
+- **Read the $x$-intercepts:** the parabola crosses the $x$-axis at $x = -1$ and $x = 3$. The zeros appear to be $-1$ and $3$.
+- **Check:** $y = (-1)^2 - 2(-1) - 3 = 1 + 2 - 3 = 0$ ✓ and $y = 3^2 - 2(3) - 3 = 9 - 6 - 3 = 0$ ✓.
+
+**Example B (the axis of symmetry two ways).** Find the axis of symmetry of (i) the parabola in Example A; (ii) the graph of $y = 2x^2 + 8x - 1$.
+- **(i) Average the zeros:** $x = \dfrac{-1 + 3}{2} = \dfrac{2}{2} = 1$. The axis of symmetry is $x = 1$.
+- **(ii) Use the formula:** $a = 2$, $b = 8$, so $x = -\dfrac{b}{2a} = -\dfrac{8}{2(2)} = -\dfrac{8}{4} = -2$. The axis of symmetry is $x = -2$.
+- **Check:** (i) $x = 1$ is one unit from each zero ✓. (ii) Points one unit either side of the axis must match: $x = -3$ and $x = -1$ both give $y = -7$ ✓.
+
+**Example C (the vertex).** Find the vertex of $y = -x^2 + 6x - 5$. Is its $y$-value a maximum or a minimum?
+- **Step 1, the $x$-coordinate:** $a = -1$, $b = 6$: $x = -\dfrac{6}{2(-1)} = -\dfrac{6}{-2} = 3$.
+- **Step 2, the $y$-coordinate:** $y = -(3)^2 + 6(3) - 5 = -9 + 18 - 5 = 4$.
+- **Step 3, the ordered pair:** the vertex is $(3, 4)$. Since $a < 0$ the parabola opens downward, so $4$ is the **maximum** value.
+- **Check:** $x = 2$ and $x = 4$ give $-4 + 12 - 5 = 3$ and $-16 + 24 - 5 = 3$ — equal, and less than $4$ ✓.
+
+**Example D (application).** The height in feet of a water jet in a fountain is modeled by $h(x) = -0.05x^2 + 2x + 3$, where $x$ is the horizontal distance in feet from the nozzle. How high does the water go, and how far from the nozzle is it then?
+- **Interpret:** the parabola opens downward ($a = -0.05$), so the vertex is the highest point of the jet.
+- **Step 1:** $x = -\dfrac{2}{2(-0.05)} = -\dfrac{2}{-0.1} = 20$.
+- **Step 2:** $h(20) = -0.05(20)^2 + 2(20) + 3 = -0.05(400) + 40 + 3 = -20 + 43 = 23$.
+- **Answer:** the water reaches a maximum height of $23$ feet, $20$ feet from the nozzle.
+- **Check:** $h(10) = -5 + 20 + 3 = 18$ and $h(30) = -45 + 60 + 3 = 18$ — equal heights $10$ feet either side of $x = 20$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading the zeros as $y$-values.** Zeros are $x$-coordinates: a zero at $x = 3$ is the point $(3, 0)$ on the $x$-axis, not the $y$-intercept.
+- **Dropping the minus sign in $-\dfrac{b}{2a}$.** With $b = 6$ and $a = -1$ the axis is $x = -\dfrac{6}{-2} = 3$, not $-3$.
+- **Stopping at the axis.** The axis of symmetry is a line, $x = 3$; the vertex is a point, $(3, 4)$. Substitute to get the $y$-coordinate.
+- **Squaring a negative wrongly.** $-(-1)^2 = -1$: square first, then apply the sign in front (Holt's *Caution*). Likewise $-0.05(20)^2$ means $-0.05 \cdot 400$. And every parabola has an axis of symmetry — when there are no zeros to average, use the formula.
+[/box]
+
+Section 4. **Practice**
+
+Use the graph for parts (a) and (b). Show your work for the rest.
+
+[graph]
+size: 1.2in
+x: -2 to 6
+y: -3 to 5
+y = x^2 - 4x + 3
+[/graph]
+
+(a) The graph shows $y = x^2 - 4x + 3$. Find its zeros and check them.
+(b) Use the zeros to find the axis of symmetry of the parabola, then find its vertex.
+(c) Find the axis of symmetry of the graph of each function: (i) $y = x^2 + 6x - 2$; (ii) $y = -2x^2 + 5x + 1$.
+(d) Find the vertex of each function and give its minimum or maximum value: (i) $y = x^2 - 8x + 10$; (ii) $y = -3x^2 - 12x + 1$.
+(e) A parabola has zeros at $-5$ and $1$. (i) What is its axis of symmetry? (ii) If the function is $y = x^2 + 4x - 5$, find the vertex and tell whether its $y$-value is a maximum or a minimum.
+(f) The height in feet of an arch above the road is $f(x) = -0.02x^2 + 1.6x$, where $x$ is the horizontal distance in feet from one end of the arch. Find the greatest height of the arch and how far from the end it occurs.
+
+Answer Key
+
+4. (a) The graph crosses the $x$-axis at $x = 1$ and $x = 3$. Check: $1 - 4 + 3 = 0$ ✓, $9 - 12 + 3 = 0$ ✓. **Zeros:** $1$ and $3$
+  (b) Axis: $x = \dfrac{1 + 3}{2} = 2$. Vertex: $y = 2^2 - 4(2) + 3 = -1$, so the vertex is $(2, -1)$. Check: the graph's lowest point is at $(2, -1)$ ✓
+  (c) (i) $a = 1$, $b = 6$: $x = -\dfrac{6}{2(1)} = -3$; the axis is $x = -3$. (ii) $a = -2$, $b = 5$: $x = -\dfrac{5}{2(-2)} = -\dfrac{5}{-4} = \dfrac{5}{4}$; the axis is $x = 1.25$.
+  (d) (i) $x = -\dfrac{-8}{2(1)} = 4$; $y = 16 - 32 + 10 = -6$. Vertex $(4, -6)$; $a > 0$, so $-6$ is the **minimum**. Check: $x = 3$ and $x = 5$ both give $-5$ ✓. (ii) $x = -\dfrac{-12}{2(-3)} = \dfrac{12}{-6} = -2$; $y = -3(4) - 12(-2) + 1 = -12 + 24 + 1 = 13$. Vertex $(-2, 13)$; $a < 0$, so $13$ is the **maximum**. Check: $x = -1$ gives $-3 + 12 + 1 = 10 < 13$ ✓
+  (e) (i) Average of the zeros: $x = \dfrac{-5 + 1}{2} = -2$, so the axis is $x = -2$. (ii) $y = (-2)^2 + 4(-2) - 5 = 4 - 8 - 5 = -9$: vertex $(-2, -9)$, a **minimum** since $a = 1 > 0$. Check with the formula: $-\dfrac{4}{2(1)} = -2$ ✓
+  (f) $x = -\dfrac{1.6}{2(-0.02)} = -\dfrac{1.6}{-0.04} = 40$; $f(40) = -0.02(1600) + 1.6(40) = -32 + 64 = 32$. **Answer:** the arch is highest, $32$ feet, at $40$ feet from the end. Check: $f(30) = -18 + 48 = 30$ and $f(50) = -50 + 80 = 30$ ✓

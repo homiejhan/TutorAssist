@@ -1,0 +1,210 @@
+GE.6.3 — Proving a Quadrilateral Is a Parallelogram
+Geometry · Unit 6: Polygons and Quadrilaterals · Jacobs-Geo Ch. 7 L. 3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.6.3, map: geometry, unit: 6, title: Proving a Quadrilateral Is a Parallelogram, sources: Jacobs-Geo Ch. 7 L. 3 (pp. 270–275), standards: TEKS G.6E; G.5A, prereqs: GE.6.2, next: GE.6.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **parallelogram** is a quadrilateral whose opposite sides are parallel. The **converse** of "if $p$, then $q$" is "if $q$, then $p$"; a converse of a true theorem may be true or false and must be proved on its own.
+A **test** for a parallelogram (one of Jacobs's ways "to be sure that it is a parallelogram") is a statement of the form "a quadrilateral is a parallelogram if …". A *property* (GE.6.2) starts from a parallelogram; a *test* ends with one.
+To **bisect** a segment is to divide it into two equal parts; two segments **bisect each other** when each one's midpoint is their point of intersection.
+[/box]
+
+[box: Key idea]
+Jacobs asks: what do we need to know about a quadrilateral to be sure that it is a parallelogram? Knowing that its opposite sides are parallel is enough, because that is the definition. Four more tests are converses of what we already know, and most of them are proved with congruent triangles.
+
+**Theorem 27.** A quadrilateral is a parallelogram if its opposite sides are equal.
+
+**Theorem 28.** A quadrilateral is a parallelogram if its opposite angles are equal.
+
+**Theorem 29.** A quadrilateral is a parallelogram if two opposite sides are both parallel and equal.
+
+**Theorem 30.** A quadrilateral is a parallelogram if its diagonals bisect each other.
+
+*Why Theorem 27 is true (Jacobs's proof).* Draw diagonal $\overline{AC}$. If $AB = DC$ and $AD = BC$, then $\triangle ABC \cong \triangle CDA$ by SSS, so $\angle BAC = \angle DCA$ and $\angle BCA = \angle DAC$. *Equal alternate interior angles mean that lines are parallel*, so $\overline{AB} \parallel \overline{DC}$ and $\overline{AD} \parallel \overline{BC}$.
+*Why Theorem 28 is true.* If the angles are $x°, y°, x°, y°$, then $2x + 2y = 360$, so $x + y = 180$; *supplementary interior angles on the same side of a transversal mean that lines are parallel*.
+
+To prove that $ABCD$ is a parallelogram, show **one** of these five:
+(1) both pairs of opposite sides parallel (definition);
+(2) both pairs of opposite sides equal (Theorem 27);
+(3) both pairs of opposite angles equal (Theorem 28);
+(4) one pair of opposite sides both parallel **and** equal (Theorem 29);
+(5) diagonals that bisect each other (Theorem 30).
+[/box]
+
+[figure]
+size: 1.2in
+title: Definition
+labels: off
+parallelogram ABCD base 4 side 2.6 angle 64
+side AB [parallel: 1]
+side DC [parallel: 1]
+side AD [parallel: 2]
+side BC [parallel: 2]
+[/figure]
+
+[figure]
+size: 1.2in
+title: Theorem 27
+labels: off
+parallelogram ABCD base 4 side 2.6 angle 64
+side AB [ticks: 1]
+side DC [ticks: 1]
+side AD [ticks: 2]
+side BC [ticks: 2]
+[/figure]
+
+[figure]
+size: 1.2in
+title: Theorem 28
+labels: off
+parallelogram ABCD base 4 side 2.6 angle 64
+angle A [arcs: 1]
+angle C [arcs: 1]
+angle B [arcs: 2]
+angle D [arcs: 2]
+[/figure]
+
+[figure]
+size: 1.2in
+title: Theorem 29
+labels: off
+parallelogram ABCD base 4 side 2.6 angle 64
+side AB [parallel: 1, ticks: 1]
+side DC [parallel: 1, ticks: 1]
+[/figure]
+
+[figure]
+size: 1.2in
+title: Theorem 30
+labels: off
+parallelogram ABCD base 4 side 2.6 angle 64
+point E intersect A C B D [nolabel]
+segment A C
+segment B D
+side AE [ticks: 1]
+side EC [ticks: 1]
+side BE [ticks: 2]
+side ED [ticks: 2]
+[/figure]
+
+[box gold: Use the right pairs]
+Theorem 29 needs the **same** pair of sides to be both parallel and equal. "$\overline{AB} \parallel \overline{DC}$ and $AD = BC$" is *not* a test — an isosceles trapezoid fits it.
+[/box]
+
+[box gray: Connections]
+Builds on GE.6.2 Properties of Parallelograms (Theorems 25 and 26, whose converses are Theorems 27 and 30), GE.5.2 Proving Lines Parallel, and SSS/SAS/ASA congruence.
+Leads to GE.6.4 Rectangles, Rhombuses, and Squares (Theorems 31 and 32 are proved with these tests), GE.6.6 The Midsegment Theorem (proved with Theorem 29) and GE.6.7 Coordinate Proofs.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (making opposite sides equal).** In quadrilateral $ABCD$, $AB = 3x - 2$, $DC = x + 8$, $AD = 2y + 1$ and $BC = y + 5$. For what values of $x$ and $y$ must $ABCD$ be a parallelogram?
+
+[figure]
+size: small
+parallelogram ABCD base 13 side 9 angle 70
+side AB $3x-2$
+side DC $x+8$
+side AD $2y+1$
+side BC $y+5$
+[/figure]
+
+- **Choose the test:** Theorem 27 — opposite sides equal.
+- **First pair:** $3x - 2 = x + 8$, so $2x = 10$ and $x = 5$.
+- **Second pair:** $2y + 1 = y + 5$, so $y = 4$.
+- **Answer:** $x = 5$ and $y = 4$.
+- **Check:** $AB = 13 = DC$ and $AD = 9 = BC$ ✓ (all lengths positive)
+
+**Example B (opposite angles).** In quadrilateral $ABCD$, $\angle A = (5x + 10)°$, $\angle C = (7x - 18)°$, $\angle B = 4y°$ and $\angle D = (y + 75)°$. Find $x$ and $y$ so that $ABCD$ is a parallelogram.
+- **Choose the test:** Theorem 28 — both pairs of opposite angles equal.
+- **$\angle A = \angle C$:** $5x + 10 = 7x - 18$, so $2x = 28$ and $x = 14$; both angles are $80°$.
+- **$\angle B = \angle D$:** $4y = y + 75$, so $3y = 75$ and $y = 25$; both angles are $100°$.
+- **Check:** $80 + 100 + 80 + 100 = 360$ ✓ (Theorem 24), and consecutive angles add to $180°$ ✓
+
+**Example C (a proof with Theorem 30).** **Given:** $ABCD$ is a parallelogram; $E$ and $F$ lie on diagonal $\overline{AC}$ with $AE = CF$. **Prove:** $DEBF$ is a parallelogram.
+
+[figure]
+size: medium
+parallelogram ABCD base 6 side 3.4 angle 60
+point O intersect A C B D
+point E on A C 0.25
+point F on A C 0.75
+segment A C
+segment B D [dashed]
+polygon DEBF [blue]
+side AE [ticks: 1]
+side FC [ticks: 1]
+[/figure]
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $ABCD$ is a parallelogram; $AE = CF$. | Given. |
+| 2. Draw $\overline{BD}$, meeting $\overline{AC}$ at $O$. | Two points determine a line. |
+| 3. $AO = OC$ and $BO = OD$. | The diagonals of a parallelogram bisect each other (Theorem 26). |
+| 4. $AO - AE = OC - CF$, so $EO = OF$. | Subtraction (and Betweenness of Points). |
+| 5. $\overline{EF}$ and $\overline{BD}$ bisect each other at $O$. | $O$ is the midpoint of each (steps 3 and 4). |
+| 6. $DEBF$ is a parallelogram. | A quadrilateral is a parallelogram if its diagonals bisect each other (Theorem 30). |
+
+- **Check:** the diagonals of $DEBF$ are $\overline{EF}$ and $\overline{DB}$ — the test was applied to the new quadrilateral's own diagonals ✓
+
+**Example D (information that is not enough).** In quadrilateral $ABCD$, $\overline{AB} \parallel \overline{DC}$ and $AD = BC$. Must $ABCD$ be a parallelogram?
+- **Look for a counterexample:** an isosceles trapezoid with bases $AB = 6$ and $DC = 3$ has $\overline{AB} \parallel \overline{DC}$ and equal legs $AD = BC$.
+
+[figure]
+size: small
+trapezoid ABCD bottom 6 top 3 height 2.4
+side AB [parallel: 1]
+side DC [parallel: 1]
+side AD [ticks: 1]
+side BC [ticks: 1]
+[/figure]
+
+- **Conclusion:** no. The parallel sides are not the equal sides, so Theorem 29 does not apply.
+- **Check:** $AB = 6 \ne 3 = DC$, so opposite sides are not equal — it fails Theorem 25 and cannot be a parallelogram ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using a property as a test.** "Opposite sides are equal because $ABCD$ is a parallelogram" assumes what you are trying to prove. A test must start from facts about a quadrilateral you do not yet know is a parallelogram.
+- **Mixing up the pairs in Theorem 29.** One pair parallel and the *other* pair equal is an isosceles trapezoid (Example D). The same pair must be parallel and equal.
+- **Checking only half a test.** One pair of equal opposite angles, or one diagonal that bisects the other, fits a kite, which is not a parallelogram. Theorems 27, 28 and 30 need **both** pairs or **both** diagonals.
+- **Not checking the solved values.** After solving for $x$, substitute back: the two expressions must be equal and every length positive.
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(d), say whether the facts guarantee that quadrilateral $ABCD$ is a parallelogram. If yes, name the theorem; if no, name a figure that fits the facts but is not a parallelogram.
+(a) $AB = DC$ and $AD = BC$.
+(b) $\overline{AB} \parallel \overline{DC}$ and $AB = DC$.
+(c) $\overline{AB} \parallel \overline{DC}$ and $AD = BC$.
+(d) Diagonal $\overline{AC}$ bisects diagonal $\overline{BD}$.
+(e) The diagonals of quadrilateral $PQRS$ meet at $T$. Find $x$ and $y$ so that $PQRS$ is a parallelogram, and give the length of each diagonal.
+
+[figure]
+size: 2.6in
+polygon P(0,0) Q(20,0) R(17.6,13.2) S(-2.4,13.2)
+point T intersect P R Q S
+segment P R
+segment Q S
+side PT $2x+3$ [flip]
+side TR $5x-9$ [flip]
+side QT $y+7$
+side TS $3y-5$
+[/figure]
+
+(f) In quadrilateral $JKLM$, $\angle J = (6x - 12)°$, $\angle L = (4x + 20)°$, $\angle K = (5y + 1)°$ and $\angle M = (3y + 39)°$. Find $x$ and $y$ so that $JKLM$ is a parallelogram.
+(g) Show in two different ways that $A(-3, 0)$, $B(2, 1)$, $C(4, 5)$, $D(-1, 4)$ are the vertices of a parallelogram.
+(h) **Given:** $ABCD$ is a parallelogram; $M$ is the midpoint of $\overline{AB}$ and $N$ is the midpoint of $\overline{DC}$. **Prove:** $AMCN$ is a parallelogram.
+
+Answer Key
+
+4. (a) Yes — Theorem 27 (opposite sides equal).
+  (b) Yes — Theorem 29 (one pair of opposite sides both parallel and equal).
+  (c) No — an isosceles trapezoid with $\overline{AB} \parallel \overline{DC}$ and legs $AD = BC$ fits, but $AB \ne DC$.
+  (d) No — a kite: its long diagonal bisects the short one, but the long diagonal is not bisected. Theorem 30 needs the diagonals to bisect *each other*.
+  (e) Theorem 30: $2x + 3 = 5x - 9$, so $3x = 12$ and $x = 4$; $PT = TR = 11$, so $PR = 22$. Also $y + 7 = 3y - 5$, so $2y = 12$ and $y = 6$; $QT = TS = 13$, so $QS = 26$. **Answer:** $x = 4$, $y = 6$, $PR = 22$, $QS = 26$.
+  (f) Theorem 28: $6x - 12 = 4x + 20$ gives $x = 16$ and $\angle J = \angle L = 84°$; $5y + 1 = 3y + 39$ gives $y = 19$ and $\angle K = \angle M = 96°$. Check: $84 + 96 + 84 + 96 = 360$ ✓
+  (g) **Way 1 (Theorem 30):** midpoint of $\overline{AC}$ $= \left(\frac{-3 + 4}{2}, \frac{0 + 5}{2}\right) = (0.5, 2.5)$ and midpoint of $\overline{BD}$ $= \left(\frac{2 - 1}{2}, \frac{1 + 4}{2}\right) = (0.5, 2.5)$; the diagonals bisect each other. **Way 2 (Theorem 29):** slope of $\overline{AB} = \frac{1}{5}$ = slope of $\overline{DC}$, so $\overline{AB} \parallel \overline{DC}$, and $AB = \sqrt{5^2 + 1^2} = \sqrt{26} = DC$. (Also possible: both pairs of opposite sides have equal slopes, $\frac{1}{5}$ and $\frac{4}{2} = 2$.)
+  (h) Statements (reasons): $ABCD$ is a parallelogram and $M$, $N$ are the midpoints of $\overline{AB}$, $\overline{DC}$ (given). $\overline{AB} \parallel \overline{DC}$ (definition of a parallelogram), so $\overline{AM} \parallel \overline{NC}$ (they lie on those lines). $AB = DC$ (Theorem 25). $AM = \frac{1}{2}AB$ and $NC = \frac{1}{2}DC$ (definition of midpoint), so $AM = NC$ (substitution). **Therefore** $AMCN$ is a parallelogram (Theorem 29: two opposite sides, $\overline{AM}$ and $\overline{NC}$, are both parallel and equal).

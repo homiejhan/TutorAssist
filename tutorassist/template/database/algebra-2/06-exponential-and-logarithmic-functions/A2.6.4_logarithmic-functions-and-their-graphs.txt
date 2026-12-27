@@ -1,0 +1,134 @@
+A2.6.4 — Logarithmic Functions and Their Graphs
+Algebra II · Unit 6: Exponential and Logarithmic Functions · Foerster-AT §6-12 · Blakely-ACA §11.3 · Larson-PWL §3.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.6.4, map: algebra-2, unit: 6, title: Logarithmic Functions and Their Graphs, sources: Foerster-AT §6-12 (pp. 289–291); Blakely-ACA §11.3; Larson-PWL §3.2 (pp. 44–45), standards: AP Precalculus 2.10; TEKS 2A.2A; TEKS 2A.2C; TEKS 2A.5A, prereqs: A2.6.3; A2.5.5, next: A2.6.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **logarithmic function with base $b$** is $f(x) = \log_b x$ (Blakely; Larson), defined for $x > 0$ with $b > 0$, $b \ne 1$. The **common logarithmic function** is $y = \log x$ (base 10) and the **natural logarithmic function** is $y = \ln x$ (base $e$). A **vertical asymptote** is a vertical line the graph approaches but never touches. The **transformation form** $y = a \log_b (x - h) + k$ applies the shifts, stretches and reflections of A2.1.5 to the parent $\log_b x$; its **anchor point** is where the logarithm is $0$ — the parent's $x$-intercept $(1, 0)$ moved to $(h + 1, k)$.
+[/box]
+
+[box: Key idea]
+$y = \log_b x$ and $y = b^x$ are **inverse functions by construction** (Blakely): $\log_b x$ was defined to be the exponent that $b^x$ produces. So everything about the logarithmic graph comes from the exponential graph by the inverse rules of A2.5.5 — swap the coordinates of every point and reflect in the line $y = x$ (Foerster: "mirror images of each other, where the mirror is placed along the 45° line $y = x$"):
+
+| $y = b^x$ | $y = \log_b x$ |
+|:---:|:---:|
+| points $(-1, \frac{1}{b})$, $(0, 1)$, $(1, b)$ | points $(\frac{1}{b}, -1)$, $(1, 0)$, $(b, 1)$ |
+| domain $(-\infty, \infty)$, range $(0, \infty)$ | domain $(0, \infty)$, range $(-\infty, \infty)$ |
+| $y$-intercept $(0, 1)$ | $x$-intercept $(1, 0)$ |
+| horizontal asymptote $y = 0$ | vertical asymptote $x = 0$ |
+| increasing when $b > 1$ | increasing when $b > 1$ (decreasing when $0 < b < 1$) |
+
+Because $b^x$ never crosses the $x$-axis, $\log_b x$ never crosses the $y$-axis: the domain is positive numbers only, and the curve plunges toward $-\infty$ as $x \to 0^+$. To the right it keeps rising, but ever more slowly ($\log_2 1024$ is only $10$).
+**To graph $y = a \log_b (x - h) + k$:**
+(1) **Draw the vertical asymptote** $x = h$ — where the argument $x - h$ is $0$. (If the argument is $-(x - h)$, the graph lies to the **left** of the asymptote.)
+(2) **Plot the anchor point** $(h + 1, k)$: the argument is $1$ there, so the log is $0$.
+(3) **Plot one more point using the base:** at $x = h + b$ the argument is $b$, the log is $1$, and $y = a + k$. (At $x = h + \frac{1}{b}$, $y = -a + k$.) Blakely's tip: choose $x$-values that make the argument a **power of the base**, "so the log will always return to us what power it is."
+(4) **Sketch:** the curve hugs the asymptote going down (or up, if $a < 0$) and flattens out away from it. Reflections first, then shifts.
+(5) **State the features:** domain $x > h$ (or $x < h$ if reflected); range always $(-\infty, \infty)$.
+[/box]
+
+[box gold: The log graph's asymptote is vertical, and the domain is the thing to check]
+An exponential graph has a *horizontal* asymptote and takes every $x$; its mirror image, the log graph, has a *vertical* asymptote and takes only $x$ on one side of it. Before plotting $y = \log_b(\text{argument})$, solve $\text{argument} > 0$ — that inequality **is** the domain.
+[/box]
+
+[box gray: Connections]
+Builds on A2.6.3 Logarithms and Their Definition and A2.5.5 Inverse Functions (reflection in $y = x$, domain and range swapping). Leads to A2.6.5 Properties of Logarithms, A2.6.7 Solving Logarithmic Equations (where the domain rejects extraneous solutions) and, in calculus, to $y = \ln x$ as the integral of $\frac{1}{x}$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the parent as an inverse).** Graph $y = 3^x$ and $y = \log_3 x$ on the same axes and list the features of $y = \log_3 x$.
+- **Table for $3^x$, then swap:** $3^x$ passes through $(-1, \frac{1}{3})$, $(0, 1)$, $(1, 3)$; so $\log_3 x$ passes through $(\frac{1}{3}, -1)$, $(1, 0)$, $(3, 1)$ — and $(9, 2)$, since $3^2 = 9$.
+- **Features of $y = \log_3 x$:** domain $(0, \infty)$; range $(-\infty, \infty)$; $x$-intercept $(1, 0)$; vertical asymptote $x = 0$; increasing.
+
+[graph]
+x: -2 to 6
+y: -2 to 6
+size: small
+y = x [gray, dashed]
+y = 3^x [red, label: $3^x$]
+y = ln(x)/ln(3) [navy, label: $\log_3 x$]
+point (1, 3)
+point (3, 1)
+[/graph]
+
+- **Check:** $(1, 3)$ and $(3, 1)$ are mirror images across $y = x$ $\checkmark$; $\log_3 9 = 2$ because $3^2 = 9 \checkmark$
+
+**Example B (shifted).** Graph $y = \log_2 (x - 3) + 1$. State the asymptote, domain, range and $x$-intercept.
+- **Asymptote:** $x - 3 = 0$ at $x = 3$: the line $x = 3$. Domain $x > 3$.
+- **Anchor point:** argument $1$ at $x = 4$: $y = 0 + 1 = 1$, the point $(4, 1)$.
+- **Powers of the base:** argument $2$ at $x = 5$: $y = 1 + 1 = 2$. Argument $4$ at $x = 7$: $y = 2 + 1 = 3$. Argument $\frac{1}{2}$ at $x = 3.5$: $y = -1 + 1 = 0$ — that is the $x$-intercept, $(3.5, 0)$.
+- **Features:** domain $(3, \infty)$, range $(-\infty, \infty)$, $x$-intercept $(3.5, 0)$, rising.
+
+[graph]
+x: 0 to 9
+y: -3 to 4
+size: small
+x = 3 [gray, dashed]
+y = ln(x - 3)/ln(2) + 1 [navy]
+point (4, 1)
+point (5, 2)
+point (3.5, 0)
+[/graph]
+
+- **Check:** $x$-intercept by the definition: $\log_2(x - 3) = -1 \Rightarrow x - 3 = 2^{-1} \Rightarrow x = 3.5 \checkmark$
+
+**Example C (reflected, natural log).** Graph $y = -\ln(x + 2)$. State the asymptote, domain and the direction of the graph.
+
+[graph]
+x: -3 to 6
+y: -3 to 4
+size: small
+x = -2 [gray, dashed]
+y = -ln(x + 2) [navy]
+point (-1, 0)
+point (0.718, -1)
+point (-1.632, 1)
+[/graph]
+
+- **Asymptote:** $x + 2 = 0$ at $x = -2$; domain $(-2, \infty)$.
+- **Anchor:** argument $1$ at $x = -1$: $y = -\ln 1 = 0$, the point $(-1, 0)$.
+- **Powers of $e$:** argument $e$ at $x = e - 2 \approx 0.72$: $y = -1$. Argument $\frac{1}{e}$ at $x = \frac{1}{e} - 2 \approx -1.63$: $y = -(-1) = 1$.
+- **Direction:** the $-$ sign reflects across the $x$-axis, so the curve comes **down** from $+\infty$ near the asymptote $x = -2$, crosses the $x$-axis at $(-1, 0)$, and keeps falling, ever more slowly — Example B's shape flipped upside down. Range still $(-\infty, \infty)$.
+- **Check:** at $x = 5$, $y = -\ln 7 \approx -1.95$, below $-1$ and still decreasing $\checkmark$
+
+**Example D (domains, and a rule from a graph).** (i) Find the domain of $f(x) = \log_5(2x - 6)$ and of $g(x) = \ln(4 - x)$. (ii) A base-3 logarithmic graph has vertical asymptote $x = -2$ and passes through $(-1, 0)$ and $(1, 1)$. Write its rule.
+- **(i)** $2x - 6 > 0 \Rightarrow x > 3$: domain $(3, \infty)$. $4 - x > 0 \Rightarrow x < 4$: domain $(-\infty, 4)$ — the graph of $g$ lies to the *left* of its asymptote $x = 4$.
+- **(ii)** Asymptote $x = -2$ gives $h = -2$: $y = a\log_3(x + 2) + k$. The anchor $(h + 1, k) = (-1, k)$ is $(-1, 0)$, so $k = 0$. At $(1, 1)$: $1 = a\log_3 3 = a$, so $a = 1$.
+- **Answer:** $y = \log_3(x + 2)$.
+- **Check:** $\log_3(1 + 2) = \log_3 3 = 1 \checkmark$ and $\log_3(-1 + 2) = 0 \checkmark$; the rule also predicts $(7, 2)$ since $\log_3 9 = 2$.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Drawing the asymptote horizontal.** The log graph's asymptote is **vertical**, at the $x$-value that makes the argument $0$ — for $\log_2(x - 3) + 1$ it is $x = 3$, and the $+1$ does not create a horizontal one.
+- **Giving the domain of the parent instead of the shifted graph.** $y = \ln(x + 2)$ has domain $x > -2$, not $x > 0$. Solve "argument $> 0$."
+- **Letting the curve bend back or flatten to a horizontal line.** $\log_b x$ keeps increasing forever (there is no largest logarithm); it just does so very slowly. And it never turns back toward the asymptote.
+- **Plotting with inconvenient $x$-values.** $\log_2 5$ is not a nice number; use arguments that are powers of the base ($\frac{1}{2}, 1, 2, 4$) so the outputs are integers (Blakely).
+- **Swapping the roles of $b^x$ and $\log_b x$ in the picture.** The exponential has the $y$-intercept $(0, 1)$; the logarithm has the $x$-intercept $(1, 0)$. If your "log" graph crosses the $y$-axis, you drew the exponential.
+[/box]
+
+Section 4. **Practice**
+
+Graph each function (asymptote, anchor point, one point from a power of the base) and state its asymptote, domain and $x$-intercept.
+(a) Make a table for $y = 4^x$ at $x = -1, 0, 1, 2$, swap it to get points of $y = \log_4 x$, and graph both with $y = x$.
+(b) $y = \log_2(x + 4)$
+(c) $y = \log_3 x - 2$
+(d) $y = -\log(x - 1)$
+(e) $y = \ln(3 - x)$
+(f) Without graphing, find the domain of $f(x) = \log_6(5x - 10)$, $g(x) = \ln(x^2 + 1)$ and $h(x) = \log(1 - 2x)$.
+(g) A graph of the form $y = \log_b(x - h)$ has vertical asymptote $x = 2$ and passes through $(3, 0)$ and $(6, 1)$. Find $h$ and $b$.
+(h) Let $f(x) = e^x - 1$. Find $f^{-1}(x)$, its domain and the asymptote of its graph, and explain how the graph of $f^{-1}$ is related to the graph of $f$.
+
+Answer Key
+
+4. (a) $4^x$: $(-1, \frac{1}{4})$, $(0, 1)$, $(1, 4)$, $(2, 16)$; swapped, $\log_4 x$: $(\frac{1}{4}, -1)$, $(1, 0)$, $(4, 1)$, $(16, 2)$. The log graph is the reflection of the exponential in $y = x$. **Answer:** asymptote $x = 0$; domain $(0, \infty)$; $x$-intercept $(1, 0)$
+  (b) $h = -4$: asymptote $x = -4$; anchor $(-3, 0)$; argument $2$ at $x = -2$: $(-2, 1)$; argument $4$ at $x = 0$: $(0, 2)$. Check: $\log_2 4 = 2 \checkmark$ **Answer:** $x = -4$; $(-4, \infty)$; $(-3, 0)$
+  (c) Asymptote $x = 0$; anchor $(1, -2)$; $(3, -1)$; $(9, 0)$. $x$-intercept where $\log_3 x = 2$: $x = 9$. **Answer:** $x = 0$; $(0, \infty)$; $(9, 0)$
+  (d) Asymptote $x = 1$; anchor $(2, 0)$; argument $10$ at $x = 11$: $y = -1$; argument $\frac{1}{10}$ at $x = 1.1$: $y = 1$. Reflected: falls to the right. **Answer:** $x = 1$; $(1, \infty)$; $(2, 0)$
+  (e) $3 - x > 0 \Rightarrow x < 3$: the graph is to the **left** of the asymptote $x = 3$. Anchor: argument $1$ at $x = 2$: $(2, 0)$; argument $e$ at $x = 3 - e \approx 0.28$: $y = 1$; argument $\frac{1}{e}$ at $x \approx 2.63$: $y = -1$. Check: $\ln(3 - 2) = 0 \checkmark$ **Answer:** $x = 3$; $(-\infty, 3)$; $(2, 0)$
+  (f) $5x - 10 > 0 \Rightarrow x > 2$: $(2, \infty)$. $x^2 + 1 > 0$ for every $x$: $(-\infty, \infty)$. $1 - 2x > 0 \Rightarrow x < \frac{1}{2}$: $(-\infty, \frac{1}{2})$. **Answer:** $(2, \infty)$; all reals; $(-\infty, \frac{1}{2})$
+  (g) The asymptote $x = 2$ gives $h = 2$, so $y = \log_b(x - 2)$; $(3, 0)$ confirms it ($\log_b 1 = 0$). At $(6, 1)$: $\log_b 4 = 1 \Rightarrow b = 4$. Check: $\log_4(6 - 2) = \log_4 4 = 1 \checkmark$ **Answer:** $h = 2$, $b = 4$; $y = \log_4(x - 2)$
+  (h) $x = e^y - 1 \Rightarrow e^y = x + 1 \Rightarrow y = \ln(x + 1)$. Domain: $x + 1 > 0$, so $(-1, \infty)$ — the range of $f$, whose asymptote is $y = -1$. The graph of $f^{-1}$ has vertical asymptote $x = -1$ and is the reflection of the graph of $f$ in the line $y = x$; the $y$-intercept $(0, 0)$ of $f$ is also the $x$-intercept of $f^{-1}$. Check: $f(1) = e - 1 \approx 1.718$ and $f^{-1}(1.718) = \ln 2.718 = 1 \checkmark$ **Answer:** $f^{-1}(x) = \ln(x + 1)$; domain $(-1, \infty)$; asymptote $x = -1$; reflection in $y = x$

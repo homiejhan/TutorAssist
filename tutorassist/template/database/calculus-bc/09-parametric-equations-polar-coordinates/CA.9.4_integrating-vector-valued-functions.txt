@@ -1,0 +1,94 @@
+CA.9.4 — Integrating Vector-Valued Functions
+Calculus BC · Unit 9: Parametric Equations, Polar Coordinates and Vector-Valued Functions · Demana-Calc §11.2 · Stewart-ET §13.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.9.4, map: calculus-bc, unit: 9, title: Integrating Vector-Valued Functions, sources: Demana-Calc §11.2 Displacement and Distance Traveled; Examples 6 and 10 (pp. 548–551); Stewart-ET §13.2 Integrals (pp. 901–902), standards: AP Calculus BC CED 9.5 Integrating Vector-Valued Functions, prereqs: CA.9.3, next: CA.9.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **antiderivative** of a vector-valued function $\mathbf{r}(t) = \langle f(t), g(t)\rangle$ is a vector function $\mathbf{R}(t)$ with $\mathbf{R}'(t) = \mathbf{r}(t)$. The **indefinite integral** $\int \mathbf{r}(t)\,dt$ is the family of all of them; it ends in a **vector constant of integration** $\mathbf{C} = \langle C_1, C_2\rangle$ (Stewart's term), one constant for each component.
+The **definite integral** $\int_a^b \mathbf{r}(t)\,dt$ is a vector, not a number. A vector **initial condition** such as $\mathbf{r}(0) = \langle 1, -2\rangle$ fixes both constants at once.
+[/box]
+
+[box: Key idea]
+**Integrate one component at a time.** Differentiation works componentwise (CA.9.3), so antidifferentiation does too:
+  $$\int \langle f(t), g(t)\rangle\,dt = \left\langle \int f(t)\,dt,\ \int g(t)\,dt\right\rangle + \mathbf{C}, \qquad \int_a^b \mathbf{r}(t)\,dt = \left\langle \int_a^b f(t)\,dt,\ \int_a^b g(t)\,dt\right\rangle.$$
+Stewart extends the Fundamental Theorem: $\int_a^b \mathbf{r}(t)\,dt = \mathbf{R}(b) - \mathbf{R}(a)$ for any antiderivative $\mathbf{R}$.
+**Going backward in motion.** Since $\mathbf{v} = \mathbf{r}'$ and $\mathbf{a} = \mathbf{v}'$:
+(1) **Velocity from acceleration:** $\mathbf{v}(t) = \int \mathbf{a}(t)\,dt$; use the known velocity (often $\mathbf{v}(0)$) to find $\mathbf{C}$.
+(2) **Position from velocity:** $\mathbf{r}(t) = \int \mathbf{v}(t)\,dt$; use the known position to find a *new* constant.
+(3) **Or use a definite integral** (Demana: the displacement vector "is added to the position at time $t = a$ to get the position at time $t = b$"):
+  $$\mathbf{r}(b) = \mathbf{r}(a) + \int_a^b \mathbf{v}(t)\,dt.$$
+This form works even when a component has no elementary antiderivative — evaluate the integrals with a calculator.
+[/box]
+
+[box gold: One constant per component, found from the whole initial vector]
+After integrating $\langle 3t^2 - 2,\ e^t\rangle$ you have $\langle t^3 - 2t + C_1,\ e^t + C_2\rangle$. The $x$-part of the initial condition fixes $C_1$, the $y$-part fixes $C_2$. Note $C_2$ is *not* just the given $y$-value when the antiderivative is not $0$ at $t = 0$ ($e^0 = 1$).
+[/box]
+
+[box gray: Connections]
+Builds on CA.9.3 Vector-Valued Functions and Their Derivatives and the antiderivative rules of CA.6.8.
+Leads to CA.9.5 Planar Motion with Parametric and Vector Functions (displacement, distance traveled and the full motion problem).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (position from velocity).** A particle has velocity $\mathbf{v}(t) = \langle 3t^2 - 2,\ e^t\rangle$ and $\mathbf{r}(0) = \langle 1, -2\rangle$. Find $\mathbf{r}(t)$ and $\mathbf{r}(2)$.
+- **Integrate each component:** $\mathbf{r}(t) = \langle t^3 - 2t + C_1,\ e^t + C_2\rangle$
+- **Use $\mathbf{r}(0) = \langle 1, -2\rangle$:** $0 + C_1 = 1$ gives $C_1 = 1$; $1 + C_2 = -2$ gives $C_2 = -3$.
+- **Answer:** $\mathbf{r}(t) = \langle t^3 - 2t + 1,\ e^t - 3\rangle$ and $\mathbf{r}(2) = \langle 5,\ e^2 - 3\rangle \approx \langle 5, 4.389\rangle$.
+- **Check:** $\mathbf{r}'(t) = \langle 3t^2 - 2,\ e^t\rangle = \mathbf{v}(t)$ ✓ and $\mathbf{r}(0) = \langle 1, 1 - 3\rangle$ ✓
+
+**Example B (from acceleration, twice: a projectile).** A ball is thrown from $2$ m above the ground with $\mathbf{v}(0) = \langle 15, 20\rangle$ m/s. Gravity gives $\mathbf{a}(t) = \langle 0, -9.8\rangle$ m/s². Find $\mathbf{v}(t)$, $\mathbf{r}(t)$, and where the ball lands.
+- **Velocity:** $\mathbf{v}(t) = \langle C_1,\ -9.8t + C_2\rangle$; $\mathbf{v}(0) = \langle 15, 20\rangle$ gives $\mathbf{v}(t) = \langle 15,\ 20 - 9.8t\rangle$.
+- **Position:** $\mathbf{r}(t) = \langle 15t + D_1,\ 20t - 4.9t^2 + D_2\rangle$; with $\mathbf{r}(0) = \langle 0, 2\rangle$,
+  $$\mathbf{r}(t) = \langle 15t,\ 2 + 20t - 4.9t^2\rangle$$
+- **Landing:** $2 + 20t - 4.9t^2 = 0$ gives $t = \dfrac{20 + \sqrt{439.2}}{9.8} \approx 4.179$ s (the other root is negative), and then $x = 15t \approx 62.689$ m.
+- **Answer:** it lands about $62.689$ m away, after about $4.179$ s.
+- **Check:** $\mathbf{r}''(t) = \langle 0, -9.8\rangle$ ✓, $\mathbf{r}'(0) = \langle 15, 20\rangle$ ✓, $\mathbf{r}(0) = \langle 0, 2\rangle$ ✓
+
+[graph]
+x: 0 to 70
+y: 0 to 35
+size: medium
+xlabel: $x$
+ylabel: $y$
+parametric x = 15t, y = 2 + 20t - 4.9t^2 for 0 <= t <= 4.1793 [navy, arrows: 3, dots]
+[/graph]
+
+**Example C (a definite integral and a calculator).** A particle has $\mathbf{v}(t) = \langle \cos(t^2),\ e^{0.5t}\rangle$ and $\mathbf{r}(1) = \langle 3, 5\rangle$. Find $\mathbf{r}(3)$.
+- **Why a definite integral:** $\cos(t^2)$ has no elementary antiderivative, so use $\mathbf{r}(3) = \mathbf{r}(1) + \int_1^3 \mathbf{v}(t)\,dt$.
+- **$x$-component:** $3 + \displaystyle\int_1^3 \cos(t^2)\,dt \approx 3 + (-0.20166) = 2.798$ (calculator).
+- **$y$-component:** $5 + \displaystyle\int_1^3 e^{0.5t}\,dt = 5 + 2\left(e^{1.5} - e^{0.5}\right) \approx 10.666$.
+- **Answer:** $\mathbf{r}(3) \approx \langle 2.798,\ 10.666\rangle$
+- **Check:** the $y$-part done both ways (by antiderivative and by calculator) gives the same $10.666$ ✓. The $x$-part can only be done by calculator; it is a little less than $3$ because $\cos(t^2) < 0$ on the longest stretch of the interval, $1.25 < t < 2.17$.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **One constant for both components.** Write $\langle \dots + C_1,\ \dots + C_2\rangle$; the two constants are usually different.
+- **Assuming the constant equals the initial value.** It does only when the antiderivative is $0$ at the starting time. In Example A, $C_2 = -3$, not $-2$.
+- **Reusing the velocity constant for position.** Integrating $\mathbf{a}$ and then $\mathbf{v}$ needs two separate pairs of constants, from $\mathbf{v}(0)$ and from $\mathbf{r}(0)$.
+- **Forgetting the starting position.** $\int_a^b \mathbf{v}\,dt$ is the *change* in position; add $\mathbf{r}(a)$ to get $\mathbf{r}(b)$.
+- **Integrating the speed instead.** $\int_a^b |\mathbf{v}(t)|\,dt$ is the distance traveled (CA.9.5), a number — not the displacement vector.
+[/box]
+
+Section 4. **Practice**
+
+(a) Find $\displaystyle\int \langle 4t^3 - 1,\ 2\cos 2t\rangle\,dt$.
+(b) Evaluate $\displaystyle\int_1^4 \left\langle \sqrt{t},\ \frac{1}{t}\right\rangle dt$.
+(c) $\mathbf{v}(t) = \langle 2t + 1,\ 3t^2\rangle$ and $\mathbf{r}(0) = \langle -1, 4\rangle$. Find $\mathbf{r}(t)$ and $\mathbf{r}(2)$.
+(d) $\mathbf{v}(t) = \left\langle \sin(\pi t),\ \dfrac{1}{t + 1}\right\rangle$ and $\mathbf{r}(0) = \langle 2, 0\rangle$. Find $\mathbf{r}(1)$.
+(e) $\mathbf{a}(t) = \langle 6t, -2\rangle$, $\mathbf{v}(0) = \langle 1, 4\rangle$ and $\mathbf{r}(0) = \langle 0, 0\rangle$. Find $\mathbf{v}(t)$, $\mathbf{r}(t)$ and $\mathbf{r}(2)$.
+(f) $\mathbf{v}(t) = \langle \ln(1 + t^2),\ e^{-t^2}\rangle$ and $\mathbf{r}(0) = \langle 1, -1\rangle$. Use a calculator to find $\mathbf{r}(2)$.
+(g) A ball is kicked from the ground with $\mathbf{v}(0) = \langle 40, 48\rangle$ ft/s, and $\mathbf{a}(t) = \langle 0, -32\rangle$ ft/s². Find $\mathbf{r}(t)$, the ball's greatest height, and how far away it lands.
+
+Answer Key
+
+4. (a) **Answer:** $\langle t^4 - t + C_1,\ \sin 2t + C_2\rangle$ (or $\langle t^4 - t,\ \sin 2t\rangle + \mathbf{C}$)
+  (b) $\int_1^4 t^{1/2}\,dt = \tfrac{2}{3}(8 - 1) = \tfrac{14}{3}$; $\int_1^4 \tfrac{1}{t}\,dt = \ln 4$. **Answer:** $\left\langle \tfrac{14}{3},\ \ln 4\right\rangle \approx \langle 4.667, 1.386\rangle$
+  (c) $\mathbf{r}(t) = \langle t^2 + t + C_1,\ t^3 + C_2\rangle$; $\mathbf{r}(0) = \langle -1, 4\rangle$ gives $C_1 = -1$, $C_2 = 4$. **Answer:** $\mathbf{r}(t) = \langle t^2 + t - 1,\ t^3 + 4\rangle$, $\mathbf{r}(2) = \langle 5, 12\rangle$
+  (d) $\mathbf{r}(t) = \left\langle -\tfrac{1}{\pi}\cos(\pi t) + C_1,\ \ln(t + 1) + C_2\right\rangle$; at $t = 0$: $-\tfrac{1}{\pi} + C_1 = 2$, so $C_1 = 2 + \tfrac{1}{\pi}$; $C_2 = 0$. Then $x(1) = \tfrac{1}{\pi} + 2 + \tfrac{1}{\pi}$. **Answer:** $\mathbf{r}(1) = \left\langle 2 + \tfrac{2}{\pi},\ \ln 2\right\rangle \approx \langle 2.637, 0.693\rangle$
+  (e) $\mathbf{v}(t) = \langle 3t^2 + C_1,\ -2t + C_2\rangle$, with $\mathbf{v}(0)$: $\mathbf{v}(t) = \langle 3t^2 + 1,\ 4 - 2t\rangle$. Then $\mathbf{r}(t) = \langle t^3 + t,\ 4t - t^2\rangle$ (both new constants are $0$). **Answer:** $\mathbf{r}(2) = \langle 10, 4\rangle$
+  (f) $x(2) = 1 + \int_0^2 \ln(1 + t^2)\,dt \approx 1 + 1.43317$; $y(2) = -1 + \int_0^2 e^{-t^2}\,dt \approx -1 + 0.88208$. **Answer:** $\mathbf{r}(2) \approx \langle 2.433,\ -0.118\rangle$
+  (g) $\mathbf{v}(t) = \langle 40,\ 48 - 32t\rangle$ and $\mathbf{r}(t) = \langle 40t,\ 48t - 16t^2\rangle$. Highest when $y' = 48 - 32t = 0$, $t = 1.5$: $y = 72 - 36 = 36$. Lands when $48t - 16t^2 = 0$, $t = 3$: $x = 120$. **Answer:** greatest height $36$ ft; lands $120$ ft away

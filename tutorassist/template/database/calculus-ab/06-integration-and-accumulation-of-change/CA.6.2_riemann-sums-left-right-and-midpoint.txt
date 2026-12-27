@@ -1,0 +1,160 @@
+CA.6.2 — Riemann Sums: Left, Right and Midpoint
+Calculus AB · Unit 6: Integration and Accumulation of Change · Demana-Calc §6.1 · Stewart-ET §5.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.6.2, map: calculus-ab, unit: 6, title: Riemann Sums: Left Right and Midpoint, sources: Demana-Calc §6.1 (pp. 268–271 Example 1; Rectangular Approximation Method; Exploration 1); Stewart-ET §5.1 (pp. 374–380 L_n R_n M_n; Example 4 speedometer table), standards: AP Calculus AB 6.2, prereqs: CA.6.1, next: CA.6.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+To **partition** $[a, b]$ is to cut it into $n$ **subintervals** at points $a = x_0 < x_1 < \dots < x_n = b$. When the pieces are equal, each has width $\Delta x = \dfrac{b - a}{n}$.
+A **sample point** is the $x$-value in a subinterval where the height of its rectangle is measured.
+The **Rectangular Approximation Method (RAM)** (Demana's name) adds up the areas (height $\times$ width) of one rectangle per subinterval. **LRAM** takes each height at the *left* endpoint, **RRAM** at the *right* endpoint, and **MRAM** at the *midpoint*. Stewart writes $L_n$, $R_n$ and $M_n$; the AP exam says *left, right* and *midpoint Riemann sums*.
+An estimate is an **overestimate** if it is larger than the true area and an **underestimate** if it is smaller.
+[/box]
+
+[box: Key idea]
+In CA.6.1 the region under a rate graph was made of rectangles and triangles. Under a curve it is not, so we replace each thin strip by a rectangle we *can* measure, and add. With $n$ equal subintervals:
+$$\text{LRAM}_n = \Delta x\,[\,f(x_0) + f(x_1) + \dots + f(x_{n-1})\,]$$
+$$\text{RRAM}_n = \Delta x\,[\,f(x_1) + f(x_2) + \dots + f(x_n)\,]$$
+$$\text{MRAM}_n = \Delta x\,[\,f(m_1) + f(m_2) + \dots + f(m_n)\,], \quad m_k = \text{midpoint of the } k\text{th subinterval}$$
+(1) Find $\Delta x$ and list the partition points $x_0, x_1, \dots, x_n$.
+(2) List the sample points for the method: the first $n$ points (left), the last $n$ (right), or the midpoints.
+(3) Evaluate $f$ at each sample point (from a formula, a graph or a table).
+(4) Multiply each height by its width and add.
+
+**Unequal widths** (data in a table): each rectangle keeps its own width, so the sum is $f(c_1)\Delta x_1 + f(c_2)\Delta x_2 + \dots$. You cannot factor out one $\Delta x$.
+
+**Over or under?** (Demana, Exploration 1). If $f$ is **increasing** on $[a, b]$, the left endpoint is the lowest point of each strip, so $\text{LRAM} \le$ area $\le \text{RRAM}$. If $f$ is **decreasing**, the inequalities reverse: $\text{RRAM} \le$ area $\le \text{LRAM}$. If $f$ goes up and down, neither is guaranteed.
+
+More subintervals give better estimates; as $n$ grows, all three sums approach the same number — the exact area (Demana's table for $y = x^2$ on $[0, 3]$).
+[/box]
+
+[box gold: Count the rectangles, not the points]
+A table with $5$ readings has $4$ subintervals. A left sum uses the first $4$ readings, a right sum the last $4$; neither uses all $5$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.6.1 Accumulation of Change (area under a rate graph is accumulated change). Leads to CA.6.3 The Trapezoidal Rule (average of LRAM and RRAM) and CA.6.4, where the limit of these sums becomes the definite integral.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (all three sums from a formula).** Estimate the area under $f(x) = 9 - x^2$ from $x = 0$ to $x = 3$ with $n = 3$ subintervals, using LRAM, MRAM and RRAM. Which estimates are too big and which too small?
+
+[graph]
+x: 0 to 3.3
+y: 0 to 10
+size: small
+title: LRAM
+y = 9 - x^2 [black]
+riemann left y = 9 - x^2 n 3 from 0 to 3 [dots]
+[/graph]
+
+[graph]
+x: 0 to 3.3
+y: 0 to 10
+size: small
+title: MRAM
+y = 9 - x^2 [black]
+riemann midpoint y = 9 - x^2 n 3 from 0 to 3 [green, dots]
+[/graph]
+
+[graph]
+x: 0 to 3.3
+y: 0 to 10
+size: small
+title: RRAM
+y = 9 - x^2 [black]
+riemann right y = 9 - x^2 n 3 from 0 to 3 [red, dots]
+[/graph]
+
+- **Partition:** $\Delta x = \frac{3 - 0}{3} = 1$, points $0, 1, 2, 3$; midpoints $0.5, 1.5, 2.5$.
+- **LRAM:** $1\,[f(0) + f(1) + f(2)] = 9 + 8 + 5 = 22$
+- **RRAM:** $1\,[f(1) + f(2) + f(3)] = 8 + 5 + 0 = 13$
+- **MRAM:** $1\,[f(0.5) + f(1.5) + f(2.5)] = 8.75 + 6.75 + 2.75 = 18.25$
+- **Over or under:** $f'(x) = -2x < 0$ on $(0, 3)$, so $f$ is decreasing: LRAM $= 22$ is an overestimate and RRAM $= 13$ an underestimate. The pictures agree — the left rectangles poke above the curve, the right ones sit below it.
+- **Check:** the true area (found exactly in CA.6.9) is $18$, which lies between $13$ and $22$ ✓; MRAM is the closest.
+
+**Example B (a table with unequal widths).** A rower's velocity $v(t)$, in meters per second, is recorded at the times below. Estimate the distance rowed from $t = 0$ to $t = 12$ seconds with a left Riemann sum and with a right Riemann sum, using the four subintervals in the table.
+
+| $t$ (s) | $0$ | $2$ | $5$ | $9$ | $12$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $v(t)$ (m/s) | $4$ | $10$ | $13$ | $9$ | $6$ |
+
+[graph]
+x: 0 to 13
+y: 0 to 14
+size: small
+xlabel: $t$
+ylabel: $v$
+polygon (0, 0) (2, 0) (2, 4) (0, 4) [orange]
+polygon (2, 0) (5, 0) (5, 10) (2, 10) [orange]
+polygon (5, 0) (9, 0) (9, 13) (5, 13) [orange]
+polygon (9, 0) (12, 0) (12, 9) (9, 9) [orange]
+points (0, 4) (2, 10) (5, 13) (9, 9) (12, 6)
+[/graph]
+
+- **Widths:** $2$, $3$, $4$, $3$ (they add to $12$ ✓).
+- **Left sum** (the picture): $4(2) + 10(3) + 13(4) + 9(3) = 8 + 30 + 52 + 27 = 117$ m.
+- **Right sum:** $10(2) + 13(3) + 9(4) + 6(3) = 20 + 39 + 36 + 18 = 113$ m.
+- **Over or under?** $v$ rises and then falls, so neither sum is guaranteed to be too big or too small.
+- **Check:** units $\frac{\text{m}}{\text{s}} \cdot \text{s} = $ m ✓; both estimates are near $115$ m, so they agree reasonably.
+
+**Example C (midpoint sum from a table).** Water flows into a pond at a rate of $R(t)$ gallons per minute. Use a midpoint sum with three subintervals of equal length to estimate the water that flows in from $t = 0$ to $t = 6$.
+
+| $t$ (min) | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $R(t)$ (gal/min) | $20$ | $24$ | $30$ | $32$ | $31$ | $27$ | $22$ |
+
+- **Subintervals:** three of length $\Delta t = 2$: $[0, 2]$, $[2, 4]$, $[4, 6]$, with midpoints $1$, $3$, $5$.
+- **MRAM:** $2\,[R(1) + R(3) + R(5)] = 2(24 + 32 + 27) = 2(83) = 166$ gallons.
+- **Check:** each height is a reading taken at a midpoint, and each width is $2$ (not $1$) ✓; units $\frac{\text{gal}}{\text{min}} \cdot \text{min} = $ gal ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using every table value.** Five readings give four rectangles; a left sum drops the last reading and a right sum drops the first (gold box).
+- **Factoring out one $\Delta x$ when the widths differ.** In Example B each height gets its own width; $\frac{12}{4} = 3$ is the wrong width for every rectangle but two.
+- **Midpoint with the wrong width.** A midpoint sum on $[0, 6]$ with $3$ subintervals has width $2$ and uses the readings at $1, 3, 5$ — not width $1$.
+- **Judging over/under by the method's name.** LRAM is an *under*estimate only for an increasing function; for a decreasing one it is an *over*estimate. Decide from increasing/decreasing, and say "neither" when the function changes direction.
+- **Leaving out units.** A sum of (gal/min)(min) is in gallons; always state what the number means.
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(c), let $f(x) = \frac{1}{2}x^2 + 1$ on $[0, 4]$ with $n = 4$ equal subintervals.
+(a) Find LRAM$_4$ and RRAM$_4$.
+(b) Find MRAM$_4$.
+(c) Which of your estimates in (a) is an overestimate of the area under $f$, and which is an underestimate? Explain.
+(d) The graph of $g(x) = \frac{1}{4}x^2$ is shown. Use a right Riemann sum with three equal subintervals to estimate the area under $g$ from $x = 0$ to $x = 6$. Is it an overestimate or an underestimate?
+
+[graph]
+x: 0 to 6.5
+y: 0 to 10
+size: small
+y = 0.25x^2 [label: $g$]
+[/graph]
+
+(e) Water leaks from a tank at a rate $r(t)$ liters per hour, where $r$ is strictly decreasing. Use a right Riemann sum with the four subintervals in the table to estimate the water leaked from $t = 0$ to $t = 8$. Is the estimate too large or too small? Explain.
+
+| $t$ (hr) | $0$ | $1$ | $3$ | $4$ | $8$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $r(t)$ (L/hr) | $12$ | $11$ | $8$ | $7$ | $5$ |
+
+(f) A car's velocity $v(t)$, in feet per second, is recorded every $2$ seconds. Use a midpoint sum with three subintervals of equal length to estimate the distance traveled from $t = 0$ to $t = 12$.
+
+| $t$ (s) | $0$ | $2$ | $4$ | $6$ | $8$ | $10$ | $12$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $v(t)$ (ft/s) | $0$ | $5$ | $9$ | $12$ | $14$ | $13$ | $10$ |
+
+(g) A function $h$ is positive and decreasing on $[1, 5]$. Let $A$ be the area under $h$ from $1$ to $5$. Put $A$, LRAM$_4$ and RRAM$_4$ in order from least to greatest.
+
+Answer Key
+
+4. (a) $\Delta x = 1$; $f(0) = 1$, $f(1) = 1.5$, $f(2) = 3$, $f(3) = 5.5$, $f(4) = 9$. LRAM$_4 = 1 + 1.5 + 3 + 5.5 = 11$; RRAM$_4 = 1.5 + 3 + 5.5 + 9 = 19$. **Answer:** $11$ and $19$.
+  (b) Midpoints $0.5, 1.5, 2.5, 3.5$: $f = 1.125, 2.125, 4.125, 7.125$. **Answer:** MRAM$_4 = 14.5$.
+  (c) $f'(x) = x > 0$ on $(0, 4)$, so $f$ is increasing: each left height is the lowest on its strip and each right height the highest. **Answer:** LRAM$_4 = 11$ is an underestimate; RRAM$_4 = 19$ is an overestimate. (The true area is $\frac{44}{3} \approx 14.67$.)
+  (d) $\Delta x = 2$, right endpoints $2, 4, 6$: $g = 1, 4, 9$. $R_3 = 2(1 + 4 + 9) = 28$. $g$ is increasing on $[0, 6]$, so the right sum is too big. **Answer:** $28$, an overestimate.
+  (e) Widths $1, 2, 1, 4$; right heights $11, 8, 7, 5$: $11(1) + 8(2) + 7(1) + 5(4) = 11 + 16 + 7 + 20 = 54$. Since $r$ is decreasing, the right endpoint is the lowest point of each strip. **Answer:** about $54$ L, an underestimate.
+  (f) Subintervals $[0, 4]$, $[4, 8]$, $[8, 12]$, width $4$, midpoints $2, 6, 10$. **Answer:** $4(5 + 12 + 13) = 4(30) = 120$ ft.
+  (g) For a decreasing function the right sum is too small and the left sum too big. **Answer:** RRAM$_4 < A <$ LRAM$_4$.

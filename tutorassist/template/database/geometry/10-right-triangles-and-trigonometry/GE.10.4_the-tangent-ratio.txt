@@ -1,0 +1,166 @@
+GE.10.4 — The Tangent Ratio
+Geometry · Unit 10: Right Triangles and Trigonometry · Jacobs-Geo Ch. 11 L. 4 · Jacobs-Geo Ch. 11 L. 6 · Gelfand-Trig Ch. 1 §11
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.10.4, map: geometry, unit: 10, title: The Tangent Ratio, sources: Jacobs-Geo Ch. 11 L. 4 (pp. 448–450); Jacobs-Geo Ch. 11 L. 6 (pp. 461–462: slope and angle of inclination); Gelfand-Trig Ch. 1 §11 (p. 35), standards: SAT S18 Right triangles and trigonometry; TEKS G.9A; CCSS G-SRT.6; CCSS G-SRT.8, prereqs: GE.9.3; A1.5.9, next: GE.10.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Trigonometry** comes from two Greek words meaning "triangle" and "measurement": it finds sides and angles of triangles from other sides and angles.
+
+In a right triangle, look from one acute angle. The leg across the triangle from it is the **opposite leg**; the leg that is a side of the angle is the **adjacent leg**. (The hypotenuse is a side of the angle too, but it is never called a leg.) In right $\triangle ABC$ with the right angle at $C$, the side opposite $\angle A$ is named $a$, the side opposite $\angle B$ is $b$, and the hypotenuse is $c$.
+
+The **slope** $m$ of a nonvertical line through $P_1(x_1, y_1)$ and $P_2(x_2, y_2)$ is $m = \frac{\text{rise}}{\text{run}} = \frac{y_2 - y_1}{x_2 - x_1}$. The **angle of inclination** of a line is the angle it forms with the horizontal.
+[/box]
+
+[box: Key idea]
+Every right triangle with a $35°$ angle has the same shape: two right triangles that share an acute angle are similar by the AA Theorem. So the ratio $\frac{\text{opposite leg}}{\text{adjacent leg}}$ is the same in all of them, however big they are (figure below). The ratio depends only on the angle, so it deserves a name.
+
+**Definition.** The **tangent** of an acute angle of a right triangle is the ratio of the length of the opposite leg to the length of the adjacent leg.
+$$\tan A = \frac{\text{opposite leg}}{\text{adjacent leg}} = \frac{a}{b} \qquad \tan B = \frac{b}{a}$$
+
+A calculator in degree mode gives tangents: $\tan 35° \approx 0.700$. The special right triangles give exact values: $\tan 45° = \frac{1}{1} = 1$, $\tan 30° = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}$ and $\tan 60° = \frac{\sqrt{3}}{1} = \sqrt{3}$.
+
+To find a leg from an acute angle and the other leg:
+(1) Label the two legs *opposite* and *adjacent* as seen from the given angle.
+(2) Write $\tan(\text{angle}) = \frac{\text{opposite}}{\text{adjacent}}$ and put in the two known values.
+(3) Solve. If the unknown is the opposite leg, multiply: $\text{opp} = \text{adj} \cdot \tan A$. If it is the adjacent leg, divide: $\text{adj} = \frac{\text{opp}}{\tan A}$. Round only at the end.
+
+**Slope is a tangent.** For a rising line, the run and the rise are the legs of a right triangle whose acute angle at the bottom is the angle of inclination $\theta$. The rise is opposite $\theta$ and the run is adjacent, so
+$$m = \frac{\text{rise}}{\text{run}} = \tan \theta$$
+[/box]
+
+[figure]
+size: 2.6in
+point A (0, 0)
+point C1 (3, 0)
+point C2 (5, 0)
+point C3 (7, 0)
+point B1 (3, 2.1006)
+point B2 (5, 3.501)
+point B3 (7, 4.9015)
+segment A C3
+segment A B3
+segment B1 C1
+segment B2 C2
+segment B3 C3
+right angle B1C1C3
+right angle B2C2C3
+right angle B3C3A
+angle C3AB3 35°
+[/figure]
+
+[figure]
+size: 2.4in
+grid: 1
+point P (1, 1)
+point R (5, 1) [nolabel]
+point Q (5, 4)
+line P Q
+segment P R [dashed]
+segment R Q [dashed]
+side PR run $= 4$
+side RQ rise $= 3$
+angle RPQ $\theta$
+right angle PRQ
+[/figure]
+
+Left: three right triangles with a $35°$ angle; in each one, opposite $\div$ adjacent is $\frac{2.1}{3} = \frac{3.5}{5} = \frac{4.9}{7} = 0.700$. Right: the line through $P(1, 1)$ and $Q(5, 4)$ has slope $\frac{3}{4} = \tan \theta$.
+
+[box gold: The two acute angles have reciprocal tangents]
+The leg opposite $\angle A$ is adjacent to $\angle B$, so $\tan B = \frac{b}{a} = \frac{1}{\tan A}$. In a right triangle $\tan A \cdot \tan B = 1$ — a quick check on any pair of answers.
+[/box]
+
+[box gray: Connections]
+Builds on GE.9.3 AA Similarity and A1.5.9 Slopes of Parallel and Perpendicular Lines.
+
+Leads to GE.10.5 The Sine and Cosine Ratios (the two ratios that use the hypotenuse) and GE.10.6 Solving Right Triangles, where the calculator's inverse tangent turns a ratio back into an angle.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (writing tangent ratios).** In right $\triangle ABC$, $\angle C$ is the right angle, $BC = 8$, $AC = 15$ and $AB = 17$. Find $\tan A$ and $\tan B$.
+
+[figure]
+size: small
+right triangle ACB legs 15 8
+right angle ACB
+side AC 15
+side CB 8
+side AB 17
+angle A
+angle B [arcs: 2]
+[/figure]
+
+- **From $\angle A$:** the opposite leg is $BC = 8$ and the adjacent leg is $AC = 15$, so $\tan A = \frac{8}{15} \approx 0.533$.
+- **From $\angle B$:** the opposite leg is $AC = 15$ and the adjacent leg is $BC = 8$, so $\tan B = \frac{15}{8} = 1.875$.
+- **Check:** $\tan A \cdot \tan B = \frac{8}{15} \cdot \frac{15}{8} = 1$ ✓, and the hypotenuse $17$ was not used — tangent uses legs only.
+
+**Example B (the unknown is the opposite leg).** A surveyor stands $40$ m from the foot of a tree on level ground. The line of sight from the ground at her feet to the top of the tree makes a $32°$ angle with the ground. How tall is the tree?
+
+[figure]
+size: small
+right triangle ACB legs 40 24.9948
+right angle ACB
+side AC 40 m
+side CB $h$
+angle A 32°
+[/figure]
+
+- **Label:** from the $32°$ angle, the tree height $h$ is the opposite leg and the $40$ m is the adjacent leg.
+- **Write the ratio:** $\tan 32° = \frac{h}{40}$.
+- **Solve:** $h = 40 \tan 32° \approx 40(0.6249) \approx 25.0$ m.
+- **Check:** $32° < 45°$, so the opposite leg should be shorter than the adjacent leg: $25.0 < 40$ ✓.
+
+**Example C (the unknown is the adjacent leg).** In right $\triangle PQR$, $\angle R$ is the right angle, $\angle P = 58°$ and the leg opposite $\angle P$ is $QR = 12$. Find $PR$.
+
+[figure]
+size: small
+right triangle PRQ legs 7.4984 12
+right angle PRQ
+side QR 12
+side PR $x$
+angle P 58°
+[/figure]
+
+- **Write the ratio:** $\tan 58° = \frac{12}{x}$, with the unknown in the denominator.
+- **Solve:** multiply by $x$ and divide by $\tan 58°$: $x = \frac{12}{\tan 58°} \approx \frac{12}{1.6003} \approx 7.5$.
+- **Check (the other angle):** $\angle Q = 90° - 58° = 32°$, and from $\angle Q$ the side $x$ is opposite: $x = 12 \tan 32° \approx 7.5$ ✓.
+
+**Example D (slope from the angle of inclination).** Line $\ell$ passes through $(1, 2)$ and its angle of inclination is $60°$. Find its slope exactly and one more point on it.
+- **Slope:** $m = \tan 60° = \sqrt{3}$ (from the 30°-60° right triangle).
+- **Another point:** a run of $1$ gives a rise of $\sqrt{3}$, so $(2, 2 + \sqrt{3})$ is on $\ell$.
+- **Check:** from $(1, 2)$ to $(2, 2 + \sqrt{3})$ the run is $1$, the rise is $\sqrt{3}$, and the distance is $\sqrt{1 + 3} = 2$ — a 30°-60° right triangle with shorter leg $1$, as Theorem 51 requires ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Flipping the ratio.** Tangent is opposite over adjacent. Saying the definition aloud while pointing at the two legs prevents $\tan A = \frac{15}{8}$ in Example A.
+- **Labeling from the wrong angle.** "Opposite" and "adjacent" depend on which angle you stand at; the same leg is opposite $\angle A$ and adjacent to $\angle B$.
+- **Using the hypotenuse.** Tangent never uses the hypotenuse. If the problem gives the hypotenuse, you will need sine or cosine (GE.10.5) or the Pythagorean Theorem.
+- **Multiplying when the unknown is in the denominator.** From $\tan 58° = \frac{12}{x}$, $x = \frac{12}{\tan 58°}$, not $12 \tan 58°$.
+- **Radian mode.** A calculator in radian mode gives $\tan 32 \approx 0.661$ instead of $\tan 32° \approx 0.625$. Test the mode with $\tan 45°$: it must show $1$.
+[/box]
+
+Section 4. **Practice**
+
+Round lengths to the nearest tenth unless an exact answer is asked for.
+(a) In right $\triangle PQR$, $\angle Q$ is the right angle, $PQ = 20$, $QR = 21$ and $PR = 29$. Find $\tan P$ and $\tan R$ as fractions.
+(b) Use special right triangles and the tangent to find each leg exactly: (i) the leg opposite a $60°$ angle when the adjacent leg is $5$; (ii) the leg adjacent to a $30°$ angle when the opposite leg is $4$; (iii) the leg opposite a $45°$ angle when the adjacent leg is $7$.
+(c) In a right triangle, an acute angle is $40°$ and its adjacent leg is $25$. Find the opposite leg.
+(d) In a right triangle, an acute angle is $67°$ and its opposite leg is $18$. Find the adjacent leg.
+(e) In right $\triangle ABC$ with right angle $C$, $\tan A = 0.75$ and $AC = 12$. Find $BC$ and $AB$ exactly.
+(f) Two right triangles each have a $50°$ angle. In the first, the legs opposite and adjacent to the $50°$ angle are $4.77$ and $4$. In the second, the adjacent leg is $10$. Find its opposite leg without a calculator, and name the theorem that justifies your method.
+(g) Line $k$ passes through $(-1, 3)$ and has an angle of inclination of $45°$. Find its slope and its equation in slope-intercept form.
+(h) A building code says a wheelchair ramp may rise at most $1$ in for every $12$ in of run. A ramp is built at a $6°$ angle with the ground. Find its slope to three decimal places and decide whether it meets the code.
+
+Answer Key
+
+4. (a) From $\angle P$: opposite $QR = 21$, adjacent $PQ = 20$, so $\tan P = \frac{21}{20}$. From $\angle R$: $\tan R = \frac{20}{21}$. Check: the product is $1$ ✓.
+  (b) (i) $\tan 60° = \sqrt{3}$, so the opposite leg is $5 \tan 60° = 5\sqrt{3}$. (ii) $\tan 30° = \frac{\sqrt{3}}{3}$, so the adjacent leg is $\frac{4}{\tan 30°} = \frac{4 \cdot 3}{\sqrt{3}} = 4\sqrt{3}$. (iii) $\tan 45° = 1$, so the opposite leg is $7$. Check (i) and (ii) with Theorem 51 — in a 30°-60° right triangle the longer leg (opposite $60°$) is $\sqrt{3}$ times the shorter leg (opposite $30°$): in (i) the shorter leg is $5$, in (ii) it is $4$, so the longer legs are $5\sqrt{3}$ and $4\sqrt{3}$ ✓.
+  (c) $\tan 40° = \frac{x}{25}$, so $x = 25 \tan 40° \approx 25(0.8391) \approx 21.0$.
+  (d) $\tan 67° = \frac{18}{x}$, so $x = \frac{18}{\tan 67°} \approx \frac{18}{2.3559} \approx 7.6$. Check: the other acute angle is $23°$, and $18 \tan 23° \approx 7.6$ ✓.
+  (e) $\tan A = \frac{BC}{AC}$, so $BC = 12(0.75) = 9$. Then $AB = \sqrt{9^2 + 12^2} = \sqrt{225} = 15$. **Answer:** $BC = 9$, $AB = 15$ (a 3-4-5 triangle scaled by $3$).
+  (f) The triangles are similar by the AA Theorem (each has a right angle and a $50°$ angle), so opposite $\div$ adjacent is the same: $\frac{x}{10} = \frac{4.77}{4}$, so $x = 10 \cdot 1.1925 \approx 11.9$. Both ratios are $\tan 50°$.
+  (g) $m = \tan 45° = 1$. Then $3 = 1(-1) + b$, so $b = 4$. **Answer:** slope $1$; $y = x + 4$.
+  (h) The slope is $\tan 6° \approx 0.105$. The code allows at most $\frac{1}{12} \approx 0.083$. Since $0.105 > 0.083$, the ramp is too steep and **does not meet the code**.

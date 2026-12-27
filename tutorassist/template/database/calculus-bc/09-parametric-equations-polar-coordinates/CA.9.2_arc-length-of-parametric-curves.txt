@@ -1,0 +1,92 @@
+CA.9.2 — Arc Length of Parametric Curves
+Calculus BC · Unit 9: Parametric Equations, Polar Coordinates and Vector-Valued Functions · Demana-Calc §11.1 · Stewart-ET §10.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.9.2, map: calculus-bc, unit: 9, title: Arc Length of Parametric Curves, sources: Demana-Calc §11.1 Arc Length and Cycloids (pp. 538–540); Stewart-ET §10.2 Arc Length Theorem 5 (pp. 676–679), standards: AP Calculus BC CED 9.3 Finding Arc Lengths of Curves Given by Parametric Equations, prereqs: CA.9.1; CA.8.12, next: CA.9.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **arc length** of a parametric curve $x = x(t)$, $y = y(t)$ is the length of the path the point $(x(t), y(t))$ traces between two parameter values. A curve is **traversed exactly once** on an interval when no piece of it is traced twice as $t$ increases (the circle $x = \cos t$, $y = \sin t$ is traversed once on $[0, 2\pi]$ but twice on $[0, 4\pi]$).
+A **cycloid** is the path of a point on the rim of a wheel of radius $a$ rolling along a line: $x = a(t - \sin t)$, $y = a(1 - \cos t)$ (Demana's Example 4).
+[/box]
+
+[box: Key idea]
+**Same idea as CA.8.12, new variable.** A short piece of the curve, traced while $t$ changes by $\Delta t$, has length about $\sqrt{\Delta x^2 + \Delta y^2} = \sqrt{\left(\frac{\Delta x}{\Delta t}\right)^2 + \left(\frac{\Delta y}{\Delta t}\right)^2}\,\Delta t$. Adding the pieces and taking the limit gives an integral in $t$.
+**Arc Length of a Parametrized Curve** (Demana): *Let $L$ be the length of a parametric curve that is traversed exactly once as $t$ increases from $t_1$ to $t_2$. If $dx/dt$ and $dy/dt$ are continuous functions of $t$, then*
+  $$L = \int_{t_1}^{t_2} \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,dt.$$
+With $x = t$, $y = f(t)$ this is exactly the CA.8.12 formula $\int \sqrt{1 + (f')^2}\,dx$.
+(1) **Differentiate** $x$ and $y$ with respect to $t$.
+(2) **Square, add and simplify** — look for $\sin^2 + \cos^2 = 1$ or a perfect square.
+(3) **Check the interval**: the limits are $t$-values, and the curve must be traced only once between them.
+(4) **Evaluate** exactly if the integrand simplifies; otherwise approximate with a calculator.
+[/box]
+
+[box gold: The limits are values of $t$ — and only one trip]
+The integral adds up *every* bit of path traced as $t$ runs from $t_1$ to $t_2$. If the curve is traced twice on that interval, the integral gives twice its length. Choose an interval that traces the curve once (or divide by the number of trips).
+[/box]
+
+[box gray: Connections]
+Builds on CA.9.1 Derivatives of Parametric Equations and CA.8.12 Arc Length of a Curve.
+Leads to CA.9.3 Vector-Valued Functions and Their Derivatives, where the integrand is the *speed*, and CA.9.5 Planar Motion with Parametric and Vector Functions, where this integral is the *total distance traveled* by a particle.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (an exact length by substitution).** Find the length of $x = t^2$, $y = \tfrac{2}{3}t^3$ for $0 \le t \le 2\sqrt{2}$.
+- **Differentiate:** $\dfrac{dx}{dt} = 2t$, $\dfrac{dy}{dt} = 2t^2$.
+- **Square and add:** $4t^2 + 4t^4 = 4t^2(1 + t^2)$, so the integrand is $2t\sqrt{1 + t^2}$ (since $t \ge 0$).
+- **Integrate** with $u = 1 + t^2$:
+  $$L = \int_0^{2\sqrt{2}} 2t\sqrt{1 + t^2}\,dt = \tfrac{2}{3}(1 + t^2)^{3/2}\Big|_0^{2\sqrt{2}} = \tfrac{2}{3}(27 - 1) = \tfrac{52}{3} \approx 17.333$$
+- **Check (chord):** the endpoints are $(0, 0)$ and $(8, \tfrac{2}{3}(2\sqrt{2})^3) \approx (8, 15.085)$, a chord of $\approx 17.075 < 17.333$ ✓
+
+**Example B (a trig identity: one arch of a cycloid).** Find the length of one arch of $x = 2(t - \sin t)$, $y = 2(1 - \cos t)$, $0 \le t \le 2\pi$.
+- **Differentiate:** $\dfrac{dx}{dt} = 2(1 - \cos t)$, $\dfrac{dy}{dt} = 2\sin t$.
+- **Square and add:** $4(1 - 2\cos t + \cos^2 t) + 4\sin^2 t = 8(1 - \cos t)$. With the half-angle identity $1 - \cos t = 2\sin^2\tfrac{t}{2}$ this is $16\sin^2\tfrac{t}{2}$.
+- **Take the root:** $4\left|\sin\tfrac{t}{2}\right| = 4\sin\tfrac{t}{2}$, because $\sin\tfrac{t}{2} \ge 0$ for $0 \le t \le 2\pi$.
+  $$L = \int_0^{2\pi} 4\sin\tfrac{t}{2}\,dt = \left[-8\cos\tfrac{t}{2}\right]_0^{2\pi} = 8 + 8 = 16$$
+- **Check:** the arch runs from $(0, 0)$ to $(4\pi, 0)$, a chord of $4\pi \approx 12.57$, and rises to height $4$; going up $4$ and down $4$ plus some sideways travel makes $16$ reasonable (more than $12.57$) ✓
+
+[graph]
+x: -0.5 to 13
+y: -0.5 to 6.25
+size: medium
+parametric x = 2(t - sin(t)), y = 2(1 - cos(t)) for 0 <= t <= 2pi [navy, arrows: 3]
+[/graph]
+
+**Example C (set up and approximate).** Find the perimeter of the ellipse $x = 3\cos t$, $y = 2\sin t$.
+- **Interval:** the ellipse is traced exactly once for $0 \le t \le 2\pi$.
+- **Set up:** $\dfrac{dx}{dt} = -3\sin t$, $\dfrac{dy}{dt} = 2\cos t$, so
+  $$L = \int_0^{2\pi} \sqrt{9\sin^2 t + 4\cos^2 t}\,dt$$
+- **Approximate:** no elementary antiderivative exists; a calculator gives $L \approx 15.865$.
+- **Check:** the ellipse fits between circles of radius $2$ and $3$, with perimeters $4\pi \approx 12.57$ and $6\pi \approx 18.85$; $15.865$ lies between them ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Tracing the curve twice.** For $x = 2\cos t$, $y = 2\sin t$ on $[0, 4\pi]$ the integral is $8\pi$, twice the circumference. Check how many times the interval traces the curve.
+- **Dropping a square or a $dt$.** The integrand is $\sqrt{(x')^2 + (y')^2}$; neither $x' + y'$ nor $\sqrt{x' + y'}$.
+- **Ignoring the absolute value.** $\sqrt{16\sin^2\frac{t}{2}} = 4\left|\sin\frac{t}{2}\right|$. If the sign changes on the interval, split the integral.
+- **Using $x$-limits.** The limits are the parameter values $t_1$ and $t_2$, not the $x$-coordinates of the endpoints.
+- **Mixing up length with displacement.** The length of the path is usually more than the straight-line distance between its ends; use the chord as a check.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers where you can; otherwise approximate to three decimal places.
+(a) Find the length of $x = 5t + 1$, $y = 12t - 3$, $0 \le t \le 2$, and check with the distance formula.
+(b) Find the length of $x = 3\cos 2t$, $y = 3\sin 2t$, $0 \le t \le \tfrac{\pi}{2}$. What part of a circle is this?
+(c) Find the length of $x = \tfrac{1}{3}t^3$, $y = \tfrac{1}{2}t^2$, $0 \le t \le 2\sqrt{2}$.
+(d) Find the length of $x = e^t + e^{-t}$, $y = 2t$, $0 \le t \le 1$.
+(e) Find the total length of the figure-eight curve $x = 2\cos t$, $y = \sin 2t$, $0 \le t \le 2\pi$.
+(f) A student says the circle $x = 2\cos t$, $y = 2\sin t$ has length $\displaystyle\int_0^{4\pi} \sqrt{4\sin^2 t + 4\cos^2 t}\,dt = 8\pi$. Explain the error and give the correct length.
+(g) A ball is thrown so that $x = 20t$ and $y = 20t - 4.9t^2$ (meters, $t$ in seconds). Find the length of its path from launch until it lands ($y = 0$ again), and compare it with the horizontal distance covered.
+
+Answer Key
+
+4. (a) $\sqrt{5^2 + 12^2} = 13$, so $L = \int_0^2 13\,dt = 26$. Distance from $(1, -3)$ to $(11, 21)$: $\sqrt{100 + 576} = 26$ ✓. **Answer:** $26$
+  (b) $\sqrt{36\sin^2 2t + 36\cos^2 2t} = 6$, so $L = 6 \cdot \tfrac{\pi}{2}$. The angle $2t$ runs from $0$ to $\pi$, so it is the upper half of the circle of radius $3$ (half of $6\pi$ ✓). **Answer:** $3\pi \approx 9.425$, a semicircle
+  (c) $(t^2)^2 + t^2 = t^2(t^2 + 1)$; integrand $t\sqrt{t^2 + 1}$. $L = \tfrac{1}{3}(t^2 + 1)^{3/2}\Big|_0^{2\sqrt{2}} = \tfrac{1}{3}(27 - 1)$. **Answer:** $\tfrac{26}{3} \approx 8.667$
+  (d) $(e^t - e^{-t})^2 + 4 = e^{2t} + 2 + e^{-2t} = (e^t + e^{-t})^2$. $L = \int_0^1 (e^t + e^{-t})\,dt = \left[e^t - e^{-t}\right]_0^1$. **Answer:** $e - \tfrac{1}{e} \approx 2.350$
+  (e) The curve is traced once on $[0, 2\pi]$. $L = \displaystyle\int_0^{2\pi} \sqrt{4\sin^2 t + 4\cos^2 2t}\,dt$. **Answer:** $L \approx 12.194$
+  (f) On $[0, 4\pi]$ the circle is traced twice, so the integral counts its length twice. Use $[0, 2\pi]$: $\int_0^{2\pi} 2\,dt$. **Answer:** $4\pi$
+  (g) $y = t(20 - 4.9t) = 0$ at $t = \tfrac{20}{4.9} \approx 4.082$ s. $L = \displaystyle\int_0^{20/4.9} \sqrt{400 + (20 - 9.8t)^2}\,dt$. **Answer:** $L \approx 93.697$ m of path, more than the horizontal distance $20 \cdot \tfrac{20}{4.9} \approx 81.633$ m.

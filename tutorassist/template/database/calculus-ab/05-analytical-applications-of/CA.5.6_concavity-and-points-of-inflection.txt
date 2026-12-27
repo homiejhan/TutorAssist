@@ -1,0 +1,123 @@
+CA.5.6 — Concavity and Points of Inflection
+Calculus AB · Unit 5: Analytical Applications of Differentiation · Demana-Calc §5.3 · Stewart-ET §4.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.5.6, map: calculus-ab, unit: 5, title: Concavity and Points of Inflection, sources: Demana-Calc §5.3 (pp. 211–213 Concavity and Points of Inflection); Stewart-ET §4.3 (pp. 299–301 Concavity Test), standards: AP Calculus AB 5.6, prereqs: CA.5.3; CA.3.7, next: CA.5.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **second derivative** $f''$ is the derivative of $f'$ (CA.3.7); it measures how fast the slope itself is changing.
+The graph of a differentiable function $f$ is **concave up** on an open interval $I$ if $f'$ is increasing on $I$, and **concave down** on $I$ if $f'$ is decreasing on $I$ (Demana). Stewart says the same thing with tangent lines: concave up means the graph lies *above* all of its tangents on $I$, concave down means *below*.
+A **point of inflection** is a point where the graph of a function has a tangent line and where the concavity changes (Demana). Stewart's version asks instead that $f$ be continuous there.
+A **candidate for inflection** is an $x$-value in the domain where $f''(x) = 0$ or $f''(x)$ does not exist.
+[/box]
+
+[box: Key idea]
+A concave-up graph bends like a cup: its tangent slopes keep growing, from steeply negative to flat to steeply positive. A concave-down graph bends like a cap: its slopes keep shrinking. Since "slope growing" means $f'$ is increasing, and $f'$ increases where its own derivative $f''$ is positive, the sign of $f''$ decides the bend.
+**Concavity Test** (Demana). The graph of a twice-differentiable function $y = f(x)$ is
+(1) concave up on any interval where $y'' > 0$;
+(2) concave down on any interval where $y'' < 0$.
+At a point of inflection the concavity switches, so $f''$ changes sign there: it is $0$ (when $f''$ exists) or undefined. To find concavity and inflection points:
+(1) **Find $f''$** and factor it.
+(2) **Mark the candidates** — where $f'' = 0$ or $f''$ is undefined — and any points not in the domain.
+(3) **Make a sign chart of $f''$**: $+$ is concave up, $-$ is concave down.
+(4) **Inflection points** are the candidates where $f''$ *changes sign* and $f$ is defined (with a tangent line). Give each as the point $(c, f(c))$.
+(5) **Justify:** "the graph of $f$ has a point of inflection at $x = c$ because $f''$ changes sign there."
+**From a graph of $f'$:** concave up where $f'$ is increasing, concave down where $f'$ is decreasing; inflection points of $f$ sit where $f'$ has a local maximum or minimum.
+[/box]
+
+[box gold: $f'' = 0$ is not enough]
+Demana's caution: "the only safe way to test algebraically for a point of inflection is to confirm a sign change of the second derivative." $y = x^4$ has $y''(0) = 0$ but is concave up on both sides; $y = \sqrt[3]{x}$ has no $y''(0)$ at all, yet its concavity does change at the origin.
+[/box]
+
+[box gray: Connections]
+Builds on CA.5.3 Increasing and Decreasing Functions (the same sign-chart method, one derivative higher) and CA.3.7 Higher-Order Derivatives. Leads to CA.5.7 The Second Derivative Test, which uses concavity at a critical point, and to CA.5.8 Sketching Graphs of Functions and Their Derivatives.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a polynomial with two inflection points).** Find the intervals of concavity and the points of inflection of $f(x) = x^4 - 6x^3 + 12x^2$.
+- **Derivatives:** $f'(x) = 4x^3 - 18x^2 + 24x$ and $f''(x) = 12x^2 - 36x + 24 = 12(x - 1)(x - 2)$.
+- **Candidates:** $f'' = 0$ at $x = 1$ and $x = 2$; $f''$ is defined everywhere.
+- **Sign chart of $f''$:**
+
+| Interval | $(-\infty, 1)$ | $(1, 2)$ | $(2, \infty)$ |
+|:---:|:---:|:---:|:---:|
+| Test value | $f''(0) = 24$ | $f''(1.5) = -3$ | $f''(3) = 24$ |
+| Concavity | up | down | up |
+
+- **Inflection points:** $f''$ changes sign at both candidates. $f(1) = 1 - 6 + 12 = 7$ and $f(2) = 16 - 48 + 48 = 16$, so the points of inflection are $(1, 7)$ and $(2, 16)$.
+- **Check:** concave up on $(-\infty, 1)$ and $(2, \infty)$, concave down on $(1, 2)$ — the graph bends up, then down, then up ✓
+
+**Example B (when $f''$ is undefined; when $f''$ is $0$ but nothing happens).** Find any points of inflection of (i) $g(x) = x^{5/3}$ and (ii) $h(x) = (x - 1)^4 + 2x$.
+- **(i) Derivatives:** $g'(x) = \frac{5}{3}x^{2/3}$, $g''(x) = \frac{10}{9}x^{-1/3} = \dfrac{10}{9\sqrt[3]{x}}$ — never $0$, undefined at $x = 0$.
+- **(i) Signs:** $g'' < 0$ for $x < 0$ and $g'' > 0$ for $x > 0$. The concavity changes at $x = 0$, and $g$ has a (horizontal) tangent there since $g'(0) = 0$. **Point of inflection $(0, 0)$**, even though $g''(0)$ does not exist.
+- **(ii) Derivatives:** $h'(x) = 4(x - 1)^3 + 2$, $h''(x) = 12(x - 1)^2$, which is $0$ at $x = 1$.
+- **(ii) Signs:** $h''(x) > 0$ on both sides of $x = 1$. No sign change: **no point of inflection**; $h$ is concave up everywhere.
+- **Check:** $g''(-1) = -\frac{10}{9} < 0$ and $g''(1) = \frac{10}{9} > 0$ ✓; $h''(0) = h''(2) = 12 > 0$ ✓
+
+**Example C (an exponential).** Find the concavity and inflection points of $f(x) = (x + 1)e^{-x}$.
+- **Derivatives:** $f'(x) = e^{-x} - (x + 1)e^{-x} = -xe^{-x}$ and $f''(x) = -e^{-x} + xe^{-x} = (x - 1)e^{-x}$.
+- **Signs:** $e^{-x} > 0$, so the sign of $f''$ is that of $x - 1$: concave down on $(-\infty, 1)$, concave up on $(1, \infty)$.
+- **Point of inflection:** $(1, f(1)) = (1, 2e^{-1}) \approx (1, 0.736)$.
+- **Check:** $f''(0) = -1 < 0$ ✓ and $f''(2) = e^{-2} > 0$ ✓
+
+**Example D (reading the graph of $f'$).** The graph of $f'$ is shown on $[-3, 5]$. Where is the graph of $f$ concave up, and where are its points of inflection? Justify.
+
+[graph]
+x: -3 to 5
+y: -5 to 2
+size: small
+ylabel: $f'$
+y = x^3/6 - x^2/2 - 1.5x [navy]
+point (-1, 0.833)
+point (3, -4.5)
+[/graph]
+
+- **Where $f'$ rises and falls:** $f'$ increases on $(-3, -1)$, decreases on $(-1, 3)$, and increases on $(3, 5)$; its turning points are marked.
+- **Answer:** $f$ is concave up on $(-3, -1)$ and $(3, 5)$ because $f'$ is increasing there, and concave down on $(-1, 3)$ because $f'$ is decreasing. Inflection points at $x = -1$ and $x = 3$, where $f'$ changes from increasing to decreasing and back.
+- **Check:** $f'$ crosses the axis at $x = 0$, $x \approx -1.85$ and $x \approx 4.85$, but those crossings locate extrema of $f$, not bends; concavity comes from the *direction* of $f'$, not its sign ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Declaring an inflection point because $f'' = 0$.** Check the sign on both sides (Example B(ii)).
+- **Looking only where $f'' = 0$.** Inflection points can occur where $f''$ is undefined (Example B(i)).
+- **Confusing concavity with rising and falling.** A concave-up graph can be decreasing (the left half of a cup). Concavity is about $f''$; increasing is about $f'$.
+- **Using the zeros of $f'$ on a graph of $f'$.** Inflection points of $f$ are at the peaks and valleys of $f'$, not at its $x$-intercepts.
+- **Inflection at a point not in the domain.** $\frac{1}{x}$ changes from concave down to concave up at $x = 0$, but there is no point on the graph there — no inflection point.
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(f), give the intervals where the graph is concave up and concave down, and every point of inflection.
+(a) $f(x) = x^3 - 6x^2 + 5x$
+(b) $f(x) = x^4 - 2x^3 - 12x^2 + 1$
+(c) $f(x) = x^4 - 4x^3 + 6x^2$
+(d) $f(x) = \dfrac{12}{x^2 + 3}$
+(e) $f(x) = x + 2\cos x$ on $(0, 2\pi)$
+(f) $f(x) = x^{2/3}(x - 5)$
+(g) The graph of $f'$ is shown. Find the intervals on which $f$ is concave up and the $x$-coordinates of its points of inflection on $(-3, 4)$. Justify.
+
+[graph]
+x: -3 to 4
+y: -2 to 4
+size: small
+ylabel: $f'$
+y = x + 4 for -3 <= x <= -1
+y = -(4/3)(x + 1) + 3 for -1 <= x <= 2
+y = 1.5(x - 2) - 1 for 2 <= x <= 4
+[/graph]
+
+(h) The number of people who have heard a rumor $t$ days after it starts is modeled by $N(t) = \dfrac{1000}{1 + 9e^{-t}}$. Show that $N$ has a point of inflection, and find when the rumor is spreading fastest and how many people have heard it by then.
+
+Answer Key
+
+4. (a) $f''(x) = 6x - 12$, zero at $x = 2$, negative to the left and positive to the right. Concave down on $(-\infty, 2)$, up on $(2, \infty)$. **Answer:** inflection point $(2, f(2)) = (2, -6)$.
+  (b) $f''(x) = 12x^2 - 12x - 24 = 12(x - 2)(x + 1)$: $+$, $-$, $+$. Concave up on $(-\infty, -1)$ and $(2, \infty)$, down on $(-1, 2)$. $f(-1) = 1 + 2 - 12 + 1 = -8$, $f(2) = 16 - 16 - 48 + 1 = -47$. **Answer:** inflection points $(-1, -8)$ and $(2, -47)$.
+  (c) $f''(x) = 12x^2 - 24x + 12 = 12(x - 1)^2 \ge 0$, zero only at $x = 1$ with no sign change. **Answer:** concave up on $(-\infty, \infty)$; no point of inflection.
+  (d) $f'(x) = -\frac{24x}{(x^2 + 3)^2}$, and the Quotient Rule gives $f''(x) = \frac{72(x^2 - 1)}{(x^2 + 3)^3}$. The denominator is positive, so the sign is that of $x^2 - 1$: $+$, $-$, $+$. Concave up on $(-\infty, -1)$ and $(1, \infty)$, down on $(-1, 1)$. **Answer:** inflection points $(-1, 3)$ and $(1, 3)$.
+  (e) $f''(x) = -2\cos x$: zero at $\frac{\pi}{2}$ and $\frac{3\pi}{2}$; negative on $(0, \frac{\pi}{2})$, positive on $(\frac{\pi}{2}, \frac{3\pi}{2})$, negative on $(\frac{3\pi}{2}, 2\pi)$. Concave down on $(0, \frac{\pi}{2})$ and $(\frac{3\pi}{2}, 2\pi)$, up on $(\frac{\pi}{2}, \frac{3\pi}{2})$. $f(\frac{\pi}{2}) = \frac{\pi}{2} + 0$, $f(\frac{3\pi}{2}) = \frac{3\pi}{2} + 0$. **Answer:** inflection points $(\frac{\pi}{2}, \frac{\pi}{2})$ and $(\frac{3\pi}{2}, \frac{3\pi}{2})$.
+  (f) $f(x) = x^{5/3} - 5x^{2/3}$, $f'(x) = \frac{5}{3}x^{2/3} - \frac{10}{3}x^{-1/3}$, $f''(x) = \frac{10}{9}x^{-1/3} + \frac{10}{9}x^{-4/3} = \frac{10(x + 1)}{9x^{4/3}}$. Candidates: $x = -1$ ($f'' = 0$) and $x = 0$ ($f''$ undefined). Since $x^{4/3} > 0$ for $x \ne 0$, the sign is that of $x + 1$: down on $(-\infty, -1)$, up on $(-1, 0)$ and $(0, \infty)$. **Answer:** one inflection point, $(-1, f(-1)) = (-1, -6)$; at $x = 0$ (a cusp) the concavity does not change.
+  (g) $f'$ increases on $(-3, -1)$, decreases on $(-1, 2)$, increases on $(2, 4)$. **Answer:** concave up on $(-3, -1)$ and $(2, 4)$ because $f'$ is increasing there; inflection points at $x = -1$ and $x = 2$, where $f'$ changes from increasing to decreasing or back.
+  (h) With $u = 9e^{-t}$ (so $\frac{du}{dt} = -u$): $N = \frac{1000}{1 + u}$, $N' = \frac{1000u}{(1 + u)^2}$, $N'' = \frac{1000u(u - 1)}{(1 + u)^3}$. $N'' = 0$ when $u = 1$, i.e. $e^{-t} = \frac{1}{9}$, $t = \ln 9 \approx 2.20$; for $t < \ln 9$, $u > 1$ and $N'' > 0$; for $t > \ln 9$, $N'' < 0$. So $N''$ changes sign — a point of inflection — and $N'$ is largest there. **Answer:** fastest spread at $t = \ln 9 \approx 2.2$ days, when $N = \frac{1000}{2} = 500$ people have heard it.

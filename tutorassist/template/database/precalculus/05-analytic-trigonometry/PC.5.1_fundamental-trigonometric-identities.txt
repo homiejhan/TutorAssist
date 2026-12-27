@@ -1,0 +1,140 @@
+PC.5.1 — Fundamental Trigonometric Identities
+Precalculus · Unit 5: Analytic Trigonometry · Larson-PWL §5.1 · Blitzer-PC §5.1 · Stewart-PC §7.1 · Stewart-PC §5.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.5.1, map: precalculus, unit: 5, title: Fundamental Trigonometric Identities, sources: Larson-PWL §5.1 (pp. 81–82); Blitzer-PC §5.1 (pp. 650–651); Stewart-PC §7.1 (pp. 554–555); Stewart-PC §5.2 (pp. 423–424); Foerster-AT §14-1 (pp. 800–801), standards: AP Precalculus 3.12 Equivalent Representations of Trigonometric Functions, prereqs: PC.4.4, next: PC.5.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **identity** is an equation that is true for *every* value of the variable for which both sides are defined (Stewart). $(x + 1)^2 = x^2 + 2x + 1$ is an identity; $2x = 6$ is not — it is a **conditional equation**, true only for $x = 3$. \\
+A **trigonometric identity** is an identity built from trigonometric functions. The **fundamental trigonometric identities** are five families that come straight from the unit-circle definitions: **reciprocal**, **quotient**, **Pythagorean**, **cofunction** and **even/odd** identities (Foerster calls the first three *properties*). \\
+**Cofunctions** are the pairs sine/cosine, tangent/cotangent and secant/cosecant: each function of an angle equals its cofunction of the **complementary** angle, $\tfrac{\pi}{2} - u$ (or $90° - u$). \\
+A function is **even** if $f(-u) = f(u)$ and **odd** if $f(-u) = -f(u)$ (PC.4.4). \\
+$\sin^2 u$ means $(\sin u)^2$ — the square of the *value*, not $\sin(u^2)$. \\
+To **simplify** a trigonometric expression is to rewrite it as an equivalent expression with as few functions and terms as possible — often a single function or a constant.
+[/box]
+
+[box: Key idea]
+Every identity below is a fact about the point $P(x, y) = (\cos u, \sin u)$ where angle $u$ meets the unit circle (PC.4.3).
+**From the definitions.** $\csc u$, $\sec u$, $\cot u$ were defined as $\tfrac{1}{y}$, $\tfrac{1}{x}$, $\tfrac{x}{y}$, and $\tan u$ as $\tfrac{y}{x}$. Reading those with $x = \cos u$, $y = \sin u$ gives the reciprocal and quotient identities:
+$$\sin u = \frac{1}{\csc u} \quad \cos u = \frac{1}{\sec u} \quad \tan u = \frac{1}{\cot u} \qquad \csc u = \frac{1}{\sin u} \quad \sec u = \frac{1}{\cos u} \quad \cot u = \frac{1}{\tan u}$$
+$$\tan u = \frac{\sin u}{\cos u} \qquad \cot u = \frac{\cos u}{\sin u}$$
+**From the circle's equation.** $P$ is on $x^2 + y^2 = 1$, so $\sin^2 u + \cos^2 u = 1$. Divide that by $\cos^2 u$, then by $\sin^2 u$, to get the other two Pythagorean identities:
+$$\sin^2 u + \cos^2 u = 1 \qquad 1 + \tan^2 u = \sec^2 u \qquad 1 + \cot^2 u = \csc^2 u$$
+**From symmetry.** Reflecting $P$ across the $x$-axis (the figure below) turns angle $u$ into $-u$ and keeps $x$ but flips $y$. Reflecting across the line $y = x$ turns $u$ into $\tfrac{\pi}{2} - u$ and swaps $x$ and $y$. These give the even/odd and cofunction identities:
+$$\sin(-u) = -\sin u \qquad \cos(-u) = \cos u \qquad \tan(-u) = -\tan u$$
+$$\csc(-u) = -\csc u \qquad \sec(-u) = \sec u \qquad \cot(-u) = -\cot u$$
+$$\sin\left(\tfrac{\pi}{2} - u\right) = \cos u \quad \tan\left(\tfrac{\pi}{2} - u\right) = \cot u \quad \sec\left(\tfrac{\pi}{2} - u\right) = \csc u$$
+$$\cos\left(\tfrac{\pi}{2} - u\right) = \sin u \quad \cot\left(\tfrac{\pi}{2} - u\right) = \tan u \quad \csc\left(\tfrac{\pi}{2} - u\right) = \sec u$$
+Only cosine and its reciprocal secant are even; the other four are odd. Larson lists four uses for these identities: to **evaluate** trigonometric functions, to **simplify** expressions, to develop new identities (PC.5.2) and to solve equations (PC.5.3–PC.5.4).
+**To find all six values from one value:**
+(1) Use a Pythagorean identity to find a second value; the square root gives $\pm$.
+(2) Choose the sign from the quadrant (or the sign condition given).
+(3) Find the rest with the reciprocal and quotient identities.
+**To simplify an expression:**
+(1) Look for a fundamental identity you can use directly — a Pythagorean pattern such as $1 - \sin^2 u$ or $\sec^2 u - 1$.
+(2) Use algebra: factor out a common factor, or combine fractions over a common denominator.
+(3) If you are stuck, rewrite everything in sines and cosines (Stewart, Blitzer).
+[/box]
+
+[figure]
+size: 2.2in
+labels: off
+point O (0,0) [hidden]
+point X1 (-1.35,0) [hidden]
+point X2 (1.5,0) [hidden]
+point Z (2.5,0) [hidden]
+point Y1 (0,-1.35) [hidden]
+point Y2 (0,1.35) [hidden]
+line X1 X2 [gray]
+line Y1 Y2 [gray]
+circle O radius 1 [nocenter]
+point P from O 1 at 40
+point Q from O 1 at -40
+segment O P [navy, thick]
+segment O Q [red, thick]
+segment P Q [dashed]
+arc O radius 0.25 from 0 to 40 [navy, nocenter]
+arc O radius 0.3 from -40 to 0 [red, nocenter]
+text (0.47, 0.16) $u$
+text (0.5, -0.17) $-u$
+text (1.55, 0.72) $P(\cos u, \sin u)$
+text (1.6, -0.72) $Q(\cos u, -\sin u)$
+[/figure]
+
+The figure: the angles $u$ and $-u$ land on mirror-image points, with the same $x$ (so cosine is even) and opposite $y$ (so sine is odd).
+
+[box gold: The quadrant chooses the sign]
+A Pythagorean identity gives only a square: $\sin^2 u = 1 - \cos^2 u$ means $\sin u = \pm\sqrt{1 - \cos^2 u}$. Decide the sign from where $u$ lies — never leave the $\pm$ in a value, and never assume it is $+$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.4.4 Properties of the Circular Functions (the six functions on the unit circle, even and odd behavior, signs by quadrant).
+Leads to PC.5.2 Verifying Trigonometric Identities, where these identities turn one side of an equation into the other, and to PC.5.4 Solving Trigonometric Equations by Factoring and Identities and the formulas of PC.5.5–PC.5.9.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (all six values from one value).** $\cot u = 2$ and $\cos u < 0$. Find the other five trigonometric values of $u$.
+- **Locate $u$:** $\cot u > 0$ in Quadrants I and III; $\cos u < 0$ in II and III. So $u$ is in **Quadrant III**, where $\sin u < 0$.
+- **Pythagorean identity with $\cot$:** $\csc^2 u = 1 + \cot^2 u = 1 + 4 = 5$, so $\csc u = \pm\sqrt{5}$. In Quadrant III, $\csc u = -\sqrt{5}$.
+- **Reciprocal:** $\sin u = \dfrac{1}{\csc u} = -\dfrac{1}{\sqrt{5}} = -\dfrac{\sqrt{5}}{5}$.
+- **Quotient, solved for cosine:** $\cot u = \dfrac{\cos u}{\sin u}$, so $\cos u = \cot u \cdot \sin u = 2\left(-\dfrac{\sqrt{5}}{5}\right) = -\dfrac{2\sqrt{5}}{5}$.
+- **The last two reciprocals:** $\tan u = \dfrac{1}{2}$ and $\sec u = \dfrac{1}{\cos u} = -\dfrac{5}{2\sqrt{5}} = -\dfrac{\sqrt{5}}{2}$.
+- **Check:** $\sin^2 u + \cos^2 u = \tfrac{5}{25} + \tfrac{20}{25} = 1$ ✓, and both $\sin u$ and $\cos u$ are negative, as Quadrant III requires ✓
+
+**Example B (factor, then use a Pythagorean identity).** Simplify $\tan^2 x \csc^2 x - \tan^2 x$.
+- **Factor out the common factor:** $\tan^2 x\,(\csc^2 x - 1)$
+- **Pythagorean identity** $1 + \cot^2 x = \csc^2 x$, so $\csc^2 x - 1 = \cot^2 x$: the expression is $\tan^2 x \cot^2 x$.
+- **Reciprocal identity:** $\tan x \cot x = 1$, so $\tan^2 x \cot^2 x = 1$. **Answer:** $1$
+- **Check** at $x = \tfrac{\pi}{3}$: $\tan^2 \tfrac{\pi}{3} = 3$ and $\csc^2 \tfrac{\pi}{3} = \tfrac{4}{3}$, so $3 \cdot \tfrac{4}{3} - 3 = 1$ ✓
+
+**Example C (sines and cosines, then a common denominator).** Simplify $\dfrac{\cos x}{1 - \sin x} - \tan x$.
+- **Rewrite in sines and cosines:** $\dfrac{\cos x}{1 - \sin x} - \dfrac{\sin x}{\cos x}$
+- **Common denominator** $\cos x\,(1 - \sin x)$:
+  $$\frac{\cos^2 x - \sin x\,(1 - \sin x)}{\cos x\,(1 - \sin x)} = \frac{\cos^2 x + \sin^2 x - \sin x}{\cos x\,(1 - \sin x)}$$
+- **Pythagorean identity in the numerator:** $\cos^2 x + \sin^2 x = 1$, so the numerator is $1 - \sin x$.
+- **Cancel the common factor:** $\dfrac{1 - \sin x}{\cos x\,(1 - \sin x)} = \dfrac{1}{\cos x} = \sec x$. **Answer:** $\sec x$
+- **Check** at $x = \tfrac{\pi}{6}$: left side $\dfrac{\sqrt{3}/2}{1/2} - \dfrac{\sqrt{3}}{3} = \sqrt{3} - \dfrac{\sqrt{3}}{3} = \dfrac{2\sqrt{3}}{3}$, and $\sec \tfrac{\pi}{6} = \dfrac{2}{\sqrt{3}} = \dfrac{2\sqrt{3}}{3}$ ✓
+
+**Example D (cofunction and even/odd identities).** Simplify $\dfrac{\cos(-x)\,\tan\left(\frac{\pi}{2} - x\right)}{\csc(-x)}$.
+- **Even/odd:** $\cos(-x) = \cos x$ (even) and $\csc(-x) = -\csc x$ (odd).
+- **Cofunction:** $\tan\left(\tfrac{\pi}{2} - x\right) = \cot x$. The expression is $\dfrac{\cos x \cot x}{-\csc x}$.
+- **Sines and cosines:** dividing by $-\csc x$ is multiplying by $-\sin x$:
+  $$\cos x \cdot \frac{\cos x}{\sin x} \cdot (-\sin x) = -\cos^2 x$$
+- **Check** at $x = \tfrac{\pi}{4}$: $\dfrac{(\sqrt{2}/2)(1)}{-\sqrt{2}} = -\dfrac{1}{2}$ and $-\cos^2 \tfrac{\pi}{4} = -\dfrac{1}{2}$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Leaving the $\pm$, or always taking $+$.** $\sin u = \pm\sqrt{1 - \cos^2 u}$; the quadrant picks one sign (Example A).
+- **Mixing up the Pythagorean forms.** It is $1 + \tan^2 u = \sec^2 u$, so $\sec^2 u - \tan^2 u = 1$ and $\sec^2 u - 1 = \tan^2 u$ — not $\tan^2 u - 1$. Re-derive a form by dividing $\sin^2 u + \cos^2 u = 1$ if you are unsure.
+- **Dropping the argument.** Blitzer: write $\sin x \tan x$, never "$\sin \tan$" — a function name without its input means nothing.
+- **Cancelling a term instead of a factor.** In $\dfrac{1 - \sin x}{\cos x\,(1 - \sin x)}$ the whole factor $1 - \sin x$ cancels; in $\dfrac{\sin x + \cos x}{\sin x}$ nothing does — split it as $1 + \cot x$.
+- **Wrong parity.** Only $\cos$ and $\sec$ are even: $\sec(-x) = \sec x$, but $\tan(-x) = -\tan x$.
+[/box]
+
+Section 4. **Practice**
+
+Use the fundamental identities. Give exact values with rationalized denominators.
+(a) $\sin \theta = \tfrac{2}{3}$ and $\theta$ is in Quadrant II. Find $\cos\theta$, $\tan\theta$, $\csc\theta$, $\sec\theta$ and $\cot\theta$.
+(b) $\sec x = 3$ and $\sin x < 0$. Find the other five trigonometric values of $x$.
+(c) Simplify $(1 - \cos^2 x)(1 + \cot^2 x)$.
+(d) Simplify $\sin x + \sin x \cot^2 x$.
+(e) Simplify $\csc(-x)\,\sin\left(\tfrac{\pi}{2} - x\right)\tan(-x)$.
+(f) Simplify $\dfrac{\sec x - \cos x}{\tan x}$.
+(g) Simplify $\dfrac{1}{\sec x + 1} + \dfrac{1}{\sec x - 1}$ and write the result in terms of $\cot x$ and $\csc x$.
+(h) Exactly one of these is *not* an identity: $(1 - \sin x)(1 + \sin x) = \cos^2 x$; $\sec(-x) = -\sec x$; $\cot^2 x - \csc^2 x = -1$. Which one? Give a value of $x$ that shows it fails.
+
+Answer Key
+
+4. (a) $\cos^2\theta = 1 - \tfrac{4}{9} = \tfrac{5}{9}$; Quadrant II, so $\cos\theta = -\dfrac{\sqrt{5}}{3}$. $\tan\theta = \dfrac{2/3}{-\sqrt{5}/3} = -\dfrac{2}{\sqrt{5}} = -\dfrac{2\sqrt{5}}{5}$; $\csc\theta = \dfrac{3}{2}$; $\sec\theta = -\dfrac{3}{\sqrt{5}} = -\dfrac{3\sqrt{5}}{5}$; $\cot\theta = -\dfrac{\sqrt{5}}{2}$. Check: $\tfrac{4}{9} + \tfrac{5}{9} = 1$ ✓
+  (b) $\cos x = \tfrac{1}{3} > 0$ and $\sin x < 0$: Quadrant IV. $\tan^2 x = \sec^2 x - 1 = 8$, and $\tan x < 0$ in IV, so $\tan x = -2\sqrt{2}$. Then $\sin x = \tan x \cos x = -\dfrac{2\sqrt{2}}{3}$, $\csc x = -\dfrac{3}{2\sqrt{2}} = -\dfrac{3\sqrt{2}}{4}$ and $\cot x = -\dfrac{1}{2\sqrt{2}} = -\dfrac{\sqrt{2}}{4}$. Check: $\tfrac{8}{9} + \tfrac{1}{9} = 1$ ✓
+  (c) $1 - \cos^2 x = \sin^2 x$ and $1 + \cot^2 x = \csc^2 x$, so the product is $\sin^2 x \csc^2 x = 1$. **Answer:** $1$
+  (d) Factor: $\sin x\,(1 + \cot^2 x) = \sin x \csc^2 x = \sin x \cdot \dfrac{1}{\sin^2 x} = \dfrac{1}{\sin x}$. **Answer:** $\csc x$
+  (e) $\csc(-x) = -\csc x$, $\sin\left(\tfrac{\pi}{2} - x\right) = \cos x$, $\tan(-x) = -\tan x$. The product is $(-\csc x)(\cos x)(-\tan x) = \dfrac{1}{\sin x} \cdot \cos x \cdot \dfrac{\sin x}{\cos x} = 1$. **Answer:** $1$
+  (f) Numerator: $\dfrac{1}{\cos x} - \cos x = \dfrac{1 - \cos^2 x}{\cos x} = \dfrac{\sin^2 x}{\cos x}$. Divide by $\tan x = \dfrac{\sin x}{\cos x}$: $\dfrac{\sin^2 x}{\cos x} \cdot \dfrac{\cos x}{\sin x} = \sin x$. **Answer:** $\sin x$
+  (g) Common denominator $(\sec x + 1)(\sec x - 1) = \sec^2 x - 1 = \tan^2 x$. Numerator: $(\sec x - 1) + (\sec x + 1) = 2\sec x$.
+  $$\frac{2\sec x}{\tan^2 x} = 2 \cdot \frac{1}{\cos x} \cdot \frac{\cos^2 x}{\sin^2 x} = 2 \cdot \frac{\cos x}{\sin x} \cdot \frac{1}{\sin x}$$
+  **Answer:** $2\cot x \csc x$. Check at $x = \tfrac{\pi}{3}$: $\tfrac{1}{3} + \tfrac{1}{1} = \tfrac{4}{3}$ and $2 \cdot \tfrac{\sqrt{3}}{3} \cdot \tfrac{2\sqrt{3}}{3} = \tfrac{4}{3}$ ✓
+  (h) $(1 - \sin x)(1 + \sin x) = 1 - \sin^2 x = \cos^2 x$ is an identity, and $\cot^2 x - \csc^2 x = -1$ is $1 + \cot^2 x = \csc^2 x$ rearranged. **Answer:** $\sec(-x) = -\sec x$ is not an identity (secant is even): at $x = 0$, $\sec 0 = 1$ but $-\sec 0 = -1$.

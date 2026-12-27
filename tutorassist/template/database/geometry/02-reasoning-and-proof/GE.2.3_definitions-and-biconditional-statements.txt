@@ -1,0 +1,104 @@
+GE.2.3 — Definitions and Biconditional Statements
+Geometry · Unit 2: Reasoning and Proof · Jacobs-Geo Ch. 2 L. 2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.2.3, map: geometry, unit: 2, title: Definitions and Biconditional Statements, sources: Jacobs-Geo Ch. 2 L. 2 (pp. 46–49), standards: TEKS G.4A; TEKS G.4B, prereqs: GE.2.2, next: GE.2.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **conditional** $a \rightarrow b$ ("if $a$, then $b$") has a **converse** $b \rightarrow a$, found by interchanging the hypothesis and the conclusion (GE.2.2).
+A **definition** gives the exact meaning of a word. When we define a word in geometry, the word and its definition are understood to have exactly the same meaning.
+A **biconditional** joins a conditional and its converse with the phrase **if and only if**, abbreviated **iff** and written $a \leftrightarrow b$. It means both $a \rightarrow b$ and $b \rightarrow a$.
+"$a$ **only if** $b$" means $a \rightarrow b$: $a$ can happen only when $b$ does.
+[/box]
+
+[box: Key idea]
+Because a word and its definition mean the same thing, either one implies the other. So **the converse of every definition is true**, and definitions are written as biconditionals. Jacobs's example:
+A figure is a triangle if and only if it is a polygon that has three sides.
+**Splitting a biconditional.** "$a$ iff $b$" gives two conditionals: "If $a$, then $b$" and "If $b$, then $a$."
+**Writing a biconditional.** Combine a conditional with its converse only after checking that *both* are true.
+**What makes a good definition:**
+(1) It uses only undefined terms and words already defined (point, line, polygon, …), so the reader knows every word in it.
+(2) It places the term in a larger group and then names the property that sets it apart: a triangle is a *polygon* (the group) that has *three sides* (the property).
+(3) It says no more than necessary, and no less — not so broad that other things fit, not padded with extra conditions.
+(4) It is **reversible**: test it by writing the converse and hunting for a counterexample. If the converse fails, it is not a good definition.
+[/box]
+
+[box gold: "Only if" is not "if"]
+"A figure is a square only if it is a rectangle" means "If a figure is a square, then it is a rectangle" — true. "A figure is a square if it is a rectangle" is the converse — false. The word *only* reverses which clause is the hypothesis.
+[/box]
+
+[box gray: Connections]
+Builds on GE.2.2 Conditional Statements (hypothesis, conclusion, converse).
+Leads to GE.2.4 Deductive Reasoning and Direct Proof, where definitions are used in both directions as reasons, and GE.2.6 Postulates, Theorems, and Deductive Systems (undefined terms and definitions).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (splitting a definition).** Write Jacobs's definition "Two angles are complementary iff their sum is $90°$" as two conditionals.
+- **Forward:** If two angles are complementary, then their sum is $90°$.
+- **Backward:** If the sum of two angles is $90°$, then they are complementary.
+- **Check:** both are true, as they must be for a definition. In a proof we may use either direction as the reason "definition of complementary angles."
+
+**Example B (building a biconditional).** Can "If $2x + 5 = 17$, then $x = 6$" be written as a biconditional?
+- **The statement:** $2x + 5 = 17$ gives $2x = 12$, so $x = 6$. True.
+- **The converse:** If $x = 6$, then $2x + 5 = 17$. Substitute: $2(6) + 5 = 17$. True.
+- **Biconditional:** $2x + 5 = 17$ if and only if $x = 6$.
+- **Check:** both directions were tested before joining them ✓.
+
+**Example C (testing a proposed definition).** Is "A square is a quadrilateral with four equal sides" a good definition?
+
+[figure]
+size: small
+rhombus ABCD side 3 angle 70
+side AB [ticks: 1]
+side BC [ticks: 1]
+side CD [ticks: 1]
+side DA [ticks: 1]
+angle A 70°
+[/figure]
+
+- **Forward:** If a figure is a square, then it is a quadrilateral with four equal sides. True.
+- **Converse:** If a quadrilateral has four equal sides, then it is a square. **False** — the quadrilateral $ABCD$ has four equal sides and a $70°$ angle.
+- **Verdict:** the converse fails, so this is not a good definition; it lets in figures that are not squares.
+- **Fix:** "A square is a quadrilateral with four equal sides and four right angles." Now the converse holds too.
+- **Check:** the figure above meets the old wording but not the new one ✓.
+
+**Example D (a false biconditional).** Is "$x^2 = 9$ if and only if $x = 3$" true?
+- **If $x = 3$, then $x^2 = 9$:** true.
+- **If $x^2 = 9$, then $x = 3$:** false — $x = -3$ also gives $x^2 = 9$.
+- **Verdict:** one direction fails, so the biconditional is **false**. A true version: $x^2 = 9$ iff $x = 3$ or $x = -3$.
+- **Check:** $(-3)^2 = 9$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Joining without testing the converse.** "Vertical angles are equal" is true, but "equal angles are vertical" is not, so there is no biconditional.
+- **Reversing "only if."** "$a$ only if $b$" is $a \rightarrow b$, not $b \rightarrow a$.
+- **A definition that is too broad.** "A rectangle is a quadrilateral with a right angle" also fits many non-rectangles. Name every property you need.
+- **A definition that uses unknown words.** A definition should not lean on words the reader has not met — or on the word being defined.
+- **Thinking a biconditional is half true.** It is true only when *both* conditionals are true.
+[/box]
+
+Section 4. **Practice**
+
+Split, combine or test each statement as asked. Give a counterexample whenever a statement is false.
+(a) Write Jacobs's definition "Two lines are perpendicular iff they form a right angle" as two conditional statements.
+(b) Write "An angle is obtuse iff it is more than $90°$ but less than $180°$" as two conditional statements.
+(c) Can "If two angles are vertical angles, then they are equal" be written as a true biconditional? Explain.
+(d) Write "If $3x - 2 = 13$, then $x = 5$" as a biconditional, after checking both directions.
+(e) Is "A rectangle is a quadrilateral with two right angles" a good definition? If not, give a counterexample and fix it.
+(f) What is wrong with "A triangle is a figure with three sides"? Rewrite it as a good definition.
+(g) True or false: "$x^2 > 0$ if and only if $x > 0$."
+(h) A club rule says "You may vote if and only if you have paid your dues." Write the two conditionals. Sam has paid but is not allowed to vote — which conditional did the club break? Which conditional is the sentence "You may vote only if you have paid your dues"?
+
+Answer Key
+
+4. (a) If two lines are perpendicular, then they form a right angle. If two lines form a right angle, then they are perpendicular.
+  (b) If an angle is obtuse, then it is more than $90°$ but less than $180°$. If an angle is more than $90°$ but less than $180°$, then it is obtuse.
+  (c) No. The converse, "If two angles are equal, then they are vertical angles," is false: two $40°$ angles in different triangles are equal but are not vertical angles.
+  (d) Forward: $3x = 15$, so $x = 5$ ✓. Converse: $3(5) - 2 = 13$ ✓. **Answer:** $3x - 2 = 13$ if and only if $x = 5$.
+  (e) No. A right trapezoid (for example with vertices $(0, 0)$, $(5, 0)$, $(3, 3)$, $(0, 3)$) has two right angles but is not a rectangle, so the converse is false. Fix (Jacobs): "A rectangle is a quadrilateral each of whose angles is a right angle."
+  (f) It is too broad: three segments that do not close up (like the letter Z) form "a figure with three sides" that is not a triangle. Good definition: "A triangle is a polygon that has three sides." (A polygon's sides must connect end to end.)
+  (g) False. If $x > 0$ then $x^2 > 0$ is true, but the converse fails: $x = -2$ gives $x^2 = 4 > 0$ while $x$ is not greater than $0$.
+  (h) "If you have paid your dues, then you may vote" and "If you may vote, then you have paid your dues." Refusing Sam breaks the first one. "You may vote only if you have paid your dues" is the second: if you may vote, then you have paid your dues.

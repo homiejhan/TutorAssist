@@ -1,0 +1,114 @@
+CA.1.10 — Infinite Limits and Vertical Asymptotes
+Calculus AB · Unit 1: Limits and Continuity · Demana-Calc §2.2 · Stewart-ET §2.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.1.10, map: calculus-ab, unit: 1, title: Infinite Limits and Vertical Asymptotes, sources: Demana-Calc §2.2 (pp. 72–73); Stewart-ET §2.2 (pp. 88–91), standards: CED 1.14, prereqs: CA.1.2, next: CA.1.11, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The symbol $\infty$ (**infinity**) is not a real number; Demana uses it to describe values that "outgrow all finite bounds."
+An **infinite limit** $\lim\limits_{x \to a} f(x) = \infty$ means the values $f(x)$ can be made as large as we please by taking $x$ close enough to $a$ (but not equal to $a$). $\lim\limits_{x \to a} f(x) = -\infty$ means they become large negative. Read it "the limit is infinity" or "$f(x)$ **increases without bound**." The one-sided versions use $x \to a^-$ or $x \to a^+$.
+An infinite limit still **does not exist** as a number — the notation only says *how* it fails to exist (Stewart).
+The line $x = a$ is a **vertical asymptote** of $y = f(x)$ if $\lim\limits_{x \to a^+} f(x) = \pm\infty$ or $\lim\limits_{x \to a^-} f(x) = \pm\infty$ (Demana's definition: one side is enough).
+A **sign chart** records the sign ($+$ or $-$) of each factor on each side of a point.
+[/box]
+
+[box: Key idea]
+When a quotient's numerator approaches a nonzero number and its denominator approaches $0$, the quotient's size blows up: $\dfrac{3}{0.01} = 300$, $\dfrac{3}{0.0001} = 30{,}000$. The only question left is the **sign**, which can differ on the two sides.
+(1) Substitute $x = a$. A result $\dfrac{\text{nonzero}}{0}$ means an infinite limit on each side. (A result $\dfrac{0}{0}$ means cancel first — CA.1.4; the point may be a hole.)
+(2) For $x \to a^+$ and for $x \to a^-$, find the sign of the numerator and of each factor of the denominator. A factor that $\to 0$ is "small positive" or "small negative."
+(3) Combine the signs: $\dfrac{+}{\text{small } +} \to \infty$, $\dfrac{+}{\text{small } -} \to -\infty$, and so on.
+(4) If both sides give the same infinity, write $\lim\limits_{x \to a} f(x) = \infty$ (or $-\infty$); if they differ, say the two-sided limit does not exist and give both one-sided limits.
+(5) Each such $x = a$ is a vertical asymptote.
+Other familiar vertical asymptotes: $\lim\limits_{x \to 0^+} \ln x = -\infty$ (the $y$-axis); $\tan x$ and $\sec x$ at odd multiples of $\dfrac{\pi}{2}$, where $\cos x = 0$; $\cot x$ and $\csc x$ at multiples of $\pi$, where $\sin x = 0$.
+[/box]
+
+[box gold: An even power keeps one sign]
+A factor $(x - a)^2$ (or any even power) is positive on *both* sides of $a$, so the two one-sided limits match. A factor $(x - a)$ to an odd power changes sign at $a$, so the graph shoots off in opposite directions.
+[/box]
+
+[box gray: Connections]
+Builds on CA.1.2 Estimating Limits from Graphs and Tables (unbounded values) and CA.1.7 Types of Discontinuities (infinite discontinuities).
+Leads to CA.1.11 Limits at Infinity and Horizontal Asymptotes and CA.5.8 Sketching Graphs of Functions and Their Derivatives.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (both sides agree).** Find $\lim\limits_{x \to -1} \dfrac{3 - x}{(x + 1)^2}$ and describe the graph near $x = -1$.
+
+[graph]
+size: small
+x: -5 to 4
+y: -2 to 10
+y = (3 - x)/(x + 1)^2
+x = -1 [dashed, gray]
+[/graph]
+
+- **Substitute:** $\dfrac{4}{0}$ — nonzero over zero, so the values are unbounded.
+- **Signs:** the numerator $\to 4 > 0$; $(x + 1)^2$ is small **positive** on both sides.
+- **Combine:** $\dfrac{+}{\text{small } +} \to \infty$ from both sides, so $\lim\limits_{x \to -1} \dfrac{3 - x}{(x + 1)^2} = \infty$.
+- **Graph:** a vertical asymptote $x = -1$, with the curve rising on both sides.
+- **Check:** $f(-1.1) = \dfrac{4.1}{0.01} = 410$ and $f(-0.9) = \dfrac{3.9}{0.01} = 390$ ✓
+
+**Example B (sign analysis with two asymptotes).** Find the one-sided limits of $g(x) = \dfrac{x - 4}{(x - 2)(x + 1)}$ at each zero of the denominator.
+
+[graph]
+size: 2.4in
+x: -4 to 6
+y: -6 to 6
+y = (x - 4)/((x - 2)(x + 1))
+x = -1 [dashed, gray]
+x = 2 [dashed, gray]
+[/graph]
+
+- **Substitute:** at $x = 2$ the numerator is $-2$; at $x = -1$ it is $-5$. Both are $\dfrac{\text{nonzero}}{0}$.
+- **Sign chart:**
+
+| $x \to$ | $x - 4$ | $x - 2$ | $x + 1$ | $g(x) \to$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $-1^-$ | $-$ | $-$ | small $-$ | $-\infty$ |
+| $-1^+$ | $-$ | $-$ | small $+$ | $\infty$ |
+| $2^-$ | $-$ | small $-$ | $+$ | $\infty$ |
+| $2^+$ | $-$ | small $+$ | $+$ | $-\infty$ |
+
+- **Read the rows:** e.g. as $x \to 2^+$, the quotient is $\dfrac{-}{(\text{small } +)(+)}$, a large negative number.
+- **Conclusion:** vertical asymptotes $x = -1$ and $x = 2$; neither two-sided limit exists (the signs differ on the two sides).
+- **Check:** $g(1.99) \approx 67.2$ and $g(2.01) \approx -66.1$ — large, with opposite signs ✓
+
+**Example C (logarithmic and trigonometric asymptotes).** Find the vertical asymptotes of $y = \ln(x - 3)$ and of $y = \tan x$ on $(-\pi, \pi)$.
+- **Logarithm:** $\ln u \to -\infty$ as $u \to 0^+$. Here $u = x - 3 \to 0^+$ as $x \to 3^+$, so $\lim\limits_{x \to 3^+} \ln(x - 3) = -\infty$: asymptote $x = 3$ (there is no left side — the domain is $x > 3$).
+- **Tangent:** $\tan x = \dfrac{\sin x}{\cos x}$ with $\cos x = 0$ at $x = \pm\dfrac{\pi}{2}$ in $(-\pi, \pi)$. Near $\dfrac{\pi}{2}$, $\sin x \approx 1 > 0$ and $\cos x$ is small $+$ on the left, small $-$ on the right.
+- **Result:** $\lim\limits_{x \to (\pi/2)^-} \tan x = \infty$ and $\lim\limits_{x \to (\pi/2)^+} \tan x = -\infty$; similarly at $-\dfrac{\pi}{2}$. Asymptotes $x = \pm\dfrac{\pi}{2}$.
+- **Check:** $\tan 1.57 \approx 1256$ and $\tan 1.58 \approx -108.6$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Calling every zero of the denominator an asymptote.** Substitute first: $\dfrac{0}{0}$ needs canceling, and a canceled factor gives a hole (Demana: a quotient need not have a vertical asymptote where the denominator is zero, e.g. $\dfrac{\sin x}{x}$).
+- **Writing $\infty$ when the sides disagree.** For $g$ in Example B, "$\lim\limits_{x \to 2} g(x) = \infty$" is wrong; the left side goes to $\infty$ and the right to $-\infty$, so state both one-sided limits.
+- **Treating $\infty$ as a number.** "$\lim f(x) = \infty$" means the limit does not exist in a particular way. You cannot add, cancel or substitute $\infty$ like a number.
+- **Losing a sign in a factor.** Check *every* factor's sign on each side. A factor like $(4 - x)$ is negative for $x > 4$; rewrite it as $-(x - 4)$ if that helps.
+[/box]
+
+Section 4. **Practice**
+
+Give each requested limit as a number, $\infty$ or $-\infty$, or say it does not exist. Show the sign analysis.
+(a) $\lim\limits_{x \to 5^+} \dfrac{2}{x - 5}$ and $\lim\limits_{x \to 5^-} \dfrac{2}{x - 5}$
+(b) $\lim\limits_{x \to -3} \dfrac{x^2}{(x + 3)^2}$
+(c) $\lim\limits_{x \to 1^-} \dfrac{x + 2}{x^2 - 1}$
+(d) Find every vertical asymptote of $f(x) = \dfrac{x^2 - 4}{x^2 + x - 6}$, with the one-sided limits there.
+(e) $\lim\limits_{x \to \pi^-} \csc x$ and $\lim\limits_{x \to \pi^+} \csc x$
+(f) $\lim\limits_{x \to 2^+} \ln(x - 2)$. What asymptote does $y = \ln(x - 2)$ have?
+(g) True or false? Explain. "If $q(a) = 0$, then the graph of $\dfrac{p(x)}{q(x)}$ has a vertical asymptote at $x = a$."
+(h) The cost, in thousands of dollars, of removing $p$ percent of a pollutant from a lake is $C(p) = \dfrac{40p}{100 - p}$ for $0 \le p < 100$. Find $\lim\limits_{p \to 100^-} C(p)$ and explain what it means.
+
+Answer Key
+
+4. (a) The numerator is $2 > 0$. For $x \to 5^+$, $x - 5$ is small $+$: $\infty$. For $x \to 5^-$, small $-$: $-\infty$. **Answer:** $\infty$ and $-\infty$.
+  (b) The numerator $\to 9 > 0$ and $(x + 3)^2$ is small $+$ on both sides. **Answer:** $\infty$ (vertical asymptote $x = -3$).
+  (c) $x^2 - 1 = (x - 1)(x + 1)$. As $x \to 1^-$: $x + 2 \to 3$ ($+$), $x - 1$ small $-$, $x + 1 \to 2$ ($+$), so $\dfrac{+}{(-)(+)}$. **Answer:** $-\infty$
+  (d) $\dfrac{(x - 2)(x + 2)}{(x - 2)(x + 3)} = \dfrac{x + 2}{x + 3}$ for $x \ne 2$, so $x = 2$ is a hole (limit $\dfrac{4}{5}$), not an asymptote. At $x = -3$ the numerator $\to -1$: as $x \to -3^+$, $x + 3$ is small $+$, giving $-\infty$; as $x \to -3^-$, small $-$, giving $\infty$. **Answer:** only $x = -3$; $\lim\limits_{x \to -3^-} f(x) = \infty$, $\lim\limits_{x \to -3^+} f(x) = -\infty$.
+  (e) $\csc x = \dfrac{1}{\sin x}$. Just left of $\pi$ (second quadrant) $\sin x$ is small $+$; just right of $\pi$ (third quadrant) it is small $-$. **Answer:** $\infty$ and $-\infty$.
+  (f) $u = x - 2 \to 0^+$ and $\ln u \to -\infty$. **Answer:** $-\infty$; the vertical asymptote $x = 2$.
+  (g) **False.** If $p(a) = 0$ too, the factor $(x - a)$ may cancel and leave a hole. Example: $\dfrac{x^2 - 1}{x - 1} = x + 1$ for $x \ne 1$ has limit $2$ at $x = 1$ and no asymptote.
+  (h) As $p \to 100^-$, $40p \to 4000 > 0$ and $100 - p$ is small $+$. **Answer:** $\infty$ — the cost grows without bound as $p$ nears $100$: removing *all* of the pollutant is impossible at any finite cost.

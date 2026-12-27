@@ -1,0 +1,88 @@
+A1.14.2 — Simplifying Rational Expressions
+Algebra I · Unit 14: Rational Expressions and Equations · Jacobs-EA Ch. 11 L. 2 · Blakely-ACA §5.1 · Holt-A1 Glossary
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.14.2, map: algebra-1, unit: 14, title: Simplifying Rational Expressions, sources: Jacobs-EA Ch. 11 L. 2 (pp. 506–509); Blakely-ACA §5.1 (pp. 163–167); Holt-A1 Glossary (pp. 932 and 950; no Holt-A1 lesson), standards: SAT S6 Equivalent expressions; TEKS 2A.7F, prereqs: A1.9.6, next: A1.14.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **rational expression** is a fraction whose numerator and denominator are polynomials, $\dfrac{P}{Q}$ with $Q \ne 0$ — Jacobs calls it an **algebraic fraction**: a fraction that contains one or more variables. A **common factor** of the numerator and denominator is a factor that is *multiplied* in both. A rational expression is in **simplest form** (Jacobs: *reduced to lowest terms*) when its numerator and denominator have no common factor other than $1$. The **excluded values** of an expression are the values of the variable for which it is not defined — the values that make the denominator $0$; all other values form its **domain** (Blakely). Two binomials such as $x - 2$ and $2 - x$ are **opposite binomials**: each is $-1$ times the other.
+[/box]
+
+[box: Key idea]
+An algebraic fraction obeys the same rule as a fraction of arithmetic: multiplying or dividing *both* numerator and denominator by the same nonzero quantity gives an equivalent fraction (Blakely's **Fundamental Principle of Rational Expressions**, $\dfrac{P \cdot R}{Q \cdot R} = \dfrac{P}{Q}$ for $R \ne 0$). So $\dfrac{3x - 6}{5x - 10} = \dfrac{3(x - 2)}{5(x - 2)} = \dfrac{3}{5}$ for every $x$ except $2$. To simplify:
+(1) **Find the excluded values first.** Set the original denominator equal to $0$ and solve (factor it if it is a trinomial). Those values are excluded even if the factor later divides out.
+(2) **Factor the numerator and the denominator completely** — GCF first, then trinomials, differences of squares.
+(3) **Divide out every common factor.** A factor is something multiplied, never a term that is added. If a binomial in the numerator is the *opposite* of one in the denominator, factor $-1$ out of one of them ($2 - x = -1(x - 2)$) so they match, then divide out.
+(4) **Write the result** — a $-1$ left over goes in front of the fraction — and keep the excluded values from step (1) beside it.
+[/box]
+
+[box gold: Cancel factors, never terms]
+$\dfrac{x + 3}{x + 5}$ cannot be simplified: the $x$'s are added, not multiplied, so they are not factors. Test with a number: at $x = 1$ the fraction is $\dfrac{4}{6}$, not $\dfrac{3}{5}$. Only $\dfrac{x(x + 3)}{x(x + 5)} = \dfrac{x + 3}{x + 5}$ is legal.
+[/box]
+
+[box gray: Connections]
+Builds on A1.9.6 Choosing a Factoring Method (every step of simplifying is factoring) and PA fraction skills. Leads to A1.14.3 Multiplying and Dividing Rational Expressions and A1.14.4 Adding and Subtracting Rational Expressions, which both begin by factoring and simplifying, and to A1.14.6 Solving Rational Equations, where the excluded values rule out extraneous solutions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (excluded values).** Find the excluded values of each expression.
+- **$\dfrac{5}{2x}$:** $2x = 0$ when $x = 0$. Excluded value: $0$.
+- **$\dfrac{x + 3}{3x - 12}$:** $3x - 12 = 0$ gives $3x = 12$, $x = 4$. Excluded value: $4$.
+- **$\dfrac{2x}{x^2 - x - 6}$:** factor: $(x - 3)(x + 2) = 0$, so $x = 3$ or $x = -2$. Excluded values: $3$ and $-2$.
+- **Check:** substitute each back into its denominator: $3(4) - 12 = 0$ ✓, $3^2 - 3 - 6 = 0$ ✓, $(-2)^2 + 2 - 6 = 0$ ✓. The numerator never matters — $x = -3$ makes the second numerator $0$, which is fine (the fraction equals $0$).
+
+**Example B (common monomial and binomial factors).** Simplify. Identify any excluded values.
+- **$\dfrac{12x^3y}{18xy^2}$ — factor numbers and variables:** $\dfrac{6 \cdot 2 \cdot x \cdot x^2 \cdot y}{6 \cdot 3 \cdot x \cdot y \cdot y}$.
+- **Divide out $6$, $x$ and $y$:** $\dfrac{2x^2}{3y}$. Excluded values: $x = 0$ and $y = 0$ (from the original denominator $18xy^2$).
+- **$\dfrac{4x + 12}{x^2 + 3x}$ — excluded values:** $x(x + 3) = 0$, so $x \ne 0$ and $x \ne -3$.
+- **Factor each polynomial:** $\dfrac{4(x + 3)}{x(x + 3)}$.
+- **Divide out the common factor $x + 3$:** $\dfrac{4}{x}$, for $x \ne 0, -3$.
+- **Check:** at $x = 1$ the original is $\dfrac{16}{4} = 4$ and $\dfrac{4}{1} = 4$ ✓.
+
+**Example C (factoring trinomials and a difference of squares).** Simplify $\dfrac{x^2 - 9}{x^2 + x - 12}$. Identify any excluded values.
+- **Excluded values:** $x^2 + x - 12 = (x + 4)(x - 3) = 0$, so $x \ne -4$ and $x \ne 3$.
+- **Factor completely:** $\dfrac{(x - 3)(x + 3)}{(x + 4)(x - 3)}$.
+- **Divide out $x - 3$:** $\dfrac{x + 3}{x + 4}$, for $x \ne -4, 3$.
+- **Check:** at $x = 0$ the original is $\dfrac{-9}{-12} = \dfrac{3}{4}$ and $\dfrac{0 + 3}{0 + 4} = \dfrac{3}{4}$ ✓. Note that $x = 3$ stays excluded even though $x - 3$ divided out: the original fraction is undefined there.
+
+**Example D (opposite binomials).** Simplify $\dfrac{6 - 2x}{x^2 - 9}$. Identify any excluded values.
+- **Excluded values:** $x^2 - 9 = (x - 3)(x + 3) = 0$, so $x \ne 3$ and $x \ne -3$.
+- **Factor:** $\dfrac{2(3 - x)}{(x - 3)(x + 3)}$. The factors $3 - x$ and $x - 3$ are opposites — they differ only by a sign.
+- **Factor $-1$ out of $3 - x$:** $3 - x = -1(x - 3)$, so the fraction is $\dfrac{-2(x - 3)}{(x - 3)(x + 3)}$.
+- **Divide out $x - 3$:** $\dfrac{-2}{x + 3} = -\dfrac{2}{x + 3}$, for $x \ne \pm 3$.
+- **Check:** at $x = 1$ the original is $\dfrac{4}{-8} = -\dfrac{1}{2}$ and $-\dfrac{2}{4} = -\dfrac{1}{2}$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Canceling terms.** $\dfrac{x^2 + 4}{x^2}$ is *not* $4$ and $\dfrac{x + 3}{x + 5}$ is *not* $\dfrac{3}{5}$ — Blakely: "we can ONLY cancel when a factor is multiplied on both the top and bottom." Factor first; if nothing is multiplied, nothing cancels.
+- **Reading excluded values off the simplified form.** $\dfrac{x^2 - 9}{x^2 + x - 12}$ simplifies to $\dfrac{x + 3}{x + 4}$, but $x = 3$ is still excluded — Jacobs: "the two fractions are equal for all values of $x$ except" the ones ruled out by the *original* denominator.
+- **Treating opposites as equal.** $x - 3$ and $3 - x$ do not cancel to $1$; they cancel to $-1$. Factor out $-1$ and keep it.
+- **Using the numerator to find excluded values.** Only the denominator can be $0$ illegally. A zero numerator just makes the fraction $0$.
+- **Dividing out part of a factor.** In $\dfrac{4x + 12}{x^2 + 3x}$ you may not cancel the $x$ of $4x$ with the $x$ of $x^2$; factor to $\dfrac{4(x + 3)}{x(x + 3)}$ and cancel the whole binomial.
+[/box]
+
+Section 4. **Practice**
+
+Simplify each expression, and give its excluded values.
+(a) Find only the excluded values: (i) $\dfrac{7}{4x}$ $\;$ (ii) $\dfrac{x - 1}{2x + 10}$ $\;$ (iii) $\dfrac{3x}{x^2 - 7x + 10}$
+(b) $\dfrac{20a^2b}{15ab^3}$
+(c) $\dfrac{5x - 15}{x^2 - 3x}$
+(d) $\dfrac{x^2 - 25}{x^2 - 2x - 15}$
+(e) $\dfrac{2x^2 + 7x + 3}{x^2 - 9}$
+(f) $\dfrac{4 - x}{x^2 - 16}$
+(g) $\dfrac{x^2 - 6x + 9}{9 - x^2}$
+(h) A rectangle has area $2x^2 + 9x + 4$ square units and width $x + 4$ units. Write a simplified expression for its length, and tell which value of $x$ the expression $\dfrac{2x^2 + 9x + 4}{x + 4}$ excludes.
+
+Answer Key
+
+4. (a) (i) $4x = 0$: excluded value $0$. (ii) $2x + 10 = 0$: $x = -5$. (iii) $x^2 - 7x + 10 = (x - 2)(x - 5) = 0$: $x = 2$ and $x = 5$.
+  (b) $\dfrac{5 \cdot 4 \cdot a \cdot a \cdot b}{5 \cdot 3 \cdot a \cdot b \cdot b^2} = \dfrac{4a}{3b^2}$; excluded: $a = 0$, $b = 0$. Check at $a = 1$, $b = 1$: $\dfrac{20}{15} = \dfrac{4}{3}$ ✓.
+  (c) Denominator $x(x - 3)$: excluded $0$ and $3$. $\dfrac{5(x - 3)}{x(x - 3)} = \dfrac{5}{x}$. Check at $x = 1$: $\dfrac{-10}{-2} = 5$ ✓.
+  (d) Denominator $(x - 5)(x + 3)$: excluded $5$ and $-3$. $\dfrac{(x - 5)(x + 5)}{(x - 5)(x + 3)} = \dfrac{x + 5}{x + 3}$. Check at $x = 0$: $\dfrac{-25}{-15} = \dfrac{5}{3}$ ✓.
+  (e) Denominator $(x - 3)(x + 3)$: excluded $3$ and $-3$. Numerator: $ac = 6$, pair $6$ and $1$: $2x^2 + 6x + x + 3 = (2x + 1)(x + 3)$. So $\dfrac{(2x + 1)(x + 3)}{(x - 3)(x + 3)} = \dfrac{2x + 1}{x - 3}$. Check at $x = 0$: $\dfrac{3}{-9} = -\dfrac{1}{3}$ and $\dfrac{1}{-3}$ ✓.
+  (f) Denominator $(x - 4)(x + 4)$: excluded $4$ and $-4$. $4 - x = -1(x - 4)$, so $\dfrac{-1(x - 4)}{(x - 4)(x + 4)} = -\dfrac{1}{x + 4}$. Check at $x = 0$: $\dfrac{4}{-16} = -\dfrac{1}{4}$ ✓.
+  (g) Denominator $9 - x^2 = (3 - x)(3 + x)$: excluded $3$ and $-3$. Numerator $(x - 3)^2 = (x - 3)(x - 3)$, and $3 - x = -1(x - 3)$: $\dfrac{(x - 3)(x - 3)}{-1(x - 3)(x + 3)} = -\dfrac{x - 3}{x + 3}$ (equivalently $\dfrac{3 - x}{x + 3}$). Check at $x = 0$: $\dfrac{9}{9} = 1$ and $-\dfrac{-3}{3} = 1$ ✓.
+  (h) Length $= \dfrac{\text{area}}{\text{width}} = \dfrac{2x^2 + 9x + 4}{x + 4}$. Factor the numerator: $ac = 8$, pair $8$ and $1$: $2x^2 + 8x + x + 4 = 2x(x + 4) + 1(x + 4) = (2x + 1)(x + 4)$. So the length is $\dfrac{(2x + 1)(x + 4)}{x + 4} = 2x + 1$ units. **Answer:** $2x + 1$; the expression excludes $x = -4$. Check: $(2x + 1)(x + 4) = 2x^2 + 8x + x + 4 = 2x^2 + 9x + 4$ ✓.

@@ -1,0 +1,5741 @@
+{
+ "id": "sat-math",
+ "name": "SAT Math",
+ "description": "Digital SAT Math (and PSAT): the College Board's four domains split into their 19 skills, taught foundational-first, each pointing at the lessons in the PA, A1, GE, A2 and PC maps.",
+ "map": "maps/default/sat-math.json",
+ "books": [],
+ "cedFile": "tools/ced/sat-math.json",
+ "units": [
+  {
+   "n": 1,
+   "title": "Ratios, Rates, Proportional Relationships, and Units",
+   "note": "PSDA: unit rates, scaling a ratio, y = kx relationships, and multi-step unit conversions (incl. area, volume, density).",
+   "folder": "sat-math/01-ratios-rates-proportional-relationships",
+   "topics": [
+    {
+     "id": "PA.5.2",
+     "title": "Rates and Unit Rates",
+     "summary": "Find unit rates (incl. with fractions), compare unit prices, and use rates such as speed with distance = rate × time.",
+     "prereqs": [
+      "PA.5.1",
+      "PA.4.4"
+     ],
+     "aliases": [
+      "unit price",
+      "unit rate",
+      "speed",
+      "best buy"
+     ],
+     "file": "pre-algebra/05-ratios-rates-and-proportions/PA.5.2_rates-and-unit-rates.txt",
+     "owner": "pre-algebra",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S9 Ratios, rates, proportional relationships, and units"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-EA Ch. 5 L. 7",
+       "title": "Distance, Rate, and Time",
+       "pdfPage": 236
+      }
+     ]
+    },
+    {
+     "id": "PA.9.7",
+     "title": "Proportional Relationships",
+     "summary": "Recognize proportional relationships in tables and graphs (a line through the origin), find the constant of proportionality k, and write y = kx.",
+     "prereqs": [
+      "PA.5.3",
+      "PA.7.7",
+      "PA.9.2"
+     ],
+     "aliases": [
+      "constant of proportionality",
+      "y = kx",
+      "proportional vs nonproportional"
+     ],
+     "file": "pre-algebra/09-equations-and-inequalities/PA.9.7_proportional-relationships.txt",
+     "owner": "pre-algebra",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S9 Ratios, rates, proportional relationships, and units"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-EA Ch. 2 L. 4",
+       "title": "Direct Variation",
+       "pdfPage": 100
+      }
+     ]
+    },
+    {
+     "id": "PA.5.5",
+     "title": "Converting Units of Measure",
+     "summary": "Convert length, weight/mass, capacity and time within the customary and metric systems and between systems with conversion factors.",
+     "prereqs": [
+      "PA.5.2",
+      "PA.4.3"
+     ],
+     "aliases": [
+      "customary units",
+      "metric units",
+      "conversion factors",
+      "unit conversion",
+      "measurement"
+     ],
+     "file": "pre-algebra/05-ratios-rates-and-proportions/PA.5.5_converting-units-of-measure.txt",
+     "owner": "pre-algebra",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S9 Ratios, rates, proportional relationships, and units"
+     ],
+     "sections": []
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Percentages",
+   "note": "PSDA: part = percent × whole, percent increase/decrease, successive percent changes, and recovering an original amount.",
+   "folder": "sat-math/02-percentages",
+   "topics": [
+    {
+     "id": "PA.6.3",
+     "title": "Solving Percent Problems",
+     "summary": "Find the part, the whole, or the percent with the percent proportion part/whole = p/100 or the equation part = percent × whole.",
+     "prereqs": [
+      "PA.6.2",
+      "PA.5.3"
+     ],
+     "aliases": [
+      "percent proportion",
+      "percent equation",
+      "is over of"
+     ],
+     "file": "pre-algebra/06-percents/PA.6.3_solving-percent-problems.txt",
+     "owner": "pre-algebra",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S10 Percentages"
+     ],
+     "sections": []
+    },
+    {
+     "id": "PA.6.4",
+     "title": "Percent of Change",
+     "summary": "Find percent increase and percent decrease, and the new amount after a given percent change.",
+     "prereqs": [
+      "PA.6.3"
+     ],
+     "aliases": [
+      "percent increase",
+      "percent decrease",
+      "percent error"
+     ],
+     "file": "pre-algebra/06-percents/PA.6.4_percent-of-change.txt",
+     "owner": "pre-algebra",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S10 Percentages"
+     ],
+     "sections": []
+    },
+    {
+     "id": "PA.6.5",
+     "title": "Discounts, Markups, Sales Tax, and Tips",
+     "summary": "Apply percents to discounts and sale prices, markups, sales tax, tips and commission, including successive percent changes.",
+     "prereqs": [
+      "PA.6.4"
+     ],
+     "aliases": [
+      "sale price",
+      "markup",
+      "sales tax",
+      "tip",
+      "commission"
+     ],
+     "file": "pre-algebra/06-percents/PA.6.5_discounts-markups-sales-tax-and-tips.txt",
+     "owner": "pre-algebra",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S10 Percentages"
+     ],
+     "sections": []
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "One-Variable Data: Distributions and Measures of Center and Spread",
+   "note": "PSDA: read dot plots, histograms, box plots and tables; compare means, medians, ranges and standard deviations; effect of outliers.",
+   "folder": "sat-math/03-one-variable-data-distributions-and",
+   "topics": [
+    {
+     "id": "A1.15.1",
+     "title": "Organizing and Displaying Data",
+     "summary": "Read and make bar, double-bar, line and circle graphs, stem-and-leaf plots and two-way frequency tables, and choose an appropriate display.",
+     "prereqs": [
+      "PA.15.2"
+     ],
+     "aliases": [
+      "two-way tables",
+      "circle graphs",
+      "double bar graphs",
+      "line graphs"
+     ],
+     "file": "algebra-1/15-data-analysis-and-probability/A1.15.1_organizing-and-displaying-data.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S11 One-variable data: distributions and measures of center and spread"
+     ],
+     "sections": [
+      {
+       "cite": "Holt-A1 §10-1",
+       "title": "Organizing and Displaying Data",
+       "pdfPage": 764
+      }
+     ]
+    },
+    {
+     "id": "A1.15.2",
+     "title": "Frequency and Histograms",
+     "summary": "Make frequency and cumulative frequency tables and histograms with chosen intervals, and read cumulative frequency.",
+     "prereqs": [
+      "A1.15.1"
+     ],
+     "aliases": [
+      "cumulative frequency",
+      "frequency table",
+      "histogram"
+     ],
+     "file": "algebra-1/15-data-analysis-and-probability/A1.15.2_frequency-and-histograms.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S11 One-variable data: distributions and measures of center and spread"
+     ],
+     "sections": [
+      {
+       "cite": "Dolciani-AT2 §15-1",
+       "title": "Presenting Statistical Data",
+       "pdfPage": 727
+      },
+      {
+       "cite": "Holt-A1 §10-2",
+       "title": "Frequency and Histograms",
+       "pdfPage": 773
+      }
+     ]
+    },
+    {
+     "id": "A1.15.3",
+     "title": "Data Distributions",
+     "summary": "Choose a measure of center, see how outliers affect it, make box plots (quartiles, IQR), describe shape and spread incl. standard deviation; compare data sets.",
+     "prereqs": [
+      "A1.15.2",
+      "PA.15.3"
+     ],
+     "aliases": [
+      "box-and-whisker plots",
+      "outliers",
+      "dot plots and distributions",
+      "skewed distributions",
+      "standard deviation"
+     ],
+     "file": "algebra-1/15-data-analysis-and-probability/A1.15.3_data-distributions.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S11 One-variable data: distributions and measures of center and spread"
+     ],
+     "sections": [
+      {
+       "cite": "Holt-A1 §10-3",
+       "title": "Data Distributions",
+       "pdfPage": 780
+      },
+      {
+       "cite": "Holt-A1 Ch. 10 EXT p. 710",
+       "title": "Dot Plots and Distributions",
+       "pdfPage": 788
+      }
+     ]
+    },
+    {
+     "id": "A2.11.1",
+     "title": "Measures of Spread: Variance and Standard Deviation",
+     "summary": "Compute and interpret variance and standard deviation (technology for large sets); compare data sets; effects of outliers and of adding or scaling data.",
+     "prereqs": [
+      "A1.15.3"
+     ],
+     "aliases": [
+      "standard deviation",
+      "variance",
+      "analyzing statistical data",
+      "dispersion"
+     ],
+     "file": "algebra-2/11-statistics/A2.11.1_measures-of-spread-variance-and-standard.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S11 One-variable data: distributions and measures of center and spread"
+     ],
+     "sections": [
+      {
+       "cite": "Dolciani-AT2 §15-2",
+       "title": "Analyzing Statistical Data",
+       "pdfPage": 731
+      },
+      {
+       "cite": "Foerster-AT §12-9",
+       "title": "Statistics and Data Analysis",
+       "pdfPage": 708
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Linear Equations in One Variable",
+   "note": "Algebra: write and solve linear equations (often from context or with fractions) and tell when one has one, no, or infinitely many solutions.",
+   "folder": "sat-math/04-linear-equations-in-one-variable",
+   "topics": [
+    {
+     "id": "A1.1.1",
+     "title": "Variables and Expressions",
+     "summary": "Translate multi-operation phrases and real situations into algebraic expressions, name terms, factors and coefficients in context, and evaluate.",
+     "prereqs": [
+      "PA.8.1",
+      "PA.8.2"
+     ],
+     "aliases": [
+      "algebraic expressions",
+      "translating words into algebra",
+      "interpreting expressions"
+     ],
+     "file": "algebra-1/01-foundations-of-algebra/A1.1.1_variables-and-expressions.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S1 Linear equations in one variable"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §1.4",
+       "title": "Variable Expressions",
+       "pdfPage": 24
+      },
+      {
+       "cite": "Blitzer-PC §P.1",
+       "title": "Algebraic Expressions, Mathematical Models, and Real Numbers",
+       "pdfPage": 27
+      },
+      {
+       "cite": "Dolciani-AT2 §1-2",
+       "title": "Simplifying Expressions",
+       "pdfPage": 24
+      },
+      {
+       "cite": "Foerster-AT §1-3",
+       "title": "Variables and Expressions",
+       "pdfPage": 27
+      },
+      {
+       "cite": "Holt-A1 §1-1",
+       "title": "Variables and Expressions",
+       "pdfPage": 84
+      }
+     ]
+    },
+    {
+     "id": "A1.1.4",
+     "title": "Simplifying Algebraic Expressions",
+     "summary": "Simplify expressions with several variables, rational coefficients, negatives and nested grouping symbols by distributing and combining like terms.",
+     "prereqs": [
+      "A1.1.3",
+      "PA.8.5"
+     ],
+     "aliases": [
+      "equivalent expressions",
+      "combining like terms",
+      "distributing negatives"
+     ],
+     "file": "algebra-1/01-foundations-of-algebra/A1.1.4_simplifying-algebraic-expressions.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S1 Linear equations in one variable"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §1.4",
+       "title": "Variable Expressions",
+       "pdfPage": 24
+      },
+      {
+       "cite": "Dolciani-AT2 §1-2",
+       "title": "Simplifying Expressions",
+       "pdfPage": 24
+      },
+      {
+       "cite": "Dolciani-AT2 §1-4",
+       "title": "Sums and Differences",
+       "pdfPage": 39
+      },
+      {
+       "cite": "Foerster-AT §1-3",
+       "title": "Variables and Expressions",
+       "pdfPage": 27
+      },
+      {
+       "cite": "Jacobs-EA Ch. 5 L. 4",
+       "title": "Equivalent Expressions",
+       "pdfPage": 216
+      }
+     ]
+    },
+    {
+     "id": "A1.2.1",
+     "title": "Solving Multi-Step Equations",
+     "summary": "Solve linear equations that need distributing, combining like terms, and clearing fractions or decimals.",
+     "prereqs": [
+      "PA.9.3",
+      "A1.1.4"
+     ],
+     "aliases": [
+      "multi-step equations",
+      "clearing fractions",
+      "equations with the distributive property"
+     ],
+     "file": "algebra-1/02-solving-linear-equations/A1.2.1_solving-multi-step-equations.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S1 Linear equations in one variable"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §2.2",
+       "title": "General Equations",
+       "pdfPage": 50
+      },
+      {
+       "cite": "Blakely-ACA §R.1",
+       "title": "Equations",
+       "pdfPage": 349
+      },
+      {
+       "cite": "Dolciani-AT2 §1-7",
+       "title": "Solving Equations in One Variable",
+       "pdfPage": 55
+      },
+      {
+       "cite": "Dolciani-AT2 §5-8",
+       "title": "Fractional Coefficients",
+       "pdfPage": 260
+      },
+      {
+       "cite": "Foerster-AT §1-5",
+       "title": "Equations",
+       "pdfPage": 38
+      },
+      {
+       "cite": "Holt-A1 §1-4",
+       "title": "Solving Two-Step and Multi-Step Equations",
+       "pdfPage": 110
+      },
+      {
+       "cite": "Jacobs-EA Ch. 5 L. 5",
+       "title": "More on Solving Equations",
+       "pdfPage": 222
+      }
+     ]
+    },
+    {
+     "id": "A1.2.2",
+     "title": "Solving Equations with Variables on Both Sides",
+     "summary": "Collect variable terms on one side, and recognize identities (all real numbers) and contradictions (no solution).",
+     "prereqs": [
+      "A1.2.1"
+     ],
+     "aliases": [
+      "identity",
+      "no solution",
+      "infinitely many solutions"
+     ],
+     "file": "algebra-1/02-solving-linear-equations/A1.2.2_solving-equations-with-variables-on-both-sides.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S1 Linear equations in one variable"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §2.2",
+       "title": "General Equations",
+       "pdfPage": 50
+      },
+      {
+       "cite": "Blakely-ACA §R.1",
+       "title": "Equations",
+       "pdfPage": 349
+      },
+      {
+       "cite": "Blitzer-PC §P.7",
+       "title": "Equations",
+       "pdfPage": 113
+      },
+      {
+       "cite": "Dolciani-AT2 §1-7",
+       "title": "Solving Equations in One Variable",
+       "pdfPage": 55
+      },
+      {
+       "cite": "Foerster-AT §1-5",
+       "title": "Equations",
+       "pdfPage": 38
+      },
+      {
+       "cite": "Gelfand-Alg §46",
+       "title": "Equations",
+       "pdfPage": 99
+      },
+      {
+       "cite": "Holt-A1 §1-5",
+       "title": "Solving Equations with Variables on Both Sides",
+       "pdfPage": 118
+      },
+      {
+       "cite": "Jacobs-EA Ch. 5 L. 5",
+       "title": "More on Solving Equations",
+       "pdfPage": 222
+      },
+      {
+       "cite": "Larson-PWL §C.3",
+       "title": "Solving Equations Algebraically and Graphically",
+       "pdfPage": 195
+      },
+      {
+       "cite": "Stewart-PC §1.5",
+       "title": "Equations",
+       "pdfPage": 76
+      }
+     ]
+    },
+    {
+     "id": "A1.2.6",
+     "title": "Rates, Ratios, and Proportions",
+     "summary": "Solve proportions containing variable expressions, e.g. (x + 2)/5 = x/3, and convert rates and units with dimensional analysis.",
+     "prereqs": [
+      "PA.5.3",
+      "PA.5.5",
+      "A1.2.2"
+     ],
+     "aliases": [
+      "dimensional analysis",
+      "solving proportions",
+      "ratio and proportion",
+      "unit conversion"
+     ],
+     "file": "algebra-1/02-solving-linear-equations/A1.2.6_rates-ratios-and-proportions.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S1 Linear equations in one variable"
+     ],
+     "sections": [
+      {
+       "cite": "Holt-A1 §1-8",
+       "title": "Rates, Ratios, and Proportions",
+       "pdfPage": 140
+      },
+      {
+       "cite": "Jacobs-EA Ch. 15 L. 1",
+       "title": "Ratio and Proportion",
+       "pdfPage": 722
+      }
+     ]
+    },
+    {
+     "id": "A1.2.3",
+     "title": "Applications of Linear Equations",
+     "summary": "Write and solve linear equations for consecutive-integer, perimeter, age, distance-rate-time and similar word problems; judge reasonableness.",
+     "prereqs": [
+      "A1.2.2",
+      "A1.1.1"
+     ],
+     "aliases": [
+      "word problems",
+      "distance rate time",
+      "consecutive integers",
+      "rate problems"
+     ],
+     "file": "algebra-1/02-solving-linear-equations/A1.2.3_applications-of-linear-equations.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S1 Linear equations in one variable"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §2.3",
+       "title": "Applications of Linear Equations",
+       "pdfPage": 56
+      },
+      {
+       "cite": "Blitzer-PC §P.8",
+       "title": "Modeling with Equations",
+       "pdfPage": 134
+      },
+      {
+       "cite": "Dolciani-AT2 §1-8",
+       "title": "Words into Symbols",
+       "pdfPage": 61
+      },
+      {
+       "cite": "Dolciani-AT2 §1-9",
+       "title": "Problem Solving with Equations",
+       "pdfPage": 67
+      },
+      {
+       "cite": "Jacobs-EA Ch. 5 L. 6",
+       "title": "Length and Area",
+       "pdfPage": 229
+      },
+      {
+       "cite": "Jacobs-EA Ch. 5 L. 7",
+       "title": "Distance, Rate, and Time",
+       "pdfPage": 236
+      },
+      {
+       "cite": "Jacobs-EA Ch. 5 L. 8",
+       "title": "Rate Problems",
+       "pdfPage": 241
+      },
+      {
+       "cite": "Stewart-PC §1.7",
+       "title": "Modeling with Equations",
+       "pdfPage": 96
+      }
+     ]
+    },
+    {
+     "id": "A1.2.4",
+     "title": "Solving for a Variable",
+     "summary": "Solve literal equations and formulas for a stated variable, e.g. A = ½bh for h, or ax + b = c for x.",
+     "prereqs": [
+      "A1.2.2"
+     ],
+     "aliases": [
+      "literal equations",
+      "solving formulas",
+      "rearranging formulas"
+     ],
+     "file": "algebra-1/02-solving-linear-equations/A1.2.4_solving-for-a-variable.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S1 Linear equations in one variable"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §5.7",
+       "title": "Literal Equations",
+       "pdfPage": 199
+      },
+      {
+       "cite": "Holt-A1 §1-6",
+       "title": "Solving for a Variable",
+       "pdfPage": 127
+      },
+      {
+       "cite": "Jacobs-EA Ch. 6 L. 2",
+       "title": "Formulas",
+       "pdfPage": 261
+      },
+      {
+       "cite": "Jacobs-EA Ch. 15 L. 4",
+       "title": "Solving Formulas",
+       "pdfPage": 740
+      },
+      {
+       "cite": "Jacobs-EA Ch. 15 L. 5",
+       "title": "More on Solving Formulas",
+       "pdfPage": 746
+      },
+      {
+       "cite": "Jacobs-EA Ch. 16 L. 3",
+       "title": "More on Solving Inequalities",
+       "pdfPage": 773
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Linear Functions",
+   "note": "Algebra: write, evaluate and graph f(x) = mx + b from tables, graphs or context and interpret slope and intercepts with units.",
+   "folder": "sat-math/05-linear-functions",
+   "topics": [
+    {
+     "id": "A1.4.2",
+     "title": "Relations and Functions",
+     "summary": "Show relations as ordered pairs, tables, mapping diagrams and graphs; find domain and range; decide whether a relation is a function (vertical line test).",
+     "prereqs": [
+      "A1.4.1"
+     ],
+     "aliases": [
+      "domain and range",
+      "vertical line test",
+      "mapping diagram",
+      "introduction to functions"
+     ],
+     "file": "algebra-1/04-relations-and-functions/A1.4.2_relations-and-functions.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S2 Linear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §9.2",
+       "title": "Introduction to Functions",
+       "pdfPage": 412
+      },
+      {
+       "cite": "Blitzer-PC §1.2",
+       "title": "Basics of Functions and Their Graphs",
+       "pdfPage": 187
+      },
+      {
+       "cite": "Demana-Calc §1.2",
+       "title": "Functions and Graphs",
+       "pdfPage": 39
+      },
+      {
+       "cite": "Dolciani-AT2 §3-8",
+       "title": "Functions",
+       "pdfPage": 159
+      },
+      {
+       "cite": "Dolciani-AT2 §3-10",
+       "title": "Relations",
+       "pdfPage": 171
+      },
+      {
+       "cite": "Foerster-AT §2-2",
+       "title": "Graphs of Functions",
+       "pdfPage": 71
+      },
+      {
+       "cite": "Foerster-AT §2-4",
+       "title": "Graphs of Functions and Relations",
+       "pdfPage": 82
+      },
+      {
+       "cite": "Gelfand-FG Introduction",
+       "title": "Introduction",
+       "pdfPage": 13
+      },
+      {
+       "cite": "Holt-A1 §3-2",
+       "title": "Relations and Functions",
+       "pdfPage": 248
+      },
+      {
+       "cite": "Jacobs-EA Ch. 2 L. 1",
+       "title": "An Introduction to Functions",
+       "pdfPage": 82
+      },
+      {
+       "cite": "Larson-PWL §1.2",
+       "title": "Functions",
+       "pdfPage": 11
+      },
+      {
+       "cite": "Stewart-ET §1.1",
+       "title": "Four Ways to Represent a Function",
+       "pdfPage": 43
+      },
+      {
+       "cite": "Stewart-PC §2.1",
+       "title": "Functions",
+       "pdfPage": 179
+      }
+     ]
+    },
+    {
+     "id": "A1.4.3",
+     "title": "Writing Functions",
+     "summary": "Identify independent and dependent variables, write a function rule from a table or situation, and evaluate f(x) in function notation.",
+     "prereqs": [
+      "A1.4.2",
+      "A1.1.1"
+     ],
+     "aliases": [
+      "function notation",
+      "f(x)",
+      "function rules",
+      "independent and dependent variables"
+     ],
+     "file": "algebra-1/04-relations-and-functions/A1.4.3_writing-functions.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S2 Linear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §9.2",
+       "title": "Introduction to Functions",
+       "pdfPage": 412
+      },
+      {
+       "cite": "Blakely-ACA §9.8",
+       "title": "Applications of Functions",
+       "pdfPage": 465
+      },
+      {
+       "cite": "Foerster-AT §2-3",
+       "title": "Functions in the Real World",
+       "pdfPage": 76
+      },
+      {
+       "cite": "Holt-A1 §3-3",
+       "title": "Writing Functions",
+       "pdfPage": 257
+      },
+      {
+       "cite": "Jacobs-EA Ch. 2 L. 1",
+       "title": "An Introduction to Functions",
+       "pdfPage": 82
+      },
+      {
+       "cite": "Jacobs-EA Ch. 6 L. 1",
+       "title": "Equations in Two Variables",
+       "pdfPage": 256
+      },
+      {
+       "cite": "Larson-PWL §1.2",
+       "title": "Functions",
+       "pdfPage": 11
+      },
+      {
+       "cite": "Stewart-PC §2.1",
+       "title": "Functions",
+       "pdfPage": 179
+      }
+     ]
+    },
+    {
+     "id": "A1.4.4",
+     "title": "Graphing Functions",
+     "summary": "Graph a function from its rule with a table of values, choose a reasonable domain and range for a situation, and read values from the graph.",
+     "prereqs": [
+      "A1.4.3"
+     ],
+     "aliases": [
+      "graphing from a table",
+      "reasonable domain and range"
+     ],
+     "file": "algebra-1/04-relations-and-functions/A1.4.4_graphing-functions.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S2 Linear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §9.3",
+       "title": "Graphing Functions by Plotting Points, The Domain and Range of Functions",
+       "pdfPage": 422
+      },
+      {
+       "cite": "Blitzer-PC §1.1",
+       "title": "Graphs and Graphing Utilities",
+       "pdfPage": 175
+      },
+      {
+       "cite": "Dolciani-AT2 §3-1",
+       "title": "Open Sentences in Two Variables",
+       "pdfPage": 119
+      },
+      {
+       "cite": "Foerster-AT §2-1",
+       "title": "Graphs of Equations with Two Variables",
+       "pdfPage": 69
+      },
+      {
+       "cite": "Foerster-AT §2-2",
+       "title": "Graphs of Functions",
+       "pdfPage": 71
+      },
+      {
+       "cite": "Gelfand-FG Ch. 1",
+       "title": "Examples",
+       "pdfPage": 21
+      },
+      {
+       "cite": "Holt-A1 §3-4",
+       "title": "Graphing Functions",
+       "pdfPage": 264
+      },
+      {
+       "cite": "Jacobs-EA Ch. 2 L. 3",
+       "title": "More on Functions",
+       "pdfPage": 94
+      },
+      {
+       "cite": "Jacobs-EA Ch. 4 L. 5",
+       "title": "More on Graphing Functions",
+       "pdfPage": 186
+      },
+      {
+       "cite": "Larson-PWL §C.2",
+       "title": "Graphs of Equations",
+       "pdfPage": 191
+      },
+      {
+       "cite": "Stewart-PC §1.9",
+       "title": "The Coordinate Plane; Graphs of Equations; Circles",
+       "pdfPage": 123
+      },
+      {
+       "cite": "Stewart-PC §2.2",
+       "title": "Graphs of Functions",
+       "pdfPage": 190
+      }
+     ]
+    },
+    {
+     "id": "A1.5.1",
+     "title": "Identifying Linear Functions",
+     "summary": "Recognize linear functions from graphs, tables (constant differences) and equations, and write linear equations in standard form Ax + By = C.",
+     "prereqs": [
+      "A1.4.4"
+     ],
+     "aliases": [
+      "linear equations in two variables",
+      "standard form",
+      "constant rate of change"
+     ],
+     "file": "algebra-1/05-linear-functions/A1.5.1_identifying-linear-functions.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S2 Linear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §6.1",
+       "title": "The Rectangular Coordinate System",
+       "pdfPage": 218
+      },
+      {
+       "cite": "Dolciani-AT2 §3-2",
+       "title": "Graphs of Linear Equations in Two Variables",
+       "pdfPage": 125
+      },
+      {
+       "cite": "Dolciani-AT2 §3-9",
+       "title": "Linear Functions",
+       "pdfPage": 164
+      },
+      {
+       "cite": "Foerster-AT §3-1",
+       "title": "Introduction to Linear Functions",
+       "pdfPage": 91
+      },
+      {
+       "cite": "Holt-A1 §4-1",
+       "title": "Identifying Linear Functions",
+       "pdfPage": 308
+      },
+      {
+       "cite": "Jacobs-EA Ch. 2 L. 5",
+       "title": "Linear Functions",
+       "pdfPage": 106
+      },
+      {
+       "cite": "Jacobs-EA Ch. 6 L. 1",
+       "title": "Equations in Two Variables",
+       "pdfPage": 256
+      },
+      {
+       "cite": "Jacobs-EA Ch. 6 L. 3",
+       "title": "Graphing Linear Equations",
+       "pdfPage": 268
+      }
+     ]
+    },
+    {
+     "id": "A1.5.2",
+     "title": "Using Intercepts",
+     "summary": "Find x- and y-intercepts from graphs, tables and equations, interpret them in context, and graph Ax + By = C from its intercepts.",
+     "prereqs": [
+      "A1.5.1"
+     ],
+     "aliases": [
+      "x-intercept",
+      "y-intercept",
+      "graphing by intercepts"
+     ],
+     "file": "algebra-1/05-linear-functions/A1.5.2_using-intercepts.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S2 Linear functions",
+      "SAT Math (digital SAT) S3 Linear equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §6.2",
+       "title": "Graphing Lines by Intercepts",
+       "pdfPage": 227
+      },
+      {
+       "cite": "Blakely-ACA §9.1",
+       "title": "Linear Equations in Two Variables",
+       "pdfPage": 405
+      },
+      {
+       "cite": "Dolciani-AT2 §3-2",
+       "title": "Graphs of Linear Equations in Two Variables",
+       "pdfPage": 125
+      },
+      {
+       "cite": "Foerster-AT §3-3",
+       "title": "Other Forms of the Linear Function Equation",
+       "pdfPage": 100
+      },
+      {
+       "cite": "Holt-A1 §4-2",
+       "title": "Using Intercepts",
+       "pdfPage": 315
+      },
+      {
+       "cite": "Jacobs-EA Ch. 6 L. 4",
+       "title": "Intercepts",
+       "pdfPage": 274
+      }
+     ]
+    },
+    {
+     "id": "A1.5.3",
+     "title": "Rate of Change and Slope",
+     "summary": "Find rates of change from tables and graphs, read slope as rise over run, and classify positive, negative, zero and undefined slope.",
+     "prereqs": [
+      "A1.5.2",
+      "PA.5.2"
+     ],
+     "aliases": [
+      "rise over run",
+      "rate of change",
+      "slope of a line"
+     ],
+     "file": "algebra-1/05-linear-functions/A1.5.3_rate-of-change-and-slope.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S2 Linear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §6.3",
+       "title": "Slope of a Line",
+       "pdfPage": 232
+      },
+      {
+       "cite": "Dolciani-AT2 §3-3",
+       "title": "The Slope of a Line",
+       "pdfPage": 130
+      },
+      {
+       "cite": "Foerster-AT §3-2",
+       "title": "Properties of Linear Function Graphs",
+       "pdfPage": 92
+      },
+      {
+       "cite": "Gelfand-FG Ch. 2",
+       "title": "The Linear Function",
+       "pdfPage": 34
+      },
+      {
+       "cite": "Holt-A1 §4-3",
+       "title": "Rate of Change and Slope",
+       "pdfPage": 322
+      },
+      {
+       "cite": "Jacobs-EA Ch. 6 L. 5",
+       "title": "Slope",
+       "pdfPage": 281
+      },
+      {
+       "cite": "Stewart-PC §2.5",
+       "title": "Linear Functions and Models",
+       "pdfPage": 224
+      }
+     ]
+    },
+    {
+     "id": "A1.5.4",
+     "title": "The Slope Formula",
+     "summary": "Use m = (y₂ - y₁)/(x₂ - x₁) to find slope from two points, a table or an equation, and interpret slope as a rate in context.",
+     "prereqs": [
+      "A1.5.3"
+     ],
+     "aliases": [
+      "slope formula",
+      "slope from two points"
+     ],
+     "file": "algebra-1/05-linear-functions/A1.5.4_the-slope-formula.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S2 Linear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §6.3",
+       "title": "Slope of a Line",
+       "pdfPage": 232
+      },
+      {
+       "cite": "Dolciani-AT2 §3-3",
+       "title": "The Slope of a Line",
+       "pdfPage": 130
+      },
+      {
+       "cite": "Holt-A1 §4-4",
+       "title": "The Slope Formula",
+       "pdfPage": 332
+      },
+      {
+       "cite": "Jacobs-EA Ch. 6 L. 5",
+       "title": "Slope",
+       "pdfPage": 281
+      }
+     ]
+    },
+    {
+     "id": "A1.5.6",
+     "title": "Slope-Intercept Form",
+     "summary": "Write and graph y = mx + b from a slope and intercept, a graph, or a context, and rewrite equations in slope-intercept form.",
+     "prereqs": [
+      "A1.5.4",
+      "A1.2.4"
+     ],
+     "aliases": [
+      "y = mx + b",
+      "graphing lines"
+     ],
+     "file": "algebra-1/05-linear-functions/A1.5.6_slope-intercept-form.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S2 Linear functions",
+      "SAT Math (digital SAT) S3 Linear equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §6.5",
+       "title": "Equations of Lines",
+       "pdfPage": 245
+      },
+      {
+       "cite": "Blitzer-PC §1.4",
+       "title": "Linear Functions and Slope",
+       "pdfPage": 226
+      },
+      {
+       "cite": "Demana-Calc §1.1",
+       "title": "Lines",
+       "pdfPage": 30
+      },
+      {
+       "cite": "Dolciani-AT2 §3-9",
+       "title": "Linear Functions",
+       "pdfPage": 164
+      },
+      {
+       "cite": "Foerster-AT §3-2",
+       "title": "Properties of Linear Function Graphs",
+       "pdfPage": 92
+      },
+      {
+       "cite": "Foerster-AT §3-4",
+       "title": "Equations of Linear Functions from Their Graphs",
+       "pdfPage": 104
+      },
+      {
+       "cite": "Gelfand-FG Ch. 2",
+       "title": "The Linear Function",
+       "pdfPage": 34
+      },
+      {
+       "cite": "Holt-A1 §4-6",
+       "title": "Slope-Intercept Form",
+       "pdfPage": 346
+      },
+      {
+       "cite": "Jacobs-EA Ch. 6 L. 6",
+       "title": "The Slope-Intercept Form",
+       "pdfPage": 287
+      },
+      {
+       "cite": "Larson-PWL §1.1",
+       "title": "Lines in the Plane",
+       "pdfPage": 7
+      },
+      {
+       "cite": "Stewart-PC §1.10",
+       "title": "Lines",
+       "pdfPage": 137
+      }
+     ]
+    },
+    {
+     "id": "A1.5.5",
+     "title": "Direct Variation",
+     "summary": "Identify direct variation y = kx in equations, tables and graphs, find the constant of variation, and solve direct-variation problems.",
+     "prereqs": [
+      "A1.5.4",
+      "PA.9.7"
+     ],
+     "aliases": [
+      "constant of variation",
+      "varies directly",
+      "direct proportion"
+     ],
+     "file": "algebra-1/05-linear-functions/A1.5.5_direct-variation.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S2 Linear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §2.8",
+       "title": "Modeling Using Variation",
+       "pdfPage": 441
+      },
+      {
+       "cite": "Dolciani-AT2 §8-1",
+       "title": "Direct Variation and Proportion",
+       "pdfPage": 369
+      },
+      {
+       "cite": "Holt-A1 §4-5",
+       "title": "Direct Variation",
+       "pdfPage": 338
+      },
+      {
+       "cite": "Jacobs-EA Ch. 2 L. 4",
+       "title": "Direct Variation",
+       "pdfPage": 100
+      },
+      {
+       "cite": "Stewart-PC §1.12",
+       "title": "Modeling Variation",
+       "pdfPage": 155
+      }
+     ]
+    },
+    {
+     "id": "A1.5.10",
+     "title": "Transforming Linear Functions",
+     "summary": "Describe how changing m and b translates, rotates or reflects the graph of the parent function f(x) = x, and write g(x) from a described change.",
+     "prereqs": [
+      "A1.5.6"
+     ],
+     "aliases": [
+      "parent function",
+      "family of functions",
+      "translations of lines"
+     ],
+     "file": "algebra-1/05-linear-functions/A1.5.10_transforming-linear-functions.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S2 Linear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Holt-A1 §4-10",
+       "title": "Transforming Linear Functions",
+       "pdfPage": 379
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Linear Equations in Two Variables",
+   "note": "Algebra: create and interpret Ax + By = C models and their solutions in context; equations of lines through points, parallel and perpendicular lines.",
+   "folder": "sat-math/06-linear-equations-in-two-variables",
+   "topics": [
+    {
+     "id": "A1.5.7",
+     "title": "Point-Slope Form",
+     "summary": "Write y - y₁ = m(x - x₁) from a point and slope or two points, and convert among point-slope, slope-intercept and standard forms.",
+     "prereqs": [
+      "A1.5.6"
+     ],
+     "aliases": [
+      "writing equations of lines",
+      "equation from two points",
+      "equations of lines"
+     ],
+     "file": "algebra-1/05-linear-functions/A1.5.7_point-slope-form.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S3 Linear equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §6.5",
+       "title": "Equations of Lines",
+       "pdfPage": 245
+      },
+      {
+       "cite": "Blakely-ACA §9.1",
+       "title": "Linear Equations in Two Variables",
+       "pdfPage": 405
+      },
+      {
+       "cite": "Blitzer-PC §1.4",
+       "title": "Linear Functions and Slope",
+       "pdfPage": 226
+      },
+      {
+       "cite": "Demana-Calc §1.1",
+       "title": "Lines",
+       "pdfPage": 30
+      },
+      {
+       "cite": "Dolciani-AT2 §3-4",
+       "title": "Finding an Equation of a Line",
+       "pdfPage": 136
+      },
+      {
+       "cite": "Foerster-AT §3-3",
+       "title": "Other Forms of the Linear Function Equation",
+       "pdfPage": 100
+      },
+      {
+       "cite": "Foerster-AT §3-4",
+       "title": "Equations of Linear Functions from Their Graphs",
+       "pdfPage": 104
+      },
+      {
+       "cite": "Foerster-AT §3-5",
+       "title": "Linear Functions as Mathematical Models",
+       "pdfPage": 111
+      },
+      {
+       "cite": "Holt-A1 §4-7",
+       "title": "Point-Slope Form",
+       "pdfPage": 353
+      },
+      {
+       "cite": "Larson-PWL §1.1",
+       "title": "Lines in the Plane",
+       "pdfPage": 7
+      },
+      {
+       "cite": "Stewart-PC §1.10",
+       "title": "Lines",
+       "pdfPage": 137
+      }
+     ]
+    },
+    {
+     "id": "A1.5.9",
+     "title": "Slopes of Parallel and Perpendicular Lines",
+     "summary": "Identify parallel lines (equal slopes) and perpendicular lines (negative-reciprocal slopes), and write their equations through a given point.",
+     "prereqs": [
+      "A1.5.7"
+     ],
+     "aliases": [
+      "parallel lines",
+      "perpendicular lines",
+      "negative reciprocal"
+     ],
+     "file": "algebra-1/05-linear-functions/A1.5.9_slopes-of-parallel-and-perpendicular-lines.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S3 Linear equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §6.6",
+       "title": "Parallel and Perpendicular Lines",
+       "pdfPage": 255
+      },
+      {
+       "cite": "Blitzer-PC §1.5",
+       "title": "More on Slope",
+       "pdfPage": 242
+      },
+      {
+       "cite": "Demana-Calc §1.1",
+       "title": "Lines",
+       "pdfPage": 30
+      },
+      {
+       "cite": "Dolciani-AT2 §3-4",
+       "title": "Finding an Equation of a Line",
+       "pdfPage": 136
+      },
+      {
+       "cite": "Holt-A1 §4-9",
+       "title": "Slopes of Parallel and Perpendicular Lines",
+       "pdfPage": 371
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 11 L. 6",
+       "title": "Slope",
+       "pdfPage": 483
+      },
+      {
+       "cite": "Larson-PWL §1.1",
+       "title": "Lines in the Plane",
+       "pdfPage": 7
+      },
+      {
+       "cite": "Stewart-PC §1.10",
+       "title": "Lines",
+       "pdfPage": 137
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Systems of Two Linear Equations in Two Variables",
+   "note": "Algebra: solve by substitution or elimination, model with a system, and find the constant that gives no or infinitely many solutions.",
+   "folder": "sat-math/07-systems-of-two-linear-equations-in-two",
+   "topics": [
+    {
+     "id": "A1.6.1",
+     "title": "Solving Systems by Graphing",
+     "summary": "Check whether an ordered pair solves a system and solve a system of two linear equations by graphing; estimate non-integer solutions.",
+     "prereqs": [
+      "A1.5.6"
+     ],
+     "aliases": [
+      "systems of linear equations",
+      "simultaneous equations",
+      "graphing simultaneous equations"
+     ],
+     "file": "algebra-1/06-systems-of-equations-and-inequalities/A1.6.1_solving-systems-by-graphing.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S4 Systems of two linear equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §7.1",
+       "title": "Solving Systems of Equations by Graphing",
+       "pdfPage": 271
+      },
+      {
+       "cite": "Foerster-AT §4-1",
+       "title": "Introduction to Linear Systems",
+       "pdfPage": 129
+      },
+      {
+       "cite": "Holt-A1 §5-1",
+       "title": "Solving Systems by Graphing",
+       "pdfPage": 407
+      },
+      {
+       "cite": "Jacobs-EA Ch. 7 L. 4",
+       "title": "Graphing Simultaneous Equations",
+       "pdfPage": 320
+      },
+      {
+       "cite": "Stewart-PC §9.1",
+       "title": "Systems of Linear Equations in Two Variables",
+       "pdfPage": 697
+      }
+     ]
+    },
+    {
+     "id": "A1.6.2",
+     "title": "Solving Systems by Substitution",
+     "summary": "Solve a linear system by isolating one variable and substituting into the other equation, choosing the easier variable to isolate.",
+     "prereqs": [
+      "A1.6.1",
+      "A1.2.1"
+     ],
+     "aliases": [
+      "substitution method"
+     ],
+     "file": "algebra-1/06-systems-of-equations-and-inequalities/A1.6.2_solving-systems-by-substitution.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S4 Systems of two linear equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §7.2",
+       "title": "Solving Systems by Substitution",
+       "pdfPage": 276
+      },
+      {
+       "cite": "Blakely-ACA §13.1",
+       "title": "2×2 Systems of Equations",
+       "pdfPage": 642
+      },
+      {
+       "cite": "Blitzer-PC §7.1",
+       "title": "Systems of Linear Equations in Two Variables",
+       "pdfPage": 829
+      },
+      {
+       "cite": "Dolciani-AT2 §3-5",
+       "title": "Systems of Linear Equations in Two Variables",
+       "pdfPage": 142
+      },
+      {
+       "cite": "Foerster-AT §4-2",
+       "title": "Solution of Systems of Linear Equations",
+       "pdfPage": 130
+      },
+      {
+       "cite": "Holt-A1 §5-2",
+       "title": "Solving Systems by Substitution",
+       "pdfPage": 414
+      },
+      {
+       "cite": "Jacobs-EA Ch. 7 L. 6",
+       "title": "Solving by Substitution",
+       "pdfPage": 335
+      },
+      {
+       "cite": "Larson-PWL §7.1",
+       "title": "Solving Systems of Equations",
+       "pdfPage": 111
+      },
+      {
+       "cite": "Stewart-PC §9.1",
+       "title": "Systems of Linear Equations in Two Variables",
+       "pdfPage": 697
+      }
+     ]
+    },
+    {
+     "id": "A1.6.3",
+     "title": "Solving Systems by Elimination",
+     "summary": "Eliminate a variable by adding or subtracting the equations, multiplying one or both equations first when needed; choose an efficient method.",
+     "prereqs": [
+      "A1.6.2"
+     ],
+     "aliases": [
+      "elimination method",
+      "addition method",
+      "linear combination",
+      "solving by addition and subtraction"
+     ],
+     "file": "algebra-1/06-systems-of-equations-and-inequalities/A1.6.3_solving-systems-by-elimination.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S4 Systems of two linear equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §7.3",
+       "title": "Solving Systems by Elimination",
+       "pdfPage": 281
+      },
+      {
+       "cite": "Blakely-ACA §13.1",
+       "title": "2×2 Systems of Equations",
+       "pdfPage": 642
+      },
+      {
+       "cite": "Blitzer-PC §7.1",
+       "title": "Systems of Linear Equations in Two Variables",
+       "pdfPage": 829
+      },
+      {
+       "cite": "Dolciani-AT2 §3-5",
+       "title": "Systems of Linear Equations in Two Variables",
+       "pdfPage": 142
+      },
+      {
+       "cite": "Foerster-AT §4-2",
+       "title": "Solution of Systems of Linear Equations",
+       "pdfPage": 130
+      },
+      {
+       "cite": "Holt-A1 §5-3",
+       "title": "Solving Systems by Elimination",
+       "pdfPage": 421
+      },
+      {
+       "cite": "Jacobs-EA Ch. 7 L. 1",
+       "title": "Simultaneous Equations",
+       "pdfPage": 300
+      },
+      {
+       "cite": "Jacobs-EA Ch. 7 L. 2",
+       "title": "Solving by Subtraction",
+       "pdfPage": 307
+      },
+      {
+       "cite": "Jacobs-EA Ch. 7 L. 3",
+       "title": "More on Solving by Addition and Subtraction",
+       "pdfPage": 313
+      },
+      {
+       "cite": "Larson-PWL §7.2",
+       "title": "Systems of Linear Equations in Two Variables",
+       "pdfPage": 115
+      },
+      {
+       "cite": "Stewart-PC §9.1",
+       "title": "Systems of Linear Equations in Two Variables",
+       "pdfPage": 697
+      }
+     ]
+    },
+    {
+     "id": "A1.6.4",
+     "title": "Solving Special Systems",
+     "summary": "Recognize systems with no solution (parallel lines) or infinitely many (same line), and classify systems as consistent/inconsistent, independent/dependent.",
+     "prereqs": [
+      "A1.6.3",
+      "A1.2.2"
+     ],
+     "aliases": [
+      "inconsistent systems",
+      "dependent systems",
+      "inconsistent and equivalent equations"
+     ],
+     "file": "algebra-1/06-systems-of-equations-and-inequalities/A1.6.4_solving-special-systems.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S4 Systems of two linear equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Dolciani-AT2 §3-5",
+       "title": "Systems of Linear Equations in Two Variables",
+       "pdfPage": 142
+      },
+      {
+       "cite": "Holt-A1 §5-4",
+       "title": "Solving Special Systems",
+       "pdfPage": 430
+      },
+      {
+       "cite": "Jacobs-EA Ch. 7 L. 5",
+       "title": "Inconsistent and Equivalent Equations",
+       "pdfPage": 327
+      }
+     ]
+    },
+    {
+     "id": "A1.6.5",
+     "title": "Applications of Linear Systems",
+     "summary": "Model and solve two-variable word problems: mixtures, costs and break-even, interest, and rate problems with wind or current.",
+     "prereqs": [
+      "A1.6.3",
+      "A1.2.3"
+     ],
+     "aliases": [
+      "mixture problems",
+      "break-even",
+      "wind and current problems",
+      "systems word problems"
+     ],
+     "file": "algebra-1/06-systems-of-equations-and-inequalities/A1.6.5_applications-of-linear-systems.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S4 Systems of two linear equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §7.4",
+       "title": "Applications of Linear Systems",
+       "pdfPage": 288
+      },
+      {
+       "cite": "Dolciani-AT2 §3-6",
+       "title": "Problem Solving: Using Systems",
+       "pdfPage": 149
+      },
+      {
+       "cite": "Foerster-AT §4-4",
+       "title": "f(x) Terminology, and Systems as Models",
+       "pdfPage": 144
+      },
+      {
+       "cite": "Holt-A1 §5-3",
+       "title": "Solving Systems by Elimination",
+       "pdfPage": 421
+      },
+      {
+       "cite": "Jacobs-EA Ch. 7 L. 7",
+       "title": "Mixture Problems",
+       "pdfPage": 344
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Linear Inequalities in One or Two Variables",
+   "note": "Algebra: write and solve inequalities from constraints, and identify the half-plane or system region that a point or graph satisfies.",
+   "folder": "sat-math/08-linear-inequalities-in-one-or-two",
+   "topics": [
+    {
+     "id": "A1.3.1",
+     "title": "Inequalities and Interval Notation",
+     "summary": "Write inequality solution sets in set-builder and interval notation, graph them, and translate verbal constraints into inequalities.",
+     "prereqs": [
+      "PA.9.6",
+      "A1.1.2"
+     ],
+     "aliases": [
+      "interval notation",
+      "set-builder notation",
+      "graphing and writing inequalities"
+     ],
+     "file": "algebra-1/03-linear-inequalities/A1.3.1_inequalities-and-interval-notation.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S5 Linear inequalities in one or two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §2.4",
+       "title": "Linear Inequalities and Interval Notation",
+       "pdfPage": 66
+      },
+      {
+       "cite": "Blakely-ACA §R.2",
+       "title": "Inequalities and Interval Notation",
+       "pdfPage": 354
+      },
+      {
+       "cite": "Blitzer-PC §P.9",
+       "title": "Linear Inequalities and Absolute Value Inequalities",
+       "pdfPage": 151
+      },
+      {
+       "cite": "Foerster-AT §1-1",
+       "title": "Sets of Numbers",
+       "pdfPage": 19
+      },
+      {
+       "cite": "Holt-A1 §2-1",
+       "title": "Graphing and Writing Inequalities",
+       "pdfPage": 178
+      },
+      {
+       "cite": "Jacobs-EA Ch. 16 L. 1",
+       "title": "Inequalities",
+       "pdfPage": 760
+      },
+      {
+       "cite": "Stewart-PC §1.1",
+       "title": "Real Numbers",
+       "pdfPage": 33
+      }
+     ]
+    },
+    {
+     "id": "A1.3.2",
+     "title": "Solving Multi-Step Inequalities",
+     "summary": "Solve inequalities that need distributing and combining like terms, reversing the symbol for negative multipliers; inequality word problems.",
+     "prereqs": [
+      "A1.3.1",
+      "A1.2.1"
+     ],
+     "aliases": [
+      "multi-step inequalities",
+      "linear inequalities"
+     ],
+     "file": "algebra-1/03-linear-inequalities/A1.3.2_solving-multi-step-inequalities.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S5 Linear inequalities in one or two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §2.4",
+       "title": "Linear Inequalities and Interval Notation",
+       "pdfPage": 66
+      },
+      {
+       "cite": "Dolciani-AT2 §2-1",
+       "title": "Solving Inequalities in One Variable",
+       "pdfPage": 77
+      },
+      {
+       "cite": "Dolciani-AT2 §2-3",
+       "title": "Problem Solving Using Inequalities",
+       "pdfPage": 87
+      },
+      {
+       "cite": "Foerster-AT §1-6",
+       "title": "Inequalities",
+       "pdfPage": 45
+      },
+      {
+       "cite": "Holt-A1 §2-4",
+       "title": "Solving Two-Step and Multi-Step Inequalities",
+       "pdfPage": 198
+      },
+      {
+       "cite": "Jacobs-EA Ch. 16 L. 2",
+       "title": "Solving Linear Inequalities",
+       "pdfPage": 767
+      },
+      {
+       "cite": "Jacobs-EA Ch. 16 L. 3",
+       "title": "More on Solving Inequalities",
+       "pdfPage": 773
+      },
+      {
+       "cite": "Larson-PWL §C.4",
+       "title": "Solving Inequalities Algebraically and Graphically",
+       "pdfPage": 201
+      },
+      {
+       "cite": "Stewart-PC §1.8",
+       "title": "Inequalities",
+       "pdfPage": 112
+      }
+     ]
+    },
+    {
+     "id": "A1.3.3",
+     "title": "Solving Inequalities with Variables on Both Sides",
+     "summary": "Collect variable terms on one side, and recognize inequalities that are true for all real numbers or for none.",
+     "prereqs": [
+      "A1.3.2",
+      "A1.2.2"
+     ],
+     "aliases": [
+      "all real numbers",
+      "no solution"
+     ],
+     "file": "algebra-1/03-linear-inequalities/A1.3.3_solving-inequalities-with-variables-on-both.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S5 Linear inequalities in one or two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Dolciani-AT2 §2-1",
+       "title": "Solving Inequalities in One Variable",
+       "pdfPage": 77
+      },
+      {
+       "cite": "Holt-A1 §2-5",
+       "title": "Solving Inequalities with Variables on Both Sides",
+       "pdfPage": 204
+      }
+     ]
+    },
+    {
+     "id": "A1.3.4",
+     "title": "Solving Compound Inequalities",
+     "summary": "Solve and graph 'and' inequalities (intersections, e.g. -2 < 3x + 1 ≤ 7) and 'or' inequalities (unions), and write them in interval notation.",
+     "prereqs": [
+      "A1.3.3"
+     ],
+     "aliases": [
+      "compound inequalities",
+      "intersection",
+      "union",
+      "double inequalities"
+     ],
+     "file": "algebra-1/03-linear-inequalities/A1.3.4_solving-compound-inequalities.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S5 Linear inequalities in one or two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §R.2",
+       "title": "Inequalities and Interval Notation",
+       "pdfPage": 354
+      },
+      {
+       "cite": "Dolciani-AT2 §2-2",
+       "title": "Solving Combined Inequalities",
+       "pdfPage": 83
+      },
+      {
+       "cite": "Foerster-AT §1-6",
+       "title": "Inequalities",
+       "pdfPage": 45
+      },
+      {
+       "cite": "Holt-A1 §2-6",
+       "title": "Solving Compound Inequalities",
+       "pdfPage": 212
+      }
+     ]
+    },
+    {
+     "id": "A1.6.6",
+     "title": "Graphing Linear Inequalities",
+     "summary": "Graph y < mx + b and Ax + By ≥ C as half-planes (dashed vs solid boundary, test point), and write an inequality from a graph or a constraint.",
+     "prereqs": [
+      "A1.5.6",
+      "A1.3.1"
+     ],
+     "aliases": [
+      "linear inequalities in two variables",
+      "half-plane",
+      "boundary line",
+      "solving linear inequalities"
+     ],
+     "file": "algebra-1/06-systems-of-equations-and-inequalities/A1.6.6_graphing-linear-inequalities.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S5 Linear inequalities in one or two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §6.4",
+       "title": "Linear Inequalities",
+       "pdfPage": 240
+      },
+      {
+       "cite": "Blakely-ACA §13.5",
+       "title": "Inequalities of Two Variables",
+       "pdfPage": 676
+      },
+      {
+       "cite": "Dolciani-AT2 §3-7",
+       "title": "Linear Inequalities in Two Variables",
+       "pdfPage": 153
+      },
+      {
+       "cite": "Holt-A1 §5-5",
+       "title": "Solving Linear Inequalities",
+       "pdfPage": 438
+      }
+     ]
+    },
+    {
+     "id": "A1.6.7",
+     "title": "Solving Systems of Linear Inequalities",
+     "summary": "Graph a system of linear inequalities, identify and test the solution region, and model real-world constraints.",
+     "prereqs": [
+      "A1.6.6",
+      "A1.6.1"
+     ],
+     "aliases": [
+      "systems of inequalities",
+      "feasible region"
+     ],
+     "file": "algebra-1/06-systems-of-equations-and-inequalities/A1.6.7_solving-systems-of-linear-inequalities.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S5 Linear inequalities in one or two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §7.5",
+       "title": "Systems of Linear Inequalities",
+       "pdfPage": 300
+      },
+      {
+       "cite": "Blakely-ACA §13.6",
+       "title": "Systems of Inequalities in Two Variables",
+       "pdfPage": 682
+      },
+      {
+       "cite": "Blitzer-PC §7.5",
+       "title": "Systems of Inequalities",
+       "pdfPage": 879
+      },
+      {
+       "cite": "Dolciani-AT2 §3-7",
+       "title": "Linear Inequalities in Two Variables",
+       "pdfPage": 153
+      },
+      {
+       "cite": "Foerster-AT §4-10",
+       "title": "Systems of Linear Inequalities",
+       "pdfPage": 171
+      },
+      {
+       "cite": "Holt-A1 §5-6",
+       "title": "Solving Systems of Linear Inequalities",
+       "pdfPage": 445
+      },
+      {
+       "cite": "Stewart-PC §9.9",
+       "title": "Systems of Inequalities",
+       "pdfPage": 771
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Equivalent Expressions: Exponents and Radicals",
+   "note": "Advanced Math: rewrite expressions with integer and rational exponents and radicals, e.g. find n with x^(1/2)·x^(3/2)/x⁻¹ = xⁿ.",
+   "folder": "sat-math/09-equivalent-expressions-exponents-and",
+   "topics": [
+    {
+     "id": "A1.7.1",
+     "title": "Integer Exponents",
+     "summary": "Zero and negative exponents: simplify and evaluate expressions such as 2⁻³, (-3)⁻⁴ and x⁻²y⁰, writing results with positive exponents.",
+     "prereqs": [
+      "PA.1.4",
+      "PA.10.3",
+      "A1.1.4"
+     ],
+     "aliases": [
+      "zero exponent",
+      "negative exponents",
+      "zero and negative exponents"
+     ],
+     "file": "algebra-1/07-exponents/A1.7.1_integer-exponents.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S6 Equivalent expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §3.1",
+       "title": "Exponents",
+       "pdfPage": 83
+      },
+      {
+       "cite": "Blitzer-PC §P.2",
+       "title": "Exponents and Scientific Notation",
+       "pdfPage": 45
+      },
+      {
+       "cite": "Dolciani-AT2 §5-2",
+       "title": "Zero and Negative Exponents",
+       "pdfPage": 234
+      },
+      {
+       "cite": "Foerster-AT §6-3",
+       "title": "Properties of Exponentiation",
+       "pdfPage": 254
+      },
+      {
+       "cite": "Gelfand-Alg §18",
+       "title": "Negative Powers",
+       "pdfPage": 32
+      },
+      {
+       "cite": "Holt-A1 §6-1",
+       "title": "Integer Exponents",
+       "pdfPage": 470
+      },
+      {
+       "cite": "Jacobs-EA Ch. 8 L. 4",
+       "title": "Zero and Negative Exponents",
+       "pdfPage": 375
+      }
+     ]
+    },
+    {
+     "id": "A1.7.2",
+     "title": "Multiplication Properties of Exponents",
+     "summary": "Use the product of powers, power of a power and power of a product properties to simplify monomials, incl. negative exponents and scientific notation.",
+     "prereqs": [
+      "A1.7.1"
+     ],
+     "aliases": [
+      "product of powers",
+      "power of a power",
+      "power of a product",
+      "laws of exponents"
+     ],
+     "file": "algebra-1/07-exponents/A1.7.2_multiplication-properties-of-exponents.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S6 Equivalent expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §3.1",
+       "title": "Exponents",
+       "pdfPage": 83
+      },
+      {
+       "cite": "Blitzer-PC §P.2",
+       "title": "Exponents and Scientific Notation",
+       "pdfPage": 45
+      },
+      {
+       "cite": "Dolciani-AT2 §4-2",
+       "title": "Using Laws of Exponents",
+       "pdfPage": 189
+      },
+      {
+       "cite": "Foerster-AT §6-2",
+       "title": "Exponentiation for Positive Integer Exponents",
+       "pdfPage": 248
+      },
+      {
+       "cite": "Foerster-AT §6-3",
+       "title": "Properties of Exponentiation",
+       "pdfPage": 254
+      },
+      {
+       "cite": "Gelfand-Alg §20",
+       "title": "How to Multiply a^m by a^n, or Why Our Definition Is Convenient",
+       "pdfPage": 35
+      },
+      {
+       "cite": "Gelfand-Alg §21",
+       "title": "The Rule of Multiplication for Powers",
+       "pdfPage": 37
+      },
+      {
+       "cite": "Jacobs-EA Ch. 8 L. 2",
+       "title": "A Fundamental Property of Exponents",
+       "pdfPage": 361
+      },
+      {
+       "cite": "Jacobs-EA Ch. 8 L. 3",
+       "title": "Two More Properties of Exponents",
+       "pdfPage": 368
+      },
+      {
+       "cite": "Jacobs-EA Ch. 8 L. 6",
+       "title": "Powers of Products and Quotients",
+       "pdfPage": 387
+      },
+      {
+       "cite": "Stewart-PC §1.2",
+       "title": "Exponents and Radicals",
+       "pdfPage": 44
+      }
+     ]
+    },
+    {
+     "id": "A1.7.3",
+     "title": "Division Properties of Exponents",
+     "summary": "Use the quotient of powers and power of a quotient properties to simplify quotients of monomials and of numbers in scientific notation.",
+     "prereqs": [
+      "A1.7.2"
+     ],
+     "aliases": [
+      "quotient of powers",
+      "power of a quotient",
+      "laws of exponents"
+     ],
+     "file": "algebra-1/07-exponents/A1.7.3_division-properties-of-exponents.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S6 Equivalent expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §3.1",
+       "title": "Exponents",
+       "pdfPage": 83
+      },
+      {
+       "cite": "Dolciani-AT2 §5-1",
+       "title": "Quotients of Monomials",
+       "pdfPage": 229
+      },
+      {
+       "cite": "Foerster-AT §6-3",
+       "title": "Properties of Exponentiation",
+       "pdfPage": 254
+      },
+      {
+       "cite": "Gelfand-Alg §21",
+       "title": "The Rule of Multiplication for Powers",
+       "pdfPage": 37
+      },
+      {
+       "cite": "Jacobs-EA Ch. 8 L. 3",
+       "title": "Two More Properties of Exponents",
+       "pdfPage": 368
+      },
+      {
+       "cite": "Jacobs-EA Ch. 8 L. 6",
+       "title": "Powers of Products and Quotients",
+       "pdfPage": 387
+      }
+     ]
+    },
+    {
+     "id": "A1.7.4",
+     "title": "Rational Exponents",
+     "summary": "Define b^(1/n) as the nth root and b^(m/n) as (ⁿ√b)ᵐ; evaluate and simplify with the exponent properties. Simplifying radicals is A1.10.1.",
+     "prereqs": [
+      "A1.7.3",
+      "PA.10.1"
+     ],
+     "aliases": [
+      "fractional exponents",
+      "nth roots",
+      "b^(m/n)",
+      "non-integer powers"
+     ],
+     "file": "algebra-1/07-exponents/A1.7.4_rational-exponents.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S6 Equivalent expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §8.1",
+       "title": "The Principal nth Root",
+       "pdfPage": 308
+      },
+      {
+       "cite": "Blitzer-PC §P.3",
+       "title": "Radicals and Rational Exponents",
+       "pdfPage": 57
+      },
+      {
+       "cite": "Dolciani-AT2 §10-1",
+       "title": "Rational Exponents",
+       "pdfPage": 473
+      },
+      {
+       "cite": "Foerster-AT §6-4",
+       "title": "Exponentiation for Rational Exponents",
+       "pdfPage": 259
+      },
+      {
+       "cite": "Gelfand-Alg §64",
+       "title": "Non-Integer Powers",
+       "pdfPage": 128
+      },
+      {
+       "cite": "Holt-A1 §6-2",
+       "title": "Rational Exponents",
+       "pdfPage": 476
+      },
+      {
+       "cite": "Stewart-PC §1.2",
+       "title": "Exponents and Radicals",
+       "pdfPage": 44
+      }
+     ]
+    },
+    {
+     "id": "A2.5.1",
+     "title": "nth Roots and Properties of Rational Exponents",
+     "summary": "Real nth roots (odd vs. even index, negative radicands, |x| for even roots); simplify variable expressions with rational exponents, e.g. (27x⁶)^(2/3).",
+     "prereqs": [
+      "A1.7.4"
+     ],
+     "aliases": [
+      "principal nth root",
+      "properties of rational exponents",
+      "fractional exponents",
+      "roots of real numbers"
+     ],
+     "file": "algebra-2/05-rational-exponents-inverses-and-radical/A2.5.1_nth-roots-and-properties-of-rational-exponents.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S6 Equivalent expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §8.1",
+       "title": "The Principal nth Root",
+       "pdfPage": 308
+      },
+      {
+       "cite": "Dolciani-AT2 §6-1",
+       "title": "Roots of Real Numbers",
+       "pdfPage": 277
+      },
+      {
+       "cite": "Dolciani-AT2 §10-1",
+       "title": "Rational Exponents",
+       "pdfPage": 473
+      },
+      {
+       "cite": "Foerster-AT §6-4",
+       "title": "Exponentiation for Rational Exponents",
+       "pdfPage": 259
+      },
+      {
+       "cite": "Foerster-AT §6-5",
+       "title": "Powers and Radicals Without Calculators",
+       "pdfPage": 266
+      },
+      {
+       "cite": "Gelfand-Alg §63",
+       "title": "Roots",
+       "pdfPage": 125
+      },
+      {
+       "cite": "Gelfand-Alg §64",
+       "title": "Non-Integer Powers",
+       "pdfPage": 128
+      },
+      {
+       "cite": "Stewart-PC §1.2",
+       "title": "Exponents and Radicals",
+       "pdfPage": 44
+      }
+     ]
+    },
+    {
+     "id": "A1.10.1",
+     "title": "Simplifying Radical Expressions",
+     "summary": "Use the product and quotient properties of square roots to simplify radicals with numbers and variables by removing perfect-square factors.",
+     "prereqs": [
+      "PA.10.2",
+      "A1.7.2"
+     ],
+     "aliases": [
+      "simplest radical form",
+      "square roots of products",
+      "square roots of quotients"
+     ],
+     "file": "algebra-1/10-radical-expressions/A1.10.1_simplifying-radical-expressions.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S6 Equivalent expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §8.2",
+       "title": "Simplifying Radicals",
+       "pdfPage": 315
+      },
+      {
+       "cite": "Blitzer-PC §P.3",
+       "title": "Radicals and Rational Exponents",
+       "pdfPage": 57
+      },
+      {
+       "cite": "Dolciani-AT2 §6-2",
+       "title": "Properties of Radicals",
+       "pdfPage": 282
+      },
+      {
+       "cite": "Foerster-AT §8-3",
+       "title": "Radicals, and Simple Radical Form",
+       "pdfPage": 434
+      },
+      {
+       "cite": "Gelfand-Alg §50",
+       "title": "Rules for Square Roots",
+       "pdfPage": 104
+      },
+      {
+       "cite": "Jacobs-EA Ch. 12 L. 2",
+       "title": "Square Roots of Products",
+       "pdfPage": 580
+      },
+      {
+       "cite": "Jacobs-EA Ch. 12 L. 3",
+       "title": "Square Roots of Quotients",
+       "pdfPage": 586
+      },
+      {
+       "cite": "Stewart-PC §1.2",
+       "title": "Exponents and Radicals",
+       "pdfPage": 44
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Equivalent Expressions: Polynomial and Rational Expressions",
+   "note": "Advanced Math: expand, factor and combine polynomial and rational expressions, matching coefficients to find a constant.",
+   "folder": "sat-math/10-equivalent-expressions-polynomial-and",
+   "topics": [
+    {
+     "id": "A1.8.2",
+     "title": "Adding and Subtracting Polynomials",
+     "summary": "Add and subtract polynomials horizontally and vertically, distributing the negative sign; polynomials are closed under these operations.",
+     "prereqs": [
+      "A1.8.1"
+     ],
+     "aliases": [
+      "combining polynomials",
+      "closure"
+     ],
+     "file": "algebra-1/08-polynomials/A1.8.2_adding-and-subtracting-polynomials.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S6 Equivalent expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §3.3",
+       "title": "Introduction to Polynomials",
+       "pdfPage": 94
+      },
+      {
+       "cite": "Blitzer-PC §P.4",
+       "title": "Polynomials",
+       "pdfPage": 73
+      },
+      {
+       "cite": "Dolciani-AT2 §4-1",
+       "title": "Polynomials",
+       "pdfPage": 185
+      },
+      {
+       "cite": "Foerster-AT §1-4",
+       "title": "Polynomials",
+       "pdfPage": 34
+      },
+      {
+       "cite": "Holt-A1 §6-4",
+       "title": "Adding and Subtracting Polynomials",
+       "pdfPage": 492
+      },
+      {
+       "cite": "Holt-A1 Ch. 6 EXT p. 431",
+       "title": "Closure",
+       "pdfPage": 509
+      },
+      {
+       "cite": "Jacobs-EA Ch. 9 L. 3",
+       "title": "Adding and Subtracting Polynomials",
+       "pdfPage": 422
+      }
+     ]
+    },
+    {
+     "id": "A1.8.4",
+     "title": "Multiplying Binomials and Polynomials",
+     "summary": "Multiply binomials with the distributive property, FOIL or an area model, and multiply a binomial by a trinomial.",
+     "prereqs": [
+      "A1.8.3"
+     ],
+     "aliases": [
+      "FOIL",
+      "box method",
+      "area model",
+      "multiplying polynomials"
+     ],
+     "file": "algebra-1/08-polynomials/A1.8.4_multiplying-binomials-and-polynomials.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S6 Equivalent expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §3.4",
+       "title": "Multiplying Polynomials",
+       "pdfPage": 98
+      },
+      {
+       "cite": "Blakely-ACA §R.4",
+       "title": "Polynomials",
+       "pdfPage": 367
+      },
+      {
+       "cite": "Blitzer-PC §P.4",
+       "title": "Polynomials",
+       "pdfPage": 73
+      },
+      {
+       "cite": "Dolciani-AT2 §4-3",
+       "title": "Multiplying Polynomials",
+       "pdfPage": 192
+      },
+      {
+       "cite": "Gelfand-Alg §28",
+       "title": "Polynomials",
+       "pdfPage": 49
+      },
+      {
+       "cite": "Holt-A1 §6-5",
+       "title": "Multiplying Polynomials",
+       "pdfPage": 500
+      },
+      {
+       "cite": "Jacobs-EA Ch. 9 L. 4",
+       "title": "Multiplying Polynomials",
+       "pdfPage": 428
+      },
+      {
+       "cite": "Jacobs-EA Ch. 9 L. 5",
+       "title": "More on Multiplying Polynomials",
+       "pdfPage": 434
+      },
+      {
+       "cite": "Stewart-PC §1.3",
+       "title": "Algebraic Expressions",
+       "pdfPage": 56
+      }
+     ]
+    },
+    {
+     "id": "A1.8.5",
+     "title": "Special Products of Binomials",
+     "summary": "Square binomials, (a ± b)² = a² ± 2ab + b², and multiply conjugates, (a + b)(a - b) = a² - b²; use them for mental math.",
+     "prereqs": [
+      "A1.8.4"
+     ],
+     "aliases": [
+      "square of a binomial",
+      "squaring binomials",
+      "difference of squares",
+      "square of a sum"
+     ],
+     "file": "algebra-1/08-polynomials/A1.8.5_special-products-of-binomials.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S6 Equivalent expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §3.4",
+       "title": "Multiplying Polynomials",
+       "pdfPage": 98
+      },
+      {
+       "cite": "Blitzer-PC §P.4",
+       "title": "Polynomials",
+       "pdfPage": 73
+      },
+      {
+       "cite": "Dolciani-AT2 §4-3",
+       "title": "Multiplying Polynomials",
+       "pdfPage": 192
+      },
+      {
+       "cite": "Gelfand-Alg §22",
+       "title": "Formula for Short Multiplication: The Square of a Sum",
+       "pdfPage": 38
+      },
+      {
+       "cite": "Gelfand-Alg §23",
+       "title": "How to Explain the Square of the Sum Formula to Your Younger Brother or Sister",
+       "pdfPage": 39
+      },
+      {
+       "cite": "Gelfand-Alg §24",
+       "title": "The Difference of Squares",
+       "pdfPage": 41
+      },
+      {
+       "cite": "Holt-A1 §6-6",
+       "title": "Special Products of Binomials",
+       "pdfPage": 511
+      },
+      {
+       "cite": "Jacobs-EA Ch. 9 L. 6",
+       "title": "Squaring Binomials",
+       "pdfPage": 438
+      },
+      {
+       "cite": "Stewart-PC §1.3",
+       "title": "Algebraic Expressions",
+       "pdfPage": 56
+      }
+     ]
+    },
+    {
+     "id": "A1.9.1",
+     "title": "Factoring by GCF",
+     "summary": "Find the GCF of monomials and factor it out of a polynomial, including a negative or a binomial common factor.",
+     "prereqs": [
+      "PA.2.3",
+      "A1.8.3"
+     ],
+     "aliases": [
+      "greatest common factor of monomials",
+      "common factors",
+      "factoring out the GCF",
+      "monomials and their factors"
+     ],
+     "file": "algebra-1/09-factoring-polynomials/A1.9.1_factoring-by-gcf.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S6 Equivalent expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §4.1",
+       "title": "Common Factors",
+       "pdfPage": 116
+      },
+      {
+       "cite": "Dolciani-AT2 §4-4",
+       "title": "Using Prime Factorization",
+       "pdfPage": 197
+      },
+      {
+       "cite": "Holt-A1 §7-1",
+       "title": "Factors and Greatest Common Factors",
+       "pdfPage": 534
+      },
+      {
+       "cite": "Holt-A1 §7-2",
+       "title": "Factoring by GCF",
+       "pdfPage": 541
+      },
+      {
+       "cite": "Jacobs-EA Ch. 10 L. 2",
+       "title": "Monomials and Their Factors",
+       "pdfPage": 466
+      },
+      {
+       "cite": "Jacobs-EA Ch. 10 L. 3",
+       "title": "Polynomials and Their Factors",
+       "pdfPage": 471
+      }
+     ]
+    },
+    {
+     "id": "A1.9.3",
+     "title": "Factoring x² + bx + c",
+     "summary": "Factor trinomials with leading coefficient 1 by finding two numbers whose product is c and whose sum is b; check by multiplying.",
+     "prereqs": [
+      "A1.8.4",
+      "A1.9.1"
+     ],
+     "aliases": [
+      "factoring trinomials",
+      "factoring second-degree polynomials"
+     ],
+     "file": "algebra-1/09-factoring-polynomials/A1.9.3_factoring-x2-bx-c.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S6 Equivalent expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §4.3",
+       "title": "Factoring x^2 + bx + c",
+       "pdfPage": 125
+      },
+      {
+       "cite": "Dolciani-AT2 §4-6",
+       "title": "Factoring Quadratic Polynomials",
+       "pdfPage": 206
+      },
+      {
+       "cite": "Holt-A1 §7-3",
+       "title": "Factoring x^2 + bx + c",
+       "pdfPage": 550
+      },
+      {
+       "cite": "Jacobs-EA Ch. 10 L. 4",
+       "title": "Factoring Second-Degree Polynomials",
+       "pdfPage": 477
+      }
+     ]
+    },
+    {
+     "id": "A1.9.4",
+     "title": "Factoring ax² + bx + c",
+     "summary": "Factor trinomials with a ≠ 1 by guess-and-check or the ac (grouping) method, factoring out a GCF or -1 first.",
+     "prereqs": [
+      "A1.9.3",
+      "A1.9.2"
+     ],
+     "aliases": [
+      "ac method",
+      "factoring trinomials",
+      "guess and check"
+     ],
+     "file": "algebra-1/09-factoring-polynomials/A1.9.4_factoring-ax2-bx-c.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S6 Equivalent expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §4.4",
+       "title": "Factoring ax^2 + bx + c",
+       "pdfPage": 130
+      },
+      {
+       "cite": "Dolciani-AT2 §4-6",
+       "title": "Factoring Quadratic Polynomials",
+       "pdfPage": 206
+      },
+      {
+       "cite": "Gelfand-Alg §53",
+       "title": "Factoring ax^2 + bx + c",
+       "pdfPage": 111
+      },
+      {
+       "cite": "Holt-A1 §7-4",
+       "title": "Factoring ax^2 + bx + c",
+       "pdfPage": 558
+      },
+      {
+       "cite": "Jacobs-EA Ch. 10 L. 7",
+       "title": "More on Factoring Second-Degree Polynomials",
+       "pdfPage": 497
+      }
+     ]
+    },
+    {
+     "id": "A1.9.5",
+     "title": "Factoring Special Products",
+     "summary": "Recognize and factor perfect-square trinomials and differences of two squares.",
+     "prereqs": [
+      "A1.9.3",
+      "A1.8.5"
+     ],
+     "aliases": [
+      "difference of two squares",
+      "perfect-square trinomials",
+      "trinomial squares"
+     ],
+     "file": "algebra-1/09-factoring-polynomials/A1.9.5_factoring-special-products.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S6 Equivalent expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §4.5",
+       "title": "Factoring Binomials",
+       "pdfPage": 136
+      },
+      {
+       "cite": "Dolciani-AT2 §4-5",
+       "title": "Factoring Polynomials",
+       "pdfPage": 201
+      },
+      {
+       "cite": "Foerster-AT §7-3",
+       "title": "Special Products and Factoring",
+       "pdfPage": 346
+      },
+      {
+       "cite": "Gelfand-Alg §24",
+       "title": "The Difference of Squares",
+       "pdfPage": 41
+      },
+      {
+       "cite": "Holt-A1 §7-5",
+       "title": "Factoring Special Products",
+       "pdfPage": 568
+      },
+      {
+       "cite": "Jacobs-EA Ch. 10 L. 5",
+       "title": "Factoring the Difference of Two Squares",
+       "pdfPage": 486
+      },
+      {
+       "cite": "Jacobs-EA Ch. 10 L. 6",
+       "title": "Factoring Trinomial Squares",
+       "pdfPage": 492
+      }
+     ]
+    },
+    {
+     "id": "A1.14.2",
+     "title": "Simplifying Rational Expressions",
+     "summary": "Find excluded values and simplify rational expressions by factoring and dividing out common factors, including opposite binomials.",
+     "prereqs": [
+      "A1.9.6"
+     ],
+     "aliases": [
+      "algebraic fractions",
+      "excluded values",
+      "reducing rational expressions"
+     ],
+     "file": "algebra-1/14-rational-expressions-and-equations/A1.14.2_simplifying-rational-expressions.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S6 Equivalent expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §5.1",
+       "title": "Simplifying Rational Expressions",
+       "pdfPage": 163
+      },
+      {
+       "cite": "Dolciani-AT2 §5-4",
+       "title": "Rational Algebraic Expressions",
+       "pdfPage": 245
+      },
+      {
+       "cite": "Foerster-AT §7-7",
+       "title": "Products and Quotients of Rational Expressions",
+       "pdfPage": 374
+      },
+      {
+       "cite": "Gelfand-Alg §35",
+       "title": "Polynomial and Rational Fractions in One Variable",
+       "pdfPage": 66
+      },
+      {
+       "cite": "Jacobs-EA Ch. 11 L. 2",
+       "title": "Algebraic Fractions",
+       "pdfPage": 522
+      },
+      {
+       "cite": "Stewart-PC §1.4",
+       "title": "Rational Expressions",
+       "pdfPage": 67
+      }
+     ]
+    },
+    {
+     "id": "A1.14.4",
+     "title": "Adding and Subtracting Rational Expressions",
+     "summary": "Add and subtract rational expressions with like and unlike denominators using the least common denominator of polynomials.",
+     "prereqs": [
+      "A1.14.2",
+      "PA.3.4"
+     ],
+     "aliases": [
+      "LCD of polynomials",
+      "unlike denominators",
+      "adding algebraic fractions"
+     ],
+     "file": "algebra-1/14-rational-expressions-and-equations/A1.14.4_adding-and-subtracting-rational-expressions.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S6 Equivalent expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §5.3",
+       "title": "Adding and Subtracting Rational Expressions",
+       "pdfPage": 174
+      },
+      {
+       "cite": "Blakely-ACA §5.4",
+       "title": "Adding and Subtracting Rational Expressions with Unlike Denominators",
+       "pdfPage": 179
+      },
+      {
+       "cite": "Blakely-ACA §R.5",
+       "title": "Rational Expressions and Equations",
+       "pdfPage": 374
+      },
+      {
+       "cite": "Blitzer-PC §P.6",
+       "title": "Rational Expressions",
+       "pdfPage": 97
+      },
+      {
+       "cite": "Dolciani-AT2 §5-6",
+       "title": "Sums and Differences of Rational Expressions",
+       "pdfPage": 253
+      },
+      {
+       "cite": "Foerster-AT §7-8",
+       "title": "Sums and Differences of Rational Expressions",
+       "pdfPage": 382
+      },
+      {
+       "cite": "Gelfand-Alg §33",
+       "title": "Rational Expressions",
+       "pdfPage": 61
+      },
+      {
+       "cite": "Jacobs-EA Ch. 11 L. 3",
+       "title": "Adding and Subtracting Fractions",
+       "pdfPage": 529
+      },
+      {
+       "cite": "Jacobs-EA Ch. 11 L. 4",
+       "title": "More on Addition and Subtraction",
+       "pdfPage": 536
+      },
+      {
+       "cite": "Stewart-PC §1.4",
+       "title": "Rational Expressions",
+       "pdfPage": 67
+      }
+     ]
+    },
+    {
+     "id": "A1.8.6",
+     "title": "Dividing Polynomials",
+     "summary": "Divide a polynomial by a monomial and by a binomial with long division, writing any remainder; synthetic division and the remainder theorem are A2.",
+     "prereqs": [
+      "A1.8.4",
+      "A1.7.3"
+     ],
+     "aliases": [
+      "polynomial long division",
+      "dividing by a monomial"
+     ],
+     "file": "algebra-1/08-polynomials/A1.8.6_dividing-polynomials.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S6 Equivalent expressions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §3.5",
+       "title": "Dividing Polynomials",
+       "pdfPage": 104
+      },
+      {
+       "cite": "Dolciani-AT2 §8-3",
+       "title": "Dividing Polynomials",
+       "pdfPage": 382
+      },
+      {
+       "cite": "Foerster-AT §7-5",
+       "title": "Long Division of Polynomials",
+       "pdfPage": 361
+      },
+      {
+       "cite": "Gelfand-Alg §36",
+       "title": "Division of Polynomials in One Variable; The Remainder",
+       "pdfPage": 67
+      },
+      {
+       "cite": "Jacobs-EA Ch. 9 L. 7",
+       "title": "Dividing Polynomials",
+       "pdfPage": 446
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Nonlinear Functions",
+   "note": "Advanced Math: read and build quadratic, exponential and polynomial functions; vertex, zeros and factors; transformations; growth factors in context.",
+   "folder": "sat-math/11-nonlinear-functions",
+   "topics": [
+    {
+     "id": "A1.11.2",
+     "title": "Characteristics of Quadratic Functions",
+     "summary": "Find zeros, the axis of symmetry and the vertex from a graph or with x = -b/(2a), and interpret maximum or minimum values in context.",
+     "prereqs": [
+      "A1.11.1"
+     ],
+     "aliases": [
+      "axis of symmetry",
+      "vertex",
+      "zeros",
+      "maximum and minimum"
+     ],
+     "file": "algebra-1/11-quadratic-functions/A1.11.2_characteristics-of-quadratic-functions.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S8 Nonlinear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §10.6",
+       "title": "Applications of Quadratic Equations",
+       "pdfPage": 522
+      },
+      {
+       "cite": "Foerster-AT §5-5",
+       "title": "Evaluating Quadratic Functions",
+       "pdfPage": 213
+      },
+      {
+       "cite": "Gelfand-Alg §59",
+       "title": "Maximum and Minimum Values of a Quadratic Polynomial",
+       "pdfPage": 119
+      },
+      {
+       "cite": "Holt-A1 §8-2",
+       "title": "Characteristics of Quadratic Functions",
+       "pdfPage": 609
+      }
+     ]
+    },
+    {
+     "id": "A1.11.3",
+     "title": "Graphing Quadratic Functions",
+     "summary": "Graph y = ax² + bx + c from its axis of symmetry, vertex, y-intercept and symmetric points; projectile-height applications.",
+     "prereqs": [
+      "A1.11.2"
+     ],
+     "aliases": [
+      "graphing parabolas",
+      "graph of the quadratic polynomial"
+     ],
+     "file": "algebra-1/11-quadratic-functions/A1.11.3_graphing-quadratic-functions.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S8 Nonlinear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §10.5",
+       "title": "Graphing Quadratic Functions",
+       "pdfPage": 514
+      },
+      {
+       "cite": "Gelfand-Alg §57",
+       "title": "The Graph of the Quadratic Polynomial",
+       "pdfPage": 115
+      },
+      {
+       "cite": "Holt-A1 §8-3",
+       "title": "Graphing Quadratic Functions",
+       "pdfPage": 616
+      }
+     ]
+    },
+    {
+     "id": "A1.11.4",
+     "title": "Transforming Quadratic Functions",
+     "summary": "Compare y = ax² + c and vertex form y = a(x - h)² + k with y = x²: stretches, compressions, reflections and translations.",
+     "prereqs": [
+      "A1.11.3",
+      "A1.5.10"
+     ],
+     "aliases": [
+      "vertex form",
+      "parent function x²",
+      "family of quadratic functions"
+     ],
+     "file": "algebra-1/11-quadratic-functions/A1.11.4_transforming-quadratic-functions.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S8 Nonlinear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Dolciani-AT2 §7-5",
+       "title": "Graphing y − k = a(x − h)²",
+       "pdfPage": 344
+      },
+      {
+       "cite": "Foerster-AT §5-2",
+       "title": "Graphs of Quadratic Functions",
+       "pdfPage": 193
+      },
+      {
+       "cite": "Gelfand-Alg §57",
+       "title": "The Graph of the Quadratic Polynomial",
+       "pdfPage": 115
+      },
+      {
+       "cite": "Gelfand-FG Ch. 4",
+       "title": "The Quadratic Trinomial",
+       "pdfPage": 51
+      },
+      {
+       "cite": "Holt-A1 §8-4",
+       "title": "Transforming Quadratic Functions",
+       "pdfPage": 623
+      }
+     ]
+    },
+    {
+     "id": "A2.3.1",
+     "title": "Standard, Vertex, and Intercept Forms of Quadratic Functions",
+     "summary": "Convert among standard, vertex and intercept forms; write a quadratic from its vertex and a point, its x-intercepts and a point, or three points (3×3 system).",
+     "prereqs": [
+      "A2.1.5",
+      "A2.2.1",
+      "A1.11.4"
+     ],
+     "aliases": [
+      "equations of quadratic functions from their graphs",
+      "intercept form",
+      "quadratic through three points",
+      "writing quadratic functions"
+     ],
+     "file": "algebra-2/03-quadratic-functions-and-complex-numbers/A2.3.1_standard-vertex-and-intercept-forms-of.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S8 Nonlinear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §10.5",
+       "title": "Graphing Quadratic Functions",
+       "pdfPage": 514
+      },
+      {
+       "cite": "Blitzer-PC §2.2",
+       "title": "Quadratic Functions",
+       "pdfPage": 341
+      },
+      {
+       "cite": "Dolciani-AT2 §7-5",
+       "title": "Graphing y − k = a(x − h)²",
+       "pdfPage": 344
+      },
+      {
+       "cite": "Dolciani-AT2 §7-6",
+       "title": "Quadratic Functions",
+       "pdfPage": 351
+      },
+      {
+       "cite": "Dolciani-AT2 §7-7",
+       "title": "Writing Quadratic Equations and Functions",
+       "pdfPage": 356
+      },
+      {
+       "cite": "Foerster-AT §5-2",
+       "title": "Graphs of Quadratic Functions",
+       "pdfPage": 193
+      },
+      {
+       "cite": "Foerster-AT §5-5",
+       "title": "Evaluating Quadratic Functions",
+       "pdfPage": 213
+      },
+      {
+       "cite": "Foerster-AT §5-6",
+       "title": "Equations of Quadratic Functions from Their Graphs",
+       "pdfPage": 218
+      },
+      {
+       "cite": "Gelfand-FG Ch. 4",
+       "title": "The Quadratic Trinomial",
+       "pdfPage": 51
+      },
+      {
+       "cite": "Larson-PWL §2.1",
+       "title": "Quadratic Functions",
+       "pdfPage": 29
+      },
+      {
+       "cite": "Stewart-PC §3.1",
+       "title": "Quadratic Functions and Models",
+       "pdfPage": 283
+      }
+     ]
+    },
+    {
+     "id": "A1.13.2",
+     "title": "Exponential Functions",
+     "summary": "Evaluate and graph f(x) = a·bˣ, identify the y-intercept, asymptote, domain and range, and recognize exponential data (constant ratios) in tables.",
+     "prereqs": [
+      "A1.13.1",
+      "A1.4.4"
+     ],
+     "aliases": [
+      "y = ab^x",
+      "horizontal asymptote",
+      "exponential graphs"
+     ],
+     "file": "algebra-1/13-exponential-functions/A1.13.2_exponential-functions.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S8 Nonlinear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Foerster-AT §6-1",
+       "title": "Introduction to Exponential Functions",
+       "pdfPage": 247
+      },
+      {
+       "cite": "Holt-A1 §9-2",
+       "title": "Exponential Functions",
+       "pdfPage": 702
+      },
+      {
+       "cite": "Jacobs-EA Ch. 8 L. 7",
+       "title": "Exponential Functions",
+       "pdfPage": 392
+      }
+     ]
+    },
+    {
+     "id": "A1.13.3",
+     "title": "Exponential Growth and Decay",
+     "summary": "Model growth and decay with y = a(1 ± r)ᵗ, compound interest and half-life, and identify the growth or decay factor and rate.",
+     "prereqs": [
+      "A1.13.2",
+      "PA.6.4"
+     ],
+     "aliases": [
+      "compound interest",
+      "half-life",
+      "growth factor",
+      "decay factor",
+      "depreciation"
+     ],
+     "file": "algebra-1/13-exponential-functions/A1.13.3_exponential-growth-and-decay.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S8 Nonlinear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §1.3",
+       "title": "Exponential Functions",
+       "pdfPage": 49
+      },
+      {
+       "cite": "Holt-A1 §9-3",
+       "title": "Exponential Growth and Decay",
+       "pdfPage": 713
+      },
+      {
+       "cite": "Jacobs-EA Ch. 8 L. 7",
+       "title": "Exponential Functions",
+       "pdfPage": 392
+      }
+     ]
+    },
+    {
+     "id": "A2.1.3",
+     "title": "Translations of Functions",
+     "summary": "Vertical and horizontal shifts y = f(x − h) + k from graphs, tables and equations; describe a shift and write the shifted rule.",
+     "prereqs": [
+      "A2.1.2"
+     ],
+     "aliases": [
+      "shifting graphs",
+      "horizontal and vertical shifts",
+      "translating functions"
+     ],
+     "file": "algebra-2/01-functions-and-transformations/A2.1.3_translations-of-functions.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.12 Transformations of Functions",
+      "SAT Math (digital SAT) S8 Nonlinear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §9.4",
+       "title": "Graphing by Shifting, Reflecting and Dilation",
+       "pdfPage": 432
+      },
+      {
+       "cite": "Blitzer-PC §1.6",
+       "title": "Transformations of Functions",
+       "pdfPage": 254
+      },
+      {
+       "cite": "Larson-PWL §1.4",
+       "title": "Shifting, Reflecting, and Stretching Graphs",
+       "pdfPage": 19
+      },
+      {
+       "cite": "Stewart-PC §2.6",
+       "title": "Transformations of Functions",
+       "pdfPage": 232
+      }
+     ]
+    },
+    {
+     "id": "A2.1.4",
+     "title": "Reflections, Stretches, and Compressions",
+     "summary": "Effects of −f(x), f(−x), a·f(x) and f(bx) on a graph; vertical vs. horizontal stretch and compression factors.",
+     "prereqs": [
+      "A2.1.3"
+     ],
+     "aliases": [
+      "reflecting graphs",
+      "dilations",
+      "vertical stretch",
+      "horizontal compression"
+     ],
+     "file": "algebra-2/01-functions-and-transformations/A2.1.4_reflections-stretches-and-compressions.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.12 Transformations of Functions",
+      "SAT Math (digital SAT) S8 Nonlinear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §9.4",
+       "title": "Graphing by Shifting, Reflecting and Dilation",
+       "pdfPage": 432
+      },
+      {
+       "cite": "Blitzer-PC §1.6",
+       "title": "Transformations of Functions",
+       "pdfPage": 254
+      },
+      {
+       "cite": "Larson-PWL §1.4",
+       "title": "Shifting, Reflecting, and Stretching Graphs",
+       "pdfPage": 19
+      },
+      {
+       "cite": "Stewart-PC §2.6",
+       "title": "Transformations of Functions",
+       "pdfPage": 232
+      }
+     ]
+    },
+    {
+     "id": "A2.4.4",
+     "title": "The Remainder and Factor Theorems",
+     "summary": "P(c) is the remainder on division by x − c; x − c is a factor iff P(c) = 0; use a known zero to factor a polynomial completely.",
+     "prereqs": [
+      "A2.4.3"
+     ],
+     "aliases": [
+      "remainder theorem",
+      "factor theorem",
+      "depressed polynomial"
+     ],
+     "file": "algebra-2/04-polynomial-functions/A2.4.4_the-remainder-and-factor-theorems.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.11 Equivalent Representations of Polynomial and Rational Expressions",
+      "SAT Math (digital SAT) S8 Nonlinear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §2.4",
+       "title": "Dividing Polynomials; Remainder and Factor Theorems",
+       "pdfPage": 378
+      },
+      {
+       "cite": "Dolciani-AT2 §8-5",
+       "title": "The Remainder and Factor Theorems",
+       "pdfPage": 390
+      },
+      {
+       "cite": "Foerster-AT §7-6",
+       "title": "Factoring Higher-Degree Polynomials — The Factor Theorem",
+       "pdfPage": 365
+      },
+      {
+       "cite": "Gelfand-Alg §37",
+       "title": "The Remainder When Dividing by x - a",
+       "pdfPage": 73
+      },
+      {
+       "cite": "Larson-PWL §2.3",
+       "title": "Real Zeros of Polynomial Functions",
+       "pdfPage": 33
+      },
+      {
+       "cite": "Stewart-PC §3.3",
+       "title": "Dividing Polynomials",
+       "pdfPage": 306
+      }
+     ]
+    },
+    {
+     "id": "A2.4.8",
+     "title": "Graphing Polynomial Functions",
+     "summary": "Sketch polynomial graphs from end behavior (leading term), real zeros and their multiplicity (cross vs. touch) and turning points; transformations of y = x³.",
+     "prereqs": [
+      "A2.4.6",
+      "A2.1.5"
+     ],
+     "aliases": [
+      "graphs of higher-degree functions",
+      "end behavior",
+      "multiplicity of zeros",
+      "turning points",
+      "cubic functions"
+     ],
+     "file": "algebra-2/04-polynomial-functions/A2.4.8_graphing-polynomial-functions.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 1.5 Polynomial Functions and Complex Zeros",
+      "SAT Math (digital SAT) S8 Nonlinear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §14.1",
+       "title": "Polynomial Functions",
+       "pdfPage": 692
+      },
+      {
+       "cite": "Blakely-ACA §14.3",
+       "title": "Graphing Polynomials",
+       "pdfPage": 706
+      },
+      {
+       "cite": "Blitzer-PC §2.3",
+       "title": "Polynomial Functions and Their Graphs",
+       "pdfPage": 360
+      },
+      {
+       "cite": "Foerster-AT §10-1",
+       "title": "Introduction to Higher-Degree Functions",
+       "pdfPage": 532
+      },
+      {
+       "cite": "Foerster-AT §10-4",
+       "title": "Graphs of Higher-Degree Functions — Synthetic Substitution",
+       "pdfPage": 548
+      },
+      {
+       "cite": "Holt-A1 Ch. 8 EXT p. 600",
+       "title": "Cubic Functions and Equations",
+       "pdfPage": 678
+      },
+      {
+       "cite": "Larson-PWL §2.2",
+       "title": "Polynomial Functions of Higher Degree",
+       "pdfPage": 31
+      },
+      {
+       "cite": "Stewart-PC §3.2",
+       "title": "Polynomial Functions and Their Graphs",
+       "pdfPage": 291
+      }
+     ]
+    },
+    {
+     "id": "A2.5.4",
+     "title": "Composition of Functions",
+     "summary": "Evaluate and form f(g(x)) from rules, tables and graphs; domain of a composite; order matters; decompose a function into simpler ones.",
+     "prereqs": [
+      "A2.5.3"
+     ],
+     "aliases": [
+      "composite functions",
+      "f(g(x))",
+      "function composition",
+      "decomposing functions"
+     ],
+     "file": "algebra-2/05-rational-exponents-inverses-and-radical/A2.5.4_composition-of-functions.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 2.7 Composition of Functions",
+      "SAT Math (digital SAT) S8 Nonlinear functions"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §9.6",
+       "title": "The Algebra of Functions",
+       "pdfPage": 450
+      },
+      {
+       "cite": "Blitzer-PC §1.7",
+       "title": "Combinations of Functions; Composite Functions",
+       "pdfPage": 271
+      },
+      {
+       "cite": "Demana-Calc §1.2",
+       "title": "Functions and Graphs",
+       "pdfPage": 39
+      },
+      {
+       "cite": "Dolciani-AT2 §10-3",
+       "title": "Composition and Inverses of Functions",
+       "pdfPage": 481
+      },
+      {
+       "cite": "Larson-PWL §1.5",
+       "title": "Combinations of Functions",
+       "pdfPage": 23
+      },
+      {
+       "cite": "Stewart-ET §1.3",
+       "title": "New Functions from Old Functions",
+       "pdfPage": 71
+      },
+      {
+       "cite": "Stewart-PC §2.7",
+       "title": "Combining Functions",
+       "pdfPage": 245
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Nonlinear Equations in One Variable and Systems in Two Variables",
+   "note": "Advanced Math: solve quadratic, radical, rational and absolute-value equations, use the discriminant, and solve line–parabola systems.",
+   "folder": "sat-math/12-nonlinear-equations-in-one-variable-and",
+   "topics": [
+    {
+     "id": "A1.12.2",
+     "title": "Solving Quadratic Equations by Factoring",
+     "summary": "Use the Zero Product Property to solve quadratic and factorable higher-degree equations once they are in standard form; area and number problems.",
+     "prereqs": [
+      "A1.9.6",
+      "A1.12.1"
+     ],
+     "aliases": [
+      "Zero Product Property",
+      "solving by factoring",
+      "polynomial equations"
+     ],
+     "file": "algebra-1/12-solving-quadratic-equations/A1.12.2_solving-quadratic-equations-by-factoring.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S7 Nonlinear equations in one variable and systems of equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §4.7",
+       "title": "Solving Equations",
+       "pdfPage": 146
+      },
+      {
+       "cite": "Blakely-ACA §4.8",
+       "title": "Applications of Polynomials",
+       "pdfPage": 152
+      },
+      {
+       "cite": "Blakely-ACA §10.1",
+       "title": "Solving Quadratic Equations by Factoring and Extracting Roots",
+       "pdfPage": 491
+      },
+      {
+       "cite": "Dolciani-AT2 §4-7",
+       "title": "Solving Polynomial Equations",
+       "pdfPage": 212
+      },
+      {
+       "cite": "Dolciani-AT2 §4-8",
+       "title": "Problem Solving Using Polynomial Equations",
+       "pdfPage": 216
+      },
+      {
+       "cite": "Gelfand-Alg §48",
+       "title": "Quadratic Equations",
+       "pdfPage": 100
+      },
+      {
+       "cite": "Holt-A1 §8-6",
+       "title": "Solving Quadratic Equations by Factoring",
+       "pdfPage": 640
+      },
+      {
+       "cite": "Jacobs-EA Ch. 13 L. 1",
+       "title": "Polynomial Equations",
+       "pdfPage": 622
+      },
+      {
+       "cite": "Jacobs-EA Ch. 13 L. 4",
+       "title": "Solving Quadratic Equations by Factoring",
+       "pdfPage": 637
+      },
+      {
+       "cite": "Jacobs-EA Ch. 13 L. 9",
+       "title": "Solving Higher-Degree Equations",
+       "pdfPage": 669
+      }
+     ]
+    },
+    {
+     "id": "A1.12.3",
+     "title": "Solving Quadratic Equations by Using Square Roots",
+     "summary": "Solve ax² + c = 0 and (x - h)² = k by isolating the square and taking ± square roots; exact radical and decimal answers.",
+     "prereqs": [
+      "A1.10.1",
+      "A1.12.1"
+     ],
+     "aliases": [
+      "square root property",
+      "extracting roots",
+      "taking square roots"
+     ],
+     "file": "algebra-1/12-solving-quadratic-equations/A1.12.3_solving-quadratic-equations-by-using-square.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S7 Nonlinear equations in one variable and systems of equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §10.1",
+       "title": "Solving Quadratic Equations by Factoring and Extracting Roots",
+       "pdfPage": 491
+      },
+      {
+       "cite": "Gelfand-Alg §49",
+       "title": "The Case p = 0. Square Roots",
+       "pdfPage": 101
+      },
+      {
+       "cite": "Holt-A1 §8-7",
+       "title": "Solving Quadratic Equations by Using Square Roots",
+       "pdfPage": 646
+      },
+      {
+       "cite": "Jacobs-EA Ch. 13 L. 5",
+       "title": "Solving Quadratic Equations by Taking Square Roots",
+       "pdfPage": 642
+      }
+     ]
+    },
+    {
+     "id": "A1.12.4",
+     "title": "Completing the Square",
+     "summary": "Make x² + bx a perfect-square trinomial, solve quadratic equations by completing the square (incl. a ≠ 1), and rewrite a quadratic in vertex form.",
+     "prereqs": [
+      "A1.12.3",
+      "A1.9.5",
+      "A1.11.4"
+     ],
+     "aliases": [
+      "perfect-square trinomial",
+      "(b/2)²"
+     ],
+     "file": "algebra-1/12-solving-quadratic-equations/A1.12.4_completing-the-square.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S7 Nonlinear equations in one variable and systems of equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §10.2",
+       "title": "Solving Quadratic Equations by Completing the Square",
+       "pdfPage": 496
+      },
+      {
+       "cite": "Dolciani-AT2 §7-1",
+       "title": "Completing the Square",
+       "pdfPage": 325
+      },
+      {
+       "cite": "Gelfand-Alg §51",
+       "title": "The Equation x^2 + px + q = 0",
+       "pdfPage": 105
+      },
+      {
+       "cite": "Gelfand-FG Ch. 4",
+       "title": "The Quadratic Trinomial",
+       "pdfPage": 51
+      },
+      {
+       "cite": "Holt-A1 §8-8",
+       "title": "Completing the Square",
+       "pdfPage": 653
+      },
+      {
+       "cite": "Jacobs-EA Ch. 13 L. 6",
+       "title": "Completing the Square",
+       "pdfPage": 648
+      },
+      {
+       "cite": "Stewart-PC §1.5",
+       "title": "Equations",
+       "pdfPage": 76
+      }
+     ]
+    },
+    {
+     "id": "A1.12.5",
+     "title": "The Quadratic Formula",
+     "summary": "Solve any quadratic equation with x = (-b ± √(b² - 4ac))/(2a), simplifying radical answers, and choose an efficient solving method.",
+     "prereqs": [
+      "A1.12.4"
+     ],
+     "aliases": [
+      "quadratic formula"
+     ],
+     "file": "algebra-1/12-solving-quadratic-equations/A1.12.5_the-quadratic-formula.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S7 Nonlinear equations in one variable and systems of equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §10.3",
+       "title": "The Quadratic Formula",
+       "pdfPage": 501
+      },
+      {
+       "cite": "Blakely-ACA §10.6",
+       "title": "Applications of Quadratic Equations",
+       "pdfPage": 522
+      },
+      {
+       "cite": "Blitzer-PC §P.7",
+       "title": "Equations",
+       "pdfPage": 113
+      },
+      {
+       "cite": "Dolciani-AT2 §7-2",
+       "title": "The Quadratic Formula",
+       "pdfPage": 329
+      },
+      {
+       "cite": "Foerster-AT §5-3",
+       "title": "x-Intercepts, and the Quadratic Formula",
+       "pdfPage": 199
+      },
+      {
+       "cite": "Gelfand-Alg §51",
+       "title": "The Equation x^2 + px + q = 0",
+       "pdfPage": 105
+      },
+      {
+       "cite": "Gelfand-Alg §54",
+       "title": "A Formula for ax^2 + bx + c = 0 (Where a ≠ 0)",
+       "pdfPage": 112
+      },
+      {
+       "cite": "Gelfand-Alg §55",
+       "title": "One More Formula Concerning Quadratic Equations",
+       "pdfPage": 113
+      },
+      {
+       "cite": "Holt-A1 §8-9",
+       "title": "The Quadratic Formula and the Discriminant",
+       "pdfPage": 660
+      },
+      {
+       "cite": "Jacobs-EA Ch. 13 L. 7",
+       "title": "The Quadratic Formula",
+       "pdfPage": 655
+      },
+      {
+       "cite": "Larson-PWL §C.3",
+       "title": "Solving Equations Algebraically and Graphically",
+       "pdfPage": 195
+      },
+      {
+       "cite": "Stewart-PC §1.5",
+       "title": "Equations",
+       "pdfPage": 76
+      }
+     ]
+    },
+    {
+     "id": "A1.12.6",
+     "title": "The Discriminant",
+     "summary": "Use b² - 4ac to tell whether a quadratic equation has two, one or no real solutions and how many x-intercepts its graph has.",
+     "prereqs": [
+      "A1.12.5"
+     ],
+     "aliases": [
+      "discriminant",
+      "b² - 4ac",
+      "number of real solutions"
+     ],
+     "file": "algebra-1/12-solving-quadratic-equations/A1.12.6_the-discriminant.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S7 Nonlinear equations in one variable and systems of equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §10.3",
+       "title": "The Quadratic Formula",
+       "pdfPage": 501
+      },
+      {
+       "cite": "Dolciani-AT2 §7-3",
+       "title": "The Discriminant",
+       "pdfPage": 335
+      },
+      {
+       "cite": "Foerster-AT §5-3",
+       "title": "x-Intercepts, and the Quadratic Formula",
+       "pdfPage": 199
+      },
+      {
+       "cite": "Gelfand-Alg §56",
+       "title": "A Quadratic Equation Becomes Linear",
+       "pdfPage": 113
+      },
+      {
+       "cite": "Holt-A1 §8-9",
+       "title": "The Quadratic Formula and the Discriminant",
+       "pdfPage": 660
+      },
+      {
+       "cite": "Jacobs-EA Ch. 13 L. 8",
+       "title": "The Discriminant",
+       "pdfPage": 661
+      }
+     ]
+    },
+    {
+     "id": "A2.3.6",
+     "title": "Writing Quadratic Equations from Their Roots",
+     "summary": "Sum and product of the roots (−b/a and c/a); write a quadratic with given real or complex roots; check roots without solving.",
+     "prereqs": [
+      "A2.3.5"
+     ],
+     "aliases": [
+      "sum and product of roots",
+      "Vieta's theorem",
+      "quadratic equations from their solutions",
+      "complex number factors"
+     ],
+     "file": "algebra-2/03-quadratic-functions-and-complex-numbers/A2.3.6_writing-quadratic-equations-from-their-roots.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S7 Nonlinear equations in one variable and systems of equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Dolciani-AT2 §7-7",
+       "title": "Writing Quadratic Equations and Functions",
+       "pdfPage": 356
+      },
+      {
+       "cite": "Foerster-AT §10-3",
+       "title": "Quadratic Equations from Their Solutions — Complex Number Factors",
+       "pdfPage": 541
+      },
+      {
+       "cite": "Gelfand-Alg §52",
+       "title": "Vieta's Theorem",
+       "pdfPage": 107
+      }
+     ]
+    },
+    {
+     "id": "A1.10.4",
+     "title": "Solving Radical Equations",
+     "summary": "Solve square-root equations that become linear after isolating the radical and squaring both sides, and check for extraneous solutions.",
+     "prereqs": [
+      "A1.10.3",
+      "A1.2.2"
+     ],
+     "aliases": [
+      "square root equations",
+      "extraneous solutions"
+     ],
+     "file": "algebra-1/10-radical-expressions/A1.10.4_solving-radical-equations.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S7 Nonlinear equations in one variable and systems of equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §8.7",
+       "title": "Solving Radical Equations",
+       "pdfPage": 338
+      },
+      {
+       "cite": "Blakely-ACA §R.6",
+       "title": "Radical Expressions and Equations",
+       "pdfPage": 383
+      },
+      {
+       "cite": "Dolciani-AT2 §6-5",
+       "title": "Equations Containing Radicals",
+       "pdfPage": 295
+      },
+      {
+       "cite": "Foerster-AT §8-4",
+       "title": "Radical Equations",
+       "pdfPage": 443
+      },
+      {
+       "cite": "Jacobs-EA Ch. 12 L. 7",
+       "title": "Radical Equations",
+       "pdfPage": 609
+      }
+     ]
+    },
+    {
+     "id": "A1.14.6",
+     "title": "Solving Rational Equations",
+     "summary": "Solve rational equations by multiplying by the LCD and checking for extraneous solutions; work and rate word problems.",
+     "prereqs": [
+      "A1.14.4",
+      "A1.12.2",
+      "A1.2.6"
+     ],
+     "aliases": [
+      "fractional equations",
+      "equations containing fractions",
+      "work problems",
+      "extraneous solutions"
+     ],
+     "file": "algebra-1/14-rational-expressions-and-equations/A1.14.6_solving-rational-equations.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S7 Nonlinear equations in one variable and systems of equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §5.6",
+       "title": "Rational Equations",
+       "pdfPage": 192
+      },
+      {
+       "cite": "Blakely-ACA §5.8",
+       "title": "Applications of Rational Expressions",
+       "pdfPage": 205
+      },
+      {
+       "cite": "Blakely-ACA §R.5",
+       "title": "Rational Expressions and Equations",
+       "pdfPage": 374
+      },
+      {
+       "cite": "Dolciani-AT2 §5-9",
+       "title": "Fractional Equations",
+       "pdfPage": 265
+      },
+      {
+       "cite": "Foerster-AT §7-10",
+       "title": "Fractional Equations and Extraneous Solutions",
+       "pdfPage": 396
+      },
+      {
+       "cite": "Jacobs-EA Ch. 15 L. 2",
+       "title": "Equations Containing Fractions",
+       "pdfPage": 729
+      },
+      {
+       "cite": "Jacobs-EA Ch. 15 L. 3",
+       "title": "More on Fractional Equations",
+       "pdfPage": 734
+      },
+      {
+       "cite": "Jacobs-EA Ch. 15 L. 5",
+       "title": "More on Solving Formulas",
+       "pdfPage": 746
+      }
+     ]
+    },
+    {
+     "id": "A1.2.5",
+     "title": "Solving Absolute-Value Equations",
+     "summary": "Isolate the absolute value, then solve |ax + b| = c as two cases; recognize equations with one or no solution.",
+     "prereqs": [
+      "A1.2.1",
+      "PA.7.1"
+     ],
+     "aliases": [
+      "absolute value equations",
+      "two cases"
+     ],
+     "file": "algebra-1/02-solving-linear-equations/A1.2.5_solving-absolute-value-equations.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S7 Nonlinear equations in one variable and systems of equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §2.5",
+       "title": "Absolute Value Equations and Inequalities",
+       "pdfPage": 75
+      },
+      {
+       "cite": "Blakely-ACA §R.3",
+       "title": "Absolute Values",
+       "pdfPage": 361
+      },
+      {
+       "cite": "Dolciani-AT2 §2-4",
+       "title": "Absolute Value in Open Sentences",
+       "pdfPage": 91
+      },
+      {
+       "cite": "Dolciani-AT2 §2-5",
+       "title": "Solving Absolute Value Sentences Graphically",
+       "pdfPage": 94
+      },
+      {
+       "cite": "Holt-A1 §1-7",
+       "title": "Solving Absolute-Value Equations",
+       "pdfPage": 132
+      },
+      {
+       "cite": "Jacobs-EA Ch. 16 L. 4",
+       "title": "Absolute Value and Inequalities",
+       "pdfPage": 779
+      }
+     ]
+    },
+    {
+     "id": "A1.12.7",
+     "title": "Nonlinear Systems",
+     "summary": "Solve a system of one linear and one quadratic equation by graphing, substitution or elimination; it has 0, 1 or 2 solutions.",
+     "prereqs": [
+      "A1.12.5",
+      "A1.6.2"
+     ],
+     "aliases": [
+      "linear-quadratic systems",
+      "systems with parabolas"
+     ],
+     "file": "algebra-1/12-solving-quadratic-equations/A1.12.7_nonlinear-systems.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S7 Nonlinear equations in one variable and systems of equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §7.4",
+       "title": "Systems of Nonlinear Equations in Two Variables",
+       "pdfPage": 868
+      },
+      {
+       "cite": "Holt-A1 §8-10",
+       "title": "Nonlinear Systems",
+       "pdfPage": 668
+      },
+      {
+       "cite": "Stewart-PC §9.8",
+       "title": "Systems of Nonlinear Equations",
+       "pdfPage": 766
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Two-Variable Data: Models and Scatterplots",
+   "note": "PSDA: pick a linear, quadratic or exponential model for a scatterplot, interpret its slope or growth rate, predict, and compute residuals.",
+   "folder": "sat-math/13-two-variable-data-models-and",
+   "topics": [
+    {
+     "id": "A1.4.5",
+     "title": "Scatter Plots and Trend Lines",
+     "summary": "Make scatter plots, describe positive, negative or no correlation, and sketch a trend line by eye to make predictions; equations of fit come in Linear Functions.",
+     "prereqs": [
+      "A1.4.4"
+     ],
+     "aliases": [
+      "correlation",
+      "trend line",
+      "line of fit",
+      "interpolation and extrapolation"
+     ],
+     "file": "algebra-1/04-relations-and-functions/A1.4.5_scatter-plots-and-trend-lines.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S12 Two-variable data: models and scatterplots"
+     ],
+     "sections": [
+      {
+       "cite": "Holt-A1 §3-5",
+       "title": "Scatter Plots and Trend Lines",
+       "pdfPage": 274
+      },
+      {
+       "cite": "Larson-PWL §1.7",
+       "title": "Linear Models and Scatter Plots",
+       "pdfPage": 27
+      }
+     ]
+    },
+    {
+     "id": "A1.5.8",
+     "title": "Line of Best Fit",
+     "summary": "Fit a line with residuals or linear regression, judge the fit with the correlation coefficient r, predict, and tell correlation from causation.",
+     "prereqs": [
+      "A1.5.7",
+      "A1.4.5"
+     ],
+     "aliases": [
+      "linear regression",
+      "correlation coefficient",
+      "residuals",
+      "least-squares line"
+     ],
+     "file": "algebra-1/05-linear-functions/A1.5.8_line-of-best-fit.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S12 Two-variable data: models and scatterplots"
+     ],
+     "sections": [
+      {
+       "cite": "Dolciani-AT2 §15-4",
+       "title": "Correlation",
+       "pdfPage": 742
+      },
+      {
+       "cite": "Foerster-AT §3-5",
+       "title": "Linear Functions as Mathematical Models",
+       "pdfPage": 111
+      },
+      {
+       "cite": "Holt-A1 §4-8",
+       "title": "Line of Best Fit",
+       "pdfPage": 363
+      },
+      {
+       "cite": "Larson-PWL §1.7",
+       "title": "Linear Models and Scatter Plots",
+       "pdfPage": 27
+      }
+     ]
+    },
+    {
+     "id": "A1.13.4",
+     "title": "Linear, Quadratic, and Exponential Models",
+     "summary": "Decide whether data fit a linear, quadratic or exponential model from differences, ratios and graphs, then write the model and predict.",
+     "prereqs": [
+      "A1.13.3",
+      "A1.11.1",
+      "A1.5.8"
+     ],
+     "aliases": [
+      "choosing a model",
+      "regression",
+      "exponential regression"
+     ],
+     "file": "algebra-1/13-exponential-functions/A1.13.4_linear-quadratic-and-exponential-models.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S12 Two-variable data: models and scatterplots"
+     ],
+     "sections": [
+      {
+       "cite": "Holt-A1 §9-4",
+       "title": "Linear, Quadratic, and Exponential Models",
+       "pdfPage": 727
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Lines, Angles, and Triangles",
+   "note": "Geometry: angle relationships with parallel lines and transversals, triangle angle sums, isosceles triangles, congruence and similarity.",
+   "folder": "sat-math/14-lines-angles-and-triangles",
+   "topics": [
+    {
+     "id": "GE.1.6",
+     "title": "Angle Pair Relationships",
+     "summary": "Identify adjacent, complementary and supplementary angles, linear pairs and vertical angles; solve for unknown measures. Proving the angle-pair theorems comes in GE.2.8.",
+     "prereqs": [
+      "GE.1.5"
+     ],
+     "aliases": [
+      "complementary angles",
+      "supplementary angles",
+      "vertical angles",
+      "linear pair"
+     ],
+     "file": "geometry/01-foundations-of-geometry/GE.1.6_angle-pair-relationships.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 3 L. 5",
+       "title": "Complementary and Supplementary Angles",
+       "pdfPage": 127
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 3 L. 6",
+       "title": "Linear Pairs and Vertical Angles",
+       "pdfPage": 132
+      }
+     ]
+    },
+    {
+     "id": "GE.5.3",
+     "title": "The Parallel Postulate and Angles of Parallel Lines",
+     "summary": "Parallel Postulate (one parallel through an outside point); parallel lines make corresponding and alternate interior angles equal, same-side interior supplementary; solve for x.",
+     "prereqs": [
+      "GE.5.2"
+     ],
+     "aliases": [
+      "The Parallel Postulate",
+      "Parallel Lines and Angles",
+      "Playfair's axiom",
+      "Corresponding Angles Postulate"
+     ],
+     "file": "geometry/05-parallel-and-perpendicular-lines/GE.5.3_the-parallel-postulate-and-angles-of-parallel.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 6 L. 3",
+       "title": "The Parallel Postulate",
+       "pdfPage": 247
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 6 L. 4",
+       "title": "Parallel Lines and Angles",
+       "pdfPage": 252
+      }
+     ]
+    },
+    {
+     "id": "GE.5.4",
+     "title": "The Triangle Angle Sum Theorem",
+     "summary": "The angles of a triangle sum to 180°; an exterior angle equals the sum of the remote interior angles; corollaries (third angles, acute angles of a right triangle).",
+     "prereqs": [
+      "GE.5.3"
+     ],
+     "aliases": [
+      "The Angles of a Triangle",
+      "Triangle Sum Theorem",
+      "Exterior Angle Theorem"
+     ],
+     "file": "geometry/05-parallel-and-perpendicular-lines/GE.5.4_the-triangle-angle-sum-theorem.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 6 L. 5",
+       "title": "The Angles of a Triangle",
+       "pdfPage": 258
+      }
+     ]
+    },
+    {
+     "id": "GE.6.1",
+     "title": "Polygon Angle Sums",
+     "summary": "Interior angle sum (n − 2)·180°, quadrilaterals 360°; each angle of a regular polygon; exterior angle sum 360°; find the number of sides from an angle.",
+     "prereqs": [
+      "GE.5.4",
+      "GE.1.7"
+     ],
+     "aliases": [
+      "Polygon Angle-Sum Theorem",
+      "interior angles of a polygon",
+      "exterior angles of a polygon",
+      "Quadrilaterals"
+     ],
+     "file": "geometry/06-polygons-and-quadrilaterals/GE.6.1_polygon-angle-sums.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 7 L. 1",
+       "title": "Quadrilaterals",
+       "pdfPage": 280
+      }
+     ]
+    },
+    {
+     "id": "GE.3.4",
+     "title": "Isosceles and Equilateral Triangles",
+     "summary": "Isosceles Triangle Theorem and its converse; equilateral ⇔ equiangular; find sides and angles of isosceles triangles; use these facts in proofs.",
+     "prereqs": [
+      "GE.3.3"
+     ],
+     "aliases": [
+      "Isosceles Triangle Theorem",
+      "base angles theorem",
+      "equilateral triangle"
+     ],
+     "file": "geometry/03-congruent-triangles/GE.3.4_isosceles-and-equilateral-triangles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 4 L. 5",
+       "title": "Isosceles and Equilateral Triangles",
+       "pdfPage": 179
+      }
+     ]
+    },
+    {
+     "id": "GE.3.2",
+     "title": "SAS and ASA Congruence",
+     "summary": "SAS and ASA congruence postulates; decide whether given information proves two triangles congruent; why SSA and AAA do not work.",
+     "prereqs": [
+      "GE.3.1"
+     ],
+     "aliases": [
+      "SAS Postulate",
+      "ASA Postulate",
+      "triangle congruence postulates"
+     ],
+     "file": "geometry/03-congruent-triangles/GE.3.2_sas-and-asa-congruence.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 4 L. 3",
+       "title": "ASA and SAS Congruence",
+       "pdfPage": 168
+      }
+     ]
+    },
+    {
+     "id": "GE.8.2",
+     "title": "Area of Triangles",
+     "summary": "A = ½bh using any side as base, including altitudes outside obtuse triangles; area of right triangles; Heron's formula as an extension.",
+     "prereqs": [
+      "GE.8.1"
+     ],
+     "aliases": [
+      "Triangles",
+      "area of a triangle",
+      "Heron's formula"
+     ],
+     "file": "geometry/08-area/GE.8.2_area-of-triangles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 9 L. 3",
+       "title": "Triangles",
+       "pdfPage": 373
+      }
+     ]
+    },
+    {
+     "id": "GE.9.1",
+     "title": "Ratios, Proportions, and Similar Polygons",
+     "summary": "Properties of proportions (means–extremes, extended ratios); similar polygons have equal angles and proportional sides; scale factor; find missing sides.",
+     "prereqs": [
+      "GE.3.1",
+      "A1.2.6"
+     ],
+     "aliases": [
+      "Ratio and Proportion",
+      "Similar Figures",
+      "scale factor",
+      "similar polygons"
+     ],
+     "file": "geometry/09-similarity/GE.9.1_ratios-proportions-and-similar-polygons.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 10 L. 1",
+       "title": "Ratio and Proportion",
+       "pdfPage": 400
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 10 L. 2",
+       "title": "Similar Figures",
+       "pdfPage": 407
+      }
+     ]
+    },
+    {
+     "id": "GE.9.2",
+     "title": "The Side-Splitter Theorem",
+     "summary": "Triangle Proportionality (Side-Splitter) Theorem and converse; parallel lines cut transversals proportionally; the Triangle Angle Bisector Theorem.",
+     "prereqs": [
+      "GE.9.1",
+      "GE.8.2"
+     ],
+     "aliases": [
+      "Triangle Proportionality Theorem",
+      "Triangle Angle Bisector Theorem",
+      "proportional segments"
+     ],
+     "file": "geometry/09-similarity/GE.9.2_the-side-splitter-theorem.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 10 L. 3",
+       "title": "The Side-Splitter Theorem",
+       "pdfPage": 414
+      }
+     ]
+    },
+    {
+     "id": "GE.9.3",
+     "title": "AA Similarity",
+     "summary": "AA Similarity Theorem; prove triangles similar and find lengths; indirect measurement with shadows and mirrors.",
+     "prereqs": [
+      "GE.9.2",
+      "GE.5.4"
+     ],
+     "aliases": [
+      "The AA Similarity Theorem",
+      "Angle-Angle Similarity",
+      "indirect measurement"
+     ],
+     "file": "geometry/09-similarity/GE.9.3_aa-similarity.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 10 L. 4",
+       "title": "The AA Similarity Theorem",
+       "pdfPage": 421
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Right Triangles and Trigonometry",
+   "note": "Geometry & Trig: Pythagorean theorem, special right triangles, SOH CAH TOA, sin x = cos(90° − x), and distances in the coordinate plane.",
+   "folder": "sat-math/15-right-triangles-and-trigonometry",
+   "topics": [
+    {
+     "id": "PA.14.1",
+     "title": "The Pythagorean Theorem",
+     "summary": "Identify legs and hypotenuse and use a² + b² = c² to find a missing side of a right triangle; Pythagorean triples. The converse is GE.",
+     "prereqs": [
+      "PA.10.2",
+      "PA.11.2"
+     ],
+     "aliases": [
+      "a² + b² = c²",
+      "hypotenuse",
+      "Pythagorean triples",
+      "right triangles"
+     ],
+     "file": "pre-algebra/14-the-pythagorean-theorem-and/PA.14.1_the-pythagorean-theorem.txt",
+     "owner": "pre-algebra",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S18 Right triangles and trigonometry"
+     ],
+     "sections": []
+    },
+    {
+     "id": "GE.10.2",
+     "title": "The Converse of the Pythagorean Theorem",
+     "summary": "Converse of the Pythagorean theorem; classify a triangle as acute, right or obtuse from its sides; Pythagorean triples and their multiples.",
+     "prereqs": [
+      "GE.8.4",
+      "GE.4.3"
+     ],
+     "aliases": [
+      "The Pythagorean Theorem Revisited",
+      "Pythagorean triples",
+      "classifying triangles by sides"
+     ],
+     "file": "geometry/10-right-triangles-and-trigonometry/GE.10.2_the-converse-of-the-pythagorean-theorem.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S18 Right triangles and trigonometry"
+     ],
+     "sections": [
+      {
+       "cite": "Gelfand-Trig Ch. 0 §3",
+       "title": "The Pythagorean theorem",
+       "pdfPage": 15
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 11 L. 2",
+       "title": "The Pythagorean Theorem Revisited",
+       "pdfPage": 456
+      }
+     ]
+    },
+    {
+     "id": "GE.10.3",
+     "title": "Special Right Triangles",
+     "summary": "45°-45°-90° and 30°-60°-90° triangles: side ratios 1 : 1 : √2 and 1 : √3 : 2; find missing sides exactly.",
+     "prereqs": [
+      "GE.8.4",
+      "GE.3.4"
+     ],
+     "aliases": [
+      "Isosceles and 30°-60° Right Triangles",
+      "45-45-90 triangle",
+      "30-60-90 triangle"
+     ],
+     "file": "geometry/10-right-triangles-and-trigonometry/GE.10.3_special-right-triangles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S18 Right triangles and trigonometry"
+     ],
+     "sections": [
+      {
+       "cite": "Gelfand-Trig Ch. 0 §4",
+       "title": "Our best friends (among right triangles)",
+       "pdfPage": 17
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 0 §5",
+       "title": "Our next best friends (among right triangles)",
+       "pdfPage": 18
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §7",
+       "title": "Our next best friends (and the sine ratio)",
+       "pdfPage": 38
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 11 L. 3",
+       "title": "Isosceles and 30°-60° Right Triangles",
+       "pdfPage": 463
+      },
+      {
+       "cite": "Stewart-PC §6.2",
+       "title": "Trigonometry of Right Triangles",
+       "pdfPage": 527
+      }
+     ]
+    },
+    {
+     "id": "GE.1.4",
+     "title": "The Distance Formula",
+     "summary": "Distance between two points from the Pythagorean theorem: d = √((x₂ − x₁)² + (y₂ − y₁)²); lengths and perimeters of figures in the coordinate plane.",
+     "prereqs": [
+      "GE.1.3",
+      "PA.14.1"
+     ],
+     "aliases": [
+      "Coordinates and Distance",
+      "distance between two points"
+     ],
+     "file": "geometry/01-foundations-of-geometry/GE.1.4_the-distance-formula.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S18 Right triangles and trigonometry"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §12.1",
+       "title": "The Distance and Midpoint Formulas",
+       "pdfPage": 590
+      },
+      {
+       "cite": "Blitzer-PC §1.9",
+       "title": "Distance and Midpoint Formulas; Circles",
+       "pdfPage": 298
+      },
+      {
+       "cite": "Dolciani-AT2 §9-1",
+       "title": "Distance and Midpoint Formulas",
+       "pdfPage": 419
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 4 L. 1",
+       "title": "Coordinates and Distance",
+       "pdfPage": 154
+      },
+      {
+       "cite": "Larson-PWL §C.1",
+       "title": "The Cartesian Plane",
+       "pdfPage": 187
+      },
+      {
+       "cite": "Stewart-PC §1.9",
+       "title": "The Coordinate Plane; Graphs of Equations; Circles",
+       "pdfPage": 123
+      }
+     ]
+    },
+    {
+     "id": "GE.10.4",
+     "title": "The Tangent Ratio",
+     "summary": "tan A = opposite/adjacent; why the ratio depends only on the angle (similarity); find sides with tan; slope as the tangent of a line's angle of inclination.",
+     "prereqs": [
+      "GE.9.3",
+      "A1.5.9"
+     ],
+     "aliases": [
+      "The Tangent Ratio",
+      "tangent",
+      "angle of inclination",
+      "Slope"
+     ],
+     "file": "geometry/10-right-triangles-and-trigonometry/GE.10.4_the-tangent-ratio.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S18 Right triangles and trigonometry"
+     ],
+     "sections": [
+      {
+       "cite": "Gelfand-Trig Ch. 0 §1",
+       "title": "What is new about trigonometry?",
+       "pdfPage": 9
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §11",
+       "title": "More names for ratios",
+       "pdfPage": 43
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 11 L. 4",
+       "title": "The Tangent Ratio",
+       "pdfPage": 470
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 11 L. 6",
+       "title": "Slope",
+       "pdfPage": 483
+      }
+     ]
+    },
+    {
+     "id": "GE.10.5",
+     "title": "The Sine and Cosine Ratios",
+     "summary": "Sine and cosine as ratios to the hypotenuse; SOH CAH TOA; sin θ = cos(90° − θ); sin²θ + cos²θ = 1; find sides with sin and cos.",
+     "prereqs": [
+      "GE.10.4"
+     ],
+     "aliases": [
+      "The Sine and Cosine Ratios",
+      "SOH CAH TOA",
+      "trigonometric ratios"
+     ],
+     "file": "geometry/10-right-triangles-and-trigonometry/GE.10.5_the-sine-and-cosine-ratios.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S18 Right triangles and trigonometry"
+     ],
+     "sections": [
+      {
+       "cite": "Gelfand-Trig Ch. 0 §6",
+       "title": "Some standard notation",
+       "pdfPage": 20
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §1",
+       "title": "Definition of sin α",
+       "pdfPage": 29
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §2",
+       "title": "Find the hidden sine",
+       "pdfPage": 32
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §3",
+       "title": "The cosine ratio",
+       "pdfPage": 34
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §4",
+       "title": "A relation between the sine and the cosine",
+       "pdfPage": 36
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §5",
+       "title": "A bit of notation",
+       "pdfPage": 36
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §6",
+       "title": "Another relation between the sine and the cosine",
+       "pdfPage": 37
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §7",
+       "title": "Our next best friends (and the sine ratio)",
+       "pdfPage": 38
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §8",
+       "title": "What is the value of sin 90°?",
+       "pdfPage": 40
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §9",
+       "title": "An exploration: How large can the sum be?",
+       "pdfPage": 41
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §10",
+       "title": "More exploration: How large can the product be?",
+       "pdfPage": 42
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §7",
+       "title": "Some inequalities",
+       "pdfPage": 58
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §12",
+       "title": "Another approach to the sine ratio",
+       "pdfPage": 64
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 11 L. 5",
+       "title": "The Sine and Cosine Ratios",
+       "pdfPage": 476
+      }
+     ]
+    },
+    {
+     "id": "GE.10.6",
+     "title": "Solving Right Triangles",
+     "summary": "Inverse ratios (sin⁻¹, cos⁻¹, tan⁻¹) to find acute angles; find all sides and angles of a right triangle; angles of elevation and depression.",
+     "prereqs": [
+      "GE.10.5",
+      "GE.10.3"
+     ],
+     "aliases": [
+      "angle of elevation",
+      "angle of depression",
+      "inverse trigonometric ratios"
+     ],
+     "file": "geometry/10-right-triangles-and-trigonometry/GE.10.6_solving-right-triangles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S18 Right triangles and trigonometry"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.3",
+       "title": "Right Triangle Trigonometry",
+       "pdfPage": 575
+      },
+      {
+       "cite": "Dolciani-AT2 §12-5",
+       "title": "Solving Right Triangles",
+       "pdfPage": 592
+      },
+      {
+       "cite": "Foerster-AT §15-1",
+       "title": "Right Triangle Problems",
+       "pdfPage": 881
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 0 §2",
+       "title": "Right triangles",
+       "pdfPage": 14
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §8",
+       "title": "Calculators and tables",
+       "pdfPage": 59
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §9",
+       "title": "Getting the degree measure of an angle from its sine",
+       "pdfPage": 60
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §10",
+       "title": "Solving right triangles",
+       "pdfPage": 62
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §11",
+       "title": "Shadows",
+       "pdfPage": 63
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 11 L. 5",
+       "title": "The Sine and Cosine Ratios",
+       "pdfPage": 476
+      },
+      {
+       "cite": "Larson-PWL §4.3",
+       "title": "Right Triangle Trigonometry",
+       "pdfPage": 69
+      },
+      {
+       "cite": "Larson-PWL §4.8",
+       "title": "Applications and Models",
+       "pdfPage": 85
+      },
+      {
+       "cite": "Stewart-PC §6.2",
+       "title": "Trigonometry of Right Triangles",
+       "pdfPage": 527
+      },
+      {
+       "cite": "Stewart-PC §6.4",
+       "title": "Inverse Trigonometric Functions and Right Triangles",
+       "pdfPage": 547
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Circles",
+   "note": "Geometry & Trig: arcs, central and inscribed angles, tangents, arc length, sector area, radians and the unit circle, and circle equations.",
+   "folder": "sat-math/16-circles",
+   "topics": [
+    {
+     "id": "GE.11.1",
+     "title": "Circles, Radii, and Chords",
+     "summary": "Circle vocabulary (center, radius, diameter, chord, secant); the perpendicular from the center to a chord bisects it; equal chords are equidistant from the center.",
+     "prereqs": [
+      "GE.5.1",
+      "GE.5.5"
+     ],
+     "aliases": [
+      "Circles, Radii, and Chords",
+      "parts of a circle",
+      "chord properties"
+     ],
+     "file": "geometry/11-circles/GE.11.1_circles-radii-and-chords.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 12 L. 1",
+       "title": "Circles, Radii, and Chords",
+       "pdfPage": 506
+      }
+     ]
+    },
+    {
+     "id": "GE.11.2",
+     "title": "Tangents",
+     "summary": "A tangent is perpendicular to the radius at the point of tangency, and conversely; tangent segments from an outside point are equal; common tangents.",
+     "prereqs": [
+      "GE.11.1",
+      "GE.8.4"
+     ],
+     "aliases": [
+      "Tangents",
+      "tangent line",
+      "tangent segments"
+     ],
+     "file": "geometry/11-circles/GE.11.2_tangents.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 12 L. 2",
+       "title": "Tangents",
+       "pdfPage": 513
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 12 L. 6",
+       "title": "Tangent Segments and Intersecting Chords",
+       "pdfPage": 538
+      }
+     ]
+    },
+    {
+     "id": "GE.11.3",
+     "title": "Central Angles and Arcs",
+     "summary": "Central angles; minor arcs, major arcs and semicircles and their measures; Arc Addition; equal central angles, chords and arcs go together.",
+     "prereqs": [
+      "GE.11.1"
+     ],
+     "aliases": [
+      "Central Angles and Arcs",
+      "arc measure",
+      "Arc Addition Postulate"
+     ],
+     "file": "geometry/11-circles/GE.11.3_central-angles-and-arcs.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 12 L. 3",
+       "title": "Central Angles and Arcs",
+       "pdfPage": 519
+      }
+     ]
+    },
+    {
+     "id": "GE.11.4",
+     "title": "Inscribed Angles",
+     "summary": "An inscribed angle is half its intercepted arc; angles inscribed in the same arc are equal; an angle inscribed in a semicircle is right; the tangent–chord angle.",
+     "prereqs": [
+      "GE.11.3",
+      "GE.5.4"
+     ],
+     "aliases": [
+      "Inscribed Angles",
+      "Inscribed Angle Theorem",
+      "angle inscribed in a semicircle"
+     ],
+     "file": "geometry/11-circles/GE.11.4_inscribed-angles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Gelfand-Trig Ch. 2 §12",
+       "title": "Another approach to the sine ratio",
+       "pdfPage": 64
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 12 L. 4",
+       "title": "Inscribed Angles",
+       "pdfPage": 526
+      }
+     ]
+    },
+    {
+     "id": "GE.13.3",
+     "title": "Circumference and Arc Length",
+     "summary": "π as the limit of polygon perimeters; C = 2πr = πd; arc length as a fraction of the circumference; the radian as arc length ÷ radius. Radian conversions are Precalculus.",
+     "prereqs": [
+      "GE.13.2",
+      "GE.11.3"
+     ],
+     "aliases": [
+      "From Polygons to Pi",
+      "circumference",
+      "arc length",
+      "radian"
+     ],
+     "file": "geometry/13-regular-polygons-and-circle-measurement/GE.13.3_circumference-and-arc-length.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 14 L. 4",
+       "title": "From Polygons to Pi",
+       "pdfPage": 613
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 14 L. 6",
+       "title": "Sectors and Arcs",
+       "pdfPage": 627
+      }
+     ]
+    },
+    {
+     "id": "GE.13.4",
+     "title": "Areas of Circles and Sectors",
+     "summary": "A = πr²; area of a sector as a fraction of the circle; area of a segment of a circle; shaded regions and annuli.",
+     "prereqs": [
+      "GE.13.3"
+     ],
+     "aliases": [
+      "The Area of a Circle",
+      "Sectors and Arcs",
+      "sector area",
+      "segment of a circle"
+     ],
+     "file": "geometry/13-regular-polygons-and-circle-measurement/GE.13.4_areas-of-circles-and-sectors.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 14 L. 5",
+       "title": "The Area of a Circle",
+       "pdfPage": 620
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 14 L. 6",
+       "title": "Sectors and Arcs",
+       "pdfPage": 627
+      }
+     ]
+    },
+    {
+     "id": "PC.4.2",
+     "title": "Radian Measure, Arc Length, and Sector Area",
+     "summary": "Define radians; convert degrees ↔ radians; arc length s = rθ and sector area A = ½r²θ; linear and angular speed.",
+     "prereqs": [
+      "A2.12.1",
+      "GE.13.3"
+     ],
+     "aliases": [
+      "radians",
+      "arc length",
+      "sector area",
+      "angular speed",
+      "measurement of arcs and rotation"
+     ],
+     "file": "precalculus/04-trigonometric-functions/PC.4.2_radian-measure-arc-length-and-sector-area.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.2 Sine, Cosine, and Tangent",
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.1",
+       "title": "Angles and Radian Measure",
+       "pdfPage": 543
+      },
+      {
+       "cite": "Demana-Calc §1.6",
+       "title": "Trigonometric Functions",
+       "pdfPage": 72
+      },
+      {
+       "cite": "Dolciani-AT2 §13-1",
+       "title": "Radian Measure",
+       "pdfPage": 625
+      },
+      {
+       "cite": "Foerster-AT §13-2",
+       "title": "Measurement of Arcs and Rotation",
+       "pdfPage": 729
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 5 §1",
+       "title": "Radian measure for angles and rotations",
+       "pdfPage": 110
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 5 §2",
+       "title": "Radian measure and distance",
+       "pdfPage": 116
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 5 §3",
+       "title": "Interlude: How to explain radian measure to your brother and sister",
+       "pdfPage": 120
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 5 §4",
+       "title": "Radian measure and calculators",
+       "pdfPage": 121
+      },
+      {
+       "cite": "Larson-PWL §4.1",
+       "title": "Radian and Degree Measure",
+       "pdfPage": 61
+      },
+      {
+       "cite": "Stewart-PC §6.1",
+       "title": "Angle Measure",
+       "pdfPage": 517
+      }
+     ]
+    },
+    {
+     "id": "PC.4.3",
+     "title": "The Unit Circle",
+     "summary": "Define cosine and sine as the coordinates of the point at angle θ (radians) on the unit circle; exact values at multiples of π/6 and π/4; trig functions of real numbers.",
+     "prereqs": [
+      "PC.4.2",
+      "A2.12.3"
+     ],
+     "aliases": [
+      "unit circle",
+      "circular functions",
+      "trigonometric functions of real numbers",
+      "terminal point"
+     ],
+     "file": "precalculus/04-trigonometric-functions/PC.4.3_the-unit-circle.txt",
+     "owner": "precalculus",
+     "status": "written",
+     "ced": [
+      "AP Precalculus 3.3 Sine and Cosine Function Values",
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.2",
+       "title": "Trigonometric Functions: The Unit Circle",
+       "pdfPage": 560
+      },
+      {
+       "cite": "Dolciani-AT2 §13-2",
+       "title": "Circular Functions",
+       "pdfPage": 631
+      },
+      {
+       "cite": "Foerster-AT §13-3",
+       "title": "Definitions of Trigonometric and Circular Functions",
+       "pdfPage": 735
+      },
+      {
+       "cite": "Foerster-AT §13-4",
+       "title": "Approximate Values of Trigonometric and Circular Functions",
+       "pdfPage": 747
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 4 §3",
+       "title": "Trigonometric functions for all angles",
+       "pdfPage": 101
+      },
+      {
+       "cite": "Larson-PWL §4.2",
+       "title": "Trigonometric Functions: The Unit Circle",
+       "pdfPage": 65
+      },
+      {
+       "cite": "Stewart-PC §5.1",
+       "title": "The Unit Circle",
+       "pdfPage": 441
+      },
+      {
+       "cite": "Stewart-PC §5.2",
+       "title": "Trigonometric Functions of Real Numbers",
+       "pdfPage": 448
+      }
+     ]
+    },
+    {
+     "id": "GE.11.7",
+     "title": "Equations of Circles",
+     "summary": "(x − h)² + (y − k)² = r² from the distance formula; write an equation from center and radius; find center and radius, completing the square when needed.",
+     "prereqs": [
+      "GE.1.4",
+      "GE.11.1",
+      "A1.12.4"
+     ],
+     "aliases": [
+      "equation of a circle",
+      "standard form of a circle"
+     ],
+     "file": "geometry/11-circles/GE.11.7_equations-of-circles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §12.3",
+       "title": "The Circle",
+       "pdfPage": 599
+      },
+      {
+       "cite": "Blitzer-PC §1.9",
+       "title": "Distance and Midpoint Formulas; Circles",
+       "pdfPage": 298
+      },
+      {
+       "cite": "Dolciani-AT2 §9-2",
+       "title": "Circles",
+       "pdfPage": 425
+      },
+      {
+       "cite": "Foerster-AT §9-2",
+       "title": "Circles",
+       "pdfPage": 480
+      },
+      {
+       "cite": "Larson-PWL §9.1",
+       "title": "Circles and Parabolas",
+       "pdfPage": 149
+      },
+      {
+       "cite": "Larson-PWL §C.2",
+       "title": "Graphs of Equations",
+       "pdfPage": 191
+      },
+      {
+       "cite": "Stewart-PC §1.9",
+       "title": "The Coordinate Plane; Graphs of Equations; Circles",
+       "pdfPage": 123
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Area and Volume",
+   "note": "Geometry: areas, perimeters, surface areas and volumes (formulas given), composite figures, and how scaling lengths changes area and volume.",
+   "folder": "sat-math/17-area-and-volume",
+   "topics": [
+    {
+     "id": "GE.8.3",
+     "title": "Areas of Parallelograms, Trapezoids, and Kites",
+     "summary": "A = bh for parallelograms, ½h(b₁ + b₂) for trapezoids, ½d₁d₂ for rhombuses and kites; areas of composite figures by decomposing them.",
+     "prereqs": [
+      "GE.8.2",
+      "GE.6.5"
+     ],
+     "aliases": [
+      "Parallelograms and Trapezoids",
+      "area of a trapezoid",
+      "area of a rhombus",
+      "composite figures"
+     ],
+     "file": "geometry/08-area/GE.8.3_areas-of-parallelograms-trapezoids-and-kites.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 9 L. 4",
+       "title": "Parallelograms and Trapezoids",
+       "pdfPage": 380
+      }
+     ]
+    },
+    {
+     "id": "GE.15.2",
+     "title": "Prisms and Their Surface Area",
+     "summary": "Right and oblique prisms, parallelepipeds; rectangular solids and the diagonal √(l² + w² + h²); lateral and total surface area of prisms.",
+     "prereqs": [
+      "GE.15.1",
+      "GE.8.3",
+      "GE.8.4"
+     ],
+     "aliases": [
+      "Rectangular Solids",
+      "Prisms",
+      "lateral area",
+      "parallelepiped",
+      "space diagonal"
+     ],
+     "file": "geometry/15-geometric-solids/GE.15.2_prisms-and-their-surface-area.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 2",
+       "title": "Rectangular Solids",
+       "pdfPage": 650
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 3",
+       "title": "Prisms",
+       "pdfPage": 656
+      },
+      {
+       "cite": "Kiselev-II Ch. 2 Sec. 1",
+       "title": "Parallelepipeds and Pyramids",
+       "pdfPage": 34
+      }
+     ]
+    },
+    {
+     "id": "GE.15.3",
+     "title": "Volumes of Prisms and Cavalieri's Principle",
+     "summary": "Volume postulates; V = lwh and V = Bh for prisms; Cavalieri's principle for oblique prisms; cubic units and composite solids.",
+     "prereqs": [
+      "GE.15.2"
+     ],
+     "aliases": [
+      "The Volume of a Prism",
+      "Cavalieri's principle",
+      "Volumes of Prisms and Pyramids"
+     ],
+     "file": "geometry/15-geometric-solids/GE.15.3_volumes-of-prisms-and-cavalieri-s-principle.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 4",
+       "title": "The Volume of a Prism",
+       "pdfPage": 662
+      },
+      {
+       "cite": "Kiselev-II Ch. 2 Sec. 2",
+       "title": "Volumes of Prisms and Pyramids",
+       "pdfPage": 44
+      }
+     ]
+    },
+    {
+     "id": "GE.15.5",
+     "title": "Cylinders: Surface Area and Volume",
+     "summary": "Right and oblique cylinders; net of a cylinder; lateral area 2πrh and total surface area; V = πr²h.",
+     "prereqs": [
+      "GE.15.3",
+      "GE.13.4"
+     ],
+     "aliases": [
+      "Cylinders and Cones",
+      "cylinder volume",
+      "lateral area of a cylinder"
+     ],
+     "file": "geometry/15-geometric-solids/GE.15.5_cylinders-surface-area-and-volume.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 6",
+       "title": "Cylinders and Cones",
+       "pdfPage": 676
+      },
+      {
+       "cite": "Kiselev-II Ch. 3 Sec. 1",
+       "title": "Cylinders and Cones",
+       "pdfPage": 80
+      }
+     ]
+    },
+    {
+     "id": "GE.15.4",
+     "title": "Pyramids: Surface Area and Volume",
+     "summary": "Regular pyramids, slant height, lateral and total surface area; V = ⅓Bh; parallel cross sections of a pyramid; frustum of a pyramid.",
+     "prereqs": [
+      "GE.15.3",
+      "GE.8.4"
+     ],
+     "aliases": [
+      "Pyramids",
+      "Parallelepipeds and Pyramids",
+      "slant height",
+      "frustum"
+     ],
+     "file": "geometry/15-geometric-solids/GE.15.4_pyramids-surface-area-and-volume.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 5",
+       "title": "Pyramids",
+       "pdfPage": 669
+      },
+      {
+       "cite": "Kiselev-II Ch. 2 Sec. 1",
+       "title": "Parallelepipeds and Pyramids",
+       "pdfPage": 34
+      },
+      {
+       "cite": "Kiselev-II Ch. 2 Sec. 2",
+       "title": "Volumes of Prisms and Pyramids",
+       "pdfPage": 44
+      }
+     ]
+    },
+    {
+     "id": "GE.15.6",
+     "title": "Cones: Surface Area and Volume",
+     "summary": "Right circular cones and slant height; lateral area πrℓ and total surface area; V = ⅓πr²h; frustum of a cone.",
+     "prereqs": [
+      "GE.15.5",
+      "GE.15.4"
+     ],
+     "aliases": [
+      "Cylinders and Cones",
+      "cone volume",
+      "conical frustum"
+     ],
+     "file": "geometry/15-geometric-solids/GE.15.6_cones-surface-area-and-volume.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 6",
+       "title": "Cylinders and Cones",
+       "pdfPage": 676
+      },
+      {
+       "cite": "Kiselev-II Ch. 3 Sec. 1",
+       "title": "Cylinders and Cones",
+       "pdfPage": 80
+      }
+     ]
+    },
+    {
+     "id": "GE.15.7",
+     "title": "Spheres: Surface Area and Volume",
+     "summary": "Spheres and balls, great circles, cross sections, tangent planes; S = 4πr², V = (4/3)πr³; hemispheres and composite solids.",
+     "prereqs": [
+      "GE.15.6"
+     ],
+     "aliases": [
+      "Spheres",
+      "The Ball",
+      "great circle",
+      "hemisphere"
+     ],
+     "file": "geometry/15-geometric-solids/GE.15.7_spheres-surface-area-and-volume.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 7",
+       "title": "Spheres",
+       "pdfPage": 684
+      },
+      {
+       "cite": "Kiselev-II Ch. 3 Sec. 2",
+       "title": "The Ball",
+       "pdfPage": 93
+      }
+     ]
+    },
+    {
+     "id": "GE.9.6",
+     "title": "Perimeters and Areas of Similar Figures",
+     "summary": "Similar figures with scale factor k have perimeters in ratio k and areas in ratio k²; find an unknown area or scale factor. Volumes come in GE.15.9.",
+     "prereqs": [
+      "GE.9.1",
+      "GE.8.3"
+     ],
+     "aliases": [
+      "Perimeters and Areas of Similar Figures",
+      "area ratio"
+     ],
+     "file": "geometry/09-similarity/GE.9.6_perimeters-and-areas-of-similar-figures.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 10 L. 6",
+       "title": "Perimeters and Areas of Similar Figures",
+       "pdfPage": 436
+      }
+     ]
+    },
+    {
+     "id": "GE.15.9",
+     "title": "Similar Solids",
+     "summary": "Similar solids with scale factor k have surface areas in ratio k² and volumes in ratio k³; effect of changing one or all dimensions on surface area and volume.",
+     "prereqs": [
+      "GE.9.6",
+      "GE.15.7"
+     ],
+     "aliases": [
+      "Similar Solids",
+      "Similarity of Polyhedra",
+      "changing dimensions"
+     ],
+     "file": "geometry/15-geometric-solids/GE.15.9_similar-solids.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 8",
+       "title": "Similar Solids",
+       "pdfPage": 692
+      },
+      {
+       "cite": "Kiselev-II Ch. 2 Sec. 3",
+       "title": "Similarity of Polyhedra",
+       "pdfPage": 56
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Probability and Conditional Probability",
+   "note": "PSDA: probabilities from counts and two-way tables, P(A and B), P(A or B), and conditional probability within a row or column.",
+   "folder": "sat-math/18-probability-and-conditional-probability",
+   "topics": [
+    {
+     "id": "A1.15.5",
+     "title": "Experimental and Theoretical Probability",
+     "summary": "Compute experimental and theoretical probabilities, complements and odds; use probability to predict and judge fairness, incl. simulations.",
+     "prereqs": [
+      "PA.15.5",
+      "PA.15.6"
+     ],
+     "aliases": [
+      "odds",
+      "complement",
+      "equally likely outcomes",
+      "simulations"
+     ],
+     "file": "algebra-1/15-data-analysis-and-probability/A1.15.5_experimental-and-theoretical-probability.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S13 Probability and conditional probability"
+     ],
+     "sections": [
+      {
+       "cite": "Foerster-AT §12-1",
+       "title": "Introduction to Probability",
+       "pdfPage": 650
+      },
+      {
+       "cite": "Holt-A1 §10-5",
+       "title": "Experimental Probability",
+       "pdfPage": 805
+      },
+      {
+       "cite": "Holt-A1 §10-6",
+       "title": "Theoretical Probability",
+       "pdfPage": 812
+      }
+     ]
+    },
+    {
+     "id": "A1.15.6",
+     "title": "Independent and Dependent Events",
+     "summary": "Find P(A and B) for independent events and for dependent events (without replacement), using lists, tables and tree diagrams.",
+     "prereqs": [
+      "A1.15.5"
+     ],
+     "aliases": [
+      "compound events",
+      "without replacement",
+      "multiplication rule"
+     ],
+     "file": "algebra-1/15-data-analysis-and-probability/A1.15.6_independent-and-dependent-events.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S13 Probability and conditional probability"
+     ],
+     "sections": [
+      {
+       "cite": "Holt-A1 §10-7",
+       "title": "Independent and Dependent Events",
+       "pdfPage": 818
+      }
+     ]
+    },
+    {
+     "id": "A2.10.4",
+     "title": "Compound Events: Mutually Exclusive and Overlapping",
+     "summary": "Addition rule P(A or B) = P(A) + P(B) − P(A and B), mutually exclusive events, complements and Venn diagrams.",
+     "prereqs": [
+      "A2.10.3"
+     ],
+     "aliases": [
+      "addition rule",
+      "mutually exclusive events",
+      "complement of an event",
+      "properties of probability"
+     ],
+     "file": "algebra-2/10-counting-and-probability/A2.10.4_compound-events-mutually-exclusive-and.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S13 Probability and conditional probability"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §10.7",
+       "title": "Probability",
+       "pdfPage": 1131
+      },
+      {
+       "cite": "Dolciani-AT2 §15-10",
+       "title": "Mutually Exclusive and Independent Events",
+       "pdfPage": 772
+      },
+      {
+       "cite": "Foerster-AT §12-2",
+       "title": "Words Associated with Probability",
+       "pdfPage": 651
+      },
+      {
+       "cite": "Foerster-AT §12-6",
+       "title": "Properties of Probability",
+       "pdfPage": 679
+      },
+      {
+       "cite": "Larson-PWL §8.6",
+       "title": "Probability",
+       "pdfPage": 147
+      }
+     ]
+    },
+    {
+     "id": "A2.10.5",
+     "title": "Conditional Probability and Independence",
+     "summary": "P(B | A) from two-way tables, tree diagrams and the formula; the multiplication rule; test independence with P(B | A) = P(B).",
+     "prereqs": [
+      "A2.10.4",
+      "A1.15.6"
+     ],
+     "aliases": [
+      "conditional probability",
+      "two-way tables",
+      "independent events",
+      "dependent events",
+      "multiplication rule"
+     ],
+     "file": "algebra-2/10-counting-and-probability/A2.10.5_conditional-probability-and-independence.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S13 Probability and conditional probability"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §10.7",
+       "title": "Probability",
+       "pdfPage": 1131
+      },
+      {
+       "cite": "Dolciani-AT2 §15-10",
+       "title": "Mutually Exclusive and Independent Events",
+       "pdfPage": 772
+      },
+      {
+       "cite": "Foerster-AT §12-6",
+       "title": "Properties of Probability",
+       "pdfPage": 679
+      },
+      {
+       "cite": "Larson-PWL §8.6",
+       "title": "Probability",
+       "pdfPage": 147
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Inference and Evaluating Statistical Claims",
+   "note": "PSDA: estimate a population value from a random sample with margin of error, and judge which conclusions a study's design supports.",
+   "folder": "sat-math/19-inference-and-evaluating-statistical",
+   "topics": [
+    {
+     "id": "A2.11.3",
+     "title": "Sampling Methods and Study Design",
+     "summary": "Populations vs. samples; random, stratified, cluster, systematic and convenience samples; sources of bias; surveys, experiments and observational studies.",
+     "prereqs": [],
+     "aliases": [
+      "sampling methods",
+      "bias in surveys",
+      "experiments vs. observational studies",
+      "random sampling",
+      "study design"
+     ],
+     "file": "algebra-2/11-statistics/A2.11.3_sampling-methods-and-study-design.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S14 Inference from sample statistics and margin of error",
+      "SAT Math (digital SAT) S15 Evaluating statistical claims: observational studies and experiments"
+     ],
+     "sections": []
+    },
+    {
+     "id": "A2.11.4",
+     "title": "Making Inferences from Samples",
+     "summary": "Estimate population proportions and means from samples, margin of error ≈ 1/√n, and compare treatments in experiments using simulation.",
+     "prereqs": [
+      "A2.11.3",
+      "A2.11.2"
+     ],
+     "aliases": [
+      "margin of error",
+      "sample proportion",
+      "confidence interval",
+      "simulations"
+     ],
+     "file": "algebra-2/11-statistics/A2.11.4_making-inferences-from-samples.txt",
+     "owner": "algebra-2",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S14 Inference from sample statistics and margin of error",
+      "SAT Math (digital SAT) S15 Evaluating statistical claims: observational studies and experiments"
+     ],
+     "sections": []
+    },
+    {
+     "id": "SAT.19.3",
+     "title": "Evaluating Statistical Claims",
+     "summary": "What a study supports: random sampling lets results generalize to the population sampled; random assignment supports cause and effect; observational data show association only.",
+     "prereqs": [
+      "A2.11.3",
+      "A2.11.4"
+     ],
+     "aliases": [
+      "observational studies and experiments",
+      "random assignment",
+      "generalizing from a sample",
+      "correlation vs. causation"
+     ],
+     "file": "sat-math/19-inference-and-evaluating-statistical/SAT.19.3_evaluating-statistical-claims.txt",
+     "owner": "sat-math",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S14 Inference from sample statistics and margin of error",
+      "SAT Math (digital SAT) S15 Evaluating statistical claims: observational studies and experiments"
+     ],
+     "sections": []
+    }
+   ]
+  }
+ ]
+}

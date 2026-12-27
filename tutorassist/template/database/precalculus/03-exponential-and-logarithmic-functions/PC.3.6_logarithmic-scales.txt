@@ -1,0 +1,156 @@
+PC.3.6 — Logarithmic Scales
+Precalculus · Unit 3: Exponential and Logarithmic Functions · Stewart-PC §4.7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.3.6, map: precalculus, unit: 3, title: Logarithmic Scales, sources: Stewart-PC §4.7 (pp. 391–395; the pH scale; the Richter scale; the decibel scale; weights on a logarithmic scale), standards: AP Precalculus 2.14, prereqs: A2.6.5, next: PC.3.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+On a **logarithmic scale**, numbers are represented by their logarithms (Stewart): the number $v$ is placed at position $\log v$. It is used "when a physical quantity varies over a very large range", to give more manageable numbers.
+
+The **pH scale** measures acidity: $\text{pH} = -\log[\text{H}^+]$, where $[\text{H}^+]$ is the hydrogen ion concentration in moles per liter (M). A pH of $7$ is **neutral**, below $7$ **acidic**, above $7$ **basic**.
+
+The **Richter scale** gives the **magnitude** of an earthquake as $M = \log \frac{I}{S}$, where $I$ is its **intensity** (the amplitude of a seismograph reading taken $100$ km from the epicenter) and $S = 10^{-4}$ cm is the intensity of a "standard" earthquake.
+
+The **decibel scale** gives the **decibel level** of a sound as $B = 10\log \frac{I}{I_0}$ dB, where $I$ is its intensity in W/m² and $I_0 = 10^{-12}$ W/m² is the threshold of hearing.
+
+A **logarithmically scaled axis** has equally spaced marks at $1, 10, 100, 1000, \ldots$; each step of one mark is a factor of $10$ (one **cycle**).
+[/box]
+
+[box: Key idea]
+Each scale is a logarithm of a *ratio*, so the useful fact is the quotient property of logarithms: $\log \frac{u}{v} = \log u - \log v$.
+
+**Differences on the scale are ratios of the quantities.** For two earthquakes,
+  $$M_1 - M_2 = \log\frac{I_1}{S} - \log\frac{I_2}{S} = \log\frac{I_1}{I_2}, \qquad \text{so} \qquad \frac{I_1}{I_2} = 10^{\,M_1 - M_2}.$$
+
+The same reasoning gives the other two scales:
+  $$\frac{[\text{H}^+]_1}{[\text{H}^+]_2} = 10^{\,\text{pH}_2 - \text{pH}_1}, \qquad \frac{I_1}{I_2} = 10^{\,(B_1 - B_2)/10}.$$
+
+**Multiplying the quantity adds to the scale.** If one quake is $k$ times as intense, its magnitude is $\log k$ larger; multiplying a sound's intensity by $k$ adds $10\log k$ dB.
+
+To use any of the scales:
+(1) Write the defining formula and substitute.
+(2) To go from the scale back to the quantity, rewrite in exponential form ($M = \log \frac{I}{S} \iff I = S \cdot 10^M$).
+(3) To compare two readings, subtract the readings and raise $10$ to the difference — no need to find either quantity.
+
+**Reading a log axis.** A value $v$ sits $\log v$ cycles from the mark $1$. A point a fraction $f$ of the way from $10^n$ to $10^{n+1}$ stands for $10^{\,n + f}$.
+[/box]
+
+[box gold: One step is a factor of ten]
+A magnitude $6$ earthquake is $10$ times as intense as a magnitude $5$ (Stewart) — not $20\%$ more. Two units of pH are a factor of $100$; $10$ decibels are a factor of $10$, and $20$ dB a factor of $100$.
+[/box]
+
+[box gray: Connections]
+Builds on A2.6.5 Properties of Logarithms (the quotient and power properties). Leads to PC.3.7 Exponential and Logarithmic Inequalities ("which sounds are louder than 85 dB?") and uses the log-scaled axes of PC.3.5 Semi-Log Plots and Linearizing Data.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (pH).** (i) Find the pH of a solution with $[\text{H}^+] = 2.5 \times 10^{-9}$ M and classify it. (ii) Tomato juice has pH $4.2$ and milk pH $6.6$. How many times greater is the hydrogen ion concentration of tomato juice?
+- **(i) Substitute:** $\text{pH} = -\log(2.5 \times 10^{-9}) = -(\log 2.5 - 9) \approx -(0.398 - 9) = 8.60$. Above $7$: basic.
+- **(ii) Compare by the difference:** $\frac{[\text{H}^+]_{\text{tomato}}}{[\text{H}^+]_{\text{milk}}} = 10^{\,6.6 - 4.2} = 10^{2.4} \approx 251$.
+- **Check:** (ii) $[\text{H}^+] = 10^{-4.2} \approx 6.31 \times 10^{-5}$ and $10^{-6.6} \approx 2.51 \times 10^{-7}$; their ratio is $\approx 251$ ✓ The lower pH has the *higher* concentration ✓
+
+**Example B (Richter scale).** (i) Find the magnitude of an earthquake whose seismograph amplitude is $8.2$ cm. (ii) How many times as intense is a magnitude $7.4$ quake as a magnitude $5.9$ quake? (iii) A quake is $50$ times as intense as a magnitude $4.8$ quake. Find its magnitude.
+- **(i) Substitute:** $M = \log \frac{8.2}{10^{-4}} = \log 82{,}000 \approx 4.9$.
+- **(ii) Difference → ratio:** $\frac{I_1}{I_2} = 10^{\,7.4 - 5.9} = 10^{1.5} \approx 31.6$ times as intense.
+- **(iii) Ratio → difference:** $M = \log\frac{50I}{S} = \log 50 + \log\frac{I}{S} = \log 50 + 4.8 \approx 1.699 + 4.8 \approx 6.5$.
+- **Check:** (iii) $10^{\,6.5 - 4.8} = 10^{1.7} \approx 50$ ✓
+
+**Example C (decibels).** (i) Find the decibel level of a sound of intensity $3.2 \times 10^{-5}$ W/m². (ii) How many times as intense as a $60$-dB conversation is an $85$-dB lawn mower? (iii) How many decibels does doubling a sound's intensity add?
+- **(i) Substitute:** $B = 10\log \frac{3.2 \times 10^{-5}}{10^{-12}} = 10\log(3.2 \times 10^{7}) = 10(7.505) \approx 75.1$ dB.
+- **(ii) Difference → ratio:** $\frac{I_1}{I_2} = 10^{\,(85 - 60)/10} = 10^{2.5} \approx 316$ times as intense.
+- **(iii) Ratio → difference:** $10\log 2 \approx 3.0$ dB, whatever the starting level.
+- **Check:** (ii) the $85$-dB sound has $I = 10^{-12} \cdot 10^{8.5} = 10^{-3.5} \approx 3.16 \times 10^{-4}$ W/m², the $60$-dB sound $10^{-6}$; ratio $10^{2.5}$ ✓
+
+**Example D (reading a logarithmic axis).** The masses of four animals are marked on a logarithmic scale (Stewart graphs animal weights this way). (i) About how many times as heavy as the mouse is the elephant? (ii) What mass sits $40\%$ of the way from the mark $10^2$ to the mark $10^3$?
+
+[figure]
+size: 5in
+point A (0, 0) [hidden]
+point B (8, 0) [hidden]
+segment A B [nodots]
+point P0 (0, -0.12) [hidden]
+point Q0 (0, 0.12) [hidden]
+segment P0 Q0 [nodots]
+text (0, -0.45) $10^{-3}$
+point P1 (1, -0.12) [hidden]
+point Q1 (1, 0.12) [hidden]
+segment P1 Q1 [nodots]
+text (1, -0.45) $10^{-2}$
+point P2 (2, -0.12) [hidden]
+point Q2 (2, 0.12) [hidden]
+segment P2 Q2 [nodots]
+text (2, -0.45) $10^{-1}$
+point P3 (3, -0.12) [hidden]
+point Q3 (3, 0.12) [hidden]
+segment P3 Q3 [nodots]
+text (3, -0.45) $10^{0}$
+point P4 (4, -0.12) [hidden]
+point Q4 (4, 0.12) [hidden]
+segment P4 Q4 [nodots]
+text (4, -0.45) $10^{1}$
+point P5 (5, -0.12) [hidden]
+point Q5 (5, 0.12) [hidden]
+segment P5 Q5 [nodots]
+text (5, -0.45) $10^{2}$
+point P6 (6, -0.12) [hidden]
+point Q6 (6, 0.12) [hidden]
+segment P6 Q6 [nodots]
+text (6, -0.45) $10^{3}$
+point P7 (7, -0.12) [hidden]
+point Q7 (7, 0.12) [hidden]
+segment P7 Q7 [nodots]
+text (7, -0.45) $10^{4}$
+point P8 (8, -0.12) [hidden]
+point Q8 (8, 0.12) [hidden]
+segment P8 Q8 [nodots]
+text (8, -0.45) $10^{5}$
+point M (1.301, 0) [nolabel]
+text (1.301, 0.45) mouse 0.02 kg
+point C (3.602, 0) [nolabel]
+text (3.602, 0.45) cat 4 kg
+point H (4.845, 0) [nolabel]
+text (4.845, 0.85) human 70 kg
+point E (6.699, 0) [nolabel]
+text (6.699, 0.45) elephant 5000 kg
+text (4, -0.95) mass in kilograms on a logarithmic scale
+[/figure]
+
+- **Positions are logs:** the mouse sits at $\log 0.02 \approx -1.70$ and the elephant at $\log 5000 \approx 3.70$ — $5.40$ cycles apart.
+- **(i) Distance → ratio:** $10^{5.40} \approx 250{,}000$ times as heavy. On an ordinary scale running to $5000$ kg the mouse, cat and human would all crowd against $0$.
+- **(ii) Fraction of a cycle:** $10^{2 + 0.4} = 10^{2.4} \approx 251$ kg — not $100 + 0.4(900) = 460$ kg.
+- **Check:** (i) $\frac{5000}{0.02} = 250{,}000$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Treating a scale difference as an amount.** An $8.1$ and a $6.3$ earthquake differ by $1.8$ units of magnitude, which is a factor of $10^{1.8} \approx 63$ in intensity — not "$1.8$ times" and not "$1.8$ more".
+- **Getting the pH direction backward.** pH has a minus sign, so the *lower* pH has the *higher* $[\text{H}^+]$: $\frac{[\text{H}^+]_1}{[\text{H}^+]_2} = 10^{\,\text{pH}_2 - \text{pH}_1}$ — the second pH minus the first.
+- **Forgetting the $10$ in decibels.** $B = 10\log\frac{I}{I_0}$, so a $25$-dB difference is a factor of $10^{2.5}$, not $10^{25}$.
+- **Adding decibels like intensities.** Two $70$-dB machines together make $70 + 10\log 2 \approx 73$ dB, not $140$ dB: intensities add, decibel levels do not.
+- **Reading between marks linearly.** Halfway between $10$ and $100$ on a log axis is $10^{1.5} \approx 31.6$, not $55$.
+[/box]
+
+Section 4. **Practice**
+
+Round scale readings to the nearest tenth (pH to the nearest hundredth) and ratios to three significant figures.
+(a) Find the pH of a solution with $[\text{H}^+] = 6.3 \times 10^{-4}$ M and classify it. Then find $[\text{H}^+]$ for a solution with pH $9.1$.
+(b) Unpolluted rain has pH about $5.6$; a sample of acid rain has pH $4.3$. How many times greater is its hydrogen ion concentration?
+(c) How many times as intense is a magnitude $8.1$ earthquake as a magnitude $6.3$ earthquake?
+(d) An earthquake is $12$ times as intense as one of magnitude $5.2$. Find its magnitude.
+(e) Find the decibel level of a sound of intensity $5 \times 10^{-6}$ W/m², and the intensity of a $95$-dB sound.
+(f) A rock concert measures $110$ dB and a conversation $60$ dB. How many times as intense is the concert? Then find the decibel level of $20$ identical machines running together if one alone measures $70$ dB.
+(g) On a logarithmic axis the marks $1$, $10$, $100$ and $1000$ are $3$ cm apart. How far from the mark $1$ is the number $300$? What number sits $4.5$ cm from the mark $1$?
+(h) The brightness of stars is measured on another logarithmic scale: if stars $A$ and $B$ have magnitudes $m_A$ and $m_B$ and brightnesses $F_A$ and $F_B$, then $m_A - m_B = -2.5\log\frac{F_A}{F_B}$. Star $A$ has magnitude $1.0$ and star $B$ magnitude $6.0$. Which is brighter, and by what factor?
+
+Answer Key
+
+4. (a) $\text{pH} = -\log(6.3 \times 10^{-4}) = -(\log 6.3 - 4) \approx -(0.799 - 4) \approx 3.20$: acidic. For pH $9.1$, $[\text{H}^+] = 10^{-9.1} \approx 7.94 \times 10^{-10}$ M. **Answer:** pH $3.20$, acidic; $7.94 \times 10^{-10}$ M
+  (b) $10^{\,5.6 - 4.3} = 10^{1.3} \approx 20.0$. **Answer:** about $20$ times
+  (c) $10^{\,8.1 - 6.3} = 10^{1.8} \approx 63.1$. **Answer:** about $63.1$ times
+  (d) $M = 5.2 + \log 12 \approx 5.2 + 1.079 \approx 6.3$. Check: $10^{1.08} \approx 12$ ✓
+  (e) $B = 10\log\frac{5 \times 10^{-6}}{10^{-12}} = 10\log(5 \times 10^{6}) \approx 10(6.699) \approx 67.0$ dB. For $95$ dB: $\frac{95}{10} = \log\frac{I}{10^{-12}}$, so $I = 10^{-12} \cdot 10^{9.5} = 10^{-2.5} \approx 3.16 \times 10^{-3}$ W/m². **Answer:** $67.0$ dB; $3.16 \times 10^{-3}$ W/m²
+  (f) $10^{\,(110 - 60)/10} = 10^{5} = 100{,}000$ times. Twenty machines give $20$ times the intensity, so $B = 70 + 10\log 20 \approx 70 + 13.0 = 83.0$ dB. **Answer:** $100{,}000$ times; about $83.0$ dB
+  (g) $300$ is $\log 300 \approx 2.477$ cycles from $1$: $3(2.477) \approx 7.4$ cm. $4.5$ cm is $1.5$ cycles: $10^{1.5} \approx 31.6$. **Answer:** about $7.4$ cm; about $31.6$
+  (h) $1.0 - 6.0 = -2.5\log\frac{F_A}{F_B}$, so $\log\frac{F_A}{F_B} = 2$ and $\frac{F_A}{F_B} = 100$. **Answer:** star $A$ (the *smaller* magnitude) is $100$ times as bright.

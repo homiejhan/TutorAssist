@@ -1,0 +1,95 @@
+P1.6.1 — Rotational Kinetic Energy
+AP Physics 1 · Unit 7: Energy and Momentum of Rotating Systems · no textbook uploaded · AP CED 6.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.6.1, map: physics-1, unit: 7, title: Rotational Kinetic Energy, sources: none uploaded; CED 6.1, standards: CED 6.1, prereqs: P1.5.4; P1.3.1, next: P1.6.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Kinetic energy** is energy of motion. For an object moving in a line it is the **translational kinetic energy** $K = \tfrac{1}{2}mv^2$ (P1.3.1), measured in joules (J).
+**Rotational kinetic energy** is the kinetic energy an object has because it spins: $K = \tfrac{1}{2}I\omega^2$, with $I$ the rotational inertia about the axis and $\omega$ in rad/s.
+The **center of mass** (cm) moves with speed $v_{cm}$; $I_{cm}$ is the rotational inertia about an axis through the center of mass.
+The **total kinetic energy** of an object that both moves and spins is the sum of its translational and rotational kinetic energies.
+Kinetic energy is a **scalar**: it has a size but no direction, and it is never negative.
+[/box]
+
+[box: Key idea]
+A spinning wheel can sit in one place and still have kinetic energy, because every bit of it is moving. A bit of mass $m$ at distance $r$ from the axis moves at $v = r\omega$ (P1.5.2), so its kinetic energy is $\tfrac{1}{2}m(r\omega)^2 = \tfrac{1}{2}(mr^2)\omega^2$. Every bit shares the same $\omega$, so adding them up gives $\tfrac{1}{2}(\Sigma mr^2)\omega^2$:
+$$K_{rot} = \tfrac{1}{2}I\omega^2$$
+An object that spins **and** moves through space (a thrown disc, a rolling ball) has both kinds:
+$$K_{total} = \tfrac{1}{2}Mv_{cm}^2 + \tfrac{1}{2}I_{cm}\omega^2$$
+(1) Decide whether the object only spins about a fixed axis, or also moves through space.
+(2) Find $I$ about the right axis (a table formula, $\Sigma mr^2$, or the parallel-axis theorem).
+(3) Convert $\omega$ to rad/s.
+(4) Compute each kinetic energy and add.
+[/box]
+
+[box gold: One way or the other — never both]
+For an object turning about a **fixed axis**, use $K = \tfrac{1}{2}I_{axis}\omega^2$ with $I$ about that axis. Do not also add $\tfrac{1}{2}Mv_{cm}^2$: the parallel-axis theorem already counted the motion of the center of mass. Splitting it as $\tfrac{1}{2}Mv_{cm}^2 + \tfrac{1}{2}I_{cm}\omega^2$ gives the same total (Example C).
+[/box]
+
+[box gray: Connections]
+Builds on P1.5.4 Rotational Inertia and P1.3.1 Translational Kinetic Energy.
+Leads to P1.6.2 Torque and Work (a torque's work changes $K_{rot}$), P1.6.4 Conservation of Angular Momentum and P1.6.5 Rolling, where energy splits between translation and rotation.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a flywheel).** A flywheel is a uniform disk of mass $50$ kg and radius $0.40$ m spinning at $300$ rpm about its axle. Find its kinetic energy.
+- **Rotational inertia:** $I = \tfrac{1}{2}MR^2 = \tfrac{1}{2}(50)(0.40)^2 = 4.0$ kg·m²
+- **Convert:** $\omega = 300 \times \dfrac{2\pi}{60} = 10\pi \approx 31.4$ rad/s
+- **Energy:** $K = \tfrac{1}{2}I\omega^2 = \tfrac{1}{2}(4.0)(10\pi)^2 = 200\pi^2 \approx 1.97 \times 10^3$ J
+- **Check units:** kg·m²·(1/s)² $=$ kg·m²/s² $=$ J ✓
+
+**Example B (spinning while moving).** A $0.18$ kg flying disc, modeled as a uniform disk of radius $0.13$ m, moves at $12$ m/s while spinning at $40$ rad/s. Find its translational, rotational and total kinetic energy.
+- **Translational:** $K_{trans} = \tfrac{1}{2}(0.18)(12)^2 \approx 13.0$ J
+- **Rotational:** $I_{cm} = \tfrac{1}{2}(0.18)(0.13)^2 \approx 1.52 \times 10^{-3}$ kg·m², so $K_{rot} = \tfrac{1}{2}(1.52 \times 10^{-3})(40)^2 \approx 1.22$ J
+- **Total:** $K \approx 13.0 + 1.22 \approx 14.2$ J — only about $9\%$ of it is in the spin.
+- **Check:** the spin energy is small because the disc is light and its radius small, so $I_{cm}$ is tiny ✓.
+
+**Example C (fixed axis not at the center of mass).** A uniform rod of mass $1.2$ kg and length $1.0$ m swings about a pivot at one end at $3.0$ rad/s. Find its kinetic energy two ways.
+
+[diagram]
+size: small
+bar from (0, 0) to (4, 0) pivot at 0
+velocity on bar at 2 up length 0.75 label $v_{cm}$
+velocity on bar at 4 up length 1.5 label $v_{end}$
+[/diagram]
+
+- **About the pivot:** $I_{end} = \tfrac{1}{3}ML^2 = \tfrac{1}{3}(1.2)(1.0)^2 = 0.40$ kg·m², so $K = \tfrac{1}{2}(0.40)(3.0)^2 = 1.8$ J
+- **Split into center-of-mass parts:** $v_{cm} = (0.50)(3.0) = 1.5$ m/s and $I_{cm} = \tfrac{1}{12}(1.2)(1.0)^2 = 0.10$ kg·m²:
+  $$K = \tfrac{1}{2}(1.2)(1.5)^2 + \tfrac{1}{2}(0.10)(3.0)^2 = 1.35 + 0.45 = 1.8 \text{ J}$$
+- **Check:** the two ways agree ✓. Adding $\tfrac{1}{2}Mv_{cm}^2$ to the first answer would double-count and give $3.15$ J ✗.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using rpm or rev/s in $\tfrac{1}{2}I\omega^2$.** Convert to rad/s, or the energy is off by a factor of about $40$ (for rev/s) or more.
+- **Leaving out the spin.** An object that moves and spins has $\tfrac{1}{2}Mv_{cm}^2 + \tfrac{1}{2}I_{cm}\omega^2$, not just $\tfrac{1}{2}Mv^2$.
+- **Double-counting about a fixed axis.** $\tfrac{1}{2}I_{axis}\omega^2$ is already the whole kinetic energy.
+- **Thinking $K$ doubles when $\omega$ doubles.** $K \propto \omega^2$: doubling $\omega$ makes $K$ four times as large.
+- **Using the wrong $I$.** A hoop, a disk and a sphere of the same $M$ and $R$ store different energies at the same $\omega$.
+[/box]
+
+Section 4. **Practice**
+
+Give answers to 3 significant figures.
+(a) A wheel with $I = 0.30$ kg·m² spins at $20$ rad/s. Find its kinetic energy.
+(b) A uniform solid disk of mass $2.0$ kg and radius $0.25$ m turns at $120$ rpm about its central axis. Find its kinetic energy.
+(c) Two $1.5$ kg balls on the ends of a light $0.80$ m rod spin at $5.0$ rad/s about the rod's center. Find the kinetic energy.
+(d) A thin hoop of mass $0.50$ kg and radius $0.40$ m slides across ice at $3.0$ m/s while spinning at $5.0$ rad/s. Find its total kinetic energy.
+(e) A flywheel with $I = 2.5$ kg·m² stores $2000$ J. How fast is it spinning?
+(f) A spinning wheel's angular velocity triples. By what factor does its kinetic energy change? Separately, the same mass is reshaped from a uniform disk into a thin hoop of the same radius, spinning at the same $\omega$. By what factor does its kinetic energy change? Explain.
+(g) A solid sphere and a thin hollow sphere have the same mass and radius and spin at the same angular velocity. Which has more kinetic energy? Justify your answer.
+(h) A ceiling fan has four blades, each a uniform rod $0.60$ m long and $0.40$ kg, turning about one end at $2.5$ rev/s. Find the fan's kinetic energy.
+
+Answer Key
+
+4. (a) $K = \tfrac{1}{2}(0.30)(20)^2 = 60.0$ J.
+  (b) $I = \tfrac{1}{2}(2.0)(0.25)^2 = 0.0625$ kg·m²; $\omega = 120 \times \dfrac{2\pi}{60} = 4\pi \approx 12.6$ rad/s. $K = \tfrac{1}{2}(0.0625)(4\pi)^2 \approx 4.93$ J.
+  (c) $I = 2(1.5)(0.40)^2 = 0.480$ kg·m²; $K = \tfrac{1}{2}(0.480)(5.0)^2 = 6.00$ J. Check: each ball moves at $(0.40)(5.0) = 2.0$ m/s, and $2 \times \tfrac{1}{2}(1.5)(2.0)^2 = 6.00$ J ✓
+  (d) The hoop is not rolling, so its speed and spin are independent. Translational: $K_{trans} = \tfrac{1}{2}(0.50)(3.0)^2 = 2.25$ J. Rotational: $I_{cm} = MR^2 = (0.50)(0.40)^2 = 0.080$ kg·m², so $K_{rot} = \tfrac{1}{2}(0.080)(5.0)^2 = 1.00$ J. **Answer:** $K = 2.25 + 1.00 = 3.25$ J.
+  (e) $\omega = \sqrt{\dfrac{2K}{I}} = \sqrt{\dfrac{2(2000)}{2.5}} = \sqrt{1600} = 40.0$ rad/s.
+  (f) $K \propto \omega^2$: tripling $\omega$ multiplies $K$ by $3^2 = $ **9**. Disk to hoop: $I$ goes from $\tfrac{1}{2}MR^2$ to $MR^2$, doubling; at the same $\omega$, $K \propto I$, so $K$ **doubles**.
+  (g) **Claim:** the hollow sphere. **Evidence:** $I_{hollow} = \tfrac{2}{3}MR^2$ and $I_{solid} = \tfrac{2}{5}MR^2$; the hollow sphere's mass is all at the surface. **Reasoning:** at the same $\omega$, $K = \tfrac{1}{2}I\omega^2$ is proportional to $I$, so the hollow sphere has $\dfrac{2/3}{2/5} = \dfrac{5}{3}$ times as much kinetic energy.
+  (h) $I = 4 \times \tfrac{1}{3}(0.40)(0.60)^2 = 0.192$ kg·m²; $\omega = 2.5 \times 2\pi = 5\pi \approx 15.7$ rad/s. **Answer:** $K = \tfrac{1}{2}(0.192)(5\pi)^2 \approx 23.7$ J.

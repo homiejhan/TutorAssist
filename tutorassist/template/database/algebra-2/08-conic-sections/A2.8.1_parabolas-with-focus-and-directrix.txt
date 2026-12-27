@@ -1,0 +1,139 @@
+A2.8.1 — Parabolas with Focus and Directrix
+Algebra II · Unit 8: Conic Sections · Foerster-AT §9-5 · Foerster-AT §9-6 · Stewart-PC §10.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.8.1, map: algebra-2, unit: 8, title: Parabolas with Focus and Directrix, sources: Foerster-AT §9-5 (pp. 486–488); Foerster-AT §9-6 (pp. 490–494); Stewart-PC §10.1 (pp. 766–769); Blakely-ACA §12.2 (pp. 593–594), standards: AP Precalculus 4.6, prereqs: A1.11.4; GE.1.4, next: A2.8.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A complete **cone** has two halves, called **nappes**, meeting tip to tip; its straight lines through the tip are its **elements**. The curves made by slicing a cone with a plane are the **conic sections** (Foerster §9-6): a plane cutting parallel to one element gives a **parabola**; a plane tilted past that position cuts both nappes and gives a **hyperbola**; one not tilted that far leaves a nappe out and gives an **ellipse**; a plane perpendicular to the cone's axis gives a **circle**. Each conic also has a **geometrical definition** as a **locus** — a set of points satisfying a distance condition. For the parabola (Foerster): *a parabola is the set of coplanar points, each of which is the same distance from a fixed point, the **focus**, as it is from a fixed straight line, the **directrix***. The **axis** (of symmetry) is the line through the focus perpendicular to the directrix; the **vertex** is the point of the parabola on the axis, halfway between focus and directrix (Stewart). The **focal length** $p$ is the directed distance from the vertex to the focus — positive if the focus is above or to the right of the vertex, negative if below or to the left. The segment through the focus perpendicular to the axis with endpoints on the parabola is the **latus rectum**; its length, the **focal diameter**, is $|4p|$ (Stewart).
+[/box]
+
+> **Figure (to add):** a double cone (two nappes tip to tip) cut by four planes — perpendicular to the axis (circle), tilted (ellipse), parallel to an element (parabola), and steep enough to cut both nappes (hyperbola) — as in Foerster's Figure 9-6a.
+
+[box: Key idea]
+Put the vertex at $(h, k)$ and let the focus be $p$ units away along the axis. Then (Stewart's standard forms, shifted):
+$$\text{vertical axis: } (x - h)^2 = 4p(y - k) \qquad\qquad \text{horizontal axis: } (y - k)^2 = 4p(x - h)$$
+**Vertical axis** $x = h$: focus $(h, k + p)$, directrix $y = k - p$; opens up if $p > 0$, down if $p < 0$.
+**Horizontal axis** $y = k$: focus $(h + p, k)$, directrix $x = h - p$; opens right if $p > 0$, left if $p < 0$.
+Which variable is squared tells you the axis (Foerster): the squared variable is the one the parabola is *symmetric* in, so $y^2$ means a horizontal axis and an $x$-direction opening. The focal diameter $|4p|$ gives the width at the focus: the latus rectum runs $2p$ to each side of the focus.
+(1) **From the geometry to the equation.** Given any two of vertex, focus, directrix, find the third (the vertex is the midpoint between focus and directrix along the axis), read off $h$, $k$ and $p$, and write the matching form.
+(2) **From the equation to the geometry.** Write the equation so one side is the squared binomial and the other is $4p$ times the linear binomial — complete the square if needed (Foerster and Blakely: the vertex form $y - k = a(x - h)^2$ or $x - h = a(y - k)^2$ has $a = \dfrac{1}{4p}$). Then $4p$ is the coefficient of the linear binomial.
+(3) **To sketch:** plot the vertex, focus and directrix, mark the two endpoints of the latus rectum, and draw the U through them away from the directrix.
+[/box]
+
+[box: From the definition to the equation]
+Every parabola comes straight from the definition: for focus $(2, 3)$ and directrix $y = -7$, set the two distances of a point $(x, y)$ equal, $\sqrt{(x - 2)^2 + (y - 3)^2} = |y + 7|$, and square — the $y^2$ terms cancel and one squared term survives (Foerster's example). **Recognizing a conic from its equation** (Foerster): with no $xy$-term, only one squared term → parabola; equal $x^2$ and $y^2$ coefficients → circle; unequal but same sign → ellipse; opposite signs → hyperbola.
+[/box]
+
+[box gold: $p$ carries a sign and a direction]
+$4p$ is the whole coefficient of the linear binomial, so in $(x - 1)^2 = -6(y + 2)$ the value is $p = -\tfrac32$: opens **down**, focus $\tfrac32$ below the vertex at $(1, -\tfrac72)$, directrix $\tfrac32$ above it at $y = -\tfrac12$. The focus is always *inside* the curve and the directrix *outside*.
+[/box]
+
+[box gray: Connections]
+Builds on A1.11.4 Transforming Quadratic Functions (vertex form $y = a(x - h)^2 + k$) and GE.1.4 The Distance Formula. Leads to A2.8.2 Ellipses Centered at the Origin and A2.8.3 Hyperbolas, defined by their own distance conditions, and A2.8.4 Solving Nonlinear Systems.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (equation from vertex and focus).** Write the equation of the parabola with vertex $(1, -2)$ and focus $(1, 1)$; give its directrix and sketch it.
+- **Axis:** the vertex and focus share $x = 1$, so the axis is vertical and the form is $(x - h)^2 = 4p(y - k)$.
+- **Find $p$:** the focus is $3$ units *above* the vertex: $p = 3$, so $4p = 12$.
+- **Equation:** $(x - 1)^2 = 12(y + 2)$. **Directrix:** $y = k - p = -5$.
+- **Latus rectum:** $2p = 6$ to each side of the focus: endpoints $(-5, 1)$ and $(7, 1)$.
+- **Check:** $(7, 1)$ is $\sqrt{36 + 0} = 6$ from the focus and $1 - (-5) = 6$ from the directrix $\checkmark$; and $(7 - 1)^2 = 36 = 12(1 + 2) \checkmark$
+
+**Example B (geometry from the equation).** Find the vertex, focus, directrix and axis of $(y + 3)^2 = -8(x - 2)$, and sketch.
+- **Read the form:** $y$ is squared, so the axis is horizontal: $(y - k)^2 = 4p(x - h)$ with $h = 2$, $k = -3$, $4p = -8$, $p = -2$.
+- **Features:** vertex $(2, -3)$; focus $(h + p, k) = (0, -3)$; directrix $x = h - p = 4$; axis $y = -3$. Opens **left** because $p < 0$.
+- **Latus rectum:** $|4p| = 8$, so its endpoints are $(0, -3 \pm 4) = (0, 1)$ and $(0, -7)$.
+- **Check:** $(0, 1)$: $(1 + 3)^2 = 16 = -8(0 - 2) \checkmark$; its distance to the focus is $4$ and to the line $x = 4$ is $4 \checkmark$
+
+[graph]
+title: A)
+x: -7 to 9
+y: -7 to 5
+step: 2
+size: small
+y = (x-1)^2/12 - 2
+y = -5 [gray, dashed]
+point F (1, 1)
+point (1, -2)
+point (-5, 1)
+point (7, 1)
+[/graph]
+
+[graph]
+title: B)
+x: -8 to 6
+y: -9 to 3
+step: 2
+size: small
+y = -3 + sqrt(-8(x-2))
+y = -3 - sqrt(-8(x-2))
+x = 4 [gray, dashed]
+point F (0, -3)
+point (2, -3)
+point (0, 1)
+point (0, -7)
+[/graph]
+
+**Example C (general form: complete the square).** Find the vertex, focus and directrix of $x^2 + 6x - 4y + 1 = 0$.
+- **Isolate the squared variable's terms:** $x^2 + 6x = 4y - 1$.
+- **Complete the square:** add $9$ to both sides: $(x + 3)^2 = 4y + 8 = 4(y + 2)$.
+- **Read off:** $h = -3$, $k = -2$, $4p = 4$, $p = 1$. Vertex $(-3, -2)$, focus $(-3, -1)$, directrix $y = -3$; opens up.
+- **Connection to vertex form:** solving for $y$, $y = \tfrac14(x + 3)^2 - 2$, so $a = \tfrac14 = \dfrac{1}{4p} \checkmark$
+- **Check:** expand $(x + 3)^2 = 4(y + 2)$: $x^2 + 6x + 9 = 4y + 8$, i.e. $x^2 + 6x - 4y + 1 = 0 \checkmark$
+
+**Example D (from the definition).** Derive the equation of the set of points equidistant from the focus $(3, 1)$ and the directrix $x = -1$.
+- **Set the distances equal** for a point $(x, y)$: distance to the focus $\sqrt{(x - 3)^2 + (y - 1)^2}$; distance to the line $x = -1$ is $|x + 1|$.
+- **Square both sides:** $(x - 3)^2 + (y - 1)^2 = (x + 1)^2$.
+- **Simplify:** $(y - 1)^2 = (x + 1)^2 - (x - 3)^2 = (x^2 + 2x + 1) - (x^2 - 6x + 9) = 8x - 8$, so
+  $$(y - 1)^2 = 8(x - 1)$$
+- **Check:** the vertex $(1, 1)$ is halfway between the focus and the directrix (distance $2$ to each) and $4p = 8$ gives $p = 2$, putting the focus at $(1 + 2, 1) = (3, 1) \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Taking the coefficient as $p$.** In $(x - 1)^2 = 12(y + 2)$ the coefficient $12$ is $4p$, so $p = 3$ — not $12$.
+- **Putting the focus on the wrong side.** The focus is inside the U, the directrix outside: for $p < 0$ the parabola opens down (or left) and the focus is *below* (or *left of*) the vertex.
+- **Reading $h$ and $k$ with the wrong sign or in the wrong order.** $(y + 3)^2 = -8(x - 2)$ has vertex $(2, -3)$: $h$ goes with $x$, $k$ with $y$, each the opposite of the sign inside.
+- **Completing the square on only one side.** Whatever you add to $x^2 + 6x$ must be added to the other side too, *before* factoring out $4p$.
+- **Confusing $y^2 = 4px$ with a function.** It is a sideways parabola — two $y$-values for each $x > 0$ — so sketch it from the vertex and latus rectum, not from a table of $x$ then $y$.
+[/box]
+
+Section 4. **Practice**
+
+Give exact values; sketch where asked, showing the focus and the directrix.
+(a) For each parabola state the direction it opens and the value of $p$: $x^2 = -12y$; and $(y - 4)^2 = 6(x + 1)$.
+(b) Write the equation of the parabola with vertex $(0, 0)$ and directrix $x = 3$.
+(c) Write the equation of the parabola with vertex $(-2, 3)$ and focus $(-2, 6)$.
+(d) Find the vertex, focus, directrix and axis of $(x - 4)^2 = -2(y + 1)$.
+(e) Write $y^2 - 10y - 8x + 41 = 0$ in standard form; find the vertex, focus and directrix, and sketch the graph.
+(f) Starting from the definition, derive the equation of the set of points equidistant from the point $(2, -1)$ and the line $y = 5$.
+(g) Name the conic section each equation describes, and for the parabola say which direction it opens: $3x^2 + 3y^2 - 12 = 0$; $2x^2 - 5y^2 = 10$; $y^2 + 4x - 8 = 0$; $4x^2 + 9y^2 = 36$.
+(h) A satellite dish is a parabola rotated about its axis. The dish is $2.4$ m across and $0.3$ m deep. Place the vertex at the origin with the dish opening upward, write the equation of the cross-section, and find how far above the vertex the receiver (at the focus) must sit.
+
+Answer Key
+
+4. (a) $x^2 = -12y$: vertical axis, $4p = -12$, $p = -3$, opens down. $(y - 4)^2 = 6(x + 1)$: horizontal axis, $4p = 6$, $p = \tfrac32$, opens right. **Answer:** down with $p = -3$; right with $p = \tfrac32$
+  (b) Directrix $x = 3$ is to the right of the vertex, so the parabola opens left with $p = -3$: $y^2 = 4(-3)x$. **Answer:** $y^2 = -12x$
+  (c) Focus $3$ above the vertex: vertical axis, $p = 3$, $4p = 12$. **Answer:** $(x + 2)^2 = 12(y - 3)$
+  (d) $4p = -2$, $p = -\tfrac12$. **Answer:** vertex $(4, -1)$; focus $(4, -\tfrac32)$; directrix $y = -\tfrac12$; axis $x = 4$ (opens down)
+  (e) $y^2 - 10y = 8x - 41$; add $25$: $(y - 5)^2 = 8x - 16 = 8(x - 2)$. $p = 2$. **Answer:** $(y - 5)^2 = 8(x - 2)$; vertex $(2, 5)$, focus $(4, 5)$, directrix $x = 0$ (the $y$-axis); opens right, latus rectum from $(4, 1)$ to $(4, 9)$ (sketch below)
+  (f) $\sqrt{(x - 2)^2 + (y + 1)^2} = |y - 5|$; square: $(x - 2)^2 + (y + 1)^2 = (y - 5)^2$, so $(x - 2)^2 = (y - 5)^2 - (y + 1)^2 = -12y + 24$. **Answer:** $(x - 2)^2 = -12(y - 2)$ — vertex $(2, 2)$, $p = -3$, opening down toward the focus $(2, -1)$ and away from $y = 5$ $\checkmark$
+  (g) $3x^2 + 3y^2 - 12 = 0$: equal coefficients, **circle**. $2x^2 - 5y^2 = 10$: opposite signs, **hyperbola**. $y^2 + 4x - 8 = 0$: one squared term, **parabola**; $y^2 = -4(x - 2)$ opens **left**. $4x^2 + 9y^2 = 36$: same sign, unequal, **ellipse**.
+  (h) Vertical axis, vertex at the origin: $x^2 = 4py$. The rim point $(1.2, 0.3)$ lies on it: $1.44 = 4p(0.3) = 1.2p$, so $p = 1.2$. **Answer:** $x^2 = 4.8y$; the receiver sits $1.2$ m above the vertex. Check: $1.2^2 = 1.44 = 4.8(0.3) \checkmark$
+  Sketch for (e):
+
+[graph]
+x: -2 to 10
+y: -1 to 11
+step: 2
+size: 1.4in
+y = 5 + sqrt(8(x-2))
+y = 5 - sqrt(8(x-2))
+x = 0 [gray, dashed]
+point F (4, 5)
+point (2, 5)
+[/graph]

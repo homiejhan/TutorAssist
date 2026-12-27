@@ -1,0 +1,96 @@
+CA.6.12 — Integrating with Long Division and Completing the Square
+Calculus AB · Unit 6: Integration and Accumulation of Change · Stewart-ET §7.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.6.12, map: calculus-ab, unit: 6, title: Integrating with Long Division and Completing the Square, sources: Stewart-ET §7.4 (pp. 507 and 511–512 improper rational functions and long division; Example 1; Formula 10; Example 6), standards: AP Calculus AB 6.10, prereqs: CA.6.10; A1.8.6, next: CA.6.16, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **rational function** is a ratio of polynomials $\frac{P(x)}{Q(x)}$. Stewart calls it **proper** if the degree of $P$ is less than the degree of $Q$, and **improper** otherwise.
+**Polynomial long division** writes an improper fraction as a polynomial **quotient** $S(x)$ plus a proper fraction: $\dfrac{P(x)}{Q(x)} = S(x) + \dfrac{R(x)}{Q(x)}$, where the **remainder** $R$ has lower degree than $Q$.
+A quadratic $ax^2 + bx + c$ is **irreducible** if it does not factor over the reals: its **discriminant** $b^2 - 4ac$ is negative.
+**Completing the square** rewrites $x^2 + bx + c$ as $\left(x + \frac{b}{2}\right)^2 + \left(c - \frac{b^2}{4}\right)$ (A1.8.6).
+[/box]
+
+[box: Key idea]
+The basic formulas only handle a few fraction shapes: $\int \frac{du}{u} = \ln|u| + C$ and the inverse-tangent form. Every rational integrand in AB is rewritten until it is a polynomial plus those shapes.
+**Formula 10** (Stewart), from the substitution $u = \frac{x}{a}$:
+$$\int \frac{dx}{x^2 + a^2} = \frac{1}{a}\tan^{-1}\!\left(\frac{x}{a}\right) + C.$$
+(1) **Improper?** If the degree on top is at least the degree on the bottom, divide first (Stewart's "preliminary step"). Integrate the polynomial part with the power rule.
+(2) **Is the top the bottom's derivative** (up to a constant)? Then $u = $ the denominator and the result is a logarithm (CA.6.10).
+(3) **Constant over an irreducible quadratic?** Complete the square to $(x + h)^2 + a^2$, let $u = x + h$, and use Formula 10.
+(4) **Linear over an irreducible quadratic?** Split the numerator into (a multiple of the denominator's derivative) $+$ (a constant). The first part gives a logarithm, the second an inverse tangent (Stewart, Example 6).
+[/box]
+
+[box gold: A sum in the denominator does not split]
+$$\frac{1}{x^2 + 4} \ne \frac{1}{x^2} + \frac{1}{4}$$
+You may split a fraction over a sum in the *numerator* only:
+$$\frac{x + 3}{x^2 + 1} = \frac{x}{x^2 + 1} + \frac{3}{x^2 + 1}$$
+[/box]
+
+[box gray: Connections]
+Builds on CA.6.10 Integration by Substitution and A1.8.6 (completing the square). Leads to CA.6.16 Choosing an Integration Technique and, in BC, CA.6.14 Integration Using Linear Partial Fractions, which handles denominators that do factor.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (long division, linear denominator).** Find $\displaystyle\int \frac{x^2 + 3x - 1}{x + 1}\,dx$.
+- **Degree $2 \ge 1$, so divide:** $x^2 + 3x - 1 = (x + 1)(x + 2) - 3$, so
+  $$\frac{x^2 + 3x - 1}{x + 1} = x + 2 - \frac{3}{x + 1}.$$
+- **Integrate term by term:** $\dfrac{x^2}{2} + 2x - 3\ln|x + 1| + C$.
+- **Check:** $(x + 1)(x + 2) - 3 = x^2 + 3x + 2 - 3 = x^2 + 3x - 1$ ✓, and the derivative of the answer is $x + 2 - \frac{3}{x + 1}$ ✓
+
+**Example B (long division leaves an inverse tangent).** Find $\displaystyle\int \frac{x^3 + 2x^2 + x + 5}{x^2 + 1}\,dx$.
+- **Divide:** $(x^2 + 1)(x + 2) = x^3 + 2x^2 + x + 2$, remainder $3$:
+  $$\frac{x^3 + 2x^2 + x + 5}{x^2 + 1} = x + 2 + \frac{3}{x^2 + 1}.$$
+- **Integrate:** $\dfrac{x^2}{2} + 2x + 3\tan^{-1} x + C$.
+- **Check:** $\frac{d}{dx}$ gives $x + 2 + \frac{3}{1 + x^2}$, and $(x + 2)(x^2 + 1) + 3$ rebuilds the numerator ✓
+
+**Example C (completing the square).** Find $\displaystyle\int \frac{dx}{x^2 + 6x + 13}$.
+- **Irreducible:** $6^2 - 4(13) = -16 < 0$.
+- **Complete the square:** $x^2 + 6x + 13 = (x^2 + 6x + 9) + 4 = (x + 3)^2 + 2^2$.
+- **Substitute $u = x + 3$, $du = dx$, and use Formula 10 with $a = 2$:**
+  $$\int \frac{du}{u^2 + 4} = \frac{1}{2}\tan^{-1}\!\left(\frac{u}{2}\right) + C = \frac{1}{2}\tan^{-1}\!\left(\frac{x + 3}{2}\right) + C$$
+- **Check:** differentiate the answer:
+  $$\frac{d}{dx}\left[\frac{1}{2}\tan^{-1}\frac{x + 3}{2}\right] = \frac{1}{2}\cdot\frac{1/2}{1 + \frac{(x + 3)^2}{4}} = \frac{1}{4 + (x + 3)^2} = \frac{1}{x^2 + 6x + 13} \checkmark$$
+
+**Example D (a logarithm and an inverse tangent; definite).** Evaluate $\displaystyle\int_{-1}^{1} \frac{2x + 5}{x^2 + 2x + 5}\,dx$.
+- **Split the numerator:** the denominator's derivative is $2x + 2$, so $2x + 5 = (2x + 2) + 3$:
+  $$\int \frac{2x + 2}{x^2 + 2x + 5}\,dx + 3\int \frac{dx}{(x + 1)^2 + 4}$$
+- **Antiderivative:** $\ln(x^2 + 2x + 5) + \frac{3}{2}\tan^{-1}\!\left(\frac{x + 1}{2}\right)$ (the quadratic is always positive, so no bars are needed).
+- **Evaluate:** at $x = 1$: $\ln 8 + \frac{3}{2}\cdot\frac{\pi}{4}$; at $x = -1$: $\ln 4 + 0$.
+  $$\ln 8 - \ln 4 + \frac{3\pi}{8} = \ln 2 + \frac{3\pi}{8} \approx 1.871$$
+- **Check:** a numerical integral gives $1.871$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Splitting over a sum in the denominator.** See the gold box; only a numerator splits.
+- **Taking $\ln$ of the denominator when the top is not its derivative.** $\int \frac{x^2}{x + 1}\,dx$ is not $x^2\ln|x + 1|$; divide first.
+- **Dropping the $\frac{1}{a}$.** $\int \frac{dx}{x^2 + 9} = \frac{1}{3}\tan^{-1}\frac{x}{3} + C$, not $\tan^{-1}\frac{x}{3}$ and not $\frac{1}{9}\tan^{-1} x$.
+- **Completing the square carelessly.** $x^2 + 6x + 13$: half of $6$ is $3$, $3^2 = 9$, and $13 - 9 = 4$. Expand $(x + 3)^2 + 4$ to check.
+- **Losing the remainder's sign.** In Example A the remainder is $-3$; multiply the quotient back by the divisor and add the remainder to confirm.
+[/box]
+
+Section 4. **Practice**
+
+Find each integral in (a)–(f); evaluate (g) and (h).
+(a) $\displaystyle\int \frac{x^2 + 4x + 1}{x + 2}\,dx$
+(b) $\displaystyle\int \frac{2x - 1}{x - 3}\,dx$
+(c) $\displaystyle\int \frac{dx}{x^2 + 16}$
+(d) $\displaystyle\int \frac{dx}{x^2 - 4x + 8}$
+(e) $\displaystyle\int \frac{x^3 + x + 2}{x^2 + 1}\,dx$
+(f) $\displaystyle\int \frac{x + 4}{x^2 + 4x + 5}\,dx$
+(g) $\displaystyle\int_0^1 \frac{x^2}{x^2 + 1}\,dx$
+(h) $\displaystyle\int_1^3 \frac{dx}{x^2 - 2x + 5}$
+
+Answer Key
+
+4. (a) $x^2 + 4x + 1 = (x + 2)^2 - 3$, so the integrand is $x + 2 - \frac{3}{x + 2}$. **Answer:** $\frac{x^2}{2} + 2x - 3\ln|x + 2| + C$.
+  (b) $2x - 1 = 2(x - 3) + 5$, so the integrand is $2 + \frac{5}{x - 3}$. **Answer:** $2x + 5\ln|x - 3| + C$.
+  (c) Formula 10 with $a = 4$. **Answer:** $\frac{1}{4}\tan^{-1}\frac{x}{4} + C$.
+  (d) $x^2 - 4x + 8 = (x - 2)^2 + 4$; $u = x - 2$, $a = 2$. **Answer:** $\frac{1}{2}\tan^{-1}\frac{x - 2}{2} + C$.
+  (e) $x^3 + x = x(x^2 + 1)$, so the integrand is $x + \frac{2}{x^2 + 1}$. **Answer:** $\frac{x^2}{2} + 2\tan^{-1} x + C$.
+  (f) The derivative of the denominator is $2x + 4$, and $x + 4 = \frac{1}{2}(2x + 4) + 2$; also $x^2 + 4x + 5 = (x + 2)^2 + 1$. **Answer:** $\frac{1}{2}\ln(x^2 + 4x + 5) + 2\tan^{-1}(x + 2) + C$.
+  (g) Divide: $\frac{x^2}{x^2 + 1} = 1 - \frac{1}{x^2 + 1}$. $\big[x - \tan^{-1} x\big]_0^1 = 1 - \frac{\pi}{4}$. **Answer:** $1 - \frac{\pi}{4} \approx 0.215$.
+  (h) $x^2 - 2x + 5 = (x - 1)^2 + 4$: $\frac{1}{2}\big[\tan^{-1}\frac{x - 1}{2}\big]_1^3 = \frac{1}{2}\left(\frac{\pi}{4} - 0\right)$. **Answer:** $\frac{\pi}{8} \approx 0.393$.

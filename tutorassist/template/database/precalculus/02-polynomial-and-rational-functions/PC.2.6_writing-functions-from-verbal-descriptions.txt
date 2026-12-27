@@ -1,0 +1,102 @@
+PC.2.6 — Writing Functions from Verbal Descriptions
+Precalculus · Unit 2: Polynomial and Rational Functions · Blitzer-PC §1.10 · Blakely-ACA §9.8
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.2.6, map: precalculus, unit: 2, title: Writing Functions from Verbal Descriptions, sources: Blitzer-PC §1.10 (pp. 282–290); Blakely-ACA §9.8, standards: AP Precalculus 1.14, prereqs: A1.4.3; A2.1.2, next: PC.2.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **mathematical model** is a function that describes a real situation. The **independent variable** is the input quantity you choose (with its units); the **dependent variable** is the quantity the function outputs. Blitzer's **verbal model** is a "critical sentence" that states the function's rule in words before any symbols ("revenue *equals* number sold *times* price"). A **constraint** is a condition the quantities must satisfy, such as a fixed amount of fencing or a fixed volume; it gives an equation that lets you write every variable in terms of one. The **domain in context** is the set of inputs that make physical sense (lengths positive, counts not negative). To **optimize** is to find the input that gives the greatest or least output — the **maximum** or **minimum** of the model.
+[/box]
+
+[box: Key idea]
+Blitzer: "There is no rigid step-by-step procedure ... Read the problem carefully." What does work every time:
+(1) **Draw and label.** Sketch the situation and label the known numbers and the unknown lengths (Blitzer's advice for geometry).
+(2) **Name the input.** Choose $x$ (with units) for the quantity the function must depend on.
+(3) **Write the verbal model**, then translate each phrase into symbols.
+(4) **Use the constraint to eliminate extra variables.** If the formula has two unknowns (length and width, radius and height), solve the constraint for one of them and substitute.
+(5) **State the domain** that the context allows — usually an open interval where every length, count or amount stays positive.
+(6) **Optimize graphically.** Graph the model on its domain and use a graphing utility's maximum or minimum feature (exactly, from the vertex, when the model is quadratic). Answer in context: the input, the optimal output, and the other dimensions, with units.
+[/box]
+
+[box gold: The formula is not finished until the domain is]
+$V(x) = x(12 - 2x)^2$ is defined for every real $x$, but a box needs $0 < x < 6$ (Blitzer). Optimize only over the domain in context.
+[/box]
+
+[box gray: Connections]
+Builds on A1.4.3 Writing Functions and A2.1.2 Parent Functions and Their Characteristics. Leads to PC.2.7 Selecting and Building Function Models, and to optimization in Calculus, where Blitzer notes that "it is the algebraic setting up of the function that causes difficulty."
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (price and revenue).** A theater sells $400$ tickets a night at \$12. A survey says each \$0.50 increase in price loses $10$ tickets. Write the number sold $N$ and the revenue $R$ as functions of the price $p$, give the domain, and find the price that maximizes revenue.
+- **Verbal model:** tickets sold $=$ $400$ $-$ (tickets lost). The price rises by $p - 12$ dollars, which is $\dfrac{p - 12}{0.5}$ steps of \$0.50, each costing $10$ tickets.
+- **Number sold:** $N(p) = 400 - 10 \cdot \dfrac{p - 12}{0.5} = 400 - 20(p - 12) = 640 - 20p$.
+- **Revenue:** revenue $=$ tickets $\times$ price: $R(p) = p(640 - 20p) = -20p^2 + 640p$.
+- **Domain:** the price is not negative and $N(p) \ge 0$ requires $p \le 32$: $0 \le p \le 32$.
+- **Optimize:** $R$ is a downward parabola with vertex at $p = -\dfrac{640}{2(-20)} = 16$. $R(16) = 16 \cdot 320 = 5120$.
+- **Answer:** charge \$16; the theater sells $320$ tickets for \$5120 a night.
+- **Check:** $N(12) = 400$ and $N(12.5) = 390$ match the description $\checkmark$
+
+**Example B (geometry with a cost constraint).** A rectangular lot beside a road is to be fenced. Fencing along the road costs \$8 per foot; the other three sides cost \$4 per foot. With \$2400 to spend, write the area as a function of the side $x$ along the road and find the largest area.
+- **Label:** the side along the road and the side opposite it are $x$; the two other sides are $y$.
+- **Constraint (cost):** $8x + 4x + 4(2y) = 2400$, so $12x + 8y = 2400$ and $y = 300 - 1.5x$.
+- **Model:** $A(x) = xy = x(300 - 1.5x) = 300x - 1.5x^2$.
+- **Domain:** $x > 0$ and $y > 0$ give $0 < x < 200$.
+- **Optimize:** the vertex is at $x = -\dfrac{300}{2(-1.5)} = 100$; then $y = 150$ and $A = 15{,}000$.
+- **Answer:** $100$ ft along the road by $150$ ft deep, for $15{,}000$ ft².
+- **Check:** the cost is $12(100) + 8(150) = 1200 + 1200 = \$2400$ $\checkmark$
+
+**Example C (a rational model from a volume constraint).** An open-top box with a square base must hold $32$ ft³. Write the amount of material (surface area) as a function of the base side $x$ and find the dimensions that use the least material.
+- **Label:** base $x$ by $x$, height $h$.
+- **Constraint (volume):** $x^2 h = 32$, so $h = \dfrac{32}{x^2}$.
+- **Verbal model:** material $=$ base $+$ four sides: $S = x^2 + 4xh$.
+- **Model:** $S(x) = x^2 + 4x \cdot \dfrac{32}{x^2} = x^2 + \dfrac{128}{x}$, with domain $x > 0$.
+- **Optimize graphically:** the graph falls, bottoms out, then rises; the minimum feature gives $x = 4$, $S = 16 + 32 = 48$.
+
+[graph]
+x: 0 to 10
+y: 0 to 120
+ystep: 20
+size: small
+xlabel: Base side in ft
+ylabel: Material in sq ft
+y = x^2 + 128/x [label: $S$]
+point (4, 48)
+[/graph]
+
+- **Answer:** a $4$ ft by $4$ ft base and height $h = \dfrac{32}{16} = 2$ ft, using $48$ ft² of material.
+- **Check:** volume $4 \cdot 4 \cdot 2 = 32$ ft³ $\checkmark$; nearby sizes use more: $S(2) = 68$, $S(6) \approx 57.3$ $\checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **A function of two variables.** $A = xy$ or $S = x^2 + 4xh$ is not yet a function of one input; use the constraint to replace $y$ or $h$.
+- **Counting the wrong sides.** In Example B the two sides perpendicular to the road both cost \$4/ft, and so does the side opposite the road. Draw the picture and count each side once.
+- **Translating "each \$0.50 increase" as "each \$1 increase".** The number of price steps is $\dfrac{p - 12}{0.5}$, not $p - 12$.
+- **Ignoring the domain.** A maximum outside the domain in context (a negative length, more tickets lost than sold) is not an answer.
+- **Answering with only the input.** "$x = 4$" does not answer "what dimensions and how much material"; give every requested quantity with units.
+[/box]
+
+Section 4. **Practice**
+
+Write each model, give its domain in context, and answer the question (use a graphing utility for any maximum or minimum that is not a parabola's vertex).
+(a) A gym charges a \$40 sign-up fee and \$28 a month. Write the total cost $C$ after $m$ months and the average cost per month $A(m)$. Find $A(12)$, and describe $A(m)$ for very large $m$.
+(b) A bakery sells $300$ loaves a day at \$4. Each \$0.25 price increase loses $15$ loaves. Write $N(p)$ and $R(p)$ and find the price that maximizes revenue.
+(c) An open box is made from a $16$ in by $10$ in sheet by cutting $x$-inch squares from each corner. Write $V(x)$ and find the maximum volume.
+(d) A rectangle has its base on the $x$-axis and its upper corners on the parabola $y = 12 - x^2$. Write its area as a function of the upper-right corner's $x$-coordinate and find the largest area.
+(e) A closed cylindrical can must hold $500$ cm³. Write its surface area as a function of the radius $r$ and find the radius that uses the least material.
+(f) Write the distance from the point $(3, 0)$ to a point $(x, \sqrt{x})$ on the graph of $y = \sqrt{x}$ as a function of $x$, and find the closest point.
+(g) A rectangle has area $50$ m². Write its perimeter as a function of its width $w$ and find the smallest perimeter. What shape is it?
+(h) An orchard has $30$ trees per acre, each yielding $400$ apples. Each extra tree per acre lowers the yield of every tree by $10$ apples. Write the yield per acre $Y(n)$ for $n$ extra trees and find the best number of trees.
+
+Answer Key
+
+4. (a) $C(m) = 40 + 28m$ dollars; $A(m) = \dfrac{40 + 28m}{m}$, domain the positive whole numbers. $A(12) = \dfrac{376}{12} \approx 31.33$. **Answer:** about \$31.33 per month after a year; as $m$ grows, $A(m)$ falls toward \$28 per month (the sign-up fee is spread thinner).
+  (b) Price steps: $\dfrac{p - 4}{0.25}$, so $N(p) = 300 - 15 \cdot \dfrac{p - 4}{0.25} = 540 - 60p$ and $R(p) = p(540 - 60p) = -60p^2 + 540p$, domain $0 \le p \le 9$. Vertex: $p = \dfrac{540}{120} = 4.5$. **Answer:** \$4.50 a loaf, selling $270$ loaves for \$1215 a day.
+  (c) $V(x) = x(16 - 2x)(10 - 2x)$, domain $0 < x < 5$ (the short side needs $10 - 2x > 0$). The maximum feature gives $x = 2$. **Answer:** $V(2) = 2 \cdot 12 \cdot 6 = 144$ in³, with $2$-inch squares cut out.
+  (d) Width $2x$, height $12 - x^2$: $A(x) = 2x(12 - x^2) = 24x - 2x^3$, domain $0 < x < \sqrt{12}$. The maximum is at $x = 2$. **Answer:** the rectangle $4$ wide by $8$ tall, area $32$ square units.
+  (e) $\pi r^2 h = 500$ gives $h = \dfrac{500}{\pi r^2}$; $S = 2\pi r^2 + 2\pi r h = 2\pi r^2 + \dfrac{1000}{r}$, domain $r > 0$. The minimum feature gives $r \approx 4.30$ cm. **Answer:** radius $\approx 4.30$ cm (height $\approx 8.60$ cm), surface area $\approx 348.7$ cm².
+  (f) $d(x) = \sqrt{(x - 3)^2 + (\sqrt{x} - 0)^2} = \sqrt{x^2 - 5x + 9}$, domain $x \ge 0$. The expression under the root is a parabola with vertex at $x = 2.5$. **Answer:** closest point $\left(2.5, \sqrt{2.5}\right) \approx (2.5, 1.58)$, at distance $\sqrt{2.75} \approx 1.66$.
+  (g) Length $\dfrac{50}{w}$, so $P(w) = 2w + \dfrac{100}{w}$, domain $w > 0$. The minimum feature gives $w = \sqrt{50} \approx 7.07$, and then the length is also $\dfrac{50}{7.07} \approx 7.07$. **Answer:** smallest perimeter $\approx 28.28$ m, when the rectangle is a square.
+  (h) Trees: $30 + n$; apples per tree: $400 - 10n$. $Y(n) = (30 + n)(400 - 10n) = -10n^2 + 100n + 12{,}000$, domain whole numbers $0 \le n \le 40$. Vertex $n = \dfrac{100}{20} = 5$. **Answer:** $35$ trees per acre, yielding $35 \cdot 350 = 12{,}250$ apples (up from $12{,}000$).

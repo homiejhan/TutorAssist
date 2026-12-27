@@ -1,0 +1,106 @@
+PC.8.5 — Vector-Valued Functions
+Precalculus · Unit 8: Parametric Equations and Vector-Valued Functions · no textbook section (AP CED 4.9)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.8.5, map: precalculus, unit: 8, title: Vector-Valued Functions, sources: none uploaded; CED 4.9, standards: AP Precalculus 4.9 Vector-Valued Functions, prereqs: PC.8.3; PC.6.5, next: PC.9.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **vector** $\langle a, b \rangle = a\mathbf{i} + b\mathbf{j}$ has components $a$ and $b$ and **magnitude** $\|\langle a, b \rangle\| = \sqrt{a^2 + b^2}$ (PC.6.5).
+
+A **vector-valued function** assigns a vector to each input $t$:
+$$\mathbf{p}(t) = \langle x(t), y(t) \rangle = x(t)\,\mathbf{i} + y(t)\,\mathbf{j}$$
+When $\mathbf{p}(t)$ is drawn from the origin, it is a **position vector**: its tip is the point $(x(t), y(t))$ of the parametric function with the same components. As $t$ changes, the tip traces the curve.
+
+The **displacement vector** from $t_1$ to $t_2$ is the change in position, $\mathbf{p}(t_2) - \mathbf{p}(t_1)$ — the arrow from the first position to the second.
+
+The **average rate of change** of $\mathbf{p}$ over $[t_1, t_2]$, also called the **average velocity vector**, is the displacement divided by the elapsed time:
+$$\frac{\mathbf{p}(t_2) - \mathbf{p}(t_1)}{t_2 - t_1} = \left\langle \frac{\Delta x}{\Delta t}, \frac{\Delta y}{\Delta t} \right\rangle$$
+[/box]
+
+[box: Key idea]
+A vector-valued function is a parametric function written as one object. Everything from PC.8.1–PC.8.3 carries over, component by component, and vector arithmetic (PC.6.5) does the bookkeeping.
+- **Where is it?** $\mathbf{p}(t)$ gives the position; $\|\mathbf{p}(t)\| = \sqrt{x(t)^2 + y(t)^2}$ is the **distance from the origin** at time $t$.
+- **How did it move?** The displacement $\mathbf{p}(t_2) - \mathbf{p}(t_1)$ subtracts components: $\langle \Delta x, \Delta y \rangle$. Its magnitude is the straight-line distance between the two positions; its direction is the net direction of motion.
+- **How fast, on average?** Scale the displacement by $\frac{1}{t_2 - t_1}$. The components are the average horizontal and vertical rates of PC.8.3, and the slope $\frac{\Delta y}{\Delta x}$ of the secant line is the ratio of the components.
+- **Straight-line motion in vector form.** Starting at position $\mathbf{p}_0$ with constant velocity $\mathbf{v}$:
+$$\mathbf{p}(t) = \mathbf{p}_0 + t\,\mathbf{v}$$
+which is $x = x_0 + at$, $y = y_0 + bt$ (PC.8.2) in one line.
+- **Going backward:** if you know $\mathbf{p}(t_1)$ and the average velocity $\mathbf{v}_{\text{avg}}$ on $[t_1, t_2]$, then $\mathbf{p}(t_2) = \mathbf{p}(t_1) + (t_2 - t_1)\mathbf{v}_{\text{avg}}$.
+[/box]
+
+[box gold: Displacement is not distance traveled]
+The displacement only compares the start and the end. A runner who completes a full lap has displacement $\mathbf{0}$ and average velocity $\mathbf{0}$, even after running hundreds of meters. The magnitude of the average velocity is the average speed only for straight-line motion.
+[/box]
+
+[box gray: Connections]
+Builds on PC.8.3 Rates of Change for Parametric Functions and PC.6.5 Vectors in Component Form. Leads to PC.9.1 Implicitly Defined Relations (next on the map), PC.12.2 Vectors in Space, and CA.9.3 Vector-Valued Functions and Their Derivatives, where the average velocity becomes the velocity vector $\mathbf{p}'(t)$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (position vectors and distance from the origin).** Let $\mathbf{p}(t) = \langle 2t - 1, t^2 - 3 \rangle$. Find $\mathbf{p}(0)$, $\mathbf{p}(1)$ and $\mathbf{p}(2)$, draw them as position vectors, and find the particle's distance from the origin at $t = 2$.
+- **Evaluate each component:** $\mathbf{p}(0) = \langle -1, -3 \rangle$, $\mathbf{p}(1) = \langle 1, -2 \rangle$, $\mathbf{p}(2) = \langle 3, 1 \rangle = 3\mathbf{i} + \mathbf{j}$.
+
+[graph]
+x: -3 to 5
+y: -4 to 3
+size: 1.8in
+parametric x = 2t - 1, y = t^2 - 3 for -0.5 <= t <= 2.4 [gray, arrows]
+vector (0, 0) to (-1, -3) [navy, label: $\mathbf{p}(0)$]
+vector (0, 0) to (1, -2) [green, label: $\mathbf{p}(1)$]
+vector (0, 0) to (3, 1) [red, label: $\mathbf{p}(2)$]
+[/graph]
+- **Distance at $t = 2$:** $\|\mathbf{p}(2)\| = \sqrt{3^2 + 1^2} = \sqrt{10} \approx 3.16$.
+- **Path:** the tips lie on the gray curve; eliminating $t$ ($t = \frac{x + 1}{2}$) gives the parabola $y = \frac{(x + 1)^2}{4} - 3$.
+- **Check:** $x = 3$ gives $y = \frac{16}{4} - 3 = 1$, the tip of $\mathbf{p}(2)$ ✓.
+
+**Example B (displacement and average velocity).** For the same $\mathbf{p}(t)$, find the displacement and the average velocity on $[1, 3]$, its magnitude, and its direction angle.
+- **Positions:** $\mathbf{p}(1) = \langle 1, -2 \rangle$ and $\mathbf{p}(3) = \langle 5, 6 \rangle$.
+- **Displacement:** $\mathbf{p}(3) - \mathbf{p}(1) = \langle 5 - 1, 6 - (-2) \rangle = \langle 4, 8 \rangle$.
+- **Average velocity:** $\frac{1}{3 - 1}\langle 4, 8 \rangle = \langle 2, 4 \rangle$ units per second.
+- **Magnitude and direction:** $\|\langle 2, 4 \rangle\| = \sqrt{20} = 2\sqrt{5} \approx 4.47$ units per second, at $\tan^{-1}\frac{4}{2} \approx 63.4°$ (quadrant I).
+- **Check:** the components are the average rates of PC.8.3: $\frac{x(3) - x(1)}{2} = \frac{5 - 1}{2} = 2$ and $\frac{y(3) - y(1)}{2} = \frac{6 + 2}{2} = 4$ ✓.
+
+**Example C (a circle: the displacement trap).** A particle moves by $\mathbf{p}(t) = \langle 3\cos t, 3\sin t \rangle$. Find its distance from the origin, and its average velocity on $[0, \pi]$ and on $[0, 2\pi]$.
+- **Distance from the origin:** $\|\mathbf{p}(t)\| = \sqrt{9\cos^2 t + 9\sin^2 t} = 3$ for every $t$ — the path is the circle of radius $3$.
+- **On $[0, \pi]$:** $\mathbf{p}(\pi) - \mathbf{p}(0) = \langle -3, 0 \rangle - \langle 3, 0 \rangle = \langle -6, 0 \rangle$, so the average velocity is $\left\langle -\frac{6}{\pi}, 0 \right\rangle \approx \langle -1.91, 0 \rangle$.
+- **On $[0, 2\pi]$:** $\mathbf{p}(2\pi) = \mathbf{p}(0)$, so the displacement and the average velocity are both $\mathbf{0}$.
+- **Check:** on $[0, \pi]$ the particle travels half the circle, $3\pi \approx 9.42$ units, but its displacement has magnitude only $6$ — the straight line across the diameter ✓.
+
+**Example D (straight-line motion in vector form).** A drone starts at $\langle 2, -1 \rangle$ km and flies with constant velocity $\langle 3, 4 \rangle$ km per hour. Write $\mathbf{p}(t)$ and find its position after $1.5$ hours.
+- **Vector form:** $\mathbf{p}(t) = \langle 2, -1 \rangle + t\langle 3, 4 \rangle = \langle 2 + 3t, -1 + 4t \rangle$.
+- **At $t = 1.5$:** $\langle 2 + 4.5, -1 + 6 \rangle = \langle 6.5, 5 \rangle$.
+- **Check:** the average velocity on $[0, 1.5]$ is $\frac{1}{1.5}\langle 4.5, 6 \rangle = \langle 3, 4 \rangle$, the given constant velocity ✓ (the same drone as PC.8.2, Example A).
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Subtracting in the wrong order.** Displacement from $t_1$ to $t_2$ is $\mathbf{p}(t_2) - \mathbf{p}(t_1)$, later minus earlier; the reverse points backward.
+- **Forgetting to divide by the elapsed time.** $\langle 4, 8 \rangle$ is the displacement on $[1, 3]$; the average velocity is half of it, $\langle 2, 4 \rangle$.
+- **Calling $\|\mathbf{p}(t)\|$ a speed.** $\|\mathbf{p}(t)\|$ is the distance from the origin; the size of the average velocity measures how fast the position changed.
+- **Treating the average velocity as the whole story.** A zero average velocity means the particle returned to its start, not that it never moved.
+[/box]
+
+Section 4. **Practice**
+
+Write vectors in component form; round magnitudes to three decimal places.
+(a) For $\mathbf{p}(t) = \langle t + 1, t^2 - 4 \rangle$, find $\mathbf{p}(-1)$, $\mathbf{p}(0)$ and $\mathbf{p}(2)$ (also in $\mathbf{i}, \mathbf{j}$ form) and the distance from the origin at $t = 2$.
+(b) For $\mathbf{p}(t) = \langle t^3, 2t \rangle$, find the displacement and the average velocity on $[1, 2]$ and the magnitude of the average velocity.
+(c) For $\mathbf{p}(t) = \left\langle 4\cos\frac{\pi t}{2}, 4\sin\frac{\pi t}{2} \right\rangle$, find the average velocity and its magnitude on $[0, 1]$, and the average velocity on $[0, 4]$.
+(d) A boat starts at $\langle -3, 5 \rangle$ km and moves with constant velocity $\langle 2, -1 \rangle$ km per hour. Write its position $\mathbf{p}(t)$ and find $\mathbf{p}(4)$.
+(e) A ball's position is $\mathbf{p}(t) = \langle 40t, 3 + 48t - 16t^2 \rangle$ in feet, $t$ in seconds. Find the average velocity on $[0, 1]$, $[1, 2]$ and $[2, 3]$, and describe how the direction of motion changes.
+(f) A particle is at $\mathbf{p}(2) = \langle 3, -1 \rangle$, and its average velocity on $[2, 5]$ is $\langle -2, 4 \rangle$. Where is it at $t = 5$?
+(g) For $\mathbf{p}(t) = \langle t, 4 - t \rangle$, write $\|\mathbf{p}(t)\|$ and find when the particle is closest to the origin, where it is then, and how close.
+(h) A runner on a circular track of radius $50$ m, centered at the origin, starts at $\langle 50, 0 \rangle$ and runs $2.5$ laps counterclockwise in $90$ seconds. Find the displacement and the average velocity on $[0, 90]$. Compare the size of the average velocity with the runner's average speed (distance run divided by time).
+
+Answer Key
+
+4. (a) $\mathbf{p}(-1) = \langle 0, -3 \rangle = -3\mathbf{j}$; $\mathbf{p}(0) = \langle 1, -4 \rangle = \mathbf{i} - 4\mathbf{j}$; $\mathbf{p}(2) = \langle 3, 0 \rangle = 3\mathbf{i}$. Distance at $t = 2$: $\sqrt{9 + 0} = 3$.
+  (b) $\mathbf{p}(1) = \langle 1, 2 \rangle$, $\mathbf{p}(2) = \langle 8, 4 \rangle$. Displacement $\langle 7, 2 \rangle$; average velocity $\frac{1}{1}\langle 7, 2 \rangle = \langle 7, 2 \rangle$; magnitude $\sqrt{49 + 4} = \sqrt{53} \approx 7.280$.
+  (c) $\mathbf{p}(0) = \langle 4, 0 \rangle$, $\mathbf{p}(1) = \langle 0, 4 \rangle$: average velocity $\langle -4, 4 \rangle$, magnitude $4\sqrt{2} \approx 5.657$. On $[0, 4]$: $\mathbf{p}(4) = \langle 4, 0 \rangle = \mathbf{p}(0)$, so the average velocity is $\langle 0, 0 \rangle$ (one full lap).
+  (d) $\mathbf{p}(t) = \langle -3, 5 \rangle + t\langle 2, -1 \rangle = \langle -3 + 2t, 5 - t \rangle$. $\mathbf{p}(4) = \langle 5, 1 \rangle$.
+  (e) $\mathbf{p}(0) = \langle 0, 3 \rangle$, $\mathbf{p}(1) = \langle 40, 35 \rangle$, $\mathbf{p}(2) = \langle 80, 35 \rangle$, $\mathbf{p}(3) = \langle 120, 3 \rangle$. Average velocities: $\langle 40, 32 \rangle$, $\langle 40, 0 \rangle$, $\langle 40, -32 \rangle$ ft/s. The horizontal part stays $40$ ft/s; the vertical part goes from up to level to down — the ball rises, is near its peak, then falls. (The directions are about $38.7°$, $0°$ and $-38.7°$.)
+  (f) $\mathbf{p}(5) = \mathbf{p}(2) + (5 - 2)\langle -2, 4 \rangle = \langle 3, -1 \rangle + \langle -6, 12 \rangle = \langle -3, 11 \rangle$.
+  (g) $\|\mathbf{p}(t)\| = \sqrt{t^2 + (4 - t)^2} = \sqrt{2t^2 - 8t + 16}$. The quadratic $2t^2 - 8t + 16$ is least at its vertex $t = \frac{8}{4} = 2$. **Answer:** at $t = 2$ the particle is at $(2, 2)$, $\sqrt{8} = 2\sqrt{2} \approx 2.828$ units from the origin.
+  (h) After $2.5$ laps the runner is halfway around, at $\mathbf{p}(90) = \langle -50, 0 \rangle$. Displacement $\langle -50, 0 \rangle - \langle 50, 0 \rangle = \langle -100, 0 \rangle$ m; average velocity $\frac{1}{90}\langle -100, 0 \rangle = \left\langle -\frac{10}{9}, 0 \right\rangle \approx \langle -1.111, 0 \rangle$ m/s, of size about $1.111$ m/s. The runner actually ran $2.5(100\pi) = 250\pi \approx 785.398$ m, an average speed of $\frac{250\pi}{90} \approx 8.727$ m/s. **Answer:** the average velocity is far smaller, because the displacement only compares the start and the end (straight across the diameter).

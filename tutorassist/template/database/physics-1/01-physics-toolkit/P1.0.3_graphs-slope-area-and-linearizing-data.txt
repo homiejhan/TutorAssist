@@ -1,0 +1,172 @@
+P1.0.3 — Graphs, Slope, Area, and Linearizing Data
+AP Physics 1 · Unit 1: Physics Toolkit · no uploaded textbook (AP Science Practices 1 and 2)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.0.3, map: physics-1, unit: 1, title: Graphs Slope Area and Linearizing Data, sources: none uploaded; CED Science Practice 1 Creating Representations; CED Science Practice 2 Mathematical Routines, standards: AP Physics 1 Science Practice 1 Creating Representations; AP Physics 1 Science Practice 2 Mathematical Routines, prereqs: A1.5.3; A1.4.5, next: P1.0.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In an experiment the **independent variable** is the one you choose or change; it goes on the horizontal axis. The **dependent variable** is the one you measure in response; it goes on the vertical axis. A graph is named "vertical *versus* horizontal": a position–time graph plots $x$ versus $t$.
+
+The **slope** of a straight graph is $\dfrac{\text{rise}}{\text{run}} = \dfrac{\Delta(\text{vertical})}{\Delta(\text{horizontal})}$. In physics a slope has **units** — vertical units divided by horizontal units — and so it is a physical quantity.
+
+The **area under a graph** is the area between the graph and the horizontal axis over an interval. Its units are vertical units *times* horizontal units. Area below the axis counts as negative.
+
+A **best-fit line** is the straight line that comes as close as possible to all the data points, with about as many points above it as below. It need not pass through any data point.
+
+To **linearize** data is to plot a changed quantity (such as $t^2$ or $1/m$) so that a curved relationship becomes a straight line.
+[/box]
+
+[box: Key idea]
+**Slope and area tell you a third quantity.** Ask what $\Delta y / \Delta x$ and $y \cdot x$ mean in this situation:
+(1) Position–time: the slope is the velocity.
+(2) Velocity–time: the slope is the acceleration; the area is the displacement $\Delta x$.
+(3) Acceleration–time: the area is the change in velocity $\Delta v$.
+(4) Any graph: write the units of the slope or area, and they tell you what it is (N/m is a spring constant, N·m (= J) is energy here).
+**Linearizing.** A straight line $y = (\text{slope})\,x$ is easy to fit; a curve is not. So rewrite the equation that connects the variables:
+(1) Arrange the equation as $(\text{vertical}) = (\text{constants}) \times (\text{horizontal})$.
+(2) Plot those two quantities; make a new data table first if a quantity is $t^2$, $T^2$ or $1/m$.
+(3) Draw the best-fit line and find its slope from two points *on the line* (never two data points), far apart and easy to read.
+(4) Set the slope equal to the constants and solve for the one you want.
+[/box]
+
+| Equation | Plot vertically | Plot horizontally | The slope equals |
+|:--------:|:---------------:|:-----------------:|:----------------:|
+| $h = \tfrac12 g t^2$ | $h$ | $t^2$ | $\tfrac12 g$ |
+| $T = 2\pi\sqrt{L/g}$, so $T^2 = \dfrac{4\pi^2}{g} L$ | $T^2$ | $L$ | $\dfrac{4\pi^2}{g}$ |
+| $a = F/m$ with $F$ fixed | $a$ | $1/m$ | $F$ |
+
+[box gray: Connections]
+Builds on A1.5.3 Rate of Change and Slope and A1.4.5 Scatter Plots and Trend Lines.
+Leads to P1.0.4 Experimental Design and Measurement Uncertainty, P1.1.4 Motion Graphs: Position, Velocity, and Acceleration, and every lab question on the AP exam that asks you to linearize data.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (slope and area of a velocity–time graph).** The graph shows the velocity of a cart. Find its acceleration during the first $3$ s and its displacement from $0$ to $5$ s.
+
+[graph]
+x: 0 to 6
+y: 0 to 8
+xlabel: Time t in s
+ylabel: Velocity v in m/s
+size: 1.6in
+polygon (0, 0) (3, 6) (5, 6) (5, 0) [gray]
+segment (3, 0) to (3, 6) [gray, dashed]
+y = 2x for 0 <= x <= 3 [navy, thick]
+y = 6 for 3 <= x <= 5 [navy, thick]
+text (2.0, 1.5) Area 1
+text (4, 3) Area 2
+[/graph]
+
+- **Slope from 0 to 3 s:** $\dfrac{\Delta v}{\Delta t} = \dfrac{6\ \text{m/s} - 0}{3\ \text{s} - 0} = 2\ \text{m/s}^2$. The slope of a $v$–$t$ graph is the acceleration.
+- **Area 1 (triangle) and Area 2 (rectangle):** $\tfrac12 (3\ \text{s})(6\ \text{m/s}) = 9$ m and $(2\ \text{s})(6\ \text{m/s}) = 12$ m
+- **Answer:** $a = 2\ \text{m/s}^2$ for the first $3$ s; $\Delta x = 9 + 12 = 21$ m.
+- **Check:** units — (m/s)/s $=$ m/s² and (m/s)(s) $=$ m ✓. The average velocity $21\ \text{m} / 5\ \text{s} = 4.2$ m/s lies between $0$ and $6$ m/s, as it must ✓.
+
+**Example B (what a best-fit slope means).** A student hangs weights on a spring and records the force $F$ and the stretch $x$. Find the spring constant $k$ in $F = kx$.
+
+| Stretch $x$ (m) | $0.02$ | $0.04$ | $0.06$ | $0.08$ | $0.10$ |
+| Force $F$ (N) | $0.9$ | $2.1$ | $2.9$ | $4.1$ | $5.0$ |
+
+[graph]
+x: 0 to 0.12
+xstep: 0.02
+y: 0 to 6
+xlabel: Stretch x in m
+ylabel: Force F in N
+size: 1.6in
+points (0.02, 0.9) (0.04, 2.1) (0.06, 2.9) (0.08, 4.1) (0.10, 5.0)
+line (0.02, 0.96) (0.10, 5.04) [red]
+text (0.095, 2.0) best-fit line [red]
+[/graph]
+
+- **Match the equation:** $F = kx$ has the form vertical $=$ slope $\times$ horizontal, so the slope of $F$ versus $x$ is $k$.
+- **Two points on the line,** far apart: $(0.02\ \text{m}, 0.96\ \text{N})$ and $(0.10\ \text{m}, 5.04\ \text{N})$.
+- **Slope:** $k = \dfrac{5.04 - 0.96}{0.10 - 0.02} = \dfrac{4.08\ \text{N}}{0.08\ \text{m}} = 51$ N/m
+- **Check:** units N/m are the units of a spring constant ✓; each data point alone gives $F/x$ between $45$ and $53$ N/m, and $51$ N/m lies inside that range ✓.
+
+**Example C (linearize, then get a constant).** A student times pendulums of different lengths $L$. Use the data to find $g$, given $T = 2\pi\sqrt{L/g}$.
+
+| $L$ (m) | $0.20$ | $0.40$ | $0.60$ | $0.80$ | $1.00$ |
+| $T$ (s) | $0.90$ | $1.27$ | $1.55$ | $1.80$ | $2.01$ |
+| $T^2$ (s²) | $0.81$ | $1.61$ | $2.40$ | $3.24$ | $4.04$ |
+
+- **Rearrange into a line:** square both sides: $T^2 = \dfrac{4\pi^2}{g} L$. So plot $T^2$ vertically against $L$; the slope is $4\pi^2/g$. (A plot of $T$ against $L$ would curve.)
+- **Plot and fit:** the new row $T^2$ gives the points below, and the best-fit line passes through $(0.20, 0.80)$ and $(1.00, 4.04)$.
+
+[graph]
+x: 0 to 1.2
+xstep: 0.2
+y: 0 to 5
+xlabel: Length L in m
+ylabel: T squared in s²
+size: 1.6in
+points (0.2, 0.81) (0.4, 1.61) (0.6, 2.40) (0.8, 3.24) (1.0, 4.04)
+line (0.2, 0.804) (1.0, 4.039) [red]
+text (0.85, 1.6) best-fit line [red]
+[/graph]
+
+- **Slope:** $\dfrac{4.04 - 0.80}{1.00 - 0.20} = \dfrac{3.24\ \text{s}^2}{0.80\ \text{m}} = 4.05\ \text{s}^2/\text{m}$
+- **Solve for the constant:** $\dfrac{4\pi^2}{g} = 4.05$, so $g = \dfrac{4\pi^2}{4.05\ \text{s}^2/\text{m}} = 9.75\ \text{m/s}^2$.
+- **Check:** units $1/(\text{s}^2/\text{m}) = \text{m/s}^2$ ✓, and $9.75$ is within $1\%$ of the accepted $9.8\ \text{m/s}^2$ ✓. The line passes almost through the origin, as $T^2 = (4\pi^2/g)L$ predicts ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Slope without units.** "The slope is 51" says nothing; "51 N/m" is a spring constant. Always divide the axis units.
+- **Using two data points for the slope.** Two points can both lie off the line. Read the slope from the best-fit line.
+- **Reading the height instead of the slope.** On a position–time graph the *height* is the position; the *slope* is the velocity. Decide which one the question asks for.
+- **Plotting the raw variables when the relationship is curved.** If $y \propto x^2$, plot $y$ against $x^2$, not $x$. Rearrange the equation first.
+- **Forgetting that area below the axis is negative.** On a velocity–time graph it is displacement in the negative direction.
+[/box]
+
+Section 4. **Practice**
+
+Give every slope and area with its units and say what physical quantity it is.
+
+[graph]
+x: 0 to 5
+y: 0 to 12
+ystep: 2
+xlabel: Time t in s
+ylabel: Position x in m
+size: small
+title: Toy car, part a
+y = 2x + 2 for 0 <= x <= 4
+[/graph]
+
+[graph]
+x: 0 to 5
+y: 0 to 10
+ystep: 2
+xlabel: Time t in s
+ylabel: Velocity v in m/s
+size: small
+title: Sled, part b
+y = 8 - 2x for 0 <= x <= 4
+[/graph]
+
+(a) The position–time graph of a toy car is shown above. Find its slope and say what it means.
+(b) The velocity–time graph of a sled is shown above. Find (i) the slope and (ii) the area from $0$ to $4$ s, and say what each means.
+(c) A rocket sled's acceleration–time graph is a horizontal line at $3.0\ \text{m/s}^2$ from $t = 0$ to $t = 4.0$ s. Find the area under the graph and say what it means.
+(d) For each equation, say what to plot on each axis to get a straight line and what the slope equals: (i) $K = \tfrac12 mv^2$ for a cart of fixed mass; (ii) $a = F/m$ for carts of different mass pulled by the same force $F$; (iii) $v^2 = 2a\Delta x$ for a cart starting from rest.
+(e) A ball is dropped from rest from height $h$ and timed. Linearize the data using $h = \tfrac12 g t^2$, find the slope, and find $g$.
+
+| $h$ (m) | $0.50$ | $1.00$ | $1.50$ | $2.00$ |
+| $t$ (s) | $0.32$ | $0.45$ | $0.55$ | $0.64$ |
+
+(f) A student graphs the period $T$ of a pendulum against its length $L$ and gets a curve that bends over. She claims the data must contain mistakes, because good data should make a straight line. Do you agree? Justify your answer.
+(g) The same pendulum experiment is done on the Moon, where $g$ is $\tfrac16$ as large as on Earth. How does the slope of the $T^2$ versus $L$ graph compare with the Earth slope?
+(h) A force–stretch graph for a spring is a straight line from $(0, 0)$ to $(0.25\ \text{m}, 10\ \text{N})$. Find (i) the slope and (ii) the area under the line, with units, and name each quantity.
+
+Answer Key
+
+4. (a) Slope $= (10 - 2) / (4 - 0) = \dfrac{8\ \text{m}}{4\ \text{s}} = 2$ m/s. **Answer:** $2$ m/s, the car's velocity (constant, in the $+x$ direction).
+  (b) (i) Slope $= (0 - 8) / (4 - 0) = -2\ \text{m/s}^2$: the sled's acceleration (it is slowing down). (ii) Triangle: $\tfrac12 (4\ \text{s})(8\ \text{m/s}) = 16$ m: its displacement. **Answer:** $-2\ \text{m/s}^2$; $16$ m.
+  (c) Rectangle: $(3.0\ \text{m/s}^2)(4.0\ \text{s}) = 12$ m/s. **Answer:** $12$ m/s, the change in the sled's velocity.
+  (d) (i) $K$ versus $v^2$; slope $\tfrac12 m$. (ii) $a$ versus $1/m$; slope $F$. (iii) $v^2$ versus $\Delta x$; slope $2a$.
+  (e) $t^2$: $0.1024$, $0.2025$, $0.3025$, $0.4096$ s². Plot $h$ (vertical) against $t^2$; the best-fit line passes through about $(0, 0.01)$ and $(0.40, 1.96)$, so the slope is about $\dfrac{1.96 - 0.01}{0.40 - 0} = \dfrac{1.95\ \text{m}}{0.40\ \text{s}^2} \approx 4.9\ \text{m/s}^2$ (least squares gives $4.89$). Slope $= \tfrac12 g$, so $g = 2(4.9) = 9.8\ \text{m/s}^2$. **Answer:** slope $\approx 4.9\ \text{m/s}^2$; $g \approx 9.8\ \text{m/s}^2$ (anything from $9.6$ to $10.0$ from a hand-drawn line is reasonable).
+  (f) **Claim:** no — the curve is what the physics predicts. **Evidence:** $T = 2\pi\sqrt{L/g}$, so $T \propto \sqrt{L}$. **Reasoning:** a square-root graph rises ever more slowly, so $T$ against $L$ must bend over even for perfect data. Squaring gives $T^2 = (4\pi^2/g)L$, a straight line through the origin, so she should plot $T^2$ against $L$ and judge the data by how close the points fall to that line.
+  (g) Slope $= 4\pi^2/g \propto 1/g$. With $g$ multiplied by $\tfrac16$, the slope is multiplied by $6$. **Answer:** the Moon slope is $6$ times the Earth slope.
+  (h) (i) Slope $= \dfrac{10\ \text{N}}{0.25\ \text{m}} = 40$ N/m, the spring constant $k$. (ii) Area $= \tfrac12 (0.25\ \text{m})(10\ \text{N}) = 1.25$ N·m $= 1.25$ J, the energy stored in the spring (the work done stretching it, P1.3.2). **Answer:** $40$ N/m; $1.25$ J.

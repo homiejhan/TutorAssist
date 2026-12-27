@@ -1,0 +1,139 @@
+PC.6.6 — Vector Applications: Forces and Velocities
+Precalculus · Unit 6: Oblique Triangles and Vectors · Blitzer-PC §6.6 · Stewart-PC §8.5 · Foerster-AT §15-8, §15-9 · Larson-PWL §6.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.6.6, map: precalculus, unit: 6, title: Vector Applications: Forces and Velocities, sources: Blitzer-PC §6.6 (pp. 779–780: resultant force and velocity; p. 783: equilibrium); Stewart-PC §8.5 (pp. 641–644: true velocity and heading problems); Foerster-AT §15-8 (pp. 906–909) and §15-9 (pp. 915–916: swimming and harbor problems); Larson-PWL §6.3 (p. 100), standards: TEKS P.4I; TEKS P.4K, prereqs: PC.6.5; PC.6.3, next: PC.6.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **force vector** represents a push or pull; its magnitude is measured in pounds (lb) or newtons (N). A **velocity vector** points in the direction of motion, and its magnitude is the **speed**.
+
+The **resultant force** is the vector sum of all forces acting on an object; the object behaves as if that one force acted alone (Blitzer).
+
+Forces are in **equilibrium** when their resultant is the zero vector: $\mathbf{F}_1 + \mathbf{F}_2 + \dots + \mathbf{F}_n = \mathbf{0}$ (Blitzer). The single extra force that would bring a set of forces into equilibrium is the opposite of their resultant; physics books call it the **equilibrant**.
+
+**Tension** is the pulling force in a rope or cable; it acts along the cable, away from the object.
+
+For a plane, the **air velocity** (heading and **air speed**) is its velocity relative to the air; the **ground velocity** (**true course** and **ground speed**) is its velocity relative to the ground. Stewart calls the ground velocity the **true velocity**. For a boat, the same roles are played by its velocity *in the water* and its velocity *over the bottom*.
+
+A wind or current "from the west" blows *toward the east*: its vector points east.
+[/box]
+
+[box: Key idea]
+Every application here is one sentence: **the actual effect is the vector sum.**
+$$\text{resultant force} = \mathbf{F}_1 + \mathbf{F}_2 + \cdots \qquad \text{ground velocity} = \text{air velocity} + \text{wind velocity}$$
+**Method 1: components** (any number of vectors).
+(1) Turn every direction into a direction angle $\theta$ from the positive $x$-axis (east); convert bearings first (PC.6.3).
+(2) Resolve each vector: $\langle \|\mathbf{v}\|\cos \theta,\ \|\mathbf{v}\|\sin \theta \rangle$.
+(3) Add the horizontal components and add the vertical components.
+(4) Convert back: magnitude $\sqrt{a^2 + b^2}$ and direction from $\tan \theta = \frac{b}{a}$ in the right quadrant; restate as a bearing if the problem uses bearings.
+
+**Method 2: the vector triangle** (two vectors). Draw them head-to-tail, find the angle of the triangle between them ($180°$ minus the angle between the vectors, PC.6.4), then use the Law of Cosines for the magnitude and the Law of Sines (or Cosines) for the direction.
+
+**Equilibrium.** Write the condition component by component, $\sum F_x = 0$ and $\sum F_y = 0$, and solve the two equations for the two unknowns (two tensions, or a heading and a speed).
+[/box]
+
+[box gold: Draw the picture with a direction on every arrow]
+Mark each vector's direction angle from the positive $x$-axis before you resolve it. Most wrong answers come from a sine where a cosine belongs, a missing minus sign on a westward or southward component, or a wind drawn "from" instead of "toward."
+[/box]
+
+[box gray: Connections]
+Builds on PC.6.5 Vectors in Component Form and PC.6.3 Triangle Applications: Bearings and Navigation. Leads to PC.6.7 The Dot Product and the Angle Between Vectors and PC.6.8 Vector Projections and Work, and to forces and motion in AP Physics 1.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (resultant force by components).** Two tugboats tow a ship. One pulls with $3200$ lb on a bearing of N $50°$ E, the other with $2600$ lb on a bearing of S $75°$ E. Find the magnitude and bearing of the resultant force.
+- **Direction angles:** N $50°$ E is $90° - 50° = 40°$ from east; S $75°$ E is $90° - 75° = 15°$ *below* east, so $\theta = -15°$.
+- **Resolve:**
+  $$\mathbf{F}_1 = 3200\cos 40°\,\mathbf{i} + 3200\sin 40°\,\mathbf{j} \approx 2451.3\mathbf{i} + 2056.9\mathbf{j}$$
+  $$\mathbf{F}_2 = 2600\cos(-15°)\,\mathbf{i} + 2600\sin(-15°)\,\mathbf{j} \approx 2511.4\mathbf{i} - 672.9\mathbf{j}$$
+- **Add:** $\mathbf{F} \approx 4962.7\mathbf{i} + 1384.0\mathbf{j}$.
+- **Convert back:** $\|\mathbf{F}\| = \sqrt{4962.7^2 + 1384.0^2} \approx 5152$ lb; $\theta = \tan^{-1}\frac{1384.0}{4962.7} \approx 15.6°$ (quadrant I), which is the bearing N $74.4°$ E.
+- **Check (vector triangle):** the angle between the two pulls is $40° - (-15°) = 55°$, so the triangle's angle is $125°$ and $\sqrt{3200^2 + 2600^2 - 2(3200)(2600)\cos 125°} \approx 5152$ ✓.
+
+**Example B (airplane and wind).** A plane heads on a bearing of $060°$ with an air speed of $480$ mi/h. A $55$ mi/h wind blows from the north. Find the ground speed and the true course.
+
+[figure]
+size: 2.4in
+point O (0, 0)
+point A from O 4.8 at 30
+point G (4.157, 1.85)
+vector O A
+vector A G
+vector O G [thick]
+text (1.75, 1.6) $480$
+text (4.75, 2.15) $55$
+text (2.35, 0.6) $\mathbf{g}$
+[/figure]
+- **Vectors:** heading $060°$ means $\theta = 30°$: $\mathbf{a} = \langle 480\cos 30°,\ 480\sin 30° \rangle \approx \langle 415.69, 240 \rangle$. A wind *from* the north blows south: $\mathbf{w} = \langle 0, -55 \rangle$.
+- **Ground velocity:** $\mathbf{g} = \mathbf{a} + \mathbf{w} \approx \langle 415.69, 185 \rangle$.
+- **Ground speed and course:** $\|\mathbf{g}\| = \sqrt{415.69^2 + 185^2} = 455.0$ mi/h; $\theta = \tan^{-1}\frac{185}{415.69} \approx 24.0°$, a true course of $90° - 24.0° = 066.0°$.
+- **Check (Law of Cosines):** at $A$ the triangle's angle lies between $\overrightarrow{AO}$ (bearing $240°$) and the wind (bearing $180°$), so it is $60°$: $\sqrt{480^2 + 55^2 - 2(480)(55)\cos 60°} = \sqrt{207025} = 455$ ✓.
+
+**Example C (a boat that must cross straight over).** A river $0.5$ km wide flows east at $3$ km/h. A boat moves at $8$ km/h in still water. At what heading must it be steered to land directly across (due north), and how long does the crossing take?
+- **Set up:** current $\mathbf{c} = \langle 3, 0 \rangle$; boat in the water $\mathbf{b} = \langle 8\cos \theta,\ 8\sin \theta \rangle$. The sum must point due north, so its horizontal component is $0$.
+- **Solve:** $8\cos \theta + 3 = 0$ gives $\cos \theta = -\frac{3}{8}$, $\theta \approx 112.0°$ — that is, $22.0°$ west of north: steer N $22.0°$ W.
+- **Speed across:** $8\sin 112.0° = \sqrt{8^2 - 3^2} = \sqrt{55} \approx 7.42$ km/h, so the crossing takes $\frac{0.5}{7.42} \approx 0.0674$ h $\approx 4.0$ min.
+- **Check:** $\langle 8\cos 112.0°,\ 8\sin 112.0° \rangle + \langle 3, 0 \rangle \approx \langle 0.00, 7.42 \rangle$ — due north ✓.
+
+**Example D (equilibrium: tensions in two cables).** A $150$-lb sign hangs from two cables that make angles of $35°$ and $50°$ with the horizontal, as shown. Find the tension in each cable.
+
+[figure]
+size: 2in
+point P (0, 0)
+point L (-3.2, 0) [hidden]
+point Q (3.2, 0) [hidden]
+segment L Q [dashed, nodots]
+point A from P 2.6 at 145 [hidden]
+point B from P 2.6 at 50 [hidden]
+point W from P 2.4 at 270 [hidden]
+vector P A
+vector P B
+vector P W
+text (-2.45, 1.85) $\mathbf{T}_1$
+text (1.95, 2.25) $\mathbf{T}_2$
+text (0.75, -2.1) $150$ lb
+angle APL 35°
+angle QPB 50°
+[/figure]
+- **Vectors:** $\mathbf{T}_1$ at $180° - 35° = 145°$, $\mathbf{T}_2$ at $50°$, weight $\mathbf{W} = \langle 0, -150 \rangle$.
+- **Equilibrium, component by component:**
+  $$-T_1\cos 35° + T_2\cos 50° = 0, \qquad T_1\sin 35° + T_2\sin 50° = 150$$
+- **Solve:** from the first, $T_2 = T_1 \frac{\cos 35°}{\cos 50°} \approx 1.2744\,T_1$. Substituting, $T_1(\sin 35° + 1.2744 \sin 50°) = 150$, so $T_1 \approx 96.8$ lb and $T_2 \approx 123.3$ lb.
+- **Check (closed force triangle, Law of Sines):** the three forces form a triangle whose angles are $40°$, $55°$ and $85°$; then $T_1 = \frac{150 \sin 40°}{\sin 85°} \approx 96.8$ and $T_2 = \frac{150 \sin 55°}{\sin 85°} \approx 123.3$ ✓. The steeper cable carries more ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding speeds or force sizes.** $480 + 55 \ne$ the ground speed; magnitudes add only when the vectors point the same way. Add the *vectors*, then take the magnitude.
+- **Reading "from" as "toward."** A wind *from* the north pushes the plane south: $\mathbf{w} = \langle 0, -55 \rangle$, not $\langle 0, 55 \rangle$.
+- **Using a bearing as $\theta$.** A bearing of $060°$ is the direction angle $30°$. Convert before taking $\cos$ and $\sin$.
+- **Losing a sign.** Westward and southward components are negative. In Example D, the left cable's horizontal component is $-T_1\cos 35°$.
+- **Pointing the boat at the landing spot.** To go straight across, the heading must aim *upstream*; aiming straight across lets the current carry the boat downstream.
+[/box]
+
+Section 4. **Practice**
+
+Round magnitudes to the nearest tenth and angles to the nearest tenth of a degree.
+(a) Forces of $45$ N at a direction angle of $20°$ and $60$ N at $110°$ act on an object. Find the magnitude and direction angle of the resultant.
+(b) Forces $\mathbf{F}_1 = 5\mathbf{i} - 2\mathbf{j}$, $\mathbf{F}_2 = -3\mathbf{i} + 7\mathbf{j}$ and $\mathbf{F}_3 = 4\mathbf{i} + \mathbf{j}$ act on an object. Find the resultant, and the additional force needed for equilibrium.
+(c) Forces of $120$ lb and $90$ lb act on a point, with an angle of $48°$ between them. Find the magnitude of the resultant and the angle it makes with the $120$-lb force.
+(d) A plane heads N $30°$ W at an air speed of $520$ km/h. A wind blows from the west at $70$ km/h. Find the ground speed and the true course (as a true bearing).
+(e) A boat is steered due north across a river at $6$ mi/h while the current flows east at $2.5$ mi/h. Find the boat's actual speed and its direction as a compass bearing. If the river is $0.8$ mi wide, how far downstream does it land?
+(f) A swimmer can swim $5$ m/s in still water and wants to cross a $120$-m-wide river straight across. The current is $2$ m/s. At what angle upstream from straight across must she swim, and how long does the crossing take?
+(g) An $80$-lb lamp hangs from two wires that make angles of $30°$ and $60°$ with the horizontal (on opposite sides). Find the exact tension in each wire.
+(h) A pilot wants a true course due east ($090°$). The plane's air speed is $300$ mi/h and a $40$ mi/h wind blows from the south. What heading (true bearing) should the pilot fly, and what will the ground speed be?
+
+Answer Key
+
+4. (a) $\mathbf{F} = \langle 45\cos 20° + 60\cos 110°,\ 45\sin 20° + 60\sin 110° \rangle \approx \langle 21.76, 71.77 \rangle$. $\|\mathbf{F}\| = 75.0$ N (the forces are perpendicular: $\sqrt{45^2 + 60^2} = 75$); $\theta = \tan^{-1}\frac{71.77}{21.76} \approx 73.1°$.
+  (b) $\mathbf{F}_1 + \mathbf{F}_2 + \mathbf{F}_3 = (5 - 3 + 4)\mathbf{i} + (-2 + 7 + 1)\mathbf{j} = 6\mathbf{i} + 6\mathbf{j}$. Equilibrium needs $-6\mathbf{i} - 6\mathbf{j}$ (magnitude $6\sqrt{2} \approx 8.5$, direction angle $225°$).
+  (c) Triangle angle $180° - 48° = 132°$: $\|\mathbf{F}\|^2 = 120^2 + 90^2 - 2(120)(90)\cos 132° \approx 36953$, $\|\mathbf{F}\| \approx 192.2$ lb. The angle with the $120$-lb force is opposite the $90$-lb side (acute): $\sin \varphi = \frac{90 \sin 132°}{192.2} \approx 0.3479$, $\varphi \approx 20.4°$.
+  (d) Heading N $30°$ W: $\theta = 120°$, $\mathbf{a} = \langle 520\cos 120°,\ 520\sin 120° \rangle \approx \langle -260, 450.33 \rangle$. Wind from the west blows east: $\mathbf{w} = \langle 70, 0 \rangle$. $\mathbf{g} \approx \langle -190, 450.33 \rangle$.
+  Ground speed $\sqrt{190^2 + 450.33^2} \approx 488.8$ km/h. Quadrant II: $\theta = 180° - \tan^{-1}\frac{450.33}{190} \approx 112.9°$, i.e. $22.9°$ west of north. **Answer:** $488.8$ km/h on a true course of $337.1°$.
+  (e) $\mathbf{v} = \langle 2.5, 6 \rangle$: speed $\sqrt{2.5^2 + 6^2} = 6.5$ mi/h; $\tan^{-1}\frac{2.5}{6} \approx 22.6°$ east of north: N $22.6°$ E. Crossing time $\frac{0.8}{6} = \frac{2}{15}$ h, so it lands $2.5 \cdot \frac{2}{15} = \frac{1}{3} \approx 0.3$ mi downstream.
+  (f) The upstream part of her velocity must cancel the current: $5\sin \alpha = 2$, $\alpha = \sin^{-1} 0.4 \approx 23.6°$ upstream from straight across. Speed across $= \sqrt{25 - 4} = \sqrt{21} \approx 4.58$ m/s, time $= \frac{120}{\sqrt{21}} \approx 26.2$ s.
+  (g) $-T_1\cos 30° + T_2\cos 60° = 0$ gives $T_2 = \sqrt{3}\,T_1$. Then $T_1\sin 30° + \sqrt{3}\,T_1 \sin 60° = 80$: $T_1\left(\frac{1}{2} + \frac{3}{2}\right) = 80$, $T_1 = 40$ lb and $T_2 = 40\sqrt{3} \approx 69.3$ lb (the $60°$ wire carries more).
+  (h) Let the heading be $\alpha$ south of east: $\mathbf{a} = \langle 300\cos \alpha,\ -300\sin \alpha \rangle$, $\mathbf{w} = \langle 0, 40 \rangle$. Due east needs $-300\sin \alpha + 40 = 0$, so $\sin \alpha = \frac{2}{15}$, $\alpha \approx 7.7°$.
+  Ground speed $= 300\cos \alpha \approx 297.3$ mi/h. **Answer:** fly a heading of $090° + 7.7° = 097.7°$ (S $82.3°$ E); ground speed about $297.3$ mi/h.

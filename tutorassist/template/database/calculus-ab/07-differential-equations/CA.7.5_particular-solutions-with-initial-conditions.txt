@@ -1,0 +1,108 @@
+CA.7.5 — Particular Solutions with Initial Conditions
+Calculus AB · Unit 7: Differential Equations · Demana-Calc §7.4 · Demana-Calc §7.1 · Stewart-ET §9.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.7.5, map: calculus-ab, unit: 7, title: Particular Solutions with Initial Conditions, sources: Demana-Calc §7.4 (p. 354 Example 1); Demana-Calc §7.1 (pp. 325–326 Examples 2–3); Stewart-ET §9.3 (pp. 621–622 Example 1), standards: AP Calculus AB CED 7.7 Finding Particular Solutions Using Initial Conditions and Separation of Variables, prereqs: CA.7.4, next: CA.7.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+- An **initial condition** $y(x_0) = y_0$ says the solution curve passes through the point $(x_0, y_0)$. A differential equation with an initial condition is an **initial value problem**, and its one solution is the **particular solution** (Demana).
+- The **domain of a particular solution** is the open interval *containing $x_0$* on which the solution formula is defined, is differentiable, and satisfies the differential equation. Demana: if the curve is discontinuous, "the initial condition only pins down the continuous piece of the curve that passes through the given point. In this case, the domain of the solution must be specified."
+- A **branch** is one of the pieces a formula offers when solving brings in a $\pm$ (for example $y = \pm\sqrt{2x^2 + 7}$); the initial value tells you which one to keep.
+[/box]
+
+[box: Key idea]
+The general solution (CA.7.4) is a whole family of curves. The initial condition picks the one member through $(x_0, y_0)$, and the domain says how far that curve can be followed without breaking.
+(1) **Separate and integrate** with one constant $C$.
+(2) **Find $C$ at once:** substitute $x = x_0$, $y = y_0$ into the integrated equation, *before* solving for $y$ — the algebra is simplest there.
+(3) **Solve for $y$.** If a $\pm$ appears, keep the sign that gives $y(x_0) = y_0$.
+(4) **State the domain:** start at $x_0$ and move left and right until the formula breaks — a zero denominator, an even root of a negative number, the log of a non-positive number, a tangent's asymptote — or until the differential equation itself is undefined (it may divide by $x$ or by $y$).
+(5) **Check:** $y(x_0) = y_0$, and the formula satisfies the differential equation.
+[/box]
+
+[box gold: One interval, and it contains $x_0$]
+$y = \dfrac{1}{3 - x^2}$ is defined for every $x \ne \pm\sqrt{3}$, but the solution through $\left(0, \dfrac{1}{3}\right)$ lives only on $-\sqrt{3} < x < \sqrt{3}$: a solution curve cannot jump across an asymptote, so the other two pieces belong to other initial conditions.
+[/box]
+
+[box gray: Connections]
+Builds on CA.7.4 Separation of Variables: General Solutions.
+Leads to CA.7.6 Exponential Growth and Decay Models, where the initial condition is the starting amount $y_0$, and to every applied problem (motion, cooling, draining) that begins with a measured value.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (find $C$, then choose the branch).** Solve $\dfrac{dy}{dx} = \dfrac{2x}{y}$ with $y(1) = -3$.
+- **Separate and integrate:** $y\,dy = 2x\,dx$, so $\dfrac{y^2}{2} = x^2 + C$.
+- **Find $C$ now:** at $(1, -3)$, $\dfrac{9}{2} = 1 + C$, so $C = \dfrac{7}{2}$, and $y^2 = 2x^2 + 7$.
+- **Choose the branch:** $y = \pm\sqrt{2x^2 + 7}$, and $y(1) = -3$ is negative, so
+  $$y = -\sqrt{2x^2 + 7}$$
+- **Domain:** $2x^2 + 7 > 0$ for every $x$, so $y$ is never $0$ (the equation divides by $y$) and the formula never breaks: all real numbers.
+- **Check:** $y(1) = -\sqrt{9} = -3$ ✓ and $\dfrac{dy}{dx} = -\dfrac{2x}{\sqrt{2x^2 + 7}} = \dfrac{2x}{y}$ ✓
+
+**Example B (a domain cut off by asymptotes).** Solve $\dfrac{dy}{dx} = 2xy^2$ with $y(0) = \dfrac{1}{3}$, and state the domain.
+- **Separate and integrate:** $y^{-2}\,dy = 2x\,dx$, so $-\dfrac{1}{y} = x^2 + C$.
+- **Find $C$:** $-3 = 0 + C$, so $C = -3$ and $-\dfrac{1}{y} = x^2 - 3$.
+- **Solve:** $y = \dfrac{1}{3 - x^2}$
+- **Domain:** the denominator is $0$ at $x = \pm\sqrt{3}$. The interval between them contains $x_0 = 0$, so the domain is $-\sqrt{3} < x < \sqrt{3}$ (in red below; the gray dashed pieces are not part of this solution).
+
+[graph]
+x: -4 to 4
+y: -3 to 4
+size: 3in
+y = 1/(3 - x^2) for -sqrt(3) < x < sqrt(3) [red]
+y = 1/(3 - x^2) for x < -sqrt(3) [gray, dashed]
+y = 1/(3 - x^2) for x > sqrt(3) [gray, dashed]
+x = sqrt(3) [gray, dotted]
+x = -sqrt(3) [gray, dotted]
+point (0, 1/3)
+[/graph]
+
+- **Check:** $y(0) = \dfrac{1}{3}$ ✓ and $\dfrac{dy}{dx} = \dfrac{2x}{(3 - x^2)^2} = 2x\left(\dfrac{1}{3 - x^2}\right)^2 = 2xy^2$ ✓
+
+**Example C (the equation itself limits the domain).** Solve $\dfrac{dy}{dx} = \dfrac{y + 1}{x}$ with $y(1) = 2$.
+- **Separate and integrate:** $\dfrac{dy}{y + 1} = \dfrac{dx}{x}$, so $\ln|y + 1| = \ln|x| + C$.
+- **Find $C$:** $\ln 3 = \ln 1 + C$, so $C = \ln 3$, and $\ln|y + 1| = \ln|3x|$.
+- **Solve:** $|y + 1| = |3x|$; near $(1, 2)$ both $y + 1$ and $x$ are positive, so $y + 1 = 3x$:
+  $$y = 3x - 1$$
+- **Domain:** the line is defined everywhere, but the differential equation divides by $x$, so the solution cannot pass $x = 0$. The interval containing $x_0 = 1$ is $x > 0$.
+- **Check:** $y(1) = 2$ ✓ and $\dfrac{y + 1}{x} = \dfrac{3x}{x} = 3 = \dfrac{dy}{dx}$ for $x > 0$ ✓
+
+**Example D (an application where the domain matters).** Water drains from a tank so that its depth $h$ (cm) satisfies $\dfrac{dh}{dt} = -0.5\sqrt{h}$, $t$ in minutes. The depth is $16$ cm at $t = 0$. Find $h(t)$ and say when the model stops applying.
+- **Separate and integrate:** $h^{-1/2}\,dh = -0.5\,dt$, so $2\sqrt{h} = -0.5t + C$.
+- **Find $C$:** $2\sqrt{16} = 8 = C$, so $\sqrt{h} = 4 - \dfrac{t}{4}$.
+- **Solve:** $h = \left(4 - \dfrac{t}{4}\right)^2$
+- **Domain:** $\sqrt{h} = 4 - \dfrac{t}{4}$ needs $4 - \dfrac{t}{4} \ge 0$, so $t \le 16$. The tank is empty at $t = 16$ min; after that the formula would wrongly make the depth grow again. The model holds for $0 \le t \le 16$.
+- **Check:** $h(0) = 16$ ✓ and $\dfrac{dh}{dt} = 2\left(4 - \dfrac{t}{4}\right)\left(-\dfrac{1}{4}\right) = -0.5\left(4 - \dfrac{t}{4}\right) = -0.5\sqrt{h}$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Solving for $y$ before finding $C$.** From $-\dfrac{1}{y} = x^2 + C$, the step to $y = -\dfrac{1}{x^2} + C$ is wrong. Substitute the initial point right after integrating, then solve.
+- **Keeping the wrong branch.** If $y_0 < 0$, the particular solution is $y = -\sqrt{\ldots}$; check $y(x_0) = y_0$ with the sign you chose.
+- **A domain that crosses an asymptote.** The domain is one interval containing $x_0$, never "all $x$ except $\pm\sqrt{3}$".
+- **Ignoring the equation's own restrictions.** If the differential equation divides by $x$ (or by $y$), the solution cannot pass through $x = 0$ (or reach $y = 0$), even when the final formula seems fine there.
+- **Skipping the check.** Substituting $x_0$ and differentiating takes a minute and catches sign and constant errors.
+[/box]
+
+Section 4. **Practice**
+
+Find the particular solution and state the domain on which it is valid.
+(a) $\dfrac{dy}{dx} = \dfrac{6x^2}{y}$, $y(0) = 2$
+(b) $\dfrac{dy}{dx} = y\sin x$, $y(0) = 3$
+(c) $\dfrac{dy}{dx} = xy^2$, $y(1) = -1$
+(d) $\dfrac{dy}{dx} = 3x^2y^2$, $y(0) = \dfrac{1}{8}$
+(e) $\dfrac{dy}{dx} = \dfrac{2y}{x}$, $y(-2) = 8$
+(f) $\dfrac{dy}{dx} = e^{2x - y}$, $y(0) = 0$
+(g) $\dfrac{dy}{dx} = 1 + y^2$, $y(0) = 1$
+(h) A boat coasting with its motor off slows so that its speed $v$ (m/s) satisfies $\dfrac{dv}{dt} = -\dfrac{v^2}{50}$, $t$ in seconds, with $v(0) = 10$. Find $v(t)$, its speed after $5$ seconds, and when its speed is $2$ m/s.
+
+Answer Key
+
+4. (a) $y\,dy = 6x^2\,dx$, so $\dfrac{y^2}{2} = 2x^3 + C$; at $(0, 2)$: $2 = C$. Then $y^2 = 4x^3 + 4$, and $y(0) = 2 > 0$ picks the $+$ branch. The equation divides by $y$, so we need $4x^3 + 4 > 0$: $x > -1$. **Answer:** $y = \sqrt{4x^3 + 4} = 2\sqrt{x^3 + 1}$ for $x > -1$
+  (b) $\dfrac{dy}{y} = \sin x\,dx$, so $\ln|y| = -\cos x + C$; at $(0, 3)$: $\ln 3 = -1 + C$, $C = 1 + \ln 3$. Then $|y| = 3e^{1 - \cos x}$ and $y > 0$. **Answer:** $y = 3e^{1 - \cos x}$, all real $x$
+  (c) $y^{-2}\,dy = x\,dx$, so $-\dfrac{1}{y} = \dfrac{x^2}{2} + C$; at $(1, -1)$: $1 = \dfrac{1}{2} + C$, $C = \dfrac{1}{2}$. Then $-\dfrac{1}{y} = \dfrac{x^2 + 1}{2}$. **Answer:** $y = -\dfrac{2}{x^2 + 1}$, all real $x$ (the denominator is never $0$)
+  (d) $y^{-2}\,dy = 3x^2\,dx$, so $-\dfrac{1}{y} = x^3 + C$; at $\left(0, \dfrac{1}{8}\right)$: $C = -8$. Then $y = \dfrac{1}{8 - x^3}$, which breaks at $x = 2$. **Answer:** $y = \dfrac{1}{8 - x^3}$ for $x < 2$
+  (e) $\dfrac{dy}{y} = \dfrac{2\,dx}{x}$, so $\ln|y| = 2\ln|x| + C$; at $(-2, 8)$: $\ln 8 = \ln 4 + C$, $C = \ln 2$. Then $|y| = 2x^2$ and $y > 0$. The equation divides by $x$, and $x_0 = -2 < 0$. **Answer:** $y = 2x^2$ for $x < 0$
+  (f) $e^{y}\,dy = e^{2x}\,dx$, so $e^y = \dfrac{1}{2}e^{2x} + C$; at $(0, 0)$: $1 = \dfrac{1}{2} + C$, $C = \dfrac{1}{2}$. Then $e^y = \dfrac{e^{2x} + 1}{2} > 0$ for every $x$. **Answer:** $y = \ln\left(\dfrac{e^{2x} + 1}{2}\right)$, all real $x$
+  (g) $\dfrac{dy}{1 + y^2} = dx$, so $\arctan y = x + C$; at $(0, 1)$: $\dfrac{\pi}{4} = C$. Then $y = \tan\left(x + \dfrac{\pi}{4}\right)$, which needs $-\dfrac{\pi}{2} < x + \dfrac{\pi}{4} < \dfrac{\pi}{2}$ on the piece through $x = 0$. **Answer:** $y = \tan\left(x + \dfrac{\pi}{4}\right)$ for $-\dfrac{3\pi}{4} < x < \dfrac{\pi}{4}$
+  (h) $v^{-2}\,dv = -\dfrac{1}{50}\,dt$, so $-\dfrac{1}{v} = -\dfrac{t}{50} + C$; at $t = 0$: $C = -\dfrac{1}{10}$. Then $\dfrac{1}{v} = \dfrac{t}{50} + \dfrac{1}{10} = \dfrac{t + 5}{50}$, so $v = \dfrac{50}{t + 5}$ (valid for $t > -5$; in context $t \ge 0$). $v(5) = \dfrac{50}{10} = 5$, and $\dfrac{50}{t + 5} = 2$ gives $t = 20$. **Answer:** $v = \dfrac{50}{t + 5}$; $5$ m/s after $5$ s; $2$ m/s at $t = 20$ s

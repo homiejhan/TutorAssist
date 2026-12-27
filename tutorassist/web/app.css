@@ -693,6 +693,9 @@ details summary { transition: color .16s; }
 a.cite:hover { background: var(--hl-soft); }
 .cite.off { opacity: .6; }
 .cite.none { background: none; border: 1px dashed var(--line-strong); color: var(--muted); }
+.cite.lesson { background: none; border: 1px solid var(--line-strong); font-weight: 600; }
+a.cite.lesson:hover { background: var(--hl-soft); border-color: transparent; }
+.smap-unit li .cite.lesson { flex: none; }
 .pill.soft { background: none; border: 1px solid var(--line-strong); color: var(--muted); }
 .pill.hl { background: var(--hl-soft); color: var(--text); }
 
@@ -723,8 +726,8 @@ a.cite:hover { background: var(--hl-soft); }
 @media (max-width: 900px) {
   .smap-unit li { flex-wrap: wrap; row-gap: 4px; }
   .smap-unit li label { flex-basis: 100%; }
-  .smap-unit li .pill, .smap-unit li .upto { margin-left: 26px; }
-  .smap-unit li .pill + .upto { margin-left: 0; }
+  .smap-unit li .pill, .smap-unit li .cite.lesson, .smap-unit li .upto { margin-left: 26px; }
+  .smap-unit li .pill + .cite.lesson, .smap-unit li .pill + .upto, .smap-unit li .cite.lesson + .upto { margin-left: 0; }
   .smap-head .bar { max-width: none; }
   .map-main { padding: 24px 16px 80px; } .map-tools { top: -24px; } .map-topics { padding-left: 40px; } }
 

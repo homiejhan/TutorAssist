@@ -1,0 +1,171 @@
+GE.13.1 — Regular Polygons
+Geometry · Unit 13: Regular Polygons and Circle Measurement · Jacobs-Geo Ch. 14 L. 1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.13.1, map: geometry, unit: 13, title: Regular Polygons, sources: Jacobs-Geo Ch. 14 L. 1 (pp. 572–578), standards: TEKS G.5B; TEKS G.5A, prereqs: GE.6.1; GE.12.1, next: GE.13.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A polygon is **equilateral** if all its sides are equal and **equiangular** if all its angles are equal. A **regular polygon** is a convex polygon that is both equilateral and equiangular. A polygon is **cyclic** (**inscribed** in a circle) if a circle contains all its vertices; a polygon is **circumscribed about** a circle if each of its sides is tangent to the circle. The **center** of a regular polygon is the center of its circumscribed circle. Its **radius** is a segment from the center to a vertex (or the length of that segment). A **central angle** of a regular polygon is an angle formed by radii drawn to two consecutive vertices. An **apothem** of a regular polygon is a perpendicular line segment from its center to one of its sides (we write $a$ for its length).
+[/box]
+
+A regular pentagon, to scale: the circle through its vertices has center $O$; $\overline{OA}$ is a radius, $\angle AOB$ a central angle and $\overline{OM}$ an apothem. The dashed inner circle has radius $OM$ and touches every side.
+
+[figure]
+size: 2.3in
+point O (0, 0)
+point A from O 3 at 234
+point B from O 3 at 306
+point C from O 3 at 18
+point D from O 3 at 90
+point E from O 3 at 162
+polygon ABCDE
+circle O radius 3
+point M midpoint A B
+segment O A [blue]
+segment O B [blue]
+segment O M [red]
+right angle OMB
+angle AOB [blue]
+circle O through M [dashed, nocenter]
+[/figure]
+
+[box: Key idea]
+As the number of sides grows, a regular polygon looks more and more like a circle. That is no accident:
+
+**Theorem 74.** Every regular polygon is cyclic.
+
+**Why (Jacobs's proof).** Draw the circle through three consecutive vertices $A$, $B$, $C$, with center $O$. Since $OB = OC$, $\angle OBC = \angle OCB$. The polygon's angles at $B$ and $C$ are equal, so by subtraction $\angle OBA = \angle OCD$. With $AB = CD$ (equal sides), $\triangle OBA \cong \triangle OCD$ by SAS, so $OD = OA$ and $D$ is on the circle. The same step moves the circle on to every vertex.
+
+So a regular $n$-gon is a ring of $n$ congruent isosceles triangles around its center, one on each side, each with two radii as legs. From that picture:
+(1) Each **central angle** is $\dfrac{360^\circ}{n}$.
+(2) Each **interior angle** is $\dfrac{(n - 2)\,180^\circ}{n}$ (the angle sum of GE.6.1, shared equally). It is also $180^\circ$ minus the central angle.
+(3) An **apothem** meets its side at the side's midpoint and bisects the central angle (it is the altitude of an isosceles triangle). All apothems are equal, so the circle with the same center and radius $a$ is tangent to every side: a regular polygon is also circumscribed about a circle.
+[/box]
+
+
+[box gold: Constructions with a compass (radius $r$)]
+- **Regular hexagon:** each central angle is $60^\circ$, so the six triangles are equilateral and **each side equals the radius**. Keep the compass at $r$ and step it around the circle six times.
+- **Equilateral triangle:** join every other vertex of the inscribed hexagon.
+- **Square:** draw a diameter, construct the perpendicular diameter (the perpendicular bisector of the first), and join the four endpoints.
+- More sides: bisecting each arc doubles the number of sides (square → octagon, hexagon → dodecagon).
+[/box]
+
+The three constructions, each inscribed in a circle of the same radius (to scale):
+
+[figure]
+size: 1.55in
+title: Hexagon
+point O (0, 0)
+point A from O 2 at 0
+point B from O 2 at 60
+point C from O 2 at 120
+point D from O 2 at 180
+point E from O 2 at 240
+point F from O 2 at 300
+circle O radius 2 [gray]
+polygon ABCDEF
+segment O A [dashed]
+segment O B [dashed]
+side AB $r$
+side OA $r$ [flip]
+[/figure]
+
+[figure]
+size: 1.55in
+title: Equilateral triangle
+point O (0, 0)
+point A from O 2 at 0 [hidden]
+point B from O 2 at 60 [nolabel]
+point C from O 2 at 120 [hidden]
+point D from O 2 at 180 [nolabel]
+point E from O 2 at 240 [hidden]
+point F from O 2 at 300 [nolabel]
+circle O radius 2 [gray]
+polygon ABCDEF [gray, dashed, noshade]
+polygon BDF
+[/figure]
+
+[figure]
+size: 1.55in
+title: Square
+point O (0, 0)
+point A from O 2 at 0
+point B from O 2 at 90
+point C from O 2 at 180
+point D from O 2 at 270
+circle O radius 2 [gray]
+segment A C [dashed]
+segment B D [dashed]
+right angle AOB
+polygon ABCD
+[/figure]
+
+[box gray: Connections]
+Builds on GE.6.1 Polygon Angle Sums and GE.12.1 Perpendicular Bisectors and the Circumcenter (every triangle is cyclic). Leads to GE.13.2 Perimeter and Area of Regular Polygons (side, apothem and $A = \frac{1}{2}ap$) and GE.13.3 Circumference and Arc Length, where regular polygons with more and more sides approach the circle.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the angles of a regular octagon).** Find the central angle, the interior angle, and the angle between a radius and an apothem of a regular octagon.
+- **Central angle:** $\frac{360^\circ}{8} = 45^\circ$.
+- **Interior angle:** $\frac{(8 - 2)\,180^\circ}{8} = \frac{1080^\circ}{8} = 135^\circ$.
+- **Radius and apothem:** the apothem bisects the central angle, so the angle is $\frac{45^\circ}{2} = 22.5^\circ$.
+- **Check:** in the isosceles triangle on one side, the base angles are $\frac{180 - 45}{2} = 67.5^\circ$, and two of them make an interior angle: $2(67.5^\circ) = 135^\circ$ ✓.
+
+**Example B (working backward to $n$).** (i) A regular polygon has a central angle of $24^\circ$. (ii) Another has interior angles of $156^\circ$. How many sides does each have?
+- **(i):** $\frac{360}{n} = 24$, so $n = 15$.
+- **(ii):** the central angle is $180^\circ - 156^\circ = 24^\circ$, so this is also a $15$-gon.
+- **Check:** $\frac{(15 - 2)180}{15} = \frac{2340}{15} = 156$ ✓.
+
+**Example C (a regular hexagon).** Regular hexagon $ABCDEF$ is inscribed in a circle of radius $9$ cm with center $O$. Find $\angle AOB$, $\angle OAB$, $AB$ and the hexagon's perimeter.
+- **Central angle:** $\angle AOB = \frac{360^\circ}{6} = 60^\circ$.
+- **Base angles:** $OA = OB$, so $\angle OAB = \angle OBA = \frac{180^\circ - 60^\circ}{2} = 60^\circ$; $\triangle OAB$ is equiangular, hence equilateral.
+- **Side and perimeter:** $AB = OA = 9$ cm, so the perimeter is $6 \cdot 9 = 54$ cm.
+- **Check:** the perimeter is $54 = 3 \cdot 18$ — three times the diameter, a first hint of $\pi$ (GE.13.3).
+
+**Example D (inscribed or circumscribed?).** The figure shows two squares and one circle of radius $2$. Which square is inscribed in the circle, which is circumscribed about it, and how long is each square's side?
+- **Inner square:** its vertices are on the circle, so it is **inscribed**. Its diagonal is a diameter, $4$, so its side is $\frac{4}{\sqrt{2}} = 2\sqrt{2}$ (Jacobs's Corollary to Theorem 50: a diagonal is $\sqrt{2}$ times a side).
+- **Outer square:** each side touches the circle once, so it is **circumscribed**. Its apothem is the radius $2$, so its side is $4$.
+- **Check:** the outer square's side is the inner square's diagonal, $4$ ✓.
+
+[figure]
+size: 1.7in
+point O (0, 0)
+circle O radius 2
+point A from O 2 at 45
+point B from O 2 at 135
+point C from O 2 at 225
+point D from O 2 at 315
+polygon ABCD [blue]
+polygon P(-2,-2) Q(2,-2) R(2,2) S(-2,2) [red, noshade]
+[/figure]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Equilateral is not enough.** A rhombus has equal sides but is not regular unless its angles are equal too; a rectangle is equiangular but not regular unless its sides are equal.
+- **Mixing up the two angles.** The central angle is $\frac{360^\circ}{n}$ at the *center*; the interior angle is at a *vertex*. They are supplementary.
+- **Confusing radius and apothem.** The radius runs to a *vertex*; the apothem runs to the *midpoint of a side* at a right angle and is always shorter.
+- **Assuming any side equals the radius.** Only in the hexagon does the side equal the radius.
+[/box]
+
+Section 4. **Practice**
+
+(a) Find the central angle and each interior angle of a regular decagon.
+(b) A regular polygon's central angle is $20^\circ$. Find its number of sides and its interior angle.
+(c) Each interior angle of a regular polygon is $165^\circ$. How many sides does it have?
+(d) Regular pentagon $ABCDE$ has center $O$ and apothem $\overline{OM}$ to $\overline{AB}$. Find $\angle AOB$, $\angle AOM$, $\angle OAM$.
+(e) True or false? Give a reason or counterexample. (i) Every equilateral polygon is regular. (ii) Every equiangular cyclic quadrilateral is regular. (iii) Every regular polygon is cyclic.
+(f) Describe how to construct a regular octagon inscribed in a given circle with a straightedge and compass.
+(g) A bolt head is a regular hexagon with radius $0.5$ in. To the nearest hundredth, how far apart are opposite vertices, and opposite sides (where a wrench grips)?
+
+Answer Key
+
+4. (a) Central angle $\frac{360^\circ}{10} = 36^\circ$; interior angle $\frac{(10 - 2)180^\circ}{10} = 144^\circ$. Check: $36 + 144 = 180$ ✓.
+  (b) $\frac{360}{n} = 20$ gives $n = 18$; interior angle $180^\circ - 20^\circ = 160^\circ$. Check: $\frac{16 \cdot 180}{18} = 160$ ✓.
+  (c) The central angle is $180^\circ - 165^\circ = 15^\circ$, so $n = \frac{360}{15} = 24$. Check: $\frac{22 \cdot 180}{24} = 165$ ✓.
+  (d) $\angle AOB = \frac{360^\circ}{5} = 72^\circ$; the apothem bisects it, so $\angle AOM = 36^\circ$ and $\angle OAM = 90^\circ - 36^\circ = 54^\circ$, half of the interior angle $108^\circ$ ✓.
+  (e) (i) **False**: a non-square rhombus. (ii) **False**: a $3 \times 5$ rectangle is equiangular and cyclic. (iii) **True**: Theorem 74.
+  (f) Inscribe a square (two perpendicular diameters). Bisect each of its four right central angles and extend the bisectors to the circle. The eight points cut the circle into equal $45^\circ$ arcs; join them in order.
+  (g) Across the corners: two radii, $2(0.5) = 1.00$ in. Across the flats: two apothems, each the altitude of an equilateral triangle with side $0.5$, so $2 \cdot \frac{\sqrt{3}}{2}(0.5) \approx 0.87$ in.

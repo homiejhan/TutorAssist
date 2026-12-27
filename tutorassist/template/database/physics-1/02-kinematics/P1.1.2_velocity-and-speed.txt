@@ -1,0 +1,141 @@
+P1.1.2 — Velocity and Speed
+AP Physics 1 · Unit 2: Kinematics · no uploaded textbook (AP CED 1.2)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.1.2, map: physics-1, unit: 2, title: Velocity and Speed, sources: none uploaded; CED 1.2, standards: AP Physics 1 CED 1.2 Displacement Velocity and Acceleration, prereqs: P1.1.1; P1.0.3, next: P1.1.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **time interval** is the time that passes between two instants: $\Delta t = t - t_0$.
+
+**Average velocity** is displacement divided by the time interval. It is a vector: its sign gives the direction of the net change in position.
+
+**Average speed** is distance divided by the time interval. It is a scalar and is never negative.
+
+**Instantaneous velocity** $v$ is the velocity at one instant — what a car's speedometer and direction together would tell you. It is the average velocity over a time interval so short that the velocity has no time to change. Its magnitude is the **instantaneous speed**.
+
+An object moving with constant velocity is in **uniform motion**: equal displacements in equal times.
+
+A **tangent line** to a curve at a point is the straight line that just touches the curve there, matching its steepness.
+[/box]
+
+[box: Key idea]
+Velocity answers "how fast, and which way?" Averages compare only the two ends of an interval:
+$$v_\text{avg} = \frac{\Delta x}{\Delta t} = \frac{x - x_0}{t - t_0} \qquad \text{average speed} = \frac{d}{\Delta t}$$
+**Velocity is the slope of a position–time graph.** Slope is $\Delta x / \Delta t$, which is exactly velocity:
+(1) A straight $x$–$t$ graph means constant velocity; its slope is that velocity.
+(2) A steeper graph means a greater speed; a flat graph means the object is at rest; a downward slope means motion in the negative direction.
+(3) On a curved graph the velocity changes. The slope of a straight line joining two points of the curve (a **secant**) is the average velocity between them.
+(4) The instantaneous velocity at a time $t$ is the slope of the tangent line at $t$: draw the tangent, pick two far-apart points *on the tangent*, and find its slope.
+[/box]
+
+[box gold: Average speed is not the size of average velocity]
+If an object turns around, the distance is more than $|\Delta x|$, so the average speed is more than $|v_\text{avg}|$. And an average speed is total distance over total time — never the average of the speeds on each leg unless the legs take equal times.
+[/box]
+
+[box gray: Connections]
+Builds on P1.1.1 Position, Distance, and Displacement and P1.0.3 Graphs, Slope, Area, and Linearizing Data.
+Leads to P1.1.3 Acceleration (the change in velocity), P1.1.4 Motion Graphs: Position, Velocity, and Acceleration, and P1.1.8 Reference Frames and Relative Motion.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (average velocity versus average speed).** A dog runs from $x = 0$ to $x = 40$ m in $8.0$ s, then turns and runs back to $x = 10$ m in $4.0$ s. East is positive. Find the velocity on each leg, and the average velocity and average speed for the whole run.
+- **Leg 1:** $v_1 = \dfrac{40 - 0}{8.0} = +5.0$ m/s. **Leg 2:** $v_2 = \dfrac{10 - 40}{4.0} = -7.5$ m/s.
+- **Whole run:** $\Delta x = 10 - 0 = +10$ m in $\Delta t = 12.0$ s, so $v_\text{avg} = \dfrac{10}{12.0} = +0.83$ m/s (east).
+- **Average speed:** $d = 40 + 30 = 70$ m, so average speed $= \dfrac{70}{12.0} = 5.8$ m/s.
+- **Check:** $5.8 > 0.83$ because the dog turned around ✓. The average speed is not $(5.0 + 7.5)/2 = 6.25$ m/s, because the legs took different times ✓.
+
+**Example B (velocity from a straight-line position–time graph).** Describe the motion of the scooter shown and find its velocity in each interval.
+
+[graph]
+x: 0 to 9
+y: -4 to 8
+ystep: 2
+xlabel: Time t in s
+ylabel: Position x in m
+size: 1.8in
+y = 3x for 0 <= x <= 2
+y = 6 for 2 <= x <= 5
+y = 6 - 3(x - 5) for 5 <= x <= 8
+[/graph]
+
+- **0 to 2 s:** slope $= \dfrac{6 - 0}{2 - 0} = +3$ m/s — moving in the $+x$ direction at $3$ m/s.
+- **2 to 5 s:** slope $0$ — at rest at $x = 6$ m.
+- **5 to 8 s:** slope $= \dfrac{-3 - 6}{8 - 5} = -3$ m/s — moving in the $-x$ direction at $3$ m/s, passing the origin at $t = 7$ s.
+- **Check:** each piece is straight, so each velocity is constant; the two moving pieces are equally steep, so the speeds match ✓.
+
+**Example C (instantaneous velocity from a tangent).** A cart starts from rest and speeds up; its position is the curve $x = 0.5t^2$ (meters, seconds). The red line is tangent to the curve at $t = 4$ s. Find the instantaneous velocity at $t = 4$ s and the average velocity from $0$ to $4$ s.
+
+[graph]
+x: 0 to 6
+y: 0 to 18
+ystep: 2
+xlabel: Time t in s
+ylabel: Position x in m
+size: 2.0in
+y = 0.5x^2 [navy]
+tangent y = 0.5x^2 at x = 4 [red]
+secant y = 0.5x^2 from 0 to 4 [segment, dashed, gray]
+[/graph]
+
+- **Two points on the tangent:** $(2\ \text{s}, 0)$ and $(5\ \text{s}, 12\ \text{m})$.
+- **Slope of the tangent:** $v = \dfrac{12 - 0}{5 - 2} = 4.0$ m/s at $t = 4$ s.
+- **Average velocity (the dashed secant):** $v_\text{avg} = \dfrac{x(4) - x(0)}{4 - 0} = \dfrac{8 - 0}{4} = 2.0$ m/s.
+- **Check:** a very short interval around $t = 4$ s gives nearly the tangent slope ✓:
+  $$\frac{0.5(4.1)^2 - 0.5(3.9)^2}{4.1 - 3.9} = \frac{8.405 - 7.605}{0.2} = 4.0\ \text{m/s}$$
+  The cart is speeding up, so its velocity at $4$ s is more than its average up to $4$ s ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using distance for average velocity.** Average velocity uses displacement; a round trip has $v_\text{avg} = 0$ even if the average speed is large.
+- **Averaging the leg speeds.** Total distance over total time. Two legs of equal *distance* at different speeds do not take equal times.
+- **Reading the height of an $x$–$t$ graph as the velocity.** A tall point means far from the origin, not fast. Velocity is the slope.
+- **Finding the slope of a curve from two points on the curve.** That gives the average velocity over the interval. For the velocity at an instant, use the tangent line.
+- **Dropping the sign.** A downward-sloping $x$–$t$ graph has negative velocity; the speed is the magnitude.
+[/box]
+
+Section 4. **Practice**
+
+East (or up the page, or $+x$) is positive. Give velocities with sign and speeds as positive numbers.
+(a) A swimmer swims a $50.0$ m pool length in $25.0$ s and swims back in $30.0$ s. Find her average speed and her average velocity for the round trip.
+(b) A train moves from $x = 2.0$ km to $x = 14.0$ km in $10.0$ min. Find its average velocity in m/s.
+(c) For the graph below, find the velocity during each interval, say when the object is at rest, and say when it has its greatest speed.
+[graph]
+x: 0 to 8
+y: -6 to 6
+ystep: 2
+xlabel: Time t in s
+ylabel: Position x in m
+size: 1.7in
+y = -2 + 2x for 0 <= x <= 3
+y = 4 for 3 <= x <= 5
+y = 4 - 4(x - 5) for 5 <= x <= 7
+[/graph]
+(d) A puck slides to a stop; its position is the curve $x = 8t - t^2$ for $0 \le t \le 4$ s. The dashed line is tangent to the curve at $t = 1$ s. Find the instantaneous velocity at $t = 1$ s and the average velocity from $t = 0$ to $t = 4$ s.
+[graph]
+x: 0 to 4
+y: 0 to 18
+ystep: 2
+xlabel: Time t in s
+ylabel: Position x in m
+size: 1.6in
+y = 8x - x^2 [navy]
+tangent y = 8x - x^2 at x = 1 [red, dashed]
+[/graph]
+(e) A car drives $60$ km to a town at $30$ km/h and drives straight back at $60$ km/h. A student says its average speed for the trip is $45$ km/h. Is the student correct? Justify your answer.
+(f) A bus covers its route at constant speed. If its speed is made $1.5$ times as large, by what factor does the time for the same route change?
+(g) An object's position is $x = 2t^2$ (meters, seconds). Find the average velocity from $t = 3.0$ s to $t = 3.1$ s and from $t = 3.0$ s to $t = 3.01$ s. What value is the average approaching, and what does that value mean?
+(h) On a position–time graph, what feature shows that an object is (i) at rest; (ii) moving in the negative direction; (iii) moving faster and faster?
+
+Answer Key
+
+4. (a) Distance $100.0$ m in $55.0$ s: average speed $= 100.0/55.0 = 1.82$ m/s. She ends where she started, so $\Delta x = 0$ and $v_\text{avg} = 0$. **Answer:** $1.82$ m/s; $0$ m/s.
+  (b) $\Delta x = 12.0$ km $= 12\,000$ m; $\Delta t = 10.0$ min $= 600$ s. $v_\text{avg} = 12\,000/600 = 20.0$ m/s. **Answer:** $+20.0$ m/s.
+  (c) $0$–$3$ s: $(4 - (-2)) / 3 = +2$ m/s. $3$–$5$ s: $0$ (at rest at $x = 4$ m). $5$–$7$ s: $(-4 - 4) / 2 = -4$ m/s. **Answer:** $+2$, $0$, $-4$ m/s; at rest from $3$ to $5$ s; greatest speed ($4$ m/s) from $5$ to $7$ s.
+  (d) The tangent passes through $(0, 1)$ and $(2, 13)$: $v = 12/2 = 6$ m/s at $t = 1$ s. $x(0) = 0$, $x(4) = 32 - 16 = 16$ m, so $v_\text{avg} = 16/4 = 4$ m/s. **Answer:** $+6$ m/s; $+4$ m/s.
+  (e) **Claim:** no; the average speed is $40$ km/h. **Evidence:** the trip out takes $60/30 = 2$ h and the trip back $60/60 = 1$ h. **Reasoning:** average speed is total distance over total time, $120\ \text{km} / 3\ \text{h} = 40$ km/h. The car spends twice as long at the slower speed, so the average is closer to $30$ than to $60$; $45$ would be right only if it drove for equal *times* at each speed.
+  (f) $\Delta t = d/v$, so $\Delta t \propto 1/v$. Multiplying $v$ by $1.5$ multiplies $\Delta t$ by $1/1.5 = \tfrac23$. **Answer:** the time becomes $\tfrac23$ as long.
+  (g) $x(3.0) = 18.00$ m, $x(3.1) = 19.22$ m, $x(3.01) = 18.1202$ m. Averages: $1.22 / 0.1 = 12.2$ m/s and $0.1202 / 0.01 = 12.02$ m/s. **Answer:** approaching $12$ m/s, the instantaneous velocity at $t = 3.0$ s (the slope of the tangent there).
+  (h) (i) A flat (horizontal) graph. (ii) A graph that slopes downward. (iii) A graph that gets steeper and steeper (curving away from the horizontal).

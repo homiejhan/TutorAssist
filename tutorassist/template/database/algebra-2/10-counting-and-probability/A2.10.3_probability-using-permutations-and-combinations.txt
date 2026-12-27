@@ -1,0 +1,89 @@
+A2.10.3 — Probability Using Permutations and Combinations
+Algebra II · Unit 10: Counting and Probability · Foerster-AT §12-2 · Foerster-AT §12-4 · Foerster-AT §12-5 · Larson-PWL §8.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.10.3, map: algebra-2, unit: 10, title: Probability Using Permutations and Combinations, sources: Foerster-AT §12-2 (pp. 633–635); Foerster-AT §12-4 (pp. 642–645); Foerster-AT §12-5 (pp. 655–657); Larson-PWL §8.6, standards: SAT S13 Probability and conditional probability; TEKS G.13C, prereqs: A2.10.2; A1.15.5, next: A2.10.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **random experiment** is an act whose result cannot be told beforehand — rolling two dice, drawing a committee by lot. Each way it can come out is an **outcome**; outcomes are the *equally likely* results. An **event** is a set of outcomes; the **sample space** $S$ is the set of all outcomes.
+$n(E)$ is the number of outcomes in event $E$ and $n(S)$ the number in the sample space. The **probability** of $E$, written $P(E)$, is $n(E)/n(S)$ — the fraction of all outcomes that belong to $E$.
+A **permutation** is an ordered arrangement ($_nP_r$); a **combination** is an unordered selection ($_nC_r$). **Selected at random** means every arrangement (or every $r$-element subset) is equally likely.
+[/box]
+
+[box: Key idea]
+Probability is a ratio of two counts:
+$$P(E) = \frac{n(E)}{n(S)} = \frac{\text{number of outcomes in the event}}{\text{number of outcomes in the sample space}}$$
+Every probability lies between $0$ (impossible: $n(E) = 0$) and $1$ (certain: $n(E) = n(S)$); write it as a reduced fraction, a decimal or a percent. When the outcomes are *arrangements* or *selections* you cannot list them — Foerster's SEQUOIA example has $5040$ arrangements — so count both numbers with the tools of A2.10.1 and A2.10.2:
+(1) Decide what one outcome is (an arrangement? a group?) and whether order matters. That fixes the counting tool: $_nP_r$ or the spaces method for arrangements, $_nC_r$ for groups.
+(2) Count $n(S)$ — all outcomes with no restriction.
+(3) Count $n(E)$ with the same tool: fill fixed and restricted positions first; for groups drawn from several pools, choose from each pool and multiply ("and"); for an event that happens in several ways, count each way and add ("or").
+(4) Divide, reduce, and make sure the result is between $0$ and $1$.
+[/box]
+
+[box gold: Count the event the way you counted the sample space]
+If $n(S)$ counts unordered hands, $n(E)$ must count unordered hands; if $n(S)$ counts arrangements, so must $n(E)$. Mixing them gives a probability that is $r!$ times too big or too small — often a "probability" greater than 1, which is your signal to recount.
+[/box]
+
+[box gray: Connections]
+Builds on A1.15.5 Experimental and Theoretical Probability (probability as favorable over total) and on A2.10.1 Permutations and A2.10.2 Combinations for the counting. Leads to A2.10.4 Compound Events (combining probabilities of two events with "or" and "not"), A2.10.5 Conditional Probability and A2.10.7 Binomial Distributions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a permutation selected at random).** A 5-letter permutation is selected at random from the letters of PIANO. What is the probability that it begins with a vowel and ends with a consonant?
+- **One outcome is an arrangement**, so order matters. $n(S) = 5! = 120$ — all arrangements of five different letters.
+- **Count the event with spaces.** First position (restricted): a vowel, I, A or O — $3$ ways. Last position (restricted): a consonant, P or N — $2$ ways. The middle three positions take the $3$ remaining letters in $3!$ ways:
+  $$n(E) = \underline{\,3\,}\ \underline{\,3\,}\ \underline{\,2\,}\ \underline{\,1\,}\ \underline{\,2\,} = 3 \cdot 3! \cdot 2 = 36$$
+- **Divide:** $P(E) = \dfrac{36}{120} = \dfrac{3}{10} = 30\%$.
+- **Check:** $\tfrac{3}{5}$ of the arrangements start with a vowel, and of those, the last letter is one of the $4$ remaining letters, $2$ of which are consonants: $\tfrac{3}{5} \cdot \tfrac{2}{4} = \tfrac{3}{10}$ ✓
+
+**Example B (a sample selected at random).** A committee of 4 is chosen at random from 6 women and 4 men. Find the probability that it has exactly 2 women and 2 men.
+- **One outcome is a group**, so order does not matter: $n(S) = {}_{10}C_4 = \dfrac{10 \cdot 9 \cdot 8 \cdot 7}{24} = 210$ committees.
+- **Count the event from the two pools and multiply:** $n(2\text{W}, 2\text{M}) = {}_6C_2 \cdot {}_4C_2 = 15 \cdot 6 = 90$.
+- **Divide:** $P(2\text{W}, 2\text{M}) = \dfrac{90}{210} = \dfrac{3}{7} \approx 42.9\%$.
+- **Check:** $90 < 210$ so the probability is below 1 ✓, and the split counts $n(0\text{W}) + n(1\text{W}) + \cdots + n(4\text{W}) = 1 + 24 + 90 + 80 + 15 = 210$ ✓
+
+**Example C ("at least" — add the cases; a named person).** For the committee of Example B, find (i) $P(\text{at least 3 women})$ and (ii) $P(\text{Maya is on the committee})$, Maya being one of the women.
+- **(i) "At least 3 women" means 3 women or 4 women**, mutually exclusive cases, so add: $n(3\text{W}, 1\text{M}) = {}_6C_3 \cdot {}_4C_1 = 20 \cdot 4 = 80$ and $n(4\text{W}, 0\text{M}) = {}_6C_4 \cdot {}_4C_0 = 15 \cdot 1 = 15$.
+  $$P(\text{at least 3W}) = \frac{80 + 15}{210} = \frac{95}{210} = \frac{19}{42} \approx 45.2\%$$
+- **(ii) Put Maya on first** ($1$ way), then choose the other $3$ members from the remaining $9$ people: $n(E) = 1 \cdot {}_9C_3 = 84$, so $P(\text{Maya}) = \dfrac{84}{210} = \dfrac{2}{5} = 40\%$.
+- **Check:** (ii) a committee of 4 from 10 people includes any given person with probability $\tfrac{4}{10} = \tfrac{2}{5}$ ✓. (i) $95 + 90 + 24 + 1 = 210$, so the four cases 4W/3W, 2W, 1W, 0W account for every committee ✓
+
+**Example D (an arrangement with two elements together).** Seven students line up at random for a photo. What is the probability that Dev and Lena stand next to each other?
+- **Sample space:** $n(S) = 7! = 5040$ line-ups.
+- **Glue the pair:** treat Dev-and-Lena as one unit, giving $6$ units to arrange in $6! = 720$ ways; the pair itself can stand Dev-Lena or Lena-Dev, so $n(E) = 720 \cdot 2 = 1440$.
+- **Divide:** $P(E) = \dfrac{1440}{5040} = \dfrac{2}{7}$.
+- **Check:** wherever Dev stands, Lena has $6$ equally likely spots — $2$ beside him, or $1$ if Dev is at an end: $P = \tfrac{5}{7} \cdot \tfrac{2}{6} + \tfrac{2}{7} \cdot \tfrac{1}{6} = \tfrac{12}{42} = \tfrac{2}{7}$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Mixing ordered and unordered counts.** $n(S) = {}_{10}C_4$ with $n(E) = 6 \cdot 5 \cdot 4 \cdot 3$ gives $\tfrac{360}{210} > 1$. Use $_nC_r$ for both or arrangements for both.
+- **Counting "at least" as one case.** "At least 3 women" is 3 *or* 4 women; "at least one" usually has many cases (A2.10.4 will give a shortcut through the complement).
+- **Filling the free positions before the restricted ones.** In PIANO, writing $5$ in the first space and then trying to force a vowel at the front double-counts. Restricted and fixed positions get filled first, always.
+- **Forgetting the pair can swap.** Two people "next to each other" can stand in either order: multiply the glued count by $2$.
+[/box]
+
+Section 4. **Practice**
+
+Give each probability as a reduced fraction; add a percent where asked.
+(a) One of the tiles A, L, G, E, B, R, A is drawn at random. State $n(S)$ and find the probability of a vowel.
+(b) Two dice are rolled. Find the probability that the total is 9.
+(c) A permutation of the letters of FLOWER is selected at random. Find the probability it begins with F and ends with R.
+(d) A 4-digit code is formed at random from the digits 1–7 with no repeats. Find the probability that it is even.
+(e) Three phones are chosen at random from a shipment of 10, 2 of them defective. Find the probability none is defective.
+(f) Three marbles are drawn together from a jar of 5 red and 4 blue. Find the probability of 2 red and 1 blue.
+(g) A committee of 5 is picked at random from 6 teachers and 8 students. Find the probability of at least 4 students (fraction and percent).
+(h) Eight runners line up at random for a photo. Find the probability that the two captains are at the ends.
+
+Answer Key
+
+4. (a) $n(S) = 7$ (seven equally likely tiles). Vowels: A, E, A — $n(E) = 3$, so $P(\text{vowel}) = \dfrac{3}{7}$.
+  (b) $n(S) = 6 \cdot 6 = 36$. Total 9: $(3,6), (4,5), (5,4), (6,3)$ — $n(E) = 4$. $P = \dfrac{4}{36} = \dfrac{1}{9}$.
+  (c) $n(S) = 6! = 720$. Fix F first and R last ($1 \cdot 1$), arrange the other 4 letters: $n(E) = 4! = 24$. $P = \dfrac{24}{720} = \dfrac{1}{30}$.
+  (d) $n(S) = 7 \cdot 6 \cdot 5 \cdot 4 = 840$. Even: last digit 2, 4 or 6 ($3$ ways), then the first three digits from the remaining 6: $6 \cdot 5 \cdot 4 = 120$. $n(E) = 3 \cdot 120 = 360$. $P = \dfrac{360}{840} = \dfrac{3}{7}$.
+  (e) $n(S) = {}_{10}C_3 = 120$. None defective: all 3 from the 8 good phones, $_8C_3 = 56$. $P = \dfrac{56}{120} = \dfrac{7}{15}$.
+  (f) $n(S) = {}_9C_3 = 84$. $n(E) = {}_5C_2 \cdot {}_4C_1 = 10 \cdot 4 = 40$. $P = \dfrac{40}{84} = \dfrac{10}{21}$.
+  (g) $n(S) = {}_{14}C_5 = 2002$. At least 4 students = 4 students and 1 teacher, or 5 students: $_8C_4 \cdot {}_6C_1 + {}_8C_5 = 70 \cdot 6 + 56 = 476$. $P = \dfrac{476}{2002} = \dfrac{34}{143} \approx 23.8\%$. **Answer:** $\dfrac{34}{143} \approx 23.8\%$
+  (h) $n(S) = 8! = 40{,}320$. The two end positions take the two captains in $2$ orders; the other 6 runners fill the middle in $6! = 720$ ways: $n(E) = 2 \cdot 720 = 1440$. $P = \dfrac{1440}{40{,}320} = \dfrac{1}{28}$. Check: $P(\text{first end is a captain}) \cdot P(\text{other end is the other captain}) = \tfrac{2}{8} \cdot \tfrac{1}{7} = \tfrac{1}{28}$ ✓

@@ -1,0 +1,122 @@
+PC.3.3 — Exponential Models from Data
+Precalculus · Unit 3: Exponential and Logarithmic Functions · Larson-PWL §3.6 · Blitzer-PC §3.5 · Stewart-PC §4.6 · Foerster-AT §6-14
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.3.3, map: precalculus, unit: 3, title: Exponential Models from Data, sources: Larson-PWL §3.6 (pp. 53–54; fitting nonlinear models — outline only); Blitzer-PC §3.5 (pp. 493–504; Examples 1 and 7 and exponential regression); Stewart-PC §4.6 (pp. 379–383); Stewart-PC Focus on Modeling after Ch. 4 (pp. 403–404; Example 1 exponential regression); Foerster-AT §6-14 (pp. 300–302; Bacteria Problem), standards: AP Precalculus 2.5, prereqs: PC.3.2; A2.6.8, next: PC.3.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **exponential model** is a function $y = a \cdot b^x$ ($a > 0$, $b > 0$, $b \ne 1$) chosen to describe data that change by a constant *factor* over equal steps of $x$. Foerster calls the model with its constants filled in the **particular equation**.
+
+In context, $a$ is the **initial value** — the value of $y$ when $x = 0$, in the units of $y$ — and $b$ is the **growth factor** (or **decay factor**) per one unit of $x$. The **percent rate of change** per unit is $b - 1$.
+
+The **point-ratio form** $y = y_1 \cdot b^{\,x - x_1}$ is the exponential version of point-slope form: it passes through $(x_1, y_1)$ and multiplies by $b$ for each unit of $x$.
+
+**Exponential regression** (a calculator's ExpReg command) finds the best-fitting $y = a \cdot b^x$ for a data set; it returns $a$, $b$ and the **correlation coefficient** $r$, $-1 \le r \le 1$. The closer $r$ is to $1$ or $-1$, the better the model fits the data (Blitzer).
+[/box]
+
+[box: Key idea]
+There are three ways to build the model, depending on what you are given.
+
+**From two points** $(x_1, y_1)$ and $(x_2, y_2)$, neither needing $x = 0$:
+(1) Divide the equations $y_2 = a b^{x_2}$ and $y_1 = a b^{x_1}$; $a$ cancels: $\frac{y_2}{y_1} = b^{\,x_2 - x_1}$.
+(2) Take the root: $b = \left(\frac{y_2}{y_1}\right)^{1/(x_2 - x_1)}$. Store it unrounded.
+(3) Back-substitute for $a$: $a = \frac{y_1}{b^{x_1}}$ — or keep the point-ratio form $y = y_1 \cdot b^{\,x - x_1}$.
+
+**From a constant-ratio pattern** in a table with equal input steps $c$: the common ratio $R$ of consecutive outputs is $b^c$, so $b = R^{1/c}$ and the model is $y = a \cdot R^{x/c}$, with $a$ the output at $x = 0$.
+
+**From messy data:** no single exponential passes through every point. Enter the data, choose ExpReg, and report $y \approx a \cdot b^x$ with $r$. (The calculator fits a line to the points $(x, \ln y)$ — the idea behind PC.3.5.)
+
+**Interpreting** a model always means four things: what $a$ is (value, units, *when*), what $b$ is (factor per unit of $x$), the percent rate $b - 1$, and the time $x = 0$ stands for.
+[/box]
+
+[box gold: The first data point is not always $a$]
+$a$ is the value at $x = 0$. If the data start at $x = 2$, or $x$ counts years since 2015, find $a$ from the model — and say which year $x = 0$ is.
+[/box]
+
+[box gray: Connections]
+Builds on PC.3.2 Rewriting Exponential Expressions (changing the unit of $b$) and A2.6.8 Exponential and Logarithmic Models (particular equations from $(0, a)$ and one more point). Leads to PC.3.4 Comparing Models with Residuals, which judges whether an exponential model is the right choice, and PC.3.5 Semi-Log Plots and Linearizing Data.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (two points, neither at $x = 0$).** A car is worth \$20,000 two years after it is bought and \$10,240 five years after. Assuming exponential depreciation, write the model, interpret $a$ and $b$, and predict the value after $8$ years.
+- **Divide to remove $a$:** $\frac{10240}{20000} = b^{5-2}$, so $b^3 = 0.512$ and $b = 0.512^{1/3} = 0.8$.
+- **Back-substitute:** $a = \frac{20000}{0.8^2} = \frac{20000}{0.64} = 31{,}250$. Model: $V = 31{,}250(0.8)^t$, $t$ in years since purchase. Point-ratio form: $V = 20{,}000(0.8)^{t-2}$.
+- **Interpret:** the car cost about \$31,250 new ($t = 0$); it keeps $80\%$ of its value each year, so it loses $20\%$ per year.
+- **Predict:** $V(8) = 31{,}250(0.8)^8 \approx \$5242.88$.
+- **Check:** $31{,}250(0.8)^5 = 31{,}250(0.32768) = 10{,}240$ ✓
+
+**Example B (a constant-ratio pattern).** A biologist counts bacteria every $3$ hours. Decide whether an exponential model fits, write it, and give the hourly growth rate.
+
+| $t$ (hours) | $0$ | $3$ | $6$ | $9$ | $12$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| count | $150$ | $252$ | $423$ | $711$ | $1195$ |
+
+- **Equal steps, so test ratios:** $\frac{252}{150} = 1.680$, $\frac{423}{252} \approx 1.679$, $\frac{711}{423} \approx 1.681$, $\frac{1195}{711} \approx 1.681$ — nearly constant, so an exponential model fits.
+- **Model per 3 hours:** $R \approx 1.68$ per $3$ hours and $a = 150$: $y = 150(1.68)^{t/3}$.
+- **Per hour:** $b = 1.68^{1/3} \approx 1.1888$, so $y \approx 150(1.1888)^t$ — about $18.88\%$ growth per hour.
+- **Check:** $150(1.68)^{4} \approx 1194.9 \approx 1195$ at $t = 12$ ✓
+
+**Example C (exponential regression and interpretation).** The table gives the number of homes in a city with smart thermostats, in thousands, $x$ years after 2018. Find an exponential regression model, interpret it, and predict the number in 2026.
+
+| $x$ (years since 2018) | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| homes (thousands) | $4.1$ | $5.3$ | $6.6$ | $8.8$ | $11.0$ | $14.3$ | $18.2$ |
+
+- **Regression:** ExpReg gives $a \approx 4.099$, $b \approx 1.2825$, $r \approx 0.9997$: $y \approx 4.10(1.283)^x$.
+- **Interpret:** in 2018 ($x = 0$) the model gives about $4.10$ thousand homes; the number is multiplied by about $1.283$ each year — about $28.3\%$ growth per year. $r$ is very close to $1$, so the fit is very good.
+- **Predict 2026 ($x = 8$):** $4.099(1.2825)^8 \approx 30.0$ thousand homes.
+- **Check:** the model reproduces the table closely — at $x = 6$ it gives $18.24$ versus $18.2$ ✓. The prediction is only two years past the data; a long extrapolation would be risky.
+
+[graph]
+x: 0 to 9
+y: 0 to 35
+xstep: 1
+ystep: 5
+xlabel: Years since 2018
+ylabel: Thousands
+points (0, 4.1) (1, 5.3) (2, 6.6) (3, 8.8) (4, 11.0) (5, 14.3) (6, 18.2)
+y = 4.0987(1.28252)^x [label: model]
+[/graph]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the first data value as $a$ when the first $x$ is not $0$.** In Example A the first value given is \$20,000 at $t = 2$; $a = 31{,}250$.
+- **Taking the ratio over several steps as $b$.** $b^3 = 0.512$ gives $b = 0.8$, not $0.512$. In a table with steps of $3$, the per-unit factor is $R^{1/3}$.
+- **Calling the factor the rate.** $b = 1.283$ is the growth *factor*; the growth *rate* is $28.3\%$. $b = 0.8$ is a *decrease* of $20\%$, not $80\%$.
+- **Rounding $b$ before using it.** Carry the stored value; round only the final answer.
+- **Entering calendar years as $x$.** Use years *since* a start year (as Blitzer does with "years after 1949"); with $x = 2018$ the value of $a$ is meaningless and the calculator may lose accuracy.
+[/box]
+
+Section 4. **Practice**
+
+Give $b$ to four decimal places and other answers to three significant figures unless they come out exact.
+(a) Find the exponential function $y = a \cdot b^x$ through $(1, 18)$ and $(4, 486)$.
+(b) Find the exponential function $y = a \cdot b^x$ through $(2, 80)$ and $(5, 5.12)$.
+(c) Decide whether the table shows a constant ratio, and if so write a model and give $b$ per one unit of $x$.
+
+| $x$ | $0$ | $2$ | $4$ | $6$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $y$ | $64$ | $80$ | $100$ | $125$ |
+
+(d) A video had $12{,}000$ views on day $3$ and $75{,}000$ views on day $8$. Assuming exponential growth, find $V = a \cdot b^t$, the daily percent growth, and the predicted views on day $10$.
+(e) A town's population is modeled by $P = 1450(0.93)^t$, $t$ years after 2020. Interpret $1450$ and $0.93$, and find the factor by which the population changes over any $5$-year period.
+(f) The table gives the number of active users (thousands) of an old app $x$ months after a rival launched. Find an exponential regression model, report $r$, give the monthly percent change, and predict the users at $x = 12$.
+
+| $x$ (months) | $0$ | $2$ | $4$ | $6$ | $8$ | $10$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| users (thousands) | $92$ | $71$ | $55$ | $44$ | $33$ | $26$ |
+
+(g) A city's population is modeled by $P = 52.6(1.021)^x$ thousand, $x$ years after 2000. Interpret $52.6$ and $1.021$, and explain why "the population grows by $2.1$ thousand people per year" is wrong.
+
+Answer Key
+
+4. (a) $\frac{486}{18} = b^3$, so $b^3 = 27$, $b = 3$; $a = \frac{18}{3} = 6$. **Answer:** $y = 6 \cdot 3^x$. Check: $6 \cdot 81 = 486$ ✓
+  (b) $\frac{5.12}{80} = b^3$, so $b^3 = 0.064$, $b = 0.4$; $a = \frac{80}{0.4^2} = \frac{80}{0.16} = 500$. **Answer:** $y = 500(0.4)^x$. Check: $500(0.4)^5 = 500(0.01024) = 5.12$ ✓
+  (c) Ratios $\frac{80}{64} = \frac{100}{80} = \frac{125}{100} = 1.25$ over steps of $2$: constant. $y = 64(1.25)^{x/2}$, and per unit $b = 1.25^{1/2} \approx 1.1180$, so $y \approx 64(1.1180)^x$. Check: $64(1.25)^3 = 125$ ✓
+  (d) $\frac{75000}{12000} = b^5$, so $b = 6.25^{1/5} \approx 1.4427$; $a = \frac{12000}{b^3} \approx 3996$. $V \approx 3996(1.4427)^t$, about $44.3\%$ growth per day. Day $10$: $V = 75000\,b^2 \approx 156{,}000$ views. **Answer:** $V \approx 3996(1.4427)^t$; $44.3\%$ per day; about $156{,}000$ views
+  (e) $1450$ is the population in 2020 ($t = 0$). $0.93$ is the yearly decay factor: each year the population is $93\%$ of the year before, a $7\%$ decrease per year. Over $5$ years the factor is $0.93^5 \approx 0.696$ — about a $30.4\%$ decrease. **Answer:** $0.696$
+  (f) ExpReg on the six points: $a \approx 91.8$, $b \approx 0.8814$, $r \approx -0.9997$ (negative because the data decrease). $y \approx 91.8(0.8814)^x$: the users fall by about $11.9\%$ per month. At $x = 12$: $91.82(0.88136)^{12} \approx 20.2$ thousand users. Check: the model gives $25.97$ at $x = 10$ versus $26$ ✓ **Answer:** $y \approx 91.8(0.8814)^x$; $r \approx -0.9997$; $-11.9\%$ per month; about $20.2$ thousand
+  (g) $52.6$: the population was about $52{,}600$ in 2000 ($x = 0$). $1.021$: each year the population is multiplied by $1.021$, a $2.1\%$ increase. The increase is a *percent* of the current population, so the number of people added grows each year: $1.1$ thousand ($2.1\%$ of $52.6$) in the first year, and more later — it is not a constant $2.1$ thousand.

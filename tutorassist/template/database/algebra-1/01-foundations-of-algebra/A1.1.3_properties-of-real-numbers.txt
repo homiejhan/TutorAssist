@@ -1,0 +1,99 @@
+A1.1.3 — Properties of Real Numbers
+Algebra I · Unit 1: Foundations of Algebra · Foerster-AT §1-2 · Stewart-PC §1.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.1.3, map: algebra-1, unit: 1, title: Properties of Real Numbers, sources: Foerster-AT §1-2 (pp. 3–8); Stewart-PC §1.1 (pp. 3–4), standards: —, prereqs: A1.1.2; PA.8.3; PA.8.4, next: A1.1.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **property** of real numbers is a rule that holds for *every* real number; the basic ones that are accepted without proof are called **axioms** (Foerster calls the eleven below the *Field Axioms*). An **identity element** leaves a number unchanged: $0$ is the **additive identity** ($a + 0 = a$) and $1$ is the **multiplicative identity** ($a \cdot 1 = a$). An **inverse** undoes what a number did: the **additive inverse** (or **opposite**) of $a$ is $-a$, because $a + (-a) = 0$; the **multiplicative inverse** (or **reciprocal**) of $a$ is $\frac{1}{a}$, because $a \cdot \frac{1}{a} = 1$ (for $a \ne 0$). A **counterexample** is one specific example that shows a general statement is false.
+[/box]
+
+[box: Key idea]
+Each property says something you already use is *always* allowed. For all real numbers $a$, $b$, and $c$:
+
+| Property | Addition | Multiplication |
+|:---|:---:|:---:|
+| **Commutative** (order can swap) | $a + b = b + a$ | $ab = ba$ |
+| **Associative** (grouping can change) | $(a + b) + c = a + (b + c)$ | $(ab)c = a(bc)$ |
+| **Identity** | $a + 0 = a$ | $a \cdot 1 = a$ |
+| **Inverse** | $a + (-a) = 0$ | $a \cdot \frac{1}{a} = 1$ for $a \ne 0$ |
+| **Closure** | $a + b$ is a real number | $ab$ is a real number |
+
+The **Distributive Property** connects the two operations: multiplication distributes over addition,
+$$a(b + c) = ab + ac \qquad \text{and} \qquad (b + c)a = ba + ca.$$
+Two uses of the properties:
+(1) **Justifying a simplification.** Each step of rewriting an expression is allowed by one property; naming it is the justification. Arithmetic on numbers ($3 + 5 = 8$) is just "add" or "simplify."
+(2) **Rearranging for easier arithmetic.** Swap and regroup to pair numbers that are easy together ($4 \cdot 25$, $5.7 + 4.3$), or split a factor with the Distributive Property ($19 \cdot 6 = 20 \cdot 6 - 1 \cdot 6$).
+To decide whether a *claimed* property holds, test it on numbers. One failing example — a counterexample — proves it false; passing examples do not prove it true.
+[/box]
+
+[box gold: Which operations have these properties]
+Only addition and multiplication are commutative and associative. Subtraction and division are not: $8 - 3 \ne 3 - 8$, and $(24 \div 6) \div 2 \ne 24 \div (6 \div 2)$. Multiplication distributes over addition and subtraction, not over multiplication: $2(3 \cdot 4) = 24$, but $(2 \cdot 3)(2 \cdot 4) = 48$. And $0$ has no reciprocal, since $0 \cdot x = 0$ for every $x$ (the **Multiplication Property of Zero**), so no product with $0$ can equal $1$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.1.2 The Real Number System (closure), PA.8.3 Properties of Operations, and PA.8.4 The Distributive Property. Leads to A1.1.4 Simplifying Algebraic Expressions (every "combine like terms" step is the Distributive Property) and A1.2.1 Solving Multi-Step Equations, where inverses undo operations.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (naming the property).** Name the property that makes each statement true.
+- **$7 + (3 + x) = (7 + 3) + x$:** the numbers keep their order but the grouping changes — *Associative Property of Addition*.
+- **$5 \cdot \frac{1}{5} = 1$:** a number times its reciprocal is the multiplicative identity — *Inverse Property of Multiplication*.
+- **$(x + 2) \cdot 3 = 3(x + 2)$:** the two factors trade places — *Commutative Property of Multiplication*.
+- **$-4.6 + 0 = -4.6$:** adding $0$ changes nothing — *Identity Property of Addition*.
+- **$2(y - 5) = 2y - 10$:** the $2$ is multiplied by each term inside — *Distributive Property*.
+- **Check:** substitute $x = 1$ in the first: $7 + 4 = 11$ and $10 + 1 = 11$ ✓; in the last, $y = 8$ gives $2(3) = 6$ and $16 - 10 = 6$ ✓.
+
+**Example B (justifying each step).** Simplify $3(x + 4) + 5x$, naming the property used at each step.
+- **$= 3x + 12 + 5x$:** Distributive Property.
+- **$= 3x + 5x + 12$:** Commutative Property of Addition (the $12$ and $5x$ swap).
+- **$= (3x + 5x) + 12$:** Associative Property of Addition (group the $x$-terms).
+- **$= (3 + 5)x + 12$:** Distributive Property, read right to left: $ac + bc = (a + b)c$.
+- **$= 8x + 12$:** add.
+- **Check:** for $x = 2$, the original is $3(6) + 10 = 28$ and the result is $16 + 12 = 28$ ✓.
+
+**Example C (easier arithmetic).** Compute each mentally, naming the property that lets you rearrange.
+- **$4 \cdot (7 \cdot 25)$:** regroup so that $4$ meets $25$: $4 \cdot (7 \cdot 25) = 4 \cdot (25 \cdot 7)$ (Commutative) $= (4 \cdot 25) \cdot 7$ (Associative) $= 100 \cdot 7 = 700$.
+- **$19 \cdot 6$:** write $19 = 20 - 1$: $(20 - 1) \cdot 6 = 120 - 6 = 114$ (Distributive).
+- **$5.7 + 2.9 + 4.3$:** pair the decimals that make a whole number: $(5.7 + 4.3) + 2.9 = 10 + 2.9 = 12.9$ (Commutative and Associative).
+- **Check:** $7 \cdot 25 = 175$ and $4 \cdot 175 = 700$ ✓; $19 \cdot 6 = 114$ by long multiplication ✓; $5.7 + 2.9 = 8.6$, $8.6 + 4.3 = 12.9$ ✓.
+
+**Example D (a counterexample).** Is subtraction associative? Is division commutative?
+- **Test subtraction with specific numbers:** $(10 - 4) - 3 = 3$, but $10 - (4 - 3) = 9$. The two groupings disagree, so subtraction is **not** associative.
+- **Test division:** $10 \div 2 = 5$, but $2 \div 10 = 0.2$. Division is **not** commutative.
+- **Check:** each claim was refuted by one explicit example whose two sides are different numbers, which is exactly what a counterexample must do ✓. (An example that *works*, like $5 - 0 = 5 - 0$, would prove nothing.)
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Confusing commutative with associative.** Commutative changes the *order* ($a + b = b + a$); associative changes the *grouping* ($(a + b) + c = a + (b + c)$) and keeps the order. In $2 + (x + 5) = 2 + (5 + x)$ only the inside swapped: that is commutative.
+- **Distributing to only the first term.** $3(x + 4) = 3x + 12$, not $3x + 4$. Every term inside the parentheses gets multiplied.
+- **Treating subtraction or division as commutative.** $x - 7$ is not $7 - x$ and $x \div 2$ is not $2 \div x$. Rewrite subtraction as adding the opposite, $x + (-7)$, before you reorder.
+- **Mixing up identity and inverse.** The identity *keeps* the number ($a + 0 = a$, $a \cdot 1 = a$); the inverse *returns the identity* ($a + (-a) = 0$, $a \cdot \frac{1}{a} = 1$).
+- **Proving a property with examples.** Ten examples that work do not prove a rule for *all* numbers; a single counterexample does disprove it.
+[/box]
+
+Section 4. **Practice**
+
+Name, use, or test the properties as directed.
+(a) Name the property shown: $(2 + 9) + 1 = 2 + (9 + 1)$; $m \cdot 1 = m$; $-\frac{2}{3} \cdot \left(-\frac{3}{2}\right) = 1$.
+(b) Name the property shown: $6 + x = x + 6$; $4(a + b) = 4a + 4b$; $0 + w = w$.
+(c) Give the additive inverse and the multiplicative inverse of $-\frac{5}{8}$ and of $0.4$.
+(d) Simplify $2(3y + 1) + 4y$, naming the property that justifies each step.
+(e) Compute mentally, and name the property that makes the shortcut work: $8 \cdot (12.5 \cdot 3)$; $7 \cdot 98$; $2.75 + 6.4 + 1.25$.
+(f) A student claims that division is associative. Find a counterexample.
+(g) Is the statement "$a - b = b - a$ for all real numbers $a$ and $b$" true or false? If false, give a counterexample; if true, name the property.
+(h) Explain why $0$ is the only real number without a multiplicative inverse.
+
+Answer Key
+
+4. (a) $(2 + 9) + 1 = 2 + (9 + 1)$: Associative Property of Addition (order kept, grouping changed). $m \cdot 1 = m$: Identity Property of Multiplication. $-\frac{2}{3} \cdot \left(-\frac{3}{2}\right) = 1$: Inverse Property of Multiplication (the factors are reciprocals; check: $\frac{2 \cdot 3}{3 \cdot 2} = 1$ ✓).
+  (b) $6 + x = x + 6$: Commutative Property of Addition. $4(a + b) = 4a + 4b$: Distributive Property. $0 + w = w$: Identity Property of Addition.
+  (c) For $-\frac{5}{8}$: additive inverse $\frac{5}{8}$ (since $-\frac{5}{8} + \frac{5}{8} = 0$), multiplicative inverse $-\frac{8}{5}$ (since $-\frac{5}{8} \cdot \left(-\frac{8}{5}\right) = 1$). For $0.4 = \frac{2}{5}$: additive inverse $-0.4$, multiplicative inverse $\frac{5}{2} = 2.5$ (check: $0.4 \times 2.5 = 1$ ✓).
+  (d) $2(3y + 1) + 4y = 6y + 2 + 4y$ (Distributive) $= 6y + 4y + 2$ (Commutative Property of Addition) $= (6y + 4y) + 2$ (Associative Property of Addition) $= (6 + 4)y + 2$ (Distributive) $= 10y + 2$. **Answer:** $10y + 2$. Check with $y = 1$: $2(4) + 4 = 12$ and $10 + 2 = 12$ ✓
+  (e) $8 \cdot (12.5 \cdot 3) = (8 \cdot 12.5) \cdot 3 = 100 \cdot 3 = 300$ (Associative Property of Multiplication). $7 \cdot 98 = 7(100 - 2) = 700 - 14 = 686$ (Distributive Property). $2.75 + 6.4 + 1.25 = (2.75 + 1.25) + 6.4 = 4 + 6.4 = 10.4$ (Commutative and Associative Properties of Addition). Checks: $12.5 \cdot 3 = 37.5$ and $8 \cdot 37.5 = 300$ ✓; $7 \cdot 98 = 686$ ✓; $2.75 + 6.4 = 9.15$, $+ 1.25 = 10.4$ ✓
+  (f) Any example whose two groupings differ, e.g. $(16 \div 4) \div 2 = 4 \div 2 = 2$ but $16 \div (4 \div 2) = 16 \div 2 = 8$. Since $2 \ne 8$, division is not associative.
+  (g) False. Counterexample: $a = 5$, $b = 2$ gives $5 - 2 = 3$ but $2 - 5 = -3$. (Subtraction is not commutative; the statement holds only when $a = b$.)
+  (h) A multiplicative inverse of $0$ would be a number $x$ with $0 \cdot x = 1$. But by the Multiplication Property of Zero, $0 \cdot x = 0$ for every real $x$, and $0 \ne 1$, so no such $x$ exists. Every other real number $a$ has the reciprocal $\frac{1}{a}$, since $a \cdot \frac{1}{a} = 1$.

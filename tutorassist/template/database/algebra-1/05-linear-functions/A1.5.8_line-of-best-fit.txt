@@ -1,0 +1,112 @@
+A1.5.8 — Line of Best Fit
+Algebra I · Unit 5: Linear Functions · Holt-A1 §4-8 · Foerster-AT §3-5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.5.8, map: algebra-1, unit: 5, title: Line of Best Fit, sources: Holt-A1 §4-8 (pp. 285–290); Foerster-AT §3-5, standards: SAT S12 Two-variable data: models and scatterplots; TEKS A.4A; TEKS A.4B; TEKS A.4C, prereqs: A1.5.7; A1.4.5, next: A1.5.9, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **scatter plot** shows two data sets as one set of ordered pairs, and a **trend line** (or **line of fit**) is a line drawn to model the data (A1.4.5). A **residual** is the signed vertical distance between a data point and a line of fit: the data point's $y$ minus the $y$ the line predicts at the same $x$ (positive above the line, negative below). The **least-squares line** is the line of fit for which the sum of the squares of the residuals is as small as possible; it is a **line of best fit** — the line that comes closest to all the points, by a given process. **Linear regression** is the process of finding the least-squares line (a calculator does the arithmetic). The **correlation coefficient** is a number $r$, with $-1 \le r \le 1$, that describes how closely the points cluster around the line of best fit. **Causation** is cause and effect: a change in one variable directly causes a change in the other.
+[/box]
+
+[box: Key idea]
+Different lines can be drawn through the same cloud of points, so we need a way to say which fits best. Measure each miss, square it (so misses above and below do not cancel, and big misses count extra), and add:
+(1) **Residuals.** For each data point, residual $=$ actual $y$ $-$ predicted $y$. Square each residual and add them up. The line with the smaller sum of squared residuals fits better.
+(2) **Least-squares line.** The best line of all is the one with the smallest possible sum — the least-squares line. Find it by linear regression on a calculator: enter the $x$-values in list L1 and the $y$-values in L2, then STAT → CALC → **LinReg(ax+b)**. It reports $a$ (the slope), $b$ (the $y$-intercept), $r^2$ and $r$.
+(3) **Interpret.** The slope is the predicted change in $y$ for each $1$-unit increase in $x$; the $y$-intercept is the predicted $y$ when $x = 0$ (which may be outside the data and not meaningful).
+(4) **Predict.** Substitute an $x$-value into the equation. Predictions are most trustworthy for $x$-values inside the range of the data.
+(5) **Judge the fit with $r$.** If $r = 1$ the points lie exactly on a line with positive slope; if $r = -1$, on a line with negative slope; if $r = 0$ there is no correlation. Values near $1$ or $-1$ mean a strong correlation; the closer $r$ is to $0$, the weaker. The sign of $r$ matches the sign of the slope.
+(6) **Correlation is not causation.** A strong $r$ says the variables move together; it does not say one causes the other. Often a third factor drives both.
+[/box]
+
+[box gold: What $r$ does and does not measure]
+$r$ measures how close the points are to a line — not how steep the line is. A gently sloped line with $r = 0.99$ is a tighter fit than a steep one with $r = 0.6$. And $r = 0.9$ is no proof of cause and effect.
+[/box]
+
+[box gray: Connections]
+Builds on A1.4.5 Scatter Plots and Trend Lines (drawing a trend line by eye) and A1.5.7 Point-Slope Form (writing a line's equation). Leads to A1.15 Data Analysis and the SAT's two-variable data questions, and to exponential and quadratic regression in Algebra II.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (comparing lines of fit with residuals).** The data below are graphed with two lines of fit, $y = x + 2$ and $y = 1.5x + 1$. For each line, find the sum of the squares of the residuals. Which line is the better fit?
+
+| $x$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+| $y$ | $3$ | $5$ | $4$ | $7$ | $8$ |
+
+[graph]
+size: 1.4in
+x: 0 to 6
+y: 0 to 10
+ystep: 2
+points (1, 3) (2, 5) (3, 4) (4, 7) (5, 8)
+y = x + 2 [navy]
+y = 1.5x + 1 [red, dashed]
+[/graph]
+
+The solid navy line is $y = x + 2$; the dashed red line is $y = 1.5x + 1$.
+
+- **Residuals for $y = x + 2$:** the line predicts $3, 4, 5, 6, 7$ at $x = 1, \ldots, 5$. Actual minus predicted: $0, 1, -1, 1, 1$.
+- **Sum of squares:** $0^2 + 1^2 + (-1)^2 + 1^2 + 1^2 = 0 + 1 + 1 + 1 + 1 = 4$.
+- **Residuals for $y = 1.5x + 1$:** predicted $2.5, 4, 5.5, 7, 8.5$. Residuals: $0.5, 1, -1.5, 0, -0.5$.
+- **Sum of squares:** $0.25 + 1 + 2.25 + 0 + 0.25 = 3.75$.
+- **Answer:** $3.75 < 4$, so $y = 1.5x + 1$ is the better fit.
+- **Check:** a residual is positive exactly when the point sits above the line: $(2, 5)$ is above both lines (residuals $1$ and $1$) and $(3, 4)$ is below both ($-1$ and $-1.5$) ✓. (The least-squares line for these data, $y = 1.2x + 1.8$, has sum $2.8$ — smaller still, as it must be.)
+
+**Example B (finding the least-squares line).** A cocoa stand recorded the outdoor temperature and the cups sold on six Saturdays.
+
+| Temperature (°F) | $30$ | $38$ | $45$ | $52$ | $60$ | $68$ |
+| Cups sold | $95$ | $84$ | $70$ | $62$ | $48$ | $35$ |
+
+- **(a) Find an equation for a line of best fit:** enter temperatures in L1 and cups in L2, then LinReg(ax+b). The calculator gives $a \approx -1.58$, $b \approx 142.92$, $r \approx -0.999$. So $y \approx -1.58x + 142.92$.
+- **(b) Interpret:** the slope $-1.58$ means that for each $1$ °F rise in temperature, about $1.58$ fewer cups are sold. The $y$-intercept $142.92$ is the predicted sales at $0$ °F — far below any temperature in the data, so it is only the line's starting value, not a reliable forecast.
+- **(c) Predict** sales at $50$ °F: $y \approx -1.58(50) + 142.92 = -79 + 142.92 = 63.92$, so about $64$ cups.
+- **Check:** $50$ °F sits between the data points $(45, 70)$ and $(52, 62)$, and $64$ lies between $70$ and $62$ ✓; the slope is negative, matching the falling trend in the table ✓.
+
+**Example C (reading the correlation coefficient).** For the cocoa data, $r \approx -0.999$; a calculator reports $r \approx 0.71$ for city population versus commute time and $r \approx 0.08$ for shoe size versus quiz score. Describe each correlation.
+- **$r \approx -0.999$:** very close to $-1$ — a very strong negative correlation; the points lie almost exactly on a line that falls.
+- **$r \approx 0.71$:** positive and moderately close to $1$ — a moderate positive correlation; the line of best fit rises, but the points scatter around it.
+- **$r \approx 0.08$:** close to $0$ — essentially no correlation; a line of best fit would describe these data poorly.
+- **Check:** the sign of each $r$ must match the sign of the regression slope: the cocoa slope $-1.58$ is negative, as $r$ is ✓.
+
+**Example D (correlation and causation).** For $12$ beach towns, monthly sunscreen sales and monthly ice-cream sales have a least-squares line with $r \approx 0.92$. Does buying sunscreen cause people to buy ice cream?
+- **Correlation:** $r \approx 0.92$ is a strong positive correlation — months with high sunscreen sales also have high ice-cream sales.
+- **Causation:** there is no likely cause-and-effect relationship; buying sunscreen does not make anyone want ice cream. A third factor — hot, sunny weather — raises both.
+- **Check:** ask "if I forced one variable to change, would the other have to follow?" Giving away free sunscreen would not change ice-cream sales, so the correlation is not causation ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding residuals without squaring.** Positive and negative residuals cancel: $0 + 1 - 1 + 1 + 1$ hides the misses. Square first, then add (Holt's Remember).
+- **Subtracting in the wrong order.** Residual $=$ actual $-$ predicted. A point above the line has a positive residual; getting $-1$ for a point above the line means the order was flipped.
+- **Reading $r$ as a slope.** $r = -0.999$ does not mean the line drops $0.999$ per unit; it means the points hug the line. The slope is a separate number ($-1.58$ here).
+- **Trusting the $y$-intercept or far-off predictions.** $142.92$ cups at $0$ °F is a line's starting value, not a forecast; the data run from $30$ to $68$ °F. Predict near the data.
+- **"Strong correlation, so one causes the other."** Correlation can come from a lurking third variable or from coincidence. Causation needs a reason (and usually an experiment), not just a large $|r|$.
+[/box]
+
+Section 4. **Practice**
+
+Show every residual you compute; for calculator results, round $a$ and $b$ to two decimal places.
+(a) The data $(1, 2)$, $(2, 4)$, $(3, 5)$, $(4, 9)$ are modeled by the line $y = 2x$. Find the residuals and the sum of their squares.
+(b) The same data are also modeled by $y = 2x - 1$. Find the sum of the squared residuals for this line. Which of the two lines is the better fit?
+(c) A streaming service's subscribers (in thousands) at the start of each year since 2015 are shown. Use a calculator to find an equation for the line of best fit, and interpret the slope and the $y$-intercept.
+
+| Years since 2015 | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+| Subscribers (thousands) | $12$ | $15$ | $19$ | $21$ | $26$ | $29$ |
+
+(d) Use your equation from part (c) to predict the number of subscribers at the start of 2023. Is this prediction as reliable as one for 2021? Explain.
+(e) Describe the correlation for each value: (i) $r = -0.97$; (ii) $r = 0.35$; (iii) $r = 0.02$.
+(f) In a scatter plot the points fall close to a line that rises from left to right. Which is the most reasonable value of $r$: $-0.9$, $0.1$, or $0.9$? Explain.
+(g) Across $20$ cities, the number of public libraries and the number of reported burglaries have $r \approx 0.85$. A reporter claims that building libraries leads to burglaries. Discuss correlation and causation.
+(h) A data point in a scatter plot has a residual of $-3$ for a line of fit. Where is the point relative to the line, and what does the residual say about the line's prediction there?
+
+Answer Key
+
+4. (a) $y = 2x$ predicts $2, 4, 6, 8$. Residuals (actual $-$ predicted): $2 - 2 = 0$, $4 - 4 = 0$, $5 - 6 = -1$, $9 - 8 = 1$. Sum of squares: $0 + 0 + 1 + 1 = 2$.
+  (b) $y = 2x - 1$ predicts $1, 3, 5, 7$. Residuals: $1, 1, 0, 2$. Sum of squares: $1 + 1 + 0 + 4 = 6$. Since $2 < 6$, $y = 2x$ is the better fit.
+  (c) LinReg(ax+b) gives $a \approx 3.43$, $b \approx 11.76$, $r \approx 0.996$: $y \approx 3.43x + 11.76$. The slope means the service gains about $3.43$ thousand ($3430$) subscribers per year; the $y$-intercept $11.76$ is the predicted number of subscribers (in thousands) at the start of 2015, close to the actual $12$.
+  (d) 2023 is $x = 8$: $y \approx 3.43(8) + 11.76 = 27.44 + 11.76 = 39.2$, about $39$ thousand subscribers. It is less reliable than a prediction for 2021 ($x = 6$), because $x = 8$ lies farther outside the data's range ($0$ to $5$) — the trend may not continue that far.
+  (e) (i) Strong negative correlation: points cluster tightly around a falling line. (ii) Weak positive correlation: a rising trend with a lot of scatter. (iii) No correlation: a line does not describe the data.
+  (f) $r \approx 0.9$. The line rises, so $r$ must be positive (ruling out $-0.9$), and the points lie close to the line, so $|r|$ must be near $1$ (ruling out $0.1$).
+  (g) $r \approx 0.85$ shows a strong positive correlation, but not causation: libraries do not cause burglaries. A larger city has more of both — population is the lurking variable — so the reporter's claim is not supported.
+  (h) Residual $=$ actual $-$ predicted $= -3$, so the actual $y$ is $3$ less than the line predicts: the point lies $3$ units directly below the line. The line over-predicts at that $x$ by $3$.

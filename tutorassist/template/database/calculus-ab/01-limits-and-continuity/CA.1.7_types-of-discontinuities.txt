@@ -1,0 +1,116 @@
+CA.1.7 — Types of Discontinuities
+Calculus AB · Unit 1: Limits and Continuity · Demana-Calc §2.3 · Stewart-ET §2.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.1.7, map: calculus-ab, unit: 1, title: Types of Discontinuities, sources: Demana-Calc §2.3 (pp. 78–81); Stewart-ET §2.5 (pp. 115–116), standards: CED 1.10, prereqs: CA.1.2, next: CA.1.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A function is **continuous at** $c$ when its graph passes through $x = c$ without a break: $\lim\limits_{x \to c} f(x) = f(c)$. (CA.1.8 makes this a three-part test.)
+If $f$ is not continuous at $c$, then $f$ is **discontinuous** at $c$ and $c$ is a **point of discontinuity** — Demana notes that $c$ need not be in the domain of $f$.
+A **removable discontinuity** is a hole: $\lim\limits_{x \to c} f(x)$ exists, but $f(c)$ is undefined or is a different number.
+A **jump discontinuity**: both one-sided limits exist, but they are different numbers.
+An **infinite discontinuity**: the values grow without bound (to $\infty$ or $-\infty$) on at least one side of $c$; the graph has a **vertical asymptote** $x = c$.
+Demana also names an **oscillating discontinuity**, as in $\sin\dfrac{1}{x}$ at $0$.
+[/box]
+
+[box: Key idea]
+A discontinuity is a break in the graph, and the *kind* of break is read from the limits at $c$:
+(1) Find $\lim\limits_{x \to c^-} f(x)$ and $\lim\limits_{x \to c^+} f(x)$.
+(2) Both finite and equal (the limit exists), but $f(c)$ is missing or different → **removable**. "Removable" because redefining $f$ at the one point $c$ would fix it.
+(3) Both finite but different → **jump**.
+(4) At least one is infinite → **infinite**.
+The jump and infinite types are more serious: the limit does not exist, so no single value at $c$ can repair the graph.
+**In formulas — where to look:**
+- **Rational functions:** only at zeros of the denominator. Factor and cancel: a canceled factor $(x - c)$ leaves a **hole** at $x = c$; a zero of the denominator that remains after canceling gives a **vertical asymptote**.
+- **Piecewise functions:** at each break point, compare the one-sided limits (each from its own formula) with the value there.
+- **Other familiar functions** (roots, $\tan x$, $\ln x$, …) break only where they are undefined.
+[/box]
+
+[box gold: Cancel before you classify]
+$\dfrac{(x - 3)(x + 2)}{(x - 3)(x + 3)}$ is undefined at both $3$ and $-3$, but the two breaks are different kinds. The factor that cancels marks a hole; the factor left in the denominator marks an asymptote.
+[/box]
+
+[box gray: Connections]
+Builds on CA.1.2 Estimating Limits from Graphs and Tables (one-sided limits; jumps, unbounded and oscillating behavior).
+Leads to CA.1.8 Continuity at a Point and over an Interval, CA.1.9 Removing Discontinuities and CA.1.10 Infinite Limits and Vertical Asymptotes.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (classifying from a graph).** The graph of $f$ is shown, with a dashed vertical asymptote at $x = 3$. Find each point of discontinuity and its type.
+
+[graph]
+title: $y = f(x)$
+size: medium
+x: -4 to 5
+y: -2 to 7
+y = x + 3 for -4 <= x < -2
+y = x + 3 for -2 < x < 1
+y = 1/(x-3)^2 for 1 <= x <= 5
+point (-2, 3)
+x = 3 [dashed, gray]
+[/graph]
+
+- **At $x = -2$:** from both sides the line heads for the open circle at height $1$, so $\lim\limits_{x \to -2} f(x) = 1$, but the dot shows $f(-2) = 3$. The limit exists and differs from the value: **removable**.
+- **At $x = 1$:** from the left the line heads to $4$; from the right the curve starts at the filled dot, $f(1) = 0.25$. Two different finite one-sided limits: **jump**.
+- **At $x = 3$:** the curve rises without bound on both sides: **infinite**.
+- **Check:** everywhere else the graph is unbroken, so these are the only three points of discontinuity ✓
+
+**Example B (a rational function).** Find and classify the discontinuities of $f(x) = \dfrac{x^2 - x - 6}{x^2 - 9}$.
+- **Where to look:** the denominator is $0$ at $x = 3$ and $x = -3$.
+- **Factor and cancel:** $f(x) = \dfrac{(x - 3)(x + 2)}{(x - 3)(x + 3)} = \dfrac{x + 2}{x + 3}$ for $x \ne 3$.
+- **At $x = 3$ (factor canceled):** $\lim\limits_{x \to 3} f(x) = \dfrac{5}{6}$ exists but $f(3)$ is undefined: **removable** (a hole at $(3, \tfrac{5}{6})$).
+- **At $x = -3$ (factor remains):** in the reduced form the numerator approaches $-1$ while the denominator approaches $0$; e.g. $f(-3.01) = \dfrac{-1.01}{-0.01} = 101$ and $f(-2.99) = \dfrac{-0.99}{0.01} = -99$, values that grow without bound: **infinite** (vertical asymptote $x = -3$).
+- **Check:** $f(2.99) \approx 0.8331$ and $f(3.01) \approx 0.8336$ both sit near $\tfrac{5}{6} \approx 0.8333$, so the graph really has just a hole at $x = 3$ ✓
+
+**Example C (a piecewise function).** Let $g(x) = \begin{cases} 2x + 1, & x < 1 \\ x^2 + 2, & 1 \le x < 3 \\ 8 - x, & x \ge 3 \end{cases}$. Check each break point.
+- **At $x = 1$:** $\lim\limits_{x \to 1^-} (2x + 1) = 3$, $\lim\limits_{x \to 1^+} (x^2 + 2) = 3$, and $g(1) = 3$. No break: $g$ is continuous at $1$.
+- **At $x = 3$:** $\lim\limits_{x \to 3^-} (x^2 + 2) = 11$ but $\lim\limits_{x \to 3^+} (8 - x) = 5$: **jump** discontinuity.
+- **Elsewhere:** each piece is a polynomial, so there are no other breaks.
+- **Check:** $g(2.99) = 10.9401$ and $g(3.01) = 4.99$ — the values jump by about $6$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Calling every zero of the denominator an asymptote.** In Example B, $x = 3$ is a hole, not an asymptote. Factor and cancel first.
+- **Classifying by the dot.** Whether $f(c)$ exists does not decide the type; the one-sided limits do. A filled dot beside a jump is still a jump.
+- **Looking only at the reduced form.** $\dfrac{x + 2}{x + 3}$ is defined at $3$, but the original $f$ is not. The hole belongs to the original function.
+- **Missing a break point.** In a piecewise function check *every* place the formula changes, plus any zero of a denominator inside a piece.
+[/box]
+
+Section 4. **Practice**
+
+Use the graph of $h$ for parts (a)–(c): give the one-sided limits and the type of discontinuity.
+
+[graph]
+title: $y = h(x)$
+size: medium
+x: -4 to 5
+y: -2 to 5
+y = -x - 1 for -4 <= x < -1
+y = x^2 for -1 <= x < 1
+y = 1/(x-3) + 1.5 for 1 < x <= 5
+point (1, 3)
+x = 3 [dashed, gray]
+[/graph]
+
+(a) $x = -1$
+(b) $x = 1$
+(c) $x = 3$
+(d) Find and classify the discontinuities of $p(x) = \dfrac{x^2 - 4}{x^2 - x - 2}$.
+(e) Where is $q(x) = \dfrac{x + 1}{x^2 + 1}$ discontinuous?
+(f) Let $k(x) = \begin{cases} x + 4, & x < -1 \\ x^2, & -1 \le x \le 2 \\ 3x - 2, & x > 2 \end{cases}$. Check each break point and classify any discontinuity.
+(g) Find and classify the discontinuities of $r(x) = \dfrac{x}{\sin x}$ on the interval $(-4, 4)$.
+(h) A phone plan charges \$20 a month for up to $2$ GB of data and \$35 for more than $2$ GB, up to $5$ GB. Let $C(d)$ be the charge for $d$ GB. What type of discontinuity does $C$ have at $d = 2$? Give the one-sided limits and $C(2)$.
+
+Answer Key
+
+4. (a) $\lim\limits_{x \to -1^-} h(x) = 0$ (open circle), $\lim\limits_{x \to -1^+} h(x) = 1$ (filled dot). **Answer:** jump.
+  (b) Both sides head for the open circle at height $1$, so $\lim\limits_{x \to 1} h(x) = 1$, but $h(1) = 3$. **Answer:** removable.
+  (c) $h(x) \to -\infty$ as $x \to 3^-$ and $h(x) \to \infty$ as $x \to 3^+$. **Answer:** infinite (vertical asymptote $x = 3$).
+  (d) Denominator zeros: $x = 2$, $x = -1$. $p(x) = \dfrac{(x - 2)(x + 2)}{(x - 2)(x + 1)} = \dfrac{x + 2}{x + 1}$ for $x \ne 2$. At $2$ the limit is $\dfrac{4}{3}$ but $p(2)$ is undefined; at $-1$ the reduced form has numerator $\to 1$ and denominator $\to 0$. **Answer:** removable at $x = 2$; infinite at $x = -1$.
+  (e) $x^2 + 1 \ge 1$ is never $0$, so $q$ is a rational function defined for every real number. **Answer:** nowhere — $q$ has no discontinuities.
+  (f) At $x = -1$: left $-1 + 4 = 3$, right $(-1)^2 = 1$: jump. At $x = 2$: left $2^2 = 4$, right $3(2) - 2 = 4$, $k(2) = 4$: continuous. **Answer:** one jump discontinuity, at $x = -1$.
+  (g) $\sin x = 0$ at $x = 0$ and $x = \pm\pi$ in $(-4, 4)$. At $0$: $\lim\limits_{x \to 0} \dfrac{x}{\sin x} = 1$ (reciprocal of the special limit) but $r(0)$ is undefined — removable. At $\pm\pi$: the numerator is $\pm\pi \ne 0$ while $\sin x \to 0$, so the values are unbounded — infinite. **Answer:** removable at $0$; infinite at $x = -\pi$ and $x = \pi$.
+  (h) For $d$ just under $2$ the charge is \$20; just over $2$ it is \$35; $C(2) = 20$ ("up to $2$ GB"). **Answer:** a jump: $\lim\limits_{d \to 2^-} C(d) = 20$, $\lim\limits_{d \to 2^+} C(d) = 35$, $C(2) = 20$.

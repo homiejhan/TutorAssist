@@ -15,6 +15,7 @@ are missing from the PDF, and nearly empty last pages.
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import tempfile
@@ -75,8 +76,8 @@ class BuildResult:
         if self.warnings:
             lines.append("Check: " + " ".join(self.warnings))
         if self.previews:
-            lines.append("This source has [figure] or 3-D blocks; page previews to check labels, spacing "
-                         "and what the 3-D pictures show: "
+            lines.append("This source has drawn figures; page previews to check labels, spacing "
+                         "and what the pictures show: "
                          + ", ".join(self.previews))
         return "\n".join(lines)
 
@@ -181,11 +182,11 @@ def build_source(ws: Path, src: Path, *, previews: bool = False) -> BuildResult:
     return res
 
 
-_PREVIEW_BLOCK_RE = re.compile(r"^\s*\[\s*(figure|graph\s*3d|3d|solid)\s*\]\s*$", re.I)
+_PREVIEW_BLOCK_RE = re.compile(r"^\s*\[\s*(figure|diagram|graph\s*3d|3d|solid)\s*\]\s*$", re.I)
 
 
 def _wants_previews(data: dict, variant: str) -> bool:
-    """Pages get preview images when this output has a [figure], [graph3d] / [3d] or [solid]
+    """Pages get preview images when this output has a [figure], [diagram], [graph3d] / [3d] or [solid]
     block: those are the pictures worth looking at (a key-only output counts its key)."""
     parts = data["answers"] if variant == "key" else data["problems"] + (
         data["answers"] if variant == "full" else [])
@@ -200,6 +201,40 @@ def build_text(ws: Path, rel_source: str, text: str) -> BuildResult:
     src.parent.mkdir(parents=True, exist_ok=True)
     src.write_text(text, encoding="utf-8")
     return build_source(ws, src)
+
+
+# --------------------------------------------------------------------------- lessons
+_GEN_SHA: list[bytes] = []
+
+
+def lesson_pdf(ws: Path, lesson: Path) -> Path:
+    """The PDF of a lesson in ``database/``, compiled on first use and cached in
+    ``.tutor/lessons/`` until the lesson or the generator changes.
+
+    Raises ``worksheet_gen.WorksheetError`` or ``RuntimeError`` (LaTeX) when it can't be built.
+    """
+    if not _GEN_SHA:
+        gen = Path(wg.__file__)
+        code = gen.read_bytes() + gen.with_name("figures3d.py").read_bytes()
+        _GEN_SHA.append(hashlib.sha256(code).digest())
+    text = lesson.read_text(encoding="utf-8")
+    tid = lesson.name.split("_", 1)[0]
+    cache = ws / ".tutor" / "lessons"
+    dest = cache / f"{tid}-{hashlib.sha256(text.encode() + _GEN_SHA[0]).hexdigest()[:12]}.pdf"
+    if dest.exists():
+        return dest
+    data = wg.parse_worksheet(text)
+    st = data.get("settings") or {}
+    tex = _document(data, "full", st.get("spacing") or "standard", st.get("density") or "normal",
+                    st.get("part_spacing") or "none")
+    pdf = _compile(tex)
+    cache.mkdir(parents=True, exist_ok=True)
+    for old in cache.glob(f"{tid}-*.pdf"):
+        old.unlink(missing_ok=True)
+    tmp = dest.with_name(f".{dest.name}.tmp")
+    tmp.write_bytes(pdf)
+    os.replace(tmp, dest)
+    return dest
 
 
 # --------------------------------------------------------------------------- internals

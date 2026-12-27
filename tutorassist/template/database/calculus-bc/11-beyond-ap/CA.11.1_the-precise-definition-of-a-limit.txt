@@ -1,0 +1,110 @@
+CA.11.1 — The Precise Definition of a Limit
+Calculus BC · Unit 11: Beyond AP · Stewart-ET §2.4 · Demana-Calc App. A3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.11.1, map: calculus-bc, unit: 11, title: The Precise Definition of a Limit, sources: Stewart-ET §2.4 (pp. 105–113); Demana-Calc Appendix A3 (pp. 577–578), standards: — beyond AP (no CED topic), prereqs: CA.1.3, next: CA.11.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **distance** between two numbers $p$ and $q$ is $|p - q|$. So $|x - a|$ is how far $x$ is from $a$, and $|f(x) - L|$ is how far the output $f(x)$ is from $L$.
+The inequality $0 < |x - a| < \delta$ says that $x$ is within $\delta$ of $a$ **but $x \ne a$**: $x$ lies in $(a - \delta, a)$ or in $(a, a + \delta)$.
+$\varepsilon$ (the Greek letter **epsilon**) stands for an **error tolerance**: any positive number, as small as you like, for how close $f(x)$ must be to $L$.
+$\delta$ (the Greek letter **delta**) is the **response**: a positive number that says how close $x$ must be to $a$ to keep $f(x)$ within $\varepsilon$ of $L$.
+$\min\{p, q\}$ means the smaller of the two numbers $p$ and $q$.
+[/box]
+
+[box: Key idea]
+In CA.1.1, "$f(x)$ gets close to $L$ as $x$ gets close to $a$" was left vague. Stewart makes it exact by turning it into a challenge: someone names a tolerance $\varepsilon$; you must answer with a $\delta$ that works — and you must be able to answer *every* $\varepsilon > 0$, however small. (Demana pictures the same contest as a quarrel between a skeptic, who issues $\varepsilon$-challenges, and a scholar, who answers each with a $\delta$-interval; its definition is the same one, with $c$ in place of $a$.)
+**Precise Definition of a Limit** (Stewart, Definition 2). *Let $f$ be a function defined on some open interval that contains the number $a$, except possibly at $a$ itself. Then we say that the limit of $f(x)$ as $x$ approaches $a$ is $L$, and we write $\lim_{x \to a} f(x) = L$, if for every number $\varepsilon > 0$ there is a number $\delta > 0$ such that*
+  $$\text{if } 0 < |x - a| < \delta \quad\text{then}\quad |f(x) - L| < \varepsilon.$$
+**On the graph:** draw the horizontal lines $y = L - \varepsilon$ and $y = L + \varepsilon$. A $\delta$ works if, for every $x \ne a$ in $(a - \delta, a + \delta)$, the curve stays between those lines. Any smaller $\delta$ then works too; a smaller $\varepsilon$ usually needs a smaller $\delta$.
+**Proving a limit** takes two stages (Stewart's Examples 2–3):
+(1) **Preliminary analysis (guessing $\delta$).** Start from $|f(x) - L|$ and rewrite it as (something) $\cdot\, |x - a|$. Read off how small $|x - a|$ must be.
+(2) **Proof (showing that this $\delta$ works).** Write "Given $\varepsilon > 0$, choose $\delta = \ldots$". Assume $0 < |x - a| < \delta$ and show, step by step, that $|f(x) - L| < \varepsilon$.
+(3) If the "something" in step (1) still contains $x$ (like $|x + 3|$), first agree to keep $|x - a| < 1$, find a constant $C$ with $|\text{something}| < C$ there, and take $\delta = \min\{1, \varepsilon / C\}$.
+**One-sided limits** (Definitions 3 and 4): replace $0 < |x - a| < \delta$ with $a - \delta < x < a$ (left-hand) or $a < x < a + \delta$ (right-hand).
+**Infinite limits** (Definition 6): $\lim_{x \to a} f(x) = \infty$ means that for every positive number $M$ there is a positive number $\delta$ such that if $0 < |x - a| < \delta$ then $f(x) > M$. (For $-\infty$, Definition 7: for every negative $N$, $f(x) < N$.)
+[/box]
+
+[box gold: $\delta$ may depend on $\varepsilon$ — never on $x$]
+$\delta$ is chosen *before* any particular $x$ is looked at, so a formula like $\delta = \varepsilon / |x + 3|$ is not allowed. And one value of $\varepsilon$ only illustrates the definition: a proof must give a $\delta$ for every $\varepsilon > 0$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.1.3 Limit Laws and Direct Substitution (the laws this definition proves) and the meaning of a limit from CA.1.1.
+Leads to CA.11.2 Logarithmic Differentiation (next on the map), proofs of the Limit Laws and of continuity, and the precise definitions of limits at infinity and of a convergent sequence (CA.10.1).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (finding $\delta$ for one $\varepsilon$, from a graph).** For $\lim_{x \to 9} \sqrt{x} = 3$, find the largest $\delta$ such that $|x - 9| < \delta$ guarantees $|\sqrt{x} - 3| < 0.5$.
+- **Rewrite the target:** $|\sqrt{x} - 3| < 0.5$ means $2.5 < \sqrt{x} < 3.5$, that is, $6.25 < x < 12.25$ (square each part; all are positive).
+- **Picture:** the curve stays between $y = 2.5$ and $y = 3.5$ exactly for $x$ between the dashed lines $x = 6.25$ and $x = 12.25$.
+
+[graph]
+x: 0 to 14
+y: 0 to 4
+size: medium
+xlabel: $x$
+ylabel: $y$
+y = sqrt(x) for x >= 0 [label: $y = \sqrt{x}$]
+y = 3.5 [dashed, red, label: $y = 3 + \varepsilon$]
+y = 2.5 [dashed, red, label: $y = 3 - \varepsilon$]
+x = 6.25 [dashed, gray]
+x = 12.25 [dashed, gray]
+point (9, 3)
+[/graph]
+
+- **The interval is lopsided:** $9 - 6.25 = 2.75$ on the left, $12.25 - 9 = 3.25$ on the right. A symmetric window $(9 - \delta, 9 + \delta)$ must fit inside, so take the **smaller** distance: $\delta = 2.75$.
+- **Check:** at $x = 9 + 2.75 = 11.75$, $\sqrt{11.75} \approx 3.43 < 3.5$ ✓; at $x = 9 - 2.75 = 6.25$, $\sqrt{6.25} = 2.5$ exactly — the edge, which $|x - 9| < 2.75$ excludes ✓. A larger $\delta$ such as $3$ fails: $x = 6.1$ gives $\sqrt{6.1} \approx 2.47$.
+
+**Example B (an $\varepsilon$–$\delta$ proof, linear function).** Prove that $\lim_{x \to -1} (5 - 2x) = 7$.
+- **Preliminary analysis:** $|(5 - 2x) - 7| = |-2x - 2| = 2|x + 1|$. We want $2|x + 1| < \varepsilon$, that is, $|x + 1| < \dfrac{\varepsilon}{2}$. This suggests $\delta = \dfrac{\varepsilon}{2}$.
+- **Proof:** Given $\varepsilon > 0$, choose $\delta = \dfrac{\varepsilon}{2}$. If $0 < |x - (-1)| < \delta$, then
+  $$|(5 - 2x) - 7| = 2|x + 1| < 2\delta = 2 \cdot \frac{\varepsilon}{2} = \varepsilon.$$
+  So by the definition of a limit, $\lim_{x \to -1} (5 - 2x) = 7$.
+- **Check:** with $\varepsilon = 0.01$, $\delta = 0.005$; at $x = -1.004$, $5 - 2x = 7.008$, which is within $0.01$ of $7$ ✓.
+
+**Example C (a factor that depends on $x$: $\delta = \min$).** Prove that $\lim_{x \to 1} (x^2 + 2x) = 3$.
+- **Preliminary analysis:** $|x^2 + 2x - 3| = |x + 3|\,|x - 1|$. The factor $|x + 3|$ changes with $x$, so bound it: if $|x - 1| < 1$, then $0 < x < 2$ and $3 < x + 3 < 5$, so $|x + 3| < 5$. Then $|x + 3|\,|x - 1| < 5|x - 1|$, which is less than $\varepsilon$ when $|x - 1| < \dfrac{\varepsilon}{5}$. Both restrictions must hold: $\delta = \min\left\{1, \dfrac{\varepsilon}{5}\right\}$.
+- **Proof:** Given $\varepsilon > 0$, let $\delta = \min\{1, \varepsilon/5\}$. If $0 < |x - 1| < \delta$, then $|x - 1| < 1$, so $|x + 3| < 5$; and $|x - 1| < \varepsilon/5$. Therefore
+  $$|x^2 + 2x - 3| = |x + 3|\,|x - 1| < 5 \cdot \frac{\varepsilon}{5} = \varepsilon.$$
+- **Check:** for $\varepsilon = 0.1$, $\delta = \min\{1, 0.02\} = 0.02$. At $x = 1.02$: $1.0404 + 2.04 = 3.0804$, off by $0.0804 < 0.1$ ✓; at $x = 0.98$: $2.9204$, off by $0.0796 < 0.1$ ✓.
+
+**Example D (an infinite limit, Definition 6).** Prove that $\lim_{x \to 2} \dfrac{3}{(x - 2)^2} = \infty$.
+- **Preliminary analysis:** for a given $M > 0$, we want $\dfrac{3}{(x - 2)^2} > M$, that is, $(x - 2)^2 < \dfrac{3}{M}$, that is, $|x - 2| < \sqrt{3/M}$. This suggests $\delta = \sqrt{3/M}$.
+- **Proof:** Let $M > 0$ be given and choose $\delta = \sqrt{3/M}$. If $0 < |x - 2| < \delta$, then $0 < (x - 2)^2 < \dfrac{3}{M}$, so $\dfrac{3}{(x - 2)^2} > M$. Hence the limit is $\infty$.
+- **Check:** for $M = 300$, $\delta = \sqrt{0.01} = 0.1$; at $x = 2.05$, $\dfrac{3}{0.0025} = 1200 > 300$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Letting $\delta$ depend on $x$.** "$\delta = \varepsilon/|x + 3|$" is not a number you can announce in advance. Bound the extra factor first (restrict $|x - a| < 1$) and use $\delta = \min\{1, \varepsilon/C\}$.
+- **Taking the wrong side of a lopsided interval.** When the curve stays within $\varepsilon$ on $(a - p, a + q)$ with $p \ne q$, the answer is $\delta = \min\{p, q\}$, never the larger one (Example A).
+- **Checking one $\varepsilon$ and calling it a proof.** Stewart: the graphical procedure "gives an illustration of the definition for $\varepsilon = 0.2$, but it does not prove that the limit is equal to 2. A proof has to provide a $\delta$ for every $\varepsilon$."
+- **Stopping after the guess.** The preliminary analysis is scratch work. The proof must start from "given $\varepsilon > 0$, choose $\delta = \ldots$" and run forward to $|f(x) - L| < \varepsilon$.
+- **Using the value $f(a)$.** The condition $0 < |x - a|$ excludes $x = a$: the limit ignores $f(a)$, which may be different or undefined.
+[/box]
+
+Section 4. **Practice**
+
+Find $\delta$ in (a)–(b). Write a complete two-stage proof in (c)–(g). Answer (h) in context.
+(a) For $\lim_{x \to 4} (2x + 3) = 11$, find the largest $\delta$ such that $0 < |x - 4| < \delta$ guarantees $|(2x + 3) - 11| < 0.01$.
+(b) For $\lim_{x \to 2} x^2 = 4$, find the largest $\delta$ such that $0 < |x - 2| < \delta$ guarantees $|x^2 - 4| < 1$. Give the exact value and a decimal.
+(c) Prove that $\lim_{x \to 2} (7 - 3x) = 1$.
+(d) Prove that $\lim_{x \to 6} \left(\dfrac{x}{3} - 1\right) = 1$.
+(e) Prove that $\lim_{x \to 2} (x^2 - x) = 2$.
+(f) Use Definition 4 to prove that $\lim_{x \to 0^+} \sqrt{3x} = 0$.
+(g) Use Definition 6 to prove that $\lim_{x \to -1} \dfrac{2}{(x + 1)^2} = \infty$.
+(h) A square floor tile is supposed to have area $100$ cm², and an error of up to $1$ cm² in the area is allowed. How close to $10$ cm must the side length $s$ be kept? In the $\varepsilon$–$\delta$ language, say what $f$, $a$, $L$, $\varepsilon$ and $\delta$ are.
+
+Answer Key
+
+4. (a) $|(2x + 3) - 11| = |2x - 8| = 2|x - 4| < 0.01$ exactly when $|x - 4| < 0.005$. **Answer:** $\delta = 0.005$
+  (b) $|x^2 - 4| < 1$ means $3 < x^2 < 5$; near $x = 2$ that is $\sqrt{3} < x < \sqrt{5}$. Distances from $2$: $2 - \sqrt{3} \approx 0.268$ and $\sqrt{5} - 2 \approx 0.236$. Take the smaller. **Answer:** $\delta = \sqrt{5} - 2 \approx 0.236$
+  (c) *Analysis:* $|(7 - 3x) - 1| = |6 - 3x| = 3|x - 2|$, which is less than $\varepsilon$ when $|x - 2| < \varepsilon/3$. *Proof:* Given $\varepsilon > 0$, choose $\delta = \varepsilon/3$. If $0 < |x - 2| < \delta$, then $|(7 - 3x) - 1| = 3|x - 2| < 3 \cdot \dfrac{\varepsilon}{3} = \varepsilon$. **Answer:** $\delta = \dfrac{\varepsilon}{3}$ works, so the limit is $1$.
+  (d) *Analysis:* $\left|\dfrac{x}{3} - 1 - 1\right| = \left|\dfrac{x - 6}{3}\right| = \dfrac{1}{3}|x - 6|$, which is less than $\varepsilon$ when $|x - 6| < 3\varepsilon$. *Proof:* Given $\varepsilon > 0$, choose $\delta = 3\varepsilon$. If $0 < |x - 6| < \delta$, then $\left|\dfrac{x}{3} - 2\right| = \dfrac{|x - 6|}{3} < \dfrac{3\varepsilon}{3} = \varepsilon$. **Answer:** $\delta = 3\varepsilon$
+  (e) *Analysis:* $|x^2 - x - 2| = |x + 1|\,|x - 2|$. If $|x - 2| < 1$, then $1 < x < 3$, so $2 < x + 1 < 4$ and $|x + 1| < 4$. Then $|x + 1|\,|x - 2| < 4|x - 2| < \varepsilon$ when $|x - 2| < \varepsilon/4$. *Proof:* Given $\varepsilon > 0$, let $\delta = \min\{1, \varepsilon/4\}$. If $0 < |x - 2| < \delta$, then $|x + 1| < 4$ and $|x - 2| < \varepsilon/4$, so $|x^2 - x - 2| < 4 \cdot \dfrac{\varepsilon}{4} = \varepsilon$. **Answer:** $\delta = \min\{1, \varepsilon/4\}$
+  (f) *Analysis:* for $x > 0$ we want $|\sqrt{3x} - 0| = \sqrt{3x} < \varepsilon$, i.e. $3x < \varepsilon^2$, i.e. $x < \varepsilon^2/3$. *Proof:* Given $\varepsilon > 0$, choose $\delta = \varepsilon^2/3$. If $0 < x < \delta$, then $\sqrt{3x} < \sqrt{3\delta} = \sqrt{\varepsilon^2} = \varepsilon$, so $|\sqrt{3x} - 0| < \varepsilon$. **Answer:** $\delta = \dfrac{\varepsilon^2}{3}$
+  (g) *Analysis:* $\dfrac{2}{(x + 1)^2} > M \iff (x + 1)^2 < \dfrac{2}{M} \iff |x + 1| < \sqrt{2/M}$. *Proof:* Given $M > 0$, choose $\delta = \sqrt{2/M}$. If $0 < |x + 1| < \delta$, then $0 < (x + 1)^2 < 2/M$, so $\dfrac{2}{(x + 1)^2} > M$. **Answer:** $\delta = \sqrt{2/M}$
+  (h) We need $99 < s^2 < 101$, i.e. $\sqrt{99} < s < \sqrt{101}$, i.e. $9.94987 < s < 10.04988$. Distances from $10$: $0.05013$ and $0.04988$; take the smaller. **Answer:** keep $|s - 10| < \sqrt{101} - 10 \approx 0.0499$ cm (about half a millimeter). Here $f(s) = s^2$ (the area), $a = 10$ (the ideal side), $L = 100$ (the ideal area), $\varepsilon = 1$ (the allowed area error) and $\delta \approx 0.0499$ (the allowed side error).

@@ -1,0 +1,130 @@
+CA.6.7 — Behavior of Accumulation Functions
+Calculus AB · Unit 6: Integration and Accumulation of Change · Demana-Calc §6.4 · Stewart-ET §5.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.6.7, map: calculus-ab, unit: 6, title: Behavior of Accumulation Functions, sources: Demana-Calc §6.4 (pp. 305–306 Analyzing Antiderivatives Graphically; Example 8; p. 303 Exploration 2); Stewart-ET §5.3 (pp. 399–401 Example 1), standards: AP Calculus AB 6.5, prereqs: CA.6.6; CA.5.9, next: CA.6.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+For $g(x) = \int_a^x f(t)\,dt$ (an **accumulation function**, CA.6.6) the graph we are given is the graph of $f$, the **integrand**; the questions are about $g$.
+A **relative (local) maximum** of $g$ is a value larger than the nearby values; a **relative minimum** is smaller. An **absolute maximum (minimum)** is the largest (smallest) value on the whole interval.
+$g$ is **concave up** where $g'$ is increasing and **concave down** where $g'$ is decreasing; a **point of inflection** is a point of the graph where the concavity changes.
+A **critical point** is an interior $x$ where $g'(x) = 0$ or $g'$ does not exist.
+[/box]
+
+[box: Key idea]
+By the Fundamental Theorem, Part 1, $g'(x) = f(x)$, and so $g''(x) = f'(x)$. as Demana puts it, the graph of $f$ is also the graph of $g'$. So every question about $g$ becomes a question about $f$ that you can read off the picture:
+
+| To find … of $g$ | look at $f$ |
+|:---|:---|
+| the value $g(x)$ | the signed area from $a$ to $x$ (negative if $x < a$) |
+| where $g$ increases / decreases | where $f > 0$ / $f < 0$ |
+| relative max / min | where $f$ changes from $+$ to $-$ / from $-$ to $+$ |
+| concave up / down | where $f$ increases / decreases |
+| points of inflection | where $f$ changes direction (a turning point of $f$) |
+
+**Absolute extrema** — Candidates Test (CA.5.5): compare $g$ at the endpoints and at every critical point where $f$ changes sign; the largest is the absolute maximum, the smallest the absolute minimum.
+(1) Write $g' = f$ and $g'' = f'$.
+(2) Mark the zeros of $f$ and the turning points of $f$ on the graph.
+(3) Compute any needed values of $g$ as signed areas, starting from $g(a) = 0$.
+(4) Justify each answer with the sign of $f$ or the direction of $f$, stated in words.
+[/box]
+
+[box gold: Read the right feature of the graph]
+For increasing/decreasing and extrema of $g$, read the **sign** of $f$ (above or below the axis). For concavity and inflection of $g$, read the **direction** of $f$ (rising or falling). Never use the shape of $f$'s graph as if it were the shape of $g$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.6.6 The Fundamental Theorem of Calculus and Accumulation Functions and CA.5.9 Connecting $f$, $f'$ and $f''$. Leads to CA.6.8 Antiderivatives and Indefinite Integrals, to CA.7.2 Slope Fields, and to free-response questions that hand you the graph of a rate.
+[/box]
+
+Section 2. **Worked examples**
+
+For Examples A–C, $f$ is the continuous function on $[-2, 7]$ graphed below: segments from $(-2, 0)$ to $(0, 2)$ to $(1, 0)$, a semicircle of radius $2$ below the axis on $[1, 5]$, and a segment from $(5, 0)$ to $(7, 2)$. Let $g(x) = \int_0^x f(t)\,dt$.
+
+[graph]
+x: -2.5 to 7.5
+y: -3 to 3
+step: 1
+size: medium
+y = 2 - 0.5x - 1.5|x| for -2 <= x <= 1 [navy, thick]
+y = -sqrt(4 - (x - 3)^2) for 1 <= x <= 5 [navy, thick]
+y = x - 5 for 5 <= x <= 7 [navy, thick]
+text (6.3, 2.5) $y = f(x)$
+[/graph]
+
+**Example A (values of $g$ as signed areas).** Find $g(0)$, $g(1)$, $g(-2)$, $g(5)$ and $g(7)$.
+- **Start:** $g(0) = \int_0^0 f(t)\,dt = 0$.
+- **Right of $0$:** $g(1) = \frac{1}{2}(1)(2) = 1$. From $1$ to $5$ the semicircle below the axis has area $\frac{1}{2}\pi(2)^2 = 2\pi$, so $g(5) = 1 - 2\pi \approx -5.28$. Then $g(7) = 1 - 2\pi + \frac{1}{2}(2)(2) = 3 - 2\pi \approx -3.28$.
+- **Left of $0$:** $g(-2) = \int_0^{-2} f(t)\,dt = -\int_{-2}^0 f(t)\,dt = -\frac{1}{2}(2)(2) = -2$. Integrating right to left over a positive function gives a negative value (Demana, Example 8b).
+- **Check:** each step adds the next signed area to the previous value: $0 \to 1 \to 1 - 2\pi \to 3 - 2\pi$ ✓
+
+**Example B (increasing, decreasing and extrema).** Where is $g$ increasing? Find the $x$-values of the relative extrema of $g$, and the absolute maximum and minimum values of $g$ on $[-2, 7]$.
+- **Sign of $g' = f$:** $f > 0$ on $(-2, 1)$ and $(5, 7]$; $f < 0$ on $(1, 5)$.
+- **Increasing / decreasing:** $g$ is increasing on $[-2, 1]$ and $[5, 7]$, and decreasing on $[1, 5]$.
+- **Relative extrema:** $g' = f$ changes from positive to negative at $x = 1$, so $g$ has a **relative maximum** at $x = 1$; it changes from negative to positive at $x = 5$, a **relative minimum** at $x = 5$.
+- **Candidates:** $g(-2) = -2$, $g(1) = 1$, $g(5) = 1 - 2\pi \approx -5.28$, $g(7) = 3 - 2\pi \approx -3.28$.
+- **Answer:** absolute maximum $g(1) = 1$; absolute minimum $g(5) = 1 - 2\pi$.
+- **Check:** at the endpoint $x = -2$, $g = -2$ is above $-5.28$ and below $1$, so neither endpoint wins ✓
+
+**Example C (concavity and inflection; the graph of $g$).** Where is the graph of $g$ concave up? Find the $x$-coordinates of its points of inflection, and find $g''(6)$.
+- **Direction of $f$** (which is $g'$): $f$ increases on $(-2, 0)$, decreases on $(0, 3)$ (down the segment, then down the left half of the semicircle), and increases on $(3, 7)$.
+- **Concavity:** $g$ is concave up on $(-2, 0)$ and $(3, 7)$ and concave down on $(0, 3)$.
+- **Inflection points:** where $f$ changes direction: $x = 0$ and $x = 3$. (At $x = 1$ and $x = 5$, $f$ keeps the same direction on both sides, so the concavity does not change there.)
+- **$g''(6)$:** $g''(6) = f'(6)$, the slope of the segment from $(5, 0)$ to $(7, 2)$, which is $1$.
+- **Check:** the graph of $g$ (red, drawn from the areas) rises to a peak at $x = 1$, falls to a low at $x = 5$, and bends the other way at $x = 0$ and $x = 3$ ✓
+
+[graph]
+x: -2.5 to 7.5
+y: -6 to 2
+step: 1
+size: medium
+y = x^2/2 + 2x for -2 <= x <= 0 [red]
+y = 2x - x^2 for 0 <= x <= 1 [red]
+y = 1 - pi - ((x - 3)/2)sqrt(4 - (x - 3)^2) - 2arcsin((x - 3)/2) for 1 <= x <= 5 [red]
+y = 1 - 2pi + (x - 5)^2/2 for 5 <= x <= 7 [red]
+text (6.4, 1.2) $y = g(x)$
+[/graph]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading extrema of $g$ at the peaks of $f$.** A peak of $f$ is where $g$ is steepest — an inflection point of $g$ — not a maximum of $g$. Extrema of $g$ sit where $f$ crosses the axis.
+- **Forgetting the sign for $x < a$.** $g(-2) = \int_0^{-2} f(t)\,dt$ is the *negative* of the area from $-2$ to $0$ when $f > 0$ there.
+- **Skipping endpoints.** An absolute extremum can occur at an endpoint; always compare the endpoint values with the critical values.
+- **Justifying with "the graph goes up".** Say *which* graph and *what* it does: "$g$ is increasing because $g'(x) = f(x) > 0$ on $(-2, 1)$."
+- **Calling every zero of $f$ an extremum.** $g$ has a relative extremum only where $f$ *changes sign*; a zero where $f$ touches the axis and stays on one side is not one.
+[/box]
+
+Section 4. **Practice**
+
+The graph of $f$ on $[0, 8]$ consists of four segments, through $(0, 0)$, $(2, 2)$, $(4, 0)$, $(6, -2)$ and $(8, -1)$. Let $h(x) = \int_2^x f(t)\,dt$.
+
+[graph]
+x: -0.5 to 8.5
+y: -3 to 3
+step: 1
+size: 2.8in
+y = -2.5 + 0.75x - |x - 2| + 0.75|x - 6| for 0 <= x <= 8 [navy, thick]
+text (7.4, 2.4) $y = f(x)$
+[/graph]
+
+(a) Find $h(2)$, $h(0)$, $h(4)$, $h(6)$ and $h(8)$.
+(b) On what intervals is $h$ increasing? Justify.
+(c) Find the $x$-coordinate of each relative extremum of $h$ on $(0, 8)$, and classify it. Justify.
+(d) Find the absolute maximum and the absolute minimum values of $h$ on $[0, 8]$.
+(e) On what intervals is the graph of $h$ concave down? Find the $x$-coordinates of the points of inflection. Justify.
+(f) Find $h'(5)$, $h''(5)$ and $h''(1)$.
+(g) Write an equation of the line tangent to the graph of $h$ at $x = 6$.
+(h) Let $k(x) = \int_0^x f(t)\,dt$. Write $k(x)$ in terms of $h(x)$. Do $k$ and $h$ have the same intervals of increase and the same inflection points?
+
+Answer Key
+
+4. (a) $h(2) = 0$. $h(0) = -\int_0^2 f = -\frac{1}{2}(2)(2) = -2$. $h(4) = \frac{1}{2}(2)(2) = 2$. $h(6) = 2 - \frac{1}{2}(2)(2) = 0$. On $[6, 8]$ the region below the axis is a trapezoid with sides $2$ and $1$: $\frac{1}{2}(2 + 1)(2) = 3$, so $h(8) = 0 - 3 = -3$. **Answer:** $0, -2, 2, 0, -3$.
+  (b) $h'(x) = f(x) > 0$ on $(0, 4)$. **Answer:** $h$ is increasing on $[0, 4]$.
+  (c) $h' = f$ changes from positive to negative at $x = 4$ and has no other sign change on $(0, 8)$. **Answer:** a relative maximum at $x = 4$ only.
+  (d) Candidates: $h(0) = -2$, $h(4) = 2$, $h(8) = -3$. **Answer:** absolute maximum $2$ (at $x = 4$); absolute minimum $-3$ (at $x = 8$).
+  (e) $h'' = f'$: $f$ decreases on $(2, 6)$ and increases on $(0, 2)$ and $(6, 8)$. **Answer:** concave down on $(2, 6)$; inflection points at $x = 2$ and $x = 6$, where $f$ changes direction.
+  (f) $h'(5) = f(5) = -1$. $h''(5) = f'(5)$, the slope from $(4, 0)$ to $(6, -2)$: $-1$. $h''(1) = f'(1) = 1$. **Answer:** $-1$, $-1$, $1$.
+  (g) $h(6) = 0$ and $h'(6) = f(6) = -2$. **Answer:** $y = -2(x - 6)$.
+  (h) $k(x) = \int_0^2 f(t)\,dt + \int_2^x f(t)\,dt = 2 + h(x)$. **Answer:** $k(x) = h(x) + 2$. Yes: $k' = h' = f$, so a different lower limit shifts the graph up $2$ but changes no slopes, no intervals and no inflection points (Demana, Exploration 2).

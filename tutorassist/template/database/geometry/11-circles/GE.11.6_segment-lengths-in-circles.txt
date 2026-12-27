@@ -1,0 +1,204 @@
+GE.11.6 — Segment Lengths in Circles
+Geometry · Unit 11: Circles · Jacobs-Geo Ch. 12 L. 6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.11.6, map: geometry, unit: 11, title: Segment Lengths in Circles, sources: Jacobs-Geo Ch. 12 L. 6 (pp. 516–521: Theorem 67 and its proof by similar triangles; exercise 49 p. 520: EP · PF = r² − d²); secant–secant and secant–tangent products: none uploaded (standard practice by the same similar-triangle proof), standards: TEKS G.12A; CCSS G-C.2; CCSS G-SRT.5, prereqs: GE.11.5; GE.9.3, next: GE.11.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+When two chords cross at a point $P$ inside a circle, $P$ cuts each chord into two **segments of the chord**: chord $\overline{AB}$ into $PA$ and $PB$.
+
+From a point $P$ outside a circle, a secant meets the circle at a **near point** $A$ and a **far point** $B$. The **secant segment** is $\overline{PB}$ (from $P$ to the far point) and its **external segment** is $\overline{PA}$ (the part outside the circle). A **tangent segment** $\overline{PT}$ runs from $P$ to the point of contact $T$ (GE.11.2).
+
+The **power of a point** $P$ is the product that the theorems below show is the same for every line through $P$.
+[/box]
+
+[box: Key idea]
+Two chords crossing inside a circle make two triangles that look nothing alike in size but are **similar**, and similar triangles give a product rule.
+
+**Theorem 67 (The Intersecting Chords Theorem).** If two chords intersect in a circle, the product of the lengths of the segments of one chord is equal to the product of the lengths of the segments of the other chord.
+$$PA \cdot PB = PC \cdot PD$$
+*Why (Jacobs):* draw $\overline{AD}$ and $\overline{CB}$. $\angle A = \angle C$ (inscribed angles on the same arc $\overset{\frown}{DB}$) and $\angle APD = \angle CPB$ (vertical angles), so $\triangle APD \sim \triangle CPB$ by AA. Then $\frac{PA}{PC} = \frac{PD}{PB}$; cross-multiply.
+
+The same idea works from a point outside the circle (not stated in Jacobs; proved the same way):
+
+**Secant–secant.** If two secants are drawn from an external point, the product of one secant segment and its external segment equals the product of the other secant segment and its external segment.
+$$PA \cdot PB = PC \cdot PD \qquad (\text{outside part} \times \text{whole})$$
+*Why:* $\triangle PAD \sim \triangle PCB$ — they share $\angle P$, and $\angle PDA = \angle PBC$ (inscribed angles on arc $\overset{\frown}{AC}$).
+
+**Secant–tangent.** If a secant and a tangent are drawn from an external point, the square of the tangent segment equals the product of the secant segment and its external segment.
+$$PT^2 = PA \cdot PB$$
+*Why:* $\triangle PTA \sim \triangle PBT$ — they share $\angle P$, and the tangent–chord angle $\angle PTA$ and the inscribed angle $\angle PBT$ both equal half of $\overset{\frown}{TA}$.
+
+**Power of a point.** For $P$ at distance $d$ from the center of a circle of radius $r$, every one of these products is the same number: $r^2 - d^2$ inside (Jacobs exercise 49) and $d^2 - r^2$ outside.
+
+To find a length:
+(1) Decide where $P$ is: inside (chords) or outside (secants or a tangent).
+(2) Write the matching product, measuring every length **from $P$**: inside, the two pieces of each chord; outside, the external segment times the whole secant segment (or the tangent segment squared).
+(3) Solve, often a linear or quadratic equation; keep only positive lengths.
+[/box]
+
+[figure]
+size: 1.9in
+point P (0, 0)
+point A (-5, 0)
+point B (3, 0)
+point C (-1.4339, -2.0479)
+point D (3.4415, 4.9149)
+point O (-1, 2.8366) [hidden]
+circle O through A [nocenter]
+segment A B
+segment C D
+segment A D [dashed]
+segment C B [dashed]
+[/figure]
+
+[figure]
+size: 2.1in
+point P (0, 0)
+point A (3, 0)
+point B (10, 0)
+point C (3.3922, 2.1197)
+point D (6.3604, 3.9744)
+point O (6.5, 0.4485) [hidden]
+circle O through B [nocenter]
+segment P B
+segment P D
+segment A D [dashed]
+segment C B [dashed]
+[/figure]
+
+[figure]
+size: 1.9in
+point P (0, 0)
+point A (4, 0)
+point B (9, 0)
+point T (2.0737, 5.6303)
+point O (6.5, 4) [hidden]
+circle O through A [nocenter]
+segment P B
+segment P T
+segment T A [dashed]
+segment T B [dashed]
+[/figure]
+
+From left: chords — $PA \cdot PB = 5 \cdot 3 = 15 = 2.5 \cdot 6 = PC \cdot PD$; two secants — $3 \cdot 10 = 30 = 4 \cdot 7.5$; secant and tangent — $PT^2 = 6^2 = 36 = 4 \cdot 9$. The dashed segments make the similar triangles of each proof.
+
+[box gold: Outside, multiply outside part by whole]
+For a secant from an outside point, the two factors are the *external segment* and the *whole secant segment* — never the external segment times the chord inside.
+[/box]
+
+[box gray: Connections]
+Builds on GE.11.5 Secant and Tangent Angles (the same chords and secants) and GE.9.3 AA Similarity, which proves every product rule here.
+
+Leads to GE.11.7 Equations of Circles and GE.12.1 Perpendicular Bisectors and the Circumcenter; the inside product $r^2 - d^2$ is the same fact as the chord-distance rule of GE.11.1.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (intersecting chords).** Chords $\overline{AB}$ and $\overline{CD}$ meet at $P$. $PA = 6$, $PB = 4$ and $PC = 3$. Find $PD$ and $CD$.
+
+[figure]
+size: small
+point P (0, 0)
+point A (-6, 0)
+point B (4, 0)
+point C (-1.0261, -2.8191)
+point D (2.7362, 7.5175)
+point O (-1, 3.0244) [hidden]
+circle O through A [nocenter]
+segment A B
+segment C D
+side PA 6
+side PB 4
+side PC 3
+side PD $x$
+[/figure]
+
+- **Theorem 67:** $PA \cdot PB = PC \cdot PD$, so $6 \cdot 4 = 3x$.
+- **Solve:** $x = 8$, so $PD = 8$ and $CD = 3 + 8 = 11$.
+- **Check:** $6 \cdot 4 = 24 = 3 \cdot 8$ ✓.
+
+**Example B (a quadratic).** Chords cross at $P$ with $PA = 5$, $PB = 12$, $PC = x$ and $PD = x + 4$. Find $x$ and $CD$.
+- **Theorem 67:** $x(x + 4) = 5 \cdot 12 = 60$, so $x^2 + 4x - 60 = 0$.
+- **Factor:** $(x + 10)(x - 6) = 0$. A length is positive, so $x = 6$.
+- **Answer:** $PC = 6$, $PD = 10$ and $CD = 16$.
+- **Check:** $6 \cdot 10 = 60 = 5 \cdot 12$ ✓.
+
+**Example C (two secants).** From $P$, one secant meets the circle at $A$ and $B$ with $PA = 4$ and $AB = 8$. Another meets it at $C$ and $D$ with $PC = 3$. Find $CD$.
+
+[figure]
+size: 2.3in
+point P (0, 0)
+point A (4, 0)
+point B (12, 0)
+point C (2.2981, 1.9284)
+point D (12.2567, 10.2846)
+point O (8, 5.2453) [hidden]
+circle O through B [nocenter]
+segment P B
+segment P D
+side PA 4
+side AB 8
+side PC 3
+side CD $y$
+[/figure]
+
+- **Whole secant:** $PB = 4 + 8 = 12$.
+- **Secant–secant:** $PA \cdot PB = PC \cdot PD$, so $4 \cdot 12 = 3 \cdot PD$ and $PD = 16$.
+- **Answer:** $CD = PD - PC = 16 - 3 = 13$.
+- **Check:** $4 \cdot 12 = 48 = 3 \cdot 16$ ✓.
+
+**Example D (secant and tangent).** From $P$, a tangent touches the circle at $T$, and a secant meets it at $A$ and $B$ with $PA = 5$ and $AB = 15$. Find $PT$.
+
+[figure]
+size: 2.2in
+point P (0, 0)
+point A (5, 0)
+point B (20, 0)
+point T (3.5044, 9.3659)
+point O (12.5, 6) [hidden]
+circle O through A [nocenter]
+segment P B
+segment P T
+side PA 5
+side AB 15
+side PT $t$
+[/figure]
+
+- **Whole secant:** $PB = 5 + 15 = 20$.
+- **Secant–tangent:** $PT^2 = PA \cdot PB = 5 \cdot 20 = 100$.
+- **Answer:** $PT = 10$.
+- **Check:** $10^2 = 100 = 5 \cdot 20$ ✓, and $PT$ lies between $PA = 5$ and $PB = 20$, as a geometric mean must.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the chord instead of the whole secant.** In Example C, $4 \cdot 8 = 3 \cdot y$ is wrong; the factors are $PA = 4$ and $PB = 12$.
+- **Forgetting to square the tangent.** $PT^2 = PA \cdot PB$, not $PT = PA \cdot PB$.
+- **Pairing pieces of different chords.** Inside, multiply the two pieces of the *same* chord: $PA \cdot PB$, not $PA \cdot PC$.
+- **Keeping a negative root.** $(x + 10)(x - 6) = 0$ gives $x = 6$; $-10$ is not a length.
+- **Answering with $PD$ when $CD$ is asked.** Find the length from $P$ first, then subtract to get the chord inside.
+[/box]
+
+Section 4. **Practice**
+
+(a) Chords $\overline{AB}$ and $\overline{CD}$ cross at $P$ with $PA = 3$, $PB = 10$ and $PC = 5$. Find $PD$.
+(b) Chords cross at $P$ with $PA = x$, $PB = 8$, $PC = 4$ and $PD = 6$. Find $x$.
+(c) Chords cross at $P$ with $PA = x$, $PB = 2x$, $PC = 4$ and $PD = 8$. Find $x$ and $AB$.
+(d) Two secants from $P$: $PA = 5$ and $PB = 14$ on one, and $PC = 7$ on the other ($C$ the near point). Find $PD$ and the chord $CD$.
+(e) Two secants from $P$: $PA = 6$ and $AB = x$ on one; $PC = 8$ and $CD = 10$ on the other. Find $x$.
+(f) A tangent segment from $P$ is $PT = 12$. A secant from $P$ has external segment $PA = 8$. Find $PB$ and the chord $AB$.
+(g) A tangent segment from $P$ is $PT = 6$. A secant from $P$ has external segment $PA = x$ and chord $AB = 9$. Find $x$.
+(h) A bridge arch is an arc of a circle. The span (a chord) is $40$ ft, and the arch rises $8$ ft above the middle of the span. Use the Intersecting Chords Theorem with the diameter through the middle of the span to find the radius of the circle.
+
+Answer Key
+
+4. (a) $3 \cdot 10 = 5 \cdot PD$, so $PD = 6$.
+  (b) $8x = 4 \cdot 6 = 24$, so $x = 3$.
+  (c) $x \cdot 2x = 4 \cdot 8 = 32$, so $x^2 = 16$ and $x = 4$. $AB = x + 2x = 12$.
+  (d) $5 \cdot 14 = 7 \cdot PD$, so $PD = 10$ and $CD = 10 - 7 = 3$.
+  (e) $6(6 + x) = 8(8 + 10) = 144$, so $6 + x = 24$ and $x = 18$.
+  (f) $12^2 = 8 \cdot PB$, so $PB = 18$ and $AB = 18 - 8 = 10$.
+  (g) $6^2 = x(x + 9)$, so $x^2 + 9x - 36 = 0$ and $(x + 12)(x - 3) = 0$. **Answer:** $x = 3$. Check: $3 \cdot 12 = 36$ ✓.
+  (h) The diameter through the middle of the span is perpendicular to it and cuts it into $20$ and $20$ (Theorem 56); it is cut into $8$ and $2r - 8$. Theorem 67: $20 \cdot 20 = 8(2r - 8)$, so $400 = 16r - 64$ and $r = 29$ ft. Check: the center is $29 - 8 = 21$ ft below the span, and $20^2 + 21^2 = 841 = 29^2$ ✓.

@@ -1,0 +1,95 @@
+A1.15.5 — Experimental and Theoretical Probability
+Algebra I · Unit 15: Data Analysis and Probability · Holt-A1 §10-5 · Holt-A1 §10-6 · Foerster-AT §12-1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.15.5, map: algebra-1, unit: 15, title: Experimental and Theoretical Probability, sources: Holt-A1 §10-5 (pp. 727–733) and Lab Simulations (p. 726); Holt-A1 §10-6 (pp. 734–739); Foerster-AT §12-1 (p. 632), standards: SAT S13 Probability and conditional probability; CCSS S.CP.1; S.IC.2, prereqs: PA.15.5; PA.15.6, next: A1.15.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **experiment** is an activity involving chance, such as rolling a number cube. Each repetition is a **trial**, each possible result is an **outcome**, and the set of all possible outcomes is the **sample space**. An **event** is one outcome or a set of outcomes ("rolling an even number").
+**Probability** measures how likely an event is, as a fraction, decimal or percent from 0 (**impossible**) to 1 (**certain**); $\frac{1}{2}$ is **as likely as not**, below that is **unlikely**, above it **likely**. $P(A)$ means "the probability of event $A$."
+The **experimental probability** of an event is the ratio of the number of times it occurs to the number of trials — found by doing the experiment. A **prediction** uses a probability to estimate what will happen in future trials.
+Outcomes are **equally likely** when each has the same chance; an experiment whose outcomes are all equally likely is **fair**. The **theoretical probability** of an event is the ratio of the number of ways it can occur to the total number of equally likely outcomes — found by counting, without doing the experiment.
+The **complement** of an event is every outcome in the sample space that is *not* in the event.
+**Odds** compare the ways an event can happen to the ways it can fail: the **odds in favor** are $a : b$ and the **odds against** are $b : a$, where $a$ counts the ways it happens and $b$ the ways it fails.
+A **simulation** models an experiment that is hard to perform with a random device (number cube, spinner, random digits) whose outcomes have the same probabilities.
+[/box]
+
+[box: Key idea]
+There are two ways to attach a number to "how likely": run the experiment and count, or count the equally likely outcomes in advance.
+$$\text{experimental probability} = \frac{\text{number of times the event occurs}}{\text{number of trials}}$$
+$$\text{theoretical probability} = \frac{\text{number of ways the event can occur}}{\text{total number of equally likely outcomes}}$$
+(1) **Experimental:** tally the results, divide by the trials. More trials give a better estimate.
+(2) **Predict:** expected number of times $=$ probability $\times$ number of future trials.
+(3) **Theoretical:** list the sample space, check the outcomes are equally likely, count the ways the event happens, divide by the total.
+(4) **Complement:** an event either happens or it does not, so $P(\text{event}) + P(\text{complement of event}) = 1$; subtract to find the probability of "not."
+(5) **Odds:** with $a$ ways to happen and $b$ ways to fail, odds in favor $= a : b$, odds against $= b : a$, and $a + b$ is the total number of outcomes, so $P(\text{event}) = \frac{a}{a + b}$. To go from a probability to odds, write it as $\frac{a}{a+b}$ first.
+(6) **Simulate:** choose a device whose outcomes match the real probabilities (one number-cube face per equally likely prize), decide what one trial is, run many trials, and use the experimental probability. A game is **fair** when every player has the same probability of winning; check by computing each player's theoretical probability, or by comparing a long run of results with it.
+[/box]
+
+[box gold: Probability or odds?]
+A probability is a part out of the *whole*: $\frac{1}{3}$ means 1 way out of 3 outcomes. Odds are a part against the *rest*: $1 : 2$ means 1 way for and 2 ways against — the same situation. Never read $1 : 2$ as $\frac{1}{2}$.
+[/box]
+
+[box gray: Connections]
+Builds on PA.15.5 Experimental Probability and Simulations and PA.15.6 Compound Events and Sample Spaces. Leads to A1.15.6 Independent and Dependent Events, where probabilities of two events are multiplied, and to A2.10.4 Compound Events: Mutually Exclusive and Overlapping.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (experimental probability and a prediction).** A spinner with red, blue and green sections was spun 20 times: red 9, blue 6, green 5. Find the experimental probability that the spinner lands on blue, and that it does not land on green. Then: a factory tests 500 phone chargers and finds 490 with no defect; predict how many of a 3,000-charger shipment have no defect.
+- **Trials:** $9 + 6 + 5 = 20$ spins.
+- **$P$(blue):** $\frac{6}{20} = \frac{3}{10} = 0.3 = 30\%$.
+- **$P$(not green):** not green means red or blue: $\frac{9 + 6}{20} = \frac{15}{20} = \frac{3}{4} = 75\%$.
+- **Chargers:** $P(\text{no defect}) = \frac{490}{500} = 0.98 = 98\%$. Predict $0.98 \times 3{,}000 = 2{,}940$ chargers with no defect.
+- **Check:** $P(\text{green}) = \frac{5}{20} = 25\%$ and $75\% + 25\% = 100\%$ ✓; $2{,}940$ out of $3{,}000$ leaves 60 defective, the same 2% rate as $10$ out of $500$ ✓.
+
+**Example B (theoretical probability and the complement).** (i) A number cube is rolled. Find $P$(multiple of 3) and $P$(not a multiple of 3). (ii) A bag holds 4 red, 5 blue and 3 green marbles; one is drawn at random. Find $P$(green). (iii) The forecast gives a 35% chance of rain; find the probability it does not rain.
+- **(i) Sample space:** $\{1, 2, 3, 4, 5, 6\}$, six equally likely outcomes. Multiples of 3: 3 and 6, two ways. $P(\text{multiple of 3}) = \frac{2}{6} = \frac{1}{3}$. Complement: $P(\text{not a multiple of 3}) = 1 - \frac{1}{3} = \frac{2}{3}$.
+- **(ii) Count:** $4 + 5 + 3 = 12$ marbles, each equally likely. $P(\text{green}) = \frac{3}{12} = \frac{1}{4}$.
+- **(iii) Complement:** $P(\text{rain}) + P(\text{no rain}) = 100\%$, so $P(\text{no rain}) = 100\% - 35\% = 65\%$.
+- **Check:** (i) the non-multiples are 1, 2, 4, 5 — four of six, $\frac{4}{6} = \frac{2}{3}$ ✓; (ii) $\frac{1}{4}$ of 12 is 3 ✓.
+
+**Example C (converting between odds and probability).** Use the bag in Example B (4 red, 5 blue, 3 green). (i) Find the odds in favor of drawing red and the odds against it. (ii) The odds against winning a raffle are $7 : 3$; find the probability of winning. (iii) A spinner lands on yellow 60% of the time; find the odds in favor of yellow.
+- **(i)** Red can happen 4 ways and fail $5 + 3 = 8$ ways. Odds in favor $= 4 : 8 = 1 : 2$; odds against $= 2 : 1$.
+- **(ii)** Odds against $7 : 3$ means 7 ways to lose and 3 ways to win, $7 + 3 = 10$ outcomes in all. $P(\text{win}) = \frac{3}{10}$.
+- **(iii)** $60\% = \frac{60}{100} = \frac{3}{5}$: 3 ways in favor out of 5, so 2 against. Odds in favor $= 3 : 2$.
+- **Check:** (i) $P(\text{red}) = \frac{4}{12} = \frac{1}{3}$, and odds $1 : 2$ give $\frac{1}{1 + 2} = \frac{1}{3}$ ✓; (iii) $3 : 2$ gives $\frac{3}{5} = 60\%$ ✓.
+
+**Example D (a simulation and a fairness check).** (i) A cereal box holds one of four prizes, each equally likely. Describe a simulation to estimate how many boxes it takes to collect all four, and read one run: the rolls were 3, 1, 3, 4, 1, 2. (ii) Two players roll a number cube; Ana wins on a 1 or 2, Ben wins on anything else. Is the game fair? If not, fix it.
+- **(i) Device:** the four prizes are equally likely, so use a number cube and let 1, 2, 3, 4 stand for the prizes; ignore a 5 or 6 (re-roll). One trial is rolling until all four numbers have appeared. In the run shown, the fourth distinct number (2) appeared on the 6th roll, so this trial says 6 boxes. Repeat many trials and average.
+- **(ii) Compare:** $P(\text{Ana wins}) = \frac{2}{6} = \frac{1}{3}$ and $P(\text{Ben wins}) = \frac{4}{6} = \frac{2}{3}$. The probabilities differ, so the game is not fair. Fix: Ana wins on 1, 2, 3 and Ben on 4, 5, 6, giving each $\frac{1}{2}$.
+- **Check:** (i) a 6-roll trial produced exactly the four distinct values 1, 2, 3, 4 ✓; (ii) $\frac{1}{3} + \frac{2}{3} = 1$ and $\frac{1}{2} + \frac{1}{2} = 1$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dividing by the wrong total.** Experimental probability divides by the number of *trials* (20 spins), theoretical by the number of *equally likely outcomes* (12 marbles). Find the total first, then the favorable count.
+- **Using the theoretical formula on outcomes that are not equally likely.** A spinner with one big blue section and three small ones does not give $P(\text{blue}) = \frac{1}{4}$. Check "equally likely" before counting.
+- **Reading odds as a fraction.** Odds $1 : 2$ mean $P = \frac{1}{3}$, not $\frac{1}{2}$: the probability's denominator is $a + b$.
+- **Mixing up odds in favor and odds against.** Odds *against* $7 : 3$ means 7 ways to fail; the win probability is $\frac{3}{10}$, not $\frac{7}{10}$.
+- **Expecting a short experiment to match theory.** Six heads in ten tosses does not make a coin unfair; experimental probability settles toward the theoretical value only over many trials.
+[/box]
+
+Section 4. **Practice**
+
+Write each probability as a fraction in lowest terms, and odds as $a : b$ in lowest terms.
+(a) An experiment is tossing a coin and rolling a number cube. List the sample space. Then write impossible, unlikely, as likely as not, likely, or certain for each event: (i) the cube shows 7; (ii) the coin shows tails; (iii) the cube shows a number less than 6.
+(b) A spinner with sections A, B and C was spun 40 times: A 14 times, B 10 times, C 16 times. Find the experimental probability of landing on C, and of not landing on A.
+(c) A quality check finds 2 defective bulbs in 250. Find the experimental probability that a bulb is defective, and predict the number of defective bulbs in a shipment of 10,000.
+(d) A bag holds 6 red, 4 white and 2 blue marbles; one is drawn at random. Find (i) $P$(white); (ii) $P$(red or blue); (iii) $P$(not red).
+(e) A spinner has green, red and blue sections. $P(\text{green}) = 15\%$ and $P(\text{red}) = 45\%$. Find $P(\text{blue})$.
+(f) (i) Find the odds in favor of rolling a number greater than 4 on a number cube. (ii) Find the odds against drawing an ace from a standard 52-card deck (4 aces). (iii) The odds against a team winning are $5 : 2$; find the probability that it wins.
+(g) One box in five of a snack contains a coupon. Describe how to simulate opening boxes with a table of random digits 0–9. In a run of 20 simulated boxes, 6 contained coupons; compare this experimental probability with the theoretical one and explain the difference.
+(h) Two players spin a spinner with eight equal sections numbered 1 to 8. Player A wins if the number is prime, player B wins otherwise. Is the game fair? Explain.
+
+Answer Key
+
+4. (a) Sample space: $\{\text{H}1, \text{H}2, \text{H}3, \text{H}4, \text{H}5, \text{H}6, \text{T}1, \text{T}2, \text{T}3, \text{T}4, \text{T}5, \text{T}6\}$, 12 outcomes. (i) No face shows 7: impossible. (ii) Tails is one of two equally likely faces, $P = \frac{1}{2}$: as likely as not. (iii) 1, 2, 3, 4, 5 are five of six faces, $P = \frac{5}{6}$: likely.
+  (b) Trials: $14 + 10 + 16 = 40$. $P(\text{C}) = \frac{16}{40} = \frac{2}{5}$. $P(\text{not A}) = \frac{10 + 16}{40} = \frac{26}{40} = \frac{13}{20}$. **Answer:** $\frac{2}{5}$; $\frac{13}{20}$.
+  (c) $P(\text{defective}) = \frac{2}{250} = \frac{1}{125} = 0.008 = 0.8\%$. Prediction: $\frac{1}{125} \times 10{,}000 = 80$ defective bulbs. **Answer:** $\frac{1}{125}$; about 80.
+  (d) $6 + 4 + 2 = 12$ equally likely marbles. (i) $\frac{4}{12} = \frac{1}{3}$. (ii) $\frac{6 + 2}{12} = \frac{8}{12} = \frac{2}{3}$. (iii) $1 - \frac{6}{12} = \frac{1}{2}$.
+  (e) The three probabilities add to 100%: $P(\text{blue}) = 100\% - 15\% - 45\% = 40\% = \frac{2}{5}$. **Answer:** 40%.
+  (f) (i) Greater than 4: 5 and 6, 2 ways; fails 4 ways. Odds in favor $= 2 : 4 = 1 : 2$. (ii) 4 aces, 48 other cards: odds against $= 48 : 4 = 12 : 1$. (iii) $5 : 2$ against means 5 ways to lose, 2 to win, 7 in all: $P(\text{win}) = \frac{2}{7}$.
+  (g) One box in five is $\frac{1}{5} = \frac{2}{10}$, so let two of the ten digits — say 0 and 1 — mean "coupon" and 2–9 mean "no coupon"; each digit read is one box. Experimental probability from the run: $\frac{6}{20} = \frac{3}{10} = 30\%$; theoretical: $\frac{1}{5} = 20\%$. Twenty trials is a small run, so results vary; with many more simulated boxes the experimental probability should settle near 20%.
+  (h) Eight equally likely numbers. Primes from 1 to 8: 2, 3, 5, 7 — four of them. $P(\text{A wins}) = \frac{4}{8} = \frac{1}{2}$ and $P(\text{B wins}) = \frac{4}{8} = \frac{1}{2}$ (1, 4, 6, 8). Equal probabilities, so the game is fair.

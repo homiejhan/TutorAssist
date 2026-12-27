@@ -1,0 +1,150 @@
+PC.12.3 — The Cross Product
+Precalculus · Unit 12: Three-Dimensional Analytic Geometry · Larson-PWL §10.3 · Stewart-ET §12.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.12.3, map: precalculus, unit: 12, title: The Cross Product, sources: Larson-PWL §10.3 (pp. 165–166: cross product; determinant form; algebraic and geometric properties; triple scalar product; volume of a parallelepiped); Stewart-ET §12.4 (pp. 855–860: Definition 4; Theorems 8 and 9; Corollary 10; Properties 11; scalar triple product; coplanar vectors), standards: —, prereqs: PC.12.2; A2.2.6, next: PC.12.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **determinant** is a number computed from a square array. For a $2 \times 2$ array, $\begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc$ (multiply down each diagonal and subtract). A $3 \times 3$ determinant is expanded along its first row: each entry times the $2 \times 2$ determinant left when you cross out its row and column, with signs $+, -, +$.
+The **cross product** $\mathbf{u} \times \mathbf{v}$ of two vectors in space is a *vector* orthogonal to both of them (Stewart also calls it the **vector product**). It is defined only for three-dimensional vectors — unlike the dot product, which gives a scalar.
+The **right-hand rule**: curl the fingers of your right hand from $\mathbf{u}$ toward $\mathbf{v}$ (through the angle less than $180°$); your thumb points along $\mathbf{u} \times \mathbf{v}$.
+A **parallelogram** with **adjacent sides** $\mathbf{u}$ and $\mathbf{v}$ has $\mathbf{u}$ and $\mathbf{v}$ drawn from one corner. A **parallelepiped** is the slanted box with three edges $\mathbf{u}$, $\mathbf{v}$, $\mathbf{w}$ from one corner; every face is a parallelogram.
+The **triple scalar product** of $\mathbf{u}$, $\mathbf{v}$ and $\mathbf{w}$ is the number $\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w})$ (Larson's name; Stewart says *scalar triple product*). Vectors are **coplanar** when they lie in one plane once drawn from the same point.
+[/box]
+
+[box: Key idea]
+For $\mathbf{u} = u_1\mathbf{i} + u_2\mathbf{j} + u_3\mathbf{k}$ and $\mathbf{v} = v_1\mathbf{i} + v_2\mathbf{j} + v_3\mathbf{k}$, the cross product is
+$$\mathbf{u} \times \mathbf{v} = (u_2v_3 - u_3v_2)\mathbf{i} - (u_1v_3 - u_3v_1)\mathbf{j} + (u_1v_2 - u_2v_1)\mathbf{k}$$
+The convenient way to remember it is a symbolic determinant, expanded along the top row:
+$$\mathbf{u} \times \mathbf{v} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ u_1 & u_2 & u_3 \\ v_1 & v_2 & v_3 \end{vmatrix} = \begin{vmatrix} u_2 & u_3 \\ v_2 & v_3 \end{vmatrix}\mathbf{i} - \begin{vmatrix} u_1 & u_3 \\ v_1 & v_3 \end{vmatrix}\mathbf{j} + \begin{vmatrix} u_1 & u_2 \\ v_1 & v_2 \end{vmatrix}\mathbf{k}$$
+**Algebraic properties** (Larson): (1) $\mathbf{u} \times \mathbf{v} = -(\mathbf{v} \times \mathbf{u})$; (2) $\mathbf{u} \times (\mathbf{v} + \mathbf{w}) = (\mathbf{u} \times \mathbf{v}) + (\mathbf{u} \times \mathbf{w})$; (3) $c(\mathbf{u} \times \mathbf{v}) = (c\mathbf{u}) \times \mathbf{v} = \mathbf{u} \times (c\mathbf{v})$; (4) $\mathbf{u} \times \mathbf{0} = \mathbf{0} \times \mathbf{u} = \mathbf{0}$; (5) $\mathbf{u} \times \mathbf{u} = \mathbf{0}$; (6) $\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w}) = (\mathbf{u} \times \mathbf{v}) \cdot \mathbf{w}$. In particular $\mathbf{i} \times \mathbf{j} = \mathbf{k}$, $\mathbf{j} \times \mathbf{k} = \mathbf{i}$, $\mathbf{k} \times \mathbf{i} = \mathbf{j}$, and reversing any order flips the sign.
+**Geometric properties** ($\theta$ = the angle between nonzero $\mathbf{u}$ and $\mathbf{v}$):
+(1) $\mathbf{u} \times \mathbf{v}$ is orthogonal to both $\mathbf{u}$ and $\mathbf{v}$.
+(2) $\|\mathbf{u} \times \mathbf{v}\| = \|\mathbf{u}\|\,\|\mathbf{v}\| \sin \theta$.
+(3) $\mathbf{u} \times \mathbf{v} = \mathbf{0}$ if and only if $\mathbf{u}$ and $\mathbf{v}$ are scalar multiples of each other (parallel).
+(4) $\|\mathbf{u} \times \mathbf{v}\|$ = the area of the parallelogram with adjacent sides $\mathbf{u}$ and $\mathbf{v}$; a triangle with those two sides has half that area.
+**Triple scalar product and volume.** The triple scalar product is a $3 \times 3$ determinant, and its absolute value is the volume of the parallelepiped with adjacent edges $\mathbf{u}$, $\mathbf{v}$, $\mathbf{w}$ (base area $\|\mathbf{v} \times \mathbf{w}\|$ times height):
+$$\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w}) = \begin{vmatrix} u_1 & u_2 & u_3 \\ v_1 & v_2 & v_3 \\ w_1 & w_2 & w_3 \end{vmatrix}, \qquad V = |\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w})|$$
+A volume of $0$ means the box is flat: the three vectors are coplanar.
+[/box]
+
+[box gold: The middle term carries a minus sign]
+Expanding along the top row the signs are $+\mathbf{i}$, $-\mathbf{j}$, $+\mathbf{k}$. Forgetting the minus on $\mathbf{j}$ is the most common error — and the orthogonality check (dot the answer with $\mathbf{u}$ and with $\mathbf{v}$; both must be $0$) catches it every time.
+[/box]
+
+[box gray: Connections]
+Builds on PC.12.2 Vectors in Space (components, magnitude, the dot product) and A2.2.6 Determinants of 2×2 and 3×3 Matrices (expanding a determinant). Leads to PC.12.4 Equations of Lines and Planes in Space, where the cross product of two vectors in a plane gives the plane's normal vector, and to torque and the flux of a field in physics and multivariable calculus.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (computing a cross product; the orthogonality check).** Let $\mathbf{u} = \langle 3, 0, 1 \rangle$ and $\mathbf{v} = \langle 0, 2, 1 \rangle$. Find $\mathbf{u} \times \mathbf{v}$, $\mathbf{v} \times \mathbf{u}$, and a unit vector orthogonal to both $\mathbf{u}$ and $\mathbf{v}$.
+- **Set up the determinant:**
+  $$\mathbf{u} \times \mathbf{v} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 3 & 0 & 1 \\ 0 & 2 & 1 \end{vmatrix}$$
+- **Expand along the top row:**
+  $$(0 \cdot 1 - 1 \cdot 2)\mathbf{i} - (3 \cdot 1 - 1 \cdot 0)\mathbf{j} + (3 \cdot 2 - 0 \cdot 0)\mathbf{k} = -2\mathbf{i} - 3\mathbf{j} + 6\mathbf{k}$$
+- **Reverse the order:** by property (1), $\mathbf{v} \times \mathbf{u} = -(\mathbf{u} \times \mathbf{v}) = \langle 2, 3, -6 \rangle$.
+- **Unit vector:** $\|\mathbf{u} \times \mathbf{v}\| = \sqrt{4 + 9 + 36} = 7$, so $\left\langle -\tfrac{2}{7}, -\tfrac{3}{7}, \tfrac{6}{7} \right\rangle$ works (its opposite works too).
+
+[graph3d]
+grid: off
+size: 2.4in
+x: -2 to 3
+y: -3 to 2
+z: 0 to 6
+vector (0, 0, 0) to (3, 0, 1) [label: $\mathbf{u}$]
+vector (0, 0, 0) to (0, 2, 1) [label: $\mathbf{v}$]
+vector (0, 0, 0) to (-2, -3, 6) [green, label: $\mathbf{u} \times \mathbf{v}$]
+[/graph3d]
+- **Check:** $\langle -2, -3, 6 \rangle \cdot \langle 3, 0, 1 \rangle = -6 + 0 + 6 = 0$ and $\langle -2, -3, 6 \rangle \cdot \langle 0, 2, 1 \rangle = 0 - 6 + 6 = 0$ ✓. Curling from $\mathbf{u}$ (toward you) to $\mathbf{v}$ (to the right), the thumb points up, as the green arrow does ✓
+
+**Example B (area of a triangle in space).** Find the area of the triangle with vertices $A(1, 0, 2)$, $B(3, 1, 0)$ and $C(0, 2, 3)$.
+
+[graph3d]
+size: 2.2in
+x: 0 to 3
+y: 0 to 2
+z: 0 to 3
+point A (1, 0, 2)
+point B (3, 1, 0)
+point C (0, 2, 3)
+vector (1, 0, 2) to (3, 1, 0)
+vector (1, 0, 2) to (0, 2, 3)
+curve x = 3 - 3t, y = 1 + t, z = 3t for 0 <= t <= 1 [gray]
+[/graph3d]
+- **Two sides from one vertex:** $\overrightarrow{AB} = \langle 2, 1, -2 \rangle$ and $\overrightarrow{AC} = \langle -1, 2, 1 \rangle$.
+- **Cross product:**
+  $$\overrightarrow{AB} \times \overrightarrow{AC} = (1 \cdot 1 - (-2) \cdot 2)\mathbf{i} - (2 \cdot 1 - (-2)(-1))\mathbf{j} + (2 \cdot 2 - 1 \cdot (-1))\mathbf{k} = \langle 5, 0, 5 \rangle$$
+- **Parallelogram, then triangle:** $\|\langle 5, 0, 5 \rangle\| = \sqrt{50} = 5\sqrt{2}$ is the area of the parallelogram with sides $\overrightarrow{AB}$ and $\overrightarrow{AC}$. The triangle is half of it: **Area** $= \frac{5\sqrt{2}}{2} \approx 3.54$.
+- **Check (property 2):** $\|\overrightarrow{AB}\| = 3$, $\|\overrightarrow{AC}\| = \sqrt{6}$ and $\overrightarrow{AB} \cdot \overrightarrow{AC} = -2$, so $\cos \theta = \frac{-2}{3\sqrt{6}}$ and $\sin^2 \theta = 1 - \frac{4}{54} = \frac{50}{54}$. Then $\|\overrightarrow{AB}\|^2\|\overrightarrow{AC}\|^2 \sin^2 \theta = 54 \cdot \frac{50}{54} = 50$ ✓
+
+**Example C (triple scalar product; volume).** Find the volume of the parallelepiped with adjacent edges $\mathbf{u} = \langle 2, 1, 0 \rangle$, $\mathbf{v} = \langle 0, 3, 1 \rangle$ and $\mathbf{w} = \langle 1, 0, 4 \rangle$.
+
+[graph3d]
+size: 2.4in
+x: 0 to 3
+y: 0 to 4
+z: 0 to 5
+vector (0, 0, 0) to (2, 1, 0) [label: $\mathbf{u}$]
+vector (0, 0, 0) to (0, 3, 1) [label: $\mathbf{v}$]
+vector (0, 0, 0) to (1, 0, 4) [label: $\mathbf{w}$]
+curve x = 2, y = 1 + 3t, z = t for 0 <= t <= 1 [gray]
+curve x = 2t, y = 3 + t, z = 1 for 0 <= t <= 1 [gray]
+curve x = 2 + t, y = 1, z = 4t for 0 <= t <= 1 [gray]
+curve x = 1 + 2t, y = t, z = 4 for 0 <= t <= 1 [gray]
+curve x = t, y = 3, z = 1 + 4t for 0 <= t <= 1 [gray]
+curve x = 1, y = 3t, z = 4 + t for 0 <= t <= 1 [gray]
+curve x = 3, y = 1 + 3t, z = 4 + t for 0 <= t <= 1 [gray]
+curve x = 1 + 2t, y = 3 + t, z = 5 for 0 <= t <= 1 [gray]
+curve x = 2 + t, y = 4, z = 1 + 4t for 0 <= t <= 1 [gray]
+[/graph3d]
+- **Determinant with rows $\mathbf{u}$, $\mathbf{v}$, $\mathbf{w}$:**
+  $$\begin{vmatrix} 2 & 1 & 0 \\ 0 & 3 & 1 \\ 1 & 0 & 4 \end{vmatrix} = 2(12 - 0) - 1(0 - 1) + 0(0 - 3) = 24 + 1 = 25$$
+- **Volume:** $V = |25| = 25$ cubic units.
+- **Check (property 6, the other grouping):** $\mathbf{u} \times \mathbf{v} = \langle 1 \cdot 1 - 0 \cdot 3,\ -(2 \cdot 1 - 0 \cdot 0),\ 2 \cdot 3 - 1 \cdot 0 \rangle = \langle 1, -2, 6 \rangle$, and $\langle 1, -2, 6 \rangle \cdot \langle 1, 0, 4 \rangle = 1 + 0 + 24 = 25$ ✓
+
+**Example D (volume zero: coplanar vectors).** Show that $\mathbf{a} = \langle 1, 2, 3 \rangle$, $\mathbf{b} = \langle 2, -1, 1 \rangle$ and $\mathbf{c} = \langle 4, 3, 7 \rangle$ are coplanar.
+- **Triple scalar product:**
+  $$\begin{vmatrix} 1 & 2 & 3 \\ 2 & -1 & 1 \\ 4 & 3 & 7 \end{vmatrix} = 1(-7 - 3) - 2(14 - 4) + 3(6 + 4) = -10 - 20 + 30 = 0$$
+- **Conclusion:** the parallelepiped has volume $0$ — it is flat — so the three vectors lie in one plane.
+- **Check:** $2\mathbf{a} + \mathbf{b} = \langle 2, 4, 6 \rangle + \langle 2, -1, 1 \rangle = \langle 4, 3, 7 \rangle = \mathbf{c}$, so $\mathbf{c}$ is built from $\mathbf{a}$ and $\mathbf{b}$ and lies in their plane ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dropping the minus on the $\mathbf{j}$ term.** The expansion is $+\mathbf{i}$, $-\mathbf{j}$, $+\mathbf{k}$. Always finish with the orthogonality check: $(\mathbf{u} \times \mathbf{v}) \cdot \mathbf{u} = 0$ and $(\mathbf{u} \times \mathbf{v}) \cdot \mathbf{v} = 0$.
+- **Treating the cross product as commutative.** $\mathbf{v} \times \mathbf{u} = -(\mathbf{u} \times \mathbf{v})$: same length, opposite direction.
+- **Giving a vector for an area.** The area is the *magnitude* $\|\mathbf{u} \times \mathbf{v}\|$, a number — and a triangle is half of it.
+- **Reading $\mathbf{u} \times \mathbf{v} = \mathbf{0}$ as "orthogonal."** A zero cross product means the vectors are *parallel* (geometric property 3). Orthogonal vectors have a zero *dot* product, and their cross product is as long as it can be, $\|\mathbf{u}\|\,\|\mathbf{v}\|$.
+- **Reporting a negative volume.** The triple scalar product can be negative (the edges are in left-handed order); the volume is its absolute value.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers; round decimals to the nearest hundredth.
+(a) Find $\mathbf{u} \times \mathbf{v}$ for $\mathbf{u} = \langle 3, -2, 1 \rangle$ and $\mathbf{v} = \langle 1, 4, -2 \rangle$, and show that it is orthogonal to both vectors.
+(b) Find $\mathbf{j} \times \mathbf{k}$, $\mathbf{k} \times \mathbf{j}$ and $(2\mathbf{i} - \mathbf{k}) \times \mathbf{j}$.
+(c) Find a unit vector orthogonal to both $\langle 1, 1, 0 \rangle$ and $\langle 0, 2, 1 \rangle$.
+(d) Find the area of the parallelogram with adjacent sides $\mathbf{u} = \langle 2, 0, 3 \rangle$ and $\mathbf{v} = \langle 1, 2, 0 \rangle$.
+(e) Find the area of the triangle with vertices $P(1, 1, 1)$, $Q(3, 1, 2)$ and $R(1, 3, 3)$.
+(f) Find the volume of the parallelepiped with adjacent edges $\mathbf{u} = \langle 1, 3, 1 \rangle$, $\mathbf{v} = \langle 0, 5, 5 \rangle$ and $\mathbf{w} = \langle 4, 0, 4 \rangle$.
+(g) Are $\langle 1, -1, 2 \rangle$, $\langle 3, 0, 1 \rangle$ and $\langle 5, -2, 4 \rangle$ coplanar? Use the triple scalar product.
+(h) A triangular sail has corners at $(0, 0, 0)$, $(0, 0, 8)$ and $(3, 4, 0)$, in meters. Find the area of the sail.
+
+Answer Key
+
+4. (a) Expand along the top row:
+    $$\mathbf{u} \times \mathbf{v} = ((-2)(-2) - 1 \cdot 4)\mathbf{i} - (3(-2) - 1 \cdot 1)\mathbf{j} + (3 \cdot 4 - (-2) \cdot 1)\mathbf{k} = 0\mathbf{i} + 7\mathbf{j} + 14\mathbf{k}$$
+    **Answer:** $\langle 0, 7, 14 \rangle$. Check: $\langle 0, 7, 14 \rangle \cdot \langle 3, -2, 1 \rangle = 0 - 14 + 14 = 0$ and $\langle 0, 7, 14 \rangle \cdot \langle 1, 4, -2 \rangle = 0 + 28 - 28 = 0$ ✓
+  (b) $\mathbf{j} \times \mathbf{k} = \mathbf{i}$; $\mathbf{k} \times \mathbf{j} = -\mathbf{i}$ (reversed order). $(2\mathbf{i} - \mathbf{k}) \times \mathbf{j} = 2(\mathbf{i} \times \mathbf{j}) - (\mathbf{k} \times \mathbf{j}) = 2\mathbf{k} - (-\mathbf{i}) = \mathbf{i} + 2\mathbf{k}$.
+  (c) $\langle 1, 1, 0 \rangle \times \langle 0, 2, 1 \rangle = (1 \cdot 1 - 0 \cdot 2)\mathbf{i} - (1 \cdot 1 - 0 \cdot 0)\mathbf{j} + (1 \cdot 2 - 1 \cdot 0)\mathbf{k} = \langle 1, -1, 2 \rangle$, with magnitude $\sqrt{6}$. **Answer:** $\left\langle \tfrac{1}{\sqrt{6}}, -\tfrac{1}{\sqrt{6}}, \tfrac{2}{\sqrt{6}} \right\rangle$ (or its opposite). Check: $1 - 1 + 0 = 0$ and $0 - 2 + 2 = 0$ ✓
+  (d) $\mathbf{u} \times \mathbf{v} = (0 \cdot 0 - 3 \cdot 2)\mathbf{i} - (2 \cdot 0 - 3 \cdot 1)\mathbf{j} + (2 \cdot 2 - 0 \cdot 1)\mathbf{k} = \langle -6, 3, 4 \rangle$. Area $= \sqrt{36 + 9 + 16} = \sqrt{61} \approx 7.81$ square units.
+  (e) $\overrightarrow{PQ} = \langle 2, 0, 1 \rangle$, $\overrightarrow{PR} = \langle 0, 2, 2 \rangle$. $\overrightarrow{PQ} \times \overrightarrow{PR} = (0 \cdot 2 - 1 \cdot 2)\mathbf{i} - (2 \cdot 2 - 1 \cdot 0)\mathbf{j} + (2 \cdot 2 - 0 \cdot 0)\mathbf{k} = \langle -2, -4, 4 \rangle$, magnitude $\sqrt{4 + 16 + 16} = 6$. **Answer:** area $= \frac{6}{2} = 3$ square units.
+  (f) Determinant with rows $\mathbf{u}$, $\mathbf{v}$, $\mathbf{w}$:
+    $$\begin{vmatrix} 1 & 3 & 1 \\ 0 & 5 & 5 \\ 4 & 0 & 4 \end{vmatrix} = 1(20 - 0) - 3(0 - 20) + 1(0 - 20) = 20 + 60 - 20 = 60$$
+    **Answer:** $V = 60$ cubic units.
+  (g) Triple scalar product:
+    $$\begin{vmatrix} 1 & -1 & 2 \\ 3 & 0 & 1 \\ 5 & -2 & 4 \end{vmatrix} = 1(0 + 2) - (-1)(12 - 5) + 2(-6 - 0) = 2 + 7 - 12 = -3$$
+    **Answer:** not coplanar — the parallelepiped they span has volume $|-3| = 3 \ne 0$.
+  (h) From the corner at the origin, the sides are $\mathbf{a} = \langle 0, 0, 8 \rangle$ and $\mathbf{b} = \langle 3, 4, 0 \rangle$. $\mathbf{a} \times \mathbf{b} = (0 \cdot 0 - 8 \cdot 4)\mathbf{i} - (0 \cdot 0 - 8 \cdot 3)\mathbf{j} + (0 \cdot 4 - 0 \cdot 3)\mathbf{k} = \langle -32, 24, 0 \rangle$, magnitude $\sqrt{1024 + 576} = 40$. **Answer:** the sail's area is $\frac{40}{2} = 20$ m². Check: the sides from the origin are perpendicular (dot product $0$) with lengths $8$ and $5$, so the area is $\frac{1}{2}(8)(5) = 20$ ✓

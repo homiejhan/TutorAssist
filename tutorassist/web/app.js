@@ -1503,6 +1503,12 @@ function citeChip(sec) {
   return h("span", { class: "cite off", title: `${sec.title} (this book isn't in your Library)` }, sec.cite);
 }
 
+/* A topic's lesson from the lesson database, built into a PDF on first open. */
+function lessonLink(id) {
+  return h("a", { class: "cite lesson", href: `/api/lessons/${encodeURIComponent(id)}/pdf`, target: "_blank", rel: "noopener",
+    title: "Open this topic's lesson: key ideas, worked examples, common mistakes, practice and answers" }, "Lesson");
+}
+
 function paintMap() {
   const v = S.maps.view;
   const search = h("input", { type: "text", class: "map-search", placeholder: "Find a topic", "aria-label": "Find a topic" });
@@ -1526,7 +1532,8 @@ function paintMap() {
             t.course ? h("span", { class: "pill" }, COURSE_LABEL[t.course] || t.course) : null,
             t.home !== v.id ? h("span", { class: "pill soft", title: `Defined on the ${t.home} map; covering it counts there too` }, "shared") : null),
           t.summary ? h("p", { class: "ts" }, t.summary) : null,
-          h("div", { class: "tsec" }, t.sections.length ? t.sections.map(citeChip) : h("span", { class: "cite none" }, "No textbook section"))))));
+          h("div", { class: "tsec" }, t.lesson ? lessonLink(t.id) : null,
+            t.sections.length ? t.sections.map(citeChip) : h("span", { class: "cite none" }, "No textbook section"))))));
     }), q && !units.childElementCount ? h("p", { class: "muted" }, "No topic matches.") : null);
   };
   search.addEventListener("input", () => { S.maps.q = search.value; paintUnits(); });
@@ -1646,6 +1653,7 @@ function paintStudentMap() {
                 onchange: (e) => { const next = new Set(covered); e.target.checked ? next.add(t.id) : next.delete(t.id); save(next); } }),
               h("code", { class: "tid" }, t.id), h("span", { class: "tt" }, t.title)),
             t.queued ? h("span", { class: "pill hl", title: "In Cover next session" }, "queued") : null,
+            t.lesson ? lessonLink(t.id) : null,
             !t.covered && !busy ? h("button", { class: "link upto", title: "Tick every topic on this map up to here", onclick: () => {
               save(new Set([...covered, ...order.slice(0, order.indexOf(t.id) + 1)]));
             } }, "Covered up to here") : null))));

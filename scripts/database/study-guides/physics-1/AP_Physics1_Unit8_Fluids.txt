@@ -1,0 +1,281 @@
+AP Physics 1 — Unit 8: Fluids
+A complete topic-by-topic study guide · density · pressure · buoyancy and Newton's laws · continuity and Bernoulli · Unit 8 of 8 · 10–15% of the exam · worked examples, try-it-yourself problems, and an answer key
+[settings density: normal, spacing: none, part-spacing: none, nameline: off, keep: off]
+[meta course: AP Physics 1, ced unit: 8, map unit: 9, topics: 8.1; 8.2; 8.3; 8.4, lessons: P1.8.1–P1.8.5, version: 1]
+
+Section 1. **8.1 Internal Structure and Density**
+
+[box: Core idea]
+A **fluid** is any substance that can flow: a liquid or a gas. Its molecules are not locked in place the way a solid's are, so they slide past one another and the fluid takes the shape of its container.
+How tightly matter is packed into a space is its **density** $\rho$ (the Greek letter *rho*), the mass per unit volume. Density is a property of the *material*, not of the size of the sample: a whole log and a chip of the same wood have the same density; the log just has more mass *and* more volume.
+Real fluids are messy, so AP Physics uses a model. An **ideal fluid** is **incompressible** (squeezing it does not change its density) and has **no viscosity** (no internal friction between layers sliding past each other). Water is very close to ideal. Honey fails the second condition (it is very viscous), and air in a bicycle pump fails the first (it is easily compressed).
+[/box]
+
+[box gold: Key definitions]
+$$\rho = \frac{m}{V} \qquad\qquad m = \rho V \qquad\qquad V = \frac{m}{\rho}$$
+- SI unit: kg/m³. Lab work often uses g/cm³, with $1$ mL $= 1$ cm³. Convert with $1 \text{ g/cm}^3 = 1000 \text{ kg/m}^3$, $1 \text{ cm}^3 = 10^{-6} \text{ m}^3$ (a meter is $100$ cm, so a cubic meter is $100^3$ cm³), and $1 \text{ L} = 10^{-3} \text{ m}^3$.
+- Volumes from shapes: a box has $V = \ell w h$; a cylinder has $V = \pi r^2 h$.
+- On a graph of mass against volume for one material, the points lie on a line through the origin whose **slope is the density**.
+- **Ideal fluid** = incompressible (one constant $\rho$ everywhere in the fluid) **and** no viscosity (no mechanical energy lost to internal friction). Every equation in this unit assumes it.
+
+| Material | $\rho$ (kg/m³) | Material | $\rho$ (kg/m³) |
+|:---|---:|:---|---:|
+| Air (sea level) | $1.2$ | Aluminum | $2700$ |
+| Fresh water | $1000$ | Iron | $7900$ |
+| Seawater | $1025$ | Mercury | $13{,}600$ |
+| Ice | $917$ | Gold | $19{,}300$ |
+[/box]
+
+[graph]
+x: 0 to 200
+y: 0 to 180
+xstep: 25
+ystep: 20
+size: 2.8in
+xlabel: $V$ in cm³
+ylabel: $m$ in g
+points (50, 40) (100, 80) (150, 120) (200, 160)
+y = 0.8x
+text (145, 40) slope $= \rho = 0.80$ g/cm³
+[/graph]
+
+**Worked Example.** A metal block measures $10.0$ cm by $4.0$ cm by $5.0$ cm and has a mass of $0.54$ kg. Find its density in g/cm³ and in kg/m³, and identify the metal from the table.
+
+[solid]
+size: small
+box length 10 width 4 height 5
+label length 10.0 cm
+label width 4.0 cm
+label height 5.0 cm
+[/solid]
+
+- **Volume:** $V = (10.0)(4.0)(5.0) = 200$ cm³.
+- **Density in g/cm³:** $m = 0.54$ kg $= 540$ g, so $\rho = 540/200 = 2.7$ g/cm³.
+- **In SI units:** $2.7 \times 1000 = 2700$ kg/m³, which is aluminum.
+- **Check:** in SI throughout, $V = 200 \times 10^{-6} = 2.0 \times 10^{-4}$ m³ and $\rho = 0.54/(2.0 \times 10^{-4}) = 2700$ kg/m³ ✓.
+
+**Try It Yourself.** Use the density table above.
+(a) A solid cylinder of radius $1.5$ cm and height $4.0$ cm has a mass of $0.223$ kg. Find its density in g/cm³ and in kg/m³, and identify the metal.
+(b) What volume of mercury has the same mass as the cylinder? Give it in cm³ and in m³.
+(c) A sealed syringe holds $50$ cm³ of air with a mass of $0.060$ g. The plunger is pushed in until the air fills $25$ cm³. Find the density of the air before and after, in kg/m³. Can the air in the syringe be modeled as an ideal fluid?
+
+Section 2. **8.2 Pressure**
+
+[box: Core idea]
+**Pressure** is how hard a force presses on each unit of area of a surface. The same force spread over a smaller area makes a greater pressure: that is why a knife edge cuts and snowshoes don't sink. A fluid at rest pushes perpendicular to every surface it touches, and at any one point it pushes equally in all directions, so pressure is a scalar.
+In a fluid, pressure **grows with depth** (the distance $h$ below the surface), because each layer must hold up the weight of the fluid above it. For a given fluid the pressure depends **only** on depth, not on the container's shape, so all points at the same depth in a connected fluid at rest have the same pressure.
+**Pascal's principle:** a change in pressure applied to an **enclosed** fluid (one sealed in a container) is transmitted undiminished to every part of the fluid and to the container's walls. A **hydraulic lift** uses it to turn a small force on a small piston into a large force on a large one.
+[/box]
+
+[box gold: Key equations]
+$$P = \frac{F_\perp}{A} \qquad\qquad P = P_0 + \rho g h \qquad\qquad P_{\text{gauge}} = \rho g h$$
+- The unit of pressure is the **pascal**, $1$ Pa $= 1$ N/m². **Atmospheric pressure** at Earth's surface is $P_0 \approx 1.0 \times 10^5$ Pa ($1$ atm). Area units: $1$ cm² $= 10^{-4}$ m².
+- **Absolute pressure** $P$ is the total; **gauge pressure** is the excess over the atmosphere, $P - P_0$. Ten meters of water adds about $1$ atm ($9.8 \times 10^4$ Pa).
+- **Where $P_0 + \rho g h$ comes from** (picture below): a column of fluid of top area $A$ reaching depth $h$ is at rest, so the upward push on its bottom balances the air's push on its top plus its weight: $PA = P_0A + (\rho A h)g$.
+- **Layers:** each layer of a different liquid adds its own $\rho g h$.
+- **Hydraulic lift:** $\dfrac{F_1}{A_1} = \dfrac{F_2}{A_2}$, so $F_2 = F_1\dfrac{A_2}{A_1}$, with $\dfrac{A_2}{A_1} = \left(\dfrac{r_2}{r_1}\right)^2$. The fluid is incompressible, so $A_1d_1 = A_2d_2$: the small piston moves farther, and work in, $F_1d_1$, equals work out, $F_2d_2$.
+[/box]
+
+[diagram]
+size: small
+fluid tank width 3 height 3 level 2.6
+block C in fluid depth 0 [width 0.9 height 1.4] [nolabel]
+force on C down length 0.8 label $P_0A$ [push]
+force on C down length 0.5 label $F_g$
+force on C up length 0.9 label $PA$ [push]
+segment (2.6, 2.6) to (2.6, 1.2) [dashed]
+text (2.8, 1.9) $h$
+[/diagram]
+
+[figure]
+size: medium
+labels: off
+polygon A(0,0) B(6,0) C(6,3) D(5,3) E(5,0.8) F(1,0.8) G(1,2) H(0,2) [blue, fill, nodots]
+polygon P1(0,2) P2(1,2) P3(1,2.25) P4(0,2.25) [gray, fill, nodots]
+polygon Q1(5,3) Q2(6,3) Q3(6,3.25) Q4(5,3.25) [gray, fill, nodots]
+vector (0.5, 3.3) to (0.5, 2.3)
+vector (5.5, 3.3) to (5.5, 4.3)
+text (0.9, 3.0) $F_1$
+text (5.95, 3.9) $F_2$
+text (0.5, 1.4) $A_1$
+text (5.5, 2.0) $A_2$
+[/figure]
+
+**Worked Example.** A small research submarine is $12$ m below the surface of a freshwater lake. Find the gauge pressure and the absolute pressure of the water there. The submarine has a window of area $0.030$ m², and the air inside is at atmospheric pressure, $1.0 \times 10^5$ Pa. Find the net force that the water and the inside air together exert on the window.
+- **Gauge pressure:** $P_{\text{gauge}} = \rho g h = (1000)(9.8)(12) = 1.18 \times 10^5$ Pa.
+- **Absolute pressure:** $P = P_0 + \rho g h = 1.0 \times 10^5 + 1.18 \times 10^5 = 2.18 \times 10^5$ Pa, about $2.2$ atm.
+- **Net force on the window:** outside, the water pushes in with $(P_0 + \rho g h)A$; inside, the air pushes out with $P_0A$. The $P_0$ parts cancel, leaving
+  $$F_{\text{net}} = (\rho g h)A = (1.176 \times 10^5 \text{ Pa})(0.030 \text{ m}^2) = 3.53 \times 10^3 \text{ N, inward}$$
+- **Check:** units: (kg/m³)(m/s²)(m) $=$ N/m² ✓; "$10$ m of water $\approx 1$ atm" predicts about $1.2$ atm of gauge pressure at $12$ m ✓.
+
+**Try It Yourself.** Use $\rho_{\text{seawater}} = 1025$ kg/m³ and $P_0 = 1.0 \times 10^5$ Pa.
+(a) Find the gauge pressure and the absolute pressure $30$ m below the surface of the ocean.
+(b) A hydraulic lift has a small piston of radius $1.5$ cm and a large piston of radius $12$ cm, at the same height. What force on the small piston holds up a $1500$ kg car on the large piston? How far must the small piston be pushed to raise the car $5.0$ cm? Draw a free-body diagram of the car and large piston while the car is held at rest.
+
+Section 3. **8.3 Fluids and Newton's Laws**
+
+[box: Core idea]
+Pressure grows with depth, so a fluid pushes **up** on the bottom of an immersed object harder than it pushes **down** on its top; the pushes on the sides cancel. The net upward push is the **buoyant force** $F_b$.
+An object **displaces** fluid: it pushes aside a volume of fluid equal to the part of the object below the surface (the **displaced**, or **submerged**, volume). **Archimedes' principle:** the buoyant force equals the weight of the displaced fluid.
+The buoyant force is simply one more force on the free-body diagram, and Newton's laws work as always. Released fully under the surface, an object **rises** if it is less dense than the fluid, **sinks** if it is denser, and stays put (**neutrally buoyant**) if the densities are equal. A **floating** object sinks just far enough that $F_b = F_g$. A submerged object hung from a scale has an **apparent weight** (the scale reading) of $F_g - F_b$: its mass has not changed, the fluid is carrying part of the load.
+[/box]
+
+[box gold: Key equations]
+$$F_b = \rho V g \qquad\qquad F_b = (P_{\text{bottom}} - P_{\text{top}})A$$
+- $\rho$ is the density of the **fluid** and $V$ is the volume **below the surface**: the whole volume only if the object is fully submerged.
+- **Floating** ($F_b = F_g$): $\dfrac{V_{\text{submerged}}}{V_{\text{object}}} = \dfrac{\rho_{\text{object}}}{\rho_{\text{fluid}}}$.
+- A fully submerged object feels the **same** $F_b$ at every depth: $P_{\text{top}}$ and $P_{\text{bottom}}$ both grow, but their difference does not.
+- **Method:** (1) take the object as the system and draw its free-body diagram: $F_g$ down, $F_b$ up, plus any tension, scale or normal force; (2) compute $F_b = \rho_{\text{fluid}} V_{\text{displaced}}\,g$; (3) apply $\Sigma F = ma$ ($\Sigma F = 0$ if it floats or is held still).
+[/box]
+
+[diagram]
+size: small
+fluid tank width 3 height 3 level 2.6
+block C in fluid depth 0.9 [width 1.0 height 0.9] [nolabel]
+force on C down length 0.5 label $P_{\text{top}}A$ [push]
+force on C up length 0.7 label $P_{\text{bottom}}A$ [push]
+[/diagram]
+
+**Worked Example.** A $0.54$ kg aluminum block with volume $2.0 \times 10^{-4}$ m³ hangs from a string, fully under water and at rest. Draw its free-body diagram and find the buoyant force and the tension in the string (the block's apparent weight).
+
+[diagram]
+size: small
+ceiling at y = 4
+fluid tank width 3 height 2.6 level 2.3
+block A in fluid depth 0.6 [width 0.9 height 0.7] [label: $m$]
+rope A to ceiling
+[/diagram]
+
+[diagram]
+fbd: on
+size: small
+ground
+block A on ground at x = 3
+force on A down length 1.59 label $F_g$
+vector (2.9, 0.4) to (2.9, 1.4) [navy, thick]
+vector (3.1, 0.4) to (3.1, 0.99) [navy, thick]
+text (2.68, 1.25) $F_T$
+text (3.32, 0.85) $F_b$
+[/diagram]
+
+- **Free-body diagram:** $F_T$ and $F_b$ up, $F_g$ down (drawn to scale above; the two upward forces are drawn side by side).
+- **Buoyant force:** $F_b = \rho_{\text{water}} V g = (1000)(2.0 \times 10^{-4})(9.8) = 1.96$ N.
+- **Weight:** $F_g = mg = (0.54)(9.8) = 5.29$ N.
+- **Equilibrium:** $F_T + F_b = F_g$, so $F_T = 5.29 - 1.96 = 3.33$ N. Under water the block "weighs" only $3.33$ N.
+- **Check:** $F_b/F_g = \rho_{\text{water}}/\rho_{\text{Al}} = 1000/2700 = 0.370$, and $1.96/5.29 = 0.370$ ✓.
+
+**Try It Yourself.** Use $\rho_{\text{water}} = 1000$ kg/m³.
+(a) A wooden cube $0.10$ m on a side, with density $700$ kg/m³, floats in fresh water. Draw its free-body diagram, and find the buoyant force on it and how deep its bottom sits below the surface.
+(b) A $2.4$ kg stone of volume $9.0 \times 10^{-4}$ m³ is released from rest under water. Find its initial acceleration (ignore water resistance).
+
+Section 4. **8.4 Fluids and Conservation Laws**
+
+[box: Core idea]
+Moving fluids obey the same conservation laws as everything else. Both results below are for **steady flow**, where the fluid's velocity at each point of a pipe stays the same over time; each bit of fluid then follows a path called a **streamline**.
+**Conservation of mass gives continuity.** A full pipe has nowhere to store extra fluid, so the mass entering one end each second equals the mass leaving the other. An ideal fluid is incompressible, so the **volume flow rate** (the volume passing a cross section per second) is the same everywhere along the pipe. Where the pipe narrows, the fluid must speed up.
+**Conservation of energy gives Bernoulli's equation.** Follow a small parcel of fluid along a streamline. The fluid behind it pushes it forward and the fluid ahead pushes back; the net work changes the parcel's kinetic and gravitational potential energy, and with no viscosity none is lost. Written per unit volume, pressure plus potential energy plus kinetic energy is the same at every point. At the same height, **where the fluid moves faster, its pressure is lower**.
+[/box]
+
+[box gold: Key equations]
+$$\frac{\Delta V}{\Delta t} = Av \qquad\qquad A_1 v_1 = A_2 v_2$$
+$$P_1 + \rho g y_1 + \tfrac12 \rho v_1^2 = P_2 + \rho g y_2 + \tfrac12 \rho v_2^2$$
+- $A$ is the pipe's **cross-sectional area**, $A = \pi r^2 = \pi d^2/4$. Halving the diameter quarters the area, so the speed becomes **four** times larger. If a pipe branches, the flow rate in equals the **sum** of the flow rates out.
+- $y$ is height above a level you choose; $\tfrac12\rho v^2$ and $\rho g y$ are energies per unit volume (J/m³ $=$ Pa).
+- Any point open to the air (a free surface, a jet in the air) has $P = P_0$. The surface of a **large** tank moves so slowly that $v \approx 0$. With no flow, Bernoulli reduces to $P = P_0 + \rho g h$.
+- **Torricelli's theorem:** water leaves a small hole a depth $h$ below the open surface of a large tank at $v = \sqrt{2gh}$, the speed of an object dropped from rest through $h$.
+- **Method:** (1) choose points 1 and 2 on one streamline and a level for $y = 0$; (2) list $P$, $y$ and $v$ at each; (3) find any unknown speed from continuity; (4) substitute into Bernoulli and check that both sides give the same total.
+[/box]
+
+[diagram]
+size: large
+pipe from width 2 to width 1 length 10 [flow, labels: $v_1$ | $v_2$]
+text (2.6, 1.35) $A_1$
+text (7.0, 0.85) $A_2$
+[/diagram]
+
+[diagram]
+size: medium
+ground from (-0.6, 0) to (4.6, 0)
+fluid tank width 1.6 height 3.0 level 2.6
+projectile v0 5.94 angle 0 from (1.6, 0.8) g 9.8 steps 0
+segment (-0.25, 0.8) to (-0.25, 2.6) [dashed]
+text (-0.55, 1.7) $h$
+segment (1.75, 0) to (1.75, 0.8) [dashed]
+text (2.0, 0.4) $y$
+text (3.2, 1.2) $v = \sqrt{2gh}$
+[/diagram]
+
+**Worked Example.** Water at $3.0 \times 10^5$ Pa moves at $1.0$ m/s through a ground-floor pipe of cross-sectional area $4.0$ cm². The pipe rises $5.0$ m to the second floor and narrows to $2.0$ cm². Find the volume flow rate, and the speed and pressure upstairs (picture not to scale).
+
+[diagram]
+size: medium
+pipe from width 1.2 to width 0.85 length 9 rise 5 [flow, labels: $v_1$ | $v_2$]
+segment (-0.3, 0) to (-0.3, 5) [dashed]
+text (-1.3, 2.5) $5.0$ m
+text (1.5, -1.0) $P_1$, $A_1$
+text (7.5, 4.0) $P_2$, $A_2$
+[/diagram]
+
+- **Flow rate:** $\Delta V/\Delta t = A_1v_1 = (4.0 \times 10^{-4} \text{ m}^2)(1.0 \text{ m/s}) = 4.0 \times 10^{-4}$ m³/s $= 0.40$ L/s.
+- **Continuity:** $v_2 = v_1(A_1/A_2) = 1.0(4.0/2.0) = 2.0$ m/s.
+- **Bernoulli** with $y_1 = 0$ and $y_2 = 5.0$ m:
+  $$P_2 = P_1 + \tfrac12\rho(v_1^2 - v_2^2) - \rho g y_2 = 3.0 \times 10^5 + \tfrac12(1000)(1.0 - 4.0) - (1000)(9.8)(5.0)$$
+  $$P_2 = 300{,}000 - 1500 - 49{,}000 = 2.50 \times 10^5 \text{ Pa}$$
+- **Check:** the totals match: $300{,}000 + 0 + 500 = 300{,}500$ J/m³ downstairs and $249{,}500 + 49{,}000 + 2000 = 300{,}500$ J/m³ upstairs ✓. Climbing costs much more pressure ($49$ kPa) than speeding up ($1.5$ kPa).
+
+**Try It Yourself.** Use $\rho_{\text{water}} = 1000$ kg/m³ and treat water as an ideal fluid.
+(a) A horizontal pipe narrows from a diameter of $4.0$ cm to $2.0$ cm. Water enters at $1.5$ m/s with a pressure of $2.0 \times 10^5$ Pa. Find the volume flow rate, and the speed and the pressure in the narrow part.
+(b) An open tank stands on the ground. A small hole in its side is $2.45$ m below the water's surface and $1.25$ m above the ground. How fast does the water leave the hole, and how far from the tank does the stream hit the ground?
+
+Section 5. **Unit summary**
+
+| Quantity | Symbol | Equation | Units |
+|:---|:---:|:---|:---:|
+| Density | $\rho$ | $\rho = m/V$ | kg/m³ |
+| Pressure | $P$ | $P = F_\perp/A$ | Pa $=$ N/m² |
+| Absolute pressure at depth $h$ | $P$ | $P = P_0 + \rho g h$ | Pa |
+| Gauge pressure | $P_{\text{gauge}}$ | $P_{\text{gauge}} = \rho g h$ | Pa |
+| Hydraulic lift (Pascal's principle) | $F_1$, $F_2$ | $F_1/A_1 = F_2/A_2$ | N |
+| Buoyant force | $F_b$ | $F_b = \rho V g$ | N |
+| Volume flow rate | $\Delta V/\Delta t$ | $\Delta V/\Delta t = Av$ | m³/s |
+| Continuity | | $A_1v_1 = A_2v_2$ | m³/s |
+| Bernoulli's equation | | $P_1 + \rho g y_1 + \tfrac12\rho v_1^2 = P_2 + \rho g y_2 + \tfrac12\rho v_2^2$ | Pa $=$ J/m³ |
+| Torricelli's theorem (derived) | $v$ | $v = \sqrt{2gh}$ | m/s |
+
+> **Exam tips.**
+> - **Absolute or gauge?** Decide which pressure the question wants before adding $P_0$. Pressure depends on depth, not on the container's shape or how much fluid it holds.
+> - **Buoyancy is a force on the free-body diagram.** Draw $F_b$ as one upward arrow, use the fluid's density and the submerged volume, and apply Newton's laws: floating means $F_b = F_g$.
+> - **Name the conservation law.** Continuity is conservation of mass; Bernoulli's equation is conservation of energy per unit volume. Use them to justify "faster flow, lower pressure" in claim–evidence–reasoning answers.
+> - **Proportional reasoning.** Area goes as diameter squared; $F_b \propto \rho V$; $P_{\text{gauge}} \propto h$; Torricelli's $v \propto \sqrt{h}$.
+> - **Connect units.** Expect fluids combined with earlier units: a jet from a tank is a horizontal projectile, a hydraulic lift conserves energy (work in equals work out), and buoyancy problems are Newton's-second-law problems.
+
+Answer Key
+
+1. (a) $V = \pi r^2 h = \pi(1.5)^2(4.0) = 28.3$ cm³ and $m = 223$ g, so $\rho = 223/28.3 = 7.89$ g/cm³ $= 7890$ kg/m³. **Answer:** about $7900$ kg/m³, which is iron.
+  (b) $V = \dfrac{m}{\rho} = \dfrac{223 \text{ g}}{13.6 \text{ g/cm}^3} = 16.4$ cm³ $= 16.4 \times 10^{-6}$ m³ $= 1.64 \times 10^{-5}$ m³. Check: $(13{,}600)(1.64 \times 10^{-5}) = 0.223$ kg ✓. Mercury is so dense that the same mass fits in about $58\%$ of the volume.
+  (c) Before: $\rho = 0.060 \text{ g}/50 \text{ cm}^3 = 0.0012$ g/cm³ $= 1.2$ kg/m³. After: $0.060/25 = 0.0024$ g/cm³ $= 2.4$ kg/m³. **Answer:** the same mass of air now has twice the density, so the air is compressible. It breaks the incompressibility condition and cannot be modeled as an ideal fluid here.
+2. (a) $P_{\text{gauge}} = \rho g h = (1025)(9.8)(30) = 3.01 \times 10^5$ Pa. $P = P_0 + \rho g h = 1.0 \times 10^5 + 3.01 \times 10^5 = 4.01 \times 10^5$ Pa, about $4$ atm.
+  (b) Area ratio: $\dfrac{A_2}{A_1} = \left(\dfrac{12}{1.5}\right)^2 = 64$. The load is $F_2 = mg = (1500)(9.8) = 14{,}700$ N, so $F_1 = F_2\dfrac{A_1}{A_2} = \dfrac{14{,}700}{64} = 230$ N. Distance: $A_1d_1 = A_2d_2$ gives $d_1 = (5.0 \text{ cm})(64) = 320$ cm $= 3.2$ m. Check: work in $= (229.7)(3.2) = 735$ J and work out $= (14{,}700)(0.050) = 735$ J ✓. The free-body diagram has two equal forces: the fluid's upward push $PA_2 = 14{,}700$ N and gravity $F_g = 14{,}700$ N down.
+[diagram]
+fbd: on
+size: 1.5in
+ground
+block A on ground at x = 3
+force on A up length 1.2 label $PA_2 = 1.47 \times 10^4$ N
+force on A down length 1.2 label $F_g = 1.47 \times 10^4$ N
+[/diagram]
+3. (a) The cube's volume is $(0.10)^3 = 1.0 \times 10^{-3}$ m³, so its mass is $(700)(1.0 \times 10^{-3}) = 0.70$ kg and $F_g = (0.70)(9.8) = 6.86$ N. Floating means $F_b = F_g = 6.86$ N. The fraction submerged is $\rho_{\text{wood}}/\rho_{\text{water}} = 700/1000 = 0.70$, so the bottom sits $0.70(0.10) = 0.070$ m below the surface. Check: $F_b = (1000)(0.10 \cdot 0.10 \cdot 0.070)(9.8) = 6.86$ N ✓. The free-body diagram has two equal forces, $F_b$ up and $F_g$ down:
+[diagram]
+fbd: on
+size: 1.5in
+ground
+block A on ground at x = 3
+force on A up length 1.0 label $F_b = 6.86$ N
+force on A down length 1.0 label $F_g = 6.86$ N
+[/diagram]
+  (b) $F_g = (2.4)(9.8) = 23.5$ N down; $F_b = (1000)(9.0 \times 10^{-4})(9.8) = 8.82$ N up. Newton's second law, down positive: $a = \dfrac{23.52 - 8.82}{2.4} = \dfrac{14.70}{2.4} = 6.1$ m/s² downward. Check: the stone's density is $2.4/(9.0 \times 10^{-4}) = 2670$ kg/m³, and $a = g\left(1 - \dfrac{\rho_{\text{water}}}{\rho_{\text{stone}}}\right) = 9.8(1 - 0.375) = 6.1$ m/s² ✓, less than $g$ as it should be.
+4. (a) $A_1 = \pi(0.020 \text{ m})^2 = 1.26 \times 10^{-3}$ m², so the flow rate is $A_1v_1 = (1.26 \times 10^{-3})(1.5) = 1.88 \times 10^{-3}$ m³/s $= 1.88$ L/s. Half the diameter is a quarter of the area, so $v_2 = 4(1.5) = 6.0$ m/s. Bernoulli at the same height:
+  $$P_2 = P_1 + \tfrac12\rho(v_1^2 - v_2^2) = 2.0 \times 10^5 + \tfrac12(1000)(2.25 - 36)$$
+  $$P_2 = 200{,}000 - 16{,}875 = 1.83 \times 10^5 \text{ Pa}$$
+  Check: $200{,}000 + 1125 = 201{,}125$ J/m³ and $183{,}125 + 18{,}000 = 201{,}125$ J/m³ ✓. Faster flow, lower pressure.
+  (b) Torricelli: $v = \sqrt{2gh} = \sqrt{2(9.8)(2.45)} = \sqrt{48.0} = 6.93$ m/s, horizontal. Time to fall $1.25$ m from rest vertically: $t = \sqrt{2y/g} = \sqrt{2(1.25)/9.8} = 0.505$ s. **Answer:** $x = vt = (6.93)(0.505) = 3.50$ m from the tank. Check: $x = \sqrt{2gh}\sqrt{2y/g} = 2\sqrt{hy} = 2\sqrt{(2.45)(1.25)} = 2(1.75) = 3.50$ m ✓.

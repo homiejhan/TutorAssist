@@ -1,0 +1,234 @@
+GE.1.1 — Points, Lines, and Planes
+Geometry · Unit 1: Foundations of Geometry · Jacobs-Geo Ch. 1 L. 1 · Ch. 1 L. 2 · Ch. 2 L. 5 · Ch. 15 L. 1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.1.1, map: geometry, unit: 1, title: Points Lines and Planes, sources: Jacobs-Geo Ch. 1 L. 1 (pp. 8–12); Ch. 1 L. 2 (p. 13: rays); Ch. 2 L. 5 (p. 61: Postulates 1–2); Ch. 15 L. 1 (p. 619: Postulates 11–12), standards: TEKS G.4A, prereqs: —, next: GE.1.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Geometry starts with three words it does not define, the **undefined terms**: point, line and plane. We describe them instead.
+A **point** is a location with no size. Euclid called it "that which has no part." A dot on paper only shows where the point is. Points are named with capital letters: $A$, $B$, $P$.
+A **line** is straight, has no thickness, and extends without end in both directions (the arrows on a drawing show this). A line cannot be measured.
+A **plane** is a flat surface with no thickness and no edges. We draw part of it as a four-sided shape, but the plane goes on forever.
+A **line segment** (or **segment**) is part of a line bounded by two **endpoints**. It has a length that can be measured.
+A **ray** is part of a line that starts at one endpoint and extends without end in one direction.
+Points are **collinear** if there is a line that contains all of them, and **noncollinear** if no single line contains them all. Points are **coplanar** if there is a plane that contains all of them.
+Lines are **concurrent** if they contain the same point. The set of points two figures share is their **intersection**.
+A **postulate** is a statement accepted as true without proof.
+[/box]
+
+[box: Key idea]
+**Naming.** Each figure has a standard name:
+(1) A line: by any two of its points, $\overleftrightarrow{AB}$ ("line $AB$"), or by one small letter, line $\ell$. The two letters may go in either order.
+(2) A segment: by its endpoints, $\overline{AB}$ or $\overline{BA}$. With no mark over it, $AB$ means the *length* of the segment, the distance from $A$ to $B$.
+(3) A ray: endpoint first, then any other point on it, $\overrightarrow{PA}$. Order matters: $\overrightarrow{PA}$ and $\overrightarrow{AP}$ are different rays.
+(4) A plane: by one capital letter (plane $M$) or by three of its points that are not on one line (plane $ABC$).
+**How points, lines and planes meet.** Jacobs states these as postulates:
+- **Postulate 1.** Two points determine a line. ("Determine" means there is exactly one line through them.)
+- **Postulate 2.** Three noncollinear points determine a plane.
+- **Postulate 11.** If two points lie in a plane, the line that contains them lies in the plane.
+- **Postulate 12.** If two planes intersect, they intersect in a line.
+From Postulate 1, two different lines cannot share two points, so two lines intersect in at most one point. A line and a plane can miss each other, meet in exactly one point, or (by Postulate 11) the whole line can lie in the plane.
+[/box]
+
+[box gold: Any two points are collinear; any three points are coplanar]
+Asking "are these points collinear?" only has bite for three or more points, and "coplanar?" only for four or more. For four points, find the plane through three noncollinear ones (Postulate 2 says there is only one) and ask whether the fourth is in it.
+[/box]
+
+[figure]
+size: small
+point A (0, 0)
+point B (2.5, 0.8)
+line A B
+text (3.2, 1.4) $\ell$
+[/figure]
+
+[figure]
+size: small
+point C (0, 0)
+point D (3, 1)
+segment C D
+[/figure]
+
+[figure]
+size: small
+point P (0, 0)
+point Q (3, 1)
+ray P Q
+[/figure]
+
+The pictures show $\overleftrightarrow{AB}$ (line $\ell$), $\overline{CD}$, and $\overrightarrow{PQ}$.
+
+[figure]
+size: 1.45in
+title: Postulate 1
+point A (0, 0)
+point B (3, 1.2)
+line A B
+[/figure]
+
+[figure]
+size: 1.45in
+title: Postulate 2
+point P1 (0, 0) [hidden]
+point P2 (4, 0) [hidden]
+point P3 (5.5, 2.2) [hidden]
+point P4 (1.5, 2.2) [hidden]
+polygon P1P2P3P4 [fill, nodots]
+point A (1.3, 0.6)
+point B (3.6, 0.7)
+point C (2.4, 1.35)
+[/figure]
+
+[figure]
+size: 1.45in
+title: Postulate 11
+point P1 (0, 0) [hidden]
+point P2 (4, 0) [hidden]
+point P3 (5.5, 2.2) [hidden]
+point P4 (1.5, 2.2) [hidden]
+polygon P1P2P3P4 [fill, nodots]
+point A (1.9, 0.7)
+point B (3.4, 1.4)
+line A B
+[/figure]
+
+[figure]
+size: 1.6in
+title: Postulate 12
+point P1 (0, 0) [hidden]
+point P2 (6, 0) [hidden]
+point P3 (8, 2.5) [hidden]
+point P4 (2, 2.5) [hidden]
+polygon P1P2P3P4 [fill, nodots]
+point Q1 (2.5, 0.8) [hidden]
+point Q2 (5, 1.8) [hidden]
+point Q3 (5, 4.3) [hidden]
+point Q4 (2.5, 3.3) [hidden]
+polygon Q1Q2Q3Q4 [fill, blue, nodots]
+point R1 (2.5, 0) [hidden]
+point R2 (5, 0) [hidden]
+point R3 (5, -0.7) [hidden]
+point R4 (2.5, -1.7) [hidden]
+polygon R1R2R3R4 [fill, blue, nodots]
+segment Q1 R1 [blue, dashed, nodots]
+segment Q2 R2 [blue, dashed, nodots]
+segment Q1 Q2 [thick, nodots]
+[/figure]
+
+Postulate 1: one line through $A$ and $B$. Postulate 2: one plane through noncollinear $A$, $B$, $C$. Postulate 11: line $AB$ stays in the plane. Postulate 12: two planes cross along one line (dark).
+
+[box gray: Connections]
+Builds on the coordinate plane and number line from earlier courses.
+Leads to GE.1.2 Measuring Segments, where the Ruler Postulate puts numbers on a line; GE.1.5, where an angle is made of two rays; GE.2.6, where these postulates become part of a deductive system; and GE.14.1 Lines and Planes in Space.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (naming lines, segments and rays).** Points $R$, $S$ and $T$ lie on line $m$ in that order, and point $U$ is not on $m$.
+
+[figure]
+size: medium
+point R (0, 0)
+point S (3, 0)
+point T (6, 0)
+line R T
+text (7.6, 0.45) $m$
+point U (2, 2)
+[/figure]
+
+- **Name the line three ways:** line $m$, $\overleftrightarrow{RS}$, $\overleftrightarrow{TR}$ (any two of $R$, $S$, $T$ in either order).
+- **Name two rays with endpoint $S$:** $\overrightarrow{SR}$ and $\overrightarrow{ST}$. They point in opposite directions along $m$.
+- **Is $\overrightarrow{RS}$ the same ray as $\overrightarrow{RT}$?** Yes. Both start at $R$ and go toward $S$ and $T$, which are on the same side of $R$.
+- **Is $\overrightarrow{RS}$ the same ray as $\overrightarrow{SR}$?** No. $\overrightarrow{RS}$ starts at $R$ and contains $T$; $\overrightarrow{SR}$ starts at $S$ and does not contain $T$.
+- **Check:** $\overline{RS}$ and $\overline{SR}$ *are* the same segment; only rays care about order.
+
+**Example B (collinear and coplanar points).** Points $A$, $B$ and $C$ lie in plane $M$; $A$ and $B$ are on line $\ell$ and $C$ is not. Point $D$ is above the plane, and line $DC$ meets the plane at $C$.
+
+[figure]
+size: medium
+point P1 (0, 0) [hidden]
+point P2 (6, 0) [hidden]
+point P3 (8, 2.6) [hidden]
+point P4 (2, 2.6) [hidden]
+polygon P1P2P3P4 [fill, nodots]
+point A (1.6, 0.8)
+point B (4.4, 1.6)
+line A B
+text (5.0, 2.2) $\ell$
+point C (5.4, 0.6)
+point D (5.4, 3.6)
+ray C D
+point X (5.4, 0) [hidden]
+point Y (5.4, -0.9) [hidden]
+segment C X [dashed, nodots]
+ray X Y
+text (7.4, 0.35) $M$
+[/figure]
+
+- **Are $A$, $B$, $C$ collinear?** No: line $\ell$ contains $A$ and $B$ but not $C$, and by Postulate 1 it is the only line through $A$ and $B$.
+- **Are $A$, $B$, $C$ coplanar?** Yes, they are all in plane $M$.
+- **Are $A$, $B$, $D$ coplanar?** Yes. They are noncollinear, so by Postulate 2 some plane contains them (it just isn't $M$).
+- **Are $A$, $B$, $C$, $D$ coplanar?** No. $A$, $B$, $C$ are noncollinear, so $M$ is the *only* plane through them (Postulate 2), and $D$ is not in $M$.
+- **What is the intersection of $\overleftrightarrow{DC}$ and plane $M$?** The single point $C$.
+- **Check:** if $D$ were in $M$, line $DC$ would lie in $M$ (Postulate 11), but the picture shows it leaving the plane.
+
+**Example C (planes in a box).** Each face of the box lies in a plane. Vertices $A$, $B$, $C$, $D$ are the bottom corners and $E$, $F$, $G$, $H$ the top corners above them.
+
+[solid]
+size: small
+box length 4 width 3 height 2
+labels: on
+[/solid]
+
+- **Intersection of plane $ABFE$ (front) and plane $BCGF$ (right side):** two planes meet in a line (Postulate 12). Both contain $B$ and $F$, so the line is $\overleftrightarrow{BF}$.
+- **Do $\overleftrightarrow{AB}$ and $\overleftrightarrow{GH}$ intersect?** No. $\overleftrightarrow{AB}$ is in the bottom plane and $\overleftrightarrow{GH}$ in the top plane, and those planes never meet.
+- **Name a plane that contains $A$, $C$ and $G$:** plane $ACGE$, a slanted plane that cuts the box along its diagonal $\overline{AC}$.
+- **Check:** $E$ is directly above $A$ and $G$ directly above $C$, so all four of $A$, $C$, $G$, $E$ lie in that one vertical plane.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reversing a ray's letters.** $\overrightarrow{PA}$ starts at $P$. Writing $\overrightarrow{AP}$ names a different ray. Always write the endpoint first.
+- **Mixing up the symbols.** $\overleftrightarrow{AB}$ is a line, $\overline{AB}$ a segment, $\overrightarrow{AB}$ a ray, and plain $AB$ is a number (a length).
+- **Thinking a plane has edges.** The four-sided drawing shows only part of a plane. Two planes drawn apart may still intersect far outside the picture.
+- **"Any three points determine a plane."** Only *noncollinear* points do. Three points on one line lie in infinitely many planes, like pages turning around a book's spine.
+- **Naming a plane with collinear points.** "Plane $RST$" means nothing when $R$, $S$, $T$ are on one line; use three noncollinear points.
+[/box]
+
+Section 4. **Practice**
+
+Use the figure for (a)–(d): lines $j$ and $k$ intersect at $P$. Use the box in Example C for (e) and (f).
+
+[figure]
+size: medium
+point P (0, 0)
+point F from P 3 at 200
+point G from P 3 at 20
+point H from P 2.6 at 120
+point J from P 2.6 at 300
+line F G
+line H J
+text (4.3, 1.75) $j$
+text (-2.15, 3.15) $k$
+[/figure]
+
+(a) Name line $j$ in two other ways.
+(b) Name a pair of opposite rays with endpoint $P$. Then name the ray that starts at $G$ and passes through $P$.
+(c) What is the intersection of lines $j$ and $k$? Are lines $j$ and $k$ concurrent?
+(d) Are $F$, $P$, $G$ collinear? Are $F$, $P$, $J$ collinear? Explain why lines $j$ and $k$ must lie in one plane.
+(e) In the box, name the intersection of plane $EFGH$ and plane $BCGF$. Then name a plane that contains $\overleftrightarrow{AB}$ but is not a face of the box.
+(f) In the box, are $B$, $D$, $H$ coplanar? Are $B$, $D$, $H$, $E$ coplanar? Explain using a postulate.
+(g) True or false: "Any three points lie in exactly one plane." If false, describe a case where it fails.
+(h) A carpenter stretches a chalked string tight between two nails and snaps it, leaving a straight mark. Which postulate explains why there is only one such straight mark through both nails? If the board is flat, which postulate says the whole mark lies on the board?
+
+Answer Key
+
+4. (a) Line $j$ is $\overleftrightarrow{FG}$; also $\overleftrightarrow{FP}$, $\overleftrightarrow{PG}$ (any two of $F$, $P$, $G$, in either order).
+  (b) $\overrightarrow{PF}$ and $\overrightarrow{PG}$ (or $\overrightarrow{PH}$ and $\overrightarrow{PJ}$). The ray from $G$ through $P$ is $\overrightarrow{GP}$, which also contains $F$, so it is the same ray as $\overrightarrow{GF}$.
+  (c) The single point $P$. Yes — concurrent lines contain the same point, and both contain $P$.
+  (d) $F$, $P$, $G$: yes, all on line $j$. $F$, $P$, $J$: no — $F$ is on $j$, $J$ is on $k$, and the only line through $F$ and $P$ is $j$, which does not contain $J$. One plane: $F$, $P$, $J$ are noncollinear, so they determine a plane (Postulate 2). That plane contains $F$ and $P$, so it contains line $j$; it contains $P$ and $J$, so it contains line $k$ (Postulate 11).
+  (e) Both planes contain $F$ and $G$, so they meet in $\overleftrightarrow{FG}$ (Postulate 12). A non-face plane containing $\overleftrightarrow{AB}$: plane $ABGH$ (it slants from the bottom front edge to the top back edge).
+  (f) $B$, $D$, $H$: yes — they are noncollinear, so Postulate 2 gives a plane through them (plane $BDHF$, the vertical plane through the diagonal $\overline{BD}$). $B$, $D$, $H$, $E$: no. Plane $BDHF$ is the only plane through $B$, $D$, $H$, and $E$ is not in it: $E$ sits above $A$, which is off the diagonal $\overline{BD}$. **Answer:** coplanar; not coplanar.
+  (g) False. Three *collinear* points lie in infinitely many planes (every plane that contains their line). Postulate 2 requires the points to be noncollinear.
+  (h) Postulate 1: two points determine a line, so exactly one straight line passes through both nails. Postulate 11: if two points lie in a plane, the line that contains them lies in the plane, so the mark lies on the flat board.

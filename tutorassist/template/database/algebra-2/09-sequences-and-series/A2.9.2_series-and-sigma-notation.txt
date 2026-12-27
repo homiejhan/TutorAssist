@@ -1,0 +1,88 @@
+A2.9.2 — Series and Sigma Notation
+Algebra II · Unit 9: Sequences and Series · Foerster-AT §11-4 · Stewart-PC §11.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.9.2, map: algebra-2, unit: 9, title: Series and Sigma Notation, sources: Foerster-AT §11-4 (pp. 577–580); Stewart-PC §11.1 (pp. 833–835); Blakely-ACA §15.1, standards: TEKS P.5A; AP Precalculus 2.1, prereqs: A2.9.1, next: A2.9.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+If you add the terms of a sequence, the result is a **series** — Foerster's definition: *a series is the indicated sum of the terms of a sequence.* From $3, 5, 7, 9, \ldots$ comes the series $3 + 5 + 7 + 9 + \cdots$. Since a sequence has infinitely many terms, we usually add only some of them: the **$n$th partial sum** $S_n$ is the sum of the first $n$ terms of the series (Foerster), so $S_4 = 3 + 5 + 7 + 9 = 24$. The partial sums $S_1, S_2, S_3, \ldots$ themselves form a sequence, the **sequence of partial sums**. **Sigma notation** (or **summation notation**) writes a sum compactly with the Greek capital letter $\Sigma$ ("sigma", for *sum*):
+$$S_n = \sum_{k = 1}^{n} a_k = a_1 + a_2 + a_3 + \cdots + a_n$$
+read "the sum of $a_k$ from $k = 1$ to $k = n$". The letter $k$ is the **index of summation** (Foerster: the *index*; Stewart also: the *summation variable*); $1$ is the **lower limit** and $n$ the **upper limit** of summation. Foerster: the index does the same job as the counter in a computer loop.
+[/box]
+
+[box: Key idea]
+Sigma notation is an instruction, not a mystery: *replace the index by each integer from the lower limit to the upper limit, write down the results, and add them* (Stewart).
+(1) **To evaluate a sum written with $\Sigma$:** substitute $k = $ lower limit, lower limit $+ 1$, …, upper limit into the expression after the sigma; list the terms; add. The number of terms is (upper limit) $-$ (lower limit) $+ 1$. For example $\displaystyle\sum_{k=1}^{4} 2 \cdot 3^k = 2 \cdot 3 + 2 \cdot 9 + 2 \cdot 27 + 2 \cdot 81 = 240$ (Foerster).
+(2) **To write a series in $\Sigma$ notation:** find an explicit formula for the $k$th term (A2.9.1 — compare the terms with $k$, $k^2$, $2^k$, $(-1)^k$, …), decide where the index starts, and set the upper limit so the last term comes out right. The same sum has many correct forms: $\displaystyle\sum_{k=1}^{10} (3k + 1)$ and $\displaystyle\sum_{k=0}^{9} (3k + 4)$ are both $4 + 7 + \cdots + 31$; any letter may be the index.
+(3) **Partial sums.** $S_n$ is a function of $n$. To study a series, compute $S_1, S_2, S_3, \ldots$ and look for a pattern in the sequence of partial sums (Foerster: "series can be dealt with by considering sequences of partial sums"); the next lessons give formulas for $S_n$ when the sequence is arithmetic or geometric.
+(4) **Properties of sums** (Stewart) — consequences of the commutative, associative and distributive axioms: for sequences $a_k$, $b_k$ and a constant $c$,
+$$\sum_{k=1}^{n} (a_k + b_k) = \sum_{k=1}^{n} a_k + \sum_{k=1}^{n} b_k, \qquad \sum_{k=1}^{n} (a_k - b_k) = \sum_{k=1}^{n} a_k - \sum_{k=1}^{n} b_k, \qquad \sum_{k=1}^{n} c\,a_k = c \sum_{k=1}^{n} a_k .$$
+A sum of a constant is just repeated addition: $\displaystyle\sum_{k=1}^{n} c = nc$.
+[/box]
+
+[box gold: Count the terms, and start where the limit says]
+$\displaystyle\sum_{k=3}^{7} (2k + 1)$ has $7 - 3 + 1 = 5$ terms, starting with $k = 3$: $7 + 9 + 11 + 13 + 15$. It does not start at $k = 1$, and it is not $7$ terms long. When the lower limit is $0$, the first term uses $k = 0$ — so $\displaystyle\sum_{k=0}^{4} 3^k$ begins with $3^0 = 1$ and has five terms.
+[/box]
+
+[box gray: Connections]
+Builds on A2.9.1 Sequences (explicit formulas give the general term after the sigma). Leads to A2.9.3 Arithmetic Series and A2.9.4 Finite Geometric Series (closed formulas for $S_n$), A2.9.5 Infinite Geometric Series (what happens to $S_n$ as $n \to \infty$) and, in Calculus, Riemann sums.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (evaluate by expanding).** Find each sum.
+- **$\displaystyle\sum_{k=1}^{5} (2k^2 - 1)$:** $k = 1, \ldots, 5$ gives $1 + 7 + 17 + 31 + 49 = 105$.
+- **$\displaystyle\sum_{j=2}^{4} \dfrac{1}{j}$:** three terms, $\dfrac12 + \dfrac13 + \dfrac14 = \dfrac{6 + 4 + 3}{12} = \dfrac{13}{12}$.
+- **$\displaystyle\sum_{i=1}^{6} 5$:** six copies of $5$: $30$.
+- **Check** the first by the properties of sums: $2\displaystyle\sum_{k=1}^{5} k^2 - \sum_{k=1}^{5} 1 = 2(1 + 4 + 9 + 16 + 25) - 5 = 110 - 5 = 105 \checkmark$
+
+**Example B (a lower limit other than 1; alternating signs).** Find each sum.
+- **$\displaystyle\sum_{k=0}^{4} (-1)^k 3^k$:** five terms starting at $k = 0$: $1 - 3 + 9 - 27 + 81 = 61$.
+- **$\displaystyle\sum_{k=3}^{7} (2k + 1)$:** $7 + 9 + 11 + 13 + 15 = 55$.
+- **Check:** $(-1)^k 3^k = (-3)^k$, and $1 - 3 + 9 - 27 + 81$: $1 - 3 = -2$, $+ 9 = 7$, $- 27 = -20$, $+ 81 = 61 \checkmark$; the second sum is five odd numbers averaging $11$, and $5 \cdot 11 = 55 \checkmark$
+
+**Example C (write in sigma notation).** Write each series using $\Sigma$.
+- **$4 + 7 + 10 + \cdots + 31$:** constant difference $3$, so the $k$th term is $3k + 1$; the last term $31 = 3k + 1$ at $k = 10$. $\displaystyle\sum_{k=1}^{10} (3k + 1)$.
+- **$\dfrac12 + \dfrac14 + \dfrac18 + \cdots + \dfrac{1}{128}$:** powers of $\tfrac12$; $\dfrac{1}{128} = \dfrac{1}{2^7}$. $\displaystyle\sum_{k=1}^{7} \dfrac{1}{2^k}$.
+- **$2 - 4 + 6 - 8 + \cdots - 20$:** even numbers $2k$ with alternating signs, positive first: $\displaystyle\sum_{k=1}^{10} (-1)^{k+1}\, 2k$.
+- **Check:** $k = 10$ in the last: $(-1)^{11} \cdot 20 = -20 \checkmark$; $k = 7$ in the second: $\tfrac{1}{128} \checkmark$
+
+**Example D (a sequence of partial sums).** For the sequence $a_n = 2n - 1$ (the odd numbers), find $S_1$ through $S_5$, guess a formula for $S_n$, and test it.
+- **Partial sums:** $S_1 = 1$, $S_2 = 1 + 3 = 4$, $S_3 = 4 + 5 = 9$, $S_4 = 9 + 7 = 16$, $S_5 = 16 + 9 = 25$.
+- **Pattern:** $1, 4, 9, 16, 25$ are the squares: $S_n = n^2$. (Each new partial sum is the previous one plus the next term: $S_n = S_{n-1} + a_n$.)
+- **Test:** $S_6 = 25 + 11 = 36 = 6^2 \checkmark$
+- **Check** with the properties of sums: $\displaystyle\sum_{k=1}^{n} (2k - 1) = 2\sum_{k=1}^{n} k - n$, and for $n = 5$ that is $2(15) - 5 = 25 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Starting at $k = 1$ no matter what the lower limit says.** $\displaystyle\sum_{k=3}^{7}$ begins at $k = 3$; $\displaystyle\sum_{k=0}^{4}$ begins at $k = 0$ and has five terms, not four.
+- **Confusing a term with a partial sum.** $a_5$ is the fifth number in the list; $S_5$ is the total of the first five. For $a_n = 2n - 1$, $a_5 = 9$ but $S_5 = 25$.
+- **Pulling a constant out of a square or a sign factor.** $\displaystyle\sum (2k)^2 = 4\sum k^2$, not $2\sum k^2$; and $(-1)^k$ cannot be factored out — it changes with $k$.
+- **An off-by-one upper limit.** For $4 + 7 + \cdots + 31$ solve $3k + 1 = 31$ to find the last index, $k = 10$; do not guess from "about ten terms".
+- **Mixing index letters.** $\displaystyle\sum_{k=1}^{n} a_k$ and $\displaystyle\sum_{i=1}^{n} a_i$ are the same sum; the result never contains the index.
+[/box]
+
+Section 4. **Practice**
+
+Evaluate exactly; write series in sigma notation with an explicit formula for the general term.
+(a) $\displaystyle\sum_{k=1}^{6} (3k - 1)$
+(b) $\displaystyle\sum_{i=2}^{5} i^2$
+(c) $\displaystyle\sum_{k=0}^{3} (-2)^k$
+(d) $\displaystyle\sum_{j=1}^{4} \dfrac{j}{j + 1}$
+(e) Write in sigma notation: $5 + 10 + 15 + \cdots + 60$; and $1 + 8 + 27 + \cdots + 1000$.
+(f) Write in sigma notation: $3 - 6 + 12 - 24 + 48$; and $\dfrac13 + \dfrac14 + \dfrac15 + \cdots + \dfrac{1}{20}$.
+(g) For $a_n = 2n$, find $S_1$ through $S_5$, guess a formula for $S_n$, and test it on $S_6$.
+(h) A theater has $12$ seats in the first row, and each row behind it has $2$ more seats than the row in front. Write the total number of seats in the first $8$ rows in sigma notation, then evaluate it.
+
+Answer Key
+
+4. (a) $2 + 5 + 8 + 11 + 14 + 17$, or $3(1 + 2 + \cdots + 6) - 6 = 3(21) - 6$. **Answer:** $57$
+  (b) $4 + 9 + 16 + 25$. **Answer:** $54$
+  (c) $1 - 2 + 4 - 8$ (four terms, from $k = 0$). **Answer:** $-5$
+  (d) $\dfrac12 + \dfrac23 + \dfrac34 + \dfrac45 = \dfrac{30 + 40 + 45 + 48}{60}$. **Answer:** $\dfrac{163}{60}$
+  (e) Multiples of $5$ up to $60 = 5 \cdot 12$; cubes up to $1000 = 10^3$. **Answer:** $\displaystyle\sum_{k=1}^{12} 5k$; $\displaystyle\sum_{k=1}^{10} k^3$
+  (f) Each term is $3 \cdot 2^{k-1}$ with alternating sign, positive first; reciprocals from $3$ to $20$. **Answer:** $\displaystyle\sum_{k=1}^{5} (-1)^{k+1}\, 3 \cdot 2^{k-1}$; $\displaystyle\sum_{k=3}^{20} \dfrac{1}{k}$ (equivalently $\displaystyle\sum_{k=1}^{18} \dfrac{1}{k + 2}$)
+  (g) $S_1 = 2$, $S_2 = 6$, $S_3 = 12$, $S_4 = 20$, $S_5 = 30$ — each is $n(n + 1)$: $2 = 1 \cdot 2$, $6 = 2 \cdot 3$, $12 = 3 \cdot 4$. Test: $S_6 = 30 + 12 = 42 = 6 \cdot 7 \checkmark$. **Answer:** $S_n = n(n + 1)$
+  (h) Row $k$ has $12 + 2(k - 1) = 2k + 10$ seats. $\displaystyle\sum_{k=1}^{8} (2k + 10) = 2(1 + 2 + \cdots + 8) + 8 \cdot 10 = 2(36) + 80$. **Answer:** $\displaystyle\sum_{k=1}^{8} (2k + 10) = 152$ seats. Check by listing: $12 + 14 + 16 + 18 + 20 + 22 + 24 + 26 = 152 \checkmark$

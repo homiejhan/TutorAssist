@@ -1,0 +1,106 @@
+A2.9.6 — The Binomial Theorem
+Algebra II · Unit 9: Sequences and Series · Foerster-AT §11-9 · Foerster-AT §11-10 · Stewart-PC §11.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.9.6, map: algebra-2, unit: 9, title: The Binomial Theorem, sources: Foerster-AT §11-9 (pp. 617–618); Foerster-AT §11-10 (pp. 619–623); Blakely-ACA §15.4, standards: TEKS P.5F; SAT S6 Equivalent expressions, prereqs: A2.9.2; A1.8.4, next: A2.10.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Expanding a binomial raised to a power, $(a + b)^n$, produces a sum of terms called a **binomial series** (Foerster), also called the **binomial expansion**. The **coefficients** of the terms are the **binomial coefficients**; arranged by rows for $n = 0, 1, 2, \ldots$ they form **Pascal's triangle**, named for Blaise Pascal (1623–1662). **$n$ factorial**, written $n!$, is the product $n(n - 1)(n - 2) \cdots 2 \cdot 1$, with $0! = 1$ by definition. The binomial coefficient "$n$ choose $k$", written $\dbinom{n}{k}$ or $C(n, k)$, is
+$$\binom{n}{k} = \frac{n!}{k!\,(n - k)!},$$
+the coefficient of the term containing $b^k$ in $(a + b)^n$ (Foerster writes this coefficient as $\dfrac{n!}{r!\,(n - r)!}$ for the term containing $b^r$). The statement that this is how $(a + b)^n$ expands is the **Binomial Theorem**; Foerster calls the formula for one term the **Binomial Formula**.
+[/box]
+
+[box: Key idea]
+Multiplying out $(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$ and $(a + b)^6 = a^6 + 6a^5b + 15a^4b^2 + 20a^3b^3 + 15a^2b^4 + 6ab^5 + b^6$ shows five patterns (Foerster §11-10):
+(1) There are $n + 1$ terms.
+(2) Each term has degree $n$: the exponents of $a$ and $b$ add up to $n$.
+(3) The powers of $a$ start at $a^n$ and go down by $1$ each term; the powers of $b$ start at $b^0$ and go up by $1$.
+(4) The coefficients are symmetrical from the two ends.
+(5) Each row of coefficients comes from the previous row of **Pascal's triangle** by adding adjacent pairs:
+
+| $n$ | coefficients of $(a + b)^n$ |
+|:---:|:---|
+| $0$ | $1$ |
+| $1$ | $1 \quad 1$ |
+| $2$ | $1 \quad 2 \quad 1$ |
+| $3$ | $1 \quad 3 \quad 3 \quad 1$ |
+| $4$ | $1 \quad 4 \quad 6 \quad 4 \quad 1$ |
+| $5$ | $1 \quad 5 \quad 10 \quad 10 \quad 5 \quad 1$ |
+| $6$ | $1 \quad 6 \quad 15 \quad 20 \quad 15 \quad 6 \quad 1$ |
+
+[/box]
+
+[box: The Binomial Theorem]
+To skip the triangle, use the coefficient formula. **The Binomial Theorem:**
+$$(a + b)^n = \binom{n}{0} a^n + \binom{n}{1} a^{n-1} b + \binom{n}{2} a^{n-2} b^2 + \cdots + \binom{n}{n} b^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^k$$
+and the single term containing $b^k$ (Foerster's **Binomial Formula**) is $\dbinom{n}{k} a^{n-k} b^k$. Because the first term has $b^0$, **the $m$th term is the one with $b^{m-1}$**, so the $m$th term is $\dbinom{n}{m-1} a^{n-m+1} b^{m-1}$.
+**To expand:** write the coefficients (Pascal's row or $\binom{n}{k}$), attach the falling powers of the first quantity and the rising powers of the second, and *then* simplify. If the binomial is $(a - b)^n$, treat it as $(a + (-b))^n$: the signs alternate, $+ - + - \cdots$. If a term of the binomial has its own coefficient or power, like $(2m - n)^5$ or $(r^2 - 3s)^7$, keep it in parentheses until the end: $(2m)^3(-n)^2 = 8m^3 n^2$.
+**Computing $\binom{n}{k}$ quickly:** cancel the larger factorial, $\dbinom{9}{4} = \dfrac{9 \cdot 8 \cdot 7 \cdot 6}{4 \cdot 3 \cdot 2 \cdot 1} = 126$ — $k$ factors on top counting down from $n$, over $k!$ — and use the symmetry $\dbinom{n}{k} = \dbinom{n}{n-k}$. Foerster's row pattern: (coefficient) $\times$ (exponent of $a$) $\div$ (term number) $=$ next coefficient, e.g. in row $8$: $1 \to 8 \to 8 \cdot \tfrac72 = 28 \to 28 \cdot \tfrac63 = 56 \to 56 \cdot \tfrac54 = 70$.
+[/box]
+
+[box gold: Term number $m$ means $b^{m-1}$, not $b^m$]
+The $5$th term of $(a + b)^{12}$ contains $b^4$ (and so $a^8$), with coefficient $\dbinom{12}{4} = 495$. Counting from $1$ for the term and from $0$ for the power is the step most answers get wrong. Also: after you simplify $(2m)^3(-n)^2$ to $8m^3n^2$, the degrees still add to $n$, but once a quantity like $r^2$ is involved, the exponents no longer add to $n$ (Foerster's Example 3).
+[/box]
+
+[box gray: Connections]
+Builds on A1.8.4 Multiplying Binomials and Polynomials (the pattern comes from repeated multiplication) and A2.9.2 Sigma Notation (the compact form). Leads to A2.10.2 Combinations — $\dbinom{n}{k}$ counts the ways to choose $k$ objects from $n$, which is why it counts the terms with $b^k$ — and to A2.10.7 Binomial Distributions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (expand with Pascal's triangle).** Expand $(x + 2)^5$.
+- **Row 5:** $1, 5, 10, 10, 5, 1$.
+- **Attach powers:** $x^5 + 5x^4(2) + 10x^3(2)^2 + 10x^2(2)^3 + 5x(2)^4 + (2)^5$.
+- **Simplify:** $x^5 + 10x^4 + 40x^3 + 80x^2 + 80x + 32$.
+- **Check:** at $x = 1$ the expansion gives $1 + 10 + 40 + 80 + 80 + 32 = 243 = 3^5 \checkmark$
+
+**Example B (a difference with a coefficient).** Expand $(2a - b)^4$.
+- **Treat as $(2a + (-b))^4$** with row 4: $1, 4, 6, 4, 1$.
+- **Attach powers, keeping parentheses:** $(2a)^4 + 4(2a)^3(-b) + 6(2a)^2(-b)^2 + 4(2a)(-b)^3 + (-b)^4$.
+- **Simplify:** $16a^4 - 32a^3 b + 24a^2 b^2 - 8ab^3 + b^4$. The signs alternate because $-b$ is raised to odd and even powers in turn.
+- **Check:** $a = b = 1$: $16 - 32 + 24 - 8 + 1 = 1 = (2 - 1)^4 \checkmark$
+
+**Example C (a specific term, two ways of asking).** Find the $4$th term of $(x + 3y)^7$, and the term containing $b^6$ in $(a - 2b)^8$.
+- **The $4$th term has $(3y)^3$**, so $x$ carries the rest: $x^4$. Coefficient $\dbinom{7}{3} = \dfrac{7 \cdot 6 \cdot 5}{3 \cdot 2 \cdot 1} = 35$. Term: $35x^4(3y)^3 = 35 \cdot 27\, x^4 y^3 = 945x^4y^3$.
+- **The term with $b^6$** in $(a + (-2b))^8$ has $(-2b)^6$ and $a^2$: $\dbinom{8}{6} = \dbinom{8}{2} = 28$. Term: $28a^2(-2b)^6 = 28 \cdot 64\, a^2 b^6 = 1792a^2b^6$ (positive: an even power of $-2b$).
+- **Check:** in the first, the exponents $4 + 3 = 7 \checkmark$; in the second, $2 + 6 = 8 \checkmark$ and $\dfrac{8!}{6!\,2!} = \dfrac{8 \cdot 7}{2} = 28 \checkmark$
+
+**Example D (coefficients from factorials).** Compute $\dbinom{10}{3}$, $\dbinom{12}{10}$, and write row $7$ of Pascal's triangle without the triangle.
+- **$\dbinom{10}{3} = \dfrac{10!}{3!\,7!} = \dfrac{10 \cdot 9 \cdot 8}{3 \cdot 2 \cdot 1} = 120$.**
+- **$\dbinom{12}{10} = \dbinom{12}{2} = \dfrac{12 \cdot 11}{2} = 66$** (symmetry saves work).
+- **Row 7** by Foerster's pattern: $1$; $1 \cdot \tfrac71 = 7$; $7 \cdot \tfrac62 = 21$; $21 \cdot \tfrac53 = 35$; then by symmetry $35, 21, 7, 1$. Row $7$: $1, 7, 21, 35, 35, 21, 7, 1$.
+- **Check:** the row sums to $2^7 = 128$: $1 + 7 + 21 + 35 + 35 + 21 + 7 + 1 = 128 \checkmark$ (that is $(1 + 1)^7$); and adding adjacent pairs of row $6$, $1, 6, 15, 20, 15, 6, 1$, gives $7, 21, 35, 35, 21, 7 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Distributing the exponent.** $(x + 2)^5 \ne x^5 + 32$. Every middle term is there; use the theorem.
+- **Simplifying before attaching the coefficient's power.** In $(2a - b)^4$ the second term is $4(2a)^3(-b) = -32a^3b$, not $4 \cdot 2a^3(-b)$.
+- **Losing the alternating signs.** For $(a - b)^n$ the odd powers of $(-b)$ are negative: $+, -, +, -, \ldots$
+- **Off-by-one term numbers.** The $4$th term contains $b^3$, and the term containing $b^6$ is the $7$th.
+- **Computing $\binom{n}{k}$ as $\dfrac{n!}{k!}$.** The denominator is $k!\,(n - k)!$; $\dbinom{10}{3} = 120$, not $\dfrac{10!}{3!} = 604800$.
+[/box]
+
+Section 4. **Practice**
+
+Simplify every expansion completely.
+(a) Evaluate $6!$, $\dfrac{8!}{5!}$, $\dbinom{9}{2}$ and $\dbinom{11}{8}$.
+(b) Row $8$ of Pascal's triangle is $1, 8, 28, 56, 70, 56, 28, 8, 1$. Write row $9$.
+(c) Expand $(x + 3)^4$.
+(d) Expand $(3m - n)^5$.
+(e) Expand $(x^2 + y)^6$.
+(f) Find the $5$th term of $(a + 2b)^9$.
+(g) Find the term containing $x^3$ in $(2x - 1)^7$.
+(h) Use the first four terms of the expansion of $(1 + 0.01)^6$ to compute $1.01^6$ to four decimal places, and explain why the remaining terms can be ignored.
+
+Answer Key
+
+4. (a) $6! = 720$; $\dfrac{8!}{5!} = 8 \cdot 7 \cdot 6 = 336$; $\dbinom{9}{2} = \dfrac{9 \cdot 8}{2} = 36$; $\dbinom{11}{8} = \dbinom{11}{3} = \dfrac{11 \cdot 10 \cdot 9}{3 \cdot 2 \cdot 1} = 165$. **Answer:** $720$; $336$; $36$; $165$
+  (b) Add adjacent pairs of row $8$: $1,\ 1 + 8,\ 8 + 28,\ 28 + 56,\ 56 + 70,\ \ldots$ **Answer:** $1, 9, 36, 84, 126, 126, 84, 36, 9, 1$
+  (c) Row 4: $x^4 + 4x^3(3) + 6x^2(9) + 4x(27) + 81$. **Answer:** $x^4 + 12x^3 + 54x^2 + 108x + 81$ (check $x = 1$: $256 = 4^4 \checkmark$)
+  (d) Row 5 with $(3m)$ and $(-n)$: $(3m)^5 + 5(3m)^4(-n) + 10(3m)^3(-n)^2 + 10(3m)^2(-n)^3 + 5(3m)(-n)^4 + (-n)^5$. **Answer:** $243m^5 - 405m^4n + 270m^3n^2 - 90m^2n^3 + 15mn^4 - n^5$
+  (e) Row 6 with $(x^2)^{6-k} y^k$: **Answer:** $x^{12} + 6x^{10}y + 15x^8y^2 + 20x^6y^3 + 15x^4y^4 + 6x^2y^5 + y^6$
+  (f) The $5$th term has $(2b)^4$ and $a^5$; $\dbinom{9}{4} = \dfrac{9 \cdot 8 \cdot 7 \cdot 6}{24} = 126$. $126a^5(2b)^4 = 126 \cdot 16\, a^5b^4$. **Answer:** $2016a^5b^4$
+  (g) The term with $(2x)^3$ has $(-1)^4$: $\dbinom{7}{4}(2x)^3(-1)^4 = 35 \cdot 8x^3$. **Answer:** $280x^3$
+  (h) $(1 + 0.01)^6 = 1 + 6(0.01) + 15(0.01)^2 + 20(0.01)^3 + \cdots = 1 + 0.06 + 0.0015 + 0.00002 + \cdots = 1.06152\ldots$ The next term is $15(0.01)^4 = 0.00000015$ and the rest are even smaller, far below the fourth decimal place. **Answer:** $1.01^6 \approx 1.0615$

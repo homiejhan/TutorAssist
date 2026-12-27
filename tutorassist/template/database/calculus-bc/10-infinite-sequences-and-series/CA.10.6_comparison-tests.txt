@@ -1,0 +1,111 @@
+CA.10.6 — Comparison Tests
+Calculus BC · Unit 10: Infinite Sequences and Series · Demana-Calc §10.4 · Demana-Calc §10.5 · Stewart-ET §11.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.10.6, map: calculus-bc, unit: 10, title: Comparison Tests, sources: Demana-Calc §10.4 (p. 509 Theorem 7 The Direct Comparison Test); Demana-Calc §10.5 (pp. 519–520 Theorem 11 The Limit Comparison Test); Stewart-ET §11.4 (pp. 760–763), standards: AP Calculus BC 10.6, prereqs: CA.10.5; CA.10.3, next: CA.10.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A series has **nonnegative terms** when every $a_n \ge 0$, and **positive terms** when every $a_n > 0$. The partial sums of such a series can only go up.
+
+A series $\sum c_n$ **dominates** $\sum a_n$ when $a_n \le c_n$ term by term, at least for all $n$ past some integer $N$ ("eventually").
+
+A **benchmark series** is one whose behavior we already know: a $p$-series $\sum \dfrac{1}{n^p}$ (converges if $p > 1$, CA.10.5) or a geometric series $\sum ar^{n-1}$ (converges if $|r| < 1$, CA.10.3).
+
+The **dominant term** of an expression in $n$ is the part that grows fastest as $n \to \infty$: the highest power of $n$, or the exponential with the largest base.
+[/box]
+
+[box: Key idea]
+To test a positive series, compare it with a benchmark. The partial sums of a positive series only climb, so they converge exactly when they stay under some ceiling. A smaller series under a convergent one has a ceiling; a bigger series over a divergent one has none.
+
+**Theorem 7 (The Direct Comparison Test).** Let $\sum a_n$ be a series with no negative terms.
+(a) $\sum a_n$ converges if there is a convergent series $\sum c_n$ with $a_n \le c_n$ for all $n > N$, for some integer $N$.
+(b) $\sum a_n$ diverges if there is a divergent series $\sum d_n$ of nonnegative terms with $a_n \ge d_n$ for all $n > N$, for some integer $N$.
+
+When the inequality points the wrong way, compare the *ratio* instead: if $a_n$ is a fixed multiple of $b_n$ in the long run, the two series behave alike.
+
+**Theorem 11 (The Limit Comparison Test, LCT).** Suppose that $a_n > 0$ and $b_n > 0$ for all $n \ge N$ ($N$ a positive integer). If
+$$\lim_{n \to \infty} \frac{a_n}{b_n} = c, \quad 0 < c < \infty,$$
+then $\sum a_n$ and $\sum b_n$ both converge or both diverge.
+(1) Check that the terms are positive (at least eventually).
+(2) Choose $b_n$ by keeping only the dominant terms of the numerator and the denominator (Stewart). It should be a $p$-series or a geometric series.
+(3) **Direct:** prove $a_n \le c_n$ (convergent benchmark) or $a_n \ge d_n$ (divergent benchmark). **Limit:** compute $\lim \dfrac{a_n}{b_n}$ and confirm it is positive and finite.
+(4) Conclude, naming the test and the benchmark's behavior.
+[/box]
+
+[box gold: The inequality has to point the right way]
+**Smaller than convergent** proves convergence. **Bigger than divergent** proves divergence. Bigger than a convergent series, or smaller than a divergent one, proves **nothing** — switch to the Limit Comparison Test.
+[/box]
+
+[box gray: Connections]
+Builds on CA.10.5 Harmonic Series and $p$-Series and CA.10.3 Geometric Series, the two benchmark families.
+Leads to CA.10.7 The Alternating Series Test (for series that are not positive), CA.10.9 Absolute and Conditional Convergence (comparison applied to $\sum |a_n|$), and CA.10.10 Choosing a Convergence Test.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (direct comparison: a bounded numerator).** Does $\sum\limits_{n=1}^{\infty} \dfrac{\cos^2 n}{n^3}$ converge?
+- **Terms are nonnegative:** $\cos^2 n \ge 0$.
+- **Bound the numerator:** $\cos^2 n \le 1$, so
+  $$0 \le \frac{\cos^2 n}{n^3} \le \frac{1}{n^3}$$
+- **Benchmark:** $\sum \dfrac{1}{n^3}$ is a $p$-series with $p = 3 > 1$, so it converges.
+- **Conclusion:** the given series is dominated by a convergent series, so it converges by the Direct Comparison Test.
+- **Check:** $s_{100} \approx 0.367$, well below $\sum \dfrac{1}{n^3} \approx 1.202$ — the ceiling the comparison promised ✓
+
+**Example B (direct comparison: proving divergence).** Does $\sum\limits_{n=2}^{\infty} \dfrac{1}{\ln n}$ converge?
+- **Compare with $\dfrac{1}{n}$:** $\ln n < n$ for $n \ge 2$, so the reciprocals reverse:
+  $$\frac{1}{\ln n} > \frac{1}{n} > 0$$
+- **Benchmark:** $\sum \dfrac{1}{n}$ is the harmonic series, which diverges.
+- **Conclusion:** the given series is bigger than a divergent series of positive terms, so it diverges by the Direct Comparison Test.
+- **Check $\ln n < n$:** $g(x) = x - \ln x$ has $g(1) = 1 > 0$ and $g'(x) = 1 - \dfrac{1}{x} > 0$ for $x > 1$, so $g(x) > 0$ for all $x \ge 1$ ✓
+
+**Example C (direct comparison points the wrong way, so use the LCT).** Does $\sum\limits_{n=1}^{\infty} \dfrac{1}{n^2 - 3n + 5}$ converge?
+- **Terms are positive:** $n^2 - 3n + 5$ has discriminant $9 - 20 < 0$, so it is always positive.
+- **Why direct comparison fails:** for $n \ge 2$, $-3n + 5 < 0$, so $n^2 - 3n + 5 < n^2$ and the terms are *bigger* than $\dfrac{1}{n^2}$. Bigger than convergent proves nothing.
+- **Limit comparison with $b_n = \dfrac{1}{n^2}$** (the dominant term of the denominator is $n^2$):
+  $$\lim_{n \to \infty} \frac{1/(n^2 - 3n + 5)}{1/n^2} = \lim_{n \to \infty} \frac{n^2}{n^2 - 3n + 5} = \lim_{n \to \infty} \frac{1}{1 - 3/n + 5/n^2} = 1$$
+- **Conclusion:** $0 < 1 < \infty$ and $\sum \dfrac{1}{n^2}$ converges ($p = 2$), so the series converges by the LCT.
+- **Check:** $a_{100} = \dfrac{1}{9705} \approx 1.03 \times 10^{-4}$ and $b_{100} = 10^{-4}$ — nearly equal, as a limit of $1$ predicts ✓
+
+**Example D (a geometric benchmark).** Does $\sum\limits_{n=1}^{\infty} \dfrac{2^n + n}{5^n - 3}$ converge?
+- **Dominant terms:** $2^n$ outgrows $n$, and $5^n$ outgrows $3$, so take $b_n = \dfrac{2^n}{5^n} = \left(\dfrac{2}{5}\right)^n$. All terms are positive ($5^n - 3 \ge 2$).
+- **Limit of the ratio:** divide the top by $2^n$ and the bottom by $5^n$:
+  $$\lim_{n \to \infty} \frac{(2^n + n)/(5^n - 3)}{2^n/5^n} = \lim_{n \to \infty} \frac{1 + n/2^n}{1 - 3/5^n} = \frac{1 + 0}{1 - 0} = 1$$
+- **Conclusion:** $\sum \left(\tfrac{2}{5}\right)^n$ is geometric with $|r| = \tfrac{2}{5} < 1$, so it converges, and by the LCT so does the given series.
+- **Check:** $\dfrac{n}{2^n} \to 0$ by l'Hôpital's Rule on $\dfrac{x}{2^x}$: $\lim \dfrac{1}{2^x \ln 2} = 0$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Comparing in the wrong direction.** $\dfrac{1}{n^2 - 3n + 5} > \dfrac{1}{n^2}$ and $\sum \dfrac{1}{n^2}$ converges — no conclusion. Check which of the two useful directions you have before you conclude.
+- **Comparing a series with negative terms.** $a_n = -n$ satisfies $a_n \le \dfrac{1}{n^2}$, yet $\sum (-n)$ diverges. Both tests need nonnegative (or positive) terms.
+- **Accepting a limit of $0$ or $\infty$ in the LCT.** With $a_n = \dfrac{\sqrt{n}}{n^2 + 1}$ and the poor choice $b_n = \dfrac{1}{n^2}$, the ratio goes to $\infty$ and $\sum b_n$ converges — no conclusion. Keep the dominant terms, $b_n = \dfrac{\sqrt{n}}{n^2} = \dfrac{1}{n^{3/2}}$, and the limit is $1$.
+- **Leaving out why the benchmark converges or diverges.** Write it: "$\sum \dfrac{1}{n^2}$ converges because it is a $p$-series with $p = 2 > 1$."
+[/box]
+
+Section 4. **Practice**
+
+Use a comparison test to decide whether each series converges or diverges. Name the test and the benchmark series.
+(a) $\sum\limits_{n=1}^{\infty} \dfrac{1}{n^3 + 7}$
+(b) $\sum\limits_{n=1}^{\infty} \dfrac{3}{2n + 1}$
+(c) $\sum\limits_{n=1}^{\infty} \dfrac{5^n}{6^n + 1}$
+(d) $\sum\limits_{n=1}^{\infty} \dfrac{n^2 + 1}{n^4 - n + 2}$
+(e) $\sum\limits_{n=1}^{\infty} \dfrac{\sqrt{n}}{n + 4}$
+(f) $\sum\limits_{n=1}^{\infty} \dfrac{3 + (-1)^n}{n^2}$
+(g) $\sum\limits_{n=1}^{\infty} \dfrac{1}{\sqrt{4n^3 + n}}$
+(h) A student writes: "$\dfrac{1}{n^2 - 2} > \dfrac{1}{n^2}$ and $\sum \dfrac{1}{n^2}$ converges, so $\sum\limits_{n=2}^{\infty} \dfrac{1}{n^2 - 2}$ converges by direct comparison." Is the reasoning correct? Decide whether the series converges, with a correct argument.
+
+Answer Key
+
+4. (a) $0 < \dfrac{1}{n^3 + 7} < \dfrac{1}{n^3}$, and $\sum \dfrac{1}{n^3}$ converges ($p = 3 > 1$). **Answer:** converges by the Direct Comparison Test.
+  (b) For $n \ge 1$, $2n + 1 \le 3n$, so $\dfrac{3}{2n + 1} \ge \dfrac{3}{3n} = \dfrac{1}{n}$; the harmonic series diverges. (Or LCT with $\dfrac{1}{n}$: $\lim \dfrac{3n}{2n + 1} = \dfrac{3}{2}$.) **Answer:** diverges.
+  (c) $0 < \dfrac{5^n}{6^n + 1} < \dfrac{5^n}{6^n} = \left(\dfrac{5}{6}\right)^n$, a geometric series with $|r| = \dfrac{5}{6} < 1$. **Answer:** converges by the Direct Comparison Test.
+  (d) Terms are positive ($n^4 - n + 2 > 0$ for $n \ge 1$). LCT with $b_n = \dfrac{n^2}{n^4} = \dfrac{1}{n^2}$:
+  $$\lim_{n \to \infty} \frac{n^2(n^2 + 1)}{n^4 - n + 2} = \lim_{n \to \infty} \frac{1 + 1/n^2}{1 - 1/n^3 + 2/n^4} = 1$$
+  **Answer:** $0 < 1 < \infty$ and $\sum \dfrac{1}{n^2}$ converges, so the series converges.
+  (e) LCT with $b_n = \dfrac{\sqrt{n}}{n} = \dfrac{1}{\sqrt{n}}$: $\lim \dfrac{\sqrt{n}/(n + 4)}{1/\sqrt{n}} = \lim \dfrac{n}{n + 4} = 1$. $\sum \dfrac{1}{n^{1/2}}$ diverges ($p = \tfrac{1}{2} \le 1$). **Answer:** diverges by the LCT.
+  (f) The numerator is $2$ or $4$, so $0 < \dfrac{3 + (-1)^n}{n^2} \le \dfrac{4}{n^2}$, and $\sum \dfrac{4}{n^2}$ converges ($4$ times a $p$-series, $p = 2$). **Answer:** converges by the Direct Comparison Test.
+  (g) The dominant term under the root is $4n^3$, so $a_n$ behaves like a constant times $\dfrac{1}{n^{3/2}}$. LCT with $b_n = \dfrac{1}{n^{3/2}}$:
+  $$\lim_{n \to \infty} \frac{n^{3/2}}{\sqrt{4n^3 + n}} = \lim_{n \to \infty} \frac{1}{\sqrt{4 + 1/n^2}} = \frac{1}{2}$$
+  **Answer:** $0 < \tfrac{1}{2} < \infty$ and $p = \tfrac{3}{2} > 1$, so the series converges by the LCT.
+  (h) The reasoning is **not correct**: being bigger than a convergent series proves nothing. Correct argument: for $n \ge 2$ the terms are positive; LCT with $b_n = \dfrac{1}{n^2}$ gives $\lim \dfrac{n^2}{n^2 - 2} = 1$, and $\sum \dfrac{1}{n^2}$ converges. **Answer:** the series converges (by the LCT, not by the student's comparison).

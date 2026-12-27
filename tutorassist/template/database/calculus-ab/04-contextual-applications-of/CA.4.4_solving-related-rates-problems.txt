@@ -1,0 +1,160 @@
+CA.4.4 — Solving Related Rates Problems
+Calculus AB · Unit 4: Contextual Applications of Differentiation · Demana-Calc §5.6 · Stewart-ET §3.9
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.4.4, map: calculus-ab, unit: 4, title: Solving Related Rates Problems, sources: Demana-Calc §5.6 (pp. 250–254); Stewart-ET §3.9 (pp. 247–253), standards: AP Calculus AB CED 4.5 Solving Related Rates Problems, prereqs: CA.4.3; GE.9.3, next: CA.4.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **related rates problem** gives the rate of change of one quantity and asks for the rate of another at a particular **instant** (a moment described by the values of the variables, such as "when the water is 6 cm deep").
+The **model** is the equation that connects the quantities: it comes from a picture — the **Pythagorean Theorem** $a^2 + b^2 = c^2$ for right triangles, **similar triangles** (corresponding sides are proportional, by AA Similarity), a **volume** or area formula, or a **trigonometric ratio** such as $\tan\theta = \dfrac{\text{opposite}}{\text{adjacent}}$.
+A **constant** stays the same throughout the problem (the length of a ladder, the height of a lamppost); a **variable** changes with time $t$.
+[/box]
+
+[box: Key idea]
+Demana's **Strategy for Solving Related Rate Problems**, in six steps:
+(1) **Understand the problem.** Name the rate you want and the rate(s) you know, as derivatives with respect to $t$.
+(2) **Develop a model.** Draw a picture and label it. Give numbers only to constants; label changing lengths and angles with letters (labeling the instant's value "freezes the picture").
+(3) **Write an equation** relating the variable whose rate you seek to the variable(s) whose rate you know. If an extra variable appears, eliminate it with another relation (often similar triangles).
+(4) **Differentiate both sides implicitly with respect to $t$.** The Chain Rule attaches a rate to every variable.
+(5) **Substitute** the values at the instant — only after differentiating. Use the model to find any value not given.
+(6) **Interpret** the result with units, and ask whether its sign and size make sense.
+Demana: "it is computationally easier to simplify expressions as much as possible before you differentiate" — eliminating a variable in step (3) usually beats carrying three rates.
+[/box]
+
+[box gold: Numbers for constants only, until step (5)]
+In a ladder problem the ladder's length is a constant (label it 13 ft), but the distances from the wall and up the wall change (label them $x$ and $y$). Writing $x = 5$ in the picture would make $\dfrac{dx}{dt} = 0$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.4.3 Introduction to Related Rates and GE.9.3 AA Similarity (with the Pythagorean Theorem and right-triangle trigonometry).
+Leads to CA.4.5 Local Linearity and Linearization and CA.5.10 Optimization Problems, which use the same modeling steps (picture, variables, equation) before the calculus.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (Pythagorean Theorem: a sliding ladder).** A 13-foot ladder leans against a wall. Its foot is pulled away from the wall at $0.5$ ft/s. How fast is the top sliding down when the foot is $5$ feet from the wall?
+
+[figure]
+size: small
+labels: off
+right triangle ABC legs 5 12
+side AB $x$
+side BC $y$
+side AC 13 ft
+right angle ABC
+[/figure]
+
+- **Step (1):** know $\dfrac{dx}{dt} = 0.5$ ft/s; want $\dfrac{dy}{dt}$ when $x = 5$.
+- **Steps (2)–(3):** $x$ is the foot's distance from the wall and $y$ the height of the top: $x^2 + y^2 = 13^2$.
+- **Step (4):** $2x\,\dfrac{dx}{dt} + 2y\,\dfrac{dy}{dt} = 0$
+- **Step (5):** when $x = 5$, $y = \sqrt{169 - 25} = 12$. So $5(0.5) + 12\,\dfrac{dy}{dt} = 0$ and $\dfrac{dy}{dt} = -\dfrac{2.5}{12} = -\dfrac{5}{24}$.
+- **Step (6):** the top is sliding down the wall at $\tfrac{5}{24} \approx 0.208$ ft/s at that instant.
+- **Check:** negative, since $y$ shrinks as $x$ grows ✓; $0.001$ s later $x = 5.0005$ and $y \approx 11.999792$, a drop of $0.000208$ ft ✓
+
+**Example B (similar triangles and volume: a cone filling).** Water is poured into a cone-shaped cup (point down) at $2$ cm³/s. The cup is $12$ cm deep with a top radius of $4$ cm. How fast is the water level rising when the water is $6$ cm deep?
+
+> **Figure (to add):** a 3-D cone, point down, partly filled, with water radius $r$ and depth $h$ marked.
+
+[figure]
+size: small
+labels: off
+polygon A(-4, 12) B(4, 12) C(0, 0)
+point M (0, 6) [hidden]
+point P (-2, 6) [hidden]
+point Q (2, 6) [hidden]
+point N (0, 12) [hidden]
+segment P Q [blue, thick, nodots]
+side MQ $r$ [blue, thick, flip]
+side CM $h$ [dashed]
+side NB 4 cm
+point D (5.5, 0) [hidden]
+point E (5.5, 12) [hidden]
+segment D E [gray, nodots]
+side DE 12 cm
+[/figure]
+
+- **Step (1):** know $\dfrac{dV}{dt} = 2$ cm³/s; want $\dfrac{dh}{dt}$ when $h = 6$.
+- **Steps (2)–(3):** the water is a cone: $V = \tfrac{1}{3}\pi r^2 h$. Its radius $r$ also changes, so eliminate it with similar triangles: $\dfrac{r}{h} = \dfrac{4}{12}$, so $r = \dfrac{h}{3}$ and
+  $$V = \frac{1}{3}\pi\left(\frac{h}{3}\right)^2 h = \frac{\pi}{27}h^3$$
+- **Step (4):** $\dfrac{dV}{dt} = \dfrac{\pi}{9}h^2\,\dfrac{dh}{dt}$
+- **Step (5):** $2 = \dfrac{\pi}{9}(36)\,\dfrac{dh}{dt} = 4\pi\,\dfrac{dh}{dt}$, so $\dfrac{dh}{dt} = \dfrac{1}{2\pi} \approx 0.159$.
+- **Step (6):** the water level is rising at about $0.159$ cm/s when the water is 6 cm deep.
+- **Check (keeping $r$, as in Demana's Solution 2):** $\dfrac{dV}{dt} = \dfrac{\pi}{3}\left(2rh\,\dfrac{dr}{dt} + r^2\,\dfrac{dh}{dt}\right)$ with $r = 2$ and $\dfrac{dr}{dt} = \tfrac{1}{3}\dfrac{dh}{dt}$ gives $2 = \dfrac{\pi}{3}(8 + 4)\dfrac{dh}{dt} = 4\pi\dfrac{dh}{dt}$ — the same ✓
+
+**Example C (similar triangles: a shadow).** A $6$-foot-tall person walks away from a $15$-foot lamppost at $4$ ft/s. How fast is the length of the person's shadow changing, and how fast is the tip of the shadow moving?
+
+[figure]
+size: small
+labels: off
+point P (0, 0) [hidden]
+point L (0, 15) [hidden]
+point M (6, 0) [hidden]
+point H (6, 6) [hidden]
+point T (10, 0) [hidden]
+segment P L [thick, nodots]
+segment M H [thick, nodots]
+segment P T [nodots]
+segment L T [dashed, nodots]
+side PM $x$ [flip]
+side MT $s$ [flip]
+side PL 15 ft
+side MH 6 ft [flip]
+[/figure]
+
+- **Step (1):** know $\dfrac{dx}{dt} = 4$ ft/s, where $x$ is the distance from the post; want $\dfrac{ds}{dt}$ for the shadow length $s$, and the rate of the tip, $\dfrac{d}{dt}(x + s)$.
+- **Steps (2)–(3):** the big triangle (post, distance $x + s$) and the small one (person, shadow $s$) share the angle at the tip, so they are similar: $\dfrac{15}{x + s} = \dfrac{6}{s}$. Cross-multiply: $15s = 6x + 6s$, so $s = \tfrac{2}{3}x$.
+- **Step (4):** $\dfrac{ds}{dt} = \tfrac{2}{3}\,\dfrac{dx}{dt} = \tfrac{2}{3}(4) = \tfrac{8}{3}$ ft/s
+- **Step (6):** the shadow lengthens at $\tfrac{8}{3} \approx 2.67$ ft/s, and its tip moves at $4 + \tfrac{8}{3} = \tfrac{20}{3} \approx 6.67$ ft/s — at every instant, since neither rate depends on $x$.
+- **Check:** in the picture $x = 6$ gives $s = 4$, and $\dfrac{15}{10} = \dfrac{6}{4}$ ✓
+
+**Example D (trigonometry: an angle of elevation).** A rocket rises straight up from a launch pad $4$ km from an observer. When the rocket is $3$ km high it is rising at $0.5$ km/s. How fast is the observer's angle of elevation $\theta$ increasing then?
+
+[figure]
+size: small
+labels: off
+right triangle ABC legs 4 3
+side AB 4 km
+side BC $h$
+angle A $\theta$
+right angle ABC
+[/figure]
+
+- **Steps (1)–(3):** know $\dfrac{dh}{dt} = 0.5$; want $\dfrac{d\theta}{dt}$ when $h = 3$. The ratio is $\tan\theta = \dfrac{h}{4}$.
+- **Step (4):** $\sec^2\theta\,\dfrac{d\theta}{dt} = \dfrac{1}{4}\,\dfrac{dh}{dt}$
+- **Step (5):** when $h = 3$ the hypotenuse is $5$, so $\sec\theta = \tfrac{5}{4}$ and $\sec^2\theta = \tfrac{25}{16}$. Then $\dfrac{d\theta}{dt} = \dfrac{16}{25} \cdot \dfrac{0.5}{4} = 0.08$.
+- **Step (6):** the angle is increasing at $0.08$ radian per second.
+- **Check (another route):** $\theta = \tan^{-1}\!\left(\tfrac{h}{4}\right)$ gives $\dfrac{d\theta}{dt} = \dfrac{1/4}{1 + h^2/16}\,\dfrac{dh}{dt} = \dfrac{4}{16 + 9}(0.5) = 0.08$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Freezing the picture.** Labeling a changing length with its instant value (writing $5$ where $x$ belongs) turns a variable into a constant with rate $0$. Substitute in step (5), not step (2).
+- **Too many variables.** In the cone, $V = \tfrac{1}{3}\pi r^2 h$ has two changing dimensions; use similar triangles to replace $r$ by $\tfrac{h}{3}$ *before* differentiating.
+- **Missing values at the instant.** The ladder problem gives $x = 5$ but not $y$; find $y = 12$ from the model.
+- **Wrong sign for a shrinking quantity.** A rope pulled in, a top sliding down, a level falling: their rates are negative.
+- **Degrees in a trig model.** $\dfrac{d}{dt}\tan\theta = \sec^2\theta\,\dfrac{d\theta}{dt}$ holds for $\theta$ in radians, so angular rates come out in radians per unit time.
+[/box]
+
+Section 4. **Practice**
+
+Draw and label a picture for each problem, then solve. Give units.
+(a) A 25-foot ladder leans against a wall, and its top slides down the wall at $1.5$ ft/s. How fast is its foot moving away from the wall when the top is $20$ feet above the ground?
+(b) Two cars leave an intersection at the same time, one driving north at $40$ mph and the other east at $30$ mph. How fast is the distance between them increasing $2$ hours later?
+(c) Water is pumped at $5$ m³/min into a tank shaped like a cone, point down, that is $12$ m deep with a top radius of $3$ m. How fast is the water level rising when the water is $8$ m deep?
+(d) A $5$-foot child walks *toward* a $20$-foot lamppost at $3$ ft/s. How fast is the length of the child's shadow changing?
+(e) A kite flies at a constant height of $60$ feet and drifts horizontally away from the person holding the string at $4$ ft/s. How fast is the angle of elevation of the string changing when the kite is $80$ feet away horizontally?
+(f) A boat is pulled toward a dock by a rope through a pulley $6$ m above the water. The rope is pulled in at $1.5$ m/s. How fast is the boat approaching the dock when it is $8$ m from the dock (measured along the water)?
+(g) The surface area of a spherical soap bubble is increasing at $8\pi$ cm²/s. How fast are its radius and its volume increasing when the radius is $2$ cm?
+(h) Water drains from a cylindrical tank of radius $2$ m at $0.5$ m³/min. How fast is the water level falling when the water is $3$ m deep? When it is $1$ m deep? Explain the difference from a cone-shaped tank.
+
+Answer Key
+
+4. (a) $x^2 + y^2 = 625$, so $x\,\dfrac{dx}{dt} + y\,\dfrac{dy}{dt} = 0$. When $y = 20$, $x = 15$: $15\,\dfrac{dx}{dt} + 20(-1.5) = 0$. **Answer:** the foot moves away at $2$ ft/s.
+  (b) After 2 hours $x = 60$, $y = 80$, $z = 100$. From $x^2 + y^2 = z^2$: $z\,\dfrac{dz}{dt} = x\,\dfrac{dx}{dt} + y\,\dfrac{dy}{dt}$, so $100\,\dfrac{dz}{dt} = 60(30) + 80(40) = 5000$. **Answer:** $\dfrac{dz}{dt} = 50$ mph
+  (c) Similar triangles: $\dfrac{r}{h} = \dfrac{3}{12}$, so $r = \dfrac{h}{4}$ and $V = \dfrac{1}{3}\pi\dfrac{h^2}{16}h = \dfrac{\pi h^3}{48}$. Then $\dfrac{dV}{dt} = \dfrac{\pi h^2}{16}\,\dfrac{dh}{dt}$, so $5 = \dfrac{64\pi}{16}\,\dfrac{dh}{dt} = 4\pi\,\dfrac{dh}{dt}$. **Answer:** $\dfrac{dh}{dt} = \dfrac{5}{4\pi} \approx 0.398$ m/min
+  (d) With $x$ the distance to the post and $s$ the shadow: $\dfrac{20}{x + s} = \dfrac{5}{s}$, so $20s = 5x + 5s$ and $s = \dfrac{x}{3}$. Walking toward the post, $\dfrac{dx}{dt} = -3$, so $\dfrac{ds}{dt} = -1$. **Answer:** the shadow is getting shorter at $1$ ft/s.
+  (e) $\tan\theta = \dfrac{60}{x}$, so $\sec^2\theta\,\dfrac{d\theta}{dt} = -\dfrac{60}{x^2}\,\dfrac{dx}{dt}$. At $x = 80$ the string is $100$ ft, $\sec^2\theta = \dfrac{100^2}{80^2} = \dfrac{25}{16}$, and $\dfrac{d\theta}{dt} = \dfrac{16}{25} \cdot \left(-\dfrac{60 \cdot 4}{6400}\right) = -0.024$. **Answer:** decreasing at $0.024$ radian per second
+  (f) With $x$ the boat's distance and $L$ the rope length: $x^2 + 36 = L^2$, so $x\,\dfrac{dx}{dt} = L\,\dfrac{dL}{dt}$. At $x = 8$, $L = 10$ and $\dfrac{dL}{dt} = -1.5$: $8\,\dfrac{dx}{dt} = 10(-1.5)$, so $\dfrac{dx}{dt} = -1.875$. **Answer:** the boat approaches at $1.875$ m/s.
+  (g) $S = 4\pi r^2$: $8\pi = 8\pi r\,\dfrac{dr}{dt} = 16\pi\,\dfrac{dr}{dt}$, so $\dfrac{dr}{dt} = 0.5$ cm/s. Then $\dfrac{dV}{dt} = 4\pi r^2\,\dfrac{dr}{dt} = 4\pi(4)(0.5) = 8\pi$. **Answer:** radius $0.5$ cm/s; volume $8\pi \approx 25.1$ cm³/s
+  (h) $V = \pi(2)^2 h = 4\pi h$, so $\dfrac{dV}{dt} = 4\pi\,\dfrac{dh}{dt}$ and $\dfrac{dh}{dt} = \dfrac{-0.5}{4\pi} \approx -0.0398$ m/min at *every* depth: the cross-section is the same at every level, while in a cone it shrinks, so the level falls faster and faster. **Answer:** $0.0398$ m/min at both depths

@@ -1,0 +1,93 @@
+PC.1.3 — The Difference Quotient
+Precalculus · Unit 1: Functions and Rates of Change · Blitzer-PC §1.3 · Stewart-PC §2.4 · Larson-PWL §1.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.1.3, map: precalculus, unit: 1, title: The Difference Quotient, sources: Blitzer-PC §1.3 (pp. 193–194); Blitzer-PC §1.5 (p. 223); Stewart-PC §2.4 (pp. 186–187); Larson-PWL §1.2 (p. 7), standards: AP Precalculus 1.2, prereqs: PC.1.2; A1.10.3; A1.14.5, next: PC.1.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+For a function $f$ and a number $h \ne 0$, **$f(x + h)$** is the output of $f$ at the input $x + h$ — a point $h$ units to the right of $x$ (to the left when $h < 0$). The **difference quotient** of $f$ is
+$$\frac{f(x + h) - f(x)}{h}, \quad h \ne 0$$
+(Blitzer's definition; Larson and Stewart use the same name). It is the **average rate of change** of $f$ from $x$ to $x + h$ (PC.1.2): the net change $f(x + h) - f(x)$ divided by the change in input $(x + h) - x = h$ (Blitzer §1.5). **Simplifying** it means rewriting it so that the $h$ in the denominator divides out. The **conjugate** of $\sqrt{A} - \sqrt{B}$ is $\sqrt{A} + \sqrt{B}$; their product is $A - B$, with no radicals left.
+[/box]
+
+[box: Key idea]
+Why bother? A plain AROC uses two numbers $a$ and $b$. The difference quotient keeps the starting point $x$ and the step $h$ as letters, so one simplified expression gives the AROC over *every* interval at once — and once $h$ no longer sits in the denominator, you can let $h$ shrink toward $0$ to see the rate at a point.
+(1) **Find $f(x + h)$.** Replace $x$ with $(x + h)$ *every* time $x$ appears, keep the parentheses, and simplify (Blitzer). Copy any constant term unchanged.
+(2) **Subtract $f(x)$.** Put $f(x)$ in parentheses and distribute the minus sign. Every term without an $h$ cancels.
+(3) **Get a factor of $h$ on top**, then divide it out:
+  - **Polynomial:** every term left in the numerator contains $h$; factor it out.
+  - **Rational:** combine $f(x + h) - f(x)$ over the common denominator first (a complex fraction, A1.14.5), then simplify.
+  - **Radical:** multiply numerator and denominator by the conjugate of the numerator; the numerator becomes a polynomial with a factor $h$. Leave the radicals in the denominator.
+(4) **Check** by choosing numbers for $x$ and $h$: the simplified answer must equal $\dfrac{f(x + h) - f(x)}{h}$ computed directly.
+[/box]
+
+[box gold: $f(x + h)$ is not $f(x) + h$]
+Blitzer's warning: $f(x + h) \ne f(x) + h$ and $f(x + h) \ne f(x) + f(h)$. For $f(x) = x^2$, $f(x + h) = (x + h)^2 = x^2 + 2xh + h^2$ — the middle term $2xh$ is where the rate comes from.
+[/box]
+
+[box gray: Connections]
+Builds on PC.1.2 Average Rate of Change, A1.10.3 Multiplying and Dividing Radical Expressions (conjugates) and A1.14.5 Complex Fractions. Leads to PC.1.4 Rates of Change in Linear and Quadratic Functions, and in Calculus to the definition of the derivative, the limit of the difference quotient as $h \to 0$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a polynomial).** For $f(x) = 3x^2 - 2x + 4$, find $f(x + h)$ and simplify the difference quotient.
+- **Replace $x$ with $x + h$:**
+  $$f(x + h) = 3(x + h)^2 - 2(x + h) + 4 = 3x^2 + 6xh + 3h^2 - 2x - 2h + 4$$
+- **Subtract $f(x)$:**
+  $$f(x + h) - f(x) = 3x^2 + 6xh + 3h^2 - 2x - 2h + 4 - (3x^2 - 2x + 4) = 6xh + 3h^2 - 2h$$
+- **Factor $h$ and divide it out:**
+  $$\frac{h(6x + 3h - 2)}{h} = 6x + 3h - 2$$
+- **Check** ($x = 1$, $h = 2$): directly, $\dfrac{f(3) - f(1)}{2} = \dfrac{25 - 5}{2} = 10$; the formula gives $6 + 6 - 2 = 10$ $\checkmark$
+
+**Example B (a rational function).** Simplify the difference quotient of $f(x) = \dfrac{5}{x - 2}$.
+- **Set up:**
+  $$\frac{f(x + h) - f(x)}{h} = \frac{\dfrac{5}{x + h - 2} - \dfrac{5}{x - 2}}{h}$$
+- **Combine the top over the common denominator** $(x + h - 2)(x - 2)$:
+  $$\frac{5(x - 2) - 5(x + h - 2)}{(x + h - 2)(x - 2)} = \frac{-5h}{(x + h - 2)(x - 2)}$$
+- **Divide by $h$** (multiply by $\tfrac1h$):
+  $$\frac{-5h}{h(x + h - 2)(x - 2)} = \frac{-5}{(x + h - 2)(x - 2)}$$
+- **Check** ($x = 3$, $h = 1$): directly, $f(4) - f(3) = \tfrac52 - 5 = -\tfrac52$, divided by $1$; the formula gives $\dfrac{-5}{(2)(1)} = -\tfrac52$ $\checkmark$
+
+**Example C (a radical: rationalize the numerator).** Simplify the difference quotient of $f(x) = \sqrt{2x + 1}$.
+- **Set up:** $\dfrac{\sqrt{2x + 2h + 1} - \sqrt{2x + 1}}{h}$. Nothing cancels yet.
+- **Multiply by the conjugate over itself:**
+  $$\frac{\sqrt{2x + 2h + 1} - \sqrt{2x + 1}}{h} \cdot \frac{\sqrt{2x + 2h + 1} + \sqrt{2x + 1}}{\sqrt{2x + 2h + 1} + \sqrt{2x + 1}}$$
+- **Simplify the numerator:** $(2x + 2h + 1) - (2x + 1) = 2h$.
+- **Divide out $h$:**
+  $$\frac{2h}{h\left(\sqrt{2x + 2h + 1} + \sqrt{2x + 1}\right)} = \frac{2}{\sqrt{2x + 2h + 1} + \sqrt{2x + 1}}$$
+- **Check** ($x = 4$, $h = 0.5$): directly, $\dfrac{\sqrt{10} - 3}{0.5} \approx 0.3246$; the formula gives $\dfrac{2}{\sqrt{10} + 3} \approx 0.3246$ $\checkmark$. Now $h$ can be set to $0$: the rate at a point is $\dfrac{2}{2\sqrt{2x + 1}} = \dfrac{1}{\sqrt{2x + 1}}$.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Writing $f(x + h)$ as $f(x) + h$.** Substitute $x + h$ into every $x$ of the rule. For $f(x) = 3x^2 - 2x + 4$, $f(x + h)$ has *six* terms before you subtract.
+- **Squaring a sum term by term.** $(x + h)^2 = x^2 + 2xh + h^2$, not $x^2 + h^2$.
+- **Dropping the parentheses around $f(x)$.** $-(3x^2 - 2x + 4)$ changes *every* sign. If some term without $h$ survives the subtraction, a sign went wrong.
+- **Canceling $h$ from a term instead of a factor.** In $\dfrac{6xh + 3h^2 - 2h}{h}$ you must factor $h$ from the whole numerator first; you cannot cross out the $h$ of one term.
+- **Splitting a square root.** $\sqrt{2x + 2h + 1} \ne \sqrt{2x + 1} + \sqrt{2h}$. Use the conjugate instead.
+[/box]
+
+Section 4. **Practice**
+
+Find and simplify $\dfrac{f(x + h) - f(x)}{h}$, $h \ne 0$, for each function.
+(a) $f(x) = 4x - 7$
+(b) $f(x) = x^2 + 5x$ (also write out $f(x + h)$)
+(c) $f(x) = -2x^2 + 3x - 1$
+(d) $f(x) = x^3$
+(e) $f(x) = \dfrac{1}{x}$
+(f) $f(x) = \dfrac{3}{x + 4}$
+(g) $f(x) = \sqrt{x - 3}$
+(h) A ball thrown upward has height $s(t) = -16t^2 + 64t$ feet after $t$ seconds. Simplify $\dfrac{s(a + h) - s(a)}{h}$. Use it to find the average velocity from $t = 1$ to $t = 1.5$, then let $h$ shrink to estimate the velocity at $t = 1$.
+
+Answer Key
+
+4. (a) $f(x + h) - f(x) = 4x + 4h - 7 - (4x - 7) = 4h$, so $\dfrac{4h}{h}$. **Answer:** $4$ (a line's rate is its slope, whatever $x$ and $h$ are).
+  (b) $f(x + h) = (x + h)^2 + 5(x + h) = x^2 + 2xh + h^2 + 5x + 5h$. Subtracting $x^2 + 5x$ leaves $2xh + h^2 + 5h = h(2x + h + 5)$. **Answer:** $2x + h + 5$
+  (c) $f(x + h) = -2x^2 - 4xh - 2h^2 + 3x + 3h - 1$. Subtracting $f(x)$ leaves $-4xh - 2h^2 + 3h = h(-4x - 2h + 3)$. **Answer:** $-4x - 2h + 3$
+  (d) $(x + h)^3 = x^3 + 3x^2h + 3xh^2 + h^3$. Subtracting $x^3$ leaves $h(3x^2 + 3xh + h^2)$. **Answer:** $3x^2 + 3xh + h^2$
+  (e) $\dfrac1{x + h} - \dfrac1x = \dfrac{x - (x + h)}{x(x + h)} = \dfrac{-h}{x(x + h)}$; dividing by $h$: **Answer:** $\dfrac{-1}{x(x + h)}$
+  (f) $\dfrac{3}{x + h + 4} - \dfrac{3}{x + 4} = \dfrac{3(x + 4) - 3(x + h + 4)}{(x + h + 4)(x + 4)} = \dfrac{-3h}{(x + h + 4)(x + 4)}$; dividing by $h$: **Answer:** $\dfrac{-3}{(x + h + 4)(x + 4)}$
+  (g) Multiply by the conjugate: $\dfrac{(x + h - 3) - (x - 3)}{h\left(\sqrt{x + h - 3} + \sqrt{x - 3}\right)} = \dfrac{h}{h\left(\sqrt{x + h - 3} + \sqrt{x - 3}\right)}$. **Answer:** $\dfrac{1}{\sqrt{x + h - 3} + \sqrt{x - 3}}$
+  (h) $s(a + h) = -16a^2 - 32ah - 16h^2 + 64a + 64h$; subtracting $s(a)$ leaves $h(-32a - 16h + 64)$, so the difference quotient is $-32a - 16h + 64$. With $a = 1$, $h = 0.5$: $-32 - 8 + 64 = 24$ ft/s (directly: $\dfrac{s(1.5) - s(1)}{0.5} = \dfrac{60 - 48}{0.5} = 24$ ✓). As $h$ shrinks ($h = 0.01$ gives $31.84$) the value approaches $-32 + 64 = 32$. **Answer:** $-32a - 16h + 64$; average velocity $24$ ft/s; velocity at $t = 1$ about $32$ ft/s (upward).

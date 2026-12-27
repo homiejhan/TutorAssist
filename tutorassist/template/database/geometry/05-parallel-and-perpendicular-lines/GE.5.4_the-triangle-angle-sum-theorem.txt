@@ -1,0 +1,177 @@
+GE.5.4 — The Triangle Angle Sum Theorem
+Geometry · Unit 5: Parallel and Perpendicular Lines · Jacobs-Geo Ch. 6 L. 5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.5.4, map: geometry, unit: 5, title: The Triangle Angle Sum Theorem, sources: Jacobs-Geo Ch. 6 L. 5 (pp. 236–238), standards: SAT S17 Lines angles and triangles; TEKS G.6D, prereqs: GE.5.3, next: GE.5.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **angle sum** of a triangle is $\angle A + \angle B + \angle C$. Two angles are **complementary** when their sum is $90°$ and **supplementary** when their sum is $180°$.
+An **exterior angle** of a triangle forms a linear pair with an angle of the triangle; the other two angles of the triangle are its **remote interior angles** (GE.4.1).
+An **equilateral** triangle has three equal sides and is **equiangular** (GE.3.4).
+[/box]
+
+[box: Key idea]
+Draw the one line through $B$ parallel to $AC$. The three angles at $B$ along that line make a straight angle, and two of them are copies of $\angle A$ and $\angle C$ (alternate interior angles). So the three angles of the triangle fill a straight angle: \\
+**Theorem 20. The Angle Sum Theorem.** The sum of the angles of a triangle is $180°$. \\
+**Corollary 1.** If two angles of one triangle are equal to two angles of another triangle, the third angles are equal. \\
+**Corollary 2.** The acute angles of a right triangle are complementary. \\
+**Corollary 3.** Each angle of an equilateral triangle is $60°$. \\
+**Theorem 21.** An exterior angle of a triangle is equal to the sum of the remote interior angles.
+
+(This sharpens Theorem 12 of GE.4.1: the exterior angle is not only greater than each remote interior angle, it equals their sum.)
+
+**To find unknown angles:** (1) write $\text{(sum of the three angles)} = 180$, or $\text{exterior} = \text{remote} + \text{remote}$; (2) add any equal angles you know (isosceles base angles, vertical angles, parallel-line pairs); (3) solve and check the sum.
+[/box]
+
+**Proof of Theorem 20** (Jacobs's two-column proof). Given: $\triangle ABC$. Prove: $\angle A + \angle B + \angle C = 180°$.
+
+[figure]
+size: 3.2in
+point A (0, 0)
+point C (7, 0)
+point B (2.5, 3.5)
+point D (-1.5, 3.5)
+point E (6.5, 3.5)
+polygon ABC
+line D E [red]
+angle DBA $1$ [noarc]
+angle ABC $2$ [noarc]
+angle CBE $3$ [noarc]
+angle BAC [arcs: 1]
+angle DBA [arcs: 1]
+angle BCA [arcs: 2]
+angle CBE [arcs: 2]
+[/figure]
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $\triangle ABC$. | Given. |
+| 2. Through $B$, draw line $DE \parallel AC$. | Through a point not on a line, there is exactly one line parallel to the line. |
+| 3. $\angle 1 = \angle A$ and $\angle 3 = \angle C$. | Parallel lines form equal alternate interior angles. |
+| 4. $\angle DBC = \angle 1 + \angle 2$. | Betweenness of Rays Theorem ($BD$-$BA$-$BC$). |
+| 5. $\angle DBC$ and $\angle 3$ are supplementary. | The angles in a linear pair are supplementary. |
+| 6. $\angle DBC + \angle 3 = 180°$. | The sum of two supplementary angles is $180°$. |
+| 7. $\angle 1 + \angle 2 + \angle 3 = 180°$. | Substitution (steps 4 and 6). |
+| 8. $\angle A + \angle B + \angle C = 180°$. | Substitution (steps 3 and 7; $\angle 2$ is $\angle B$). |
+
+**Why Theorem 21 follows:** at $C$, the exterior angle $\angle ACD$ and $\angle ACB$ form a linear pair, so $\angle ACD = 180° - \angle ACB$. By Theorem 20, $\angle A + \angle B = 180° - \angle ACB$ too. So $\angle ACD = \angle A + \angle B$.
+
+[figure]
+size: 2.2in
+point A (1.5, 3.5)
+point B (0, 0)
+point C (5, 0)
+point D (8, 0)
+polygon ABC
+segment C D
+angle ACD $\angle A + \angle B$ [red]
+angle BAC [arcs: 1]
+angle ABC [arcs: 2]
+[/figure]
+
+[box gray: Connections]
+Builds on GE.5.3 The Parallel Postulate and Angles of Parallel Lines (the proof's helper line). Leads to GE.5.5 AAS and HL Congruence (Corollary 1 turns ASA into AAS), GE.6.1 Polygon Angle Sums, GE.9.3 AA Similarity and GE.16 (in non-Euclidean geometry the sum is not $180°$).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (angles with a variable).** The angles of a triangle are $(2x)°$, $(3x + 10)°$ and $(4x - 10)°$. Find each angle and classify the triangle.
+- **Theorem 20:** $2x + (3x + 10) + (4x - 10) = 180$, so $9x = 180$ and $x = 20$.
+- **Answer:** $40°$, $70°$, $70°$. All angles are acute and two are equal, so it is an acute isosceles triangle (Theorem 10).
+- **Check:** $40 + 70 + 70 = 180$ ✓.
+
+**Example B (Theorem 21).** An exterior angle of a triangle is $(5x - 12)°$ and its remote interior angles are $(2x + 10)°$ and $(x + 22)°$. Find all three angles of the triangle.
+
+[figure]
+size: 2.4in
+point B (0, 0)
+point C (5, 0)
+point D (8, 0)
+point A from B 6.1202 at 44
+polygon ABC
+segment C D
+angle ACD $(5x - 12)°$
+angle BAC $(2x + 10)°$
+angle ABC $(x + 22)°$
+[/figure]
+
+- **Theorem 21:** $5x - 12 = (2x + 10) + (x + 22) = 3x + 32$, so $2x = 44$ and $x = 22$.
+- **Remote interior angles:** $2(22) + 10 = 54°$ and $22 + 22 = 44°$; the exterior angle is $5(22) - 12 = 98°$.
+- **Answer:** the third angle forms a linear pair with the exterior angle: $180° - 98° = 82°$. The angles are $54°$, $44°$, $82°$.
+- **Check:** $54 + 44 = 98$ ✓ and $54 + 44 + 82 = 180$ ✓.
+
+**Example C (the corollaries).** (1) In isosceles $\triangle PQR$, $PQ = PR$ and $\angle P = 46°$. Find $\angle Q$. (2) In a right triangle one acute angle is three times the other. Find them.
+- **(1) Theorem 9 + Theorem 20:** $\angle Q = \angle R$ and $46 + 2\angle Q = 180$, so $\angle Q = 67°$.
+- **(2) Corollary 2:** $x + 3x = 90$, so $x = 22.5$. The acute angles are $22.5°$ and $67.5°$.
+- **Check:** $46 + 67 + 67 = 180$ ✓; $22.5 + 67.5 + 90 = 180$ ✓.
+
+**Example D (two theorems in one figure).** In $\triangle ABC$, $\angle A = 52°$ and $\angle ABC = 68°$; $BD$ bisects $\angle ABC$, with $D$ on $AC$. Find $\angle BDC$.
+
+[figure]
+size: 2.1in
+point A (0, 0)
+point C (8, 0)
+point B (4.6004, 5.8883)
+point D (4.1887, 0)
+polygon ABC
+segment B D
+angle BAC 52°
+angle ABD [arcs: 1]
+angle DBC [arcs: 1]
+angle BDC $x$
+[/figure]
+
+- **Bisector:** $\angle ABD = 68° \div 2 = 34°$.
+- **Theorem 21 in $\triangle ABD$:** $\angle BDC$ is an exterior angle of $\triangle ABD$, so $\angle BDC = \angle A + \angle ABD = 52° + 34° = 86°$.
+- **Check with Theorem 20 in $\triangle BDC$:** $\angle C = 180° - 52° - 68° = 60°$, $\angle DBC = 34°$, and $34 + 60 + 86 = 180$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding the exterior angle to the angle sum.** The $180°$ is for the three *interior* angles. An exterior angle equals the sum of the two *remote* angles, not all three.
+- **Using the adjacent angle in Theorem 21.** The interior angle next to the exterior angle is its supplement, not one of the angles it equals.
+- **Forgetting both base angles.** In an isosceles triangle with vertex angle $v$, each base angle is $\frac{180 - v}{2}$, not $180 - v$.
+- **Stopping at $x$.** Most problems ask for the angles; substitute back and check that the three add to $180°$.
+[/box]
+
+Section 4. **Practice**
+
+Find each unknown, and name the theorem or corollary you use.
+(a) Two angles of a triangle are $47°$ and $68°$. Find the third.
+(b) The angles of a triangle are $x°$, $(2x + 15)°$ and $(3x - 15)°$. Find each angle.
+(c) In $\triangle ABC$, the exterior angle at $C$ is $124°$ and $\angle A = 57°$. Find $\angle B$ and $\angle ACB$.
+(d) In a right triangle, one acute angle is $18°$ more than twice the other. Find both acute angles.
+(e) The base angles of an isosceles triangle are $38°$. Find the vertex angle. Can an isosceles triangle have a base angle of $95°$? Explain.
+(f) Prove that the exterior angles of a triangle, one at each vertex, add to $360°$.
+(g) $\ell \parallel m$, with $A$ on $\ell$ and $B$, $C$ on $m$. Find the three angles of $\triangle ABC$.
+[space 0.05in]
+[figure]
+size: 2.4in
+point A (3, 4)
+point B (0.5005, 0)
+point C (6.73, 0)
+point L1 (-1, 4) [hidden]
+point L2 (8, 4) [hidden]
+point M1 (-1, 0) [hidden]
+point M2 (8, 0) [hidden]
+line L1 L2
+line M1 M2
+polygon ABC
+angle L1AB 58°
+angle CAL2 47°
+text (8.3, 4.3) $\ell$
+text (8.3, 0.3) $m$
+[/figure]
+(h) A surveyor measures the angles of a triangular plot as $61.4°$, $72.9°$ and $46.1°$. Could these measurements all be exact? By how much is the total off?
+
+Answer Key
+
+4. (a) Theorem 20: $180 - 47 - 68 = 65$. **Answer:** $65°$.
+  (b) Theorem 20: $x + (2x + 15) + (3x - 15) = 180$, $6x = 180$, $x = 30$. **Answer:** $30°$, $75°$, $75°$ (check: $30 + 75 + 75 = 180$ ✓).
+  (c) Theorem 21: $124 = 57 + \angle B$, so $\angle B = 67°$. The exterior angle and $\angle ACB$ are a linear pair: $\angle ACB = 180 - 124 = 56°$. **Answer:** $\angle B = 67°$, $\angle ACB = 56°$ (check $57 + 67 + 56 = 180$ ✓).
+  (d) Corollary 2: $x + (2x + 18) = 90$, $3x = 72$, $x = 24$. **Answer:** $24°$ and $66°$.
+  (e) Theorem 20: $180 - 38 - 38 = 104$. **Answer:** $104°$. No: the two base angles are equal (Theorem 9), and $95° + 95° = 190°$ is already more than $180°$.
+  (f) At each vertex the exterior angle and the interior angle form a linear pair, so (exterior) $= 180° - $ (interior). Adding the three: $3(180°) - (\angle A + \angle B + \angle C) = 540° - 180° = 360°$ (Theorem 20).
+  (g) Alternate interior angles (Corollary 1 of Theorem 19): $\angle ABC = 58°$ and $\angle ACB = 47°$. Then $\angle BAC = 180 - 58 - 47 = 75°$ (Theorem 20; also, the three angles at $A$ on line $\ell$ give $58 + 75 + 47 = 180$). **Answer:** $\angle B = 58°$, $\angle C = 47°$, $\angle A = 75°$.
+  (h) $61.4 + 72.9 + 46.1 = 180.4$. **Answer:** no — the exact angles must add to $180°$ (Theorem 20); the measurements are $0.4°$ too large in total.

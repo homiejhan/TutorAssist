@@ -1,0 +1,103 @@
+A1.12.7 — Nonlinear Systems
+Algebra I · Unit 12: Solving Quadratic Equations · Holt-A1 §8-10
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.12.7, map: algebra-1, unit: 12, title: Nonlinear Systems, sources: Holt-A1 §8-10 (pp. 590–594), standards: SAT S7 Systems of equations in two variables; TEKS —, prereqs: A1.12.5; A1.6.2, next: A1.13.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **system of equations** is a set of two or more equations in the same variables, and a **solution of a system** is an ordered pair that satisfies *every* equation in it (Unit 6). On a graph, the solutions are the points where the graphs intersect. A **nonlinear system of equations** is a system in which at least one equation is nonlinear — in this lesson, one **linear** equation (a line) and one **quadratic** equation (a parabola, $y = ax^2 + bx + c$). A **linear-quadratic system** can have **no solution, one solution, or two solutions**: the line can miss the parabola, touch it at one point, or cut through it at two points.
+[/box]
+
+[box: Key idea]
+The three methods of Unit 6 all still work, because the only new step is solving the quadratic equation they produce:
+(1) **Graphing.** Graph the parabola (axis, vertex, $y$-intercept, reflected points — A1.11.3) and the line (slope and $y$-intercept) on the same axes; read the intersection points and **check them in both equations**. Good for seeing *how many* solutions there are; exact only when the crossings land on grid points.
+(2) **Substitution.** When both equations are solved for $y$ (or one is), set the two expressions for $y$ equal — or substitute one into the other. The result is one quadratic equation in $x$: put it in standard form and solve by factoring (A1.12.2) or the Quadratic Formula (A1.12.5). Then substitute each $x$ into the *linear* equation to get $y$, and write the solutions as ordered pairs.
+(3) **Elimination.** When the $y$-terms line up, add (or multiply one equation and add) to eliminate $y$; again a quadratic in $x$ remains. Solve it, then find each $y$.
+Whichever method, the quadratic in $x$ decides the count: two real solutions give two intersection points, a double root gives one (the line is tangent), and a negative discriminant (A1.12.6) means the line and parabola never meet. In a motion problem — an elevator rising at a steady rate and a thrown ball — "when are they at the same height" is exactly this system.
+[/box]
+
+[box gold: Finish the ordered pair]
+Solving the quadratic gives only the $x$-values. Each one must go back into an original equation (the linear one is easiest) to produce its $y$; a solution of a system is a *point*, like $(1, 0)$, not a number.
+[/box]
+
+[box gray: Connections]
+Builds on A1.12.5 The Quadratic Formula (with A1.12.2 and A1.12.6) and A1.6.2 Solving Systems by Substitution. Leads to A1.13.1 Geometric Sequences and, in Algebra II, to systems of two quadratics and to circles and other conic sections.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (graphing).** Solve the system $y = x^2 - 4x + 3$ and $y = x - 1$ by graphing. Check your answer.
+
+[graph]
+size: 1.2in
+x: -1 to 6
+y: -2 to 5
+y = x^2 - 4x + 3 [navy]
+y = x - 1 [red]
+points (1, 0) (4, 3)
+[/graph]
+
+- **Graph the parabola:** axis $x = 2$; vertex $(2, -1)$; $y$-intercept $3$; point $(1, 0)$ and reflections $(3, 0)$, $(4, 3)$.
+- **Graph the line:** slope $1$, $y$-intercept $-1$.
+- **Read the intersections:** the graphs appear to meet at $(1, 0)$ and $(4, 3)$.
+- **Check in both equations:** $(1, 0)$: $1 - 4 + 3 = 0$ ✓ and $1 - 1 = 0$ ✓. $(4, 3)$: $16 - 16 + 3 = 3$ ✓ and $4 - 1 = 3$ ✓. The solutions are $(1, 0)$ and $(4, 3)$.
+
+**Example B (substitution, one solution).** Solve $y = x^2 - 2x + 5$ and $y = 2x + 1$ by substitution.
+- **Set the $y$'s equal:** $x^2 - 2x + 5 = 2x + 1$.
+- **Standard form and factor:** $x^2 - 4x + 4 = 0$, so $(x - 2)^2 = 0$ and $x = 2$ — a double root.
+- **Find $y$:** $y = 2(2) + 1 = 5$. The system has exactly one solution, $(2, 5)$: the line is tangent to the parabola there.
+- **Check:** $4 - 4 + 5 = 5$ ✓ and $2(2) + 1 = 5$ ✓.
+
+**Example C (elimination, and no solution).** Solve by elimination: (i) $3x - y = 1$ and $y = x^2 - 5$; (ii) $x - y = 2$ and $y = x^2 + 3$.
+- **(i) Add to eliminate $y$:** $3x - y = 1$ plus $y = x^2 - 5$ gives $3x = x^2 - 4$, so $0 = x^2 - 3x - 4 = (x - 4)(x + 1)$: $x = 4$ or $x = -1$.
+- **(i) Find each $y$** from $y = x^2 - 5$: $x = 4$ gives $y = 11$; $x = -1$ gives $y = -4$. Solutions $(4, 11)$ and $(-1, -4)$. Check in $3x - y = 1$: $12 - 11 = 1$ ✓, $-3 + 4 = 1$ ✓.
+- **(ii) Add:** $x - y = 2$ plus $y = x^2 + 3$ gives $x = x^2 + 5$, so $x^2 - x + 5 = 0$.
+- **(ii) Discriminant:** $(-1)^2 - 4(1)(5) = -19 < 0$, so there is **no real solution**: the line $y = x - 2$ passes below the parabola, whose lowest point is its vertex $(0, 3)$.
+
+**Example D (physics).** An elevator rises at a steady $12$ ft/s, so its height after $t$ seconds is $h = 12t$. At the instant it is at ground level, a ball is thrown straight up from the ground at $60$ ft/s: $h = -16t^2 + 60t$. When are the ball and the elevator at the same height?
+- **Substitute:** $-16t^2 + 60t = 12t$, so $-16t^2 + 48t = 0$.
+- **Factor the GCF:** $-16t(t - 3) = 0$, so $t = 0$ or $t = 3$.
+- **Interpret:** at $t = 0$ both are at the ground; they are at the same height again after $3$ seconds, at $h = 12(3) = 36$ ft.
+- **Check:** $-16(9) + 60(3) = -144 + 180 = 36$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Stopping at the $x$-values.** $x = 1$ and $x = 4$ are not the solutions; $(1, 0)$ and $(4, 3)$ are. Substitute back to get $y$.
+- **Using the quadratic equation to find $y$ and making an arithmetic slip.** Either equation works, but the linear one is simpler and safer; if you use the quadratic, check the point in the linear one too.
+- **Forgetting that the result is quadratic.** After substitution you have a quadratic equation in $x$: put it in standard form and find *all* its roots. Dividing by $x$ or guessing one root loses solutions.
+- **Reading an intersection that is not on a grid point.** A graph that seems to cross near $(1.6, 2.2)$ is an estimate; confirm with substitution or elimination for the exact answer.
+- **Expecting infinitely many solutions.** A line and a parabola are never the same curve, so a linear-quadratic system has at most two solutions.
+[/box]
+
+Section 4. **Practice**
+
+Solve each system; use the method named, and check your answers.
+(a) By graphing: $y = x^2 - 2$ and $y = x$.
+(b) By substitution: $y = x^2 + 4x + 1$ and $y = x + 5$.
+(c) By substitution: $y = 2x^2 - 3x + 2$ and $y = x$.
+(d) By elimination: $y = x^2 - 3$ and $2x - y = 0$.
+(e) By any method: $y = x^2 + 1$ and $x - y = 1$.
+(f) Substitute $y = 2x + 5$ into $y = x^2 + 2$ and use the equation you get to explain why this line and this parabola cannot meet in three points. How many points do they share, and what are they?
+(g) An elevator rises at $10$ ft/s ($h = 10t$). As it passes ground level, a ball is thrown upward from the ground at $50$ ft/s ($h = -16t^2 + 50t$). After how many seconds are they at the same height, and how high are they then?
+
+Answer Key
+
+4. (a) Parabola: vertex $(0, -2)$, points $(\pm 1, -1)$, $(\pm 2, 2)$; line through the origin with slope $1$. They meet at $(2, 2)$ and $(-1, -1)$. Check: $4 - 2 = 2$ ✓; $1 - 2 = -1$ ✓. **Solutions:** $(2, 2)$, $(-1, -1)$
+
+[graph]
+size: 1.1in
+x: -3 to 4
+y: -3 to 4
+y = x^2 - 2 [navy]
+y = x [red]
+points (2, 2) (-1, -1)
+[/graph]
+
+  (b) $x^2 + 4x + 1 = x + 5$, so $x^2 + 3x - 4 = 0$, $(x + 4)(x - 1) = 0$: $x = 1$ or $x = -4$. Then $y = x + 5$: $(1, 6)$ and $(-4, 1)$. Check: $1 + 4 + 1 = 6$ ✓; $16 - 16 + 1 = 1$ ✓. **Solutions:** $(1, 6)$, $(-4, 1)$
+  (c) $2x^2 - 3x + 2 = x$, so $2x^2 - 4x + 2 = 0$, $2(x - 1)^2 = 0$: $x = 1$, $y = 1$. Check: $2 - 3 + 2 = 1$ ✓. **One solution:** $(1, 1)$
+  (d) Add $y = x^2 - 3$ and $2x - y = 0$: $2x = x^2 - 3$, so $x^2 - 2x - 3 = 0$, $(x - 3)(x + 1) = 0$: $x = 3$ or $x = -1$. From $y = 2x$: $(3, 6)$ and $(-1, -2)$. Check: $9 - 3 = 6$ ✓; $1 - 3 = -2$ ✓. **Solutions:** $(3, 6)$, $(-1, -2)$
+  (e) From $x - y = 1$, $y = x - 1$; then $x - 1 = x^2 + 1$, so $x^2 - x + 2 = 0$. Discriminant $1 - 8 = -7 < 0$. **No real solution** (the line $y = x - 1$ stays below the parabola).
+  (f) Substituting gives $x^2 + 2 = 2x + 5$, so $x^2 - 2x - 3 = 0$ — a quadratic equation in $x$, which has at most two real solutions. Each intersection point needs its own $x$-value, so there are at most two intersection points: **three is impossible**. Factoring, $(x - 3)(x + 1) = 0$: $x = 3$ or $x = -1$, and $y = 2x + 5$ gives $(3, 11)$ and $(-1, 3)$. Check: $3^2 + 2 = 11$ ✓, $(-1)^2 + 2 = 3$ ✓. **Answer:** two points, $(3, 11)$ and $(-1, 3)$
+  (g) $-16t^2 + 50t = 10t$, so $-16t^2 + 40t = 0$ and $-8t(2t - 5) = 0$: $t = 0$ or $t = 2.5$. After $2.5$ seconds they are level, at $h = 10(2.5) = 25$ ft. Check: $-16(6.25) + 50(2.5) = -100 + 125 = 25$ ✓. **Answer:** $2.5$ s, at $25$ ft

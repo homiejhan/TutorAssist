@@ -1,0 +1,135 @@
+PC.6.8 — Vector Projections and Work
+Precalculus · Unit 6: Oblique Triangles and Vectors · Blitzer-PC §6.7 · Stewart-PC §8.6 · Larson-PWL §6.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.6.8, map: precalculus, unit: 6, title: Vector Projections and Work, sources: Blitzer-PC §6.7 (pp. 789–792: vector projection; decomposition; work); Stewart-PC §8.6 (pp. 649–652: component of u along v; projection; work); Larson-PWL §6.4 (p. 102), standards: —, prereqs: PC.6.7, next: PC.7.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Draw $\mathbf{u}$ and $\mathbf{v}$ from the same point and drop a perpendicular from the head of $\mathbf{u}$ to the line through $\mathbf{v}$. The arrow along that line, from the common tail to the foot of the perpendicular, is the **vector projection of $\mathbf{u}$ onto $\mathbf{v}$**, written $\operatorname{proj}_{\mathbf{v}}\mathbf{u}$. It is parallel to $\mathbf{v}$.
+
+Its signed length is the **scalar projection**, which Stewart calls the **component of $\mathbf{u}$ along $\mathbf{v}$**, $\operatorname{comp}_{\mathbf{v}}\mathbf{u}$. It is a number, negative when the angle between the vectors is obtuse.
+
+Writing $\mathbf{u} = \mathbf{u}_1 + \mathbf{u}_2$ with $\mathbf{u}_1$ parallel to $\mathbf{v}$ and $\mathbf{u}_2$ orthogonal to $\mathbf{v}$ is the **decomposition** of $\mathbf{u}$; $\mathbf{u}_1$ and $\mathbf{u}_2$ are its **vector components** (Blitzer).
+
+**Work** is done when a force moves an object. A constant force $\mathbf{F}$ moving an object from $P$ to $Q$ does work $W = \mathbf{F} \cdot \overrightarrow{PQ}$ (Blitzer). Work is a scalar, measured in **foot-pounds** (ft-lb) or **newton-meters** (N·m, also called joules).
+[/box]
+
+[box: Key idea]
+The shadow of $\mathbf{u}$ on the line of $\mathbf{v}$ has length $\|\mathbf{u}\|\cos \theta$ (right-triangle trig). Using $\mathbf{u} \cdot \mathbf{v} = \|\mathbf{u}\|\,\|\mathbf{v}\|\cos \theta$ from PC.6.7 turns that into dot products:
+$$\operatorname{comp}_{\mathbf{v}}\mathbf{u} = \|\mathbf{u}\|\cos \theta = \frac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{v}\|} \qquad \operatorname{proj}_{\mathbf{v}}\mathbf{u} = \left(\frac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{v}\|^2}\right)\mathbf{v}$$
+The projection is the scalar projection times the unit vector $\frac{\mathbf{v}}{\|\mathbf{v}\|}$, which is why $\|\mathbf{v}\|$ appears squared.
+
+**To decompose $\mathbf{u}$ along $\mathbf{v}$:**
+(1) Compute $\mathbf{u} \cdot \mathbf{v}$ and $\|\mathbf{v}\|^2 = \mathbf{v} \cdot \mathbf{v}$.
+(2) $\mathbf{u}_1 = \operatorname{proj}_{\mathbf{v}}\mathbf{u} = \left(\frac{\mathbf{u} \cdot \mathbf{v}}{\mathbf{v} \cdot \mathbf{v}}\right)\mathbf{v}$.
+(3) $\mathbf{u}_2 = \mathbf{u} - \mathbf{u}_1$.
+(4) **Check:** $\mathbf{u}_2 \cdot \mathbf{v} = 0$ and $\mathbf{u}_1 + \mathbf{u}_2 = \mathbf{u}$.
+
+**Work.** Only the part of the force along the motion does work, so
+$$W = \mathbf{F} \cdot \overrightarrow{PQ} = \|\mathbf{F}\|\,\|\overrightarrow{PQ}\|\cos \theta$$
+where $\theta$ is the angle between the force and the direction of motion. A force along the motion gives $W = \|\mathbf{F}\|d$; a force perpendicular to the motion does no work.
+[/box]
+
+[box gold: $\operatorname{proj}_{\mathbf{v}}\mathbf{u}$ divides by $\|\mathbf{v}\|^2$ and points along $\mathbf{v}$]
+The vector you project *onto* is the one in the denominator and the one the answer is a multiple of. $\operatorname{proj}_{\mathbf{v}}\mathbf{u}$ and $\operatorname{proj}_{\mathbf{u}}\mathbf{v}$ are different vectors (they point along different lines).
+[/box]
+
+[box gray: Connections]
+Builds on PC.6.7 The Dot Product and the Angle Between Vectors. Leads to PC.7.1 Polar Coordinates (the next unit), to forces on inclines and work in AP Physics 1, and to projections in three dimensions in Unit 12.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (projection and decomposition).** Let $\mathbf{u} = \langle 7, 1 \rangle$ and $\mathbf{v} = \langle 2, 1 \rangle$. Find $\operatorname{comp}_{\mathbf{v}}\mathbf{u}$ and $\operatorname{proj}_{\mathbf{v}}\mathbf{u}$, and write $\mathbf{u}$ as the sum of a vector parallel to $\mathbf{v}$ and a vector orthogonal to $\mathbf{v}$.
+
+[figure]
+size: 2.4in
+grid: 1
+point O (0, 0)
+point U (7, 1)
+point V (2, 1)
+point M (6, 3)
+vector O U [label: $\mathbf{u}$]
+vector O V [thick, label: $\mathbf{v}$]
+vector O M [blue, label: $\mathbf{u}_1$]
+vector M U [red, label: $\mathbf{u}_2$]
+right angle OMU
+[/figure]
+- **Dot products:** $\mathbf{u} \cdot \mathbf{v} = 14 + 1 = 15$; $\mathbf{v} \cdot \mathbf{v} = 4 + 1 = 5$.
+- **Scalar projection:** $\operatorname{comp}_{\mathbf{v}}\mathbf{u} = \frac{15}{\sqrt{5}} = 3\sqrt{5} \approx 6.71$.
+- **Vector projection:** $\mathbf{u}_1 = \frac{15}{5}\langle 2, 1 \rangle = \langle 6, 3 \rangle$.
+- **Orthogonal part:** $\mathbf{u}_2 = \langle 7, 1 \rangle - \langle 6, 3 \rangle = \langle 1, -2 \rangle$.
+- **Check:** $\mathbf{u}_2 \cdot \mathbf{v} = 2 - 2 = 0$ ✓; $\langle 6, 3 \rangle + \langle 1, -2 \rangle = \langle 7, 1 \rangle$ ✓; $\|\mathbf{u}_1\| = \sqrt{45} = 3\sqrt{5}$, matching the scalar projection ✓.
+
+**Example B (an obtuse angle: the projection points backward).** Let $\mathbf{u} = \langle -3, 4 \rangle$ and $\mathbf{v} = \langle 2, 1 \rangle$. Find $\operatorname{proj}_{\mathbf{v}}\mathbf{u}$ and decompose $\mathbf{u}$.
+- **Dot products:** $\mathbf{u} \cdot \mathbf{v} = -6 + 4 = -2$ (negative, so the angle is obtuse); $\mathbf{v} \cdot \mathbf{v} = 5$.
+- **Projection:** $\mathbf{u}_1 = -\frac{2}{5}\langle 2, 1 \rangle = \left\langle -\frac{4}{5}, -\frac{2}{5} \right\rangle$ — a multiple of $\mathbf{v}$ that points the *opposite* way. The scalar projection is $-\frac{2}{\sqrt{5}} \approx -0.89$.
+- **Orthogonal part:** $\mathbf{u}_2 = \langle -3, 4 \rangle - \left\langle -\frac{4}{5}, -\frac{2}{5} \right\rangle = \left\langle -\frac{11}{5}, \frac{22}{5} \right\rangle$.
+- **Check:** $\mathbf{u}_2 \cdot \mathbf{v} = -\frac{22}{5} + \frac{22}{5} = 0$ ✓.
+
+**Example C (a force on a slope).** A $180$-lb skier stands on a slope inclined $28°$. Decompose the weight into a force parallel to the slope (which pulls the skier downhill) and a force perpendicular to it (which presses on the snow).
+
+[figure]
+size: 2.4in
+labels: off
+point A (0, 0)
+point B (8, 0) [hidden]
+point C (8, 4.2537) [hidden]
+polygon ABC [fill, nodots]
+point P (5.0000, 2.6585)
+point W (5.0000, 0.0585) [hidden]
+point U (3.9223, 2.0855) [hidden]
+point N (6.0777, 0.6316) [hidden]
+vector P W [thick]
+vector P U [red, thick]
+vector P N [blue, thick]
+segment U W [dashed]
+segment N W [dashed]
+text (4.55, -0.04) $\mathbf{W}$
+text (3.47, 2.44) $\mathbf{w}_1$
+text (6.53, 0.73) $\mathbf{w}_2$
+angle CAB 28°
+[/figure]
+- **Vectors:** weight $\mathbf{W} = \langle 0, -180 \rangle$; a unit vector up the slope is $\mathbf{d} = \langle \cos 28°, \sin 28° \rangle$.
+- **Parallel part:** $\mathbf{W} \cdot \mathbf{d} = -180 \sin 28° \approx -84.50$, so $\mathbf{w}_1 = \operatorname{proj}_{\mathbf{d}}\mathbf{W} = (-84.50)\mathbf{d}$: about $84.5$ lb *down* the slope (the minus sign).
+- **Perpendicular part:** $\mathbf{w}_2 = \mathbf{W} - \mathbf{w}_1$, with $\|\mathbf{w}_2\| = \sqrt{180^2 - 84.50^2} \approx 158.9$ lb $= 180 \cos 28°$, pressing into the snow.
+- **Check:** $84.50^2 + 158.93^2 \approx 32400 = 180^2$ ✓ — the two parts are the legs of a right triangle with hypotenuse $\mathbf{W}$.
+
+**Example D (work from components).** A force $\mathbf{F} = \langle 4, 7 \rangle$ newtons moves an object in a straight line from $P(1, 2)$ to $Q(9, 5)$, with distances in meters. Find the work done.
+- **Displacement:** $\overrightarrow{PQ} = \langle 8, 3 \rangle$.
+- **Work:** $W = \mathbf{F} \cdot \overrightarrow{PQ} = 4(8) + 7(3) = 53$ N·m (joules).
+- **Check (component along the motion times distance):** $\operatorname{comp}_{\overrightarrow{PQ}}\mathbf{F} = \frac{53}{\sqrt{73}} \approx 6.20$ N, and the distance is $\sqrt{73} \approx 8.54$ m: $6.20 \times 8.54 \approx 53$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dividing by $\|\mathbf{v}\|$ instead of $\|\mathbf{v}\|^2$.** $\frac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{v}\|}$ is the scalar projection (a length). The vector projection needs one more factor of $\frac{1}{\|\mathbf{v}\|}$ to turn $\mathbf{v}$ into a unit vector.
+- **Projecting onto the wrong vector.** "Projection of $\mathbf{u}$ onto $\mathbf{v}$" lies along $\mathbf{v}$. Check that your answer is a multiple of $\mathbf{v}$.
+- **Dropping the sign.** A negative $\mathbf{u} \cdot \mathbf{v}$ makes $\operatorname{proj}_{\mathbf{v}}\mathbf{u}$ point opposite to $\mathbf{v}$ (Example B). Keep the sign.
+- **Skipping the orthogonality check.** If $\mathbf{u}_2 \cdot \mathbf{v} \ne 0$, an arithmetic slip happened; this check costs ten seconds.
+- **Using force times distance when the force is at an angle.** Pulling a wagon with $25$ lb at $40°$ for $120$ ft does $25 \cdot 120 \cos 40°$ ft-lb, not $25 \cdot 120$. Only the component along the motion counts.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers where you can; otherwise round to the nearest tenth.
+(a) Find $\operatorname{comp}_{\mathbf{v}}\mathbf{u}$ and $\operatorname{proj}_{\mathbf{v}}\mathbf{u}$ for $\mathbf{u} = \langle 6, 2 \rangle$ and $\mathbf{v} = \langle 3, 4 \rangle$.
+(b) Decompose $\mathbf{u} = \langle 8, -1 \rangle$ into a vector parallel to $\mathbf{v} = \langle 1, 1 \rangle$ and a vector orthogonal to $\mathbf{v}$. Check your answer.
+(c) Find $\operatorname{proj}_{\mathbf{v}}\mathbf{u}$ for $\mathbf{u} = 2\mathbf{i} + 5\mathbf{j}$ and $\mathbf{v} = -3\mathbf{i} + \mathbf{j}$. Does it point the same way as $\mathbf{v}$ or the opposite way?
+(d) For $\mathbf{u} = \langle 3, 0 \rangle$ and $\mathbf{v} = \langle 2, 2 \rangle$, find $\operatorname{proj}_{\mathbf{v}}\mathbf{u}$ and $\operatorname{proj}_{\mathbf{u}}\mathbf{v}$. Are they equal?
+(e) A child pulls a sled $80$ ft along level ground with a force of $40$ lb on a rope at $25°$ above the horizontal. How much work is done?
+(f) A force $\mathbf{F} = \langle 3, -2 \rangle$ N moves an object from $(-1, 4)$ to $(5, 1)$, in meters. Find the work done.
+(g) A $150$-lb crate rests on a ramp inclined $20°$. Ignoring friction, what force parallel to the ramp keeps it from sliding, and how hard does the crate press against the ramp?
+(h) A $12$-lb box slides $15$ ft down a ramp inclined $30°$. Write the weight and the displacement as vectors and find the work done by gravity.
+
+Answer Key
+
+4. (a) $\mathbf{u} \cdot \mathbf{v} = 18 + 8 = 26$, $\|\mathbf{v}\| = 5$. $\operatorname{comp}_{\mathbf{v}}\mathbf{u} = \frac{26}{5} = 5.2$. $\operatorname{proj}_{\mathbf{v}}\mathbf{u} = \frac{26}{25}\langle 3, 4 \rangle = \left\langle \frac{78}{25}, \frac{104}{25} \right\rangle = \langle 3.12, 4.16 \rangle$.
+  (b) $\mathbf{u} \cdot \mathbf{v} = 7$, $\mathbf{v} \cdot \mathbf{v} = 2$. $\mathbf{u}_1 = \frac{7}{2}\langle 1, 1 \rangle = \left\langle \frac{7}{2}, \frac{7}{2} \right\rangle$; $\mathbf{u}_2 = \langle 8, -1 \rangle - \left\langle \frac{7}{2}, \frac{7}{2} \right\rangle = \left\langle \frac{9}{2}, -\frac{9}{2} \right\rangle$. Check: $\mathbf{u}_2 \cdot \mathbf{v} = \frac{9}{2} - \frac{9}{2} = 0$ ✓ and $\mathbf{u}_1 + \mathbf{u}_2 = \langle 8, -1 \rangle$ ✓.
+  (c) $\mathbf{u} \cdot \mathbf{v} = -6 + 5 = -1$, $\mathbf{v} \cdot \mathbf{v} = 10$. $\operatorname{proj}_{\mathbf{v}}\mathbf{u} = -\frac{1}{10}(-3\mathbf{i} + \mathbf{j}) = \frac{3}{10}\mathbf{i} - \frac{1}{10}\mathbf{j}$. The scalar is negative, so it points **opposite** to $\mathbf{v}$.
+  (d) $\mathbf{u} \cdot \mathbf{v} = 6$. $\operatorname{proj}_{\mathbf{v}}\mathbf{u} = \frac{6}{8}\langle 2, 2 \rangle = \left\langle \frac{3}{2}, \frac{3}{2} \right\rangle$; $\operatorname{proj}_{\mathbf{u}}\mathbf{v} = \frac{6}{9}\langle 3, 0 \rangle = \langle 2, 0 \rangle$. **Not equal:** one lies along $\mathbf{v}$, the other along $\mathbf{u}$.
+  (e) $W = \|\mathbf{F}\|\,d\cos \theta = 40(80)\cos 25° \approx 2900.2$ ft-lb.
+  (f) $\overrightarrow{PQ} = \langle 6, -3 \rangle$; $W = 3(6) + (-2)(-3) = 24$ N·m.
+  (g) Parallel to the ramp: $150 \sin 20° \approx 51.3$ lb, so a force of about $51.3$ lb up the ramp holds it. Against the ramp: $150 \cos 20° \approx 141.0$ lb.
+  (h) $\mathbf{F} = \langle 0, -12 \rangle$; down the ramp, $\mathbf{d} = 15\langle \cos 30°, -\sin 30° \rangle = \left\langle \frac{15\sqrt{3}}{2}, -\frac{15}{2} \right\rangle$. $W = \mathbf{F} \cdot \mathbf{d} = 0 + (-12)\left(-\frac{15}{2}\right) = 90$ ft-lb (gravity does positive work because the box moves partly downward).

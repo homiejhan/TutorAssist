@@ -1,0 +1,128 @@
+A2.10.4 — Compound Events: Mutually Exclusive and Overlapping
+Algebra II · Unit 10: Counting and Probability · Foerster-AT §12-6 · Foerster-AT §12-3 · Larson-PWL §8.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.10.4, map: algebra-2, unit: 10, title: Compound Events: Mutually Exclusive and Overlapping, sources: Foerster-AT §12-6 (pp. 661–665); Foerster-AT §12-3 (pp. 637–642); Foerster-AT §12-2 (pp. 633–634); Larson-PWL §8.6, standards: SAT S13 Probability and conditional probability; TEKS G.13D, prereqs: A2.10.3, next: A2.10.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **event** is a set of outcomes, and $P(E) = n(E)/n(S)$ is its probability (A2.10.3). A **compound event** is built from two events with "or," "and," or "not": **$A$ or $B$** is the event that $A$ happens, or $B$ happens, or both; **$A$ and $B$** (Foerster writes $A \cap B$, the **intersection**) is the event that both happen.
+Two events are **mutually exclusive** when it is impossible for both to occur — they share no outcomes. Events that can both occur are **overlapping**.
+**Not $A$** is the event that $A$ does not occur; Larson calls it the **complement** of $A$ and writes $A'$.
+A **Venn diagram** pictures the sample space as a rectangle and each event as a circle inside it; where the circles overlap are the outcomes in both events.
+[/box]
+
+[box: Key idea]
+In A2.10.3 you counted $n(E)$ and $n(S)$ and divided. Three properties combine probabilities you already know without going back to the counts; each is a counting principle of A2.10.1 divided by $n(S)$.
+**"Or" for mutually exclusive events.** One marble from 13 red, 17 black and 11 green: $n(\text{red or black}) = 13 + 17$, so $P(\text{red or black}) = \frac{13 + 17}{41} = \frac{13}{41} + \frac{17}{41} = P(\text{red}) + P(\text{black})$. In general,
+$$P(A \text{ or } B) = P(A) + P(B) \qquad (A\text{, }B \text{ mutually exclusive})$$
+**"Or" for overlapping events (the addition rule).** When $A$ and $B$ can both occur, adding $P(A) + P(B)$ counts the outcomes in both events twice, so subtract them once:
+$$P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B)$$
+This is the general rule — for mutually exclusive events $P(A \text{ and } B) = 0$ and it reduces to the first one.
+**"Not."** $A$ or not-$A$ is certain, and the two are mutually exclusive, so $P(A) + P(\text{not } A) = 1$, that is, $P(\text{not } A) = 1 - P(A)$.
+To use them:
+(1) Name the events. Decide whether they can both happen (overlapping) or not (mutually exclusive). Draw the Venn diagram when a count is given for "both."
+(2) For "or," add — and subtract $P(A \text{ and } B)$ if they overlap.
+(3) For "at least one" or "not," find the probability of the opposite event and subtract from 1.
+[/box]
+
+[box gold: Subtract the overlap once]
+A heart *or* a face card: there are $13$ hearts and $12$ face cards, but the $3$ face-card hearts were counted in both, so $n = 13 + 12 - 3 = 22$ and $P = \tfrac{22}{52}$. Forgetting the subtraction gives $\tfrac{25}{52}$; subtracting twice gives $\tfrac{19}{52}$. If the events are mutually exclusive, the overlap is $0$ and there is nothing to subtract.
+[/box]
+
+[box gray: Connections]
+Builds on A2.10.3 Probability Using Permutations and Combinations (events, sample spaces, $P(E) = n(E)/n(S)$) and A1.15.5 (complements). Leads to A2.10.5 Conditional Probability and Independence, where $P(A \text{ and } B)$ gets its own rule, and to A2.10.7 Binomial Distributions, where "at least $k$ successes" is found through the complement.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (mutually exclusive, then overlapping).** One card is drawn from a 52-card deck. Find (i) $P(\text{heart or club})$ and (ii) $P(\text{ace or red card})$.
+- **(i) Can a card be both a heart and a club?** No — the events are mutually exclusive. Add:
+  $$P(\text{heart or club}) = \frac{13}{52} + \frac{13}{52} = \frac{26}{52} = \frac{1}{2}$$
+- **(ii) Can a card be both an ace and red?** Yes — the ace of hearts and the ace of diamonds. Add and subtract the overlap:
+  $$P(\text{ace or red}) = \frac{4}{52} + \frac{26}{52} - \frac{2}{52} = \frac{28}{52} = \frac{7}{13}$$
+- **Check:** count directly. (i) $26$ cards are hearts or clubs ✓. (ii) the $26$ red cards plus the $2$ black aces make $28$ cards ✓
+
+**Example B (a Venn diagram from a survey).** In a class of 30 students, 18 play a sport, 12 are in band, and 7 do both. A student is chosen at random. Find $P(\text{sport or band})$ and $P(\text{neither})$.
+- **Draw the Venn diagram, starting with the overlap:** $7$ in both. Sport only: $18 - 7 = 11$. Band only: $12 - 7 = 5$. Outside both circles: $30 - 11 - 7 - 5 = 7$.
+
+[figure]
+size: small
+labels: off
+polygon U1(-3.2,-2.6) U2(6.4,-2.6) U3(6.4,2.9) U4(-3.2,2.9)
+point A (0,0) [hidden]
+point B (3.2,0) [hidden]
+circle A radius 2 [nocenter, navy]
+circle B radius 2 [nocenter, red]
+text (-0.8, 0) $11$
+text (1.6, 0) $7$
+text (4.0, 0) $5$
+text (5.4, -2.0) $7$
+text (-1.3, 2.45) Sport
+text (4.5, 2.45) Band
+[/figure]
+
+- **Addition rule:** $P(\text{sport or band}) = \dfrac{18}{30} + \dfrac{12}{30} - \dfrac{7}{30} = \dfrac{23}{30}$.
+- **Complement:** "neither" is not-(sport or band): $P(\text{neither}) = 1 - \dfrac{23}{30} = \dfrac{7}{30}$.
+- **Check:** the regions of the diagram add to the class: $11 + 7 + 5 + 7 = 30$ ✓, and the three regions inside the circles hold $23$ students ✓
+
+**Example C ("at least one" through the complement).** Four of 12 raffle tickets are winners. A family holds 3 tickets drawn at random. Find the probability that at least one of their tickets wins.
+- **"At least one winner" is the opposite of "no winners."** The opposite is one case, so count it with combinations (A2.10.3): $n(S) = {}_{12}C_3 = 220$ and $n(\text{no winners}) = {}_8C_3 = 56$.
+- **Complement:**
+  $$P(\text{at least one}) = 1 - P(\text{none}) = 1 - \frac{56}{220} = \frac{164}{220} = \frac{41}{55} \approx 74.5\%$$
+- **Check:** add the three direct cases, 1, 2 or 3 winners: $_4C_1 \cdot {}_8C_2 + {}_4C_2 \cdot {}_8C_1 + {}_4C_3 = 112 + 48 + 4 = 164$ ✓ — the same number, with three times the work.
+
+**Example D (working backward with the addition rule).** For two events, $P(A) = 0.6$, $P(B) = 0.5$ and $P(A \text{ or } B) = 0.8$. Find $P(A \text{ and } B)$, and decide whether $A$ and $B$ are mutually exclusive.
+- **Solve the addition rule for the overlap:** $0.8 = 0.6 + 0.5 - P(A \text{ and } B)$, so $P(A \text{ and } B) = 1.1 - 0.8 = 0.3$.
+- **Decide:** $P(A \text{ and } B) = 0.3 \ne 0$, so both can happen — the events are *not* mutually exclusive. (They could not be: $0.6 + 0.5 = 1.1 > 1$ is impossible for mutually exclusive events.)
+- **Check:** $0.6 + 0.5 - 0.3 = 0.8$ ✓, and $P(\text{neither}) = 1 - 0.8 = 0.2$ lies between 0 and 1 ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding overlapping events without subtracting.** $P(\text{ace or red}) \ne \tfrac{4}{52} + \tfrac{26}{52}$. Ask first whether one outcome can be in both events.
+- **Calling events mutually exclusive because they sound different.** "Even" and "greater than 3" on a die share $4$ and $6$. Mutually exclusive means *no* shared outcome, not merely different descriptions.
+- **Filling a Venn diagram from the outside in.** Start with the overlap ("both"), then subtract it to get the "only" regions; the given $18$ sport players include the $7$ who also do band.
+- **Confusing "neither" with "not both."** Neither is outside both circles ($7$ of $30$ in Example B); not both is everything except the overlap ($23$ of $30$). Likewise the opposite of "at least one" is "none," not "exactly one."
+[/box]
+
+Section 4. **Practice**
+
+Give probabilities as reduced fractions or decimals.
+(a) One die is rolled. Find the probability of a 5 or an even number; say why your rule applies.
+(b) One card is drawn from a 52-card deck. Find the probability that it is a king or a spade.
+(c) $P(A) = 0.45$, $P(B) = 0.30$ and $P(A \text{ and } B) = 0.12$. Find $P(A \text{ or } B)$ and $P(\text{not } A)$.
+(d) $P(C) = 0.35$, $P(D) = 0.40$ and $P(C \text{ or } D) = 0.75$. Are $C$ and $D$ mutually exclusive? Explain.
+(e) Of 40 students, 22 take Spanish, 15 take French and 6 take both. Draw a Venn diagram; find the probability that a random student takes Spanish or French, and the probability of neither.
+(f) Two dice are rolled. Find the probability that the total is 7 or the dice show doubles.
+(g) Two marbles are drawn together from a bag of 3 green and 6 white marbles. Find the probability that at least one is green.
+(h) Of 200 commuters, 120 own a car, 90 own a bike and 50 own both. For a commuter chosen at random, find the probability of owning a car or a bike; neither; exactly one.
+
+Answer Key
+
+4. (a) A 5 is odd, so "5" and "even" are mutually exclusive: $P = \dfrac{1}{6} + \dfrac{3}{6} = \dfrac{4}{6} = \dfrac{2}{3}$. No overlap, so nothing to subtract.
+  (b) The king of spades is in both events: $P = \dfrac{4}{52} + \dfrac{13}{52} - \dfrac{1}{52} = \dfrac{16}{52} = \dfrac{4}{13}$.
+  (c) $P(A \text{ or } B) = 0.45 + 0.30 - 0.12 = 0.63$; $P(\text{not } A) = 1 - 0.45 = 0.55$.
+  (d) $P(C) + P(D) = 0.75 = P(C \text{ or } D)$, so $P(C \text{ and } D) = 0.75 - 0.75 = 0$: they cannot both occur. **Yes**, mutually exclusive.
+  (e) Both: $6$. Spanish only: $22 - 6 = 16$. French only: $15 - 6 = 9$. Neither: $40 - 16 - 6 - 9 = 9$.
+
+[figure]
+size: small
+labels: off
+polygon U1(-3.2,-2.6) U2(6.4,-2.6) U3(6.4,2.9) U4(-3.2,2.9)
+point A (0,0) [hidden]
+point B (3.2,0) [hidden]
+circle A radius 2 [nocenter, navy]
+circle B radius 2 [nocenter, red]
+text (-0.8, 0) $16$
+text (1.6, 0) $6$
+text (4.0, 0) $9$
+text (5.4, -2.0) $9$
+text (-1.1, 2.45) Spanish
+text (4.5, 2.45) French
+[/figure]
+
+  $P(\text{Spanish or French}) = \dfrac{22}{40} + \dfrac{15}{40} - \dfrac{6}{40} = \dfrac{31}{40}$; $P(\text{neither}) = 1 - \dfrac{31}{40} = \dfrac{9}{40}$. Check: $16 + 6 + 9 = 31$ ✓
+  (f) Total 7: $6$ outcomes. Doubles: $6$ outcomes. A double has an even total, so none is a 7 — mutually exclusive: $P = \dfrac{6}{36} + \dfrac{6}{36} = \dfrac{12}{36} = \dfrac{1}{3}$.
+  (g) $n(S) = {}_9C_2 = 36$; no green: $_6C_2 = 15$. $P(\text{at least one green}) = 1 - \dfrac{15}{36} = \dfrac{21}{36} = \dfrac{7}{12}$. Check: $_3C_1 \cdot {}_6C_1 + {}_3C_2 = 18 + 3 = 21$ ✓
+  (h) Car or bike: $\dfrac{120 + 90 - 50}{200} = \dfrac{160}{200} = \dfrac{4}{5}$. Neither: $1 - \dfrac{4}{5} = \dfrac{1}{5}$. Exactly one: car only $120 - 50 = 70$, bike only $90 - 50 = 40$, so $\dfrac{110}{200} = \dfrac{11}{20}$. **Answer:** $\dfrac{4}{5}$, $\dfrac{1}{5}$, $\dfrac{11}{20}$

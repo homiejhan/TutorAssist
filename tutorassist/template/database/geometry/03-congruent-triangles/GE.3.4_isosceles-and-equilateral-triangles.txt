@@ -1,0 +1,218 @@
+GE.3.4 — Isosceles and Equilateral Triangles
+Geometry · Unit 3: Congruent Triangles · Jacobs-Geo Ch. 4 L. 5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.3.4, map: geometry, unit: 3, title: Isosceles and Equilateral Triangles, sources: Jacobs-Geo Ch. 4 L. 5 (pp. 157–160), standards: SAT S17 Lines angles and triangles; TEKS G.6D, prereqs: GE.3.3, next: GE.3.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Jacobs classifies triangles by their sides: a triangle is **scalene** iff it has no equal sides, **isosceles** iff it has *at least* two equal sides, and **equilateral** iff all of its sides are equal. So every equilateral triangle is also isosceles.
+By its angles, a triangle is **obtuse** iff it has an obtuse angle, **right** iff it has a right angle, **acute** iff all of its angles are acute, and **equiangular** iff all of its angles are equal.
+"Isosceles" means "having equal legs": in an isosceles triangle the two equal sides are the **legs**, the third side is the **base**, the angles at the ends of the base are the **base angles**, and the angle between the legs is the **vertex angle**.
+A **corollary** is a theorem that follows easily from another theorem. The **converse** of "if $p$, then $q$" is "if $q$, then $p$."
+[/box]
+
+[box: Key idea]
+Trace an isosceles triangle $BCD$ with $BD = CD$ and turn the tracing over. It fits back on the original with $B$ and $C$ trading places, so the correspondence $BCD \leftrightarrow CBD$ is a congruence — and corresponding parts give $\angle B = \angle C$. \\
+**Theorem 9.** If two sides of a triangle are equal, the angles opposite them are equal. \\
+**Theorem 10** (the converse). If two angles of a triangle are equal, the sides opposite them are equal. \\
+**Corollaries to Theorems 9 and 10.** An equilateral triangle is equiangular. An equiangular triangle is equilateral.
+
+**To use them:**
+(1) Find the pair of equal sides (or angles) — from marks, from "isosceles," or from a given.
+(2) The equal angles are *opposite* the equal sides: across from each leg, at the ends of the base.
+(3) Set the two expressions equal and solve, or cite the theorem as a reason in a proof.
+[/box]
+
+**Proof of Theorem 9** (Jacobs's proof, using the turned-over tracing). Given: in $\triangle BCD$, $BD = CD$. Prove: $\angle C = \angle B$.
+
+[figure]
+size: 1.5in
+title: △BCD
+point B (0, 0)
+point C (5, 0)
+point D (2.5, 4)
+polygon BCD
+side BD [ticks: 1]
+side CD [ticks: 1]
+angle DBC [arcs: 1]
+angle DCB [arcs: 1]
+[/figure]
+
+[figure]
+size: 1.5in
+title: Tracing turned over: △CBD
+point C (0, 0)
+point B (5, 0)
+point D (2.5, 4)
+polygon CBD
+side CD [ticks: 1]
+side BD [ticks: 1]
+angle DCB [arcs: 1]
+angle DBC [arcs: 1]
+[/figure]
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. In $\triangle BCD$, $BD = CD$. | Given. |
+| 2. $\angle D = \angle D$. | Reflexive. |
+| 3. $CD = BD$. | Given. |
+| 4. $\triangle BCD \cong \triangle CBD$. | SAS. |
+| 5. $\angle C = \angle B$. | Corresponding parts of congruent triangles are equal. |
+
+Theorem 10 (left): in $\triangle EFG$, $\angle E = \angle F$, so $GE = GF$. The corollaries (right): three equal sides go with three equal angles.
+
+[figure]
+size: 1.6in
+title: Theorem 10
+point E (0, 0)
+point F (5, 0)
+point G (2.5, 3)
+polygon EFG
+angle GEF [arcs: 1]
+angle GFE [arcs: 1]
+side GE [ticks: 1]
+side GF [ticks: 1]
+[/figure]
+
+[figure]
+size: 1.5in
+title: Corollaries
+triangle XYZ sides 4 4 4
+side XY [ticks: 1]
+side YZ [ticks: 1]
+side ZX [ticks: 1]
+angle X [arcs: 1]
+angle Y [arcs: 1]
+angle Z [arcs: 1]
+[/figure]
+
+[box gray: Connections]
+Builds on GE.3.3 Triangle Congruence Proofs and CPCTC. Leads to GE.3.5 SSS Congruence, GE.4.2 Side and Angle Inequalities in a Triangle (the unequal version: the longer side is opposite the larger angle) and GE.5.4 The Triangle Angle Sum Theorem, which shows each angle of an equilateral triangle is $60°$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (equal sides give equal angles).** In $\triangle PQR$, $PQ = PR$, $\angle Q = (4x + 7)°$ and $\angle R = (6x - 15)°$. Find $x$ and $\angle Q$.
+
+[figure]
+size: 2.3in
+triangle QRP QR=8 angle Q=51 angle R=51
+side PQ [ticks: 1]
+side PR [ticks: 1]
+angle Q $(4x + 7)°$
+angle R $(6x - 15)°$
+[/figure]
+
+- **Which angles are equal?** $\angle Q$ is opposite $PR$ and $\angle R$ is opposite $PQ$. Since $PQ = PR$, Theorem 9 gives $\angle Q = \angle R$.
+- **Solve:** $4x + 7 = 6x - 15$, so $22 = 2x$ and $x = 11$.
+- **Answer:** $\angle Q = 4(11) + 7 = 51°$.
+- **Check:** $\angle R = 6(11) - 15 = 51°$ ✓.
+
+**Example B (equal angles give equal sides).** In $\triangle JKL$, $\angle J = \angle K$, $LJ = 3y - 4$, $LK = y + 10$ and $JK = 2y$. Find $y$ and the perimeter.
+
+[figure]
+size: 1.7in
+triangle JKL JK=14 KL=17 LJ=17
+angle J [arcs: 1]
+angle K [arcs: 1]
+side LJ $3y - 4$
+side KL $y + 10$
+side JK $2y$
+[/figure]
+
+- **Which sides are equal?** $\angle J$ is opposite $LK$ and $\angle K$ is opposite $LJ$. By Theorem 10, $LJ = LK$.
+- **Solve:** $3y - 4 = y + 10$, so $2y = 14$ and $y = 7$.
+- **Sides:** $LJ = 17$, $LK = 17$, $JK = 14$. **Answer:** perimeter $= 17 + 17 + 14 = 48$.
+- **Check:** $3(7) - 4 = 17$ and $7 + 10 = 17$ ✓.
+
+**Example C (Theorem 9 as a reason in a proof).** Given: $AB = AC$; $D$ and $E$ are on $BC$ with $BD = CE$. Prove: $AD = AE$.
+
+[figure]
+size: 1.9in
+point A (4, 5)
+point B (0, 0)
+point C (8, 0)
+point D (2.5, 0)
+point E (5.5, 0)
+polygon ABC
+segment A D
+segment A E
+side AB [ticks: 1]
+side AC [ticks: 1]
+side BD [ticks: 2]
+side EC [ticks: 2]
+[/figure]
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $AB = AC$. | Given. |
+| 2. $\angle B = \angle C$. | If two sides of a triangle are equal, the angles opposite them are equal. |
+| 3. $BD = CE$. | Given. |
+| 4. $\triangle ABD \cong \triangle ACE$. | SAS. |
+| 5. $AD = AE$. | Corresponding parts of congruent triangles are equal. |
+
+- **Check:** in $\triangle ABD$ the angle $B$ is between $AB$ and $BD$; in $\triangle ACE$ the angle $C$ is between $AC$ and $CE$ — included, so SAS applies ✓.
+
+**Example D (a linear pair, then Theorem 9).** In $\triangle ABC$, $AB = AC$. Point $D$ is on ray $CB$ beyond $B$, and $\angle ABD = 115°$. Find $\angle ACB$.
+- **Linear pair:** $\angle ABD$ and $\angle ABC$ form a linear pair, so they are supplementary: $\angle ABC = 180° - 115° = 65°$.
+- **Theorem 9:** $AB = AC$, so the angles opposite them are equal: $\angle ACB = \angle ABC = 65°$.
+- **Check:** $65° + 115° = 180°$ ✓, and $\angle ACB$ is opposite $AB$, $\angle ABC$ opposite $AC$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Picking the wrong pair of angles.** If $AB = AC$, the equal angles are $\angle C$ (opposite $AB$) and $\angle B$ (opposite $AC$) — never $\angle A$, which is between the equal sides.
+- **Running a theorem backwards.** Equal sides $\Rightarrow$ equal angles is Theorem 9; equal angles $\Rightarrow$ equal sides is Theorem 10. Cite the one whose *if* part you actually have.
+- **Trusting the picture.** A triangle that looks isosceles is not, until equal sides or equal angles are given or proved.
+- **Thinking equilateral triangles are not isosceles.** Jacobs's definition says *at least* two equal sides, so an equilateral triangle is isosceles in three ways.
+[/box]
+
+Section 4. **Practice**
+
+Solve or prove. Give the theorem that justifies each key step.
+(a) In $\triangle ABC$, $AB = AC$, $\angle B = (5x - 12)°$ and $\angle C = (3x + 20)°$. Find $x$ and $\angle B$.
+(b) In $\triangle DEF$, $\angle D = \angle F$, $ED = 4n + 1$ and $EF = 6n - 9$. Find $n$ and $ED$.
+(c) $\triangle MNO$ is equilateral with $MN = 3k - 2$ and $NO = k + 8$. Find $k$ and the perimeter. What must be true of its angles?
+(d) An equiangular triangle has sides $2p + 1$, $4p - 5$ and $q + 2$. Find $p$ and $q$.
+(e) In the figure, $RS = RT$, $U$ is on ray $ST$ beyond $T$, and $\angle RTU = 128°$. Find $\angle RST$.
+[space 0.05in]
+[figure]
+size: 2.2in
+point S (0, 0)
+point T (5, 0)
+point R (2.5, 3.2)
+point U (7.5, 0)
+polygon STR
+segment T U
+side RS [ticks: 1]
+side RT [ticks: 1]
+angle RTU 128°
+angle RST $x$
+[/figure]
+(f) Which of these can exist? (1) an isosceles right triangle (2) a scalene triangle with two equal angles (3) an equilateral triangle that is not isosceles (4) an isosceles triangle that is not equiangular
+(g) Given: $PQ = PR$ and $S$ is the midpoint of $QR$. Prove: $\angle QPS = \angle RPS$.
+[space 0.05in]
+[figure]
+size: 1.5in
+point P (3, 5)
+point Q (0, 0)
+point R (6, 0)
+point S (3, 0)
+polygon PQR
+segment P S
+side PQ [ticks: 1]
+side PR [ticks: 1]
+[/figure]
+(h) The two rafters of a gable roof are equal in length. The angle between the left rafter and the ceiling joist is $34°$. A carpenter says the right rafter must make a $34°$ angle with the joist too. Which theorem backs her up? On an old barn, both rafters make $41°$ angles with the joist. Must its rafters be equal? Which theorem says so?
+
+Answer Key
+
+4. (a) $AB = AC$, so $\angle C = \angle B$ (Theorem 9): $5x - 12 = 3x + 20$, $2x = 32$, $x = 16$. **Answer:** $x = 16$, $\angle B = 5(16) - 12 = 68°$. Check: $3(16) + 20 = 68$ ✓.
+  (b) $\angle D = \angle F$, so the sides opposite them are equal (Theorem 10): $EF = ED$. $6n - 9 = 4n + 1$, $n = 5$. **Answer:** $n = 5$, $ED = 21$. Check: $6(5) - 9 = 21$ ✓.
+  (c) All sides are equal (definition of equilateral): $3k - 2 = k + 8$, $k = 5$, each side $13$. **Answer:** $k = 5$, perimeter $39$; the angles are all equal (corollary: an equilateral triangle is equiangular).
+  (d) Equiangular, so equilateral (corollary): $2p + 1 = 4p - 5$ gives $p = 3$ and side $7$; $q + 2 = 7$ gives $q = 5$. **Answer:** $p = 3$, $q = 5$.
+  (e) $\angle RTS$ and $\angle RTU$ form a linear pair: $\angle RTS = 180° - 128° = 52°$. $RS = RT$, so $\angle RTS = \angle RST$ (Theorem 9; $\angle RTS$ is opposite $RS$, $\angle RST$ is opposite $RT$). **Answer:** $\angle RST = 52°$.
+  (f) (1) Yes — two equal legs meeting at a right angle. (2) No — two equal angles force the sides opposite them to be equal (Theorem 10), so it is not scalene. (3) No — three equal sides include "at least two." (4) Yes — for example, sides $5$, $5$, $6$: the base angles are equal but the vertex angle is different. **Answer:** (1) and (4).
+  (g) 1. $PQ = PR$ (Given). 2. $\angle Q = \angle R$ (If two sides of a triangle are equal, the angles opposite them are equal). 3. $QS = RS$ (The midpoint of a line segment divides it into two equal segments). 4. $\triangle PQS \cong \triangle PRS$ (SAS). 5. $\angle QPS = \angle RPS$ (Corresponding parts of congruent triangles are equal).
+  (h) Equal rafters are two equal sides; the joist angles are opposite them, so they are equal: Theorem 9. For the barn, two equal angles mean the sides opposite them — the rafters — are equal: **yes, by Theorem 10.**

@@ -90,8 +90,8 @@ plain text:
    geometry (a side labeled 5 should be 5 long in the construction) — build
    shapes from the same measurements the problem states, or use `measure`
    to have the figure print the computed value.
-5. Only when a source has `[figure]`, `[graph3d]` or `[solid]` blocks, the build report
-   also lists preview images of the pages. Read those to check that labels are legible,
+5. Only when a source has `[figure]`, `[diagram]`, `[graph3d]` or `[solid]` blocks, the
+   build report also lists preview images of the pages. Read those to check that labels are legible,
    nothing collides, and a 3-D picture shows what the problem describes.
 
 """
@@ -99,7 +99,11 @@ plain text:
 SKILL_3D_SECTION = """## Areas, volumes and 3-D graphs (TutorAssist)
 
 The app also draws Calculus regions and solids and 3-D graphs. **Read `graphs_3d.md`
-in this folder before writing any of them**; it has every option.
+in this folder before writing any of them**; it has every option. (Lessons in `database/`
+write some of these another way, such as `surface z = ...`, `revolve y = ... from 0 to 4
+about x-axis` or `cross sections square on region between ...` in a `[graph3d]`. Those
+still draw, but use the forms below in what you write. A `[solid]` with no `region` line is
+a geometry solid, described above.)
 
 - **Region R** (area problems): inside a `[graph]`, `region under y = sqrt(x) for
   0 <= x <= 4 [label: $R$]` or `region between y = x and y = x^2 for 0 <= x <= 1`
@@ -147,15 +151,15 @@ NEW_PROBLEM_BLOCK = r"""        inner = "\\setlength{\\parskip}{\\wsparskip}\n" 
                 "\\else\n\\noindent\\usebox\\wsprobbox\n\\fi" + workspace + tail)
 """
 
-# 3-D graphs, see-through solids and Calculus volumes live in the app's own
-# tutorassist/studio/figures3d.py (not part of the skill). These hooks wire it in:
-# [graph3d] / [3d] and [solid] blocks, plus `region` and `slice` items in a 2-D [graph].
+# See-through solids, Calculus volumes and the app's 3-D graphs live in its own
+# tutorassist/studio/figures3d.py (not part of the skill). The skill's generator has its own
+# [solid] (geometry solids and nets) and [graph3d] blocks, which the lesson database uses.
+# Both notations work: figures3d.claims() says who draws a block. These hooks wire it in,
+# plus the `region` and `slice` items of a 2-D [graph].
 X3D_HOOK = r'''TABLE_ROW_RE = re.compile(r"^\s*\|")
 
-# TutorAssist: [graph3d] / [3d] (3-D graphs and shapes) and [solid] (Calculus volumes),
-# and the `region` / `slice` items of a [graph], are drawn by figures3d.py next to this file.
-X3D_OPEN_RE = re.compile(r"^\s*\[\s*(graph\s*3d|3d|solid)\s*\]\s*$", re.IGNORECASE)
-X3D_CLOSE_RE = re.compile(r"^\s*\[/\s*(graph\s*3d|3d|solid)\s*\]\s*$", re.IGNORECASE)
+# TutorAssist: figures3d.py, next to this file, draws Calculus volumes ([solid] with a
+# `region`), its own [graph3d] / [3d] notation, and the `region` / `slice` items of a [graph].
 _X3D_REGION_RE = re.compile(r"^\s*(region|slice|strip)\b", re.IGNORECASE)
 _X3D_MOD = None
 
@@ -176,39 +180,24 @@ GENERATOR_PATCHES: list[tuple[str, str]] = [
     (OLD_PROBLEM_BLOCK, NEW_PROBLEM_BLOCK),
     ("\\usepackage{needspace}\n", "\\usepackage{needspace}\n\\newbox\\wsprobbox\n"),
     ('TABLE_ROW_RE = re.compile(r"^\\s*\\|")\n', X3D_HOOK),
-    # parse_worksheet: a 3-D block's lines stay verbatim inside the current problem
-    ("            elif FIGURE_OPEN_RE.match(raw):\n                in_block = FIGURE_CLOSE_RE\n",
-     "            elif FIGURE_OPEN_RE.match(raw):\n                in_block = FIGURE_CLOSE_RE\n"
-     "            elif X3D_OPEN_RE.match(raw):\n                in_block = X3D_CLOSE_RE\n"),
-    # render_body: collect 3-D blocks like [graph] / [figure] (consecutive ones sit side by side)
-    ('        if GRAPH_OPEN_RE.match(ln) or FIGURE_OPEN_RE.match(ln):\n'
-     '            kind = "graph" if GRAPH_OPEN_RE.match(ln) else "figure"\n'
-     '            close_re = GRAPH_CLOSE_RE if kind == "graph" else FIGURE_CLOSE_RE\n',
-     '        if GRAPH_OPEN_RE.match(ln) or FIGURE_OPEN_RE.match(ln) or X3D_OPEN_RE.match(ln):\n'
-     '            if X3D_OPEN_RE.match(ln):\n'
-     '                kind = "solid" if X3D_OPEN_RE.match(ln).group(1).lower() == "solid" else "graph3d"\n'
-     '                close_re = X3D_CLOSE_RE\n'
-     '            else:\n'
-     '                kind = "graph" if GRAPH_OPEN_RE.match(ln) else "figure"\n'
-     '                close_re = GRAPH_CLOSE_RE if kind == "graph" else FIGURE_CLOSE_RE\n'),
-    ('        if GRAPH_CLOSE_RE.match(ln) or FIGURE_CLOSE_RE.match(ln):\n',
-     '        if X3D_CLOSE_RE.match(ln):\n'
-     '            raise WorksheetError(f"found {ln.strip()} without a matching opening tag above it")\n'
-     '        if GRAPH_CLOSE_RE.match(ln) or FIGURE_CLOSE_RE.match(ln):\n'),
-    ('    pics = [r"\\wsfit{" + (render_figure(b) if kind == "figure" else render_graph(b)) + "}"\n'
-     '            for kind, b in graphs]\n',
-     '    pics = [r"\\wsfit{" + (render_figure(b) if kind == "figure" else render_graph(b) if kind == "graph"\n'
-     '                          else _x3d().render_block(kind, b)) + "}"\n'
-     '            for kind, b in graphs]\n'),
-    ('    return any(GRAPH_OPEN_RE.match(ln) or FIGURE_OPEN_RE.match(ln) or TABLE_ROW_RE.match(ln)\n',
-     '    return any(GRAPH_OPEN_RE.match(ln) or FIGURE_OPEN_RE.match(ln) or TABLE_ROW_RE.match(ln)\n'
-     '               or X3D_OPEN_RE.match(ln)\n'),
+    # [3d] is short for [graph3d]
+    ('GRAPH3D_OPEN_RE = re.compile(r"^\\s*\\[graph3d\\]\\s*$", re.IGNORECASE)\n'
+     'GRAPH3D_CLOSE_RE = re.compile(r"^\\s*\\[/graph3d\\]\\s*$", re.IGNORECASE)\n',
+     'GRAPH3D_OPEN_RE = re.compile(r"^\\s*\\[\\s*(?:graph\\s*)?3d\\s*\\]\\s*$", re.IGNORECASE)\n'
+     'GRAPH3D_CLOSE_RE = re.compile(r"^\\s*\\[/\\s*(?:graph\\s*)?3d\\s*\\]\\s*$", re.IGNORECASE)\n'),
+    # render_graph_row: a [solid] / [graph3d] block goes to whichever module reads its notation
+    ('    pics = [r"\\wsfit{" + (r"\\wsform{" + render_picture(kind, b) + "}" if kind == "graph3d"\n'
+     '                           else render_picture(kind, b)) + "}" for kind, b in graphs]\n',
+     '    pics = [r"\\wsfit{" + (_x3d().render_block(kind, b)\n'
+     '                           if kind in ("solid", "graph3d") and _x3d().claims(kind, b)\n'
+     '                           else r"\\wsform{" + render_picture(kind, b) + "}" if kind == "graph3d"\n'
+     '                           else render_picture(kind, b)) + "}" for kind, b in graphs]\n'),
     # parse_graph: `region between ... for ...` and `slice at x = c`
-    ('            body, opts = _split_opts(line)\n            item = {"opts": opts, "src": line}\n',
+    ('            nm = _GNEW_RE.match(line)\n            if nm:\n',
      '            if _X3D_REGION_RE.match(line):\n'
      '                g["items"].append(_x3d().parse_graph_item(line, g["items"]))\n'
      '                continue\n'
-     '            body, opts = _split_opts(line)\n            item = {"opts": opts, "src": line}\n'),
+     '            nm = _GNEW_RE.match(line)\n            if nm:\n'),
     # render_graph: a slice takes its region's color instead of the next one in the cycle
     ('        if kind in ("point", "open point", "points", "text"):\n            color = o.get("color", "black")\n',
      '        if kind in ("point", "open point", "points", "text", "slice"):\n            color = o.get("color", "black")\n'),
@@ -250,8 +239,6 @@ PATCHES: dict[str, list[tuple[str, str, str]]] = {
          "  a starred problem, currency, and an answer key) — run it once to sanity\n"
          "  check the toolchain: `python3 worksheet_gen.py example_input.txt -o example`.",
          "  a starred problem, currency, and an answer key)."),
-        ("SKILL.md", "## Compact layouts (`[grid N]` and `[columns N]`)",
-         SKILL_3D_SECTION + "## Compact layouts (`[grid N]` and `[columns N]`)"),
         ("SKILL.md",
          "  answer key. Read it before writing a worksheet with figures or compact\n  layouts.\n",
          "  answer key. Read it before writing a worksheet with figures or compact\n  layouts.\n"
@@ -273,6 +260,8 @@ PATCHES: dict[str, list[tuple[str, str, str]]] = {
 # Whole sections replaced by regex: (skill, file, pattern, replacement).
 SECTION_PATCHES = [
     ("worksheet-studio-pdf", "SKILL.md", r"## Workflow\n.*?(?=## Format spec)", APP_WORKFLOW),
+    # the skill's own [graph3d] notation is for the lessons; the agent writes the app's
+    ("worksheet-studio-pdf", "SKILL.md", r"## 3-D graphs \(`\[graph3d\].*?(?=## Compact layouts)", SKILL_3D_SECTION),
     ("worksheet-studio-pdf", "SKILL.md",
      r"- `worksheet_gen\.py` — the parser.*?(?=- `example_input\.txt`)",
      "- The generator is built into TutorAssist; there is no script in this folder.\n"

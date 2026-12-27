@@ -1,0 +1,157 @@
+A1.13.4 — Linear, Quadratic, and Exponential Models
+Algebra I · Unit 13: Exponential Functions · Holt-A1 §9-4 · Holt-A1 Ch. 9 Extension
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.13.4, map: algebra-1, unit: 13, title: Linear Quadratic and Exponential Models, sources: Holt-A1 §9-4 (pp. 649–655); Holt-A1 Ch. 9 Extension Patterns and Recursion (pp. 644–645), standards: SAT S12 Two-variable data: models and scatterplots; TEKS A.9C; TEKS A.9E, prereqs: A1.13.3; A1.11.1; A1.5.8, next: A1.13.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **model** is a function chosen to describe a set of data so you can make a **prediction** — an estimate of a value you did not measure. The three kinds in this lesson are a **linear** function $y = mx + b$ (graph: a line), a **quadratic** function $y = ax^2 + bx + c$ (graph: a parabola) and an **exponential** function $y = ab^x$ (graph: a curve that keeps steepening or keeps flattening). The **first differences** of a data set are the changes in $y$ between consecutive points; the **second differences** are the changes in the first differences; the **ratios** are each $y$-value divided by the one before it. A **constant** difference or ratio is one that is the same between every pair of consecutive points.
+[/box]
+
+[box: Key idea]
+When the $x$-values change by a constant amount, each kind of function leaves its own fingerprint in the $y$-values: a line rises by the same *amount* each step, a parabola's steps change by the same amount, and an exponential curve multiplies by the same *factor*. Two ways to find the fingerprint:
+(1) **Graph the data.** Plot the points and connect them. Points on a line are linear; a U-shaped curve with a turning point is quadratic; a curve that only rises faster and faster (or only flattens toward the $x$-axis) is exponential.
+(2) **Look for a pattern.** First check that the independent variable changes by a constant amount. Then: **linear** functions have constant first differences; **quadratic** functions have constant second differences; **exponential** functions have a constant ratio.
+Then **write the function** from its general form:
+(3) Linear: $m$ is the first difference per unit of $x$; $b$ is the value at $x = 0$ (or substitute one point and solve for $b$).
+(4) Exponential: $b$ is the constant ratio; substitute a point — easiest is one with $x = 0$, since $b^0 = 1$ — into $y = ab^x$ and solve for $a$.
+(5) Quadratic: when the data are symmetric about $x = 0$, the vertex is $(0, c)$, so $y = ax^2 + c$; substitute another point to find $a$.
+(6) **Look back:** check that every other ordered pair satisfies the function, then substitute the new $x$-value to predict. Mind the units — if $x$ is months and the question asks about a year, substitute $12$, not $1$.
+[/box]
+
+[box gold: Check the $x$-spacing first]
+Differences and ratios mean nothing unless the $x$-values are evenly spaced. $\{(0, 1), (1, 2), (3, 8)\}$ has ratios $2$ and $4$, yet it is exponential ($y = 2^x$) — the last step in $x$ is $2$, not $1$. Rewrite or re-space the table before deciding.
+[/box]
+
+[box gray: Connections]
+Builds on A1.13.3 Exponential Growth and Decay (a constant percent change is a constant ratio), A1.11.1 Identifying Quadratic Functions (constant second differences) and A1.5.8 Line of Best Fit (a linear model for data). Leads to A1.13.5 Comparing Functions, which compares these models by their rates of change, and to regression on a calculator in Algebra II when the data are not exact.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (graphing data to choose a model).** Graph each data set. Which kind of model best describes the data?
+- **Set 1:** $\{(0, 2), (1, 5), (2, 8), (3, 11)\}$ $\;$ **Set 2:** $\{(-2, 9), (-1, 3), (0, 1), (1, 3), (2, 9)\}$ $\;$ **Set 3:** $\{(0, 1), (1, 2), (2, 4), (3, 8)\}$
+- **Plot the points and connect them:**
+
+[graph]
+size: small
+title: Set 1
+x: 0 to 4
+y: 0 to 12
+ystep: 2
+points (0, 2) (1, 5) (2, 8) (3, 11)
+y = 3x + 2 for 0 <= x <= 3
+[/graph]
+
+[graph]
+size: small
+title: Set 2
+x: -3 to 3
+y: 0 to 10
+ystep: 2
+points (-2, 9) (-1, 3) (0, 1) (1, 3) (2, 9)
+y = 2x^2 + 1 for -2 <= x <= 2
+[/graph]
+
+[graph]
+size: small
+title: Set 3
+x: 0 to 4
+y: 0 to 9
+ystep: 1
+points (0, 1) (1, 2) (2, 4) (3, 8)
+y = 2^x for 0 <= x <= 3
+[/graph]
+
+- **Read the shapes:** Set 1 lies on a line — **linear**. Set 2 is U-shaped with a turning point at $(0, 1)$ — **quadratic**. Set 3 curves upward more and more steeply — **exponential**.
+- **Check with patterns:** Set 1 has first differences $3, 3, 3$ ✓. Set 2 has first differences $-6, -2, 2, 6$ and second differences $4, 4, 4$ ✓. Set 3 has ratios $2, 2, 2$ ✓.
+
+**Example B (using patterns to choose a model).** Look for a pattern in each data set to determine which kind of model best describes it.
+
+| Hours ($x$) | $0$ | $1$ | $2$ | $3$ |
+| Cost (\$) | $5$ | $8$ | $11$ | $14$ |
+
+- **$x$ changes by $+1$ each time. First differences:** $8 - 5 = 3$, $11 - 8 = 3$, $14 - 11 = 3$ — constant. The data appear to be **linear**.
+
+| Seconds ($x$) | $0$ | $2$ | $4$ | $6$ |
+| Distance (ft) | $1$ | $5$ | $17$ | $37$ |
+
+- **$x$ changes by $+2$ each time. First differences:** $4, 12, 20$ — not constant. **Second differences:** $12 - 4 = 8$, $20 - 12 = 8$ — constant. The data appear to be **quadratic**.
+
+| Days ($x$) | $0$ | $1$ | $2$ | $3$ |
+| Grams | $640$ | $160$ | $40$ | $10$ |
+
+- **$x$ changes by $+1$ each time. First differences** $-480, -120, -30$ and **second differences** $360, 90$ are not constant. **Ratios:** $\dfrac{160}{640} = \dfrac{40}{160} = \dfrac{10}{40} = \dfrac{1}{4}$ — constant. The data appear to be **exponential**.
+- **Check:** write each model and test a point. Linear: $y = 3x + 5$ gives $3(3) + 5 = 14$ ✓. Quadratic: $y = x^2 + 1$ gives $6^2 + 1 = 37$ ✓. Exponential: $y = 640\left(\tfrac{1}{4}\right)^x$ gives $640 \cdot \tfrac{1}{64} = 10$ at $x = 3$ ✓.
+
+**Example C (write a model and predict).** The table shows the number of bees in a new hive. Describe how the population is changing, write a function that models the data, and predict the population after one year.
+
+| Time (months) | $0$ | $1$ | $2$ | $3$ |
+| Bees | $1500$ | $1800$ | $2160$ | $2592$ |
+
+- **Step 1 — describe:** $x$ changes by $+1$; the ratios are $\dfrac{1800}{1500} = 1.2$, $\dfrac{2160}{1800} = 1.2$, $\dfrac{2592}{2160} = 1.2$. Each month the population is multiplied by $1.2$ — it grows by $20\%$ per month.
+- **Step 2 — write the function:** a constant ratio means exponential, $y = ab^x$ with $b = 1.2$. Substitute $(0, 1500)$: $1500 = a(1.2)^0 = a$. So $y = 1500(1.2)^x$.
+- **Step 3 — predict:** one year is $12$ months, so substitute $x = 12$: $y = 1500(1.2)^{12} \approx 1500(8.9161) \approx 13{,}374$ bees.
+- **Check (look back):** every other pair must satisfy the function: $1500(1.2)^1 = 1800$ ✓, $1500(1.2)^2 = 2160$ ✓, $1500(1.2)^3 = 2592$ ✓.
+
+**Example D (writing a quadratic model).** Write a function that models $\{(-2, 10), (-1, 4), (0, 2), (1, 4), (2, 10)\}$.
+- **Pattern:** first differences $-6, -2, 2, 6$; second differences $4, 4, 4$ — constant, so the model is quadratic.
+- **Use the symmetry:** the $y$-values match on either side of $x = 0$, so the vertex is $(0, 2)$ and the function has the form $y = ax^2 + 2$.
+- **Find $a$:** substitute $(1, 4)$: $4 = a(1)^2 + 2$, so $a = 2$. The model is $y = 2x^2 + 2$.
+- **Check:** $(2, 10)$: $2(4) + 2 = 10$ ✓; $(-1, 4)$: $2(1) + 2 = 4$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Judging from first differences alone.** First differences of $4, 12, 20$ are not constant, but that does not rule out quadratic — take the *second* differences before checking ratios. Holt's Error Analysis: a student saw constant second differences and called the data quadratic even though the $x$-values were not evenly spaced.
+- **Confusing quadratic and exponential growth.** Both curve upward. Quadratic data turn around (or would, if extended) and have constant second differences; exponential data never turn and have a constant ratio. When in doubt, compute both.
+- **Writing the model from one point.** $b$ comes from the *ratio*, $m$ from the *difference* — a single point only gives $a$ or $b$. Then look back: every point in the table must satisfy the function.
+- **Substituting the wrong units.** If $x$ counts months, "after one year" means $x = 12$. Read what $x$ stands for before predicting.
+- **Treating a prediction as certain.** A model extended past the data is an estimate; a bee colony's growth will not stay at $20\%$ forever.
+[/box]
+
+Section 4. **Practice**
+
+Show the differences or ratios you used in every part.
+(a) Graph the data set $\{(0, 1), (1, 3), (2, 9), (3, 27)\}$. Which kind of model best describes it?
+(b) Look for a pattern in $\{(-2, 7), (-1, 4), (0, 1), (1, -2), (2, -5)\}$ to determine which kind of model best describes the data.
+(c) Look for a pattern in $\{(-2, 13), (-1, 7), (0, 5), (1, 7), (2, 13)\}$ to determine which kind of model best describes the data.
+(d) Look for a pattern in $\{(0, 0.5), (1, 2), (2, 8), (3, 32)\}$ to determine which kind of model best describes the data.
+(e) Write a function to model the data.
+
+| $x$ | $0$ | $1$ | $2$ | $3$ |
+| $y$ | $12$ | $18$ | $27$ | $40.5$ |
+
+(f) The table shows the total cost of tomatoes. Write a function that models the data and predict the cost of $7$ pounds.
+
+| Amount (lb) | $1$ | $2$ | $3$ | $4$ |
+| Cost (\$) | $2.25$ | $4.50$ | $6.75$ | $9.00$ |
+
+(g) The table shows weekly visitors to a new website. Describe how the number is changing, write a function that models the data, and predict the number of visitors in week $8$.
+
+| Week | $0$ | $1$ | $2$ | $3$ |
+| Visitors | $400$ | $600$ | $900$ | $1350$ |
+
+(h) Tell which kind of model — linear, quadratic or exponential — best describes each situation. (i) A town gains $150$ residents every year. (ii) A savings balance grows by $3\%$ every year. (iii) The height of a thrown ball is recorded every half second as $6, 14, 18, 18, 14, 6$ feet.
+
+Answer Key
+
+4. (a) The points rise more and more steeply with no turning point — **exponential** (ratios $3, 3, 3$; the model is $y = 3^x$).
+
+[graph]
+size: small
+x: 0 to 4
+y: 0 to 30
+ystep: 5
+points (0, 1) (1, 3) (2, 9) (3, 27)
+y = 3^x for 0 <= x <= 3
+[/graph]
+
+  (b) $x$ changes by $+1$. First differences: $4 - 7 = -3$, $1 - 4 = -3$, $-2 - 1 = -3$, $-5 - (-2) = -3$ — constant. **Linear** ($y = -3x + 1$).
+  (c) $x$ changes by $+1$. First differences $-6, -2, 2, 6$; second differences $4, 4, 4$ — constant. **Quadratic** ($y = 2x^2 + 5$: check $2(4) + 5 = 13$ ✓).
+  (d) $x$ changes by $+1$. First differences $1.5, 6, 24$ and second differences $4.5, 18$ are not constant. Ratios $\dfrac{2}{0.5} = \dfrac{8}{2} = \dfrac{32}{8} = 4$ — constant. **Exponential** ($y = 0.5(4)^x$).
+  (e) Ratios $\dfrac{18}{12} = \dfrac{27}{18} = \dfrac{40.5}{27} = 1.5$, so exponential with $b = 1.5$. From $(0, 12)$: $a = 12$. **Answer:** $y = 12(1.5)^x$. Check: $12(1.5)^3 = 12(3.375) = 40.5$ ✓.
+  (f) First differences $2.25, 2.25, 2.25$ — linear with $m = 2.25$. From $(1, 2.25)$: $2.25 = 2.25(1) + b$, so $b = 0$. **Answer:** $y = 2.25x$; for $7$ lb, $y = 2.25(7) = 15.75$, so \$15.75. Check: $2.25(4) = 9.00$ ✓.
+  (g) Ratios $\dfrac{600}{400} = \dfrac{900}{600} = \dfrac{1350}{900} = 1.5$: the number of visitors is multiplied by $1.5$ each week (a $50\%$ weekly increase). Exponential with $b = 1.5$ and, from $(0, 400)$, $a = 400$: $y = 400(1.5)^x$. Week 8: $y = 400(1.5)^8 = 400(25.62890625) = 10{,}251.5625$. **Answer:** about $10{,}252$ visitors. Check: $400(1.5)^3 = 1350$ ✓.
+  (h) (i) The same amount is added each year — **linear**. (ii) The same factor, $1.03$, multiplies each year — **exponential**. (iii) First differences $8, 4, 0, -4, -8$; second differences $-4, -4, -4, -4$ — constant, and the heights rise then fall — **quadratic**.

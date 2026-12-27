@@ -1,0 +1,137 @@
+GE.1.4 — The Distance Formula
+Geometry · Unit 1: Foundations of Geometry · Jacobs-Geo Ch. 4 L. 1 · Blakely-ACA §12.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.1.4, map: geometry, unit: 1, title: The Distance Formula, sources: Jacobs-Geo Ch. 4 L. 1 (pp. 132–134); Blakely-ACA §12.1 (The Distance Formula), standards: SAT S18 Right triangles and trigonometry; TEKS G.2B, prereqs: GE.1.3; PA.14.1, next: GE.1.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In a **right triangle** the side opposite the right angle is the **hypotenuse** and the other two sides are the **legs**.
+**The Pythagorean Theorem** (Jacobs's wording): the square of the hypotenuse of a right triangle is equal to the sum of the squares of the other two sides. With legs $a$, $b$ and hypotenuse $c$: $\;a^2 + b^2 = c^2$.
+For two points in the coordinate plane, the **horizontal change** is the difference of their $x$-coordinates and the **vertical change** is the difference of their $y$-coordinates.
+The **perimeter** of a polygon is the sum of the lengths of its sides.
+A square root is in **simplest radical form** when no perfect-square factor is left under the root sign: $\sqrt{72} = \sqrt{36 \cdot 2} = 6\sqrt{2}$.
+[/box]
+
+[box: Key idea]
+On one line, the Ruler Postulate gives distance as a difference of coordinates. Two points in the plane are usually *not* on a horizontal or vertical line, so draw a horizontal leg and a vertical leg to make a right triangle. The segment between the points is the hypotenuse, and the Pythagorean Theorem finds its length.
+**The Distance Formula.** The distance between the points $P_1(x_1, y_1)$ and $P_2(x_2, y_2)$ is
+$$d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$
+(1) Find the horizontal change $x_2 - x_1$ and the vertical change $y_2 - y_1$.
+(2) Square each change. (Squaring makes a negative change positive, so the order of the points does not matter.)
+(3) Add the squares and take the square root.
+(4) Simplify the radical; give a decimal only if the problem asks for one.
+For a horizontal or vertical segment, one change is $0$ and the formula reduces to the Ruler Postulate's difference.
+[/box]
+
+[figure]
+size: small
+title: Pythagorean Theorem
+right triangle ABC legs 4 3
+right angle ABC
+side AB $a$
+side BC $b$
+side AC $c$
+[/figure]
+
+[graph]
+x: 0 to 8
+y: 0 to 6
+size: small
+title: The Distance Formula
+segment P1(1, 1) to P2(7, 5)
+segment (1, 1) to (7, 1) [dashed, gray]
+segment (7, 1) to (7, 5) [dashed, gray]
+text (4, 0.45) $x_2 - x_1$
+text (7.3, 3) $y_2 - y_1$
+[/graph]
+
+Left: $a^2 + b^2 = c^2$. Right: the legs are the horizontal and vertical changes, so the hypotenuse $P_1P_2$ is the distance.
+
+[box gold: Square the changes before you add them]
+$\sqrt{6^2 + 8^2} = \sqrt{100} = 10$, but $6 + 8 = 14$. The square root of a sum is *not* the sum of the square roots.
+[/box]
+
+[box gray: Connections]
+Builds on GE.1.3 Midpoints and Segment Bisectors (coordinates of points) and PA.14.1 The Pythagorean Theorem.
+Leads to GE.1.5 Measuring and Classifying Angles, GE.6.7 Coordinate Proofs (classifying figures by side lengths), and circles in the coordinate plane, whose equation comes straight from this formula.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (seeing the right triangle).** Find the distance between $A(1, 2)$ and $B(7, 10)$.
+
+[graph]
+x: -1 to 9
+y: -1 to 11
+size: small
+segment A(1, 2) to B(7, 10)
+segment (1, 2) to (7, 2) [dashed, gray]
+segment (7, 2) to (7, 10) [dashed, gray]
+text (4, 1.2) $6$
+text (7.7, 6) $8$
+[/graph]
+
+- **Changes:** horizontal $7 - 1 = 6$; vertical $10 - 2 = 8$. These are the legs.
+- **Distance Formula:**
+  $$AB = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = 10$$
+- **Check:** $6$, $8$, $10$ is $2$ times the right-triangle triple $3$, $4$, $5$ ✓.
+
+**Example B (negative changes, irrational answer).** Find the distance between $P(-3, 5)$ and $Q(2, -1)$.
+- **Changes:** $x$: $2 - (-3) = 5$; $\;y$: $-1 - 5 = -6$.
+- **Distance Formula:**
+  $$PQ = \sqrt{5^2 + (-6)^2} = \sqrt{25 + 36} = \sqrt{61} \approx 7.81$$
+- **Check (reverse the order):** $\sqrt{(-3 - 2)^2 + (5 - (-1))^2} = \sqrt{25 + 36} = \sqrt{61}$ ✓. $61$ has no perfect-square factor, so $\sqrt{61}$ is simplest form.
+
+**Example C (perimeter in the plane).** Find the perimeter of $\triangle JKL$ with $J(-2, -1)$, $K(4, -1)$ and $L(1, 3)$.
+
+[graph]
+x: -3 to 5
+y: -2 to 4
+size: small
+polygon J(-2, -1) K(4, -1) L(1, 3)
+[/graph]
+
+- **$JK$ is horizontal:** $JK = |4 - (-2)| = 6$.
+- **$KL$:** $\sqrt{(1 - 4)^2 + (3 - (-1))^2} = \sqrt{9 + 16} = 5$.
+- **$LJ$:** $\sqrt{(-2 - 1)^2 + (-1 - 3)^2} = \sqrt{9 + 16} = 5$.
+- **Perimeter:** $6 + 5 + 5 = 16$ units. (Two equal sides: the triangle is isosceles.)
+- **Check:** $L$ is directly above the midpoint $(1, -1)$ of $\overline{JK}$, so $L$ should be equally far from $J$ and $K$ ✓.
+
+**Example D (a missing coordinate).** The distance from $P(1, -2)$ to $Q(7, y)$ is $10$. Find every possible value of $y$.
+- **Set up:** $(7 - 1)^2 + (y - (-2))^2 = 10^2$, so $36 + (y + 2)^2 = 100$.
+- **Solve:** $(y + 2)^2 = 64$, so $y + 2 = 8$ or $y + 2 = -8$. **Answer:** $y = 6$ or $y = -10$.
+- **Check:** $\sqrt{6^2 + 8^2} = 10$ ✓ and $\sqrt{6^2 + (-8)^2} = 10$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding the changes.** For $A(1, 2)$ and $B(7, 10)$ the distance is $10$, not $6 + 8 = 14$. Square, add, *then* take the root.
+- **Losing a sign when squaring.** $(-6)^2 = 36$. On a calculator, type the parentheses: $-6^2$ means $-36$.
+- **Mixing $x$'s and $y$'s.** Subtract an $x$ from an $x$ and a $y$ from a $y$. Lining up $(x_1, y_1)$ over $(x_2, y_2)$ helps.
+- **Rooting each term.** $\sqrt{a^2 + b^2}$ is not $a + b$; only the whole sum goes under one root.
+- **Leaving the radical unsimplified.** $\sqrt{72}$ should be written $6\sqrt{2}$, and $\sqrt{45}$ as $3\sqrt{5}$.
+[/box]
+
+Section 4. **Practice**
+
+Find each distance in simplest radical form (and to the nearest hundredth when it is not a whole number).
+(a) $(0, 0)$ and $(5, 12)$
+(b) $(-4, 3)$ and $(4, -3)$
+(c) $(2, -5)$ and $(-4, 1)$
+(d) $(-1, -1)$ and $(2, 5)$
+(e) Find the perimeter of quadrilateral $ABCD$ with $A(0, 0)$, $B(4, 3)$, $C(4, 8)$ and $D(0, 5)$. What do you notice about its sides?
+(f) Which point is closer to $(1, 3)$: $(6, 1)$ or $(-2, 7)$? Show both distances.
+(g) The distance from $(x, 4)$ to $(2, -2)$ is $10$. Find every possible value of $x$.
+(h) On a town map, each grid unit is $0.1$ mile. A park is at $(-3, 2)$ and a school is at $(5, 8)$. How far apart are they in a straight line, in miles? How far is the walk if you must follow the grid streets (only east–west and north–south)?
+
+Answer Key
+
+4. (a) $\sqrt{5^2 + 12^2} = \sqrt{169} = 13$
+  (b) $\sqrt{(4 - (-4))^2 + (-3 - 3)^2} = \sqrt{64 + 36} = \sqrt{100} = 10$
+  (c) $\sqrt{(-4 - 2)^2 + (1 - (-5))^2} = \sqrt{36 + 36} = \sqrt{72} = 6\sqrt{2} \approx 8.49$
+  (d) $\sqrt{(2 - (-1))^2 + (5 - (-1))^2} = \sqrt{9 + 36} = \sqrt{45} = 3\sqrt{5} \approx 6.71$
+  (e) $AB = \sqrt{16 + 9} = 5$; $\;BC = |8 - 3| = 5$ (vertical); $\;CD = \sqrt{16 + 9} = 5$; $\;DA = |5 - 0| = 5$ (vertical). Perimeter $= 20$ units. All four sides are equal.
+  (f) To $(6, 1)$: $\sqrt{5^2 + (-2)^2} = \sqrt{29} \approx 5.39$. To $(-2, 7)$: $\sqrt{(-3)^2 + 4^2} = \sqrt{25} = 5$. **Answer:** $(-2, 7)$ is closer.
+  (g) $(2 - x)^2 + (-2 - 4)^2 = 100$, so $(x - 2)^2 + 36 = 100$ and $(x - 2)^2 = 64$. Then $x - 2 = \pm 8$. **Answer:** $x = 10$ or $x = -6$. Check: $\sqrt{8^2 + 6^2} = 10$ ✓
+  (h) Straight line: $\sqrt{(5 - (-3))^2 + (8 - 2)^2} = \sqrt{64 + 36} = 10$ units $= 10(0.1) = 1.0$ mile. Along the streets: $8 + 6 = 14$ units $= 1.4$ miles. **Answer:** $1.0$ mi straight; $1.4$ mi by the streets.

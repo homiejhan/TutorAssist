@@ -1,0 +1,35 @@
+from sympy import symbols, limit, sin, pi, Rational, oo, simplify, solve
+x = symbols('x', real=True)
+def p(label, ok): print(label, bool(ok))
+
+# Example A: x+3 on [-4,-2) U (-2,1), f(-2)=3; 1/(x-3)^2 on [1,5]
+p("A x=-2 limit 1 vs value 3", limit(x + 3, x, -2) == 1)
+p("A x=1 left 4, right 1/4", limit(x + 3, x, 1, '-') == 4 and (1/(x - 3)**2).subs(x, 1) == Rational(1, 4))
+p("A x=3 infinite both sides", limit(1/(x - 3)**2, x, 3, '-') == oo and limit(1/(x - 3)**2, x, 3, '+') == oo)
+f = (x**2 - x - 6)/(x**2 - 9)
+p("B zeros of denominator", set(solve(x**2 - 9, x)) == {3, -3})
+p("B reduced", simplify(f - (x + 2)/(x + 3)) == 0)
+p("B removable 5/6", limit(f, x, 3) == Rational(5, 6))
+p("B infinite at -3", limit(f, x, -3, '-') == oo and limit(f, x, -3, '+') == -oo)
+p("B samples 101, -99", abs(float(f.subs(x, -3.01)) - 101) < 1e-9 and abs(float(f.subs(x, -2.99)) + 99) < 1e-9)
+p("B samples near 5/6", abs(float(f.subs(x, 2.99)) - 0.8331) < 5e-5 and abs(float(f.subs(x, 3.01)) - 0.8336) < 5e-5)
+p("C at 1 continuous", limit(2*x + 1, x, 1, '-') == 3 and limit(x**2 + 2, x, 1, '+') == 3 and (1**2 + 2) == 3)
+p("C at 3 jump 11 vs 5", limit(x**2 + 2, x, 3, '-') == 11 and limit(8 - x, x, 3, '+') == 5)
+p("C samples", abs(2.99**2 + 2 - 10.9401) < 1e-9 and abs(8 - 3.01 - 4.99) < 1e-9)
+# Practice graph h: -x-1 on [-4,-1), x^2 on [-1,1), 1/(x-3)+1.5 on (1,5], h(1)=3
+p("(a) jump 0 vs 1", limit(-x - 1, x, -1, '-') == 0 and (x**2).subs(x, -1) == 1)
+p("(b) removable lim 1", limit(x**2, x, 1, '-') == 1 and limit(1/(x - 3) + Rational(3, 2), x, 1, '+') == 1)
+p("(c) infinite", limit(1/(x - 3) + Rational(3, 2), x, 3, '-') == -oo and limit(1/(x - 3) + Rational(3, 2), x, 3, '+') == oo)
+pp = (x**2 - 4)/(x**2 - x - 2)
+p("(d) removable at 2 (4/3)", limit(pp, x, 2) == Rational(4, 3))
+p("(d) infinite at -1", limit(pp, x, -1, '+') in (oo, -oo) and limit(pp, x, -1, '-') in (oo, -oo))
+p("(e) no real zeros", solve(x**2 + 1, x) == [])
+p("(f) jump at -1", limit(x + 4, x, -1, '-') == 3 and limit(x**2, x, -1, '+') == 1)
+p("(f) continuous at 2", limit(x**2, x, 2, '-') == 4 and limit(3*x - 2, x, 2, '+') == 4)
+r = x/sin(x)
+p("(g) removable at 0", limit(r, x, 0) == 1)
+p("(g) infinite at +-pi", all(limit(r, x, c, d) in (oo, -oo) for c in (pi, -pi) for d in ('+', '-')))
+p("(g) pi < 4 and 2pi > 4", float(pi) < 4 < float(2*pi))
+# (h) step: 20 on (0,2], 35 on (2,5]
+C = lambda d: 20 if d <= 2 else 35
+p("(h) 20, 35, C(2)=20", C(2 - 1e-6) == 20 and C(2 + 1e-6) == 35 and C(2) == 20)

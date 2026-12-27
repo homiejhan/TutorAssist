@@ -1,0 +1,103 @@
+CA.7.3 — Euler's Method
+Calculus BC · Unit 7: Differential Equations · Demana-Calc §7.1 · Stewart-ET §9.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.7.3, map: calculus-bc, unit: 7, title: Euler's Method, sources: Demana-Calc §7.1 Euler's Method (pp. 329–330); Stewart-ET §9.2 Euler's Method (pp. 616–620), standards: AP Calculus BC CED 7.5 Approximating Solutions Using Euler's Method, prereqs: CA.7.2; CA.4.5, next: CA.7.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **initial value problem** is a differential equation $\dfrac{dy}{dx} = F(x, y)$ together with an **initial condition**, a point $(x_0, y_0)$ the solution must pass through. Many such problems cannot be solved with a formula. A **numerical method** builds a table of approximate solution values instead; the table is the **numerical solution**.
+**Euler's Method** is the simplest numerical method. It moves from point to point in equal **steps** $\Delta x$ (Stewart calls the step size $h$), each time following a short piece of a tangent line.
+[/box]
+
+[box: Key idea]
+**Why it works.** At any point $(x, y)$ the differential equation gives the slope of the solution there. Near that point the solution curve is almost straight (local linearity, CA.4.5), so moving along the tangent line for a short run $\Delta x$ lands close to the curve. The rise along the tangent line is
+  $$\Delta y = \frac{dy}{dx}\,\Delta x, \qquad \text{so} \qquad (x_{\text{new}},\ y_{\text{new}}) = \left(x + \Delta x,\ y + \frac{dy}{dx}\Delta x\right).$$
+**Euler's Method for Graphing a Solution to an Initial Value Problem** (Demana):
+(1) Begin at the point $(x, y)$ given by the initial condition.
+(2) Use the differential equation to find the slope $dy/dx$ at the point.
+(3) Increase $x$ by $\Delta x$ and $y$ by $\Delta y = (dy/dx)\Delta x$. This gives the new point.
+(4) Using the new point, return to step (2). To move to the *left* of the initial point, use a negative $\Delta x$.
+
+Keep the work in a table with the columns $(x, y)$ · $dy/dx$ · $\Delta x$ · $\Delta y$ · $(x + \Delta x,\ y + \Delta y)$. Do not round until the last step.
+**Over or under?** Demana: Euler's Method "leads to an underestimate when the curve is concave up, just as it will lead to an overestimate when the curve is concave down" — tangent lines lie below a concave-up curve and above a concave-down one. Find the concavity from $\dfrac{d^2y}{dx^2}$, by differentiating the differential equation (implicitly, since $y$ depends on $x$). Smaller steps give smaller errors.
+[/box]
+
+[box gold: Each new slope uses the *new* point]
+The slope in step (2) is recomputed at every step from the latest $(x, y)$ — never reuse the initial slope. Using only the first slope is just a tangent line, not Euler's Method.
+[/box]
+
+[box gray: Connections]
+Builds on CA.7.2 Slope Fields (each Euler step follows one slope segment) and CA.4.5 Local Linearity and Linearization (one Euler step *is* a linearization).
+Leads to CA.7.4 Separation of Variables: General Solutions, which finds exact solutions to compare against, and CA.7.7 Logistic Growth Models.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a three-step table).** Let $y = f(x)$ solve $\dfrac{dy}{dx} = xy$ with $f(1) = 2$. Use Euler's Method with $\Delta x = 0.1$ to approximate $f(1.3)$.
+- **Build the table:** each row's $dy/dx$ is computed from that row's point.
+
+| $(x, y)$ | $dy/dx = xy$ | $\Delta x$ | $\Delta y = (dy/dx)\Delta x$ | $(x + \Delta x,\ y + \Delta y)$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $(1, 2)$ | $2$ | $0.1$ | $0.2$ | $(1.1, 2.2)$ |
+| $(1.1, 2.2)$ | $2.42$ | $0.1$ | $0.242$ | $(1.2, 2.442)$ |
+| $(1.2, 2.442)$ | $2.9304$ | $0.1$ | $0.29304$ | $(1.3, 2.73504)$ |
+
+- **Answer:** $f(1.3) \approx 2.735$
+- **Check (against the exact solution):** separating variables (CA.7.4) gives $f(x) = 2e^{(x^2 - 1)/2}$, so $f(1.3) = 2e^{0.345} \approx 2.824$. Euler is low, as expected: $\dfrac{d^2y}{dx^2} = y + x\dfrac{dy}{dx} = y(1 + x^2) > 0$, so the curve is concave up ✓
+
+**Example B (over or under, with a picture).** Let $y = f(x)$ solve $\dfrac{dy}{dx} = -\dfrac{x}{y}$ with $f(0) = 2$. Use two Euler steps of $\Delta x = 0.5$ to approximate $f(1)$, and decide whether it is an over- or underestimate.
+- **Step 1:** at $(0, 2)$ the slope is $-\tfrac{0}{2} = 0$, so $\Delta y = 0$: new point $(0.5, 2)$.
+- **Step 2:** at $(0.5, 2)$ the slope is $-\tfrac{0.5}{2} = -0.25$, so $\Delta y = (-0.25)(0.5) = -0.125$: new point $(1, 1.875)$.
+- **Concavity:** by the Quotient Rule, $\dfrac{d^2y}{dx^2} = -\dfrac{y - x\,\frac{dy}{dx}}{y^2} = -\dfrac{y + x^2/y}{y^2} < 0$ whenever $y > 0$. The curve is concave down, so the tangent segments run *above* it.
+- **Answer:** $f(1) \approx 1.875$, an **overestimate**.
+- **Check:** the solution is the upper half of $x^2 + y^2 = 4$, so $f(1) = \sqrt{3} \approx 1.732 < 1.875$ ✓. The graph shows the slope field, the true solution and the two Euler segments (red).
+
+[graph]
+x: -0.5 to 2.5
+y: 0.5 to 2.5
+size: medium
+slopefield dy/dx = -x/y [step: 0.25, gray]
+solution through (0, 2) [navy, label: $y = f(x)$]
+segment (0, 2) to (0.5, 2) [red, thick]
+segment (0.5, 2) to (1, 1.875) [red, thick]
+text (1.05, 2.08) Euler
+[/graph]
+
+**Example C (moving backward).** Let $\dfrac{dy}{dx} = x^2 - y$ with $y(1) = 2$. Use Euler's Method with two equal steps to approximate $y(0)$.
+- **Step size:** going from $x = 1$ to $x = 0$ in two steps means $\Delta x = -0.5$.
+- **Step 1:** at $(1, 2)$ the slope is $1 - 2 = -1$; $\Delta y = (-1)(-0.5) = 0.5$: new point $(0.5, 2.5)$.
+- **Step 2:** at $(0.5, 2.5)$ the slope is $0.25 - 2.5 = -2.25$; $\Delta y = (-2.25)(-0.5) = 1.125$: new point $(0, 3.625)$.
+- **Answer:** $y(0) \approx 3.625$
+- **Check (signs):** the slope is negative on the way, so going *left* the curve must rise — and $y$ did increase ($2 \to 2.5 \to 3.625$) ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reusing the first slope.** Compute $dy/dx$ again at every new point (gold box).
+- **The wrong sign of $\Delta x$ going left.** To approximate at a smaller $x$, $\Delta x$ is negative, and so $\Delta y = (dy/dx)\Delta x$ flips sign (Example C).
+- **Rounding each step.** Rounded intermediate values compound; carry full decimals and round only the final answer (AP: three decimal places).
+- **Judging over/under from the first derivative.** Whether $y$ is increasing tells you nothing about the error. Use the *second* derivative: concave up gives an underestimate, concave down an overestimate.
+- **Miscounting steps.** The number of steps is $\dfrac{x_{\text{final}} - x_0}{\Delta x}$; from $x = 1$ to $1.3$ with $\Delta x = 0.1$ is three steps, not four.
+[/box]
+
+Section 4. **Practice**
+
+Use Euler's Method as directed. Carry all decimals until the final answer.
+(a) $\dfrac{dy}{dx} = 2x + y$, $y(0) = 1$. Use one step of $\Delta x = 0.5$ to approximate $y(0.5)$.
+(b) $\dfrac{dy}{dx} = y - x$, $y(0) = 2$. Use two steps of $\Delta x = 0.25$ to approximate $y(0.5)$.
+(c) $\dfrac{dy}{dx} = 2y - x$, $y(1) = 1$. Use $\Delta x = 0.1$ to approximate $y(1.3)$, showing a table.
+(d) $\dfrac{dy}{dx} = 1 - xy$, $y(2) = 1$. Use two equal steps to approximate $y(1)$.
+(e) For the solution in (c), find $\dfrac{d^2y}{dx^2}$ in terms of $x$ and $y$. Is your approximation in (c) an overestimate or an underestimate? Explain.
+(f) The exact solution in (b) is $y = x + 1 + e^x$. Approximate $y(0.5)$ again with *one* step of $\Delta x = 0.5$. Which approximation, this one or (b)'s, is closer to the exact value?
+(g) A cup of coffee cools according to $\dfrac{dT}{dt} = -0.1(T - 20)$, where $T$ is the temperature in °C and $t$ is in minutes, with $T(0) = 90$. Use Euler's Method with two steps of $\Delta t = 2$ to approximate $T(4)$, and say whether it is an over- or underestimate.
+
+Answer Key
+
+4. (a) Slope at $(0, 1)$: $2(0) + 1 = 1$; $\Delta y = 1(0.5) = 0.5$. **Answer:** $y(0.5) \approx 1.5$
+  (b) At $(0, 2)$: slope $2$, $\Delta y = 0.5$, new point $(0.25, 2.5)$. At $(0.25, 2.5)$: slope $2.25$, $\Delta y = 0.5625$, new point $(0.5, 3.0625)$. **Answer:** $y(0.5) \approx 3.0625$
+  (c) Table rows: $(1, 1)$, slope $1$, $\Delta y = 0.1$ → $(1.1, 1.1)$; slope $2.2 - 1.1 = 1.1$, $\Delta y = 0.11$ → $(1.2, 1.21)$; slope $2.42 - 1.2 = 1.22$, $\Delta y = 0.122$ → $(1.3, 1.332)$. **Answer:** $y(1.3) \approx 1.332$
+  (d) $\Delta x = -0.5$. At $(2, 1)$: slope $1 - 2 = -1$, $\Delta y = 0.5$ → $(1.5, 1.5)$. At $(1.5, 1.5)$: slope $1 - 2.25 = -1.25$, $\Delta y = 0.625$ → $(1, 2.125)$. **Answer:** $y(1) \approx 2.125$
+  (e) $\dfrac{d^2y}{dx^2} = 2\dfrac{dy}{dx} - 1 = 2(2y - x) - 1 = 4y - 2x - 1$. On $1 \le x \le 1.3$ the solution starts at $y = 1$ and has $dy/dx = 2y - x > 0$ while $y > x/2$, so $y \ge 1$ there; then $\dfrac{d^2y}{dx^2} \ge 4 - 2.6 - 1 = 0.4 > 0$. **Answer:** concave up, so $1.332$ is an **underestimate**.
+  (f) One step: slope $2$ at $(0, 2)$, $\Delta y = 1$, so $y(0.5) \approx 3$. Exact: $0.5 + 1 + e^{0.5} \approx 3.1487$. Errors: $0.149$ (one step) and $0.086$ (two steps). **Answer:** (b)'s two-step value $3.0625$ is closer — smaller steps, smaller error.
+  (g) At $(0, 90)$: slope $-0.1(70) = -7$, $\Delta T = -14$ → $T(2) \approx 76$. At $(2, 76)$: slope $-0.1(56) = -5.6$, $\Delta T = -11.2$ → $T(4) \approx 64.8$. $\dfrac{d^2T}{dt^2} = -0.1\dfrac{dT}{dt} = 0.01(T - 20) > 0$ while $T > 20$: concave up. **Answer:** $T(4) \approx 64.8$ °C, an **underestimate** (the exact value is $20 + 70e^{-0.4} \approx 66.9$ °C).

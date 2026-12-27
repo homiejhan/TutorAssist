@@ -1,0 +1,131 @@
+A2.1.3 — Translations of Functions
+Algebra II · Unit 1: Functions and Transformations · Blakely-ACA §9.4 · Larson-PWL §1.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.1.3, map: algebra-2, unit: 1, title: Translations of Functions, sources: Blakely-ACA §9.4 (Translations of the basic graph); Larson-PWL §1.4 (p. 13), standards: AP Precalculus 1.12; TEKS 2A.6C, prereqs: A2.1.2, next: A2.1.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **transformation** of a function changes its rule in a way that moves or reshapes its graph. A **translation** (also called a **shift**) slides every point of the graph the same distance in the same direction, so the shape stays exactly the same: Blakely and Larson call it a **rigid transformation**. A **vertical translation** slides the graph up or down; a **horizontal translation** slides it left or right. The function you start from is the **parent** (Blakely says *basic function*), and the moved graph is its **image**.
+[/box]
+
+[box: Key idea]
+Adding a constant **outside** the function changes every output, so the graph moves vertically. Adding a constant **inside**, next to $x$, changes which input produces each output, so the graph moves horizontally — and in the direction *opposite* to the sign. Blakely states the rules for $k > 0$ and $h > 0$:
+**Vertical translations.** The graph of $y = f(x) + k$ is the graph of $y = f(x)$ shifted $k$ units upward, and $y = f(x) - k$ is the graph shifted $k$ units downward.
+**Horizontal translations.** The graph of $y = f(x - h)$ is the graph of $y = f(x)$ shifted $h$ units to the right, and $y = f(x + h)$ is the graph shifted $h$ units to the left.
+Put together, with any signs for $h$ and $k$:
+$$y = f(x - h) + k \quad\text{moves every point } (x, y) \text{ of } y = f(x) \text{ to } (x + h,\ y + k).$$
+To graph a translated function:
+(1) Name the parent $f$ and read $h$ and $k$ from the rule written in the form $f(x - h) + k$. ($x + 4$ means $h = -4$.)
+(2) Pick the parent's key points — the vertex of $x^2$ or $|x|$, the endpoint of $\sqrt{x}$, the center of $x^3$ or $\sqrt[3]{x}$, the asymptotes of $\frac{1}{x}$ — and move each one $h$ right and $k$ up.
+(3) Redraw the parent's shape through the moved points. The domain shifts by $h$ and the range by $k$; the shape, size and steepness do not change.
+To **write the rule** from a graph, find where the parent's key point landed: if the vertex of a V is at $(h, k)$, the rule is $y = |x - h| + k$. For a **table**, $g(x) = f(x - h) + k$ means each row $(x, f(x))$ of $f$ becomes the row $(x + h, f(x) + k)$ of $g$.
+[/box]
+
+[box gold: Inside is backwards]
+$y = (x - 3)^2$ is the parabola moved $3$ to the **right**, and $y = (x + 3)^2$ is moved $3$ to the **left**. Reason: $(x - 3)^2$ takes the value the parent had at $x = 0$ when $x = 3$ — the old height has moved to a bigger $x$. Outside, the sign is "natural": $+ k$ is up.
+[/box]
+
+[box gray: Connections]
+Builds on A2.1.2 Parent Functions and Their Characteristics (the seven parent graphs and their key points). Leads to A2.1.4 Reflections, Stretches, and Compressions and A2.1.5 Combining Transformations; the same $(h, k)$ idea gives vertex form of a quadratic in A2.3.1 and the center of a circle or ellipse in Unit 8.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (graph from the rule).** Graph $y = |x - 3| + 2$ by translating the parent $y = |x|$, and state the domain and range.
+- **Identify:** parent $f(x) = |x|$; the rule is $f(x - 3) + 2$, so $h = 3$ and $k = 2$: shift $3$ right and $2$ up.
+- **Move the key points:** the vertex $(0, 0)$ goes to $(3, 2)$; the arm points $(\pm 2, 2)$ go to $(1, 4)$ and $(5, 4)$.
+- **Draw the V through them** (solid; the dashed V is the parent): the arms still have slopes $-1$ and $1$ — only the position changed.
+
+[graph]
+x: -3 to 9
+y: -1 to 7
+size: small
+y = |x| [gray, dashed]
+y = |x - 3| + 2 [navy]
+point (3, 2)
+[/graph]
+
+- **Domain and range:** domain $(-\infty, \infty)$ (unchanged by a shift); range $[0, \infty)$ moves up $2$ to $[2, \infty)$.
+- **Check:** $x = 3$ gives $|0| + 2 = 2$ ✓ (the vertex); $x = 5$ gives $|2| + 2 = 4$ ✓
+
+**Example B (translation of a table).** The table defines a function $f$. Make the table for $g(x) = f(x + 1) - 3$ and describe the translation.
+
+| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |
+| $f(x)$ | $5$ | $2$ | $0$ | $3$ | $1$ |
+
+- **Read $h$ and $k$:** $f(x + 1) - 3 = f(x - (-1)) + (-3)$, so $h = -1$, $k = -3$: every point moves $1$ left and $3$ down.
+- **Move each row:** $(x, f(x)) \to (x - 1,\ f(x) - 3)$. For instance $(-2, 5) \to (-3, 2)$ and $(1, 3) \to (0, 0)$.
+
+| $x$ | $-3$ | $-2$ | $-1$ | $0$ | $1$ |
+| $g(x)$ | $2$ | $-1$ | $-3$ | $0$ | $-2$ |
+
+- **Check from the rule:** $g(0) = f(0 + 1) - 3 = f(1) - 3 = 3 - 3 = 0$ ✓ and $g(-3) = f(-2) - 3 = 5 - 3 = 2$ ✓
+
+**Example C (rule from a graph).** The graph is a translation of $y = \sqrt{x}$. Write its rule and give its domain and range.
+
+[graph]
+x: -4 to 8
+y: -1 to 5
+size: small
+y = sqrt(x + 2) + 1 [navy]
+point (-2, 1)
+point (2, 3)
+[/graph]
+
+- **Find the key point:** the parent's endpoint $(0, 0)$ now sits at $(-2, 1)$, so $h = -2$ and $k = 1$.
+- **Write the rule:** $y = \sqrt{x - (-2)} + 1 = \sqrt{x + 2} + 1$.
+- **Confirm with a second point:** the parent passes through $(4, 2)$, which should land at $(4 - 2, 2 + 1) = (2, 3)$ — and the graph does pass through $(2, 3)$ ✓
+- **Domain and range:** $[0, \infty)$ shifts left $2$ to $[-2, \infty)$; $[0, \infty)$ shifts up $1$ to $[1, \infty)$.
+- **Check:** $\sqrt{-2 + 2} + 1 = 1$ ✓ and $\sqrt{2 + 2} + 1 = 3$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Shifting the wrong way horizontally.** $y = f(x + 5)$ moves the graph $5$ units *left*, not right. Write the rule as $f(x - h)$ first: $x + 5 = x - (-5)$, so $h = -5$.
+- **Confusing inside with outside.** In $y = \sqrt{x} - 4$ the $-4$ is outside (down $4$); in $y = \sqrt{x - 4}$ it is inside (right $4$). Their graphs are different curves with different domains.
+- **Forgetting that domain and range move too.** A shift right $4$ changes the domain of $\sqrt{x}$ from $[0, \infty)$ to $[4, \infty)$; a shift down $4$ changes its range to $[-4, \infty)$.
+- **Changing the shape.** A translation never bends, stretches or flips a graph. If your V got wider or your parabola opened downward, something other than a shift happened.
+[/box]
+
+Section 4. **Practice**
+
+Describe each translation of its parent, or write the rule asked for, and give any domain or range requested.
+(a) Describe the translation of $y = x^2$ that gives $y = (x + 4)^2 - 1$, and give the vertex of the new graph.
+(b) Describe the translation of $y = \sqrt[3]{x}$ that gives $y = \sqrt[3]{x - 2} + 5$, and give the image of the parent's point $(8, 2)$.
+(c) Write the rule for the graph of $y = |x|$ translated $6$ units left and $2$ units down. State its range.
+(d) Write the rule for the graph of $y = x^3$ translated $1.5$ units right and $4$ units up.
+(e) The table defines $f$. Make the table of values for $g(x) = f(x - 2) + 1$.
+
+| $x$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
+| $f(x)$ | $4$ | $1$ | $-2$ | $1$ | $6$ |
+
+(f) The graph is a translation of $y = \sqrt{x}$. Write its rule, then give its domain and range.
+
+[graph]
+x: -1 to 9
+y: -3 to 4
+size: small
+y = sqrt(x - 3) - 1 [navy]
+point (3, -1)
+point (7, 1)
+[/graph]
+
+(g) A translation of $y = \dfrac{1}{x}$ has asymptotes $x = -1$ and $y = 3$. Write its rule and its domain.
+(h) A cyclist's distance from a trailhead, in miles, is $d(t)$ at $t$ hours after 8 a.m. A second cyclist rides the identical route at the identical pace, but starts $1.5$ hours later from a point $10$ miles down the trail. Write the second cyclist's distance function in terms of $d$, and explain what each constant does to the graph.
+
+Answer Key
+
+4. (a) $(x + 4)^2 - 1 = f(x - (-4)) + (-1)$ with $f(x) = x^2$: shift $4$ units left and $1$ unit down. Vertex: $(0, 0) \to (-4, -1)$. Check: $x = -4$ gives $0 - 1 = -1$ ✓
+  (b) $h = 2$, $k = 5$: shift $2$ units right and $5$ units up. $(8, 2) \to (10, 7)$. Check: $\sqrt[3]{10 - 2} + 5 = 2 + 5 = 7$ ✓
+  (c) Left $6$ means $h = -6$, down $2$ means $k = -2$: $y = |x + 6| - 2$. The vertex is $(-6, -2)$, so the range is $[-2, \infty)$.
+  (d) $y = (x - 1.5)^3 + 4$. Check: the center $(0, 0)$ moves to $(1.5, 4)$, and $(1.5 - 1.5)^3 + 4 = 4$ ✓
+  (e) $h = 2$, $k = 1$: each row $(x, f(x))$ becomes $(x + 2, f(x) + 1)$.
+
+| $x$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+| $g(x)$ | $5$ | $2$ | $-1$ | $2$ | $7$ |
+
+  Check: $g(3) = f(1) + 1 = -2 + 1 = -1$ ✓
+  (f) The endpoint $(0, 0)$ is now at $(3, -1)$: $y = \sqrt{x - 3} - 1$. Second point: $(4, 2) \to (7, 1)$ matches the graph ✓. Domain $[3, \infty)$; range $[-1, \infty)$.
+  (g) The parent's asymptotes $x = 0$, $y = 0$ moved to $x = -1$, $y = 3$, so $h = -1$ and $k = 3$: $y = \dfrac{1}{x + 1} + 3$. Domain: $(-\infty, -1) \cup (-1, \infty)$.
+  (h) $d_2(t) = d(t - 1.5) + 10$. Starting $1.5$ hours later shifts the graph $1.5$ units **right** (at time $t$ the second rider has been riding only $t - 1.5$ hours, so has covered $d(t - 1.5)$ miles of the route); starting $10$ miles down the trail adds $10$ to every distance, shifting the graph $10$ units **up**. Check: at $t = 1.5$, $d_2 = d(0) + 10 = 0 + 10 = 10$ miles ✓

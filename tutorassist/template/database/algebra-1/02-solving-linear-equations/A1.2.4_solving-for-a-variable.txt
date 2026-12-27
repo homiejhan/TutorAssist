@@ -1,0 +1,87 @@
+A1.2.4 — Solving for a Variable
+Algebra I · Unit 2: Solving Linear Equations · Holt-A1 §1-6 · Blakely-ACA §5.7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.2.4, map: algebra-1, unit: 2, title: Solving for a Variable, sources: Holt-A1 §1-6 (pp. 49–51); Blakely-ACA §5.7, standards: SAT S1 Linear equations in one variable; TEKS A.12E; CCSS A-CED.4, prereqs: A1.2.2, next: A1.2.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **formula** is an equation that states a rule for a relationship among quantities, such as $d = rt$ or $A = \frac{1}{2}bh$. A **literal equation** is any equation with two or more variables; a formula is one kind of literal equation (Holt). A variable is **isolated** when it stands alone on one side of the equation with everything else on the other side. To **solve for a variable** is to rearrange the equation so that the stated variable is isolated, using **inverse operations** exactly as when solving an equation with numbers. The **reciprocal** of a fraction $\frac{a}{b}$ is $\frac{b}{a}$; dividing by a fraction is the same as multiplying by its reciprocal.
+[/box]
+
+[box: Key idea]
+In $d = rt$ the formula gives $d$ directly. A runner who knows the distance and time wants $r$, so the formula is "rearranged" to $r = \frac{d}{t}$ (Holt). The reasoning is the one you already use: do the same thing to both sides until the wanted variable is alone. The only difference is that the other letters stay as letters — treat each one as if it were a number whose value you simply do not know yet.
+(1) **Locate** the variable you are solving for. Circle or underline it if it helps.
+(2) **Identify the operations** done to that variable, in the order they were applied (first multiplied by $t$, then … ).
+(3) **Undo them in reverse order** with inverse operations on both sides: add or subtract any term that is added to or subtracted from the variable's term; then multiply or divide by whatever multiplies or divides the variable. If the variable sits in a denominator, multiply both sides by that denominator first.
+(4) **Check** by substituting easy numbers, or by solving the result back for the original isolated variable.
+[/box]
+
+[box gold: Letters are numbers in disguise]
+Solving $ax + b = c$ for $x$ is the same work as solving $3x + 5 = 20$: subtract $b$, then divide by $a$. Write the result as one expression, $x = \dfrac{c - b}{a}$, and remember that dividing by a letter assumes it is not zero.
+[/box]
+
+[box gray: Connections]
+Builds on A1.2.2 Solving Equations with Variables on Both Sides. Leads to A1.2.5 Solving Absolute-Value Equations, A1.5.2 Using Intercepts and A1.5.6 Slope-Intercept Form (solving $Ax + By = C$ for $y$), and A1.6.2 Solving Systems by Substitution, which starts by solving one equation for a variable.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a geometry formula).** The area of a triangle is $A = \frac{1}{2}bh$. Solve for $h$, then find the height of a triangle with area $36$ cm² and base $9$ cm.
+- **Locate $h$:** it is multiplied by $\frac{1}{2}$ and by $b$.
+- **Undo the multiplication:** multiply both sides by $2$, then divide by $b$:
+  $$2A = bh \quad\Longrightarrow\quad h = \frac{2A}{b}$$
+- **Use the new formula:** $h = \dfrac{2(36)}{9} = \dfrac{72}{9} = 8$. The height is $8$ cm.
+- **Check:** $\frac{1}{2}(9)(8) = 36$ ✓.
+
+**Example B (a literal equation).** Solve $ax + b = c$ for $x$.
+- **Locate $x$:** it is multiplied by $a$, then $b$ is added.
+- **Undo the addition:** subtract $b$ from both sides: $ax = c - b$.
+- **Undo the multiplication:** divide both sides by $a$ (with $a \ne 0$):
+  $$x = \frac{c - b}{a}$$
+- **Check** with numbers: for $3x + 5 = 20$, the formula gives $x = \frac{20 - 5}{3} = 5$, and $3(5) + 5 = 20$ ✓.
+
+**Example C (the variable in a denominator; a fraction bar as grouping).** Solve $I = \dfrac{V}{R}$ for $R$, and solve $a = \dfrac{x + y}{2}$ for $y$.
+- **First equation — clear the denominator:** multiply both sides by $R$: $IR = V$. Then divide by $I$: $R = \dfrac{V}{I}$.
+- **Second equation — the whole sum is divided by 2:** multiply both sides by $2$: $2a = x + y$. Then subtract $x$: $y = 2a - x$.
+- **Check:** if $V = 12$ and $R = 4$ then $I = 3$, and $\frac{V}{I} = \frac{12}{3} = 4 = R$ ✓. If $x = 4$ and $y = 10$ then $a = 7$, and $2(7) - 4 = 10 = y$ ✓.
+
+**Example D (a formula with several terms).** The surface area of a cylinder is $S = 2\pi r h + 2\pi r^2$. Solve for $h$.
+- **Locate $h$:** it appears in only the first term, multiplied by $2\pi r$; the term $2\pi r^2$ is added.
+- **Undo the addition:** subtract $2\pi r^2$ from both sides: $S - 2\pi r^2 = 2\pi r h$.
+- **Undo the multiplication:** divide both sides by $2\pi r$:
+  $$h = \frac{S - 2\pi r^2}{2\pi r}$$
+- **Check:** substitute back: $2\pi r \cdot \dfrac{S - 2\pi r^2}{2\pi r} + 2\pi r^2 = (S - 2\pi r^2) + 2\pi r^2 = S$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dividing only one term.** From $S - 2\pi r^2 = 2\pi r h$, dividing by $2\pi r$ must divide the *whole* left side: $h = \frac{S - 2\pi r^2}{2\pi r}$, not $S - \frac{2\pi r^2}{2\pi r}$.
+- **Undoing in the wrong order.** In $ax + b = c$, subtract $b$ *before* dividing by $a$. Dividing first gives $x + \frac{b}{a} = \frac{c}{a}$ — correct but messier, and a common place to lose the $\frac{b}{a}$.
+- **Moving a factor by subtracting it.** In $A = \frac{1}{2}bh$, $b$ *multiplies* $h$, so undo it by dividing, not by subtracting: $h = \frac{2A}{b}$, never $2A - b$.
+- **Forgetting that a fraction bar groups.** In $a = \frac{x + y}{2}$ the whole $x + y$ is divided by $2$; multiply the *entire* sum by $2$ before separating $y$.
+- **Leaving the wanted variable on both sides.** The job is done only when the variable appears once, alone, on one side.
+[/box]
+
+Section 4. **Practice**
+
+Solve each equation for the variable indicated. For (h), solve the formula first, then use it.
+(a) $V = lwh$ for $w$
+(b) $y = mx + b$ for $x$
+(c) $P = 2l + 2w$ for $l$
+(d) $t = \dfrac{d}{r}$ for $r$
+(e) $C = \dfrac{5}{9}(F - 32)$ for $F$
+(f) $A = \dfrac{1}{2}h(b_1 + b_2)$ for $b_1$
+(g) $3x - 2y = 12$ for $y$
+(h) Simple interest is $I = Prt$ (principal $P$, yearly rate $r$, time $t$ in years). Solve for $t$, then find how many years \$2000 must be invested at $4\%$ per year to earn \$320 in interest.
+
+Answer Key
+
+4. (a) $w$ is multiplied by $l$ and $h$; divide both sides by $lh$: $w = \dfrac{V}{lh}$. Check: $l = 2$, $w = 3$, $h = 4$ gives $V = 24$ and $\frac{24}{2 \cdot 4} = 3$ ✓
+  (b) Subtract $b$: $y - b = mx$; divide by $m$: $x = \dfrac{y - b}{m}$. Check: $m = 2$, $b = 1$, $x = 3$ gives $y = 7$ and $\frac{7 - 1}{2} = 3$ ✓
+  (c) Subtract $2w$: $P - 2w = 2l$; divide by $2$: $l = \dfrac{P - 2w}{2}$ (or $\frac{P}{2} - w$). Check: $l = 5$, $w = 3$ gives $P = 16$ and $\frac{16 - 6}{2} = 5$ ✓
+  (d) Multiply both sides by $r$: $rt = d$; divide by $t$: $r = \dfrac{d}{t}$. Check: $d = 100$, $r = 50$ gives $t = 2$ and $\frac{100}{2} = 50$ ✓
+  (e) Multiply by $\frac{9}{5}$ (the reciprocal of $\frac{5}{9}$): $\frac{9}{5}C = F - 32$; add $32$: $F = \dfrac{9}{5}C + 32$. Check: $F = 212$ gives $C = \frac{5}{9}(180) = 100$, and $\frac{9}{5}(100) + 32 = 212$ ✓
+  (f) Multiply by $2$: $2A = h(b_1 + b_2)$; divide by $h$: $\dfrac{2A}{h} = b_1 + b_2$; subtract $b_2$: $b_1 = \dfrac{2A}{h} - b_2$. Check: $h = 4$, $b_1 = 3$, $b_2 = 5$ gives $A = 16$, and $\frac{32}{4} - 5 = 3$ ✓
+  (g) Subtract $3x$: $-2y = 12 - 3x$; divide by $-2$: $y = \dfrac{12 - 3x}{-2} = \dfrac{3x - 12}{2}$, or $y = \dfrac{3}{2}x - 6$. Check: $x = 4$ gives $y = 0$, and $3(4) - 2(0) = 12$ ✓
+  (h) Divide both sides by $Pr$: $t = \dfrac{I}{Pr}$. Then $t = \dfrac{320}{2000(0.04)} = \dfrac{320}{80} = 4$. **Answer:** $4$ years. Check: $2000(0.04)(4) = 320$ ✓

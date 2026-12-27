@@ -1,0 +1,311 @@
+A1.3.1 — Inequalities and Interval Notation
+Algebra I · Unit 3: Linear Inequalities · Holt-A1 §2-1 · Blakely-ACA §2.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.3.1, map: algebra-1, unit: 3, title: Inequalities and Interval Notation, sources: Holt-A1 §2-1 (pp. 100–105); Blakely-ACA §2.4 (pdf pp. 66–68), standards: SAT S5 Linear inequalities in one or two variables; TEKS A.5B, prereqs: PA.9.6; A1.1.2, next: A1.3.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **inequality** is a statement that two quantities are not equal, compared with one of five signs: $<$ (is less than), $>$ (is greater than), $\le$ (is less than or equal to), $\ge$ (is greater than or equal to), and $\ne$ (is not equal to). A **solution of an inequality** is any value of the variable that makes it true; the **solution set** is the collection of all of them. **Set-builder notation** gives a solution set by its rule: $\{x \mid x < 6\}$ is read "the set of all real numbers $x$ such that $x$ is less than 6." **Interval notation** (Blakely's term) gives the same set by its two ends: $(-\infty, 6)$. A square bracket $[\,]$ means that end is included, a parenthesis $(\,)$ means it is not, and $\infty$ (**infinity**) means "goes on forever" — it is not a number, so it always gets a parenthesis. A piece of the number line written this way is an **interval**: **bounded** when both ends are numbers (Blakely: $[a, b]$ is **closed**, $(a, b)$ **open**, $[a, b)$ and $(a, b]$ **half-open**), **unbounded** when one end is $\pm\infty$.
+[/box]
+
+[box: Key idea]
+The equation $x + 3 = 9$ has one solution. The inequality $x + 3 < 9$ is true for $5$, $0$, $-2.75$, $5.99$ — every number less than 6 — so its solutions cannot be listed; we describe the set instead. Each row below says one thing four ways:
+
+| Words | Inequality | Set-builder | Interval |
+|:---|:---:|:---:|:---:|
+| all real numbers less than 6 | $x < 6$ | $\{x \mid x < 6\}$ | $(-\infty, 6)$ |
+| all real numbers greater than or equal to $-1$ | $x \ge -1$ | $\{x \mid x \ge -1\}$ | $[-1, \infty)$ |
+
+To **graph** an inequality on a number line:
+(1) Write it with the variable on the left, so the sign points the way the arrow will go: $4 < y$ becomes $y > 4$.
+(2) Draw a circle at the endpoint: a **solid** circle for $\le$ or $\ge$ (the endpoint is a solution), an **empty** circle for $<$ or $>$ (it is not).
+(3) Shade the side the sign points to and finish with an arrow: left for $<$ and $\le$, right for $>$ and $\ge$.
+To write the **interval**: left end first, right end second (the smaller number is always on the left); $[$ or $]$ next to a solid circle, $($ or $)$ next to an empty one, and always a parenthesis next to $-\infty$ or $\infty$. A graph with two endpoints, such as $-3 \le x < 4$, is the bounded interval $[-3, 4)$ (more in A1.3.4).
+[/box]
+
+[box gold: Words that hide an inequality sign]
+"At least," "no less than," and "a minimum of" all mean $\ge$. "At most," "no more than," and "a maximum of" all mean $\le$. "More than," "over," and "exceeds" mean $>$; "less than," "under," and "below" mean $<$. Watch the word order: "$x$ is less than 7" is the inequality $x < 7$, but "7 less than $x$" is the expression $x - 7$.
+[/box]
+
+[box gray: Connections]
+Builds on PA.9.6 Solving Two-Step Inequalities (the circle-and-arrow graph) and A1.1.2 The Real Number System (the line holds every real number, not just integers). Leads to A1.3.2 Solving Multi-Step Inequalities, A1.3.4 Solving Compound Inequalities (bounded intervals), and A1.4.4 Graphing Functions (a domain or range written as an inequality or interval).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (graph an inequality and name its solution set).** Graph $t \ge -1.5$. Then write the solution set in set-builder notation and in interval notation.
+- **Read the sign:** $\ge$ includes "or equal to," so $-1.5$ is a solution and its circle is solid. The variable is on the left and $\ge$ points right, so shade to the right.
+[figure]
+size: 3.8in
+vector (0, 0) to (-5.6, 0)
+vector (0, 0) to (5.6, 0)
+segment (-5, -0.17) to (-5, 0.17) [nodots]
+text (-5, -0.62) $-5$
+segment (-4, -0.17) to (-4, 0.17) [nodots]
+text (-4, -0.62) $-4$
+segment (-3, -0.17) to (-3, 0.17) [nodots]
+text (-3, -0.62) $-3$
+segment (-2, -0.17) to (-2, 0.17) [nodots]
+text (-2, -0.62) $-2$
+segment (-1, -0.17) to (-1, 0.17) [nodots]
+text (-1, -0.62) $-1$
+segment (0, -0.17) to (0, 0.17) [nodots]
+text (0, -0.62) $0$
+segment (1, -0.17) to (1, 0.17) [nodots]
+text (1, -0.62) $1$
+segment (2, -0.17) to (2, 0.17) [nodots]
+text (2, -0.62) $2$
+segment (3, -0.17) to (3, 0.17) [nodots]
+text (3, -0.62) $3$
+segment (4, -0.17) to (4, 0.17) [nodots]
+text (4, -0.62) $4$
+segment (5, -0.17) to (5, 0.17) [nodots]
+text (5, -0.62) $5$
+vector (-1.5, 0) to (5.6, 0) [navy, thick]
+point O1 (-1.5, 0) [nolabel]
+circle O1 radius 0.128 [nocenter, navy, thick, fill]
+[/figure]
+- **Set-builder:** $\{t \mid t \ge -1.5\}$, read "the set of all real numbers $t$ such that $t$ is greater than or equal to $-1.5$."
+- **Interval:** the set starts at $-1.5$, which is included, and runs on forever to the right: $[-1.5, \infty)$.
+- **Check:** a number in the shaded part, $t = 0$: $0 \ge -1.5$ is true ✓. A number outside it, $t = -2$: $-2 \ge -1.5$ is false ✓, so the unshaded side is right too.
+
+**Example B (from a graph to an inequality).** Write the inequality shown by the graph, then write its solution set in interval notation.
+[figure]
+size: 3.8in
+vector (2.84, 0) to (-5.6, 0)
+vector (3.16, 0) to (5.6, 0)
+segment (-5, -0.17) to (-5, 0.17) [nodots]
+text (-5, -0.62) $-5$
+segment (-4, -0.17) to (-4, 0.17) [nodots]
+text (-4, -0.62) $-4$
+segment (-3, -0.17) to (-3, 0.17) [nodots]
+text (-3, -0.62) $-3$
+segment (-2, -0.17) to (-2, 0.17) [nodots]
+text (-2, -0.62) $-2$
+segment (-1, -0.17) to (-1, 0.17) [nodots]
+text (-1, -0.62) $-1$
+segment (0, -0.17) to (0, 0.17) [nodots]
+text (0, -0.62) $0$
+segment (1, -0.17) to (1, 0.17) [nodots]
+text (1, -0.62) $1$
+segment (2, -0.17) to (2, 0.17) [nodots]
+text (2, -0.62) $2$
+text (3, -0.62) $3$
+segment (4, -0.17) to (4, 0.17) [nodots]
+text (4, -0.62) $4$
+segment (5, -0.17) to (5, 0.17) [nodots]
+text (5, -0.62) $5$
+vector (2.84, 0) to (-5.6, 0) [navy, thick]
+point O1 (3, 0) [hidden]
+circle O1 radius 0.16 [nocenter, navy, thick]
+[/figure]
+- **Endpoint:** the circle at $3$ is empty, so $3$ is not a solution. The sign is $<$ or $>$, not $\le$ or $\ge$.
+- **Direction:** the arrow points left, toward numbers smaller than 3. The sign is $<$.
+- **Inequality:** $x < 3$. (Any letter may be used for the variable.)
+- **Interval:** everything to the left of 3, with 3 left out: $(-\infty, 3)$.
+- **Check:** $2.9$ is in the shaded part and $2.9 < 3$ ✓; $3.1$ is not shaded and $3.1 < 3$ is false ✓.
+
+**Example C (a verbal constraint).** A freight elevator is rated for a load of at most 2,500 pounds. Define a variable, write an inequality for the loads the elevator may carry, graph the solutions, and write the interval.
+- **Define the variable and translate:** let $L$ be the load in pounds. "At most 2,500" means "2,500 or less," so $L \le 2500$.
+- **Graph:** solid circle at $2500$ (a load of exactly 2,500 pounds is allowed), shaded to the left. A load cannot be negative, so the graph stops at 0 instead of running off to the left.
+[figure]
+size: 3.8in
+vector (1500, 0) to (-300, 0)
+vector (1500, 0) to (3300, 0)
+segment (0, -85.0) to (0, 85.0) [nodots]
+text (0, -310.0) $0$
+segment (500, -85.0) to (500, 85.0) [nodots]
+text (500, -310.0) $500$
+segment (1000, -85.0) to (1000, 85.0) [nodots]
+text (1000, -310.0) $1000$
+segment (1500, -85.0) to (1500, 85.0) [nodots]
+text (1500, -310.0) $1500$
+segment (2000, -85.0) to (2000, 85.0) [nodots]
+text (2000, -310.0) $2000$
+segment (2500, -85.0) to (2500, 85.0) [nodots]
+text (2500, -310.0) $2500$
+segment (3000, -85.0) to (3000, 85.0) [nodots]
+text (3000, -310.0) $3000$
+segment (0, 0) to (2500, 0) [navy, thick, nodots]
+point O1 (0, 0) [nolabel]
+circle O1 radius 64 [nocenter, navy, thick, fill]
+point O2 (2500, 0) [nolabel]
+circle O2 radius 64 [nocenter, navy, thick, fill]
+[/figure]
+- **Interval:** both ends are included, so this is the bounded interval $[0, 2500]$ — in set-builder notation, $\{L \mid 0 \le L \le 2500\}$.
+- **Check:** $2000 \le 2500$ ✓, and 2000 is in the shaded part; $2600 \le 2500$ is false ✓, and 2600 is outside it.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **A solid circle for $<$ or $>$.** The circle is solid only when the sign has "or equal to" under it: for $x > 4.5$ the circle at $4.5$ is empty, because $4.5 > 4.5$ is false.
+- **Shading the wrong way when the variable is on the right.** $4 > b$ says 4 is bigger than $b$, so $b < 4$: shade left. Swap the sides and turn the sign around before you draw.
+- **A bracket next to infinity.** $\infty$ is not a number, so it is never "included": $[2, \infty)$, never $[2, \infty]$.
+- **Ends in the wrong order.** Smallest end first, as the graph reads left to right: $(-\infty, 3)$, not $(3, -\infty)$.
+[/box]
+
+Section 4. **Practice**
+
+Draw each graph on a number line; in an interval, a bracket goes only next to an included endpoint.
+(a) Graph $x < 4$, then write its solution set in set-builder notation and in interval notation.
+(b) Graph $-2.5 \le m$, then write its solution set in set-builder notation and in interval notation.
+(c) Write the inequality shown by each graph, then write its solution set in interval notation.
+[figure]
+size: 3.1in
+title: (i)
+vector (0, 0) to (-5.6, 0)
+vector (0, 0) to (5.6, 0)
+segment (-5, -0.17) to (-5, 0.17) [nodots]
+text (-5, -0.62) $-5$
+segment (-4, -0.17) to (-4, 0.17) [nodots]
+text (-4, -0.62) $-4$
+segment (-3, -0.17) to (-3, 0.17) [nodots]
+text (-3, -0.62) $-3$
+segment (-2, -0.17) to (-2, 0.17) [nodots]
+text (-2, -0.62) $-2$
+segment (-1, -0.17) to (-1, 0.17) [nodots]
+text (-1, -0.62) $-1$
+segment (0, -0.17) to (0, 0.17) [nodots]
+text (0, -0.62) $0$
+segment (1, -0.17) to (1, 0.17) [nodots]
+text (1, -0.62) $1$
+segment (2, -0.17) to (2, 0.17) [nodots]
+text (2, -0.62) $2$
+segment (3, -0.17) to (3, 0.17) [nodots]
+text (3, -0.62) $3$
+segment (4, -0.17) to (4, 0.17) [nodots]
+text (4, -0.62) $4$
+segment (5, -0.17) to (5, 0.17) [nodots]
+text (5, -0.62) $5$
+vector (-1, 0) to (5.6, 0) [navy, thick]
+point O1 (-1, 0) [nolabel]
+circle O1 radius 0.128 [nocenter, navy, thick, fill]
+[/figure]
+
+[figure]
+size: 3.1in
+title: (ii)
+vector (2.34, 0) to (-5.6, 0)
+vector (2.66, 0) to (5.6, 0)
+segment (-5, -0.17) to (-5, 0.17) [nodots]
+text (-5, -0.62) $-5$
+segment (-4, -0.17) to (-4, 0.17) [nodots]
+text (-4, -0.62) $-4$
+segment (-3, -0.17) to (-3, 0.17) [nodots]
+text (-3, -0.62) $-3$
+segment (-2, -0.17) to (-2, 0.17) [nodots]
+text (-2, -0.62) $-2$
+segment (-1, -0.17) to (-1, 0.17) [nodots]
+text (-1, -0.62) $-1$
+segment (0, -0.17) to (0, 0.17) [nodots]
+text (0, -0.62) $0$
+segment (1, -0.17) to (1, 0.17) [nodots]
+text (1, -0.62) $1$
+segment (2, -0.17) to (2, 0.17) [nodots]
+text (2, -0.62) $2$
+segment (3, -0.17) to (3, 0.17) [nodots]
+text (3, -0.62) $3$
+segment (4, -0.17) to (4, 0.17) [nodots]
+text (4, -0.62) $4$
+segment (5, -0.17) to (5, 0.17) [nodots]
+text (5, -0.62) $5$
+vector (2.34, 0) to (-5.6, 0) [navy, thick]
+point O1 (2.5, 0) [hidden]
+circle O1 radius 0.16 [nocenter, navy, thick]
+[/figure]
+(d) Which of the numbers $-3$, $0$, $6.5$, $7$, and $7.01$ are solutions of $12 - x \ge 5$?
+(e) Riders on a roller coaster must be at least 48 inches tall. Define a variable, write an inequality for the heights of riders who are allowed on, graph it, and write the solution set in interval notation.
+(f) Which one of $-3$, $-2.99$, $-3.01$, and $100$ is not in the interval $[-3, \infty)$? How does the bracket tell you?
+
+Answer Key
+
+4. (a) Empty circle at $4$, shaded left. Set-builder: $\{x \mid x < 4\}$. Interval: $(-\infty, 4)$.
+[figure]
+size: 3.3in
+vector (3.84, 0) to (-5.6, 0)
+vector (4.16, 0) to (5.6, 0)
+segment (-5, -0.17) to (-5, 0.17) [nodots]
+text (-5, -0.62) $-5$
+segment (-4, -0.17) to (-4, 0.17) [nodots]
+text (-4, -0.62) $-4$
+segment (-3, -0.17) to (-3, 0.17) [nodots]
+text (-3, -0.62) $-3$
+segment (-2, -0.17) to (-2, 0.17) [nodots]
+text (-2, -0.62) $-2$
+segment (-1, -0.17) to (-1, 0.17) [nodots]
+text (-1, -0.62) $-1$
+segment (0, -0.17) to (0, 0.17) [nodots]
+text (0, -0.62) $0$
+segment (1, -0.17) to (1, 0.17) [nodots]
+text (1, -0.62) $1$
+segment (2, -0.17) to (2, 0.17) [nodots]
+text (2, -0.62) $2$
+segment (3, -0.17) to (3, 0.17) [nodots]
+text (3, -0.62) $3$
+text (4, -0.62) $4$
+segment (5, -0.17) to (5, 0.17) [nodots]
+text (5, -0.62) $5$
+vector (3.84, 0) to (-5.6, 0) [navy, thick]
+point O1 (4, 0) [hidden]
+circle O1 radius 0.16 [nocenter, navy, thick]
+[/figure]
+  (b) Rewrite with the variable on the left: $-2.5 \le m$ means $m \ge -2.5$. Solid circle at $-2.5$, shaded right. Set-builder: $\{m \mid m \ge -2.5\}$. Interval: $[-2.5, \infty)$.
+[figure]
+size: 3.3in
+vector (0, 0) to (-5.6, 0)
+vector (0, 0) to (5.6, 0)
+segment (-5, -0.17) to (-5, 0.17) [nodots]
+text (-5, -0.62) $-5$
+segment (-4, -0.17) to (-4, 0.17) [nodots]
+text (-4, -0.62) $-4$
+segment (-3, -0.17) to (-3, 0.17) [nodots]
+text (-3, -0.62) $-3$
+segment (-2, -0.17) to (-2, 0.17) [nodots]
+text (-2, -0.62) $-2$
+segment (-1, -0.17) to (-1, 0.17) [nodots]
+text (-1, -0.62) $-1$
+segment (0, -0.17) to (0, 0.17) [nodots]
+text (0, -0.62) $0$
+segment (1, -0.17) to (1, 0.17) [nodots]
+text (1, -0.62) $1$
+segment (2, -0.17) to (2, 0.17) [nodots]
+text (2, -0.62) $2$
+segment (3, -0.17) to (3, 0.17) [nodots]
+text (3, -0.62) $3$
+segment (4, -0.17) to (4, 0.17) [nodots]
+text (4, -0.62) $4$
+segment (5, -0.17) to (5, 0.17) [nodots]
+text (5, -0.62) $5$
+vector (-2.5, 0) to (5.6, 0) [navy, thick]
+point O1 (-2.5, 0) [nolabel]
+circle O1 radius 0.128 [nocenter, navy, thick, fill]
+[/figure]
+  (c) (i) The circle at $-1$ is solid and the arrow points right: $x \ge -1$. Interval: $[-1, \infty)$. (ii) The circle at $2.5$ is empty and the arrow points left: $x < 2.5$. Interval: $(-\infty, 2.5)$.
+  (d) Substitute each one: $12 - (-3) = 15 \ge 5$ ✓; $12 - 0 = 12 \ge 5$ ✓; $12 - 6.5 = 5.5 \ge 5$ ✓; $12 - 7 = 5 \ge 5$ ✓ (equal counts, because of the "or equal to"); $12 - 7.01 = 4.99 \ge 5$ is false. **Answer:** $-3$, $0$, $6.5$, and $7$ are solutions; $7.01$ is not.
+  (e) Let $h$ be a rider's height in inches. "At least 48" means 48 or more: $h \ge 48$. Solid circle at $48$, shaded right. Interval: $[48, \infty)$ — a bracket at 48 because a rider exactly 48 inches tall is allowed.
+[figure]
+size: 3.3in
+vector (35, 0) to (-6, 0)
+vector (35, 0) to (76, 0)
+segment (0, -1.7000000000000002) to (0, 1.7000000000000002) [nodots]
+text (0, -6.2) $0$
+segment (10, -1.7000000000000002) to (10, 1.7000000000000002) [nodots]
+text (10, -6.2) $10$
+segment (20, -1.7000000000000002) to (20, 1.7000000000000002) [nodots]
+text (20, -6.2) $20$
+segment (30, -1.7000000000000002) to (30, 1.7000000000000002) [nodots]
+text (30, -6.2) $30$
+segment (40, -1.7000000000000002) to (40, 1.7000000000000002) [nodots]
+text (40, -6.2) $40$
+segment (50, -1.7000000000000002) to (50, 1.7000000000000002) [nodots]
+text (50, -6.2) $50$
+segment (60, -1.7000000000000002) to (60, 1.7000000000000002) [nodots]
+text (60, -6.2) $60$
+segment (70, -1.7000000000000002) to (70, 1.7000000000000002) [nodots]
+text (70, -6.2) $70$
+vector (48, 0) to (76, 0) [navy, thick]
+point O1 (48, 0) [nolabel]
+circle O1 radius 1.28 [nocenter, navy, thick, fill]
+[/figure]
+  (f) $[-3, \infty)$ is every number greater than or equal to $-3$. The square bracket says $-3$ is included, so $-3$ and $-2.99$ are in, and so is $100$. **Answer:** $-3.01$ is not in the interval, because $-3.01 < -3$.

@@ -1,0 +1,95 @@
+A2.4.4 — The Remainder and Factor Theorems
+Algebra II · Unit 4: Polynomial Functions · Foerster-AT §10-4 · Foerster-AT §7-6 · Stewart-PC §3.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.4.4, map: algebra-2, unit: 4, title: The Remainder and Factor Theorems, sources: Foerster-AT §10-4 (pp. 532–533); Foerster-AT §7-6 (pp. 348–349); Stewart-PC §3.3, standards: AP Precalculus 1.11; SAT S8 Nonlinear functions; TEKS 2A.7E, prereqs: A2.4.3, next: A2.4.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **zero** of a polynomial $P(x)$ is a value of $x$, real or complex, that makes $P(x) = 0$ (Foerster's definition); the same number is a **root** of the equation $P(x) = 0$, and a *real* zero is an **$x$-intercept** of the graph. $x - c$ is a **factor** of $P(x)$ when $P(x) = (x - c)\,Q(x)$ exactly — the **remainder** $R$ in the division identity $P(x) = (x - c)\,Q(x) + R$ is $0$. The quotient $Q(x)$ left after a known factor is divided out is often called the **depressed polynomial** (a classroom name; the books just say "the other factor"). **If and only if** means the statement works in both directions. Foerster writes the number as $b$; the map writes $c$.
+[/box]
+
+[box: Key idea]
+Last lesson the bottom row of a synthetic division ended in a number that was both the remainder and $P(c)$. That is no coincidence. Start from the division identity $P(x) = (x - c)\,Q(x) + R$ and substitute $x = c$: the factor $(c - c)$ is $0$, so $P(c) = 0 \cdot Q(c) + R = R$. This is
+**The Remainder Theorem** (Foerster §10-4): *If $P(x)$ is a polynomial, then $P(b)$ is equal to the remainder when $P(x)$ is divided by $x - b$.*
+Now suppose the remainder is $0$. Then $P(x) = (x - c)\,Q(x)$, so $x - c$ is a factor. And if $x - c$ is a factor, dividing leaves remainder $0$, so $P(c) = 0$. Both directions together are
+**The Factor Theorem** (Foerster §7-6): *$(x - b)$ is a factor of $P(x)$ if and only if $P(b) = 0$.*
+Stewart states it as "$c$ is a zero of $P$ if and only if $x - c$ is a factor of $P(x)$" — the same theorem. To factor a polynomial completely from a known zero $c$:
+(1) Confirm $P(c) = 0$ by synthetic substitution. (If it is not $0$, $c$ is not a zero and $x - c$ is not a factor.)
+(2) Read the quotient $Q(x)$ from the same bottom row and write $P(x) = (x - c)\,Q(x)$.
+(3) Factor $Q(x)$: a quadratic by the usual methods (or the quadratic formula if it is prime over the integers); a cubic or higher by repeating steps (1)–(2) with another known zero.
+(4) Check by multiplying the factors back out, or by substituting every zero into $P(x)$.
+[/box]
+
+[box gold: Read the sign off the factor]
+$x + 3$ is a factor exactly when $P(-3) = 0$, because $x + 3 = x - (-3)$. And a *non-zero* value is still useful: $P(2) = 7$ says the remainder on division by $x - 2$ is $7$, so $x - 2$ is **not** a factor.
+[/box]
+
+[box gray: Connections]
+Builds on A2.4.3 Synthetic Division and Synthetic Substitution (the division identity and the scheme that computes $P(c)$). Leads to A2.4.5 The Rational Root Theorem, which tells you *which* values $c$ are worth testing, to A2.4.6 The Fundamental Theorem of Algebra (a degree-$n$ polynomial has $n$ linear factors), and to A2.4.8 Graphing Polynomial Functions, where each real zero is an $x$-intercept.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (Remainder Theorem — a remainder without dividing).** Find the remainder when $P(x) = x^4 - 3x^3 + 2x - 5$ is divided by $x - 2$.
+- **Apply the theorem:** the remainder is $P(2) = 16 - 24 + 4 - 5 = -9$.
+- **Check** by synthetic division ($c = 2$; row $1, -3, 0, 2, -5$ with a placeholder for $x^2$):
+
+| $2$ | $1$ | $-3$ | $0$ | $2$ | $-5$ |
+| | | $2$ | $-2$ | $-4$ | $-4$ |
+| | $1$ | $-1$ | $-2$ | $-2$ | $-9$ |
+
+- **Answer:** remainder $-9$; indeed $P(x) = (x - 2)(x^3 - x^2 - 2x - 2) - 9$ $\checkmark$
+
+**Example B (Factor Theorem — testing factors).** Is $x + 3$ a factor of $P(x) = 2x^3 + 5x^2 - 4x - 3$? Is $x - 1$?
+- **Test $x + 3$:** evaluate at $c = -3$: $P(-3) = 2(-27) + 5(9) - 4(-3) - 3 = -54 + 45 + 12 - 3 = 0$. So $x + 3$ **is** a factor.
+- **Test $x - 1$:** $P(1) = 2 + 5 - 4 - 3 = 0$. So $x - 1$ **is** a factor too.
+- **Put them together:** $P(x)$ is a cubic with leading coefficient $2$, so $P(x) = (x + 3)(x - 1)(2x + k)$ for some $k$; the constant terms give $(3)(-1)(k) = -3$, so $k = 1$.
+- **Answer:** $P(x) = (x + 3)(x - 1)(2x + 1)$
+- **Check:** $(x + 3)(x - 1) = x^2 + 2x - 3$, and $(x^2 + 2x - 3)(2x + 1) = 2x^3 + x^2 + 4x^2 + 2x - 6x - 3 = 2x^3 + 5x^2 - 4x - 3 \checkmark$
+
+**Example C (factor completely from one known zero).** $2$ is a zero of $P(x) = x^3 - 7x^2 + 4x + 12$. Factor $P(x)$ completely and list its zeros.
+- **Confirm the zero and divide:** $c = 2$ on $1, -7, 4, 12$: bring down $1$; $2 \to -5$; $-10 \to -6$; $-12 \to 0$. Remainder $0$ $\checkmark$, so $P(x) = (x - 2)(x^2 - 5x - 6)$.
+- **Factor the depressed polynomial:** $x^2 - 5x - 6 = (x - 6)(x + 1)$.
+- **Answer:** $P(x) = (x - 2)(x - 6)(x + 1)$; zeros $2,\ 6,\ -1$.
+- **Check:** $P(6) = 216 - 252 + 24 + 12 = 0 \checkmark$; $P(-1) = -1 - 7 - 4 + 12 = 0 \checkmark$
+
+**Example D (two known zeros; a prime quadratic is left).** $-1$ and $3$ are zeros of $P(x) = x^4 - 2x^3 - 2x^2 - 2x - 3$. Factor $P(x)$ completely and find all four zeros.
+- **Divide out $x + 1$:** $c = -1$ on $1, -2, -2, -2, -3$: bring down $1$; $-1 \to -3$; $3 \to 1$; $-1 \to -3$; $3 \to 0$. So $P(x) = (x + 1)(x^3 - 3x^2 + x - 3)$.
+- **Divide the quotient by $x - 3$:** $c = 3$ on $1, -3, 1, -3$: bring down $1$; $3 \to 0$; $0 \to 1$; $3 \to 0$. So $x^3 - 3x^2 + x - 3 = (x - 3)(x^2 + 1)$.
+- **The quadratic $x^2 + 1$ is prime over the integers**, so the factoring over the integers is finished; its zeros come from $x^2 = -1$.
+- **Answer:** $P(x) = (x + 1)(x - 3)(x^2 + 1)$; zeros $-1,\ 3,\ i,\ -i$. (Over the complex numbers, $P(x) = (x + 1)(x - 3)(x - i)(x + i)$.)
+- **Check:** $(x + 1)(x - 3) = x^2 - 2x - 3$, and $(x^2 - 2x - 3)(x^2 + 1) = x^4 - 2x^3 - 3x^2 + x^2 - 2x - 3 = x^4 - 2x^3 - 2x^2 - 2x - 3 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Testing the wrong sign.** To test the factor $x + 3$, evaluate $P(-3)$, not $P(3)$. The test value is the one that makes the factor zero.
+- **Confusing the remainder with the quotient.** The Remainder Theorem gives one *number*, $P(c)$. The quotient still comes from the division (synthetic division gives both at once).
+- **Stopping after one division.** "Factor completely" means the depressed polynomial must be factored too — and if it is a cubic, test it for another zero. A zero can even repeat (Foerster §7-6 Example 1: $(x + 2)(x + 2)(x - 3)$), so test $c$ again on the quotient.
+- **Concluding too much from $P(c) \ne 0$.** $P(1) = -8$ rules out $x - 1$ only. Other linear factors may still exist.
+- **Dividing by a non-linear divisor.** The theorems are about $x - c$. A quadratic factor is found by factoring the depressed polynomial, not by guessing a divisor for synthetic division.
+[/box]
+
+Section 4. **Practice**
+
+Use the Remainder Theorem and the Factor Theorem as indicated. Show each synthetic substitution row.
+(a) Find the remainder when $x^3 - 4x^2 + 6x - 1$ is divided by $x - 3$.
+(b) Find the remainder when $2x^4 + x^2 - 5$ is divided by $x + 1$.
+(c) Is $x - 2$ a factor of $x^3 + 2x^2 - 5x - 6$? Is $x - 1$? Justify each answer with the Factor Theorem.
+(d) $4$ is a zero of $P(x) = x^3 - 2x^2 - 11x + 12$. Factor $P(x)$ completely.
+(e) $-2$ is a zero of $P(x) = 2x^3 + x^2 - 5x + 2$. Factor $P(x)$ completely and list its zeros.
+(f) $1$ is a zero of $P(x) = x^3 - 3x^2 + 7x - 5$. Factor $P(x)$ completely over the integers, then find all three zeros.
+(g) $3$ and $-1$ are zeros of $P(x) = x^4 - x^3 - 7x^2 + x + 6$. Factor $P(x)$ completely.
+(h) A polynomial $P(x)$ satisfies $P(-5) = 0$, $P(2) = 7$ and $P(4) = 0$. Which of $x + 5$, $x - 2$, $x - 4$ and $x + 4$ must be factors of $P(x)$? What is the remainder when $P(x)$ is divided by $x - 2$?
+
+Answer Key
+
+4. (a) Remainder $= P(3) = 27 - 36 + 18 - 1 = 8$. Synthetic row ($c = 3$ on $1, -4, 6, -1$): $1, -1, 3 \mid 8$. **Answer:** $8$
+  (b) Remainder $= P(-1) = 2(1) + 1 - 5 = -2$. Synthetic row ($c = -1$ on $2, 0, 1, 0, -5$, placeholders for $x^3$ and $x$): $2, -2, 3, -3 \mid -2$. **Answer:** $-2$
+  (c) $P(2) = 8 + 8 - 10 - 6 = 0$, so $x - 2$ **is** a factor. $P(1) = 1 + 2 - 5 - 6 = -8 \ne 0$, so $x - 1$ is **not** a factor (the remainder would be $-8$). Rows: $c = 2$: $1, 4, 3 \mid 0$; $c = 1$: $1, 3, -2 \mid -8$.
+  (d) $c = 4$ on $1, -2, -11, 12$: $1, 2, -3 \mid 0$, so $P(x) = (x - 4)(x^2 + 2x - 3) = (x - 4)(x + 3)(x - 1)$. **Answer:** $(x - 4)(x + 3)(x - 1)$. Check: $P(-3) = -27 - 18 + 33 + 12 = 0 \checkmark$
+  (e) $c = -2$ on $2, 1, -5, 2$: $2, -3, 1 \mid 0$, so $P(x) = (x + 2)(2x^2 - 3x + 1) = (x + 2)(2x - 1)(x - 1)$. **Answer:** $(x + 2)(2x - 1)(x - 1)$; zeros $-2,\ \tfrac12,\ 1$. Check: $P(1) = 2 + 1 - 5 + 2 = 0 \checkmark$
+  (f) $c = 1$ on $1, -3, 7, -5$: $1, -2, 5 \mid 0$, so $P(x) = (x - 1)(x^2 - 2x + 5)$. The discriminant of $x^2 - 2x + 5$ is $4 - 20 = -16$, so it is prime over the integers; its zeros are $x = \dfrac{2 \pm \sqrt{-16}}{2} = 1 \pm 2i$. **Answer:** $P(x) = (x - 1)(x^2 - 2x + 5)$; zeros $1,\ 1 + 2i,\ 1 - 2i$. Check: $(1 + 2i)^2 - 2(1 + 2i) + 5 = (1 + 4i - 4) - 2 - 4i + 5 = 0 \checkmark$
+  (g) $c = 3$ on $1, -1, -7, 1, 6$: $1, 2, -1, -2 \mid 0$, so $P(x) = (x - 3)(x^3 + 2x^2 - x - 2)$. Then $c = -1$ on $1, 2, -1, -2$: $1, 1, -2 \mid 0$, so $x^3 + 2x^2 - x - 2 = (x + 1)(x^2 + x - 2) = (x + 1)(x + 2)(x - 1)$. **Answer:** $(x - 3)(x + 1)(x + 2)(x - 1)$. Check: $P(-2) = 16 + 8 - 28 - 2 + 6 = 0 \checkmark$; $P(1) = 1 - 1 - 7 + 1 + 6 = 0 \checkmark$
+  (h) By the Factor Theorem, $x + 5$ (since $P(-5) = 0$) and $x - 4$ (since $P(4) = 0$) must be factors. $x - 2$ is not, because $P(2) = 7 \ne 0$; nothing is known about $P(-4)$, so $x + 4$ need not be a factor. By the Remainder Theorem the remainder on division by $x - 2$ is $P(2) = 7$. **Answer:** $x + 5$ and $x - 4$; remainder $7$

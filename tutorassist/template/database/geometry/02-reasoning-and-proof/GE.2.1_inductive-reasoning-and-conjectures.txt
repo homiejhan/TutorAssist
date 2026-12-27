@@ -1,0 +1,121 @@
+GE.2.1 — Inductive Reasoning and Conjectures
+Geometry · Unit 2: Reasoning and Proof · Jacobs-Geo Introduction · Ch. 1 L. 5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.2.1, map: geometry, unit: 2, title: Inductive Reasoning and Conjectures, sources: Jacobs-Geo Introduction (p. 6: Inductive Reasoning); Ch. 1 L. 5 (pp. 30–34), standards: TEKS G.4C; TEKS G.5A, prereqs: GE.1.7, next: GE.2.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Inductive reasoning** is the method used for drawing conclusions from a limited set of observations: you collect cases, look for a pattern, and guess that it always holds. Scientists call this the scientific method.
+A **conjecture** is a conclusion reached by inductive reasoning. Conjectures are often right, but sometimes wrong.
+A **counterexample** is a single case that makes the conjecture's condition true but its claim false. One counterexample is enough to show a conjecture is false.
+**Deductive reasoning** uses logic to draw conclusions from statements already accepted as true. A conclusion reached this way, a **proof**, holds in every case — not just the cases you tried.
+[/box]
+
+[box: Key idea]
+Inductive reasoning is how we *discover* geometry; deductive reasoning is how we make sure. A good investigation goes like this:
+(1) **Collect cases.** Compute, draw or measure several examples and put the results in a table.
+(2) **State a conjecture.** Describe the pattern as a general statement ("for every $n$ …", "every triangle …").
+(3) **Test it hard.** Try new and unusual cases: $0$, negatives, fractions, very thin or lopsided figures.
+(4) **Decide.** One counterexample makes the conjecture false. If you find none, it is still only a conjecture until someone proves it.
+Measurement and drawings cannot settle the question. A ruler or protractor is accurate to only a millimeter or a degree, and a picture can hide a tiny difference. Jacobs's lesson shows two traps: an ancient Egyptian area formula that worked for some fields and cheated others, and an "angle trisection" that looks right in a drawing but is not.
+[/box]
+
+[box gold: Many examples never prove; one counterexample always disproves]
+A conjecture about *every* case can be wrong even after a hundred cases agree. Famous example: in 1852 Francis Guthrie conjectured that four colors suffice to color any map; it was accepted only after Haken and Appel proved it in 1976.
+[/box]
+
+[box gray: Connections]
+Builds on GE.1.7 Polygons and Polyhedra (the figures we make conjectures about).
+Leads to GE.2.2 Conditional Statements, GE.2.4 Deductive Reasoning and Direct Proof, and every theorem in the course — each began as a conjecture.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a pattern that holds up).** Add the first few odd numbers and make a conjecture.
+
+| $n$ (how many odd numbers) | 1 | 2 | 3 | 4 | 5 |
+|:--:|:-:|:-:|:-:|:-:|:-:|
+| Sum | $1$ | $1 + 3 = 4$ | $1 + 3 + 5 = 9$ | $16$ | $25$ |
+
+- **Pattern:** the sums $1, 4, 9, 16, 25$ are the perfect squares $1^2, 2^2, 3^2, 4^2, 5^2$.
+- **Conjecture:** the sum of the first $n$ odd numbers is $n^2$.
+- **Test a new case:** $n = 10$: $1 + 3 + 5 + \dots + 19 = 100 = 10^2$ ✓.
+- **Check (why it might be true):** each new odd number $2n - 1$ adds an L-shaped border to an $(n - 1)$-by-$(n - 1)$ square of dots, making an $n$-by-$n$ square. This is a reason, not yet a proof.
+
+**Example B (a pattern that breaks).** Conjecture: "$n^2 + n + 11$ is a prime number for every whole number $n$."
+
+| $n$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|:--:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| $n^2 + n + 11$ | 11 | 13 | 17 | 23 | 31 | 41 | 53 | 67 | 83 | 101 | 121 |
+
+- **The first ten cases:** $11$ through $101$ are all prime. Inductive reasoning says "always prime."
+- **Keep testing:** $n = 10$ gives $100 + 10 + 11 = 121 = 11 \times 11$, which is not prime.
+- **Conclusion:** $n = 10$ is a counterexample, so the conjecture is false.
+- **Check:** $121 \div 11 = 11$ ✓.
+
+**Example C (a drawing that misleads).** On graph paper, $A(0, 0)$, $B(8, 3)$ and $C(13, 5)$ seem to lie on one line. Are they collinear?
+
+[graph]
+x: 0 to 14
+y: 0 to 6
+size: medium
+line (0, 0) (13, 5) [gray, thin]
+point A (0, 0)
+point B (8, 3)
+point C (13, 5)
+[/graph]
+
+- **Measure:** with the Distance Formula, $AB + BC = \sqrt{73} + \sqrt{29} \approx 13.929$ and $AC = \sqrt{194} \approx 13.928$. No ruler can see a difference of $0.001$ unit.
+- **Reason instead:** the line through $A$ and $C$ rises $5$ for every $13$ across, so it is $y = \tfrac{5}{13}x$. At $x = 8$ it passes through $y = \tfrac{40}{13} \approx 3.08$, not $3$.
+- **Conclusion:** $B$ is about $0.08$ unit below line $AC$; the points are *not* collinear.
+- **Check:** the steepness from $A$ to $B$ is $\tfrac{3}{8} = 0.375$ but from $B$ to $C$ is $\tfrac{2}{5} = 0.4$ — different, so the path bends at $B$ ✓.
+
+**Example D (a counterexample from a figure).** Conjecture: "If a quadrilateral has four equal sides, then it is a square."
+
+[figure]
+size: small
+rhombus ABCD side 4 angle 60
+side AB [ticks: 1]
+side BC [ticks: 1]
+side CD [ticks: 1]
+side DA [ticks: 1]
+angle A 60°
+[/figure]
+
+- **Counterexample:** the rhombus $ABCD$ has four sides of length $4$ but a $60°$ angle, so it is not a square.
+- **Conclusion:** the conjecture is false.
+- **Check:** the counterexample satisfies the condition (four equal sides) and fails the claim (not a square) ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Treating many examples as proof.** Ten cases agreed in Example B, and the conjecture was still false.
+- **Testing only "nice" cases.** Try $0$, $1$, negatives, fractions, and odd-looking figures; that is where conjectures fail.
+- **A counterexample that misses the condition.** For "every prime number is odd," $9$ is not a counterexample ($9$ is not prime). The counterexample must be prime and even: $2$.
+- **Trusting the picture or the protractor.** In Example C the bend is invisible. Use reasoning or exact computation.
+- **Thinking one counterexample "doesn't count."** One is all it takes; the conjecture says *every* case.
+[/box]
+
+Section 4. **Practice**
+
+Make a conjecture, or find a counterexample, as asked.
+(a) Find the next two numbers: $3, 7, 11, 15, \dots$ Then conjecture a rule for the $n$th number and use it to find the $20$th.
+(b) Draw $1$, $2$ and $3$ different lines through one point and count the angles (non-overlapping) around the point: $2$, $4$, $6$. Conjecture how many angles $10$ lines through one point form.
+(c) Compute $1 \cdot 2$, $2 \cdot 3$, $3 \cdot 4$, $4 \cdot 5$ and $(-3)(-2)$. Make a conjecture about the product of two consecutive integers.
+(d) Find a counterexample: "The square of any number is greater than the number."
+(e) Find a counterexample: "If two angles are supplementary, then one of them is obtuse."
+(f) Find a counterexample: "Every prime number is odd." Then explain why $15$ is not a counterexample.
+(g) Do $P(0, 0)$, $Q(5, 2)$ and $R(12, 5)$ lie on one line? Test $Q$ against the line through $P$ and $R$.
+(h) At a meeting each person shakes hands once with every other person. Two people make $1$ handshake, three make $3$, four make $6$, five make $10$. Conjecture how many handshakes $6$ people make and how many $n$ people make; predict $10$ people. Has your conjecture been proved?
+
+Answer Key
+
+4. (a) Add $4$ each time: $19$, $23$. Conjecture: the $n$th number is $4n - 1$ (check: $n = 1, 2, 3, 4$ give $3, 7, 11, 15$ ✓). The $20$th is $4(20) - 1 = 79$.
+  (b) The count goes up by $2$ for each new line: $n$ lines form $2n$ angles. **Answer:** $10$ lines form $20$ angles.
+  (c) $2, 6, 12, 20$ and $(-3)(-2) = 6$ — all even. Conjecture: the product of two consecutive integers is even. (Reason: one of any two consecutive integers is even.)
+  (d) $x = 0.5$: $0.5^2 = 0.25$, which is less than $0.5$. (Also $0$ and $1$: $0^2 = 0$, $1^2 = 1$ are not greater.)
+  (e) Two right angles: $90° + 90° = 180°$, so they are supplementary, but neither is obtuse.
+  (f) $2$ is prime and even. $15$ is not a counterexample because $15 = 3 \times 5$ is not prime, so it does not meet the condition.
+  (g) The line through $P$ and $R$ is $y = \tfrac{5}{12}x$. At $x = 5$ it gives $y = \tfrac{25}{12} \approx 2.08 \ne 2$. **Answer:** no; $Q$ is about $0.08$ unit below line $PR$, so the points are not collinear.
+  (h) The increases are $2, 3, 4$, so the next is $10 + 5 = 15$ handshakes for $6$ people. Each of $n$ people shakes $n - 1$ hands, and each handshake is counted twice: conjecture $\dfrac{n(n - 1)}{2}$ (check: $n = 5$ gives $10$ ✓). For $10$ people: $\dfrac{10 \cdot 9}{2} = 45$. The table alone does not prove it; the counting reason is the start of a proof.

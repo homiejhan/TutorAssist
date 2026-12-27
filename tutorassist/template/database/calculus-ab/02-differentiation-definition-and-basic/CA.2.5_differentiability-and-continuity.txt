@@ -1,0 +1,148 @@
+CA.2.5 — Differentiability and Continuity
+Calculus AB · Unit 2: Differentiation: Definition and Basic Rules · Demana-Calc §3.2 · Demana-Calc §3.1 · Stewart-ET §2.8
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.2.5, map: calculus-ab, unit: 2, title: Differentiability and Continuity, sources: Demana-Calc §3.2 (pp. 109–110 and 113); Demana-Calc §3.1 (p. 104 one-sided derivatives); Stewart-ET §2.8 (pp. 157–159), standards: AP Calculus AB 2.4 Connecting Differentiability and Continuity, prereqs: CA.2.3; CA.1.8, next: CA.2.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A function is **differentiable at $a$** when $f'(a)$ exists (CA.2.2). Recall from CA.1.8 that $f$ is **continuous at $a$** when $\lim_{x \to a} f(x) = f(a)$.
+
+Splitting the derivative's limit into its two sides gives the **one-sided derivatives** (Demana §3.1): the **right-hand derivative** $\displaystyle\lim_{h \to 0^+} \frac{f(a + h) - f(a)}{h}$, where $h > 0$, and the **left-hand derivative** $\displaystyle\lim_{h \to 0^-} \frac{f(a + h) - f(a)}{h}$, where $h < 0$.
+
+Four shapes stop a derivative from existing. A **corner** is a point where the one-sided derivatives are different numbers. A **cusp** is an extreme corner: the secant slopes approach $\infty$ from one side and $-\infty$ from the other. A **vertical tangent** is a point where the secant slopes approach $\infty$ from both sides (or $-\infty$ from both). A **discontinuity** is a break in the graph (a jump, a hole, an asymptote).
+
+The **converse** of "if $P$ then $Q$" is "if $Q$ then $P$"; it can be false when the original is true.
+[/box]
+
+[box: Key idea]
+A derivative is a two-sided limit, so it exists exactly when both one-sided limits exist and agree:
+$$f'(a) \text{ exists} \iff \text{the left-hand and right-hand derivatives at } a \text{ exist and are equal.}$$
+
+**How $f'(a)$ might fail to exist** (Demana §3.2). An otherwise smooth graph has no derivative where it has
+(1) a **corner**, like $y = |x|$ at $0$ (one-sided derivatives $-1$ and $1$);
+(2) a **cusp**, like $y = x^{2/3}$ at $0$;
+(3) a **vertical tangent**, like $y = \sqrt[3]{x}$ at $0$;
+(4) a **discontinuity**, which makes one or both one-sided derivatives fail to exist.
+
+**Theorem 1 (Demana §3.2), Differentiability Implies Continuity.** *If $f$ has a derivative at $x = a$, then $f$ is continuous at $x = a$.* (Stewart: Theorem 4.)
+Why: for $x \ne a$, $f(x) - f(a) = \dfrac{f(x) - f(a)}{x - a} \cdot (x - a) \to f'(a) \cdot 0 = 0$. So a function that is not continuous at $a$ cannot be differentiable there. The converse is false: $|x|$ is continuous at $0$ but has a corner there.
+
+**A piecewise function at a junction $x = c$:**
+(1) Check continuity first: both pieces must give the value $f(c)$ at $c$. If not, $f$ is not differentiable at $c$; stop.
+(2) If $f$ is continuous, find the left-hand and right-hand derivatives at $c$, each from its own piece.
+(3) Equal numbers: differentiable, and $f'(c)$ is that number. Different numbers: a corner.
+[/box]
+
+[box gold: Continuity comes first]
+At a junction, matching slopes are not enough. If the pieces do not meet, the function is not differentiable there, whatever the slopes are.
+[/box]
+
+[box gray: Connections]
+Builds on CA.2.3 The Derivative as a Function (the defining limit) and CA.1.8 Continuity at a Point and over an Interval.
+Leads to CA.2.6 The Power Rule and Basic Derivative Rules, and to CA.5.1 The Mean Value Theorem, whose hypotheses ask for exactly this pair: continuous on $[a, b]$ and differentiable on $(a, b)$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (corner, cusp and vertical tangent).** Each function is continuous at the given point. Use one-sided difference quotients to decide what happens there.
+
+[graph]
+x: -1 to 3
+y: 0 to 4
+size: small
+title: Corner
+y = |x - 1| + 2 [navy]
+point (1, 2)
+[/graph]
+
+[graph]
+x: -2 to 2
+y: -1 to 2
+size: small
+title: Cusp
+y = cbrt(x^2) [navy]
+point (0, 0)
+[/graph]
+
+[graph]
+x: 0 to 4
+y: -2 to 2
+size: small
+title: Vertical tangent
+y = cbrt(x - 2) [navy]
+point (2, 0)
+[/graph]
+
+- **(i) $f(x) = |x - 1| + 2$ at $x = 1$:** $\dfrac{f(1 + h) - f(1)}{h} = \dfrac{|h|}{h}$, which is $1$ for $h > 0$ and $-1$ for $h < 0$. The one-sided derivatives are $1$ and $-1$: a **corner**.
+- **(ii) $g(x) = x^{2/3}$ at $x = 0$:** $\dfrac{h^{2/3}}{h} = \dfrac{1}{h^{1/3}}$, which $\to \infty$ as $h \to 0^+$ and $\to -\infty$ as $h \to 0^-$: a **cusp**.
+- **(iii) $k(x) = \sqrt[3]{x - 2}$ at $x = 2$:** $\dfrac{h^{1/3}}{h} = \dfrac{1}{h^{2/3}}$, and $h^{2/3} > 0$ on both sides, so the quotient $\to \infty$ from both sides: a **vertical tangent**.
+- **Check:** continuity holds in each case ($f(1) = 2$, $g(0) = 0$, $k(2) = 0$ and each limit matches), so the failures come from the shape, not from a break ✓
+
+**Example B (equal slopes, but a jump).** Is $f(x) = \begin{cases} x^2, & x < 1 \\ 2x + 1, & x \ge 1 \end{cases}$ differentiable at $x = 1$?
+- **Continuity:** $f(1) = 2(1) + 1 = 3$, but $\lim_{x \to 1^-} f(x) = 1^2 = 1$. The pieces do not meet: a jump.
+- **Conclusion by Theorem 1:** $f$ is not continuous at $1$, so it is not differentiable at $1$.
+- **See it in the limit:** the left-hand quotient is $\dfrac{(1 + h)^2 - 3}{h} = \dfrac{-2 + 2h + h^2}{h}$; as $h \to 0^-$ the numerator $\to -2$ and the denominator $\to 0^-$, so the quotient $\to \infty$.
+- **Check:** the slopes of the pieces at $x = 1$ are both $2$ ($x^2$ has slope $2x$ by CA.2.3, and $2x + 1$ has slope $2$), which shows that matching slopes alone prove nothing ✓
+
+**Example C (a piecewise function that is differentiable).** Is $f(x) = \begin{cases} x^2 + 1, & x \le 1 \\ 2x, & x > 1 \end{cases}$ differentiable at $x = 1$?
+- **Continuity:** $f(1) = 1 + 1 = 2$, and $\lim_{x \to 1^+} 2x = 2$ ✓
+- **Left-hand derivative** (left piece, $h < 0$): $\dfrac{(1 + h)^2 + 1 - 2}{h} = \dfrac{2h + h^2}{h} = 2 + h \to 2$.
+- **Right-hand derivative** (right piece, $h > 0$): $\dfrac{2(1 + h) - 2}{h} = 2 \to 2$.
+- **Conclusion:** both are $2$, so $f$ is differentiable at $1$ and $f'(1) = 2$: the line $y = 2x$ is tangent to the parabola there.
+- **Check:** $x^2 + 1 - 2x = (x - 1)^2 \ge 0$ touches $0$ only at $x = 1$, so the line meets the parabola at one point, as a tangent should ✓
+
+**Example D (choosing constants).** Find $a$ and $b$ so that $f(x) = \begin{cases} ax^2 + 1, & x \le 2 \\ bx - 3, & x > 2 \end{cases}$ is differentiable everywhere.
+- **Continuity at $2$:** $a(2)^2 + 1 = b(2) - 3$, so $4a - 2b = -4$.
+- **Equal one-sided derivatives at $2$:** left: $\dfrac{a(2 + h)^2 + 1 - (4a + 1)}{h} = 4a + ah \to 4a$; right: $b$. So $b = 4a$.
+- **Solve:** $4a - 8a = -4$ gives $a = 1$, then $b = 4$.
+- **Check:** $f(2) = 4 + 1 = 5$ and $4(2) - 3 = 5$ ✓; left slope $4(1) = 4$ and right slope $4$ ✓. Each piece is a polynomial, so $f$ is differentiable at every other $x$ too.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reversing Theorem 1.** "Continuous, so differentiable" is false: $|x|$, $x^{2/3}$ and $\sqrt[3]{x}$ are continuous at $0$ but not differentiable there.
+- **Checking only the slopes at a junction.** In Example B both pieces have slope $2$ at $x = 1$, yet $f$ jumps, so $f'(1)$ does not exist. Check continuity first.
+- **Mixing up a cusp and a vertical tangent.** Cusp: the slopes go to $\infty$ on one side and $-\infty$ on the other (a sharp point). Vertical tangent: the same infinity on both sides (the graph passes straight up through the point).
+- **Taking $f(c)$ from the wrong piece.** The value at the junction comes from the piece whose condition includes $c$ (the $\le$ or $\ge$ piece).
+- **Letting a calculator decide.** NDER reports a number at a corner (CA.2.4); differentiability is settled by the one-sided limits.
+[/box]
+
+Section 4. **Practice**
+
+Justify each answer with continuity or one-sided difference quotients.
+(a) The graph of $f$ is shown. At which $x$-values in $(-4, 5)$ is $f$ not differentiable? Classify each as a corner, cusp, vertical tangent or discontinuity.
+
+[graph]
+x: -5 to 6
+y: -2 to 4
+size: medium
+y = |x + 2| for -4 <= x < 1 [navy]
+y = 1 + cbrt(x - 3) for 1 <= x <= 5 [navy]
+[/graph]
+
+(b) Classify the behavior of $y = 3 + (x + 1)^{2/3}$ at $x = -1$.
+(c) Classify the behavior of $y = x^{3/5}$ at $x = 0$.
+(d) Show that $y = |x^2 - 4|$ is not differentiable at $x = 2$ by finding both one-sided derivatives.
+(e) Is $f(x) = \begin{cases} x^2 - 2x, & x < 3 \\ 4x - 9, & x \ge 3 \end{cases}$ differentiable at $x = 3$? If so, find $f'(3)$.
+(f) Is $g(x) = \begin{cases} 3 - x, & x < 1 \\ x^2 + 1, & x \ge 1 \end{cases}$ continuous at $x = 1$? Differentiable at $x = 1$?
+(g) Find $k$ and $m$ so that $f(x) = \begin{cases} kx^2, & x \le 1 \\ mx + 2, & x > 1 \end{cases}$ is differentiable at $x = 1$.
+(h) True or false? Give a reason or a counterexample for each.
+  (i) If $f$ is continuous at $x = a$, then $f$ is differentiable at $x = a$.
+  (ii) If $f$ is not continuous at $x = a$, then $f$ is not differentiable at $x = a$.
+  (iii) If $f'(a)$ exists, then $\lim_{x \to a} f(x) = f(a)$.
+
+Answer Key
+
+4. (a) $x = -2$: a **corner** (the V of $|x + 2|$; slopes $-1$ and $1$). $x = 1$: a **discontinuity** (a jump: the left piece approaches $3$, but $f(1) = 1 + \sqrt[3]{-2} \approx -0.26$). $x = 3$: a **vertical tangent** (the cube-root shape: secant slopes $\frac{h^{1/3}}{h} \to \infty$ from both sides).
+  (b) The quotient at $-1$ is $\dfrac{h^{2/3}}{h} = h^{-1/3}$: $\to \infty$ as $h \to 0^+$, $\to -\infty$ as $h \to 0^-$, and the function is continuous ($y(-1) = 3$). **Answer:** a cusp.
+  (c) $\dfrac{h^{3/5}}{h} = \dfrac{1}{h^{2/5}}$, and $h^{2/5} = (h^{1/5})^2 > 0$ on both sides, so the quotient $\to \infty$ from both sides. **Answer:** a vertical tangent.
+  (d) $y(2) = 0$. For $h > 0$ small, $|(2 + h)^2 - 4| = 4h + h^2$, so the quotient is $4 + h \to 4$. For $h < 0$ small, $(2 + h)^2 - 4 < 0$, so $|(2 + h)^2 - 4| = -(4h + h^2)$ and the quotient is $-4 - h \to -4$.
+  **Answer:** right-hand derivative $4$, left-hand derivative $-4$; they differ, so there is a corner and no derivative at $x = 2$.
+  (e) Continuity: $f(3) = 12 - 9 = 3$ and $\lim_{x \to 3^-}(x^2 - 2x) = 9 - 6 = 3$ ✓. Left: $\dfrac{(3 + h)^2 - 2(3 + h) - 3}{h} = \dfrac{4h + h^2}{h} \to 4$. Right: $\dfrac{4(3 + h) - 9 - 3}{h} = 4$.
+  **Answer:** yes, $f'(3) = 4$.
+  (f) $g(1) = 2$ and $\lim_{x \to 1^-}(3 - x) = 2$, so $g$ is continuous. Left: $\dfrac{3 - (1 + h) - 2}{h} = -1$. Right: $\dfrac{(1 + h)^2 + 1 - 2}{h} = 2 + h \to 2$.
+  **Answer:** continuous, but not differentiable at $x = 1$ (a corner: slopes $-1$ and $2$).
+  (g) Continuity: $k = m + 2$. Slopes: left $\dfrac{k(1 + h)^2 - k}{h} = 2k + kh \to 2k$; right $m$. So $m = 2k$, and $k = 2k + 2$ gives $k = -2$, $m = -4$. Check: $f(1) = -2$ and $-4 + 2 = -2$ ✓; slopes $-4$ and $-4$ ✓.
+  **Answer:** $k = -2$, $m = -4$
+  (h) (i) **False:** $f(x) = |x|$ is continuous at $0$ but has a corner there. (ii) **True:** this is the contrapositive of Theorem 1. (iii) **True:** that is continuity at $a$, which Theorem 1 guarantees.

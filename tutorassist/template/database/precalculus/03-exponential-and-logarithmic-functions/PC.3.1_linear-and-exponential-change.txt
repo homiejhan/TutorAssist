@@ -1,0 +1,129 @@
+PC.3.1 — Linear and Exponential Change
+Precalculus · Unit 3: Exponential and Logarithmic Functions · Foerster-AT §6-13 · Blitzer-PC §10.2 · Blitzer-PC §10.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.3.1, map: precalculus, unit: 3, title: Linear and Exponential Change, sources: Foerster-AT §6-13 (pp. 295–299; add-multiply and add-add properties); Foerster-AT §7-11 (p. 387; property summary); Blitzer-PC §10.2 (p. 1052; arithmetic sequences); Blitzer-PC §10.3 (pp. 1062–1063; geometric sequences), standards: AP Precalculus 2.1; AP Precalculus 2.2, prereqs: PC.1.4; A2.9.3; A2.9.4; A2.6.4, next: PC.3.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **sequence** is a function whose inputs are the whole numbers $1, 2, 3, \ldots$ (the term numbers $n$); its outputs $a_1, a_2, a_3, \ldots$ are the **terms**.
+
+An **arithmetic sequence** is a sequence in which each term after the first differs from the preceding term by a constant amount, the **common difference** $d$ (Blitzer). Its general term is $a_n = a_1 + (n - 1)d$, or from any known term, $a_n = a_k + (n - k)d$.
+
+A **geometric sequence** is a sequence in which each term after the first is found by multiplying the preceding term by a fixed nonzero constant, the **common ratio** $r$. Its general term is $a_n = a_1 r^{n-1}$, or $a_n = a_k\, r^{\,n-k}$.
+
+A **linear function** is $f(x) = mx + b$; an **exponential function** is $f(x) = a \cdot b^x$ with $a \ne 0$, $b > 0$, $b \ne 1$. Its **initial value** is $a = f(0)$ and $b$ is the **growth factor** ($b > 1$) or **decay factor** ($0 < b < 1$) per unit of $x$.
+
+**Additive change**: the output changes by adding the same amount. **Multiplicative** (or **proportional**) **change**: the output changes by multiplying by the same factor — the same *percent* change.
+[/box]
+
+[box: Key idea]
+Look at what happens to the output when the input goes up by the same step $c$ every time.
+
+A linear function adds: $f(x + c) = m(x + c) + b = f(x) + mc$. Foerster calls this the **add-add property of linear functions**: adding a constant to $x$ adds a (different) constant to $f(x)$.
+
+An exponential function multiplies: $f(x + c) = a \cdot b^{x+c} = a \cdot b^x \cdot b^c = f(x) \cdot b^c$. This is the **add-multiply property of exponential functions**: adding a constant to $x$ multiplies $f(x)$ by a (different) constant, $b^c$.
+
+Arithmetic sequences are linear functions with whole-number inputs ($d$ plays the role of $m$); geometric sequences with $r > 0$ are exponential functions with whole-number inputs ($r$ plays the role of $b$).
+
+A logarithmic function does the reverse of an exponential: since $\log_b (kx) = \log_b x + \log_b k$, *multiplying* the input by $k$ *adds* $\log_b k$ to the output (a **multiply-add** pattern).
+
+**To test a table** with equally spaced inputs:
+(1) Find the differences of consecutive outputs. All equal → linear (arithmetic).
+(2) Otherwise find the ratios of consecutive outputs. All equal → exponential (geometric).
+(3) For a logarithmic pattern, the *inputs* go up by a constant factor and the outputs by a constant difference.
+(4) A difference or ratio over $c$ steps is $mc$ or $b^c$ — divide by $c$ or take the $c$th root to get the per-unit value.
+[/box]
+
+[box gold: Equal steps first]
+Differences and ratios only mean something when the inputs are **equally spaced**. A ratio of $4$ over an input step of $2$ means $b^2 = 4$, so $b = 2$ — not $4$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.1.4 Rates of Change in Linear and Quadratic Functions, A2.9.3 Arithmetic Series, A2.9.4 Finite Geometric Series and A2.6.4 Logarithmic Functions and Their Graphs. Leads to PC.3.2 Rewriting Exponential Expressions and PC.3.3 Exponential Models from Data, where the constant ratio becomes the base of a model.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (reading a table).** Which of $f$, $g$, $h$ could be linear, which exponential, and which neither? Write an equation for each one that can be.
+
+| $x$ | $0$ | $2$ | $4$ | $6$ | $8$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $f(x)$ | $5$ | $11$ | $17$ | $23$ | $29$ |
+| $g(x)$ | $5$ | $20$ | $80$ | $320$ | $1280$ |
+| $h(x)$ | $5$ | $9$ | $17$ | $33$ | $65$ |
+
+- **Equal steps:** the inputs go up by $2$ each time, so differences and ratios can be compared.
+- **$f$:** differences $6, 6, 6, 6$ — linear. Over a step of $2$ the output adds $6$, so $m = 3$ and $f(x) = 3x + 5$.
+- **$g$:** differences $15, 60, 240, \ldots$ are not equal; ratios $4, 4, 4, 4$ — exponential. Over a step of $2$ it multiplies by $4 = b^2$, so $b = 2$ and $g(x) = 5 \cdot 2^x$.
+- **$h$:** differences $4, 8, 16, 32$ and ratios $1.8, 1.89, 1.94, 1.97$ — neither is constant, so $h$ is neither linear nor exponential.
+- **Check:** $f(8) = 3(8) + 5 = 29$ ✓ and $g(8) = 5 \cdot 2^8 = 1280$ ✓
+
+**Example B (the add-multiply property).** $f$ is exponential, $f(3) = 200$ and $f(5) = 128$. Find $f(7)$, $f(9)$, $f(1)$ and an equation for $f$. Compare with the linear function $L$ through the same two points.
+- **Factor per step:** going from $x = 3$ to $x = 5$ multiplies by $\frac{128}{200} = 0.64$. That holds for *every* step of $2$.
+- **Step forward and back:** $f(7) = 128(0.64) = 81.92$, $f(9) = 81.92(0.64) = 52.4288$; going back divides: $f(1) = \frac{200}{0.64} = 312.5$.
+- **Equation:** $b^2 = 0.64$, so $b = 0.8$. Then $a = \frac{f(3)}{b^3} = \frac{200}{0.512} = 390.625$: $f(x) = 390.625(0.8)^x$.
+- **Linear comparison:** $L$ adds $128 - 200 = -72$ every step of $2$: $L(7) = 56$, $L(9) = -16$, $L(1) = 272$; $L(x) = 308 - 36x$. The exponential slows down and stays positive; the line keeps falling at the same rate.
+- **Check:** $390.625(0.8)^5 = 390.625(0.32768) = 128$ ✓
+
+[graph]
+x: 0 to 10
+y: -60 to 400
+xstep: 1
+ystep: 50
+y = 390.625(0.8)^x [label: $f$]
+y = 308 - 36x [red, dashed, label: $L$]
+point (3, 200)
+point (5, 128)
+[/graph]
+
+**Example C (sequences from two terms).** A sequence has $a_3 = 12$ and $a_7 = 192$. Find $a_{10}$ if the sequence is (i) arithmetic, (ii) geometric with positive terms.
+- **(i) Arithmetic:** from $n = 3$ to $n = 7$ is $4$ steps, so $4d = 192 - 12 = 180$ and $d = 45$. Then $a_{10} = a_7 + 3d = 192 + 135 = 327$.
+- **(ii) Geometric:** $4$ steps multiply by $\frac{192}{12} = 16$, so $r^4 = 16$. With positive terms $r = 2$ (the root $r = -2$ would make the terms alternate in sign). Then $a_{10} = a_7 r^3 = 192 \cdot 8 = 1536$, and $a_n = 3 \cdot 2^{n-1}$.
+- **Check:** (i) $a_n = 12 + 45(n - 3)$ gives $a_7 = 12 + 180 = 192$ ✓; (ii) $3 \cdot 2^{6} = 192$ ✓
+
+**Example D (logs do the reverse).** $h$ is a logarithmic function with $h(3) = 5$ and $h(12) = 9$. Find $h(48)$, $h(0.75)$ and $h(6)$.
+- **Multiply-add:** multiplying the input by $4$ (from $3$ to $12$) adds $4$ to the output. So $h(48) = h(12 \cdot 4) = 9 + 4 = 13$, and dividing by $4$ subtracts $4$: $h(0.75) = 5 - 4 = 1$.
+- **Half the factor in the log sense:** $4 = 2 \cdot 2$, and two multiplications by $2$ add $4$, so each multiplication by $2$ adds $2$: $h(6) = 5 + 2 = 7$.
+- **Equation:** $h(x) = 5 + 2\log_2 \frac{x}{3}$.
+- **Check:** $h(12) = 5 + 2\log_2 4 = 5 + 4 = 9$ ✓ and $h(48) = 5 + 2\log_2 16 = 13$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Testing a table with unequal input steps.** In a table with $x = 1, 2, 4, 7$, equal differences of $y$ would *not* mean linear. Check the spacing of the inputs first, or compare the change per unit of $x$.
+- **Using the ratio over several steps as $b$.** A ratio of $0.64$ over a step of $2$ means $b^2 = 0.64$, so $b = 0.8$. Take the root that matches the step.
+- **Reading "a constant percent" as a constant amount.** "Up $6\%$ per year" multiplies by $1.06$ each year — exponential, not linear. "Up \$2000 per year" adds — linear.
+- **Starting the exponential at the wrong place.** $a$ is $f(0)$, not the first entry of the table: in Example B the first given value is $f(3) = 200$, but $a = 390.625$.
+- **Expecting a log table to have equal input steps.** A logarithmic function shows constant output differences only when the inputs are *multiplied* by a constant factor.
+[/box]
+
+Section 4. **Practice**
+
+Show the differences or ratios you use. Round to the nearest hundredth where needed.
+(a) For each function in the table decide whether it is linear, exponential, or neither, and write an equation for each linear or exponential one.
+
+| $x$ | $1$ | $3$ | $5$ | $7$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $f(x)$ | $2$ | $8$ | $32$ | $128$ |
+| $g(x)$ | $7$ | $4$ | $1$ | $-2$ |
+| $h(x)$ | $3$ | $6$ | $12$ | $21$ |
+
+(b) $f$ is exponential with $f(1) = 81$ and $f(3) = 36$. Find $f(5)$ and $f(0)$, then write $f(x) = a \cdot b^x$.
+(c) $L$ is linear with $L(2) = 7$ and $L(6) = 19$. Find $L(10)$ and the value of $L(x + 4) - L(x)$. Then find $E(10)$ for the exponential function $E$ through the same two points.
+(d) An arithmetic sequence has $a_4 = 23$ and $a_9 = 58$. Find $d$, $a_1$, a formula for $a_n$, and $a_{20}$.
+(e) A geometric sequence has $a_1 = 6$ and $a_4 = 162$. Find $r$, a formula for $a_n$, and $a_7$.
+(f) $k$ is logarithmic with $k(2) = 1$ and $k(10) = 4$. Find $k(50)$, $k(250)$ and $k(0.4)$.
+(g) For $f(x) = 50(1.04)^x$, by what factor does $f(x)$ change when $x$ increases by $1$? By $5$? Give each as a percent increase.
+(h) Job A pays \$48,000 the first year ($t = 0$) and adds \$2000 each year. Job B pays \$45,000 and raises pay $6\%$ each year. Say which job's pay is linear and which is exponential, write a model for each, find each salary at $t = 10$, and find the first year $t$ in which Job B pays more.
+
+Answer Key
+
+4. (a) $f$: ratios $\frac{8}{2} = \frac{32}{8} = \frac{128}{32} = 4$ over steps of $2$, so $b^2 = 4$, $b = 2$; $a = \frac{f(1)}{2} = 1$. **Exponential**, $f(x) = 2^x$. $g$: differences $-3, -3, -3$ over steps of $2$, so $m = -1.5$ and $g(1) = 7$ gives $g(x) = -1.5x + 8.5$. **Linear.** $h$: differences $3, 6, 9$; ratios $2, 2, 1.75$. **Neither.**
+  (b) Step of $2$ multiplies by $\frac{36}{81} = \frac{4}{9}$, so $f(5) = 36 \cdot \frac{4}{9} = 16$. $b^2 = \frac{4}{9}$ gives $b = \frac{2}{3}$; $f(0) = \frac{f(1)}{b} = 81 \cdot \frac{3}{2} = 121.5$. **Answer:** $f(5) = 16$, $f(0) = 121.5$, $f(x) = 121.5\left(\frac{2}{3}\right)^x$. Check: $121.5 \cdot \frac{8}{27} = 36$ ✓
+  (c) A step of $4$ adds $12$, so $L(10) = 19 + 12 = 31$ and $L(x + 4) - L(x) = 12$ for every $x$ ($m = 3$, $L(x) = 3x + 1$). For $E$, a step of $4$ multiplies by $\frac{19}{7}$: $E(10) = 19 \cdot \frac{19}{7} = \frac{361}{7} \approx 51.57$. **Answer:** $L(10) = 31$; $12$; $E(10) \approx 51.57$
+  (d) $5$ steps add $58 - 23 = 35$, so $d = 7$; $a_1 = a_4 - 3d = 23 - 21 = 2$. $a_n = 2 + 7(n - 1) = 7n - 5$; $a_{20} = 7(20) - 5 = 135$. Check: $a_9 = 63 - 5 = 58$ ✓
+  (e) $3$ steps multiply by $\frac{162}{6} = 27$, so $r^3 = 27$, $r = 3$. $a_n = 6 \cdot 3^{n-1}$; $a_7 = 6 \cdot 3^6 = 6 \cdot 729 = 4374$. Check: $a_4 = 6 \cdot 27 = 162$ ✓
+  (f) Multiplying the input by $5$ adds $3$. $k(50) = 4 + 3 = 7$, $k(250) = 7 + 3 = 10$, and dividing $2$ by $5$ subtracts $3$: $k(0.4) = 1 - 3 = -2$. (Equation: $k(x) = 1 + 3\log_5 \frac{x}{2}$.) **Answer:** $7$, $10$, $-2$
+  (g) By the add-multiply property $f(x + c) = f(x) \cdot 1.04^c$. For $c = 1$: factor $1.04$, a $4\%$ increase. For $c = 5$: factor $1.04^5 \approx 1.2167$, about a $21.67\%$ increase (not $20\%$). **Answer:** $1.04$ ($4\%$); $1.2167$ ($21.67\%$)
+  (h) Job A adds the same amount each year: linear, $A(t) = 48000 + 2000t$. Job B multiplies by $1.06$ each year: exponential, $B(t) = 45000(1.06)^t$. At $t = 10$: $A = \$68{,}000$, $B = 45000(1.06)^{10} \approx \$80{,}588.15$. Year by year: $t = 3$: $A = 54{,}000$, $B \approx 53{,}595.72$; $t = 4$: $A = 56{,}000$, $B \approx 56{,}811.46$. **Answer:** Job B first pays more at $t = 4$.

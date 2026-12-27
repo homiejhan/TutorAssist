@@ -1,0 +1,133 @@
+A2.1.1 — Field Axioms and Algebraic Proof
+Algebra II · Unit 1: Functions and Transformations · Foerster-AT §1-2 · Foerster-AT §1-7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.1.1, map: algebra-2, unit: 1, title: Field Axioms and Algebraic Proof, sources: Foerster-AT §1-2 (pp. 3–8); Foerster-AT §1-7 (pp. 32–44), standards: —, prereqs: A1.1.3, next: A2.1.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **axiom** is a property accepted without proof and used as a starting point; a **theorem** is a property *proved* from the axioms. In "if … then …" the "if" part is the **hypothesis** (what is given) and the "then" part is the **conclusion**. Swapping them gives the **converse**, which may or may not be true; a statement and its true converse are joined with **if and only if**. A **lemma** is a theorem proved on the way to a bigger one; a **corollary** follows directly from another theorem.
+A set obeying the eleven axioms below is a **field**. A set is **closed** under an operation if combining any two of its numbers gives a unique answer still in the set. An **identity element** leaves a number unchanged ($0$ for $+$, $1$ for $\times$). An **inverse** undoes a number: the **additive inverse** (opposite) of $x$ is $-x$; the **multiplicative inverse** (reciprocal) of a nonzero $x$ is $\frac{1}{x}$.
+A **two-column proof** lists statements on the left and, for each, the axiom, definition or earlier theorem that justifies it on the right, ending with **Q.E.D.** ("which was to be proved").
+[/box]
+
+[box: Key idea]
+Everything you do with $+$ and $\times$ on real numbers rests on eleven statements Foerster calls the **Field Axioms**: five pairs (one for addition, one for multiplication) plus one axiom linking the two operations. For all real $x$, $y$, $z$:
+
+| Axiom | Addition | Multiplication |
+|:--|:--|:--|
+| **Closure** | $x + y$ is a unique real number | $xy$ is a unique real number |
+| **Commutativity** | $x + y = y + x$ | $xy = yx$ |
+| **Associativity** | $(x + y) + z = x + (y + z)$ | $(xy)z = x(yz)$ |
+| **Identity elements** | $x + 0 = x$ | $x \cdot 1 = x$ |
+| **Inverses** | $x + (-x) = 0$ for every $x$ | $x \cdot \frac{1}{x} = 1$ for every $x \ne 0$ |
+| **Distributivity** | $x(y + z) = xy + xz$ | (multiplication distributes over addition) |
+
+Subtraction, division and absolute value are not axioms but **definitions**: $x - y$ means $x + (-y)$; $x \div y$ means $x \cdot \frac{1}{y}$; $|x| = x$ if $x$ is positive or $0$, and $|x| = -x$ if $x$ is negative.
+[/box]
+
+[box: Key idea — writing a proof]
+The axioms for $=$ and $<$: **Reflexive** ($x = x$), **Symmetric** (if $x = y$ then $y = x$), **Transitive** (if $x = y$ and $y = z$ then $x = z$; if $x < y$ and $y < z$ then $x < z$), and **Trichotomy** (exactly one of $x < y$, $x = y$, $x > y$ is true). Order rests on the definition **$a > b$ if and only if $a - b$ is positive**, together with the fact that positive numbers are closed under $+$ and $\times$; from it come the **Addition Property of Order** (if $x > y$ then $x + z > y + z$) and the **Multiplication Property of Order** (if $x > y$ and $z > 0$ then $xz > yz$; if $z < 0$ then $xz < yz$).
+[/box]
+
+[box: Three theorem-proving techniques]
+(1) Start with one member of the desired equation and transform it, one axiom per step, into the other member; finish with Transitivity.
+(2) Start with the given equation (the hypothesis) and transform it into the desired equation.
+(3) Start somewhere else — an equation you know is true, or a split into cases — and argue to the conclusion.
+A reason may be an axiom, a definition, or a theorem already proved. Theorems Foerster proves from the axioms that you may cite by name: **Substitution** (equals may replace equals in a sum or product), the **Addition and Multiplication Properties of Equality**, the **Multiplication Property of Zero** ($x \cdot 0 = 0$), the **Multiplication Property of $-1$** ($-1 \cdot x = -x$), the **Product of two negatives** ($(-x)(-y) = xy$), and the **Negative of a sum** ($-(a + b) = -a + (-b)$). Never use the conclusion as a reason — that is **circular reasoning**.
+[/box]
+
+[box gold: One axiom per step]
+A step may change only what one axiom (or definition) changes. "$5x + 2x = 7x$" is two steps: Distributivity ($5x + 2x = (5 + 2)x$), then Arithmetic ($(5 + 2)x = 7x$). When a line is an equal sign connecting to the line just above it, the final "$\therefore$" step that connects the first expression to the last is Transitivity.
+[/box]
+
+[box gray: Connections]
+Builds on A1.1.3 Properties of Real Numbers, where these properties were named and used without proof. Leads to A2.1.2 Parent Functions and Their Characteristics, and to every later derivation — the quadratic formula (A2.3.5) and the properties of logarithms (A2.6.5) rest on these axioms.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (naming the axiom behind each step).** Supply the reason for each step in the simplification of $3(x + 5) + 2x$.
+
+| Statement | Reason |
+|:--|:--|
+| $3(x + 5) + 2x$ | |
+| $= (3x + 15) + 2x$ | Distributivity |
+| $= (15 + 3x) + 2x$ | Commutativity for addition |
+| $= 15 + (3x + 2x)$ | Associativity for addition |
+| $= 15 + (3 + 2)x$ | Distributivity |
+| $= 15 + 5x$ | Arithmetic |
+| $\therefore 3(x + 5) + 2x = 15 + 5x$ | Transitivity |
+
+- **Check:** this is technique (1); substitute $x = 2$: $3(2 + 5) + 2(2) = 21 + 4 = 25$ and $15 + 5(2) = 25$ ✓
+
+**Example B (proving a theorem from a hypothesis).** Prove the Cancellation Property for Multiplication: if $xz = yz$ and $z \ne 0$, then $x = y$.
+
+| Statement | Reason |
+|:--|:--|
+| $xz = yz$ and $z \ne 0$ | Given (hypothesis) |
+| $\frac{1}{z}$ is a real number | Multiplicative inverses (since $z \ne 0$) |
+| $(xz)\frac{1}{z} = (yz)\frac{1}{z}$ | Multiplication Property of Equality |
+| $x\left(z \cdot \frac{1}{z}\right) = y\left(z \cdot \frac{1}{z}\right)$ | Associativity for multiplication |
+| $x \cdot 1 = y \cdot 1$ | Multiplicative inverses |
+| $x = y$, Q.E.D. | Multiplicative identity |
+
+- **Key step:** multiplying both members by $\frac{1}{z}$ "cancels" the unwanted $z$; the rest is tidying up. This is technique (2).
+- **Check (why $z \ne 0$ matters):** without it the theorem is false — $3 \cdot 0 = 5 \cdot 0$, but $3 \ne 5$ — and the second line could not be written, because $0$ has no reciprocal. With $x = y = 7$, $z = 4$: $28 = 28$ and $7 = 7$ ✓
+
+**Example C (an order theorem from the definition of $>$).** Prove the Addition Property of Order: if $x > y$, then $x + z > y + z$.
+
+| Statement | Reason |
+|:--|:--|
+| $x > y$ | Given |
+| $x - y$ is positive | Definition of $>$ |
+| $x + (-y)$ is positive | Definition of subtraction |
+| $(x + 0) + (-y)$ is positive | Additive identity ($x = x + 0$) |
+| $(x + (z + (-z))) + (-y)$ is positive | Additive inverses ($0 = z + (-z)$) |
+| $((x + z) + (-z)) + (-y)$ is positive | Associativity for addition |
+| $(x + z) + ((-z) + (-y))$ is positive | Associativity for addition |
+| $(x + z) + (-(z + y))$ is positive | Negative of a sum |
+| $(x + z) + (-(y + z))$ is positive | Commutativity for addition |
+| $(x + z) - (y + z)$ is positive | Definition of subtraction |
+| $x + z > y + z$, Q.E.D. | Definition of $>$ |
+
+- **Check:** technique (2) again; the "clever" step inserted $z + (-z) = 0$, which changes nothing. With $x = 5$, $y = 2$, $z = -9$: $5 > 2$ and $5 + (-9) = -4 > -7 = 2 + (-9)$ ✓
+
+**Example D (an absolute value theorem by cases).** Prove that $|-x| = |x|$ for every real number $x$.
+- **Set up the cases:** by Trichotomy, exactly one of $x > 0$, $x = 0$, $x < 0$ is true; prove the statement in each case (technique (3)).
+- **Case $x > 0$:** then $-x$ is negative, so $|-x| = -(-x) = x$ (definition of absolute value, then $-(-x) = x$), and $|x| = x$. Both sides equal $x$.
+- **Case $x = 0$:** $-0 = 0$ (because $0 + 0 = 0$, so $0$ is its own additive inverse), so $|-0| = |0| = 0$.
+- **Case $x < 0$:** then $-x$ is positive, so $|-x| = -x$; and $|x| = -x$ by the definition for negative $x$. Both sides equal $-x$.
+- **Conclusion and check:** in every case $|-x| = |x|$, Q.E.D. ($x = -6$: $|-(-6)| = |6| = 6 = |-6|$ ✓)
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Calling subtraction or division an axiom.** $x - y$ *means* $x + (-y)$ and $x \div y$ *means* $x \cdot \frac{1}{y}$; the reason for such a step is "Definition of subtraction (division)," not "Inverses."
+- **Confusing Commutativity with Associativity.** Commutativity changes the *order* ($a + b = b + a$); Associativity changes the *grouping* and keeps the order ($(a + b) + c = a + (b + c)$). $(x + 3) + 5 = (3 + x) + 5$ is Commutativity; $(x + 3) + 5 = x + (3 + 5)$ is Associativity.
+- **Distributing where there is no sum.** $3(xy) \ne (3x)(3y)$; multiplication distributes over *addition* only, and $3(xy) = (3x)y$ is Associativity.
+- **Dividing by a letter that could be zero.** Multiplying by $\frac{1}{z}$ is allowed only after you have stated $z \ne 0$; $0$ has no multiplicative inverse. Likewise "if $xz = yz$ then $x = y$" is false without $z \ne 0$.
+[/box]
+
+Section 4. **Practice**
+
+Give a reason for every step of each proof (any axiom, definition, or theorem proved earlier in this lesson).
+(a) Name the field axiom each statement illustrates: (i) $4 + (-4) = 0$; (ii) $(2 \cdot 7) \cdot 5 = 2 \cdot (7 \cdot 5)$; (iii) $6(x + 9) = 6x + 54$; (iv) $\pi \cdot 1 = \pi$; (v) $ab = ba$; (vi) $\sqrt{2} + \sqrt{3}$ is a real number.
+(b) Is the set of even integers closed under addition? Under multiplication? Is it a field? If not, name an axiom it fails.
+(c) Supply the reason for each step: $5x + (3 + 2x) = 5x + (2x + 3) = (5x + 2x) + 3 = (5 + 2)x + 3 = 7x + 3$; therefore $5x + (3 + 2x) = 7x + 3$.
+(d) Prove the Subtraction Property of Equality: if $x = y$, then $x - z = y - z$.
+(e) Prove that $-(-x) = x$ for every real $x$. (Use that $-(-x)$ is the *unique* additive inverse of $-x$.)
+(f) Prove that if $x > 0$, then $-x < 0$.
+(g) Prove that $x \le |x|$ for every real number $x$.
+(h) Write the converse of "If $x = 3$, then $x^2 = 9$." Is each statement true? Can the two be joined with "if and only if"?
+
+Answer Key
+
+4. (a) (i) Additive inverses. (ii) Associativity for multiplication. (iii) Distributivity. (iv) Multiplicative identity. (v) Commutativity for multiplication. (vi) Closure under addition.
+  (b) Closed under addition: $2m + 2n = 2(m + n)$ is even. Closed under multiplication: $(2m)(2n) = 2(2mn)$ is even. **Not a field:** it has no multiplicative identity ($1$ is not even), and no nonzero even integer has a reciprocal in the set (e.g. $\frac{1}{2}$ is not even). Either failure is enough.
+  (c) Commutativity for addition ($3 + 2x = 2x + 3$); Associativity for addition; Distributivity ($5x + 2x = (5 + 2)x$); Arithmetic ($5 + 2 = 7$); the final "therefore" is Transitivity.
+  (d) $x = y$ (Given). $x + (-z) = y + (-z)$ (Addition Property of Equality). $x - z = y - z$, Q.E.D. (Definition of subtraction).
+  (e) $(-x) + x = x + (-x)$ (Commutativity for addition) $= 0$ (Additive inverses), so $x$ is an additive inverse of $-x$. The Inverses axiom says each real number has a *unique* additive inverse, and the additive inverse of $-x$ is written $-(-x)$. Two names for the same unique number: $-(-x) = x$, Q.E.D.
+  (f) $x > 0$ (Given). $x - 0$ is positive (Definition of $>$). $x - 0 = x + (-0) = x + 0 = x$, so $x$ is positive (Definition of subtraction; $-0 = 0$ since $0 + 0 = 0$; Additive identity). Now $0 - (-x) = 0 + (-(-x))$ (Definition of subtraction) $= 0 + x$ (part (e)) $= x$ (Additive identity, after Commutativity), which is positive. So $0 - (-x)$ is positive, hence $0 > -x$ (Definition of $>$), i.e. $-x < 0$, Q.E.D.
+  (g) By Trichotomy, $x > 0$, $x = 0$ or $x < 0$. If $x \ge 0$: $|x| = x$ (Definition of absolute value), so $x = |x|$ and in particular $x \le |x|$. If $x < 0$: $|x| = -x$ (Definition). Also $0 > x$ means $0 - x$ is positive (Definition of $>$), and $0 - x = 0 + (-x) = -x$ (Definition of subtraction; Commutativity and Additive identity), so $-x$ is positive, i.e. $0 < -x$. Then $x < 0$ and $0 < -x$ give $x < -x$ (Transitivity for order), i.e. $x < |x|$. In every case $x \le |x|$, Q.E.D.
+  (h) Converse: "If $x^2 = 9$, then $x = 3$." The original is true ($3^2 = 9$). The converse is **false**: $x = -3$ also gives $x^2 = 9$, but $-3 \ne 3$. Because the converse fails, the two statements cannot be joined with "if and only if." (The true two-way statement is "$x^2 = 9$ if and only if $x = 3$ or $x = -3$.")

@@ -1,0 +1,128 @@
+A2.12.2 — The Six Trigonometric Ratios
+Algebra II · Unit 12: Introduction to Trigonometry · Blitzer-PC §4.3 · Foerster-AT §13-3 · Larson-PWL §4.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.12.2, map: algebra-2, unit: 12, title: The Six Trigonometric Ratios, sources: Blitzer-PC §4.3 (pp. 551–556); Foerster-AT §13-3 (pp. 718–722: ratios and special-angle table); Larson-PWL §4.3, standards: AP Precalculus 3.2 Sine Cosine and Tangent; TEKS P.4E, prereqs: GE.10.5; GE.10.3, next: A2.12.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In a right triangle with an acute angle $\theta$, the side across from the right angle is the **hypotenuse**; of the two legs, the one across from $\theta$ is the side **opposite** $\theta$ and the one that touches $\theta$ is the side **adjacent** to $\theta$.
+The six **trigonometric ratios** (or **trigonometric functions**) of $\theta$ are the six ratios of these three lengths: **sine** ($\sin$), **cosine** ($\cos$), **tangent** ($\tan$), and their reciprocals **cosecant** ($\csc$), **secant** ($\sec$), **cotangent** ($\cot$). $\theta$ is the **argument**; as with $\log x$, the parentheses in $\sin(\theta)$ are usually dropped.
+Two acute angles are **complements** when they add to $90°$, as the two acute angles of a right triangle do; functions that trade places when the angle is replaced by its complement are **cofunctions** ("cosine" is short for "complement's sine").
+[/box]
+
+[box: Key idea]
+Every right triangle containing the acute angle $\theta$ is similar to every other, so a ratio of two sides depends only on $\theta$, not on the triangle's size (Blitzer's four triangles with the same $\theta$ all have $\tan\theta = \tfrac{3}{2}$). That makes the six ratios *functions of* $\theta$:
+$$\sin\theta = \frac{\text{opp}}{\text{hyp}} \qquad \cos\theta = \frac{\text{adj}}{\text{hyp}} \qquad \tan\theta = \frac{\text{opp}}{\text{adj}}$$
+$$\csc\theta = \frac{\text{hyp}}{\text{opp}} = \frac{1}{\sin\theta} \qquad \sec\theta = \frac{\text{hyp}}{\text{adj}} = \frac{1}{\cos\theta} \qquad \cot\theta = \frac{\text{adj}}{\text{opp}} = \frac{1}{\tan\theta}$$
+"SOH-CAH-TOA" remembers the first row; the second row is the first turned upside down — the **reciprocal relationships**. For an acute angle every ratio is positive. Calculators have keys only for $\sin$, $\cos$ and $\tan$; get the other three as $1 \div$ the key (never $\sin^{-1}$, a different function).
+(1) Label the three sides relative to $\theta$: hypotenuse, opposite, adjacent. If one length is missing, find it with the Pythagorean Theorem.
+(2) Write each ratio from the labels. Keep exact values exact — rationalize denominators ($\tfrac{2}{\sqrt{13}} = \tfrac{2\sqrt{13}}{13}$); round only if asked.
+(3) Given one ratio, draw a triangle with sides in that ratio, find the third side, and read off the rest.
+[/box]
+
+**Exact values at $30°$, $45°$, $60°$.** The $30°$–$60°$–$90°$ triangle has sides $1$, $\sqrt{3}$, $2$ and the $45°$–$45°$–$90°$ triangle has sides $1$, $1$, $\sqrt{2}$ (GE.10.3). Reading the ratios off them gives Foerster's table:
+
+| $\theta$ | $\sin\theta$ | $\cos\theta$ | $\tan\theta$ | $\csc\theta$ | $\sec\theta$ | $\cot\theta$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $30°$ | $\tfrac{1}{2}$ | $\tfrac{\sqrt{3}}{2}$ | $\tfrac{\sqrt{3}}{3}$ | $2$ | $\tfrac{2\sqrt{3}}{3}$ | $\sqrt{3}$ |
+| $45°$ | $\tfrac{\sqrt{2}}{2}$ | $\tfrac{\sqrt{2}}{2}$ | $1$ | $\sqrt{2}$ | $\sqrt{2}$ | $1$ |
+| $60°$ | $\tfrac{\sqrt{3}}{2}$ | $\tfrac{1}{2}$ | $\sqrt{3}$ | $\tfrac{2\sqrt{3}}{3}$ | $2$ | $\tfrac{\sqrt{3}}{3}$ |
+
+Foerster's memory aid: the sines are $\tfrac{\sqrt{1}}{2}, \tfrac{\sqrt{2}}{2}, \tfrac{\sqrt{3}}{2}$ for $30°, 45°, 60°$; the cosines run the list backward.
+[box: Cofunctions]
+In a right triangle the side opposite $\theta$ is the side adjacent to $90° - \theta$, so $\sin\theta = \cos(90° - \theta)$, and likewise $\tan\theta = \cot(90° - \theta)$ and $\sec\theta = \csc(90° - \theta)$: a function of an angle equals the cofunction of its complement — visible in the table, where the $30°$ and $60°$ rows are each other reversed.
+[/box]
+
+[box gray: Connections]
+Builds on GE.10.5 The Sine and Cosine Ratios and GE.10.3 Special Right Triangles. Leads to A2.12.3 Trigonometric Functions of General Angles, where the six ratios are defined from a point on the terminal side so they work for any angle, and PC.5.1 Fundamental Trigonometric Identities.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (all six ratios from a triangle).** Find the six trigonometric ratios of $\theta$.
+
+[figure]
+size: 1.3in
+right triangle ABC legs 15 8
+angle A $\theta$
+right angle ABC
+side AB 15
+side BC 8
+side CA $c$
+[/figure]
+
+- **Find the missing side:** $c^2 = 8^2 + 15^2 = 64 + 225 = 289$, so $c = 17$.
+- **Label relative to $\theta$:** opposite $= 8$, adjacent $= 15$, hypotenuse $= 17$.
+- **Write the ratios:** $\sin\theta = \dfrac{8}{17}$, $\cos\theta = \dfrac{15}{17}$, $\tan\theta = \dfrac{8}{15}$; reciprocals $\csc\theta = \dfrac{17}{8}$, $\sec\theta = \dfrac{17}{15}$, $\cot\theta = \dfrac{15}{8}$.
+- **Check:** $\sin^2\theta + \cos^2\theta = \tfrac{64 + 225}{289} = 1$ ✓ (GE.10.5), and $\tan\theta = \sin\theta/\cos\theta = \tfrac{8/17}{15/17} = \tfrac{8}{15}$ ✓
+
+**Example B (from one ratio to the other five).** $\theta$ is acute and $\tan\theta = \dfrac{2}{3}$. Find the other five ratios.
+- **Draw the triangle the ratio describes:** $\tan = \text{opp}/\text{adj}$, so take opposite $= 2$ and adjacent $= 3$.
+- **Hypotenuse:** $\sqrt{2^2 + 3^2} = \sqrt{13}$.
+- **Read off and rationalize:** $\sin\theta = \dfrac{2}{\sqrt{13}} = \dfrac{2\sqrt{13}}{13}$, $\cos\theta = \dfrac{3\sqrt{13}}{13}$, $\csc\theta = \dfrac{\sqrt{13}}{2}$, $\sec\theta = \dfrac{\sqrt{13}}{3}$, $\cot\theta = \dfrac{3}{2}$.
+- **Check:** $\sin\theta/\cos\theta = \tfrac{2\sqrt{13}/13}{3\sqrt{13}/13} = \tfrac{2}{3} = \tan\theta$ ✓; $\sin^2\theta + \cos^2\theta = \tfrac{4 + 9}{13} = 1$ ✓
+
+**Example C (exact values from the special triangles).** Find $\sec 30°$, $\cot 45°$ and $\csc 60°$ exactly.
+
+[figure]
+size: 1.1in
+labels: off
+right triangle ABC legs 1.732 1
+angle A 30°
+angle C 60°
+right angle ABC
+side AB $\sqrt{3}$
+side BC $1$
+side CA $2$
+[/figure]
+
+[figure]
+size: 1.1in
+labels: off
+right triangle ABC legs 1 1
+angle A 45°
+angle C 45°
+right angle ABC
+side AB $1$
+side BC $1$
+side CA $\sqrt{2}$
+[/figure]
+
+- **$\sec 30°$:** at the $30°$ angle the adjacent side is $\sqrt{3}$ and the hypotenuse $2$: $\sec 30° = \dfrac{\text{hyp}}{\text{adj}} = \dfrac{2}{\sqrt{3}} = \dfrac{2\sqrt{3}}{3}$.
+- **$\cot 45°$:** both legs are $1$: $\cot 45° = \dfrac{\text{adj}}{\text{opp}} = 1$.
+- **$\csc 60°$:** at the $60°$ angle the opposite side is $\sqrt{3}$: $\csc 60° = \dfrac{2}{\sqrt{3}} = \dfrac{2\sqrt{3}}{3}$.
+- **Check:** $\sec 30° = 1/\cos 30° = 1/(\sqrt{3}/2) = 2/\sqrt{3}$ ✓; $\csc 60° = \sec 30°$ since $30°$ and $60°$ are complements ✓; calculator: $2\sqrt{3}/3 \approx 1.1547 = 1/\cos 30°$ ✓
+
+**Example D (reciprocals on a calculator).** Find $\csc 37°$ and $\cot 72°$ to four decimal places.
+- **Reciprocals of the keyed functions** (degree mode): $\csc 37° = \dfrac{1}{\sin 37°} = \dfrac{1}{0.6018} \approx 1.6616$; $\cot 72° = \dfrac{1}{\tan 72°} = \dfrac{1}{3.0777} \approx 0.3249$.
+- **Check:** $\csc 37° > 1$ since $\sin 37° < 1$ ✓; $\cot 72° = \tan 18° \approx 0.3249$ by the cofunction identity ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Labeling "opposite" and "adjacent" from the wrong angle.** The side opposite $\theta$ is adjacent to the other acute angle.
+- **Pressing $\sin^{-1}$ for cosecant.** $\sin^{-1}$ is the *inverse* sine (an angle); cosecant is $1 \div \sin$.
+- **Mixing up $\tfrac{\sqrt{3}}{2}$ and $\tfrac{1}{2}$.** $\sin 30° = \tfrac{1}{2}$ (short leg over hypotenuse); $\sin 60° = \tfrac{\sqrt{3}}{2}$. Sketch, don't guess.
+[/box]
+
+Section 4. **Practice**
+
+Give exact values unless a decimal is requested; rationalize denominators.
+(a) A right triangle has legs $7$ and $24$. Find the six ratios of the acute angle opposite the leg of length $7$.
+(b) A right triangle has legs $4$ and $5$. Find the six ratios of the acute angle opposite the leg of length $5$.
+(c) $\theta$ is acute and $\cos\theta = \tfrac{5}{13}$. Find the other five ratios.
+(d) Evaluate exactly: $\sin 60°$, $\cos 45°$, $\tan 30°$, $\sec 60°$, $\csc 45°$, $\cot 30°$.
+(e) Write $\cos 25°$ as a sine and $\csc 70°$ as a secant; find the acute $\theta$ with $\tan\theta = \cot 50°$.
+(f) Find $\sec 52°$ and $\cot 24°$ to four decimal places.
+(g) A 12-ft ladder makes a $70°$ angle with the ground. To the nearest tenth, how high does it reach and how far out is its foot?
+
+Answer Key
+
+4. (a) Hypotenuse $\sqrt{49 + 576} = 25$. $\sin = \dfrac{7}{25}$, $\cos = \dfrac{24}{25}$, $\tan = \dfrac{7}{24}$, $\csc = \dfrac{25}{7}$, $\sec = \dfrac{25}{24}$, $\cot = \dfrac{24}{7}$.
+  (b) Hypotenuse $\sqrt{16 + 25} = \sqrt{41}$. $\sin = \dfrac{5\sqrt{41}}{41}$, $\cos = \dfrac{4\sqrt{41}}{41}$, $\tan = \dfrac{5}{4}$, $\csc = \dfrac{\sqrt{41}}{5}$, $\sec = \dfrac{\sqrt{41}}{4}$, $\cot = \dfrac{4}{5}$.
+  (c) Adjacent $5$, hypotenuse $13$, opposite $\sqrt{169 - 25} = 12$. $\sin\theta = \dfrac{12}{13}$, $\tan\theta = \dfrac{12}{5}$, $\csc\theta = \dfrac{13}{12}$, $\sec\theta = \dfrac{13}{5}$, $\cot\theta = \dfrac{5}{12}$.
+  (d) $\sin 60° = \dfrac{\sqrt{3}}{2}$; $\cos 45° = \dfrac{\sqrt{2}}{2}$; $\tan 30° = \dfrac{\sqrt{3}}{3}$; $\sec 60° = 2$; $\csc 45° = \sqrt{2}$; $\cot 30° = \sqrt{3}$.
+  (e) $\cos 25° = \sin 65°$; $\csc 70° = \sec 20°$; $\tan\theta = \cot 50° = \tan 40°$, so $\theta = 40°$.
+  (f) $\sec 52° = 1/\cos 52° = 1/0.6157 \approx 1.6243$; $\cot 24° = 1/\tan 24° = 1/0.44523 \approx 2.2460$.
+  (g) Height $= 12 \sin 70° = 12(0.9397) \approx 11.3$ ft; distance $= 12 \cos 70° = 12(0.3420) \approx 4.1$ ft. Check: $11.28^2 + 4.10^2 \approx 144 = 12^2$ ✓

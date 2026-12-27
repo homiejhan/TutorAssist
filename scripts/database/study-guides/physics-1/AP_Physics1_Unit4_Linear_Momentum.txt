@@ -1,0 +1,308 @@
+AP Physics 1 — Unit 4: Linear Momentum
+A complete topic-by-topic study guide · linear momentum · impulse · conservation of momentum · elastic and inelastic collisions · Unit 4 of 8 · 10–15% of the exam · worked examples, try-it-yourself problems, and an answer key
+[settings density: normal, spacing: none, part-spacing: none, nameline: off, keep: off]
+[meta course: AP Physics 1, ced unit: 4, map unit: 5, topics: 4.1; 4.2; 4.3; 4.4, lessons: P1.4.1–P1.4.5, version: 1]
+
+Section 1. **4.1 Linear Momentum**
+
+[box: Core idea]
+A bowling ball and a tennis ball rolling at the same speed are not equally hard to stop; neither are a slow truck and a fast bullet. **Linear momentum** $\vec p$ combines how much mass is moving with how fast and which way it moves: mass times velocity.
+(1) Momentum is a **vector**: it points the same way as the velocity. In one dimension, choose a positive direction (a **sign convention**) and give every velocity its sign.
+(2) The momentum of a **system** (the objects you choose to study together) is the vector sum of its objects' momenta, so momenta in opposite directions cancel. Kinetic energies never cancel.
+(3) A system moves as a whole like one object placed at its **center of mass** (the mass-weighted average position of its objects), with velocity $\vec v_{\text{cm}} = \vec p_{\text{sys}}/m_{\text{total}}$.
+Momentum and kinetic energy both describe motion, but $p \propto v$ while $K \propto v^2$, and only $p$ has a direction. A system can have zero momentum and plenty of kinetic energy.
+[/box]
+
+[box gold: Key equations]
+$$\vec p = m\vec v \qquad \vec p_{\text{sys}} = \sum m_i\vec v_i \qquad \vec v_{\text{cm}} = \frac{\sum \vec p_i}{\sum m_i} = \frac{\sum m_i\vec v_i}{\sum m_i}$$
+Unit: $\text{kg}\cdot\text{m/s}$. In two dimensions, add the $x$-components and the $y$-components separately, then combine: $p = \sqrt{p_x^2 + p_y^2}$.
+[/box]
+
+Perpendicular momenta add like the sides of a right triangle: $2.0\ \text{kg}\cdot\text{m/s}$ east plus $1.5\ \text{kg}\cdot\text{m/s}$ north is $2.5\ \text{kg}\cdot\text{m/s}$ at $36.9^\circ$ north of east, not $3.5$.
+
+[graph]
+x: -0.5 to 3
+y: -0.5 to 2.5
+size: small
+xlabel: $p_x$
+ylabel: $p_y$
+vector (0, 0) to (2, 0) [navy, label: $\vec p_1$]
+vector (2, 0) to (2, 1.5) [green, label: $\vec p_2$]
+vector (0, 0) to (2, 1.5) [red, label: $\vec p_{\text{sys}}$]
+[/graph]
+
+[box red: Watch out]
+- Carts moving in opposite directions have momenta of opposite sign; add them with their signs.
+- $v_{\text{cm}}$ is the total momentum over the total mass, not a plain average of the velocities.
+- Convert grams to kilograms first: $8.0$ g $= 0.0080$ kg.
+[/box]
+
+**Worked Example.** On a level track, cart 1 ($2.0$ kg) moves right at $3.0$ m/s and cart 2 ($3.0$ kg) moves left at $1.5$ m/s. Take right as positive. Find the total momentum of the two-cart system, the velocity of its center of mass, and its total kinetic energy.
+
+[diagram]
+size: medium
+ground from (-0.5, 0) to (6.5, 0)
+cart A [width 1.6 height 0.7] at (1.2, 0) [label: $2.0$ kg]
+cart B [width 1.6 height 0.7] at (4.8, 0) [label: $3.0$ kg]
+vector (0.6, 1.5) to (1.9, 1.5) [green, label: $3.0$ m/s]
+vector (5.4, 1.5) to (4.75, 1.5) [green, label: $1.5$ m/s]
+[/diagram]
+
+- **Signs:** $v_1 = +3.0$ m/s and $v_2 = -1.5$ m/s.
+- **Total momentum:** $p_{\text{sys}} = (2.0)(3.0) + (3.0)(-1.5) = 6.0 - 4.5 = +1.5\ \text{kg}\cdot\text{m/s}$ (to the right).
+- **Center of mass:** $v_{\text{cm}} = \dfrac{1.5}{2.0 + 3.0} = +0.30$ m/s
+- **Kinetic energy:** $K_{\text{sys}} = \tfrac{1}{2}(2.0)(3.0)^2 + \tfrac{1}{2}(3.0)(1.5)^2 = 9.0 + 3.375 = 12.4$ J. The momenta partly cancel; the energies add.
+- **Check (track the center of mass):** put cart 1 at $x = 0$ and cart 2 at $x = 4.0$ m. One second later they are at $3.0$ m and $2.5$ m, and
+  $$x_{\text{cm}} = \frac{(2.0)(0) + (3.0)(4.0)}{5.0} = 2.4\ \text{m} \quad\to\quad x_{\text{cm}} = \frac{(2.0)(3.0) + (3.0)(2.5)}{5.0} = 2.7\ \text{m}$$
+  It moved $0.30$ m in $1$ s ✓
+
+**Try It Yourself.**
+(a) A $0.25$ kg puck slides east at $8.0$ m/s and a $0.50$ kg puck slides west at $2.0$ m/s. Find the total momentum of the two pucks and the velocity of their center of mass.
+(b) A $1.2$ kg ball rolls north at $5.0$ m/s while a $0.80$ kg ball rolls east at $6.0$ m/s. Find the magnitude and direction of the system's total momentum and the speed of its center of mass.
+
+Section 2. **4.2 Change in Momentum and Impulse**
+
+[box: Core idea]
+A force that acts for a while changes an object's momentum. The **impulse** $\vec J$ of a force is the force multiplied by the time it acts, and Newton's second law says the impulse of the **net** force equals the change in momentum (the **impulse–momentum theorem**). It is Newton's second law in momentum form: $\vec F_{\text{net}} = \Delta\vec p/\Delta t$.
+- Impulse is a vector in the direction of the force. Its unit, the $\text{N}\cdot\text{s}$, equals a $\text{kg}\cdot\text{m/s}$.
+- When the force changes with time, the impulse is the **area between the force–time graph and the $t$-axis**, and the average force is that area divided by the time. On a momentum–time graph, the slope is the net force.
+- **Padding and follow-through.** Stopping a moving object takes a fixed $\Delta p$. Airbags, padding and bent knees make the stopping time $\Delta t$ longer, so the same $\Delta p$ needs a smaller force. Following through keeps a bat or club on the ball for longer, so the ball gets a bigger $\Delta p$.
+- A ball that **bounces** back has its velocity reversed, so $\Delta p$ adds the two speeds: a bounce takes a bigger impulse than a stop.
+[/box]
+
+[box gold: Key equations]
+$$\vec J = \vec F_{\text{avg}}\,\Delta t = \Delta\vec p = m\vec v_f - m\vec v_i \qquad \vec F_{\text{net}} = \frac{\Delta\vec p}{\Delta t}$$
+$J$ = area under the $F$–$t$ graph (area below the axis counts as negative). $1\ \text{ms} = 0.001$ s.
+[/box]
+
+[box red: Watch out]
+- Give a rebound velocity its minus sign: $\Delta p = m(-16 - 20)$, not $m(16 - 20)$.
+- $\Delta p / \Delta t$ is the **net** force. When the ground stops you, its push must also hold up your weight: $F_{\text{ground}} = F_{\text{net}} + mg$.
+- Padding does not reduce the impulse needed to stop you; it reduces the force by stretching $\Delta t$.
+[/box]
+
+**Worked Example.** A $60$ kg student jumps off a wall and hits the ground moving downward at $5.0$ m/s. She bends her knees and stops in $0.40$ s. (a) Find the impulse on her during the landing. (b) Find the average force of the ground on her. (c) Repeat (b) if she lands stiff-legged and stops in $0.020$ s.
+
+[diagram]
+fbd: on
+size: 1.6in
+ground
+block A on ground at x = 0 [label: student]
+force on A up length 2.23 label $F_{\text{ground}}$
+force on A down length 0.98 label $mg = 588$ N
+[/diagram]
+
+- **Signs:** take up as positive, so $v_i = -5.0$ m/s and $v_f = 0$.
+- **(a) Impulse:** $J = \Delta p = (60)(0 - (-5.0)) = +300\ \text{N}\cdot\text{s}$, upward.
+- **(b) Net force:** $F_{\text{net}} = \dfrac{300}{0.40} = 750$ N upward. The free-body diagram has the ground's push up and gravity down, so
+  $$F_{\text{ground}} = F_{\text{net}} + mg = 750 + (60)(9.8) = 1338\ \text{N} \approx 1.34 \times 10^3\ \text{N}$$
+- **(c) Stiff-legged:** $F_{\text{net}} = \dfrac{300}{0.020} = 15{,}000$ N, so $F_{\text{ground}} = 15{,}000 + 588 = 1.56 \times 10^4$ N, about $27$ times her weight.
+- **Check:** a stop $20$ times shorter needs a net force $20$ times larger: $750 \times 20 = 15{,}000$ N ✓. The impulse is $300\ \text{N}\cdot\text{s}$ both ways.
+
+**Try It Yourself.**
+(a) A $0.40$ kg ball moving at $+3.0$ m/s is pushed in the $+$ direction by the force shown. Find the impulse on the ball and the average force over the $8.0$ ms push.
+
+[graph]
+x: 0 to 9
+y: 0 to 500
+size: 2.4in
+xlabel: t in ms
+ylabel: F in N
+xstep: 1
+ystep: 100
+polygon (0, 0) (2, 400) (6, 400) (8, 0) [orange]
+[/graph]
+
+(b) Find the ball's final velocity.
+(c) A $0.15$ kg ball hits a wall at $25$ m/s and bounces straight back at $20$ m/s. It touches the wall for $4.0$ ms. Find the impulse on the ball and the average force of the wall on it.
+
+Section 3. **4.3 Conservation of Linear Momentum**
+
+[box: Core idea]
+When two objects in a system push on each other, Newton's third law makes the two forces equal in size and opposite in direction, and they act for the same time. Their impulses cancel: whatever momentum one object gains, the other loses. **Internal forces** (between objects inside the system) cannot change the system's total momentum; only the impulse of **external forces** (from outside the system) can.
+- An **isolated system** is one with zero net external force, or one so small during a brief event that its impulse can be ignored. Its total momentum is constant, so its center of mass keeps a constant velocity.
+- **Choose the system** so the large forces are internal: rifle + bullet, both skaters, all the fragments of an explosion.
+- **Explosions and recoil.** A system that starts at rest keeps zero total momentum, so the pieces fly apart in opposite directions. Kinetic energy is created (from chemical or spring energy); only momentum is conserved.
+- **Two dimensions.** Momentum is a vector, so each component is conserved separately: one equation for $x$, one for $y$.
+[/box]
+
+[box gold: Key equations]
+$$\Delta\vec p_{\text{sys}} = \vec F_{\text{ext,net}}\,\Delta t \qquad \text{isolated: } \sum m_i\vec v_i\ \text{(before)} = \sum m_i\vec v_i\ \text{(after)}$$
+- Components: $\sum mv_x$ before $= \sum mv_x$ after, and the same for $y$.
+- Isolated system: $\vec v_{\text{cm}} = \vec p_{\text{sys}}/m_{\text{total}}$ stays constant.
+[/box]
+
+[box red: Watch out]
+- The rifle's momentum alone is not conserved; the rifle-and-bullet system's is. Include every object that pushes on another.
+- Use the right mass after a split: the cart that remains has its own mass, not the original total.
+- Never add momenta that point in different directions as plain numbers: $x$ with $x$, $y$ with $y$.
+[/box]
+
+**Worked Example.** A $3.0$ kg cart, carrying a $1.0$ kg block, rolls right at $2.0$ m/s on a frictionless track. A spring on the cart suddenly launches the block forward, and afterward the block moves right at $5.0$ m/s. Find the velocity of the $2.0$ kg cart afterward, and the kinetic energy the spring supplied.
+
+[diagram]
+size: 2.6in
+title: Before
+ground from (-0.5, 0) to (6.5, 0)
+cart A [width 1.8 height 0.8] at (1.5, 0) [label: $3.0$ kg]
+vector (0.9, 1.8) to (2.1, 1.8) [green, label: $2.0$ m/s]
+[/diagram]
+
+[diagram]
+size: 2.6in
+title: After
+ground from (-0.5, 0) to (6.5, 0)
+cart A [width 1.5 height 0.7] at (1.5, 0) [label: $2.0$ kg]
+block B [width 1.3 height 0.6] at (4.6, 0) [label: $1.0$ kg]
+vector (1.2, 1.8) to (1.6, 1.8) [green, label: $v_c$]
+vector (3.9, 1.8) to (5.9, 1.8) [green, label: $5.0$ m/s]
+[/diagram]
+
+- **System:** cart + block. The spring forces are internal; gravity and the normal force cancel, and the track is frictionless, so the system is isolated.
+- **Before:** $p_{\text{sys}} = (3.0)(2.0) = 6.0\ \text{kg}\cdot\text{m/s}$.
+- **After:** $(1.0)(5.0) + (2.0)v_c = 6.0$, so $v_c = +0.50$ m/s (still right, but slower).
+- **Energy:** before, $\tfrac{1}{2}(3.0)(2.0)^2 = 6.0$ J; after, $\tfrac{1}{2}(1.0)(5.0)^2 + \tfrac{1}{2}(2.0)(0.50)^2 = 12.5 + 0.25 = 12.75$ J. The spring supplied $6.75$ J; kinetic energy is not conserved.
+- **Check (center of mass):** $v_{\text{cm}} = \dfrac{(1.0)(5.0) + (2.0)(0.50)}{3.0} = 2.0$ m/s, unchanged ✓
+
+**Try It Yourself.**
+(a) A $70$ kg skater standing at rest on frictionless ice throws a $5.0$ kg medicine ball forward at $4.2$ m/s. Find the skater's velocity afterward and the total kinetic energy produced.
+(b) A $900$ kg car moving east at $20$ m/s collides at an intersection with a $1500$ kg van moving north at $10$ m/s, and the two lock together. Find the velocity of the wreck just after the collision.
+
+[diagram]
+size: 2.2in
+title: Before (b)
+segment (-3.5, 0) to (1.5, 0) [dashed, gray]
+segment (0, -3.5) to (0, 1.5) [dashed, gray]
+dot A at (-3, 0) [label: $900$ kg]
+velocity on A right length 1.6 label $20$ m/s
+dot B at (0, -3) [label: $1500$ kg]
+velocity on B up length 0.8 label $10$ m/s
+[/diagram]
+
+Section 4. **4.4 Elastic and Inelastic Collisions**
+
+[box: Core idea]
+In a **collision** two objects exert huge forces on each other for a very short time. Outside forces such as gravity and friction are tiny by comparison over that moment, so **momentum is conserved in every collision**. Kinetic energy is a separate question:
+- In an **elastic collision** the system's total kinetic energy is the same after as before.
+- In an **inelastic collision** the total kinetic energy decreases; the missing energy becomes internal (thermal) energy, sound and permanent deformation.
+- In a **perfectly inelastic collision** the objects stick together and share one final velocity. This loses the most kinetic energy that momentum conservation allows.
+- To **classify** a collision, compute $K_{\text{sys}}$ before and after: equal means elastic, less means inelastic.
+- In an elastic head-on collision the objects separate exactly as fast as they approached (the relative velocity reverses). Two equal masses, one at rest, simply exchange velocities.
+- **Two-stage problems:** use momentum for the collision itself and energy for the motion before or after it (a block that swings up or slides to a stop). Never conserve kinetic energy across an inelastic collision.
+[/box]
+
+[box gold: Key equations]
+$$m_1v_{1i} + m_2v_{2i} = m_1v_{1f} + m_2v_{2f} \qquad \text{stick together: } v_f = \frac{m_1v_{1i} + m_2v_{2i}}{m_1 + m_2}$$
+- Elastic only: $\tfrac{1}{2}m_1v_{1i}^2 + \tfrac{1}{2}m_2v_{2i}^2 = \tfrac{1}{2}m_1v_{1f}^2 + \tfrac{1}{2}m_2v_{2f}^2$; head-on, this is equivalent to $v_{1i} - v_{2i} = -(v_{1f} - v_{2f})$.
+- Energy turned into internal energy: $\Delta E_{\text{int}} = K_i - K_f$.
+[/box]
+
+The same collision can end three ways. A $2.0$ kg cart moving right at $3.0$ m/s hits a $1.0$ kg cart at rest. The total momentum is $6.0\ \text{kg}\cdot\text{m/s}$ before and after in every case, but the kinetic energy left over ($K_i = 9.0$ J) is not:
+
+| Outcome | $v_{1f}$ (m/s) | $v_{2f}$ (m/s) | $p_f$ ($\text{kg}\cdot\text{m/s}$) | $K_f$ (J) |
+|:--|:--:|:--:|:--:|:--:|
+| Elastic | $1.0$ | $4.0$ | $6.0$ | $9.0$ |
+| Inelastic | $1.5$ | $3.0$ | $6.0$ | $6.75$ |
+| Perfectly inelastic (stick) | $2.0$ | $2.0$ | $6.0$ | $6.0$ |
+
+[graph]
+x: 0 to 10.5
+y: 0 to 5.5
+size: 2.5in
+numbers: off
+grid: off
+xlabel: none
+ylabel: $K$
+x = 2.5 [gray, dashed]
+polygon (0.5, 0) (1.5, 0) (1.5, 4.5) (0.5, 4.5) [gray]
+polygon (3.5, 0) (4.5, 0) (4.5, 4.5) (3.5, 4.5) [blue]
+polygon (6, 0) (7, 0) (7, 3.375) (6, 3.375) [orange]
+polygon (8.5, 0) (9.5, 0) (9.5, 3) (8.5, 3) [red]
+text (1, 4.9) $9.0$ J
+text (4, 4.9) $9.0$ J
+text (6.5, 3.775) $6.75$ J
+text (9, 3.4) $6.0$ J
+text (1, -0.45) before
+text (4, -0.45) elastic
+text (6.5, -0.45) inelastic
+text (9, -0.45) stick
+[/graph]
+
+[box red: Watch out]
+- "Inelastic" never means momentum is lost; only kinetic energy is.
+- After sticking, the moving mass is $m_1 + m_2$. The pair stops only if the total momentum was zero.
+- Set $K_i = K_f$ only when the problem says the collision is elastic, or the data show it.
+[/box]
+
+**Worked Example.** A $0.010$ kg bullet moving horizontally at $400$ m/s embeds itself in a $2.0$ kg wooden block hanging from light strings (a ballistic pendulum). Find (a) the block's speed just after the impact, (b) the height it swings up to, and (c) the fraction of the bullet's kinetic energy lost in the collision.
+
+[diagram]
+size: small
+ceiling at y = 3 from x = 1.2 to x = 3.2
+hanging B from (2.2, 3) length 1.6 [label: $M$]
+dot A at (0, 1.0) [label: $m$]
+velocity on A right length 0.9 label $v_0$
+[/diagram]
+
+- **(a) Collision (momentum only):** the bullet and block stick, so $(0.010)(400) = (2.010)v$ and
+  $$v = \frac{4.0}{2.010} = 1.99\ \text{m/s}$$
+- **(b) Swing (energy of bullet + block + Earth):** the string's tension is perpendicular to the motion and does no work, so $\tfrac{1}{2}(m + M)v^2 = (m + M)gh$:
+  $$h = \frac{v^2}{2g} = \frac{(1.99)^2}{2(9.8)} = 0.202\ \text{m}$$
+- **(c) Energy:** before, $K = \tfrac{1}{2}(0.010)(400)^2 = 800$ J; just after, $K = \tfrac{1}{2}(2.010)(1.99)^2 = 3.98$ J. The fraction lost is $1 - \dfrac{3.98}{800} = 0.995$, so $99.5\%$ became internal energy.
+- **Check:** for a stick-together collision with the block at rest, $K_f/K_i = \dfrac{m}{m + M} = \dfrac{0.010}{2.010} = 0.005$ ✓
+
+**Try It Yourself.**
+(a) A $1.5$ kg cart moving right at $4.0$ m/s hits a $0.50$ kg cart at rest head-on. Afterward the $1.5$ kg cart moves right at $2.0$ m/s. Find the velocity of the $0.50$ kg cart, and decide whether the collision is elastic.
+
+[diagram]
+size: 2.6in
+title: Before (a)
+ground from (-0.5, 0) to (6.5, 0)
+cart A [width 1.6 height 0.7] at (1.2, 0) [label: $1.5$ kg]
+cart B [width 1.2 height 0.6] at (4.6, 0) [label: $0.50$ kg]
+vector (0.6, 1.5) to (2.2, 1.5) [green, label: $4.0$ m/s]
+text (4.6, 1.5) at rest
+[/diagram]
+
+(b) A $2.0$ kg cart moving right at $3.0$ m/s and a $1.0$ kg cart moving left at $3.0$ m/s collide head-on and stick together. Find their velocity afterward and the kinetic energy converted to internal energy.
+
+Section 5. **Unit summary**
+
+| Quantity | Symbol | Equation | Units |
+|:--|:--:|:--|:--:|
+| Linear momentum | $\vec p$ | $\vec p = m\vec v$ | $\text{kg}\cdot\text{m/s}$ |
+| Momentum of a system | $\vec p_{\text{sys}}$ | $\vec p_{\text{sys}} = \sum m_i\vec v_i$ | $\text{kg}\cdot\text{m/s}$ |
+| Center-of-mass velocity | $\vec v_{\text{cm}}$ | $\vec v_{\text{cm}} = \dfrac{\sum \vec p_i}{\sum m_i} = \dfrac{\sum m_i\vec v_i}{\sum m_i}$ | m/s |
+| Impulse | $\vec J$ | $\vec J = \vec F_{\text{avg}}\,\Delta t = \Delta\vec p$ | $\text{N}\cdot\text{s}$ |
+| Net force (momentum form) | $\vec F_{\text{net}}$ | $\vec F_{\text{net}} = \dfrac{\Delta\vec p}{\Delta t}$ | N |
+| Impulse from a graph | $J$ | area under the $F$–$t$ graph | $\text{N}\cdot\text{s}$ |
+| Conservation of momentum | — | $\sum \vec p_{\text{before}} = \sum \vec p_{\text{after}}$ (isolated system, each component) | $\text{kg}\cdot\text{m/s}$ |
+| Perfectly inelastic collision | $v_f$ | $v_f = \dfrac{m_1v_{1i} + m_2v_{2i}}{m_1 + m_2}$ | m/s |
+| Elastic collision | $K$ | $K_i = K_f$; head-on: $v_{1i} - v_{2i} = -(v_{1f} - v_{2f})$ | J |
+
+[box: Exam tips]
+- **Name the system and justify conservation:** say why the net external force is zero, or why its impulse is negligible during the brief collision.
+- **State a positive direction** and give every velocity its sign; read the sign of your answer as a direction.
+- **Graphs:** impulse is the area under an $F$–$t$ graph, the average force is that area over the time, and the slope of a $p$–$t$ graph is the net force.
+- **Two-stage problems** (ballistic pendulum, a collision followed by sliding): momentum for the collision, energy for the motion before or after it.
+- **Classify collisions with numbers:** compute $K_{\text{sys}}$ before and after; conserved momentum alone does not make a collision elastic.
+[/box]
+
+Answer Key
+
+1. (a) East positive: $p_{\text{sys}} = (0.25)(8.0) + (0.50)(-2.0) = 2.0 - 1.0 = +1.0\ \text{kg}\cdot\text{m/s}$ (east). $v_{\text{cm}} = \dfrac{1.0}{0.75} = 1.33$ m/s east.
+  (b) $x$ east, $y$ north: $p_x = (0.80)(6.0) = 4.8\ \text{kg}\cdot\text{m/s}$ and $p_y = (1.2)(5.0) = 6.0\ \text{kg}\cdot\text{m/s}$.
+  $$p_{\text{sys}} = \sqrt{4.8^2 + 6.0^2} = 7.68\ \text{kg}\cdot\text{m/s} \text{ at } \tan^{-1}\frac{6.0}{4.8} = 51.3^\circ \text{ north of east}$$
+  $v_{\text{cm}} = 7.68/2.0 = 3.84$ m/s, in the same direction. Check: $v_{\text{cm},x} = 4.8/2.0 = 2.4$ and $v_{\text{cm},y} = 6.0/2.0 = 3.0$ m/s; $\sqrt{2.4^2 + 3.0^2} = 3.84$ m/s ✓
+2. (a) The impulse is the area of the trapezoid; convert ms to s first:
+  $$J = \tfrac{1}{2}(0.0020)(400) + (0.0040)(400) + \tfrac{1}{2}(0.0020)(400) = 0.40 + 1.60 + 0.40 = 2.4\ \text{N}\cdot\text{s}$$
+  in the $+$ direction. The average force over the push is $F_{\text{avg}} = \dfrac{2.4}{0.0080} = 300$ N.
+  (b) $J = m(v_f - v_i)$, so $v_f = v_i + \dfrac{J}{m} = 3.0 + \dfrac{2.4}{0.40} = +9.0$ m/s.
+  (c) Toward the wall positive: $v_i = +25$ m/s and $v_f = -20$ m/s. $J = \Delta p = (0.15)(-20 - 25) = -6.75\ \text{N}\cdot\text{s}$, that is, $6.75\ \text{N}\cdot\text{s}$ away from the wall.
+  $$F_{\text{avg}} = \frac{-6.75}{0.0040} = -1.69 \times 10^3\ \text{N} \quad (1.69 \times 10^3\ \text{N away from the wall})$$
+3. (a) Ball's direction positive, system skater + ball, at rest before: $0 = (5.0)(4.2) + (70)v$, so $v = -0.30$ m/s ($0.30$ m/s backward). Kinetic energy produced: $\tfrac{1}{2}(5.0)(4.2)^2 + \tfrac{1}{2}(70)(0.30)^2 = 44.1 + 3.15 = 47.3$ J, from chemical energy in her muscles.
+  (b) $x$ east, $y$ north: $p_x = (900)(20) = 18{,}000$ and $p_y = (1500)(10) = 15{,}000\ \text{kg}\cdot\text{m/s}$.
+  $$p = \sqrt{18{,}000^2 + 15{,}000^2} = 2.343 \times 10^4\ \text{kg}\cdot\text{m/s}, \qquad v_f = \frac{2.343 \times 10^4}{2400} = 9.76\ \text{m/s}$$
+  Direction: $\tan^{-1}(15{,}000/18{,}000) = 39.8^\circ$ north of east. Check: $v_x = 18{,}000/2400 = 7.5$ m/s, $v_y = 15{,}000/2400 = 6.25$ m/s, $\sqrt{7.5^2 + 6.25^2} = 9.76$ m/s ✓
+4. (a) Right positive: $(1.5)(4.0) = (1.5)(2.0) + (0.50)v_2$, so $v_2 = \dfrac{6.0 - 3.0}{0.50} = 6.0$ m/s to the right. $K_i = \tfrac{1}{2}(1.5)(4.0)^2 = 12.0$ J; $K_f = \tfrac{1}{2}(1.5)(2.0)^2 + \tfrac{1}{2}(0.50)(6.0)^2 = 3.0 + 9.0 = 12.0$ J. **Answer:** elastic. Check: the relative velocity is $4.0 - 0 = 4.0$ m/s before and $2.0 - 6.0 = -4.0$ m/s after: it reverses ✓
+  (b) Right positive: $(2.0)(3.0) + (1.0)(-3.0) = (3.0)v_f$, so $v_f = +1.0$ m/s (to the right). $K_i = \tfrac{1}{2}(2.0)(3.0)^2 + \tfrac{1}{2}(1.0)(3.0)^2 = 9.0 + 4.5 = 13.5$ J and $K_f = \tfrac{1}{2}(3.0)(1.0)^2 = 1.5$ J, so $12.0$ J ($89\%$) became internal energy.

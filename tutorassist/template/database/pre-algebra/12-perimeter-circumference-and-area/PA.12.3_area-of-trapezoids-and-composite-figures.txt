@@ -1,0 +1,124 @@
+PA.12.3 — Area of Trapezoids and Composite Figures
+Pre-Algebra · Unit 12: Perimeter, Circumference, and Area · no linked textbook section · Jacobs-Geo Ch. 9 L. 4 · Holt-A1 Connecting Algebra to Geometry (p. 23) · Holt-A1 §6-5 Example 5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.12.3, map: pre-algebra, unit: 12, title: Area of Trapezoids and Composite Figures, sources: none linked on the map; Jacobs-Geo Ch. 9 L. 4 (p. 359) Theorem 41 and its diagonal proof; Jacobs-Geo Ch. 7 L. 5 (p. 281) definition of a trapezoid and its bases; Holt-A1 Connecting Algebra to Geometry (p. 23) composite figures; Holt-A1 §6-5 Example 5 (p. 426) the formula A = ½h(b₁ + b₂), standards: TEKS 6.8B; TEKS 6.8D; TEKS 7.9C; CCSS 6.G.A.1, prereqs: PA.12.2, next: PA.12.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **trapezoid** is a quadrilateral that has exactly one pair of parallel sides (Jacobs-Geo). The parallel sides are its **bases**, $b_1$ and $b_2$; the other two sides are its **legs**. Its **height** $h$ (Jacobs-Geo: *altitude*) is the perpendicular distance between the bases: a segment that meets both base lines at right angles, never a slanted leg. A **composite figure** is a figure composed of basic shapes (Holt) — rectangles, squares, triangles, parallelograms, trapezoids — joined edge to edge or with a piece cut out. The shapes you cut it into are its **parts**; a region removed from the inside is a **cutout**.
+[/box]
+
+[box: Key idea]
+**Trapezoid.** A diagonal cuts a trapezoid into two triangles. Both have height $h$; one has base $b_1$, the other $b_2$. Adding their areas gives the trapezoid's area (this is Jacobs-Geo's proof of **Theorem 41**: *The area of a trapezoid is half the product of its altitude and the sum of its bases.*):
+$$A = \tfrac{1}{2} b_1 h + \tfrac{1}{2} b_2 h = \tfrac{1}{2}(b_1 + b_2)\,h$$
+Holt writes the same formula as $A = \tfrac{1}{2}h(b_1 + b_2)$. Read it as *average of the bases, times the height*: $\tfrac{b_1 + b_2}{2}$ is the base a rectangle of the same height would need to have the same area.
+**Composite figures.** Nobody has a formula for an L-shape or a house shape, so you build the area from shapes that do have formulas:
+(1) Sketch the figure and draw one or two lines that cut it into rectangles, triangles, or trapezoids — or draw a big rectangle around it and treat the missing corner as a cutout.
+(2) Work out every dimension of every part from the lengths given: opposite edges of a rectangle match, and a long edge is the sum of the short edges along it. Write each one on the sketch.
+(3) Find the area of each part with its own formula.
+(4) **Add** the parts that make up the figure; **subtract** any cutout or hole.
+(5) Answer in square units.
+[/box]
+
+[box gold: Add the bases first — then halve — then multiply]
+The parentheses in $\tfrac{1}{2}(b_1 + b_2)h$ are not optional. Halving only one base, or halving the product $b_1 b_2$, gives the wrong number. Say it: *add the two bases, take half, multiply by the height.*
+[/box]
+
+[box gray: Connections]
+Builds on PA.12.2 Area of Parallelograms and Triangles (the triangle formula the trapezoid is cut into) and PA.12.1 Perimeter and Area of Rectangles. Leads to PA.12.5 Area of Circles, where semicircles join composite figures, and PA.13.3 Surface Area of Prisms and Cylinders, where a net is a composite figure.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (area of a trapezoid).** Find the area of the trapezoid.
+[figure]
+size: 1.3in
+trapezoid ABCD bottom 10 top 6 height 4
+point H foot D A B [hidden]
+segment D H [dashed]
+right angle DHA
+side AB 10 cm
+side DC 6 cm
+side DH 4 cm [flip]
+labels: off
+[/figure]
+- **Identify the bases and the height:** the parallel sides are $b_1 = 10$ cm and $b_2 = 6$ cm; the dashed perpendicular is $h = 4$ cm.
+- **Add the bases, halve, multiply:** $A = \tfrac{1}{2}(10 + 6)(4) = \tfrac{1}{2}(16)(4) = 32$ cm².
+- **Check by the diagonal:** two triangles, $\tfrac{1}{2}(10)(4) + \tfrac{1}{2}(6)(4) = 20 + 12 = 32$ cm² ✓.
+
+**Example B (a missing base).** A trapezoid has an area of 45 in² and a height of 5 in. One base is 11 in. Find the other base.
+- **Write the formula as an equation:** $\tfrac{1}{2}(11 + b_2)(5) = 45$.
+- **Undo the multiplications:** multiply both sides by 2: $(11 + b_2)(5) = 90$; divide by 5: $11 + b_2 = 18$.
+- **Solve:** $b_2 = 18 - 11 = 7$ in.
+- **Check:** $\tfrac{1}{2}(11 + 7)(5) = \tfrac{1}{2}(18)(5) = 45$ in² ✓.
+
+**Example C (composite figure by adding parts).** Find the area of the figure: a rectangle with a triangular roof. The total height, from the floor to the peak, is 10 m.
+[figure]
+size: 1.3in
+polygon A(0,0) B(10,0) C(10,6) D(5,10) E(0,6)
+segment E C [dashed]
+side AB 10 m
+side BC 6 m
+labels: off
+[/figure]
+- **Cut it:** the dashed line splits the figure into a 10 m by 6 m rectangle and a triangle on top.
+- **Find the missing dimension:** the triangle's base is the rectangle's top edge, 10 m; its height is the total height minus the rectangle's height, $10 - 6 = 4$ m.
+- **Add the parts:** rectangle $10 \cdot 6 = 60$ m²; triangle $\tfrac{1}{2}(10)(4) = 20$ m²; total $60 + 20 = 80$ m².
+- **Check:** the figure fits inside a 10 m by 10 m square (area 100 m²); the two corner triangles left over each have base 5 m and height 4 m, so $100 - 2 \cdot \tfrac{1}{2}(5)(4) = 100 - 20 = 80$ m² ✓.
+
+**Example D (composite figure by subtracting a cutout).** A wall is 14 ft wide and 9 ft tall and has one window 5 ft wide and 3 ft tall. How many square feet of wall get painted?
+- **Whole rectangle:** $14 \cdot 9 = 126$ ft².
+- **Cutout:** the window is $5 \cdot 3 = 15$ ft².
+- **Subtract:** $126 - 15 = 111$ ft².
+- **Check:** the painted part is less than the whole wall but more than the wall with a 4 ft by 4 ft hole ($126 - 16 = 110$); 111 ft² fits ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Halving only one base.** $\tfrac{1}{2}(10)(4) + 6$ is not Example A. Add both bases inside the parentheses, then halve.
+- **Using a leg as the height.** A slanted leg is longer than the height; only the segment with the right-angle mark counts.
+- **Guessing a missing dimension.** Every length you use must come from the given ones: add or subtract along an edge, and write it on the sketch.
+- **Adding a cutout instead of subtracting it.** A hole, window, or pool *removes* area. For each part ask: material, or missing?
+[/box]
+
+Section 4. **Practice**
+
+Find each area, or the missing measurement, with the correct unit.
+(a) Find the area of the trapezoid.
+[space 2pt]
+[figure]
+size: 1.15in
+polygon A(0,0) B(11,0) C(8,4) D(0,4)
+side AB 11 ft
+side DC 8 ft
+side AD 4 ft
+side BC 5 ft
+right angle DAB
+labels: off
+[/figure]
+(b) A trapezoid has an area of 84 m² and bases of 10 m and 14 m. Find its height.
+(c) A trapezoid has an area of 60 in² and a height of 8 in. One base is 9 in. Find the other base.
+(d) Find the area of the figure. All corners are right angles.
+[space 2pt]
+[figure]
+size: 1.15in
+polygon A(0,0) B(12,0) C(12,4) D(5,4) E(5,9) F(0,9)
+side AB 12 cm
+side BC 4 cm
+side EF 5 cm
+side FA 9 cm
+right angle FAB
+labels: off
+[/figure]
+(e) A rectangular garden 20 ft by 12 ft has a square fountain 4 ft on a side in the middle. Find the area available for planting.
+(f) A patio is shaped like a trapezoid whose parallel sides are 18 ft and 12 ft and are 10 ft apart. Pavers cost \$6 per square foot. Find the cost of paving the patio.
+
+Answer Key
+
+4. (a) Bases 11 ft and 8 ft, height 4 ft (the 5 ft leg is slanted and is not used): $A = \tfrac{1}{2}(11 + 8)(4) = \tfrac{1}{2}(19)(4) = 38$ ft².
+  (b) $\tfrac{1}{2}(10 + 14)h = 84$, so $12h = 84$ and $h = 7$ m. Check: $\tfrac{1}{2}(24)(7) = 84$ ✓.
+  (c) $\tfrac{1}{2}(9 + b_2)(8) = 60$, so $4(9 + b_2) = 60$, $9 + b_2 = 15$, $b_2 = 6$ in. Check: $\tfrac{1}{2}(9 + 6)(8) = 60$ ✓.
+  (d) Cut horizontally at the top of the lower block: a 12 cm by 4 cm rectangle plus a 5 cm by 5 cm square on the upper left (its height is $9 - 4 = 5$ cm). $A = 12 \cdot 4 + 5 \cdot 5 = 48 + 25 = 73$ cm². Check by subtraction: the enclosing 12 by 9 rectangle minus the missing $7 \times 5$ corner: $108 - 35 = 73$ ✓.
+  (e) Garden $20 \cdot 12 = 240$ ft²; fountain $4 \cdot 4 = 16$ ft². Planting area $= 240 - 16 = 224$ ft².
+  (f) $A = \tfrac{1}{2}(18 + 12)(10) = \tfrac{1}{2}(30)(10) = 150$ ft². Cost $= 150 \times 6 = 900$. **Answer:** \$900.

@@ -1,0 +1,97 @@
+CA.1.3 — Limit Laws and Direct Substitution
+Calculus AB · Unit 1: Limits and Continuity · Demana-Calc §2.1 · Stewart-ET §2.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.1.3, map: calculus-ab, unit: 1, title: Limit Laws and Direct Substitution, sources: Demana-Calc §2.1 (pp. 61–63); Stewart-ET §2.3 (pp. 95–101); Stewart-ET §2.5 Theorem 8 (p. 120), standards: CED 1.5, prereqs: CA.1.2, next: CA.1.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **limit laws** (Demana: *Properties of Limits*, Theorem 1; Stewart: *Limit Laws*) are rules that build the limit of a combination of functions from the limits of the pieces.
+A **polynomial function** is $a_n x^n + \dots + a_1 x + a_0$; a **rational function** is a quotient of two polynomials.
+**Direct substitution** means finding $\lim\limits_{x \to c} f(x)$ by computing $f(c)$.
+A **composite function** $f(g(x))$ applies $g$ first, then $f$.
+A **piecewise-defined function** uses different formulas on different intervals; a **break point** is where the formula changes.
+[/box]
+
+[box: Key idea]
+Start from two obvious limits: $\lim\limits_{x \to c} k = k$ (a constant stays put) and $\lim\limits_{x \to c} x = c$. **Theorem 1 (Properties of Limits)** — if $\lim\limits_{x \to c} f(x) = L$ and $\lim\limits_{x \to c} g(x) = M$, then:
+- **Sum and Difference Rules:** $\lim\limits_{x \to c} (f(x) \pm g(x)) = L \pm M$
+- **Product Rule:** $\lim\limits_{x \to c} (f(x) \cdot g(x)) = L \cdot M$
+- **Constant Multiple Rule:** $\lim\limits_{x \to c} (k \cdot f(x)) = k \cdot L$
+- **Quotient Rule:** $\lim\limits_{x \to c} \dfrac{f(x)}{g(x)} = \dfrac{L}{M}$, provided $M \ne 0$
+- **Power Rule:** $\lim\limits_{x \to c} (f(x))^{r/s} = L^{r/s}$ for integers $r, s$ with $s \ne 0$, provided $L^{r/s}$ is a real number. (Stewart splits this into a Power Law and a **Root Law** $\lim \sqrt[n]{f(x)} = \sqrt[n]{L}$, with $L > 0$ when $n$ is even.)
+Applying these laws term by term gives **Theorem 2 (Polynomial and Rational Functions):** for a polynomial $f$, $\lim\limits_{x \to c} f(x) = f(c)$; for polynomials $f$ and $g$, $\lim\limits_{x \to c} \dfrac{f(x)}{g(x)} = \dfrac{f(c)}{g(c)}$ provided $g(c) \ne 0$. Stewart calls this the **Direct Substitution Property**. The same holds for roots, trigonometric, exponential and logarithmic functions, and composites of these, at points where they are defined: if $\lim\limits_{x \to c} g(x) = b$ and $f$ is one of these functions defined around $b$, then $\lim\limits_{x \to c} f(g(x)) = f(b)$ (Stewart §2.5, Theorem 8).
+(1) Check that $c$ is in the domain: no zero denominator, no even root of a negative number.
+(2) If it is, substitute: the limit is $f(c)$.
+(3) If substitution gives $\dfrac{\text{nonzero}}{0}$, the quotient rule does not apply and the values blow up (CA.1.10). If it gives $\dfrac{0}{0}$, algebra is needed first (CA.1.4).
+(4) For a piecewise function at a break point, find each one-sided limit with the formula for that side, then compare (Theorem 3 of CA.1.2).
+[/box]
+
+[box gold: Only substitute where the function is defined]
+Direct substitution is a consequence of the limit laws, so it inherits their conditions. Before you write $\lim\limits_{x \to c} f(x) = f(c)$, make sure $f(c)$ is a real number computed from the formula that holds *near* $c$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.1.2 Estimating Limits from Graphs and Tables (one-sided limits and Theorem 3).
+Leads to CA.1.4 Limits by Algebraic Manipulation (when substitution gives $0/0$), CA.1.8 Continuity at a Point and over an Interval (functions with the direct substitution property are *continuous*) and CA.2.6 The Power Rule and Basic Derivative Rules.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (justify each step with the limit laws).** Find $\lim\limits_{x \to -1} \dfrac{2x^3 + 5x - 4}{x^2 + 3}$.
+- **Denominator first:** $\lim\limits_{x \to -1} (x^2 + 3) = (-1)^2 + 3 = 4 \ne 0$, so the Quotient Rule applies.
+- **Quotient Rule:**
+  $$\lim_{x \to -1} \frac{2x^3 + 5x - 4}{x^2 + 3} = \frac{\lim_{x \to -1} (2x^3 + 5x - 4)}{\lim_{x \to -1} (x^2 + 3)}$$
+- **Sum, Difference, Constant Multiple and Product Rules:** the numerator is $2(-1)^3 + 5(-1) - 4 = -2 - 5 - 4 = -11$.
+- **Answer:** $\dfrac{-11}{4} = -\dfrac{11}{4}$
+- **Check (Theorem 2):** $-1$ is in the domain of this rational function, and $f(-1) = \dfrac{-11}{4}$ — the same value by direct substitution ✓
+
+**Example B (using known limits).** Suppose $\lim\limits_{x \to 3} f(x) = 4$ and $\lim\limits_{x \to 3} g(x) = -2$. Find (i) $\lim\limits_{x \to 3} [3f(x) - g(x)]$, (ii) $\lim\limits_{x \to 3} \dfrac{f(x)}{g(x)}$, (iii) $\lim\limits_{x \to 3} \sqrt{f(x)} \cdot g(x)$.
+- **(i) Difference and Constant Multiple Rules:** $3 \cdot 4 - (-2) = 14$.
+- **(ii) Quotient Rule** ($M = -2 \ne 0$): $\dfrac{4}{-2} = -2$.
+- **(iii) Power (Root) and Product Rules:** $\sqrt{4} \cdot (-2) = 2(-2) = -4$; the root is allowed because $L = 4 > 0$.
+- **Check:** the functions $f(x) = x + 1$ and $g(x) = 1 - x$ have these limits at $3$, and they give $3(4) - (-2) = 14$, $\dfrac{4}{-2} = -2$, $\sqrt{4}(-2) = -4$ ✓
+
+**Example C (roots, trigonometric functions, composites).** Find $\lim\limits_{x \to 2} \sqrt{3x^2 + 4}$ and $\lim\limits_{x \to \pi/6} (2 \sin x + \cos 2x)$.
+- **Inside first:** $\lim\limits_{x \to 2} (3x^2 + 4) = 16$, and $\sqrt{\phantom{x}}$ is defined around $16$, so $\lim\limits_{x \to 2} \sqrt{3x^2 + 4} = \sqrt{16} = 4$.
+- **Trig functions substitute where defined:** $2 \sin\dfrac{\pi}{6} + \cos\dfrac{\pi}{3} = 2 \cdot \dfrac{1}{2} + \dfrac{1}{2} = \dfrac{3}{2}$.
+- **Check:** a quick table supports both: $\sqrt{3(2.01)^2 + 4} \approx 4.015$ and $\sqrt{3(1.99)^2 + 4} \approx 3.985$ ✓
+
+**Example D (a piecewise function).** Let $f(x) = \begin{cases} x^2 - 1, & x < 2 \\ 2x - 1, & x \ge 2 \end{cases}$. Find $\lim\limits_{x \to 2} f(x)$ and $\lim\limits_{x \to 5} f(x)$.
+- **Left of 2** (use $x^2 - 1$): $\lim\limits_{x \to 2^-} f(x) = 2^2 - 1 = 3$.
+- **Right of 2** (use $2x - 1$): $\lim\limits_{x \to 2^+} f(x) = 2(2) - 1 = 3$.
+- **Two-sided:** the one-sided limits agree, so $\lim\limits_{x \to 2} f(x) = 3$.
+- **Away from the break:** near $x = 5$ only $2x - 1$ applies, so $\lim\limits_{x \to 5} f(x) = 9$.
+- **Check:** $f(1.99) = 2.9601$ and $f(2.01) = 3.02$, both close to $3$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the Quotient Rule when the denominator's limit is 0.** The rule requires $M \ne 0$. Writing $\dfrac{0}{0}$ or "$\dfrac{5}{0}$" as an answer is wrong; those signal that more work (CA.1.4) or an infinite limit (CA.1.10) is coming.
+- **Splitting a product when one factor has no limit.** Stewart's caution: $\lim\limits_{x \to 0} x^2 \sin\dfrac{1}{x}$ cannot be written as $\lim x^2 \cdot \lim \sin\dfrac{1}{x}$, because the second limit does not exist. The laws need *both* limits to exist.
+- **Substituting into the wrong piece.** At a break point a piecewise function has two formulas; each one-sided limit uses the formula for its own side.
+- **Ignoring the root condition.** $\lim\limits_{x \to 2} \sqrt{1 - x}$ would be $\sqrt{-1}$: the function is not even defined near $2$, so the limit does not exist (as a real number).
+[/box]
+
+Section 4. **Practice**
+
+Find each limit, naming the property or rule you use. If a limit does not exist, explain why.
+(a) $\lim\limits_{x \to 3} (x^3 - 2x^2 + 5)$
+(b) $\lim\limits_{x \to -2} \dfrac{x^2 + 3x}{x - 4}$
+(c) Suppose $\lim\limits_{x \to 1} f(x) = -3$ and $\lim\limits_{x \to 1} g(x) = 5$. Find $\lim\limits_{x \to 1} [f(x)g(x) + 4g(x)]$ and $\lim\limits_{x \to 1} \dfrac{g(x) - f(x)}{2f(x) + g(x)}$.
+(d) $\lim\limits_{x \to 5} \sqrt[3]{x^2 + 2}$
+(e) $\lim\limits_{x \to 0} \dfrac{e^x + \cos x}{x + 2}$
+(f) $\lim\limits_{x \to 2} k(x)$, where $k(x) = \begin{cases} \sqrt{x + 2}, & x < 2 \\ x^2 - 2, & x \ge 2 \end{cases}$
+(g) $\lim\limits_{x \to 1} \sqrt{x - 3}$
+(h) A cup of tea cools so that $t$ minutes after it is poured its temperature is $T(t) = 70 + \dfrac{140}{0.25t^2 + 1}$ degrees Fahrenheit. Find $\lim\limits_{t \to 6} T(t)$ and explain what it means.
+
+Answer Key
+
+4. (a) A polynomial: substitute (Theorem 2). $27 - 18 + 5 = 14$. **Answer:** $14$
+  (b) The denominator's limit is $-6 \ne 0$, so the Quotient Rule (Theorem 2) applies: $\dfrac{4 - 6}{-6} = \dfrac{-2}{-6}$. **Answer:** $\dfrac{1}{3}$
+  (c) Product, Constant Multiple and Sum Rules: $(-3)(5) + 4(5) = -15 + 20 = 5$. Quotient Rule (denominator limit $2(-3) + 5 = -1 \ne 0$): $\dfrac{5 - (-3)}{-1} = -8$. **Answer:** $5$ and $-8$
+  (d) Inside: $25 + 2 = 27$; Power (Root) Rule: $\sqrt[3]{27} = 3$. **Answer:** $3$
+  (e) The denominator's limit is $2 \ne 0$; $e^x$ and $\cos x$ substitute: $\dfrac{e^0 + \cos 0}{0 + 2} = \dfrac{1 + 1}{2}$. **Answer:** $1$
+  (f) Left: $\lim\limits_{x \to 2^-} \sqrt{x + 2} = \sqrt{4} = 2$. Right: $\lim\limits_{x \to 2^+} (x^2 - 2) = 4 - 2 = 2$. They agree. **Answer:** $2$
+  (g) Near $x = 1$, $x - 3$ is close to $-2 < 0$, so $\sqrt{x - 3}$ is not a real number there (the Root Law needs a positive limit inside an even root). **Answer:** the limit does not exist.
+  (h) The denominator's limit is $0.25(36) + 1 = 10 \ne 0$: $70 + \dfrac{140}{10} = 70 + 14 = 84$. **Answer:** $84$°F — as the time approaches $6$ minutes, the tea's temperature approaches $84$°F.

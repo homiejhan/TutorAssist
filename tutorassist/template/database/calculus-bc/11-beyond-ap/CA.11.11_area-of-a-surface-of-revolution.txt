@@ -1,0 +1,119 @@
+CA.11.11 — Area of a Surface of Revolution
+Calculus BC · Unit 11: Beyond AP · Stewart-ET §8.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.11.11, map: calculus-bc, unit: 11, title: Area of a Surface of Revolution, sources: Stewart-ET §8.2 (pp. 567–573), standards: —, prereqs: CA.8.12, next: CA.11.12, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **surface of revolution** is the surface swept out when a curve is rotated about a line, the **axis of rotation**. It is the curved outer skin of a solid of revolution (the discs and washers of Unit 8 filled the inside; here we measure only the skin).
+Its **surface area** $S$ is the amount of paint the skin would need: the same as a flat region of area $S$.
+The **radius** of a point on the curve is its distance to the axis: $y$ for the $x$-axis, $x$ for the $y$-axis.
+The **lateral surface area** of a solid is the area of its side, without the flat ends. For a circular cylinder of radius $r$ and height $h$ it is $2\pi r h$ (unroll it into a rectangle). For a cone of base radius $r$ and **slant height** $l$ (the length of the slanted side) it is $\pi r l$ (unroll it into a sector).
+A **band** (Stewart also calls it a *frustum of a cone*) is what a line segment of length $l$ sweeps out when its ends are at radii $r_1$ and $r_2$. Its **average radius** is $r = \tfrac{1}{2}(r_1 + r_2)$.
+The **arc-length element** $ds$ is the length of a tiny piece of the curve (CA.8.12): $ds = \sqrt{1 + (dy/dx)^2}\,dx$ or $ds = \sqrt{1 + (dx/dy)^2}\,dy$.
+[/box]
+
+[box: Key idea]
+**Start with a band.** Subtracting two cones gives the area of a band (Stewart's Formula 2):
+  $$A = 2\pi r l, \qquad r = \tfrac{1}{2}(r_1 + r_2).$$
+**Build the surface from bands.** Replace the curve $y = f(x)$, $a \le x \le b$, by a polygonal path with $n$ short segments, as for arc length. Each segment $P_{i-1}P_i$ sweeps out a band of radius about $f(x_i^*)$ and slant height $|P_{i-1}P_i| = \sqrt{1 + [f'(x_i^*)]^2}\,\Delta x$. Adding the bands gives a Riemann sum, and letting $n \to \infty$ turns it into an integral.
+**Definition (Formula 4).** If $f$ is positive and has a continuous derivative, the area of the surface obtained by rotating $y = f(x)$, $a \le x \le b$, about the $x$-axis is
+  $$S = \int_a^b 2\pi f(x)\sqrt{1 + [f'(x)]^2}\,dx.$$
+**The two symbolic forms (Formulas 7 and 8).**
+  $$\text{about the } x\text{-axis: } S = \int 2\pi y\,ds \qquad \text{about the } y\text{-axis: } S = \int 2\pi x\,ds$$
+Read the integrand as (circumference of the circle the point $(x, y)$ traces) $\times$ (length of a tiny piece of curve). To use them:
+(1) **Find the radius**: the distance from a point of the curve to the axis ($y$ for the $x$-axis, $x$ for the $y$-axis).
+(2) **Choose the variable** of integration, $x$ or $y$, and write $ds$ in that variable.
+(3) **Write everything in that one variable** — the radius, $ds$ and the limits.
+(4) **Integrate** (usually a $u$-substitution), or evaluate numerically if no antiderivative is found.
+[/box]
+
+[box gold: Radius from the axis, $ds$ from the variable]
+The radius depends only on the **axis** ($2\pi y$ for the $x$-axis, $2\pi x$ for the $y$-axis). The form of $ds$ depends only on the **variable** you integrate in. The two choices are independent: you may rotate about the $x$-axis and still integrate in $y$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.8.12 Arc Length of a Curve (the same $ds$) and the disc and washer methods (CA.8.8–CA.8.11), which give the volume inside the same surface.
+Leads to CA.11.12 Integrals in Economics, Biology and Probability, and to CA.11.14 Trigonometric Substitution, which finishes surface integrals that $u$-substitution cannot.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (about the $x$-axis, integrating in $x$).** The curve $y = 2\sqrt{x}$, $0 \le x \le 3$, is rotated about the $x$-axis. Find the area of the surface.
+
+[graph3d]
+size: small
+revolve y = 2sqrt(x) from 0 to 3 about x-axis [noslice]
+[/graph3d]
+
+- **Radius and derivative:** radius $= y = 2\sqrt{x}$; $\dfrac{dy}{dx} = \dfrac{1}{\sqrt{x}}$.
+- **Simplify the root first:** $1 + \left(\dfrac{dy}{dx}\right)^2 = 1 + \dfrac{1}{x} = \dfrac{x + 1}{x}$, so
+  $$y\sqrt{1 + (dy/dx)^2} = 2\sqrt{x}\cdot\frac{\sqrt{x + 1}}{\sqrt{x}} = 2\sqrt{x + 1}.$$
+- **Integrate:**
+  $$S = \int_0^3 2\pi \cdot 2\sqrt{x + 1}\,dx = 4\pi\left[\tfrac{2}{3}(x + 1)^{3/2}\right]_0^3 = \frac{8\pi}{3}(8 - 1) = \frac{56\pi}{3} \approx 58.6$$
+- **Check (Stewart's reasonableness test):** the cone traced by the straight chord from $(0, 0)$ to $(3, 2\sqrt{3})$ has $r = 2\sqrt{3}$ and $l = \sqrt{21}$, so $\pi r l \approx 49.9$. The curve bulges above the chord, farther from the axis, so the surface should be somewhat larger: $58.6 > 49.9$ ✓.
+
+**Example B (about the $y$-axis, done both ways).** The arc of $y = \tfrac{1}{2}x^2$ from $(0, 0)$ to $(2, 2)$ is rotated about the $y$-axis. Find the area of the surface.
+- **Radius:** the axis is the $y$-axis, so the radius is $x$ and $S = \int 2\pi x\,ds$.
+- **In $x$:** $\dfrac{dy}{dx} = x$, so $ds = \sqrt{1 + x^2}\,dx$. Let $u = 1 + x^2$, $du = 2x\,dx$; $x = 0 \to u = 1$, $x = 2 \to u = 5$.
+  $$S = \int_0^2 2\pi x\sqrt{1 + x^2}\,dx = \pi\int_1^5 u^{1/2}\,du = \frac{2\pi}{3}\left(5\sqrt{5} - 1\right) \approx 21.3$$
+- **Check (in $y$):** $x = \sqrt{2y}$, $\dfrac{dx}{dy} = \dfrac{1}{\sqrt{2y}}$, so $x\sqrt{1 + \dfrac{1}{2y}} = \sqrt{2y}\cdot\dfrac{\sqrt{2y + 1}}{\sqrt{2y}} = \sqrt{2y + 1}$ and
+  $$S = \int_0^2 2\pi\sqrt{2y + 1}\,dy = 2\pi\left[\tfrac{1}{3}(2y + 1)^{3/2}\right]_0^2 = \frac{2\pi}{3}\left(5\sqrt{5} - 1\right) \checkmark$$
+
+**Example C (a curve given as $x = g(y)$, about the $x$-axis).** The curve $x = \tfrac{1}{4}y^2$, $0 \le y \le 2\sqrt{2}$, is rotated about the $x$-axis. Find the area of the surface.
+- **Radius:** the axis is the $x$-axis, so the radius is $y$ — even though the curve is written with $x$ in terms of $y$.
+- **Variable:** $x$ is given as a function of $y$, so integrate in $y$: $\dfrac{dx}{dy} = \dfrac{y}{2}$ and $ds = \sqrt{1 + \dfrac{y^2}{4}}\,dy = \dfrac{1}{2}\sqrt{4 + y^2}\,dy$.
+- **Integrate** with $u = 4 + y^2$, $du = 2y\,dy$; $y = 0 \to u = 4$, $y = 2\sqrt{2} \to u = 12$:
+  $$S = \int_0^{2\sqrt{2}} 2\pi y\cdot\tfrac{1}{2}\sqrt{4 + y^2}\,dy = \frac{\pi}{2}\int_4^{12} u^{1/2}\,du = \frac{\pi}{3}\left(12^{3/2} - 8\right) = \frac{8\pi}{3}\left(3\sqrt{3} - 1\right) \approx 35.2$$
+- **Check:** the surface is a cup with rim radius $2\sqrt{2}$ at $x = 2$. It must have more area than a flat lid on the rim, $\pi(2\sqrt{2})^2 = 8\pi \approx 25.1$, and less than the lid plus a cylinder wall of the same depth, $8\pi + 2\pi(2\sqrt{2})(2) \approx 60.7$. $35.2$ is between them ✓.
+
+**Example D (edge case: a segment gives a cone).** Rotate $y = \tfrac{3}{4}x$, $0 \le x \le 4$, about the $x$-axis and compare with $\pi r l$.
+- **Integral:** $\dfrac{dy}{dx} = \dfrac{3}{4}$, so $\sqrt{1 + \tfrac{9}{16}} = \tfrac{5}{4}$ and
+  $$S = \int_0^4 2\pi\cdot\tfrac{3}{4}x\cdot\tfrac{5}{4}\,dx = \frac{15\pi}{8}\int_0^4 x\,dx = \frac{15\pi}{8}\cdot 8 = 15\pi$$
+- **Check:** the surface is a cone with base radius $r = 3$ (the height at $x = 4$) and slant height $l = \sqrt{4^2 + 3^2} = 5$; $\pi r l = 15\pi$ ✓. The definition agrees with geometry.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the wrong radius.** About the $x$-axis the radius is $y$; about the $y$-axis it is $x$. In Example C the curve is written as $x = g(y)$, but it turns about the $x$-axis, so the radius is still $y$.
+- **Mixing variables.** $\int 2\pi x\sqrt{1 + (dy/dx)^2}\,dy$ is meaningless. Once you pick $dx$ or $dy$, the radius, $ds$ and the limits must all be in that variable.
+- **Dropping the arc-length factor.** $\int 2\pi y\,dx$ is not the surface area: it treats each band as a cylinder and ignores the slant. The factor $\sqrt{1 + (dy/dx)^2}$ is what makes a steep curve's surface larger.
+- **Confusing surface area with volume.** $\pi\int y^2\,dx$ is the volume inside the surface (disc method); $2\pi\int y\,ds$ is the area of the skin.
+- **Keeping the old limits after a substitution.** In Example B, $x$ runs from $0$ to $2$ but $u = 1 + x^2$ runs from $1$ to $5$.
+[/box]
+
+Section 4. **Practice**
+
+Find the exact area of each surface unless told otherwise. Show the radius and $ds$ you use.
+(a) $y = \sqrt{x + 2}$, $0 \le x \le 4$, rotated about the $x$-axis.
+(b) $y = \tfrac{1}{3}x^3$, $0 \le x \le 1$, rotated about the $x$-axis.
+(c) $y = 1 - x^2$, $0 \le x \le 1$, rotated about the $y$-axis.
+(d) $x = \tfrac{1}{2}y^2$, $0 \le y \le 2\sqrt{2}$, rotated about the $x$-axis.
+(e) The segment $y = 1 + \tfrac{5}{12}x$, $0 \le x \le 12$, is rotated about the $x$-axis. Find the area with the integral, then check it with the band formula $A = 2\pi r l$.
+(f) Set up, but do not evaluate, two integrals for the area of the surface formed by rotating $y = \ln x$, $1 \le x \le 2$, about the $y$-axis: one in $x$ and one in $y$. Then show that the substitution $x = e^y$ turns one into the other.
+(g) A glass bowl has the shape of the curve $y = \tfrac{1}{4}x^2$, $0 \le x \le 4$ (in inches), rotated about the $y$-axis. How many square inches of glaze cover its inside surface? Give the exact value and a decimal.
+
+Answer Key
+
+4. (a) Radius $y = \sqrt{x + 2}$; $\dfrac{dy}{dx} = \dfrac{1}{2\sqrt{x + 2}}$, so $1 + \left(\dfrac{dy}{dx}\right)^2 = \dfrac{4x + 9}{4(x + 2)}$ and $y\sqrt{1 + (dy/dx)^2} = \tfrac{1}{2}\sqrt{4x + 9} = \sqrt{x + \tfrac{9}{4}}$.
+  $$S = 2\pi\int_0^4 \sqrt{x + \tfrac{9}{4}}\,dx = \frac{4\pi}{3}\left[\left(\tfrac{25}{4}\right)^{3/2} - \left(\tfrac{9}{4}\right)^{3/2}\right] = \frac{4\pi}{3}\cdot\frac{125 - 27}{8}$$
+  **Answer:** $S = \dfrac{49\pi}{3} \approx 51.3$
+  (b) Radius $\tfrac{1}{3}x^3$; $\dfrac{dy}{dx} = x^2$, so $ds = \sqrt{1 + x^4}\,dx$. Let $u = 1 + x^4$, $du = 4x^3\,dx$, $u$ from $1$ to $2$:
+  $$S = \int_0^1 2\pi\cdot\tfrac{1}{3}x^3\sqrt{1 + x^4}\,dx = \frac{\pi}{6}\int_1^2 u^{1/2}\,du = \frac{\pi}{9}\left(2\sqrt{2} - 1\right)$$
+  **Answer:** $S = \dfrac{\pi}{9}\left(2\sqrt{2} - 1\right) \approx 0.638$
+  (c) About the $y$-axis the radius is $x$; $\dfrac{dy}{dx} = -2x$, so $ds = \sqrt{1 + 4x^2}\,dx$. Let $u = 1 + 4x^2$, $du = 8x\,dx$, $u$ from $1$ to $5$:
+  $$S = \int_0^1 2\pi x\sqrt{1 + 4x^2}\,dx = \frac{\pi}{4}\int_1^5 u^{1/2}\,du = \frac{\pi}{6}\left(5\sqrt{5} - 1\right)$$
+  **Answer:** $S = \dfrac{\pi}{6}\left(5\sqrt{5} - 1\right) \approx 5.33$
+  (d) About the $x$-axis the radius is $y$; integrate in $y$: $\dfrac{dx}{dy} = y$, $ds = \sqrt{1 + y^2}\,dy$. Let $u = 1 + y^2$, $u$ from $1$ to $9$:
+  $$S = \int_0^{2\sqrt{2}} 2\pi y\sqrt{1 + y^2}\,dy = \pi\int_1^9 u^{1/2}\,du = \frac{2\pi}{3}(27 - 1)$$
+  **Answer:** $S = \dfrac{52\pi}{3} \approx 54.5$
+  (e) $\dfrac{dy}{dx} = \tfrac{5}{12}$, so $ds = \sqrt{1 + \tfrac{25}{144}}\,dx = \tfrac{13}{12}\,dx$:
+  $$S = \int_0^{12} 2\pi\left(1 + \tfrac{5}{12}x\right)\tfrac{13}{12}\,dx = \frac{13\pi}{6}\left[x + \tfrac{5}{24}x^2\right]_0^{12} = \frac{13\pi}{6}(12 + 30) = 91\pi$$
+  Band check: radii $r_1 = 1$ and $r_2 = 6$, so $r = 3.5$; slant height $l = \sqrt{12^2 + 5^2} = 13$; $2\pi r l = 2\pi(3.5)(13) = 91\pi$ ✓. **Answer:** $91\pi$
+  (f) Radius $x$. In $x$: $\dfrac{dy}{dx} = \dfrac{1}{x}$, so $S = \displaystyle\int_1^2 2\pi x\sqrt{1 + \dfrac{1}{x^2}}\,dx = \int_1^2 2\pi\sqrt{x^2 + 1}\,dx$.
+  In $y$: $x = e^y$, $0 \le y \le \ln 2$, $\dfrac{dx}{dy} = e^y$, so $S = \displaystyle\int_0^{\ln 2} 2\pi e^y\sqrt{1 + e^{2y}}\,dy$.
+  With $x = e^y$, $dx = e^y\,dy$, and $y = 0, \ln 2 \to x = 1, 2$: $\displaystyle\int_0^{\ln 2} 2\pi\sqrt{1 + e^{2y}}\,e^y\,dy = \int_1^2 2\pi\sqrt{1 + x^2}\,dx$ ✓. (Both equal about $11.4$.)
+  (g) Radius $x$; $\dfrac{dy}{dx} = \dfrac{x}{2}$, so $ds = \sqrt{1 + \tfrac{x^2}{4}}\,dx$. Let $u = 1 + \tfrac{x^2}{4}$, $du = \tfrac{x}{2}\,dx$, $u$ from $1$ to $5$:
+  $$S = \int_0^4 2\pi x\sqrt{1 + \tfrac{x^2}{4}}\,dx = 4\pi\int_1^5 u^{1/2}\,du = \frac{8\pi}{3}\left(5\sqrt{5} - 1\right)$$
+  **Answer:** $\dfrac{8\pi}{3}\left(5\sqrt{5} - 1\right) \approx 85.3$ square inches of glaze.

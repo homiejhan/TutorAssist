@@ -1,0 +1,101 @@
+P1.8.4 — The Continuity Equation
+AP Physics 1 · Unit 9: Fluids · no textbook uploaded (College Board CED 8.4)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.8.4, map: physics-1, unit: 9, title: The Continuity Equation, sources: none uploaded; CED 8.4, standards: CED 8.4, prereqs: P1.8.1; PA.12.5, next: P1.8.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In **steady flow** the fluid's velocity at each point in a pipe stays the same over time (the flow is smooth, not turbulent). Each bit of fluid follows a path called a **streamline**.
+The **cross-sectional area** $A$ of a pipe is the area of a slice straight across it; for a round pipe of radius $r$ (diameter $d = 2r$), $A = \pi r^2 = \pi d^2/4$.
+The **volume flow rate** is the volume of fluid passing a cross section per second, $\Delta V/\Delta t$, in m³/s ($1$ L/s $= 10^{-3}$ m³/s).
+The **mass flow rate** is the mass passing per second, $\Delta m/\Delta t$, in kg/s.
+The **continuity equation**, $A_1v_1 = A_2v_2$, says the volume flow rate is the same at every cross section of a pipe carrying an ideal fluid.
+[/box]
+
+[box: Key idea]
+**Flow rate.** In a time $\Delta t$, fluid moving at speed $v$ travels a distance $v\,\Delta t$, so the volume that crosses an area $A$ is a cylinder of volume $A\,v\,\Delta t$ (picture below). Dividing by $\Delta t$,
+$$\frac{\Delta V}{\Delta t} = Av \qquad\qquad \frac{\Delta m}{\Delta t} = \rho A v$$
+
+**Continuity.** Fluid is not created or destroyed inside a pipe, and a full pipe has nowhere to store extra. So the mass entering one end each second equals the mass leaving the other. An ideal fluid is incompressible — the same $\rho$ at both ends — so the volume flow rates are equal too:
+$$A_1 v_1 = A_2 v_2 \qquad\Longrightarrow\qquad v_2 = v_1\,\frac{A_1}{A_2} = v_1\left(\frac{d_1}{d_2}\right)^2$$
+Where the pipe narrows, the fluid speeds up; where it widens, the fluid slows down. To use it:
+(1) Pick two cross sections on the same stream.
+(2) Find each area in m² (from the radius or diameter; squares of cm convert as $1$ cm² $= 10^{-4}$ m²).
+(3) Set the flow rates equal, $A_1v_1 = A_2v_2$; if a pipe splits into branches, the flow rate in equals the **sum** of the flow rates out.
+(4) Check that $Av$ comes out the same at both sections.
+[/box]
+
+[diagram]
+size: large
+pipe from width 2 to width 1 length 10 [flow, labels: $v_1$ | $v_2$]
+segment (0.6, -1) to (0.6, 1) [dashed]
+segment (1.6, -1) to (1.6, 1) [dashed]
+segment (6.0, -0.5) to (6.0, 0.5) [dashed]
+segment (10.0, -0.5) to (10.0, 0.5) [dashed]
+text (1.1, -1.35) $v_1\Delta t$
+text (8.0, -0.85) $v_2\Delta t$
+text (2.6, 1.35) $A_1$
+text (7.0, 0.85) $A_2$
+[/diagram]
+
+In the picture the narrow section has half the diameter, so one quarter of the area: the same volume must stretch out four times as far, so $v_2 = 4v_1$.
+
+[box gold: Square the diameter ratio]
+Halving a pipe's diameter makes its area **one quarter** as large, so the speed becomes **four** times larger — not twice. Always compare areas, $A \propto d^2$.
+[/box]
+
+[box gray: Connections]
+Builds on P1.8.1 Density and the Ideal Fluid (incompressible, constant $\rho$) and PA.12.5 Area of Circles ($A = \pi r^2$).
+Leads to P1.8.5 Bernoulli's Equation, which uses the speeds found from continuity to find pressures.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a hose nozzle).** Water moves at $1.5$ m/s through a garden hose of inside diameter $2.0$ cm. The nozzle opening has a diameter of $0.50$ cm. Find the speed of the water leaving the nozzle and the volume flow rate.
+- **Speed:** $v_2 = v_1(d_1/d_2)^2 = 1.5\,(2.0/0.50)^2 = 1.5(16) = 24$ m/s.
+- **Flow rate:** $A_1 = \pi(0.010 \text{ m})^2 = 3.14 \times 10^{-4}$ m², so $A_1 v_1 = (3.14 \times 10^{-4})(1.5) = 4.71 \times 10^{-4}$ m³/s $= 0.471$ L/s.
+- **Check:** at the nozzle, $A_2 = \pi(0.0025)^2 = 1.96 \times 10^{-5}$ m² and $A_2 v_2 = (1.96 \times 10^{-5})(24) = 4.71 \times 10^{-4}$ m³/s ✓ — the same flow rate.
+
+**Example B (flow rate and filling time).** How long does the hose in Example A take to fill a $0.20$ m³ tub, and what mass of water does it deliver each second?
+- **Time:** $\Delta t = \dfrac{\Delta V}{\Delta V/\Delta t} = \dfrac{0.20}{4.71 \times 10^{-4}} = 425$ s, about $7.1$ minutes.
+- **Mass flow rate:** $\rho A v = (1000)(4.71 \times 10^{-4}) = 0.471$ kg/s.
+- **Check:** $(0.471 \text{ kg/s})(425 \text{ s}) = 200$ kg, which is $0.20$ m³ of water ✓.
+
+**Example C (a pipe that branches).** A main pipe of cross-sectional area $12$ cm² carries water at $2.0$ m/s. It splits into three identical branches, each of area $2.0$ cm². Find the speed in each branch.
+- **Flow in:** $A_1v_1 = (12 \text{ cm}^2)(2.0 \text{ m/s}) = 24$ cm²·m/s. (Mixed units are fine here, because the same units appear on both sides.)
+- **Flow out:** three branches share it: $3(2.0 \text{ cm}^2)\,v = 24$, so $v = 4.0$ m/s.
+- **Check:** the branches' total area, $6.0$ cm², is half the main pipe's area, so the speed doubles: $2(2.0) = 4.0$ m/s ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the diameter ratio instead of the area ratio.** $v_2/v_1 = A_1/A_2 = (d_1/d_2)^2$. Half the diameter means four times the speed.
+- **Getting the direction backwards.** The *narrow* section has the *faster* flow — think of putting your thumb over a hose.
+- **Using radius where the problem gives diameter.** $A = \pi r^2$ with $r = d/2$; plugging $d$ in for $r$ makes the area four times too big.
+- **Forgetting the other branches.** When a pipe splits, the flow rate in equals the *total* flow rate out, $A_1v_1 = A_2v_2 + A_3v_3 + \cdots$.
+- **Applying continuity to a compressible gas.** $A_1v_1 = A_2v_2$ needs constant density. (In steady flow the mass form, $\rho_1A_1v_1 = \rho_2A_2v_2$, still holds.)
+[/box]
+
+Section 4. **Practice**
+
+Treat water as an ideal fluid with $\rho = 1000$ kg/m³.
+(a) Water flows at $0.80$ m/s through a pipe of cross-sectional area $0.050$ m². Find the volume flow rate and the mass flow rate. How long does it take to fill a $12$ m³ tank?
+(b) A pipe narrows from a radius of $3.0$ cm to $1.5$ cm. Water enters at $2.0$ m/s. Find its speed in the narrow part.
+(c) A nozzle delivers $0.30$ L/s of water at $12$ m/s. Find the area of the nozzle opening in cm² and its diameter in cm.
+(d) Blood leaves the heart through the aorta (area $3.0$ cm²) at $0.30$ m/s and eventually flows through capillaries whose total cross-sectional area is about $2000$ cm². Find the average speed of blood in the capillaries.
+(e) A river $20$ m wide and $2.0$ m deep flows at $0.50$ m/s. Downstream it passes through a gorge $8.0$ m wide and $2.5$ m deep. Treating each cross section as a rectangle, find the speed of the water in the gorge.
+(f) **(i)** A pipe is replaced by one with **three times** the diameter, carrying the same volume flow rate. By what factor does the water's speed change? **(ii)** The volume flow rate through the original pipe is doubled. By what factor does the speed change?
+(g) When you put your thumb partly over the end of a garden hose, the water sprays out faster and farther. A friend claims the water speeds up because your thumb pushes on it. Do you agree? Justify your answer using the continuity equation; assume the tap delivers about the same volume flow rate either way.
+(h) A water main of diameter $0.30$ m carries water at $1.2$ m/s and feeds four identical smaller pipes, each of diameter $0.10$ m. Find the speed of the water in each smaller pipe.
+
+Answer Key
+
+4. (a) $\Delta V/\Delta t = Av = (0.050)(0.80) = 0.040$ m³/s; mass flow rate $= \rho A v = (1000)(0.040) = 40$ kg/s. Time $= 12/0.040 = 300$ s ($5.0$ min).
+  (b) $v_2 = v_1(r_1/r_2)^2 = 2.0\,(3.0/1.5)^2 = 2.0(4) = 8.0$ m/s.
+  (c) $0.30$ L/s $= 3.0 \times 10^{-4}$ m³/s, so $A = (3.0 \times 10^{-4})/12 = 2.5 \times 10^{-5}$ m² $= 0.25$ cm². Diameter: $d = 2\sqrt{A/\pi} = 2\sqrt{0.25/\pi} = 0.564$ cm $\approx 0.56$ cm.
+  (d) $v_2 = v_1 A_1/A_2 = (0.30)(3.0/2000) = 4.5 \times 10^{-4}$ m/s, about half a millimeter per second — slow enough for exchange with the tissues.
+  (e) $A_1 = (20)(2.0) = 40$ m² and $A_2 = (8.0)(2.5) = 20$ m². **Answer:** $v_2 = (0.50)(40/20) = 1.0$ m/s.
+  (f) (i) $A \propto d^2$, so the area is $9$ times larger and the speed becomes **one ninth** as large. (ii) $v = (\Delta V/\Delta t)/A$ with $A$ fixed: the speed **doubles**.
+  (g) Disagree. **Claim:** the water speeds up because the opening is smaller, not because of a push. **Evidence:** the tap sets the volume flow rate, and continuity requires $A_{\text{hose}}v_{\text{hose}} = A_{\text{exit}}v_{\text{exit}}$. **Reasoning:** covering part of the opening makes $A_{\text{exit}}$ smaller, so with the same flow rate $v_{\text{exit}}$ must be larger (half the open area, twice the speed). Water that leaves faster travels farther before it falls to the ground.
+  (h) $A_1v_1 = 4A_2v_2$ with $A \propto d^2$: $v_2 = \dfrac{v_1 d_1^2}{4d_2^2} = \dfrac{(1.2)(0.30)^2}{4(0.10)^2} = \dfrac{0.108}{0.040} = 2.7$ m/s. Check: flow in $= \pi(0.15)^2(1.2) = 0.0848$ m³/s; flow out $= 4\pi(0.050)^2(2.7) = 0.0848$ m³/s ✓.

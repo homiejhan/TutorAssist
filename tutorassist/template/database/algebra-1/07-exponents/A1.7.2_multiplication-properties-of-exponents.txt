@@ -1,0 +1,89 @@
+A1.7.2 — Multiplication Properties of Exponents
+Algebra I · Unit 7: Exponents · Jacobs-EA Ch. 8 L. 2–3 and L. 6 · Blakely-ACA §3.1 · Holt-A1 glossary
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.7.2, map: algebra-1, unit: 7, title: Multiplication Properties of Exponents, sources: Jacobs-EA Ch. 8 L. 2 (pp. 345–351); Jacobs-EA Ch. 8 L. 3 (pp. 352–358); Jacobs-EA Ch. 8 L. 6 (pp. 371–375); Blakely-ACA §3.1; Holt-A1 glossary (pdf pp. 947–948; no Holt lesson in this edition), standards: SAT S6 Equivalent expressions; TEKS A.11B, prereqs: A1.7.1, next: A1.7.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **power** $x^a$ has **base** $x$ and **exponent** $a$. **Powers of the same base** are powers such as $x^4$ and $x^3$ — same letter, any exponents. A **monomial** is a number, a variable, or a product of numbers and variables with whole-number exponents, such as $-5a^4b^3$; its number part is the **coefficient**. **Scientific notation** writes a number as $c \times 10^n$ with $1 \le c < 10$ and $n$ an integer. The three rules of this lesson are what Holt calls the **Product of Powers Property**, the **Power of a Power Property** and the **Power of a Product Property**; Jacobs numbers them the **First**, **Third** and **Fourth Laws of Exponents**.
+[/box]
+
+[box: Key idea]
+Every rule here comes from counting factors. $x^4 \cdot x^3 = (x \cdot x \cdot x \cdot x)(x \cdot x \cdot x)$ is seven $x$'s multiplied together, so it is $x^7$: to multiply powers of the same base, *add* the exponents. Because A1.7.1 defined $x^0 = 1$ and $x^{-n} = 1/x^n$ exactly so that this counting keeps working, the rules hold for *all* integer exponents, as Holt states them (with $a$ and $b$ nonzero and $m$, $n$ integers):
+(1) **Product of Powers** (Jacobs' First Law): $a^m \cdot a^n = a^{m+n}$. To multiply powers of the same base, add the exponents.
+(2) **Power of a Power** (Jacobs' Third Law): $(a^m)^n = a^{mn}$. To raise a power to a power, multiply the exponents — $(x^6)^4 = x^6 \cdot x^6 \cdot x^6 \cdot x^6 = x^{24}$.
+(3) **Power of a Product** (Jacobs' Fourth Law): $(ab)^n = a^n b^n$. A power of a product is the product of the powers — the exponent goes to *every* factor inside the parentheses, the coefficient included: $(3x^2)^3 = 3^3 (x^2)^3 = 27x^6$.
+To **simplify a monomial product**, multiply the coefficients, then apply (1) to each base separately: $(3a^2b)(-5a^4b^3) = -15a^6b^4$. Finish with positive exponents only (A1.7.1).
+To **multiply numbers in scientific notation**, regroup: $(5.9 \times 10^{12})(2.2 \times 10^{6}) = (5.9 \cdot 2.2) \times 10^{12+6}$. If the new coefficient is $10$ or more, move the decimal point and raise the exponent by one.
+[/box]
+
+[box gold: The base stays; only the exponents combine]
+$2^3 \cdot 2^4 = 2^7$, not $4^7$ — the base is untouched. And the rules need the *same* base: $x^2 \cdot y^3$ cannot be combined. Nor is there a rule for a power of a sum: $(x + y)^2$ is not $x^2 + y^2$ (try $x = y = 1$).
+[/box]
+
+[box gray: Connections]
+Builds on A1.7.1 Integer Exponents (the definitions that make the rules work for zero and negative exponents) and PA.10.3 Scientific Notation. Leads to A1.7.3 Division Properties of Exponents (Jacobs' Second and Fifth Laws), A1.7.4 Rational Exponents (the same rules extended to fractions), and A1.8.3 Multiplying a Polynomial by a Monomial and A1.8.4 Multiplying Binomials and Polynomials, which use the Product of Powers rule on every term.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (Product of Powers).** Simplify each product.
+- **$x^4 \cdot x^3$:** add the exponents: $x^{4+3} = x^7$. (Count the factors: four $x$'s times three $x$'s is seven $x$'s.)
+- **$2^5 \cdot 2^{-2}$:** $2^{5 + (-2)} = 2^3 = 8$.
+- **$(3a^2b)(-5a^4b^3)$:** multiply the coefficients and add exponents base by base:
+  $$3(-5) \cdot a^{2+4} \cdot b^{1+3} = -15a^6b^4$$
+- **$y^{-3} \cdot y^5 \cdot y$:** the last factor is $y^1$: $y^{-3+5+1} = y^3$.
+- **Check:** $2^5 \cdot 2^{-2} = 32 \cdot \tfrac{1}{4} = 8$ ✓; and with $a = b = 1$, $(3)(-5) = -15$ ✓.
+
+**Example B (Power of a Power).** Simplify.
+- **$(x^3)^5$:** multiply the exponents: $x^{3 \cdot 5} = x^{15}$. (Five copies of $x^3$ give $3 + 3 + 3 + 3 + 3 = 15$ factors.)
+- **$(2^4)^{-1}$:** $2^{4(-1)} = 2^{-4} = \dfrac{1}{2^4} = \dfrac{1}{16}$.
+- **$(m^{-2})^{-3}$:** $m^{(-2)(-3)} = m^6$.
+- **Check:** $(2^4)^{-1} = 16^{-1} = \tfrac{1}{16}$ ✓.
+
+**Example C (Power of a Product).** Simplify. Write answers with positive exponents.
+- **$(3x^2)^3$:** the exponent goes to both factors: $3^3 (x^2)^3 = 27x^6$.
+- **$(-2a^3b)^4$:** $(-2)^4 (a^3)^4 b^4 = 16a^{12}b^4$ — an even power of a negative coefficient is positive.
+- **$(-5y^3)^3$:** $(-5)^3 (y^3)^3 = -125y^9$ — an odd power keeps the sign.
+- **$(xy^{-2})^{-3}$:** $x^{-3} (y^{-2})^{-3} = x^{-3}y^{6} = \dfrac{y^6}{x^3}$.
+- **Check:** with $x = 1$, $(3 \cdot 1)^3 = 27$ and $27 \cdot 1^6 = 27$ ✓. With $x = 2$, $y = 1$: $(2 \cdot 1)^{-3} = \tfrac{1}{8}$ and $\tfrac{1^6}{2^3} = \tfrac{1}{8}$ ✓.
+
+**Example D (scientific notation).** Light travels about $3 \times 10^8$ meters per second. (i) How far does it travel in $5 \times 10^2$ seconds? (ii) Compute $(6 \times 10^3)(5 \times 10^4)$ and write the result in scientific notation.
+- **(i) Multiply:** distance $= (3 \times 10^8)(5 \times 10^2) = (3 \cdot 5) \times 10^{8+2} = 15 \times 10^{10}$.
+- **Adjust:** $15$ is not between $1$ and $10$. $15 = 1.5 \times 10$, so $15 \times 10^{10} = 1.5 \times 10^{11}$ meters.
+- **(ii)** $(6 \cdot 5) \times 10^{3+4} = 30 \times 10^7 = 3 \times 10^8$.
+- **Check:** $(6000)(50{,}000) = 300{,}000{,}000 = 3 \times 10^8$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Multiplying the bases.** $2^3 \cdot 2^4 = 2^7 = 128$, not $4^7$. Keep the base; add the exponents.
+- **Multiplying exponents in a product (or adding them in a power of a power).** $x^3 \cdot x^4 = x^7$, not $x^{12}$; $(x^3)^4 = x^{12}$, not $x^7$. Product → add; power of a power → multiply.
+- **Forgetting the coefficient.** $(3x^2)^3 = 27x^6$, not $3x^6$: the $3$ is cubed too.
+- **Combining different bases.** $x^2 \cdot y^3$ is already simplified; $x^2 y^3$ is the answer.
+- **Scientific notation with a coefficient of 10 or more.** $15 \times 10^{10}$ must be rewritten as $1.5 \times 10^{11}$.
+[/box]
+
+Section 4. **Practice**
+
+Simplify each expression. Write answers with positive exponents only; give (h) in scientific notation.
+(a) $m^5 \cdot m^2$
+(b) $3^{-4} \cdot 3^6$
+(c) $(2x^3y)(4xy^5)$
+(d) $(k^4)^3$
+(e) $(p^{-2})^4$
+(f) $(-3a^2b^4)^3$
+(g) $(2x^{-1}y^3)^2 \cdot x^5$
+(h) A satellite moves at $7.5 \times 10^3$ meters per second. How far does it travel in $4 \times 10^4$ seconds?
+
+Answer Key
+
+4. (a) $m^{5+2} = m^7$
+  (b) $3^{-4+6} = 3^2 = 9$
+  (c) $2 \cdot 4 \cdot x^{3+1} \cdot y^{1+5} = 8x^4y^6$
+  (d) $k^{4 \cdot 3} = k^{12}$
+  (e) $p^{(-2)(4)} = p^{-8} = \dfrac{1}{p^8}$
+  (f) $(-3)^3 (a^2)^3 (b^4)^3 = -27a^6b^{12}$
+  (g) $(2x^{-1}y^3)^2 = 4x^{-2}y^6$; then $4x^{-2}y^6 \cdot x^5 = 4x^{-2+5}y^6 = 4x^3y^6$
+  (h) Distance $= (7.5 \times 10^3)(4 \times 10^4) = (7.5 \cdot 4) \times 10^{3+4} = 30 \times 10^7 = 3 \times 10^8$ meters. Check: $7500 \times 40{,}000 = 300{,}000{,}000$ ✓. **Answer:** $3 \times 10^8$ m

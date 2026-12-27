@@ -1,0 +1,114 @@
+CA.1.5 — The Squeeze Theorem
+Calculus AB · Unit 1: Limits and Continuity · Demana-Calc §2.1 · Stewart-ET §2.3 · Stewart-ET §3.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.1.5, map: calculus-ab, unit: 1, title: The Squeeze Theorem, sources: Demana-Calc §2.1 (p. 65; Exercise 77 pp. 68–69); Stewart-ET §2.3 (pp. 101–102); Stewart-ET §3.3 (pp. 195–197); Gelfand-Trig Ch. 5 §6 Appendix (pp. 118–119), standards: CED 1.8, prereqs: CA.1.4; PC.4.5, next: CA.1.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A function is **bounded** between two numbers when its values never go below the first or above the second; for every input $u$, $-1 \le \sin u \le 1$ and $-1 \le \cos u \le 1$.
+A **lower bound function** $g$ and an **upper bound function** $h$ for $f$ satisfy $g(x) \le f(x) \le h(x)$ near $c$.
+The theorem below is the **Sandwich Theorem** in Demana; Stewart calls it the **Squeeze Theorem** and notes it is also called the **Pinching Theorem**.
+An angle's **radian measure** is the length of the arc it cuts on a circle of radius $1$. All the trigonometric limits here require radians.
+[/box]
+
+[box: Key idea]
+Some limits can't be found by substitution or algebra: in $x^2 \sin\dfrac{1}{x}$ the factor $\sin\dfrac{1}{x}$ has no limit at $0$, so the Product Rule fails. Instead we *trap* the function between two simpler ones that both head to the same number. **Theorem 4 (The Sandwich Theorem):** if $g(x) \le f(x) \le h(x)$ for all $x \ne c$ in some interval about $c$, and
+$$\lim_{x \to c} g(x) = \lim_{x \to c} h(x) = L, \quad \text{then} \quad \lim_{x \to c} f(x) = L.$$
+(1) Find a bound for the troublesome factor (usually $-1 \le \sin(\cdot) \le 1$ or $-1 \le \cos(\cdot) \le 1$).
+(2) Multiply through by the other factor. If that factor can be negative, bound the absolute value: $|f(x)| \le$ (something), so $-(\text{something}) \le f(x) \le \text{something}$.
+(3) Find the limits of the outer functions. They must be **equal**.
+(4) Conclude that the middle function has that limit too.
+The theorem proves the two **special trigonometric limits** (Stewart §3.3, Equations 5 and 6), with $\theta$ in radians:
+$$\lim_{\theta \to 0} \frac{\sin \theta}{\theta} = 1 \qquad \lim_{\theta \to 0} \frac{\cos \theta - 1}{\theta} = 0$$
+Use them by making the argument of sine match the denominator: $\dfrac{\sin 5x}{x} = 5 \cdot \dfrac{\sin 5x}{5x}$, and $5x \to 0$ as $x \to 0$.
+[/box]
+
+[box gold: Both bounds must have the same limit]
+Bounds with *different* limits prove nothing. $-1 \le \sin\dfrac{1}{x} \le 1$ is true, but $-1$ and $1$ are different numbers, so it does not give a limit for $\sin\dfrac{1}{x}$ (which in fact does not exist). Multiply by a factor that goes to $0$ first.
+[/box]
+
+[box gray: Connections]
+Builds on CA.1.4 Limits by Algebraic Manipulation and PC.4.5 Graphs of Sine and Cosine (the bounds $-1$ and $1$).
+Leads to CA.1.6 Choosing a Limit Strategy and CA.2.7 Derivatives of $\sin x$, $\cos x$, $e^x$ and $\ln x$, where the derivatives of sine and cosine are proved with both special limits.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (bounds given in a problem).** For all $x$ near $2$, $4x - 4 \le f(x) \le x^2$. Find $\lim\limits_{x \to 2} f(x)$.
+- **Outer limits:** $\lim\limits_{x \to 2} (4x - 4) = 4$ and $\lim\limits_{x \to 2} x^2 = 4$. They are equal.
+- **Apply the Sandwich Theorem:** $\lim\limits_{x \to 2} f(x) = 4$.
+- **Check:** the bounds really are in order: $x^2 - (4x - 4) = (x - 2)^2 \ge 0$, and they touch only at $x = 2$, where both equal $4$ ✓
+
+**Example B (a bounded factor times a factor that goes to 0).** Show that $\lim\limits_{x \to 0} x^3 \cos\dfrac{2}{x} = 0$.
+- **Bound the cosine:** $\left|\cos\dfrac{2}{x}\right| \le 1$ for every $x \ne 0$.
+- **Multiply by $|x^3|$:** $\left|x^3 \cos\dfrac{2}{x}\right| \le |x|^3$, so $-|x|^3 \le x^3 \cos\dfrac{2}{x} \le |x|^3$. (We use $|x|^3$ because $x^3$ is negative for $x < 0$.)
+- **Outer limits:** $\lim\limits_{x \to 0} (-|x|^3) = 0 = \lim\limits_{x \to 0} |x|^3$.
+- **Conclude:** by the Sandwich Theorem the limit is $0$.
+- **Check:** at $x = 0.1$, $|0.001 \cos 20| \approx 0.0004 \le 0.001$ ✓
+
+**Example C (proving $\lim\limits_{\theta \to 0} \frac{\sin \theta}{\theta} = 1$).** In the unit circle, let $0 < \theta < \dfrac{\pi}{2}$ with $P$ on the circle and $T$ on the tangent line at $A$ (the figure of Demana's Exercise 77; Stewart proves the same inequality with lengths).
+
+[figure]
+size: medium
+point O (0, 0)
+point A (1, 0)
+point P from O 1 at 50
+point X (1, 1) [hidden]
+point T intersect O P A X
+point C foot P O A [nolabel]
+arc O radius 1 from 0 to 90 [nocenter]
+segment O T
+side OA 1
+segment A T
+segment P A
+side PC $\sin\theta$ [dotted]
+side AT $\tan\theta$
+angle AOP $\theta$
+[/figure]
+
+- **Compare three areas:** triangle $OAP$ (height $\sin\theta$) lies inside sector $OAP$, which lies inside triangle $OAT$ (height $\tan\theta$):
+  $$\frac{1}{2}\sin\theta < \frac{\theta}{2} < \frac{1}{2}\tan\theta$$
+- **Divide by $\frac{1}{2}\sin\theta > 0$:** $1 < \dfrac{\theta}{\sin\theta} < \dfrac{1}{\cos\theta}$; take reciprocals (which reverses the inequalities): $\cos\theta < \dfrac{\sin\theta}{\theta} < 1$.
+- **Squeeze:** $\lim\limits_{\theta \to 0^+} \cos\theta = 1$ and $\lim\limits_{\theta \to 0^+} 1 = 1$, so $\lim\limits_{\theta \to 0^+} \dfrac{\sin\theta}{\theta} = 1$.
+- **Left side:** $\dfrac{\sin(-\theta)}{-\theta} = \dfrac{\sin\theta}{\theta}$ (an even function), so the left-hand limit is also $1$, and the two-sided limit is $1$.
+- **The cosine limit follows:** multiply by the conjugate:
+  $$\frac{\cos\theta - 1}{\theta} = \frac{\cos^2\theta - 1}{\theta(\cos\theta + 1)} = -\frac{\sin\theta}{\theta} \cdot \frac{\sin\theta}{\cos\theta + 1} \to -1 \cdot \frac{0}{2} = 0$$
+- **Check:** $\dfrac{\sin 0.1}{0.1} \approx 0.99833$ lies between $\cos 0.1 \approx 0.99500$ and $1$, as the inequality says ✓
+
+**Example D (using the special limits).** Find $\lim\limits_{x \to 0} \dfrac{\sin 5x}{3x}$ and $\lim\limits_{x \to 0} \dfrac{1 - \cos 2x}{x}$.
+- **Match the argument:** $\dfrac{\sin 5x}{3x} = \dfrac{5}{3} \cdot \dfrac{\sin 5x}{5x}$. With $\theta = 5x \to 0$: the limit is $\dfrac{5}{3} \cdot 1 = \dfrac{5}{3}$.
+- **Same idea for cosine:** $\dfrac{1 - \cos 2x}{x} = -2 \cdot \dfrac{\cos 2x - 1}{2x} \to -2 \cdot 0 = 0$.
+- **Check:** at $x = 0.01$, $\dfrac{\sin 0.05}{0.03} \approx 1.6660$ (near $1.6667$) and $\dfrac{1 - \cos 0.02}{0.01} \approx 0.0200$ (near $0$) ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Splitting the product.** $\lim x^3 \cdot \lim \cos\dfrac{2}{x}$ is not allowed: the second limit does not exist (Stewart's caution in §2.3). Bound first, then squeeze.
+- **Forgetting the sign of the multiplier.** Multiplying $-1 \le \cos u \le 1$ by $x^3$ reverses the inequalities when $x < 0$. Use absolute values, as in Example B.
+- **"Canceling" the sine.** $\dfrac{\sin 5x}{3x} \ne \dfrac{5}{3}$ by canceling $x$, and $\sin 5x \ne 5 \sin x$ (Stewart: "Note that $\sin 7x \ne 7 \sin x$"). The answer happens to be $\dfrac{5}{3}$ only because of the special limit.
+- **Using degrees.** $\dfrac{\sin\theta}{\theta} \to 1$ only in radians; in degrees $\dfrac{\sin 1^\circ}{1} \approx 0.01745$, nowhere near $1$ (Gelfand: radians are what make $\sin\alpha$ and $\alpha$ comparable).
+[/box]
+
+Section 4. **Practice**
+
+Find each limit and justify it (name the bounds or the special limit you use).
+(a) For all $x$ near $1$, $2x + 3 \le g(x) \le x^2 + 4$. Find $\lim\limits_{x \to 1} g(x)$.
+(b) $\lim\limits_{x \to 0} x^2 \cos\dfrac{3}{x}$
+(c) $\lim\limits_{x \to 0} \dfrac{\sin 6x}{2x}$
+(d) $\lim\limits_{x \to 0} \dfrac{\sin 2x}{\sin 7x}$
+(e) $\lim\limits_{x \to 0} \dfrac{\tan 3x}{x}$
+(f) $\lim\limits_{x \to 0} \dfrac{1 - \cos 3x}{x}$
+(g) A student writes: "$-1 \le \cos\dfrac{1}{x} \le 1$, so by the Squeeze Theorem $\lim\limits_{x \to 0} \cos\dfrac{1}{x} = 0$." Explain the error.
+(h) A function satisfies $|f(x) - 3| \le 2|x - 4|$ for all $x$. Find $\lim\limits_{x \to 4} f(x)$.
+
+Answer Key
+
+4. (a) $\lim\limits_{x \to 1} (2x + 3) = 5$ and $\lim\limits_{x \to 1} (x^2 + 4) = 5$; the bounds agree (and $x^2 + 4 - (2x + 3) = (x - 1)^2 \ge 0$). **Answer:** $5$ by the Sandwich Theorem.
+  (b) $\left|\cos\dfrac{3}{x}\right| \le 1$ and $x^2 \ge 0$, so $-x^2 \le x^2 \cos\dfrac{3}{x} \le x^2$; both bounds $\to 0$. **Answer:** $0$
+  (c) $\dfrac{\sin 6x}{2x} = 3 \cdot \dfrac{\sin 6x}{6x} \to 3 \cdot 1$. **Answer:** $3$
+  (d) $\dfrac{\sin 2x}{\sin 7x} = \dfrac{\sin 2x}{2x} \cdot \dfrac{7x}{\sin 7x} \cdot \dfrac{2x}{7x} \to 1 \cdot 1 \cdot \dfrac{2}{7}$. **Answer:** $\dfrac{2}{7}$
+  (e) $\dfrac{\tan 3x}{x} = \dfrac{\sin 3x}{x \cos 3x} = 3 \cdot \dfrac{\sin 3x}{3x} \cdot \dfrac{1}{\cos 3x} \to 3 \cdot 1 \cdot 1$. **Answer:** $3$
+  (f) $\dfrac{1 - \cos 3x}{x} = -3 \cdot \dfrac{\cos 3x - 1}{3x} \to -3 \cdot 0$. **Answer:** $0$
+  (g) The two bounds $-1$ and $1$ have different limits, so the Squeeze Theorem gives no conclusion. In fact the limit does not exist: $\cos\dfrac{1}{x} = 1$ at $x = \dfrac{1}{2\pi n}$ and $-1$ at $x = \dfrac{1}{(2n + 1)\pi}$, inputs as close to $0$ as we like.
+  (h) The inequality means $3 - 2|x - 4| \le f(x) \le 3 + 2|x - 4|$, and both bounds $\to 3$ as $x \to 4$. **Answer:** $3$

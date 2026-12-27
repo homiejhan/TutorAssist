@@ -1,0 +1,113 @@
+P1.6.2 — Torque and Work
+AP Physics 1 · Unit 7: Energy and Momentum of Rotating Systems · no textbook uploaded · AP CED 6.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.6.2, map: physics-1, unit: 7, title: Torque and Work, sources: none uploaded; CED 6.2, standards: CED 6.2, prereqs: P1.6.1; P1.5.3; P1.3.3, next: P1.6.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Work** is energy transferred to or from an object by a force acting through a displacement, $W = F_\parallel d$ (P1.3.2), in joules (J).
+The **work done by a torque** is the energy a torque transfers to a rotating object as it turns through an angular displacement $\Delta\theta$.
+The work is **positive** when the torque acts in the same sense as the rotation (it speeds the object up) and **negative** when it acts against the rotation (friction, a brake).
+The **net work** is the sum of the work done by all the torques on the object.
+The **rotational work–energy theorem** says the net work done on a rigid object turning about a fixed axis equals the change in its rotational kinetic energy.
+[/box]
+
+[box: Key idea]
+Pull a rope wrapped around a wheel of radius $r$ with a force $F$ along the rim. As the wheel turns through $\Delta\theta$, the rope moves a distance $s = r\Delta\theta$ (P1.5.2), so the force does work $Fs = Fr\Delta\theta$. But $Fr$ is the torque. For a constant torque:
+$$W = \tau\Delta\theta$$
+with $\Delta\theta$ in radians. When the torque changes as the object turns, the work is the **area under the $\tau$–$\theta$ graph** (area below the axis counts as negative).
+The net work changes the rotational kinetic energy, just as net work changes $\tfrac{1}{2}mv^2$ (P1.3.3):
+$$W_{net} = \Delta K = \tfrac{1}{2}I\omega^2 - \tfrac{1}{2}I\omega_0^2$$
+(1) Convert the angle to radians.
+(2) Find the work of each torque, $\tau\Delta\theta$, with its sign — or the area under the graph.
+(3) Add to get the net work.
+(4) Set $W_{net} = \Delta K$ and solve for the unknown ($\omega$, $\Delta\theta$ or $\tau$).
+[/box]
+
+[box gold: Radians, and the sign of the work]
+$W = \tau\Delta\theta$ needs $\Delta\theta$ in radians, because only then is $r\Delta\theta$ a distance. A friction torque always opposes the rotation, so its work is negative: it removes kinetic energy.
+[/box]
+
+[box gray: Connections]
+Builds on P1.6.1 Rotational Kinetic Energy, P1.5.3 Torque and P1.3.3 The Work–Energy Theorem.
+Leads to P1.6.3 Angular Momentum and Angular Impulse (torque acting over *time* instead of over angle) and P1.6.5 Rolling.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (work of a constant torque).** A motor exerts a constant $12$ N·m torque on a shaft while the shaft turns $25$ revolutions in the same sense. How much work does the motor do?
+- **Convert:** $\Delta\theta = 25 \times 2\pi = 50\pi \approx 157$ rad
+- **Work:** $W = \tau\Delta\theta = (12)(50\pi) = 600\pi \approx 1.88 \times 10^3$ J
+- **Check units:** N·m × rad $=$ N·m $=$ J ✓ (the radian has no dimension)
+
+**Example B (work–energy finds the final speed).** A grindstone with $I = 0.80$ kg·m² starts from rest. A constant $6.0$ N·m torque turns it through $4.0$ revolutions. How fast is it then spinning?
+- **Work:** $\Delta\theta = 4.0 \times 2\pi = 8\pi$ rad, so $W = (6.0)(8\pi) = 48\pi \approx 151$ J
+- **Work–energy theorem:** $W = \tfrac{1}{2}I\omega^2 - 0$, so
+  $$\omega = \sqrt{\frac{2W}{I}} = \sqrt{\frac{2(151)}{0.80}} \approx 19.4 \text{ rad/s}$$
+- **Check** with P1.5.6 and P1.5.1: $\alpha = \dfrac{6.0}{0.80} = 7.5$ rad/s², and $\omega^2 = 2\alpha\Delta\theta = 2(7.5)(8\pi) \approx 377$, so $\omega \approx 19.4$ rad/s ✓
+
+**Example C (negative work: braking).** A wheel with $I = 2.0$ kg·m² spins at $30$ rad/s. A brake applies a constant $15$ N·m friction torque. How many revolutions does the wheel turn before it stops?
+- **Starting energy:** $K_0 = \tfrac{1}{2}(2.0)(30)^2 = 900$ J; final $K = 0$.
+- **Work–energy:** the brake's work is $-\tau\Delta\theta = 0 - 900$, so $\Delta\theta = \dfrac{900}{15} = 60$ rad
+- **In revolutions:** $\dfrac{60}{2\pi} \approx 9.55$ rev
+- **Check** with kinematics: $\alpha = -\dfrac{15}{2.0} = -7.5$ rad/s², and $\Delta\theta = \dfrac{0 - 30^2}{2(-7.5)} = 60$ rad ✓
+
+**Example D (a changing torque: area under the graph).** The graph shows the torque on a wheel with $I = 0.25$ kg·m² as it turns from rest. Find the work done from $0$ to $6$ rad and the final angular velocity.
+
+[graph]
+size: small
+x: 0 to 7
+y: 0 to 10
+xlabel: $\theta$ in rad
+ylabel: $\tau$ in N·m
+polygon (0, 0) (4, 8) (6, 8) (6, 0) [navy]
+[/graph]
+
+- **Area:** triangle $+$ rectangle $= \tfrac{1}{2}(4)(8) + (2)(8) = 16 + 16 = 32$ J
+- **Final speed:** $\tfrac{1}{2}(0.25)\omega^2 = 32$, so $\omega = \sqrt{\dfrac{2(32)}{0.25}} = 16$ rad/s
+- **Check:** the average torque over the first $4$ rad is $4$ N·m, and $(4)(4) = 16$ J — the same as the triangle ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using revolutions or degrees in $W = \tau\Delta\theta$.** Convert to radians first.
+- **Using $\tau\Delta\theta$ for a torque that changes.** Read the work as the area under the $\tau$–$\theta$ graph instead.
+- **Dropping the sign of friction's work.** A torque opposing the rotation does negative work and lowers $K$.
+- **Confusing one torque's work with the net work.** Only the *net* work equals $\Delta K$. A motor working against friction gives the wheel less kinetic energy than the motor's own work.
+- **Mixing up "over an angle" with "over a time."** $\tau\Delta\theta$ is work (an energy, in J); $\tau\Delta t$ is angular impulse (P1.6.3), in N·m·s.
+[/box]
+
+Section 4. **Practice**
+
+Give answers to 3 significant figures.
+(a) A constant $4.5$ N·m torque turns a wheel through $3.0$ revolutions in the same sense. Find the work done.
+(b) A mechanic pushes perpendicular to the end of a $0.25$ m wrench with a $30$ N force while it turns a quarter turn. How much work does she do?
+(c) A wheel with $I = 0.60$ kg·m² starts from rest. A constant $3.0$ N·m net torque acts on it through $10$ rad. Find its final angular velocity.
+(d) A flywheel with $I = 1.5$ kg·m² spins at $50$ rad/s. A constant $2.5$ N·m friction torque brings it to rest. Through how many radians and revolutions does it turn?
+(e) The graph shows the net torque on a wheel with $I = 0.12$ kg·m² that starts from rest. Find the work done from $0$ to $5$ rad and the wheel's final angular velocity.
+
+[graph]
+size: small
+x: 0 to 6
+y: 0 to 8
+xlabel: $\theta$ in rad
+ylabel: $\tau$ in N·m
+y = 6 for 0 <= x <= 3 [navy]
+y = -3x + 15 for 3 <= x <= 5 [navy]
+[/graph]
+
+(f) A constant torque spins a wheel up from rest. If the same torque acts through twice the angle, by what factor does the wheel's (i) kinetic energy and (ii) final angular velocity change? Explain.
+(g) Two identical wheels start from rest. Wheel A gets a torque $\tau$ through an angle $\Delta\theta$. Wheel B gets a torque $2\tau$ through an angle $\tfrac{1}{2}\Delta\theta$. Which wheel ends up spinning faster? Justify your answer.
+(h) A worker turns a well's crank by pushing perpendicular to its $0.30$ m handle with a $40$ N force for $5.0$ turns. How much work does she do? If all of it goes into lifting a $5.0$ kg bucket slowly at constant speed, how high does the bucket rise?
+
+Answer Key
+
+4. (a) $\Delta\theta = 3.0 \times 2\pi = 6\pi$ rad; $W = (4.5)(6\pi) = 27\pi \approx 84.8$ J.
+  (b) $\tau = (0.25)(30) = 7.5$ N·m; a quarter turn is $\dfrac{\pi}{2}$ rad. $W = (7.5)\dfrac{\pi}{2} \approx 11.8$ J.
+  (c) $W = (3.0)(10) = 30$ J $= \tfrac{1}{2}(0.60)\omega^2$, so $\omega = \sqrt{\dfrac{60}{0.60}} = 10.0$ rad/s.
+  (d) $K_0 = \tfrac{1}{2}(1.5)(50)^2 = 1875$ J. Friction's work $-(2.5)\Delta\theta = -1875$ J, so $\Delta\theta = 750$ rad $= \dfrac{750}{2\pi} \approx 119$ rev.
+  (e) Area: rectangle $(3)(6) = 18$ J plus triangle $\tfrac{1}{2}(2)(6) = 6$ J: $W = 24.0$ J. Then $\tfrac{1}{2}(0.12)\omega^2 = 24.0$, so **Answer:** $\omega = \sqrt{400} = 20.0$ rad/s.
+  (f) (i) $K = W = \tau\Delta\theta$, so $K \propto \Delta\theta$: the kinetic energy **doubles**. (ii) $K = \tfrac{1}{2}I\omega^2$ gives $\omega \propto \sqrt{K}$: $\omega$ grows by a factor of $\sqrt{2} \approx 1.41$.
+  (g) **Claim:** they spin equally fast. **Evidence:** the work on A is $\tau\Delta\theta$; the work on B is $(2\tau)(\tfrac{1}{2}\Delta\theta) = \tau\Delta\theta$ — the same. **Reasoning:** by the rotational work–energy theorem both gain the same kinetic energy $\tfrac{1}{2}I\omega^2$; with the same $I$ they must have the same $\omega$.
+  (h) $\tau = (0.30)(40) = 12$ N·m; $\Delta\theta = 5.0 \times 2\pi = 10\pi$ rad; $W = 120\pi \approx 377$ J. Lifting at constant speed turns that work into gravitational potential energy: $mgh = 377$ J, so **Answer:** $h = \dfrac{377}{(5.0)(9.8)} \approx 7.69$ m.

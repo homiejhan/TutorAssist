@@ -1,0 +1,92 @@
+A1.8.3 — Multiplying a Polynomial by a Monomial
+Algebra I · Unit 8: Polynomials · Holt-A1 §6-5 · Jacobs-EA Ch. 9 L. 1 and L. 4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.8.3, map: algebra-1, unit: 8, title: Multiplying a Polynomial by a Monomial, sources: Holt-A1 §6-5 (pp. 422–423); Jacobs-EA Ch. 9 L. 1 (pp. 394–396); Jacobs-EA Ch. 9 L. 4 (pp. 412–414), standards: TEKS A.10B; TEKS A.10D; CCSS A-APR.1, prereqs: A1.8.2, next: A1.8.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **monomial** is a number, a variable, or a product of numbers and variables with whole-number exponents; its number part is the **coefficient**. **Powers with the same base** are powers such as $x^2$ and $x^3$. The **Product of Powers Property** (Jacobs' *first law of exponents*) says that to multiply powers with the same base you keep the base and add the exponents: $x^2 \cdot x^3 = x^{2+3} = x^5$. The **Distributive Property** says that $a(b + c) = ab + ac$: a factor outside parentheses multiplies *every* term inside. A **polynomial** is a monomial or a sum or difference of monomials, and its **terms** are those monomials.
+[/box]
+
+[box: Key idea]
+Multiplying two monomials is a matter of sorting: put the numbers together and each variable with its own kind, then multiply the numbers and add the exponents of each base. Once you can multiply monomials, multiplying a monomial by a whole polynomial is just the Distributive Property — the monomial multiplies each term in turn.
+(1) **To multiply monomials:** group the coefficients and group the factors with like bases together (the Commutative and Associative Properties allow this).
+(2) Multiply the coefficients. For each base, keep the base and add the exponents.
+$$(5x^2)(4x^3) = (5 \cdot 4)(x^2 \cdot x^3) = 20x^5$$
+(3) **To multiply a polynomial by a monomial:** distribute the monomial to every term of the polynomial, then multiply each pair of monomials as in (1)–(2).
+$$5(2x^2 + x + 4) = (5)2x^2 + (5)x + (5)4 = 10x^2 + 5x + 20$$
+(4) **To simplify an expression with several such products**, multiply each product out first, then combine like terms (A1.8.2).
+Jacobs adds a useful fact: the product of monomials is a monomial whose degree is the sum of their degrees — $(-3x^3y^2)(4xy^5)$ has degree $5 + 6 = 11$.
+[/box]
+
+[box gold: Add the exponents; multiply the coefficients]
+$(5x^2)(4x^3) = 20x^5$. The coefficients multiply ($5 \cdot 4 = 20$), the exponents add ($2 + 3 = 5$). Never $9x^5$, never $20x^6$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.7.2 Multiplication Properties of Exponents (the Product of Powers Property) and A1.8.2 Adding and Subtracting Polynomials (combining like terms after you distribute). Leads to A1.8.4 Multiplying Binomials and Polynomials, where the Distributive Property is applied more than once, and to A1.9.1 Factoring by GCF, which runs this lesson backward.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (multiplying monomials).** Multiply: $(4x^3)(-6x^2)$; $\;(-2a^2b)(5ab^4)$; $\;\left(\tfrac{1}{3}p^2q\right)(6pq^3)(2q)$.
+- **$(4x^3)(-6x^2)$:** group, $(4 \cdot (-6))(x^3 \cdot x^2)$; multiply coefficients, add exponents: $-24x^5$.
+- **$(-2a^2b)(5ab^4)$:** group like bases, $(-2 \cdot 5)(a^2 \cdot a)(b \cdot b^4)$. Remember $a = a^1$ and $b = b^1$: $-10a^3b^5$.
+- **$\left(\tfrac{1}{3}p^2q\right)(6pq^3)(2q)$:** $\left(\tfrac{1}{3} \cdot 6 \cdot 2\right)(p^2 \cdot p)(q \cdot q^3 \cdot q) = 4p^3q^5$.
+- **Check:** degrees add. $x^3$ times $x^2$ has degree $3 + 2 = 5$ ✓; $a^2b$ (degree 3) times $ab^4$ (degree 5) has degree $8$, and $a^3b^5$ has degree $8$ ✓; the last product has degree $3 + 4 + 1 = 8$, and $p^3q^5$ has degree $8$ ✓.
+
+**Example B (distributing a monomial).** Multiply: $-3x(2x^2 - 5x + 4)$; $\;2ab^2(3a^2 - ab + 4b)$.
+- **Distribute $-3x$ to all three terms:** $(-3x)(2x^2) + (-3x)(-5x) + (-3x)(4)$
+- **Multiply each pair:** $-6x^3 + 15x^2 - 12x$
+- **Distribute $2ab^2$:** $(2ab^2)(3a^2) + (2ab^2)(-ab) + (2ab^2)(4b)$
+- **Multiply each pair, grouping like bases:** $6a^3b^2 - 2a^2b^3 + 8ab^3$
+- **Check:** the first product at $x = 1$: $-3(2 - 5 + 4) = -3$, and $-6 + 15 - 12 = -3$ ✓. The second has three terms in and three terms out, each of degree $3 + 2 = 5$ ✓.
+
+**Example C (simplifying two products).** Simplify $4y^2(3y - 2) - y(5y^2 + 7)$.
+- **Multiply out each product first:** $4y^2(3y - 2) = 12y^3 - 8y^2$ and $y(5y^2 + 7) = 5y^3 + 7y$.
+- **Subtract the second product — the minus applies to both of its terms:**
+  $$12y^3 - 8y^2 - 5y^3 - 7y$$
+- **Combine like terms:** $(12y^3 - 5y^3) - 8y^2 - 7y = 7y^3 - 8y^2 - 7y$
+- **Check:** at $y = 1$: $4(3 - 2) - 1(5 + 7) = 4 - 12 = -8$, and $7 - 8 - 7 = -8$ ✓.
+
+**Example D (application: area).** A triangular sail has base $4x$ feet and height $x + 6$ feet. Write a polynomial for its area, then find the area when $x = 5$.
+- **Area of a triangle:** $A = \tfrac{1}{2} \cdot \text{base} \cdot \text{height} = \tfrac{1}{2}(4x)(x + 6)$
+- **Multiply the monomials first:** $\tfrac{1}{2}(4x) = 2x$, so $A = 2x(x + 6)$.
+- **Distribute:** $A = 2x^2 + 12x$
+- **Evaluate at $x = 5$:** $2(25) + 12(5) = 50 + 60 = 110$
+- **Answer:** $A = 2x^2 + 12x$ square feet; when $x = 5$ the area is $110$ square feet.
+- **Check:** at $x = 5$ the base is $20$ ft and the height is $11$ ft, so $A = \tfrac{1}{2}(20)(11) = 110$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Multiplying the exponents.** $(5x^2)(4x^3)$ is $20x^5$, not $20x^6$. Multiplying powers with the same base *adds* exponents; it is $(x^2)^3$ that multiplies them.
+- **Adding the coefficients.** The coefficient of $(5x^2)(4x^3)$ is $5 \cdot 4 = 20$, not $9$. Coefficients add only when you combine like terms.
+- **Distributing to the first term only.** $5(2x^2 + x + 4)$ is $10x^2 + 5x + 20$ — the $5$ reaches all three terms, not just $2x^2$.
+- **Dropping the sign of a negative monomial.** $-3x(2x - 5) = -6x^2 + 15x$: a negative times a negative is positive, so the second term comes out $+15x$.
+- **Forgetting the unwritten exponent 1.** In $(-2a^2b)(5ab^4)$, the lone $a$ and lone $b$ are $a^1$ and $b^1$, giving $a^3$ and $b^5$.
+[/box]
+
+Section 4. **Practice**
+
+Multiply or simplify. Write each answer in standard form.
+(a) $(7m^4)(-3m^2)$
+(b) $(-2x^2y^3)(-5xy^2)$
+(c) $\left(\tfrac{2}{3}a^3b\right)(9ab^2)(a^2)$
+(d) $4(3n^2 - 2n + 7)$
+(e) $-5t^2(2t^3 - t + 6)$
+(f) $3xy(4x^2 - 2xy + y^2)$
+(g) $2x^2(5x - 3) - 3x(x^2 + 2x)$
+(h) A rectangular garden is $5x$ feet wide and $3x + 8$ feet long. Write a polynomial for its area, then find the area when $x = 3$.
+
+Answer Key
+
+4. (a) $(7 \cdot (-3))(m^4 \cdot m^2)$. **Answer:** $-21m^6$
+  (b) $(-2 \cdot (-5))(x^2 \cdot x)(y^3 \cdot y^2)$. **Answer:** $10x^3y^5$
+  (c) $\left(\tfrac{2}{3} \cdot 9\right)(a^3 \cdot a \cdot a^2)(b \cdot b^2)$. **Answer:** $6a^6b^3$
+  (d) $4(3n^2) + 4(-2n) + 4(7)$. **Answer:** $12n^2 - 8n + 28$
+  (e) $(-5t^2)(2t^3) + (-5t^2)(-t) + (-5t^2)(6)$. **Answer:** $-10t^5 + 5t^3 - 30t^2$
+  (f) $(3xy)(4x^2) + (3xy)(-2xy) + (3xy)(y^2)$. **Answer:** $12x^3y - 6x^2y^2 + 3xy^3$
+  (g) $2x^2(5x - 3) = 10x^3 - 6x^2$ and $3x(x^2 + 2x) = 3x^3 + 6x^2$. Then $10x^3 - 6x^2 - 3x^3 - 6x^2 = (10x^3 - 3x^3) + (-6x^2 - 6x^2)$. **Answer:** $7x^3 - 12x^2$
+  (h) Area $=$ width $\times$ length $= 5x(3x + 8) = 15x^2 + 40x$. At $x = 3$: $15(9) + 40(3) = 135 + 120 = 255$. **Answer:** $15x^2 + 40x$ square feet; $255$ square feet when $x = 3$. Check: width $15$ ft, length $17$ ft, $15 \cdot 17 = 255$ ✓

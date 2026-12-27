@@ -1,0 +1,141 @@
+PC.1.5 — Even and Odd Functions
+Precalculus · Unit 1: Functions and Rates of Change · Blitzer-PC §1.3 · Stewart-PC §2.6 · Gelfand-Trig Ch. 4 §5 · Larson-PWL §1.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.1.5, map: precalculus, unit: 1, title: Even and Odd Functions, sources: Blitzer-PC §1.3 (pp. 185–189); Stewart-PC §2.6 (pp. 208–209); Gelfand-Trig Ch. 4 §5 (pp. 101–102); Larson-PWL §1.3 (p. 12), standards: —, prereqs: A2.1.4, next: PC.2.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A graph is **symmetric with respect to the $y$-axis** if, whenever $(x, y)$ is on it, so is $(-x, y)$ — the left half is the mirror image of the right half. It is **symmetric with respect to the origin** if, whenever $(x, y)$ is on it, so is $(-x, -y)$ — turning the graph $180°$ about the origin leaves it unchanged (Blitzer). A function $f$ is **even** if $f(-x) = f(x)$ for all $x$ in the domain of $f$; its graph is symmetric with respect to the $y$-axis. A function is **odd** if $f(-x) = -f(x)$ for all $x$ in the domain; its graph is symmetric with respect to the origin (Blitzer, Stewart and Gelfand use the same definitions). A function that is neither is **neither even nor odd**. Here **$f(-x)$** is the output at the opposite input, while **$-f(x)$** is the opposite of the output. The **domain** is **symmetric** if $-x$ is in it whenever $x$ is.
+[/box]
+
+[box: Key idea]
+"Even" and "odd" are borrowed from powers: $(-x)^2 = x^2$ and $(-x)^4 = x^4$ keep their value when $x$ is replaced by $-x$, while $(-x)^3 = -x^3$ and $(-x)^5 = -x^5$ change sign. The test is the same for any function:
+(1) **Check the domain is symmetric.** If $f(a)$ exists but $f(-a)$ does not, $f$ is neither even nor odd.
+(2) **Replace $x$ with $-x$** everywhere and simplify $f(-x)$.
+(3) **Compare.** If $f(-x)$ is exactly $f(x)$ — the right side did not change — $f$ is **even**. If $f(-x)$ is exactly $-f(x)$ — *every* term changed sign — $f$ is **odd**. If only some terms changed sign, $f$ is **neither** (Blitzer's summary).
+**Shortcut for polynomials:** only even powers (a constant counts as $x^0$, an even power) → even; only odd powers → odd; a mix → neither.
+**Graphs.** Fold along the $y$-axis: the halves match → even. Turn $180°$ about the origin: the graph lands on itself → odd. To finish a graph you know for $x \ge 0$, **reflect** that part about the $y$-axis (even) or **rotate** it $180°$ about the origin (odd) (Stewart).
+[/box]
+
+[box gold: One number cannot prove it]
+$f(2) = f(-2)$ for a single $x$ does not make $f$ even — the equation must hold for *every* $x$, so use the algebraic test. But one counterexample is enough to show $f$ is *not* even (or not odd).
+[/box]
+
+[box gray: Connections]
+Builds on A2.1.4 Reflections, Stretches, and Compressions (reflecting across the axes). Leads to PC.2.1 Polynomial Functions and Rates of Change, and to the trigonometric functions: cosine is even, while sine, tangent and cotangent are odd (Gelfand; PC.4.4 Properties of the Circular Functions).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (polynomials: all three cases).** Decide whether each function is even, odd, or neither.
+- **$f(x) = 2x^5 - 3x^3 + x$:** $f(-x) = 2(-x)^5 - 3(-x)^3 + (-x) = -2x^5 + 3x^3 - x = -(2x^5 - 3x^3 + x) = -f(x)$. Every term changed sign: **odd**.
+- **$g(x) = x^4 - 5x^2 + 4$:** $g(-x) = (-x)^4 - 5(-x)^2 + 4 = x^4 - 5x^2 + 4 = g(x)$. Nothing changed: **even**.
+- **$h(x) = x^3 - 2x^2$:** $h(-x) = -x^3 - 2x^2$. That is not $h(x)$ (the first term changed) and not $-h(x) = -x^3 + 2x^2$ (the second did not): **neither**.
+- **Check:** $f(2) = 64 - 24 + 2 = 42$ and $f(-2) = -42$ $\checkmark$; $g(\pm 3) = 81 - 45 + 4 = 40$ $\checkmark$; $h(1) = -1$ but $h(-1) = -3$, which is neither $-1$ nor $1$ $\checkmark$
+
+**Example B (beyond polynomials; watch the domain).** Classify $p(x) = \dfrac{x^2}{x^2 - 9}$, $k(x) = \dfrac{x}{x^2 + 1}$, and $q(x) = \sqrt{x + 2}$.
+- **$p$:** domain $x \ne \pm 3$, which is symmetric. $p(-x) = \dfrac{(-x)^2}{(-x)^2 - 9} = \dfrac{x^2}{x^2 - 9} = p(x)$: **even**.
+- **$k$:** domain all reals. $k(-x) = \dfrac{-x}{x^2 + 1} = -k(x)$: **odd** (an odd numerator over an even denominator).
+- **$q$:** domain $x \ge -2$. $q(3) = \sqrt5$ exists but $q(-3) = \sqrt{-1}$ does not, so the domain is not symmetric: **neither**.
+- **Check:** $k(2) = \tfrac25$ and $k(-2) = -\tfrac25$ $\checkmark$
+
+**Example C (completing a graph).** The graph of $f$ for $0 \le x \le 4$ is shown. Complete it for $-4 \le x \le 0$ if $f$ is even, and again if $f$ is odd.
+
+[graph]
+x: -5 to 5
+y: -3 to 3
+size: small
+y = 2x for 0 <= x <= 1
+y = 2 for 1 <= x <= 3
+y = -2x + 8 for 3 <= x <= 4
+[/graph]
+
+- **Key points of the given half:** $(0, 0)$, $(1, 2)$, $(3, 2)$, $(4, 0)$.
+- **Even:** reflect each point across the $y$-axis, $(x, y) \to (-x, y)$: $(-1, 2)$, $(-3, 2)$, $(-4, 0)$.
+- **Odd:** rotate each point $180°$, $(x, y) \to (-x, -y)$: $(-1, -2)$, $(-3, -2)$, $(-4, 0)$. (An odd function defined at $0$ must pass through the origin, and this one does.)
+
+[graph]
+title: Even
+x: -5 to 5
+y: -3 to 3
+size: small
+y = -2x + 8 for 3 <= x <= 4 [navy]
+y = 2 for 1 <= x <= 3 [navy]
+y = 2x for 0 <= x <= 1 [navy]
+y = -2x for -1 <= x <= 0 [red]
+y = 2 for -3 <= x <= -1 [red]
+y = 2x + 8 for -4 <= x <= -3 [red]
+[/graph]
+
+[graph]
+title: Odd
+x: -5 to 5
+y: -3 to 3
+size: small
+y = 2x for 0 <= x <= 1 [navy]
+y = 2 for 1 <= x <= 3 [navy]
+y = -2x + 8 for 3 <= x <= 4 [navy]
+y = 2x for -1 <= x <= 0 [red]
+y = -2 for -3 <= x <= -1 [red]
+y = -2x - 8 for -4 <= x <= -3 [red]
+[/graph]
+
+- **Check:** even, $f(-1) = 2 = f(1)$ $\checkmark$; odd, $f(-3) = -2 = -f(3)$ $\checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Mixing up $f(-x)$ and $-f(x)$.** $f(-x)$ changes the sign of the *input* (only odd powers flip); $-f(x)$ changes the sign of the *whole output* (every term flips).
+- **Forgetting the constant term.** $x^3 + 1$ is not odd: $1$ is an even power ($x^0$) and does not change sign. It is neither.
+- **Thinking "not even" means "odd".** Most functions are neither; test both conditions.
+- **Ignoring the domain.** $\sqrt{x}$ and $\sqrt{x + 2}$ fail before any algebra: their domains are not symmetric.
+- **Calling an $x$-axis-symmetric graph odd.** A graph symmetric about the $x$-axis fails the vertical line test, so it is usually not a function at all (Blitzer). Odd means symmetric about the *origin*.
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(f), decide whether the function is even, odd, or neither, and justify algebraically.
+(a) $f(x) = x^6 - 3x^2 + 7$
+(b) $f(x) = 4x^3 - x$
+(c) $f(x) = x^5 + x^4$
+(d) $f(x) = \dfrac{x^3}{x^2 + 4}$
+(e) $f(x) = x\lvert x\rvert$
+(f) $f(x) = \sqrt{4 - x^2}$
+(g) If $f$ is odd and $f(2) = 5$, find $f(-2)$. If $g$ is even and $g(-4) = -3$, find $g(4)$. If $h$ is odd and $0$ is in its domain, what must $h(0)$ be?
+(h) Which graph shows an even function, which an odd function, and which neither?
+
+[graph]
+title: A
+x: -3 to 3
+y: -5 to 5
+size: small
+y = x^3 - 4x
+[/graph]
+
+[graph]
+title: B
+x: -3 to 3
+y: -5 to 5
+size: small
+y = x^2 + x - 2
+[/graph]
+
+[graph]
+title: C
+x: -3 to 3
+y: -5 to 5
+size: small
+y = 4/(x^2 + 1)
+[/graph]
+
+Answer Key
+
+4. (a) $f(-x) = (-x)^6 - 3(-x)^2 + 7 = x^6 - 3x^2 + 7 = f(x)$. **Answer:** even (only even powers).
+  (b) $f(-x) = 4(-x)^3 - (-x) = -4x^3 + x = -(4x^3 - x) = -f(x)$. **Answer:** odd.
+  (c) $f(-x) = -x^5 + x^4$: not $f(x)$ and not $-f(x) = -x^5 - x^4$. (Or: $f(1) = 2$, $f(-1) = 0$.) **Answer:** neither.
+  (d) $f(-x) = \dfrac{(-x)^3}{(-x)^2 + 4} = \dfrac{-x^3}{x^2 + 4} = -f(x)$. **Answer:** odd.
+  (e) $f(-x) = (-x)\lvert -x\rvert = -x\lvert x\rvert = -f(x)$, since $\lvert -x\rvert = \lvert x\rvert$. **Answer:** odd.
+  (f) The domain $[-2, 2]$ is symmetric, and $f(-x) = \sqrt{4 - (-x)^2} = \sqrt{4 - x^2} = f(x)$. **Answer:** even (the graph is the upper half of a circle).
+  (g) Odd: $f(-2) = -f(2) = -5$. Even: $g(4) = g(-4) = -3$. Odd at $0$: $h(-0) = -h(0)$ means $h(0) = -h(0)$, so $2h(0) = 0$. **Answer:** $f(-2) = -5$; $g(4) = -3$; $h(0) = 0$.
+  (h) A, $y = x^3 - 4x$, is unchanged by a $180°$ turn about the origin (odd powers only). B, $y = x^2 + x - 2$, is a parabola whose axis is $x = -\tfrac12$, not the $y$-axis, and it does not pass through the origin. C, $y = \dfrac{4}{x^2 + 1}$, is a mirror image across the $y$-axis. **Answer:** A odd, B neither, C even.

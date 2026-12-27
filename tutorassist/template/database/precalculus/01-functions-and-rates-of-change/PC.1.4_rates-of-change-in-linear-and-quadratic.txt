@@ -1,0 +1,106 @@
+PC.1.4 — Rates of Change in Linear and Quadratic Functions
+Precalculus · Unit 1: Functions and Rates of Change · Stewart-PC §2.5 · Foerster-AT §8-6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.1.4, map: precalculus, unit: 1, title: Rates of Change in Linear and Quadratic Functions, sources: Stewart-PC §2.5 (pp. 193–196); Stewart-PC §2.4 (p. 189); Foerster-AT §8-6 Problem 14 (p. 452); second-difference rule from CED 1.3 and standard practice, standards: AP Precalculus 1.3, prereqs: PC.1.2; A2.3.1, next: PC.1.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **linear function** has the form $f(x) = ax + b$; its graph is a line with slope $a$ (Stewart). A **quadratic function** has the form $f(x) = ax^2 + bx + c$ with $a \ne 0$; its graph is a parabola. **Consecutive equal-length intervals** are input intervals of the same length $k$ that follow one another, like $[0, 1], [1, 2], [2, 3]$. Over such intervals, the **first differences** are the changes in output, $f(x + k) - f(x)$, and the **second differences** are the differences of consecutive first differences (Foerster). Dividing a first difference by $k$ gives the **average rate of change** (AROC) over that interval (PC.1.2). A **rate of change** is **constant** if it is the same over every interval.
+[/box]
+
+[box: Key idea]
+**Linear: constant first differences.** For $f(x) = ax + b$ the AROC between *any* two points is $a$, so Stewart calls it simply *the rate of change*: "the slope of the graph of $f$ and the rate of change of $f$ are both equal to $a$." Over steps of length $k$ every first difference is $ak$. The converse also holds: a function with a constant rate of change is linear (Stewart §2.4).
+**Quadratic: constant second differences.** For $f(x) = ax^2 + bx + c$ the AROC over $[x, x + k]$ works out to
+$$\frac{f(x + k) - f(x)}{k} = 2a\left(x + \tfrac{k}{2}\right) + b$$
+a *linear* function of the interval's midpoint. So the AROCs over consecutive intervals of length $k$ change by the same amount, $2ak$, each time — **the rate of change changes at a constant rate**. In first differences: every second difference equals $2ak^2$ (just $2a$ when $k = 1$).
+**Concavity** (PC.1.1): if $a > 0$ the AROCs keep increasing, so the parabola is concave up; if $a < 0$ they keep decreasing, so it is concave down.
+To classify a table with equally spaced inputs:
+(1) Compute the first differences. All equal → **linear**, with rate $\dfrac{\text{first difference}}{k}$.
+(2) Otherwise compute the second differences. All equal (and not $0$) → **quadratic**, with $a = \dfrac{\text{second difference}}{2k^2}$.
+(3) Neither constant → neither linear nor quadratic.
+[/box]
+
+[box gold: Equal steps first]
+Differences can be compared only when the inputs are equally spaced. And with steps of $k \ne 1$, the second difference is $2ak^2$, not $2a$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.1.2 Average Rate of Change and A2.3.1 Standard, Vertex, and Intercept Forms of Quadratic Functions. Leads to PC.1.5 Even and Odd Functions (the next topic), PC.2.1 Polynomial Functions and Rates of Change, and PC.3.1 Linear and Exponential Change, where exponentials *multiply* by a constant over equal steps.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a linear table).** A phone plan's monthly cost $C$ depends on the gigabytes of data $x$. Is $C$ linear? If so, find its rate of change and a formula.
+
+| $x$ (GB) | $2$ | $4$ | $6$ | $8$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $C$ (\$) | $35$ | $41$ | $47$ | $53$ |
+
+- **Steps:** equal, $k = 2$ GB.
+- **First differences:** $6, 6, 6$ — constant, so $C$ is linear.
+- **Rate:** $\dfrac{6}{2} = 3$ dollars per GB. **Formula:** $C = 3x + b$ with $35 = 3(2) + b$, so $b = 29$: $C = 3x + 29$.
+- **Check:** $3(8) + 29 = 53$ $\checkmark$
+
+**Example B (a quadratic: AROCs that change at a constant rate).** For $f(x) = 2x^2 - 3x + 1$, find the AROCs over $[0, 1], [1, 2], [2, 3], [3, 4]$ and describe how they change.
+
+| $x$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $f(x)$ | $1$ | $0$ | $3$ | $10$ | $21$ |
+
+- **First differences = AROCs** (since $k = 1$): $-1, 3, 7, 11$.
+- **Second differences:** $4, 4, 4$. The AROCs rise by $4$ on each new interval: they change at the constant rate $4 = 2a$.
+- **Concavity:** the AROCs increase, so $f$ is concave up — consistent with $a = 2 > 0$.
+- **Formula for the AROCs:** over $[x, x + 1]$, $\dfrac{f(x + 1) - f(x)}{1} = 4x - 1$, a linear function of $x$.
+- **Check:** $4(0) - 1 = -1$ and $4(3) - 1 = 11$ match the table; the next AROC, over $[4, 5]$, should be $15$, and indeed $f(5) - f(4) = 36 - 21 = 15$ $\checkmark$
+
+**Example C (classify a table with step $2$, then find the function).**
+
+| $x$ | $-2$ | $0$ | $2$ | $4$ | $6$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $y$ | $14$ | $2$ | $-2$ | $2$ | $14$ |
+
+- **First differences:** $-12, -4, 4, 12$ — not constant, so not linear.
+- **Second differences:** $8, 8, 8$ — constant, so quadratic.
+- **Find $a$:** $2ak^2 = 8$ with $k = 2$, so $8a = 8$ and $a = 1$.
+- **Vertex:** the outputs are symmetric about $x = 2$, where $y = -2$: $y = (x - 2)^2 - 2 = x^2 - 4x + 2$.
+- **Check:** $x = -2$: $16 - 2 = 14$ $\checkmark$; $x = 6$: $16 - 2 = 14$ $\checkmark$
+
+**Example D (an application: gravity).** A ball's height is $h(t) = -4.9t^2 + 20t + 1.5$ meters after $t$ seconds. Show that its average velocity over each second changes at a constant rate.
+- **Heights** at $t = 0, 1, 2, 3, 4$: $1.5, 16.6, 21.9, 17.4, 3.1$.
+- **AROCs (average velocities, m/s):** $15.1, 5.3, -4.5, -14.3$.
+- **Second differences:** $-9.8$ each time. Every second, the average velocity drops by $9.8$ m/s — the pull of gravity, $2a = 2(-4.9)$.
+- **Check:** concave down, as $a = -4.9 < 0$ requires; and the vertex $t = \dfrac{-20}{2(-4.9)} \approx 2.04$ s (the top of the flight) falls between the last positive AROC, on $[1, 2]$, and the first negative one, on $[2, 3]$ $\checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Differencing unequal steps.** For $x = 0, 1, 3, 4$ the output changes are not comparable; divide each by its own step (or use equally spaced data).
+- **Using $2a$ when the step is not $1$.** In Example C the second difference is $8$ but $a = 1$, because $8 = 2a(2)^2$.
+- **Saying a quadratic has "a rate of change".** It has no single rate — its AROC depends on the interval. What is constant is the *change* in the AROC.
+- **Confusing increasing AROCs with an increasing function.** In Example B the first AROC is negative ($f$ falls on $[0, 1]$) while the AROCs are increasing (concave up).
+- **Stopping at the first differences.** Non-constant first differences only rule out "linear"; check the second differences before deciding.
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(c), decide whether the table is linear, quadratic, or neither. If linear, give the rate of change; if quadratic, give $a$; then write the function if you can.
+(a) $x = 1, 2, 3, 4, 5$; $y = 7, 4, 1, -2, -5$
+(b) $x = 0, 1, 2, 3, 4$; $y = 3, 4, 7, 12, 19$
+(c) $x = 0, 1, 2, 3, 4$; $y = 2, 6, 18, 54, 162$
+(d) For $f(x) = -3x^2 + 12x$, find the AROCs over $[0, 1], [1, 2], [2, 3], [3, 4]$. At what constant rate do they change? Is $f$ concave up or down?
+(e) $x = 0, 3, 6, 9, 12$; $y = 5, 14, 41, 86, 149$. Show the data are quadratic, find $a$, and write $y$ as a function of $x$.
+(f) The AROCs of a quadratic function $f$ over $[0, 1]$, $[1, 2]$ and $[2, 3]$ are $5$, $2$ and $-1$. Find its AROC over $[3, 4]$ and over $[5, 6]$, and give its leading coefficient $a$.
+(g) A ball rolls down a ramp; its distance (m) at $t = 0, 1, 2, 3, 4$ s is $0, 0.6, 2.4, 5.4, 9.6$. Show that the distance is a quadratic function of time, find it, and describe how the ball's average velocity changes each second.
+(h) A new game's sales (thousands) in months $1$ to $5$ were $120, 151, 178, 199, 216$. Would a linear or a quadratic model be more appropriate? Is the graph concave up or down, and what does that say about sales?
+
+Answer Key
+
+4. (a) First differences $-3, -3, -3, -3$: constant. **Answer:** linear, rate $-3$; $y = -3x + 10$ (check $x = 1$: $-3 + 10 = 7$ ✓).
+  (b) First differences $1, 3, 5, 7$; second differences $2, 2, 2$, with $k = 1$, so $2a = 2$, $a = 1$. The vertex is at $(0, 3)$. **Answer:** quadratic, $a = 1$; $y = x^2 + 3$ (check $x = 4$: $16 + 3 = 19$ ✓).
+  (c) First differences $4, 12, 36, 108$; second differences $8, 24, 72$ — neither constant. **Answer:** neither (each output is $3$ times the one before — an exponential pattern, PC.3.1).
+  (d) $f(0), \dots, f(4) = 0, 9, 12, 9, 0$, so the AROCs are $9, 3, -3, -9$. **Answer:** they decrease at the constant rate $-6$ per unit ($= 2a$); $f$ is concave down.
+  (e) Step $k = 3$. First differences $9, 27, 45, 63$; second differences $18, 18, 18$, so the data are quadratic, and $2a(3)^2 = 18$ gives $a = 1$. The outputs $5, 14, 41$ fit $y = x^2 + bx + 5$ with $9 + 3b + 5 = 14$, so $b = 0$. **Answer:** $a = 1$; $y = x^2 + 5$ (check $x = 12$: $144 + 5 = 149$ ✓).
+  (f) The AROCs fall by $3$ each interval: $5, 2, -1, -4, -7, -10$. With $k = 1$, $2a = -3$. **Answer:** $-4$ over $[3, 4]$; $-10$ over $[5, 6]$; $a = -\tfrac32$.
+  (g) First differences $0.6, 1.8, 3.0, 4.2$; second differences $1.2$ each, so quadratic with $2a = 1.2$, $a = 0.6$. Starting from $0$ at the vertex $t = 0$: $d = 0.6t^2$ (check $t = 4$: $0.6 \cdot 16 = 9.6$ ✓). **Answer:** $d(t) = 0.6t^2$; the average velocity increases by $1.2$ m/s every second.
+  (h) First differences $31, 27, 21, 17$ are not close to constant; second differences $-4, -6, -4$ are roughly constant (about $-4.7$). **Answer:** a quadratic model is more appropriate; concave down — sales are still increasing, but by less each month.

@@ -1,0 +1,118 @@
+P1.0.2 — Rearranging Equations and Proportional Reasoning
+AP Physics 1 · Unit 1: Physics Toolkit · no uploaded textbook (AP Science Practice 2)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.0.2, map: physics-1, unit: 1, title: Rearranging Equations and Proportional Reasoning, sources: none uploaded; CED Science Practice 2 Mathematical Routines, standards: AP Physics 1 Science Practice 2 Mathematical Routines, prereqs: A1.2.4; A1.5.5; A1.14.1, next: P1.0.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **variable** is a quantity that can change in a problem ($v$, $t$, $r$); a **constant** keeps one value ($g = 9.8\ \text{m/s}^2$, $\pi$, or a mass that the problem says stays the same).
+
+To **solve for** a variable is to rewrite an equation so that variable stands alone on one side. An answer written in letters only is a **symbolic answer**; the AP exam asks for one when it says "derive an expression."
+
+Two quantities are **proportional** when one is a constant times the other (or a power of it). We write $y \propto x$, read "$y$ is proportional to $x$." The constant is the **constant of proportionality**.
+
+The four relationships in this lesson are: **directly proportional** ($y = kx$), **inversely proportional** ($y = k/x$), **proportional to the square** ($y = kx^2$) and **inverse-square** ($y = k/x^2$).
+
+A **factor of change** is the ratio new value / old value: "the force becomes $\tfrac14$ as large" means the factor of change is $\tfrac14$.
+[/box]
+
+[box: Key idea]
+**Solving for a variable.** An equation is a balance, so whatever you do to one side you do to the other. Undo the operations around the target variable in the reverse of the order they were applied:
+(1) Mark the variable you want.
+(2) Undo addition and subtraction of whole terms first.
+(3) Then undo multiplication and division.
+(4) Last, undo a power with a root (or a root with a power).
+(5) Check the units of the result, or test it with simple numbers.
+**Proportional reasoning.** When a question gives only factors ("$r$ doubles"), you do not need numbers. Compare a new state with an old one:
+(1) Solve for the quantity asked about.
+(2) Write the ratio $\dfrac{\text{new}}{\text{old}}$; every quantity that stays the same cancels.
+(3) Put in the factor for each quantity that changes.
+For example, $F = \dfrac{G m_1 m_2}{r^2}$ with $r$ doubled gives $\dfrac{F_\text{new}}{F_\text{old}} = \dfrac{r^2}{(2r)^2} = \dfrac{1}{4}$.
+[/box]
+
+| Relationship | Equation | $x$ doubles, $y$ becomes | $x$ triples, $y$ becomes | Physics example |
+|:-------------|:--------:|:------------------------:|:------------------------:|:----------------|
+| direct | $y = kx$ | $2y$ | $3y$ | $F = ma$ ($F \propto a$) |
+| square | $y = kx^2$ | $4y$ | $9y$ | $K = \tfrac12 mv^2$ ($K \propto v^2$) |
+| inverse | $y = k/x$ | $\tfrac12 y$ | $\tfrac13 y$ | $a = F/m$ ($a \propto 1/m$) |
+| inverse-square | $y = k/x^2$ | $\tfrac14 y$ | $\tfrac19 y$ | $F_g = Gm_1m_2/r^2$ |
+| square root | $y = k\sqrt{x}$ | $\sqrt2\, y$ | $\sqrt3\, y$ | $T = 2\pi\sqrt{L/g}$ |
+
+[box gold: The exponent is the factor's power]
+If $y \propto x^n$, multiplying $x$ by $c$ multiplies $y$ by $c^n$. Inverse means a negative power: $1/x^2 = x^{-2}$, so doubling $x$ gives $2^{-2} = \tfrac14$, not $\tfrac12$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.2.4 Solving for a Variable, A1.5.5 Direct Variation and A1.14.1 Inverse Variation.
+Leads to P1.0.3 Graphs, Slope, Area, and Linearizing Data, P1.1.5 Constant-Acceleration Equations, and every "if this doubles, what happens" question on the AP exam (P1.2.8 Universal Gravitation, P1.3.1 Translational Kinetic Energy).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (solve a multi-term equation).** Solve $x = x_0 + v_0 t + \tfrac12 a t^2$ for the acceleration $a$.
+- **Undo the added terms:** subtract $x_0$ and $v_0 t$ from both sides: $x - x_0 - v_0 t = \tfrac12 a t^2$.
+- **Undo the multiplication:** multiply both sides by $2$ and divide by $t^2$:
+  $$a = \frac{2(x - x_0 - v_0 t)}{t^2}$$
+- **Check:** units are $\dfrac{\text{m}}{\text{s}^2}$ ✓. Test numbers: with $x_0 = 0$, $v_0 = 0$, $a = 3$, $t = 2$ the original gives $x = 6$, and the new formula gives $a = 2(6)/4 = 3$ ✓.
+
+**Example B (a square, so a root).** Solve $K = \tfrac12 m v^2$ for $v$. Then find the speed of a $0.10$ kg ball with $K = 45$ J.
+- **Undo the $\tfrac12$ and the $m$:** $v^2 = \dfrac{2K}{m}$
+- **Undo the square:** $v = \sqrt{\dfrac{2K}{m}}$ (a speed, so the positive root)
+- **Substitute:** $v = \sqrt{\dfrac{2(45\ \text{J})}{0.10\ \text{kg}}} = \sqrt{900\ \text{m}^2/\text{s}^2} = 30$ m/s
+- **Check:** $\tfrac12 (0.10)(30)^2 = 45$ J ✓, and J/kg $=$ m²/s², whose root is m/s ✓.
+
+**Example C (two changes at once, inverse-square).** The gravitational force between two objects is $F = \dfrac{G m_1 m_2}{r^2}$. One mass is doubled and the distance between the objects is tripled. By what factor does the force change?
+- **Ratio new / old:** $G$ and $m_2$ stay the same and cancel:
+  $$\frac{F_\text{new}}{F_\text{old}} = \frac{(2m_1)\,/\,(3r)^2}{m_1\,/\,r^2} = \frac{2}{9}$$
+- **Answer:** the new force is $\tfrac29$ of the old force.
+- **Check with numbers:** let $G = m_1 = m_2 = r = 1$, so $F_\text{old} = 1$; then $F_\text{new} = 2/3^2 = 2/9$ ✓.
+
+**Example D (solve first, then reason).** An object dropped from rest falls a height $h = \tfrac12 g t^2$ in time $t$. A second object is dropped from $4$ times the height. How does its fall time compare?
+- **Solve for the quantity asked about:** $t = \sqrt{\dfrac{2h}{g}}$, so $t \propto \sqrt{h}$.
+- **Apply the factor:** $h$ is multiplied by $4$, so $t$ is multiplied by $\sqrt{4} = 2$.
+- **Answer:** the fall takes twice as long, not four times as long.
+- **Check:** $h = 4.9$ m gives $t = \sqrt{2(4.9)/9.8} = 1.0$ s; $h = 19.6$ m gives $t = 2.0$ s ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dividing only one term.** From $v = v_0 + at$, writing $a = v/t - v_0$ is wrong. Subtract the whole term first, then divide: $a = (v - v_0)/t$.
+- **Taking the root of part of a sum.** From $v^2 = v_0^2 + 2a\Delta x$, $v$ is $\sqrt{v_0^2 + 2a\Delta x}$, not $v_0 + \sqrt{2a\Delta x}$.
+- **Halving for an inverse square.** Doubling $r$ in $1/r^2$ gives $\tfrac14$. Raise the factor to the power in the equation.
+- **Missing a second change.** If both the mass and the speed change, both factors go into the ratio; multiply them.
+- **Putting numbers in too early.** Keep symbols until the last line; a symbolic answer shows the relationship and makes the check easy.
+[/box]
+
+Section 4. **Practice**
+
+Solve symbolically before you substitute. For a factor of change, write the ratio new / old.
+(a) Solve $x = x_0 + vt$ for $t$.
+(b) Solve $F = \dfrac{mv^2}{r}$ for $v$.
+(c) Solve $T = 2\pi\sqrt{L/g}$ for $L$. Then find the length of a pendulum whose period is $2.0$ s ($g = 9.8\ \text{m/s}^2$).
+(d) Kinetic energy is $K = \tfrac12 mv^2$. By what factor does $K$ change if (i) the speed is halved; (ii) the mass is halved and the speed is doubled?
+(e) Pressure is $P = F/A$. (i) Name how $P$ depends on $F$ and on $A$. (ii) The force is doubled and the area is made $4$ times as large. By what factor does $P$ change?
+(f) The table shows the light intensity $I$ at distances $r$ from a small bulb. Which relationship fits the data? Write an equation for $I$ and predict $I$ at $r = 6.0$ m.
+
+| $r$ (m) | $1.0$ | $2.0$ | $3.0$ | $4.0$ |
+| $I$ (W/m²) | $144$ | $36$ | $16$ | $9.0$ |
+
+(g) A satellite moves to an orbit where its distance from Earth's center is half as large, and a second satellite with $3$ times its mass is placed there. Using $F = \dfrac{G m M}{r^2}$, by what factor is the force on the second satellite larger than the force on the first satellite in its original orbit?
+(h) A spring stores elastic energy $U_s = \tfrac12 k x^2$ when stretched a distance $x$. A student claims that stretching the spring twice as far stores twice as much energy. Is the student correct? Justify your answer.
+
+Answer Key
+
+4. (a) Subtract $x_0$, then divide by $v$. **Answer:** $t = (x - x_0)/v$. Check units: m/(m/s) $=$ s ✓.
+  (b) Multiply by $r$, divide by $m$: $v^2 = Fr/m$. **Answer:** $v = \sqrt{Fr/m}$. Check units: $\sqrt{\text{N·m/kg}} = \sqrt{\text{m}^2/\text{s}^2} = \text{m/s}$ ✓.
+  (c) Divide by $2\pi$, square, multiply by $g$:
+  $$\frac{T}{2\pi} = \sqrt{\frac{L}{g}} \;\Rightarrow\; \frac{T^2}{4\pi^2} = \frac{L}{g} \;\Rightarrow\; L = \frac{gT^2}{4\pi^2} = \frac{9.8(2.0)^2}{4\pi^2} = 0.993\ \text{m}$$
+  **Answer:** $L = gT^2/(4\pi^2)$; about $0.99$ m.
+  (d) (i) $K \propto v^2$: $\left(\tfrac12\right)^2 = \tfrac14$. **Answer:** $K$ becomes $\tfrac14$ as large. (ii) Ratio new / old:
+  $$\frac{K_\text{new}}{K_\text{old}} = \frac{\tfrac12 (\tfrac12 m)(2v)^2}{\tfrac12 m v^2} = \tfrac12 \cdot 4 = 2$$
+  **Answer:** $K$ doubles.
+  (e) (i) $P$ is directly proportional to $F$ and inversely proportional to $A$. (ii) $P_\text{new}/P_\text{old} = \big(2F/(4A)\big) / (F/A) = \tfrac12$. **Answer:** $P$ is halved.
+  (f) Doubling $r$ (1 to 2) divides $I$ by $4$; tripling $r$ (1 to 3) divides $I$ by $9$: **inverse-square**. Every row has $I r^2 = 144$, so $I = 144/r^2$ (W/m² with $r$ in m). At $r = 6.0$ m: $I = 144/36 = 4.0$ W/m². **Answer:** inverse-square; $I = 144/r^2$; $4.0$ W/m².
+  (g) Ratio new / old, with $G$ and $M$ canceling:
+  $$\frac{F_\text{new}}{F_\text{old}} = \frac{3m\,/\,(r/2)^2}{m\,/\,r^2} = 3 \cdot 4 = 12$$
+  **Answer:** $12$ times as large.
+  (h) **Claim:** the student is not correct; the spring stores $4$ times as much energy. **Evidence:** $U_s = \tfrac12 kx^2$, with $k$ the same spring. **Reasoning:** $U_s \propto x^2$, so multiplying $x$ by $2$ multiplies $U_s$ by $2^2 = 4$, since $\tfrac12 k (2x)^2 = 4 \cdot \tfrac12 k x^2$.

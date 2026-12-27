@@ -1,0 +1,3189 @@
+{
+ "id": "geometry",
+ "name": "Geometry",
+ "description": "High-school proof-based Geometry in the chapter order of Jacobs's Geometry: Seeing, Doing, Understanding, with solid geometry deepened from Kiselev's Stereometry and TEKS topics Jacobs omits added.",
+ "map": "maps/default/geometry.json",
+ "books": [
+  "Jacobs-Geo",
+  "Kiselev-II",
+  "Gelfand-Trig"
+ ],
+ "cedFile": null,
+ "units": [
+  {
+   "n": 1,
+   "title": "Foundations of Geometry",
+   "note": "Jacobs-Geo Ch. 1 and Ch. 3 L. 2–4 (plus Ch. 4 L. 1)",
+   "folder": "geometry/01-foundations-of-geometry",
+   "topics": [
+    {
+     "id": "GE.1.1",
+     "title": "Points, Lines, and Planes",
+     "summary": "Undefined terms point, line, plane; name lines, segments, rays and planes; collinear and coplanar points; how lines and planes intersect; two points determine a line.",
+     "prereqs": [],
+     "aliases": [
+      "undefined terms",
+      "segments and rays",
+      "collinear and coplanar",
+      "Lines in Designing a City"
+     ],
+     "file": "geometry/01-foundations-of-geometry/GE.1.1_points-lines-and-planes.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 1 L. 1",
+       "title": "Lines in Designing a City",
+       "pdfPage": 30
+      }
+     ]
+    },
+    {
+     "id": "GE.1.2",
+     "title": "Measuring Segments",
+     "summary": "Ruler Postulate: coordinates on a line and distance |a − b|; betweenness of points; Segment Addition; congruent segments; solve for unknown lengths.",
+     "prereqs": [
+      "GE.1.1",
+      "A1.2.1"
+     ],
+     "aliases": [
+      "Ruler Postulate",
+      "Segment Addition Postulate",
+      "betweenness of points",
+      "The Ruler and Distance"
+     ],
+     "file": "geometry/01-foundations-of-geometry/GE.1.2_measuring-segments.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 3 L. 2",
+       "title": "The Ruler and Distance",
+       "pdfPage": 106
+      }
+     ]
+    },
+    {
+     "id": "GE.1.3",
+     "title": "Midpoints and Segment Bisectors",
+     "summary": "Midpoint and segment bisector definitions; midpoint on a number line and the midpoint formula in the coordinate plane; find an endpoint given the midpoint.",
+     "prereqs": [
+      "GE.1.2",
+      "PA.7.7"
+     ],
+     "aliases": [
+      "midpoint formula",
+      "segment bisector",
+      "Bisection"
+     ],
+     "file": "geometry/01-foundations-of-geometry/GE.1.3_midpoints-and-segment-bisectors.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §12.1",
+       "title": "The Distance and Midpoint Formulas",
+       "pdfPage": 590
+      },
+      {
+       "cite": "Dolciani-AT2 §9-1",
+       "title": "Distance and Midpoint Formulas",
+       "pdfPage": 419
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 3 L. 4",
+       "title": "Bisection",
+       "pdfPage": 120
+      },
+      {
+       "cite": "Larson-PWL §C.1",
+       "title": "The Cartesian Plane",
+       "pdfPage": 187
+      }
+     ]
+    },
+    {
+     "id": "GE.1.4",
+     "title": "The Distance Formula",
+     "summary": "Distance between two points from the Pythagorean theorem: d = √((x₂ − x₁)² + (y₂ − y₁)²); lengths and perimeters of figures in the coordinate plane.",
+     "prereqs": [
+      "GE.1.3",
+      "PA.14.1"
+     ],
+     "aliases": [
+      "Coordinates and Distance",
+      "distance between two points"
+     ],
+     "file": "geometry/01-foundations-of-geometry/GE.1.4_the-distance-formula.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S18 Right triangles and trigonometry"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §12.1",
+       "title": "The Distance and Midpoint Formulas",
+       "pdfPage": 590
+      },
+      {
+       "cite": "Blitzer-PC §1.9",
+       "title": "Distance and Midpoint Formulas; Circles",
+       "pdfPage": 298
+      },
+      {
+       "cite": "Dolciani-AT2 §9-1",
+       "title": "Distance and Midpoint Formulas",
+       "pdfPage": 419
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 4 L. 1",
+       "title": "Coordinates and Distance",
+       "pdfPage": 154
+      },
+      {
+       "cite": "Larson-PWL §C.1",
+       "title": "The Cartesian Plane",
+       "pdfPage": 187
+      },
+      {
+       "cite": "Stewart-PC §1.9",
+       "title": "The Coordinate Plane; Graphs of Equations; Circles",
+       "pdfPage": 123
+      }
+     ]
+    },
+    {
+     "id": "GE.1.5",
+     "title": "Measuring and Classifying Angles",
+     "summary": "Name angles; Protractor Postulate; acute, right, obtuse and straight angles; angle addition (Betweenness of Rays); congruent angles; angle bisectors.",
+     "prereqs": [
+      "GE.1.2"
+     ],
+     "aliases": [
+      "Protractor Postulate",
+      "Angle Addition Postulate",
+      "Betweenness of Rays Theorem",
+      "angle bisector",
+      "The Protractor and Angle Measure"
+     ],
+     "file": "geometry/01-foundations-of-geometry/GE.1.5_measuring-and-classifying-angles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 1 L. 2",
+       "title": "Angles in Measuring the Earth",
+       "pdfPage": 35
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 3 L. 3",
+       "title": "The Protractor and Angle Measure",
+       "pdfPage": 113
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 3 L. 4",
+       "title": "Bisection",
+       "pdfPage": 120
+      }
+     ]
+    },
+    {
+     "id": "GE.1.6",
+     "title": "Angle Pair Relationships",
+     "summary": "Identify adjacent, complementary and supplementary angles, linear pairs and vertical angles; solve for unknown measures. Proving the angle-pair theorems comes in GE.2.8.",
+     "prereqs": [
+      "GE.1.5"
+     ],
+     "aliases": [
+      "complementary angles",
+      "supplementary angles",
+      "vertical angles",
+      "linear pair"
+     ],
+     "file": "geometry/01-foundations-of-geometry/GE.1.6_angle-pair-relationships.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 3 L. 5",
+       "title": "Complementary and Supplementary Angles",
+       "pdfPage": 127
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 3 L. 6",
+       "title": "Linear Pairs and Vertical Angles",
+       "pdfPage": 132
+      }
+     ]
+    },
+    {
+     "id": "GE.1.7",
+     "title": "Polygons and Polyhedra",
+     "summary": "Polygon vocabulary (sides, vertices, diagonals); name polygons by sides; convex vs. concave; equilateral, equiangular, regular; classify triangles; polyhedra faces, edges, vertices.",
+     "prereqs": [
+      "GE.1.1"
+     ],
+     "aliases": [
+      "classifying polygons",
+      "n-gon",
+      "polyhedron",
+      "classifying triangles"
+     ],
+     "file": "geometry/01-foundations-of-geometry/GE.1.7_polygons-and-polyhedra.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 1 L. 3",
+       "title": "Polygons and Polyhedra: Pyramid Architecture",
+       "pdfPage": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Reasoning and Proof",
+   "note": "Jacobs-Geo Ch. 1 L. 5, Ch. 2, Ch. 3 L. 1 and L. 5–7",
+   "folder": "geometry/02-reasoning-and-proof",
+   "topics": [
+    {
+     "id": "GE.2.1",
+     "title": "Inductive Reasoning and Conjectures",
+     "summary": "Make conjectures from patterns and measurements; test them with counterexamples; why diagrams and measurement alone can mislead, so proof is needed.",
+     "prereqs": [
+      "GE.1.7"
+     ],
+     "aliases": [
+      "conjecture",
+      "counterexample",
+      "We Can't Go On Like This"
+     ],
+     "file": "geometry/02-reasoning-and-proof/GE.2.1_inductive-reasoning-and-conjectures.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 1 L. 5",
+       "title": "We Can't Go On Like This",
+       "pdfPage": 52
+      }
+     ]
+    },
+    {
+     "id": "GE.2.2",
+     "title": "Conditional Statements",
+     "summary": "If-then form, hypothesis and conclusion; Euler diagrams; converse, inverse and contrapositive, and which of them share the statement's truth value.",
+     "prereqs": [
+      "GE.2.1"
+     ],
+     "aliases": [
+      "if-then statements",
+      "converse",
+      "inverse",
+      "contrapositive",
+      "Euler diagram"
+     ],
+     "file": "geometry/02-reasoning-and-proof/GE.2.2_conditional-statements.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 2 L. 1",
+       "title": "Conditional Statements",
+       "pdfPage": 64
+      }
+     ]
+    },
+    {
+     "id": "GE.2.3",
+     "title": "Definitions and Biconditional Statements",
+     "summary": "What makes a good definition; definitions as reversible conditionals; write, split and test 'if and only if' (iff) statements.",
+     "prereqs": [
+      "GE.2.2"
+     ],
+     "aliases": [
+      "biconditional",
+      "if and only if",
+      "Definitions"
+     ],
+     "file": "geometry/02-reasoning-and-proof/GE.2.3_definitions-and-biconditional-statements.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 2 L. 2",
+       "title": "Definitions",
+       "pdfPage": 68
+      }
+     ]
+    },
+    {
+     "id": "GE.2.4",
+     "title": "Deductive Reasoning and Direct Proof",
+     "summary": "Draw valid conclusions from chains of conditionals (Law of Detachment, Law of Syllogism); the structure of a direct proof from the given to the conclusion.",
+     "prereqs": [
+      "GE.2.3"
+     ],
+     "aliases": [
+      "Direct Proof",
+      "Law of Detachment",
+      "Law of Syllogism",
+      "deductive reasoning"
+     ],
+     "file": "geometry/02-reasoning-and-proof/GE.2.4_deductive-reasoning-and-direct-proof.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 2 L. 3",
+       "title": "Direct Proof",
+       "pdfPage": 72
+      }
+     ]
+    },
+    {
+     "id": "GE.2.5",
+     "title": "Indirect Proof",
+     "summary": "Proof by contradiction: assume the conclusion is false, reach a contradiction; how indirect proof relates to the contrapositive.",
+     "prereqs": [
+      "GE.2.4"
+     ],
+     "aliases": [
+      "proof by contradiction"
+     ],
+     "file": "geometry/02-reasoning-and-proof/GE.2.5_indirect-proof.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 2 L. 4",
+       "title": "Indirect Proof",
+       "pdfPage": 77
+      }
+     ]
+    },
+    {
+     "id": "GE.2.6",
+     "title": "Postulates, Theorems, and Deductive Systems",
+     "summary": "Undefined terms, definitions, postulates and theorems as a deductive system; Euclid's postulates; the first point–line–plane postulates; famous theorems as examples.",
+     "prereqs": [
+      "GE.2.5"
+     ],
+     "aliases": [
+      "A Deductive System",
+      "axioms",
+      "Euclid's postulates",
+      "Some Famous Theorems of Geometry"
+     ],
+     "file": "geometry/02-reasoning-and-proof/GE.2.6_postulates-theorems-and-deductive-systems.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 2 L. 5",
+       "title": "A Deductive System",
+       "pdfPage": 82
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 2 L. 6",
+       "title": "Some Famous Theorems of Geometry",
+       "pdfPage": 87
+      },
+      {
+       "cite": "Kiselev-II Ch. 4 Sec. 3",
+       "title": "Foundations of Geometry",
+       "pdfPage": 133
+      }
+     ]
+    },
+    {
+     "id": "GE.2.7",
+     "title": "Algebraic Properties and Two-Column Proofs",
+     "summary": "Properties of equality (addition, multiplication, substitution, reflexive, symmetric, transitive) as reasons; two-column proofs with segment and angle addition.",
+     "prereqs": [
+      "GE.2.6",
+      "GE.1.5",
+      "A1.2.1"
+     ],
+     "aliases": [
+      "algebraic proof",
+      "properties of equality",
+      "two-column proof",
+      "Number Operations and Equality"
+     ],
+     "file": "geometry/02-reasoning-and-proof/GE.2.7_algebraic-properties-and-two-column-proofs.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 3 L. 1",
+       "title": "Number Operations and Equality",
+       "pdfPage": 100
+      }
+     ]
+    },
+    {
+     "id": "GE.2.8",
+     "title": "Proving Theorems About Angles",
+     "summary": "Prove and use: complements/supplements of equal angles are equal, linear pairs are supplementary, vertical angles are equal, right angles are equal, perpendiculars form right angles.",
+     "prereqs": [
+      "GE.2.7",
+      "GE.1.6"
+     ],
+     "aliases": [
+      "Vertical Angle Theorem",
+      "Linear Pair Theorem",
+      "Congruent Supplements Theorem",
+      "Linear Pairs and Vertical Angles",
+      "Perpendicular and Parallel Lines"
+     ],
+     "file": "geometry/02-reasoning-and-proof/GE.2.8_proving-theorems-about-angles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 3 L. 5",
+       "title": "Complementary and Supplementary Angles",
+       "pdfPage": 127
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 3 L. 6",
+       "title": "Linear Pairs and Vertical Angles",
+       "pdfPage": 132
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 3 L. 7",
+       "title": "Perpendicular and Parallel Lines",
+       "pdfPage": 139
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Congruent Triangles",
+   "note": "Jacobs-Geo Ch. 4 (plus Ch. 1 L. 4); AAS and HL come after the angle sum in GE.5.5",
+   "folder": "geometry/03-congruent-triangles",
+   "topics": [
+    {
+     "id": "GE.3.1",
+     "title": "Congruent Polygons and Corresponding Parts",
+     "summary": "Congruence correspondences and statements (△ABC ≅ △DEF); identify corresponding sides and angles; included sides and angles.",
+     "prereqs": [
+      "GE.1.7",
+      "GE.2.8"
+     ],
+     "aliases": [
+      "Polygons and Congruence",
+      "corresponding parts",
+      "congruence statement"
+     ],
+     "file": "geometry/03-congruent-triangles/GE.3.1_congruent-polygons-and-corresponding-parts.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 4 L. 2",
+       "title": "Polygons and Congruence",
+       "pdfPage": 161
+      }
+     ]
+    },
+    {
+     "id": "GE.3.2",
+     "title": "SAS and ASA Congruence",
+     "summary": "SAS and ASA congruence postulates; decide whether given information proves two triangles congruent; why SSA and AAA do not work.",
+     "prereqs": [
+      "GE.3.1"
+     ],
+     "aliases": [
+      "SAS Postulate",
+      "ASA Postulate",
+      "triangle congruence postulates"
+     ],
+     "file": "geometry/03-congruent-triangles/GE.3.2_sas-and-asa-congruence.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 4 L. 3",
+       "title": "ASA and SAS Congruence",
+       "pdfPage": 168
+      }
+     ]
+    },
+    {
+     "id": "GE.3.3",
+     "title": "Triangle Congruence Proofs and CPCTC",
+     "summary": "Write two-column proofs that triangles are congruent, then use corresponding parts of congruent triangles to prove segments or angles equal; overlapping triangles.",
+     "prereqs": [
+      "GE.3.2"
+     ],
+     "aliases": [
+      "Congruence Proofs",
+      "CPCTC",
+      "corresponding parts of congruent triangles"
+     ],
+     "file": "geometry/03-congruent-triangles/GE.3.3_triangle-congruence-proofs-and-cpctc.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 4 L. 4",
+       "title": "Congruence Proofs",
+       "pdfPage": 173
+      }
+     ]
+    },
+    {
+     "id": "GE.3.4",
+     "title": "Isosceles and Equilateral Triangles",
+     "summary": "Isosceles Triangle Theorem and its converse; equilateral ⇔ equiangular; find sides and angles of isosceles triangles; use these facts in proofs.",
+     "prereqs": [
+      "GE.3.3"
+     ],
+     "aliases": [
+      "Isosceles Triangle Theorem",
+      "base angles theorem",
+      "equilateral triangle"
+     ],
+     "file": "geometry/03-congruent-triangles/GE.3.4_isosceles-and-equilateral-triangles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 4 L. 5",
+       "title": "Isosceles and Equilateral Triangles",
+       "pdfPage": 179
+      }
+     ]
+    },
+    {
+     "id": "GE.3.5",
+     "title": "SSS Congruence",
+     "summary": "SSS congruence theorem; choosing among SAS, ASA and SSS in proofs.",
+     "prereqs": [
+      "GE.3.4"
+     ],
+     "aliases": [
+      "Side-Side-Side",
+      "SSS Postulate"
+     ],
+     "file": "geometry/03-congruent-triangles/GE.3.5_sss-congruence.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 4 L. 6",
+       "title": "SSS Congruence",
+       "pdfPage": 185
+      }
+     ]
+    },
+    {
+     "id": "GE.3.6",
+     "title": "Basic Constructions",
+     "summary": "Compass and straightedge: copy a segment, copy an angle, bisect an angle, construct the perpendicular bisector (midpoint) of a segment; justify each with congruent triangles.",
+     "prereqs": [
+      "GE.3.5",
+      "GE.1.3",
+      "GE.1.5"
+     ],
+     "aliases": [
+      "Constructions",
+      "compass and straightedge",
+      "constructing an angle bisector",
+      "Telling Time with Shadows"
+     ],
+     "file": "geometry/03-congruent-triangles/GE.3.6_basic-constructions.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 1 L. 4",
+       "title": "Constructions: Telling Time with Shadows",
+       "pdfPage": 46
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 4 L. 7",
+       "title": "Constructions",
+       "pdfPage": 191
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Inequalities in Triangles",
+   "note": "Jacobs-Geo Ch. 5",
+   "folder": "geometry/04-inequalities-in-triangles",
+   "topics": [
+    {
+     "id": "GE.4.1",
+     "title": "The Exterior Angle Inequality Theorem",
+     "summary": "Properties of inequality as proof reasons; an exterior angle of a triangle is greater than either remote interior angle. The equality version comes in GE.5.4.",
+     "prereqs": [
+      "GE.3.3",
+      "GE.2.7"
+     ],
+     "aliases": [
+      "The Exterior Angle Theorem",
+      "Properties of Inequality"
+     ],
+     "file": "geometry/04-inequalities-in-triangles/GE.4.1_the-exterior-angle-inequality-theorem.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 5 L. 1",
+       "title": "Properties of Inequality",
+       "pdfPage": 206
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 5 L. 2",
+       "title": "The Exterior Angle Theorem",
+       "pdfPage": 212
+      }
+     ]
+    },
+    {
+     "id": "GE.4.2",
+     "title": "Side and Angle Inequalities in a Triangle",
+     "summary": "The longer side is opposite the larger angle and conversely; order the sides or angles of a triangle; the perpendicular is the shortest segment from a point to a line.",
+     "prereqs": [
+      "GE.4.1",
+      "GE.3.4"
+     ],
+     "aliases": [
+      "Triangle Side and Angle Inequalities",
+      "larger side opposite larger angle"
+     ],
+     "file": "geometry/04-inequalities-in-triangles/GE.4.2_side-and-angle-inequalities-in-a-triangle.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Gelfand-Trig Ch. 2 §7",
+       "title": "Some inequalities",
+       "pdfPage": 58
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 5 L. 3",
+       "title": "Triangle Side and Angle Inequalities",
+       "pdfPage": 217
+      }
+     ]
+    },
+    {
+     "id": "GE.4.3",
+     "title": "The Triangle Inequality Theorem",
+     "summary": "The sum of any two sides exceeds the third; decide whether three lengths form a triangle; find the possible range of a third side.",
+     "prereqs": [
+      "GE.4.2"
+     ],
+     "aliases": [
+      "triangle inequality"
+     ],
+     "file": "geometry/04-inequalities-in-triangles/GE.4.3_the-triangle-inequality-theorem.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 5 L. 4",
+       "title": "The Triangle Inequality Theorem",
+       "pdfPage": 222
+      }
+     ]
+    },
+    {
+     "id": "GE.4.4",
+     "title": "Inequalities in Two Triangles",
+     "summary": "Hinge Theorem (SAS Inequality) and its converse: with two pairs of equal sides, compare the third sides or the included angles.",
+     "prereqs": [
+      "GE.4.2",
+      "GE.3.5"
+     ],
+     "aliases": [
+      "Hinge Theorem",
+      "SAS Inequality Theorem"
+     ],
+     "file": "geometry/04-inequalities-in-triangles/GE.4.4_inequalities-in-two-triangles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": []
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Parallel and Perpendicular Lines",
+   "note": "Jacobs-Geo Ch. 6 (slope criteria from Ch. 11 L. 6)",
+   "folder": "geometry/05-parallel-and-perpendicular-lines",
+   "topics": [
+    {
+     "id": "GE.5.1",
+     "title": "The Perpendicular Bisector Theorem",
+     "summary": "Points symmetric about a line; a point is equidistant from a segment's endpoints iff it lies on the perpendicular bisector; construct a perpendicular through any point.",
+     "prereqs": [
+      "GE.3.5",
+      "GE.3.6"
+     ],
+     "aliases": [
+      "Line Symmetry",
+      "Perpendicular Bisector Theorem",
+      "equidistant from the endpoints"
+     ],
+     "file": "geometry/05-parallel-and-perpendicular-lines/GE.5.1_the-perpendicular-bisector-theorem.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 6 L. 1",
+       "title": "Line Symmetry",
+       "pdfPage": 234
+      }
+     ]
+    },
+    {
+     "id": "GE.5.2",
+     "title": "Proving Lines Parallel",
+     "summary": "Name transversal angle pairs (corresponding, alternate interior/exterior, same-side interior); prove lines parallel from them; construct a parallel through a point.",
+     "prereqs": [
+      "GE.4.1",
+      "GE.2.8"
+     ],
+     "aliases": [
+      "transversal",
+      "alternate interior angles",
+      "corresponding angles",
+      "converse of the corresponding angles postulate"
+     ],
+     "file": "geometry/05-parallel-and-perpendicular-lines/GE.5.2_proving-lines-parallel.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 6 L. 2",
+       "title": "Proving Lines Parallel",
+       "pdfPage": 241
+      }
+     ]
+    },
+    {
+     "id": "GE.5.3",
+     "title": "The Parallel Postulate and Angles of Parallel Lines",
+     "summary": "Parallel Postulate (one parallel through an outside point); parallel lines make corresponding and alternate interior angles equal, same-side interior supplementary; solve for x.",
+     "prereqs": [
+      "GE.5.2"
+     ],
+     "aliases": [
+      "The Parallel Postulate",
+      "Parallel Lines and Angles",
+      "Playfair's axiom",
+      "Corresponding Angles Postulate"
+     ],
+     "file": "geometry/05-parallel-and-perpendicular-lines/GE.5.3_the-parallel-postulate-and-angles-of-parallel.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 6 L. 3",
+       "title": "The Parallel Postulate",
+       "pdfPage": 247
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 6 L. 4",
+       "title": "Parallel Lines and Angles",
+       "pdfPage": 252
+      }
+     ]
+    },
+    {
+     "id": "GE.5.4",
+     "title": "The Triangle Angle Sum Theorem",
+     "summary": "The angles of a triangle sum to 180°; an exterior angle equals the sum of the remote interior angles; corollaries (third angles, acute angles of a right triangle).",
+     "prereqs": [
+      "GE.5.3"
+     ],
+     "aliases": [
+      "The Angles of a Triangle",
+      "Triangle Sum Theorem",
+      "Exterior Angle Theorem"
+     ],
+     "file": "geometry/05-parallel-and-perpendicular-lines/GE.5.4_the-triangle-angle-sum-theorem.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 6 L. 5",
+       "title": "The Angles of a Triangle",
+       "pdfPage": 258
+      }
+     ]
+    },
+    {
+     "id": "GE.5.5",
+     "title": "AAS and HL Congruence",
+     "summary": "AAS congruence theorem and the HL (Hypotenuse-Leg) theorem for right triangles; choose among all five congruence tests in proofs.",
+     "prereqs": [
+      "GE.5.4",
+      "GE.3.5"
+     ],
+     "aliases": [
+      "AAS and HL Congruence",
+      "Angle-Angle-Side",
+      "Hypotenuse-Leg"
+     ],
+     "file": "geometry/05-parallel-and-perpendicular-lines/GE.5.5_aas-and-hl-congruence.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 6 L. 6",
+       "title": "AAS and HL Congruence",
+       "pdfPage": 264
+      }
+     ]
+    },
+    {
+     "id": "A1.5.9",
+     "title": "Slopes of Parallel and Perpendicular Lines",
+     "summary": "Identify parallel lines (equal slopes) and perpendicular lines (negative-reciprocal slopes), and write their equations through a given point.",
+     "prereqs": [
+      "A1.5.7"
+     ],
+     "aliases": [
+      "parallel lines",
+      "perpendicular lines",
+      "negative reciprocal"
+     ],
+     "file": "algebra-1/05-linear-functions/A1.5.9_slopes-of-parallel-and-perpendicular-lines.txt",
+     "owner": "algebra-1",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S3 Linear equations in two variables"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §6.6",
+       "title": "Parallel and Perpendicular Lines",
+       "pdfPage": 255
+      },
+      {
+       "cite": "Blitzer-PC §1.5",
+       "title": "More on Slope",
+       "pdfPage": 242
+      },
+      {
+       "cite": "Demana-Calc §1.1",
+       "title": "Lines",
+       "pdfPage": 30
+      },
+      {
+       "cite": "Dolciani-AT2 §3-4",
+       "title": "Finding an Equation of a Line",
+       "pdfPage": 136
+      },
+      {
+       "cite": "Holt-A1 §4-9",
+       "title": "Slopes of Parallel and Perpendicular Lines",
+       "pdfPage": 371
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 11 L. 6",
+       "title": "Slope",
+       "pdfPage": 483
+      },
+      {
+       "cite": "Larson-PWL §1.1",
+       "title": "Lines in the Plane",
+       "pdfPage": 7
+      },
+      {
+       "cite": "Stewart-PC §1.10",
+       "title": "Lines",
+       "pdfPage": 137
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Polygons and Quadrilaterals",
+   "note": "Jacobs-Geo Ch. 7",
+   "folder": "geometry/06-polygons-and-quadrilaterals",
+   "topics": [
+    {
+     "id": "GE.6.1",
+     "title": "Polygon Angle Sums",
+     "summary": "Interior angle sum (n − 2)·180°, quadrilaterals 360°; each angle of a regular polygon; exterior angle sum 360°; find the number of sides from an angle.",
+     "prereqs": [
+      "GE.5.4",
+      "GE.1.7"
+     ],
+     "aliases": [
+      "Polygon Angle-Sum Theorem",
+      "interior angles of a polygon",
+      "exterior angles of a polygon",
+      "Quadrilaterals"
+     ],
+     "file": "geometry/06-polygons-and-quadrilaterals/GE.6.1_polygon-angle-sums.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 7 L. 1",
+       "title": "Quadrilaterals",
+       "pdfPage": 280
+      }
+     ]
+    },
+    {
+     "id": "GE.6.2",
+     "title": "Properties of Parallelograms",
+     "summary": "The quadrilateral family; parallelograms: opposite sides and angles equal, consecutive angles supplementary, diagonals bisect each other; point symmetry.",
+     "prereqs": [
+      "GE.6.1",
+      "GE.5.3",
+      "GE.3.3"
+     ],
+     "aliases": [
+      "Parallelograms and Point Symmetry",
+      "parallelogram properties"
+     ],
+     "file": "geometry/06-polygons-and-quadrilaterals/GE.6.2_properties-of-parallelograms.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 7 L. 1",
+       "title": "Quadrilaterals",
+       "pdfPage": 280
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 7 L. 2",
+       "title": "Parallelograms and Point Symmetry",
+       "pdfPage": 287
+      }
+     ]
+    },
+    {
+     "id": "GE.6.3",
+     "title": "Proving a Quadrilateral Is a Parallelogram",
+     "summary": "Tests: both pairs of opposite sides equal or parallel, one pair both equal and parallel, diagonals bisect each other, opposite angles equal.",
+     "prereqs": [
+      "GE.6.2"
+     ],
+     "aliases": [
+      "More on Parallelograms",
+      "parallelogram tests"
+     ],
+     "file": "geometry/06-polygons-and-quadrilaterals/GE.6.3_proving-a-quadrilateral-is-a-parallelogram.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 7 L. 3",
+       "title": "More on Parallelograms",
+       "pdfPage": 292
+      }
+     ]
+    },
+    {
+     "id": "GE.6.4",
+     "title": "Rectangles, Rhombuses, and Squares",
+     "summary": "Definitions and properties (rectangle diagonals equal; rhombus diagonals perpendicular, bisecting the angles); prove a parallelogram is a rectangle, rhombus or square.",
+     "prereqs": [
+      "GE.6.3"
+     ],
+     "aliases": [
+      "Rectangles, Rhombuses, and Squares",
+      "special parallelograms"
+     ],
+     "file": "geometry/06-polygons-and-quadrilaterals/GE.6.4_rectangles-rhombuses-and-squares.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 7 L. 4",
+       "title": "Rectangles, Rhombuses, and Squares",
+       "pdfPage": 298
+      }
+     ]
+    },
+    {
+     "id": "GE.6.5",
+     "title": "Trapezoids and Kites",
+     "summary": "Trapezoid bases, legs and base angles; isosceles trapezoids have equal base angles and equal diagonals; kites have perpendicular diagonals and one pair of equal opposite angles.",
+     "prereqs": [
+      "GE.6.4"
+     ],
+     "aliases": [
+      "Trapezoids",
+      "isosceles trapezoid",
+      "kite"
+     ],
+     "file": "geometry/06-polygons-and-quadrilaterals/GE.6.5_trapezoids-and-kites.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 7 L. 5",
+       "title": "Trapezoids",
+       "pdfPage": 303
+      }
+     ]
+    },
+    {
+     "id": "GE.6.6",
+     "title": "The Midsegment Theorem",
+     "summary": "A triangle's midsegment is parallel to the third side and half as long; a trapezoid's midsegment (median) is parallel to the bases and equals their average.",
+     "prereqs": [
+      "GE.6.3",
+      "GE.6.5"
+     ],
+     "aliases": [
+      "Triangle Midsegment Theorem",
+      "median of a trapezoid",
+      "midline"
+     ],
+     "file": "geometry/06-polygons-and-quadrilaterals/GE.6.6_the-midsegment-theorem.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 7 L. 6",
+       "title": "The Midsegment Theorem",
+       "pdfPage": 308
+      }
+     ]
+    },
+    {
+     "id": "GE.6.7",
+     "title": "Coordinate Proofs",
+     "summary": "Place figures conveniently on axes; use distance, midpoint and slope to prove properties and to classify triangles and quadrilaterals given by coordinates.",
+     "prereqs": [
+      "GE.1.4",
+      "A1.5.9",
+      "GE.6.4"
+     ],
+     "aliases": [
+      "coordinate geometry proofs",
+      "classifying quadrilaterals on the coordinate plane"
+     ],
+     "file": "geometry/06-polygons-and-quadrilaterals/GE.6.7_coordinate-proofs.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": []
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Transformations and Symmetry",
+   "note": "Jacobs-Geo Ch. 8; dilations come in GE.9.5",
+   "folder": "geometry/07-transformations-and-symmetry",
+   "topics": [
+    {
+     "id": "GE.7.1",
+     "title": "Transformations and Translations",
+     "summary": "Transformations as one-to-one correspondences; preimage, image and prime notation; translations by a vector and by the rule (x, y) → (x + a, y + b).",
+     "prereqs": [
+      "GE.3.1",
+      "GE.1.4"
+     ],
+     "aliases": [
+      "Transformations",
+      "translation",
+      "slide",
+      "translation vector"
+     ],
+     "file": "geometry/07-transformations-and-symmetry/GE.7.1_transformations-and-translations.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 8 L. 1",
+       "title": "Transformations",
+       "pdfPage": 320
+      }
+     ]
+    },
+    {
+     "id": "GE.7.2",
+     "title": "Reflections",
+     "summary": "Reflection in a line (the mirror is the perpendicular bisector of each point–image segment); coordinate rules for reflecting in the x-axis, y-axis, y = x and y = −x.",
+     "prereqs": [
+      "GE.7.1",
+      "GE.5.1"
+     ],
+     "aliases": [
+      "Reflections",
+      "mirror",
+      "flip"
+     ],
+     "file": "geometry/07-transformations-and-symmetry/GE.7.2_reflections.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 8 L. 2",
+       "title": "Reflections",
+       "pdfPage": 327
+      }
+     ]
+    },
+    {
+     "id": "GE.7.3",
+     "title": "Rotations",
+     "summary": "Center, angle and direction of a rotation; coordinate rules for 90°, 180° and 270° about the origin; a rotation as two reflections in intersecting lines.",
+     "prereqs": [
+      "GE.7.2"
+     ],
+     "aliases": [
+      "rotation",
+      "turn",
+      "rotation about the origin"
+     ],
+     "file": "geometry/07-transformations-and-symmetry/GE.7.3_rotations.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 8 L. 3",
+       "title": "Isometries and Congruence",
+       "pdfPage": 334
+      }
+     ]
+    },
+    {
+     "id": "GE.7.4",
+     "title": "Isometries and Congruence",
+     "summary": "Compose transformations; two reflections make a translation or rotation; glide reflections; isometries preserve distance and angle; congruence as a sequence of isometries.",
+     "prereqs": [
+      "GE.7.3"
+     ],
+     "aliases": [
+      "Isometries and Congruence",
+      "rigid motion",
+      "glide reflection",
+      "composition of transformations"
+     ],
+     "file": "geometry/07-transformations-and-symmetry/GE.7.4_isometries-and-congruence.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 8 L. 3",
+       "title": "Isometries and Congruence",
+       "pdfPage": 334
+      },
+      {
+       "cite": "Kiselev-II Ch. 4 Sec. 5",
+       "title": "Isometries",
+       "pdfPage": 159
+      }
+     ]
+    },
+    {
+     "id": "GE.7.5",
+     "title": "Symmetry",
+     "summary": "Line (reflection) symmetry, rotational symmetry and its order, point symmetry; find all the symmetries of a figure.",
+     "prereqs": [
+      "GE.7.4"
+     ],
+     "aliases": [
+      "Transformations and Symmetry",
+      "line symmetry",
+      "rotational symmetry",
+      "point symmetry"
+     ],
+     "file": "geometry/07-transformations-and-symmetry/GE.7.5_symmetry.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 8 L. 4",
+       "title": "Transformations and Symmetry",
+       "pdfPage": 341
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Area",
+   "note": "Jacobs-Geo Ch. 9",
+   "folder": "geometry/08-area",
+   "topics": [
+    {
+     "id": "GE.8.1",
+     "title": "Area of Rectangles and Squares",
+     "summary": "Area as a measure: area postulates (congruent figures, additivity), unit squares; area of rectangles and squares; square units and conversions.",
+     "prereqs": [
+      "GE.6.4",
+      "PA.12.2"
+     ],
+     "aliases": [
+      "Area",
+      "Squares and Rectangles",
+      "area postulates"
+     ],
+     "file": "geometry/08-area/GE.8.1_area-of-rectangles-and-squares.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 9 L. 1",
+       "title": "Area",
+       "pdfPage": 360
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 9 L. 2",
+       "title": "Squares and Rectangles",
+       "pdfPage": 366
+      }
+     ]
+    },
+    {
+     "id": "GE.8.2",
+     "title": "Area of Triangles",
+     "summary": "A = ½bh using any side as base, including altitudes outside obtuse triangles; area of right triangles; Heron's formula as an extension.",
+     "prereqs": [
+      "GE.8.1"
+     ],
+     "aliases": [
+      "Triangles",
+      "area of a triangle",
+      "Heron's formula"
+     ],
+     "file": "geometry/08-area/GE.8.2_area-of-triangles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 9 L. 3",
+       "title": "Triangles",
+       "pdfPage": 373
+      }
+     ]
+    },
+    {
+     "id": "GE.8.3",
+     "title": "Areas of Parallelograms, Trapezoids, and Kites",
+     "summary": "A = bh for parallelograms, ½h(b₁ + b₂) for trapezoids, ½d₁d₂ for rhombuses and kites; areas of composite figures by decomposing them.",
+     "prereqs": [
+      "GE.8.2",
+      "GE.6.5"
+     ],
+     "aliases": [
+      "Parallelograms and Trapezoids",
+      "area of a trapezoid",
+      "area of a rhombus",
+      "composite figures"
+     ],
+     "file": "geometry/08-area/GE.8.3_areas-of-parallelograms-trapezoids-and-kites.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 9 L. 4",
+       "title": "Parallelograms and Trapezoids",
+       "pdfPage": 380
+      }
+     ]
+    },
+    {
+     "id": "GE.8.4",
+     "title": "The Pythagorean Theorem: Proof and Applications",
+     "summary": "Prove the Pythagorean theorem with areas; find a missing side of a right triangle in simplest radical form; applications. The converse comes in GE.10.2.",
+     "prereqs": [
+      "GE.8.3",
+      "PA.14.1",
+      "A1.10.1"
+     ],
+     "aliases": [
+      "Pythagorean theorem proof",
+      "a² + b² = c²",
+      "Pythagorean theorem"
+     ],
+     "file": "geometry/08-area/GE.8.4_the-pythagorean-theorem-proof-and-applications.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Gelfand-Trig Ch. 0 §3",
+       "title": "The Pythagorean theorem",
+       "pdfPage": 15
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 9 L. 5",
+       "title": "The Pythagorean Theorem",
+       "pdfPage": 387
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Similarity",
+   "note": "Jacobs-Geo Ch. 10",
+   "folder": "geometry/09-similarity",
+   "topics": [
+    {
+     "id": "GE.9.1",
+     "title": "Ratios, Proportions, and Similar Polygons",
+     "summary": "Properties of proportions (means–extremes, extended ratios); similar polygons have equal angles and proportional sides; scale factor; find missing sides.",
+     "prereqs": [
+      "GE.3.1",
+      "A1.2.6"
+     ],
+     "aliases": [
+      "Ratio and Proportion",
+      "Similar Figures",
+      "scale factor",
+      "similar polygons"
+     ],
+     "file": "geometry/09-similarity/GE.9.1_ratios-proportions-and-similar-polygons.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 10 L. 1",
+       "title": "Ratio and Proportion",
+       "pdfPage": 400
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 10 L. 2",
+       "title": "Similar Figures",
+       "pdfPage": 407
+      }
+     ]
+    },
+    {
+     "id": "GE.9.2",
+     "title": "The Side-Splitter Theorem",
+     "summary": "Triangle Proportionality (Side-Splitter) Theorem and converse; parallel lines cut transversals proportionally; the Triangle Angle Bisector Theorem.",
+     "prereqs": [
+      "GE.9.1",
+      "GE.8.2"
+     ],
+     "aliases": [
+      "Triangle Proportionality Theorem",
+      "Triangle Angle Bisector Theorem",
+      "proportional segments"
+     ],
+     "file": "geometry/09-similarity/GE.9.2_the-side-splitter-theorem.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 10 L. 3",
+       "title": "The Side-Splitter Theorem",
+       "pdfPage": 414
+      }
+     ]
+    },
+    {
+     "id": "GE.9.3",
+     "title": "AA Similarity",
+     "summary": "AA Similarity Theorem; prove triangles similar and find lengths; indirect measurement with shadows and mirrors.",
+     "prereqs": [
+      "GE.9.2",
+      "GE.5.4"
+     ],
+     "aliases": [
+      "The AA Similarity Theorem",
+      "Angle-Angle Similarity",
+      "indirect measurement"
+     ],
+     "file": "geometry/09-similarity/GE.9.3_aa-similarity.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S17 Lines, angles, and triangles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 10 L. 4",
+       "title": "The AA Similarity Theorem",
+       "pdfPage": 421
+      }
+     ]
+    },
+    {
+     "id": "GE.9.4",
+     "title": "SAS and SSS Similarity",
+     "summary": "SAS and SSS Similarity Theorems; choose among AA, SAS and SSS; write similarity proofs.",
+     "prereqs": [
+      "GE.9.3"
+     ],
+     "aliases": [
+      "SAS Similarity Theorem",
+      "SSS Similarity Theorem",
+      "similarity proofs"
+     ],
+     "file": "geometry/09-similarity/GE.9.4_sas-and-sss-similarity.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 10 L. 4",
+       "title": "The AA Similarity Theorem",
+       "pdfPage": 421
+      }
+     ]
+    },
+    {
+     "id": "GE.9.5",
+     "title": "Dilations",
+     "summary": "Center and scale factor; enlargements and reductions; (x, y) → (kx, ky); images of lines are parallel; similarity as dilation plus isometry; partition a segment in a given ratio.",
+     "prereqs": [
+      "GE.9.1",
+      "GE.7.4",
+      "GE.9.2"
+     ],
+     "aliases": [
+      "Proportions and Dilations",
+      "similarity transformation",
+      "partitioning a segment",
+      "directed line segment"
+     ],
+     "file": "geometry/09-similarity/GE.9.5_dilations.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 10 L. 5",
+       "title": "Proportions and Dilations",
+       "pdfPage": 429
+      },
+      {
+       "cite": "Kiselev-II Ch. 2 Sec. 3",
+       "title": "Similarity of Polyhedra",
+       "pdfPage": 56
+      }
+     ]
+    },
+    {
+     "id": "GE.9.6",
+     "title": "Perimeters and Areas of Similar Figures",
+     "summary": "Similar figures with scale factor k have perimeters in ratio k and areas in ratio k²; find an unknown area or scale factor. Volumes come in GE.15.9.",
+     "prereqs": [
+      "GE.9.1",
+      "GE.8.3"
+     ],
+     "aliases": [
+      "Perimeters and Areas of Similar Figures",
+      "area ratio"
+     ],
+     "file": "geometry/09-similarity/GE.9.6_perimeters-and-areas-of-similar-figures.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 10 L. 6",
+       "title": "Perimeters and Areas of Similar Figures",
+       "pdfPage": 436
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Right Triangles and Trigonometry",
+   "note": "Jacobs-Geo Ch. 11",
+   "folder": "geometry/10-right-triangles-and-trigonometry",
+   "topics": [
+    {
+     "id": "GE.10.1",
+     "title": "Similarity in Right Triangles",
+     "summary": "The altitude to the hypotenuse forms three similar triangles; geometric mean; leg and altitude geometric-mean relationships to find lengths.",
+     "prereqs": [
+      "GE.9.3",
+      "GE.8.4"
+     ],
+     "aliases": [
+      "Proportions in a Right Triangle",
+      "geometric mean",
+      "altitude to the hypotenuse"
+     ],
+     "file": "geometry/10-right-triangles-and-trigonometry/GE.10.1_similarity-in-right-triangles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 11 L. 1",
+       "title": "Proportions in a Right Triangle",
+       "pdfPage": 450
+      }
+     ]
+    },
+    {
+     "id": "GE.10.2",
+     "title": "The Converse of the Pythagorean Theorem",
+     "summary": "Converse of the Pythagorean theorem; classify a triangle as acute, right or obtuse from its sides; Pythagorean triples and their multiples.",
+     "prereqs": [
+      "GE.8.4",
+      "GE.4.3"
+     ],
+     "aliases": [
+      "The Pythagorean Theorem Revisited",
+      "Pythagorean triples",
+      "classifying triangles by sides"
+     ],
+     "file": "geometry/10-right-triangles-and-trigonometry/GE.10.2_the-converse-of-the-pythagorean-theorem.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S18 Right triangles and trigonometry"
+     ],
+     "sections": [
+      {
+       "cite": "Gelfand-Trig Ch. 0 §3",
+       "title": "The Pythagorean theorem",
+       "pdfPage": 15
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 11 L. 2",
+       "title": "The Pythagorean Theorem Revisited",
+       "pdfPage": 456
+      }
+     ]
+    },
+    {
+     "id": "GE.10.3",
+     "title": "Special Right Triangles",
+     "summary": "45°-45°-90° and 30°-60°-90° triangles: side ratios 1 : 1 : √2 and 1 : √3 : 2; find missing sides exactly.",
+     "prereqs": [
+      "GE.8.4",
+      "GE.3.4"
+     ],
+     "aliases": [
+      "Isosceles and 30°-60° Right Triangles",
+      "45-45-90 triangle",
+      "30-60-90 triangle"
+     ],
+     "file": "geometry/10-right-triangles-and-trigonometry/GE.10.3_special-right-triangles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S18 Right triangles and trigonometry"
+     ],
+     "sections": [
+      {
+       "cite": "Gelfand-Trig Ch. 0 §4",
+       "title": "Our best friends (among right triangles)",
+       "pdfPage": 17
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 0 §5",
+       "title": "Our next best friends (among right triangles)",
+       "pdfPage": 18
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §7",
+       "title": "Our next best friends (and the sine ratio)",
+       "pdfPage": 38
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 11 L. 3",
+       "title": "Isosceles and 30°-60° Right Triangles",
+       "pdfPage": 463
+      },
+      {
+       "cite": "Stewart-PC §6.2",
+       "title": "Trigonometry of Right Triangles",
+       "pdfPage": 527
+      }
+     ]
+    },
+    {
+     "id": "GE.10.4",
+     "title": "The Tangent Ratio",
+     "summary": "tan A = opposite/adjacent; why the ratio depends only on the angle (similarity); find sides with tan; slope as the tangent of a line's angle of inclination.",
+     "prereqs": [
+      "GE.9.3",
+      "A1.5.9"
+     ],
+     "aliases": [
+      "The Tangent Ratio",
+      "tangent",
+      "angle of inclination",
+      "Slope"
+     ],
+     "file": "geometry/10-right-triangles-and-trigonometry/GE.10.4_the-tangent-ratio.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S18 Right triangles and trigonometry"
+     ],
+     "sections": [
+      {
+       "cite": "Gelfand-Trig Ch. 0 §1",
+       "title": "What is new about trigonometry?",
+       "pdfPage": 9
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §11",
+       "title": "More names for ratios",
+       "pdfPage": 43
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 11 L. 4",
+       "title": "The Tangent Ratio",
+       "pdfPage": 470
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 11 L. 6",
+       "title": "Slope",
+       "pdfPage": 483
+      }
+     ]
+    },
+    {
+     "id": "GE.10.5",
+     "title": "The Sine and Cosine Ratios",
+     "summary": "Sine and cosine as ratios to the hypotenuse; SOH CAH TOA; sin θ = cos(90° − θ); sin²θ + cos²θ = 1; find sides with sin and cos.",
+     "prereqs": [
+      "GE.10.4"
+     ],
+     "aliases": [
+      "The Sine and Cosine Ratios",
+      "SOH CAH TOA",
+      "trigonometric ratios"
+     ],
+     "file": "geometry/10-right-triangles-and-trigonometry/GE.10.5_the-sine-and-cosine-ratios.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S18 Right triangles and trigonometry"
+     ],
+     "sections": [
+      {
+       "cite": "Gelfand-Trig Ch. 0 §6",
+       "title": "Some standard notation",
+       "pdfPage": 20
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §1",
+       "title": "Definition of sin α",
+       "pdfPage": 29
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §2",
+       "title": "Find the hidden sine",
+       "pdfPage": 32
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §3",
+       "title": "The cosine ratio",
+       "pdfPage": 34
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §4",
+       "title": "A relation between the sine and the cosine",
+       "pdfPage": 36
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §5",
+       "title": "A bit of notation",
+       "pdfPage": 36
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §6",
+       "title": "Another relation between the sine and the cosine",
+       "pdfPage": 37
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §7",
+       "title": "Our next best friends (and the sine ratio)",
+       "pdfPage": 38
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §8",
+       "title": "What is the value of sin 90°?",
+       "pdfPage": 40
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §9",
+       "title": "An exploration: How large can the sum be?",
+       "pdfPage": 41
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 1 §10",
+       "title": "More exploration: How large can the product be?",
+       "pdfPage": 42
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §7",
+       "title": "Some inequalities",
+       "pdfPage": 58
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §12",
+       "title": "Another approach to the sine ratio",
+       "pdfPage": 64
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 11 L. 5",
+       "title": "The Sine and Cosine Ratios",
+       "pdfPage": 476
+      }
+     ]
+    },
+    {
+     "id": "GE.10.6",
+     "title": "Solving Right Triangles",
+     "summary": "Inverse ratios (sin⁻¹, cos⁻¹, tan⁻¹) to find acute angles; find all sides and angles of a right triangle; angles of elevation and depression.",
+     "prereqs": [
+      "GE.10.5",
+      "GE.10.3"
+     ],
+     "aliases": [
+      "angle of elevation",
+      "angle of depression",
+      "inverse trigonometric ratios"
+     ],
+     "file": "geometry/10-right-triangles-and-trigonometry/GE.10.6_solving-right-triangles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S18 Right triangles and trigonometry"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §4.3",
+       "title": "Right Triangle Trigonometry",
+       "pdfPage": 575
+      },
+      {
+       "cite": "Dolciani-AT2 §12-5",
+       "title": "Solving Right Triangles",
+       "pdfPage": 592
+      },
+      {
+       "cite": "Foerster-AT §15-1",
+       "title": "Right Triangle Problems",
+       "pdfPage": 881
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 0 §2",
+       "title": "Right triangles",
+       "pdfPage": 14
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §8",
+       "title": "Calculators and tables",
+       "pdfPage": 59
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §9",
+       "title": "Getting the degree measure of an angle from its sine",
+       "pdfPage": 60
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §10",
+       "title": "Solving right triangles",
+       "pdfPage": 62
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 2 §11",
+       "title": "Shadows",
+       "pdfPage": 63
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 11 L. 5",
+       "title": "The Sine and Cosine Ratios",
+       "pdfPage": 476
+      },
+      {
+       "cite": "Larson-PWL §4.3",
+       "title": "Right Triangle Trigonometry",
+       "pdfPage": 69
+      },
+      {
+       "cite": "Larson-PWL §4.8",
+       "title": "Applications and Models",
+       "pdfPage": 85
+      },
+      {
+       "cite": "Stewart-PC §6.2",
+       "title": "Trigonometry of Right Triangles",
+       "pdfPage": 527
+      },
+      {
+       "cite": "Stewart-PC §6.4",
+       "title": "Inverse Trigonometric Functions and Right Triangles",
+       "pdfPage": 547
+      }
+     ]
+    },
+    {
+     "id": "GE.10.7",
+     "title": "The Law of Sines",
+     "summary": "Triangle area ½ab sin C; sine of an obtuse angle; Law of Sines to solve triangles given AAS or ASA. The ambiguous SSA case is left to Precalculus.",
+     "prereqs": [
+      "GE.10.6"
+     ],
+     "aliases": [
+      "The Laws of Sines and Cosines",
+      "area of a triangle using sine",
+      "oblique triangles"
+     ],
+     "file": "geometry/10-right-triangles-and-trigonometry/GE.10.7_the-law-of-sines.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §6.1",
+       "title": "The Law of Sines",
+       "pdfPage": 737
+      },
+      {
+       "cite": "Dolciani-AT2 §12-7",
+       "title": "The Law of Sines",
+       "pdfPage": 604
+      },
+      {
+       "cite": "Dolciani-AT2 §12-9",
+       "title": "Areas of Triangles",
+       "pdfPage": 615
+      },
+      {
+       "cite": "Foerster-AT §15-4",
+       "title": "Oblique Triangles — Law of Sines",
+       "pdfPage": 901
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 3 §1",
+       "title": "Geometry of the triangle",
+       "pdfPage": 74
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 3 §2",
+       "title": "The congruence theorems and trigonometry",
+       "pdfPage": 75
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 3 §3",
+       "title": "Sines and altitudes",
+       "pdfPage": 76
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 3 §4",
+       "title": "Obtuse triangles",
+       "pdfPage": 77
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 3 §5",
+       "title": "The Law of Sines",
+       "pdfPage": 78
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 3 §6",
+       "title": "The circumradius",
+       "pdfPage": 81
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 3 §7",
+       "title": "Area of a triangle",
+       "pdfPage": 82
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 3 §8",
+       "title": "Two remarks",
+       "pdfPage": 85
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 11 L. 7",
+       "title": "The Laws of Sines and Cosines",
+       "pdfPage": 490
+      },
+      {
+       "cite": "Larson-PWL §6.1",
+       "title": "Law of Sines",
+       "pdfPage": 99
+      },
+      {
+       "cite": "Stewart-PC §6.5",
+       "title": "The Law of Sines",
+       "pdfPage": 555
+      }
+     ]
+    },
+    {
+     "id": "GE.10.8",
+     "title": "The Law of Cosines",
+     "summary": "Law of Cosines to solve triangles given SAS or SSS; cosine of an obtuse angle; the law as a generalization of the Pythagorean theorem.",
+     "prereqs": [
+      "GE.10.7",
+      "GE.10.2"
+     ],
+     "aliases": [
+      "The Laws of Sines and Cosines",
+      "law of cosines"
+     ],
+     "file": "geometry/10-right-triangles-and-trigonometry/GE.10.8_the-law-of-cosines.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §6.2",
+       "title": "The Law of Cosines",
+       "pdfPage": 749
+      },
+      {
+       "cite": "Dolciani-AT2 §12-6",
+       "title": "The Law of Cosines",
+       "pdfPage": 598
+      },
+      {
+       "cite": "Foerster-AT §15-2",
+       "title": "Oblique Triangles — Law of Cosines",
+       "pdfPage": 891
+      },
+      {
+       "cite": "Foerster-AT §15-6",
+       "title": "General Solution of Triangles",
+       "pdfPage": 912
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 3 §1",
+       "title": "Geometry of the triangle",
+       "pdfPage": 74
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 3 §2",
+       "title": "The congruence theorems and trigonometry",
+       "pdfPage": 75
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 3 §8",
+       "title": "Two remarks",
+       "pdfPage": 85
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 3 §9",
+       "title": "Law of cosines",
+       "pdfPage": 85
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 11 L. 7",
+       "title": "The Laws of Sines and Cosines",
+       "pdfPage": 490
+      },
+      {
+       "cite": "Larson-PWL §6.2",
+       "title": "Law of Cosines",
+       "pdfPage": 101
+      },
+      {
+       "cite": "Stewart-PC §6.6",
+       "title": "The Law of Cosines",
+       "pdfPage": 563
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Circles",
+   "note": "Jacobs-Geo Ch. 12; equations of circles added from the TEKS",
+   "folder": "geometry/11-circles",
+   "topics": [
+    {
+     "id": "GE.11.1",
+     "title": "Circles, Radii, and Chords",
+     "summary": "Circle vocabulary (center, radius, diameter, chord, secant); the perpendicular from the center to a chord bisects it; equal chords are equidistant from the center.",
+     "prereqs": [
+      "GE.5.1",
+      "GE.5.5"
+     ],
+     "aliases": [
+      "Circles, Radii, and Chords",
+      "parts of a circle",
+      "chord properties"
+     ],
+     "file": "geometry/11-circles/GE.11.1_circles-radii-and-chords.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 12 L. 1",
+       "title": "Circles, Radii, and Chords",
+       "pdfPage": 506
+      }
+     ]
+    },
+    {
+     "id": "GE.11.2",
+     "title": "Tangents",
+     "summary": "A tangent is perpendicular to the radius at the point of tangency, and conversely; tangent segments from an outside point are equal; common tangents.",
+     "prereqs": [
+      "GE.11.1",
+      "GE.8.4"
+     ],
+     "aliases": [
+      "Tangents",
+      "tangent line",
+      "tangent segments"
+     ],
+     "file": "geometry/11-circles/GE.11.2_tangents.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 12 L. 2",
+       "title": "Tangents",
+       "pdfPage": 513
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 12 L. 6",
+       "title": "Tangent Segments and Intersecting Chords",
+       "pdfPage": 538
+      }
+     ]
+    },
+    {
+     "id": "GE.11.3",
+     "title": "Central Angles and Arcs",
+     "summary": "Central angles; minor arcs, major arcs and semicircles and their measures; Arc Addition; equal central angles, chords and arcs go together.",
+     "prereqs": [
+      "GE.11.1"
+     ],
+     "aliases": [
+      "Central Angles and Arcs",
+      "arc measure",
+      "Arc Addition Postulate"
+     ],
+     "file": "geometry/11-circles/GE.11.3_central-angles-and-arcs.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 12 L. 3",
+       "title": "Central Angles and Arcs",
+       "pdfPage": 519
+      }
+     ]
+    },
+    {
+     "id": "GE.11.4",
+     "title": "Inscribed Angles",
+     "summary": "An inscribed angle is half its intercepted arc; angles inscribed in the same arc are equal; an angle inscribed in a semicircle is right; the tangent–chord angle.",
+     "prereqs": [
+      "GE.11.3",
+      "GE.5.4"
+     ],
+     "aliases": [
+      "Inscribed Angles",
+      "Inscribed Angle Theorem",
+      "angle inscribed in a semicircle"
+     ],
+     "file": "geometry/11-circles/GE.11.4_inscribed-angles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Gelfand-Trig Ch. 2 §12",
+       "title": "Another approach to the sine ratio",
+       "pdfPage": 64
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 12 L. 4",
+       "title": "Inscribed Angles",
+       "pdfPage": 526
+      }
+     ]
+    },
+    {
+     "id": "GE.11.5",
+     "title": "Secant and Tangent Angles",
+     "summary": "Angles formed by chords, secants and tangents meeting inside a circle (half the sum of the arcs) or outside it (half the difference).",
+     "prereqs": [
+      "GE.11.4",
+      "GE.11.2"
+     ],
+     "aliases": [
+      "Secant Angles",
+      "angles formed by secants and tangents"
+     ],
+     "file": "geometry/11-circles/GE.11.5_secant-and-tangent-angles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 12 L. 5",
+       "title": "Secant Angles",
+       "pdfPage": 532
+      }
+     ]
+    },
+    {
+     "id": "GE.11.6",
+     "title": "Segment Lengths in Circles",
+     "summary": "Intersecting chords theorem; secant–secant and secant–tangent segment products (power of a point); solve for segment lengths.",
+     "prereqs": [
+      "GE.11.5",
+      "GE.9.3"
+     ],
+     "aliases": [
+      "Tangent Segments and Intersecting Chords",
+      "intersecting chords theorem",
+      "power of a point",
+      "secant segments"
+     ],
+     "file": "geometry/11-circles/GE.11.6_segment-lengths-in-circles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 12 L. 6",
+       "title": "Tangent Segments and Intersecting Chords",
+       "pdfPage": 538
+      }
+     ]
+    },
+    {
+     "id": "GE.11.7",
+     "title": "Equations of Circles",
+     "summary": "(x − h)² + (y − k)² = r² from the distance formula; write an equation from center and radius; find center and radius, completing the square when needed.",
+     "prereqs": [
+      "GE.1.4",
+      "GE.11.1",
+      "A1.12.4"
+     ],
+     "aliases": [
+      "equation of a circle",
+      "standard form of a circle"
+     ],
+     "file": "geometry/11-circles/GE.11.7_equations-of-circles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Blakely-ACA §12.3",
+       "title": "The Circle",
+       "pdfPage": 599
+      },
+      {
+       "cite": "Blitzer-PC §1.9",
+       "title": "Distance and Midpoint Formulas; Circles",
+       "pdfPage": 298
+      },
+      {
+       "cite": "Dolciani-AT2 §9-2",
+       "title": "Circles",
+       "pdfPage": 425
+      },
+      {
+       "cite": "Foerster-AT §9-2",
+       "title": "Circles",
+       "pdfPage": 480
+      },
+      {
+       "cite": "Larson-PWL §9.1",
+       "title": "Circles and Parabolas",
+       "pdfPage": 149
+      },
+      {
+       "cite": "Larson-PWL §C.2",
+       "title": "Graphs of Equations",
+       "pdfPage": 191
+      },
+      {
+       "cite": "Stewart-PC §1.9",
+       "title": "The Coordinate Plane; Graphs of Equations; Circles",
+       "pdfPage": 123
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Concurrence Theorems",
+   "note": "Jacobs-Geo Ch. 13",
+   "folder": "geometry/12-concurrence-theorems",
+   "topics": [
+    {
+     "id": "GE.12.1",
+     "title": "Perpendicular Bisectors and the Circumcenter",
+     "summary": "The perpendicular bisectors of a triangle's sides meet at the circumcenter, center of the circumscribed circle; construct it; where it lies in acute, right and obtuse triangles.",
+     "prereqs": [
+      "GE.5.1",
+      "GE.11.1"
+     ],
+     "aliases": [
+      "Triangles and Circles",
+      "circumcenter",
+      "circumscribed circle",
+      "circumcircle"
+     ],
+     "file": "geometry/12-concurrence-theorems/GE.12.1_perpendicular-bisectors-and-the-circumcenter.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Gelfand-Trig Ch. 3 §6",
+       "title": "The circumradius",
+       "pdfPage": 81
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 13 L. 1",
+       "title": "Triangles and Circles",
+       "pdfPage": 552
+      }
+     ]
+    },
+    {
+     "id": "GE.12.2",
+     "title": "Cyclic Quadrilaterals",
+     "summary": "A quadrilateral is cyclic iff its opposite angles are supplementary; find angles of inscribed quadrilaterals.",
+     "prereqs": [
+      "GE.12.1",
+      "GE.11.4"
+     ],
+     "aliases": [
+      "Cyclic Quadrilaterals",
+      "inscribed quadrilateral"
+     ],
+     "file": "geometry/12-concurrence-theorems/GE.12.2_cyclic-quadrilaterals.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 13 L. 2",
+       "title": "Cyclic Quadrilaterals",
+       "pdfPage": 558
+      }
+     ]
+    },
+    {
+     "id": "GE.12.3",
+     "title": "Angle Bisectors and the Incenter",
+     "summary": "Points on an angle bisector are equidistant from its sides; a triangle's angle bisectors meet at the incenter, center of the inscribed circle; construct the incircle.",
+     "prereqs": [
+      "GE.5.5",
+      "GE.11.2"
+     ],
+     "aliases": [
+      "Incircles",
+      "incenter",
+      "inscribed circle",
+      "Angle Bisector Theorem"
+     ],
+     "file": "geometry/12-concurrence-theorems/GE.12.3_angle-bisectors-and-the-incenter.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 13 L. 3",
+       "title": "Incircles",
+       "pdfPage": 564
+      }
+     ]
+    },
+    {
+     "id": "GE.12.4",
+     "title": "Medians, Altitudes, Centroid, and Orthocenter",
+     "summary": "A triangle's medians meet at the centroid, which divides each median 2 : 1; the altitudes meet at the orthocenter; locate both, including with coordinates.",
+     "prereqs": [
+      "GE.6.6",
+      "GE.12.1"
+     ],
+     "aliases": [
+      "The Centroid of a Triangle",
+      "centroid",
+      "orthocenter",
+      "medians and altitudes"
+     ],
+     "file": "geometry/12-concurrence-theorems/GE.12.4_medians-altitudes-centroid-and-orthocenter.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 13 L. 4",
+       "title": "The Centroid of a Triangle",
+       "pdfPage": 570
+      }
+     ]
+    },
+    {
+     "id": "GE.12.5",
+     "title": "Ceva's Theorem",
+     "summary": "Ceva's theorem: cevians from the three vertices are concurrent iff the product of the side ratios is 1; use it to prove concurrence.",
+     "prereqs": [
+      "GE.12.4",
+      "GE.9.2"
+     ],
+     "aliases": [
+      "Ceva's Theorem",
+      "cevians"
+     ],
+     "file": "geometry/12-concurrence-theorems/GE.12.5_ceva-s-theorem.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 13 L. 5",
+       "title": "Ceva's Theorem",
+       "pdfPage": 576
+      },
+      {
+       "cite": "Kiselev-II Ch. 4 Sec. 2",
+       "title": "Applications of Vectors to Geometry",
+       "pdfPage": 122
+      }
+     ]
+    },
+    {
+     "id": "GE.12.6",
+     "title": "The Euler Line and Napoleon's Theorem",
+     "summary": "The circumcenter, centroid and orthocenter are collinear (Euler line); Napoleon's theorem on equilateral triangles built on the sides of any triangle.",
+     "prereqs": [
+      "GE.12.4"
+     ],
+     "aliases": [
+      "Napoleon's Discovery and Other Surprises",
+      "Euler line",
+      "Napoleon triangle"
+     ],
+     "file": "geometry/12-concurrence-theorems/GE.12.6_the-euler-line-and-napoleon-s-theorem.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 13 L. 6",
+       "title": "Napoleon's Discovery and Other Surprises",
+       "pdfPage": 583
+      },
+      {
+       "cite": "Kiselev-II Ch. 4 Sec. 2",
+       "title": "Applications of Vectors to Geometry",
+       "pdfPage": 122
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Regular Polygons and Circle Measurement",
+   "note": "Jacobs-Geo Ch. 14",
+   "folder": "geometry/13-regular-polygons-and-circle-measurement",
+   "topics": [
+    {
+     "id": "GE.13.1",
+     "title": "Regular Polygons",
+     "summary": "Every regular polygon is cyclic; center, radius, apothem and central angle; inscribed and circumscribed polygons; construct an inscribed square, hexagon and equilateral triangle.",
+     "prereqs": [
+      "GE.6.1",
+      "GE.12.1"
+     ],
+     "aliases": [
+      "Regular Polygons",
+      "apothem",
+      "inscribed regular polygon"
+     ],
+     "file": "geometry/13-regular-polygons-and-circle-measurement/GE.13.1_regular-polygons.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 14 L. 1",
+       "title": "Regular Polygons",
+       "pdfPage": 594
+      }
+     ]
+    },
+    {
+     "id": "GE.13.2",
+     "title": "Perimeter and Area of Regular Polygons",
+     "summary": "Find side, apothem and perimeter with special right triangles or trig ratios; area A = ½ap (half the apothem times the perimeter).",
+     "prereqs": [
+      "GE.13.1",
+      "GE.10.5",
+      "GE.8.2"
+     ],
+     "aliases": [
+      "The Perimeter of a Regular Polygon",
+      "The Area of a Regular Polygon"
+     ],
+     "file": "geometry/13-regular-polygons-and-circle-measurement/GE.13.2_perimeter-and-area-of-regular-polygons.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 14 L. 2",
+       "title": "The Perimeter of a Regular Polygon",
+       "pdfPage": 601
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 14 L. 3",
+       "title": "The Area of a Regular Polygon",
+       "pdfPage": 607
+      }
+     ]
+    },
+    {
+     "id": "GE.13.3",
+     "title": "Circumference and Arc Length",
+     "summary": "π as the limit of polygon perimeters; C = 2πr = πd; arc length as a fraction of the circumference; the radian as arc length ÷ radius. Radian conversions are Precalculus.",
+     "prereqs": [
+      "GE.13.2",
+      "GE.11.3"
+     ],
+     "aliases": [
+      "From Polygons to Pi",
+      "circumference",
+      "arc length",
+      "radian"
+     ],
+     "file": "geometry/13-regular-polygons-and-circle-measurement/GE.13.3_circumference-and-arc-length.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 14 L. 4",
+       "title": "From Polygons to Pi",
+       "pdfPage": 613
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 14 L. 6",
+       "title": "Sectors and Arcs",
+       "pdfPage": 627
+      }
+     ]
+    },
+    {
+     "id": "GE.13.4",
+     "title": "Areas of Circles and Sectors",
+     "summary": "A = πr²; area of a sector as a fraction of the circle; area of a segment of a circle; shaded regions and annuli.",
+     "prereqs": [
+      "GE.13.3"
+     ],
+     "aliases": [
+      "The Area of a Circle",
+      "Sectors and Arcs",
+      "sector area",
+      "segment of a circle"
+     ],
+     "file": "geometry/13-regular-polygons-and-circle-measurement/GE.13.4_areas-of-circles-and-sectors.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S19 Circles"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 14 L. 5",
+       "title": "The Area of a Circle",
+       "pdfPage": 620
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 14 L. 6",
+       "title": "Sectors and Arcs",
+       "pdfPage": 627
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Lines and Planes in Space",
+   "note": "Kiselev-II Ch. 1, Jacobs-Geo Ch. 15 L. 1",
+   "folder": "geometry/14-lines-and-planes-in-space",
+   "topics": [
+    {
+     "id": "GE.14.1",
+     "title": "Lines and Planes in Space",
+     "summary": "Ways to determine a plane; two planes meet in a line; skew lines; a line parallel to a plane; parallel planes and their properties.",
+     "prereqs": [
+      "GE.1.1",
+      "GE.5.3"
+     ],
+     "aliases": [
+      "Lines and Planes in Space",
+      "Drawing a Plane",
+      "Parallel Lines and Planes",
+      "skew lines",
+      "parallel planes"
+     ],
+     "file": "geometry/14-lines-and-planes-in-space/GE.14.1_lines-and-planes-in-space.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 1",
+       "title": "Lines and Planes in Space",
+       "pdfPage": 640
+      },
+      {
+       "cite": "Kiselev-II Ch. 1 Sec. 1",
+       "title": "Drawing a Plane",
+       "pdfPage": 6
+      },
+      {
+       "cite": "Kiselev-II Ch. 1 Sec. 2",
+       "title": "Parallel Lines and Planes",
+       "pdfPage": 8
+      }
+     ]
+    },
+    {
+     "id": "GE.14.2",
+     "title": "Lines Perpendicular to Planes",
+     "summary": "A line perpendicular to two intersecting lines of a plane is perpendicular to the plane; distance from a point to a plane; the perpendicular compared with slants.",
+     "prereqs": [
+      "GE.14.1",
+      "GE.5.1"
+     ],
+     "aliases": [
+      "Perpendiculars and Slants",
+      "line perpendicular to a plane",
+      "distance from a point to a plane"
+     ],
+     "file": "geometry/14-lines-and-planes-in-space/GE.14.2_lines-perpendicular-to-planes.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Kiselev-II Ch. 1 Sec. 3",
+       "title": "Perpendiculars and Slants",
+       "pdfPage": 14
+      }
+     ]
+    },
+    {
+     "id": "GE.14.3",
+     "title": "The Theorem of the Three Perpendiculars",
+     "summary": "Orthogonal projection onto a plane; the theorem of the three perpendiculars and its converse; the angle between a line and a plane.",
+     "prereqs": [
+      "GE.14.2"
+     ],
+     "aliases": [
+      "three perpendiculars theorem",
+      "orthogonal projection",
+      "angle between a line and a plane"
+     ],
+     "file": "geometry/14-lines-and-planes-in-space/GE.14.3_the-theorem-of-the-three-perpendiculars.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Kiselev-II Ch. 1 Sec. 3",
+       "title": "Perpendiculars and Slants",
+       "pdfPage": 14
+      },
+      {
+       "cite": "Kiselev-II Ch. 1 Sec. 4",
+       "title": "Dihedral and Some Other Angles",
+       "pdfPage": 21
+      }
+     ]
+    },
+    {
+     "id": "GE.14.4",
+     "title": "Dihedral Angles and Perpendicular Planes",
+     "summary": "Dihedral angles and their linear angles; congruent dihedral angles; perpendicular planes and the test for them; the angle between skew lines.",
+     "prereqs": [
+      "GE.14.3"
+     ],
+     "aliases": [
+      "Dihedral and Some Other Angles",
+      "dihedral angle",
+      "perpendicular planes",
+      "angle between skew lines"
+     ],
+     "file": "geometry/14-lines-and-planes-in-space/GE.14.4_dihedral-angles-and-perpendicular-planes.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Kiselev-II Ch. 1 Sec. 4",
+       "title": "Dihedral and Some Other Angles",
+       "pdfPage": 21
+      }
+     ]
+    },
+    {
+     "id": "GE.14.5",
+     "title": "Polyhedral Angles",
+     "summary": "Trihedral and polyhedral angles; each plane angle of a trihedral angle is less than the sum of the other two; plane angles of a convex polyhedral angle total less than 360°.",
+     "prereqs": [
+      "GE.14.4",
+      "GE.4.3"
+     ],
+     "aliases": [
+      "Polyhedral Angles",
+      "trihedral angle"
+     ],
+     "file": "geometry/14-lines-and-planes-in-space/GE.14.5_polyhedral-angles.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Kiselev-II Ch. 1 Sec. 5",
+       "title": "Polyhedral Angles",
+       "pdfPage": 28
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Geometric Solids",
+   "note": "Jacobs-Geo Ch. 15 L. 2–9, Kiselev-II Ch. 2–3",
+   "folder": "geometry/15-geometric-solids",
+   "topics": [
+    {
+     "id": "GE.15.1",
+     "title": "Solids, Nets, and Cross Sections",
+     "summary": "Classify prisms, pyramids, cylinders, cones and spheres; nets; Euler's formula V − E + F = 2; cross sections of solids; solids of revolution.",
+     "prereqs": [
+      "GE.1.7",
+      "GE.14.1"
+     ],
+     "aliases": [
+      "nets",
+      "Euler's formula",
+      "Euler characteristic",
+      "cross section",
+      "solid of revolution"
+     ],
+     "file": "geometry/15-geometric-solids/GE.15.1_solids-nets-and-cross-sections.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 2",
+       "title": "Rectangular Solids",
+       "pdfPage": 650
+      },
+      {
+       "cite": "Kiselev-II Ch. 2 Sec. 1",
+       "title": "Parallelepipeds and Pyramids",
+       "pdfPage": 34
+      },
+      {
+       "cite": "Kiselev-II Ch. 3 Sec. 1",
+       "title": "Cylinders and Cones",
+       "pdfPage": 80
+      }
+     ]
+    },
+    {
+     "id": "GE.15.2",
+     "title": "Prisms and Their Surface Area",
+     "summary": "Right and oblique prisms, parallelepipeds; rectangular solids and the diagonal √(l² + w² + h²); lateral and total surface area of prisms.",
+     "prereqs": [
+      "GE.15.1",
+      "GE.8.3",
+      "GE.8.4"
+     ],
+     "aliases": [
+      "Rectangular Solids",
+      "Prisms",
+      "lateral area",
+      "parallelepiped",
+      "space diagonal"
+     ],
+     "file": "geometry/15-geometric-solids/GE.15.2_prisms-and-their-surface-area.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 2",
+       "title": "Rectangular Solids",
+       "pdfPage": 650
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 3",
+       "title": "Prisms",
+       "pdfPage": 656
+      },
+      {
+       "cite": "Kiselev-II Ch. 2 Sec. 1",
+       "title": "Parallelepipeds and Pyramids",
+       "pdfPage": 34
+      }
+     ]
+    },
+    {
+     "id": "GE.15.3",
+     "title": "Volumes of Prisms and Cavalieri's Principle",
+     "summary": "Volume postulates; V = lwh and V = Bh for prisms; Cavalieri's principle for oblique prisms; cubic units and composite solids.",
+     "prereqs": [
+      "GE.15.2"
+     ],
+     "aliases": [
+      "The Volume of a Prism",
+      "Cavalieri's principle",
+      "Volumes of Prisms and Pyramids"
+     ],
+     "file": "geometry/15-geometric-solids/GE.15.3_volumes-of-prisms-and-cavalieri-s-principle.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 4",
+       "title": "The Volume of a Prism",
+       "pdfPage": 662
+      },
+      {
+       "cite": "Kiselev-II Ch. 2 Sec. 2",
+       "title": "Volumes of Prisms and Pyramids",
+       "pdfPage": 44
+      }
+     ]
+    },
+    {
+     "id": "GE.15.4",
+     "title": "Pyramids: Surface Area and Volume",
+     "summary": "Regular pyramids, slant height, lateral and total surface area; V = ⅓Bh; parallel cross sections of a pyramid; frustum of a pyramid.",
+     "prereqs": [
+      "GE.15.3",
+      "GE.8.4"
+     ],
+     "aliases": [
+      "Pyramids",
+      "Parallelepipeds and Pyramids",
+      "slant height",
+      "frustum"
+     ],
+     "file": "geometry/15-geometric-solids/GE.15.4_pyramids-surface-area-and-volume.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 5",
+       "title": "Pyramids",
+       "pdfPage": 669
+      },
+      {
+       "cite": "Kiselev-II Ch. 2 Sec. 1",
+       "title": "Parallelepipeds and Pyramids",
+       "pdfPage": 34
+      },
+      {
+       "cite": "Kiselev-II Ch. 2 Sec. 2",
+       "title": "Volumes of Prisms and Pyramids",
+       "pdfPage": 44
+      }
+     ]
+    },
+    {
+     "id": "GE.15.5",
+     "title": "Cylinders: Surface Area and Volume",
+     "summary": "Right and oblique cylinders; net of a cylinder; lateral area 2πrh and total surface area; V = πr²h.",
+     "prereqs": [
+      "GE.15.3",
+      "GE.13.4"
+     ],
+     "aliases": [
+      "Cylinders and Cones",
+      "cylinder volume",
+      "lateral area of a cylinder"
+     ],
+     "file": "geometry/15-geometric-solids/GE.15.5_cylinders-surface-area-and-volume.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 6",
+       "title": "Cylinders and Cones",
+       "pdfPage": 676
+      },
+      {
+       "cite": "Kiselev-II Ch. 3 Sec. 1",
+       "title": "Cylinders and Cones",
+       "pdfPage": 80
+      }
+     ]
+    },
+    {
+     "id": "GE.15.6",
+     "title": "Cones: Surface Area and Volume",
+     "summary": "Right circular cones and slant height; lateral area πrℓ and total surface area; V = ⅓πr²h; frustum of a cone.",
+     "prereqs": [
+      "GE.15.5",
+      "GE.15.4"
+     ],
+     "aliases": [
+      "Cylinders and Cones",
+      "cone volume",
+      "conical frustum"
+     ],
+     "file": "geometry/15-geometric-solids/GE.15.6_cones-surface-area-and-volume.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 6",
+       "title": "Cylinders and Cones",
+       "pdfPage": 676
+      },
+      {
+       "cite": "Kiselev-II Ch. 3 Sec. 1",
+       "title": "Cylinders and Cones",
+       "pdfPage": 80
+      }
+     ]
+    },
+    {
+     "id": "GE.15.7",
+     "title": "Spheres: Surface Area and Volume",
+     "summary": "Spheres and balls, great circles, cross sections, tangent planes; S = 4πr², V = (4/3)πr³; hemispheres and composite solids.",
+     "prereqs": [
+      "GE.15.6"
+     ],
+     "aliases": [
+      "Spheres",
+      "The Ball",
+      "great circle",
+      "hemisphere"
+     ],
+     "file": "geometry/15-geometric-solids/GE.15.7_spheres-surface-area-and-volume.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 7",
+       "title": "Spheres",
+       "pdfPage": 684
+      },
+      {
+       "cite": "Kiselev-II Ch. 3 Sec. 2",
+       "title": "The Ball",
+       "pdfPage": 93
+      }
+     ]
+    },
+    {
+     "id": "GE.15.8",
+     "title": "Spherical Zones, Segments, and Sectors",
+     "summary": "Area of a spherical zone (2πrh); volumes of spherical segments and sectors; deriving the volume of the ball from sectors.",
+     "prereqs": [
+      "GE.15.7"
+     ],
+     "aliases": [
+      "spherical zone",
+      "spherical segment",
+      "spherical sector"
+     ],
+     "file": "geometry/15-geometric-solids/GE.15.8_spherical-zones-segments-and-sectors.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Kiselev-II Ch. 3 Sec. 2",
+       "title": "The Ball",
+       "pdfPage": 93
+      }
+     ]
+    },
+    {
+     "id": "GE.15.9",
+     "title": "Similar Solids",
+     "summary": "Similar solids with scale factor k have surface areas in ratio k² and volumes in ratio k³; effect of changing one or all dimensions on surface area and volume.",
+     "prereqs": [
+      "GE.9.6",
+      "GE.15.7"
+     ],
+     "aliases": [
+      "Similar Solids",
+      "Similarity of Polyhedra",
+      "changing dimensions"
+     ],
+     "file": "geometry/15-geometric-solids/GE.15.9_similar-solids.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [
+      "SAT Math (digital SAT) S16 Area and volume"
+     ],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 8",
+       "title": "Similar Solids",
+       "pdfPage": 692
+      },
+      {
+       "cite": "Kiselev-II Ch. 2 Sec. 3",
+       "title": "Similarity of Polyhedra",
+       "pdfPage": 56
+      }
+     ]
+    },
+    {
+     "id": "GE.15.10",
+     "title": "Regular Polyhedra and Symmetry in Space",
+     "summary": "The five regular (Platonic) solids and why there are only five; central, plane and axial symmetry of space figures; the symmetries of the cube.",
+     "prereqs": [
+      "GE.14.5",
+      "GE.15.1",
+      "GE.7.5"
+     ],
+     "aliases": [
+      "The Regular Polyhedra",
+      "Platonic solids",
+      "Symmetries of Space Figures",
+      "plane of symmetry"
+     ],
+     "file": "geometry/15-geometric-solids/GE.15.10_regular-polyhedra-and-symmetry-in-space.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 15 L. 9",
+       "title": "The Regular Polyhedra",
+       "pdfPage": 699
+      },
+      {
+       "cite": "Kiselev-II Ch. 2 Sec. 4",
+       "title": "Symmetries of Space Figures",
+       "pdfPage": 64
+      },
+      {
+       "cite": "Kiselev-II Ch. 2 Sec. 5",
+       "title": "Regular Polyhedra",
+       "pdfPage": 71
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Non-Euclidean Geometries",
+   "note": "Jacobs-Geo Ch. 16, Kiselev-II Ch. 4 Sec. 3–4",
+   "folder": "geometry/16-non-euclidean-geometries",
+   "topics": [
+    {
+     "id": "GE.16.1",
+     "title": "Geometry on a Sphere",
+     "summary": "Great circles as the 'lines' of a sphere; no parallel lines; spherical triangles have angle sums greater than 180°; distance along a great circle.",
+     "prereqs": [
+      "GE.15.7",
+      "GE.5.4"
+     ],
+     "aliases": [
+      "Geometry on a Sphere",
+      "spherical geometry"
+     ],
+     "file": "geometry/16-non-euclidean-geometries/GE.16.1_geometry-on-a-sphere.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 16 L. 1",
+       "title": "Geometry on a Sphere",
+       "pdfPage": 712
+      },
+      {
+       "cite": "Kiselev-II Ch. 4 Sec. 4",
+       "title": "Introduction to Non-Euclidean Geometry",
+       "pdfPage": 146
+      }
+     ]
+    },
+    {
+     "id": "GE.16.2",
+     "title": "The Geometries of Lobachevsky and Riemann",
+     "summary": "Saccheri's quadrilateral and the attempts to prove the Parallel Postulate; hyperbolic and elliptic geometries; triangle angle sums less than or more than 180°.",
+     "prereqs": [
+      "GE.16.1",
+      "GE.2.5",
+      "GE.5.3"
+     ],
+     "aliases": [
+      "The Saccheri Quadrilateral",
+      "The Triangle Angle Sum Theorem Revisited",
+      "hyperbolic geometry",
+      "elliptic geometry",
+      "Introduction to Non-Euclidean Geometry"
+     ],
+     "file": "geometry/16-non-euclidean-geometries/GE.16.2_the-geometries-of-lobachevsky-and-riemann.txt",
+     "owner": "geometry",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Jacobs-Geo Ch. 16 L. 2",
+       "title": "The Saccheri Quadrilateral",
+       "pdfPage": 718
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 16 L. 3",
+       "title": "The Geometries of Lobachevsky and Riemann",
+       "pdfPage": 724
+      },
+      {
+       "cite": "Jacobs-Geo Ch. 16 L. 4",
+       "title": "The Triangle Angle Sum Theorem Revisited",
+       "pdfPage": 729
+      },
+      {
+       "cite": "Kiselev-II Ch. 4 Sec. 3",
+       "title": "Foundations of Geometry",
+       "pdfPage": 133
+      },
+      {
+       "cite": "Kiselev-II Ch. 4 Sec. 4",
+       "title": "Introduction to Non-Euclidean Geometry",
+       "pdfPage": 146
+      },
+      {
+       "cite": "Kiselev-II Ch. 4 Sec. 5",
+       "title": "Isometries",
+       "pdfPage": 159
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

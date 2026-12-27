@@ -1,0 +1,118 @@
+GE.15.9 — Similar Solids
+Geometry · Unit 15: Geometric Solids · Jacobs-Geo Ch. 15 L. 8 · Kiselev-II Ch. 2 Sec. 3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.15.9, map: geometry, unit: 15, title: Similar Solids, sources: Jacobs-Geo Ch. 15 L. 8 (pp. 670–673) Theorems 85 and 86; Kiselev-II Ch. 2 Sec. 3 §69–70 and §77–78 (pp. 51–58); Kiselev-II Ch. 3 Sec. 1 §102–103 (pp. 84–85), standards: SAT S16 Area and volume; TEKS G.10B, prereqs: GE.9.6; GE.15.7, next: GE.15.10, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Two solids are **similar** if they have the same shape: every distance between two points of one is the same multiple of the distance between the corresponding points of the other (Jacobs-Geo). That multiple is the **scale factor** $k$ (Jacobs-Geo calls the ratio $r$). Matching parts are **corresponding** (Kiselev-II: *homologous*) parts. For polyhedra, similar means corresponding faces are similar and corresponding angles at the vertices are congruent (Kiselev-II §69); a solid enlarged or shrunk from a point by a factor $k$ — a **dilation** (Kiselev-II: *homothety*) — is similar to the original (§70).
+
+Some families are always similar: all cubes, all spheres, all regular tetrahedra. Two cylinders (or two cones) are similar exactly when $\dfrac{r_1}{r_2} = \dfrac{h_1}{h_2}$ (Kiselev-II §102). A **non-proportional change** stretches some dimensions but not others, and the result is not similar to the original.
+[/box]
+
+[box: Key idea]
+Take two similar rectangular solids with scale factor $k$, so $l_1 = kl_2$, $w_1 = kw_2$, $h_1 = kh_2$. Every term of the surface area picks up a factor $k \cdot k$, and the volume picks up $k \cdot k \cdot k$:
+$$\frac{A_1}{A_2} = \frac{2(l_1w_1 + w_1h_1 + l_1h_1)}{2(l_2w_2 + w_2h_2 + l_2h_2)} = k^2 \qquad \frac{V_1}{V_2} = \frac{l_1w_1h_1}{l_2w_2h_2} = k^3$$
+
+The same is true for any two similar solids (Kiselev-II §77–78 for polyhedra; §103 for cylinders and cones):
+
+Jacobs-Geo **Theorem 85**: *If the ratio of a pair of corresponding dimensions of two similar solids is $r$, then the ratio of their surface areas is $r^2$.*
+
+Jacobs-Geo **Theorem 86**: *If the ratio of a pair of corresponding dimensions of two similar solids is $r$, then the ratio of their volumes is $r^3$.*
+
+(1) **Find $k$** from any pair of corresponding lengths — or undo the other ratios: $k = \sqrt{\text{area ratio}}$, $k = \sqrt[3]{\text{volume ratio}}$.
+(2) **Scale:** lengths by $k$, areas by $k^2$, volumes (and weights of the same material) by $k^3$.
+(3) **Non-proportional changes:** work each formula out again. Changing one dimension of a box by a factor $m$ multiplies its volume by $m$; changing the radius of a cylinder or cone by $m$ multiplies its volume by $m^2$, because $r$ is squared.
+[/box]
+
+[solid]
+size: 1.1in
+pyramid base square 6 height 4
+label height 4
+[/solid]
+
+[solid]
+size: 1.65in
+pyramid base square 9 height 6
+label height 6
+[/solid]
+
+Two similar square pyramids drawn to the same scale, with $k = \tfrac{6}{4} = \tfrac{3}{2}$: the larger has $\left(\tfrac{3}{2}\right)^2 = 2.25$ times the surface area and $\left(\tfrac{3}{2}\right)^3 = 3.375$ times the volume.
+
+[box gold: Lengths $k$, areas $k^2$, volumes $k^3$]
+Doubling every dimension does not double the volume — it multiplies it by $2^3 = 8$, and the surface area by $2^2 = 4$.
+[/box]
+
+[box gray: Connections]
+Builds on GE.9.6 Perimeters and Areas of Similar Figures (perimeters $k$, areas $k^2$) and the volume formulas of GE.15.3–GE.15.7.
+Leads to GE.15.10 Regular Polyhedra (every two regular polyhedra of the same type are similar) and to GE.16.2, where similar triangles that are not congruent cannot exist in Lobachevsky's geometry.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (from the scale factor).** Two similar square pyramids have heights 4 cm and 6 cm (pictured above). The smaller has volume 48 cm³, and the larger has surface area 216 cm². Find the volume of the larger and the surface area of the smaller.
+- **Scale factor (larger to smaller):** $k = \tfrac{6}{4} = \tfrac{3}{2}$.
+- **Volume (Theorem 86):** $V = 48 \cdot \left(\tfrac{3}{2}\right)^3 = 48 \cdot \tfrac{27}{8} = 162$ cm³.
+- **Surface area (Theorem 85):** going from larger to smaller divides by $k^2$: $216 \div \tfrac{9}{4} = 96$ cm².
+- **Check:** the pictured pyramids have base edges 6 and 9 and slant heights 5 and 7.5. Smaller: $V = \tfrac{1}{3}(36)(4) = 48$ and $A = 36 + \tfrac{1}{2}(24)(5) = 96$ ✓. Larger: $V = \tfrac{1}{3}(81)(6) = 162$ and $A = 81 + \tfrac{1}{2}(36)(7.5) = 216$ ✓.
+
+**Example B (from a volume ratio).** Two similar cylinders have volumes $54\pi$ m³ and $250\pi$ m³. The smaller has radius 3 m. Find the radius of the larger and the ratio of their surface areas.
+- **Volume ratio:** $\dfrac{250\pi}{54\pi} = \dfrac{125}{27}$, so $k = \sqrt[3]{\tfrac{125}{27}} = \tfrac{5}{3}$.
+- **Radius:** $3 \cdot \tfrac{5}{3} = 5$ m.
+- **Surface areas:** $k^2 = \tfrac{25}{9}$, so the ratio is $25 : 9$.
+- **Check:** the smaller cylinder has $\pi(3)^2h = 54\pi$, so $h = 6$; the larger has $h = 10$ and $\pi(5)^2(10) = 250\pi$ ✓.
+
+**Example C (spheres).** A spherical balloon is inflated until its radius triples. By what factors do its surface area and volume grow?
+- **All spheres are similar**, with $k = 3$.
+- **Area:** $3^2 = 9$ times; **volume:** $3^3 = 27$ times.
+- **Check:** $\dfrac{4\pi(3r)^2}{4\pi r^2} = 9$ and $\dfrac{\tfrac{4}{3}\pi(3r)^3}{\tfrac{4}{3}\pi r^3} = 27$ ✓.
+
+**Example D (a non-proportional change).** A box is 4 in by 3 in by 2 in. Find its volume and surface area, then (i) double only its length and (ii) double every dimension.
+
+[solid]
+size: 0.9in
+box length 4 width 3 height 2
+[/solid]
+
+[solid]
+size: 1.8in
+box length 8 width 3 height 2
+[/solid]
+
+- **Original:** $V = 4 \cdot 3 \cdot 2 = 24$ in³; $A = 2(12 + 8 + 6) = 52$ in².
+- **(i) 8 by 3 by 2:** $V = 48$ in³ (doubled), but $A = 2(24 + 16 + 6) = 92$ in², which is not double 52. The new box is not similar to the old one.
+- **(ii) 8 by 6 by 4:** similar with $k = 2$: $V = 24 \cdot 8 = 192$ in³ and $A = 52 \cdot 4 = 208$ in².
+- **Check (ii) directly:** $8 \cdot 6 \cdot 4 = 192$ ✓ and $2(48 + 24 + 32) = 208$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Scaling areas or volumes by $k$.** Only lengths scale by $k$. Areas scale by $k^2$ and volumes by $k^3$.
+- **Using the volume ratio as the scale factor.** If the volumes are in ratio 8 : 27, then $k = \sqrt[3]{8/27} = \tfrac{2}{3}$, not $\tfrac{8}{27}$.
+- **Calling solids similar because one pair of lengths matches a ratio.** A cylinder of radius 2 and height 5 is not similar to one of radius 4 and height 6: $\tfrac{4}{2} \ne \tfrac{6}{5}$.
+- **Using $k^3$ after a non-proportional change.** Tripling only the height of a cylinder triples its volume; tripling only its radius multiplies it by 9.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers.
+(a) Two similar prisms have corresponding edges of 4 cm and 10 cm. Find the ratio of their surface areas and the ratio of their volumes (smaller to larger).
+(b) Two similar cones have heights 8 in and 12 in. The smaller has volume $96\pi$ in³. Find the volume of the larger.
+(c) Two similar solids have surface areas 50 m² and 72 m². The smaller has volume 250 m³. Find the scale factor and the volume of the larger.
+(d) Two similar pyramids have volumes 16 ft³ and 54 ft³. The smaller is 10 ft tall. How tall is the larger, and what is the ratio of their surface areas?
+(e) The volumes of two balls are in the ratio $1 : 8$. Find the ratio of their radii and of their surface areas.
+(f) A cylinder has radius 3 and height 10. By what factor does its volume change if (i) only its height is tripled, (ii) only its radius is tripled, (iii) both are tripled? Which of the new cylinders are similar to the original?
+(g) A box is 6 by 4 by 3. Each dimension is halved. Find the new volume and surface area, both directly and with the scale factor.
+(h) A 1 : 12 scale model of a solid bronze statue needs 30 mL of paint and has a mass of 2 kg. How much paint does the statue need (in liters), and what is its mass?
+
+Answer Key
+
+4. (a) $k = \tfrac{4}{10} = \tfrac{2}{5}$: surface areas $\tfrac{4}{25}$, i.e. $4 : 25$; volumes $\tfrac{8}{125}$, i.e. $8 : 125$.
+  (b) $k = \tfrac{12}{8} = \tfrac{3}{2}$, so $V = 96\pi \cdot \tfrac{27}{8} = 324\pi$ in³.
+  (c) $k^2 = \tfrac{72}{50} = \tfrac{36}{25}$, so $k = \tfrac{6}{5}$. **Answer:** $V = 250 \cdot \left(\tfrac{6}{5}\right)^3 = 250 \cdot \tfrac{216}{125} = 432$ m³.
+  (d) $k^3 = \tfrac{54}{16} = \tfrac{27}{8}$, so $k = \tfrac{3}{2}$: height $10 \cdot \tfrac{3}{2} = 15$ ft; surface areas $\tfrac{9}{4}$, i.e. $4 : 9$ (smaller to larger).
+  (e) $k^3 = \tfrac{1}{8}$, so $k = \tfrac{1}{2}$: radii $1 : 2$; surface areas $1 : 4$.
+  (f) $V = \pi(9)(10) = 90\pi$. (i) $\pi(9)(30) = 270\pi$: factor 3. (ii) $\pi(81)(10) = 810\pi$: factor 9. (iii) $\pi(81)(30) = 2{,}430\pi$: factor 27. Only (iii) is similar to the original ($\tfrac{9}{3} = \tfrac{30}{10}$).
+  (g) Directly: $3 \cdot 2 \cdot 1.5 = 9$ and $2(6 + 3 + 4.5) = 27$. With $k = \tfrac{1}{2}$: the original has $V = 72$ and $A = 2(24 + 12 + 18) = 108$, and $72 \cdot \tfrac{1}{8} = 9$ ✓, $108 \cdot \tfrac{1}{4} = 27$ ✓.
+  (h) $k = 12$. Paint covers area: $30 \cdot 12^2 = 4{,}320$ mL $= 4.32$ L. Mass goes with volume: $2 \cdot 12^3 = 3{,}456$ kg.

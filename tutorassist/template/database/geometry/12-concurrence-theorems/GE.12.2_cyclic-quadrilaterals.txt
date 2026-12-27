@@ -1,0 +1,162 @@
+GE.12.2 — Cyclic Quadrilaterals
+Geometry · Unit 12: Concurrence Theorems · Jacobs-Geo Ch. 13 L. 2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.12.2, map: geometry, unit: 12, title: Cyclic Quadrilaterals, sources: Jacobs-Geo Ch. 13 L. 2 (pp. 536–541), standards: TEKS G.12A; TEKS G.5A, prereqs: GE.12.1; GE.11.4, next: GE.12.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A polygon is **cyclic** iff there exists a circle that contains all of its vertices; a **cyclic quadrilateral** is also called an **inscribed quadrilateral**. Two angles of quadrilateral $ABCD$ are **opposite** if they do not share a side ($\angle A$ and $\angle C$; $\angle B$ and $\angle D$); angles that share a side are **consecutive**. Two angles are **supplementary** if their sum is $180^\circ$. An **inscribed angle** has its vertex on a circle and its sides along chords; the arc inside it is its **intercepted arc**. As in Jacobs, every quadrilateral here is **convex** (each diagonal lies inside it). An **exterior angle** of a quadrilateral is formed by one side and the extension of the next side; it and the interior angle at that vertex form a linear pair.
+[/box]
+
+[box: Key idea]
+Every triangle is cyclic (Theorem 68), but not every quadrilateral is: three points fix a circle, and the fourth vertex may miss it. What decides it is the angles. When $ABCD$ is inscribed in a circle, $\angle A$ and $\angle C$ are inscribed angles whose intercepted arcs, $\widehat{DCB}$ and $\widehat{BAD}$, together make the whole $360^\circ$ circle. Each angle is half its arc (Theorem 63), so the two angles add to half of $360^\circ$.
+
+**Theorem 69.** A quadrilateral is cyclic iff a pair of its opposite angles are supplementary.
+
+**Why, forward.** $\angle A + \angle C = \tfrac{1}{2}\,m\widehat{DCB} + \tfrac{1}{2}\,m\widehat{BAD} = \tfrac{1}{2}(360^\circ) = 180^\circ$. The angles of a quadrilateral total $360^\circ$ (Theorem 24), so $\angle B + \angle D = 180^\circ$ as well.
+
+**Why, converse (indirect).** Suppose $\angle B + \angle D = 180^\circ$ but $D$ is outside the circle through $A$, $B$, $C$. Let $\overline{AD}$ meet the circle again at $E$. Then $ABCE$ is cyclic, so $\angle AEC$ is also supplementary to $\angle B$, which makes $\angle AEC = \angle D$. But $\angle AEC$ is an exterior angle of $\triangle CED$, so $\angle AEC > \angle D$ (Theorem 12) — a contradiction. A similar argument rules out $D$ inside, so $D$ is on the circle.
+
+To use the theorem:
+(1) Find the angle opposite the one you know — it is the supplement: $180^\circ$ minus the known angle.
+(2) If an angle is given by its arc, it is half the arc it intercepts (the arc *not* containing its vertex).
+(3) To test whether a quadrilateral is cyclic, add one pair of opposite angles: $180^\circ$ means cyclic, anything else means not.
+[/box]
+
+Left: cyclic $ABCD$, to scale, with the arc intercepted by $\angle A$ (blue) and by $\angle C$ (red); $85^\circ + 95^\circ = 180^\circ$. Right: the picture in the converse proof, with $D$ outside the circle through $A$, $B$, $C$, so $\angle D < \angle AEC$.
+
+[figure]
+size: 2.2in
+point O (0, 0) [hidden]
+point A from O 3 at 230
+point B from O 3 at 340
+point C from O 3 at 30
+point D from O 3 at 150
+circle O radius 3 [nocenter]
+arc O radius 3 from 340 to 510 [blue, thick]
+arc O radius 3 from 150 to 340 [red, thick]
+polygon ABCD
+angle A measure [blue]
+angle B measure
+angle C measure [red]
+angle D measure
+[/figure]
+
+[figure]
+size: 2.2in
+point O (0, 0) [hidden]
+point A from O 3 at 230
+point B from O 3 at 340
+point C from O 3 at 30
+point D (-3.551, 2.05)
+point E (-2.962, 0.473)
+circle O radius 3 [nocenter, dashed]
+polygon ABCD
+segment E C [dashed]
+angle AEC [arcs: 2]
+angle ADC
+[/figure]
+
+[box gold: Opposite, not consecutive]
+Only **opposite** angles of a cyclic quadrilateral are supplementary. Consecutive angles (like $\angle A$ and $\angle B$) add to $180^\circ$ only in special cases such as trapezoids. Before you subtract from $180^\circ$, check that the two angles do not share a side.
+[/box]
+
+[box gray: Connections]
+Builds on GE.12.1 Perpendicular Bisectors and the Circumcenter (Theorem 68: every triangle is cyclic) and GE.11.4 Inscribed Angles (Theorem 63). Leads to GE.12.3 Angle Bisectors and the Incenter and GE.13.1 Regular Polygons (Theorem 74: every regular polygon is cyclic).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (opposite angles from expressions).** $ABCD$ is inscribed in a circle, with $\angle A = (3x + 10)^\circ$, $\angle C = (2x + 20)^\circ$, $\angle B = 72^\circ$ and $\angle D = y^\circ$. Find $x$ and $y$ and every angle.
+- **Opposite pair $A$, $C$:** $(3x + 10) + (2x + 20) = 180$, so $5x + 30 = 180$ and $x = 30$. Then $\angle A = 100^\circ$ and $\angle C = 80^\circ$.
+- **Opposite pair $B$, $D$:** $y = 180 - 72 = 108$, so $\angle D = 108^\circ$.
+- **Check:** $100 + 72 + 80 + 108 = 360$ ✓ (Theorem 24), and both opposite pairs total $180^\circ$ ✓.
+
+[figure]
+size: 2.0in
+point O (0, 0) [hidden]
+point A from O 3 at 220
+point B from O 3 at 316
+point C from O 3 at 76
+point D from O 3 at 156
+circle O radius 3 [nocenter, dashed]
+polygon ABCD
+angle A $(3x+10)^\circ$
+angle B 72°
+angle C $(2x+20)^\circ$
+angle D $y^\circ$
+[/figure]
+
+**Example B (angles from arcs).** Quadrilateral $ABCD$ is inscribed in a circle with $m\widehat{AB} = 84^\circ$, $m\widehat{BC} = 106^\circ$ and $m\widehat{CD} = 70^\circ$ (arcs between consecutive vertices). Find the four angles.
+- **Last arc:** $m\widehat{DA} = 360 - 84 - 106 - 70 = 100^\circ$.
+- **Each angle is half the arc it intercepts** — the arc made of the two arcs that do not touch its vertex:
+  $$\angle A = \tfrac{1}{2}(106 + 70) = 88^\circ \qquad \angle B = \tfrac{1}{2}(70 + 100) = 85^\circ$$
+  $$\angle C = \tfrac{1}{2}(100 + 84) = 92^\circ \qquad \angle D = \tfrac{1}{2}(84 + 106) = 95^\circ$$
+- **Check:** $88 + 92 = 180$ ✓ and $85 + 95 = 180$ ✓, as Theorem 69 requires.
+
+**Example C (a proof: every isosceles trapezoid is cyclic).** $ABCD$ is an isosceles trapezoid with bases $\overline{AB} \parallel \overline{DC}$ and legs $AD = BC$. Prove that $ABCD$ is cyclic.
+- **Base angles:** the base angles of an isosceles trapezoid are equal (Theorem 35), so $\angle A = \angle B$.
+- **Between the bases:** $\overline{AB} \parallel \overline{DC}$, so $\angle A$ and $\angle D$ are supplementary interior angles on the same side of transversal $\overline{AD}$ (Theorem 19, Corollary 2): $\angle A + \angle D = 180^\circ$.
+- **Substitute:** $\angle B + \angle D = 180^\circ$. $\angle B$ and $\angle D$ are opposite, so $ABCD$ is cyclic by Theorem 69.
+- **Check with numbers:** the trapezoid below has bases $8$ and $4$ and height $3$; its base angles are $\arctan\frac{3}{2} \approx 56.3^\circ$ and its top angles $\approx 123.7^\circ$, and $56.3 + 123.7 = 180$ ✓. Its circumcircle is drawn to scale.
+
+[figure]
+size: 1.8in
+trapezoid ABCD bottom 8 top 4 height 3
+side AD [ticks: 1]
+side BC [ticks: 1]
+side AB [parallel: 1]
+side DC [parallel: 1]
+point O (4, -0.5) [hidden]
+circle O through A [dashed, nocenter]
+[/figure]
+
+**Example D (an exterior angle).** $ABCD$ is cyclic, and side $\overline{DC}$ is extended through $C$ to point $E$. If $\angle BCE = 71^\circ$, find $\angle A$.
+- **Linear pair:** $\angle BCD = 180^\circ - 71^\circ = 109^\circ$.
+- **Opposite angle:** $\angle A = 180^\circ - 109^\circ = 71^\circ$.
+- **Check:** the exterior angle at $C$ equals the interior angle at the opposite vertex $A$ — both are supplements of $\angle BCD$ (Theorem 4) ✓. This shortcut works at every vertex of a cyclic quadrilateral.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Pairing consecutive angles.** $\angle A + \angle B = 180^\circ$ is *not* the theorem. Pair $A$ with $C$ and $B$ with $D$.
+- **Using the wrong arc.** An inscribed angle is half the arc that lies *between its sides*, across the circle from its vertex. $\angle A$ in $ABCD$ is half of $\widehat{BCD}$, never of an arc that ends at $A$.
+- **Assuming every quadrilateral is cyclic.** Only triangles always are. A parallelogram that is not a rectangle, or a rhombus that is not a square, cannot be inscribed in a circle.
+- **Checking only one pair when the other pair is what's given.** If you know $\angle B$ and $\angle D$, test $\angle B + \angle D$; either opposite pair settles it, because the four angles total $360^\circ$.
+[/box]
+
+Section 4. **Practice**
+
+Each quadrilateral named in (a)–(c) is inscribed in a circle. Figures are drawn to scale.
+(a) In $ABCD$, $\angle A = 64^\circ$ and $\angle B = 117^\circ$. Find $\angle C$ and $\angle D$.
+(b) In $PQRS$, $\angle P = (5x - 8)^\circ$, $\angle R = (3x + 12)^\circ$, $\angle Q = (2y + 30)^\circ$ and $\angle S = 4y^\circ$. Find $x$, $y$ and all four angles.
+[figure]
+size: 1.9in
+point O (0, 0) [hidden]
+point P from O 3 at 210
+point Q from O 3 at 296
+point R from O 3 at 50
+point S from O 3 at 140
+circle O radius 3 [nocenter, dashed]
+polygon PQRS
+angle P $(5x-8)^\circ$
+angle Q $(2y+30)^\circ$
+angle R $(3x+12)^\circ$
+angle S $4y^\circ$
+[/figure]
+(c) In $JKLM$, $m\widehat{JK} = 96^\circ$, $m\widehat{KL} = 72^\circ$ and $m\widehat{LM} = 118^\circ$. Find all four angles of $JKLM$.
+(d) Tell whether each figure is *always*, *sometimes* or *never* cyclic: (i) a rectangle (ii) a rhombus (iii) an isosceles trapezoid (iv) a parallelogram with a $75^\circ$ angle.
+(e) The angles of quadrilateral $ABCD$, in order, are in the ratio $\angle A : \angle B : \angle C : \angle D = 3 : 4 : 6 : 5$. Find the angles and decide whether $ABCD$ is cyclic. Then do the same for the ratio $2 : 3 : 5 : 6$.
+(f) $WXYZ$ is cyclic, and side $\overline{ZY}$ is extended through $Y$ to $V$. If $\angle W = (4t + 6)^\circ$ and $\angle XYV = (6t - 20)^\circ$, find $t$ and $\angle XYZ$.
+(g) Explain why a parallelogram that can be inscribed in a circle must be a rectangle.
+
+Answer Key
+
+4. (a) Opposite angles are supplementary: $\angle C = 180 - 64 = 116^\circ$ and $\angle D = 180 - 117 = 63^\circ$. Check: $64 + 117 + 116 + 63 = 360$ ✓.
+  (b) $(5x - 8) + (3x + 12) = 180$, so $8x + 4 = 180$ and $x = 22$: $\angle P = 102^\circ$, $\angle R = 78^\circ$. $(2y + 30) + 4y = 180$, so $6y = 150$ and $y = 25$: $\angle Q = 80^\circ$, $\angle S = 100^\circ$. Check: $102 + 80 + 78 + 100 = 360$ ✓.
+  (c) $m\widehat{MJ} = 360 - 96 - 72 - 118 = 74^\circ$. $\angle J = \frac{1}{2}(72 + 118) = 95^\circ$, $\angle K = \frac{1}{2}(118 + 74) = 96^\circ$, $\angle L = \frac{1}{2}(74 + 96) = 85^\circ$, $\angle M = \frac{1}{2}(96 + 72) = 84^\circ$. Check: $95 + 85 = 96 + 84 = 180$ ✓.
+  (d) (i) **Always**: all four angles are $90^\circ$, so opposite angles total $180^\circ$. (ii) **Sometimes**: a rhombus's opposite angles are equal, so they are supplementary only when both are $90^\circ$ — a square. (iii) **Always** (Example C). (iv) **Never**: its opposite angles are $75^\circ$ and $75^\circ$, total $150^\circ$.
+  (e) $3 + 4 + 6 + 5 = 18$ parts of $360^\circ$, so one part is $20^\circ$: $\angle A = 60^\circ$, $\angle B = 80^\circ$, $\angle C = 120^\circ$, $\angle D = 100^\circ$. $\angle A + \angle C = 180^\circ$, so it **is cyclic**. For $2 : 3 : 5 : 6$, $16$ parts make one part $22.5^\circ$: $45^\circ, 67.5^\circ, 112.5^\circ, 135^\circ$; $\angle A + \angle C = 157.5^\circ \ne 180^\circ$, so it is **not cyclic**.
+  (f) The exterior angle at $Y$ equals the opposite interior angle $\angle W$ (Example D): $6t - 20 = 4t + 6$, so $t = 13$. Then $\angle XYV = 58^\circ$ and $\angle XYZ = 180 - 58 = 122^\circ$. Check: $\angle W + \angle XYZ = 58 + 122 = 180$ ✓.
+  (g) The opposite angles of a parallelogram are equal (Theorem 25). If it is cyclic they are also supplementary (Theorem 69), so each is $\frac{180^\circ}{2} = 90^\circ$. A parallelogram with right angles is a rectangle (all four angles are then $90^\circ$).

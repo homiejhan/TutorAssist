@@ -1,0 +1,163 @@
+PC.3.4 — Comparing Models with Residuals
+Precalculus · Unit 3: Exponential and Logarithmic Functions · CED 2.6 · Holt-A1 §4-8 · Blitzer-PC §3.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.3.4, map: precalculus, unit: 3, title: Comparing Models with Residuals, sources: none uploaded; CED 2.6; residual defined as in Holt-A1 §4-8 (p. 285; linear models only); Blitzer-PC §3.5 (pp. 502–503; Example 7 compares a linear and an exponential model against data), standards: AP Precalculus 2.6, prereqs: PC.3.3; PC.2.7, next: PC.3.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **model** gives a **predicted value** $\hat{y}$ ("y-hat") for each input $x$; the data give the **actual value** $y$.
+
+The **residual** of a data point is actual minus predicted:
+  $$\text{residual} = y - \hat{y}.$$
+
+Holt describes it as the signed vertical distance between a data point and the graph of the model.
+
+A **positive residual** means the point is above the graph: the model **underestimates** there. A **negative residual** means the model **overestimates**.
+
+A **residual plot** graphs the points $(x, \text{residual})$, with the line residual $= 0$ for reference.
+
+The **percent error** of a prediction is $\frac{|\text{residual}|}{\text{actual}} \times 100\%$ — the size of the error compared with the value itself.
+[/box]
+
+[box: Key idea]
+A good model leaves behind only random noise. If the residuals still follow a pattern, the model has missed something the data do.
+(1) For each data point, compute $\hat{y}$ from the model and the residual $y - \hat{y}$.
+(2) Plot the residuals against $x$.
+(3) **Read the plot.** Residuals scattered above and below $0$ with **no clear pattern** → the model is **appropriate**. A curved pattern (a U or an upside-down U), or residuals that grow steadily in size → the model is **not appropriate**: the data bend in a way the model does not.
+(4) **Compare models.** Among appropriate models, prefer the one whose residuals are closer to $0$.
+(5) **Judge a prediction** by its residual and percent error. Predictions far outside the data (extrapolation) can be poor even for a good model.
+
+**What a pattern tells you.** If a line is fit to data that curve upward (like exponential data), the residuals come out positive at both ends and negative in the middle — a U. That is the signal to try a model that bends: exponential or quadratic.
+[/box]
+
+[box gold: A high $r$ is not enough]
+A correlation coefficient near $1$ says the points lie near *some* line or curve, not that the model has the right shape. In Example A the line has $r \approx 0.98$, yet its residual plot shows it is the wrong model. Always look at the residuals.
+[/box]
+
+[box gray: Connections]
+Builds on PC.3.3 Exponential Models from Data and PC.2.7 Selecting and Building Function Models. Leads to PC.3.5 Semi-Log Plots and Linearizing Data (another way to test an exponential model) and to PC.4.7 Sinusoidal Models, where the same residual check is used.
+[/box]
+
+Section 2. **Worked examples**
+
+The table gives the market value $y$ (dollars) of a rare trading card $x$ years after it was printed. Examples A–C use it.
+
+| $x$ (years) | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $y$ (dollars) | $12.2$ | $15.0$ | $19.0$ | $24.5$ | $31.0$ | $38.7$ | $49.0$ |
+
+**Example A (residuals of a linear model).** Linear regression gives $\hat{y} = 6.06x + 8.86$ with $r \approx 0.981$. Find the residuals and decide whether the linear model is appropriate.
+- **Predicted values:** $8.86$, $14.92$, $20.98$, $27.04$, $33.10$, $39.16$, $45.22$.
+- **Residuals $y - \hat{y}$:** $3.34$, $0.08$, $-1.98$, $-2.54$, $-2.10$, $-0.46$, $3.78$.
+- **Read the plot:** positive at both ends, negative in the middle — a clear U. The line overestimates in the middle years and underestimates at the ends, because the values grow faster and faster.
+- **Conclusion:** the linear model is not appropriate, despite $r \approx 0.981$.
+- **Check:** the residuals of a least-squares line add to about $0$: $3.34 + 0.08 - 1.98 - 2.54 - 2.10 - 0.46 + 3.78 = 0.12$, zero up to the rounding of the coefficients ✓
+
+**Example B (residuals of an exponential model).** Exponential regression gives $\hat{y} = 12.04(1.2638)^x$. Find the residuals and compare the two models.
+- **Predicted values:** $12.04$, $15.22$, $19.23$, $24.30$, $30.71$, $38.82$, $49.06$.
+- **Residuals:** $0.16$, $-0.22$, $-0.23$, $0.20$, $0.29$, $-0.12$, $-0.06$.
+- **Read the plot:** the residuals fall above and below $0$ with no pattern, and they are all within $\pm 0.3$ dollar.
+- **Conclusion:** the exponential model is appropriate, and it fits far better than the line (largest residual $0.29$ versus $3.78$).
+- **Check:** at $x = 4$, $12.04(1.2638)^4 \approx 12.04(2.551) \approx 30.71$, and $31.0 - 30.71 = 0.29$ ✓
+
+[graph]
+title: Linear model residuals
+x: -1 to 7
+y: -4 to 5
+size: small
+xlabel: x
+ylabel: none
+y = 0 [gray]
+points (0, 3.34) (1, 0.08) (2, -1.98) (3, -2.54) (4, -2.10) (5, -0.46) (6, 3.78)
+[/graph]
+
+[graph]
+title: Exponential model residuals
+x: -1 to 7
+y: -0.4 to 0.4
+ystep: 0.1
+size: small
+xlabel: x
+ylabel: none
+y = 0 [gray]
+points (0, 0.16) (1, -0.22) (2, -0.23) (3, 0.20) (4, 0.29) (5, -0.12) (6, -0.06)
+[/graph]
+
+**Example C (judging a prediction).** At $x = 8$ the card sold for \$80.00. Find each model's prediction, residual and percent error.
+- **Exponential:** $\hat{y} = 12.04(1.2638)^8 \approx 78.35$. Residual $80.00 - 78.35 = 1.65$: the model underestimates by \$1.65, a percent error of $\frac{1.65}{80} \approx 2.1\%$.
+- **Linear:** $\hat{y} = 6.06(8) + 8.86 = 57.34$. Residual $80.00 - 57.34 = 22.66$: an underestimate of about $28.3\%$.
+- **Interpret:** the residual plots predicted this. The line was already underestimating at $x = 6$ and the gap grows as $x$ grows; the exponential model's errors were small and random.
+- **Check:** $1.2638^8 \approx 6.508$ and $12.04 \times 6.508 \approx 78.35$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Subtracting in the wrong order.** The residual is actual minus predicted, $y - \hat{y}$. Reversing it flips every sign and swaps "overestimate" with "underestimate".
+- **Trusting $r$ alone.** A curved residual plot means the wrong shape of model, even when $r = 0.98$.
+- **Calling small residuals "a pattern".** Look for a shape — a U, an arch, a steady trend, a fan. Residuals that hop above and below $0$ with no order are what a good model leaves.
+- **Comparing residual sizes without context.** A residual of $2$ is large when the values are near $10$ and tiny when they are near $10{,}000$; use percent error to compare.
+- **Extrapolating confidently.** A model checked on $x = 0$ to $6$ says little about $x = 30$.
+[/box]
+
+Section 4. **Practice**
+
+Round residuals to the nearest hundredth.
+(a) The model $\hat{y} = 2.5x + 4$ is proposed for the data below. Find the residuals and decide whether the model is appropriate.
+
+| $x$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $y$ | $6.8$ | $9.1$ | $11.2$ | $14.3$ | $16.4$ |
+
+(b) A model for a store's daily sales has a residual of $-3.2$ (hundred dollars) on day $7$. What were the actual sales if the model predicted $41.5$? Does the model overestimate or underestimate that day?
+(c) Three models were fit to three data sets and their residual plots are shown. For which plot is the model appropriate? For each of the other two, say where the model overestimates and where it underestimates.
+
+[graph]
+title: A)
+x: 0 to 8
+y: -3 to 3
+size: small
+ylabel: none
+y = 0 [gray]
+points (1, 2.1) (2, 0.4) (3, -0.9) (4, -1.3) (5, -0.8) (6, 0.5) (7, 2.0)
+[/graph]
+
+[graph]
+title: B)
+x: 0 to 8
+y: -3 to 3
+size: small
+ylabel: none
+y = 0 [gray]
+points (1, 0.6) (2, -0.9) (3, 0.2) (4, 1.0) (5, -0.4) (6, -1.1) (7, 0.5)
+[/graph]
+
+[graph]
+title: C)
+x: 0 to 8
+y: -3 to 3
+size: small
+ylabel: none
+y = 0 [gray]
+points (1, -1.8) (2, -0.2) (3, 0.9) (4, 1.3) (5, 0.8) (6, -0.3) (7, -1.9)
+[/graph]
+
+(d) For the data below, the least-squares line is $L(x) = 3x + 1.04$ and a quadratic model is $Q(x) = 0.5x^2 + x + 2$. Find the residuals for both models and decide which is more appropriate.
+
+| $x$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $y$ | $2.2$ | $3.4$ | $5.9$ | $9.6$ | $14.1$ |
+
+(e) Using the better model from (d), predict $y$ at $x = 6$. The actual value turns out to be $25.1$. Find the residual and the percent error, and say whether the model overestimated or underestimated.
+(f) A linear model for the height of a young tree over seven years has residuals $-1.1$, $0.4$, $1.3$, $1.2$, $0.2$, $-0.9$, $-1.5$ (in order of $x$). Is the linear model appropriate? What does the pattern say about how the tree grows?
+(g) A student says: "My linear model has $r = 0.99$, so it must be the right model, and I don't need a residual plot." Explain why the student's reasoning is not enough.
+
+Answer Key
+
+4. (a) Predicted: $6.5$, $9$, $11.5$, $14$, $16.5$. Residuals: $0.30$, $0.10$, $-0.30$, $0.30$, $-0.10$. They are small and fall above and below $0$ with no clear pattern. **Answer:** the model is appropriate.
+  (b) residual $= y - \hat{y}$, so $y = \hat{y} + \text{residual} = 41.5 + (-3.2) = 38.3$ hundred dollars, i.e. \$3830. The residual is negative, so the model **overestimates** that day.
+  (c) **B** is appropriate: its residuals are scattered above and below $0$ with no pattern. A is a U: the model underestimates at both ends (small and large $x$) and overestimates in the middle — the data curve upward more than the model. C is an arch: the model overestimates at both ends and underestimates in the middle — the data bend downward more than the model.
+  (d) $L$: predicted $1.04$, $4.04$, $7.04$, $10.04$, $13.04$; residuals $1.16$, $-0.64$, $-1.14$, $-0.44$, $1.06$ — a U pattern. $Q$: predicted $2$, $3.5$, $6$, $9.5$, $14$; residuals $0.20$, $-0.10$, $-0.10$, $0.10$, $0.10$ — small, no clear pattern. **Answer:** the quadratic model $Q$ is more appropriate.
+  (e) $Q(6) = 0.5(36) + 6 + 2 = 26$. Residual $= 25.1 - 26 = -0.90$; percent error $\frac{0.9}{25.1} \approx 3.6\%$. **Answer:** $Q$ overestimated by $0.9$ (about $3.6\%$).
+  (f) No. The residuals are negative at both ends and positive in the middle — an arch. The line overestimates early and late and underestimates in between, so the tree's height curves downward (concave down): it grows quickly at first and then more slowly. A model that bends that way (for example logarithmic or quadratic with a negative leading coefficient) should be tried.
+  (g) A high $r$ only says the points lie close to a line overall. Data that curve steadily, like exponential data over a short range, can still have $r$ near $1$ (Example A: $r \approx 0.981$). Only the residual plot shows whether the errors are random (appropriate) or patterned (the wrong shape of model).

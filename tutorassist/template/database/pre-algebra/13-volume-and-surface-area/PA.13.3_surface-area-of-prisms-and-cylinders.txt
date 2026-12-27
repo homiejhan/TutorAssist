@@ -1,0 +1,187 @@
+PA.13.3 — Surface Area of Prisms and Cylinders
+Pre-Algebra · Unit 13: Volume and Surface Area · no linked textbook section · Jacobs-Geo Ch. 15 L. 3 · Holt-A1 Connecting Algebra to Geometry (p. 430) · Holt-A1 glossary
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.13.3, map: pre-algebra, unit: 13, title: Surface Area of Prisms and Cylinders, sources: none linked on the map; Jacobs-Geo Ch. 15 L. 3 (p. 635) net and the definitions of lateral area and total area; Holt-A1 Connecting Algebra to Geometry (p. 430) S = 2(ℓw + ℓh + wh) and S = 2πr² + 2πrh; Holt-A1 glossary (p. G37) definition of surface area with its example, standards: TEKS 7.9D; TEKS 8.7B; CCSS 6.G.A.4; CCSS 7.G.B.6, prereqs: PA.13.1; PA.12.5, next: PA.14.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **net** is a pattern of a solid's faces drawn flat on paper so that it can be cut out and folded into the solid (Jacobs-Geo). The **surface area** $S$ of a solid is the total area of all its faces and curved surfaces (Holt; Jacobs-Geo calls it the *total area*) — the area of its net, in square units. The **lateral area** $L$ is the sum of the areas of the lateral faces only, the faces that are not bases (Jacobs-Geo). $B$ is the **area of one base**, $P$ the **perimeter of the base**, and $h$ the **height** of the prism or cylinder, the distance between its bases. A box with no lid is an **open** prism: it is missing one base.
+[/box]
+
+[box: Key idea]
+Unfold a right prism and its net is two bases plus a row of rectangles, one for each side of the base. All the rectangles have height $h$, and their widths add up to the perimeter of the base, so laid side by side they make one long rectangle $P$ wide and $h$ tall. That is the lateral area, and the surface area is the lateral area plus the two bases:
+$$L = Ph \qquad\qquad S = 2B + Ph$$
+For a **rectangular prism** the six faces come in three matching pairs (front/back, left/right, top/bottom), so Holt writes
+$$S = 2\ell w + 2\ell h + 2wh = 2(\ell w + \ell h + wh)$$
+Unfold a **cylinder** and its net is two circles and one rectangle: the rectangle's height is $h$ and its width is the circumference $2\pi r$, since it wrapped once around the base. So the lateral area is $2\pi r h$ and (Holt)
+$$S = 2\pi r^2 + 2\pi r h$$
+(1) Sketch the net and label every face with its dimensions — including the ones you cannot see from the front.
+(2) Find the base area $B$ (or $\pi r^2$) and the base perimeter $P$ (or $2\pi r$).
+(3) Lateral area: $Ph$ or $2\pi r h$.
+(4) Add the two bases: $S = 2B + L$. For an open container, add only the bases it actually has.
+(5) Square units — surface area is an area, even though the object is solid.
+[/box]
+
+[figure]
+size: 1.3in
+point A (0,0) [hidden]
+point B (3,0) [hidden]
+point C (7,0) [hidden]
+point D (12,0) [hidden]
+point E (0,6) [hidden]
+point F (3,6) [hidden]
+point G (7,6) [hidden]
+point H (12,6) [hidden]
+point P (3,9) [hidden]
+point Q (3,-3) [hidden]
+polygon A B F E
+polygon B C G F
+polygon C D H G
+triangle F G P
+triangle B Q C
+side AB 3
+side CD 5
+side DH $h$
+side FP 3
+side FG 4 [flip]
+right angle PFG
+labels: off
+[/figure]
+
+[figure]
+size: 1.3in
+point A (0,0) [hidden]
+point B (12.57,0) [hidden]
+point C (12.57,5) [hidden]
+point D (0,5) [hidden]
+point O1 (6.28,7.3) [hidden]
+point O2 (6.28,-2.3) [hidden]
+point R1 (8.28,7.3) [hidden]
+polygon A B C D
+circle O1 radius 2 [nocenter]
+circle O2 radius 2 [nocenter]
+segment O1 R1 [nodots, label: $r$]
+side AB $2\pi r$ [flip]
+side BC $h$
+labels: off
+[/figure]
+
+[box gold: Count the faces before you add]
+A box has 6 faces, a triangular prism 5, a cylinder 2 circles and 1 curved side. List them all from the net — the usual error is a forgotten back, bottom, or hypotenuse face.
+[/box]
+
+[box gray: Connections]
+Builds on PA.13.1 Volume of Prisms (prisms and their faces), PA.12.5 Area of Circles and PA.12.4 Circles and Circumference (the circle bases and the $2\pi r$ width of a cylinder's net), and PA.12.3 Composite Figures (a net is one). Leads to PA.14.1 The Pythagorean Theorem, which can find a missing edge of a face.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (rectangular prism from its net).** A box is 5 cm long, 3 cm wide, and 2 cm high. The figure shows its net. Find its surface area.
+[figure]
+size: 1.3in
+point A (-2,0) [hidden]
+point B (0,0) [hidden]
+point C (5,0) [hidden]
+point D (7,0) [hidden]
+point E (-2,3) [hidden]
+point F (0,3) [hidden]
+point G (5,3) [hidden]
+point H (7,3) [hidden]
+point I (0,5) [hidden]
+point J (5,5) [hidden]
+point K (0,8) [hidden]
+point L (5,8) [hidden]
+point M (0,10) [hidden]
+point N (5,10) [hidden]
+polygon B C G F
+polygon A B F E
+polygon C D H G
+polygon F G J I
+polygon I J L K
+polygon K L N M
+side MN 5 cm
+side KM 2 cm
+side AE 3 cm
+side AB 2 cm
+text (2.5,1.5) bottom
+text (2.5,6.5) top
+labels: off
+[/figure]
+- **List the faces from the net:** top and bottom, $5 \times 3$; front and back, $5 \times 2$; left and right, $3 \times 2$.
+- **Add the three pairs:** $S = 2(5 \cdot 3) + 2(5 \cdot 2) + 2(3 \cdot 2) = 30 + 20 + 12 = 62$ cm².
+- **Check with $2B + Ph$:** base $B = 15$, perimeter $P = 2(5) + 2(3) = 16$, $h = 2$: $2(15) + 16(2) = 30 + 32 = 62$ cm² ✓.
+
+**Example B (triangular prism).** A right triangular prism is 6 cm long. Its triangular bases have legs of 3 cm and 4 cm and a hypotenuse of 5 cm (the net above the box). Find its surface area.
+- **Bases:** $B = \tfrac{1}{2}(3)(4) = 6$ cm², and there are two of them: $12$ cm².
+- **Lateral area:** the three rectangles are $3 \times 6$, $4 \times 6$, and $5 \times 6$; their widths add to $P = 3 + 4 + 5 = 12$, so $L = Ph = 12 \cdot 6 = 72$ cm².
+- **Add:** $S = 2B + Ph = 12 + 72 = 84$ cm².
+- **Check face by face:** $6 + 6 + 18 + 24 + 30 = 84$ ✓ — five faces, matching a triangular prism.
+
+**Example C (cylinder).** A can has a radius of 2 in and a height of 5 in. Find its surface area exactly and with $\pi \approx 3.14$.
+- **Two circles:** $2\pi r^2 = 2\pi(2)^2 = 8\pi$ in².
+- **The curved side, unrolled:** a rectangle $2\pi r = 4\pi$ in wide and 5 in tall: $2\pi r h = 4\pi \cdot 5 = 20\pi$ in².
+- **Add:** $S = 8\pi + 20\pi = 28\pi$ in² $\approx 3.14 \times 28 = 87.92$ in².
+- **Check:** the two circles are less than the side here ($8\pi < 20\pi$), as expected for a can taller than its radius ✓.
+
+**Example D (an open container).** A cylindrical rain barrel with radius 3 ft and height 10 ft has a bottom but no top. How much sheet metal is its surface?
+- **Faces it has:** one circle and the curved side — no second circle.
+- **Add only those:** $S = \pi r^2 + 2\pi r h = \pi(3)^2 + 2\pi(3)(10) = 9\pi + 60\pi = 69\pi$ ft² $\approx 216.66$ ft².
+- **Check:** the closed barrel would be $2(9\pi) + 60\pi = 78\pi$; removing one $9\pi$ lid gives $69\pi$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Forgetting hidden faces.** The back, the bottom, and a triangular prism's hypotenuse rectangle are in the net even if you cannot see them on the solid.
+- **Confusing surface area with volume.** The 5 by 3 by 2 box has volume $30$ cm³ but surface area $62$ cm²: area adds faces, volume multiplies lengths.
+- **Using only one circle on a cylinder.** A closed can has two bases, $2\pi r^2$ — unless the problem says it is open.
+- **Using the wrong $h$ in $Ph$.** $h$ is the distance between the bases, not the triangle's height inside $B$.
+[/box]
+
+Section 4. **Practice**
+
+Find each surface area in square units (give cylinder answers exactly and with π ≈ 3.14).
+(a) A rectangular prism is 6 cm by 4 cm by 3 cm.
+(b) A 10 cm long triangular prism has right-triangle bases with legs 5 cm, 12 cm and hypotenuse 13 cm.
+(c) A cylinder has a radius of 3 cm and a height of 8 cm.
+(d) The net below folds into a box. Find the box's surface area.
+[space 2pt]
+[figure]
+size: 1.0in
+point A (-3,0) [hidden]
+point B (0,0) [hidden]
+point C (8,0) [hidden]
+point D (11,0) [hidden]
+point E (-3,4) [hidden]
+point F (0,4) [hidden]
+point G (8,4) [hidden]
+point H (11,4) [hidden]
+point I (0,7) [hidden]
+point J (8,7) [hidden]
+point K (0,11) [hidden]
+point L (8,11) [hidden]
+point M (0,14) [hidden]
+point N (8,14) [hidden]
+polygon B C G F
+polygon A B F E
+polygon C D H G
+polygon F G J I
+polygon I J L K
+polygon K L N M
+side MN 8 in
+side KM 3 in
+side AE 4 in
+side AB 3 in
+labels: off
+[/figure]
+(e) A cardboard box 10 in by 6 in by 4 in has no top. How much cardboard is its surface?
+(f) A label covers only the curved side of a can with radius 4 cm and height 11 cm. Find its area.
+
+Answer Key
+
+4. (a) $S = 2(6 \cdot 4) + 2(6 \cdot 3) + 2(4 \cdot 3) = 48 + 36 + 24 = 108$ cm².
+  (b) $B = \tfrac{1}{2}(5)(12) = 30$ cm²; $P = 5 + 12 + 13 = 30$ cm; $S = 2(30) + 30(10) = 60 + 300 = 360$ cm².
+  (c) $S = 2\pi(3)^2 + 2\pi(3)(8) = 18\pi + 48\pi = 66\pi$ cm² $\approx 3.14 \times 66 = 207.24$ cm².
+  (d) The net shows a box 8 in long, 4 in wide, and 3 in high: $S = 2(8 \cdot 4) + 2(8 \cdot 3) + 2(4 \cdot 3) = 64 + 48 + 24 = 136$ in².
+  (e) Closed box: $2(10 \cdot 6) + 2(10 \cdot 4) + 2(6 \cdot 4) = 120 + 80 + 48 = 248$ in². Remove the top ($10 \cdot 6 = 60$): $248 - 60 = 188$ in².
+  (f) Lateral area only: $2\pi r h = 2\pi(4)(11) = 88\pi$ cm² $\approx 3.14 \times 88 = 276.32$ cm².

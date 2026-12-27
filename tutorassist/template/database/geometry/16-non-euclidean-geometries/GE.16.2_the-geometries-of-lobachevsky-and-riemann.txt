@@ -1,0 +1,206 @@
+GE.16.2 — The Geometries of Lobachevsky and Riemann
+Geometry · Unit 16: Non-Euclidean Geometries · Jacobs-Geo Ch. 16 L. 2–4 · Kiselev-II Ch. 4 Sec. 3–4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.16.2, map: geometry, unit: 16, title: The Geometries of Lobachevsky and Riemann, sources: Jacobs-Geo Ch. 16 L. 2 (pp. 696–698) Theorems 87–90; Jacobs-Geo Ch. 16 L. 3 (pp. 702–703) the Lobachevskian Postulate and Theorems 1–2; Jacobs-Geo Ch. 16 L. 4 (pp. 707–708) Lobachevskian Theorems 3–4; Kiselev-II Ch. 4 Sec. 4 §143 and §146 (pp. 143–152) Klein model and the hyperbolic angle sum, standards: TEKS G.4D, prereqs: GE.16.1; GE.2.5; GE.5.3, next: —, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Euclid's Fifth Postulate**: *If a straight line falling on two straight lines makes the interior angles on the same side less than two right angles, the two straight lines, if produced indefinitely, meet on that side.* Our **Parallel Postulate** is a shorter statement that implies it: *Through a point not on a line, there is exactly one line parallel to the given line.*
+
+A **birectangular quadrilateral** has two sides perpendicular to a third side (Jacobs-Geo). The two perpendicular sides are its **legs**, the side they are perpendicular to is its **base**, and the side opposite the base is its **summit**; the angles at the base are its **base angles** and the other two its **summit angles**. In $ABCD$ with base $\overline{AB}$, $\angle C$ is the summit angle *opposite* leg $\overline{AD}$ and $\angle D$ the one opposite leg $\overline{BC}$. A **Saccheri quadrilateral** is a birectangular quadrilateral whose legs are equal.
+
+A **non-Euclidean geometry** keeps Euclid's other assumptions but replaces the Parallel Postulate. **Lobachevskian geometry** (the map's **hyperbolic geometry**, found independently by Gauss, Bolyai and Lobachevsky) has more than one parallel through a point; **Riemannian geometry** (the map's **elliptic geometry**, after Bernhard Riemann) has none, with some postulates about distance and betweenness changed as well.
+[/box]
+
+[box: Key idea]
+(1) **The attempt.** For 2,000 years mathematicians tried to prove the Fifth Postulate from Euclid's other postulates. In 1733 Girolamo Saccheri tried an indirect proof (GE.2.5): assume the postulate false and reach a contradiction. He studied a quadrilateral that can be built without the Parallel Postulate, and proved theorems that hold in every one of these geometries:
+
+**Theorem 87.** *The summit angles of a Saccheri quadrilateral are equal.*
+
+**Theorem 88.** *The line segment connecting the midpoints of the base and summit of a Saccheri quadrilateral is perpendicular to both of them.*
+
+**Theorem 89.** *If the legs of a birectangular quadrilateral are unequal, the summit angles opposite them are unequal in the same order.*
+
+**Theorem 90.** *If the summit angles of a birectangular quadrilateral are unequal, the legs opposite them are unequal in the same order.*
+
+(2) **Three hypotheses.** The equal summit angles are right, acute or obtuse — and each choice is logically equivalent to a parallel postulate (Jacobs-Geo, L. 3). Saccheri disposed of "obtuse" but could not disprove "acute": instead of a contradiction he had found the start of a new geometry.
+(3) **Lobachevskian geometry.** **The Lobachevskian Postulate**: *The summit angles of a Saccheri quadrilateral are acute.* From it Jacobs proves:
+
+**Lobachevskian Theorem 1.** *The summit of a Saccheri quadrilateral is longer than its base.*
+
+**Lobachevskian Theorem 2.** *A midsegment of a triangle is less than half as long as the third side.*
+
+**Lobachevskian Theorem 3.** *The sum of the angles of a triangle is less than $180^\circ$.* **Corollary.** *The sum of the angles of a quadrilateral is less than $360^\circ$.*
+
+**Lobachevskian Theorem 4.** *If two triangles are similar, they must also be congruent.*
+
+(4) **Riemannian geometry.** With no parallels, the summit angles are obtuse and the angle sum of a triangle is more than $180^\circ$ — sphere geometry (GE.16.1) is a model of it.
+(5) **Angle sum and area.** In both geometries the farther a triangle's angle sum is from $180^\circ$, the larger its area; small triangles look Euclidean. On a hyperbolic plane (Kiselev-II §146; $R$ is a fixed length of the plane, as the radius is for a sphere):
+$$\frac{\angle A + \angle B + \angle C}{180^\circ} = 1 - \frac{S}{\pi R^2}$$
+[/box]
+
+| Property | Euclidean | Lobachevskian (hyperbolic) | Riemannian (elliptic) |
+|:---|:---:|:---:|:---:|
+| Lines through a point parallel to a line | exactly one | more than one | none |
+| Summit angles of a Saccheri quadrilateral | right | acute | obtuse |
+| Angle sum of a triangle | $= 180^\circ$ | $< 180^\circ$ | $> 180^\circ$ |
+| Similar but not congruent triangles | exist | impossible | impossible |
+
+[figure]
+size: 3.0in
+labels: off
+point P (0, 2.2)
+point Q (0, 0)
+point X (9, 1.0)
+point T1 (0, 3.4) [hidden]
+point T2 (0, -1.2) [hidden]
+line T2 T1
+segment P X [nodots]
+segment Q X [nodots]
+point L0 (-2, 2.4667) [hidden]
+point M0 (-2, -0.2222) [hidden]
+segment L0 P [nodots]
+segment M0 Q [nodots]
+angle QPX $1$
+angle PQX $2$
+text (-0.6, 2.75) $\ell$
+text (-0.6, -0.65) $m$
+text (0.35, 3.25) $t$
+text (9.1, 1.55) $X$
+[/figure]
+
+Euclid's Fifth Postulate: $\angle 1 + \angle 2 < 180^\circ$, so lines $\ell$ and $m$ meet on that side of the transversal $t$.
+
+[figure]
+size: 1.25in
+title: Euclid: right
+labels: off
+point A (0, 0)
+point B (4, 0)
+point C (4, 3)
+point D (0, 3)
+segment A B
+segment A D [ticks: 1]
+segment B C [ticks: 1]
+right angle DAB
+right angle ABC
+segment D C
+right angle ADC
+right angle BCD
+text (-0.45, -0.4) $A$
+text (4.45, -0.4) $B$
+text (4.45, 3.35) $C$
+text (-0.45, 3.35) $D$
+[/figure]
+
+[figure]
+size: 1.25in
+title: Lobachevsky: acute
+labels: off
+point A (0, 0)
+point B (4, 0)
+point C (4, 3)
+point D (0, 3)
+segment A B
+segment A D [ticks: 1]
+segment B C [ticks: 1]
+right angle DAB
+right angle ABC
+point O (2.000, 5.5071) [hidden]
+arc O from D to C [nocenter]
+text (-0.45, -0.4) $A$
+text (4.45, -0.4) $B$
+text (4.45, 3.35) $C$
+text (-0.45, 3.35) $D$
+[/figure]
+
+[figure]
+size: 1.25in
+title: Riemann: obtuse
+labels: off
+point A (0, 0)
+point B (4, 0)
+point C (4, 3)
+point D (0, 3)
+segment A B
+segment A D [ticks: 1]
+segment B C [ticks: 1]
+right angle DAB
+right angle ABC
+point O (2.000, 0.4929) [hidden]
+arc O from C to D [nocenter]
+text (-0.45, -0.4) $A$
+text (4.45, -0.4) $B$
+text (4.45, 3.35) $C$
+text (-0.45, 3.35) $D$
+[/figure]
+
+The same Saccheri quadrilateral $ABCD$ (base $\overline{AB}$, equal legs) under the three hypotheses. As Jacobs does, the summit is drawn curved to suggest the non-Euclidean cases; the true pictures need a curved model such as the sphere or the pseudosphere.
+
+[box gold: Which theorems survive?]
+Anything proved without the Parallel Postulate — SAS, ASA, SSS, the Exterior Angle Inequality, Theorems 87–90 — holds in Lobachevskian geometry too. Anything that needed it — the angle sum $180^\circ$, rectangles, similar triangles of different sizes — changes.
+[/box]
+
+[box gray: Connections]
+Builds on GE.16.1 Geometry on a Sphere, GE.2.5 Indirect Proof (Saccheri's method) and GE.5.3 The Parallel Postulate and Angles of Parallel Lines.
+This is the last topic on the map; it looks back at GE.5.4, where the $180^\circ$ angle sum was proved from the Parallel Postulate.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (proving Theorem 87).** Prove that the summit angles of Saccheri quadrilateral $ABCD$ (base $\overline{AB}$, $\overline{AD} = \overline{BC}$, $\angle A = \angle B = 90^\circ$) are equal, without the Parallel Postulate.
+- **Draw the diagonals:** $\overline{AC}$ and $\overline{BD}$ (two points determine a line).
+- **First pair of triangles:** in $\triangle BAD$ and $\triangle ABC$, $AD = BC$ (given), $\angle BAD = \angle ABC$ (both right) and $AB = AB$, so $\triangle BAD \cong \triangle ABC$ by SAS, and $BD = AC$.
+- **Second pair:** in $\triangle BCD$ and $\triangle ADC$, $BC = AD$, $BD = AC$ and $DC = DC$, so $\triangle BCD \cong \triangle ADC$ by SSS.
+- **Conclusion:** corresponding parts give $\angle BCD = \angle ADC$: the summit angles are equal.
+- **Check:** SAS and SSS come from Jacobs's Chapter 4, before the Parallel Postulate (Chapter 6), so the proof holds in all three geometries ✓.
+
+**Example B (the Euclidean case).** Show that in Euclidean geometry a Saccheri quadrilateral is a rectangle, and say where the Parallel Postulate is used.
+- **Angle sum:** in Euclidean geometry the angles of a quadrilateral add to $360^\circ$ (draw a diagonal; each triangle has $180^\circ$).
+- **Solve:** with summit angles $x$ (Theorem 87), $90^\circ + 90^\circ + x + x = 360^\circ$, so $x = 90^\circ$.
+- **Where the postulate hides:** the $180^\circ$ angle sum of a triangle (GE.5.4) was proved from the Parallel Postulate. Without it, the same equation becomes $180^\circ + 2x < 360^\circ$ (Lobachevsky) or $> 360^\circ$ (Riemann).
+- **Check:** in Lobachevskian geometry $2x < 180^\circ$ gives $x < 90^\circ$ — the acute summit angles of the Lobachevskian Postulate ✓.
+
+**Example C (which geometry?).** A triangle's angles measure $75^\circ$, $60^\circ$ and $40^\circ$. In which geometry can it exist? If it lies on a hyperbolic plane with $R = 1$, find its area.
+- **Angle sum:** $75^\circ + 60^\circ + 40^\circ = 175^\circ < 180^\circ$: only in **Lobachevskian (hyperbolic)** geometry (Theorem 3).
+- **Area (Kiselev-II §146):** $\dfrac{175}{180} = 1 - S/\pi$, so $S = \pi\left(1 - \tfrac{175}{180}\right) = \tfrac{\pi}{36} \approx 0.087$.
+- **Check:** the formula says the defect $180^\circ - 175^\circ = 5^\circ$ is $\tfrac{5}{180} = \tfrac{1}{36}$ of the largest possible defect, and $\tfrac{1}{36}$ of $\pi R^2$ is $\tfrac{\pi}{36}$ ✓.
+
+**Example D (no scale models).** In Lobachevskian geometry, triangle $PQR$ has angles $50^\circ$, $60^\circ$, $60^\circ$, and triangle $XYZ$ has the same angles. Must they be congruent? What about in Euclidean geometry?
+- **Lobachevskian Theorem 4:** equal angles make the triangles similar, and similar triangles must be congruent — so yes, $\triangle PQR \cong \triangle XYZ$.
+- **Why:** a larger triangle with the same angles would have the same defect ($10^\circ$) but more area, contradicting (5).
+- **Euclidean geometry:** no — the angle sum would have to be $180^\circ$, and $170^\circ$ is impossible there. (A Euclidean pair with equal angles, like $50^\circ$, $60^\circ$, $70^\circ$, can be similar without being congruent.)
+- **Check:** the conclusion matches the table: similar but not congruent triangles exist only in Euclidean geometry ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Thinking non-Euclidean means "wrong."** Each geometry is logically consistent; they differ only in the parallel assumption, and each is true in its own model.
+- **Mixing up "opposite" in Theorems 89–90.** The summit angle opposite leg $\overline{AD}$ is $\angle C$, at the other end of the summit.
+- **Using the $180^\circ$ angle sum (or rectangles) in a Lobachevskian proof.** Only ideas from before the Parallel Postulate may be used.
+- **Matching the wrong sum to the geometry.** Lobachevskian (hyperbolic): less than $180^\circ$ and acute summit angles. Riemannian (elliptic): more than $180^\circ$ and obtuse.
+[/box]
+
+Section 4. **Practice**
+
+Explain your reasoning.
+(a) In birectangular quadrilateral $PQRS$, $\overline{PS} \perp \overline{PQ}$ and $\overline{QR} \perp \overline{PQ}$. Name its base, legs, summit, base angles and summit angles. Which summit angle is opposite leg $\overline{PS}$?
+(b) In Saccheri quadrilateral $ABCD$ with base $\overline{AB}$, $\angle D = 85^\circ$. Find $\angle C$. In which geometry can this happen?
+(c) Birectangular quadrilateral $ABCD$ has base $\overline{AB}$, $AD = 5$ and $BC = 7$. Which summit angle is larger? Name the theorem.
+(d) For each of the three geometries, how many lines through a point $P$ are parallel to a line not containing $P$, and what kind are the summit angles of a Saccheri quadrilateral?
+(e) Triangle 1 has angles $70^\circ$, $50^\circ$, $55^\circ$; triangle 2 has angles $80^\circ$, $70^\circ$, $60^\circ$. In which geometry can each exist?
+(f) On a hyperbolic plane with $R = 1$, a triangle has angles $40^\circ$, $45^\circ$ and $50^\circ$. Find its area. Explain why no triangle on this plane can have an area of $\pi$ or more.
+(g) Can a quadrilateral in Lobachevskian geometry have four right angles? Find the angle sum of a Lobachevskian Saccheri quadrilateral with summit angles of $80^\circ$.
+(h) A survey triangle encloses 1,000 square miles. If it lay on a sphere with the Earth's radius, 3,960 miles, by how much would its angle sum exceed $180^\circ$? Give the answer in degrees and in seconds of arc ($1^\circ = 3{,}600''$), and explain why measuring such a triangle cannot easily tell whether space is Euclidean.
+
+Answer Key
+
+4. (a) Base $\overline{PQ}$; legs $\overline{PS}$ and $\overline{QR}$; summit $\overline{SR}$; base angles $\angle P$ and $\angle Q$; summit angles $\angle S$ and $\angle R$. The summit angle opposite leg $\overline{PS}$ is $\angle R$.
+  (b) Theorem 87: $\angle C = \angle D = 85^\circ$. The summit angles are acute, so this is **Lobachevskian (hyperbolic)** geometry.
+  (c) Legs unequal with $BC > AD$, so by **Theorem 89** the summit angles opposite them are unequal in the same order: $\angle D$ (opposite $\overline{BC}$) $>$ $\angle C$ (opposite $\overline{AD}$). **$\angle D$ is larger.**
+  (d) Euclidean: exactly one; right. Lobachevskian: more than one (infinitely many); acute. Riemannian: none; obtuse.
+  (e) Triangle 1: sum $175^\circ < 180^\circ$, **Lobachevskian**. Triangle 2: sum $210^\circ > 180^\circ$, **Riemannian** (for example, on a sphere).
+  (f) Sum $135^\circ$: $S = \pi\left(1 - \tfrac{135}{180}\right) = \tfrac{\pi}{4} \approx 0.785$. Since the angle sum is positive, $1 - \tfrac{S}{\pi} > 0$, so $S < \pi$ for every triangle.
+  (g) No: by the Corollary to Lobachevskian Theorem 3, the angles of a quadrilateral add to less than $360^\circ$, but four right angles make exactly $360^\circ$ — there are no rectangles. The Saccheri quadrilateral: $90^\circ + 90^\circ + 80^\circ + 80^\circ = 340^\circ < 360^\circ$ ✓.
+  (h) Excess $= 180^\circ \cdot \dfrac{S}{\pi R^2} = 180^\circ \cdot \dfrac{1{,}000}{\pi(3{,}960)^2} \approx 0.00365^\circ \approx 13''$. **Answer:** about $0.0037^\circ$, or 13 seconds of arc — smaller than the errors of the angle measurements, so a sum this close to $180^\circ$ cannot reveal the curvature; a far larger triangle (between stars, as Jacobs notes) would be needed.

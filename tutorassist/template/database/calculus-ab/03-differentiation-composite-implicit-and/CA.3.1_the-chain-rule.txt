@@ -1,0 +1,138 @@
+CA.3.1 — The Chain Rule
+Calculus AB · Unit 3: Differentiation: Composite, Implicit and Inverse Functions · Demana-Calc §4.1 · Stewart-ET §3.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.3.1, map: calculus-ab, unit: 3, title: The Chain Rule, sources: Demana-Calc §4.1 (pp. 153–161); Stewart-ET §3.4 (pp. 199–208), standards: AP Calculus AB CED 3.1 The Chain Rule, prereqs: CA.2.10; A2.5.4, next: CA.3.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **composite function** $f(g(x))$, also written $(f \circ g)(x)$, feeds the output of $g$ into $f$: first compute $u = g(x)$, then $y = f(u)$.
+The **inside function** is $g$ (the one applied first); the **outside function** is $f$ (the one applied last). Stewart calls them the **inner** and **outer** functions.
+**Leibniz notation** names a derivative by the two variables it relates: $\dfrac{dy}{du}$ is the rate of change of $y$ with respect to $u$, and $\dfrac{du}{dx}$ is the rate of change of $u$ with respect to $x$.
+A **nested chain** is a composite of three or more functions, such as $\tan(5 - \sin 2t)$: tangent of ($5 - \sin$ of ($2t$)).
+[/box]
+
+[box: Key idea]
+Rates of change multiply. If $y$ changes 2 times as fast as $u$, and $u$ changes 3 times as fast as $x$, then $y$ changes $2 \cdot 3 = 6$ times as fast as $x$ — like a train of gears. Demana states this as **Rule 8, the Chain Rule**:
+*If $f$ is differentiable at the point $u = g(x)$, and $g$ is differentiable at $x$, then the composite function $(f \circ g)(x) = f(g(x))$ is differentiable at $x$, and*
+  $$(f \circ g)'(x) = f'(g(x)) \cdot g'(x).$$
+*In Leibniz notation, if $y = f(u)$ and $u = g(x)$, then*
+  $$\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx},$$
+*where $dy/du$ is evaluated at $u = g(x)$.*
+The **"outside-inside" rule** turns this into a procedure:
+(1) Name the inside $u = g(x)$ and the outside $f(u)$.
+(2) Differentiate the outside function and evaluate it at the inside, left alone: $f'(g(x))$.
+(3) Multiply by the derivative of the inside: $g'(x)$.
+(4) If the inside is itself a composite, repeat step (3) on it — one factor for every link of the chain.
+The **Power Chain Rule** is the case $f(u) = u^n$:
+  $$\frac{d}{dx}\, u^n = n u^{n-1} \frac{du}{dx}.$$
+From a **table or graph**, $h(x) = f(g(x))$ gives $h'(a) = f'(g(a)) \cdot g'(a)$: find $g(a)$ first, then look up $f'$ at that number.
+[/box]
+
+[box gold: Leave the inside alone — then multiply by its derivative]
+In $\dfrac{d}{dx}\cos(x^2 + 1) = -\sin(x^2 + 1) \cdot 2x$ the inside $x^2 + 1$ is copied unchanged into $-\sin(\;)$, and its derivative $2x$ appears only as the extra factor. Writing $-\sin(2x)$ or forgetting the $2x$ are the two most common chain-rule errors.
+[/box]
+
+[box gray: Connections]
+Builds on CA.2.10 Derivatives of tan x, cot x, sec x and csc x (with all the Unit 2 rules it uses) and A2.5.4 Composition of Functions.
+Leads to CA.3.2 Derivatives of $a^x$ and $\log_a x$, CA.3.3 Implicit Differentiation, CA.4.3 Introduction to Related Rates, and CA.6.10 Integration by Substitution (the Chain Rule run backward).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (outside-inside, both notations).** Differentiate $y = \cos(3x^2 - 5x)$.
+- **Name the pieces:** inside $u = 3x^2 - 5x$, outside $y = \cos u$.
+- **Leibniz form:** $\dfrac{dy}{du} = -\sin u$ and $\dfrac{du}{dx} = 6x - 5$, so
+  $$\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} = -\sin u \cdot (6x - 5)$$
+- **Put $x$ back in:** $\dfrac{dy}{dx} = -(6x - 5)\sin(3x^2 - 5x)$
+- **Check (numerical derivative, as Demana suggests):** at $x = 1$ the formula gives $-(1)\sin(-2) = \sin 2 \approx 0.9093$; the symmetric difference quotient $\dfrac{y(1.001) - y(0.999)}{0.002} \approx 0.9093$ ✓
+
+**Example B (Power Chain Rule and a tangent line).** Find the line tangent to $y = \sqrt{x^3 + 8}$ at $x = 2$.
+- **Rewrite as a power:** $y = (x^3 + 8)^{1/2}$, so $u = x^3 + 8$ and $n = \tfrac{1}{2}$.
+- **Power Chain Rule:**
+  $$\frac{dy}{dx} = \tfrac{1}{2}(x^3 + 8)^{-1/2} \cdot 3x^2 = \frac{3x^2}{2\sqrt{x^3 + 8}}$$
+- **Point and slope:** $y(2) = \sqrt{16} = 4$ and $\dfrac{dy}{dx}\Big|_{x=2} = \dfrac{12}{2 \cdot 4} = \dfrac{3}{2}$.
+- **Tangent line:** $y - 4 = \tfrac{3}{2}(x - 2)$, that is, $y = \tfrac{3}{2}x + 1$.
+- **Check:** the secant slope from $x = 1.99$ to $x = 2.01$ is $\dfrac{4.01505 - 3.98505}{0.02} \approx 1.500$ ✓
+
+**Example C (a three-link chain).** Find $\dfrac{dy}{dx}$ for $y = \cos^3(\pi x)$, and its value at $x = \tfrac{1}{3}$.
+- **See the links:** $\cos^3(\pi x) = \big(\cos(\pi x)\big)^3$ — a cube of a cosine of $\pi x$. Outermost is the cube.
+- **Cube (Power Chain Rule):** $3\cos^2(\pi x) \cdot \dfrac{d}{dx}\cos(\pi x)$
+- **Cosine:** $\dfrac{d}{dx}\cos(\pi x) = -\sin(\pi x) \cdot \dfrac{d}{dx}(\pi x) = -\pi \sin(\pi x)$
+- **Multiply the links:** $\dfrac{dy}{dx} = -3\pi \cos^2(\pi x)\sin(\pi x)$
+- **Evaluate:** $\cos\tfrac{\pi}{3} = \tfrac{1}{2}$ and $\sin\tfrac{\pi}{3} = \tfrac{\sqrt{3}}{2}$, so $\dfrac{dy}{dx} = -3\pi \cdot \tfrac{1}{4} \cdot \tfrac{\sqrt{3}}{2} = -\dfrac{3\sqrt{3}\,\pi}{8} \approx -2.04$.
+- **Check:** three links gave three factors: $3\cos^2(\pi x)$, $-\sin(\pi x)$ and $\pi$ ✓
+
+**Example D (values from a table).** Use the table to find $h'(2)$ for $h(x) = f(g(x))$ and $m'(2)$ for $m(x) = f(x^2)$.
+
+| $x$ | $f(x)$ | $f'(x)$ | $g(x)$ | $g'(x)$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $1$ | $3$ | $-2$ | $4$ | $5$ |
+| $2$ | $1$ | $6$ | $1$ | $-3$ |
+| $4$ | $-2$ | $7$ | $2$ | $\tfrac{1}{2}$ |
+
+- **Inside value first:** $g(2) = 1$.
+- **Chain Rule:** $h'(2) = f'(g(2)) \cdot g'(2) = f'(1) \cdot g'(2) = (-2)(-3) = 6$
+- **Second composite:** the inside of $m$ is $x^2$, so $m'(x) = f'(x^2) \cdot 2x$ and $m'(2) = f'(4) \cdot 4 = 7 \cdot 4 = 28$.
+- **Check:** each $f'$ was read at the inside value ($1$ and $4$), never at $x = 2$, and each answer carries the inside's derivative ($-3$ and $4$) ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dropping the inside derivative.** $\dfrac{d}{dx}\sin(x^2) = \cos(x^2) \cdot 2x$, not $\cos(x^2)$. Ask after every step: "did I multiply by the derivative of what was inside?"
+- **Changing the inside.** $\dfrac{d}{dx}\cos(3x^2)$ is $-\sin(3x^2) \cdot 6x$, not $-\sin(6x)$. The inside is copied as is; only its derivative is new.
+- **Reading $f'$ at the wrong number.** From a table, $\big(f(g(x))\big)'$ at $x = 2$ uses $f'(g(2))$, not $f'(2)$. Find $g(2)$ first.
+- **Mixing up $\sin^2 x$ and $\sin(x^2)$.** In $\sin^2 x = (\sin x)^2$ the square is outside: $2\sin x \cos x$. In $\sin(x^2)$ the sine is outside: $2x\cos(x^2)$.
+- **Stopping a chain early.** $\tan^3(4x)$ has three links, so its derivative has three factors: $3\tan^2(4x) \cdot \sec^2(4x) \cdot 4$.
+[/box]
+
+Section 4. **Practice**
+
+Differentiate, or answer the question. Simplify where you can.
+(a) $y = (5x^2 - 3)^4$
+(b) $y = \sin(7 - 2x^3)$
+(c) $f(x) = \dfrac{3}{\sqrt{1 - 4x}}$
+(d) $y = \sec^2(3x)$
+(e) $y = x\sqrt{9 - x^2}$
+(f) Use the table to find $h'(3)$ for $h(x) = f(g(x))$ and $k'(1)$ for $k(x) = g(f(x))$.
+
+| $x$ | $f(x)$ | $f'(x)$ | $g(x)$ | $g'(x)$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $1$ | $2$ | $-3$ | $3$ | $4$ |
+| $2$ | $5$ | $\tfrac{1}{2}$ | $1$ | $-2$ |
+| $3$ | $1$ | $6$ | $2$ | $5$ |
+
+(g) The graphs of $f$ and $g$ are made of line segments. Find $h'(1)$ for $h(x) = f(g(x))$ and $k'(5)$ for $k(x) = g(f(x))$.
+
+[graph]
+title: Graph of $f$
+x: 0 to 6
+y: 0 to 5
+size: small
+y = -x + 4 for 0 <= x <= 3 [navy]
+y = x - 2 for 3 <= x <= 6 [navy]
+[/graph]
+
+[graph]
+title: Graph of $g$
+x: 0 to 6
+y: 0 to 5
+size: small
+y = 2x for 0 <= x <= 2 [red]
+y = -1/2 x + 5 for 2 <= x <= 6 [red]
+[/graph]
+
+(h) A spherical snowball melts so that its radius after $t$ minutes is $r = 6 - 0.5t$ centimeters, for $0 \le t \le 12$. Its volume is $V = \tfrac{4}{3}\pi r^3$. Find $\dfrac{dV}{dt}$ at $t = 4$, with units, and say what it means.
+
+Answer Key
+
+4. (a) Power Chain Rule with $u = 5x^2 - 3$: $y' = 4(5x^2 - 3)^3 \cdot 10x = 40x(5x^2 - 3)^3$. **Answer:** $40x(5x^2 - 3)^3$
+  (b) Outside $\sin u$, inside $u = 7 - 2x^3$: $y' = \cos(7 - 2x^3) \cdot (-6x^2)$. **Answer:** $-6x^2\cos(7 - 2x^3)$
+  (c) Rewrite $f(x) = 3(1 - 4x)^{-1/2}$. Then $f'(x) = 3 \cdot \left(-\tfrac{1}{2}\right)(1 - 4x)^{-3/2} \cdot (-4)$.
+  $$f'(x) = 6(1 - 4x)^{-3/2} = \frac{6}{(1 - 4x)^{3/2}}$$
+  (d) Three links: square, secant, $3x$. $y' = 2\sec(3x) \cdot \sec(3x)\tan(3x) \cdot 3$. **Answer:** $6\sec^2(3x)\tan(3x)$
+  (e) Product Rule, with the Chain Rule on the second factor: $\dfrac{d}{dx}\sqrt{9 - x^2} = \dfrac{-2x}{2\sqrt{9 - x^2}} = \dfrac{-x}{\sqrt{9 - x^2}}$.
+  $$y' = 1 \cdot \sqrt{9 - x^2} + x \cdot \frac{-x}{\sqrt{9 - x^2}} = \frac{(9 - x^2) - x^2}{\sqrt{9 - x^2}} = \frac{9 - 2x^2}{\sqrt{9 - x^2}}$$
+  (f) $h'(3) = f'(g(3)) \cdot g'(3) = f'(2) \cdot 5 = \tfrac{1}{2} \cdot 5 = \tfrac{5}{2}$. Next $f(1) = 2$, so $k'(1) = g'(f(1)) \cdot f'(1) = g'(2) \cdot (-3) = (-2)(-3) = 6$. **Answer:** $h'(3) = \tfrac{5}{2}$, $k'(1) = 6$
+  (g) From the graph of $g$, $g(1) = 2$ and $g'(1) = 2$ (slope of the first segment). $f$ has slope $-1$ on $0 < x < 3$, so $f'(2) = -1$ and $h'(1) = f'(2) \cdot g'(1) = (-1)(2) = -2$. Next $f(5) = 3$ and $f'(5) = 1$; $g$ has slope $-\tfrac{1}{2}$ on $2 < x < 6$, so $g'(3) = -\tfrac{1}{2}$ and $k'(5) = g'(3) \cdot f'(5) = -\tfrac{1}{2}$. **Answer:** $h'(1) = -2$, $k'(5) = -\tfrac{1}{2}$
+  (h) $V = \tfrac{4}{3}\pi(6 - 0.5t)^3$, so $\dfrac{dV}{dt} = \tfrac{4}{3}\pi \cdot 3(6 - 0.5t)^2 \cdot (-0.5) = -2\pi(6 - 0.5t)^2$. At $t = 4$, $r = 4$ and $\dfrac{dV}{dt} = -2\pi(16) = -32\pi \approx -100.5$. **Answer:** $-32\pi$ cm³/min: at 4 minutes the snowball is losing about $100.5$ cubic centimeters of volume per minute.

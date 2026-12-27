@@ -1,0 +1,96 @@
+CA.9.6 — Derivatives of Polar Curves
+Calculus BC · Unit 9: Parametric Equations, Polar Coordinates and Vector-Valued Functions · Demana-Calc §11.3 · Stewart-ET §10.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.9.6, map: calculus-bc, unit: 9, title: Derivatives of Polar Curves, sources: Demana-Calc §11.3 Parametric Equations of Polar Curves; Slopes of Polar Curves (pp. 558–559); Stewart-ET §10.4 Tangents (pp. 698–699), standards: AP Calculus BC CED 9.7 Defining Polar Coordinates and Differentiating in Polar Form, prereqs: CA.9.1; PC.7.3, next: CA.9.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In **polar coordinates** $(r, \theta)$, $r$ is the *directed* distance from the **pole** (the origin) and $\theta$ is the angle from the positive $x$-axis; a negative $r$ is measured in the opposite direction, so $(r, \theta)$ and $(-r, \theta + \pi)$ are the same point. A **polar curve** $r = f(\theta)$ is drawn in the ordinary $xy$-plane (PC.7.3), using
+  $$x = r\cos\theta, \qquad y = r\sin\theta.$$
+$\dfrac{dr}{d\theta}$ is the rate at which $r$ changes as $\theta$ increases. It is **not** the slope of the curve: the slope is still $\dfrac{dy}{dx}$.
+[/box]
+
+[box: Key idea]
+**A polar curve is a parametric curve with parameter $\theta$.** Demana's *Parametric Equations of Polar Curves*: the polar graph of $r = f(\theta)$ is the curve
+  $$x = f(\theta)\cos\theta, \qquad y = f(\theta)\sin\theta.$$
+So the slope comes from CA.9.1, $\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta}$, and the Product Rule gives Stewart's Equation 7:
+  $$\frac{dy}{dx} = \frac{\dfrac{dr}{d\theta}\sin\theta + r\cos\theta}{\dfrac{dr}{d\theta}\cos\theta - r\sin\theta}$$
+(1) **Slope at $\theta_0$:** find $r$ and $\frac{dr}{d\theta}$ at $\theta_0$, then the top and bottom of Equation 7. For a tangent line, the point is $(x, y) = (r\cos\theta_0,\ r\sin\theta_0)$.
+(2) **Horizontal tangents:** $\frac{dy}{d\theta} = 0$ with $\frac{dx}{d\theta} \ne 0$. **Vertical tangents:** $\frac{dx}{d\theta} = 0$ with $\frac{dy}{d\theta} \ne 0$ (Stewart).
+(3) **Tangents at the pole:** if $r = 0$ and $\frac{dr}{d\theta} \ne 0$ at $\theta_0$, Equation 7 reduces to $\frac{dy}{dx} = \tan\theta_0$: the tangent there is the line $\theta = \theta_0$.
+
+**What $\frac{dr}{d\theta}$ tells you** (AP CED 9.7). The distance from the origin is $|r|$. If $r$ and $\frac{dr}{d\theta}$ have the **same sign**, $|r|$ is growing and the curve is moving **away from** the origin; if they have **opposite signs**, it is moving **toward** the origin.
+[/box]
+
+[box gold: $dr/d\theta$ is not $dy/dx$]
+$\frac{dr}{d\theta}$ measures how fast the distance from the pole changes; $\frac{dy}{dx}$ is the slope of the tangent line. For $r = 3 - 2\cos\theta$ at $\theta = \frac{\pi}{2}$, $\frac{dr}{d\theta} = 2$ but $\frac{dy}{dx} = -\frac{2}{3}$ (Example C).
+[/box]
+
+[box gray: Connections]
+Builds on CA.9.1 Derivatives of Parametric Equations and PC.7.3 Graphs of Polar Equations.
+Leads to CA.9.7 Area of a Polar Region and CA.9.8 Area Between Two Polar Curves.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (slope and tangent line).** Find the line tangent to the four-petal rose $r = 3\sin 2\theta$ at $\theta = \frac{\pi}{6}$.
+- **$r$ and $dr/d\theta$:** $r = 3\sin\frac{\pi}{3} = \frac{3\sqrt{3}}{2}$, and $\frac{dr}{d\theta} = 6\cos 2\theta = 6\cos\frac{\pi}{3} = 3$.
+- **Point:** $x = r\cos\frac{\pi}{6} = \frac{3\sqrt{3}}{2}\cdot\frac{\sqrt{3}}{2} = \frac{9}{4}$, $y = r\sin\frac{\pi}{6} = \frac{3\sqrt{3}}{4}$.
+- **Top and bottom of Equation 7:**
+  $$\frac{dy}{d\theta} = 3\cdot\tfrac{1}{2} + \tfrac{3\sqrt{3}}{2}\cdot\tfrac{\sqrt{3}}{2} = \tfrac{15}{4}, \qquad \frac{dx}{d\theta} = 3\cdot\tfrac{\sqrt{3}}{2} - \tfrac{3\sqrt{3}}{2}\cdot\tfrac{1}{2} = \tfrac{3\sqrt{3}}{4}$$
+- **Slope:** $\dfrac{15/4}{3\sqrt{3}/4} = \dfrac{5}{\sqrt{3}} = \dfrac{5\sqrt{3}}{3} \approx 2.887$
+- **Answer:** $y - \frac{3\sqrt{3}}{4} = \frac{5\sqrt{3}}{3}\left(x - \frac{9}{4}\right)$
+- **Check:** in the graph the tangent (red) rises steeply through the point on the first-quadrant petal, matching a slope near $3$ ✓
+
+[graph]
+x: -3.5 to 3.5
+y: -3.5 to 3.5
+size: medium
+grid: polar
+polar r = 3sin(2θ) for 0 <= θ <= 2pi [navy]
+line (2.25, 1.299) (1.25, -1.588) [red]
+point (2.25, 1.299)
+[/graph]
+
+**Example B (horizontal and vertical tangents).** Find the points where $r = 4\cos\theta$, $0 \le \theta < \pi$, has a horizontal or vertical tangent.
+- **Parametric form:** $x = 4\cos^2\theta$, $y = 4\sin\theta\cos\theta = 2\sin 2\theta$.
+- **Horizontal:** $\frac{dy}{d\theta} = 4\cos 2\theta = 0$ at $\theta = \frac{\pi}{4}, \frac{3\pi}{4}$, where $\frac{dx}{d\theta} = -4\sin 2\theta = \mp 4 \ne 0$. Points: $(2, 2)$ and $(2, -2)$.
+- **Vertical:** $\frac{dx}{d\theta} = -4\sin 2\theta = 0$ at $\theta = 0, \frac{\pi}{2}$, where $\frac{dy}{d\theta} = \pm 4 \ne 0$. Points: $(4, 0)$ and, at $\theta = \frac{\pi}{2}$ where $r = 0$, the pole $(0, 0)$.
+- **Check:** $r^2 = 4r\cos\theta$ gives $x^2 + y^2 = 4x$, the circle $(x - 2)^2 + y^2 = 4$. Its top and bottom are $(2, \pm 2)$ and its leftmost and rightmost points are $(0, 0)$ and $(4, 0)$ ✓
+
+**Example C (interpreting $dr/d\theta$).** (i) For $r = 3 - 2\cos\theta$ at $\theta = \frac{\pi}{2}$, is the curve moving toward or away from the origin, and what is its slope? (ii) For $r = 1 + 2\cos\theta$ at $\theta = \frac{3\pi}{4}$, is it moving toward or away from the origin?
+- **(i) Signs:** $r = 3 > 0$ and $\frac{dr}{d\theta} = 2\sin\theta = 2 > 0$: same sign, so **away from** the origin.
+- **(i) Slope:** $\frac{dy}{d\theta} = 2(1) + 3(0) = 2$ and $\frac{dx}{d\theta} = 2(0) - 3(1) = -3$, so $\frac{dy}{dx} = -\frac{2}{3}$ — a different number from $\frac{dr}{d\theta} = 2$.
+- **(ii) Signs:** $r = 1 + 2\left(-\frac{\sqrt{2}}{2}\right) = 1 - \sqrt{2} \approx -0.414 < 0$ and $\frac{dr}{d\theta} = -2\sin\theta = -\sqrt{2} < 0$: same sign, so $|r|$ is growing — **away from** the origin, even though $r$ is decreasing.
+- **Check (ii) numerically:** at $\theta = 2.36$ and $2.40$, $|r| \approx 0.420$ and $0.475$ — increasing ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using $\frac{dr}{d\theta}$ as the slope.** The slope is $\frac{dy/d\theta}{dx/d\theta}$ from Equation 7 (gold box).
+- **Forgetting the Product Rule.** $y = r\sin\theta$ with $r = f(\theta)$, so $\frac{dy}{d\theta} = \frac{dr}{d\theta}\sin\theta + r\cos\theta$ — two terms, not one.
+- **Mixing up top and bottom.** Sine goes with $\frac{dr}{d\theta}$ on top (the $y$-part); cosine goes with $\frac{dr}{d\theta}$ on the bottom (the $x$-part), with a minus sign.
+- **Giving $(r, \theta)$ when $(x, y)$ is asked**, or the reverse. Convert with $x = r\cos\theta$, $y = r\sin\theta$ — and watch negative $r$, which lands in the opposite quadrant.
+- **"$r$ decreasing means closer to the origin."** Only when $r > 0$. When $r < 0$, a decreasing $r$ means $|r|$ is growing (Example C (ii)).
+[/box]
+
+Section 4. **Practice**
+
+(a) Find the line tangent to the spiral $r = 2\theta$ at $\theta = \frac{\pi}{2}$.
+(b) Find the line tangent to $r = 2 + \sin\theta$ at $\theta = 0$.
+(c) Find the points on the cardioid $r = 1 + \cos\theta$, $0 \le \theta < 2\pi$, where the tangent is horizontal or vertical. (At $\theta = \pi$ both $\frac{dx}{d\theta}$ and $\frac{dy}{d\theta}$ are $0$; leave that point out.)
+(d) Find the tangent lines at the pole to the rose $r = 2\cos 3\theta$, $0 \le \theta < \pi$.
+(e) For $r = 3 + 2\cos 2\theta$, is the curve moving toward or away from the origin at $\theta = \frac{\pi}{3}$? Explain.
+(f) For $r = 1 - 2\sin\theta$, find $r$ and $\frac{dr}{d\theta}$ at $\theta = \frac{2\pi}{3}$, and decide whether the curve is moving toward or away from the origin there.
+(g) A polar curve $r = f(\theta)$ has $f\left(\frac{\pi}{4}\right) = 2$ and $f'\left(\frac{\pi}{4}\right) = -1$. Find $\frac{dy}{dx}$ at $\theta = \frac{\pi}{4}$.
+
+Answer Key
+
+4. (a) $r = \pi$, $\frac{dr}{d\theta} = 2$; point $(0, \pi)$. $\frac{dy}{d\theta} = 2\sin\frac{\pi}{2} + \pi\cos\frac{\pi}{2} = 2$, $\frac{dx}{d\theta} = 2\cos\frac{\pi}{2} - \pi\sin\frac{\pi}{2} = -\pi$, slope $-\frac{2}{\pi}$. **Answer:** $y - \pi = -\frac{2}{\pi}x$
+  (b) $r = 2$, $\frac{dr}{d\theta} = \cos 0 = 1$; point $(2, 0)$. $\frac{dy}{d\theta} = 1(0) + 2(1) = 2$, $\frac{dx}{d\theta} = 1(1) - 2(0) = 1$, slope $2$. **Answer:** $y = 2(x - 2)$
+  (c) $y = (1 + \cos\theta)\sin\theta$: $\frac{dy}{d\theta} = \cos\theta + \cos 2\theta = (2\cos\theta - 1)(\cos\theta + 1)$. $x = (1 + \cos\theta)\cos\theta$: $\frac{dx}{d\theta} = -\sin\theta(1 + 2\cos\theta)$. Horizontal where $\cos\theta = \frac{1}{2}$: $\theta = \frac{\pi}{3}, \frac{5\pi}{3}$, $r = \frac{3}{2}$. Vertical where $\sin\theta = 0$ ($\theta = 0$) or $\cos\theta = -\frac{1}{2}$ ($\theta = \frac{2\pi}{3}, \frac{4\pi}{3}$, $r = \frac{1}{2}$). **Answer:** horizontal at $\left(\frac{3}{4}, \pm\frac{3\sqrt{3}}{4}\right)$; vertical at $(2, 0)$ and $\left(-\frac{1}{4}, \pm\frac{\sqrt{3}}{4}\right)$
+  (d) $r = 0$ when $3\theta = \frac{\pi}{2}, \frac{3\pi}{2}, \frac{5\pi}{2}$, so $\theta = \frac{\pi}{6}, \frac{\pi}{2}, \frac{5\pi}{6}$; there $\frac{dr}{d\theta} = -6\sin 3\theta = \mp 6 \ne 0$. **Answer:** the lines $\theta = \frac{\pi}{6}$, $\theta = \frac{\pi}{2}$, $\theta = \frac{5\pi}{6}$, that is $y = \frac{x}{\sqrt{3}}$, $x = 0$ and $y = -\frac{x}{\sqrt{3}}$
+  (e) $r = 3 + 2\cos\frac{2\pi}{3} = 2 > 0$ and $\frac{dr}{d\theta} = -4\sin 2\theta = -4\cdot\frac{\sqrt{3}}{2} = -2\sqrt{3} < 0$: opposite signs. **Answer:** toward the origin ($|r|$ is decreasing)
+  (f) $r = 1 - 2\cdot\frac{\sqrt{3}}{2} = 1 - \sqrt{3} \approx -0.732$; $\frac{dr}{d\theta} = -2\cos\theta = -2\left(-\frac{1}{2}\right) = 1$. Opposite signs. **Answer:** $r \approx -0.732$, $\frac{dr}{d\theta} = 1$; moving toward the origin ($r$ is rising toward $0$, so $|r|$ shrinks)
+  (g) $\frac{dy}{d\theta} = (-1)\frac{\sqrt{2}}{2} + 2\cdot\frac{\sqrt{2}}{2} = \frac{\sqrt{2}}{2}$, $\frac{dx}{d\theta} = (-1)\frac{\sqrt{2}}{2} - 2\cdot\frac{\sqrt{2}}{2} = -\frac{3\sqrt{2}}{2}$. **Answer:** $\frac{dy}{dx} = -\frac{1}{3}$

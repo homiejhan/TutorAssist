@@ -1,0 +1,109 @@
+P1.2.8 — Universal Gravitation
+AP Physics 1 · Unit 3: Force and Translational Dynamics · no textbook section (AP CED 2.6)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.2.8, map: physics-1, unit: 3, title: Universal Gravitation, sources: none uploaded; CED 2.6, standards: AP Physics 1 CED 2.6 Gravitational Force, prereqs: P1.2.5; P1.0.2, next: P1.2.9, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Newton's law of universal gravitation:** every two objects with mass attract each other, with a force directed along the line joining their centers. \\
+The **universal gravitational constant** $G = 6.67 \times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$ is the same everywhere in the universe. \\
+The distance $r$ in the law is the **center-to-center distance** between the two objects. \\
+An **inverse-square law** makes a quantity proportional to $1/r^2$: doubling $r$ divides it by $4$. \\
+A **spherically symmetric** object (a planet, a star, a uniform ball) attracts things outside it as if all of its mass were at its center.
+[/box]
+
+[box: Key idea]
+Gravity is an interaction: each body pulls the other with the same magnitude (P1.2.3), and the formula is symmetric in the two masses:
+$$F_g = G\frac{m_1 m_2}{r^2}$$
+The force grows in proportion to each mass and falls off with the square of the distance. Because $G$ is so small, the force is noticeable only when at least one of the masses is planet-sized.
+**To compute the force:**
+(1) Put the masses in kilograms and $r$ in meters, measured center to center.
+(2) Multiply $G m_1 m_2$, divide by $r^2$. With powers of ten, multiply the leading numbers and add the exponents.
+**To compare two situations (ratio method)**, divide the two versions of the formula — $G$ cancels:
+$$\frac{F_{\text{new}}}{F_{\text{old}}} = \frac{m_{1,\text{new}}}{m_{1,\text{old}}} \cdot \frac{m_{2,\text{new}}}{m_{2,\text{old}}} \cdot \left(\frac{r_{\text{old}}}{r_{\text{new}}}\right)^2$$
+(3) Write the factor by which each quantity changes.
+(4) Square the distance factor and flip it.
+(5) Multiply the factors. For example, $r \times 2$ gives $F \times \tfrac{1}{4}$; $r \times 3$ gives $F \times \tfrac{1}{9}$; $r \times \tfrac{1}{2}$ gives $F \times 4$.
+[/box]
+
+[box gold: $r$ is measured center to center]
+A satellite at altitude $h$ above a planet of radius $R$ is at $r = R + h$, not $h$. Two touching balls of radius $0.20$ m are $r = 0.40$ m apart, not $0$.
+[/box]
+
+[box gray: Connections]
+Builds on P1.2.5 Newton's Second Law, P1.2.3 Newton's Third Law (equal pulls on both bodies) and P1.0.2 Rearranging Equations and Proportional Reasoning (inverse-square scaling).
+Leads to P1.2.9 Gravitational Field and Weight, P1.2.13 Circular Motion Applications (orbits and Kepler's third law), P1.3.4 Potential Energy ($U_g = -Gm_1m_2/r$) and P1.6.6 Motion of Orbiting Satellites.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (Earth and Moon).** Earth's mass is $5.97 \times 10^{24}$ kg, the Moon's is $7.35 \times 10^{22}$ kg, and their centers are $3.84 \times 10^8$ m apart. Find the gravitational force between them.
+
+[diagram]
+size: 2.8in
+ball E radius 0.55 at (0, 0) [label: Earth]
+ball M radius 0.2 at (4, 0) [label: Moon]
+force on M toward E length 0.9 label $F_g$ [from edge]
+force on E toward M length 0.9 label $F_g$ [from edge]
+point R1 (0, -0.9) [hidden]
+point R2 (4, -0.9) [hidden]
+segment R1 R2 [dashed]
+text (2, -1.2) $r$
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.2in
+title: Moon
+dot M at (0, 0) [nolabel]
+force on M left length 1 label $F_{\text{Earth on Moon}}$
+[/diagram]
+
+- **Plug in:**
+  $$F_g = \frac{(6.67 \times 10^{-11})(5.97 \times 10^{24})(7.35 \times 10^{22})}{(3.84 \times 10^{8})^2} = \frac{2.927 \times 10^{37}}{1.475 \times 10^{17}} = 1.98 \times 10^{20}\ \text{N}$$
+- **Answer:** $1.98 \times 10^{20}$ N on each body — Earth pulls the Moon toward Earth, and the Moon pulls Earth toward the Moon, equally (picture). On the Moon's free-body diagram it is the only force.
+- **Check:** units $\dfrac{\text{N}\cdot\text{m}^2}{\text{kg}^2} \cdot \dfrac{\text{kg}\cdot\text{kg}}{\text{m}^2} = \text{N}$ ✓. By ratios: at Earth's surface the Moon would weigh $(7.35 \times 10^{22})(9.8) = 7.20 \times 10^{23}$ N; it is $\dfrac{3.84 \times 10^8}{6.37 \times 10^6} = 60.3$ Earth radii away, so the pull is $\dfrac{7.20 \times 10^{23}}{60.3^2} = 1.98 \times 10^{20}$ N ✓.
+
+**Example B (why you don't feel it).** Two $70$ kg students sit $1.0$ m apart (center to center). Find the gravitational force between them and compare it with each student's weight.
+- **Plug in:** $F_g = \dfrac{(6.67 \times 10^{-11})(70)(70)}{(1.0)^2} = 3.27 \times 10^{-7}$ N.
+- **Compare:** each weighs $(70)(9.8) = 686$ N, so the ratio is $\dfrac{3.27 \times 10^{-7}}{686} = 4.8 \times 10^{-10}$.
+- **Check:** the force between people is about two billion times smaller than Earth's pull on them — which is why only planet-sized masses make gravity noticeable ✓.
+
+**Example C (ratio reasoning).** A $1000$ kg satellite weighs $9800$ N at Earth's surface (a distance $R_E$ from Earth's center). (i) Find Earth's pull on it at an altitude of one Earth radius. (ii) Find the pull on a $3000$ kg satellite at that same altitude.
+- **(i) Distance factor:** altitude $R_E$ puts it at $r = R_E + R_E = 2R_E$, so $r \times 2$ and $F \times \tfrac{1}{4}$: $F = \dfrac{9800}{4} = 2450$ N.
+- **(ii) Two factors:** compared with the surface, the mass is $\times 3$ and the distance $\times 2$: $F = 9800 \cdot 3 \cdot \tfrac{1}{4} = 7350$ N.
+- **Check:** in (ii), going from the $1000$ kg to the $3000$ kg satellite at the same altitude should triple (i): $3(2450) = 7350$ N ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using altitude instead of center-to-center distance.** Add the planet's radius: $r = R + h$.
+- **Forgetting to square $r$.** Doubling the distance divides the force by $4$, not by $2$.
+- **"The bigger body pulls harder."** Earth pulls the Moon exactly as hard as the Moon pulls Earth. The Moon simply responds more, because its mass is smaller.
+- **Power-of-ten slips.** Square the whole of $3.84 \times 10^8$: $(3.84)^2 \times 10^{16}$, not $3.84 \times 10^{16}$.
+- **Thinking gravity stops above the atmosphere.** The force weakens with distance but never reaches zero.
+[/box]
+
+Section 4. **Practice**
+
+Use $G = 6.67 \times 10^{-11}$ N·m²/kg². Earth: $M_E = 5.97 \times 10^{24}$ kg. Moon: $M_M = 7.35 \times 10^{22}$ kg, $3.84 \times 10^8$ m from Earth's center. Sun: $1.99 \times 10^{30}$ kg, $1.50 \times 10^{11}$ m from Earth.
+(a) Find the gravitational force between two $5.0$ kg bowling balls whose centers are $0.50$ m apart.
+(b) Find the gravitational force the Sun exerts on Earth.
+(c) The distance between two asteroids triples. By what factor does the gravitational force between them change?
+(d) One of two masses is doubled and the distance between them is halved. By what factor does the force change?
+(e) Two identical spheres with centers $2.0$ m apart attract each other with a force of $1.0 \times 10^{-8}$ N. Find the mass of each sphere.
+(f) A $500$ kg satellite weighs $4900$ N at Earth's surface. What force does Earth exert on it at an altitude of $3R_E$ above the surface?
+(g) Earth pulls on the Moon. Does the Moon pull on Earth with a smaller, an equal, or a larger force? Justify your answer.
+(h) A spacecraft travels from Earth toward the Moon. How far from Earth's center is the point where Earth's and the Moon's pulls on it are equal in size?
+
+Answer Key
+
+4. (a) $F_g = \dfrac{(6.67 \times 10^{-11})(5.0)(5.0)}{(0.50)^2} = 6.67 \times 10^{-9}$ N.
+  (b) $F_g = \dfrac{(6.67 \times 10^{-11})(1.99 \times 10^{30})(5.97 \times 10^{24})}{(1.50 \times 10^{11})^2} = \dfrac{7.92 \times 10^{44}}{2.25 \times 10^{22}} = 3.52 \times 10^{22}$ N.
+  (c) $r \times 3$ gives $F \times \dfrac{1}{3^2}$. **Answer:** the force becomes $\tfrac{1}{9}$ as large.
+  (d) $2 \cdot \left(\dfrac{1}{1/2}\right)^2 = 2 \cdot 4 = 8$. **Answer:** $8$ times as large.
+  (e) $F = \dfrac{Gm^2}{r^2}$, so $m = r\sqrt{\dfrac{F}{G}} = 2.0\sqrt{\dfrac{1.0 \times 10^{-8}}{6.67 \times 10^{-11}}} = 2.0\sqrt{149.9} = 24.5$ kg.
+  (f) Altitude $3R_E$ means $r = R_E + 3R_E = 4R_E$: $r \times 4$ gives $F \times \tfrac{1}{16}$. $F = \dfrac{4900}{16} = 306$ N.
+  (g) **Claim:** an equal force. **Evidence:** in $F_g = Gm_1m_2/r^2$ the two masses enter the same way, so swapping which body is "1" changes nothing. **Reasoning:** the two pulls are the two forces of one interaction — a third-law pair — so they are equal in magnitude and opposite in direction. The Moon's acceleration is larger only because its mass is smaller.
+  (h) At distance $x$ from Earth's center: $\dfrac{GM_Em}{x^2} = \dfrac{GM_Mm}{(D - x)^2}$, so $\dfrac{D - x}{x} = \sqrt{\dfrac{M_M}{M_E}} = \sqrt{\dfrac{7.35 \times 10^{22}}{5.97 \times 10^{24}}} = 0.111$. Then $x = \dfrac{D}{1.111} = \dfrac{3.84 \times 10^8}{1.111} = 3.46 \times 10^8$ m — about $90\%$ of the way to the Moon.

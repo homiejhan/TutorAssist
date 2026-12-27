@@ -1,0 +1,136 @@
+CA.6.1 — Accumulation of Change
+Calculus AB · Unit 6: Integration and Accumulation of Change · Demana-Calc §6.1 · Stewart-ET §5.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.6.1, map: calculus-ab, unit: 6, title: Accumulation of Change, sources: Demana-Calc §6.1 (pp. 267–273 Distance Traveled; Example 1; Keeping Track of Units); Demana-Calc §6.2 (p. 283 net area); Stewart-ET §5.1 (pp. 379–381 The Distance Problem), standards: AP Calculus AB 6.1, prereqs: CA.4.1, next: CA.6.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **rate of change** tells how fast a quantity changes; its units are *quantity per unit of time* (meters per second, liters per minute). A **rate graph** plots the rate (height) against time (horizontal axis).
+The **accumulated change** (or **net change**) of a quantity over an interval is how much it went up or down in total: (value at the end) − (value at the start).
+The **area under a rate graph** over $[a, b]$ is the area of the region between the graph and the horizontal axis from $t = a$ to $t = b$.
+**Signed area** counts a region above the axis as positive and a region below it as negative; Demana calls the total *net area* (area above − area below).
+For motion along a line, **displacement** is the change in position (it can be negative); **total distance traveled** counts every meter moved, in either direction, as positive.
+[/box]
+
+[box: Key idea]
+A train that moves at a steady $75$ mph for $2$ hours travels $75 \cdot 2 = 150$ miles — and $150$ is also the area of the rectangle under its velocity graph: height $75$ (mph) times width $2$ (hours). Distance $=$ rate $\times$ time *is* height $\times$ width (Demana, Figure 6.1).
+
+When the rate changes, cut the time interval into thin strips. On each strip the rate is nearly constant, so each strip's area is (nearly) the change during that short time. Adding the strips adds the changes. So:
+$$\text{area under a rate graph from } a \text{ to } b = \text{accumulated change from } a \text{ to } b.$$
+
+**Units of the area** are (units of the height) $\times$ (units of the horizontal axis): $\frac{\text{L}}{\text{min}} \cdot \text{min} = \text{L}$. The area is measured in units of the *quantity* — not of the rate.
+
+**When the rate is negative** the quantity is decreasing, so a region *below* the axis is a *decrease*. To read a rate graph:
+(1) Name the units of the area (height unit $\times$ width unit).
+(2) Split the interval where the graph crosses the axis, so each piece stays on one side.
+(3) Find each piece's area with geometry (rectangles, triangles, trapezoids, circles).
+(4) **Net change** $=$ (areas above) $-$ (areas below). **Total distance** (for a velocity graph) $=$ (areas above) $+$ (areas below).
+(5) **Amount at the end** $=$ amount at the start $+$ net change.
+[/box]
+
+[box gold: Sign matters for net change, not for distance]
+A particle that moves $4$ m right and then $9$ m left has displacement $4 - 9 = -5$ m but has traveled $4 + 9 = 13$ m. Use signed area for "how far from the start" and plain area for "how far it went".
+[/box]
+
+[box gray: Connections]
+Builds on CA.4.1 Interpreting the Derivative in Context (a rate and its units). Leads to CA.6.2 Riemann Sums, which estimates the area when the graph is curved, CA.6.4 The Definite Integral, which names this area $\int_a^b f(t)\,dt$, and CA.8.2 Motion Problems with Integrals.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (distance from a velocity graph).** A cyclist starts from rest. Her velocity $v(t)$, in meters per second, is graphed for $0 \le t \le 12$ seconds: it rises steadily to $6$ m/s at $t = 4$, stays at $6$ m/s until $t = 10$, then falls steadily to $0$ at $t = 12$. How far does she ride?
+
+[graph]
+x: 0 to 13
+y: 0 to 8
+size: small
+xlabel: $t$
+ylabel: $v$
+shade y = 18 - 0.75x - 0.75|x - 4| - 1.5|x - 10| from 0 to 12 [label: $A$]
+[/graph]
+
+- **Units:** height in m/s, width in s, so the area is in meters.
+- **Split into shapes:** a triangle on $[0, 4]$, a rectangle on $[4, 10]$, a triangle on $[10, 12]$.
+  $$\tfrac{1}{2}(4)(6) + (6)(6) + \tfrac{1}{2}(2)(6) = 12 + 36 + 6 = 54$$
+- **Interpret:** the cyclist rides $54$ meters in the $12$ seconds. (Here $v \ge 0$, so distance and displacement agree.)
+- **Check:** the region is a trapezoid with parallel sides $12$ and $6$ and height $6$: $\frac{1}{2}(12 + 6)(6) = 54$ ✓
+
+**Example B (signed area: displacement and distance).** A particle moves along the $x$-axis with velocity $v(t) = 4 - 2t$ cm/s for $0 \le t \le 5$. At $t = 0$ it is at $x = 3$. Find its displacement, the total distance it travels, and its position at $t = 5$.
+
+[graph]
+x: 0 to 5.5
+y: -7 to 5
+size: small
+xlabel: $t$
+ylabel: $v$
+shade y = 4 - 2x from 0 to 5 [signed]
+text (0.7, 1.1) $+$
+text (3.8, -2.2) $-$
+[/graph]
+
+- **Split at the crossing:** $4 - 2t = 0$ at $t = 2$. The graph is above the axis on $[0, 2]$ and below it on $[2, 5]$.
+- **Areas:** above, a triangle $\frac{1}{2}(2)(4) = 4$; below, a triangle with base $3$ and depth $|v(5)| = 6$: $\frac{1}{2}(3)(6) = 9$.
+- **Displacement:** $4 - 9 = -5$ cm (it ends $5$ cm left of where it started).
+- **Total distance:** $4 + 9 = 13$ cm.
+- **Position:** $x(5) = 3 + (-5) = -2$.
+- **Check:** it moves right $4$ cm (to $x = 7$ at $t = 2$), then left $9$ cm (to $x = -2$) ✓
+
+**Example C (units in a non-motion context).** Water flows into a tank at a rate of $r(t)$ gallons per hour for $0 \le t \le 8$ hours. The graph of $r$ is a semicircle of radius $4$ centered at $(4, 0)$. The tank holds $10$ gallons at $t = 0$. How much water is in the tank at $t = 8$?
+
+[graph]
+x: 0 to 9
+y: 0 to 5
+size: small
+xlabel: $t$
+ylabel: $r$
+shade y = sqrt(16 - (x - 4)^2) from 0 to 8
+[/graph]
+
+- **Units of the area:** $\frac{\text{gal}}{\text{hr}} \cdot \text{hr} = $ gallons, so the area is the water added.
+- **Area of the semicircle:** $\frac{1}{2}\pi(4)^2 = 8\pi \approx 25.13$ gallons added.
+- **Amount at $t = 8$:** $10 + 8\pi \approx 35.1$ gallons.
+- **Check:** the rate is never more than $4$ gal/hr, so at most $4 \cdot 8 = 32$ gallons could flow in; $25.1 < 32$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Giving the area the rate's units.** The area under a graph of liters per minute is in *liters*. Multiply the height unit by the width unit.
+- **Adding a region below the axis for displacement.** For net change, a region below the axis is subtracted; only *total distance* adds every area as positive.
+- **Reporting the change as the amount.** The area is how much the quantity *changed*. To get the amount at the end, add the starting amount (Example C).
+- **Reading the height as the amount.** A rate graph's height at $t = 5$ is the rate at that instant, not how much has accumulated by then.
+- **Not splitting at the crossing.** A triangle that crosses the axis is really two triangles, one on each side; find the crossing first.
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(d), use the graph of the velocity $v(t)$, in feet per second, of an object moving along a line for $0 \le t \le 12$ seconds. The graph is made of straight segments.
+
+[graph]
+x: 0 to 12.5
+y: -5 to 5
+size: 2.4in
+xlabel: $t$
+ylabel: $v$
+y = -2 + x - |x - 2| - |x - 6| + |x - 10| for 0 <= x <= 12 [navy, thick]
+[/graph]
+
+(a) How far does the object travel from $t = 0$ to $t = 6$?
+(b) Find the displacement of the object from $t = 0$ to $t = 12$.
+(c) Find the total distance the object travels from $t = 0$ to $t = 12$.
+(d) The object is at position $s = 5$ ft when $t = 0$. Find its position at $t = 12$, and the time at which it is farthest in the positive direction.
+(e) A pump drains a tank at $12$ liters per minute for $15$ minutes and then at $8$ liters per minute for $10$ more minutes. The tank held $500$ liters at the start. Sketch the rate graph, find the net change in the amount of water, and find the amount left.
+(f) The temperature of a lake changes at the rate $T'(t) = 3 - t$ degrees Celsius per hour for $0 \le t \le 6$. Use the graph of $T'$ to find the net change in temperature over the $6$ hours. What does your answer say about $T(6)$ compared with $T(0)$?
+(g) A graph shows a car's rate of fuel use $F(t)$, in gallons per hour, against time $t$ in hours. What are the units of the area under the graph from $t = 1$ to $t = 3$, and what does the area tell you?
+(h) Oil leaks from a tank at the rate $L(t)$ liters per hour, where the graph of $L$ for $0 \le t \le 6$ is a quarter circle with center $(0, 0)$ and radius $6$. How much oil leaks out in the $6$ hours?
+
+Answer Key
+
+4. (a) On $[0, 2]$ a triangle $\frac{1}{2}(2)(4) = 4$; on $[2, 6]$ a rectangle $4 \cdot 4 = 16$. **Answer:** $20$ ft.
+  (b) Above the axis: $4 + 16 + \frac{1}{2}(2)(4) = 24$. Below: triangle on $[8, 10]$, $\frac{1}{2}(2)(4) = 4$, and rectangle on $[10, 12]$, $2 \cdot 4 = 8$, total $12$. **Answer:** displacement $= 24 - 12 = 12$ ft.
+  (c) Total distance $= 24 + 12 = 36$ ft.
+  (d) $s(12) = 5 + 12 = 17$ ft. The velocity is positive until $t = 8$ and negative after, so the object moves forward until $t = 8$ and backs up afterward. **Answer:** $s(12) = 17$ ft; farthest at $t = 8$, where $s = 5 + 24 = 29$ ft.
+  (e) The rate graph (draining counted as negative) is a rectangle of height $-12$ on $[0, 15]$ and one of height $-8$ on $[15, 25]$. Net change $= -(12 \cdot 15 + 8 \cdot 10) = -(180 + 80) = -260$ L. **Answer:** $-260$ L; $500 - 260 = 240$ L remain.
+  (f) $T'$ is a line crossing the axis at $t = 3$. Above: $\frac{1}{2}(3)(3) = 4.5$; below: $\frac{1}{2}(3)(3) = 4.5$ (since $T'(6) = -3$). Net change $= 4.5 - 4.5 = 0$ °C. **Answer:** $0$ °C, so $T(6) = T(0)$: the lake warms $4.5$ degrees and then cools back the same amount.
+  (g) $\frac{\text{gal}}{\text{hr}} \cdot \text{hr} = $ gallons. **Answer:** the area is the number of gallons of fuel the car uses between hour $1$ and hour $3$.
+  (h) A quarter circle of radius $6$ has area $\frac{1}{4}\pi(6)^2 = 9\pi$; units $\frac{\text{L}}{\text{hr}} \cdot \text{hr} = $ L. **Answer:** $9\pi \approx 28.3$ liters.

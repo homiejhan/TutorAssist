@@ -1,0 +1,142 @@
+A2.10.5 — Conditional Probability and Independence
+Algebra II · Unit 10: Counting and Probability · Foerster-AT §12-6 · Blitzer-PC §10.7 · Larson-PWL §8.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.10.5, map: algebra-2, unit: 10, title: Conditional Probability and Independence, sources: Foerster-AT §12-6 (pp. 662–665 and 670); Blitzer-PC §10.7 (pp. 1116–1117); Larson-PWL §8.6, standards: SAT S13 Probability and conditional probability; TEKS G.13C; TEKS G.13D, prereqs: A2.10.4; A1.15.6, next: A2.10.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **conditional probability** of $B$ given $A$, written **$P(B \mid A)$** and read "the probability of $B$, given $A$," is the probability that $B$ occurs *after $A$ has already occurred* (Foerster's phrase). The sample space shrinks to the outcomes in $A$.
+Two events are **independent** when the occurrence of one has no effect on the probability of the other: $P(B \mid A) = P(B)$. Otherwise they are **dependent** — drawing *without replacement* makes the second draw dependent on the first; *with replacement* the draws stay independent.
+A **two-way table** counts outcomes by two characteristics at once, with row and column totals. A **tree diagram** shows a sequence of acts as branches; each branch carries the probability of that act *given* the branches before it.
+[/box]
+
+[box: Key idea]
+Drawing two cards without replacement, Foerster finds $P(\text{both black}) = \dfrac{26 \cdot 25}{52 \cdot 51} = \dfrac{26}{52} \cdot \dfrac{25}{51}$: the first factor is $P(\text{first black})$ and the second is the probability that the second is black *after* one black card is gone. That is the **multiplication rule** (Foerster's "$P(A \text{ and then } B) = P(A) \cdot P(B)$," where $P(B)$ means $P(B \mid A)$), and dividing it by $P(A)$ gives the **conditional probability formula**, for when you are handed probabilities rather than counts:
+$$P(A \text{ and } B) = P(A) \cdot P(B \mid A) \qquad\qquad P(B \mid A) = \frac{P(A \text{ and } B)}{P(A)}$$
+From a two-way table the same thing is a ratio of counts, $P(B \mid A) = \dfrac{n(A \text{ and } B)}{n(A)}$: the "both" cell divided by the *total of the row or column named by the condition*.
+(1) Find the condition ("given," "of those who," "if the first was …"). Its row, column, or branch is the new sample space — the denominator. $P(\text{sport} \mid \text{job})$ divides by the *job* total; $P(\text{job} \mid \text{sport})$ by the *sport* total.
+(2) Count or compute $A \text{ and } B$ inside that sample space and divide by $n(A)$ or $P(A)$.
+(3) For a sequence of acts, draw the tree: multiply along a path for "and," add the paths that make up an event.
+**Testing independence.** $A$ and $B$ are independent exactly when $P(B \mid A) = P(B)$ — equivalently, when $P(A \text{ and } B) = P(A) \cdot P(B)$. Check one of these with the numbers, never from the story. For independent events the rule extends: $P(A \text{ and } B \text{ and } C) = P(A) \, P(B) \, P(C)$.
+[/box]
+
+[box gray: Connections]
+Builds on A2.10.4 Compound Events (the addition rule, complements) and A1.15.6 Independent and Dependent Events (with and without replacement). Leads to A2.10.6 Probability Distributions and A2.10.7 Binomial Distributions, whose trials are independent, and to the two-way-table reasoning of SAT S13.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a two-way table; a test for independence).** The table records, for 120 students, whether each has a part-time job and whether each plays a school sport. Find $P(\text{sport} \mid \text{job})$ and $P(\text{job} \mid \text{sport})$, and decide whether having a job and playing a sport are independent.
+
+| | Sport | No sport | Total |
+|:---:|:---:|:---:|:---:|
+| Job | 18 | 30 | 48 |
+| No job | 42 | 30 | 72 |
+| Total | 60 | 60 | 120 |
+
+- **Condition "job":** the Job row is the new sample space, $n(\text{job}) = 48$. Of those, $18$ play a sport: $P(\text{sport} \mid \text{job}) = \dfrac{18}{48} = \dfrac{3}{8}$.
+- **Condition "sport":** the Sport column, $n(\text{sport}) = 60$: $P(\text{job} \mid \text{sport}) = \dfrac{18}{60} = \dfrac{3}{10}$.
+- **Independence test:** $P(\text{sport}) = \dfrac{60}{120} = \dfrac{1}{2}$, but $P(\text{sport} \mid \text{job}) = \dfrac{3}{8} \ne \dfrac{1}{2}$: a job lowers the chance of a sport — **dependent**.
+- **Check:** the other test agrees: $P(\text{job}) \cdot P(\text{sport}) = \tfrac{48}{120} \cdot \tfrac{60}{120} = \tfrac{1}{5}$, while $P(\text{job and sport}) = \tfrac{18}{120} = \tfrac{3}{20} \ne \tfrac{1}{5}$ ✓
+
+**Example B (a tree diagram without replacement).** A bag holds 5 red and 3 blue marbles. Two are drawn without replacement. Find $P(\text{both red})$ and $P(\text{one of each color})$.
+- **Draw the tree.** First draw: $P(R) = \tfrac{5}{8}$, $P(B) = \tfrac{3}{8}$. Second draw, *given* the first: after a red, $4$ red and $3$ blue remain of $7$; after a blue, $5$ red and $2$.
+
+[figure]
+size: small
+labels: off
+point S (0,0) [hidden]
+point R (3,1.6) [hidden]
+point B (3,-1.6) [hidden]
+point P1 (6,2.4) [hidden]
+point P2 (6,0.8) [hidden]
+point P3 (6,-0.8) [hidden]
+point P4 (6,-2.4) [hidden]
+segment S R [nodots]
+segment S B [nodots]
+segment R P1 [nodots]
+segment R P2 [nodots]
+segment B P3 [nodots]
+segment B P4 [nodots]
+text (1.3, 1.3) R $\frac{5}{8}$
+text (1.3, -1.3) B $\frac{3}{8}$
+text (4.3, 2.4) R $\frac{4}{7}$
+text (4.3, 0.85) B $\frac{3}{7}$
+text (4.3, -0.85) R $\frac{5}{7}$
+text (4.3, -2.4) B $\frac{2}{7}$
+text (7.7, 2.4) RR $\frac{20}{56}$
+text (7.7, 0.8) RB $\frac{15}{56}$
+text (7.7, -0.8) BR $\frac{15}{56}$
+text (7.7, -2.4) BB $\frac{6}{56}$
+[/figure]
+
+- **Multiply along a path:** $P(\text{both red}) = P(R) \cdot P(R \mid R) = \dfrac{5}{8} \cdot \dfrac{4}{7} = \dfrac{20}{56} = \dfrac{5}{14}$.
+- **Add the paths for "one of each":** RB or BR, mutually exclusive: $\dfrac{5}{8} \cdot \dfrac{3}{7} + \dfrac{3}{8} \cdot \dfrac{5}{7} = \dfrac{15}{56} + \dfrac{15}{56} = \dfrac{30}{56} = \dfrac{15}{28}$.
+- **Check:** the four paths add to $1$: $\tfrac{20 + 15 + 15 + 6}{56} = 1$ ✓. By combinations (A2.10.3), $P(\text{both red}) = {}_5C_2 / {}_8C_2 = 10/28 = 5/14$ ✓
+
+**Example C (the formula, from probabilities; a test for independence).** At a café, $60\%$ of customers buy coffee, $45\%$ buy a pastry, and $30\%$ buy both. (i) Of the customers who buy coffee, what fraction also buy a pastry? (ii) Are buying coffee and buying a pastry independent?
+- **(i) Identify the condition:** "of the customers who buy coffee" — given coffee. Use the formula with $P(\text{coffee}) = 0.6$ and $P(\text{coffee and pastry}) = 0.3$:
+  $$P(\text{pastry} \mid \text{coffee}) = \frac{P(\text{coffee and pastry})}{P(\text{coffee})} = \frac{0.3}{0.6} = 0.5$$
+- **(ii) Test:** $P(\text{pastry} \mid \text{coffee}) = 0.5 \ne 0.45 = P(\text{pastry})$ — **dependent**: coffee buyers are more likely to buy a pastry. (Independent would need $P(\text{both}) = 0.6 \cdot 0.45 = 0.27$, not $0.3$.)
+- **Check:** $P(\text{coffee}) \cdot P(\text{pastry} \mid \text{coffee}) = 0.6 \cdot 0.5 = 0.3$ ✓. Of 100 customers, 60 buy coffee and 30 of those a pastry — half ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dividing by the grand total for a conditional probability.** $P(\text{sport} \mid \text{job})$ is $18/48$, not $18/120$: the condition's row or column is the whole sample space.
+- **Multiplying unconditional probabilities for dependent events.** Without replacement, the second factor must be the probability *after* the first draw: $\tfrac{5}{8} \cdot \tfrac{4}{7}$, not $\tfrac{5}{8} \cdot \tfrac{5}{8}$.
+- **Judging independence from the story.** "Having a job" and "playing a sport" sound unrelated, but the numbers say dependent. Independence is a numerical test: $P(A \text{ and } B) = P(A) \cdot P(B)$, or $P(B \mid A) = P(B)$. (Mutually exclusive events are *not* independent: if $A$ happens, $B$ cannot.)
+[/box]
+
+Section 4. **Practice**
+
+Give probabilities as reduced fractions or decimals. Parts (a) and (b) use the job-and-sport table of Example A.
+(a) Find $P(\text{no sport} \mid \text{no job})$ and $P(\text{no job} \mid \text{no sport})$.
+(b) Find $P(\text{job or sport})$, and use it to find $P(\text{sport} \mid \text{job or sport})$.
+(c) $P(A) = 0.8$ and $P(A \text{ and } B) = 0.2$. Find $P(B \mid A)$.
+(d) Two cards are drawn from a 52-card deck without replacement. Find the probability both are aces.
+(e) A spinner lands on red with probability $\tfrac{1}{4}$ and is spun twice. Find $P(\text{red both times})$ and $P(\text{red exactly once})$.
+(f) Two tokens are drawn without replacement from 4 green and 6 yellow. Draw a tree diagram; find $P(\text{one of each color})$.
+(g) $P(A) = 0.3$, $P(B) = 0.6$ and $P(A \text{ or } B) = 0.72$. Are $A$ and $B$ independent?
+(h) In a hiking club $40\%$ of members cycle; $70\%$ of cyclists and $20\%$ of non-cyclists hike weekly. For a random member find $P(\text{cycles and hikes weekly})$, $P(\text{hikes weekly})$ and $P(\text{cycles} \mid \text{hikes weekly})$.
+
+Answer Key
+
+4. (a) No-job row: $P(\text{no sport} \mid \text{no job}) = \dfrac{30}{72} = \dfrac{5}{12}$. No-sport column: $P(\text{no job} \mid \text{no sport}) = \dfrac{30}{60} = \dfrac{1}{2}$.
+  (b) Addition rule: $P(\text{job or sport}) = \dfrac{48 + 60 - 18}{120} = \dfrac{90}{120} = \dfrac{3}{4}$. Given "job or sport," the sample space is those $90$ students, $60$ of whom play a sport: $P(\text{sport} \mid \text{job or sport}) = \dfrac{60}{90} = \dfrac{2}{3}$.
+  (c) $P(B \mid A) = \dfrac{P(A \text{ and } B)}{P(A)} = \dfrac{0.2}{0.8} = 0.25$.
+  (d) $P(\text{ace, then ace}) = \dfrac{4}{52} \cdot \dfrac{3}{51} = \dfrac{12}{2652} = \dfrac{1}{221}$.
+  (e) Independent spins: $P(\text{red, red}) = \tfrac{1}{4} \cdot \tfrac{1}{4} = \dfrac{1}{16}$. Exactly once: red-then-not or not-then-red: $\tfrac{1}{4} \cdot \tfrac{3}{4} + \tfrac{3}{4} \cdot \tfrac{1}{4} = \dfrac{6}{16} = \dfrac{3}{8}$.
+  (f) First draw $G$ $\tfrac{4}{10}$ or $Y$ $\tfrac{6}{10}$; after $G$: $Y$ $\tfrac{6}{9}$; after $Y$: $G$ $\tfrac{4}{9}$. $P(\text{one of each}) = \tfrac{4}{10} \cdot \tfrac{6}{9} + \tfrac{6}{10} \cdot \tfrac{4}{9} = \dfrac{24 + 24}{90} = \dfrac{48}{90} = \dfrac{8}{15}$. Check: $P(GG) + P(YY) = \tfrac{12}{90} + \tfrac{30}{90} = \tfrac{42}{90}$, and $\tfrac{42 + 48}{90} = 1$ ✓
+
+[figure]
+size: small
+labels: off
+point S (0,0) [hidden]
+point G (3,1.6) [hidden]
+point Y (3,-1.6) [hidden]
+point P1 (6,2.4) [hidden]
+point P2 (6,0.8) [hidden]
+point P3 (6,-0.8) [hidden]
+point P4 (6,-2.4) [hidden]
+segment S G [nodots]
+segment S Y [nodots]
+segment G P1 [nodots]
+segment G P2 [nodots]
+segment Y P3 [nodots]
+segment Y P4 [nodots]
+text (1.3, 1.3) G $\frac{4}{10}$
+text (1.3, -1.3) Y $\frac{6}{10}$
+text (4.3, 2.4) G $\frac{3}{9}$
+text (4.3, 0.85) Y $\frac{6}{9}$
+text (4.3, -0.85) G $\frac{4}{9}$
+text (4.3, -2.4) Y $\frac{5}{9}$
+text (7.7, 2.4) GG $\frac{12}{90}$
+text (7.7, 0.8) GY $\frac{24}{90}$
+text (7.7, -0.8) YG $\frac{24}{90}$
+text (7.7, -2.4) YY $\frac{30}{90}$
+[/figure]
+
+  (g) Addition rule: $P(A \text{ and } B) = 0.3 + 0.6 - 0.72 = 0.18$, and $P(A) \cdot P(B) = 0.3 \cdot 0.6 = 0.18$. Equal, so **independent**.
+  (h) Tree: cycle $0.4$ then hike $0.7$; not cycle $0.6$ then hike $0.2$. $P(\text{cycle and hike}) = 0.4 \cdot 0.7 = 0.28$. $P(\text{hike}) = 0.28 + 0.6 \cdot 0.2 = 0.28 + 0.12 = 0.40$. $P(\text{cycle} \mid \text{hike}) = \dfrac{P(\text{cycle and hike})}{P(\text{hike})} = \dfrac{0.28}{0.40} = 0.7$. **Answer:** $0.28$; $0.40$; $0.7$

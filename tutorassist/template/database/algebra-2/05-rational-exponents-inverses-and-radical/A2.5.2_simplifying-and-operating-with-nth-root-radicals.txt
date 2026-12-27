@@ -1,0 +1,97 @@
+A2.5.2 — Simplifying and Operating with $n$th-Root Radicals
+Algebra II · Unit 5: Rational Exponents, Inverses, and Radical Functions · Foerster-AT §8-3 · Foerster-AT §6-5 · Blakely-ACA §8.2–8.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.5.2, map: algebra-2, unit: 5, title: Simplifying and Operating with nth-Root Radicals, sources: Foerster-AT §8-3 (pp. 416–424); Foerster-AT §6-5 (pp. 248–252); Blakely-ACA §8.2; Blakely-ACA §8.3; Blakely-ACA §8.4; Blakely-ACA §8.5, standards: SAT S6 Equivalent expressions; TEKS 2A.7G, prereqs: A2.5.1; A1.10.3, next: A2.5.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In $\sqrt[n]{x}$, $n$ is the **index** and $x$ the **radicand** (A2.5.1). Two radicals are **like radicals** when they have the same index *and* the same radicand: $5\sqrt[3]{2}$ and $-\sqrt[3]{2}$ are like; $\sqrt[3]{2}$ and $\sqrt{2}$ are not. To **rationalize a denominator** is to rewrite a fraction so that no radical is left in the denominator, by multiplying numerator and denominator by a "clever form of 1" (Foerster). An expression is in **simple radical form** (Foerster §8-3; Blakely says *simplest form*) when
+(1) the radicand of an $n$th root contains **no $n$th powers as factors**,
+(2) the **root index is as low as possible**, and
+(3) there are **no radicals in a denominator** (and, Blakely adds, no fractions under a radical).
+Throughout this lesson, as in Blakely, **variables stand for positive numbers**, so no absolute-value signs are needed.
+[/box]
+
+[box: Key idea]
+Taking a root is just exponentiation with a fractional exponent, so the exponent properties become radical properties (Foerster; Blakely calls them the Product and Quotient Properties of Radicals). For $a \ge 0$, $b \ge 0$ (and $b \ne 0$ in the quotient):
+$$\sqrt[n]{ab} = \sqrt[n]{a}\,\sqrt[n]{b} \qquad\text{(root of a product)}$$
+$$\sqrt[n]{\frac{a}{b}} = \frac{\sqrt[n]{a}}{\sqrt[n]{b}} \qquad\text{(root of a quotient)}$$
+They work on **products and quotients only** — never on sums. Everything in this lesson is one of four moves:
+(1) **Simplify one radical.** Factor the radicand into primes and powers (Foerster's upside-down short division). Pull out every factor that is an $n$th power: $\sqrt[3]{x^7} = \sqrt[3]{x^6 \cdot x} = x^2\sqrt[3]{x}$. Group each variable as (a multiple of $n$) + (a remainder); the multiple comes out, the remainder stays.
+(2) **Add or subtract.** Simplify every term first, then combine *like* radicals with the distributive property: $5\sqrt[3]{2} - \sqrt[3]{2} = (5 - 1)\sqrt[3]{2} = 4\sqrt[3]{2}$. Unlike radicals cannot be combined — the sum is already as simple as it gets.
+(3) **Multiply.** Same index: multiply the radicands under one radical, then simplify. Different indices: change to fractional exponents, add exponents, and change back (A2.5.1).
+(4) **Divide.** Split with the root of a quotient, simplify top and bottom, then rationalize: multiply top and bottom by the radical that makes the denominator's radicand a perfect $n$th power.
+To **lower an index**, write the radical as a power and reduce the fraction: $\sqrt[6]{x^2} = x^{2/6} = x^{1/3} = \sqrt[3]{x}$.
+[/box]
+
+[box gold: What to multiply by when you rationalize]
+If the denominator is $\sqrt[n]{a^m}$ with $m < n$, multiply top and bottom by $\sqrt[n]{a^{\,n-m}}$ — exactly enough to complete the $n$th power. For $\dfrac{1}{\sqrt[3]{2}}$ that is $\sqrt[3]{4}$ (since $2 \cdot 4 = 8 = 2^3$), **not** $\sqrt[3]{2}$: multiplying by $\sqrt[3]{2}$ leaves $\sqrt[3]{4}$ downstairs, still a radical.
+[/box]
+
+[box gray: Connections]
+Builds on A2.5.1 $n$th Roots and Properties of Rational Exponents (the definitions and exponent properties this lesson translates into radical form) and A1.10.3 Operations with Square-Root Radicals (the same moves with index $2$, including conjugates). Leads to A2.5.3 Operations on Functions, A2.5.7 Solving Equations with $n$th Roots and Rational Exponents, and to Unit 12, where exact trigonometric values are written in simple radical form.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (simplifying one radical).** Write $\sqrt[3]{54x^7y^5}$ in simple radical form.
+- **Factor the radicand:** $54 = 2 \cdot 27 = 2 \cdot 3^3$; $x^7 = x^6 \cdot x$; $y^5 = y^3 \cdot y^2$.
+- **Separate the cubes from the leftovers:** $\sqrt[3]{3^3 x^6 y^3 \cdot 2xy^2}$.
+- **Root of a product:** $\sqrt[3]{3^3 x^6 y^3}\,\sqrt[3]{2xy^2} = 3x^2y\,\sqrt[3]{2xy^2}$.
+- **Is it simple?** The radicand $2xy^2$ has no cube factors, the index is $3$, there is no denominator. Yes.
+- **Check:** cube the answer: $(3x^2y)^3 \cdot 2xy^2 = 27x^6y^3 \cdot 2xy^2 = 54x^7y^5 \checkmark$
+
+**Example B (adding and subtracting).** Simplify $5\sqrt[3]{16} - 2\sqrt[3]{54} + \sqrt[3]{250}$.
+- **Simplify each term first:** $\sqrt[3]{16} = \sqrt[3]{8 \cdot 2} = 2\sqrt[3]{2}$; $\sqrt[3]{54} = \sqrt[3]{27 \cdot 2} = 3\sqrt[3]{2}$; $\sqrt[3]{250} = \sqrt[3]{125 \cdot 2} = 5\sqrt[3]{2}$.
+- **Substitute:** $5(2\sqrt[3]{2}) - 2(3\sqrt[3]{2}) + 5\sqrt[3]{2} = 10\sqrt[3]{2} - 6\sqrt[3]{2} + 5\sqrt[3]{2}$.
+- **Combine like radicals (distributive property):** $(10 - 6 + 5)\sqrt[3]{2} = 9\sqrt[3]{2}$.
+- **Check by calculator:** $5(2.5198) - 2(3.7798) + 6.2996 = 11.339$ and $9(1.2599) = 11.339 \checkmark$
+
+**Example C (multiplying).** Multiply and simplify: (i) $\sqrt[3]{4x^2} \cdot \sqrt[3]{6x^2}$; (ii) $\sqrt{x} \cdot \sqrt[3]{x}$.
+- **(i) Same index — one radical:** $\sqrt[3]{4x^2 \cdot 6x^2} = \sqrt[3]{24x^4}$.
+- **Simplify:** $24 = 8 \cdot 3$ and $x^4 = x^3 \cdot x$, so $\sqrt[3]{24x^4} = 2x\sqrt[3]{3x}$.
+- **(ii) Different indices — go through exponents:** $x^{1/2} \cdot x^{1/3} = x^{3/6 + 2/6} = x^{5/6} = \sqrt[6]{x^5}$.
+- **Check:** (i) $(2x)^3 \cdot 3x = 24x^4 \checkmark$; (ii) with $x = 64$: $\sqrt{64}\,\sqrt[3]{64} = 8 \cdot 4 = 32$ and $\sqrt[6]{64^5} = 2^5 = 32 \checkmark$
+
+**Example D (dividing and rationalizing).** Write in simple radical form: (i) $\sqrt[3]{\dfrac{5}{4x}}$; (ii) $\dfrac{6}{\sqrt[4]{8y}}$; (iii) $\sqrt[6]{25}$.
+- **(i) Root of a quotient:** $\dfrac{\sqrt[3]{5}}{\sqrt[3]{4x}}$. The denominator radicand is $2^2x$; to reach $2^3x^3$ it needs one more $2$ and two more $x$'s.
+- **Multiply by the clever form of 1:**
+  $$\frac{\sqrt[3]{5}}{\sqrt[3]{4x}} \cdot \frac{\sqrt[3]{2x^2}}{\sqrt[3]{2x^2}} = \frac{\sqrt[3]{10x^2}}{\sqrt[3]{8x^3}} = \frac{\sqrt[3]{10x^2}}{2x}$$
+- **(ii) Index 4:** $8y = 2^3y$ needs one more $2$ and three more $y$'s, so multiply by $\sqrt[4]{2y^3}$:
+  $$\frac{6}{\sqrt[4]{8y}} \cdot \frac{\sqrt[4]{2y^3}}{\sqrt[4]{2y^3}} = \frac{6\sqrt[4]{2y^3}}{\sqrt[4]{16y^4}} = \frac{6\sqrt[4]{2y^3}}{2y} = \frac{3\sqrt[4]{2y^3}}{y}$$
+- **(iii) Lower the index:** $\sqrt[6]{25} = 25^{1/6} = (5^2)^{1/6} = 5^{2/6} = 5^{1/3} = \sqrt[3]{5}$.
+- **Check:** (i) $\sqrt[3]{5/(4x)}$ at $x = 1$ is $1.0772$ and $\sqrt[3]{10}/2 = 1.0772 \checkmark$; (ii) at $y = 1$: $6/8^{1/4} = 3.5676$ and $3 \cdot 2^{1/4} = 3.5676 \checkmark$; (iii) $25^{1/6} = 1.7100 = 5^{1/3} \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Combining unlike radicals.** $\sqrt[3]{2} + \sqrt[3]{3}$ is not $\sqrt[3]{5}$ (numerically $1.26 + 1.44 = 2.70$, but $\sqrt[3]{5} = 1.71$), and $\sqrt[3]{2} + \sqrt{2}$ cannot be combined at all. Only like radicals add.
+- **Splitting a root over a sum.** $\sqrt[3]{x^3 + 8} \ne x + 2$: with $x = 1$ the left side is $\sqrt[3]{9} \approx 2.08$ and the right is $3$. The root-of-a-product property has a *product* inside.
+- **Pulling out the wrong power.** $\sqrt[3]{x^7}$ is $x^2\sqrt[3]{x}$, not $x^3\sqrt[3]{x}$ or $x\sqrt[3]{x^4}$: divide the exponent by the index — $7 = 3 \cdot 2 + 1$ — the quotient comes out, the remainder stays in.
+- **Rationalizing a cube root with itself.** $\dfrac{1}{\sqrt[3]{2}} \cdot \dfrac{\sqrt[3]{2}}{\sqrt[3]{2}} = \dfrac{\sqrt[3]{2}}{\sqrt[3]{4}}$ — still a radical downstairs. Multiplying by itself only works for square roots; for index $n$, complete the $n$th power.
+- **Adding before simplifying.** $\sqrt[3]{16} + \sqrt[3]{54}$ looks unlike, but both are multiples of $\sqrt[3]{2}$: $2\sqrt[3]{2} + 3\sqrt[3]{2} = 5\sqrt[3]{2}$. Always simplify each term first.
+[/box]
+
+Section 4. **Practice**
+
+Write each expression in simple radical form. Assume all variables are positive.
+(a) $\sqrt[3]{-40a^4b^9}$
+(b) $\sqrt[4]{48x^9y^4}$
+(c) $4\sqrt[3]{24} - \sqrt[3]{81} + 2\sqrt[3]{3}$
+(d) $\sqrt[3]{9m^2} \cdot \sqrt[3]{6m^2}$
+(e) $\sqrt[6]{9y^4}$ (lower the index)
+(f) $\sqrt[3]{\dfrac{3}{4x^2}}$
+(g) $\dfrac{10}{\sqrt[4]{8x}}$
+(h) The radius of a sphere of volume $V$ is $r = \sqrt[3]{\dfrac{3V}{4\pi}}$. A spherical ornament holds $72\pi$ cm³. Find its radius in simple radical form, then to the nearest hundredth of a centimeter.
+
+Answer Key
+
+4. (a) The index is odd, so the sign comes out: $-40 = -(2^3 \cdot 5)$, $a^4 = a^3 \cdot a$, $b^9 = (b^3)^3$. $\sqrt[3]{-40a^4b^9} = -2ab^3\sqrt[3]{5a}$. Check: $(-2ab^3)^3 \cdot 5a = -8a^3b^9 \cdot 5a = -40a^4b^9 \checkmark$ **Answer:** $-2ab^3\sqrt[3]{5a}$
+  (b) $48 = 2^4 \cdot 3$, $x^9 = x^8 \cdot x$, $y^4$ is a fourth power. $\sqrt[4]{2^4x^8y^4 \cdot 3x} = 2x^2y\sqrt[4]{3x}$. Check: $(2x^2y)^4 \cdot 3x = 16x^8y^4 \cdot 3x = 48x^9y^4 \checkmark$ **Answer:** $2x^2y\sqrt[4]{3x}$
+  (c) $\sqrt[3]{24} = 2\sqrt[3]{3}$ and $\sqrt[3]{81} = 3\sqrt[3]{3}$, so $4(2\sqrt[3]{3}) - 3\sqrt[3]{3} + 2\sqrt[3]{3} = (8 - 3 + 2)\sqrt[3]{3}$. **Answer:** $7\sqrt[3]{3}$. Check: $4(2.8845) - 4.3267 + 2(1.4422) = 10.096$ and $7(1.4422) = 10.096 \checkmark$
+  (d) $\sqrt[3]{54m^4}$; $54 = 27 \cdot 2$, $m^4 = m^3 \cdot m$. **Answer:** $3m\sqrt[3]{2m}$. Check: $(3m)^3 \cdot 2m = 54m^4 \checkmark$
+  (e) $\sqrt[6]{9y^4} = (3^2y^4)^{1/6} = 3^{2/6}y^{4/6} = 3^{1/3}y^{2/3} = \sqrt[3]{3y^2}$. **Answer:** $\sqrt[3]{3y^2}$. Check with $y = 1$: $9^{1/6} = 1.4422 = 3^{1/3} \checkmark$
+  (f) $\dfrac{\sqrt[3]{3}}{\sqrt[3]{4x^2}}$; the denominator $2^2x^2$ needs $2x$ to become $2^3x^3$: $\dfrac{\sqrt[3]{3}}{\sqrt[3]{4x^2}} \cdot \dfrac{\sqrt[3]{2x}}{\sqrt[3]{2x}} = \dfrac{\sqrt[3]{6x}}{\sqrt[3]{8x^3}} = \dfrac{\sqrt[3]{6x}}{2x}$. **Answer:** $\dfrac{\sqrt[3]{6x}}{2x}$. Check at $x = 1$: $\sqrt[3]{3/4} = 0.9086$ and $\sqrt[3]{6}/2 = 0.9086 \checkmark$
+  (g) $8x = 2^3x$ needs $2x^3$ to become $2^4x^4$: $\dfrac{10}{\sqrt[4]{8x}} \cdot \dfrac{\sqrt[4]{2x^3}}{\sqrt[4]{2x^3}} = \dfrac{10\sqrt[4]{2x^3}}{\sqrt[4]{16x^4}} = \dfrac{10\sqrt[4]{2x^3}}{2x}$. **Answer:** $\dfrac{5\sqrt[4]{2x^3}}{x}$. Check at $x = 1$: $10/8^{1/4} = 5.946$ and $5 \cdot 2^{1/4} = 5.946 \checkmark$
+  (h) $r = \sqrt[3]{\dfrac{3 \cdot 72\pi}{4\pi}} = \sqrt[3]{54} = \sqrt[3]{27 \cdot 2} = 3\sqrt[3]{2}$ cm. Decimal: $3(1.2599) = 3.78$ cm. **Answer:** $r = 3\sqrt[3]{2} \approx 3.78$ cm. Check: $\frac{4}{3}\pi(3.78)^3 = \frac{4}{3}\pi(54.0) = 72\pi \checkmark$

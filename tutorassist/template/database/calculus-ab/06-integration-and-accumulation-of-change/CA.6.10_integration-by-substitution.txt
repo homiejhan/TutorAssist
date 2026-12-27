@@ -1,0 +1,92 @@
+CA.6.10 — Integration by Substitution
+Calculus AB · Unit 6: Integration and Accumulation of Change · Demana-Calc §7.2 · Stewart-ET §5.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.6.10, map: calculus-ab, unit: 6, title: Integration by Substitution, sources: Demana-Calc §7.2 (pp. 338–340 Leibniz Notation and Antiderivatives; Substitution in Indefinite Integrals; Examples 3–7); Stewart-ET §5.5 (pp. 419–423 The Substitution Rule; Examples 1–6), standards: AP Calculus AB 6.9, prereqs: CA.6.8; CA.3.1, next: CA.6.11, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **substitution** (or **change of variables**) replaces part of an integrand by a new variable, usually $u = g(x)$, the **inner function** of a composite.
+The **differential** of $u = g(x)$ is $du = g'(x)\,dx$: it records how a small change in $x$ changes $u$.
+To **back-substitute** (Demana: *re-substitute*) is to replace $u$ by $g(x)$ after integrating, so the answer is in terms of $x$ again.
+A **complete substitution** turns $\int f(x)\,dx$ into an integral $\int h(u)\,du$ with no $x$ left anywhere — including in the differential (Demana).
+[/box]
+
+[box: Key idea]
+The Chain Rule says $\frac{d}{dx}F(g(x)) = F'(g(x))\,g'(x)$. Read backward: an integrand that is *(an outer function of $g(x)$) times $g'(x)$* has antiderivative $F(g(x))$. The $g'(x)\,dx$ is exactly $du$.
+
+**The Substitution Rule** (Stewart). If $u = g(x)$ is a differentiable function whose range is an interval $I$ and $f$ is continuous on $I$, then
+$$\int f(g(x))\,g'(x)\,dx = \int f(u)\,du.$$
+(1) **Choose $u$:** an inner function whose derivative also appears, apart from a constant factor (Stewart). Good choices: the inside of a power or root, an exponent, the argument of a trig function, a denominator.
+(2) **Find $du$:** $du = g'(x)\,dx$; solve for the piece you see, e.g. $x^2\,dx = \frac{1}{3}\,du$.
+(3) **Rewrite everything in $u$** — the integrand *and* $dx$. If an extra $x$ is left over, solve $u = g(x)$ for $x$.
+(4) **Integrate** in $u$ with the basic formulas (CA.6.8).
+(5) **Back-substitute** $u = g(x)$ and add $+ C$.
+(6) **Check** by differentiating: the Chain Rule should rebuild the integrand.
+A useful special case: for a **linear inside** $ax + b$, $\int f(ax + b)\,dx = \frac{1}{a}F(ax + b) + C$.
+[/box]
+
+[box gold: The differential matters]
+$\int u^3\,du$ and $\int u^3\,dx$ are different integrals when $u$ depends on $x$ (Demana, Exploration 1). Every $dx$ must become a $du$ before you integrate.
+[/box]
+
+[box gray: Connections]
+Builds on CA.6.8 Antiderivatives and Indefinite Integrals and CA.3.1 The Chain Rule. Leads to CA.6.11 Substitution in Definite Integrals, CA.6.12 Integrating with Long Division and Completing the Square, and CA.7.4 Separation of Variables.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a power of an inner function).** Find $\displaystyle\int x^2(4 + x^3)^5\,dx$.
+- **Choose $u$:** $u = 4 + x^3$, so $du = 3x^2\,dx$ and $x^2\,dx = \frac{1}{3}\,du$.
+- **Rewrite:** $\displaystyle\int (4 + x^3)^5 \cdot x^2\,dx = \frac{1}{3}\int u^5\,du$.
+- **Integrate and back-substitute:** $\frac{1}{3}\cdot\frac{u^6}{6} + C = \dfrac{(4 + x^3)^6}{18} + C$.
+- **Check:** $\frac{d}{dx}\frac{(4 + x^3)^6}{18} = \frac{6(4 + x^3)^5 \cdot 3x^2}{18} = x^2(4 + x^3)^5$ ✓
+
+**Example B (a linear inside).** Find (i) $\displaystyle\int e^{-4x}\,dx$ and (ii) $\displaystyle\int \sec^2(3x + 1)\,dx$.
+- **(i)** $u = -4x$, $du = -4\,dx$, $dx = -\frac{1}{4}\,du$: $-\frac{1}{4}\int e^u\,du = -\frac{1}{4}e^{-4x} + C$.
+- **(ii)** $u = 3x + 1$, $dx = \frac{1}{3}\,du$: $\frac{1}{3}\int \sec^2 u\,du = \frac{1}{3}\tan(3x + 1) + C$.
+- **Check:** (i) $\frac{d}{dx}\left(-\frac{1}{4}e^{-4x}\right) = e^{-4x}$ ✓; (ii) $\frac{d}{dx}\frac{1}{3}\tan(3x + 1) = \sec^2(3x + 1)$ ✓
+
+**Example C (a logarithm appears).** Find (i) $\displaystyle\int \frac{2x + 3}{x^2 + 3x + 5}\,dx$ and (ii) $\displaystyle\int \tan x\,dx$.
+- **(i)** The numerator is the derivative of the denominator: $u = x^2 + 3x + 5$, $du = (2x + 3)\,dx$. So $\int \frac{du}{u} = \ln|u| + C = \ln(x^2 + 3x + 5) + C$ (the quadratic is always positive, so the bars can go).
+- **(ii)** Rewrite $\tan x = \frac{\sin x}{\cos x}$ and let $u = \cos x$, $du = -\sin x\,dx$: $-\int \frac{du}{u} = -\ln|\cos x| + C$, which is also $\ln|\sec x| + C$ (Stewart, Example 6).
+- **Check:** (ii) $\frac{d}{dx}\left(-\ln|\cos x|\right) = -\frac{-\sin x}{\cos x} = \tan x$ ✓
+
+**Example D (an extra $x$ left over).** Find $\displaystyle\int x\sqrt{x - 1}\,dx$.
+- **Choose $u$:** $u = x - 1$, $du = dx$. The factor $x$ is not part of $du$, so solve $u = x - 1$ for $x = u + 1$.
+- **Rewrite:** $\displaystyle\int (u + 1)u^{1/2}\,du = \int \left(u^{3/2} + u^{1/2}\right) du$.
+- **Integrate and back-substitute:** $\frac{2}{5}u^{5/2} + \frac{2}{3}u^{3/2} + C = \frac{2}{5}(x - 1)^{5/2} + \frac{2}{3}(x - 1)^{3/2} + C$.
+- **Check:** $\frac{d}{dx}$ gives $(x - 1)^{3/2} + (x - 1)^{1/2} = (x - 1)^{1/2}\big((x - 1) + 1\big) = x\sqrt{x - 1}$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **A half-finished substitution.** $\int x^2 u^5\,du$ mixes variables. Replace every $x$ — including $dx$ — before integrating.
+- **Losing the constant factor.** If $du = 3x^2\,dx$ but only $x^2\,dx$ appears, the integral picks up $\frac{1}{3}$. Only *constant* factors can be adjusted this way; a missing $x$ cannot be "divided in".
+- **Forgetting to back-substitute.** The answer to an $x$-integral is a function of $x$.
+- **Substituting when $du$ is not there.** In $\int (x^2 + 1)^3\,dx$ there is no $2x$ to pair with $u = x^2 + 1$; expand and use the power rule instead.
+- **Dropping the absolute value.** $\int \frac{du}{u} = \ln|u| + C$; keep the bars unless $u$ is always positive (Demana's "Notice the absolute value!").
+[/box]
+
+Section 4. **Practice**
+
+Find each indefinite integral. Check by differentiating.
+(a) $\displaystyle\int 6x(x^2 - 7)^4\,dx$
+(b) $\displaystyle\int \frac{x^2}{\sqrt{x^3 + 2}}\,dx$
+(c) $\displaystyle\int \left(\sin 4x + e^{x/2}\right) dx$
+(d) $\displaystyle\int e^{\sin x}\cos x\,dx$
+(e) $\displaystyle\int \frac{x^2}{x^3 + 1}\,dx$
+(f) $\displaystyle\int \frac{x}{1 + x^4}\,dx$
+(g) $\displaystyle\int \frac{(\ln x)^2}{x}\,dx$
+(h) $\displaystyle\int x\sqrt{x + 3}\,dx$
+
+Answer Key
+
+4. (a) $u = x^2 - 7$, $du = 2x\,dx$, so $6x\,dx = 3\,du$: $3\int u^4\,du = \frac{3}{5}u^5$. **Answer:** $\frac{3}{5}(x^2 - 7)^5 + C$.
+  (b) $u = x^3 + 2$, $x^2\,dx = \frac{1}{3}\,du$: $\frac{1}{3}\int u^{-1/2}\,du = \frac{2}{3}u^{1/2}$. **Answer:** $\frac{2}{3}\sqrt{x^3 + 2} + C$.
+  (c) Linear insides: $\int \sin 4x\,dx = -\frac{1}{4}\cos 4x$ and $\int e^{x/2}\,dx = 2e^{x/2}$. **Answer:** $-\frac{1}{4}\cos 4x + 2e^{x/2} + C$.
+  (d) $u = \sin x$, $du = \cos x\,dx$: $\int e^u\,du$. **Answer:** $e^{\sin x} + C$.
+  (e) $u = x^3 + 1$, $x^2\,dx = \frac{1}{3}\,du$: $\frac{1}{3}\int \frac{du}{u}$. **Answer:** $\frac{1}{3}\ln|x^3 + 1| + C$.
+  (f) $u = x^2$, $du = 2x\,dx$, and $x^4 = u^2$: $\frac{1}{2}\int \frac{du}{1 + u^2} = \frac{1}{2}\tan^{-1} u$. **Answer:** $\frac{1}{2}\tan^{-1}(x^2) + C$.
+  (g) $u = \ln x$, $du = \frac{1}{x}\,dx$: $\int u^2\,du = \frac{u^3}{3}$. **Answer:** $\frac{(\ln x)^3}{3} + C$.
+  (h) $u = x + 3$, $x = u - 3$, $dx = du$: $\int (u - 3)u^{1/2}\,du = \int \left(u^{3/2} - 3u^{1/2}\right) du = \frac{2}{5}u^{5/2} - 2u^{3/2}$. **Answer:** $\frac{2}{5}(x + 3)^{5/2} - 2(x + 3)^{3/2} + C$.

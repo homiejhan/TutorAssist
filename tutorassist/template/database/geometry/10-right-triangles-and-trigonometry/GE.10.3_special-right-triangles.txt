@@ -1,0 +1,180 @@
+GE.10.3 — Special Right Triangles
+Geometry · Unit 10: Right Triangles and Trigonometry · Jacobs-Geo Ch. 11 L. 3 · Gelfand-Trig Ch. 0 §5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.10.3, map: geometry, unit: 10, title: Special Right Triangles, sources: Jacobs-Geo Ch. 11 L. 3 (pp. 441–443); Gelfand-Trig Ch. 0 §5 (pp. 10–11), standards: SAT S18 Right triangles and trigonometry; TEKS G.9B; CCSS G-SRT.8, prereqs: GE.8.4; GE.3.4, next: GE.10.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **isosceles right triangle** has two equal legs. Its base angles are equal and add to $90°$, so each is $45°$: it is also called a **45°-45° right triangle**.
+
+A **30°-60° right triangle** has acute angles of $30°$ and $60°$. Its **shorter leg** is opposite the $30°$ angle and its **longer leg** is opposite the $60°$ angle.
+
+An **equilateral triangle** has three equal sides and three $60°$ angles. An **altitude** of a triangle is the perpendicular segment from a vertex to the line of the opposite side.
+
+An answer is in **simplest radical form** when no perfect-square factor is left under the root and no root is left in a denominator: $\frac{10}{\sqrt{2}} = \frac{10\sqrt{2}}{2} = 5\sqrt{2}$. Clearing the root from a denominator this way is called **rationalizing the denominator**.
+[/box]
+
+[box: Key idea]
+Two right triangles come up so often that their side ratios are worth knowing by heart. Both ratios come straight from the Pythagorean Theorem.
+
+**Theorem 50 (The Isosceles Right Triangle Theorem).** In an isosceles right triangle, the hypotenuse is $\sqrt{2}$ times the length of a leg.
+
+*Why:* with legs $a$, $c^2 = a^2 + a^2 = 2a^2$, so $c = \sqrt{2a^2} = a\sqrt{2}$.
+
+**Corollary to Theorem 50.** Each diagonal of a square is $\sqrt{2}$ times the length of one side. (A diagonal cuts the square into two isosceles right triangles.)
+
+**Theorem 51 (The 30°-60° Right Triangle Theorem).** In a 30°-60° right triangle, the hypotenuse is twice the shorter leg and the longer leg is $\sqrt{3}$ times the shorter leg.
+
+*Why:* reflect the triangle across its longer leg (figure, right). The triangle and its image make a triangle with three $60°$ angles — an equilateral triangle — so the hypotenuse $c$ equals the whole side $2a$. Then $b^2 = c^2 - a^2 = 4a^2 - a^2 = 3a^2$, so $b = a\sqrt{3}$.
+
+**Corollary to Theorem 51.** An altitude of an equilateral triangle having side $s$ is $\frac{s}{2}\sqrt{3}$ and its area is $\frac{s^2}{4}\sqrt{3}$.
+
+**In ratio form.** 45°-45° right triangle: leg : leg : hypotenuse $= 1 : 1 : \sqrt{2}$. \\
+30°-60° right triangle: shorter leg : longer leg : hypotenuse $= 1 : \sqrt{3} : 2$.
+
+To find the missing sides:
+(1) Decide which special triangle it is and which side you are given.
+(2) Get to the "1" side first: the leg of a 45°-45° triangle, or the shorter leg of a 30°-60° triangle. From the hypotenuse divide by $\sqrt{2}$ (or by $2$); from the longer leg divide by $\sqrt{3}$.
+(3) Multiply the "1" side by the ratio to get the others, and write each answer in simplest radical form.
+[/box]
+
+[figure]
+size: small
+square ABCD side 4
+segment A C
+side AB $a$
+side BC $a$
+side AC $a\sqrt{2}$ [flip]
+right angle ABC
+angle CAB 45°
+angle ACB 45°
+[/figure]
+
+[figure]
+size: 2.2in
+triangle B(-2,0) C(0,0) A(0,3.4641)
+point D (2, 0)
+triangle CDA [dashed]
+side BC $a$
+side CD $a$
+side AB $c$
+side AC $b$
+right angle ACB
+angle BAC 30°
+angle ABC 60°
+[/figure]
+
+Left: a diagonal splits a square into two 45°-45° right triangles. Right: a 30°-60° right triangle $ABC$ and its reflection $ADC$ across leg $AC$ form equilateral triangle $ABD$, so $c = 2a$.
+
+[box gold: The hypotenuse is always the longest side]
+In $1 : \sqrt{3} : 2$ the hypotenuse is the $2$ (since $\sqrt{3} \approx 1.73$). The side opposite $30°$ is the shortest; the side opposite $60°$ is the middle one. Doubling the longer leg does **not** give the hypotenuse.
+[/box]
+
+[box gray: Connections]
+Builds on GE.8.4 The Pythagorean Theorem: Proof and Applications and GE.3.4 Isosceles and Equilateral Triangles.
+
+Leads to GE.10.4 The Tangent Ratio and GE.10.5 The Sine and Cosine Ratios, where these triangles give the exact values of $\tan$, $\sin$ and $\cos$ of $30°$, $45°$ and $60°$, and to GE.13.2 Perimeter and Area of Regular Polygons, which uses the equilateral-triangle corollary.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (45°-45° in both directions).** (i) The legs of an isosceles right triangle are $7$. Find the hypotenuse. (ii) The hypotenuse of an isosceles right triangle is $10$. Find a leg.
+
+[figure]
+size: small
+title: (i)
+right triangle ABC legs 7 7
+right angle ABC
+side AB 7
+side BC 7
+side AC $x$
+[/figure]
+
+[figure]
+size: small
+title: (ii)
+right triangle PQR legs 7.0711 7.0711
+right angle PQR
+side PR 10
+side PQ $y$
+side QR $y$
+[/figure]
+
+- **(i) Theorem 50:** hypotenuse $=$ leg $\cdot \sqrt{2}$, so $x = 7\sqrt{2}$.
+- **(ii) Divide by $\sqrt{2}$:** leg $=$ hypotenuse $\div \sqrt{2}$:
+  $$y = \frac{10}{\sqrt{2}} = \frac{10\sqrt{2}}{2} = 5\sqrt{2}$$
+- **Check (ii):** $(5\sqrt{2})^2 + (5\sqrt{2})^2 = 50 + 50 = 100 = 10^2$ ✓.
+
+**Example B (30°-60° from the hypotenuse).** In a 30°-60° right triangle the hypotenuse is $14$. Find both legs.
+
+[figure]
+size: small
+right triangle ABC legs 12.1244 7
+right angle ABC
+angle A 30°
+side AC 14
+side BC $x$
+side AB $y$
+[/figure]
+
+- **Shorter leg first:** the hypotenuse is twice the shorter leg, so $x = 14 \div 2 = 7$ (the leg opposite $30°$).
+- **Longer leg:** $\sqrt{3}$ times the shorter leg, so $y = 7\sqrt{3}$.
+- **Check:** $7^2 + (7\sqrt{3})^2 = 49 + 147 = 196 = 14^2$ ✓.
+
+**Example C (30°-60° from the longer leg).** In a 30°-60° right triangle the longer leg is $9$. Find the shorter leg and the hypotenuse.
+- **Shorter leg:** longer leg $= \sqrt{3} \cdot$ shorter leg, so
+  $$\text{shorter leg} = \frac{9}{\sqrt{3}} = \frac{9\sqrt{3}}{3} = 3\sqrt{3}$$
+- **Hypotenuse:** $2 \cdot 3\sqrt{3} = 6\sqrt{3}$.
+- **Check:** $(3\sqrt{3})^2 + 9^2 = 27 + 81 = 108 = (6\sqrt{3})^2$ ✓.
+
+**Example D (application: an equilateral triangle).** A warning sign is an equilateral triangle with sides $12$ in. Find its height and its area.
+
+[figure]
+size: small
+triangle ABC sides 12 12 12
+point M midpoint A B [nolabel]
+segment C M [dashed]
+right angle CMB
+side AB [ticks: 1]
+side CA [ticks: 1]
+side BC 12 in [ticks: 1]
+side CM $h$
+[/figure]
+
+- **Altitude (Corollary to Theorem 51):** the altitude splits the sign into two 30°-60° right triangles with shorter leg $6$, so $h = \frac{12}{2}\sqrt{3} = 6\sqrt{3} \approx 10.4$ in.
+- **Area:** $\frac{s^2}{4}\sqrt{3} = \frac{144}{4}\sqrt{3} = 36\sqrt{3} \approx 62.4$ in$^2$.
+- **Check:** $\frac{1}{2} \cdot \text{base} \cdot \text{height} = \frac{1}{2}(12)(6\sqrt{3}) = 36\sqrt{3}$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Multiplying when you should divide.** From the hypotenuse of a 45°-45° triangle, the leg is $c \div \sqrt{2}$, which is smaller than $c$. If your leg came out longer than the hypotenuse, you multiplied.
+- **Swapping the 30°-60° ratios.** The hypotenuse is $2$ times the shorter leg and the longer leg is $\sqrt{3}$ times it — not the other way round. Always find the shorter leg first.
+- **Matching a side to the wrong angle.** The shorter leg is opposite the $30°$ angle, not next to it. Mark the angles, then look across the triangle.
+- **Using a special ratio on a triangle that is not special.** An isosceles triangle without a right angle, or a right triangle whose angles are not $45°$ or $30°$-$60°$, needs the Pythagorean Theorem or trigonometry instead.
+- **Leaving a root in the denominator.** $\frac{9}{\sqrt{3}}$ is not simplest form; it is $3\sqrt{3}$.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers in simplest radical form, and decimals to the nearest tenth where asked.
+(a) The legs of an isosceles right triangle are $11$. Find the hypotenuse.
+(b) The hypotenuse of an isosceles right triangle is $8$. Find a leg.
+(c) The shorter leg of a 30°-60° right triangle is $5$. Find the longer leg and the hypotenuse.
+(d) The hypotenuse of a 30°-60° right triangle is $9$. Find both legs.
+(e) The longer leg of a 30°-60° right triangle is $12$. Find the shorter leg and the hypotenuse.
+(f) The diagonal of a square is $18$ cm. Find the side and the perimeter of the square.
+(g) An altitude of an equilateral triangle is $15$. Find the side and the area of the triangle.
+(h) A $20$-ft ladder leans against a vertical wall and makes a $60°$ angle with the level ground. How high up the wall does the ladder reach, and how far is its foot from the wall? Give the height to the nearest tenth of a foot.
+
+Answer Key
+
+4. (a) Theorem 50: $11\sqrt{2}$.
+  (b) Leg $= \frac{8}{\sqrt{2}} = \frac{8\sqrt{2}}{2} = 4\sqrt{2}$. Check: $32 + 32 = 64 = 8^2$ ✓.
+  (c) Longer leg $5\sqrt{3}$; hypotenuse $2 \cdot 5 = 10$. Check: $25 + 75 = 100$ ✓.
+  (d) Shorter leg $\frac{9}{2}$; longer leg $\frac{9}{2}\sqrt{3} = \frac{9\sqrt{3}}{2}$. Check: $\frac{81}{4} + \frac{243}{4} = \frac{324}{4} = 81 = 9^2$ ✓.
+  (e) Shorter leg $\frac{12}{\sqrt{3}} = \frac{12\sqrt{3}}{3} = 4\sqrt{3}$; hypotenuse $2 \cdot 4\sqrt{3} = 8\sqrt{3}$. Check: $48 + 144 = 192 = (8\sqrt{3})^2$ ✓.
+  (f) By the Corollary to Theorem 50, side $= \frac{18}{\sqrt{2}} = 9\sqrt{2}$ cm; perimeter $= 4 \cdot 9\sqrt{2} = 36\sqrt{2}$ cm $\approx 50.9$ cm.
+  (g) The altitude is the longer leg of a 30°-60° triangle whose shorter leg is $\frac{s}{2}$: $\frac{s}{2}\sqrt{3} = 15$, so $s = \frac{30}{\sqrt{3}} = 10\sqrt{3}$. Area $= \frac{s^2}{4}\sqrt{3} = \frac{300}{4}\sqrt{3} = 75\sqrt{3}$. **Answer:** side $10\sqrt{3}$, area $75\sqrt{3}$. Check: $\frac{1}{2}(10\sqrt{3})(15) = 75\sqrt{3}$ ✓.
+  (h) The ladder is the hypotenuse ($20$ ft). The angle at the wall is $30°$, so the distance from the wall (opposite $30°$) is the shorter leg: $20 \div 2 = 10$ ft. The height (opposite $60°$) is $10\sqrt{3} \approx 17.3$ ft. **Answer:** about $17.3$ ft up the wall; foot $10$ ft from the wall. Check: $10^2 + (10\sqrt{3})^2 = 100 + 300 = 400 = 20^2$ ✓.

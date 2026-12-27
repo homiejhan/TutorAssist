@@ -1,0 +1,164 @@
+A1.5.3 — Rate of Change and Slope
+Algebra I · Unit 5: Linear Functions · Holt-A1 §4-3 · Jacobs-EA Ch. 6 L. 5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.5.3, map: algebra-1, unit: 5, title: Rate of Change and Slope, sources: Holt-A1 §4-3 (pp. 244–249); Jacobs-EA Ch. 6 L. 5, standards: SAT S2 Linear functions; TEKS A.3A; TEKS A.3B, prereqs: A1.5.2; PA.5.2, next: A1.5.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In a relationship between two quantities, the **independent variable** is the input (often time) and the **dependent variable** is the output that depends on it. A **rate of change** is a ratio that compares the amount of change in the dependent variable to the amount of change in the independent variable. On a graph, the **rise** is the difference in the $y$-values of two points on a line and the **run** is the difference in their $x$-values. The **slope** of a line is the ratio of rise to run for any two points on the line — the constant rate of change of a nonvertical line. (Jacobs uses the same word, *slope*, and the same rise-over-run picture.)
+[/box]
+
+[box: Key idea]
+A rate of change says how fast one quantity changes compared with another:
+$$\text{rate of change} = \frac{\text{change in dependent variable}}{\text{change in independent variable}}$$
+(1) Identify the dependent and independent variables.
+(2) For each interval in a table, divide the change in the dependent variable by the change in the independent variable. Keep the units ("cents per year").
+(3) On a graph of the data, each interval is a segment: the steepest segment has the greatest rate of change, and a horizontal segment has rate $0$.
+If every segment has the same rate of change, the points lie on one straight line. That constant rate is the line's **slope**:
+$$\text{slope} = \frac{\text{rise}}{\text{run}} = \frac{\text{change in } y}{\text{change in } x}$$
+To read slope from a graph, start at one point on the line, count vertically to the height of a second point (up is a positive rise, down is negative), then count horizontally to reach it (right is a positive run, left is negative). It does not matter which point you start from — the ratio is the same.
+A slope is **positive** when the line rises from left to right, **negative** when it falls from left to right, **zero** for a horizontal line (rise $0$), and **undefined** for a vertical line (run $0$ — you cannot divide by $0$). The larger the absolute value of the slope, the steeper the line.
+[/box]
+
+[box gold: Read the scale before you count]
+One grid square is not always one unit. If the axis is marked $0, 2, 4, 6$, each square is $2$ units, and a "rise of 3 squares" is a rise of $6$. Read the tick numbers first, then count.
+[/box]
+
+[box gray: Connections]
+Builds on A1.5.2 Using Intercepts and PA.5.2 (ratios and rates). Leads to A1.5.4 The Slope Formula, which turns rise over run into $\dfrac{y_2 - y_1}{x_2 - x_1}$, and to A1.5.6 Slope-Intercept Form, where the slope becomes the $m$ in $y = mx + b$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (rates of change from a table and a graph).** The table shows the height of a sunflower seedling on different days. Find the rate of change for each interval. During which interval did the seedling grow fastest?
+
+| Day | $0$ | $2$ | $3$ | $7$ | $9$ |
+| Height (cm) | $4$ | $10$ | $14$ | $14$ | $17$ |
+
+- **Identify the variables:** dependent — height; independent — day.
+- **Days 0 to 2:** $\dfrac{10 - 4}{2 - 0} = \dfrac{6}{2} = 3$ cm per day.
+- **Days 2 to 3:** $\dfrac{14 - 10}{3 - 2} = \dfrac{4}{1} = 4$ cm per day.
+- **Days 3 to 7:** $\dfrac{14 - 14}{7 - 3} = \dfrac{0}{4} = 0$ cm per day.
+- **Days 7 to 9:** $\dfrac{17 - 14}{9 - 7} = \dfrac{3}{2} = 1.5$ cm per day.
+- **Answer:** the seedling grew fastest from day 2 to day 3 ($4$ cm per day). On the graph, that segment is the steepest; the segment from day 3 to day 7 is horizontal because the height did not change.
+
+[graph]
+size: 1.4in
+x: 0 to 10
+y: 0 to 20
+xstep: 1
+ystep: 4
+xlabel: Day
+ylabel: Height (cm)
+y = 3x + 4 for 0 <= x <= 2
+y = 4x + 2 for 2 <= x <= 3
+y = 14 for 3 <= x <= 7
+y = 1.5x + 3.5 for 7 <= x <= 9
+[/graph]
+
+- **Check:** a rate of $4$ cm per day for one day should add $4$ cm: $10 + 4 = 14$ ✓. A rate of $1.5$ cm per day for two days adds $3$ cm: $14 + 3 = 17$ ✓.
+
+**Example B (slope from a graph).** Find the slope of the line.
+
+[graph]
+size: 1.4in
+x: -4 to 4
+y: -4 to 5
+y = -1.5x + 2.5
+point (-1, 4)
+point (3, -2)
+[/graph]
+
+- **Start at $(-1, 4)$ and count:** down $6$ units to the height of $(3, -2)$, so the rise is $-6$; then right $4$ units to reach it, so the run is $4$.
+- **Slope:** $\dfrac{\text{rise}}{\text{run}} = \dfrac{-6}{4} = -\dfrac{3}{2}$.
+- **Start at the other point instead:** from $(3, -2)$, up $6$ (rise $6$) and left $4$ (run $-4$): $\dfrac{6}{-4} = -\dfrac{3}{2}$. Same slope.
+- **Check:** the line falls from left to right, so the slope should be negative ✓; and $2$ right, $3$ down from $(-1, 4)$ lands on $(1, 1)$, which is on the line ✓.
+
+**Example C (horizontal and vertical lines).** Find the slope of each line.
+
+[graph]
+size: 1.4in
+title: A)
+x: -4 to 4
+y: -4 to 4
+y = -3
+point (-2, -3)
+point (3, -3)
+[/graph]
+
+[graph]
+size: 1.4in
+title: B)
+x: -4 to 4
+y: -4 to 4
+x = 2
+point (2, -1)
+point (2, 3)
+[/graph]
+
+- **Line A:** from $(-2, -3)$ to $(3, -3)$ the rise is $0$ and the run is $5$: slope $= \dfrac{0}{5} = 0$. Every horizontal line has slope $0$.
+- **Line B:** from $(2, -1)$ to $(2, 3)$ the rise is $4$ and the run is $0$: $\dfrac{4}{0}$ is not a number — you cannot divide by $0$. The slope is **undefined**. Every vertical line has undefined slope.
+- **Check:** "zero" and "undefined" are different answers — a horizontal line is perfectly flat, a vertical line as steep as a line can be.
+
+**Example D (describing and comparing slopes).** Tell whether each slope is positive, negative, zero or undefined, and decide which of two lines is steeper.
+- **A line falling from left to right** has a negative slope; **a line rising from left to right** has a positive slope; **a horizontal line** has slope $0$; **a vertical line** has undefined slope. No calculation is needed — read the direction.
+- **Compare slope $-4$ with slope $\tfrac{1}{2}$:** steepness is the *absolute value* of the slope. $|-4| = 4 > \tfrac{1}{2}$, so the line with slope $-4$ is steeper even though it falls.
+- **A ramp in context:** a loading ramp rises $1$ ft for every $8$ ft of horizontal run, so its slope is $\tfrac{1}{8}$; a ramp with slope $\tfrac{1}{12}$ is gentler. **Check:** $\tfrac{1}{8} = 0.125 > \tfrac{1}{12} \approx 0.083$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Run over rise, or a lost sign.** Slope is rise over run — vertical change on top — and moving *down* is a negative rise. Counting $4$ across and $6$ down and writing $\tfrac{4}{6}$ gets both wrong. A line that falls from left to right must come out negative; if it does not, recount.
+- **Ignoring the axis scale.** When each square is $2$ units (or $0.5$), count squares, then multiply by the scale (Holt's Caution). Example A's rate is in cm *per day*, not per square.
+- **Confusing zero slope with undefined slope.** Horizontal $\Rightarrow$ rise $0$ $\Rightarrow$ slope $0$. Vertical $\Rightarrow$ run $0$ $\Rightarrow$ undefined. "No slope" is ambiguous; use the book's two words.
+- **Treating a rate over an interval as the change each step.** A rate of $1.5$ cm per day over two days is an *average*; the plant need not have grown exactly $1.5$ cm each day (Holt's Remember).
+[/box]
+
+Section 4. **Practice**
+
+Show the rise and run (or the two changes) for every slope and rate you compute.
+(a) The table shows the temperature of a cup of tea as it cools. Find the rate of change for each time interval. During which interval did the temperature fall fastest?
+
+| Time (min) | $0$ | $5$ | $15$ | $20$ | $30$ |
+| Temperature (°C) | $80$ | $65$ | $50$ | $50$ | $41$ |
+
+(b) Find the slope of line A.
+(c) Find the slope of line B.
+
+[graph]
+size: 1.4in
+title: A)
+x: -4 to 4
+y: -4 to 5
+y = 1.5x + 2.5
+point (-3, -2)
+point (1, 4)
+[/graph]
+
+[graph]
+size: 1.4in
+title: B)
+x: -4 to 5
+y: -3 to 5
+y = -(2/3)x + (5/3)
+point (-2, 3)
+point (4, -1)
+[/graph]
+
+(d) Without graphing, find the slope of the line that contains $(0, -4)$ and $(6, -1)$ by finding the rise and the run.
+(e) Find the slope of the line through $(2, 5)$ and $(-3, 5)$, and the slope of the line through $(4, 1)$ and $(4, -6)$.
+(f) Tell whether each slope is positive, negative, zero or undefined: (i) a line that rises from left to right; (ii) the line $x = -1$; (iii) the line $y = 7$; (iv) the line through $(1, 1)$ and $(3, 0)$.
+(g) Which line is steeper: one with slope $-\tfrac{5}{2}$ or one with slope $2$? Explain using absolute value.
+(h) One wheelchair ramp rises $2$ ft over a horizontal run of $24$ ft; another rises $3$ ft over a run of $30$ ft. Find the slope of each ramp and tell which is steeper.
+
+Answer Key
+
+4. (a) Dependent: temperature; independent: time. $0$ to $5$ min: $\dfrac{65 - 80}{5 - 0} = \dfrac{-15}{5} = -3$ °C per min. $5$ to $15$: $\dfrac{50 - 65}{10} = -1.5$ °C per min. $15$ to $20$: $\dfrac{50 - 50}{5} = 0$. $20$ to $30$: $\dfrac{41 - 50}{10} = -0.9$ °C per min. The temperature fell fastest during the first $5$ minutes ($-3$ °C per min).
+  (b) From $(-3, -2)$ to $(1, 4)$: rise $= 4 - (-2) = 6$ (up), run $= 1 - (-3) = 4$ (right). Slope $= \dfrac{6}{4} = \dfrac{3}{2}$. Check: the line rises left to right, so positive ✓.
+  (c) From $(-2, 3)$ to $(4, -1)$: rise $= -1 - 3 = -4$ (down), run $= 4 - (-2) = 6$ (right). Slope $= \dfrac{-4}{6} = -\dfrac{2}{3}$. Check: the line falls left to right, so negative ✓.
+  (d) Rise $= -1 - (-4) = 3$; run $= 6 - 0 = 6$. Slope $= \dfrac{3}{6} = \dfrac{1}{2}$. Check from the other point: rise $-3$, run $-6$, $\dfrac{-3}{-6} = \dfrac{1}{2}$ ✓.
+  (e) $(2, 5)$ and $(-3, 5)$: rise $0$, run $-5$, slope $\dfrac{0}{-5} = 0$ — a horizontal line. $(4, 1)$ and $(4, -6)$: rise $-7$, run $0$, and division by $0$ is impossible — the slope is undefined (a vertical line).
+  (f) (i) positive. (ii) $x = -1$ is vertical — undefined. (iii) $y = 7$ is horizontal — zero. (iv) rise $= 0 - 1 = -1$, run $= 3 - 1 = 2$, slope $-\tfrac{1}{2}$ — negative.
+  (g) $\left|-\tfrac{5}{2}\right| = 2.5$ and $|2| = 2$. Since $2.5 > 2$, the line with slope $-\tfrac{5}{2}$ is steeper; the negative sign only says it falls from left to right.
+  (h) First ramp: $\dfrac{2}{24} = \dfrac{1}{12} \approx 0.083$. Second ramp: $\dfrac{3}{30} = \dfrac{1}{10} = 0.1$. Since $0.1 > 0.083$, the second ramp is steeper. Check: the first ramp rises $1$ ft per $12$ ft of run, the second $1$ ft per $10$ ft — the second climbs the same height in less distance ✓.

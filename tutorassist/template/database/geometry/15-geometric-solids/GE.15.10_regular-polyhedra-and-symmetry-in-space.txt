@@ -1,0 +1,501 @@
+GE.15.10 — Regular Polyhedra and Symmetry in Space
+Geometry · Unit 15: Geometric Solids · Jacobs-Geo Ch. 15 L. 9 · Kiselev-II Ch. 2 Sec. 4–5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.15.10, map: geometry, unit: 15, title: Regular Polyhedra and Symmetry in Space, sources: Jacobs-Geo Ch. 15 L. 9 (pp. 677–680) regular polyhedra; Kiselev-II Ch. 2 Sec. 4 §79–83 (pp. 59–65) symmetries and the symmetries of the cube; Kiselev-II Ch. 2 Sec. 5 §84–88 (pp. 66–72) regular polyhedra, standards: TEKS G.10A; CCSS G-GMD.4, prereqs: GE.14.5; GE.15.1; GE.7.5, next: GE.16.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **regular polyhedron** is a convex solid having faces that are congruent regular polygons and having an equal number of polygons that meet at each vertex (Jacobs-Geo; Kiselev-II §84 also asks that all its polyhedral angles be congruent). The five regular polyhedra are the **Platonic solids**: the **tetrahedron** (4 faces), **cube** or *hexahedron* (6), **octahedron** (8), **dodecahedron** (12) and **icosahedron** (20), named for their numbers of faces.
+
+The **face angles** at a vertex are the angles of the faces that meet there; together they form a polyhedral angle (GE.14.5).
+
+Symmetry in space (Kiselev-II §79–82): a figure has a **center of symmetry** $O$ if for every point $A$ of the figure the point $A'$ with $O$ the midpoint of $\overline{AA'}$ is also in the figure. It has a **plane of symmetry** $P$ if the reflection of every point in $P$ (the point $A'$ with $\overline{AA'}$ perpendicular to $P$ and bisected by it) is in the figure. It has an **axis of symmetry of order $n$** if a rotation about that line through $\tfrac{360^\circ}{n}$ carries the figure onto itself (so in one full turn it coincides with itself $n$ times). An axis of order 2 is a line of symmetry: rotating $180^\circ$ about it works.
+[/box]
+
+[box: Key idea]
+(1) **Why there are only five.** At least three faces meet at each vertex, and the face angles at a vertex of a convex polyhedron add to less than $360^\circ$ (GE.14.5; Kiselev-II §85). If they added to $360^\circ$ the faces would lie flat.
+- Equilateral triangles ($60^\circ$): 3, 4 or 5 at a vertex ($180^\circ$, $240^\circ$, $300^\circ$) — the tetrahedron, octahedron and icosahedron. Six would make $360^\circ$.
+- Squares ($90^\circ$): only 3 ($270^\circ$) — the cube.
+- Regular pentagons ($108^\circ$): only 3 ($324^\circ$) — the dodecahedron.
+- Regular hexagons ($120^\circ$) and beyond: even 3 make $360^\circ$ or more. No more possibilities.
+(2) **Counting.** If each of the $F$ faces has $p$ sides and $q$ faces meet at each vertex, then each edge is shared by 2 faces and each vertex by $q$ faces:
+$$E = \frac{pF}{2} \qquad V = \frac{pF}{q} \qquad V - E + F = 2$$
+(3) **Symmetries of the cube** (Kiselev-II §83). The intersection point of its diagonals is a **center** of symmetry. It has **9 planes** of symmetry (6 diagonal planes such as $ACGE$, and 3 planes through the midpoints of four parallel edges) and **13 axes**: 3 of order 4 (through the centers of opposite faces), 4 of order 3 (the diagonals) and 6 of order 2 (through the midpoints of opposite edges). Counting the rotations that carry the cube onto itself, $3 \cdot 3 + 4 \cdot 2 + 6 \cdot 1 = 23$, plus the identity, gives **24**.
+[/box]
+
+[figure]
+size: 1.0in
+title: Tetrahedron
+labels: off
+point P1 (0, 0) [hidden]
+point P2 (1.813, -0.261) [hidden]
+segment P1 P2 [nodots]
+point P3 (1.638, 0.354) [hidden]
+segment P1 P3 [nodots, dashed]
+segment P2 P3 [nodots]
+point P4 (1.15, 1.584) [hidden]
+segment P1 P4 [nodots]
+segment P2 P4 [nodots]
+segment P3 P4 [nodots]
+[/figure]
+
+[figure]
+size: 1.0in
+title: Cube
+labels: off
+point P1 (-1.329, -1.101) [hidden]
+point P2 (-0.484, -0.54) [hidden]
+segment P1 P2 [nodots, dashed]
+point P3 (-1.329, 0.802) [hidden]
+segment P1 P3 [nodots]
+point P4 (-0.484, 1.362) [hidden]
+segment P3 P4 [nodots]
+segment P2 P4 [nodots, dashed]
+point P5 (0.484, -1.362) [hidden]
+segment P1 P5 [nodots]
+point P6 (0.484, 0.54) [hidden]
+segment P5 P6 [nodots]
+segment P3 P6 [nodots]
+point P7 (1.329, -0.802) [hidden]
+segment P2 P7 [nodots, dashed]
+segment P5 P7 [nodots]
+point P8 (1.329, 1.101) [hidden]
+segment P6 P8 [nodots]
+segment P4 P8 [nodots]
+segment P7 P8 [nodots]
+[/figure]
+
+[figure]
+size: 1.0in
+title: Octahedron
+labels: off
+point P1 (0.906, -0.131) [hidden]
+point P2 (0, 0.951) [hidden]
+segment P1 P2 [nodots]
+point P3 (0.423, 0.28) [hidden]
+segment P1 P3 [nodots, dashed]
+segment P3 P2 [nodots, dashed]
+point P4 (0, -0.951) [hidden]
+segment P1 P4 [nodots]
+segment P3 P4 [nodots, dashed]
+point P5 (-0.423, -0.28) [hidden]
+segment P1 P5 [nodots]
+segment P5 P2 [nodots]
+segment P5 P4 [nodots]
+point P6 (-0.906, 0.131) [hidden]
+segment P6 P3 [nodots, dashed]
+segment P6 P2 [nodots]
+segment P6 P4 [nodots]
+segment P6 P5 [nodots]
+[/figure]
+
+[figure]
+size: 1.0in
+title: Icosahedron
+labels: off
+point P1 (-0.423, -1.819) [hidden]
+point P2 (-1.466, -0.74) [hidden]
+segment P1 P2 [nodots]
+point P3 (-1.59, -0.323) [hidden]
+segment P1 P3 [nodots]
+segment P3 P2 [nodots]
+point P4 (0.222, -0.584) [hidden]
+segment P1 P4 [nodots]
+segment P3 P4 [nodots]
+point P5 (1.466, -1.162) [hidden]
+segment P1 P5 [nodots]
+segment P5 P4 [nodots]
+point P6 (-1.466, 1.162) [hidden]
+segment P3 P6 [nodots]
+point P7 (-0.423, 1.259) [hidden]
+segment P3 P7 [nodots]
+segment P7 P4 [nodots]
+segment P7 P6 [nodots]
+point P8 (1.466, 0.74) [hidden]
+segment P4 P8 [nodots]
+segment P7 P8 [nodots]
+point P9 (0.423, 1.819) [hidden]
+segment P6 P9 [nodots]
+segment P7 P9 [nodots]
+segment P9 P8 [nodots]
+point P10 (1.59, 0.323) [hidden]
+segment P5 P10 [nodots]
+segment P5 P8 [nodots]
+segment P10 P8 [nodots]
+[/figure]
+
+[figure]
+size: 1.0in
+title: Dodecahedron
+labels: off
+point P1 (-1.466, -0.376) [hidden]
+point P2 (-1.466, 0.799) [hidden]
+segment P1 P2 [nodots]
+point P3 (-1.329, -1.101) [hidden]
+segment P3 P1 [nodots]
+point P4 (-1.244, -0.372) [hidden]
+segment P3 P4 [nodots]
+point P5 (-1.329, 0.802) [hidden]
+segment P5 P4 [nodots]
+segment P5 P2 [nodots]
+point P6 (-0.261, -1.712) [hidden]
+segment P3 P6 [nodots]
+point P7 (-0.124, -0.534) [hidden]
+segment P4 P7 [nodots]
+point P8 (0.484, -1.362) [hidden]
+segment P8 P6 [nodots]
+segment P8 P7 [nodots]
+point P9 (-0.484, 1.362) [hidden]
+segment P9 P2 [nodots]
+point P10 (-0.261, 1.366) [hidden]
+segment P5 P10 [nodots]
+point P11 (0.261, 1.712) [hidden]
+segment P10 P11 [nodots]
+segment P9 P11 [nodots]
+point P12 (0.484, 0.54) [hidden]
+segment P12 P10 [nodots]
+segment P12 P7 [nodots]
+point P13 (1.329, 1.101) [hidden]
+segment P13 P11 [nodots]
+point P14 (1.466, -0.799) [hidden]
+segment P8 P14 [nodots]
+point P15 (1.466, 0.376) [hidden]
+segment P14 P15 [nodots]
+segment P12 P15 [nodots]
+segment P13 P15 [nodots]
+[/figure]
+
+| Solid | Faces | $p$ | $q$ | $V$ | $E$ | $F$ |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| tetrahedron | triangles | 3 | 3 | 4 | 6 | 4 |
+| cube | squares | 4 | 3 | 8 | 12 | 6 |
+| octahedron | triangles | 3 | 4 | 6 | 12 | 8 |
+| dodecahedron | pentagons | 5 | 3 | 20 | 30 | 12 |
+| icosahedron | triangles | 3 | 5 | 12 | 30 | 20 |
+
+[box gold: Less than 360° at every corner]
+A corner can fold up only if there is a gap: the face angles around a vertex must total less than $360^\circ$. That single fact rules out every regular polyhedron except the five.
+[/box]
+
+[box gray: Connections]
+Builds on GE.14.5 Polyhedral Angles (the face angles of a convex polyhedral angle add to less than $360^\circ$), GE.15.1 Solids, Nets, and Cross Sections (Euler's formula) and GE.7.5 Symmetry (line and rotational symmetry in the plane).
+Leads to GE.16.1 Geometry on a Sphere: a regular polyhedron's vertices lie on a sphere, and its edges projected onto that sphere make spherical polygons.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (only five).** Explain why no regular polyhedron has hexagonal faces, and why no regular polyhedron has six triangles at a vertex.
+
+[figure]
+size: 0.8in
+title: 3 triangles
+labels: off
+point Q1 (0.0000, 0.0000) [hidden]
+point Q2 (1.0000, 0.0000) [hidden]
+point Q3 (0.5000, 0.8660) [hidden]
+polygon Q1 Q2 Q3 [fill]
+point Q4 (0.0000, 0.0000) [hidden]
+point Q5 (0.5000, 0.8660) [hidden]
+point Q6 (-0.5000, 0.8660) [hidden]
+polygon Q4 Q5 Q6 [fill]
+point Q7 (0.0000, 0.0000) [hidden]
+point Q8 (-0.5000, 0.8660) [hidden]
+point Q9 (-1.0000, 0.0000) [hidden]
+polygon Q7 Q8 Q9 [fill]
+[/figure]
+
+[figure]
+size: 0.8in
+title: 4 triangles
+labels: off
+point Q1 (0.0000, 0.0000) [hidden]
+point Q2 (0.8660, -0.5000) [hidden]
+point Q3 (0.8660, 0.5000) [hidden]
+polygon Q1 Q2 Q3 [fill]
+point Q4 (0.0000, 0.0000) [hidden]
+point Q5 (0.8660, 0.5000) [hidden]
+point Q6 (0.0000, 1.0000) [hidden]
+polygon Q4 Q5 Q6 [fill]
+point Q7 (0.0000, 0.0000) [hidden]
+point Q8 (0.0000, 1.0000) [hidden]
+point Q9 (-0.8660, 0.5000) [hidden]
+polygon Q7 Q8 Q9 [fill]
+point Q10 (0.0000, 0.0000) [hidden]
+point Q11 (-0.8660, 0.5000) [hidden]
+point Q12 (-0.8660, -0.5000) [hidden]
+polygon Q10 Q11 Q12 [fill]
+[/figure]
+
+[figure]
+size: 0.8in
+title: 5 triangles
+labels: off
+point Q1 (0.0000, 0.0000) [hidden]
+point Q2 (0.5000, -0.8660) [hidden]
+point Q3 (1.0000, 0.0000) [hidden]
+polygon Q1 Q2 Q3 [fill]
+point Q4 (0.0000, 0.0000) [hidden]
+point Q5 (1.0000, 0.0000) [hidden]
+point Q6 (0.5000, 0.8660) [hidden]
+polygon Q4 Q5 Q6 [fill]
+point Q7 (0.0000, 0.0000) [hidden]
+point Q8 (0.5000, 0.8660) [hidden]
+point Q9 (-0.5000, 0.8660) [hidden]
+polygon Q7 Q8 Q9 [fill]
+point Q10 (0.0000, 0.0000) [hidden]
+point Q11 (-0.5000, 0.8660) [hidden]
+point Q12 (-1.0000, 0.0000) [hidden]
+polygon Q10 Q11 Q12 [fill]
+point Q13 (0.0000, 0.0000) [hidden]
+point Q14 (-1.0000, 0.0000) [hidden]
+point Q15 (-0.5000, -0.8660) [hidden]
+polygon Q13 Q14 Q15 [fill]
+[/figure]
+
+[figure]
+size: 0.8in
+title: 3 squares
+labels: off
+point Q1 (0.0000, 0.0000) [hidden]
+point Q2 (0.7071, -0.7071) [hidden]
+point Q3 (1.4142, 0.0000) [hidden]
+point Q4 (0.7071, 0.7071) [hidden]
+polygon Q1 Q2 Q3 Q4 [fill]
+point Q5 (0.0000, 0.0000) [hidden]
+point Q6 (0.7071, 0.7071) [hidden]
+point Q7 (0.0000, 1.4142) [hidden]
+point Q8 (-0.7071, 0.7071) [hidden]
+polygon Q5 Q6 Q7 Q8 [fill]
+point Q9 (0.0000, 0.0000) [hidden]
+point Q10 (-0.7071, 0.7071) [hidden]
+point Q11 (-1.4142, 0.0000) [hidden]
+point Q12 (-0.7071, -0.7071) [hidden]
+polygon Q9 Q10 Q11 Q12 [fill]
+[/figure]
+
+[figure]
+size: 0.8in
+title: 3 pentagons
+labels: off
+point Q1 (0.0000, 0.0000) [hidden]
+point Q2 (0.3090, -0.9511) [hidden]
+point Q3 (1.3090, -0.9511) [hidden]
+point Q4 (1.6180, 0.0000) [hidden]
+point Q5 (0.8090, 0.5878) [hidden]
+polygon Q1 Q2 Q3 Q4 Q5 [fill]
+point Q6 (0.0000, 0.0000) [hidden]
+point Q7 (0.8090, 0.5878) [hidden]
+point Q8 (0.5000, 1.5388) [hidden]
+point Q9 (-0.5000, 1.5388) [hidden]
+point Q10 (-0.8090, 0.5878) [hidden]
+polygon Q6 Q7 Q8 Q9 Q10 [fill]
+point Q11 (0.0000, 0.0000) [hidden]
+point Q12 (-0.8090, 0.5878) [hidden]
+point Q13 (-1.6180, 0.0000) [hidden]
+point Q14 (-1.3090, -0.9511) [hidden]
+point Q15 (-0.3090, -0.9511) [hidden]
+polygon Q11 Q12 Q13 Q14 Q15 [fill]
+[/figure]
+
+[figure]
+size: 0.8in
+title: 6 triangles
+labels: off
+point Q1 (0.0000, 0.0000) [hidden]
+point Q2 (0.0000, -1.0000) [hidden]
+point Q3 (0.8660, -0.5000) [hidden]
+polygon Q1 Q2 Q3 [fill]
+point Q4 (0.0000, 0.0000) [hidden]
+point Q5 (0.8660, -0.5000) [hidden]
+point Q6 (0.8660, 0.5000) [hidden]
+polygon Q4 Q5 Q6 [fill]
+point Q7 (0.0000, 0.0000) [hidden]
+point Q8 (0.8660, 0.5000) [hidden]
+point Q9 (0.0000, 1.0000) [hidden]
+polygon Q7 Q8 Q9 [fill]
+point Q10 (0.0000, 0.0000) [hidden]
+point Q11 (0.0000, 1.0000) [hidden]
+point Q12 (-0.8660, 0.5000) [hidden]
+polygon Q10 Q11 Q12 [fill]
+point Q13 (0.0000, 0.0000) [hidden]
+point Q14 (-0.8660, 0.5000) [hidden]
+point Q15 (-0.8660, -0.5000) [hidden]
+polygon Q13 Q14 Q15 [fill]
+point Q16 (0.0000, 0.0000) [hidden]
+point Q17 (-0.8660, -0.5000) [hidden]
+point Q18 (-0.0000, -1.0000) [hidden]
+polygon Q16 Q17 Q18 [fill]
+[/figure]
+
+- **Hexagons:** each angle of a regular hexagon is $120^\circ$, and at least three faces meet at a vertex: $3 \cdot 120^\circ = 360^\circ$. The hexagons lie flat (a tiling), so they cannot fold into a corner.
+- **Six triangles:** $6 \cdot 60^\circ = 360^\circ$ — again flat, as in the last picture.
+- **The pictures:** each arrangement with a gap folds into a corner by closing the gap: 3, 4 and 5 triangles, 3 squares and 3 pentagons give the tetrahedron, octahedron, icosahedron, cube and dodecahedron.
+- **Check:** list every case with angle sum under $360^\circ$: $60^\circ \times \{3, 4, 5\}$, $90^\circ \times 3$, $108^\circ \times 3$ — exactly five ✓.
+
+**Example B (counting the icosahedron).** An icosahedron has 20 triangular faces, five at each vertex. Find its numbers of edges and vertices.
+- **Edges:** the faces have $20 \cdot 3 = 60$ sides, and each edge is shared by 2 faces: $E = 60 \div 2 = 30$.
+- **Vertices:** each vertex is shared by 5 faces: $V = 60 \div 5 = 12$.
+- **Check (Euler):** $12 - 30 + 20 = 2$ ✓.
+
+**Example C (symmetries of a pyramid).** Describe the symmetries of a regular square pyramid.
+- **Axis:** its altitude is an axis of order 4 — a quarter turn ($90^\circ$) carries the base square onto itself and keeps the apex fixed.
+- **Planes:** 4 planes of symmetry, all containing the altitude: two through opposite base vertices (the diagonal planes) and two through the midpoints of opposite base edges.
+- **Center:** none. The point opposite the apex through any center would lie below the base, outside the pyramid.
+- **Check (Kiselev-II §82):** a regular pyramid with $n$ lateral faces has an axis of order $n$ — here $n = 4$ ✓.
+
+**Example D (the cube's rotations).** Name a representative of each kind of axis of cube $ABCDEFGH$ (pictured: the three kinds of axis and a diagonal plane), and count the rotations.
+
+[figure]
+size: 1.0in
+title: Order 4
+labels: off
+point P1 (0, 0) [hidden]
+point P2 (0.766, 0.643) [hidden]
+segment P1 P2 [nodots, dashed]
+point P3 (2.766, 0.643) [hidden]
+segment P3 P2 [nodots, dashed]
+point P4 (2, 0) [hidden]
+segment P4 P3 [nodots]
+segment P1 P4 [nodots]
+point P5 (0, 2) [hidden]
+point P6 (2, 2) [hidden]
+segment P5 P6 [nodots]
+point P7 (2.766, 2.643) [hidden]
+segment P6 P7 [nodots]
+point P8 (0.766, 2.643) [hidden]
+segment P7 P8 [nodots]
+segment P5 P8 [nodots]
+segment P4 P6 [nodots]
+segment P1 P5 [nodots]
+segment P3 P7 [nodots]
+segment P2 P8 [nodots, dashed]
+point P9 (1.383, -0.579) [hidden]
+point P10 (1.383, 3.221) [hidden]
+segment P9 P10 [nodots, red, thick]
+[/figure]
+
+[figure]
+size: 1.0in
+title: Order 3
+labels: off
+point P1 (0, 0) [hidden]
+point P2 (0.766, 0.643) [hidden]
+segment P1 P2 [nodots, dashed]
+point P3 (2.766, 0.643) [hidden]
+segment P3 P2 [nodots, dashed]
+point P4 (2, 0) [hidden]
+segment P4 P3 [nodots]
+segment P1 P4 [nodots]
+point P5 (0, 2) [hidden]
+point P6 (2, 2) [hidden]
+segment P5 P6 [nodots]
+point P7 (2.766, 2.643) [hidden]
+segment P6 P7 [nodots]
+point P8 (0.766, 2.643) [hidden]
+segment P7 P8 [nodots]
+segment P5 P8 [nodots]
+segment P4 P6 [nodots]
+segment P1 P5 [nodots]
+segment P3 P7 [nodots]
+segment P2 P8 [nodots, dashed]
+point P9 (-0.83, -0.793) [hidden]
+point P10 (3.596, 3.436) [hidden]
+segment P9 P10 [nodots, red, thick]
+[/figure]
+
+[figure]
+size: 1.0in
+title: Order 2
+labels: off
+point P1 (0, 0) [hidden]
+point P2 (0.766, 0.643) [hidden]
+segment P1 P2 [nodots, dashed]
+point P3 (2.766, 0.643) [hidden]
+segment P3 P2 [nodots, dashed]
+point P4 (2, 0) [hidden]
+segment P4 P3 [nodots]
+segment P1 P4 [nodots]
+point P5 (0, 2) [hidden]
+point P6 (2, 2) [hidden]
+segment P5 P6 [nodots]
+point P7 (2.766, 2.643) [hidden]
+segment P6 P7 [nodots]
+point P8 (0.766, 2.643) [hidden]
+segment P7 P8 [nodots]
+segment P5 P8 [nodots]
+segment P4 P6 [nodots]
+segment P1 P5 [nodots]
+segment P3 P7 [nodots]
+segment P2 P8 [nodots, dashed]
+point P9 (-0.217, -0.279) [hidden]
+point P10 (2.983, 2.921) [hidden]
+segment P9 P10 [nodots, red, thick]
+[/figure]
+
+[figure]
+size: 1.0in
+title: A plane
+labels: off
+point P1 (0, 0) [hidden]
+point P2 (2.766, 0.643) [hidden]
+point P3 (2.766, 2.643) [hidden]
+point P4 (0, 2) [hidden]
+polygon P1 P2 P3 P4 [fill, orange, thin]
+point P5 (0.766, 0.643) [hidden]
+segment P1 P5 [nodots, dashed]
+segment P2 P5 [nodots, dashed]
+point P6 (2, 0) [hidden]
+segment P6 P2 [nodots]
+segment P1 P6 [nodots]
+point P7 (2, 2) [hidden]
+segment P4 P7 [nodots]
+segment P7 P3 [nodots]
+point P8 (0.766, 2.643) [hidden]
+segment P3 P8 [nodots]
+segment P4 P8 [nodots]
+segment P6 P7 [nodots]
+segment P1 P4 [nodots]
+segment P2 P3 [nodots]
+segment P5 P8 [nodots, dashed]
+[/figure]
+
+- **Order 4:** the line through the centers of faces $ABCD$ and $EFGH$; turns of $90^\circ$, $180^\circ$, $270^\circ$ — 3 rotations for each of the 3 axes.
+- **Order 3:** the diagonal $AG$: the three edges at $A$ make equal angles with it, so a $120^\circ$ turn moves $B \to D \to E \to B$; 2 rotations for each of the 4 diagonals.
+- **Order 2:** the line through the midpoints of $\overline{AD}$ and $\overline{FG}$; one $180^\circ$ turn for each of the 6 axes.
+- **Total:** $9 + 8 + 6 = 23$ turns, and with the identity, 24 rotations.
+- **Check:** a rotation can send face $ABCD$ to any of the 6 faces and then turn it to any of its 4 positions: $6 \cdot 4 = 24$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Thinking congruent regular faces are enough.** Two regular tetrahedra glued face to face have 6 congruent equilateral faces, but 3 meet at some vertices and 4 at others — not regular (Kiselev-II §88).
+- **Counting edges or vertices once per face.** Every edge belongs to 2 faces and every vertex to $q$ faces, so divide: $E = \tfrac{pF}{2}$, $V = \tfrac{pF}{q}$.
+- **Forgetting that the angle sum must be strictly less than $360^\circ$.** Exactly $360^\circ$ is a flat tiling, not a corner.
+- **Mixing up planes and axes.** A plane reflects; an axis of order 2 turns $180^\circ$.
+[/box]
+
+Section 4. **Practice**
+
+Explain your reasoning.
+(a) A dodecahedron has 12 regular pentagonal faces, three at each vertex. Find $E$ and $V$, and check Euler's formula.
+(b) An octahedron has 8 equilateral triangles, four at each vertex. Find $E$ and $V$, and check Euler's formula.
+(c) Could a regular polyhedron have four squares at each vertex? Could it have faces that are regular heptagons? Explain.
+(d) Two regular tetrahedra are glued together along a face. Count the faces, edges and vertices of the new solid, check Euler's formula, and decide whether it is a regular polyhedron.
+(e) A box is 2 by 3 by 4. Describe all its symmetries: center, planes and axes (with their orders).
+(f) For a regular tetrahedron, find the number of planes of symmetry and the number and orders of its axes of symmetry. How many rotations (including the identity) carry it onto itself? Does it have a center of symmetry?
+(g) The centers of the six faces of a cube with edge 2 are the vertices of an octahedron. Find the octahedron's edge length and volume, and the fraction of the cube's volume that it fills.
+(h) Which of the five Platonic solids have a center of symmetry?
+
+Answer Key
+
+4. (a) $E = \tfrac{5 \cdot 12}{2} = 30$; $V = \tfrac{5 \cdot 12}{3} = 20$. Euler: $20 - 30 + 12 = 2$ ✓.
+  (b) $E = \tfrac{3 \cdot 8}{2} = 12$; $V = \tfrac{3 \cdot 8}{4} = 6$. Euler: $6 - 12 + 8 = 2$ ✓.
+  (c) No: four squares give $4 \cdot 90^\circ = 360^\circ$, which is flat. No: a regular heptagon's angle is $\tfrac{5 \cdot 180^\circ}{7} \approx 128.6^\circ$, and even three make about $385.7^\circ > 360^\circ$.
+  (d) $F = 3 + 3 = 6$ (the glued faces disappear); $E = 6 + 6 - 3 = 9$; $V = 4 + 4 - 3 = 5$. Euler: $5 - 9 + 6 = 2$ ✓. **Not regular:** 3 faces meet at the two tips and 4 at each of the other three vertices.
+  (e) A center (where the diagonals meet); 3 planes of symmetry, each parallel to a pair of faces through the midpoints of four parallel edges; 3 axes, all of order 2, each through the centers of a pair of opposite faces. (No diagonal planes and no axes of order 4: the faces are not squares.)
+  (f) **Planes:** 6, one through each edge and the midpoint of the opposite edge. **Axes:** 4 of order 3 (each through a vertex and the center of the opposite face) and 3 of order 2 (through the midpoints of opposite edges). **Rotations:** $1 + 4 \cdot 2 + 3 \cdot 1 = 12$. **No center:** the center is $\tfrac{3}{4}$ of the way from a vertex to the opposite face, so the point opposite a vertex through it lies outside the solid, beyond that face.
+  (g) Adjacent face centers, such as $(1, 1, 0)$ and $(1, 0, 1)$, are $\sqrt{0^2 + 1^2 + 1^2} = \sqrt{2}$ apart. The octahedron is two square pyramids with base area $(\sqrt{2})^2 = 2$ and altitude 1:
+    $$V = 2 \cdot \tfrac{1}{3}(2)(1) = \tfrac{4}{3}$$
+    **Answer:** edge $\sqrt{2}$, volume $\tfrac{4}{3}$, which is $\tfrac{4/3}{8} = \tfrac{1}{6}$ of the cube.
+  (h) The cube, octahedron, dodecahedron and icosahedron. The tetrahedron does not: the point opposite a vertex through its center lies outside it, beyond the opposite face.

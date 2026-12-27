@@ -1,0 +1,95 @@
+PC.10.5 — Transition Matrices and Markov Chains
+Precalculus · Unit 10: Systems, Matrices, and Linear Transformations · AP Precalculus 4.14
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.10.5, map: precalculus, unit: 10, title: Transition Matrices and Markov Chains, sources: none uploaded; CED 4.14; transition matrix named in Stewart-PC §9.5 (p. 714 sidebar: Mathematical ecology) only, standards: AP Precalculus 4.14 Matrices Modeling Contexts, prereqs: PC.10.4, next: PC.11.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A process that moves among a fixed list of **states** (for example *at station A* or *at station B*) can be tracked step by step. The **state vector** $\mathbf{x}_n$ lists how many (or what fraction) are in each state after $n$ steps; $\mathbf{x}_0$ is the **initial state**.
+
+A **transition matrix** $T$ holds the fraction that moves from each state to each state in one step. In this lesson, the **column** of $T$ is where things come *from* and the **row** is where they go *to*:
+$$T = \begin{bmatrix} \text{A} \to \text{A} & \text{B} \to \text{A} \\ \text{A} \to \text{B} & \text{B} \to \text{B} \end{bmatrix}.$$
+Every entry is between $0$ and $1$, and **each column adds to $1$** (everything in a state goes somewhere). Some books write the state as a row and use rows that add to $1$; then the same ideas apply with $\mathbf{x}_n T$.
+
+A **Markov chain** is such a process when the same $T$ applies at every step, so the next state depends only on the current one.
+
+A **steady-state vector** $\mathbf{u}$ is a state that does not change: $T\mathbf{u} = \mathbf{u}$.
+[/box]
+
+[box: Key idea]
+One step of the process is one multiplication by $T$ — a linear transformation (PC.10.3) applied to the state vector.
+(1) **Build $T$.** For each *from*-state, write a column of the fractions that go to each state; check that the column adds to $1$.
+(2) **Next state:** $\mathbf{x}_{n+1} = T\mathbf{x}_n$.
+(3) **$n$ steps ahead:** doing $T$ $n$ times is the composition $T \cdot T \cdots T$, so $\mathbf{x}_n = T^n\mathbf{x}_0$. The entry in row $i$, column $j$ of $T^n$ is the fraction of state $j$ that is in state $i$ after $n$ steps.
+(4) **Steps back:** if $T$ is invertible, $\mathbf{x}_{n-1} = T^{-1}\mathbf{x}_n$ (PC.10.4).
+(5) **Steady state:** solve $T\mathbf{u} = \mathbf{u}$ together with "the entries of $\mathbf{u}$ add to the total." For two states, $T\mathbf{u} = \mathbf{u}$ reduces to one equation. Repeated steps $T^n\mathbf{x}_0$ approach this steady state for the chains in this lesson.
+[/box]
+
+[box gold: The total never changes]
+Because each column of $T$ adds to $1$, the entries of $\mathbf{x}_{n+1}$ add to the same total as $\mathbf{x}_n$. Checking the total catches most setup errors.
+[/box]
+
+[box gray: Connections]
+Builds on PC.10.4 Composition and Inverses of Linear Transformations (matrix powers and $T^{-1}$). Leads to PC.11.1 Mathematical Induction, which proves patterns that hold for every step $n$, and to probability models in statistics.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (building the matrix; one step).** A bike-share has two stations. Each day $80\%$ of the bikes at A stay at A and $20\%$ end the day at B; $30\%$ of the bikes at B go to A and $70\%$ stay. Today A has $100$ bikes and B has $50$. Write $T$ and predict tomorrow.
+- **Columns = from:** from A: $0.8$ to A, $0.2$ to B; from B: $0.3$ to A, $0.7$ to B.
+  $$T = \begin{bmatrix} 0.8 & 0.3 \\ 0.2 & 0.7 \end{bmatrix}, \qquad \mathbf{x}_0 = \begin{bmatrix} 100 \\ 50 \end{bmatrix}$$
+- **One step:** $\mathbf{x}_1 = T\mathbf{x}_0 = \begin{bmatrix} 80 + 15 \\ 20 + 35 \end{bmatrix} = \begin{bmatrix} 95 \\ 55 \end{bmatrix}$: $95$ bikes at A and $55$ at B.
+- **Check:** columns add to $1$ ✓, and $95 + 55 = 150 = 100 + 50$ ✓.
+
+**Example B (two steps with $T^2$).** Predict the bikes at each station in two days.
+- **Square $T$:**
+  $$T^2 = \begin{bmatrix} 0.8 & 0.3 \\ 0.2 & 0.7 \end{bmatrix}\begin{bmatrix} 0.8 & 0.3 \\ 0.2 & 0.7 \end{bmatrix} = \begin{bmatrix} 0.70 & 0.45 \\ 0.30 & 0.55 \end{bmatrix}$$
+  The $0.30$ means $30\%$ of the bikes now at A are at B two days later.
+- **Two steps:** $\mathbf{x}_2 = T^2\mathbf{x}_0 = \begin{bmatrix} 70 + 22.5 \\ 30 + 27.5 \end{bmatrix} = \begin{bmatrix} 92.5 \\ 57.5 \end{bmatrix}$ — about $92$ or $93$ bikes at A and $57$ or $58$ at B.
+- **Check (one step at a time):** $T\mathbf{x}_1 = \begin{bmatrix} 76 + 16.5 \\ 19 + 38.5 \end{bmatrix} = \begin{bmatrix} 92.5 \\ 57.5 \end{bmatrix}$ ✓.
+
+**Example C (a past state with $T^{-1}$).** Today the stations hold $95$ and $55$ bikes. How many did each hold yesterday?
+- **Inverse:** $\det T = 0.56 - 0.06 = 0.5$, so
+  $$T^{-1} = \frac{1}{0.5}\begin{bmatrix} 0.7 & -0.3 \\ -0.2 & 0.8 \end{bmatrix} = \begin{bmatrix} 1.4 & -0.6 \\ -0.4 & 1.6 \end{bmatrix}$$
+- **Step back:** $T^{-1}\begin{bmatrix} 95 \\ 55 \end{bmatrix} = \begin{bmatrix} 133 - 33 \\ -38 + 88 \end{bmatrix} = \begin{bmatrix} 100 \\ 50 \end{bmatrix}$.
+- **Check:** this is Example A's $\mathbf{x}_0$, and $T\langle 100, 50 \rangle = \langle 95, 55 \rangle$ ✓.
+
+**Example D (the steady state).** In the long run, how are the $150$ bikes split?
+- **Set up $T\mathbf{u} = \mathbf{u}$ with $\mathbf{u} = \langle a, b \rangle$:** the first row gives $0.8a + 0.3b = a$, so $0.3b = 0.2a$ and $a = 1.5b$.
+- **Use the total:** $a + b = 150$ gives $2.5b = 150$, so $b = 60$ and $a = 90$.
+- **Answer:** $\mathbf{u} = \langle 90, 60 \rangle$: $60\%$ of the bikes at A and $40\%$ at B, whatever the starting split.
+- **Check:** $T\begin{bmatrix} 90 \\ 60 \end{bmatrix} = \begin{bmatrix} 72 + 18 \\ 18 + 42 \end{bmatrix} = \begin{bmatrix} 90 \\ 60 \end{bmatrix}$ ✓. The predictions $100 \to 95 \to 92.5$ at A are heading down toward $90$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Putting the "from" fractions in rows.** With column state vectors, each *column* is one from-state and must add to $1$. If your rows add to $1$ instead, you have built the transpose.
+- **Multiplying in the wrong order.** The next state is $T\mathbf{x}_n$, matrix on the left. $\mathbf{x}_n T$ is not defined for a column vector.
+- **Computing $T^2$ entry by entry.** $T^2$ is $T$ times $T$ (row-by-column), not each entry squared: the top-left entry of $T^2$ in Example B is $0.64 + 0.06 = 0.70$, not $0.64$.
+- **Using only $T\mathbf{u} = \mathbf{u}$ for the steady state.** That equation alone has infinitely many solutions; you need the total (or "fractions add to $1$") as well.
+- **Rounding every step.** Keep decimals until the end; round people or bikes only in the final answer.
+[/box]
+
+Section 4. **Practice**
+
+Use column state vectors; give long-run answers exactly.
+(a) Each month, $90\%$ of gym members who attend keep attending, and $25\%$ of members who did not attend start attending. Write the transition matrix with states (attend, not attend).
+(b) With the matrix in (a), $400$ members attend now and $600$ do not. Predict the numbers after one month and after two months.
+(c) For $T = \begin{bmatrix} 0.6 & 0.1 \\ 0.4 & 0.9 \end{bmatrix}$, compute $T^2$ and explain the meaning of its row 2, column 1 entry.
+(d) With $T$ from (c), the current state is $\langle 25, 75 \rangle$. Find the state one step earlier.
+(e) Find the steady state of $T$ from (c) for a total of $100$.
+(f) Find the long-run fractions of members who attend and who do not, for the gym in (a).
+(g) Which of these could be transition matrices (in this lesson's column convention)? Explain. (i) $\begin{bmatrix} 0.5 & 0.2 \\ 0.5 & 0.8 \end{bmatrix}$ (ii) $\begin{bmatrix} 0.7 & 0.4 \\ 0.4 & 0.6 \end{bmatrix}$ (iii) $\begin{bmatrix} 1.2 & 0 \\ -0.2 & 1 \end{bmatrix}$
+(h) A town has $20{,}000$ households. Each month $85\%$ of subscribers to a streaming service keep it and $15\%$ cancel, while $5\%$ of non-subscribers sign up. Now $8{,}000$ households subscribe. Predict the subscribers after one and two months, and find the long-run number.
+
+Answer Key
+
+4. (a) Column 1 (from attend): $0.9$ attend, $0.1$ not; column 2 (from not): $0.25$ attend, $0.75$ not. **Answer:** $T = \begin{bmatrix} 0.9 & 0.25 \\ 0.1 & 0.75 \end{bmatrix}$ (columns add to $1$ ✓).
+  (b) $\mathbf{x}_1 = T\begin{bmatrix} 400 \\ 600 \end{bmatrix} = \begin{bmatrix} 360 + 150 \\ 40 + 450 \end{bmatrix} = \begin{bmatrix} 510 \\ 490 \end{bmatrix}$; $\mathbf{x}_2 = T\begin{bmatrix} 510 \\ 490 \end{bmatrix} = \begin{bmatrix} 459 + 122.5 \\ 51 + 367.5 \end{bmatrix} = \begin{bmatrix} 581.5 \\ 418.5 \end{bmatrix}$. **Answer:** $510$ and $490$ after one month; about $582$ and $419$ (exactly $581.5$ and $418.5$) after two. Totals stay $1000$ ✓.
+  (c) $T^2 = \begin{bmatrix} 0.36 + 0.04 & 0.06 + 0.09 \\ 0.24 + 0.36 & 0.04 + 0.81 \end{bmatrix} = \begin{bmatrix} 0.40 & 0.15 \\ 0.60 & 0.85 \end{bmatrix}$. **Answer:** the $0.60$ means $60\%$ of whatever is in state 1 now is in state 2 two steps later.
+  (d) $\det T = 0.54 - 0.04 = 0.5$; $T^{-1} = 2\begin{bmatrix} 0.9 & -0.1 \\ -0.4 & 0.6 \end{bmatrix} = \begin{bmatrix} 1.8 & -0.2 \\ -0.8 & 1.2 \end{bmatrix}$. $T^{-1}\begin{bmatrix} 25 \\ 75 \end{bmatrix} = \begin{bmatrix} 45 - 15 \\ -20 + 90 \end{bmatrix}$. **Answer:** $\langle 30, 70 \rangle$. Check: $T\langle 30, 70 \rangle = \langle 18 + 7, 12 + 63 \rangle = \langle 25, 75 \rangle$ ✓.
+  (e) $0.6a + 0.1b = a$ gives $0.1b = 0.4a$, so $b = 4a$; $a + 4a = 100$. **Answer:** $\langle 20, 80 \rangle$. Check: $\langle 12 + 8, 8 + 72 \rangle = \langle 20, 80 \rangle$ ✓.
+  (f) $0.9a + 0.25b = a$ gives $0.25b = 0.1a$, so $a = 2.5b$; with $a + b = 1$, $3.5b = 1$. **Answer:** attend $\frac{5}{7} \approx 71.4\%$, not attend $\frac{2}{7} \approx 28.6\%$.
+  (g) (i) **Yes:** entries between $0$ and $1$, columns add to $1$. (ii) **No:** column 1 adds to $1.1$. (iii) **No:** it has negative and greater-than-$1$ entries, which cannot be fractions of a state.
+  (h) $T = \begin{bmatrix} 0.85 & 0.05 \\ 0.15 & 0.95 \end{bmatrix}$, $\mathbf{x}_0 = \langle 8000, 12000 \rangle$. $\mathbf{x}_1 = \langle 6800 + 600, 1200 + 11400 \rangle = \langle 7400, 12600 \rangle$; $\mathbf{x}_2 = \langle 6290 + 630, 1110 + 11970 \rangle = \langle 6920, 13080 \rangle$. Steady state: $0.85a + 0.05b = a$ gives $b = 3a$, and $4a = 20000$. **Answer:** $7{,}400$ subscribers after one month, $6{,}920$ after two, and $5{,}000$ in the long run.

@@ -1,0 +1,162 @@
+GE.10.6 — Solving Right Triangles
+Geometry · Unit 10: Right Triangles and Trigonometry · Jacobs-Geo Ch. 11 L. 4–5 · Gelfand-Trig Ch. 2 §9–§10 · Foerster-AT §15-1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.10.6, map: geometry, unit: 10, title: Solving Right Triangles, sources: Jacobs-Geo Ch. 11 L. 4 (p. 449: angle from its tangent; exercises p. 451: angle of elevation) and L. 5 (p. 455: angle from its sine or cosine); Gelfand-Trig Ch. 2 §9–§10 (pp. 53–55); Foerster-AT §15-1 (pp. 863–869: right triangle problems and angles of elevation and depression), standards: SAT S18 Right triangles and trigonometry; TEKS G.9A; CCSS G-SRT.8, prereqs: GE.10.5; GE.10.3, next: GE.10.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+To **solve a triangle** means to find all three of its sides and all three of its angles.
+
+The **inverse ratios** run a ratio backwards. $\sin^{-1} x$ (also written $\arcsin x$) is read "the angle whose sine is $x$" (Gelfand); $\cos^{-1} x$ and $\tan^{-1} x$ are the angles whose cosine and tangent are $x$. On a calculator, enter the ratio and press the inverse (second-function) key, then sin, cos or tan (Jacobs). The $-1$ is not an exponent: $\sin^{-1} x$ is an angle, not $\frac{1}{\sin x}$.
+
+A **line of sight** is the line from an observer's eye to an object. The **angle of elevation** is the angle between the horizontal and a line of sight *up* to an object; the **angle of depression** is the angle between the horizontal and a line of sight *down* to an object.
+[/box]
+
+[box: Key idea]
+In GE.10.4 and GE.10.5 an angle and a side gave a side. Two sides give a ratio — and the inverse ratio gives back the angle: if $\sin A = 0.6$, then $A = \sin^{-1} 0.6 \approx 36.9°$. With that, any right triangle can be solved from **two sides**, or from **one side and one acute angle**.
+
+**Given two sides:**
+(1) Choose the ratio (SOH CAH TOA) of an acute angle that uses the two known sides, and use the inverse ratio to find that angle.
+(2) The other acute angle is $90°$ minus the first, because the acute angles of a right triangle are complementary.
+(3) Find the third side with the Pythagorean Theorem.
+
+**Given a side and an acute angle:**
+(1) The other acute angle is $90°$ minus the given one.
+(2) Find each missing side with a ratio that contains it and the known side. Foerster's tip: the algebra is easier when you choose the ratio that puts the unknown side in the numerator.
+(3) Check with the Pythagorean Theorem.
+
+**Elevation and depression.** The horizontal through the observer above and the level ground below are parallel, and the line of sight is a transversal. So the angle of depression from the top equals the angle of elevation from the bottom (alternate interior angles) — and that angle sits inside the right triangle at the *bottom* end (figure below).
+
+Keep full calculator values between steps; round only the final answers (lengths and angles to the nearest tenth here).
+[/box]
+
+[figure]
+size: 3.4in
+point P (0, 4)
+point F (0, 0) [nolabel]
+point B (7, 0)
+point H (7, 4) [hidden]
+segment F B
+segment P F
+segment P B
+segment P H [dashed]
+right angle PFB
+angle HPB $\theta$
+angle PBF $\theta$
+text (5.2, 4.4) horizontal
+text (3.4, 3.55) angle of depression
+text (4.5, 0.5) angle of elevation
+[/figure]
+
+From $P$ the line of sight looks down to $B$ (angle of depression, measured from the dashed horizontal); from $B$ it looks up to $P$ (angle of elevation, measured from the ground). The two angles marked $\theta$ are equal, here $\tan^{-1} \frac{4}{7} \approx 29.7°$.
+
+[box gold: The angle of depression is not at the bottom of the vertical side]
+The angle of depression is measured down from the *horizontal*, not from the vertical wall or cliff. Move it to the other end of the line of sight (as the angle of elevation) before you write a ratio.
+[/box]
+
+[box gray: Connections]
+Builds on GE.10.5 The Sine and Cosine Ratios and GE.10.3 Special Right Triangles (exact angles such as $\tan^{-1} 1 = 45°$).
+
+Leads to GE.10.7 The Law of Sines and GE.10.8 The Law of Cosines, which solve triangles that have no right angle.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (two legs).** Solve right $\triangle ABC$ with right angle $C$, $a = 9$ and $b = 14$.
+
+[figure]
+size: small
+right triangle ACB legs 14 9
+right angle ACB
+side AC 14
+side CB 9
+side AB $c$
+angle A
+angle B [arcs: 2]
+[/figure]
+
+- **An angle:** from $\angle A$ the legs are opposite ($9$) and adjacent ($14$), so tangent: $A = \tan^{-1} \frac{9}{14} \approx 32.7°$.
+- **Other angle:** $B = 90° - 32.7° = 57.3°$.
+- **Third side:** $c = \sqrt{9^2 + 14^2} = \sqrt{277} \approx 16.6$.
+- **Check:** $c \sin A \approx 16.64 \sin 32.74° \approx 9.0 = a$ ✓.
+
+**Example B (the hypotenuse and a leg).** Solve right $\triangle ABC$ with right angle $C$, hypotenuse $AB = 20$ and leg $AC = 13$.
+- **An angle:** from $\angle A$, $13$ is adjacent and $20$ is the hypotenuse, so cosine: $A = \cos^{-1} \frac{13}{20} = \cos^{-1} 0.65 \approx 49.5°$.
+- **Other angle:** $B = 90° - 49.46° \approx 40.5°$.
+- **Third side:** $BC = \sqrt{20^2 - 13^2} = \sqrt{231} \approx 15.2$.
+- **Check:** $BC = 20 \sin A \approx 20 \sin 49.46° \approx 15.2$ ✓.
+
+**Example C (a leg and an acute angle).** Solve right $\triangle ABC$ with right angle $C$, $A = 38°$ and $b = 22$.
+
+[figure]
+size: small
+right triangle ACB legs 22 17.1883
+right angle ACB
+side AC 22
+side CB $a$
+side AB $c$
+angle A 38°
+[/figure]
+
+- **Other angle:** $B = 90° - 38° = 52°$.
+- **Side $a$ (O and A, unknown on top):** $\tan 38° = \frac{a}{22}$, so $a = 22 \tan 38° \approx 17.2$.
+- **Side $c$ (A and H):** $\cos 38° = \frac{22}{c}$, so $c = \frac{22}{\cos 38°} \approx 27.9$.
+- **Check:** $\sqrt{17.19^2 + 22^2} \approx \sqrt{295.4 + 484} \approx 27.9$ ✓.
+
+**Example D (angle of depression).** From the top of a lighthouse $35$ m above the sea, the angle of depression to a boat is $12°$. How far is the boat from the base of the lighthouse?
+
+[figure]
+size: 3.2in
+point P (0, 35)
+point F (0, 0) [nolabel]
+point B (164.66, 0)
+point H (164.66, 35) [hidden]
+segment F B
+segment P F
+segment P B
+segment P H [dashed]
+right angle PFB
+angle HPB 12°
+angle PBF [arcs: 1]
+side PF 35 m
+side FB $d$
+[/figure]
+
+- **Move the angle:** the angle of elevation from the boat to $P$ is also $12°$ (alternate interior angles).
+- **Ratio at the boat:** the height $35$ is opposite $12°$ and $d$ is adjacent: $\tan 12° = \frac{35}{d}$.
+- **Solve:** $d = \frac{35}{\tan 12°} \approx \frac{35}{0.2126} \approx 164.7$ m.
+- **Check:** $\tan^{-1} \frac{35}{164.7} \approx 12.0°$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading $\sin^{-1}$ as a reciprocal.** $\sin^{-1} 0.65$ is an angle ($\approx 40.5°$); $\frac{1}{\sin 0.65}$ is a different number. Use the inverse key.
+- **Putting the angle of depression inside the triangle at the top.** At the top the right triangle's angle is $90°$ minus the depression angle. Use the equal angle of elevation at the bottom instead.
+- **Rounding too early.** Using $49°$ instead of $49.46°$ in Example B gives $20 \sin 49° \approx 15.1$, not $15.2$. Store full values.
+- **Forgetting the eye height or other offsets.** An angle of elevation measured from a person's eye gives the height above the eye; add the eye height for the height above the ground.
+- **Finding the third angle with the angle sum and then never checking a side.** End with a Pythagorean or ratio check — Example A's check catches a wrong ratio at once.
+[/box]
+
+Section 4. **Practice**
+
+Round lengths and angles to the nearest tenth.
+(a) Find the acute angle $A$ if $\sin A = 0.42$, and the acute angle $B$ if $\tan B = 2.5$.
+(b) In right $\triangle ABC$ with right angle $C$, $a = 8$ and $b = 15$. Find $\angle A$ and $\angle B$.
+(c) Solve right $\triangle PQR$ with right angle $Q$, hypotenuse $PR = 26$ and $QR = 10$.
+(d) Solve right $\triangle ABC$ with right angle $C$, $A = 54°$ and $c = 30$.
+(e) Solve right $\triangle ABC$ with right angle $C$, $B = 19°$ and $b = 6$.
+(f) A $16$-ft ladder leans against a wall and reaches $15$ ft up it. What angle does the ladder make with the level ground?
+(g) From the top of a $120$-m tower, the angle of depression to a car on the level road is $8.5°$. How far is the car from the base of the tower?
+(h) A surveyor's eye is $1.6$ m above the ground. She stands $25$ m from a building on level ground and measures the angle of elevation of its roof edge as $48°$. How tall is the building?
+
+Answer Key
+
+4. (a) $A = \sin^{-1} 0.42 \approx 24.8°$; $B = \tan^{-1} 2.5 \approx 68.2°$.
+  (b) $\tan A = \frac{8}{15}$, so $A = \tan^{-1} \frac{8}{15} \approx 28.1°$, and $B = 90° - 28.07° \approx 61.9°$.
+  (c) $\sin P = \frac{QR}{PR} = \frac{10}{26}$, so $P \approx 22.6°$ and $R \approx 67.4°$. $PQ = \sqrt{26^2 - 10^2} = \sqrt{576} = 24$. **Answer:** $P \approx 22.6°$, $R \approx 67.4°$, $PQ = 24$.
+  (d) $B = 36°$; $a = 30 \sin 54° \approx 24.3$; $b = 30 \cos 54° \approx 17.6$. Check: $24.27^2 + 17.63^2 \approx 900$ ✓.
+  (e) $A = 71°$. From $\angle B$, $b = 6$ is opposite: $\tan 19° = \frac{6}{a}$, so $a = \frac{6}{\tan 19°} \approx 17.4$; $\sin 19° = \frac{6}{c}$, so $c = \frac{6}{\sin 19°} \approx 18.4$. Check: $\sqrt{6^2 + 17.43^2} \approx 18.4$ ✓.
+  (f) The ladder is the hypotenuse and $15$ ft is opposite the angle at the ground: $\theta = \sin^{-1} \frac{15}{16} \approx 69.6°$.
+  (g) The angle of elevation from the car is $8.5°$: $\tan 8.5° = \frac{120}{d}$, so $d = \frac{120}{\tan 8.5°} \approx 802.9$ m.
+  (h) Above eye level: $\tan 48° = \frac{x}{25}$, so $x = 25 \tan 48° \approx 27.77$ m. Add the eye height: $27.77 + 1.6 \approx 29.4$ m. **Answer:** about $29.4$ m.

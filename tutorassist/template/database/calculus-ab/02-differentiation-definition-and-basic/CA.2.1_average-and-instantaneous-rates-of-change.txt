@@ -1,0 +1,140 @@
+CA.2.1 — Average and Instantaneous Rates of Change
+Calculus AB · Unit 2: Differentiation: Definition and Basic Rules · Demana-Calc §2.4 · Stewart-ET §2.1 · Stewart-ET §2.7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.2.1, map: calculus-ab, unit: 2, title: Average and Instantaneous Rates of Change, sources: Demana-Calc §2.4 (pp. 87–92); Stewart-ET §2.1 (pp. 78–79); Stewart-ET §2.7 (pp. 140–143), standards: AP Calculus AB 2.1 Defining Average and Instantaneous Rates of Change at a Point, prereqs: CA.1.4; A1.5.3, next: CA.2.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **increment** is a change: from $x = a$ to $x = b$ the input changes by $\Delta x = b - a$ and the output changes by $\Delta y = f(b) - f(a)$ (read $\Delta$ as "change in").
+
+The **average rate of change** of $f$ over the interval $[a, b]$ is the change in output divided by the change in input, $\dfrac{\Delta y}{\Delta x} = \dfrac{f(b) - f(a)}{b - a}$. Its units are output units per input unit (flies per day, feet per second).
+
+A **secant** to a curve is a line through two points on the curve. Demana calls the expression $\dfrac{f(a + h) - f(a)}{h}$ the **difference quotient of $f$ at $a$**: it is the slope of the secant through $P(a, f(a))$ and the nearby point $Q(a + h, f(a + h))$, where $h \ne 0$ is a small step.
+
+The **slope of the curve** at $P$ is the limit of those secant slopes as $Q$ slides along the curve to $P$; the **tangent line** at $P$ is the line through $P$ with that slope. The same number is called the **instantaneous rate of change** of $f$ at $x = a$. When $f$ gives the position of a moving object at time $t$, the average rate is the **average velocity** and the instantaneous rate is the **instantaneous velocity**.
+[/box]
+
+[box: Key idea]
+An average rate needs two points: it is the slope of a secant. A rate *at an instant* has only one point to work with, so Fermat's method (1629, Demana §2.4) gets the second point from a limit:
+(1) Start with what we can calculate: the slope of the secant through $P(a, f(a))$ and a nearby point $Q(a + h, f(a + h))$ on the curve.
+(2) Find the limiting value of the secant slope (if it exists) as $Q$ approaches $P$ along the curve, that is, as $h \to 0$.
+(3) Define the slope of the curve at $P$ to be this number, and the tangent at $P$ to be the line through $P$ with this slope.
+
+**Definition (Slope of a Curve at a Point).** The slope of the curve $y = f(x)$ at the point $P(a, f(a))$ is the number
+$$m = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h},$$
+provided the limit exists. All of these are the same number: the slope of $y = f(x)$ at $x = a$, the slope of the tangent at $x = a$, the instantaneous rate of change of $f$ with respect to $x$ at $x = a$, and the limit above.
+
+**To find it:** (a) write $f(a + h)$ by putting $a + h$ in for every $x$; (b) simplify $f(a + h) - f(a)$ until a factor $h$ cancels the $h$ in the denominator (expand, combine fractions, or multiply by a conjugate, as in CA.1.4); (c) only then let $h \to 0$.
+[/box]
+
+The picture shows $y = \tfrac12 x^2$ with $P(2, 2)$. The secant to $Q(4, 8)$ has slope $3$ and the secant to $Q(3, 4.5)$ has slope $2.5$; as $Q$ slides toward $P$ the secants turn toward the tangent at $P$, whose slope is $2$.
+
+[graph]
+x: -1 to 5
+y: -2 to 9
+size: medium
+y = 0.5x^2 [navy]
+line (2, 2) (4, 8) [gray, dashed]
+line (2, 2) (3, 4.5) [green, dashed]
+y = 2x - 2 [red, label: tangent at $P$]
+point P (2, 2)
+point (3, 4.5)
+point Q (4, 8)
+[/graph]
+
+[box gold: Never put $h = 0$ in first]
+At $h = 0$ the difference quotient is $\frac{0}{0}$, which says nothing. The limit exists only because the algebra cancels the factor $h$; do the algebra, cancel, and then substitute $h = 0$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.1.4 Limits by Algebraic Manipulation (the $\frac{0}{0}$ algebra) and A1.5.3 Rate of Change and Slope (rise over run).
+Leads to CA.2.2 The Derivative at a Point, where this limit is named $f'(a)$, and to CA.4.1 Interpreting the Derivative in Context and CA.4.2 Straight-Line Motion.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (average rate of change = secant slope).** Find the average rate of change of $f(x) = x^3 - 2x$ over $[1, 3]$ and the equation of the secant through the two endpoints.
+- **Evaluate the endpoints:** $f(1) = 1 - 2 = -1$ and $f(3) = 27 - 6 = 21$.
+- **Divide the changes:**
+  $$\frac{f(3) - f(1)}{3 - 1} = \frac{21 - (-1)}{2} = \frac{22}{2} = 11$$
+- **Secant line:** slope $11$ through $(1, -1)$: $y + 1 = 11(x - 1)$, so $y = 11x - 12$.
+- **Check:** the secant must pass through the other endpoint: $11(3) - 12 = 21 = f(3)$ ✓
+
+**Example B (secant slopes in a table, then the limit).** A ball is thrown upward; its height after $t$ seconds is $s(t) = 64t - 16t^2$ feet. Estimate its velocity at $t = 1$ from average velocities, then find it exactly.
+- **Average velocity on $[1, 1 + h]$:** $s(1) = 48$ and $s(1 + h) = 64 + 64h - 16(1 + 2h + h^2) = 48 + 32h - 16h^2$, so
+  $$\frac{s(1 + h) - s(1)}{h} = \frac{32h - 16h^2}{h} = 32 - 16h \quad (h \ne 0)$$
+
+| $h$ | $0.5$ | $0.1$ | $0.01$ | $-0.01$ | $-0.1$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| average velocity (ft/sec) | $24$ | $30.4$ | $31.84$ | $32.16$ | $33.6$ |
+
+- **Read the table:** from both sides the average velocities close in on $32$.
+- **Take the limit:** $\lim_{h \to 0} (32 - 16h) = 32$. The ball is rising at $32$ ft/sec at $t = 1$.
+- **Check:** units are feet per second (output units over input units), and the value sits between the right-side averages ($31.84$) and the left-side averages ($32.16$) ✓
+
+**Example C (a fraction: combine before you cancel).** Find the slope of the curve $y = \dfrac{4}{x}$ at $x = 2$.
+- **Difference quotient:** $f(2) = 2$ and $f(2 + h) = \dfrac{4}{2 + h}$.
+- **Combine the fractions in the numerator:**
+  $$\frac{\frac{4}{2 + h} - 2}{h} = \frac{4 - 2(2 + h)}{h(2 + h)} = \frac{-2h}{h(2 + h)} = \frac{-2}{2 + h}$$
+- **Limit:** $\lim_{h \to 0} \dfrac{-2}{2 + h} = -1$. The slope of the curve at $(2, 2)$ is $-1$.
+- **Check:** a secant with a small step, $h = 0.01$: $\dfrac{4/2.01 - 2}{0.01} \approx -0.995$, close to $-1$ ✓
+
+**Example D (a root: multiply by the conjugate).** Find the instantaneous rate of change of $g(x) = \sqrt{x}$ at $x = 4$.
+- **Difference quotient:** $\dfrac{\sqrt{4 + h} - 2}{h}$, which is $\frac{0}{0}$ at $h = 0$.
+- **Rationalize the numerator:**
+  $$\frac{\sqrt{4 + h} - 2}{h} \cdot \frac{\sqrt{4 + h} + 2}{\sqrt{4 + h} + 2} = \frac{(4 + h) - 4}{h(\sqrt{4 + h} + 2)} = \frac{1}{\sqrt{4 + h} + 2}$$
+- **Limit:** $\lim_{h \to 0} \dfrac{1}{\sqrt{4 + h} + 2} = \dfrac{1}{4}$.
+- **Check:** $h = 0.01$ gives $\dfrac{\sqrt{4.01} - 2}{0.01} \approx 0.2498$, close to $0.25$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Mismatched order in the quotient.** $\dfrac{f(b) - f(a)}{a - b}$ has the wrong sign. Whatever point comes first on top comes first on the bottom.
+- **Averaging the outputs instead.** The average rate of change is $\dfrac{f(b) - f(a)}{b - a}$, not $\dfrac{f(a) + f(b)}{2}$; it measures change per unit, not a typical value.
+- **Writing $f(a + h)$ as $f(a) + h$.** For $f(x) = x^2$, $f(2 + h) = (2 + h)^2 = 4 + 4h + h^2$, not $4 + h$. Replace every $x$ with $(a + h)$, parentheses included.
+- **Substituting $h = 0$ too soon.** That gives $\frac{0}{0}$. Simplify until the $h$ in the denominator cancels, then take the limit.
+- **Dropping the units.** A rate of change of height in feet over time in seconds is in ft/sec; say so in a context answer.
+[/box]
+
+Section 4. **Practice**
+
+Show the difference quotient in every instantaneous-rate problem; give units in context.
+(a) Find the average rate of change of $g(x) = x^2 - 4x + 1$ over $[-1, 2]$.
+(b) Find the average rate of change of $f(x) = \sqrt{x}$ over $[4, 9]$.
+(c) The temperature $T$ of a cup of water warming in a room is recorded at times $t$. Find the average rate of change of $T$ from $t = 5$ to $t = 20$ minutes, with units.
+
+| $t$ (min) | $0$ | $5$ | $10$ | $20$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $T$ (°F) | $40$ | $52$ | $58$ | $66$ |
+
+(d) For $f(x) = x^2 + 3x$, write and simplify $\dfrac{f(2 + h) - f(2)}{h}$, then find the slope of the curve at $x = 2$.
+(e) Find the slope of the curve $y = \dfrac{6}{x}$ at $x = 3$.
+(f) Find the instantaneous rate of change of $y = \sqrt{x + 5}$ at $x = 4$.
+(g) A cart's position is $s(t) = 5t^2 + 2t$ meters after $t$ seconds. Find its average velocity over $[2, 3]$ and its instantaneous velocity at $t = 2$.
+(h) Which expression equals the instantaneous rate of change of $f(x) = x^3$ at $x = 2$? Then find its value.
+  (A) $\dfrac{f(2.1) - f(2)}{0.1}$
+  (B) $\dfrac{f(2) - f(0)}{2 - 0}$
+  (C) $\displaystyle\lim_{h \to 0} \frac{(2 + h)^3 - 8}{h}$
+  (D) $\displaystyle\lim_{h \to 0} \frac{(2 + h)^3 - 8}{2}$
+
+Answer Key
+
+4. (a) $g(-1) = 1 + 4 + 1 = 6$ and $g(2) = 4 - 8 + 1 = -3$, so $\dfrac{-3 - 6}{2 - (-1)} = \dfrac{-9}{3}$. **Answer:** $-3$
+  (b) $\dfrac{\sqrt{9} - \sqrt{4}}{9 - 4} = \dfrac{3 - 2}{5}$. **Answer:** $\dfrac{1}{5}$
+  (c) $\dfrac{T(20) - T(5)}{20 - 5} = \dfrac{66 - 52}{15} = \dfrac{14}{15}$. **Answer:** about $0.93$ °F per minute.
+  (d) $f(2) = 10$; $f(2 + h) = 4 + 4h + h^2 + 6 + 3h = 10 + 7h + h^2$.
+  $$\frac{f(2 + h) - f(2)}{h} = \frac{7h + h^2}{h} = 7 + h \quad (h \ne 0)$$
+  **Answer:** the quotient is $7 + h$; the slope at $x = 2$ is $\lim_{h \to 0}(7 + h) = 7$.
+  (e) $f(3) = 2$:
+  $$\frac{\frac{6}{3 + h} - 2}{h} = \frac{6 - 2(3 + h)}{h(3 + h)} = \frac{-2h}{h(3 + h)} = \frac{-2}{3 + h} \to -\frac{2}{3}$$
+  **Answer:** $-\dfrac{2}{3}$
+  (f) At $x = 4$, $y = 3$:
+  $$\frac{\sqrt{9 + h} - 3}{h} \cdot \frac{\sqrt{9 + h} + 3}{\sqrt{9 + h} + 3} = \frac{h}{h(\sqrt{9 + h} + 3)} = \frac{1}{\sqrt{9 + h} + 3} \to \frac{1}{6}$$
+  **Answer:** $\dfrac{1}{6}$
+  (g) $s(2) = 24$ and $s(3) = 51$, so the average velocity is $\dfrac{51 - 24}{1} = 27$ m/sec. For the instant: $s(2 + h) = 5(4 + 4h + h^2) + 4 + 2h = 24 + 22h + 5h^2$, so
+  $$\frac{s(2 + h) - s(2)}{h} = \frac{22h + 5h^2}{h} = 22 + 5h \to 22$$
+  **Answer:** average $27$ m/sec on $[2, 3]$; instantaneous $22$ m/sec at $t = 2$ (and $22 + 5(1) = 27$ agrees with the average at $h = 1$).
+  (h) (A) is one secant slope (an estimate), (B) is the average rate over $[0, 2]$, (D) divides by $2$ instead of $h$. (C) is the limit of the difference quotient at $a = 2$:
+  $$\frac{(2 + h)^3 - 8}{h} = \frac{12h + 6h^2 + h^3}{h} = 12 + 6h + h^2 \to 12$$
+  **Answer:** (C), with value $12$.

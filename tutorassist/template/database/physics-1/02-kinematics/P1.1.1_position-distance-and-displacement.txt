@@ -1,0 +1,126 @@
+P1.1.1 — Position, Distance, and Displacement
+AP Physics 1 · Unit 2: Kinematics · no uploaded textbook (AP CED 1.1, 1.2)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.1.1, map: physics-1, unit: 2, title: Position Distance and Displacement, sources: none uploaded; CED 1.1; CED 1.2, standards: AP Physics 1 CED 1.1 Scalars and Vectors in One Dimension; AP Physics 1 CED 1.2 Displacement Velocity and Acceleration, prereqs: P1.0.1, next: P1.1.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In the **object model** we ignore an object's size, shape and inner parts and treat it as a single point. This lets us say *where* it is with one number.
+
+A **coordinate system** for motion along a line is a number line placed along that line: an **origin** (the zero point), a **positive direction** (the other way is negative) and a unit (meters). Choosing which way is positive is the **sign convention**.
+
+An object's **position** $x$ is its location on that line, measured from the origin, with a sign: $x = -3$ m means 3 m on the negative side.
+
+A **scalar** is a quantity with size only, such as mass, time or temperature. A **vector** is a quantity with both size and direction, drawn as an arrow whose length shows its size. The size of a vector is its **magnitude** (never negative). In one dimension a vector's direction is carried by its sign, its **component**: $-5$ m means "5 m in the negative direction."
+
+**Displacement** $\Delta x$ is the change in position, a vector. **Distance** $d$ is the total length of the path traveled, a scalar that is never negative.
+[/box]
+
+[box: Key idea]
+The Greek letter $\Delta$ (delta) means "final minus initial." Displacement compares only the ending point with the starting point:
+$$\Delta x = x - x_0$$
+where $x_0$ is the initial position and $x$ the final position. Its sign gives the direction of the net change; its magnitude is how far the object ends up from where it started.
+Distance instead adds up every piece of the trip. To find both:
+(1) Choose an origin and a positive direction, and sketch the number line.
+(2) Write every position the object reaches, with its sign — including each **turnaround point**, where it reverses direction.
+(3) Displacement: final position minus initial position.
+(4) Distance: split the trip at every turnaround, find the length of each leg (as a positive number), and add them.
+The magnitude of the displacement is never more than the distance; the two are equal only when the object never reverses.
+[/box]
+
+[box gold: The sign is a direction, not "less than nothing"]
+$\Delta x = -5$ m does not mean the object moved less than zero meters. It moved 5 m in the negative direction. Flip the sign convention and the same trip has $\Delta x = +5$ m — the motion is the same; only the label changed.
+[/box]
+
+[box gray: Connections]
+Builds on P1.0.1 Units, SI Prefixes, and Unit Conversion (every position and displacement carries a unit).
+Leads to P1.1.2 Velocity and Speed, where displacement and distance divided by time become velocity and speed, and to P1.1.7 Vector Components and Vector Addition, where displacement gets a direction in two dimensions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (displacement and distance on a number line).** A cat starts at $x = +2$ m, walks to $x = +7$ m, then turns and walks to $x = -3$ m. East is positive. Find the displacement of each leg and of the whole trip, and the total distance.
+
+[figure]
+numberline from -4 to 8
+closed point 2 [label: start]
+closed point -3 [red, label: end]
+point 7 [label: turn]
+vector (2, 0.8) to (7, 0.8) [label: leg 1]
+vector (7, 2.0) to (-3, 2.0) [red, label: leg 2]
+[/figure]
+
+- **Leg 1:** $\Delta x_1 = 7 - 2 = +5$ m (5 m east)
+- **Leg 2:** $\Delta x_2 = -3 - 7 = -10$ m (10 m west)
+- **Whole trip:** $\Delta x = x - x_0 = -3 - 2 = -5$ m, so the cat ends 5 m west of where it started.
+- **Distance:** $d = 5 + 10 = 15$ m
+- **Check:** the leg displacements add to the total, $+5 + (-10) = -5$ m ✓, and $|\Delta x| = 5$ m is less than $d = 15$ m because the cat turned around ✓.
+
+**Example B (a different sign convention).** Redo Example A with the origin in the same place but *west* as positive.
+- **New positions:** every sign flips: start $x_0 = -2$ m, turnaround $-7$ m, end $x = +3$ m.
+- **Displacement:** $\Delta x = 3 - (-2) = +5$ m — again 5 m west, since west is now positive.
+- **Distance:** $|-7 - (-2)| + |3 - (-7)| = 5 + 10 = 15$ m, unchanged.
+- **Check:** the physical answer, "5 m west, 15 m walked," is the same in both conventions ✓. Only the sign of a vector depends on the choice; a scalar like distance does not.
+
+**Example C (reading a position–time graph).** The graph shows a walker's position along a straight hallway. Find the displacement and the distance from $t = 0$ to $t = 10$ s.
+
+[graph]
+x: 0 to 11
+y: -6 to 10
+ystep: 2
+xlabel: Time t in s
+ylabel: Position x in m
+size: 1.8in
+y = 2x for 0 <= x <= 4
+y = 8 for 4 <= x <= 6
+y = 8 - 3(x - 6) for 6 <= x <= 10
+[/graph]
+
+- **Read the positions:** $x_0 = 0$ at $t = 0$; $x = 8$ m from $t = 4$ to $6$ s (standing still); $x = -4$ m at $t = 10$ s. The turnaround is at $x = 8$ m.
+- **Displacement:** $\Delta x = -4 - 0 = -4$ m
+- **Distance:** out $8$ m, then back from $8$ m to $-4$ m, which is $12$ m: $d = 8 + 12 = 20$ m.
+- **Check:** the walker passes the origin on the way back (the graph crosses $x = 0$ near $t = 8.7$ s) and keeps going 4 m past it, so ending at $-4$ m makes sense ✓; $|\Delta x| = 4 < d = 20$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Subtracting in the wrong order.** Displacement is *final minus initial*. Going from $x = 7$ m to $x = -3$ m is $-3 - 7 = -10$ m, not $+10$ m.
+- **Treating distance as the magnitude of displacement.** They match only when the object never reverses. Split the trip at every turnaround to get the distance.
+- **Reading the height of an $x$–$t$ graph as distance traveled.** The height is the *position* at that instant. Distance comes from how much the height changes, leg by leg.
+- **A negative distance.** Distance is a scalar and is never negative; a negative sign belongs only to a vector component.
+- **Forgetting to state the sign convention.** "$\Delta x = -5$ m" means nothing until you say which way is positive.
+[/box]
+
+Section 4. **Practice**
+
+State your sign convention. Give displacements with sign and direction and distances as positive numbers.
+(a) Sort each quantity into scalars and vectors: distance, displacement, time, mass, velocity, speed, acceleration, force.
+(b) A runner on a straight track starts at $x = -4$ m and finishes at $x = +9$ m without turning around. Find her displacement and the distance she ran.
+(c) A delivery robot on a straight corridor (east positive) starts at $x = 12$ m, rolls to $x = 30$ m, then rolls back to $x = 5$ m. Find its displacement and the distance it traveled.
+(d) Redo (c) with the origin at the robot's starting point and *west* as positive. Show that the physical answers do not change.
+(e) The graph shows a cart's position. Find (i) its displacement from $0$ to $8$ s, (ii) the distance it travels from $0$ to $8$ s, and (iii) the time at which it turns around.
+[graph]
+x: 0 to 9
+y: -4 to 8
+ystep: 2
+xlabel: Time t in s
+ylabel: Position x in m
+size: 1.6in
+y = 6 - 2x for 0 <= x <= 4
+y = -2 + 1.5(x - 4) for 4 <= x <= 8
+[/graph]
+(f) A ball leaves a hand $1.5$ m above the ground, rises straight up to $6.5$ m above the ground, and falls to the ground. With the origin at the ground and up as positive, find the ball's displacement and the distance it travels.
+(g) A runner completes exactly $3$ laps of a $400$ m track and stops at the starting line. Her coach says her displacement is $1200$ m. Do you agree? Justify your answer.
+(h) A jogger runs a distance $L$ due north, then turns and runs $L/2$ due south. (i) Write her distance and displacement in terms of $L$. (ii) If $L$ doubles, by what factor do the distance and the displacement change? Does the ratio of distance to displacement change?
+
+Answer Key
+
+4. (a) **Scalars:** distance, time, mass, speed. **Vectors:** displacement, velocity, acceleration, force.
+  (b) $\Delta x = 9 - (-4) = +13$ m; she never turns, so $d = 13$ m. **Answer:** $13$ m in the positive direction; $13$ m.
+  (c) $\Delta x = 5 - 12 = -7$ m. $d = (30 - 12) + (30 - 5) = 18 + 25 = 43$ m. **Answer:** $7$ m west; $43$ m.
+  (d) New positions: start $0$, turnaround $-18$ m, end $+7$ m. $\Delta x = 7 - 0 = +7$ m (west is positive, so $7$ m west). $d = 18 + 25 = 43$ m. **Answer:** the same $7$ m west and $43$ m.
+  (e) (i) $x_0 = 6$ m, $x(8\ \text{s}) = -2 + 1.5(4) = 4$ m, so $\Delta x = 4 - 6 = -2$ m. (ii) Out from $6$ m to $-2$ m is $8$ m; back from $-2$ m to $4$ m is $6$ m; $d = 14$ m. (iii) It turns around where the graph changes from falling to rising, at $t = 4$ s ($x = -2$ m). **Answer:** $-2$ m; $14$ m; $t = 4$ s.
+  (f) $\Delta y = 0 - 1.5 = -1.5$ m (1.5 m downward). $d = (6.5 - 1.5) + 6.5 = 5.0 + 6.5 = 11.5$ m. **Answer:** $-1.5$ m; $11.5$ m.
+  (g) **Claim:** no. **Evidence:** she starts and stops at the same point, so $x = x_0$. **Reasoning:** displacement is $\Delta x = x - x_0 = 0$; it depends only on the endpoints. The $1200$ m is her *distance*, which adds up the whole path. **Answer:** her displacement is $0$; her distance is $1200$ m.
+  (h) (i) $d = L + \tfrac12 L = \tfrac32 L$; $\Delta x = L - \tfrac12 L = \tfrac12 L$ north. (ii) Both are directly proportional to $L$, so both double. The ratio $d / |\Delta x| = \tfrac{3/2}{1/2} = 3$ does not change.

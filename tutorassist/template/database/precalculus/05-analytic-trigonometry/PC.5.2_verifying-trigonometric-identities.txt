@@ -1,0 +1,111 @@
+PC.5.2 — Verifying Trigonometric Identities
+Precalculus · Unit 5: Analytic Trigonometry · Larson-PWL §5.2 · Blitzer-PC §5.1 · Stewart-PC §7.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.5.2, map: precalculus, unit: 5, title: Verifying Trigonometric Identities, sources: Larson-PWL §5.2 (pp. 83–84); Blitzer-PC §5.1 (pp. 651–658); Stewart-PC §7.1 (pp. 555–558), standards: AP Precalculus 3.12 Equivalent Representations of Trigonometric Functions, prereqs: PC.5.1, next: PC.5.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **identity** is an equation true for every value of the variable for which both sides are defined; a **conditional equation** is true only for some values (PC.5.1). \\
+To **verify** (or **prove**) an identity is to show it is an identity by changing one side, step by step, into exactly the other side. Every step must itself be an identity — a fundamental identity or a rule of algebra. \\
+The **LHS** and **RHS** are the left-hand side and right-hand side of the equation. \\
+The **conjugate** of $1 - \sin x$ is $1 + \sin x$ (and of $\sec x + 1$ it is $\sec x - 1$): the same two terms with the sign between them changed. Their product is a difference of squares, $1 - \sin^2 x$, which a Pythagorean identity shortens to one term. \\
+A **counterexample** is one value of the variable at which both sides are defined but unequal.
+[/box]
+
+[box: Key idea]
+**Verifying is not solving.** To solve an equation you do the same thing to both sides. To verify an identity you may *not* do that, because it assumes the equation is already true (Blitzer). Squaring both sides of $\sin x = -\sin x$, which is false for most $x$, gives $\sin^2 x = \sin^2 x$, which is always true (Stewart). So work on **one side at a time**:
+(1) **Start with the more complicated side** and keep the other side in view as the goal.
+(2) **Use algebra**: factor, combine fractions over a common denominator, split a single-term quotient, expand a product.
+(3) **Look for fundamental identities**, especially Pythagorean patterns ($1 - \cos^2 x$, $\sec^2 x - 1$, $\csc^2 x - 1$). Note which functions the goal uses: sine and cosine pair up, as do secant with tangent and cosecant with cotangent (Larson).
+(4) **If stuck, rewrite everything in sines and cosines.**
+(5) **Multiply the numerator and denominator by a conjugate** when the other side has a factor like $1 + \cos x$ that you need, or to turn $1 - \sin x$ into $\cos^2 x$.
+(6) **Always try something.** A dead end often shows the way; start over from the other side if needed.
+You may also change *each* side separately into the same expression; since each step is reversible, the two sides are then equal (Stewart, Blitzer).
+**To show an equation is not an identity**, one counterexample is enough. Graphing both sides is a quick test: identical graphs are evidence (not proof) of an identity; different graphs prove it is not one.
+[/box]
+
+[graph]
+x: 0 to 2pi
+y: -1.6 to 1.6
+xstep: pi/2
+size: 2.1in
+ystep: 1
+y = sin(x) + cos(x)
+y = 1 [red, dashed]
+[/graph]
+
+The graphs of $y = \sin x + \cos x$ (navy) and $y = 1$ (red, dashed) meet only at $x = 0$, $\tfrac{\pi}{2}$ and $2\pi$ in this window, so $\sin x + \cos x = 1$ is a conditional equation, not an identity. A counterexample: at $x = \tfrac{\pi}{4}$ the left side is $\sqrt{2} \ne 1$.
+
+[box gold: One side, every step an identity]
+Write the chain $\text{LHS} = \cdots = \cdots = \text{RHS}$, one side only. Never cross-multiply, square or add to *both* sides of the identity you are trying to prove.
+[/box]
+
+[box gray: Connections]
+Builds on PC.5.1 Fundamental Trigonometric Identities (reciprocal, quotient, Pythagorean, cofunction, even/odd).
+Leads to PC.5.3 Solving Basic Trigonometric Equations, and to PC.5.4–PC.5.9, where verified identities rewrite equations and expressions into forms you can solve or graph.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (rewrite in sines and cosines).** Verify $\dfrac{\tan x + \cot x}{\sec x} = \csc x$.
+- **Start with the left side** — it has three functions; the goal has one.
+- **Sines and cosines:**
+  $$\frac{\tan x + \cot x}{\sec x} = \left(\frac{\sin x}{\cos x} + \frac{\cos x}{\sin x}\right) \cdot \cos x$$
+- **Combine over $\sin x \cos x$:** $\dfrac{\sin^2 x + \cos^2 x}{\sin x \cos x} \cdot \cos x = \dfrac{1}{\sin x \cos x} \cdot \cos x$ (Pythagorean identity).
+- **Cancel $\cos x$:** $\dfrac{1}{\sin x} = \csc x = \text{RHS}$ ✓
+- **Check** at $x = \tfrac{\pi}{3}$: $\dfrac{\sqrt{3} + \frac{\sqrt{3}}{3}}{2} = \dfrac{2\sqrt{3}}{3}$ and $\csc \tfrac{\pi}{3} = \dfrac{2}{\sqrt{3}} = \dfrac{2\sqrt{3}}{3}$ ✓
+
+**Example B (factor a difference of squares).** Verify $\sec^4 x - \tan^4 x = \sec^2 x + \tan^2 x$.
+- **Start with the left side** and see it as $A^2 - B^2$ with $A = \sec^2 x$, $B = \tan^2 x$:
+  $$\sec^4 x - \tan^4 x = (\sec^2 x - \tan^2 x)(\sec^2 x + \tan^2 x)$$
+- **Pythagorean identity:** $1 + \tan^2 x = \sec^2 x$ gives $\sec^2 x - \tan^2 x = 1$.
+- **Finish:** $1 \cdot (\sec^2 x + \tan^2 x) = \sec^2 x + \tan^2 x = \text{RHS}$ ✓
+- **Check** at $x = \tfrac{\pi}{4}$: $\sec^4 - \tan^4 = 4 - 1 = 3$ and $\sec^2 + \tan^2 = 2 + 1 = 3$ ✓
+
+**Example C (combine fractions).** Verify $\dfrac{\sin x}{1 - \cos x} + \dfrac{\sin x}{1 + \cos x} = 2\csc x$.
+- **Common denominator** $(1 - \cos x)(1 + \cos x) = 1 - \cos^2 x$:
+  $$\frac{\sin x\,(1 + \cos x) + \sin x\,(1 - \cos x)}{1 - \cos^2 x} = \frac{2\sin x}{1 - \cos^2 x}$$
+- **Pythagorean identity:** $1 - \cos^2 x = \sin^2 x$, so this is $\dfrac{2\sin x}{\sin^2 x} = \dfrac{2}{\sin x} = 2\csc x = \text{RHS}$ ✓
+- **Check** at $x = \tfrac{\pi}{2}$: $\tfrac{1}{1} + \tfrac{1}{1} = 2$ and $2\csc \tfrac{\pi}{2} = 2$ ✓
+
+**Example D (multiply by a conjugate).** Verify $\dfrac{\sec x - 1}{\tan x} = \dfrac{\tan x}{\sec x + 1}$.
+- **Plan:** neither side is more complicated, but the RHS has $\sec x + 1$ in its denominator — so multiply the LHS by $\dfrac{\sec x + 1}{\sec x + 1}$.
+- **Multiply:**
+  $$\frac{\sec x - 1}{\tan x} \cdot \frac{\sec x + 1}{\sec x + 1} = \frac{\sec^2 x - 1}{\tan x\,(\sec x + 1)}$$
+- **Pythagorean identity:** $\sec^2 x - 1 = \tan^2 x$, so this is $\dfrac{\tan^2 x}{\tan x\,(\sec x + 1)} = \dfrac{\tan x}{\sec x + 1} = \text{RHS}$ ✓
+- **Check** at $x = \tfrac{\pi}{3}$: $\dfrac{2 - 1}{\sqrt{3}} = \dfrac{\sqrt{3}}{3}$ and $\dfrac{\sqrt{3}}{2 + 1} = \dfrac{\sqrt{3}}{3}$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Working both sides like an equation.** Cross-multiplying $\dfrac{\sec x - 1}{\tan x} = \dfrac{\tan x}{\sec x + 1}$ to get $\sec^2 x - 1 = \tan^2 x$ assumes what you are proving. Transform one side (Example D).
+- **"Checking" one value and calling it proof.** A value or a graph that agrees is only evidence; a value that disagrees is a complete disproof.
+- **Distributing a square wrongly.** $(\sin x + \cos x)^2$ is $\sin^2 x + 2\sin x \cos x + \cos^2 x$, not $\sin^2 x + \cos^2 x$.
+- **Cancelling terms.** In $\dfrac{\sin x + \sin x \cos x}{\sin x}$ factor first: $\dfrac{\sin x\,(1 + \cos x)}{\sin x} = 1 + \cos x$.
+- **Losing the goal.** Keep looking at the other side: if it has only $\sec x$ and $\tan x$, a Pythagorean form in $\sec$ and $\tan$ is the likely tool.
+[/box]
+
+Section 4. **Practice**
+
+Verify each identity in (a)–(g) by transforming one side.
+(a) $\cot x\,(\sec x - \cos x) = \sin x$
+(b) $\dfrac{\cot^2 x}{\csc x} = \csc x - \sin x$
+(c) $\tan^2 x - \sin^2 x = \tan^2 x \sin^2 x$
+(d) $\cos^4 x - \sin^4 x = 1 - 2\sin^2 x$
+(e) $\dfrac{1 + \sec x}{\sin x + \tan x} = \csc x$
+(f) $\dfrac{\cos x}{\sec x - 1} + \dfrac{\cos x}{\sec x + 1} = 2\cot^2 x$
+(g) $\dfrac{\cot x}{\csc x - 1} = \dfrac{\csc x + 1}{\cot x}$
+(h) A classmate claims $(1 + \tan x)^2 = \sec^2 x$ is an identity. Show that it is not, then use a Pythagorean identity to find what $(1 + \tan x)^2$ really equals.
+
+Answer Key
+
+4. (a) LHS $= \dfrac{\cos x}{\sin x} \cdot \dfrac{1}{\cos x} - \dfrac{\cos x}{\sin x} \cdot \cos x = \dfrac{1}{\sin x} - \dfrac{\cos^2 x}{\sin x} = \dfrac{1 - \cos^2 x}{\sin x} = \dfrac{\sin^2 x}{\sin x} = \sin x =$ RHS ✓
+  (b) RHS $= \dfrac{1}{\sin x} - \sin x = \dfrac{1 - \sin^2 x}{\sin x} = \dfrac{\cos^2 x}{\sin x}$. LHS $= \dfrac{\cos^2 x}{\sin^2 x} \cdot \sin x = \dfrac{\cos^2 x}{\sin x}$. Both sides equal $\dfrac{\cos^2 x}{\sin x}$, so the equation is an identity ✓ (Or start from the LHS: $\dfrac{\csc^2 x - 1}{\csc x} = \csc x - \dfrac{1}{\csc x} = \csc x - \sin x$.)
+  (c) LHS $= \dfrac{\sin^2 x}{\cos^2 x} - \sin^2 x = \sin^2 x\left(\dfrac{1}{\cos^2 x} - 1\right) = \sin^2 x\,(\sec^2 x - 1) = \sin^2 x \tan^2 x =$ RHS ✓
+  (d) LHS $= (\cos^2 x - \sin^2 x)(\cos^2 x + \sin^2 x) = \cos^2 x - \sin^2 x = (1 - \sin^2 x) - \sin^2 x = 1 - 2\sin^2 x =$ RHS ✓
+  (e) Sines and cosines: numerator $1 + \dfrac{1}{\cos x} = \dfrac{\cos x + 1}{\cos x}$; denominator $\sin x + \dfrac{\sin x}{\cos x} = \dfrac{\sin x\,(\cos x + 1)}{\cos x}$. Dividing,
+  $$\frac{\cos x + 1}{\cos x} \cdot \frac{\cos x}{\sin x\,(\cos x + 1)} = \frac{1}{\sin x} = \csc x = \text{RHS} \checkmark$$
+  (f) Common denominator $\sec^2 x - 1 = \tan^2 x$; numerator $\cos x\,[(\sec x + 1) + (\sec x - 1)] = 2\cos x \sec x = 2$. So LHS $= \dfrac{2}{\tan^2 x} = 2\cot^2 x =$ RHS ✓
+  (g) Multiply the LHS by $\dfrac{\csc x + 1}{\csc x + 1}$: $\dfrac{\cot x\,(\csc x + 1)}{\csc^2 x - 1} = \dfrac{\cot x\,(\csc x + 1)}{\cot^2 x} = \dfrac{\csc x + 1}{\cot x} =$ RHS ✓ (using $1 + \cot^2 x = \csc^2 x$)
+  (h) Counterexample: at $x = \tfrac{\pi}{4}$, $(1 + \tan x)^2 = (1 + 1)^2 = 4$ but $\sec^2 \tfrac{\pi}{4} = (\sqrt{2})^2 = 2$, and $4 \ne 2$. Expanding, $(1 + \tan x)^2 = 1 + 2\tan x + \tan^2 x$, and $1 + \tan^2 x = \sec^2 x$. **Answer:** not an identity; $(1 + \tan x)^2 = \sec^2 x + 2\tan x$.

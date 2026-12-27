@@ -1,0 +1,139 @@
+PA.12.2 — Area of Parallelograms and Triangles
+Pre-Algebra · Unit 12: Perimeter, Circumference, and Area · no linked textbook section · Jacobs-Geo Ch. 9 L. 3–4 · Holt-A1 Connecting Algebra to Geometry (p. 23)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.12.2, map: pre-algebra, unit: 12, title: Area of Parallelograms and Triangles, sources: none linked on the map; Jacobs-Geo Ch. 9 L. 3 (pp. 351–353) altitude and Theorems 38–39; Jacobs-Geo Ch. 9 L. 4 (p. 359) altitude of a parallelogram and Theorem 40; Holt-A1 Connecting Algebra to Geometry (p. 23) A = ½bh, standards: TEKS 6.8B; TEKS 6.8D; CCSS 6.G.A.1, prereqs: PA.12.1; PA.3.6, next: PA.12.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **parallelogram** is a quadrilateral whose opposite sides are parallel; a rectangle is the special parallelogram with right angles. Any side of a parallelogram or triangle may be chosen as its **base** $b$. The **height** $h$ (Jacobs-Geo says **altitude**) that goes with that base is the *perpendicular* distance from the base to the opposite side (parallelogram) or to the opposite vertex (triangle): it meets the base line at a right angle. A base and the height drawn to it are called **corresponding**. In a **right triangle** the two sides that form the right angle are the **legs**; each leg is a height for the other.
+[/box]
+
+[box: Key idea]
+Both formulas come from the rectangle. **Parallelogram:** cut off the right triangle at one end along a height and slide it to the other end; the pieces form a rectangle with the same base and the same height, so the areas match: $A = bh$.
+[figure]
+size: small
+polygon A(0,0) B(7,0) C(9,4) D(2,4)
+point H foot D A B [hidden]
+segment D H [dashed]
+right angle DHA
+side AB $b$
+side DH $h$ [flip]
+labels: off
+[/figure]
+
+[figure]
+size: small
+polygon A(0,0) B(8,0) E(11,5) C(3,5)
+segment B C [dashed]
+point K foot C A B [hidden]
+segment C K [dashed]
+right angle CKA
+side AB $b$
+side CK $h$ [flip]
+labels: off
+[/figure]
+**Triangle:** a second copy of any triangle, turned around, fits against the first to make a parallelogram with the same base and height. The triangle is half of it: $A = \tfrac{1}{2}bh$. Jacobs-Geo states these as theorems:
+*Theorem 38. The area of a right triangle is half the product of its legs.*
+*Theorem 39. The area of a triangle is half the product of any base and corresponding altitude.*
+*Theorem 40. The area of a parallelogram is the product of any base and corresponding altitude.*
+$$A_{\text{parallelogram}} = bh \qquad\qquad A_{\text{triangle}} = \tfrac{1}{2}bh$$
+To use them:
+(1) Choose a base — any side.
+(2) Find the height that corresponds to it: the segment marked with a right angle, perpendicular to that base. In an obtuse triangle or a leaning parallelogram it may fall *outside* the figure, on the extended base line.
+(3) Multiply $b \cdot h$; for a triangle, take half.
+(4) Report square units; a missing base or height comes from solving $bh = A$ or $\tfrac{1}{2}bh = A$.
+[/box]
+
+[box gold: The height is never a slanted side]
+A slanted side is longer than the height, so using it gives too big an area. Only a segment that meets the base at a right angle is a height. If the figure leans so far that the height lands outside it, extend the base with a dashed line; the height is still the perpendicular distance.
+[/box]
+
+[box gray: Connections]
+Builds on PA.12.1 Perimeter and Area of Rectangles (the rectangle every formula is cut from) and PA.3.6 Multiplying Fractions and Mixed Numbers (the half, and fractional sides). Leads to PA.12.3 Area of Trapezoids and Composite Figures, where a trapezoid is split into two triangles, and to PA.13.1 Volume of Prisms, where a triangle is the base of a triangular prism.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (parallelogram with a slanted side shown).** Find the area of the parallelogram.
+[figure]
+size: small
+polygon A(0,0) B(9,0) C(12,4) D(3,4)
+point H foot D A B [hidden]
+segment D H [dashed]
+right angle DHA
+side AB 9 cm
+side DA 5 cm
+side DH 4 cm [flip]
+labels: off
+[/figure]
+- **Identify base and height:** base $b = 9$ cm; the dashed segment with the right-angle mark is the height, $h = 4$ cm. The 5 cm side is slanted, so it is *not* the height.
+- **Multiply:** $A = bh = 9 \cdot 4 = 36$ cm².
+- **Check:** slide the cut-off triangle to the right end: the rectangle is 9 cm by 4 cm, and $9 \cdot 4 = 36$ ✓.
+
+**Example B (right triangle).** A right triangle has legs of 8 in and 15 in and a hypotenuse of 17 in. Find its area.
+- **Legs are base and height:** the legs meet at the right angle, so $b = 8$ and $h = 15$ (Theorem 38). The hypotenuse is not used.
+- **Half the product:** $A = \tfrac{1}{2}(8)(15) = \tfrac{1}{2}(120) = 60$ in².
+- **Check:** two such triangles make an 8 in by 15 in rectangle, area 120 in²; half is 60 ✓.
+
+**Example C (height outside the triangle).** Find the area of the triangle.
+[figure]
+size: small
+triangle A(0,0) B(6,0) C(9,4)
+point K foot C A B [hidden]
+segment B K [dashed]
+segment C K [dashed]
+right angle CKB
+side AB 6 ft
+side CK 4 ft [flip]
+labels: off
+[/figure]
+- **Identify base and height:** base $AB = 6$ ft. The height from the top vertex lands outside the triangle, on the extended base line, and is 4 ft; the slanted sides are not needed.
+- **Half the product:** $A = \tfrac{1}{2}(6)(4) = 12$ ft².
+- **Check:** the triangle with this base and height is half of a 6 ft by 4 ft parallelogram of area 24 ft²; half is 12 ✓.
+
+**Example D (a missing height).** A triangle has an area of 27 cm² and a base of 12 cm. Find the corresponding height.
+- **Write the formula as an equation:** $\tfrac{1}{2}(12)h = 27$.
+- **Simplify and solve:** $6h = 27$, so $h = 27 \div 6 = 4.5$ cm.
+- **Check:** $\tfrac{1}{2}(12)(4.5) = 6(4.5) = 27$ cm² ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using a slanted side as the height.** In Example A, $9 \cdot 5 = 45$ is wrong; the perpendicular 4 cm gives $9 \cdot 4 = 36$ cm².
+- **Forgetting the half for a triangle (or halving a parallelogram).** Triangles get $\tfrac{1}{2}bh$; parallelograms get $bh$. Picture two copies of the triangle filling a parallelogram.
+- **Pairing a base with the wrong height.** Each base has its own height, perpendicular to it; use the one drawn to the base you chose.
+- **Ignoring a height that falls outside.** An obtuse triangle's height may land on the extended base. It still counts.
+[/box]
+
+Section 4. **Practice**
+
+Find each area, or the missing measurement, with the correct unit.
+(a) A parallelogram has a base of 14 cm and a corresponding height of 6 cm.
+(b) A parallelogram has a base of 12 m, a slanted side of 7 m, and a height of 5 m drawn to the 12 m base. Find its area.
+(c) Find the area of the triangle.
+[figure]
+size: small
+triangle A(0,0) B(8,0) C(11,6)
+point K foot C A B [hidden]
+segment B K [dashed]
+segment C K [dashed]
+right angle CKB
+side AB 8 ft
+side CK 6 ft [flip]
+labels: off
+[/figure]
+(d) A right triangle has legs of 7.5 cm and 4 cm and a hypotenuse of 8.5 cm. Find its area.
+(e) A triangle has a base of $4\tfrac{1}{2}$ ft and a corresponding height of $2\tfrac{2}{3}$ ft. Find its area.
+(f) A parallelogram has an area of 91 m² and a base of 13 m. Find the corresponding height.
+(g) A triangular garden plot has a base of 15 m and a corresponding height of 8 m. One bag of grass seed covers 10 m². How many bags seed the whole plot?
+
+Answer Key
+
+4. (a) $A = bh = 14 \cdot 6 = 84$ cm².
+  (b) Base 12 m, height 5 m (the 7 m side is slanted and is not used): $A = 12 \cdot 5 = 60$ m².
+  (c) Base 8 ft, height 6 ft (it falls outside the triangle): $A = \tfrac{1}{2}(8)(6) = 24$ ft².
+  (d) The legs are the base and height: $A = \tfrac{1}{2}(7.5)(4) = 15$ cm². The hypotenuse is not used.
+  (e) $A = \tfrac{1}{2} \cdot \tfrac{9}{2} \cdot \tfrac{8}{3} = \tfrac{72}{12} = 6$ ft².
+  (f) $13h = 91$, so $h = 91 \div 13 = 7$ m. Check: $13 \cdot 7 = 91$ ✓.
+  (g) $A = \tfrac{1}{2}(15)(8) = 60$ m², and $60 \div 10 = 6$. **Answer:** 6 bags.

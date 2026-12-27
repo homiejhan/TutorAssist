@@ -1,0 +1,139 @@
+P1.8.1 — Density and the Ideal Fluid
+AP Physics 1 · Unit 9: Fluids · no textbook uploaded (College Board CED 8.1)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.8.1, map: physics-1, unit: 9, title: Density and the Ideal Fluid, sources: none uploaded; CED 8.1, standards: CED 8.1, prereqs: P1.0.1; PA.13.1, next: P1.8.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **fluid** is a substance that can flow: any liquid or gas. Its molecules are not locked in place the way a solid's are, so they slide past one another and the fluid takes the shape of its container.
+**Density** $\rho$ (the Greek letter *rho*) is mass per unit volume, $\rho = m/V$. Its SI unit is kg/m³; lab work often uses g/cm³ (and $1$ mL $= 1$ cm³).
+A substance is **uniform** if every piece of it has the same density. Density is a property of the *material*, not of the size of the sample.
+A fluid is **incompressible** if squeezing it does not change its density: a given mass always takes up the same volume.
+**Viscosity** is a fluid's internal friction — its resistance to layers sliding past each other. Honey has high viscosity; water has low viscosity.
+An **ideal fluid** is a model of a fluid that is **incompressible** and has **no viscosity**.
+[/box]
+
+[box: Key idea]
+Density compares how much matter is packed into a space. A steel bolt and a pine block of the same size have very different masses because their densities differ:
+$$\rho = \frac{m}{V} \qquad m = \rho V \qquad V = \frac{m}{\rho}$$
+(1) Find the volume from the shape when you need it: a rectangular box has $V = \ell w h$, a cylinder $V = \pi r^2 h$.
+(2) Put mass and volume in matching units — kg with m³, or g with cm³ — then divide.
+(3) Convert with $1 \text{ g/cm}^3 = 1000 \text{ kg/m}^3$, since $\dfrac{1 \text{ g}}{1 \text{ cm}^3} \cdot \dfrac{1 \text{ kg}}{1000 \text{ g}} \cdot \left(\dfrac{100 \text{ cm}}{1 \text{ m}}\right)^3 = 1000 \text{ kg/m}^3$; and $1 \text{ L} = 1000 \text{ cm}^3 = 10^{-3} \text{ m}^3$.
+
+On a graph of mass against volume for one material, the points lie on a line through the origin whose **slope is the density**.
+
+**Why the ideal-fluid model is used.** Real liquids are very nearly incompressible (an extra atmosphere of pressure squeezes water by only about $0.005\%$), and many flow with little internal friction. Treating a fluid as ideal means:
+(1) **incompressible** — $\rho$ is one constant everywhere in the fluid, so the same $\rho$ goes into the pressure, buoyancy and flow equations, and the volume flowing into a pipe each second equals the volume flowing out;
+(2) **no viscosity** — no mechanical energy is lost to internal friction, so energy conservation applies to the moving fluid.
+
+Gases are easily compressed and thick liquids are viscous, so the model fits them poorly.
+[/box]
+
+## Some densities (near room temperature)
+
+| Material | $\rho$ (kg/m³) | Material | $\rho$ (kg/m³) |
+|:---|---:|:---|---:|
+| Air (sea level) | $1.2$ | Aluminum | $2700$ |
+| Fresh water | $1000$ | Iron | $7900$ |
+| Seawater | $1025$ | Mercury | $13{,}600$ |
+| Ice | $917$ | Gold | $19{,}300$ |
+
+[box gray: Connections]
+Builds on P1.0.1 Units, SI Prefixes, and Unit Conversion (converting cm³ to m³) and PA.13.1 Volume of Prisms ($V = Bh$).
+Leads to P1.8.2 Pressure and Pressure with Depth ($P = P_0 + \rho g h$), P1.8.3 Buoyancy and Archimedes' Principle ($F_b = \rho V g$) and the flow equations of P1.8.4 and P1.8.5, all of which assume an ideal fluid.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (density from mass and dimensions).** A metal block measures $10.0$ cm by $4.0$ cm by $5.0$ cm and has a mass of $0.54$ kg. Find its density in g/cm³ and kg/m³, and identify the metal from the table.
+
+[solid]
+size: small
+box length 10 width 4 height 5
+label length 10.0 cm
+label width 4.0 cm
+label height 5.0 cm
+[/solid]
+
+- **Volume:** $V = (10.0)(4.0)(5.0) = 200$ cm³.
+- **Density in g/cm³:** $m = 540$ g, so $\rho = 540/200 = 2.7$ g/cm³.
+- **In SI units:** $2.7 \times 1000 = 2700$ kg/m³ — aluminum.
+- **Check:** in SI throughout, $V = 200 \times 10^{-6} = 2.0 \times 10^{-4}$ m³ and $\rho = 0.54/(2.0 \times 10^{-4}) = 2700$ kg/m³ ✓.
+
+**Example B (mass from density).** A rectangular tank $2.0$ m long, $1.5$ m wide and $0.80$ m deep is filled with fresh water. Find the mass and weight of the water.
+- **Volume:** $V = (2.0)(1.5)(0.80) = 2.4$ m³.
+- **Mass:** $m = \rho V = (1000)(2.4) = 2400$ kg.
+- **Weight:** $F_g = mg = (2400)(9.8) = 2.35 \times 10^4$ N, more than twice the weight of a small car.
+- **Check:** units: (kg/m³)(m³) = kg ✓; $V = m/\rho = 2400/1000 = 2.4$ m³ ✓.
+
+**Example C (density as the slope of a graph).** A student measures the mass of different volumes of a liquid and graphs them.
+
+[graph]
+x: 0 to 200
+y: 0 to 180
+xstep: 25
+ystep: 20
+size: medium
+xlabel: $V$ in cm³
+ylabel: $m$ in g
+points (50, 40) (100, 80) (150, 120) (200, 160)
+y = 0.8x [label: liquid]
+[/graph]
+
+- **Slope:** from the origin to $(200, 160)$, slope $= 160 \text{ g}/200 \text{ cm}^3 = 0.80$ g/cm³.
+- **Meaning:** the slope of $m$ against $V$ is $m/V$, the density: $\rho = 0.80$ g/cm³ $= 800$ kg/m³ (close to ethanol, $789$ kg/m³).
+- **Check:** a second point, $(50, 40)$: $40/50 = 0.80$ ✓. The line passes through the origin, as it must: zero volume has zero mass.
+
+**Example D (when does the ideal model fit?).** Decide whether each fluid can be treated as ideal: **(i)** water flowing through a garden hose; **(ii)** honey poured onto toast; **(iii)** air being squeezed in a bicycle pump.
+- **(i) Yes.** Water is nearly incompressible and has low viscosity.
+- **(ii) No.** Honey is incompressible but very viscous: internal friction controls how it flows.
+- **(iii) No.** Pushing the pump handle crowds the same mass of air into less volume, so its density rises — it is compressible.
+- **Check:** each answer tests both conditions of the definition (incompressible *and* no viscosity) ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Mixing units.** Dividing grams by cubic meters (or kg by cm³) gives a number off by a factor of $1000$ or $10^6$. Match the units first.
+- **Converting cm³ to m³ by dividing by 100.** A meter is $100$ cm, so a cubic meter is $100^3 = 10^6$ cm³: $1$ cm³ $= 10^{-6}$ m³.
+- **"Bigger objects are denser."** Density is a property of the material. A whole log and a chip of the same wood have the same density; the log just has more mass *and* more volume.
+- **Calling any liquid ideal.** "Ideal" needs both conditions: incompressible and no viscosity. Syrup, oil and honey fail the second; gases fail the first.
+[/box]
+
+Section 4. **Practice**
+
+Use the density table above where needed; $g = 9.8$ m/s².
+(a) A gold-colored cube is $2.0$ cm on each side and has a mass of $154$ g. Find its density in g/cm³ and in kg/m³. Could it be solid gold?
+(b) Convert $0.92$ g/cm³ (vegetable oil) to kg/m³, and $1.2$ kg/m³ (air) to g/cm³.
+(c) A classroom is $10$ m long, $8.0$ m wide and $3.0$ m high. Find the mass of the air in it.
+(d) Find the volume of $5.0$ kg of mercury, in m³ and in liters.
+(e) The graph shows mass against volume for two liquids. Find the density of each in kg/m³. How many times denser is $Q$ than $P$?
+
+[graph]
+x: 0 to 200
+y: 0 to 270
+xstep: 25
+ystep: 30
+size: medium
+xlabel: $V$ in cm³
+ylabel: $m$ in g
+points (50, 45) (100, 90) (150, 135) (200, 180)
+points (50, 60) (100, 120) (150, 180) (200, 240)
+y = 0.9x [label: $P$]
+y = 1.2x [red, label: $Q$]
+[/graph]
+
+(f) A solid cylinder of uniform plastic is replaced by one made of the same plastic with **twice the radius** and the same height. By what factor does its mass change? Its density?
+(g) A sealed syringe holds $60$ cm³ of air with a mass of $0.072$ g. The plunger is pushed in until the air fills $20$ cm³. Find the density of the air before and after, in kg/m³. What does the result say about modeling air in the syringe as an ideal fluid?
+(h) An engineer models the water in a city's pipes as an ideal fluid. Justify why this model is reasonable for water, and name one fluid situation where the model would fail, explaining which condition it breaks.
+
+Answer Key
+
+4. (a) $V = (2.0)^3 = 8.0$ cm³; $\rho = 154/8.0 = 19.25$ g/cm³ $\approx 19.3$ g/cm³ $= 19{,}300$ kg/m³ (to $3$ s.f.). **Answer:** that matches gold's $19{,}300$ kg/m³, so it could be solid gold.
+  (b) $0.92 \times 1000 = 920$ kg/m³; $1.2/1000 = 0.0012$ g/cm³ $= 1.2 \times 10^{-3}$ g/cm³.
+  (c) $V = (10)(8.0)(3.0) = 240$ m³; $m = \rho V = (1.2)(240) = 288$ kg $\approx 290$ kg — about the mass of four adults.
+  (d) $V = m/\rho = 5.0/13{,}600 = 3.68 \times 10^{-4}$ m³; in liters, $3.68 \times 10^{-4} \times 1000 = 0.368$ L $\approx 0.37$ L.
+  (e) Slope of $P$: $180 \text{ g}/200 \text{ cm}^3 = 0.90$ g/cm³ $= 900$ kg/m³. Slope of $Q$: $240/200 = 1.2$ g/cm³ $= 1200$ kg/m³. **Answer:** $Q$ is $1200/900 = 1.33$ times as dense as $P$.
+  (f) $V = \pi r^2 h$, so doubling $r$ multiplies $V$ by $4$; with the same density, $m = \rho V$ also becomes **4 times** larger. The density is **unchanged** — same material.
+  (g) Before: $\rho = 0.072 \text{ g}/60 \text{ cm}^3 = 0.0012$ g/cm³ $= 1.2$ kg/m³. After: $0.072/20 = 0.0036$ g/cm³ $= 3.6$ kg/m³. The same mass now has three times the density, so the air is compressible and does not fit the ideal (incompressible) model.
+  (h) **Claim:** water in pipes is well modeled as ideal. **Evidence and reasoning:** water is very nearly incompressible — an extra atmosphere of pressure changes its volume by only about $0.005\%$, so its density is effectively constant — and its viscosity is low, so little energy is lost to internal friction. **Where it fails (any one):** honey or motor oil flowing through a tube (high viscosity breaks the no-viscosity condition), or air being compressed in a pump or tire (its density changes, breaking incompressibility).

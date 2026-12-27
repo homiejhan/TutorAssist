@@ -1,0 +1,150 @@
+P1.3.2 — Work
+AP Physics 1 · Unit 4: Work, Energy, and Power · no uploaded textbook (AP CED 3.2)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.3.2, map: physics-1, unit: 4, title: Work, sources: none uploaded; CED 3.2, standards: AP Physics 1 CED 3.2 Work, prereqs: P1.3.1; P1.1.7; P1.0.3, next: P1.3.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+- The **displacement** $\vec d$ of an object is the straight-line change in its position; its size is $d$.
+- **Work** $W$ is energy moved into or out of a system by a force that acts while the object it pushes on moves through a displacement. Work is a scalar.
+- The **angle $\theta$** in the work formula is the angle between the force vector and the displacement vector, placed tail to tail.
+- The **parallel component** $F_\parallel = F\cos\theta$ is the part of the force that points along the displacement (a vector component, P1.1.7).
+- Work is measured in **joules**: $1\ \text{J} = 1\ \text{N}\cdot\text{m}$, the same joule as kinetic energy.
+- **Positive work** adds energy to the system; **negative work** takes energy out; **zero work** moves no energy.
+- A **force–displacement graph** plots a force's parallel component $F$ (vertical) against position $x$ (horizontal).
+[/box]
+
+[box: Key idea]
+A force moves energy only when the object it acts on moves, and only the part of the force along the motion counts. Pushing on a wall that does not move, or holding a box still, does no work however tiring it is. For a constant force:
+$$W = F_\parallel d = F d \cos\theta$$
+To find the work done by a force:
+(1) Draw the object, its displacement $\vec d$, and a free-body diagram of the forces on it.
+(2) For the force you want, find $\theta$, the angle between that force and $\vec d$.
+(3) Compute $W = F d\cos\theta$. The sign comes out by itself: $0^\circ \le \theta < 90^\circ$ gives $W > 0$, $\theta = 90^\circ$ gives $W = 0$, and $90^\circ < \theta \le 180^\circ$ gives $W < 0$.
+(4) If the force changes with position, the work is the **area between the $F$–$x$ graph and the $x$-axis**. Area above the axis counts as positive work; area below it counts as negative.
+[/box]
+
+[box gold: Perpendicular forces do no work]
+If a force is perpendicular to the motion, $\cos 90^\circ = 0$ and $W = 0$. The normal force on a level floor, gravity on a box carried across a room, and the inward force on an object moving in a circle all do zero work.
+[/box]
+
+[box gray: Connections]
+Builds on P1.3.1 Translational Kinetic Energy, P1.1.7 Vector Components and Vector Addition ($F\cos\theta$ is a component) and P1.0.3 Graphs, Slope, Area, and Linearizing Data (work as an area). \\
+Leads to P1.3.3 The Work–Energy Theorem (net work changes $K$), P1.3.4 Potential Energy (work by gravity and springs), P1.3.7 Power and P1.6.2 Torque and Work.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a force at an angle).** A student pulls a sled $12$ m across level snow with a rope that makes $30^\circ$ with the ground. The tension in the rope is $40$ N. How much work does the tension do on the sled?
+
+[diagram]
+size: medium
+ground from (-0.5, 0) to (5.5, 0)
+block A [width 1.4 height 0.7] at (1.2, 0) [label: sled]
+force on A dir 30 length 2.4 label $T = 40$ N [components: $T\cos\theta$ | $T\sin\theta$, angle: $30^\circ$]
+vector (0.5, -0.55) to (4.5, -0.55) [label: $d = 12$ m]
+[/diagram]
+
+- **Angle between $\vec T$ and $\vec d$:** the sled moves horizontally, so $\theta = 30^\circ$.
+- **Work:**
+  $$W_T = T d\cos\theta = (40\ \text{N})(12\ \text{m})\cos 30^\circ = 415.7\ \text{J}$$
+- **Answer:** $W_T \approx 416$ J
+- **Check:** only $T_\parallel = 40\cos 30^\circ = 34.6$ N pulls along the motion, and $34.6 \times 12 = 416$ J ✓. The upward part $T\sin 30^\circ = 20$ N is perpendicular to $\vec d$ and does no work.
+
+**Example B (positive, negative and zero work).** A worker pushes a $20$ kg crate $5.0$ m across a floor at constant speed with a horizontal force of $60$ N. Kinetic friction on the crate is $60$ N. Find the work done on the crate by each force.
+
+[diagram]
+fbd: on
+size: small
+ground
+block A on ground at x = 0
+force on A right length 0.5 label $F_P = 60$ N
+force on A left length 0.5 label $f_k = 60$ N
+force on A up length 1.6 label $F_N$
+force on A down length 1.6 label $F_g = mg$
+[/diagram]
+
+- **Push** ($\theta = 0^\circ$): $W_P = (60)(5.0)\cos 0^\circ = +300$ J
+- **Friction** ($\theta = 180^\circ$, it points opposite the motion): $W_f = (60)(5.0)\cos 180^\circ = -300$ J
+- **Normal force and gravity** ($\theta = 90^\circ$): $W_N = 0$ and $W_g = 0$, even though each is $mg = (20)(9.8) = 196$ N.
+- **Check:** the four works add to $0$, and the crate's speed (so its $K$) did not change ✓. P1.3.3 shows this is no accident.
+
+**Example C (gravity on an incline).** A $2.0$ kg block slides $3.0$ m down a ramp tilted at $25^\circ$. How much work does gravity do on the block?
+
+[diagram]
+size: 2.6in
+incline angle 25 base 5
+block A on incline at 0.6 [label: $m$]
+force on A down length 1.4 label $mg$
+force on A normal to incline length 1.2 label $F_N$ [from surface]
+velocity on A along incline down length 1.6 label $\vec d$ [from edge]
+[/diagram]
+
+- **Angle between $\vec F_g$ and $\vec d$:** gravity points straight down; $\vec d$ points down the slope, $25^\circ$ below horizontal. The angle between them is $90^\circ - 25^\circ = 65^\circ$, not $25^\circ$.
+- **Work:**
+  $$W_g = mgd\cos 65^\circ = (2.0)(9.8)(3.0)\cos 65^\circ = 24.85\ \text{J}$$
+- **Answer:** $W_g \approx 24.8$ J (positive: gravity points partly along the motion). The normal force is perpendicular to the ramp, so $W_N = 0$.
+- **Check:** the block drops $h = 3.0\sin 25^\circ = 1.27$ m, and $mgh = (2.0)(9.8)(1.27) = 24.8$ J ✓. Gravity's work depends only on the drop in height.
+
+**Example D (area under a force–displacement graph).** A machine pushes a cart along a track with a force that changes with position as shown. Find the work done from $x = 0$ to $x = 6$ m.
+
+[graph]
+x: 0 to 6.5
+y: 0 to 10
+size: 2.4in
+xlabel: x in m
+ylabel: F in N
+polygon (0, 0) (2, 8) (5, 8) (6, 0) [green]
+y = 4x for 0 <= x <= 2 [navy]
+y = 8 for 2 <= x <= 5 [navy]
+y = 8 - 8(x - 5) for 5 <= x <= 6 [navy]
+[/graph]
+
+- **Split the area:** triangle $0$–$2$ m: $\tfrac{1}{2}(2)(8) = 8$ J; rectangle $2$–$5$ m: $(3)(8) = 24$ J; triangle $5$–$6$ m: $\tfrac{1}{2}(1)(8) = 4$ J.
+- **Answer:** $W = 8 + 24 + 4 = 36$ J
+- **Check:** the shape is a trapezoid with parallel sides $6$ m and $3$ m and height $8$ N: $\tfrac{1}{2}(6 + 3)(8) = 36$ J ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the wrong angle.** $\theta$ is between the force and the displacement. On a ramp tilted at $25^\circ$, gravity's angle with the motion is $65^\circ$.
+- **"I held it, so I did work."** Holding a box still or pushing on a wall that does not move: $d = 0$, so $W = 0$ on that object.
+- **Dropping the sign.** Friction opposing the motion does negative work. The sign tells you whether energy goes in or out, not a direction; work has no direction.
+- **Using the whole force.** Only $F_\parallel = F\cos\theta$ counts. A rope at $30^\circ$ with $40$ N of tension pulls the sled forward with only $34.6$ N.
+- **Counting area below the axis as positive.** On an $F$–$x$ graph, a part where $F < 0$ subtracts from the total work.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8$ m/s². Give answers to three significant figures.
+(a) A $25$ N horizontal push moves a box $4.0$ m across a floor. Find the work done by the push.
+(b) A child pulls a wagon $8.0$ m along a level path with a $50$ N force directed $35^\circ$ above the horizontal. Find the work done by the pull.
+(c) You carry a $3.0$ kg book $6.0$ m down a level hallway at constant velocity. Find the work done on the book by gravity and by the upward force of your hand.
+(d) A $0.50$ kg ball rises $2.0$ m after it is thrown straight up. Find the work done on the ball by gravity during the rise.
+(e) A $1.2$ kg block slides $2.5$ m down a frictionless ramp inclined at $20^\circ$. Find the work done on the block by gravity and by the normal force.
+(f) The graph shows the force on a cart as it moves along a track. Find the work done by the force from $x = 0$ to $x = 6$ m.
+
+[graph]
+x: 0 to 7
+y: -4 to 8
+size: small
+xlabel: x in m
+ylabel: F in N
+y = 6 for 0 <= x <= 3
+y = 6 - 3(x - 3) for 3 <= x <= 6
+[/graph]
+
+(g) A worker pushes a cart with force $F$ through a distance $d$ and does work $W$. Find the work, in terms of $W$, if she pushes with half the force through three times the distance, in the same direction.
+(h) A satellite moves at constant speed in a circular orbit around Earth. A student claims that Earth's gravitational force does a large amount of positive work on the satellite during each orbit, because the force is large and the satellite travels a long way. Do you agree? Justify your answer.
+
+Answer Key
+
+4. (a) $\theta = 0^\circ$: $W = (25)(4.0) = 100$ J.
+  (b) $W = Fd\cos\theta = (50)(8.0)\cos 35^\circ = 327.7$ J. **Answer:** $W \approx 328$ J
+  (c) Both forces are vertical and the displacement is horizontal ($\theta = 90^\circ$), so $W_g = 0$ and $W_{\text{hand}} = 0$.
+  (d) Gravity ($mg = 4.9$ N, down) is opposite the upward displacement ($\theta = 180^\circ$): $W_g = (4.9)(2.0)\cos 180^\circ = -9.8$ J.
+  (e) The angle between gravity and the motion is $90^\circ - 20^\circ = 70^\circ$: $W_g = (1.2)(9.8)(2.5)\cos 70^\circ = 10.06$ J $\approx 10.1$ J (the same as $mgh$ with $h = 2.5\sin 20^\circ = 0.855$ m). The normal force is perpendicular to the ramp: $W_N = 0$.
+  (f) Rectangle $0$–$3$ m: $(3)(6) = 18$ J. The sloped line crosses zero where $6 - 3(x - 3) = 0$, at $x = 5$ m. Triangle $3$–$5$ m above the axis: $\tfrac{1}{2}(2)(6) = 6$ J. Triangle $5$–$6$ m below the axis ($F = -3$ N at $x = 6$): $-\tfrac{1}{2}(1)(3) = -1.5$ J. **Answer:** $W = 18 + 6 - 1.5 = 22.5$ J
+  (g) $W' = \left(\tfrac{1}{2}F\right)(3d)\cos\theta = \tfrac{3}{2}Fd\cos\theta$. **Answer:** $W' = 1.5W$
+  (h) **Claim:** I disagree; gravity does zero work on the satellite. **Evidence:** in a circular orbit the gravitational force points toward Earth's center, and the satellite's displacement over any short stretch is along the circle, perpendicular to that force. **Reasoning:** $W = Fd\cos\theta$ with $\theta = 90^\circ$ gives $W = 0$ for every short stretch, so the total is zero no matter how large $F$ is or how far the satellite travels. This matches the constant speed: no work, no change in kinetic energy.

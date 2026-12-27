@@ -1,0 +1,114 @@
+A2.12.3 — Trigonometric Functions of General Angles
+Algebra II · Unit 12: Introduction to Trigonometry · Foerster-AT §13-3 · Foerster-AT §13-2 · Blitzer-PC §4.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.12.3, map: algebra-2, unit: 12, title: Trigonometric Functions of General Angles, sources: Foerster-AT §13-3 (pp. 717–725); Foerster-AT §13-2 (pp. 713–714: reference angles); Blitzer-PC §4.4, standards: AP Precalculus 3.2 Sine Cosine and Tangent; TEKS P.4E, prereqs: A2.12.1; A2.12.2, next: —, version: 1]
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+For an angle $\theta$ in standard position (A2.12.1), pick any point $P(x, y)$ on its **terminal side** other than the origin, and let $r = \sqrt{x^2 + y^2}$ be its distance from the origin — always positive. (Foerster writes the point as $P(u, v)$, saving $x$ and $y$ for later use; nothing else changes.)
+The six **trigonometric functions** of $\theta$ are the ratios of $x$, $y$ and $r$. For an acute angle they agree with the right-triangle ratios of A2.12.2; the new definition works for *every* angle.
+The **reference angle** $\theta_{\text{ref}}$ is the acute angle between the terminal side and the $x$-axis. A **quadrantal angle** ($0°$, $90°$, $180°$, $270°$ and their coterminals) has its terminal side on an axis and no reference angle.
+[/box]
+
+[box: Key idea]
+Drop a perpendicular from $P(x, y)$ to the $x$-axis: it makes a right triangle with legs $|x|$ and $|y|$ and hypotenuse $r$. Reading the ratios from that triangle, but keeping the *signs* of $x$ and $y$, gives Foerster's definitions:
+$$\sin\theta = \frac{y}{r} \qquad \cos\theta = \frac{x}{r} \qquad \tan\theta = \frac{y}{x} \qquad \csc\theta = \frac{r}{y} \qquad \sec\theta = \frac{r}{x} \qquad \cot\theta = \frac{x}{y}$$
+A function is **undefined** whenever its denominator is $0$: $\tan 90° = \tfrac{1}{0}$ has no value. The ratios do not depend on which point of the terminal side you pick, since all such triangles are similar.
+**Signs by quadrant.** $r > 0$ always, so the sign of each function comes from the signs of $x$ and $y$ (Foerster's Figure 13-3i): in Quadrant I **A**ll six are positive; in II only the **S**ine (and its reciprocal $\csc$); in III only the **T**angent (and $\cot$); in IV only the **C**osine (and $\sec$). "All Students Take Calculus."
+**Reference angles make every value a first-quadrant value.** The right triangle for $\theta$ is congruent to the one for $\theta_{\text{ref}}$, so each function of $\theta$ equals $\pm$ the same function of $\theta_{\text{ref}}$, the sign fixed by the quadrant: $\sin\theta = \pm\sin\theta_{\text{ref}}$. Foerster's reference-angle rules, after reducing $\theta$ to $0° \le \theta < 360°$ (A2.12.1):
+$$\text{QI: } \theta_{\text{ref}} = \theta \qquad \text{QII: } 180° - \theta \qquad \text{QIII: } \theta - 180° \qquad \text{QIV: } 360° - \theta$$
+(1) Find the coterminal angle in $[0°, 360°)$ and its quadrant.
+(2) Find $\theta_{\text{ref}}$ — or, better, sketch the terminal side and read the acute angle to the $x$-axis.
+(3) Evaluate the function at $\theta_{\text{ref}}$ (exactly for $30°$, $45°$, $60°$ from the A2.12.2 table) and attach the quadrant's sign.
+**Quadrantal angles.** Pick the point on the axis one unit out — $(1, 0)$, $(0, 1)$, $(-1, 0)$, $(0, -1)$ — so $r = 1$, and read the ratios directly:
+
+| $\theta$ | $(x, y)$ | $\sin\theta$ | $\cos\theta$ | $\tan\theta$ | $\csc\theta$ | $\sec\theta$ | $\cot\theta$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $0°$ | $(1, 0)$ | $0$ | $1$ | $0$ | undef. | $1$ | undef. |
+| $90°$ | $(0, 1)$ | $1$ | $0$ | undef. | $1$ | undef. | $0$ |
+| $180°$ | $(-1, 0)$ | $0$ | $-1$ | $0$ | undef. | $-1$ | undef. |
+| $270°$ | $(0, -1)$ | $-1$ | $0$ | undef. | $-1$ | undef. | $0$ |
+[/box]
+
+[box gray: Connections]
+Builds on A2.12.1 Angles in Standard Position (coterminal angles, quadrants) and A2.12.2 The Six Trigonometric Ratios (the acute-angle values). Leads to PC.4.2 Radian Measure and PC.4.3 The Unit Circle, where $r = 1$ makes $\cos\theta = x$ and $\sin\theta = y$, and to the graphs and identities that follow.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (from a point on the terminal side).** The terminal side of $\theta$ passes through $P(-3, 4)$. Find the six trigonometric functions of $\theta$.
+
+[figure]
+size: 1.4in
+labels: off
+point O (0,0) [hidden]
+point X1 (-4.6,0) [hidden]
+point X2 (2,0) [hidden]
+point Y1 (0,-1) [hidden]
+point Y2 (0,4.8) [hidden]
+line X1 X2 [gray]
+line Y1 Y2 [gray]
+point P (-3,4) [hidden]
+point Q (-3,0) [hidden]
+segment O P [navy, thick]
+segment P Q [dashed]
+text (-4.3, 4.3) $P(-3, 4)$
+text (-1.1, 2.5) $r$
+text (-3.5, 2) $4$
+text (-1.5, -0.5) $-3$
+arc O radius 0.8 from 0 to 126.87 [navy, nocenter]
+text (1.0, 0.9) $\theta$
+[/figure]
+
+- **Find $r$:** $r = \sqrt{(-3)^2 + 4^2} = \sqrt{25} = 5$. Here $x = -3$, $y = 4$ — Quadrant II.
+- **Write the ratios with signs:** $\sin\theta = \dfrac{4}{5}$, $\cos\theta = \dfrac{-3}{5} = -\dfrac{3}{5}$, $\tan\theta = \dfrac{4}{-3} = -\dfrac{4}{3}$; reciprocals $\csc\theta = \dfrac{5}{4}$, $\sec\theta = -\dfrac{5}{3}$, $\cot\theta = -\dfrac{3}{4}$.
+- **Check:** only sine and cosecant are positive — the Quadrant II pattern ✓; $\sin^2\theta + \cos^2\theta = \tfrac{16}{25} + \tfrac{9}{25} = 1$ ✓
+
+**Example B (reference angles and signs).** For each angle find the quadrant, the reference angle and the exact value: (i) $\sin 210°$; (ii) $\cos 300°$; (iii) $\tan(-135°)$.
+- **(i)** $210°$ is in Quadrant III: $\theta_{\text{ref}} = 210° - 180° = 30°$. Sine is negative in III: $\sin 210° = -\sin 30° = -\tfrac{1}{2}$.
+- **(ii)** $300°$ is in Quadrant IV: $\theta_{\text{ref}} = 360° - 300° = 60°$. Cosine is positive in IV: $\cos 300° = \cos 60° = \tfrac{1}{2}$.
+- **(iii)** $-135°$ is coterminal with $225°$, Quadrant III: $\theta_{\text{ref}} = 45°$. Tangent is positive in III: $\tan(-135°) = \tan 45° = 1$.
+- **Check:** the terminal side of $225°$ passes through $(-1, -1)$, so $\tan = \tfrac{-1}{-1} = 1$ ✓; a calculator gives $\sin 210° = -0.5$ ✓
+
+**Example C (all six functions of a multiple of $30°$).** Find the six trigonometric functions of $150°$.
+- **Quadrant and reference angle:** $150°$ is in Quadrant II, $\theta_{\text{ref}} = 180° - 150° = 30°$.
+- **A point on the terminal side:** the $30°$ reference triangle has legs $\sqrt{3}$ (along the axis) and $1$, hypotenuse $2$; in Quadrant II $x < 0$, so take $P(-\sqrt{3}, 1)$, $r = 2$.
+- **Ratios:** $\sin 150° = \dfrac{1}{2}$, $\cos 150° = -\dfrac{\sqrt{3}}{2}$, $\tan 150° = \dfrac{1}{-\sqrt{3}} = -\dfrac{\sqrt{3}}{3}$, $\csc 150° = 2$, $\sec 150° = -\dfrac{2}{\sqrt{3}} = -\dfrac{2\sqrt{3}}{3}$, $\cot 150° = -\sqrt{3}$.
+- **Check:** each value is $\pm$ the $30°$ value from the A2.12.2 table, with only $\sin$ and $\csc$ positive ✓
+
+**Example D (quadrantal and large angles).** Find (i) $\cos 180°$, $\tan 180°$, $\sec 90°$; (ii) $\sin 450°$, $\cot(-270°)$.
+- **(i)** For $180°$ take $(-1, 0)$, $r = 1$: $\cos 180° = \tfrac{-1}{1} = -1$ and $\tan 180° = \tfrac{0}{-1} = 0$. For $90°$ take $(0, 1)$: $\sec 90° = \tfrac{r}{x} = \tfrac{1}{0}$ — **undefined**.
+- **(ii)** $450° = 360° + 90°$, so $\sin 450° = \sin 90° = 1$. $-270°$ is coterminal with $90°$: $\cot(-270°) = \tfrac{x}{y} = \tfrac{0}{1} = 0$.
+- **Check:** a calculator gives $\cos 180° = -1$ and an error for $1/\cos 90°$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Forgetting the sign.** The reference angle gives the size, the quadrant the sign: $\cos 150° = -\tfrac{\sqrt{3}}{2}$.
+- **Reference angle from the $y$-axis.** It is the acute angle to the *$x$-axis*: for $120°$ it is $60°$, not $30°$.
+- **Writing "0" for an undefined value.** $\tan 90° = \tfrac{1}{0}$ is undefined; $\tan 180° = \tfrac{0}{-1} = 0$.
+- **Skipping the coterminal step.** $-135°$ is in Quadrant III, not II; $\tan(-135°) = +1$.
+[/box]
+
+Section 4. **Practice**
+
+Give exact values; write "undefined" where a function has no value.
+(a) The terminal side of $\theta$ passes through $(5, -12)$. Find the six trigonometric functions of $\theta$.
+(b) The terminal side of $\theta$ passes through $(-2, -2)$. Find $\sin\theta$, $\cos\theta$ and $\tan\theta$.
+(c) Find the reference angle of $135°$, $250°$, $-60°$ and $400°$.
+(d) In which quadrant is $\theta$ if $\sin\theta < 0$ and $\cos\theta > 0$? If $\tan\theta > 0$ and $\sin\theta < 0$?
+(e) Evaluate: $\sin 135°$, $\cos 210°$, $\tan 300°$, $\sec 315°$, $\csc 225°$, $\cot 330°$.
+(f) Find the six trigonometric functions of $240°$.
+(g) Evaluate: $\cos 360°$, $\sin 270°$, $\tan 720°$, $\csc 180°$, $\sec 540°$, $\cot 360°$.
+(h) $\sin\theta = -\tfrac{3}{5}$ and $\theta$ lies in Quadrant IV. Find $\cos\theta$ and $\tan\theta$.
+
+Answer Key
+
+4. (a) $r = \sqrt{25 + 144} = 13$. $\sin\theta = -\dfrac{12}{13}$, $\cos\theta = \dfrac{5}{13}$, $\tan\theta = -\dfrac{12}{5}$, $\csc\theta = -\dfrac{13}{12}$, $\sec\theta = \dfrac{13}{5}$, $\cot\theta = -\dfrac{5}{12}$ (Quadrant IV: cosine and secant positive).
+  (b) $r = \sqrt{4 + 4} = 2\sqrt{2}$. $\sin\theta = \dfrac{-2}{2\sqrt{2}} = -\dfrac{\sqrt{2}}{2}$, $\cos\theta = -\dfrac{\sqrt{2}}{2}$, $\tan\theta = \dfrac{-2}{-2} = 1$ (Quadrant III).
+  (c) $135°$: QII, $180 - 135 = 45°$. $250°$: QIII, $250 - 180 = 70°$. $-60°$: coterminal $300°$, QIV, $60°$. $400°$: coterminal $40°$, QI, $40°$.
+  (d) $\sin < 0$ and $\cos > 0$: $y < 0$, $x > 0$ — **Quadrant IV**. $\tan > 0$ with $\sin < 0$: $x$ and $y$ both negative — **Quadrant III**.
+  (e) $\sin 135° = \sin 45° = \dfrac{\sqrt{2}}{2}$; $\cos 210° = -\cos 30° = -\dfrac{\sqrt{3}}{2}$; $\tan 300° = -\tan 60° = -\sqrt{3}$; $\sec 315° = \sec 45° = \sqrt{2}$ (positive in QIV); $\csc 225° = -\csc 45° = -\sqrt{2}$; $\cot 330° = -\cot 30° = -\sqrt{3}$.
+  (f) QIII, $\theta_{\text{ref}} = 60°$, point $(-1, -\sqrt{3})$, $r = 2$: $\sin = -\dfrac{\sqrt{3}}{2}$, $\cos = -\dfrac{1}{2}$, $\tan = \sqrt{3}$, $\csc = -\dfrac{2\sqrt{3}}{3}$, $\sec = -2$, $\cot = \dfrac{\sqrt{3}}{3}$.
+  (g) $\cos 360° = \cos 0° = 1$; $\sin 270° = -1$; $\tan 720° = \tan 0° = 0$; $\csc 180° = \dfrac{1}{0}$, undefined; $\sec 540° = \sec 180° = \dfrac{1}{-1} = -1$; $\cot 360° = \cot 0° = \dfrac{1}{0}$, undefined.
+  (h) $\sin\theta = \dfrac{y}{r}$ with $y = -3$, $r = 5$, so $x = \sqrt{25 - 9} = 4$ (positive in QIV). $\cos\theta = \dfrac{4}{5}$, $\tan\theta = -\dfrac{3}{4}$. Check: $\tfrac{9}{25} + \tfrac{16}{25} = 1$ ✓

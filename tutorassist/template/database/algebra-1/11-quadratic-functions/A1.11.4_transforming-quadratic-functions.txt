@@ -1,0 +1,97 @@
+A1.11.4 — Transforming Quadratic Functions
+Algebra I · Unit 11: Quadratic Functions · Holt-A1 §8-4 · Foerster-AT §5-2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.11.4, map: algebra-1, unit: 11, title: Transforming Quadratic Functions, sources: Holt-A1 §8-4 (pp. 545–549); Foerster-AT §5-2 (pp. 175–178), standards: SAT S8 Nonlinear functions; TEKS A.7C, prereqs: A1.11.3; A1.5.10, next: A1.12.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **quadratic parent function** is $f(x) = x^2$: its axis of symmetry is $x = 0$, its vertex is $(0, 0)$, and it has one zero, $0$. The graph of every other quadratic function is a **transformation** of the graph of $f(x) = x^2$ — a change of its shape or position. A **translation** slides a graph without changing its shape (A1.5.10); a **reflection** flips it across a line; a parabola is **narrower** or **wider** than $y = x^2$ when its arms rise more or less steeply. **Vertex form** of a quadratic function is
+$$y = a(x - h)^2 + k$$
+(Foerster writes it as $y - k = a(x - h)^2$); its graph has vertex $(h, k)$. The familiar $y = ax^2 + bx + c$ is **standard form**.
+[/box]
+
+[box: Key idea]
+$f(x) = x^2$, $g(x) = \tfrac{1}{2}x^2$ and $h(x) = -3x^2$ share the axis $x = 0$ and the vertex $(0, 0)$; only $a$ differs, and so do their widths and directions. **The value of $a$ sets the width and direction:** the graph of $y = ax^2$ is **narrower** than $y = x^2$ when $|a| > 1$ (a vertical stretch) and **wider** when $|a| < 1$ (a vertical compression); when $a < 0$ the graph is also reflected across the $x$-axis and opens downward. Two functions with the same $|a|$ have the same width.
+**The value of $c$ in $y = ax^2 + c$ is the $y$-intercept and a vertical translation** of $y = ax^2$: up $c$ units if $c > 0$, down $|c|$ units if $c < 0$. The vertex moves to $(0, c)$; the axis stays $x = 0$.
+**Vertex form puts the vertex anywhere.** The graph of $y = a(x - h)^2 + k$ is the graph of $y = ax^2$ translated $h$ units horizontally (right if $h > 0$, left if $h < 0$) and $k$ units vertically. Its vertex is $(h, k)$ and its axis of symmetry is $x = h$; $a$ still sets the width and direction. To compare a function with $f(x) = x^2$ (Holt's Method 2 — use the functions, then check with a graph):
+(1) Read $a$: narrower, wider or the same width; opens upward or downward.
+(2) Read the translation: $k$ (or $c$) up or down, $h$ right or left — rewrite $(x + 3)^2$ as $(x - (-3))^2$ so the sign of $h$ is right.
+(3) State the new vertex $(h, k)$ and axis $x = h$, then sketch and check a point.
+Holt's model for a dropped object, $h(t) = -16t^2 + c$ ($c$ = starting height in feet), shows this: two drops differ only by a vertical translation, and each lands at the zero of its function.
+[/box]
+
+[box gold: Inside the parentheses, the sign flips]
+$y = (x - 3)^2$ has vertex $(3, 0)$ — three units *right*. $y = (x + 3)^2$ has vertex $(-3, 0)$ — three units *left*. Find $h$ by asking what $x$ makes the parentheses zero.
+[/box]
+
+[box gray: Connections]
+Builds on A1.11.3 Graphing Quadratic Functions and A1.5.10 Transforming Linear Functions (the same $a$-$h$-$k$ language). Leads to A1.12.1 Solving Quadratic Equations by Graphing and A1.12.4 Completing the Square, which rewrites $ax^2 + bx + c$ in vertex form; Algebra II extends this to every function family.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (widths).** Order from narrowest graph to widest: $f(x) = -3x^2$, $g(x) = \tfrac{1}{4}x^2$, $h(x) = 2x^2$.
+- **Find $|a|$:** $|{-3}| = 3$, $\left|\tfrac{1}{4}\right| = \tfrac{1}{4}$, $|2| = 2$.
+- **Order by $|a|$, largest first:** $f$ (narrowest), then $h$, then $g$ (widest). The sign of $a$ affects only the direction: $f$ opens downward, the others upward.
+- **Check:** at $x = 1$ the heights are $|{-3}| = 3$, $\tfrac{1}{4}$ and $2$ — the steeper the rise, the narrower the parabola ✓.
+
+**Example B ($ax^2 + c$).** Compare the graph of $g(x) = -\tfrac{1}{2}x^2 + 3$ with the graph of $f(x) = x^2$.
+- **Width and direction:** $\left|{-\tfrac{1}{2}}\right| < 1$, so $g$ is **wider**; $a < 0$, so $g$ opens **downward** while $f$ opens upward.
+- **Axis and vertex:** both have $b = 0$, so the axis is $x = 0$ for both; $c = 3$ translates the vertex $3$ units up, from $(0, 0)$ to $(0, 3)$.
+- **Check:** $g(2) = -2 + 3 = 1$, below the vertex and only $2$ units down where $f$ rises $4$ ✓ (wider, downward).
+
+[graph]
+size: 1.1in
+x: -4 to 4
+y: -3 to 5
+y = x^2 [navy, label: $f$]
+y = -1/2 x^2 + 3 [red, dashed, label: $g$]
+[/graph]
+
+**Example C (vertex form).** (i) Describe how to get the graph of $g(x) = 2(x - 3)^2 - 1$ from the graph of $f(x) = x^2$, and give its vertex and axis. (ii) Write the function whose graph is $y = x^2$ reflected across the $x$-axis and translated $2$ units left and $5$ units up.
+- **(i) Read $a$, $h$, $k$:** $a = 2$, $h = 3$, $k = -1$.
+- **(i) Describe:** stretch vertically by $2$ (narrower), then translate $3$ right and $1$ down. Vertex $(3, -1)$; axis $x = 3$; opens upward.
+- **(ii) Build it:** reflection means $a = -1$; left $2$ means $h = -2$; up $5$ means $k = 5$: $y = -(x + 2)^2 + 5$.
+- **Check:** (i) $g(3) = -1$ ✓ and $g(4) = 2(1) - 1 = 1$, two units above the vertex one step away (twice as steep as $x^2$) ✓. (ii) $x = -2$ gives $y = 5$ ✓ and $x = -1$ gives $4 < 5$ (opens downward) ✓.
+
+[graph]
+size: 1.1in
+x: -1 to 6
+y: -2 to 6
+y = x^2 [navy, label: $f$]
+y = 2(x - 3)^2 - 1 [red, dashed, label: $g$]
+[/graph]
+
+**Example D (physics).** Two acorns drop at the same moment, one from $36$ feet and one from $100$ feet. Write the two height functions, compare their graphs, and tell when each acorn reaches the ground.
+- **Write the functions:** $h_1(t) = -16t^2 + 36$ and $h_2(t) = -16t^2 + 100$ ($c$ is the starting height).
+- **Compare:** same $a$, so the same width and direction; $h_2$'s graph is $h_1$'s translated $100 - 36 = 64$ units up.
+- **Zeros:** $-16t^2 + 36 = 0$ at $t = 1.5$ and $-16t^2 + 100 = 0$ at $t = 2.5$ (time is not negative). The first acorn lands after $1.5$ s, the second after $2.5$ s.
+- **Check:** $-16(1.5)^2 + 36 = 0$ ✓ and $-16(2.5)^2 + 100 = 0$ ✓; the higher acorn takes longer, as it should.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading the direction as the width.** $a = -3$ gives a *narrow* parabola (since $|{-3}| = 3 > 1$) that opens downward; the sign and the size of $a$ are two separate facts.
+- **Thinking $c$ moves the graph sideways.** In $y = ax^2 + c$, $c$ is a *vertical* shift and the $y$-intercept; the axis stays $x = 0$. Only $h$ inside the parentheses moves the graph left or right.
+- **Getting $h$ wrong.** $y = (x + 2)^2$ has vertex $(-2, 0)$, not $(2, 0)$: set the inside equal to zero to locate $h$. And the vertex of $y = a(x - h)^2 + k$ is $(h, k)$ — never $(k, h)$.
+[/box]
+
+Section 4. **Practice**
+
+Show your reasoning in each part.
+(a) Order from narrowest graph to widest: $f(x) = \tfrac{1}{2}x^2$, $g(x) = -5x^2$, $h(x) = x^2$.
+(b) Compare the graph of each function with the graph of $f(x) = x^2$: (i) $g(x) = 3x^2 + 4$; (ii) $g(x) = -\tfrac{1}{3}x^2 - 2$.
+(c) Give the vertex and the axis of symmetry of $y = (x + 4)^2 - 6$, and describe how its graph is obtained from the graph of $y = x^2$.
+(d) Write the function whose graph is the graph of $y = x^2$ reflected across the $x$-axis, stretched vertically by a factor of $2$, and translated $1$ unit right and $5$ units up.
+(e) Sometimes, always, or never true? (i) $y = ax^2 + c$ has two zeros; (ii) the graph of $y = a(x - h)^2 + k$ has axis of symmetry $x = h$; (iii) the graph of $y = 2x^2$ is wider than that of $y = x^2$.
+(f) Two balls are dropped at once, one from $49$ ft and one from $196$ ft. Write both height functions, compare their graphs, and tell when each ball lands.
+
+Answer Key
+
+4. (a) $|a|$: $\tfrac{1}{2}$, $5$, $1$. Narrowest to widest: $g(x) = -5x^2$, $h(x) = x^2$, $f(x) = \tfrac{1}{2}x^2$.
+  (b) (i) $|3| > 1$: narrower than $f$; $a > 0$: opens upward like $f$; axis $x = 0$ for both; vertex translated $4$ units up to $(0, 4)$. Check: $g(1) = 7$, three units above its vertex where $f$ rises one ✓. (ii) $\left|{-\tfrac{1}{3}}\right| < 1$: wider than $f$; $a < 0$: opens downward (a reflection); axis $x = 0$; vertex translated $2$ units down to $(0, -2)$. Check: $g(3) = -3 - 2 = -5$ ✓
+  (c) $y = (x - (-4))^2 + (-6)$: $h = -4$, $k = -6$. Vertex $(-4, -6)$; axis $x = -4$; the graph of $y = x^2$ translated $4$ units left and $6$ units down (same width, opens upward). Check: $x = -4$ gives $0 - 6 = -6$ ✓
+  (d) Reflection and stretch: $a = -2$; right $1$: $h = 1$; up $5$: $k = 5$. **Answer:** $y = -2(x - 1)^2 + 5$. Check: vertex $(1, 5)$ ✓; $x = 2$ gives $-2 + 5 = 3$, two units below the vertex ✓
+  (e) (i) **Sometimes** — two zeros when the graph crosses the $x$-axis (e.g. $y = x^2 - 4$), one when $c = 0$, none for $y = x^2 + 1$. (ii) **Always** — the vertex is $(h, k)$ and the axis passes through it. (iii) **Never** — $|2| > 1$ makes it narrower.
+  (f) $h_1(t) = -16t^2 + 49$ and $h_2(t) = -16t^2 + 196$: same width and direction; the graph of $h_2$ is the graph of $h_1$ translated $147$ units up. Zeros: $16t^2 = 49$ gives $t = \tfrac{7}{4} = 1.75$ s; $16t^2 = 196$ gives $t = \tfrac{14}{4} = 3.5$ s. **Answer:** $1.75$ s and $3.5$ s. Check: $-16(3.5)^2 + 196 = -196 + 196 = 0$ ✓

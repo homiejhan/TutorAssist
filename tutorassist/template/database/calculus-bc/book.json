@@ -1,0 +1,4305 @@
+{
+ "id": "calculus-bc",
+ "name": "Calculus BC",
+ "description": "AP Calculus BC: every AB topic plus the BC-only topics in AP CED order (units 1–10), then single-variable topics from Demana-Calc and Stewart-ET that AP doesn't test.",
+ "map": "maps/default/calculus-bc.json",
+ "books": [
+  "Demana-Calc",
+  "Stewart-ET",
+  "Larson-PWL",
+  "Blitzer-PC"
+ ],
+ "cedFile": "tools/ced/calculus-bc.json",
+ "units": [
+  {
+   "n": 1,
+   "title": "Limits and Continuity",
+   "note": "AP CED Unit 1",
+   "folder": "calculus-bc/01-limits-and-continuity",
+   "topics": [
+    {
+     "id": "CA.1.1",
+     "title": "Introduction to Limits",
+     "summary": "Why calculus needs limits (speed at an instant from average speeds); meaning of lim f(x) = L and limit notation; limit vs. function value.",
+     "prereqs": [
+      "A2.1.2"
+     ],
+     "aliases": [
+      "what is a limit",
+      "limit notation",
+      "rates of change and limits",
+      "the tangent and velocity problems"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/01-limits-and-continuity/CA.1.1_introduction-to-limits.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 1.1 Introducing Calculus: Can Change Occur at an Instant?",
+      "AP Calculus AB 1.2 Defining Limits and Using Limit Notation",
+      "AP Calculus AB and BC 1.1 Introducing Calculus: Can Change Occur at an Instant?",
+      "AP Calculus AB and BC 1.2 Defining Limits and Using Limit Notation"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §11.1",
+       "title": "Finding Limits Using Tables and Graphs",
+       "pdfPage": 1155
+      },
+      {
+       "cite": "Demana-Calc §2.1",
+       "title": "Rates of Change and Limits",
+       "pdfPage": 85
+      },
+      {
+       "cite": "Larson-PWL §11.1",
+       "title": "Introduction to Limits",
+       "pdfPage": 175
+      },
+      {
+       "cite": "Stewart-ET §2.1",
+       "title": "The Tangent and Velocity Problems",
+       "pdfPage": 113
+      },
+      {
+       "cite": "Stewart-PC §12.1",
+       "title": "Finding Limits Numerically and Graphically",
+       "pdfPage": 909
+      }
+     ]
+    },
+    {
+     "id": "CA.1.2",
+     "title": "Estimating Limits from Graphs and Tables",
+     "summary": "Read two-sided and one-sided limits off graphs and numerical tables; decide when a limit does not exist (jump, unbounded, oscillating).",
+     "prereqs": [
+      "CA.1.1"
+     ],
+     "aliases": [
+      "one-sided limits",
+      "left-hand and right-hand limits",
+      "limits that do not exist",
+      "numerical limits"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/01-limits-and-continuity/CA.1.2_estimating-limits-from-graphs-and-tables.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 1.3 Estimating Limit Values from Graphs",
+      "AP Calculus AB 1.4 Estimating Limit Values from Tables",
+      "AP Calculus AB 1.9 Connecting Multiple Representations of Limits",
+      "AP Calculus AB and BC 1.3 Estimating Limit Values from Graphs",
+      "AP Calculus AB and BC 1.4 Estimating Limit Values from Tables",
+      "AP Calculus AB and BC 1.9 Connecting Multiple Representations of Limits"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §11.1",
+       "title": "Finding Limits Using Tables and Graphs",
+       "pdfPage": 1155
+      },
+      {
+       "cite": "Demana-Calc §2.1",
+       "title": "Rates of Change and Limits",
+       "pdfPage": 85
+      },
+      {
+       "cite": "Larson-PWL §11.1",
+       "title": "Introduction to Limits",
+       "pdfPage": 175
+      },
+      {
+       "cite": "Stewart-ET §2.2",
+       "title": "The Limit of a Function",
+       "pdfPage": 118
+      },
+      {
+       "cite": "Stewart-PC §12.1",
+       "title": "Finding Limits Numerically and Graphically",
+       "pdfPage": 909
+      }
+     ]
+    },
+    {
+     "id": "CA.1.3",
+     "title": "Limit Laws and Direct Substitution",
+     "summary": "Sum, product, quotient, power and composition limit laws; limits of polynomial, rational, root and piecewise functions by direct substitution.",
+     "prereqs": [
+      "CA.1.2"
+     ],
+     "aliases": [
+      "properties of limits",
+      "limit laws",
+      "evaluating limits algebraically"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/01-limits-and-continuity/CA.1.3_limit-laws-and-direct-substitution.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 1.5 Determining Limits Using Algebraic Properties of Limits",
+      "AP Calculus AB and BC 1.5 Determining Limits Using Algebraic Properties of Limits"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §11.2",
+       "title": "Finding Limits Using Properties of Limits",
+       "pdfPage": 1167
+      },
+      {
+       "cite": "Demana-Calc §2.1",
+       "title": "Rates of Change and Limits",
+       "pdfPage": 85
+      },
+      {
+       "cite": "Larson-PWL §11.2",
+       "title": "Techniques for Evaluating Limits",
+       "pdfPage": 179
+      },
+      {
+       "cite": "Stewart-ET §2.3",
+       "title": "Calculating Limits Using the Limit Laws",
+       "pdfPage": 129
+      },
+      {
+       "cite": "Stewart-PC §12.2",
+       "title": "Finding Limits Algebraically",
+       "pdfPage": 917
+      }
+     ]
+    },
+    {
+     "id": "CA.1.4",
+     "title": "Limits by Algebraic Manipulation",
+     "summary": "Resolve 0/0 forms by factoring and canceling, rationalizing with conjugates, simplifying complex fractions, and using trig identities.",
+     "prereqs": [
+      "CA.1.3",
+      "A1.9.6"
+     ],
+     "aliases": [
+      "indeterminate form 0/0",
+      "factor and cancel",
+      "rationalizing limits",
+      "conjugate method"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/01-limits-and-continuity/CA.1.4_limits-by-algebraic-manipulation.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 1.6 Determining Limits Using Algebraic Manipulation",
+      "AP Calculus AB and BC 1.6 Determining Limits Using Algebraic Manipulation"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §11.2",
+       "title": "Finding Limits Using Properties of Limits",
+       "pdfPage": 1167
+      },
+      {
+       "cite": "Larson-PWL §11.2",
+       "title": "Techniques for Evaluating Limits",
+       "pdfPage": 179
+      },
+      {
+       "cite": "Stewart-ET §2.3",
+       "title": "Calculating Limits Using the Limit Laws",
+       "pdfPage": 129
+      },
+      {
+       "cite": "Stewart-PC §12.2",
+       "title": "Finding Limits Algebraically",
+       "pdfPage": 917
+      }
+     ]
+    },
+    {
+     "id": "CA.1.5",
+     "title": "The Squeeze Theorem",
+     "summary": "Bound a function between two with a common limit; prove lim sin x / x = 1 and lim (1 − cos x)/x = 0 and use them in trig limits.",
+     "prereqs": [
+      "CA.1.4",
+      "PC.4.5"
+     ],
+     "aliases": [
+      "sandwich theorem",
+      "pinching theorem",
+      "lim sin x/x",
+      "special trig limits"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/01-limits-and-continuity/CA.1.5_the-squeeze-theorem.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 1.8 Determining Limits Using the Squeeze Theorem",
+      "AP Calculus AB and BC 1.8 Determining Limits Using the Squeeze Theorem"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §2.1",
+       "title": "Rates of Change and Limits",
+       "pdfPage": 85
+      },
+      {
+       "cite": "Gelfand-Trig Ch. 5 §6",
+       "title": "Two small miracles",
+       "pdfPage": 124
+      },
+      {
+       "cite": "Stewart-ET §2.3",
+       "title": "Calculating Limits Using the Limit Laws",
+       "pdfPage": 129
+      },
+      {
+       "cite": "Stewart-ET §3.3",
+       "title": "Derivatives of Trigonometric Functions",
+       "pdfPage": 226
+      }
+     ]
+    },
+    {
+     "id": "CA.1.6",
+     "title": "Choosing a Limit Strategy",
+     "summary": "Mixed practice: pick direct substitution, algebra, squeeze, graph or table for a given limit and connect the graphical, numerical and analytic answers.",
+     "prereqs": [
+      "CA.1.5"
+     ],
+     "aliases": [
+      "selecting procedures for determining limits",
+      "multiple representations of limits"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/01-limits-and-continuity/CA.1.6_choosing-a-limit-strategy.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 1.7 Selecting Procedures for Determining Limits",
+      "AP Calculus AB 1.9 Connecting Multiple Representations of Limits",
+      "AP Calculus AB and BC 1.7 Selecting Procedures for Determining Limits",
+      "AP Calculus AB and BC 1.9 Connecting Multiple Representations of Limits"
+     ],
+     "sections": []
+    },
+    {
+     "id": "CA.1.7",
+     "title": "Types of Discontinuities",
+     "summary": "Recognize removable (hole), jump and infinite discontinuities on graphs and in formulas, including piecewise and rational functions.",
+     "prereqs": [
+      "CA.1.2"
+     ],
+     "aliases": [
+      "removable discontinuity",
+      "jump discontinuity",
+      "infinite discontinuity",
+      "point discontinuity"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/01-limits-and-continuity/CA.1.7_types-of-discontinuities.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 1.10 Exploring Types of Discontinuities",
+      "AP Calculus AB and BC 1.10 Exploring Types of Discontinuities"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §11.3",
+       "title": "Limits and Continuity",
+       "pdfPage": 1181
+      },
+      {
+       "cite": "Demana-Calc §2.3",
+       "title": "Continuity",
+       "pdfPage": 104
+      },
+      {
+       "cite": "Stewart-ET §2.5",
+       "title": "Continuity",
+       "pdfPage": 150
+      }
+     ]
+    },
+    {
+     "id": "CA.1.8",
+     "title": "Continuity at a Point and over an Interval",
+     "summary": "Three-part definition of continuity at x = a; one-sided continuity at endpoints; continuity of standard functions on their domains.",
+     "prereqs": [
+      "CA.1.7",
+      "CA.1.3"
+     ],
+     "aliases": [
+      "definition of continuity",
+      "continuous functions",
+      "continuity on a closed interval"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/01-limits-and-continuity/CA.1.8_continuity-at-a-point-and-over-an-interval.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 1.11 Defining Continuity at a Point",
+      "AP Calculus AB 1.12 Confirming Continuity over an Interval",
+      "AP Calculus AB and BC 1.11 Defining Continuity at a Point",
+      "AP Calculus AB and BC 1.12 Confirming Continuity over an Interval"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §11.3",
+       "title": "Limits and Continuity",
+       "pdfPage": 1181
+      },
+      {
+       "cite": "Demana-Calc §2.3",
+       "title": "Continuity",
+       "pdfPage": 104
+      },
+      {
+       "cite": "Stewart-ET §2.5",
+       "title": "Continuity",
+       "pdfPage": 150
+      }
+     ]
+    },
+    {
+     "id": "CA.1.9",
+     "title": "Removing Discontinuities",
+     "summary": "Redefine a function at a removable discontinuity (continuous extension) and solve for constants that make a piecewise function continuous.",
+     "prereqs": [
+      "CA.1.8",
+      "CA.1.4"
+     ],
+     "aliases": [
+      "continuous extension",
+      "making a piecewise function continuous",
+      "removable discontinuities"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/01-limits-and-continuity/CA.1.9_removing-discontinuities.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 1.13 Removing Discontinuities",
+      "AP Calculus AB and BC 1.13 Removing Discontinuities"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §2.3",
+       "title": "Continuity",
+       "pdfPage": 104
+      },
+      {
+       "cite": "Stewart-ET §2.5",
+       "title": "Continuity",
+       "pdfPage": 150
+      }
+     ]
+    },
+    {
+     "id": "CA.1.10",
+     "title": "Infinite Limits and Vertical Asymptotes",
+     "summary": "Limits that grow without bound from the left or right; sign analysis near zeros of a denominator; vertical asymptotes of rational and log/trig functions.",
+     "prereqs": [
+      "CA.1.2"
+     ],
+     "aliases": [
+      "infinite limits",
+      "vertical asymptotes",
+      "unbounded behavior"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/01-limits-and-continuity/CA.1.10_infinite-limits-and-vertical-asymptotes.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 1.14 Connecting Infinite Limits and Vertical Asymptotes",
+      "AP Calculus AB and BC 1.14 Connecting Infinite Limits and Vertical Asymptotes"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §2.2",
+       "title": "Limits Involving Infinity",
+       "pdfPage": 96
+      },
+      {
+       "cite": "Stewart-ET §2.2",
+       "title": "The Limit of a Function",
+       "pdfPage": 118
+      }
+     ]
+    },
+    {
+     "id": "CA.1.11",
+     "title": "Limits at Infinity and Horizontal Asymptotes",
+     "summary": "Limits as x → ±∞ of rational, radical and exponential functions by comparing degrees/dominant terms; horizontal asymptotes; end behavior models.",
+     "prereqs": [
+      "CA.1.3"
+     ],
+     "aliases": [
+      "limits at infinity",
+      "horizontal asymptotes",
+      "end behavior",
+      "limits involving infinity"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/01-limits-and-continuity/CA.1.11_limits-at-infinity-and-horizontal-asymptotes.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 1.15 Connecting Limits at Infinity and Horizontal Asymptotes",
+      "AP Calculus AB and BC 1.15 Connecting Limits at Infinity and Horizontal Asymptotes"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §2.2",
+       "title": "Limits Involving Infinity",
+       "pdfPage": 96
+      },
+      {
+       "cite": "Larson-PWL §11.4",
+       "title": "Limits at Infinity and Limits of Sequences",
+       "pdfPage": 183
+      },
+      {
+       "cite": "Stewart-ET §2.6",
+       "title": "Limits at Infinity; Horizontal Asymptotes",
+       "pdfPage": 162
+      },
+      {
+       "cite": "Stewart-PC §12.4",
+       "title": "Limits at Infinity; Limits of Sequences",
+       "pdfPage": 935
+      }
+     ]
+    },
+    {
+     "id": "CA.1.12",
+     "title": "The Intermediate Value Theorem",
+     "summary": "State the IVT, check its continuity hypothesis, and use it to justify that a value or root exists on an interval.",
+     "prereqs": [
+      "CA.1.8"
+     ],
+     "aliases": [
+      "IVT",
+      "intermediate value property",
+      "existence of roots"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/01-limits-and-continuity/CA.1.12_the-intermediate-value-theorem.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 1.16 Working with the Intermediate Value Theorem (IVT)",
+      "AP Calculus AB and BC 1.16 Working with the Intermediate Value Theorem (IVT)"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §2.3",
+       "title": "Continuity",
+       "pdfPage": 104
+      },
+      {
+       "cite": "Stewart-ET §2.5",
+       "title": "Continuity",
+       "pdfPage": 150
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Differentiation: Definition and Basic Rules",
+   "note": "AP CED Unit 2",
+   "folder": "calculus-bc/02-differentiation-definition-and-basic",
+   "topics": [
+    {
+     "id": "CA.2.1",
+     "title": "Average and Instantaneous Rates of Change",
+     "summary": "Secant-line slope as average rate of change; the difference quotient; instantaneous rate as the limit of secant slopes (tangent slope).",
+     "prereqs": [
+      "CA.1.4",
+      "A1.5.3"
+     ],
+     "aliases": [
+      "average rate of change",
+      "difference quotient",
+      "secant and tangent lines",
+      "instantaneous rate of change"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/02-differentiation-definition-and-basic/CA.2.1_average-and-instantaneous-rates-of-change.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 2.1 Defining Average and Instantaneous Rates of Change at a Point",
+      "AP Calculus AB and BC 2.1 Defining Average and Instantaneous Rates of Change at a Point"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §11.4",
+       "title": "Introduction to Derivatives",
+       "pdfPage": 1189
+      },
+      {
+       "cite": "Demana-Calc §2.4",
+       "title": "Rates of Change and Tangent Lines",
+       "pdfPage": 113
+      },
+      {
+       "cite": "Larson-PWL §11.3",
+       "title": "The Tangent Line Problem",
+       "pdfPage": 181
+      },
+      {
+       "cite": "Stewart-ET §2.1",
+       "title": "The Tangent and Velocity Problems",
+       "pdfPage": 113
+      },
+      {
+       "cite": "Stewart-ET §2.7",
+       "title": "Derivatives and Rates of Change",
+       "pdfPage": 175
+      },
+      {
+       "cite": "Stewart-PC §12.3",
+       "title": "Tangent Lines and Derivatives",
+       "pdfPage": 925
+      }
+     ]
+    },
+    {
+     "id": "CA.2.2",
+     "title": "The Derivative at a Point",
+     "summary": "Limit definition of f′(a) in both forms; equation of the tangent (and normal) line at a point; recognizing a limit as a derivative.",
+     "prereqs": [
+      "CA.2.1"
+     ],
+     "aliases": [
+      "definition of the derivative",
+      "tangent line equation",
+      "normal line",
+      "derivative at a point"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/02-differentiation-definition-and-basic/CA.2.2_the-derivative-at-a-point.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 2.2 Defining the Derivative of a Function and Using Derivative Notation",
+      "AP Calculus AB and BC 2.2 Defining the Derivative of a Function and Using Derivative Notation"
+     ],
+     "sections": [
+      {
+       "cite": "Blitzer-PC §11.4",
+       "title": "Introduction to Derivatives",
+       "pdfPage": 1189
+      },
+      {
+       "cite": "Demana-Calc §2.4",
+       "title": "Rates of Change and Tangent Lines",
+       "pdfPage": 113
+      },
+      {
+       "cite": "Demana-Calc §3.1",
+       "title": "Derivative of a Function",
+       "pdfPage": 125
+      },
+      {
+       "cite": "Larson-PWL §11.3",
+       "title": "The Tangent Line Problem",
+       "pdfPage": 181
+      },
+      {
+       "cite": "Stewart-ET §2.7",
+       "title": "Derivatives and Rates of Change",
+       "pdfPage": 175
+      },
+      {
+       "cite": "Stewart-PC §12.3",
+       "title": "Tangent Lines and Derivatives",
+       "pdfPage": 925
+      }
+     ]
+    },
+    {
+     "id": "CA.2.3",
+     "title": "The Derivative as a Function",
+     "summary": "Find f′(x) from the limit definition; notations f′, y′, dy/dx, d/dx; sketch the graph of f′ from the graph of f.",
+     "prereqs": [
+      "CA.2.2"
+     ],
+     "aliases": [
+      "derivative function",
+      "Leibniz notation",
+      "graphing the derivative",
+      "derivative of a function"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/02-differentiation-definition-and-basic/CA.2.3_the-derivative-as-a-function.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 2.2 Defining the Derivative of a Function and Using Derivative Notation",
+      "AP Calculus AB and BC 2.2 Defining the Derivative of a Function and Using Derivative Notation"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §3.1",
+       "title": "Derivative of a Function",
+       "pdfPage": 125
+      },
+      {
+       "cite": "Larson-PWL §11.3",
+       "title": "The Tangent Line Problem",
+       "pdfPage": 181
+      },
+      {
+       "cite": "Stewart-ET §2.8",
+       "title": "The Derivative as a Function",
+       "pdfPage": 188
+      }
+     ]
+    },
+    {
+     "id": "CA.2.4",
+     "title": "Estimating Derivatives from Tables and Graphs",
+     "summary": "Approximate f′(a) from data tables and graphs with difference quotients (incl. symmetric); use a calculator's numerical derivative.",
+     "prereqs": [
+      "CA.2.2"
+     ],
+     "aliases": [
+      "estimating derivatives",
+      "numerical derivative",
+      "symmetric difference quotient"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/02-differentiation-definition-and-basic/CA.2.4_estimating-derivatives-from-tables-and-graphs.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 2.3 Estimating Derivatives of a Function at a Point",
+      "AP Calculus AB and BC 2.3 Estimating Derivatives of a Function at a Point"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §3.2",
+       "title": "Differentiability",
+       "pdfPage": 135
+      }
+     ]
+    },
+    {
+     "id": "CA.2.5",
+     "title": "Differentiability and Continuity",
+     "summary": "Where a derivative fails (corners, cusps, vertical tangents, discontinuities); differentiable implies continuous; differentiability of piecewise functions.",
+     "prereqs": [
+      "CA.2.3",
+      "CA.1.8"
+     ],
+     "aliases": [
+      "differentiability",
+      "corners and cusps",
+      "vertical tangent",
+      "differentiable implies continuous"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/02-differentiation-definition-and-basic/CA.2.5_differentiability-and-continuity.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 2.4 Connecting Differentiability and Continuity",
+      "AP Calculus AB and BC 2.4 Connecting Differentiability and Continuity"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §3.2",
+       "title": "Differentiability",
+       "pdfPage": 135
+      },
+      {
+       "cite": "Stewart-ET §2.8",
+       "title": "The Derivative as a Function",
+       "pdfPage": 188
+      }
+     ]
+    },
+    {
+     "id": "CA.2.6",
+     "title": "The Power Rule and Basic Derivative Rules",
+     "summary": "Constant, power (any real exponent), constant-multiple, sum and difference rules; rewriting radicals and reciprocals as powers before differentiating.",
+     "prereqs": [
+      "CA.2.3",
+      "A2.5.1"
+     ],
+     "aliases": [
+      "power rule",
+      "constant multiple rule",
+      "sum and difference rules",
+      "rules for differentiation"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/02-differentiation-definition-and-basic/CA.2.6_the-power-rule-and-basic-derivative-rules.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 2.5 Applying the Power Rule",
+      "AP Calculus AB 2.6 Derivative Rules: Constant, Sum, Difference, and Constant Multiple",
+      "AP Calculus AB and BC 2.5 Applying the Power Rule",
+      "AP Calculus AB and BC 2.6 Derivative Rules: Constant, Sum, Difference, and Constant Multiple"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §3.3",
+       "title": "Rules for Differentiation",
+       "pdfPage": 142
+      },
+      {
+       "cite": "Stewart-ET §3.1",
+       "title": "Derivatives of Polynomials and Exponential Functions",
+       "pdfPage": 209
+      }
+     ]
+    },
+    {
+     "id": "CA.2.7",
+     "title": "Derivatives of sin x, cos x, eˣ and ln x",
+     "summary": "Derivatives of sine, cosine, the natural exponential and the natural log, and their use with the basic rules; other bases come in CA.3.2.",
+     "prereqs": [
+      "CA.2.6",
+      "CA.1.5"
+     ],
+     "aliases": [
+      "derivatives of trigonometric functions",
+      "derivative of e^x",
+      "derivative of ln x"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/02-differentiation-definition-and-basic/CA.2.7_derivatives-of-sin-x-cos-x-ex-and-ln-x.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 2.7 Derivatives of cos x, sin x, eˣ, and ln x",
+      "AP Calculus AB and BC 2.7 Derivatives of cos x, sin x, eˣ, and ln x"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §3.5",
+       "title": "Derivatives of Trigonometric Functions",
+       "pdfPage": 167
+      },
+      {
+       "cite": "Demana-Calc §4.4",
+       "title": "Derivatives of Exponential and Logarithmic Functions",
+       "pdfPage": 204
+      },
+      {
+       "cite": "Stewart-ET §3.1",
+       "title": "Derivatives of Polynomials and Exponential Functions",
+       "pdfPage": 209
+      },
+      {
+       "cite": "Stewart-ET §3.3",
+       "title": "Derivatives of Trigonometric Functions",
+       "pdfPage": 226
+      }
+     ]
+    },
+    {
+     "id": "CA.2.8",
+     "title": "The Product Rule",
+     "summary": "Differentiate products (fg)′ = f′g + fg′, including from tables of values and with trig, exponential and log factors.",
+     "prereqs": [
+      "CA.2.7"
+     ],
+     "aliases": [
+      "product rule"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/02-differentiation-definition-and-basic/CA.2.8_the-product-rule.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 2.8 The Product Rule",
+      "AP Calculus AB and BC 2.8 The Product Rule"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §3.3",
+       "title": "Rules for Differentiation",
+       "pdfPage": 142
+      },
+      {
+       "cite": "Stewart-ET §3.2",
+       "title": "The Product and Quotient Rules",
+       "pdfPage": 220
+      }
+     ]
+    },
+    {
+     "id": "CA.2.9",
+     "title": "The Quotient Rule",
+     "summary": "Differentiate quotients (f/g)′ = (f′g − fg′)/g², including from tables; decide when rewriting beats the quotient rule.",
+     "prereqs": [
+      "CA.2.8"
+     ],
+     "aliases": [
+      "quotient rule"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/02-differentiation-definition-and-basic/CA.2.9_the-quotient-rule.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 2.9 The Quotient Rule",
+      "AP Calculus AB and BC 2.9 The Quotient Rule"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §3.3",
+       "title": "Rules for Differentiation",
+       "pdfPage": 142
+      },
+      {
+       "cite": "Stewart-ET §3.2",
+       "title": "The Product and Quotient Rules",
+       "pdfPage": 220
+      }
+     ]
+    },
+    {
+     "id": "CA.2.10",
+     "title": "Derivatives of tan x, cot x, sec x and csc x",
+     "summary": "Derive and use the derivatives of the other four trig functions with the quotient rule.",
+     "prereqs": [
+      "CA.2.9"
+     ],
+     "aliases": [
+      "derivatives of tangent, cotangent, secant, cosecant",
+      "derivatives of trigonometric functions"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/02-differentiation-definition-and-basic/CA.2.10_derivatives-of-tan-x-cot-x-sec-x-and-csc-x.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 2.10 Finding the Derivatives of Tangent, Cotangent, Secant, and/or Cosecant Functions",
+      "AP Calculus AB and BC 2.10 Finding the Derivatives of Tangent, Cotangent, Secant, and/or Cosecant Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §3.5",
+       "title": "Derivatives of Trigonometric Functions",
+       "pdfPage": 167
+      },
+      {
+       "cite": "Stewart-ET §3.3",
+       "title": "Derivatives of Trigonometric Functions",
+       "pdfPage": 226
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Differentiation: Composite, Implicit and Inverse Functions",
+   "note": "AP CED Unit 3",
+   "folder": "calculus-bc/03-differentiation-composite-implicit-and",
+   "topics": [
+    {
+     "id": "CA.3.1",
+     "title": "The Chain Rule",
+     "summary": "Differentiate compositions f(g(x)) in both notations, including nested chains, powers of functions, and values from tables and graphs.",
+     "prereqs": [
+      "CA.2.10",
+      "A2.5.4"
+     ],
+     "aliases": [
+      "chain rule",
+      "composite functions",
+      "outside-inside rule"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/03-differentiation-composite-implicit-and/CA.3.1_the-chain-rule.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 3.1 The Chain Rule",
+      "AP Calculus AB and BC 3.1 The Chain Rule"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §4.1",
+       "title": "Chain Rule",
+       "pdfPage": 180
+      },
+      {
+       "cite": "Stewart-ET §3.4",
+       "title": "The Chain Rule",
+       "pdfPage": 234
+      }
+     ]
+    },
+    {
+     "id": "CA.3.2",
+     "title": "Derivatives of aˣ and logₐ x",
+     "summary": "Derivatives of exponential and logarithmic functions with any base, and of e^u and ln u via the chain rule; logarithmic differentiation is CA.11.2.",
+     "prereqs": [
+      "CA.3.1",
+      "A2.6.5"
+     ],
+     "aliases": [
+      "derivatives of exponential and logarithmic functions",
+      "derivative of a^x",
+      "derivative of log base a"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/03-differentiation-composite-implicit-and/CA.3.2_derivatives-of-ax-and-loga-x.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 3.1 The Chain Rule",
+      "AP Calculus AB and BC 3.1 The Chain Rule"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §4.4",
+       "title": "Derivatives of Exponential and Logarithmic Functions",
+       "pdfPage": 204
+      },
+      {
+       "cite": "Stewart-ET §3.4",
+       "title": "The Chain Rule",
+       "pdfPage": 234
+      },
+      {
+       "cite": "Stewart-ET §3.6",
+       "title": "Derivatives of Logarithmic and Inverse Trigonometric Functions",
+       "pdfPage": 252
+      }
+     ]
+    },
+    {
+     "id": "CA.3.3",
+     "title": "Implicit Differentiation",
+     "summary": "Differentiate both sides of an equation in x and y with respect to x and solve for dy/dx; slopes and tangent lines of implicit curves.",
+     "prereqs": [
+      "CA.3.1"
+     ],
+     "aliases": [
+      "implicit differentiation",
+      "implicitly defined functions"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/03-differentiation-composite-implicit-and/CA.3.3_implicit-differentiation.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 3.2 Implicit Differentiation",
+      "AP Calculus AB and BC 3.2 Implicit Differentiation"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §4.2",
+       "title": "Implicit Differentiation",
+       "pdfPage": 189
+      },
+      {
+       "cite": "Stewart-ET §3.5",
+       "title": "Implicit Differentiation",
+       "pdfPage": 244
+      }
+     ]
+    },
+    {
+     "id": "CA.3.4",
+     "title": "Derivatives of Inverse Functions",
+     "summary": "Use (f⁻¹)′(a) = 1/f′(f⁻¹(a)) with formulas, tables and graphs; the reciprocal-slope relationship of inverse functions.",
+     "prereqs": [
+      "CA.3.1",
+      "A2.5.5"
+     ],
+     "aliases": [
+      "differentiating inverse functions",
+      "inverse function derivative"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/03-differentiation-composite-implicit-and/CA.3.4_derivatives-of-inverse-functions.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 3.3 Differentiating Inverse Functions",
+      "AP Calculus AB and BC 3.3 Differentiating Inverse Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §4.3",
+       "title": "Derivatives of Inverse Trigonometric Functions",
+       "pdfPage": 197
+      }
+     ]
+    },
+    {
+     "id": "CA.3.5",
+     "title": "Derivatives of Inverse Trigonometric Functions",
+     "summary": "Derivatives of arcsin, arccos, arctan (and arccot, arcsec, arccsc) and their compositions via the chain rule.",
+     "prereqs": [
+      "CA.3.4",
+      "PC.4.10"
+     ],
+     "aliases": [
+      "derivative of arcsin",
+      "derivative of arctan",
+      "inverse trig derivatives"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/03-differentiation-composite-implicit-and/CA.3.5_derivatives-of-inverse-trigonometric-functions.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 3.4 Differentiating Inverse Trigonometric Functions",
+      "AP Calculus AB and BC 3.4 Differentiating Inverse Trigonometric Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §4.3",
+       "title": "Derivatives of Inverse Trigonometric Functions",
+       "pdfPage": 197
+      },
+      {
+       "cite": "Stewart-ET §3.6",
+       "title": "Derivatives of Logarithmic and Inverse Trigonometric Functions",
+       "pdfPage": 252
+      }
+     ]
+    },
+    {
+     "id": "CA.3.6",
+     "title": "Choosing a Differentiation Strategy",
+     "summary": "Mixed practice: decide which rules apply and in what order (rewrite, product, quotient, chain, implicit, inverse) for any given function.",
+     "prereqs": [
+      "CA.3.2",
+      "CA.3.3",
+      "CA.3.5"
+     ],
+     "aliases": [
+      "selecting procedures for calculating derivatives",
+      "mixed derivative practice"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/03-differentiation-composite-implicit-and/CA.3.6_choosing-a-differentiation-strategy.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 3.5 Selecting Procedures for Calculating Derivatives",
+      "AP Calculus AB and BC 3.5 Selecting Procedures for Calculating Derivatives"
+     ],
+     "sections": []
+    },
+    {
+     "id": "CA.3.7",
+     "title": "Higher-Order Derivatives",
+     "summary": "Second and higher derivatives and their notation, including second derivatives of implicitly defined relations.",
+     "prereqs": [
+      "CA.3.3"
+     ],
+     "aliases": [
+      "second derivative",
+      "higher derivatives",
+      "d²y/dx²",
+      "implicit second derivative"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/03-differentiation-composite-implicit-and/CA.3.7_higher-order-derivatives.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 3.6 Calculating Higher-Order Derivatives",
+      "AP Calculus AB and BC 3.6 Calculating Higher-Order Derivatives"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §3.3",
+       "title": "Rules for Differentiation",
+       "pdfPage": 142
+      },
+      {
+       "cite": "Demana-Calc §4.2",
+       "title": "Implicit Differentiation",
+       "pdfPage": 189
+      },
+      {
+       "cite": "Stewart-ET §2.8",
+       "title": "The Derivative as a Function",
+       "pdfPage": 188
+      },
+      {
+       "cite": "Stewart-ET §3.5",
+       "title": "Implicit Differentiation",
+       "pdfPage": 244
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Contextual Applications of Differentiation",
+   "note": "AP CED Unit 4",
+   "folder": "calculus-bc/04-contextual-applications-of",
+   "topics": [
+    {
+     "id": "CA.4.1",
+     "title": "Interpreting the Derivative in Context",
+     "summary": "State the meaning of f′(a) with units in applied settings (marginal cost, population, temperature); rates in science and economics; motion is CA.4.2.",
+     "prereqs": [
+      "CA.2.3"
+     ],
+     "aliases": [
+      "derivative in context",
+      "rates of change in applied contexts",
+      "marginal cost and revenue",
+      "units of the derivative"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/04-contextual-applications-of/CA.4.1_interpreting-the-derivative-in-context.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 4.1 Interpreting the Meaning of the Derivative in Context",
+      "AP Calculus AB 4.3 Rates of Change in Applied Contexts Other Than Motion",
+      "AP Calculus AB and BC 4.1 Interpreting the Meaning of the Derivative in Context",
+      "AP Calculus AB and BC 4.3 Rates of Change in Applied Contexts Other Than Motion"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §3.4",
+       "title": "Velocity and Other Rates of Change",
+       "pdfPage": 153
+      },
+      {
+       "cite": "Stewart-ET §2.7",
+       "title": "Derivatives and Rates of Change",
+       "pdfPage": 175
+      },
+      {
+       "cite": "Stewart-ET §3.7",
+       "title": "Rates of Change in the Natural and Social Sciences",
+       "pdfPage": 260
+      }
+     ]
+    },
+    {
+     "id": "CA.4.2",
+     "title": "Straight-Line Motion: Position, Velocity and Acceleration",
+     "summary": "v = s′, a = v′ = s″; speed; when a particle moves left/right, is at rest, changes direction, or speeds up/slows down.",
+     "prereqs": [
+      "CA.4.1",
+      "CA.3.7"
+     ],
+     "aliases": [
+      "particle motion",
+      "rectilinear motion",
+      "velocity and acceleration",
+      "speeding up or slowing down"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/04-contextual-applications-of/CA.4.2_straight-line-motion-position-velocity-and.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 4.2 Straight-Line Motion: Connecting Position, Velocity, and Acceleration",
+      "AP Calculus AB and BC 4.2 Straight-Line Motion: Connecting Position, Velocity, and Acceleration"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §3.4",
+       "title": "Velocity and Other Rates of Change",
+       "pdfPage": 153
+      },
+      {
+       "cite": "Stewart-ET §3.7",
+       "title": "Rates of Change in the Natural and Social Sciences",
+       "pdfPage": 260
+      }
+     ]
+    },
+    {
+     "id": "CA.4.3",
+     "title": "Introduction to Related Rates",
+     "summary": "Differentiate an equation relating quantities with respect to time and interpret the related rates; implicit differentiation in t.",
+     "prereqs": [
+      "CA.3.3",
+      "CA.4.1"
+     ],
+     "aliases": [
+      "related rates",
+      "differentiating with respect to time"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/04-contextual-applications-of/CA.4.3_introduction-to-related-rates.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 4.4 Introduction to Related Rates",
+      "AP Calculus AB and BC 4.4 Introduction to Related Rates"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §5.6",
+       "title": "Related Rates",
+       "pdfPage": 276
+      },
+      {
+       "cite": "Stewart-ET §3.9",
+       "title": "Related Rates",
+       "pdfPage": 282
+      }
+     ]
+    },
+    {
+     "id": "CA.4.4",
+     "title": "Solving Related Rates Problems",
+     "summary": "Full related-rates problems: sketch, relate variables (Pythagorean, similar triangles, volume, trig), differentiate, substitute the instant's values.",
+     "prereqs": [
+      "CA.4.3",
+      "GE.9.3"
+     ],
+     "aliases": [
+      "related rates problems",
+      "ladder problem",
+      "cone filling problem",
+      "shadow problem"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/04-contextual-applications-of/CA.4.4_solving-related-rates-problems.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 4.5 Solving Related Rates Problems",
+      "AP Calculus AB and BC 4.5 Solving Related Rates Problems"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §5.6",
+       "title": "Related Rates",
+       "pdfPage": 276
+      },
+      {
+       "cite": "Stewart-ET §3.9",
+       "title": "Related Rates",
+       "pdfPage": 282
+      }
+     ]
+    },
+    {
+     "id": "CA.4.5",
+     "title": "Local Linearity and Linearization",
+     "summary": "Tangent-line approximation L(x) = f(a) + f′(a)(x − a); estimate values; use concavity to tell over- vs. underestimates.",
+     "prereqs": [
+      "CA.2.2",
+      "CA.3.7"
+     ],
+     "aliases": [
+      "linear approximation",
+      "tangent line approximation",
+      "linearization",
+      "local linearity"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/04-contextual-applications-of/CA.4.5_local-linearity-and-linearization.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 4.6 Approximating Values of a Function Using Local Linearity and Linearization",
+      "AP Calculus AB and BC 4.6 Approximating Values of a Function Using Local Linearity and Linearization"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §5.5",
+       "title": "Linearization and Differentials",
+       "pdfPage": 263
+      },
+      {
+       "cite": "Stewart-ET §3.10",
+       "title": "Linear Approximations and Differentials",
+       "pdfPage": 289
+      }
+     ]
+    },
+    {
+     "id": "CA.4.6",
+     "title": "L'Hôpital's Rule",
+     "summary": "Evaluate limits of 0/0 and ∞/∞ forms with L'Hôpital's Rule, checking the hypotheses; other indeterminate forms are CA.11.6.",
+     "prereqs": [
+      "CA.3.6",
+      "CA.1.11"
+     ],
+     "aliases": [
+      "L'Hospital's rule",
+      "indeterminate forms",
+      "0/0 and ∞/∞"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/04-contextual-applications-of/CA.4.6_l-hopital-s-rule.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 4.7 Using L'Hospital's Rule for Determining Limits of Indeterminate Forms",
+      "AP Calculus AB and BC 4.7 Using L'Hospital's Rule for Determining Limits of Indeterminate Forms"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §9.2",
+       "title": "L’Hôpital’s Rule",
+       "pdfPage": 473
+      },
+      {
+       "cite": "Stewart-ET §4.4",
+       "title": "Indeterminate Forms and l’Hospital’s Rule",
+       "pdfPage": 344
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Analytical Applications of Differentiation",
+   "note": "AP CED Unit 5",
+   "folder": "calculus-bc/05-analytical-applications-of",
+   "topics": [
+    {
+     "id": "CA.5.1",
+     "title": "The Mean Value Theorem",
+     "summary": "State and apply the MVT and Rolle's Theorem, verifying hypotheses; find c; consequences (f′ = 0 ⇒ f constant).",
+     "prereqs": [
+      "CA.2.5",
+      "CA.1.12"
+     ],
+     "aliases": [
+      "MVT",
+      "Rolle's theorem",
+      "mean value theorem for derivatives"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/05-analytical-applications-of/CA.5.1_the-mean-value-theorem.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 5.1 Using the Mean Value Theorem",
+      "AP Calculus AB and BC 5.1 Using the Mean Value Theorem"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §5.2",
+       "title": "Mean Value Theorem",
+       "pdfPage": 226
+      },
+      {
+       "cite": "Stewart-ET §4.2",
+       "title": "The Mean Value Theorem",
+       "pdfPage": 325
+      }
+     ]
+    },
+    {
+     "id": "CA.5.2",
+     "title": "Extreme Values and Critical Points",
+     "summary": "Extreme Value Theorem; absolute vs. relative extrema; critical points where f′ = 0 or f′ is undefined.",
+     "prereqs": [
+      "CA.3.6"
+     ],
+     "aliases": [
+      "extreme value theorem",
+      "critical points",
+      "local and global extrema",
+      "absolute and relative extrema"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/05-analytical-applications-of/CA.5.2_extreme-values-and-critical-points.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 5.2 Extreme Value Theorem, Global Versus Local Extrema, and Critical Points",
+      "AP Calculus AB and BC 5.2 Extreme Value Theorem, Global Versus Local Extrema, and Critical Points"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §5.1",
+       "title": "Extreme Values of Functions",
+       "pdfPage": 217
+      },
+      {
+       "cite": "Stewart-ET §4.1",
+       "title": "Maximum and Minimum Values",
+       "pdfPage": 315
+      }
+     ]
+    },
+    {
+     "id": "CA.5.3",
+     "title": "Increasing and Decreasing Functions",
+     "summary": "Use the sign of f′ (sign chart) to find intervals of increase and decrease, with written justification.",
+     "prereqs": [
+      "CA.5.2",
+      "CA.5.1"
+     ],
+     "aliases": [
+      "increasing and decreasing intervals",
+      "sign chart of f′",
+      "monotonic functions"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/05-analytical-applications-of/CA.5.3_increasing-and-decreasing-functions.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 5.3 Determining Intervals on Which a Function Is Increasing or Decreasing",
+      "AP Calculus AB and BC 5.3 Determining Intervals on Which a Function Is Increasing or Decreasing"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §5.2",
+       "title": "Mean Value Theorem",
+       "pdfPage": 226
+      },
+      {
+       "cite": "Stewart-ET §4.3",
+       "title": "What Derivatives Tell Us about the Shape of a Graph",
+       "pdfPage": 331
+      }
+     ]
+    },
+    {
+     "id": "CA.5.4",
+     "title": "The First Derivative Test",
+     "summary": "Classify critical points as relative maxima, minima or neither from sign changes of f′.",
+     "prereqs": [
+      "CA.5.3"
+     ],
+     "aliases": [
+      "first derivative test",
+      "relative extrema"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/05-analytical-applications-of/CA.5.4_the-first-derivative-test.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 5.4 Using the First Derivative Test to Determine Relative (Local) Extrema",
+      "AP Calculus AB and BC 5.4 Using the First Derivative Test to Determine Relative (Local) Extrema"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §5.3",
+       "title": "Connecting f′ and f″ with the Graph of f",
+       "pdfPage": 235
+      },
+      {
+       "cite": "Stewart-ET §4.3",
+       "title": "What Derivatives Tell Us about the Shape of a Graph",
+       "pdfPage": 331
+      }
+     ]
+    },
+    {
+     "id": "CA.5.5",
+     "title": "The Candidates Test for Absolute Extrema",
+     "summary": "Find absolute extrema on a closed interval by checking critical points and endpoints (closed interval method).",
+     "prereqs": [
+      "CA.5.2"
+     ],
+     "aliases": [
+      "candidates test",
+      "closed interval method",
+      "absolute extrema on a closed interval"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/05-analytical-applications-of/CA.5.5_the-candidates-test-for-absolute-extrema.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 5.5 Using the Candidates Test to Determine Absolute (Global) Extrema",
+      "AP Calculus AB and BC 5.5 Using the Candidates Test to Determine Absolute (Global) Extrema"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §5.1",
+       "title": "Extreme Values of Functions",
+       "pdfPage": 217
+      },
+      {
+       "cite": "Stewart-ET §4.1",
+       "title": "Maximum and Minimum Values",
+       "pdfPage": 315
+      }
+     ]
+    },
+    {
+     "id": "CA.5.6",
+     "title": "Concavity and Points of Inflection",
+     "summary": "Concave up/down from the sign of f″ (or f′ increasing/decreasing); find and justify points of inflection.",
+     "prereqs": [
+      "CA.5.3",
+      "CA.3.7"
+     ],
+     "aliases": [
+      "concavity",
+      "inflection points",
+      "second derivative and concavity"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/05-analytical-applications-of/CA.5.6_concavity-and-points-of-inflection.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 5.6 Determining Concavity of Functions over Their Domains",
+      "AP Calculus AB and BC 5.6 Determining Concavity of Functions over Their Domains"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §5.3",
+       "title": "Connecting f′ and f″ with the Graph of f",
+       "pdfPage": 235
+      },
+      {
+       "cite": "Stewart-ET §4.3",
+       "title": "What Derivatives Tell Us about the Shape of a Graph",
+       "pdfPage": 331
+      }
+     ]
+    },
+    {
+     "id": "CA.5.7",
+     "title": "The Second Derivative Test",
+     "summary": "Classify critical points with f″; when the test is inconclusive and the first derivative test is needed.",
+     "prereqs": [
+      "CA.5.6",
+      "CA.5.4"
+     ],
+     "aliases": [
+      "second derivative test"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/05-analytical-applications-of/CA.5.7_the-second-derivative-test.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 5.7 Using the Second Derivative Test to Determine Extrema",
+      "AP Calculus AB and BC 5.7 Using the Second Derivative Test to Determine Extrema"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §5.3",
+       "title": "Connecting f′ and f″ with the Graph of f",
+       "pdfPage": 235
+      },
+      {
+       "cite": "Stewart-ET §4.3",
+       "title": "What Derivatives Tell Us about the Shape of a Graph",
+       "pdfPage": 331
+      }
+     ]
+    },
+    {
+     "id": "CA.5.8",
+     "title": "Sketching Graphs of Functions and Their Derivatives",
+     "summary": "Sketch f from information about f′ and f″ (and f′ from f); full curve sketching with intercepts, asymptotes, extrema, concavity.",
+     "prereqs": [
+      "CA.5.7",
+      "CA.1.11"
+     ],
+     "aliases": [
+      "curve sketching",
+      "graphing with derivatives",
+      "summary of curve sketching"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/05-analytical-applications-of/CA.5.8_sketching-graphs-of-functions-and-their.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 5.8 Sketching Graphs of Functions and Their Derivatives",
+      "AP Calculus AB and BC 5.8 Sketching Graphs of Functions and Their Derivatives"
+     ],
+     "sections": [
+      {
+       "cite": "Stewart-ET §4.5",
+       "title": "Summary of Curve Sketching",
+       "pdfPage": 355
+      },
+      {
+       "cite": "Stewart-ET §4.6",
+       "title": "Graphing with Calculus and Technology",
+       "pdfPage": 364
+      }
+     ]
+    },
+    {
+     "id": "CA.5.9",
+     "title": "Connecting f, f′ and f″",
+     "summary": "Read and justify the behavior of f from a given graph or table of f′ or f″; match graphs of f, f′, f″.",
+     "prereqs": [
+      "CA.5.8"
+     ],
+     "aliases": [
+      "connecting f′ and f″ with the graph of f",
+      "what derivatives tell us about the shape of a graph"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/05-analytical-applications-of/CA.5.9_connecting-f-f-and-f.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 5.9 Connecting a Function, Its First Derivative, and Its Second Derivative",
+      "AP Calculus AB and BC 5.9 Connecting a Function, Its First Derivative, and Its Second Derivative"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §5.3",
+       "title": "Connecting f′ and f″ with the Graph of f",
+       "pdfPage": 235
+      },
+      {
+       "cite": "Stewart-ET §4.6",
+       "title": "Graphing with Calculus and Technology",
+       "pdfPage": 364
+      }
+     ]
+    },
+    {
+     "id": "CA.5.10",
+     "title": "Optimization Problems",
+     "summary": "Model a quantity to maximize or minimize (area, volume, cost, distance, profit), reduce to one variable, find and justify the absolute extremum.",
+     "prereqs": [
+      "CA.5.5",
+      "CA.5.4"
+     ],
+     "aliases": [
+      "optimization",
+      "modeling and optimization",
+      "max/min word problems"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/05-analytical-applications-of/CA.5.10_optimization-problems.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 5.10 Introduction to Optimization Problems",
+      "AP Calculus AB 5.11 Solving Optimization Problems",
+      "AP Calculus AB and BC 5.10 Introduction to Optimization Problems",
+      "AP Calculus AB and BC 5.11 Solving Optimization Problems"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §5.4",
+       "title": "Modeling and Optimization",
+       "pdfPage": 249
+      },
+      {
+       "cite": "Stewart-ET §4.7",
+       "title": "Optimization Problems",
+       "pdfPage": 371
+      }
+     ]
+    },
+    {
+     "id": "CA.5.11",
+     "title": "Behaviors of Implicit Relations",
+     "summary": "Horizontal and vertical tangents, extrema and concavity for implicitly defined curves using dy/dx and d²y/dx².",
+     "prereqs": [
+      "CA.3.7",
+      "CA.5.7"
+     ],
+     "aliases": [
+      "horizontal and vertical tangents of implicit curves",
+      "exploring behaviors of implicit relations"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/05-analytical-applications-of/CA.5.11_behaviors-of-implicit-relations.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 5.12 Exploring Behaviors of Implicit Relations",
+      "AP Calculus AB and BC 5.12 Exploring Behaviors of Implicit Relations"
+     ],
+     "sections": []
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Integration and Accumulation of Change",
+   "note": "AP CED Unit 6; BC topics at CED positions",
+   "folder": "calculus-bc/06-integration-and-accumulation-of-change",
+   "topics": [
+    {
+     "id": "CA.6.1",
+     "title": "Accumulation of Change",
+     "summary": "Area under a rate graph as accumulated (net) change; distance from a velocity graph; units of the area; signed area.",
+     "prereqs": [
+      "CA.4.1"
+     ],
+     "aliases": [
+      "exploring accumulations of change",
+      "area under a rate curve",
+      "net change from a graph"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/06-integration-and-accumulation-of-change/CA.6.1_accumulation-of-change.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 6.1 Exploring Accumulations of Change",
+      "AP Calculus AB and BC 6.1 Exploring Accumulations of Change"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §6.1",
+       "title": "Estimating with Finite Sums",
+       "pdfPage": 292
+      },
+      {
+       "cite": "Stewart-ET §5.1",
+       "title": "The Area and Distance Problems",
+       "pdfPage": 407
+      }
+     ]
+    },
+    {
+     "id": "CA.6.2",
+     "title": "Riemann Sums: Left, Right and Midpoint",
+     "summary": "Approximate area with left, right and midpoint rectangles from formulas, graphs and tables (incl. unequal widths); over/under estimates.",
+     "prereqs": [
+      "CA.6.1"
+     ],
+     "aliases": [
+      "Riemann sums",
+      "LRAM RRAM MRAM",
+      "estimating with finite sums",
+      "rectangle approximation"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/06-integration-and-accumulation-of-change/CA.6.2_riemann-sums-left-right-and-midpoint.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 6.2 Approximating Areas with Riemann Sums",
+      "AP Calculus AB and BC 6.2 Approximating Areas with Riemann Sums"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §6.1",
+       "title": "Estimating with Finite Sums",
+       "pdfPage": 292
+      },
+      {
+       "cite": "Larson-PWL §11.5",
+       "title": "The Area Problem",
+       "pdfPage": 185
+      },
+      {
+       "cite": "Stewart-ET §5.1",
+       "title": "The Area and Distance Problems",
+       "pdfPage": 407
+      },
+      {
+       "cite": "Stewart-PC §12.5",
+       "title": "Areas",
+       "pdfPage": 943
+      }
+     ]
+    },
+    {
+     "id": "CA.6.3",
+     "title": "The Trapezoidal Rule",
+     "summary": "Approximate a definite integral with trapezoidal sums from formulas and tables; compare with Riemann sums; over/under via concavity.",
+     "prereqs": [
+      "CA.6.2"
+     ],
+     "aliases": [
+      "trapezoidal sums",
+      "trapezoid rule",
+      "approximating area with trapezoids"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/06-integration-and-accumulation-of-change/CA.6.3_the-trapezoidal-rule.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 6.2 Approximating Areas with Riemann Sums",
+      "AP Calculus AB and BC 6.2 Approximating Areas with Riemann Sums"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §6.5",
+       "title": "Trapezoidal Rule",
+       "pdfPage": 335
+      },
+      {
+       "cite": "Stewart-ET §7.7",
+       "title": "Approximate Integration",
+       "pdfPage": 564
+      }
+     ]
+    },
+    {
+     "id": "CA.6.4",
+     "title": "Riemann Sums, Summation Notation and the Definite Integral",
+     "summary": "Sigma notation; the definite integral as the limit of Riemann sums; converting between a limit of sums and integral notation.",
+     "prereqs": [
+      "CA.6.2",
+      "A2.9.2"
+     ],
+     "aliases": [
+      "definite integral definition",
+      "limit of Riemann sums",
+      "sigma notation",
+      "definite integrals"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/06-integration-and-accumulation-of-change/CA.6.4_riemann-sums-summation-notation-and-the.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 6.3 Riemann Sums, Summation Notation, and Definite Integral Notation",
+      "AP Calculus AB and BC 6.3 Riemann Sums, Summation Notation, and Definite Integral Notation"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §6.2",
+       "title": "Definite Integrals",
+       "pdfPage": 303
+      },
+      {
+       "cite": "Larson-PWL §11.5",
+       "title": "The Area Problem",
+       "pdfPage": 185
+      },
+      {
+       "cite": "Stewart-ET §5.2",
+       "title": "The Definite Integral",
+       "pdfPage": 419
+      },
+      {
+       "cite": "Stewart-PC §12.5",
+       "title": "Areas",
+       "pdfPage": 943
+      }
+     ]
+    },
+    {
+     "id": "CA.6.5",
+     "title": "Properties of Definite Integrals",
+     "summary": "Evaluate integrals with geometry (areas of shapes); additivity over intervals, reversing limits, constant multiple, sums; integrals of piecewise functions.",
+     "prereqs": [
+      "CA.6.4"
+     ],
+     "aliases": [
+      "properties of definite integrals",
+      "integrals as areas",
+      "integrals using geometry"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/06-integration-and-accumulation-of-change/CA.6.5_properties-of-definite-integrals.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 6.6 Applying Properties of Definite Integrals",
+      "AP Calculus AB and BC 6.6 Applying Properties of Definite Integrals"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §6.2",
+       "title": "Definite Integrals",
+       "pdfPage": 303
+      },
+      {
+       "cite": "Demana-Calc §6.3",
+       "title": "Definite Integrals and Antiderivatives",
+       "pdfPage": 314
+      },
+      {
+       "cite": "Stewart-ET §5.2",
+       "title": "The Definite Integral",
+       "pdfPage": 419
+      }
+     ]
+    },
+    {
+     "id": "CA.6.6",
+     "title": "The Fundamental Theorem of Calculus and Accumulation Functions",
+     "summary": "FTC Part 1: d/dx ∫ₐˣ f(t) dt = f(x), including variable limits g(x) with the chain rule.",
+     "prereqs": [
+      "CA.6.5",
+      "CA.3.1"
+     ],
+     "aliases": [
+      "FTC part 1",
+      "accumulation functions",
+      "derivative of an integral"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/06-integration-and-accumulation-of-change/CA.6.6_the-fundamental-theorem-of-calculus-and.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 6.4 The Fundamental Theorem of Calculus and Accumulation Functions",
+      "AP Calculus AB and BC 6.4 The Fundamental Theorem of Calculus and Accumulation Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §6.4",
+       "title": "Fundamental Theorem of Calculus",
+       "pdfPage": 323
+      },
+      {
+       "cite": "Stewart-ET §5.3",
+       "title": "The Fundamental Theorem of Calculus",
+       "pdfPage": 434
+      }
+     ]
+    },
+    {
+     "id": "CA.6.7",
+     "title": "Behavior of Accumulation Functions",
+     "summary": "Analyze g(x) = ∫ₐˣ f(t) dt from the graph of f: values, increasing/decreasing, extrema, concavity and inflection points of g.",
+     "prereqs": [
+      "CA.6.6",
+      "CA.5.9"
+     ],
+     "aliases": [
+      "interpreting accumulation functions",
+      "graph of an accumulation function"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/06-integration-and-accumulation-of-change/CA.6.7_behavior-of-accumulation-functions.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 6.5 Interpreting the Behavior of Accumulation Functions Involving Area",
+      "AP Calculus AB and BC 6.5 Interpreting the Behavior of Accumulation Functions Involving Area"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §6.4",
+       "title": "Fundamental Theorem of Calculus",
+       "pdfPage": 323
+      },
+      {
+       "cite": "Stewart-ET §5.3",
+       "title": "The Fundamental Theorem of Calculus",
+       "pdfPage": 434
+      }
+     ]
+    },
+    {
+     "id": "CA.6.8",
+     "title": "Antiderivatives and Indefinite Integrals",
+     "summary": "Basic antiderivative rules (power, trig, eˣ, 1/x, inverse-trig forms); ∫ notation and +C; find a particular antiderivative from an initial condition.",
+     "prereqs": [
+      "CA.3.5"
+     ],
+     "aliases": [
+      "antiderivatives",
+      "indefinite integrals",
+      "basic integration rules",
+      "antidifferentiation"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/06-integration-and-accumulation-of-change/CA.6.8_antiderivatives-and-indefinite-integrals.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 6.8 Finding Antiderivatives and Indefinite Integrals: Basic Rules and Notation",
+      "AP Calculus AB and BC 6.8 Finding Antiderivatives and Indefinite Integrals: Basic Rules and Notation"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §7.2",
+       "title": "Antidifferentiation by Substitution",
+       "pdfPage": 362
+      },
+      {
+       "cite": "Stewart-ET §4.9",
+       "title": "Antiderivatives",
+       "pdfPage": 391
+      },
+      {
+       "cite": "Stewart-ET §5.4",
+       "title": "Indefinite Integrals and the Net Change Theorem",
+       "pdfPage": 444
+      }
+     ]
+    },
+    {
+     "id": "CA.6.9",
+     "title": "Evaluating Definite Integrals with the Fundamental Theorem",
+     "summary": "FTC Part 2: ∫ₐᵇ f(x) dx = F(b) − F(a); evaluate definite integrals with antiderivatives; net change theorem.",
+     "prereqs": [
+      "CA.6.8",
+      "CA.6.5"
+     ],
+     "aliases": [
+      "FTC part 2",
+      "evaluation theorem",
+      "net change theorem",
+      "definite integrals and antiderivatives"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/06-integration-and-accumulation-of-change/CA.6.9_evaluating-definite-integrals-with-the.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 6.7 The Fundamental Theorem of Calculus and Definite Integrals",
+      "AP Calculus AB and BC 6.7 The Fundamental Theorem of Calculus and Definite Integrals"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §6.4",
+       "title": "Fundamental Theorem of Calculus",
+       "pdfPage": 323
+      },
+      {
+       "cite": "Stewart-ET §5.3",
+       "title": "The Fundamental Theorem of Calculus",
+       "pdfPage": 434
+      },
+      {
+       "cite": "Stewart-ET §5.4",
+       "title": "Indefinite Integrals and the Net Change Theorem",
+       "pdfPage": 444
+      }
+     ]
+    },
+    {
+     "id": "CA.6.10",
+     "title": "Integration by Substitution",
+     "summary": "u-substitution for indefinite integrals: choosing u, rewriting du, adjusting constants, back-substituting.",
+     "prereqs": [
+      "CA.6.8",
+      "CA.3.1"
+     ],
+     "aliases": [
+      "u-substitution",
+      "substitution rule",
+      "antidifferentiation by substitution",
+      "change of variables"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/06-integration-and-accumulation-of-change/CA.6.10_integration-by-substitution.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 6.9 Integrating Using Substitution",
+      "AP Calculus AB and BC 6.9 Integrating Using Substitution"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §7.2",
+       "title": "Antidifferentiation by Substitution",
+       "pdfPage": 362
+      },
+      {
+       "cite": "Stewart-ET §5.5",
+       "title": "The Substitution Rule",
+       "pdfPage": 454
+      }
+     ]
+    },
+    {
+     "id": "CA.6.11",
+     "title": "Substitution in Definite Integrals",
+     "summary": "u-substitution with definite integrals: changing the limits of integration (or back-substituting) and evaluating.",
+     "prereqs": [
+      "CA.6.10",
+      "CA.6.9"
+     ],
+     "aliases": [
+      "changing limits of integration",
+      "definite integral substitution"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/06-integration-and-accumulation-of-change/CA.6.11_substitution-in-definite-integrals.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 6.9 Integrating Using Substitution",
+      "AP Calculus AB and BC 6.9 Integrating Using Substitution"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §7.2",
+       "title": "Antidifferentiation by Substitution",
+       "pdfPage": 362
+      },
+      {
+       "cite": "Stewart-ET §5.5",
+       "title": "The Substitution Rule",
+       "pdfPage": 454
+      }
+     ]
+    },
+    {
+     "id": "CA.6.12",
+     "title": "Integrating with Long Division and Completing the Square",
+     "summary": "Rewrite rational integrands by polynomial long division or completing the square to get ln and arctan forms.",
+     "prereqs": [
+      "CA.6.10",
+      "A1.8.6"
+     ],
+     "aliases": [
+      "integrals requiring long division",
+      "completing the square in integrals",
+      "arctan integrals"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/06-integration-and-accumulation-of-change/CA.6.12_integrating-with-long-division-and-completing.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 6.10 Integrating Functions Using Long Division and Completing the Square",
+      "AP Calculus AB and BC 6.10 Integrating Functions Using Long Division and Completing the Square"
+     ],
+     "sections": [
+      {
+       "cite": "Stewart-ET §7.4",
+       "title": "Integration of Rational Functions by Partial Fractions",
+       "pdfPage": 542
+      }
+     ]
+    },
+    {
+     "id": "CA.6.13",
+     "title": "Integration by Parts",
+     "summary": "∫u dv = uv − ∫v du; choosing u (LIATE), repeated and tabular parts, and cyclic integrals like ∫eˣ sin x dx.",
+     "prereqs": [
+      "CA.6.10",
+      "CA.2.8"
+     ],
+     "aliases": [
+      "integration by parts",
+      "antidifferentiation by parts",
+      "tabular integration",
+      "LIATE"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/06-integration-and-accumulation-of-change/CA.6.13_integration-by-parts.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 6.11 Integrating Using Integration by Parts (BC only)"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §7.3",
+       "title": "Antidifferentiation by Parts",
+       "pdfPage": 371
+      },
+      {
+       "cite": "Stewart-ET §7.1",
+       "title": "Integration by Parts",
+       "pdfPage": 521
+      }
+     ]
+    },
+    {
+     "id": "CA.6.14",
+     "title": "Integration Using Linear Partial Fractions",
+     "summary": "Decompose rational functions with distinct linear factors in the denominator and integrate; repeated/quadratic factors are CA.11.10.",
+     "prereqs": [
+      "CA.6.12"
+     ],
+     "aliases": [
+      "partial fractions",
+      "partial fraction decomposition",
+      "integration of rational functions"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/06-integration-and-accumulation-of-change/CA.6.14_integration-using-linear-partial-fractions.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 6.12 Using Linear Partial Fractions (BC only)"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §7.5",
+       "title": "Logistic Growth",
+       "pdfPage": 392
+      },
+      {
+       "cite": "Stewart-ET §7.4",
+       "title": "Integration of Rational Functions by Partial Fractions",
+       "pdfPage": 542
+      }
+     ]
+    },
+    {
+     "id": "CA.6.15",
+     "title": "Improper Integrals",
+     "summary": "Integrals with infinite limits or infinite discontinuities as limits; decide convergence or divergence and evaluate.",
+     "prereqs": [
+      "CA.6.9",
+      "CA.1.11"
+     ],
+     "aliases": [
+      "improper integrals",
+      "convergent and divergent integrals",
+      "infinite limits of integration"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/06-integration-and-accumulation-of-change/CA.6.15_improper-integrals.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 6.13 Evaluating Improper Integrals (BC only)"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §9.4",
+       "title": "Improper Integrals",
+       "pdfPage": 488
+      },
+      {
+       "cite": "Stewart-ET §7.8",
+       "title": "Improper Integrals",
+       "pdfPage": 577
+      }
+     ]
+    },
+    {
+     "id": "CA.6.16",
+     "title": "Choosing an Integration Technique",
+     "summary": "Mixed practice: recognize which method fits an integral (basic rule, rewriting, substitution, long division, completing the square, and BC methods).",
+     "prereqs": [
+      "CA.6.12"
+     ],
+     "aliases": [
+      "selecting techniques for antidifferentiation",
+      "strategy for integration",
+      "mixed integration practice"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/06-integration-and-accumulation-of-change/CA.6.16_choosing-an-integration-technique.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 6.14 Selecting Techniques for Antidifferentiation",
+      "AP Calculus AB and BC 6.14 Selecting Techniques for Antidifferentiation"
+     ],
+     "sections": [
+      {
+       "cite": "Stewart-ET §7.5",
+       "title": "Strategy for Integration",
+       "pdfPage": 552
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Differential Equations",
+   "note": "AP CED Unit 7",
+   "folder": "calculus-bc/07-differential-equations",
+   "topics": [
+    {
+     "id": "CA.7.1",
+     "title": "Writing and Verifying Differential Equations",
+     "summary": "Translate verbal rate statements into differential equations; verify that a function solves a DE; general vs. particular solutions.",
+     "prereqs": [
+      "CA.4.1",
+      "CA.3.7"
+     ],
+     "aliases": [
+      "modeling situations with differential equations",
+      "verifying solutions",
+      "differential equations"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/07-differential-equations/CA.7.1_writing-and-verifying-differential-equations.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 7.1 Modeling Situations with Differential Equations",
+      "AP Calculus AB 7.2 Verifying Solutions for Differential Equations",
+      "AP Calculus AB and BC 7.1 Modeling Situations with Differential Equations",
+      "AP Calculus AB and BC 7.2 Verifying Solutions for Differential Equations"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §7.1",
+       "title": "Slope Fields and Euler’s Method",
+       "pdfPage": 351
+      },
+      {
+       "cite": "Stewart-ET §9.1",
+       "title": "Modeling with Differential Equations",
+       "pdfPage": 641
+      }
+     ]
+    },
+    {
+     "id": "CA.7.2",
+     "title": "Slope Fields",
+     "summary": "Sketch slope fields from dy/dx, match fields to equations, and sketch and reason about solution curves through given points.",
+     "prereqs": [
+      "CA.7.1"
+     ],
+     "aliases": [
+      "slope fields",
+      "direction fields",
+      "sketching slope fields",
+      "reasoning using slope fields"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/07-differential-equations/CA.7.2_slope-fields.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 7.3 Sketching Slope Fields",
+      "AP Calculus AB 7.4 Reasoning Using Slope Fields",
+      "AP Calculus AB and BC 7.3 Sketching Slope Fields",
+      "AP Calculus AB and BC 7.4 Reasoning Using Slope Fields"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §7.1",
+       "title": "Slope Fields and Euler’s Method",
+       "pdfPage": 351
+      },
+      {
+       "cite": "Stewart-ET §9.2",
+       "title": "Direction Fields and Euler’s Method",
+       "pdfPage": 647
+      }
+     ]
+    },
+    {
+     "id": "CA.7.3",
+     "title": "Euler's Method",
+     "summary": "Approximate a solution of dy/dx = f(x, y) step by step from an initial condition; over/under estimates.",
+     "prereqs": [
+      "CA.7.2",
+      "CA.4.5"
+     ],
+     "aliases": [
+      "Euler's method",
+      "numerical solutions of differential equations"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/07-differential-equations/CA.7.3_euler-s-method.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 7.5 Approximating Solutions Using Euler's Method (BC only)"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §7.1",
+       "title": "Slope Fields and Euler’s Method",
+       "pdfPage": 351
+      },
+      {
+       "cite": "Stewart-ET §9.2",
+       "title": "Direction Fields and Euler’s Method",
+       "pdfPage": 647
+      }
+     ]
+    },
+    {
+     "id": "CA.7.4",
+     "title": "Separation of Variables: General Solutions",
+     "summary": "Solve separable differential equations by separating, integrating both sides and solving for y; the general solution.",
+     "prereqs": [
+      "CA.7.1",
+      "CA.6.10"
+     ],
+     "aliases": [
+      "separable differential equations",
+      "separation of variables",
+      "general solution"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/07-differential-equations/CA.7.4_separation-of-variables-general-solutions.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 7.6 Finding General Solutions Using Separation of Variables",
+      "AP Calculus AB and BC 7.6 Finding General Solutions Using Separation of Variables"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §7.4",
+       "title": "Exponential Growth and Decay",
+       "pdfPage": 380
+      },
+      {
+       "cite": "Stewart-ET §9.3",
+       "title": "Separable Equations",
+       "pdfPage": 656
+      }
+     ]
+    },
+    {
+     "id": "CA.7.5",
+     "title": "Particular Solutions with Initial Conditions",
+     "summary": "Use an initial condition to find the particular solution of a separable DE and state the domain on which it is valid.",
+     "prereqs": [
+      "CA.7.4"
+     ],
+     "aliases": [
+      "initial value problems",
+      "particular solutions",
+      "finding particular solutions"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/07-differential-equations/CA.7.5_particular-solutions-with-initial-conditions.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 7.7 Finding Particular Solutions Using Initial Conditions and Separation of Variables",
+      "AP Calculus AB and BC 7.7 Finding Particular Solutions Using Initial Conditions and Separation of Variables"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §7.4",
+       "title": "Exponential Growth and Decay",
+       "pdfPage": 380
+      },
+      {
+       "cite": "Stewart-ET §9.3",
+       "title": "Separable Equations",
+       "pdfPage": 656
+      }
+     ]
+    },
+    {
+     "id": "CA.7.6",
+     "title": "Exponential Growth and Decay Models",
+     "summary": "dy/dt = ky ⇒ y = y₀e^(kt); growth/decay, half-life, doubling time, Newton's law of cooling, continuous compounding.",
+     "prereqs": [
+      "CA.7.5",
+      "A2.6.8"
+     ],
+     "aliases": [
+      "exponential growth and decay",
+      "dy/dt = ky",
+      "half-life",
+      "Newton's law of cooling"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/07-differential-equations/CA.7.6_exponential-growth-and-decay-models.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 7.8 Exponential Models with Differential Equations",
+      "AP Calculus AB and BC 7.8 Exponential Models with Differential Equations"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §7.4",
+       "title": "Exponential Growth and Decay",
+       "pdfPage": 380
+      },
+      {
+       "cite": "Stewart-ET §3.8",
+       "title": "Exponential Growth and Decay",
+       "pdfPage": 274
+      },
+      {
+       "cite": "Stewart-ET §9.4",
+       "title": "Models for Population Growth",
+       "pdfPage": 666
+      }
+     ]
+    },
+    {
+     "id": "CA.7.7",
+     "title": "Logistic Growth Models",
+     "summary": "dP/dt = kP(1 − P/L): carrying capacity, maximum growth rate at P = L/2, solving and interpreting logistic models.",
+     "prereqs": [
+      "CA.7.6",
+      "CA.6.14"
+     ],
+     "aliases": [
+      "logistic growth",
+      "logistic differential equation",
+      "carrying capacity",
+      "models for population growth"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/07-differential-equations/CA.7.7_logistic-growth-models.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 7.9 Logistic Models with Differential Equations (BC only)"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §7.5",
+       "title": "Logistic Growth",
+       "pdfPage": 392
+      },
+      {
+       "cite": "Stewart-ET §9.4",
+       "title": "Models for Population Growth",
+       "pdfPage": 666
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Applications of Integration",
+   "note": "AP CED Unit 8",
+   "folder": "calculus-bc/08-applications-of-integration",
+   "topics": [
+    {
+     "id": "CA.8.1",
+     "title": "Average Value of a Function",
+     "summary": "f_avg = (1/(b − a)) ∫ₐᵇ f(x) dx from formulas, graphs and tables; the Mean Value Theorem for Integrals.",
+     "prereqs": [
+      "CA.6.9"
+     ],
+     "aliases": [
+      "average value",
+      "mean value theorem for integrals"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/08-applications-of-integration/CA.8.1_average-value-of-a-function.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 8.1 Finding the Average Value of a Function on an Interval",
+      "AP Calculus AB and BC 8.1 Finding the Average Value of a Function on an Interval"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §6.3",
+       "title": "Definite Integrals and Antiderivatives",
+       "pdfPage": 314
+      },
+      {
+       "cite": "Stewart-ET §6.5",
+       "title": "Average Value of a Function",
+       "pdfPage": 508
+      }
+     ]
+    },
+    {
+     "id": "CA.8.2",
+     "title": "Motion Problems with Integrals",
+     "summary": "From velocity to position: displacement vs. total distance traveled, position from an initial condition, velocity from acceleration.",
+     "prereqs": [
+      "CA.6.9",
+      "CA.4.2"
+     ],
+     "aliases": [
+      "position velocity acceleration with integrals",
+      "total distance traveled",
+      "displacement",
+      "particle motion"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/08-applications-of-integration/CA.8.2_motion-problems-with-integrals.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 8.2 Connecting Position, Velocity, and Acceleration of Functions Using Integrals",
+      "AP Calculus AB and BC 8.2 Connecting Position, Velocity, and Acceleration of Functions Using Integrals"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §8.1",
+       "title": "Integral as Net Change",
+       "pdfPage": 408
+      }
+     ]
+    },
+    {
+     "id": "CA.8.3",
+     "title": "Accumulation in Applied Contexts",
+     "summary": "Amount = initial value + ∫ rate; net change of quantities from rate functions and tables (rates in − rates out), with units.",
+     "prereqs": [
+      "CA.8.2"
+     ],
+     "aliases": [
+      "integral as net change",
+      "accumulation problems",
+      "rate in rate out"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/08-applications-of-integration/CA.8.3_accumulation-in-applied-contexts.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 8.3 Using Accumulation Functions and Definite Integrals in Applied Contexts",
+      "AP Calculus AB and BC 8.3 Using Accumulation Functions and Definite Integrals in Applied Contexts"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §8.1",
+       "title": "Integral as Net Change",
+       "pdfPage": 408
+      },
+      {
+       "cite": "Stewart-ET §5.4",
+       "title": "Indefinite Integrals and the Net Change Theorem",
+       "pdfPage": 444
+      }
+     ]
+    },
+    {
+     "id": "CA.8.4",
+     "title": "Area Between Curves (Functions of x)",
+     "summary": "∫(top − bottom) dx; find intersection points; split the integral where curves cross more than once (∫|f − g| dx).",
+     "prereqs": [
+      "CA.6.9"
+     ],
+     "aliases": [
+      "area between curves",
+      "areas in the plane",
+      "curves that intersect more than twice"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/08-applications-of-integration/CA.8.4_area-between-curves-functions-of-x.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 8.4 Finding the Area Between Curves Expressed as Functions of x",
+      "AP Calculus AB 8.6 Finding the Area Between Curves That Intersect at More Than Two Points",
+      "AP Calculus AB and BC 8.4 Finding the Area Between Curves Expressed as Functions of x",
+      "AP Calculus AB and BC 8.6 Finding the Area Between Curves That Intersect at More Than Two Points"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §8.2",
+       "title": "Areas in the Plane",
+       "pdfPage": 419
+      },
+      {
+       "cite": "Stewart-ET §6.1",
+       "title": "Areas Between Curves",
+       "pdfPage": 471
+      }
+     ]
+    },
+    {
+     "id": "CA.8.5",
+     "title": "Area Between Curves (Functions of y)",
+     "summary": "∫(right − left) dy; choose between integrating in x and in y.",
+     "prereqs": [
+      "CA.8.4"
+     ],
+     "aliases": [
+      "integrating with respect to y",
+      "area between curves in y"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/08-applications-of-integration/CA.8.5_area-between-curves-functions-of-y.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 8.5 Finding the Area Between Curves Expressed as Functions of y",
+      "AP Calculus AB and BC 8.5 Finding the Area Between Curves Expressed as Functions of y"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §8.2",
+       "title": "Areas in the Plane",
+       "pdfPage": 419
+      },
+      {
+       "cite": "Stewart-ET §6.1",
+       "title": "Areas Between Curves",
+       "pdfPage": 471
+      }
+     ]
+    },
+    {
+     "id": "CA.8.6",
+     "title": "Volumes with Square and Rectangle Cross Sections",
+     "summary": "V = ∫A(x) dx for solids whose cross sections perpendicular to an axis are squares or rectangles.",
+     "prereqs": [
+      "CA.8.4"
+     ],
+     "aliases": [
+      "volumes with known cross sections",
+      "cross-sectional volume",
+      "volume by slicing"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/08-applications-of-integration/CA.8.6_volumes-with-square-and-rectangle-cross-sections.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 8.7 Volumes with Cross Sections: Squares and Rectangles",
+      "AP Calculus AB and BC 8.7 Volumes with Cross Sections: Squares and Rectangles"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §8.3",
+       "title": "Volumes",
+       "pdfPage": 428
+      },
+      {
+       "cite": "Stewart-ET §6.2",
+       "title": "Volumes",
+       "pdfPage": 481
+      }
+     ]
+    },
+    {
+     "id": "CA.8.7",
+     "title": "Volumes with Triangle and Semicircle Cross Sections",
+     "summary": "Known-cross-section volumes with equilateral/right isosceles triangles and semicircles, perpendicular to the x- or y-axis.",
+     "prereqs": [
+      "CA.8.6",
+      "CA.8.5"
+     ],
+     "aliases": [
+      "triangular cross sections",
+      "semicircular cross sections"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/08-applications-of-integration/CA.8.7_volumes-with-triangle-and-semicircle-cross.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 8.8 Volumes with Cross Sections: Triangles and Semicircles",
+      "AP Calculus AB and BC 8.8 Volumes with Cross Sections: Triangles and Semicircles"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §8.3",
+       "title": "Volumes",
+       "pdfPage": 428
+      },
+      {
+       "cite": "Stewart-ET §6.2",
+       "title": "Volumes",
+       "pdfPage": 481
+      }
+     ]
+    },
+    {
+     "id": "CA.8.8",
+     "title": "The Disc Method About the x- or y-Axis",
+     "summary": "Volume of a solid of revolution with discs, V = π∫R² dx (or dy), revolving about a coordinate axis.",
+     "prereqs": [
+      "CA.8.6"
+     ],
+     "aliases": [
+      "disc method",
+      "disk method",
+      "solids of revolution"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/08-applications-of-integration/CA.8.8_the-disc-method-about-the-x-or-y-axis.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 8.9 Volume with Disc Method: Revolving Around the x- or y-Axis",
+      "AP Calculus AB and BC 8.9 Volume with Disc Method: Revolving Around the x- or y-Axis"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §8.3",
+       "title": "Volumes",
+       "pdfPage": 428
+      },
+      {
+       "cite": "Stewart-ET §6.2",
+       "title": "Volumes",
+       "pdfPage": 481
+      }
+     ]
+    },
+    {
+     "id": "CA.8.9",
+     "title": "The Disc Method About Other Axes",
+     "summary": "Discs when revolving about a horizontal or vertical line other than an axis; finding the radius as a distance.",
+     "prereqs": [
+      "CA.8.8"
+     ],
+     "aliases": [
+      "revolving about other lines",
+      "disc method other axes"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/08-applications-of-integration/CA.8.9_the-disc-method-about-other-axes.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 8.10 Volume with Disc Method: Revolving Around Other Axes",
+      "AP Calculus AB and BC 8.10 Volume with Disc Method: Revolving Around Other Axes"
+     ],
+     "sections": [
+      {
+       "cite": "Stewart-ET §6.2",
+       "title": "Volumes",
+       "pdfPage": 481
+      }
+     ]
+    },
+    {
+     "id": "CA.8.10",
+     "title": "The Washer Method About the x- or y-Axis",
+     "summary": "V = π∫(R² − r²) dx (or dy) for regions between two curves revolved about a coordinate axis.",
+     "prereqs": [
+      "CA.8.8"
+     ],
+     "aliases": [
+      "washer method",
+      "volumes with holes"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/08-applications-of-integration/CA.8.10_the-washer-method-about-the-x-or-y-axis.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 8.11 Volume with Washer Method: Revolving Around the x- or y-Axis",
+      "AP Calculus AB and BC 8.11 Volume with Washer Method: Revolving Around the x- or y-Axis"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §8.3",
+       "title": "Volumes",
+       "pdfPage": 428
+      },
+      {
+       "cite": "Stewart-ET §6.2",
+       "title": "Volumes",
+       "pdfPage": 481
+      }
+     ]
+    },
+    {
+     "id": "CA.8.11",
+     "title": "The Washer Method About Other Axes",
+     "summary": "Washers when revolving about a line other than an axis; outer and inner radii as distances to the axis.",
+     "prereqs": [
+      "CA.8.10",
+      "CA.8.9"
+     ],
+     "aliases": [
+      "washer method other axes"
+     ],
+     "course": "AB",
+     "file": "calculus-ab/08-applications-of-integration/CA.8.11_the-washer-method-about-other-axes.txt",
+     "owner": "calculus-ab",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB 8.12 Volume with Washer Method: Revolving Around Other Axes",
+      "AP Calculus AB and BC 8.12 Volume with Washer Method: Revolving Around Other Axes"
+     ],
+     "sections": [
+      {
+       "cite": "Stewart-ET §6.2",
+       "title": "Volumes",
+       "pdfPage": 481
+      }
+     ]
+    },
+    {
+     "id": "CA.8.12",
+     "title": "Arc Length of a Curve",
+     "summary": "Arc length ∫√(1 + (f′(x))²) dx of a smooth curve (also in y); setting up and evaluating or approximating.",
+     "prereqs": [
+      "CA.6.11"
+     ],
+     "aliases": [
+      "arc length",
+      "lengths of curves",
+      "length of a smooth planar curve"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/08-applications-of-integration/CA.8.12_arc-length-of-a-curve.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 8.13 The Arc Length of a Smooth, Planar Curve and Distance Traveled (BC only)"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §8.4",
+       "title": "Lengths of Curves",
+       "pdfPage": 441
+      },
+      {
+       "cite": "Stewart-ET §8.1",
+       "title": "Arc Length",
+       "pdfPage": 595
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Parametric Equations, Polar Coordinates and Vector-Valued Functions",
+   "note": "AP CED Unit 9 (BC only)",
+   "folder": "calculus-bc/09-parametric-equations-polar-coordinates",
+   "topics": [
+    {
+     "id": "CA.9.1",
+     "title": "Derivatives of Parametric Equations",
+     "summary": "dy/dx = (dy/dt)/(dx/dt) and d²y/dx²; tangent lines and horizontal/vertical tangents of parametric curves.",
+     "prereqs": [
+      "CA.3.7",
+      "PC.8.1"
+     ],
+     "aliases": [
+      "parametric derivatives",
+      "dy/dx parametric",
+      "second derivative of parametric equations",
+      "calculus with parametric curves"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/09-parametric-equations-polar-coordinates/CA.9.1_derivatives-of-parametric-equations.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 9.1 Defining and Differentiating Parametric Equations",
+      "AP Calculus AB and BC 9.2 Second Derivatives of Parametric Equations"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §4.1",
+       "title": "Chain Rule",
+       "pdfPage": 180
+      },
+      {
+       "cite": "Demana-Calc §11.1",
+       "title": "Parametric Functions",
+       "pdfPage": 561
+      },
+      {
+       "cite": "Stewart-ET §10.2",
+       "title": "Calculus with Parametric Curves",
+       "pdfPage": 708
+      }
+     ]
+    },
+    {
+     "id": "CA.9.2",
+     "title": "Arc Length of Parametric Curves",
+     "summary": "Arc length ∫√((dx/dt)² + (dy/dt)²) dt of a parametric curve.",
+     "prereqs": [
+      "CA.9.1",
+      "CA.8.12"
+     ],
+     "aliases": [
+      "parametric arc length"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/09-parametric-equations-polar-coordinates/CA.9.2_arc-length-of-parametric-curves.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 9.3 Finding Arc Lengths of Curves Given by Parametric Equations"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §11.1",
+       "title": "Parametric Functions",
+       "pdfPage": 561
+      },
+      {
+       "cite": "Stewart-ET §10.2",
+       "title": "Calculus with Parametric Curves",
+       "pdfPage": 708
+      }
+     ]
+    },
+    {
+     "id": "CA.9.3",
+     "title": "Vector-Valued Functions and Their Derivatives",
+     "summary": "Position vectors ⟨x(t), y(t)⟩; velocity and acceleration vectors as derivatives; speed as the magnitude of velocity.",
+     "prereqs": [
+      "CA.9.1",
+      "PC.6.5"
+     ],
+     "aliases": [
+      "vector-valued functions",
+      "velocity vector",
+      "differentiating vector-valued functions"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/09-parametric-equations-polar-coordinates/CA.9.3_vector-valued-functions-and-their-derivatives.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 9.4 Defining and Differentiating Vector-Valued Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §11.2",
+       "title": "Vectors in the Plane",
+       "pdfPage": 568
+      }
+     ]
+    },
+    {
+     "id": "CA.9.4",
+     "title": "Integrating Vector-Valued Functions",
+     "summary": "Integrate component-wise; recover position from velocity (and velocity from acceleration) with initial conditions.",
+     "prereqs": [
+      "CA.9.3"
+     ],
+     "aliases": [
+      "integrating vector functions"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/09-parametric-equations-polar-coordinates/CA.9.4_integrating-vector-valued-functions.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 9.5 Integrating Vector-Valued Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §11.2",
+       "title": "Vectors in the Plane",
+       "pdfPage": 568
+      }
+     ]
+    },
+    {
+     "id": "CA.9.5",
+     "title": "Planar Motion with Parametric and Vector Functions",
+     "summary": "Particle motion in the plane: speed, displacement, total distance traveled, position at a time, direction of motion.",
+     "prereqs": [
+      "CA.9.4",
+      "CA.9.2"
+     ],
+     "aliases": [
+      "motion in the plane",
+      "parametric motion",
+      "vector motion problems"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/09-parametric-equations-polar-coordinates/CA.9.5_planar-motion-with-parametric-and-vector.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 9.6 Solving Motion Problems Using Parametric and Vector-Valued Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §11.2",
+       "title": "Vectors in the Plane",
+       "pdfPage": 568
+      }
+     ]
+    },
+    {
+     "id": "CA.9.6",
+     "title": "Derivatives of Polar Curves",
+     "summary": "Convert r = f(θ) to parametric form; dy/dx, horizontal/vertical tangents, and dr/dθ interpretation for polar curves.",
+     "prereqs": [
+      "CA.9.1",
+      "PC.7.3"
+     ],
+     "aliases": [
+      "polar derivatives",
+      "slope of a polar curve",
+      "differentiating in polar form"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/09-parametric-equations-polar-coordinates/CA.9.6_derivatives-of-polar-curves.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 9.7 Defining Polar Coordinates and Differentiating in Polar Form"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §11.3",
+       "title": "Polar Functions",
+       "pdfPage": 579
+      },
+      {
+       "cite": "Stewart-ET §10.4",
+       "title": "Calculus in Polar Coordinates",
+       "pdfPage": 729
+      }
+     ]
+    },
+    {
+     "id": "CA.9.7",
+     "title": "Area of a Polar Region",
+     "summary": "Area bounded by a single polar curve, A = ½∫r² dθ, including one petal or loop.",
+     "prereqs": [
+      "CA.9.6",
+      "CA.6.9"
+     ],
+     "aliases": [
+      "polar area",
+      "area bounded by a polar curve"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/09-parametric-equations-polar-coordinates/CA.9.7_area-of-a-polar-region.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 9.8 Find the Area of a Polar Region or the Area Bounded by a Single Polar Curve"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §11.3",
+       "title": "Polar Functions",
+       "pdfPage": 579
+      },
+      {
+       "cite": "Stewart-ET §10.4",
+       "title": "Calculus in Polar Coordinates",
+       "pdfPage": 729
+      }
+     ]
+    },
+    {
+     "id": "CA.9.8",
+     "title": "Area Between Two Polar Curves",
+     "summary": "Area inside one polar curve and outside another (or shared by both); finding intersection angles.",
+     "prereqs": [
+      "CA.9.7"
+     ],
+     "aliases": [
+      "area between polar curves",
+      "area of the region bounded by two polar curves"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/09-parametric-equations-polar-coordinates/CA.9.8_area-between-two-polar-curves.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 9.9 Finding the Area of the Region Bounded by Two Polar Curves"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §11.3",
+       "title": "Polar Functions",
+       "pdfPage": 579
+      },
+      {
+       "cite": "Stewart-ET §10.4",
+       "title": "Calculus in Polar Coordinates",
+       "pdfPage": 729
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Infinite Sequences and Series",
+   "note": "AP CED Unit 10 (BC only)",
+   "folder": "calculus-bc/10-infinite-sequences-and-series",
+   "topics": [
+    {
+     "id": "CA.10.1",
+     "title": "Sequences",
+     "summary": "Sequences given explicitly and recursively; limits of sequences; convergent vs. divergent sequences.",
+     "prereqs": [
+      "CA.1.11",
+      "A2.9.1"
+     ],
+     "aliases": [
+      "sequences",
+      "limit of a sequence",
+      "convergent sequences"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/10-infinite-sequences-and-series/CA.10.1_sequences.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 10.1 Defining Convergent and Divergent Infinite Series"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §9.1",
+       "title": "Sequences",
+       "pdfPage": 464
+      },
+      {
+       "cite": "Larson-PWL §11.4",
+       "title": "Limits at Infinity and Limits of Sequences",
+       "pdfPage": 183
+      },
+      {
+       "cite": "Stewart-ET §11.1",
+       "title": "Sequences",
+       "pdfPage": 759
+      },
+      {
+       "cite": "Stewart-PC §12.4",
+       "title": "Limits at Infinity; Limits of Sequences",
+       "pdfPage": 935
+      }
+     ]
+    },
+    {
+     "id": "CA.10.2",
+     "title": "Infinite Series and the nth-Term Test",
+     "summary": "Series as limits of partial sums; convergence and divergence; the nth-term test for divergence.",
+     "prereqs": [
+      "CA.10.1"
+     ],
+     "aliases": [
+      "infinite series",
+      "partial sums",
+      "nth term test",
+      "divergence test"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/10-infinite-sequences-and-series/CA.10.2_infinite-series-and-the-nth-term-test.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 10.1 Defining Convergent and Divergent Infinite Series",
+      "AP Calculus AB and BC 10.3 The nth Term Test for Divergence"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §10.4",
+       "title": "Radius of Convergence",
+       "pdfPage": 532
+      },
+      {
+       "cite": "Stewart-ET §11.2",
+       "title": "Series",
+       "pdfPage": 773
+      }
+     ]
+    },
+    {
+     "id": "CA.10.3",
+     "title": "Geometric Series",
+     "summary": "Convergence of geometric series for |r| < 1 and the sum a/(1 − r); repeating decimals and telescoping-style applications.",
+     "prereqs": [
+      "CA.10.2"
+     ],
+     "aliases": [
+      "geometric series",
+      "sum of a geometric series"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/10-infinite-sequences-and-series/CA.10.3_geometric-series.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 10.2 Working with Geometric Series"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §10.1",
+       "title": "Power Series",
+       "pdfPage": 502
+      },
+      {
+       "cite": "Stewart-ET §11.2",
+       "title": "Series",
+       "pdfPage": 773
+      }
+     ]
+    },
+    {
+     "id": "CA.10.4",
+     "title": "The Integral Test",
+     "summary": "Use the integral test (positive, continuous, decreasing terms) to decide convergence of a series.",
+     "prereqs": [
+      "CA.10.2",
+      "CA.6.15"
+     ],
+     "aliases": [
+      "integral test"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/10-infinite-sequences-and-series/CA.10.4_the-integral-test.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 10.4 Integral Test for Convergence"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §10.5",
+       "title": "Testing Convergence at Endpoints",
+       "pdfPage": 542
+      },
+      {
+       "cite": "Stewart-ET §11.3",
+       "title": "The Integral Test and Estimates of Sums",
+       "pdfPage": 786
+      }
+     ]
+    },
+    {
+     "id": "CA.10.5",
+     "title": "Harmonic Series and p-Series",
+     "summary": "Divergence of the harmonic series; convergence of p-series for p > 1.",
+     "prereqs": [
+      "CA.10.4"
+     ],
+     "aliases": [
+      "p-series",
+      "harmonic series"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/10-infinite-sequences-and-series/CA.10.5_harmonic-series-and-p-series.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 10.5 Harmonic Series and p-Series"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §10.5",
+       "title": "Testing Convergence at Endpoints",
+       "pdfPage": 542
+      },
+      {
+       "cite": "Stewart-ET §11.3",
+       "title": "The Integral Test and Estimates of Sums",
+       "pdfPage": 786
+      }
+     ]
+    },
+    {
+     "id": "CA.10.6",
+     "title": "Comparison Tests",
+     "summary": "Direct comparison and limit comparison tests against geometric and p-series.",
+     "prereqs": [
+      "CA.10.5",
+      "CA.10.3"
+     ],
+     "aliases": [
+      "direct comparison test",
+      "limit comparison test",
+      "comparison tests"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/10-infinite-sequences-and-series/CA.10.6_comparison-tests.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 10.6 Comparison Tests for Convergence"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §10.4",
+       "title": "Radius of Convergence",
+       "pdfPage": 532
+      },
+      {
+       "cite": "Stewart-ET §11.4",
+       "title": "The Comparison Tests",
+       "pdfPage": 795
+      }
+     ]
+    },
+    {
+     "id": "CA.10.7",
+     "title": "The Alternating Series Test",
+     "summary": "Convergence of alternating series whose terms decrease to 0.",
+     "prereqs": [
+      "CA.10.2"
+     ],
+     "aliases": [
+      "alternating series test",
+      "Leibniz test",
+      "alternating harmonic series"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/10-infinite-sequences-and-series/CA.10.7_the-alternating-series-test.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 10.7 Alternating Series Test for Convergence"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §10.5",
+       "title": "Testing Convergence at Endpoints",
+       "pdfPage": 542
+      },
+      {
+       "cite": "Stewart-ET §11.5",
+       "title": "Alternating Series and Absolute Convergence",
+       "pdfPage": 800
+      }
+     ]
+    },
+    {
+     "id": "CA.10.8",
+     "title": "The Ratio Test",
+     "summary": "Use lim |aₙ₊₁/aₙ| to decide convergence; when the ratio test is inconclusive.",
+     "prereqs": [
+      "CA.10.3"
+     ],
+     "aliases": [
+      "ratio test"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/10-infinite-sequences-and-series/CA.10.8_the-ratio-test.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 10.8 Ratio Test for Convergence"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §10.4",
+       "title": "Radius of Convergence",
+       "pdfPage": 532
+      },
+      {
+       "cite": "Stewart-ET §11.6",
+       "title": "The Ratio and Root Tests",
+       "pdfPage": 809
+      }
+     ]
+    },
+    {
+     "id": "CA.10.9",
+     "title": "Absolute and Conditional Convergence",
+     "summary": "Classify series as absolutely convergent, conditionally convergent or divergent.",
+     "prereqs": [
+      "CA.10.7",
+      "CA.10.6"
+     ],
+     "aliases": [
+      "absolute convergence",
+      "conditional convergence"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/10-infinite-sequences-and-series/CA.10.9_absolute-and-conditional-convergence.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 10.9 Determining Absolute or Conditional Convergence"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §10.5",
+       "title": "Testing Convergence at Endpoints",
+       "pdfPage": 542
+      },
+      {
+       "cite": "Stewart-ET §11.5",
+       "title": "Alternating Series and Absolute Convergence",
+       "pdfPage": 800
+      }
+     ]
+    },
+    {
+     "id": "CA.10.10",
+     "title": "Choosing a Convergence Test",
+     "summary": "Mixed practice: pick the right test for a series (nth-term, geometric, p-series, integral, comparison, alternating, ratio) and justify it.",
+     "prereqs": [
+      "CA.10.9",
+      "CA.10.8"
+     ],
+     "aliases": [
+      "strategy for testing series",
+      "which convergence test"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/10-infinite-sequences-and-series/CA.10.10_choosing-a-convergence-test.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Stewart-ET §11.7",
+       "title": "Strategy for Testing Series",
+       "pdfPage": 814
+      }
+     ]
+    },
+    {
+     "id": "CA.10.11",
+     "title": "The Alternating Series Error Bound",
+     "summary": "Bound the error of a partial sum of an alternating series by the first omitted term.",
+     "prereqs": [
+      "CA.10.7"
+     ],
+     "aliases": [
+      "alternating series remainder",
+      "alternating series estimation theorem"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/10-infinite-sequences-and-series/CA.10.11_the-alternating-series-error-bound.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 10.10 Alternating Series Error Bound"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §10.5",
+       "title": "Testing Convergence at Endpoints",
+       "pdfPage": 542
+      },
+      {
+       "cite": "Stewart-ET §11.5",
+       "title": "Alternating Series and Absolute Convergence",
+       "pdfPage": 800
+      }
+     ]
+    },
+    {
+     "id": "CA.10.12",
+     "title": "Taylor Polynomials",
+     "summary": "Build Taylor and Maclaurin polynomials of degree n from derivatives at a point and use them to approximate values.",
+     "prereqs": [
+      "CA.3.7",
+      "CA.10.2"
+     ],
+     "aliases": [
+      "Taylor polynomial approximation",
+      "Maclaurin polynomials",
+      "applications of Taylor polynomials"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/10-infinite-sequences-and-series/CA.10.12_taylor-polynomials.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 10.11 Finding Taylor Polynomial Approximations of Functions"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §10.2",
+       "title": "Taylor Series",
+       "pdfPage": 513
+      },
+      {
+       "cite": "Demana-Calc §10.3",
+       "title": "Taylor’s Theorem",
+       "pdfPage": 524
+      },
+      {
+       "cite": "Stewart-ET §11.10",
+       "title": "Taylor and Maclaurin Series",
+       "pdfPage": 830
+      },
+      {
+       "cite": "Stewart-ET §11.11",
+       "title": "Applications of Taylor Polynomials",
+       "pdfPage": 846
+      }
+     ]
+    },
+    {
+     "id": "CA.10.13",
+     "title": "The Lagrange Error Bound",
+     "summary": "Bound the error of a Taylor polynomial approximation with the Lagrange form of the remainder (Taylor's Theorem).",
+     "prereqs": [
+      "CA.10.12",
+      "CA.10.11"
+     ],
+     "aliases": [
+      "Lagrange error bound",
+      "Taylor's theorem",
+      "remainder estimation"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/10-infinite-sequences-and-series/CA.10.13_the-lagrange-error-bound.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 10.12 Lagrange Error Bound"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §10.3",
+       "title": "Taylor’s Theorem",
+       "pdfPage": 524
+      },
+      {
+       "cite": "Stewart-ET §11.11",
+       "title": "Applications of Taylor Polynomials",
+       "pdfPage": 846
+      }
+     ]
+    },
+    {
+     "id": "CA.10.14",
+     "title": "Radius and Interval of Convergence",
+     "summary": "Power series centered at a; radius of convergence by the ratio test; test the endpoints to find the interval of convergence.",
+     "prereqs": [
+      "CA.10.8",
+      "CA.10.9"
+     ],
+     "aliases": [
+      "power series",
+      "radius of convergence",
+      "interval of convergence",
+      "testing convergence at endpoints"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/10-infinite-sequences-and-series/CA.10.14_radius-and-interval-of-convergence.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 10.13 Radius and Interval of Convergence of Power Series"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §10.4",
+       "title": "Radius of Convergence",
+       "pdfPage": 532
+      },
+      {
+       "cite": "Demana-Calc §10.5",
+       "title": "Testing Convergence at Endpoints",
+       "pdfPage": 542
+      },
+      {
+       "cite": "Stewart-ET §11.8",
+       "title": "Power Series",
+       "pdfPage": 816
+      }
+     ]
+    },
+    {
+     "id": "CA.10.15",
+     "title": "Taylor and Maclaurin Series",
+     "summary": "Taylor series of a function; the standard Maclaurin series for eˣ, sin x, cos x, 1/(1 − x), ln(1 + x) and their intervals.",
+     "prereqs": [
+      "CA.10.14"
+     ],
+     "aliases": [
+      "Taylor series",
+      "Maclaurin series",
+      "common Maclaurin series"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/10-infinite-sequences-and-series/CA.10.15_taylor-and-maclaurin-series.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 10.14 Finding Taylor or Maclaurin Series for a Function"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §10.2",
+       "title": "Taylor Series",
+       "pdfPage": 513
+      },
+      {
+       "cite": "Stewart-ET §11.10",
+       "title": "Taylor and Maclaurin Series",
+       "pdfPage": 830
+      }
+     ]
+    },
+    {
+     "id": "CA.10.16",
+     "title": "Representing Functions as Power Series",
+     "summary": "New series from known ones by substitution, multiplication, and term-by-term differentiation and integration; effect on convergence.",
+     "prereqs": [
+      "CA.10.15"
+     ],
+     "aliases": [
+      "manipulating power series",
+      "term-by-term differentiation and integration",
+      "representations of functions as power series"
+     ],
+     "course": "BC",
+     "file": "calculus-bc/10-infinite-sequences-and-series/CA.10.16_representing-functions-as-power-series.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [
+      "AP Calculus AB and BC 10.15 Representing Functions as Power Series"
+     ],
+     "sections": [
+      {
+       "cite": "Demana-Calc §10.1",
+       "title": "Power Series",
+       "pdfPage": 502
+      },
+      {
+       "cite": "Stewart-ET §11.9",
+       "title": "Representations of Functions as Power Series",
+       "pdfPage": 822
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Beyond AP",
+   "note": "Single-variable topics the books teach that the AP exam doesn't test",
+   "folder": "calculus-bc/11-beyond-ap",
+   "topics": [
+    {
+     "id": "CA.11.1",
+     "title": "The Precise Definition of a Limit",
+     "summary": "ε–δ definition of a limit (and of infinite limits); proving simple limits from the definition.",
+     "prereqs": [
+      "CA.1.3"
+     ],
+     "aliases": [
+      "epsilon-delta definition",
+      "ε–δ proofs",
+      "formal definition of a limit"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.1_the-precise-definition-of-a-limit.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Stewart-ET §2.4",
+       "title": "The Precise Definition of a Limit",
+       "pdfPage": 140
+      }
+     ]
+    },
+    {
+     "id": "CA.11.2",
+     "title": "Logarithmic Differentiation",
+     "summary": "Take ln of both sides to differentiate products, quotients, and variable powers such as xˣ.",
+     "prereqs": [
+      "CA.3.2",
+      "CA.3.3"
+     ],
+     "aliases": [
+      "logarithmic differentiation",
+      "derivative of x^x"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.2_logarithmic-differentiation.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Stewart-ET §3.6",
+       "title": "Derivatives of Logarithmic and Inverse Trigonometric Functions",
+       "pdfPage": 252
+      }
+     ]
+    },
+    {
+     "id": "CA.11.3",
+     "title": "Hyperbolic Functions",
+     "summary": "sinh, cosh, tanh: definitions, identities, graphs, derivatives and integrals; inverse hyperbolic functions.",
+     "prereqs": [
+      "CA.3.2",
+      "CA.6.8"
+     ],
+     "aliases": [
+      "hyperbolic functions",
+      "sinh and cosh",
+      "inverse hyperbolic functions"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.3_hyperbolic-functions.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Stewart-ET §3.11",
+       "title": "Hyperbolic Functions",
+       "pdfPage": 296
+      }
+     ]
+    },
+    {
+     "id": "CA.11.4",
+     "title": "Differentials and Error Estimation",
+     "summary": "dy = f′(x) dx; estimating change and propagated, relative and percentage error with differentials.",
+     "prereqs": [
+      "CA.4.5"
+     ],
+     "aliases": [
+      "differentials",
+      "propagated error",
+      "linearization and differentials"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.4_differentials-and-error-estimation.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Demana-Calc §5.5",
+       "title": "Linearization and Differentials",
+       "pdfPage": 263
+      },
+      {
+       "cite": "Stewart-ET §3.10",
+       "title": "Linear Approximations and Differentials",
+       "pdfPage": 289
+      }
+     ]
+    },
+    {
+     "id": "CA.11.5",
+     "title": "Newton's Method",
+     "summary": "Approximate roots iteratively with xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ); when the method fails.",
+     "prereqs": [
+      "CA.4.5"
+     ],
+     "aliases": [
+      "Newton's method",
+      "Newton-Raphson method"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.5_newton-s-method.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Demana-Calc §5.5",
+       "title": "Linearization and Differentials",
+       "pdfPage": 263
+      },
+      {
+       "cite": "Stewart-ET §4.8",
+       "title": "Newton’s Method",
+       "pdfPage": 386
+      }
+     ]
+    },
+    {
+     "id": "CA.11.6",
+     "title": "Other Indeterminate Forms",
+     "summary": "Rewrite 0·∞, ∞ − ∞, 1^∞, 0⁰ and ∞⁰ forms (using logarithms where needed) so L'Hôpital's Rule applies.",
+     "prereqs": [
+      "CA.4.6",
+      "CA.3.2"
+     ],
+     "aliases": [
+      "indeterminate products and differences",
+      "indeterminate powers",
+      "1^∞ form"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.6_other-indeterminate-forms.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Demana-Calc §9.2",
+       "title": "L’Hôpital’s Rule",
+       "pdfPage": 473
+      },
+      {
+       "cite": "Stewart-ET §4.4",
+       "title": "Indeterminate Forms and l’Hospital’s Rule",
+       "pdfPage": 344
+      }
+     ]
+    },
+    {
+     "id": "CA.11.7",
+     "title": "Relative Rates of Growth",
+     "summary": "Compare how fast functions grow as x → ∞ (faster, slower, same rate) using limits of ratios; ranking logs, powers, exponentials.",
+     "prereqs": [
+      "CA.4.6"
+     ],
+     "aliases": [
+      "relative rates of growth",
+      "growth rates of functions",
+      "dominance of functions"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.7_relative-rates-of-growth.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Demana-Calc §9.3",
+       "title": "Relative Rates of Growth",
+       "pdfPage": 482
+      }
+     ]
+    },
+    {
+     "id": "CA.11.8",
+     "title": "Volumes by Cylindrical Shells",
+     "summary": "Volume of a solid of revolution with shells, V = 2π∫(radius)(height) dx, and choosing shells vs. washers.",
+     "prereqs": [
+      "CA.8.11"
+     ],
+     "aliases": [
+      "shell method",
+      "cylindrical shells"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.8_volumes-by-cylindrical-shells.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Demana-Calc §8.3",
+       "title": "Volumes",
+       "pdfPage": 428
+      },
+      {
+       "cite": "Stewart-ET §6.3",
+       "title": "Volumes by Cylindrical Shells",
+       "pdfPage": 495
+      }
+     ]
+    },
+    {
+     "id": "CA.11.9",
+     "title": "Work",
+     "summary": "Work as ∫F(x) dx: springs (Hooke's law), lifting cables and chains, pumping liquid out of tanks.",
+     "prereqs": [
+      "CA.8.6"
+     ],
+     "aliases": [
+      "work",
+      "Hooke's law",
+      "pumping problems"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.9_work.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Demana-Calc §8.1",
+       "title": "Integral as Net Change",
+       "pdfPage": 408
+      },
+      {
+       "cite": "Demana-Calc §8.5",
+       "title": "Applications from Science and Statistics",
+       "pdfPage": 448
+      },
+      {
+       "cite": "Stewart-ET §6.4",
+       "title": "Work",
+       "pdfPage": 502
+      }
+     ]
+    },
+    {
+     "id": "CA.11.10",
+     "title": "Hydrostatic Force and Centers of Mass",
+     "summary": "Fluid pressure and force on submerged plates; moments and centroids of plane regions.",
+     "prereqs": [
+      "CA.8.4",
+      "CA.11.9"
+     ],
+     "aliases": [
+      "fluid force",
+      "hydrostatic pressure",
+      "moments and center of mass",
+      "centroids",
+      "applications to physics and engineering"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.10_hydrostatic-force-and-centers-of-mass.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Demana-Calc §8.5",
+       "title": "Applications from Science and Statistics",
+       "pdfPage": 448
+      },
+      {
+       "cite": "Stewart-ET §8.3",
+       "title": "Applications to Physics and Engineering",
+       "pdfPage": 611
+      }
+     ]
+    },
+    {
+     "id": "CA.11.11",
+     "title": "Area of a Surface of Revolution",
+     "summary": "Surface area S = 2π∫ r √(1 + (f′)²) dx of a curve revolved about an axis.",
+     "prereqs": [
+      "CA.8.12"
+     ],
+     "aliases": [
+      "surface area of revolution",
+      "surface area"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.11_area-of-a-surface-of-revolution.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Stewart-ET §8.2",
+       "title": "Area of a Surface of Revolution",
+       "pdfPage": 602
+      }
+     ]
+    },
+    {
+     "id": "CA.11.12",
+     "title": "Integrals in Economics, Biology and Probability",
+     "summary": "Consumer surplus, blood flow and cardiac output; probability density functions, mean, and the normal distribution as integrals.",
+     "prereqs": [
+      "CA.6.15",
+      "CA.8.3"
+     ],
+     "aliases": [
+      "consumer surplus",
+      "probability density function",
+      "applications from science and statistics",
+      "applications to economics and biology"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.12_integrals-in-economics-biology-and-probability.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Demana-Calc §8.5",
+       "title": "Applications from Science and Statistics",
+       "pdfPage": 448
+      },
+      {
+       "cite": "Stewart-ET §8.4",
+       "title": "Applications to Economics and Biology",
+       "pdfPage": 622
+      },
+      {
+       "cite": "Stewart-ET §8.5",
+       "title": "Probability",
+       "pdfPage": 627
+      }
+     ]
+    },
+    {
+     "id": "CA.11.13",
+     "title": "Trigonometric Integrals",
+     "summary": "Integrate powers and products of sin/cos and tan/sec using identities and substitution.",
+     "prereqs": [
+      "CA.6.13",
+      "PC.5.7"
+     ],
+     "aliases": [
+      "trigonometric integrals",
+      "powers of sine and cosine",
+      "integrals of tan and sec"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.13_trigonometric-integrals.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Stewart-ET §7.2",
+       "title": "Trigonometric Integrals",
+       "pdfPage": 528
+      }
+     ]
+    },
+    {
+     "id": "CA.11.14",
+     "title": "Trigonometric Substitution",
+     "summary": "Integrals with √(a² − x²), √(a² + x²), √(x² − a²) via x = a sin θ, a tan θ, a sec θ.",
+     "prereqs": [
+      "CA.11.13"
+     ],
+     "aliases": [
+      "trig substitution",
+      "trigonometric substitution"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.14_trigonometric-substitution.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Stewart-ET §7.3",
+       "title": "Trigonometric Substitution",
+       "pdfPage": 535
+      }
+     ]
+    },
+    {
+     "id": "CA.11.15",
+     "title": "Partial Fractions with Repeated and Quadratic Factors",
+     "summary": "Partial fraction decomposition with repeated linear and irreducible quadratic factors, and integrating the pieces.",
+     "prereqs": [
+      "CA.6.14",
+      "CA.6.12"
+     ],
+     "aliases": [
+      "partial fractions repeated factors",
+      "irreducible quadratic factors"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.15_partial-fractions-with-repeated-and-quadratic.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Stewart-ET §7.4",
+       "title": "Integration of Rational Functions by Partial Fractions",
+       "pdfPage": 542
+      }
+     ]
+    },
+    {
+     "id": "CA.11.16",
+     "title": "Simpson's Rule and Error Bounds",
+     "summary": "Simpson's Rule; error bounds for the midpoint, trapezoidal and Simpson's approximations.",
+     "prereqs": [
+      "CA.6.3"
+     ],
+     "aliases": [
+      "Simpson's rule",
+      "approximate integration",
+      "numerical integration error bounds"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.16_simpson-s-rule-and-error-bounds.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Demana-Calc §6.5",
+       "title": "Trapezoidal Rule",
+       "pdfPage": 335
+      },
+      {
+       "cite": "Stewart-ET §7.7",
+       "title": "Approximate Integration",
+       "pdfPage": 564
+      }
+     ]
+    },
+    {
+     "id": "CA.11.17",
+     "title": "Comparison Test for Improper Integrals",
+     "summary": "Decide convergence of an improper integral by comparing it with a known convergent or divergent integral.",
+     "prereqs": [
+      "CA.6.15"
+     ],
+     "aliases": [
+      "comparison theorem for improper integrals"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.17_comparison-test-for-improper-integrals.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Demana-Calc §9.4",
+       "title": "Improper Integrals",
+       "pdfPage": 488
+      },
+      {
+       "cite": "Stewart-ET §7.8",
+       "title": "Improper Integrals",
+       "pdfPage": 577
+      }
+     ]
+    },
+    {
+     "id": "CA.11.18",
+     "title": "Linear First-Order Differential Equations",
+     "summary": "Solve y′ + P(x)y = Q(x) with an integrating factor; mixing and circuit applications.",
+     "prereqs": [
+      "CA.7.5",
+      "CA.6.13"
+     ],
+     "aliases": [
+      "linear differential equations",
+      "integrating factor"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.18_linear-first-order-differential-equations.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Stewart-ET §9.5",
+       "title": "Linear Equations",
+       "pdfPage": 676
+      }
+     ]
+    },
+    {
+     "id": "CA.11.19",
+     "title": "Predator–Prey Systems",
+     "summary": "Lotka–Volterra systems of differential equations: equilibria, phase trajectories and interpretation.",
+     "prereqs": [
+      "CA.7.7"
+     ],
+     "aliases": [
+      "Lotka-Volterra equations",
+      "predator-prey models",
+      "systems of differential equations"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.19_predatorprey-systems.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Stewart-ET §9.6",
+       "title": "Predator-Prey Systems",
+       "pdfPage": 684
+      }
+     ]
+    },
+    {
+     "id": "CA.11.20",
+     "title": "The Binomial Series",
+     "summary": "Maclaurin series of (1 + x)ᵏ for any real k and its interval of convergence; using it to approximate roots.",
+     "prereqs": [
+      "CA.10.15"
+     ],
+     "aliases": [
+      "binomial series",
+      "binomial theorem for any exponent"
+     ],
+     "course": "beyond",
+     "file": "calculus-bc/11-beyond-ap/CA.11.20_the-binomial-series.txt",
+     "owner": "calculus-bc",
+     "status": "written",
+     "ced": [],
+     "sections": [
+      {
+       "cite": "Stewart-ET §11.10",
+       "title": "Taylor and Maclaurin Series",
+       "pdfPage": 830
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

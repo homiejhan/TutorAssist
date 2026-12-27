@@ -1,0 +1,90 @@
+A1.13.3 — Exponential Growth and Decay
+Algebra I · Unit 13: Exponential Functions · Holt-A1 §9-3 · Jacobs-EA Ch. 8 L. 7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.13.3, map: algebra-1, unit: 13, title: Exponential Growth and Decay, sources: Holt-A1 §9-3 (pp. 635–641); Jacobs-EA Ch. 8 L. 7 (pp. 376–378), standards: SAT S8 Nonlinear functions; TEKS A.9B; TEKS A.9C, prereqs: A1.13.2; PA.6.4, next: A1.13.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Exponential growth** occurs when a quantity increases by the same rate $r$ in each time period $t$; **exponential decay** occurs when it decreases by the same rate $r$ in each time period. The rate is a percent written as a decimal ($6\% = 0.06$). The number multiplied each period — the value inside the parentheses, $1 + r$ for growth or $1 - r$ for decay — is the **growth factor** or **decay factor** (Holt just says "the value inside the parentheses"); it is the $b$ of $y = ab^x$ from A1.13.2. **Simple interest** is earned only on the **principal**, the original amount; **compound interest** is interest earned on both the principal and previously earned interest. The **half-life** of a substance is the time it takes for one-half of the substance to decay into another substance.
+[/box]
+
+[box: Key idea]
+Growing by $6\%$ each year means keeping $100\%$ and adding $6\%$: multiply by $1.06$ every year. Shrinking by $6\%$ means keeping $94\%$: multiply by $0.94$. So a percent change repeated every period is an exponential function whose base is the factor $1 \pm r$. Holt's four forms:
+(1) **Exponential growth:** $y = a(1 + r)^t$, where $a > 0$ is the original amount, $r$ the rate of growth as a decimal, $t$ the time and $y$ the final amount.
+(2) **Exponential decay:** $y = a(1 - r)^t$, with $r$ the rate of decay as a decimal. For growth the value inside the parentheses is greater than $1$; for decay it is less than $1$.
+(3) **Compound interest:**
+$$A = P\left(1 + \frac{r}{n}\right)^{nt}$$
+$A$ is the balance after $t$ years, $P$ the principal, $r$ the annual interest rate as a decimal, and $n$ the number of times interest is compounded per year: annually $n = 1$, quarterly $n = 4$, monthly $n = 12$.
+(4) **Half-life:** $A = P(0.5)^t$, where $P$ is the original amount, $A$ the amount left and $t$ the **number of half-lives** in the time period — the time elapsed divided by the half-life, in the same units.
+To solve a problem: **Step 1** write the function for the situation (substitute $a$ and $r$, and simplify the base). **Step 2** substitute the time and evaluate; round to what the context allows — cents for money, whole numbers for people.
+To **read a function back:** in $y = a(1.07)^t$ the factor $1.07 > 1$ means growth at $r = 1.07 - 1 = 7\%$; in $y = a(0.85)^t$ the factor $0.85 < 1$ means decay at $r = 1 - 0.85 = 15\%$.
+[/box]
+
+[box gold: The base is the factor, not the rate]
+A $40\%$ loss per year leaves $60\%$: $1000(0.6)^3 = 216$, not $1000(0.4)^3 = 64$ (Holt's Error Analysis). Likewise $8\%$ growth uses $1.08$, never $0.08$ or $8$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.13.2 Exponential Functions ($y = ab^x$ and its graph) and PA.6.4 Percent of Change (increase and decrease by a percent). Leads to A1.13.4 Linear, Quadratic, and Exponential Models, which fits growth and decay functions to data, and later to logarithms in Algebra II for solving for $t$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (exponential growth).** A signed first-edition book is worth \$850 and its value increases by $6\%$ each year. Write an exponential growth function to model the situation, then find the value in $12$ years.
+- **Step 1 — write the function:** $y = a(1 + r)^t = 850(1 + 0.06)^t = 850(1.06)^t$.
+- **Step 2 — substitute $t = 12$:** $y = 850(1.06)^{12} \approx 850(2.0122) \approx 1710.37$.
+- **Answer:** about \$1710.37 (money is rounded to the nearest cent).
+- **Check:** doubling takes about $12$ years at $6\%$ ($1.06^{12} \approx 2.01$), and $2 \times 850 = 1700$ is close to $1710.37$ ✓.
+
+**Example B (compound interest).** \$2500 is invested at a rate of $4\%$ compounded quarterly. Write a compound interest function and find the balance after $3$ years.
+- **Step 1 — write the function:** $P = 2500$, $r = 0.04$, $n = 4$:
+  $$A = 2500\left(1 + \frac{0.04}{4}\right)^{4t} = 2500(1.01)^{4t}$$
+- **Step 2 — substitute $t = 3$:** $A = 2500(1.01)^{4(3)} = 2500(1.01)^{12} \approx 2500(1.12683) \approx 2817.06$.
+- **Answer:** \$2817.06.
+- **Check:** each quarter adds $1\%$; twelve quarters is a little more than $12\%$ because of compounding, and $2500 \times 1.12 = 2800$ is just under $2817.06$ ✓.
+
+**Example C (exponential decay).** The population of a town is $9200$ and is decreasing at a rate of $2.5\%$ per year. Write an exponential decay function and find the population in $6$ years.
+- **Step 1 — write the function:** $y = a(1 - r)^t = 9200(1 - 0.025)^t = 9200(0.975)^t$.
+- **Step 2 — substitute $t = 6$:** $y = 9200(0.975)^6 \approx 9200(0.85907) \approx 7903.4$.
+- **Answer:** about $7903$ people (a whole number of people).
+- **Check:** losing $2.5\%$ six times is a bit less than $15\%$ total, and $9200 \times 0.85 = 7820$ is a little under $7903$ ✓.
+
+**Example D (half-life).** Iodine-131 has a half-life of $8$ days. Find the amount of iodine-131 left from a $60$-milligram sample after $32$ days, and after $40$ days.
+- **Step 1 — find $t$, the number of half-lives:** $\dfrac{32 \text{ days}}{8 \text{ days}} = 4$ half-lives.
+- **Step 2 — write and evaluate:** $A = P(0.5)^t = 60(0.5)^4 = 60(0.0625) = 3.75$. After $32$ days, $3.75$ mg remain.
+- **After $40$ days:** $t = \dfrac{40}{8} = 5$, so $A = 60(0.5)^5 = 60(0.03125) = 1.875$ mg.
+- **Check:** halving four times: $60 \to 30 \to 15 \to 7.5 \to 3.75$ ✓, and once more gives $1.875$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the rate as the base.** $750(0.3)^2$ is what is *lost*, not what is left. Decay keeps $1 - r$: $750(0.7)^2$. Growth uses $1 + r$: $1.05$, not $0.05$.
+- **Leaving the percent as a percent.** $6\%$ is $0.06$, so the factor is $1.06$ — not $1 + 6 = 7$.
+- **Using the yearly rate and the years in compound interest.** With quarterly compounding, the rate per period is $\dfrac{r}{4}$ and the number of periods is $4t$: $(1.01)^{12}$ for $4\%$ over $3$ years, not $(1.04)^3$. Both the base and the exponent change.
+- **Counting time instead of half-lives.** For a half-life of $8$ days, $32$ days is $t = 4$ half-lives, so the exponent is $4$, not $32$. Convert units first (weeks to days) when the half-life is given in different units.
+- **Rounding too early.** Keep the full calculator value of the power until the final step, then round to what the context allows: cents for money, whole numbers for people or animals.
+[/box]
+
+Section 4. **Practice**
+
+For each situation, write the function first, then find the value asked for.
+(a) A sculpture is worth \$600 and its value increases by $5\%$ each year. Write an exponential growth function and find the value in $10$ years.
+(b) A town's population is $4200$ and is increasing at a rate of $2\%$ per year. Write a growth function and find the population in $15$ years.
+(c) \$3000 is invested at a rate of $2.4\%$ compounded monthly. Write a compound interest function and find the balance after $5$ years.
+(d) \$9500 is invested at a rate of $5\%$ compounded annually. Write a compound interest function and find the balance after $8$ years.
+(e) A new car is worth \$21,000 and depreciates at a rate of $14\%$ per year. Write an exponential decay function and find the value after $7$ years.
+(f) Radon-222 has a half-life of about $4$ days. Find the amount of radon-222 left from a $96$-gram sample after $20$ days.
+(g) Identify each function as exponential growth or exponential decay, and give the rate of growth or decay as a percent. (i) $y = 45(1.08)^t$ $\;$ (ii) $y = 1500(0.955)^t$ $\;$ (iii) $y = a\left(\dfrac{3}{4}\right)^t$ $\;$ (iv) $y = a(1.5)^t$
+(h) A \$750 phone loses $30\%$ of its value each year. One student computes its value after $2$ years as $750(0.3)^2$ and another as $750(0.7)^2$. Which student is correct, and what is the value?
+
+Answer Key
+
+4. (a) $y = 600(1 + 0.05)^t = 600(1.05)^t$. At $t = 10$: $y = 600(1.05)^{10} \approx 600(1.62889) \approx 977.34$. **Answer:** about \$977.34.
+  (b) $y = 4200(1.02)^t$. At $t = 15$: $y = 4200(1.02)^{15} \approx 4200(1.34587) \approx 5652.6$. **Answer:** about $5653$ people.
+  (c) $A = 3000\left(1 + \dfrac{0.024}{12}\right)^{12t} = 3000(1.002)^{12t}$. At $t = 5$: $A = 3000(1.002)^{60} \approx 3000(1.12736) \approx 3382.09$. **Answer:** \$3382.09.
+  (d) $A = 9500\left(1 + \dfrac{0.05}{1}\right)^{t} = 9500(1.05)^t$. At $t = 8$: $A = 9500(1.05)^8 \approx 9500(1.47746) \approx 14{,}035.83$. **Answer:** \$14,035.83.
+  (e) $y = 21{,}000(1 - 0.14)^t = 21{,}000(0.86)^t$. At $t = 7$: $y = 21{,}000(0.86)^7 \approx 21{,}000(0.34793) \approx 7306.48$. **Answer:** about \$7306.48.
+  (f) $t = \dfrac{20}{4} = 5$ half-lives. $A = 96(0.5)^5 = 96(0.03125) = 3$. **Answer:** $3$ g. Check: $96 \to 48 \to 24 \to 12 \to 6 \to 3$ ✓.
+  (g) (i) $1.08 > 1$: growth, $r = 0.08 = 8\%$. (ii) $0.955 < 1$: decay, $r = 1 - 0.955 = 0.045 = 4.5\%$. (iii) $\dfrac{3}{4} = 0.75 < 1$: decay, $r = 0.25 = 25\%$. (iv) $1.5 > 1$: growth, $r = 0.5 = 50\%$.
+  (h) The second student. Losing $30\%$ leaves $70\%$, so the decay factor is $1 - 0.3 = 0.7$: $750(0.7)^2 = 750(0.49) = 367.50$. **Answer:** \$367.50. ($750(0.3)^2 = 67.50$ would mean keeping only $30\%$ each year — a $70\%$ loss.)

@@ -1,0 +1,395 @@
+AP Physics 1 — Unit 7: Oscillations
+A complete topic-by-topic study guide · defining SHM · period and frequency · representing SHM · energy of oscillators · Unit 7 of 8 · 5–8% of the exam · worked examples, try-it-yourself problems, and an answer key
+[settings density: normal, spacing: none, part-spacing: none, nameline: off, keep: off]
+[meta course: AP Physics 1, ced unit: 7, map unit: 8, topics: 7.1; 7.2; 7.3; 7.4, lessons: P1.7.1–P1.7.4, version: 1]
+
+Section 1. **7.1 Defining Simple Harmonic Motion (SHM)**
+
+[box: Core idea]
+The **equilibrium position** is the place where the net force on an object is zero; we put the origin there, so $x = 0$ means "at equilibrium." Pull the object away and let go: a **restoring force**, one that always points back toward equilibrium, pulls it back. It speeds up, overshoots, and is pulled back again from the other side. Motion that repeats like this in equal time intervals is **periodic**, and one full repeat is a **cycle** (an **oscillation**).
+The motion is **simple harmonic motion (SHM)** when the restoring force is **proportional** to the displacement from equilibrium: twice as far away, twice the pull back. The **amplitude** $A$ is the largest displacement; the object moves between the **turning points** $x = +A$ and $x = -A$, where it stops for an instant.
+[/box]
+
+[box gold: Key equations]
+$$F_s = -k\,\Delta x \qquad\qquad a = \frac{F_{\text{net}}}{m} = -\frac{k}{m}\,\Delta x$$
+- $\Delta x$ is measured **from equilibrium**, and $k$ is the **spring constant** in N/m (an ideal spring obeys Hooke's law). The minus sign is the word "restoring": the force points opposite the displacement.
+- Force and acceleration are **largest** at the turning points ($|F| = kA$, $|a| = kA/m$) and **zero** at equilibrium, where the object moves fastest.
+- **Is it SHM?** Find equilibrium, displace the object by $\Delta x$, and find $F_{\text{net}}$. If $F_{\text{net}} = -(\text{constant})\cdot\Delta x$ for every small displacement, it is SHM and the constant plays the role of $k$. A restoring force of constant size (a ball in a V-shaped trough, a bouncing ball) gives periodic motion that is **not** SHM.
+- **Pendulum:** a bob on a string of length $\ell$, pulled aside by a **small** angle (about $15^\circ$ or less), feels a restoring force $mg\sin\theta \approx mg\,\theta$ ($\theta$ in radians). With arc displacement $s = \ell\theta$, $F \approx -\dfrac{mg}{\ell}\,s$: SHM, with $mg/\ell$ in the role of $k$.
+- **Vertical spring:** gravity moves equilibrium to a stretch $d = mg/k$. Measured from that new equilibrium, the net force is still $-k\,\Delta y$, so the motion is SHM with the same $k$.
+[/box]
+
+[diagram]
+size: medium
+wall at x = 0
+ground
+block A [width 0.8 height 0.6] at (4.2, 0) [label: $m$]
+spring A to wall [label: $k$]
+segment (3.0, 1.15) to (3.0, 1.5) [dashed]
+segment (4.2, 1.15) to (4.2, 1.5) [dashed]
+text (3.0, 1.7) $x = 0$
+text (4.2, 1.7) $x = +A$
+vector (4.5, 0.9) to (3.5, 0.9) [red, thick]
+text (3.25, 0.9) $F_s$
+[/diagram]
+
+[diagram]
+size: small
+pendulum B from (0, 4) length 3 angle 20 [label: $\theta$, swing]
+force on B down length 1.2 label $F_g$
+force on B toward pivot length 1.1 label $F_T$
+force on B dir 200 length 0.9 label $F_g\sin\theta$ [red, dashed]
+[/diagram]
+
+**Worked Example.** A $0.40$ kg block on a frictionless floor is attached to a spring with $k = 50$ N/m. It is pulled $0.12$ m to the right of equilibrium and released. Take right as positive. Find the amplitude, and the spring force and acceleration at release, at $x = -0.050$ m, and at equilibrium.
+- **Amplitude:** the block is released from rest at $0.12$ m, so it turns around there: $A = 0.12$ m.
+- **At release ($x = +0.12$ m):**
+  $$F_s = -kx = -(50)(0.12) = -6.0 \text{ N}, \qquad a = \frac{F_s}{m} = \frac{-6.0}{0.40} = -15 \text{ m/s}^2$$
+  That is $6.0$ N and $15$ m/s² to the left, back toward equilibrium. Vertically, $F_N$ and $F_g = mg = 3.9$ N cancel.
+- **At $x = -0.050$ m:** $F_s = -(50)(-0.050) = +2.5$ N and $a = 2.5/0.40 = +6.25$ m/s², both to the right.
+- **At $x = 0$:** $F_s = 0$ and $a = 0$, even though this is where the block moves fastest.
+- **Check:** for SHM, $a/x = -k/m = -125$ s⁻² at every position: $-15/0.12 = -125$ ✓ and $6.25/(-0.050) = -125$ ✓.
+
+Free-body diagram at release (arrows to scale):
+
+[diagram]
+fbd: on
+size: small
+ground
+block A on ground at x = 3
+force on A left length 1.5 label $F_s = 6.0$ N
+force on A up length 0.98 label $F_N$
+force on A down length 0.98 label $F_g$
+[/diagram]
+
+**Try It Yourself.** A $0.60$ kg cart on a frictionless track is attached to a spring with $k = 45$ N/m. It is pulled $0.20$ m to the **left** of equilibrium and released. Take right as positive.
+(a) Find the amplitude, and the spring force and acceleration of the cart at the instant of release (size and direction).
+(b) Find the acceleration when the cart is $0.080$ m to the right of equilibrium, and draw the cart's free-body diagram at that instant.
+(c) A different device's net force is measured at three displacements from its equilibrium: $x = 0.030$, $0.060$ and $0.090$ m give $F_{\text{net}} = -0.36$, $-0.72$ and $-1.08$ N. Is its motion simple harmonic? If so, what is its effective spring constant?
+
+Section 2. **7.2 Frequency and Period of SHM**
+
+[box: Core idea]
+The **period** $T$ is the time for one complete cycle, in seconds. The **frequency** $f$ is the number of cycles per second, in **hertz** ($1$ Hz $= 1$ cycle per second $= 1$ s⁻¹); period and frequency are reciprocals.
+How long a cycle takes depends on two things: how hard the system pulls back (the restoring force) and how much inertia resists being moved. A stiffer spring pulls back harder, so its cycle is quicker; a heavier object responds more slowly, so its cycle is longer. A longer pendulum swings more slowly; stronger gravity makes it swing faster.
+For small oscillations the period does **not** depend on the amplitude: a bigger swing has a proportionally bigger restoring force, so the object moves proportionally faster and covers the longer path in the same time.
+[/box]
+
+[box gold: Key equations]
+$$T = \frac{2\pi}{\omega} = \frac{1}{f} \qquad\qquad T_s = 2\pi\sqrt{\frac{m}{k}} \qquad\qquad T_p = 2\pi\sqrt{\frac{\ell}{g}}$$
+- $T_s$ is an object of mass $m$ on a spring; $T_p$ is a simple pendulum of length $\ell$ (pivot to the center of the bob). $\omega = 2\pi f$ is the **angular frequency**, in rad/s.
+- "$N$ cycles in a time $t$" means $T = t/N$.
+- To solve for $m$, $k$, $\ell$ or $g$, divide by $2\pi$ and square first: $k = \dfrac{4\pi^2 m}{T^2}$, $\ell = \dfrac{gT^2}{4\pi^2}$, $g = \dfrac{4\pi^2\ell}{T^2}$.
+
+| | depends on | does **not** depend on |
+|:---|:---|:---|
+| Spring–object | $m$ ($T \propto \sqrt{m}$) and $k$ ($T \propto 1/\sqrt{k}$) | amplitude; $g$ (a vertical spring has the same $T$) |
+| Pendulum | $\ell$ ($T \propto \sqrt{\ell}$) and $g$ ($T \propto 1/\sqrt{g}$) | amplitude (small angles); the bob's mass |
+[/box]
+
+**Worked Example.** A $0.50$ kg block oscillates on a spring with $k = 32$ N/m. Find its period and frequency. Then find the new period if, one change at a time, the mass is made $4$ times larger, the spring is replaced by one $9$ times stiffer, or the amplitude is doubled.
+- **Period:**
+  $$T_s = 2\pi\sqrt{\frac{0.50 \text{ kg}}{32 \text{ N/m}}} = 2\pi\sqrt{0.015625 \text{ s}^2} = 2\pi(0.125 \text{ s}) = 0.785 \text{ s}$$
+- **Frequency:** $f = 1/T = 1/0.785 \text{ s} = 1.27$ Hz.
+- **Mass $\times 4$:** $T \propto \sqrt{m}$ and $\sqrt{4} = 2$, so $T = 2(0.785) = 1.57$ s.
+- **Spring $9$ times stiffer:** $T \propto 1/\sqrt{k}$ and $1/\sqrt{9} = 1/3$, so $T = 0.785/3 = 0.262$ s.
+- **Amplitude doubled:** the period does not depend on amplitude, so $T = 0.785$ s.
+- **Check:** units: $\sqrt{\text{kg}/(\text{N/m})} = \sqrt{\text{s}^2} = \text{s}$ ✓; $fT = (1.27)(0.785) = 1.00$ ✓; and directly, $2\pi\sqrt{2.0/32} = 1.57$ s ✓.
+
+[box outline: Lab skill: linearize]
+Squaring $T_p$ gives $T^2 = \dfrac{4\pi^2}{g}\,\ell$, so a graph of $T^2$ against $\ell$ is a straight line through the origin with slope $4\pi^2/g$. For the data below the best-fit slope is about $4.03$ s²/m, so $g = 4\pi^2/4.03 = 9.8$ m/s². (The same trick with $T^2 = (4\pi^2/k)\,m$ finds a spring constant.)
+
+| $\ell$ (m) | $0.20$ | $0.40$ | $0.60$ | $0.80$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $T$ (s) | $0.90$ | $1.27$ | $1.55$ | $1.80$ |
+| $T^2$ (s²) | $0.81$ | $1.61$ | $2.40$ | $3.24$ |
+
+[graph]
+x: 0 to 1
+y: 0 to 4
+xstep: 0.2
+ystep: 0.5
+size: 2.4in
+xlabel: $\ell$ in m
+ylabel: $T^2$ in s²
+points (0.2, 0.81) (0.4, 1.61) (0.6, 2.40) (0.8, 3.24)
+y = 4.03x [label: slope $= 4\pi^2/g$]
+[/graph]
+[/box]
+
+**Try It Yourself.** A $0.30$ kg mass on a spring completes $24$ oscillations in $18.0$ s.
+(a) Find the period, the frequency and the spring constant.
+(b) The mass is replaced by a $1.20$ kg mass on the same spring. Find the new period. Would it change if the new mass were pulled out twice as far before release?
+(c) What length of simple pendulum on Earth has the same period as the oscillator in (a)?
+
+Section 3. **7.3 Representing and Analyzing SHM**
+
+[box: Core idea]
+An object in SHM retraces the same back-and-forth trip every period, so its position is a **sinusoidal** function of time: a sine or cosine curve. Three graphs tell the story.
+**Position** $x$ swings between $+A$ and $-A$. **Velocity** is the *slope* of the position–time graph: zero at the turning points (the peaks and valleys) and largest in size at equilibrium, where the graph is steepest. **Acceleration** is the slope of the velocity–time graph; since $a = -\frac{k}{m}x$, the $a$–$t$ graph is the $x$–$t$ graph flipped upside down: zero at equilibrium, largest in size at the turning points, always pointing toward equilibrium.
+[/box]
+
+[box gold: Key equations]
+$$x = A\cos(2\pi f t) \qquad\qquad x = A\sin(2\pi f t)$$
+- Use **cosine** when the object starts at $x = +A$ (released from rest there), **sine** when it starts at equilibrium moving in the $+x$ direction, and $x = -A\cos(2\pi f t)$ when it starts at $x = -A$.
+- The argument $2\pi f t$ is an angle **in radians**: one full cycle ($t = T$) makes it $2\pi$. Use radian mode.
+- **Reading a graph:** $A$ is the largest $|x|$; $T$ is the time from one peak to the next (peak to valley is only $T/2$).
+- Largest acceleration: $|a|_{\max} = \dfrac{kA}{m}$, at $x = \pm A$.
+
+| $t$ | $0$ | $T/4$ | $T/2$ | $3T/4$ | $T$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $x$ (released at $+A$) | $+A$ | $0$ | $-A$ | $0$ | $+A$ |
+| $v$ | $0$ | most negative | $0$ | most positive | $0$ |
+| $a$ | most negative | $0$ | most positive | $0$ | most negative |
+[/box]
+
+[graph]
+x: 0 to 1.05
+y: -1.4 to 1.4
+xstep: 0.25
+ystep: 0.5
+numbers: off
+size: small
+title: Position
+xlabel: $t$
+ylabel: $x$
+y = cos(2pi x)
+text (0.25, -1.25) $\tfrac{T}{4}$
+text (0.5, 0.3) $\tfrac{T}{2}$
+text (1.0, -1.25) $T$
+text (0.12, 1.2) $+A$
+[/graph]
+
+[graph]
+x: 0 to 1.05
+y: -1.4 to 1.4
+xstep: 0.25
+ystep: 0.5
+numbers: off
+size: small
+title: Velocity
+xlabel: $t$
+ylabel: $v$
+y = -sin(2pi x) [red]
+text (0.25, 1.25) $\tfrac{T}{4}$
+text (0.5, 1.25) $\tfrac{T}{2}$
+text (1.0, 1.25) $T$
+[/graph]
+
+[graph]
+x: 0 to 1.05
+y: -1.4 to 1.4
+xstep: 0.25
+ystep: 0.5
+numbers: off
+size: small
+title: Acceleration
+xlabel: $t$
+ylabel: $a$
+y = -cos(2pi x) [green]
+text (0.25, 1.25) $\tfrac{T}{4}$
+text (0.5, 1.25) $\tfrac{T}{2}$
+text (1.0, 1.25) $T$
+[/graph]
+
+**Worked Example.** The graph shows the position of a cart on a spring. Find the amplitude, period and frequency, write $x(t)$, and describe the velocity and acceleration at $t = 0.5$ s and $t = 1.0$ s. Where is the cart at $t = 1.25$ s?
+
+[graph]
+x: 0 to 4
+y: -0.07 to 0.07
+xstep: 0.5
+ystep: 0.01
+size: large
+xlabel: $t$ in s
+ylabel: $x$ in m
+y = 0.05sin(pi x)
+[/graph]
+
+- **Amplitude and period:** the peaks reach $0.05$ m, so $A = 0.05$ m. The first peak is at $0.5$ s and the next at $2.5$ s, so $T = 2.0$ s and $f = 1/T = 0.50$ Hz.
+- **Equation:** the cart starts at $x = 0$ moving in $+x$, so $x = 0.05\sin(2\pi \cdot 0.50\,t) = 0.05\sin(\pi t)$, with $x$ in m and $t$ in s.
+- **At $t = 0.5$ s** (a peak): the slope is zero, so $v = 0$; $x = +A$, so the acceleration is largest in size and negative (toward equilibrium).
+- **At $t = 1.0$ s** ($x = 0$, graph going down): the slope is steepest and negative, so the speed is greatest and $v < 0$; $a = 0$.
+- **At $t = 1.25$ s:** $x = 0.05\sin(1.25\pi) = 0.05(-0.707) = -0.035$ m, left of equilibrium and still moving left.
+- **Check:** $x(0.5) = 0.05\sin(0.5\pi) = 0.05$ m ✓ and $x(1.0) = 0.05\sin(\pi) = 0$ ✓; $1.25$ s lies between $1.0$ s ($x = 0$) and $1.5$ s ($x = -A$), where the graph is negative ✓.
+
+**Try It Yourself.** The graph shows the position of a $0.50$ kg glider on a spring.
+
+[graph]
+x: 0 to 1.6
+y: -0.04 to 0.04
+xstep: 0.2
+ystep: 0.01
+size: 3.6in
+xlabel: $t$ in s
+ylabel: $x$ in m
+y = 0.03cos(2pi x/0.8)
+[/graph]
+
+(a) Find $A$, $T$ and $f$ from the graph, and write $x(t)$.
+(b) Find the glider's position at $t = 0.10$ s. Then give the sign ($+$, $-$ or $0$) of $x$, $v$ and $a$ at $t = 0.20$ s and at $t = 0.40$ s.
+(c) Find the spring constant and the glider's maximum acceleration.
+
+Section 4. **7.4 Energy of Simple Harmonic Oscillators**
+
+[box: Core idea]
+Take the object and the spring together as the **system**. With no friction and no outside push, it is a closed system, so its **mechanical energy** $E$ (kinetic plus potential) stays constant. In SHM that energy sloshes back and forth between motion and storage.
+At a turning point the object stops, so all of the energy is **elastic potential energy** stored in the spring. At equilibrium a horizontal spring is relaxed, so all of the energy is **kinetic energy**. In between, the energy is shared, and the total never changes. For a pendulum the stored energy is gravitational (the bob–Earth system): all $U_g$ at the top of the swing, all $K$ at the bottom.
+[/box]
+
+[box gold: Key equations]
+$$E = K + U_s = \tfrac12 mv^2 + \tfrac12 kx^2 = \tfrac12 kA^2 = \tfrac12 m v_{\max}^2$$
+$$v_{\max} = A\sqrt{\frac{k}{m}} \qquad\qquad \tfrac12 mv^2 = \tfrac12 k\left(A^2 - x^2\right)$$
+- $E = \tfrac12 kA^2$ depends on $k$ and $A$, **not** on the mass; doubling $A$ makes $E$ four times larger.
+- $U_s \propto x^2$: at $x = A/2$ the spring holds only $\tfrac14 E$ (so $K = \tfrac34 E$); $K = U_s$ at $x = A/\sqrt2 \approx 0.71A$.
+- **Pendulum:** the bob rises $h = \ell(1 - \cos\theta_{\max})$, so $E = mgh$ and $v_{\max} = \sqrt{2gh}$.
+- An **energy bar chart** shows $K$, $U$ and $E$ at one instant; in a closed system the $K$ and $U$ bars always add up to the same $E$ bar.
+[/box]
+
+**Worked Example.** A $0.50$ kg block on a frictionless floor oscillates on a spring with $k = 200$ N/m and amplitude $0.10$ m. Find the total mechanical energy and the maximum speed. Then find $U_s$, $K$ and the speed at $x = 0.060$ m, and draw energy bar charts at $x = +A$, $x = 0.060$ m and $x = 0$.
+- **Total energy (at a turning point, $v = 0$):** $E = \tfrac12 kA^2 = \tfrac12(200)(0.10)^2 = 1.0$ J.
+- **Maximum speed (at equilibrium, all kinetic):** $\tfrac12(0.50)v_{\max}^2 = 1.0$ J, so $v_{\max} = \sqrt{4.0} = 2.0$ m/s.
+- **At $x = 0.060$ m:** $U_s = \tfrac12(200)(0.060)^2 = 0.36$ J, so $K = E - U_s = 1.0 - 0.36 = 0.64$ J and $\tfrac12(0.50)v^2 = 0.64$ J gives $v = \sqrt{2.56} = 1.6$ m/s.
+- **Check:** $v_{\max} = A\sqrt{k/m} = (0.10)\sqrt{400} = 2.0$ m/s ✓; $v = \sqrt{(k/m)(A^2 - x^2)} = \sqrt{400(0.0100 - 0.0036)} = 1.6$ m/s ✓; in every chart the $K$ and $U_s$ bars add up to the $E$ bar ✓.
+
+[graph]
+x: 0 to 3.6
+y: 0 to 4.6
+size: small
+grid: off
+numbers: off
+xlabel: none
+ylabel: none
+title: At $x = +A$
+polygon (1.5,0) (2.1,0) (2.1,4) (1.5,4) [red]
+polygon (2.6,0) (3.2,0) (3.2,4) (2.6,4) [gray]
+text (0.7, -0.35) $K$
+text (1.8, -0.35) $U_s$
+text (2.9, -0.35) $E$
+text (0.7, 0.35) $0$
+text (1.8, 4.3) $1.0$ J
+[/graph]
+
+[graph]
+x: 0 to 3.6
+y: 0 to 4.6
+size: small
+grid: off
+numbers: off
+xlabel: none
+ylabel: none
+title: At $x = 0.060$ m
+polygon (0.4,0) (1.0,0) (1.0,2.56) (0.4,2.56) [blue]
+polygon (1.5,0) (2.1,0) (2.1,1.44) (1.5,1.44) [red]
+polygon (2.6,0) (3.2,0) (3.2,4) (2.6,4) [gray]
+text (0.7, -0.35) $K$
+text (1.8, -0.35) $U_s$
+text (2.9, -0.35) $E$
+text (0.7, 2.86) $0.64$
+text (1.8, 1.74) $0.36$
+[/graph]
+
+[graph]
+x: 0 to 3.6
+y: 0 to 4.6
+size: small
+grid: off
+numbers: off
+xlabel: none
+ylabel: none
+title: At $x = 0$
+polygon (0.4,0) (1.0,0) (1.0,4) (0.4,4) [blue]
+polygon (2.6,0) (3.2,0) (3.2,4) (2.6,4) [gray]
+text (0.7, -0.35) $K$
+text (1.8, -0.35) $U_s$
+text (2.9, -0.35) $E$
+text (1.8, 0.35) $0$
+text (0.7, 4.3) $1.0$ J
+[/graph]
+
+The energy–position graph for this oscillator tells the same story: $U_s = \tfrac12(200)x^2 = 100x^2$ is a parabola, $E = 1.0$ J is a flat line, and $K$ is the gap between them. The turning points $x = \pm A = \pm 0.10$ m are where the parabola meets the $E$ line.
+
+[graph]
+x: -0.12 to 0.12
+y: 0 to 1.3
+xstep: 0.02
+ystep: 0.1
+size: medium
+xlabel: $x$ in m
+ylabel: Energy in J
+y = 100x^2 for -0.1 <= x <= 0.1 [red, label: $U_s$]
+y = 1 for -0.1 <= x <= 0.1 [gray, label: $E$]
+y = 1 - 100x^2 for -0.1 <= x <= 0.1 [blue, dashed, label: $K$]
+[/graph]
+
+**Try It Yourself.** A $0.80$ kg block on a frictionless floor oscillates on a spring with $k = 320$ N/m and amplitude $0.050$ m.
+(a) Find the total mechanical energy and the maximum speed.
+(b) Find $U_s$, $K$ and the speed when the block is at $x = -0.040$ m, and draw an energy bar chart ($K$, $U_s$, $E$) for that instant.
+(c) The same block is set oscillating with twice the amplitude. By what factor does the total energy change? The maximum speed? The period?
+
+Section 5. **Unit summary**
+
+| Quantity | Symbol | Equation | Units |
+|:---|:---:|:---|:---:|
+| Restoring force of a spring | $F_s$ | $F_s = -k\,\Delta x$ | N |
+| Period and frequency | $T$, $f$ | $T = 2\pi/\omega = 1/f$ | s, Hz |
+| Period of a spring–object oscillator | $T_s$ | $T_s = 2\pi\sqrt{m/k}$ | s |
+| Period of a simple pendulum | $T_p$ | $T_p = 2\pi\sqrt{\ell/g}$ | s |
+| Position in SHM | $x$ | $x = A\cos(2\pi f t)$ or $x = A\sin(2\pi f t)$ | m |
+| Elastic potential energy | $U_s$ | $U_s = \tfrac12 k(\Delta x)^2$ | J |
+| Kinetic energy | $K$ | $K = \tfrac12 mv^2$ | J |
+| Total energy of a spring oscillator | $E$ | $E = \tfrac12 kA^2 = \tfrac12 mv_{\max}^2$ | J |
+| Maximum speed (derived) | $v_{\max}$ | $v_{\max} = A\sqrt{k/m}$ | m/s |
+| Maximum acceleration (derived) | $\lvert a\rvert_{\max}$ | $\lvert a\rvert_{\max} = kA/m$ | m/s² |
+
+> **Exam tips.**
+> - **Turning point vs equilibrium.** Say where speed, force and acceleration are largest and zero, and why: $F = -kx$ for the force, energy for the speed. Zero velocity is not zero acceleration.
+> - **Proportional reasoning with square roots.** "Mass $\times 4$" means $T \times 2$; amplitude and (for a pendulum) mass do not change $T$. Justify with the period equation, not intuition.
+> - **Linearize lab data.** Graph $T^2$ against $m$ (or $\ell$); the slope is $4\pi^2/k$ (or $4\pi^2/g$). Expect to design the experiment and say which variables are controlled.
+> - **Translate between representations.** Go from an $x$–$t$ graph to $v$–$t$ and $a$–$t$ graphs, to the equation $x(t)$, and to energy bar charts whose bars add up to the same $E$.
+> - **Claim, evidence, reasoning.** Arguments like "a pendulum swinging through $60^\circ$ is not SHM" need the defining test: is the restoring force proportional to the displacement?
+
+Answer Key
+
+1. (a) Released from rest $0.20$ m from equilibrium, so $A = 0.20$ m. At release $x = -0.20$ m:
+  $$F_s = -kx = -(45)(-0.20) = +9.0 \text{ N}, \qquad a = \frac{F_s}{m} = \frac{9.0}{0.60} = +15 \text{ m/s}^2$$
+  **Answer:** $F_s = 9.0$ N to the right and $a = 15$ m/s² to the right, toward equilibrium.
+  (b) At $x = +0.080$ m: $F_s = -(45)(0.080) = -3.6$ N, so $a = -3.6/0.60 = -6.0$ m/s². **Answer:** $6.0$ m/s² to the left. Check: $a/x = -k/m = -75$ s⁻² in both parts: $15/(-0.20) = -75$ ✓ and $-6.0/0.080 = -75$ ✓. The free-body diagram has three forces: the spring force $3.6$ N to the left, and the normal force up and gravity $F_g = mg = 5.88$ N down, equal in size (arrows to scale):
+[diagram]
+fbd: on
+size: 1.5in
+ground
+block A on ground at x = 3
+force on A left length 0.9 label $F_s = 3.6$ N
+force on A up length 1.47 label $F_N$
+force on A down length 1.47 label $F_g = 5.88$ N
+[/diagram]
+  (c) The force is opposite the displacement each time, and $F/x = -0.36/0.030 = -0.72/0.060 = -1.08/0.090 = -12$ N/m in every case. **Answer:** yes, SHM, with an effective spring constant of $12$ N/m.
+2. (a) $T = \dfrac{18.0 \text{ s}}{24} = 0.750$ s and $f = \dfrac{1}{T} = 1.33$ Hz. Squaring $T_s = 2\pi\sqrt{m/k}$:
+  $$k = \frac{4\pi^2 m}{T^2} = \frac{4\pi^2(0.30)}{(0.750)^2} = \frac{11.84}{0.5625} = 21.1 \text{ N/m}$$
+  (b) $T \propto \sqrt{m}$, and the mass is $1.20/0.30 = 4$ times larger, so $T = \sqrt4\,(0.750) = 1.50$ s. Check: $2\pi\sqrt{1.20/21.05} = 1.50$ s ✓. Pulling it out twice as far changes nothing: the period does not depend on amplitude.
+  (c) $\ell = \dfrac{gT^2}{4\pi^2} = \dfrac{(9.8)(0.750)^2}{4\pi^2} = \dfrac{5.513}{39.48} = 0.140$ m. Check: $2\pi\sqrt{0.140/9.8} = 0.750$ s ✓.
+3. (a) The peaks are at $\pm 0.03$ m, so $A = 0.030$ m; peak to peak is $0.80$ s, so $T = 0.80$ s and $f = 1/0.80 = 1.25$ Hz. It starts at $+A$, so $x = 0.030\cos(2\pi \cdot 1.25\,t) = 0.030\cos(2.5\pi t)$.
+  (b) $x(0.10) = 0.030\cos(0.25\pi) = 0.030(0.707) = 0.0212$ m. At $t = 0.20$ s $= T/4$ the glider passes equilibrium moving left (the graph crosses zero going down): **$x = 0$, $v < 0$** (the largest speed) **and $a = 0$**. At $t = 0.40$ s $= T/2$ it is at the left turning point, $x = -A$ (a valley): **$x < 0$, $v = 0$ and $a > 0$** (largest in size, pointing toward equilibrium).
+  (c) $k = \dfrac{4\pi^2 m}{T^2} = \dfrac{4\pi^2(0.50)}{(0.80)^2} = 30.8$ N/m. **Answer:** $|a|_{\max} = \dfrac{kA}{m} = \dfrac{(30.8)(0.030)}{0.50} = 1.85$ m/s², at the turning points. Check: $kA = 0.925$ N is the largest force, and $0.925/0.50 = 1.85$ m/s² ✓.
+4. (a) $E = \tfrac12 kA^2 = \tfrac12(320)(0.050)^2 = 0.40$ J. $v_{\max} = A\sqrt{k/m} = 0.050\sqrt{320/0.80} = 0.050(20) = 1.0$ m/s. Check: $\tfrac12(0.80)(1.0)^2 = 0.40$ J ✓.
+  (b) $U_s = \tfrac12(320)(-0.040)^2 = 0.256$ J (the square makes it positive on either side); $K = 0.40 - 0.256 = 0.144$ J; $\tfrac12(0.80)v^2 = 0.144$ J gives $v = \sqrt{0.36} = 0.60$ m/s. Check: $v = \sqrt{(k/m)(A^2 - x^2)} = \sqrt{400(0.0025 - 0.0016)} = 0.60$ m/s ✓. Bar chart, with $E$ drawn first and split:
+[graph]
+x: 0 to 3.6
+y: 0 to 4.6
+size: small
+grid: off
+numbers: off
+xlabel: none
+ylabel: none
+title: At $x = -0.040$ m
+polygon (0.4,0) (1.0,0) (1.0,1.44) (0.4,1.44) [blue]
+polygon (1.5,0) (2.1,0) (2.1,2.56) (1.5,2.56) [red]
+polygon (2.6,0) (3.2,0) (3.2,4) (2.6,4) [gray]
+text (0.7, -0.35) $K$
+text (1.8, -0.35) $U_s$
+text (2.9, -0.35) $E$
+text (0.7, 1.74) $0.144$
+text (1.8, 2.86) $0.256$
+text (2.9, 4.3) $0.40$ J
+[/graph]
+  (c) $E = \tfrac12 kA^2 \propto A^2$: **4 times** larger ($1.6$ J). $v_{\max} = A\sqrt{k/m} \propto A$: **doubles** ($2.0$ m/s). The period $2\pi\sqrt{m/k}$ does not involve $A$: **unchanged** ($0.314$ s).

@@ -1,0 +1,125 @@
+CA.5.2 — Extreme Values and Critical Points
+Calculus AB · Unit 5: Analytical Applications of Differentiation · Demana-Calc §5.1 · Stewart-ET §4.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.5.2, map: calculus-ab, unit: 5, title: Extreme Values and Critical Points, sources: Demana-Calc §5.1 (pp. 191–195); Stewart-ET §4.1 (pp. 280–284), standards: AP Calculus AB 5.2, prereqs: CA.3.6, next: CA.5.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Let $f$ have domain $D$. $f(c)$ is the **absolute maximum value** of $f$ on $D$ if $f(x) \le f(c)$ for all $x$ in $D$, and the **absolute minimum value** if $f(x) \ge f(c)$ for all $x$ in $D$. They are also called **global** extrema; maxima and minima together are **extreme values** or **extrema**.
+An **interior point** of the domain is one with domain points on both sides; an **endpoint** is not.
+$f(c)$ is a **local maximum value** (also **relative maximum**) if $f(x) \le f(c)$ for all $x$ in some open interval containing $c$, and a **local minimum value** if $f(x) \ge f(c)$ there.
+A **critical point** of $f$ is a point in the interior of the domain at which $f' = 0$ or $f'$ does not exist (Demana; Stewart says **critical number**). A critical point where $f' = 0$ is a **stationary point**.
+[/box]
+
+[box: Key idea]
+A highest or lowest point can sit at an endpoint, at the top of a smooth hump (where the tangent is horizontal), or at a sharp corner or cusp (where there is no tangent slope at all). Calculus turns that picture into two theorems.
+**Theorem 1 — The Extreme Value Theorem** (Demana). If $f$ is continuous on a closed interval $[a, b]$, then $f$ has both a maximum value and a minimum value on the interval.
+Both hypotheses matter: $y = x^2$ on the open interval $(0, 2)$ has no maximum and no minimum, and a function with a jump or an asymptote can skip its highest value.
+**Theorem 2 — Local Extreme Values** (Demana; Stewart calls it **Fermat's Theorem**). If a function $f$ has a local maximum value or a local minimum value at an interior point $c$ of its domain, and if $f'$ exists at $c$, then $f'(c) = 0$.
+So extreme values occur **only at critical points and endpoints**. The converse is false: $y = x^3$ has $f'(0) = 0$ and $y = \sqrt[3]{x}$ has no $f'(0)$, yet neither has an extremum at $0$. A critical point is a *candidate*, not a guarantee.
+To find the critical points:
+(1) **Find the domain** of $f$.
+(2) **Differentiate** and write $f'$ as one fully factored fraction.
+(3) **$f' = 0$:** set the numerator equal to $0$ and keep the solutions that are interior points of the domain.
+(4) **$f'$ undefined:** find where the denominator is $0$ (or where the graph has a corner, cusp or vertical tangent), and keep only the points where $f$ itself is defined.
+[/box]
+
+[box gold: A critical point must be in the domain]
+If $f$ is not defined at $c$, then $c$ is not a critical point, even when $f'$ is undefined there: $\frac{1}{x}$ has no critical points at all. Always check $f(c)$ exists before listing $c$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.3.6 Choosing a Differentiation Strategy (computing $f'$ for products, quotients and powers). Leads to CA.5.3 Increasing and Decreasing Functions and CA.5.4 The First Derivative Test, which decide what each critical point is, and to CA.5.5 The Candidates Test for Absolute Extrema, which compares $f$ at critical points and endpoints.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (reading extrema from a graph).** The graph of $f$ on $[-3, 4]$ is shown: a parabola through $(-3, -1)$, $(-1, 3)$ and $(0, 2)$, then segments to $(2, -2)$ and $(4, 1)$. Name the absolute extrema, the local extrema at interior points, and the critical points.
+
+[graph]
+x: -4 to 5
+y: -3 to 4
+size: small
+y = -(x + 1)^2 + 3 for -3 <= x <= 0
+y = 2 - 2x for 0 <= x <= 2
+y = 1.5(x - 2) - 2 for 2 <= x <= 4
+[/graph]
+
+- **Absolute maximum:** $3$, at $x = -1$ (the highest point). **Absolute minimum:** $-2$, at $x = 2$ (the lowest point).
+- **Local extrema at interior points:** a local maximum $3$ at $x = -1$ and a local minimum $-2$ at $x = 2$ — each absolute extremum here is also local.
+- **Critical points:** $x = -1$, where the tangent is horizontal ($f' = 0$), and $x = 2$, a corner ($f'$ does not exist).
+- **Not critical:** at $x = 0$ the parabola's slope $-2(0 + 1) = -2$ matches the segment's slope $-2$, so the graph is smooth there and $f'(0) = -2 \ne 0$.
+- **Check:** every extremum found lies at a critical point or an endpoint, as Theorem 2 says. (Endpoints: Demana also calls $f(-3) = -1$ a local minimum and $f(4) = 1$ a local maximum; Stewart does not allow local extrema at endpoints. Both agree on the absolute extrema.)
+
+**Example B (when the Extreme Value Theorem applies).** Does the EVT guarantee an absolute maximum and minimum? Then say what actually happens.
+- **$f(x) = \frac{1}{x - 2}$ on $[3, 5]$:** the only break, $x = 2$, is outside the interval, so $f$ is continuous on a closed interval: **guaranteed**. The values fall from $f(3) = 1$ to $f(5) = \frac{1}{3}$, so the maximum is $1$ and the minimum is $\frac{1}{3}$.
+- **The same rule on $[1, 3]$:** $f$ is not continuous at $x = 2$, inside $[1, 3]$: **not guaranteed**. In fact $f(x) \to -\infty$ as $x \to 2^-$ and $f(x) \to +\infty$ as $x \to 2^+$, so there is no maximum and no minimum.
+- **$h(x) = x^2$ on $[-1, 2)$:** continuous, but the interval is not closed: **not guaranteed**. The minimum $0$ occurs at $x = 0$, but there is no maximum — the values approach $4$ and never reach it.
+- **Check:** in the second and third cases the EVT simply says nothing; it does not say extrema are impossible ($h$ still has a minimum).
+
+**Example C (both kinds of critical point).** Find the critical points of $f(x) = x^{2/3}(x - 5)$.
+- **Domain:** all real numbers.
+- **Differentiate** (expand first): $f(x) = x^{5/3} - 5x^{2/3}$, so
+  $$f'(x) = \tfrac{5}{3}x^{2/3} - \tfrac{10}{3}x^{-1/3} = \frac{5x - 10}{3x^{1/3}}.$$
+- **$f' = 0$:** $5x - 10 = 0$ at $x = 2$. **$f'$ undefined:** $x^{1/3} = 0$ at $x = 0$, and $f(0) = 0$ is defined.
+- **Critical points:** $x = 0$ (a cusp) and $x = 2$ (a horizontal tangent), as the graph shows.
+
+[graph]
+x: -1 to 7
+y: -7 to 8
+size: small
+y = cbrt(x^2)(x - 5) [navy]
+[/graph]
+
+- **Check:** $f'(2) = \frac{0}{3\sqrt[3]{2}} = 0$ ✓; $f'(x)$ has denominator $0$ at $x = 0$ ✓
+
+**Example D (a point that is not in the domain).** Find the critical points of $g(x) = \dfrac{x^2}{x - 1}$.
+- **Domain:** $x \ne 1$.
+- **Quotient Rule:**
+  $$g'(x) = \frac{2x(x - 1) - x^2 \cdot 1}{(x - 1)^2} = \frac{x^2 - 2x}{(x - 1)^2} = \frac{x(x - 2)}{(x - 1)^2}.$$
+- **$g' = 0$:** $x = 0$ or $x = 2$, both in the domain. **$g'$ undefined:** only at $x = 1$, which is *not* in the domain — not a critical point.
+- **Critical points:** $x = 0$ and $x = 2$.
+- **Check:** $g'(0) = \frac{0}{1} = 0$ ✓, $g'(2) = \frac{0}{1} = 0$ ✓, and $g(1)$ is undefined ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Assuming a critical point is an extremum.** $x^3$ and $\sqrt[3]{x}$ have critical points at $0$ with no extremum; a critical point is only a candidate (Stewart: "the converse of Fermat's Theorem is false").
+- **Solving only $f' = 0$.** Corners, cusps and vertical tangents are critical points too; write $f'$ as one fraction and set the denominator to $0$ as well.
+- **Listing a point outside the domain.** A zero of the denominator of $f'$ counts only if $f$ is defined there (Example D).
+- **Mixing up the value and the location.** "The maximum value is $3$" names $f(c)$; "the maximum occurs at $x = -1$" names $c$. Answer the one that is asked.
+- **Misusing the EVT.** It needs continuity *and* a closed interval; when either fails the theorem is silent, which is not the same as "no extrema."
+[/box]
+
+Section 4. **Practice**
+
+For (c)–(g), find every critical point of the function.
+(a) The graph of $k$ on $[-2, 5]$ is shown. Give the absolute maximum and minimum values and where they occur, list the critical points (saying whether $k' = 0$ or $k'$ is undefined at each), and name the critical point that is not a local extremum.
+
+[graph]
+x: -3 to 6
+y: -2 to 5
+size: small
+y = x^2 - 1 for -2 <= x <= 1
+y = -(x - 3)^2 + 4 for 1 <= x <= 5
+[/graph]
+
+(b) For each, does the Extreme Value Theorem guarantee an absolute maximum and minimum? Explain. (i) $f(x) = \sqrt{x}$ on $[0, 9]$; (ii) $g(x) = \tan x$ on $[0, \frac{\pi}{2})$; (iii) $h(x) = \frac{1}{x}$ on $[-1, 1]$.
+(c) $f(x) = 2x^3 - 15x^2 + 36x$
+(d) $f(x) = x + 2\cos x$ on $[0, 2\pi]$
+(e) $f(x) = \dfrac{x^2 + 9}{x}$
+(f) $f(x) = x^{1/3}(x + 4)$
+(g) $f(x) = |x^2 - 4|$
+(h) A function $f$ is continuous on $[0, 6]$; $f'(x)$ exists for every $x$ in $(0, 6)$ except $x = 4$, and $f'(x) = 0$ only at $x = 2$. At which $x$-values could the absolute maximum of $f$ on $[0, 6]$ occur? Which theorem guarantees that it exists?
+
+Answer Key
+
+4. (a) From the graph: $k(-2) = 3$, $k(0) = -1$, $k(1) = 0$, $k(3) = 4$, $k(5) = 0$. Absolute maximum $4$ at $x = 3$; absolute minimum $-1$ at $x = 0$. Critical points: $x = 0$ ($k' = 0$, bottom of the parabola), $x = 3$ ($k' = 0$, top of the arch), and $x = 1$ ($k'$ undefined: the slope is $2(1) = 2$ from the left and $-2(1 - 3) = 4$ from the right). $x = 1$ is not a local extremum — the graph rises on both sides of it.
+  (b) (i) Yes: $\sqrt{x}$ is continuous on the closed interval $[0, 9]$ (max $3$, min $0$). (ii) No: $[0, \frac{\pi}{2})$ is not closed; indeed $\tan x \to \infty$ as $x \to \frac{\pi}{2}^-$, so there is no maximum. (iii) No: $\frac{1}{x}$ is not continuous at $x = 0$, inside $[-1, 1]$; it has neither a maximum nor a minimum there.
+  (c) $f'(x) = 6x^2 - 30x + 36 = 6(x - 2)(x - 3)$, defined everywhere. **Answer:** $x = 2$ and $x = 3$
+  (d) $f'(x) = 1 - 2\sin x$, defined everywhere; $\sin x = \frac{1}{2}$ on $(0, 2\pi)$ at $x = \frac{\pi}{6}$ and $\frac{5\pi}{6}$. **Answer:** $x = \frac{\pi}{6}$ and $x = \frac{5\pi}{6}$
+  (e) Domain $x \ne 0$. $f(x) = x + 9x^{-1}$, so $f'(x) = 1 - \frac{9}{x^2} = \frac{x^2 - 9}{x^2}$. Zeros $x = \pm 3$; $f'$ is undefined only at $x = 0$, which is not in the domain. **Answer:** $x = -3$ and $x = 3$
+  (f) $f(x) = x^{4/3} + 4x^{1/3}$, so $f'(x) = \frac{4}{3}x^{1/3} + \frac{4}{3}x^{-2/3} = \frac{4(x + 1)}{3x^{2/3}}$. Zero at $x = -1$; undefined at $x = 0$, where $f(0) = 0$ is defined. **Answer:** $x = -1$ and $x = 0$
+  (g) $f(x) = x^2 - 4$ for $|x| \ge 2$ and $4 - x^2$ for $|x| < 2$, so $f'(x) = 2x$ for $|x| > 2$ and $-2x$ for $|x| < 2$. $f' = 0$ at $x = 0$; at $x = \pm 2$ the one-sided slopes are $\pm 4$ and $\mp 4$, so $f'$ does not exist (corners). **Answer:** $x = -2$, $0$ and $2$
+  (h) Extrema occur only at critical points and endpoints: the critical points are $x = 2$ ($f' = 0$) and $x = 4$ ($f'$ undefined); the endpoints are $0$ and $6$. **Answer:** at $x = 0$, $2$, $4$ or $6$; the Extreme Value Theorem guarantees the maximum exists because $f$ is continuous on the closed interval $[0, 6]$.

@@ -33,9 +33,12 @@ from pathlib import Path
 # =====================================================================
 
 PROBLEM_RE = re.compile(
-    r"^\s*([*\u2605\u22C6]\s*)?(?:Problem|Question|Q|#)?\s*(\d+)\s*[.):]\s*(.*)$",
+    r"^\s*([*\u2605\u22C6]\s*)?(Problem|Question|Q|#|Section|Part|Lesson)?\s*(\d+)\s*[.):]\s*(.*)$",
     re.IGNORECASE,
 )
+# "Section 1." / "Part 1." / "Lesson 1." are LaTeX-only aliases of "Problem 1.": they parse
+# the same and print their own word in the header (lesson files in a textbook database use
+# them). [settings marker: ...] overrides the printed word for the whole document.
 ANSWER_HEADER_RE = re.compile(
     r"^\s*(answer\s*key|answers|solutions?)\s*:?\s*$", re.IGNORECASE
 )
@@ -82,6 +85,10 @@ LINES_RE = re.compile(r"^\s*\[\s*(?:lines|writing\s*lines)\s*[:=]?\s*(\d{1,2})\s
 NEWPAGE_RE = re.compile(r"^\s*\[\s*(?:new\s*page|page\s*break)\s*\]\s*$", re.IGNORECASE)
 RULE_RE = re.compile(r"^\s*(?:\[\s*(?:rule|hr|divider)\s*\]|-{3,})\s*$", re.IGNORECASE)
 SETTINGS_RE = re.compile(r"^\s*\[\s*(?:settings|style)\b\s*[:=]?\s*([^\]]*)\]\s*$", re.IGNORECASE)
+# [meta id: A1.9.4, map: algebra-1, ced: 2.5] — machine-readable metadata about the
+# document (database lessons use it). Never rendered; parse_worksheet returns it as
+# data["meta"] so other tools can index the file.
+META_RE = re.compile(r"^\s*\[\s*meta\b\s*[:=]?\s*([^\]]*)\]\s*$", re.IGNORECASE)
 
 SPACING_MAP = {
     "none": "0in",
@@ -159,15 +166,60 @@ def _parse_settings(s: str) -> dict:
             out["spacing"] = _parse_space(val, "[settings] spacing")
         elif key in ("partspacing", "partspace", "parts", "subpartspacing", "partworkspace"):
             out["part_spacing"] = _parse_space(val, "[settings] part-spacing")
+        elif key in ("nameline", "namedate", "namefield", "names"):
+            out["nameline"] = _on_off(val, "[settings] nameline")
+        elif key in ("keep", "keeptogether", "samepage"):
+            # keep: off lets every problem flow across pages like running text (for
+            # lesson/textbook documents); default on keeps each problem on one page when it fits
+            out["keep"] = _on_off(val, "[settings] keep")
+        elif key in ("marker", "label", "problemlabel", "problemword"):
+            # the word printed before each problem number: Problem (default), Section,
+            # Part, Lesson, Question, Exercise, ... or none / off for a bare number
+            w = val.strip().rstrip(".")
+            if w.lower() in ("none", "off", "bare", "number"):
+                w = ""
+            elif not re.fullmatch(r"[A-Za-z][A-Za-z \-]{0,20}", w):
+                raise WorksheetError(f"[settings] marker: '{val}' should be one word like Section or Part")
+            out["marker"] = w
         else:
             raise WorksheetError(
-                f"[settings]: unknown key '{m.group(1).strip()}' (density, spacing, part-spacing)")
+                f"[settings]: unknown key '{m.group(1).strip()}' (density, spacing, part-spacing, marker, nameline, keep)")
+    return out
+
+
+def _parse_meta(s: str) -> dict:
+    """'[meta id: A1.9.4, map: algebra-1, sources: Holt-A1 §7-4; Jacobs-EA Ch. 10 L. 7]'
+    -> {'id': 'A1.9.4', 'map': 'algebra-1', 'sources': 'Holt-A1 §7-4; Jacobs-EA Ch. 10 L. 7'}.
+    Commas separate keys; a value may hold semicolons, and a "double-quoted" value may
+    hold commas (title: "Discounts, Markups, and Tips")."""
+    out = {}
+    parts, buf, quote = [], [], False  # split on commas outside "double quotes"
+    for c in s:
+        if c == '"':
+            quote = not quote
+        if c == "," and not quote:
+            parts.append("".join(buf))
+            buf = []
+        else:
+            buf.append(c)
+    parts.append("".join(buf))
+    if quote:
+        raise WorksheetError(f"[meta]: a quoted value is missing its closing quote in '{s.strip()}'")
+    for part in parts:
+        m = re.match(r"\s*([A-Za-z][A-Za-z0-9 _\-]*?)\s*[:=]\s*(.*?)\s*$", part)
+        if m:
+            val = m.group(2)
+            if len(val) >= 2 and val[0] == val[-1] == '"':
+                val = val[1:-1]  # title: "Discounts, Markups, and Tips"
+            out[re.sub(r"[\s\-]+", "_", m.group(1).lower())] = val
+        elif part.strip():
+            raise WorksheetError(f"[meta]: can't read '{part.strip()}' (write key: value)")
     return out
 
 
 def _is_directive(line: str) -> bool:
     return bool(SPACE_RE.match(line) or WORKSPACE_RE.match(line) or LINES_RE.match(line)
-                or NEWPAGE_RE.match(line) or SETTINGS_RE.match(line))
+                or NEWPAGE_RE.match(line) or SETTINGS_RE.match(line) or META_RE.match(line))
 
 
 def _parse_layout(m, ident: int):
@@ -231,7 +283,13 @@ def parse_worksheet(text: str) -> dict:
     layout = None    # current [grid N] / [columns N] layout (None = normal)
     layout_count = 0
     settings = {}
+    meta = {}
     for raw in lines:
+        # [meta ...] is metadata for tools, wherever it sits; it never renders
+        mm = META_RE.match(raw)
+        if mm and in_block is None and not box_depth:
+            meta.update(_parse_meta(mm.group(1)))
+            continue
         # Lines inside a [graph]/[figure] block belong to the current problem
         # verbatim, even if one happens to look like "2." or "Answers".
         if in_block is not None:
@@ -294,22 +352,21 @@ def parse_worksheet(text: str) -> dict:
 
         if m:
             close()
-            body = m.group(3).strip()
+            body = m.group(4).strip()
+            word = (m.group(2) or "").strip()
             current = {
-                "num": int(m.group(2)),
+                "num": int(m.group(3)),
                 "star": bool(m.group(1)),
-                "lines": [m.group(3)] if body else [],
+                "lines": [m.group(4)] if body else [],
                 "isAnswer": mode == "answers",
                 "layout": layout,
+                "word": word.capitalize() if word.lower() in ("section", "part", "lesson") else "",
             }
         elif current is not None:
             current["lines"].append(raw)
-            if GRAPH_OPEN_RE.match(raw):
-                in_block = GRAPH_CLOSE_RE
-            elif FIGURE_OPEN_RE.match(raw):
-                in_block = FIGURE_CLOSE_RE
-            elif X3D_OPEN_RE.match(raw):
-                in_block = X3D_CLOSE_RE
+            pic = _pic_block(raw)
+            if pic:
+                in_block = pic[1]
             elif BOX_OPEN_RE.match(raw):
                 box_depth = 1
 
@@ -320,6 +377,7 @@ def parse_worksheet(text: str) -> dict:
         "problems": problems,
         "answers": answers,
         "settings": settings,
+        "meta": meta,
     }
 
 
@@ -364,11 +422,106 @@ _LATEX_SPECIALS = [
 ]
 
 
+# Unicode symbols authors type naturally; pdflatex's utf8 inputenc knows only some of
+# them, so both text and math get a translation. (text form, math form)
+_UNICODE_MAP = {
+    "\u2713": (r"\checkmark{}", r"\checkmark"),          # ✓
+    "\u2714": (r"\checkmark{}", r"\checkmark"),          # ✔
+    "\u2717": (r"$\times$", r"\times"),                  # ✗
+    "\u2718": (r"$\times$", r"\times"),                  # ✘
+    "\u2212": (r"$-$", "-"),                              # − minus sign
+    "\u00d7": (r"$\times$", r"\times"),                  # ×
+    "\u00f7": (r"$\div$", r"\div"),                      # ÷
+    "\u00b1": (r"$\pm$", r"\pm"),                        # ±
+    "\u2264": (r"$\le$", r"\le"),                        # ≤
+    "\u2265": (r"$\ge$", r"\ge"),                        # ≥
+    "\u2260": (r"$\ne$", r"\ne"),                        # ≠
+    "\u2248": (r"$\approx$", r"\approx"),                # ≈
+    "\u221e": (r"$\infty$", r"\infty"),                  # ∞
+    "\u221a": (r"$\surd$", r"\surd"),                    # √ (bare; write \sqrt{} in math)
+    "\u03c0": (r"$\pi$", r"\pi"),                        # π
+    "\u03b8": (r"$\theta$", r"\theta"),                  # θ
+    "\u03b1": (r"$\alpha$", r"\alpha"),                  # α
+    "\u03b2": (r"$\beta$", r"\beta"),                    # β
+    "\u03bc": (r"$\mu$", r"\mu"),                        # μ
+    "\u03c9": (r"$\omega$", r"\omega"),                  # ω
+    "\u03c1": (r"$\rho$", r"\rho"),                      # ρ
+    "\u03bb": (r"$\lambda$", r"\lambda"),                # λ
+    "\u03c3": (r"$\sigma$", r"\sigma"),                  # σ
+    "\u0394": (r"$\Delta$", r"\Delta"),                  # Δ
+    "\u03a3": (r"$\Sigma$", r"\Sigma"),                  # Σ
+    "\u2192": (r"$\rightarrow$", r"\rightarrow"),        # →
+    "\u2190": (r"$\leftarrow$", r"\leftarrow"),          # ←
+    "\u21d2": (r"$\Rightarrow$", r"\Rightarrow"),        # ⇒
+    "\u2194": (r"$\leftrightarrow$", r"\leftrightarrow"),# ↔
+    "\u2220": (r"$\angle$", r"\angle"),                  # ∠
+    "\u25b3": (r"$\triangle$", r"\triangle"),            # △
+    "\u2225": (r"$\parallel$", r"\parallel"),            # ∥
+    "\u22a5": (r"$\perp$", r"\perp"),                    # ⊥
+    "\u2245": (r"$\cong$", r"\cong"),                    # ≅
+    "\u223c": (r"$\sim$", r"\sim"),                      # ∼
+    "\u00b2": (r"\textsuperscript{2}", "^{2}"),           # ²
+    "\u00b3": (r"\textsuperscript{3}", "^{3}"),           # ³
+    "\u2032": (r"$'$", "'"),                              # ′ prime
+    "\u2033": (r"$''$", "''"),                            # ″
+    "\u00bd": (r"$\tfrac{1}{2}$", r"\tfrac{1}{2}"),      # ½
+    "\u00bc": (r"$\tfrac{1}{4}$", r"\tfrac{1}{4}"),      # ¼
+    "\u00be": (r"$\tfrac{3}{4}$", r"\tfrac{3}{4}"),      # ¾
+    "\u2026": (r"\ldots{}", r"\ldots"),                  # …
+    "\u2022": (r"\textbullet{}", r"\bullet"),            # •
+    "\u00b0": (r"\textdegree{}", "^{\\circ}"),            # °
+    "\u2103": (r"\textdegree{}C", "^{\\circ}\\mathrm{C}"), # ℃
+    "\u2009": (r"\,", r"\,"),                            # thin space
+    # superscript / subscript letters and digits (eˣ, xⁿ, x⁻¹, a₁, logₐ)
+    "\u02e3": (r"\textsuperscript{x}", "^{x}"),
+    "\u207f": (r"\textsuperscript{n}", "^{n}"),
+    "\u207b": (r"\textsuperscript{-}", "^{-}"),
+    "\u00b9": (r"\textsuperscript{1}", "^{1}"),
+    "\u2070": (r"\textsuperscript{0}", "^{0}"),
+    "\u2074": (r"\textsuperscript{4}", "^{4}"),
+    "\u2075": (r"\textsuperscript{5}", "^{5}"),
+    "\u2076": (r"\textsuperscript{6}", "^{6}"),
+    "\u2077": (r"\textsuperscript{7}", "^{7}"),
+    "\u2078": (r"\textsuperscript{8}", "^{8}"),
+    "\u2079": (r"\textsuperscript{9}", "^{9}"),
+    "\u207a": (r"\textsuperscript{+}", "^{+}"),
+    "\u1d43": (r"\textsuperscript{a}", "^{a}"),
+    "\u1d47": (r"\textsuperscript{b}", "^{b}"),
+    "\u1d57": (r"\textsuperscript{t}", "^{t}"),
+    "\u02b8": (r"\textsuperscript{y}", "^{y}"),
+    "\u2080": (r"\textsubscript{0}", "_{0}"),
+    "\u2081": (r"\textsubscript{1}", "_{1}"),
+    "\u2082": (r"\textsubscript{2}", "_{2}"),
+    "\u2083": (r"\textsubscript{3}", "_{3}"),
+    "\u2084": (r"\textsubscript{4}", "_{4}"),
+    "\u2085": (r"\textsubscript{5}", "_{5}"),
+    "\u2086": (r"\textsubscript{6}", "_{6}"),
+    "\u2087": (r"\textsubscript{7}", "_{7}"),
+    "\u2088": (r"\textsubscript{8}", "_{8}"),
+    "\u2089": (r"\textsubscript{9}", "_{9}"),
+    "\u2090": (r"\textsubscript{a}", "_{a}"),
+    "\u2099": (r"\textsubscript{n}", "_{n}"),
+    "\u2093": (r"\textsubscript{x}", "_{x}"),
+    "\u1d62": (r"\textsubscript{i}", "_{i}"),
+    "\u2096": (r"\textsubscript{k}", "_{k}"),
+    "\u00a0": ("~", "~"),                                 # no-break space
+    "\u2192": (r"$\rightarrow$", r"\rightarrow"),
+}
+
+
+def _unicode_to_latex(s: str, math: bool) -> str:
+    for ch, (txt, mth) in _UNICODE_MAP.items():
+        if ch in s:
+            s = s.replace(ch, mth if math else txt)
+    return s
+
+
 def escape_latex(s: str) -> str:
-    """Escape LaTeX special characters in plain (non-math) text."""
+    """Escape LaTeX special characters in plain (non-math) text, and translate the
+    Unicode symbols authors type (✓ − × ≤ π ° ² …) into LaTeX."""
     for char, repl in _LATEX_SPECIALS:
         s = s.replace(char, repl)
-    return s
+    return _unicode_to_latex(s, math=False)
 
 
 def apply_markdown(s: str) -> str:
@@ -400,7 +553,7 @@ def inline_format(line: str) -> str:
         if seg.startswith("$"):
             display = seg.startswith("$$")
             body = seg[2:-2] if display else seg[1:-1]
-            body = body.replace(DOLLAR_PLACEHOLDER, r"\$").replace("\u00b0", "^{\\circ}")
+            body = _unicode_to_latex(body.replace(DOLLAR_PLACEHOLDER, r"\$"), math=True)
             rendered = rf"\(\displaystyle {body}\)" if display else f"${body}$"
             pieces.append(f"\x00M{len(math_store)}\x00")
             math_store.append(rendered)
@@ -422,7 +575,7 @@ def is_bare_display_math(line: str) -> str | None:
     stripped = line.strip()
     protected = stripped.replace("\\$", DOLLAR_PLACEHOLDER)
     if protected.startswith("$$") and protected.endswith("$$") and len(protected) > 3:
-        body = protected[2:-2]
+        body = _unicode_to_latex(protected[2:-2], math=True)
         if "$" not in body:  # no unescaped, unmatched dollars inside
             return body.replace(DOLLAR_PLACEHOLDER, r"\$")
     return None
@@ -447,10 +600,8 @@ GRAPH_OPEN_RE = re.compile(r"^\s*\[graph\]\s*$", re.IGNORECASE)
 GRAPH_CLOSE_RE = re.compile(r"^\s*\[/graph\]\s*$", re.IGNORECASE)
 TABLE_ROW_RE = re.compile(r"^\s*\|")
 
-# TutorAssist: [graph3d] / [3d] (3-D graphs and shapes) and [solid] (Calculus volumes),
-# and the `region` / `slice` items of a [graph], are drawn by figures3d.py next to this file.
-X3D_OPEN_RE = re.compile(r"^\s*\[\s*(graph\s*3d|3d|solid)\s*\]\s*$", re.IGNORECASE)
-X3D_CLOSE_RE = re.compile(r"^\s*\[/\s*(graph\s*3d|3d|solid)\s*\]\s*$", re.IGNORECASE)
+# TutorAssist: figures3d.py, next to this file, draws Calculus volumes ([solid] with a
+# `region`), its own [graph3d] / [3d] notation, and the `region` / `slice` items of a [graph].
 _X3D_REGION_RE = re.compile(r"^\s*(region|slice|strip)\b", re.IGNORECASE)
 _X3D_MOD = None
 
@@ -546,7 +697,7 @@ def _expand_latex(s: str) -> str:
 def _delatex(src: str) -> str:
     s = src.replace("$", "")
     for a, b in (("\u2212", "-"), ("\u00b7", "*"), ("\u00d7", "*"), ("\u00f7", "/"),
-                 ("\u03c0", "pi"), ("\u00b2", "^2"), ("\u00b3", "^3")):
+                 ("\u03c0", "pi"), ("\u00b2", "^2"), ("\u00b3", "^3"), ("\u03b8", " theta ")):
         s = s.replace(a, b)
     s = re.sub(r"\\(?:left|right|big|Big)\b", "", s)
     s = re.sub(r"\\[,;:! ]|\\quad\b", " ", s)
@@ -557,8 +708,13 @@ def _delatex(src: str) -> str:
     return s.replace("{", "(").replace("}", ")")
 
 
-def compile_expr(src: str, allow_x: bool = True):
+def compile_expr(src: str, allow_x: bool = True, variables=("x",)):
     """Compile a math expression in x into a float -> float|None function.
+
+    variables: the names the expression may use, in the order the returned
+    function takes them — ("x",) by default, ("t",) for parametric curves,
+    ("theta",) for polar curves, ("x", "y") for slope fields / implicit curves,
+    ("x", "y", "z") for planes. f(*values) returns a float or None.
 
     Accepts implicit multiplication (2x, 3(x+1), (x+1)(x-2)), ^ powers,
     |x| absolute value bars, sqrt/cbrt/abs/sin/cos/tan/ln/log/exp/floor/ceil,
@@ -567,6 +723,9 @@ def compile_expr(src: str, allow_x: bool = True):
     Only whitelisted tokens reach eval(), so this is not an injection path.
     """
     s = _delatex(src)
+    variables = tuple(variables)
+    names = (_EXPR_NAMES if variables == ("x",) else
+             sorted(list(_EXPR_FUNCS) + list(_EXPR_CONSTS) + list(variables), key=len, reverse=True))
     toks = []  # (kind, text)
     i = 0
     while i < len(s):
@@ -583,9 +742,9 @@ def compile_expr(src: str, allow_x: bool = True):
             word = re.match(r"[A-Za-z]+", s[i:]).group()
             j = 0
             while j < len(word):
-                for name in _EXPR_NAMES:
+                for name in names:
                     if word.startswith(name, j):
-                        if name == "x":
+                        if name in variables:
                             kind = "x"
                         elif name in _EXPR_CONSTS:
                             kind = "const"
@@ -595,8 +754,10 @@ def compile_expr(src: str, allow_x: bool = True):
                         j += len(name)
                         break
                 else:
+                    vs = " and ".join(variables)
                     raise WorksheetError(
-                        f"unknown name '{word}' in '{src}' (the variable must be x)"
+                        f"unknown name '{word}' in '{src}' (the variable"
+                        f"{'s are' if len(variables) > 1 else ' must be'} {vs})"
                     )
             i += len(word)
             continue
@@ -664,8 +825,20 @@ def compile_expr(src: str, allow_x: bool = True):
         code = compile(py, "<expr>", "eval")
     except SyntaxError:
         raise WorksheetError(f"can't read the expression '{src}'") from None
-    if not set(code.co_names) <= set(_EXPR_NS) | {"x"}:
+    if not set(code.co_names) <= set(_EXPR_NS) | set(variables):
         raise WorksheetError(f"can't read the expression '{src}'")
+
+    if variables != ("x",):
+        def fv(*vals):
+            try:
+                v = eval(code, _EXPR_NS, dict(zip(variables, vals)))  # noqa: S307
+            except (ArithmeticError, ValueError, TypeError):
+                return None
+            if isinstance(v, complex):
+                return None
+            v = float(v)
+            return v if math.isfinite(v) else None
+        return fv
 
     def f(xv: float):
         try:
@@ -902,11 +1075,13 @@ _FIG_FLAGS = {
 }
 
 
-def _split_opts(line: str, figure: bool = False):
+def _split_opts(line: str, figure: bool = False, extra: dict | None = None):
     """'y = x^2 [red, dashed, label: $f$]' -> ('y = x^2', {...}).
 
     figure=True also accepts the [figure] annotation options: ticks: n,
-    arcs: n, parallel: n, and flags like flip, fill, hidden, lengths."""
+    arcs: n, parallel: n, and flags like flip, fill, hidden, lengths.
+    extra: more option words a block accepts, {word: canonical key}; 'word' alone
+    sets the key to True, 'word: value' / 'word value' stores the value text."""
     m = re.match(r"^(.*?)\s*\[([^\[\]]*)\]\s*$", line)
     if not m:
         return line, {}
@@ -917,6 +1092,12 @@ def _split_opts(line: str, figure: bool = False):
             continue
         km = re.match(r"^(label|colou?r)\s*[:=]\s*(.*)$", piece, re.IGNORECASE)
         low = piece.lower()
+        if extra and not km:
+            em = re.match(r"^([a-z][a-z\- ]*?)(?:\s*[:=]\s*(.+)|\s+(-?[\d.].*))?$", piece, re.IGNORECASE)
+            if em and em.group(1).lower().strip() in extra:
+                val = em.group(2) if em.group(2) is not None else em.group(3)
+                opts[extra[em.group(1).lower().strip()]] = val.strip() if val is not None else True
+                continue
         if figure:
             cm = re.match(r"^(ticks?|arcs?|parallel|arrows?)\s*(?:[:=]\s*(\d+))?$", low)
             if cm:
@@ -953,11 +1134,13 @@ def _split_opts(line: str, figure: bool = False):
         elif low in ("noshade", "no shade", "unshaded", "nofill", "no fill"):
             opts["shade"] = False
         else:
-            extra = ("ticks: n, arcs: n, parallel: n, flip, fill, hidden, nolabel, lengths, "
-                     "angles, reflex, right, nodots, " if figure else "")
+            more = ("ticks: n, arcs: n, parallel: n, flip, fill, hidden, nolabel, lengths, "
+                    "angles, reflex, right, nodots, " if figure else "")
+            if extra:
+                more += ", ".join(sorted(set(extra))) + ", "
             raise WorksheetError(
                 f"unknown option '{piece}' (colors, dashed, dotted, thick, thin, "
-                f"noshade, {extra}label: ...)"
+                f"noshade, {more}label: ...)"
             )
     return body, opts
 
@@ -1010,14 +1193,15 @@ def _scan_coords(s: str):
     return coords, words
 
 
-def _parse_domain(src: str):
+def _parse_domain(src: str, var: str = "x"):
     """'-2 <= x < 3' -> (lo, lo_closed, hi, hi_closed); missing side -> None."""
+    src = src.replace("\u03b8", "theta").replace("\\theta", "theta")
     toks = [t.strip() for t in re.split(_REL, src)]
-    if len(toks) not in (3, 5) or "x" not in toks[::2]:
-        raise WorksheetError(f"domain '{src}' should look like '-2 <= x < 3' or 'x >= 0'")
+    if len(toks) not in (3, 5) or var not in toks[::2]:
+        raise WorksheetError(f"domain '{src}' should look like '-2 <= {var} < 3' or '{var} >= 0'")
     lo = hi = None
     lo_c = hi_c = True
-    pos = toks.index("x")
+    pos = toks.index(var)
     for side in (-1, 1):
         k = pos + 2 * side
         if not 0 <= k < len(toks):
@@ -1059,6 +1243,12 @@ def parse_graph(lines: list) -> dict:
                         step_both = v
                     else:
                         g[key] = v
+                elif key == "grid" and val.lower().startswith("polar"):
+                    # grid: polar [15] -> concentric circles + rays every 30 (or 15) degrees
+                    pm = re.match(r"^polar\s*[:=]?\s*(\d+)?\s*°?$", val.lower())
+                    if not pm:
+                        raise WorksheetError("grid: polar  (or grid: polar 15 for rays every 15°)")
+                    g["grid"], g["polar"] = False, float(pm.group(1) or 30)
                 elif key in ("grid", "numbers"):
                     g[key] = _on_off(val, key)
                 elif key in ("xlabel", "ylabel"):
@@ -1079,6 +1269,11 @@ def parse_graph(lines: list) -> dict:
             if _X3D_REGION_RE.match(line):
                 g["items"].append(_x3d().parse_graph_item(line, g["items"]))
                 continue
+            nm = _GNEW_RE.match(line)
+            if nm:
+                g["items"].append(_parse_graph_new(nm, line, g))
+                continue
+
             body, opts = _split_opts(line)
             item = {"opts": opts, "src": line}
 
@@ -1104,7 +1299,16 @@ def parse_graph(lines: list) -> dict:
                         raise WorksheetError("circle needs a radius: circle (0, 0) radius 3")
                     radius = const_value(rm.group(1))
                     rest = rest[: rm.start()]
-                coords, words = _scan_coords(rest)
+                if kind == "text":
+                    # only the first (x, y) is the position: "text (4, 5) Age (years)"
+                    tm = re.match(r"^\s*([A-Za-z][A-Za-z0-9_']*)?\s*(?=\()", rest)
+                    if not tm:
+                        raise WorksheetError("text needs a position first: text (2, 3) Hello")
+                    j = _match_paren(rest, tm.end())
+                    coords, _ = _scan_coords(rest[: j + 1])
+                    rest_txt = rest[j + 1:]
+                else:
+                    coords, words = _scan_coords(rest)
                 need = {"point": 1, "open point": 1, "points": 1, "segment": 2, "vector": 2,
                         "line": 2, "polygon": 3, "circle": 1, "text": 1}[kind]
                 if len(coords) < need or (kind in ("point", "open point", "text", "circle",
@@ -1112,7 +1316,7 @@ def parse_graph(lines: list) -> dict:
                     raise WorksheetError(f"'{kind}' takes {need} point(s), found {len(coords)}")
                 item.update(kind=kind, coords=coords, radius=radius)
                 if kind == "text":
-                    txt = re.sub(r"^\s*[A-Za-z]?\s*\([^)]*\)\s*:?\s*", "", rest, count=1)
+                    txt = re.sub(r"^\s*:?\s*", "", rest_txt, count=1)
                     item["text"] = txt.strip().strip("\"'")
                     if not item["text"]:
                         raise WorksheetError("text needs something to write: text (2, 3) Hello")
@@ -1121,7 +1325,9 @@ def parse_graph(lines: list) -> dict:
             else:
                 raise WorksheetError(
                     "expected a setting (x: -5 to 5), an equation (y = 2x + 1), "
-                    "or point / points / segment / vector / line / polygon / circle / text"
+                    "or point / points / segment / vector / line / polygon / circle / text / "
+                    "shade / riemann / slopefield / solution / parametric / polar / implicit / "
+                    "tangent / secant"
                 )
             g["items"].append(item)
         except WorksheetError as e:
@@ -1131,6 +1337,189 @@ def parse_graph(lines: list) -> dict:
         g["xstep"] = g["xstep"] or step_both
         g["ystep"] = g["ystep"] or step_both
     return g
+
+
+# ---------------------------------------------------------------------
+# New [graph] items: shade, riemann, slopefield, solution, parametric, polar,
+# implicit, tangent, secant
+# ---------------------------------------------------------------------
+
+_GNEW_RE = re.compile(
+    r"^(shade|riemann|slope\s*field|direction\s*field|solutions?|parametric|polar|implicit|"
+    r"tangent|secant)\b\s*(.*)$", re.IGNORECASE)
+_GNEW_OPTS = {"arrows": "arrows", "arrow": "arrows", "signed": "signed", "dots": "dots",
+              "points": "dots", "noedges": "noedges", "step": "step", "density": "density",
+              "samples": "samples", "length": "length", "segment": "segment", "upper": "upper"}
+_RIEMANN = {"left": "left", "right": "right", "midpoint": "mid", "middle": "mid", "mid": "mid",
+            "trapezoid": "trap", "trapezoidal": "trap", "trapezoids": "trap", "upper": "upper",
+            "lower": "lower", "max": "upper", "min": "lower"}
+_GNEW_SYNTAX = {
+    "shade": "shade y = x^2 from 0 to 2  |  shade between y = x and y = x^2 from 0 to 1",
+    "riemann": "riemann left y = x^2 n 4 from 0 to 2  (left, right, midpoint, trapezoid, upper, lower)",
+    "slopefield": "slopefield dy/dx = x - y  [step: 0.5]  (optionally: ... through (0, 1))",
+    "solution": "solution through (0, 1)  (after a slopefield line)  or  solution dy/dx = x - y through (0, 1)",
+    "parametric": "parametric x = cos(t), y = sin(t) for 0 <= t <= 2pi  [arrows]",
+    "polar": "polar r = 1 + cos(theta) for 0 <= theta <= 2pi",
+    "implicit": "implicit x^2/9 + y^2/4 = 1",
+    "tangent": "tangent y = x^2 at x = 1  [length: 3]",
+    "secant": "secant y = x^2 from 0 to 2",
+}
+
+
+def _strip_fn(src: str) -> str:
+    """'y = x^2' / 'f(x) = x^2' / 'x^2' -> 'x^2'."""
+    m = re.match(r"^\s*(?:y|[A-Za-z]\s*\(\s*x\s*\))\s*=\s*(.+)$", src)
+    return (m.group(1) if m else src).strip()
+
+
+def _take_from_to(rest: str):
+    """Remove 'from a to b' from rest -> (rest, a, b) (a, b = None if absent)."""
+    m = re.search(r"\bfrom\s+(\S+)\s+to\s+(\S+)", rest)
+    if not m:
+        return rest, None, None
+    a, b = const_value(m.group(1)), const_value(m.group(2))
+    if not a < b:
+        raise WorksheetError(f"'from {m.group(1)} to {m.group(2)}': the first number must be smaller")
+    return (rest[: m.start()] + " " + rest[m.end():]).strip(), a, b
+
+
+def _ode_rhs(src: str):
+    m = re.match(r"^\s*(?:dy\s*/\s*dx|y\s*'|\\frac\{dy\}\{dx\})\s*=\s*(.+)$", src)
+    if not m:
+        raise WorksheetError("write the slope as dy/dx = (expression in x and y)")
+    return compile_expr(m.group(1), variables=("x", "y"))
+
+
+def _param_domain(src: str, var: str):
+    lo, lo_c, hi, hi_c = _parse_domain(src, var)
+    if lo is None or hi is None or not lo < hi:
+        raise WorksheetError(f"give both ends of the {var} interval, e.g. 0 <= {var} <= 2pi")
+    return lo, hi
+
+
+def _parse_graph_new(nm, line: str, g: dict) -> dict:
+    kind = re.sub(r"\s+", "", nm.group(1).lower())
+    kind = {"directionfield": "slopefield", "solutions": "solution"}.get(kind, kind)
+    body, opts = _split_opts(line, extra=_GNEW_OPTS)
+    rest = _GNEW_RE.match(body).group(2).strip()
+    item = {"kind": "new", "type": kind, "opts": opts, "src": line}
+    try:
+        if kind == "shade":
+            rest, a, b = _take_from_to(rest)
+            bm = re.match(r"^between\s+(.+?)\s+and\s+(.+)$", rest, re.IGNORECASE)
+            if bm:
+                f_src, g_src = _strip_fn(bm.group(1)), _strip_fn(bm.group(2))
+                item.update(fns=[compile_expr(f_src), compile_expr(g_src)], between=True)
+            else:
+                rest = re.sub(r"^(?:under|below|above)\s+", "", rest, flags=re.IGNORECASE)
+                if not rest:
+                    raise WorksheetError("which curve? ")
+                item.update(fns=[compile_expr(_strip_fn(rest))], between=False)
+                if a is None:
+                    raise WorksheetError("say where the region starts and ends: ... from 0 to 2")
+            item.update(a=a, b=b)
+        elif kind == "riemann":
+            rest, a, b = _take_from_to(rest)
+            if a is None:
+                raise WorksheetError("the sum needs an interval: ... from 0 to 2")
+            mm = re.search(r"\b(" + "|".join(_RIEMANN) + r")\b", rest, re.IGNORECASE)
+            if not mm:
+                raise WorksheetError("name the method: left, right, midpoint, trapezoid, upper or lower")
+            nn = re.search(r"\bn\s*[:=]?\s*(\d+)\b", rest)
+            if not nn:
+                raise WorksheetError("give the number of subintervals: n 4")
+            n = int(nn.group(1))
+            if not 1 <= n <= 200:
+                raise WorksheetError("n must be between 1 and 200")
+            expr = rest
+            for mt in sorted((mm, nn), key=lambda q: -q.start()):
+                expr = expr[: mt.start()] + " " + expr[mt.end():]
+            item.update(fns=[compile_expr(_strip_fn(expr.strip()))], a=a, b=b, n=n,
+                        method=_RIEMANN[mm.group(1).lower()])
+        elif kind in ("slopefield", "solution"):
+            tm = re.search(r"\b(?:solutions?\s+)?through\s+(.+)$", rest, re.IGNORECASE)
+            pts = []
+            if tm:
+                coords, words = _scan_coords(tm.group(1))
+                if not coords or words:
+                    raise WorksheetError("through needs points: through (0, 1) (0, -1)")
+                pts = [(x, y) for _, x, y in coords]
+                rest = rest[: tm.start()].strip()
+            if kind == "solution":
+                if not pts:
+                    raise WorksheetError("a solution needs a starting point: solution through (0, 1)")
+                prev = next((it for it in reversed(g["items"]) if it.get("type") == "slopefield"), None)
+                if rest:
+                    rhs = _ode_rhs(rest)
+                elif prev is not None:
+                    rhs = prev["rhs"]
+                else:
+                    raise WorksheetError("put the slopefield line first, or write solution dy/dx = ... through (0, 1)")
+                item.update(rhs=rhs, through=pts)
+            else:
+                item.update(rhs=_ode_rhs(rest), through=pts)
+        elif kind == "parametric":
+            fm = re.split(r"\s+for\s+", rest, maxsplit=1)
+            parts = _split_top(fm[0], ",")
+            exprs = {}
+            for part in parts:
+                pm = re.match(r"^\s*([xy])\s*(?:\(\s*t\s*\))?\s*=\s*(.+)$", part)
+                if not pm:
+                    raise WorksheetError("write both coordinates: x = cos(t), y = sin(t)")
+                exprs[pm.group(1)] = compile_expr(pm.group(2), variables=("t",))
+            if set(exprs) != {"x", "y"}:
+                raise WorksheetError("write both coordinates: x = cos(t), y = sin(t)")
+            lo, hi = _param_domain(fm[1], "t") if len(fm) == 2 else (0.0, 2 * math.pi)
+            item.update(fx=exprs["x"], fy=exprs["y"], lo=lo, hi=hi)
+        elif kind == "polar":
+            fm = re.split(r"\s+for\s+", rest, maxsplit=1)
+            rm = re.match(r"^\s*r\s*(?:\(\s*(?:theta|θ|\\theta)\s*\))?\s*=\s*(.+)$", fm[0])
+            if not rm:
+                raise WorksheetError("write it as r = (expression in theta)")
+            src = rm.group(1).replace("\\theta", "theta").replace("θ", "theta")
+            src = re.sub(r"(?<![A-Za-z])t(?![A-Za-z])", "theta", src)  # r = 2cos(t) also works
+            fr = compile_expr(src, variables=("theta",))
+            lo, hi = (_param_domain(fm[1].replace("θ", "theta"), "theta") if len(fm) == 2
+                      else (0.0, 2 * math.pi))
+            item.update(fr=fr, lo=lo, hi=hi)
+        elif kind == "implicit":
+            parts = re.split(r"(?<![<>!=])=(?!=)", rest)
+            if len(parts) != 2:
+                raise WorksheetError("write an equation in x and y with one '=' sign")
+            fl = compile_expr(parts[0], variables=("x", "y"))
+            fr = compile_expr(parts[1], variables=("x", "y"))
+            item.update(F=lambda x, y, fl=fl, fr=fr: None if fl(x, y) is None or fr(x, y) is None
+                        else fl(x, y) - fr(x, y))
+        elif kind == "tangent":
+            am = re.match(r"^(.*?)\s*\bat\s+(?:x\s*=\s*)?(\S+)\s*$", rest)
+            if not am:
+                raise WorksheetError("say where: tangent y = x^2 at x = 1")
+            fsrc = am.group(1).strip()
+            if fsrc:
+                fn = compile_expr(_strip_fn(fsrc))
+            else:
+                prev = next((it for it in reversed(g["items"]) if it.get("kind") == "curve"
+                             and it["rel"] == "="), None)
+                if prev is None:
+                    raise WorksheetError("name the curve: tangent y = x^2 at x = 1")
+                fn = prev["f"]
+            item.update(fns=[fn], a=const_value(am.group(2)))
+        elif kind == "secant":
+            rest, a, b = _take_from_to(rest)
+            if a is None:
+                raise WorksheetError("give the two x-values: secant y = x^2 from 0 to 2")
+            if rest:
+                fn = compile_expr(_strip_fn(rest))
+            else:
+                prev = next((it for it in reversed(g["items"]) if it.get("kind") == "curve"
+                             and it["rel"] == "="), None)
+                if prev is None:
+                    raise WorksheetError("name the curve: secant y = x^2 from 0 to 2")
+                fn = prev["f"]
+            item.update(fns=[fn], a=a, b=b)
+    except WorksheetError as e:
+        raise WorksheetError(f"{e} — syntax: {_GNEW_SYNTAX[kind]}") from None
+    return item
 
 
 # ---------------------------------------------------------------------
@@ -1319,15 +1708,35 @@ def render_graph(lines: list) -> str:
 
     pending_labels = []  # placed after every item is drawn, so all dots are known
 
-    def curve_label(pieces, color, text):
+    def curve_label(pieces, color, text, center=None):
         if pieces and text:
-            pending_labels.append((pieces, color, text))
+            # center (closed curves of the newer items): the label goes outside the curve
+            pending_labels.append((pieces, color, text) + ((center,) if center else ()))
 
     def place_labels():
         dot_pts = [(float(a), float(b)) for a, b in
                    re.findall(r"\((-?[\d.]+),(-?[\d.]+)\) circle", "\n".join(dots))]
         taken = []  # label spots already used
-        for pieces, color, text in pending_labels:
+        for entry in pending_labels:
+            pieces, color, text = entry[:3]
+            if len(entry) > 3:  # a closed curve: best clear spot, label pushed outward
+                pts = [q for p in pieces for q in p]
+                cx, cy = entry[3]
+
+                def clear(px, py):
+                    d = [min(px - xmin, xmax - px) / xr * 1.5, min(py - ymin, ymax - py) / yr * 1.5]
+                    d += [math.hypot((px - qx) / xr, (py - qy) / yr) for qx, qy in dot_pts + taken]
+                    if y_axis_at_0:
+                        d.append(abs(px) / xr)
+                    if x_axis_at_0:
+                        d.append(abs(py) / yr)
+                    return min(d)
+                step = max(1, len(pts) // 32)
+                px, py = max(pts[::step], key=lambda q: clear(*q))
+                taken.append((px, py))
+                ang = math.degrees(math.atan2((py - cy) / yr * H, (px - cx) / xr * W))
+                nodes.append(_label_node(px, py, text, color, _num(ang + 180)))
+                continue
             best = max(pieces, key=lambda p: math.hypot((p[-1][0] - p[0][0]) / xr,
                                                        (p[-1][1] - p[0][1]) / yr))
             seg = [math.hypot((b[0] - a[0]) / xr, (b[1] - a[1]) / yr) for a, b in zip(best, best[1:])]
@@ -1402,6 +1811,9 @@ def render_graph(lines: list) -> str:
     prev_piece = None  # color of the previous "for"-restricted curve, if it was one
     for it in g["items"]:
         o, kind = it["opts"], it["kind"]
+        if kind == "new":
+            prev_piece = None
+            continue
         is_piece = kind == "curve" and it["domain"] is not None
         if kind in ("point", "open point", "points", "text", "slice"):
             color = o.get("color", "black")
@@ -1412,6 +1824,23 @@ def render_graph(lines: list) -> str:
         else:
             color = o.get("color") or next(cycle)
         prev_piece = color if is_piece else None
+        it["_color"] = color
+    # the new calculus items get their colors after every classic item, so a graph
+    # without them is colored exactly as before
+    _graph_new_colors(g["items"], cycle, (xmin, xmax))
+
+    for it in g["items"]:
+        o, kind = it["opts"], it["kind"]
+        if kind == "new":
+            try:
+                _render_graph_new(it, dict(
+                    xmin=xmin, xmax=xmax, ymin=ymin, ymax=ymax, W=W, H=H, band=band,
+                    xstep=xstep, ystep=ystep, fills=fills, draws=draws, dots=dots, nodes=nodes,
+                    add_curve=add_curve, curve_label=curve_label))
+            except WorksheetError as e:
+                raise WorksheetError(f"[graph] line '{it['src']}': {e}") from None
+            continue
+        color = it["_color"]
 
         if kind in ("region", "slice"):
             _x3d().render_graph_item(it, color, fills, draws, nodes, (xmin, xmax, ymin, ymax))
@@ -1503,6 +1932,13 @@ def render_graph(lines: list) -> str:
                          f"{{{inline_format(it['text'])}}};")
 
     body = []
+    if g.get("polar"):  # grid: polar -> circles every x step, rays every 30 (15) degrees
+        rmax = max(math.hypot(px, py) for px in (xmin, xmax) for py in (ymin, ymax))
+        rs = xstep
+        circ = [rf"(0,0) circle[radius={_num(k * rs)}]" for k in range(1, int(rmax / rs) + 2)]
+        rays = [f"(0,0) -- ({_num(rmax * math.cos(math.radians(a)))},{_num(rmax * math.sin(math.radians(a)))})"
+                for a in [k * g["polar"] for k in range(int(round(360 / g["polar"])))]]
+        fills.insert(0, r"\draw[draw=black!17, line width=0.35pt] " + " ".join(circ + rays) + ";")
     if fills or draws:
         body.append(r"\begin{scope}")
         body.append(f"\\clip ({_num(xmin)},{_num(ymin)}) rectangle ({_num(xmax)},{_num(ymax)});")
@@ -1517,6 +1953,475 @@ def render_graph(lines: list) -> str:
         + "\n".join(body)
         + "\n\\end{axis}\n\\end{tikzpicture}"
     )
+
+
+def _same_fn(f1, f2, probe) -> bool:
+    for xv in probe:
+        a, b = f1(xv), f2(xv)
+        if (a is None) != (b is None):
+            return False
+        if a is not None and abs(a - b) > 1e-9 * (1 + abs(a)):
+            return False
+    return True
+
+
+def _graph_new_colors(items, cycle, xwin):
+    """Colors for shade / riemann / tangent / ... items. A curve these items refer to
+    is drawn automatically unless the graph already has a 'y = ...' line for the same
+    function (then the item shares that curve's color)."""
+    xmin, xmax = xwin
+    probe = [xmin + (xmax - xmin) * (k + 0.37) / 9 for k in range(9)]
+    known = [(it["f"], it["_color"]) for it in items
+             if it["kind"] == "curve" and it["rel"] == "=" and it["domain"] is None]
+
+    def fn_color(f, explicit=None):
+        for g2, c in known:
+            if _same_fn(f, g2, probe):
+                return c, False
+        c = explicit or next(cycle)
+        known.append((f, c))
+        return c, True
+
+    for it in items:
+        if it["kind"] != "new":
+            continue
+        t, o = it["type"], it["opts"]
+        it["_auto"] = []
+        if t == "shade":
+            if it["between"]:
+                cs = [fn_color(f) for f in it["fns"]]
+                it["_auto"] = [(f, c) for f, (c, d) in zip(it["fns"], cs) if d]
+                it["_color"] = o.get("color") or "wsgold"
+            else:
+                c, d = fn_color(it["fns"][0], o.get("color"))
+                it["_auto"] = [(it["fns"][0], c)] if d else []
+                it["_color"] = o.get("color") or c
+        elif t == "riemann":
+            c, d = fn_color(it["fns"][0])
+            it["_auto"] = [(it["fns"][0], c)] if d else []
+            it["_color"] = o.get("color") or ("wsorange" if c != "wsorange" else "wsgreen")
+        elif t in ("tangent", "secant"):
+            c, d = fn_color(it["fns"][0])
+            it["_auto"] = [(it["fns"][0], c)] if d else []
+            it["_color"] = o.get("color") or next(cycle)
+        elif t == "slopefield":
+            it["_color"] = o.get("color") or "black!60"
+            it["_sol"] = [next(cycle) for _ in it["through"]]
+        else:  # solution, parametric, polar, implicit
+            it["_color"] = o.get("color") or next(cycle)
+            if t == "solution":
+                it["_sol"] = [it["_color"]] * len(it["through"])
+
+
+def _simplify_any(pts, xr, yr):
+    """_simplify, also for closed loops (whose first and last points coincide)."""
+    if len(pts) > 4 and math.hypot((pts[0][0] - pts[-1][0]) / xr, (pts[0][1] - pts[-1][1]) / yr) < 1e-6:
+        mid = len(pts) // 2
+        return _simplify(pts[: mid + 1], xr, yr) + _simplify(pts[mid:], xr, yr)[1:]
+    return _simplify(pts, xr, yr)
+
+
+def _contour(F, x0, x1, y0, y1, nx, ny):
+    """Marching squares for F(x, y) = 0 on an nx-by-ny grid -> list of polylines."""
+    xs = [x0 + (x1 - x0) * i / nx for i in range(nx + 1)]
+    ys = [y0 + (y1 - y0) * j / ny for j in range(ny + 1)]
+    V = [[F(x, y) for x in xs] for y in ys]
+    pts, bad = {}, set()
+
+    def cross(key):
+        if key in pts or key in bad:
+            return key not in bad
+        kind, i, j = key
+        if kind == "h":
+            va, vb, xa, xb, ya, yb = V[j][i], V[j][i + 1], xs[i], xs[i + 1], ys[j], ys[j]
+        else:
+            va, vb, xa, xb, ya, yb = V[j][i], V[j + 1][i], xs[i], xs[i], ys[j], ys[j + 1]
+        t = va / (va - vb) if va != vb else 0.5
+        px, py = xa + t * (xb - xa), ya + t * (yb - ya)
+        fv = F(px, py)
+        if fv is None or abs(fv) > max(abs(va), abs(vb)):  # a pole, not a root
+            bad.add(key)
+            return False
+        pts[key] = (px, py)
+        return True
+
+    adj = {}
+
+    def link(k1, k2):
+        if cross(k1) and cross(k2):
+            adj.setdefault(k1, []).append(k2)
+            adj.setdefault(k2, []).append(k1)
+
+    for j in range(ny):
+        for i in range(nx):
+            c = (V[j][i], V[j][i + 1], V[j + 1][i + 1], V[j + 1][i])
+            if None in c:
+                continue
+            sg = [v >= 0 for v in c]
+            if all(sg) or not any(sg):
+                continue
+            E = {"b": ("h", i, j), "r": ("v", i + 1, j), "t": ("h", i, j + 1), "l": ("v", i, j)}
+            # edges between corner k and k+1: 0-1 bottom, 1-2 right, 2-3 top, 3-0 left
+            ce = [e for e, (p, q) in zip("brtl", ((0, 1), (1, 2), (2, 3), (3, 0))) if sg[p] != sg[q]]
+            if len(ce) == 2:
+                link(E[ce[0]], E[ce[1]])
+            else:  # saddle: decide by the centre value
+                vc = F((xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2)
+                if vc is not None and (vc >= 0) == sg[0]:
+                    link(E["b"], E["r"])
+                    link(E["t"], E["l"])
+                else:
+                    link(E["l"], E["b"])
+                    link(E["r"], E["t"])
+    lines, seen = [], set()
+    starts = [k for k, v in adj.items() if len(v) == 1] + list(adj)
+    for st in starts:
+        if st in seen:
+            continue
+        chain, prev, cur = [st], None, st
+        seen.add(st)
+        while True:
+            nxt = next((k for k in adj[cur] if k != prev and k not in seen), None)
+            if nxt is None:
+                if len(chain) > 2 and st in adj[cur]:
+                    chain.append(st)  # closed loop
+                break
+            chain.append(nxt)
+            seen.add(nxt)
+            prev, cur = cur, nxt
+        if len(chain) >= 2:
+            lines.append([pts[k] for k in chain])
+    return lines
+
+
+def _render_graph_new(it, ctx):
+    xmin, xmax, ymin, ymax = ctx["xmin"], ctx["xmax"], ctx["ymin"], ctx["ymax"]
+    W, H, band = ctx["W"], ctx["H"], ctx["band"]
+    fills, draws, dots, nodes = ctx["fills"], ctx["draws"], ctx["dots"], ctx["nodes"]
+    xr, yr = xmax - xmin, ymax - ymin
+    t, o, color = it["type"], it["opts"], it["_color"]
+    for f, c in it.get("_auto", []):
+        ctx["add_curve"](f, "=", None, {}, c)
+
+    def clamp(v):
+        return min(max(v, band[0]), band[1])
+
+    def region_point(top, bot, lo, hi):
+        """Centre of the largest clear box inside the region (labels go there)."""
+        K = 60
+        xs_ = [lo + (hi - lo) * (k + 0.5) / K for k in range(K)]
+        TB = []
+        for xv in xs_:
+            a, b = top(xv), bot(xv)
+            TB.append(None if a is None or b is None else (min(clamp(a), clamp(b)), max(clamp(a), clamp(b))))
+        cw = (hi - lo) / K / xr * W
+        best, at = -1.0, None
+        for k, tb in enumerate(TB):
+            if tb is None:
+                continue
+            for frac in (0.5, 0.35, 0.65):
+                yv = tb[0] + frac * (tb[1] - tb[0])
+                vert = min(tb[1] - yv, yv - tb[0]) / yr * H
+                jl = k
+                while jl - 1 >= 0 and TB[jl - 1] and TB[jl - 1][0] <= yv <= TB[jl - 1][1]:
+                    jl -= 1
+                jr = k
+                while jr + 1 < K and TB[jr + 1] and TB[jr + 1][0] <= yv <= TB[jr + 1][1]:
+                    jr += 1
+                horiz = (min(k - jl, jr - k) + 0.5) * cw
+                score = min(vert, 0.6 * horiz)
+                if score > best + 1e-9:
+                    best, at = score, (xs_[k], yv)
+        return at
+
+    def label_at(pt, text):
+        if pt and text:
+            nodes.append(rf"\node[font=\small, text=black, inner sep=1pt] at ({_num(pt[0])},{_num(pt[1])}) "
+                         f"{{{inline_format(text)}}};")
+
+    def draw_path(pts, c, opts=o, dashed=False, extra=""):
+        for p in _clip_y(pts, *band):
+            draws.append(rf"\draw[{_line_style(opts, c, dashed)}{extra}] {_path(_simplify_any(p, xr, yr))};")
+
+    def opt_num(key, default):
+        if key not in o:
+            return default
+        v = o[key]
+        return const_value(v) if isinstance(v, str) else default
+
+    if t == "shade":
+        f = it["fns"][0]
+        gfn = it["fns"][1] if it["between"] else (lambda xv: 0.0)
+        a, b = it["a"], it["b"]
+        if a is None:  # between two curves, no interval: their outermost crossings
+            h = lambda xv: None if f(xv) is None or gfn(xv) is None else f(xv) - gfn(xv)  # noqa: E731
+            roots, prev = [], None
+            for k in range(2001):
+                xv = xmin + xr * k / 2000
+                hv = h(xv)
+                if hv is not None and prev is not None and (hv == 0 or (hv > 0) != (prev[1] > 0)):
+                    lo_, hi_ = prev[0], xv
+                    for _ in range(50):
+                        mid = (lo_ + hi_) / 2
+                        hm = h(mid)
+                        if hm is None:
+                            break
+                        lo_, hi_ = (mid, hi_) if (hm > 0) == (prev[1] > 0) else (lo_, mid)
+                    if not roots or abs(roots[-1] - lo_) > 1e-6 * xr:
+                        roots.append((lo_ + hi_) / 2)
+                prev = (xv, hv) if hv is not None and hv != 0 else (prev if hv == 0 else None)
+            if len(roots) < 2:
+                raise WorksheetError("the curves don't cross twice in the window — add 'from a to b'")
+            a, b = roots[0], roots[-1]
+        lo, hi = max(a, xmin), min(b, xmax)
+        if lo >= hi:
+            raise WorksheetError("the interval is outside the x window")
+        N = 400
+        runs, cur = [], []
+        for k in range(N + 1):
+            xv = lo + (hi - lo) * k / N
+            ya, yb = f(xv), gfn(xv)
+            if ya is None or yb is None:
+                if len(cur) >= 2:
+                    runs.append(cur)
+                cur = []
+                continue
+            cur.append((xv, clamp(ya), clamp(yb)))
+        if len(cur) >= 2:
+            runs.append(cur)
+        if not runs:
+            raise WorksheetError("the curve is undefined over that whole interval")
+        neg = "wsred" if color != "wsred" else "wsorange"  # 'signed': the part below the axis
+        for run in runs:
+            poly = (_simplify([(p[0], p[1]) for p in run], xr, yr)
+                    + _simplify([(p[0], p[2]) for p in run], xr, yr)[::-1])
+            path = _path(poly) + " -- cycle"
+            if o.get("signed") and not it["between"]:
+                for c, (c0, c1) in ((color, (0, band[1])), (neg, (band[0], 0))):
+                    fills.append(r"\begin{scope}" + f"\\clip ({_num(xmin)},{_num(c0)}) rectangle "
+                                 f"({_num(xmax)},{_num(c1)}); " + rf"\fill[{c}, fill opacity=0.22] {path};"
+                                 + r"\end{scope}")
+            else:
+                fills.append(rf"\fill[{color}, fill opacity=0.22] {path};")
+        if not o.get("noedges"):
+            for xe in (a, b):
+                if xmin <= xe <= xmax:
+                    ya, yb = f(xe), gfn(xe)
+                    if ya is not None and yb is not None and abs(ya - yb) > 1e-9 * yr:
+                        draws.append(rf"\draw[draw={color}, line width=0.6pt] ({_num(xe)},{_num(clamp(yb))}) "
+                                     f"-- ({_num(xe)},{_num(clamp(ya))});")
+        label_at(region_point(f, gfn, lo, hi), o.get("label"))
+
+    elif t == "riemann":
+        f, a, b, n, meth = it["fns"][0], it["a"], it["b"], it["n"], it["method"]
+        dx = (b - a) / n
+        shapes, pts = [], []
+        for i in range(n):
+            x0, x1 = a + i * dx, a + (i + 1) * dx
+            if meth == "trap":
+                y0, y1 = f(x0), f(x1)
+                if y0 is None or y1 is None:
+                    raise WorksheetError(f"the curve is undefined at an endpoint of [{_num(x0)}, {_num(x1)}]")
+                shapes.append(f"({_num(x0)},0) -- ({_num(x1)},0) -- ({_num(x1)},{_num(clamp(y1))}) -- "
+                              f"({_num(x0)},{_num(clamp(y0))}) -- cycle")
+                pts += [(x0, y0), (x1, y1)]
+                continue
+            if meth in ("upper", "lower"):
+                vals = [(f(x0 + dx * k / 40), x0 + dx * k / 40) for k in range(41)]
+                vals = [(v, xv) for v, xv in vals if v is not None]
+                if not vals:
+                    raise WorksheetError(f"the curve is undefined on [{_num(x0)}, {_num(x1)}]")
+                h, xs_ = (max if meth == "upper" else min)(vals)
+            else:
+                xs_ = {"left": x0, "right": x1, "mid": (x0 + x1) / 2}[meth]
+                h = f(xs_)
+                if h is None:
+                    raise WorksheetError(f"the curve is undefined at x = {_num(xs_)}")
+            shapes.append(f"({_num(x0)},0) rectangle ({_num(x1)},{_num(clamp(h))})")
+            pts.append((xs_, h))
+        fills.append(rf"\filldraw[draw={color}, line width=0.75pt, line join=round, fill={color}, "
+                     rf"fill opacity=0.2] " + " ".join(shapes) + ";")
+        if o.get("dots"):
+            for px, py in pts:
+                if ymin <= py <= ymax:
+                    dots.append(_dot(px, py, color, r="1.6pt"))
+        label_at(region_point(f, lambda xv: 0.0, a, b), o.get("label"))
+
+    elif t in ("slopefield", "solution"):
+        rhs = it["rhs"]
+        if t == "slopefield":
+            dens = opt_num("density", 1.0)
+            if dens <= 0:
+                raise WorksheetError("density must be positive")
+            sx = sy = opt_num("step", 0.0)
+            if sx <= 0:
+                sx, sy = ctx["xstep"] / dens, ctx["ystep"] / dens
+            nseg = (xr / sx + 1) * (yr / sy + 1)
+            if nseg > 2500:
+                raise WorksheetError(f"that is {int(nseg)} segments — use a larger step (step: {_num(sx * 2)})")
+            L = 0.36 * min(sx / xr * W, sy / yr * H)  # half-length, inches
+            segs = []
+            for i in range(math.ceil(xmin / sx + 0.3), math.floor(xmax / sx - 0.3) + 1):
+                for j in range(math.ceil(ymin / sy + 0.3), math.floor(ymax / sy - 0.3) + 1):
+                    px, py = i * sx, j * sy
+                    m = rhs(px, py)
+                    if m is None:
+                        continue
+                    ux, uy = W / xr, m * H / yr
+                    nr = math.hypot(ux, uy)
+                    ddx, ddy = ux / nr * L * xr / W, uy / nr * L * yr / H
+                    segs.append(f"({_num(px - ddx)},{_num(py - ddy)}) -- ({_num(px + ddx)},{_num(py + ddy)})")
+            if segs:
+                draws.insert(0, rf"\draw[draw={color}, line width=0.6pt, line cap=round] "
+                             + "\n    ".join(segs) + ";")
+        h0 = xr / 500
+        ratio = (H / yr) / (W / xr)
+        for (x0, y0), c in zip(it["through"], it["_sol"]):
+            if rhs(x0, y0) is None:
+                raise WorksheetError(f"dy/dx is undefined at ({_num(x0)}, {_num(y0)})")
+            sides = []
+            for sgn in (-1, 1):
+                x, y, run = x0, y0, [(x0, y0)]
+                for _ in range(6000):
+                    m = rhs(x, y)
+                    if m is None:
+                        break
+                    sc = 1 / math.sqrt(1 + (m * ratio) ** 2)
+                    if sc < 2e-3:
+                        break  # vertical tangent: the solution y(x) ends here
+                    hh = sgn * h0 * sc
+                    k1 = m
+                    k2 = rhs(x + hh / 2, y + hh / 2 * k1)
+                    k3 = rhs(x + hh / 2, y + hh / 2 * k2) if k2 is not None else None
+                    k4 = rhs(x + hh, y + hh * k3) if k3 is not None else None
+                    if k4 is None:
+                        break
+                    x, y = x + hh, y + hh * (k1 + 2 * k2 + 2 * k3 + k4) / 6
+                    run.append((x, y))
+                    if not (xmin - h0 <= x <= xmax + h0) or not (ymin - yr <= y <= ymax + yr):
+                        break
+                sides.append(run)
+            curve = sides[0][::-1] + sides[1][1:]
+            co = dict(o)
+            co.pop("color", None)
+            draw_path(curve, c, co)
+            if xmin <= x0 <= xmax and ymin <= y0 <= ymax:
+                dots.append(_dot(x0, y0, c))
+            if o.get("label") and t == "solution":
+                ctx["curve_label"](_clip_y(curve, *band), c, o["label"])
+
+    elif t in ("parametric", "polar"):
+        if t == "parametric":
+            fx, fy = it["fx"], it["fy"]
+        else:
+            fr = it["fr"]
+            fx = lambda th, fr=fr: None if fr(th) is None else fr(th) * math.cos(th)  # noqa: E731
+            fy = lambda th, fr=fr: None if fr(th) is None else fr(th) * math.sin(th)  # noqa: E731
+        lo, hi = it["lo"], it["hi"]
+        n = int(opt_num("samples", 1200))
+        cx, cy = (xmin + xmax) / 2, (ymin + ymax) / 2
+        runs, cur = [], []
+        for k in range(n + 1):
+            tv = lo + (hi - lo) * k / n
+            x, y = fx(tv), fy(tv)
+            if x is None or y is None or abs(x - cx) > 2 * xr or abs(y - cy) > 2 * yr or (
+                    cur and math.hypot((x - cur[-1][0]) / xr, (y - cur[-1][1]) / yr) > 0.3):
+                if len(cur) >= 2:
+                    runs.append(cur)
+                cur = [] if x is None or y is None or abs(x - cx) > 2 * xr or abs(y - cy) > 2 * yr else [(x, y)]
+                continue
+            cur.append((x, y))
+        if len(cur) >= 2:
+            runs.append(cur)
+        if not runs:
+            raise WorksheetError("nothing to draw — the curve is undefined or outside the window")
+        pieces = []
+        for run in runs:
+            pieces.append(run)
+            draws.append(rf"\draw[{_line_style(o, color)}] {_path(_simplify_any(run, xr, yr))};")
+        allp = [q for r in runs for q in r]
+        closed_ = math.hypot((runs[0][0][0] - runs[-1][-1][0]) / xr, (runs[0][0][1] - runs[-1][-1][1]) / yr) < 0.02
+        ctx["curve_label"]([_simplify_any(r, xr, yr) for r in runs], color, o.get("label"),
+                           (sum(q[0] for q in allp) / len(allp), sum(q[1] for q in allp) / len(allp))
+                           if closed_ else None)
+        if o.get("arrows"):
+            ppts = [(p[0] / xr * W * 72.27, p[1] / yr * H * 72.27) for p in max(runs, key=len)]
+            run = max(runs, key=len)
+            seg = [math.dist(a_, b_) for a_, b_ in zip(ppts, ppts[1:])]
+            total = sum(seg)
+            closed = math.dist(ppts[0], ppts[-1]) < 1.0
+            cnt = int(o["arrows"]) if isinstance(o["arrows"], str) and o["arrows"].isdigit() else (3 if closed else 2)
+            cum = [0.0]
+            for d in seg:
+                cum.append(cum[-1] + d)
+            for k in range(cnt):
+                target = total * (k + 0.5) / cnt
+                idx = next(i for i, cv in enumerate(cum) if cv >= target)
+                back = next((i for i in range(idx, -1, -1) if cum[idx] - cum[i] >= 5), 0)
+                if back == idx:
+                    continue
+                (x1, y1), (x2, y2) = run[back], run[idx]
+                draws.append(rf"\draw[draw={color}, line width=1.1pt, -{{Stealth[length=7pt, width=5.5pt]}}] "
+                             f"({_num(x1)},{_num(y1)}) -- ({_num(x2)},{_num(y2)});")
+        if o.get("dots"):
+            for px, py in (runs[0][0], runs[-1][-1]):
+                if xmin <= px <= xmax and ymin <= py <= ymax:
+                    dots.append(_dot(px, py, color))
+
+    elif t == "implicit":
+        aspect = W / H
+        nx = int(220 if aspect >= 1 else 220 * aspect)
+        ny = int(220 if aspect <= 1 else 220 / aspect)
+        lines = _contour(it["F"], xmin - 0.003 * xr, xmax + 0.003 * xr,
+                         ymin - 0.003 * yr, ymax + 0.003 * yr, max(nx, 40), max(ny, 40))
+        if not lines:
+            raise WorksheetError("the curve doesn't pass through the window")
+        pieces = []
+        for ln in lines:
+            for p in _clip_y(ln, *band):
+                p = _simplify_any(p, xr, yr)
+                pieces.append(p)
+                draws.append(rf"\draw[{_line_style(o, color)}] {_path(p)};")
+        allp = [q for p in pieces for q in p]
+        ctx["curve_label"](pieces, color, o.get("label"),
+                           (sum(q[0] for q in allp) / len(allp), sum(q[1] for q in allp) / len(allp)))
+
+    elif t in ("tangent", "secant"):
+        f = it["fns"][0]
+        if t == "tangent":
+            a = it["a"]
+            ya = f(a)
+            hh = 1e-5 * max(1.0, abs(a))
+            fp, fm = f(a + hh), f(a - hh)
+            if ya is None or fp is None or fm is None:
+                raise WorksheetError(f"the curve isn't defined around x = {_num(a)}")
+            right, left = (fp - ya) / hh, (ya - fm) / hh
+            if abs(right - left) > 1e-3 * (1 + abs(right) + abs(left)):
+                raise WorksheetError(f"the curve has a corner or cusp at x = {_num(a)} — no tangent line")
+            m = (fp - fm) / (2 * hh)
+            pts_on = [(a, ya)]
+        else:
+            a, b = it["a"], it["b"]
+            ya, yb = f(a), f(b)
+            if ya is None or yb is None:
+                raise WorksheetError("the curve is undefined at one of the two x-values")
+            m = (yb - ya) / (b - a)
+            pts_on = [(a, ya), (b, yb)]
+        if "length" in o and t == "tangent":
+            L = opt_num("length", xr)
+            x1, x2 = a - L / 2, a + L / 2
+        elif o.get("segment") and t == "secant":
+            x1, x2 = it["a"], it["b"]
+        else:
+            x1, x2 = xmin, xmax
+        line = [(x1, ya + m * (x1 - a)), (x2, ya + m * (x2 - a))]
+        pieces = _clip_y(line, *band)
+        for p in pieces:
+            draws.append(rf"\draw[{_line_style(o, color)}] {_path(p)};")
+        ctx["curve_label"](pieces, color, o.get("label"))
+        for px, py in pts_on:
+            if xmin <= px <= xmax and ymin <= py <= ymax:
+                dots.append(_dot(px, py, color))
 
 
 # ---------------------------------------------------------------------
@@ -1612,6 +2517,8 @@ class _Figure:
         self.grid = None
         self.rotate = 0.0
         self._anon = 0
+        self.size_set = False
+        self.numberlines = []    # [figure] numberline from a to b (+ points/rays/segments on it)
 
     # -- points ---------------------------------------------------------
     def define(self, name, x, y):
@@ -1876,6 +2783,7 @@ def _parse_figure_line(fig, line):
     if sm:
         key, val = sm.group(1).lower(), sm.group(2).strip()
         if key == "size":
+            fig.size_set = True
             low = val.lower()
             if low in _FIG_SIZE_IN:
                 fig.size = _FIG_SIZE_IN[low]
@@ -1898,6 +2806,8 @@ def _parse_figure_line(fig, line):
         return
 
     body, opts = _split_opts(line, figure=True)
+    if _numberline_line(fig, body, opts):
+        return
     # 'A = (1, 2)' shorthand for a point
     pm = re.match(rf"^({_PNAME})\s*=\s*(\(.*\))\s*$", body)
     if pm:
@@ -2051,6 +2961,119 @@ def _parse_figure_line(fig, line):
         return
 
 
+_NL_NUM = r"([-+]?[^\s\]]+)"
+
+
+def _numberline_line(fig, body, opts) -> bool:
+    """[figure] number-line items. True if the line was one of them:
+    numberline from -5 to 5 [step 1] [at y = 0] [numbers off]
+    closed point 3 · open point -2 · point 3 (on a number line) ·
+    ray from 3 right|left · segment from -2 to 3."""
+    low = body.strip().lower()
+    m = re.match(r"^number\s*line\b\s*(.*)$", body.strip(), re.IGNORECASE)
+    if m:
+        rest = m.group(1)
+        fm = re.search(rf"\bfrom\s+{_NL_NUM}\s+to\s+{_NL_NUM}", rest)
+        if not fm:
+            raise WorksheetError("numberline from -5 to 5  [step 1] [at y = -2] [numbers off]")
+        lo, hi = const_value(fm.group(1)), const_value(fm.group(2))
+        if not lo < hi:
+            raise WorksheetError("numberline from A to B needs A < B")
+        rest = rest[: fm.start()] + rest[fm.end():]
+        step = _kw(rest, "step", "every")
+        rest = re.sub(rf"\b(?:step|every)\s*[:=]?\s*{_NUMTOK}", " ", rest)
+        if step is None:
+            step = _auto_step(lo, hi)
+        if step <= 0 or (hi - lo) / step > 60:
+            raise WorksheetError("step: use a positive step with at most 60 ticks")
+        am = re.search(rf"\bat\s*y\s*=\s*{_NL_NUM}", rest)
+        y = const_value(am.group(1)) if am else 0.0
+        if am:
+            rest = rest[: am.start()] + rest[am.end():]
+        nums = True
+        nm = re.search(r"\b(?:numbers\s*(?:off|none|no)|no\s*numbers|blank)\b", rest, re.IGNORECASE)
+        if nm:
+            nums = False
+            rest = rest[: nm.start()] + rest[nm.end():]
+        if rest.strip():
+            raise WorksheetError(f"didn't understand '{rest.strip()}' — numberline from -5 to 5 step 1")
+        fig.numberlines.append({"lo": lo, "hi": hi, "step": step, "y": y, "numbers": nums,
+                                "opts": opts, "marks": []})
+        return True
+    pm = re.match(rf"^(closed\s+|open\s+|filled\s+|solid\s+)?(?:point|dot)\s+{_NL_NUM}\s*$", body.strip(),
+                  re.IGNORECASE)
+    rm = re.match(rf"^ray\s+from\s+{_NL_NUM}\s+(right|left|up|down|positive|negative)\s*$", body.strip(), re.I)
+    sm = re.match(rf"^segment\s+from\s+{_NL_NUM}\s+to\s+{_NL_NUM}\s*$", body.strip(), re.IGNORECASE)
+    if not (pm or rm or sm):
+        if re.match(r"^(closed|open)\s+point\b", low):
+            raise WorksheetError("closed point 3 / open point -2  (a number on the number line above)")
+        return False
+    if pm and not pm.group(1) and re.match(rf"^{_PNAME}$", pm.group(2)):
+        return False  # 'point A' — an ordinary figure point
+    if not fig.numberlines:
+        raise WorksheetError("put a 'numberline from -5 to 5' line first — points, rays and segments "
+                             "written with plain numbers go on the number line")
+    nl = fig.numberlines[-1]
+    if pm:
+        v = const_value(pm.group(2))
+        nl["marks"].append({"kind": "point", "v": v, "open": (pm.group(1) or "").strip().lower() == "open",
+                            "opts": opts})
+    elif rm:
+        v = const_value(rm.group(1))
+        nl["marks"].append({"kind": "ray", "v": v, "dir": 1 if rm.group(2).lower() in ("right", "up", "positive")
+                            else -1, "opts": opts})
+    else:
+        a, b = const_value(sm.group(1)), const_value(sm.group(2))
+        nl["marks"].append({"kind": "segment", "v": min(a, b), "w": max(a, b), "opts": opts})
+    return True
+
+
+def _render_numberlines(fig, s, xy, strokes, marks, dots, nodes):
+    """Draw the [figure]'s number lines (s = inches per unit)."""
+    def u(pt):
+        return pt * _PT_IN / s
+    for nl in fig.numberlines:
+        lo, hi, st, y = nl["lo"], nl["hi"], nl["step"], nl["y"]
+        ext = max(0.6 * st, u(12))
+        e0, e1 = lo - ext, hi + ext
+        col = nl["opts"].get("color", "black")
+        strokes.append(rf"\draw[draw={col}, line width=0.8pt, >={{Stealth[length=6pt, width=5pt]}}, <->] "
+                       f"{xy((e0, y))} -- {xy((e1, y))};")
+        k0, k1 = math.ceil(lo / st - 1e-9), math.floor(hi / st + 1e-9)
+        ticks = [k * st for k in range(k0, k1 + 1)]
+        chars = max(len(_num(v)) for v in ticks) if ticks else 1
+        need = (0.06 * chars + 0.08)
+        every = next((e for e in (1, 2, 4, 5, 10, 20) if st * s * e >= need), 20)
+        tk = " ".join(f"{xy((v, y))} ++(0,{_num(u(4))}) -- ++(0,{_num(-u(8))})" for v in ticks)
+        strokes.append(rf"\draw[draw={col}, line width=0.7pt] {tk};")
+        if nl["numbers"]:
+            for k, v in zip(range(k0, k1 + 1), ticks):
+                if k % every == 0:
+                    nodes.append(rf"\node[font=\small, anchor=north, inner sep=1pt] at "
+                                 f"{xy((v, y - u(6)))} {{${_num(v)}$}};")
+        for mk in nl["marks"]:
+            o = mk["opts"]
+            c = o.get("color", "wsnavy")
+            if mk["kind"] == "ray":
+                end = e1 if mk["dir"] > 0 else e0
+                strokes.append(rf"\draw[draw={c}, line width=2.4pt, -{{Stealth[length=8pt, width=7.5pt]}}] "
+                               f"{xy((mk['v'], y))} -- {xy((end, y))};")
+            elif mk["kind"] == "segment":
+                strokes.append(rf"\draw[draw={c}, line width=2.4pt] {xy((mk['v'], y))} -- {xy((mk['w'], y))};")
+        for mk in nl["marks"]:
+            o = mk["opts"]
+            c = o.get("color", "wsnavy")
+            if mk["kind"] == "point":
+                if mk["open"]:
+                    dots.append(rf"\filldraw[fill=white, draw={c}, line width=1.2pt] {xy((mk['v'], y))} "
+                                f"circle[radius={_num(u(3.2))}];")
+                else:
+                    dots.append(rf"\fill[{c}] {xy((mk['v'], y))} circle[radius={_num(u(3.4))}];")
+                if o.get("label"):
+                    nodes.append(rf"\node[font=\small, anchor=south, text={c}, inner sep=1pt] at "
+                                 f"{xy((mk['v'], y + u(6)))} {{{inline_format(o['label'])}}};")
+
+
 def _place_measured(fig, kind, names, rest, opts):
     at = re.search(r"\bat\s*(\([^)]*\)|" + _PNAME + r")", rest)
     rot = _kw(rest, "rotate", "rotated", "turn", "turned")
@@ -2202,9 +3225,36 @@ def render_figure(lines: list) -> str:
             if "a0" in it:
                 it["a0"] += fig.rotate
                 it["a1"] += fig.rotate
-    P = fig.pts
+    bb = _figure_bb(fig)
+    if fig.numberlines and not fig.size_set:
+        fig.size = 4.5  # a number line wants the width
+    if not bb:
+        raise WorksheetError("[figure] block has nothing to draw")
+    xs, ys = [p[0] for p in bb], [p[1] for p in bb]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    if fig.grid:
+        g = fig.grid
+        x0, y0 = math.floor(x0 / g - 1e-9) * g, math.floor(y0 / g - 1e-9) * g
+        x1, y1 = math.ceil(x1 / g + 1e-9) * g, math.ceil(y1 / g + 1e-9) * g
+    bw, bh = max(x1 - x0, 1e-9), max(y1 - y0, 1e-9)
+    W = fig.size
+    if bw < 1e-6 and bh < 1e-6:
+        bw = bh = 1.0
+    s = min(W / bw if bw > 1e-6 else 1e9, W / bh if bh > 1e-6 else 1e9)  # inches per unit
+    body = _figure_body(fig, s, (x0, y0, x1, y1))
+    if fig.title:
+        body.append(rf"\node[anchor=south, font=\small\bfseries, text=wsnavy, inner sep=0pt] "
+                    rf"at ([yshift=7pt]current bounding box.north) {{{inline_format(fig.title)}}};")
+    return (
+        f"\\begin{{tikzpicture}}[x={s:.4f}in, y={s:.4f}in, baseline=(current bounding box.north)]\n"
+        + "\n".join(body)
+        + "\n\\end{tikzpicture}"
+    )
 
-    # ---- bounding box (in figure units) -------------------------------
+
+def _figure_bb(fig) -> list:
+    """Points (figure units) that the figure's drawing must contain."""
+    P = fig.pts
     bb = []
     for it in fig.items:
         k = it["kind"]
@@ -2232,19 +3282,18 @@ def render_figure(lines: list) -> str:
         elif k == "text":
             bb.append(P[it["at"]])
     bb += [P[n] for n in fig.shown]
-    if not bb:
-        raise WorksheetError("[figure] block has nothing to draw")
-    xs, ys = [p[0] for p in bb], [p[1] for p in bb]
-    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-    if fig.grid:
-        g = fig.grid
-        x0, y0 = math.floor(x0 / g - 1e-9) * g, math.floor(y0 / g - 1e-9) * g
-        x1, y1 = math.ceil(x1 / g + 1e-9) * g, math.ceil(y1 / g + 1e-9) * g
-    bw, bh = max(x1 - x0, 1e-9), max(y1 - y0, 1e-9)
-    W = fig.size
-    if bw < 1e-6 and bh < 1e-6:
-        bw = bh = 1.0
-    s = min(W / bw if bw > 1e-6 else 1e9, W / bh if bh > 1e-6 else 1e9)  # inches per unit
+    for nl in fig.numberlines:
+        ext = 0.6 * nl["step"]
+        bb += [(nl["lo"] - ext, nl["y"]), (nl["hi"] + ext, nl["y"])]
+    return bb
+
+
+def _figure_body(fig, s: float, frame) -> list:
+    """TikZ lines for a parsed figure at scale s (inches per unit); frame = the
+    (x0, y0, x1, y1) box the grid covers."""
+    P = fig.pts
+    x0, y0, x1, y1 = frame
+    bb = [p for p in _figure_bb(fig)] or [(0.0, 0.0)]
 
     def u(pt):  # TeX points -> figure units
         return pt * _PT_IN / s
@@ -2528,24 +3577,3577 @@ def render_figure(lines: list) -> str:
         nodes.append(rf"\node[font=\small, anchor={_num(best + 180)}, inner sep=1.4pt] at "
                      f"{xy((px + off * math.cos(rad), py + off * math.sin(rad)))} {{{inline_format(text)}}};")
 
-    body = grid + fills + strokes + marks + dots + nodes
-    if fig.title:
+    if fig.numberlines:
+        _render_numberlines(fig, s, xy, strokes, marks, dots, nodes)
+    return grid + fills + strokes + marks + dots + nodes
+
+
+# ---------------------------------------------------------------------
+# Physics diagrams: [diagram] ... [/diagram]
+#
+# Mechanics pictures built from real numbers: hatched ground / walls /
+# ceilings, tables, inclines, blocks / balls / carts placed on them, pulleys
+# with ropes tangent to the wheel, springs, pendulums, true projectile
+# parabolas, circular paths, beams on a fulcrum, fluid tanks and pipes, and
+# force / velocity arrows on any of them (with components and lever arms).
+# Geometry is exact in the diagram's frame and scaled uniformly to `size`;
+# arrowheads, hatching, spring coils, label text and marks have fixed paper
+# sizes. [figure] items (point, segment, vector, text, angle, ...) work here
+# too, through the figure renderer at the diagram's scale.
+# ---------------------------------------------------------------------
+
+DIAGRAM_OPEN_RE = re.compile(r"^\s*\[diagram\]\s*$", re.IGNORECASE)
+DIAGRAM_CLOSE_RE = re.compile(r"^\s*\[/diagram\]\s*$", re.IGNORECASE)
+
+_DG_SIZE_IN = {"small": 1.8, "medium": 3.0, "large": 4.2}
+_DG_SETTING_RE = re.compile(r"^(size|title|fbd|free[\s-]*body)\s*:\s*(.*)$", re.IGNORECASE)
+_DG_KINDS = ("ground", "floor", "wall", "ceiling", "table", "incline", "ramp", "block", "crate", "cart",
+             "ball", "particle", "dot", "force", "velocity", "acceleration", "pulley", "rope", "string",
+             "cord", "hanging", "spring", "pendulum", "projectile", "circle path", "object", "bar", "beam",
+             "lever", "seesaw", "fluid tank", "tank", "pipe", "axes")
+_DG_KIND_RE = re.compile(r"^(" + "|".join(k.replace(" ", r"\s+") for k in _DG_KINDS) + r")\b\s*(.*)$",
+                         re.IGNORECASE)
+_DG_OPTS = {"from surface": "from_surface", "from contact": "from_surface", "from edge": "from_edge",
+            "push": "push", "components": "components", "component": "components", "angle": "angle",
+            "lever arm": "lever", "lever": "lever", "under": "under", "over": "over", "left": "left",
+            "compressed": "compressed", "stretched": "stretched", "swing": "swing", "range": "range",
+            "height": "height", "vlabels": "vlabels", "labels": "labels", "flow": "flow",
+            "flow arrows": "flow", "cw": "cw", "clockwise": "cw", "ccw": "ccw", "counterclockwise": "ccw",
+            "vscale": "vscale", "coils": "coils", "nowheels": "nowheels"}
+_DG_NAME_RE = re.compile(r"^([A-Za-z][A-Za-z0-9]*'*)(?![A-Za-z0-9(])")
+_DG_RESERVED = {"on", "at", "in", "from", "to", "below", "under", "above", "width", "height", "radius",
+                "length", "label", "with", "of", "angle", "base", "size", "floating", "depth", "level",
+                "dir", "direction", "up", "down", "left", "right", "along", "normal", "toward", "towards",
+                "away", "tangent", "v0", "coils", "pivot", "side", "mass", "into", "perpendicular"}
+_DG_NUM = r"(-?[\d.]+(?:\s*[*/]\s*[\d.]+)?|-?pi|-?[\d.]*pi(?:/\d+)?)"
+_DG_SYNTAX = {
+    "ground": "ground  |  ground from (-4, 0) to (6, 0)  |  ground at y = -1",
+    "wall": "wall at x = 0  [from y = 0 to 4]",
+    "ceiling": "ceiling at y = 5  [from x = -2 to 2]",
+    "table": "table from (-4, 2) to (0, 2)",
+    "incline": "incline angle 30 base 6  [at (x, y)] [flip]  (or height 3 / length 7 instead of base)",
+    "block": "block A [width 1.2 height 0.8] at (x, y)  |  on incline at 0.5  |  on ground at x = 2  |  "
+             "on table at x = -2  |  on bar at 4  |  in fluid depth 0.5  |  floating 0.6  |  on path at 45",
+    "ball": "ball A radius 0.3 at (x, y)  (or on ground at x = 2, on incline at 0.4, on path at 45)",
+    "force": "force on A dir 90 length 2 label $F_N$  (directions: dir N, up, down, left, right, along incline "
+             "up|down, normal to incline, into incline, toward B, away from B, toward center, along rope, tangent)",
+    "pulley": "pulley P radius 0.4 at (x, y)  |  pulley P at top of incline  |  pulley P at end of table",
+    "rope": "rope A to P  |  rope P to B  |  rope A to B  |  rope A to ceiling  |  rope A to (x, y)",
+    "hanging": "hanging B below P length 2 [left|right]  |  hanging B below A length 1  |  hanging B from (x, y) length 2",
+    "spring": "spring from (x1, y1) to (x2, y2) coils 8  |  spring A to wall  |  spring A to B  [compressed|stretched]",
+    "pendulum": "pendulum B from (0, 4) length 3 angle 25  [label: $\\theta$, swing]",
+    "projectile": "projectile v0 20 angle 40 [g 9.8] [from (0, 0)] [steps 6] [velocity at t = 0, 1.2, 2.4]",
+    "circle path": "circle path O radius 3 [at (x, y)] [cw]",
+    "object": "object B on path at 45 [radius 0.25]",
+    "bar": "bar from (0, 0) to (6, 0) pivot at 2",
+    "tank": "fluid tank width 4 height 3 level 2.2 [at (x, y)]",
+    "pipe": "pipe from width 2 to width 1 [length 8] [at (x, y)] [rise 1] [flow]",
+    "axes": "axes on A [along incline] [length 1.5]",
+}
+_DG_ALIAS = {"floor": "ground", "ramp": "incline", "crate": "block", "particle": "dot", "string": "rope",
+             "cord": "rope", "beam": "bar", "lever": "bar", "seesaw": "bar", "fluid tank": "tank",
+             "velocity": "force", "acceleration": "force"}
+
+
+_BODY_KW_RE = re.compile(
+    r"^(?:(?:width|height|radius|length|side|size|coils|turns|base|angle|thickness|steps|level|depth|"
+    r"rise|top|slant|r|w|h)\s*[:=]?\s*-?[\d.][^\s,]*\s*)+$", re.IGNORECASE)
+
+
+def _merge_brackets(line: str) -> str:
+    """Diagram / solid / graph3d lines may carry several [...] groups anywhere
+    ('block A [width 1 height 0.8] at (2, 0) [label: $m$]'). Size words inside a
+    bracket ('width 1 height 0.8') become part of the line; everything else is
+    gathered into one trailing option bracket."""
+    groups, body, i, in_math = [], [], 0, False
+    while i < len(line):
+        c = line[i]
+        if c == "$":
+            in_math = not in_math
+        if c == "[" and not in_math:
+            j = line.find("]", i)
+            if j < 0:
+                raise WorksheetError(f"a '[' has no matching ']' in '{line}'")
+            groups.append(line[i + 1:j])
+            body.append(" ")
+            i = j + 1
+            continue
+        body.append(c)
+        i += 1
+    if not groups:
+        return line
+    text, opts = "".join(body).strip(), []
+    for g_ in groups:
+        for piece in _split_top(g_, ","):
+            if _BODY_KW_RE.match(piece.strip()) or re.match(r"^(?:slice|disc|disk|washer|shell)\s+at\b",
+                                                             piece.strip(), re.IGNORECASE):
+                text += " " + piece.strip()
+            elif piece.strip():
+                opts.append(piece.strip())
+    return text + (f" [{', '.join(opts)}]" if opts else "")
+
+
+def _dg_name_tex(name: str) -> str:
+    if re.fullmatch(_PNAME, name):
+        return _fig_name_tex(name)
+    m = re.fullmatch(r"([A-Za-z]+)_?(\d+)('*)", name)
+    if m:
+        return f"${m.group(1)}_{{{m.group(2)}}}{m.group(3)}$"
+    return f"${name}$" if len(name) <= 3 else name
+
+
+def _unit(dx, dy):
+    L = math.hypot(dx, dy)
+    if L < 1e-12:
+        raise WorksheetError("zero-length direction")
+    return dx / L, dy / L
+
+
+def _rot(v, deg):
+    a = math.radians(deg)
+    return v[0] * math.cos(a) - v[1] * math.sin(a), v[0] * math.sin(a) + v[1] * math.cos(a)
+
+
+def _dg_take_pair(s: str):
+    """First '(x, y)' in s -> ((x, y), s without it), or (None, s)."""
+    i = s.find("(")
+    if i < 0:
+        return None, s
+    j = _match_paren(s, i)
+    parts = _split_top(s[i + 1:j], ",")
+    if len(parts) != 2:
+        raise WorksheetError(f"expected a point like (2, -3), got '{s[i:j + 1]}'")
+    return (const_value(parts[0]), const_value(parts[1])), (s[:i] + " " + s[j + 1:]).strip()
+
+
+def _dg_take_kw(s: str, *keys, num=True):
+    """'width 1.2' / 'width: 1.2' / 'width = 1.2' -> (value, s without it)."""
+    for key in keys:
+        m = re.search(rf"(?<![A-Za-z]){key}(?![A-Za-z])\s*[:=]?\s*({_NUMTOK})", s, re.IGNORECASE)
+        if m:
+            v = m.group(1).rstrip("°")
+            return (const_value(v) if num else v), (s[:m.start()] + " " + s[m.end():]).strip()
+    return None, s
+
+
+def _dg_take_label(s: str):
+    """'... label $F_N$' -> ('$F_N$', '...')."""
+    m = re.search(r"(?<![A-Za-z])label\s*[:=]?\s+(.+)$", s, re.IGNORECASE)
+    if not m:
+        return None, s
+    return m.group(1).strip().strip("\"'"), s[:m.start()].strip()
+
+
+class _Diagram:
+    def __init__(self):
+        self.size, self.size_set, self.title, self.fbd = _DG_SIZE_IN["medium"], False, None, False
+        self.objs = {}       # name -> object dict (block / ball / dot / cart / pulley / bar / point)
+        self.surfs = {}      # name -> surface dict (ground / wall / ceiling / table / incline / bar)
+        self.draws = []      # structural things to draw, in source order
+        self.forces = []
+        self.ropes = []
+        self.springs = []
+        self.fig = _Figure()
+        self.last = {}       # kind -> last name of that kind (incline, path, bar, tank, table)
+        self._n = 0
+
+    def anon(self, kind):
+        self._n += 1
+        return f"#{kind}{self._n}"
+
+    def add_obj(self, o):
+        if o["name"] in self.objs and not o["name"].startswith("#"):
+            raise WorksheetError(f"there is already an object named {o['name']} — use a new name")
+        self.objs[o["name"]] = o
+        if re.fullmatch(_PNAME, o["name"]) and o["name"] not in self.fig.pts:
+            # figure items (vector A to (3, 2), segment A B, ...) may use the object's centre
+            self.fig.define(o["name"], *o["c"])
+            self.fig.hidden.add(o["name"])
+        return o
+
+    def obj(self, name):
+        if name not in self.objs:
+            known = ", ".join(n for n in self.objs if not n.startswith("#")) or "none yet"
+            raise WorksheetError(f"there is no object named {name} above this line (objects: {known})")
+        return self.objs[name]
+
+    def surf(self, kind, name=None):
+        if name:
+            if name not in self.surfs:
+                raise WorksheetError(f"there is no {kind} named {name} above this line")
+            return self.surfs[name]
+        key = self.last.get(kind)
+        if key is None:
+            raise WorksheetError(f"put {'an' if kind[0] in 'aeiou' else 'a'} '{kind}' line above this one")
+        return self.surfs[key]
+
+
+def _obj_frame(o):
+    a = o.get("ang", 0.0)
+    return (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
+
+
+def _obj_boundary(o, d, u=None):
+    """Point where the ray from the object's centre in direction d leaves it."""
+    cx, cy = o["c"]
+    t = o["type"]
+    if t in ("block", "cart"):
+        ex, ey = _obj_frame(o)
+        lx, ly = d[0] * ex[0] + d[1] * ex[1], d[0] * ey[0] + d[1] * ey[1]
+        k = min(o["w"] / 2 / abs(lx) if abs(lx) > 1e-12 else 1e18, o["h"] / 2 / abs(ly) if abs(ly) > 1e-12 else 1e18)
+        return cx + d[0] * k, cy + d[1] * k
+    if t in ("ball", "pulley"):
+        return cx + d[0] * o["r"], cy + d[1] * o["r"]
+    if t == "dot" and u is not None:
+        return cx + d[0] * u(2.6), cy + d[1] * u(2.6)
+    return cx, cy
+
+
+def _obj_contact(o):
+    """The point where the object rests on its surface (bottom centre in its own frame)."""
+    cx, cy = o["c"]
+    _, ey = _obj_frame(o)
+    t = o["type"]
+    if t == "block":
+        return cx - ey[0] * o["h"] / 2, cy - ey[1] * o["h"] / 2
+    if t == "cart":
+        k = o["h"] / 2 + 2 * o["wr"]
+        return cx - ey[0] * k, cy - ey[1] * k
+    if t == "ball":
+        return cx - ey[0] * o["r"], cy - ey[1] * o["r"]
+    return cx, cy
+
+
+def _surface_at(dg, which, rest):
+    """'on incline [L] [at 0.5]' / 'on ground at x = 2' / 'on table at x = 2' / 'on bar at 4'
+    -> (contact point, tangent unit, outward normal unit, surface name)."""
+    if which == "incline":
+        nm = re.match(r"^\s*([A-Z][A-Za-z0-9]*)\b", rest)
+        sname = nm.group(1) if nm and nm.group(1) in dg.surfs else None
+        sf = dg.surf("incline", sname)
+        tm = re.search(rf"\bat\s*{_DG_NUM}", rest)
+        t = const_value(tm.group(1)) if tm else 0.5
+        if not 0 <= t <= 1:
+            raise WorksheetError("'on incline at t': t is the fraction of the slope from its bottom (0 to 1)")
+        p0, tan = sf["p0"], sf["tan"]
+        return (p0[0] + tan[0] * t * sf["L"], p0[1] + tan[1] * t * sf["L"]), tan, sf["nrm"], sf["name"]
+    if which in ("ground", "floor", "table"):
+        kind = "table" if which == "table" else "ground"
+        sf = dg.surf(kind)
+        xm = re.search(rf"\bat\s*(?:x\s*=\s*)?{_DG_NUM}", rest)
+        x = const_value(xm.group(1)) if xm else (
+            (sf["p0"][0] + sf["p1"][0]) / 2 if sf.get("p0") and sf.get("p1") else 0.0)
+        if sf.get("p0") and sf.get("p1") and abs(sf["p1"][0] - sf["p0"][0]) > 1e-12:
+            (x0, y0), (x1, y1) = sf["p0"], sf["p1"]
+            y = y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+            tan = _unit(x1 - x0, y1 - y0)
+        else:
+            y, tan = sf["y"], (1.0, 0.0)
+        return (x, y), tan, (-tan[1], tan[0]), sf["name"]
+    if which == "bar":
+        sf = dg.surf("bar")
+        dm = re.search(rf"\bat\s*{_DG_NUM}", rest)
+        if not dm:
+            raise WorksheetError("on bar at 4  (distance from the bar's start)")
+        d = const_value(dm.group(1))
+        b = dg.objs[sf["name"]]
+        p = (b["p0"][0] + b["u"][0] * d, b["p0"][1] + b["u"][1] * d)
+        return p, b["u"], (-b["u"][1], b["u"][0]), sf["name"]
+    raise WorksheetError(f"can't put an object on '{which}'")
+
+
+def _parse_dg_object(dg, kind, rest, opts):
+    """block / cart / ball / dot / object lines."""
+    t = {"object": "ball", "particle": "dot"}.get(kind, kind)
+    nm = _DG_NAME_RE.match(rest)
+    if nm and nm.group(1).lower() not in _DG_RESERVED:
+        name, rest = nm.group(1), rest[nm.end():].strip()
+    else:
+        name = dg.anon(t)
+    w, rest = _dg_take_kw(rest, "width", "w")
+    h, rest = _dg_take_kw(rest, "height", "h")
+    side, rest = _dg_take_kw(rest, "side", "size")
+    r, rest = _dg_take_kw(rest, "radius", "r")
+    if side is not None:
+        w = h = side
+    if t == "cart":
+        w, h = w or 1.4, h or 0.5
+    else:
+        w, h = w or 1.2, h or 0.8
+    r = r or (0.25 if kind == "object" else 0.3)
+    if min(w, h, r) <= 0:
+        raise WorksheetError("sizes must be positive")
+    o = {"name": name, "type": t, "w": w, "h": h, "r": r, "ang": 0.0, "opts": opts, "surf": None,
+         "label": opts.get("label"), "wr": 0.16 * h if t == "cart" else 0.0}
+    ey = (0.0, 1.0)
+    lift = {"block": h / 2, "cart": h / 2 + 2 * 0.16 * h, "ball": r, "dot": 0.0}[t]
+    m = re.match(r"^on\s+(incline|ramp|ground|floor|table|bar|beam|path)\b\s*(.*)$", rest, re.IGNORECASE)
+    fm = re.match(r"^(?:in\s+(?:fluid|tank|water)|submerged)\b\s*(.*)$", rest, re.IGNORECASE)
+    flm = re.match(rf"^floating\s*{_DG_NUM}?\s*(.*)$", rest, re.IGNORECASE)
+    if m:
+        which = {"ramp": "incline", "floor": "ground", "beam": "bar"}.get(m.group(1).lower(), m.group(1).lower())
+        if which == "path":
+            pm = re.match(rf"^\s*([A-Z][A-Za-z0-9]*)?\s*(?:at\s*)?{_DG_NUM}\s*°?\s*$", m.group(2))
+            if not pm:
+                raise WorksheetError("on path at 45  (the angle around the path, degrees)")
+            pname = pm.group(1) or dg.last.get("path")
+            if pname not in dg.surfs:
+                raise WorksheetError("put a 'circle path O radius 3' line above this one")
+            pth = dg.surfs[pname]
+            th = const_value(pm.group(2))
+            o["c"] = (pth["c"][0] + pth["R"] * math.cos(math.radians(th)),
+                      pth["c"][1] + pth["R"] * math.sin(math.radians(th)))
+            o.update(path=pname, theta=th)
+        else:
+            cp, tan, nrm, sname = _surface_at(dg, which, m.group(2))
+            o["ang"] = math.atan2(nrm[1], nrm[0]) - math.pi / 2
+            o["c"] = (cp[0] + nrm[0] * lift, cp[1] + nrm[1] * lift)
+            o["surf"] = sname
+    elif fm or flm:
+        tk = dg.surf("tank")
+        sub = fm.group(1) if fm else flm.group(2)
+        xm = re.search(rf"\bat\s*(?:x\s*=\s*)?{_DG_NUM}", sub)
+        x = const_value(xm.group(1)) if xm else tk["x0"] + tk["w"] / 2
+        size = r * 2 if t == "ball" else h
+        if flm:
+            frac = const_value(flm.group(1)) if flm.group(1) else 0.5
+            if not 0 < frac <= 1:
+                raise WorksheetError("floating 0.6 = 60% of the object below the surface (0 to 1)")
+            top = tk["level"] + size * (1 - frac)
+        else:
+            dm = re.search(rf"\bdepth\s*[:=]?\s*{_DG_NUM}", sub)
+            top = tk["level"] - (const_value(dm.group(1)) if dm else 0.5 * (tk["level"] - tk["y0"] - size))
+        cy = top - size / 2
+        if cy - size / 2 < tk["y0"] - 1e-9:
+            raise WorksheetError("the object would sit below the bottom of the tank")
+        o["c"] = (x, cy)
+        o["surf"] = tk["name"]
+    else:
+        at, rest2 = _dg_take_pair(rest)
+        if at is None:
+            if rest.strip() and not re.match(r"^at\s*$", rest.strip()):
+                raise WorksheetError(f"didn't understand '{rest}'")
+            at = (0.0, 0.0)
+        elif re.sub(r"\bat\b", "", rest2).strip():
+            raise WorksheetError("didn't understand '" + re.sub(r"\bat\b", "", rest2).strip() + "'")
+        # blocks and carts: 'at' is the bottom centre (where they rest); balls and dots: the centre
+        o["c"] = (at[0], at[1] + (lift if t in ("block", "cart") else 0.0))
+    return dg.add_obj(o)
+
+
+def _dg_dir(dg, o, phrase, app):
+    """Direction phrase -> unit vector."""
+    p = re.sub(r"\s+", " ", phrase.strip().lower())
+    p = re.sub(r"\bthe\b ?", "", p).strip()
+    simple = {"up": 90, "upward": 90, "upwards": 90, "down": 270, "downward": 270, "downwards": 270,
+              "left": 180, "right": 0}
+    if p in simple:
+        return _rot((1.0, 0.0), simple[p])
+    m = re.match(rf"^(?:dir|direction|angle|at)?\s*[:=]?\s*{_DG_NUM}\s*°?$", p)
+    if m:
+        return _rot((1.0, 0.0), const_value(m.group(1)))
+    def slope():
+        """(tangent, outward normal) of the surface the object rests on (else the last incline)."""
+        if o and o.get("surf") in dg.surfs and dg.surfs[o["surf"]]["kind"] == "incline":
+            sf = dg.surfs[o["surf"]]
+            return {"tan": sf["tan"], "nrm": sf["nrm"]}
+        if o and o.get("surf") in dg.surfs and dg.surfs[o["surf"]]["kind"] in ("ground", "table", "bar"):
+            ex, ey = _obj_frame(o)
+            return {"tan": ex, "nrm": ey}
+        if dg.last.get("incline"):
+            sf = dg.surfs[dg.last["incline"]]
+            return {"tan": sf["tan"], "nrm": sf["nrm"]}
+        if o and o.get("surf"):
+            ex, ey = _obj_frame(o)
+            return {"tan": ex, "nrm": ey}
+        raise WorksheetError("there is no incline (or surface) for this direction")
+    m = re.match(r"^(?:along|parallel to) (?:incline|slope|ramp|surface)(?: [a-z0-9]+)? (up|down)$|"
+                 r"^(up|down) (?:incline|slope|ramp)$|^(?:along|parallel to) (?:incline|slope|ramp|surface) (up|down)hill$", p)
+    if m:
+        sf = slope()
+        sgn = 1 if (m.group(1) or m.group(2) or m.group(3)) == "up" else -1
+        return sf["tan"][0] * sgn, sf["tan"][1] * sgn
+    if re.match(r"^(?:normal|perpendicular)(?: to (?:incline|slope|ramp|surface))?$|^out of (?:incline|slope|surface)$", p):
+        sf = slope()
+        return sf["nrm"]
+    if re.match(r"^into (?:incline|slope|ramp|surface)$", p):
+        sf = slope()
+        return -sf["nrm"][0], -sf["nrm"][1]
+    m = re.match(r"^(toward|towards|away from) (.+)$", p)
+    if m:
+        target = m.group(2).strip()
+        if target in ("center", "centre"):
+            if not o or "path" not in o:
+                raise WorksheetError("'toward center' needs an object on a circle path")
+            q = dg.surfs[o["path"]]["c"]
+        elif target == "pivot":
+            if not o or "pivot" not in o:
+                raise WorksheetError("'toward pivot' needs a pendulum bob")
+            q = o["pivot"]
+        elif target.startswith("("):
+            q, _ = _dg_take_pair(target)
+        else:
+            orig = next((n for n in dg.objs if n.lower() == target), None)
+            if orig is None:
+                raise WorksheetError(f"there is no object named {target}")
+            q = dg.objs[orig]["c"]
+        d = _unit(q[0] - app[0], q[1] - app[1])
+        return d if m.group(1) != "away from" else (-d[0], -d[1])
+    if p in ("along rope", "along string", "along cord", "tension"):
+        for rp in dg.ropes:
+            if o and o["name"] in (rp["a"], rp["b"]):
+                return ("rope", rp)
+        raise WorksheetError("no rope is attached to this object")
+    m = re.match(r"^tangent(?: (cw|ccw|clockwise|counterclockwise))?$", p)
+    if m:
+        if not o or "path" not in o:
+            raise WorksheetError("'tangent' needs an object on a circle path")
+        pth = dg.surfs[o["path"]]
+        cw = (m.group(1) in ("cw", "clockwise")) if m.group(1) else pth["cw"]
+        th = o["theta"] + (-90 if cw else 90)
+        return _rot((1.0, 0.0), th)
+    raise WorksheetError(f"can't read the direction '{phrase.strip()}'")
+
+
+def parse_diagram(lines: list) -> _Diagram:
+    dg = _Diagram()
+    for raw in lines:
+        line = raw.strip()
+        if not line:
+            continue
+        try:
+            _parse_diagram_line(dg, line)
+        except WorksheetError as e:
+            km = _DG_KIND_RE.match(line)
+            kind = _DG_ALIAS.get(re.sub(r"\s+", " ", km.group(1).lower()), re.sub(r"\s+", " ", km.group(1).lower())) if km else None
+            hint = f" — syntax: {_DG_SYNTAX[kind]}" if kind in _DG_SYNTAX and "syntax:" not in str(e) else ""
+            raise WorksheetError(f"[diagram] line '{line}': {e}{hint}") from None
+    return dg
+
+
+def _parse_diagram_line(dg, line):
+    sm = _DG_SETTING_RE.match(line)
+    if sm:
+        key, val = sm.group(1).lower(), sm.group(2).strip()
+        if key == "size":
+            dg.size_set = True
+            low = val.lower()
+            if low in _DG_SIZE_IN:
+                dg.size = _DG_SIZE_IN[low]
+            else:
+                m = re.match(r"^([\d.]+)\s*(in|cm)?$", low)
+                if not m:
+                    raise WorksheetError("size: use small, medium, large, or e.g. 3in")
+                dg.size = float(m.group(1)) / (2.54 if m.group(2) == "cm" else 1)
+        elif key == "title":
+            dg.title = val
+        else:
+            dg.fbd = _on_off(val, "fbd")
+        return
+    km = _DG_KIND_RE.match(line)
+    if not km:
+        if _FIG_KIND_RE.match(line) or re.match(rf"^{_PNAME}\s*=\s*\(", line):
+            _parse_figure_line(dg.fig, line)  # point / segment / vector / text / angle / ...
+            return
+        raise WorksheetError(
+            "expected a setting (size, title, fbd) or one of: ground, wall, ceiling, table, incline, "
+            "block, cart, ball, dot, force, velocity, acceleration, pulley, rope, hanging, spring, pendulum, "
+            "projectile, circle path, object, bar, fluid tank, pipe, axes — or a [figure] item "
+            "(point, segment, vector, text, angle, ...)")
+    raw_kind = re.sub(r"\s+", " ", km.group(1).lower())
+    body, opts = _split_opts(_merge_brackets(line), figure=True, extra=_DG_OPTS)
+    rest = _DG_KIND_RE.match(body).group(2).strip()
+    kind = _DG_ALIAS.get(raw_kind, raw_kind)
+
+    if kind == "ground":
+        sname = "ground"
+        p0 = p1 = None
+        if re.search(r"\bfrom\b", rest):
+            p0, rest2 = _dg_take_pair(rest)
+            p1, rest2 = _dg_take_pair(rest2)
+            if p0 is None or p1 is None:
+                raise WorksheetError("ground from (-4, 0) to (6, 0)")
+        ym = re.search(rf"\bat\s*y\s*=\s*{_DG_NUM}", rest)
+        y = const_value(ym.group(1)) if ym else (p0[1] if p0 else 0.0)
+        sf = {"kind": "ground", "name": sname, "p0": p0, "p1": p1, "y": y, "opts": opts}
+        dg.surfs[sname] = sf
+        dg.last["ground"] = sname
+        dg.draws.append(sf)
+        return
+    if kind in ("wall", "ceiling"):
+        axis = "x" if kind == "wall" else "y"
+        am = re.search(rf"\bat\s*{axis}?\s*=?\s*{_DG_NUM}", rest)
+        if not am:
+            raise WorksheetError(_DG_SYNTAX[kind])
+        rng = re.search(rf"\bfrom\s*(?:[xy]\s*=\s*)?{_DG_NUM}\s*to\s*(?:[xy]\s*=\s*)?{_DG_NUM}", rest)
+        sf = {"kind": kind, "name": kind, "at": const_value(am.group(1)), "opts": opts,
+              "range": (const_value(rng.group(1)), const_value(rng.group(2))) if rng else None}
+        n = sum(1 for k in dg.surfs if k.startswith(kind))
+        sf["name"] = kind if n == 0 else f"{kind}{n + 1}"
+        dg.surfs[sf["name"]] = sf
+        dg.last[kind] = sf["name"]
+        dg.draws.append(sf)
+        return
+    if kind == "table":
+        p0, r2 = _dg_take_pair(rest)
+        p1, r2 = _dg_take_pair(r2)
+        if p0 is None or p1 is None or abs(p0[1] - p1[1]) > 1e-9:
+            raise WorksheetError("table from (-4, 2) to (0, 2)  (a level table top)")
+        if p1[0] < p0[0]:
+            p0, p1 = p1, p0
+        sf = {"kind": "table", "name": "table", "p0": p0, "p1": p1, "y": p0[1], "opts": opts}
+        dg.surfs["table"] = sf
+        dg.last["table"] = "table"
+        dg.draws.append(sf)
+        return
+    if kind == "incline":
+        nm = re.match(r"^([A-Z][A-Za-z0-9]*)\b(?!\s*\()", rest)
+        sname = nm.group(1) if nm else ("incline" if "incline" not in dg.surfs else f"incline{len(dg.surfs)}")
+        if nm:
+            rest = rest[nm.end():]
+        a, rest = _dg_take_kw(rest, "angle")
+        if a is None or not 0 < a < 90:
+            raise WorksheetError("give the angle (between 0 and 90): incline angle 30 base 6")
+        b, rest = _dg_take_kw(rest, "base", "width")
+        hh, rest = _dg_take_kw(rest, "height", "rise")
+        L, rest = _dg_take_kw(rest, "length", "slope")
+        ta = math.tan(math.radians(a))
+        if b is None:
+            b = hh / ta if hh is not None else (L * math.cos(math.radians(a)) if L is not None else None)
+        if b is None or b <= 0:
+            raise WorksheetError("give its size: base 6, height 3 or length 7 (the slope)")
+        at, rest = _dg_take_pair(rest)
+        x0, y0 = at or (0.0, 0.0)
+        h = b * ta
+        if opts.get("flip"):
+            A, B, C = (x0 + b, y0), (x0, y0), (x0, y0 + h)
+        else:
+            A, B, C = (x0, y0), (x0 + b, y0), (x0 + b, y0 + h)
+        tan = _unit(C[0] - A[0], C[1] - A[1])
+        nrm = (-tan[1], tan[0])
+        if (B[0] - A[0]) * nrm[0] + (B[1] - A[1]) * nrm[1] > 0:
+            nrm = (-nrm[0], -nrm[1])
+        sf = {"kind": "incline", "name": sname, "tri": (A, B, C), "p0": A, "tan": tan, "nrm": nrm,
+              "L": math.dist(A, C), "angle": a, "opts": opts}
+        dg.surfs[sname] = sf
+        dg.last["incline"] = sname
+        dg.draws.append(sf)
+        return
+    if kind in ("block", "cart", "ball", "dot", "object", "particle"):
+        o = _parse_dg_object(dg, kind, rest, opts)
+        dg.draws.append({"kind": "object", "name": o["name"]})
+        return
+    if kind == "pulley":
+        nm = _DG_NAME_RE.match(rest)
+        name = nm.group(1) if nm and nm.group(1).lower() not in _DG_RESERVED else dg.anon("pulley")
+        if nm and not name.startswith("#"):
+            rest = rest[nm.end():].strip()
+        r, rest = _dg_take_kw(rest, "radius", "r")
+        r = r or 0.35
+        mount = None
+        tm = re.search(r"\bat\s+(?:the\s+)?top\s+of\s+(?:the\s+)?(?:incline|ramp)(?:\s+([A-Z][A-Za-z0-9]*))?", rest, re.I)
+        em = re.search(r"\bat\s+(?:the\s+)?(?:(left|right)\s+)?(?:end|edge)\s+of\s+(?:the\s+)?table", rest, re.I)
+        if tm:
+            sf = dg.surf("incline", tm.group(1))
+            hb = next((o["h"] for o in dg.objs.values() if o.get("surf") == sf["name"] and o["type"] == "block"), 0.8)
+            A, _, C = sf["tri"]
+            tan, nrm = sf["tan"], sf["nrm"]
+            c = (C[0] + tan[0] * r * 1.05 + nrm[0] * (hb / 2 - r), C[1] + tan[1] * r * 1.05 + nrm[1] * (hb / 2 - r))
+            mount = C
+        elif em:
+            sf = dg.surf("table")
+            right = (em.group(1) or "right").lower() == "right"
+            hb = next((o["h"] for o in dg.objs.values() if o.get("surf") == "table" and o["type"] == "block"), 0.8)
+            ex = sf["p1"][0] if right else sf["p0"][0]
+            c = (ex + (r if right else -r) * 1.05, sf["y"] + hb / 2 - r)
+            mount = (ex, sf["y"])
+        else:
+            c, r2 = _dg_take_pair(rest)
+            if c is None:
+                raise WorksheetError(_DG_SYNTAX["pulley"])
+        o = dg.add_obj({"name": name, "type": "pulley", "c": c, "r": r, "opts": opts, "mount": mount,
+                        "label": opts.get("label"), "ang": 0.0})
+        dg.draws.append({"kind": "object", "name": o["name"]})
+        return
+    if kind == "rope":
+        m = re.match(r"^(.+?)\s+to\s+(.+)$", rest)
+        if not m:
+            raise WorksheetError(_DG_SYNTAX["rope"])
+        a, b = m.group(1).strip(), m.group(2).strip()
+        for end in (a, b):
+            if not (end.startswith("(") or end.lower() in ("ceiling", "wall", "ground") or end in dg.objs):
+                dg.obj(end)
+        dg.ropes.append({"a": a, "b": b, "opts": opts})
+        return
+    if kind == "hanging":
+        nm = _DG_NAME_RE.match(rest)
+        name = nm.group(1) if nm and nm.group(1).lower() not in _DG_RESERVED else dg.anon("block")
+        if not name.startswith("#"):
+            rest = rest[nm.end():].strip()
+        L, rest = _dg_take_kw(rest, "length")
+        w, rest = _dg_take_kw(rest, "width")
+        h, rest = _dg_take_kw(rest, "height")
+        w, h = w or 0.9, h or 0.9
+        if L is None or L <= 0:
+            raise WorksheetError("give the rope length: hanging B below P length 2")
+        side = "left" if (opts.get("left") or re.search(r"\bleft\b", rest)) else (
+            "right" if (opts.get("right") or re.search(r"\bright\b", rest)) else None)
+        rest = re.sub(r"\b(left|right)\b", " ", rest).strip()
+        bm = re.match(r"^(?:below|under|from)\s+(.+)$", rest)
+        if not bm:
+            raise WorksheetError(_DG_SYNTAX["hanging"])
+        ref = bm.group(1).strip()
+        cm = re.match(rf"^ceiling\s*(?:at\s*(?:x\s*=\s*)?{_DG_NUM})?$", ref)
+        if ref.startswith("("):
+            top_pt, _ = _dg_take_pair(ref)
+            x, y_top, anchor = top_pt[0], top_pt[1] - L, ref
+        elif cm:
+            sf = dg.surf("ceiling")
+            x = const_value(cm.group(1)) if cm.group(1) else 0.0
+            x, y_top, anchor = x, sf["at"] - L, f"({x}, {sf['at']})"
+        else:
+            p = dg.obj(ref)
+            if p["type"] == "pulley":
+                if side is None:  # the first free side: left, then right (Atwood machines)
+                    used = {rp.get("side") for rp in dg.ropes if ref in (rp["a"], rp["b"])}
+                    for rp in dg.ropes:
+                        if ref in (rp["a"], rp["b"]):
+                            other = rp["b"] if rp["a"] == ref else rp["a"]
+                            if other in dg.objs:
+                                used.add("left" if dg.objs[other]["c"][0] < p["c"][0] else "right")
+                    side = "left" if "left" not in used else "right"
+                x = p["c"][0] + (p["r"] if side == "right" else -p["r"])
+                y_top = p["c"][1] - L
+            else:
+                x, y_top = p["c"][0], _obj_boundary(p, (0.0, -1.0))[1] - L
+            anchor = ref
+        o = dg.add_obj({"name": name, "type": "block", "w": w, "h": h, "r": 0.3, "ang": 0.0,
+                        "c": (x, y_top - h / 2), "opts": opts, "label": opts.get("label"), "surf": None,
+                        "wr": 0.0})
+        dg.ropes.append({"a": name, "b": anchor, "opts": {}, "side": side})
+        dg.draws.append({"kind": "object", "name": o["name"]})
+        return
+    if kind == "spring":
+        coils, rest = _dg_take_kw(rest, "coils", "turns")
+        if coils is None and opts.get("coils") not in (None, True):
+            coils = const_value(opts["coils"])
+        coils = int(coils or 8)
+        if not 2 <= coils <= 40:
+            raise WorksheetError("coils: use 2 to 40")
+        m = re.match(r"^(?:from\s+)?(.+?)\s+to\s+(.+)$", rest)
+        if not m:
+            raise WorksheetError(_DG_SYNTAX["spring"])
+        dg.springs.append({"a": m.group(1).strip(), "b": m.group(2).strip(), "coils": coils, "opts": opts})
+        return
+    if kind == "pendulum":
+        nm = _DG_NAME_RE.match(rest)
+        name = nm.group(1) if nm and nm.group(1).lower() not in _DG_RESERVED else dg.anon("bob")
+        if not name.startswith("#"):
+            rest = rest[nm.end():].strip()
+        piv, rest = _dg_take_pair(rest)
+        L, rest = _dg_take_kw(rest, "length")
+        a, rest = _dg_take_kw(rest, "angle")
+        if piv is None or L is None or a is None:
+            raise WorksheetError(_DG_SYNTAX["pendulum"])
+        if not -90 < a < 90:
+            raise WorksheetError("angle from the vertical: use -90 to 90 (positive = bob to the right)")
+        rb = 0.075 * L
+        r_opt, _ = _dg_take_kw(rest, "radius")
+        rb = r_opt or rb
+        c = (piv[0] + L * math.sin(math.radians(a)), piv[1] - L * math.cos(math.radians(a)))
+        o = dg.add_obj({"name": name, "type": "ball", "r": rb, "c": c, "ang": 0.0, "opts": {}, "surf": None,
+                        "label": None, "pivot": piv})
+        dg.draws.append({"kind": "pendulum", "bob": o["name"], "pivot": piv, "L": L, "a": a, "opts": opts})
+        dg.draws.append({"kind": "object", "name": o["name"]})
+        return
+    if kind == "projectile":
+        v0, rest = _dg_take_kw(rest, "v0", "speed", "v")
+        a, rest = _dg_take_kw(rest, "angle")
+        gv, rest = _dg_take_kw(rest, "g")
+        steps, rest = _dg_take_kw(rest, "steps", "dots")
+        lm = re.search(rf"\b(?:land|lands|to)\s*(?:at\s*)?y\s*=\s*{_DG_NUM}", rest)
+        vm = re.search(r"\bvelocit(?:y|ies)\s+at\s+t\s*=\s*([-\d.,\s]+)", rest)
+        frm = re.search(r"\bfrom\s*\(", rest)
+        x0, y0 = (0.0, 0.0)
+        if frm:
+            (x0, y0), _ = _dg_take_pair(rest[frm.start():])
+        if v0 is None or a is None:
+            raise WorksheetError(_DG_SYNTAX["projectile"])
+        g = gv or 9.8
+        if v0 <= 0 or g <= 0 or not -90 < a < 90:
+            raise WorksheetError("v0 and g must be positive and the angle between -90 and 90")
+        yl = const_value(lm.group(1)) if lm else (0.0 if y0 >= 0 else y0)
+        vx, vy = v0 * math.cos(math.radians(a)), v0 * math.sin(math.radians(a))
+        disc = vy * vy + 2 * g * (y0 - yl)
+        if disc < 0:
+            raise WorksheetError(f"the projectile never comes back down to y = {_num(yl)}")
+        T = (vy + math.sqrt(disc)) / g
+        if T <= 1e-9:
+            raise WorksheetError("the projectile starts below its landing level")
+        times = [const_value(t) for t in vm.group(1).replace(",", " ").split()] if vm else []
+        for tv in times:
+            if not -1e-9 <= tv <= T + 1e-9:
+                raise WorksheetError(f"t = {_num(tv)} is after the landing time t = {T:.3g} s")
+        comps = bool(opts.get("components") or re.search(r"\bcomponents\b", rest))
+        dg.draws.append({"kind": "projectile", "x0": x0, "y0": y0, "vx": vx, "vy": vy, "g": g, "T": T,
+                         "yl": yl, "steps": int(steps) if steps else 0, "times": times, "comps": comps,
+                         "v0": v0, "a": a, "opts": opts})
+        return
+    if kind == "circle path":
+        nm = re.match(r"^([A-Z][A-Za-z0-9]*)\b(?!\s*\()", rest)
+        name = nm.group(1) if nm else "path"
+        if nm:
+            rest = rest[nm.end():]
+        R, rest = _dg_take_kw(rest, "radius", "r")
+        at, rest = _dg_take_pair(rest)
+        if R is None or R <= 0:
+            raise WorksheetError(_DG_SYNTAX["circle path"])
+        cw = bool(opts.get("cw") or re.search(r"\b(cw|clockwise)\b", rest))
+        sf = {"kind": "path", "name": name, "c": at or (0.0, 0.0), "R": R, "cw": cw, "opts": opts,
+              "named": bool(nm)}
+        dg.surfs[name] = sf
+        dg.last["path"] = name
+        dg.draws.append(sf)
+        if nm and re.fullmatch(_PNAME, name) and name not in dg.fig.pts:
+            dg.fig.define(name, *sf["c"])
+            dg.fig.hidden.add(name)
+        return
+    if kind == "bar":
+        nm = re.match(r"^([A-Z][A-Za-z0-9]*)\b(?!\s*\()", rest)
+        name = nm.group(1) if nm else "bar"
+        if nm:
+            rest = rest[nm.end():]
+        p0, r2 = _dg_take_pair(rest)
+        p1, r2 = _dg_take_pair(r2)
+        if p0 is None or p1 is None:
+            raise WorksheetError(_DG_SYNTAX["bar"])
+        u = _unit(p1[0] - p0[0], p1[1] - p0[1])
+        pv, _ = _dg_take_kw(r2, "pivot at", "pivot", "fulcrum at", "fulcrum")
+        th, _ = _dg_take_kw(r2, "thickness")
+        o = dg.add_obj({"name": name, "type": "bar", "p0": p0, "p1": p1, "u": u, "len": math.dist(p0, p1),
+                        "c": ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2), "pivot": pv, "thick": th,
+                        "opts": opts, "ang": math.atan2(u[1], u[0]), "label": opts.get("label")})
+        if pv is not None and not -1e-9 <= pv <= o["len"] + 1e-9:
+            raise WorksheetError(f"pivot at {_num(pv)} is off the bar (length {_fmt_len(o['len'])})")
+        dg.surfs[name] = {"kind": "bar", "name": name}
+        dg.last["bar"] = name
+        dg.draws.append({"kind": "object", "name": name})
+        return
+    if kind == "tank":
+        nm = re.match(r"^([A-Z][A-Za-z0-9]*)\b(?!\s*\()", rest)
+        name = nm.group(1) if nm else "tank"
+        if nm:
+            rest = rest[nm.end():]
+        w, rest = _dg_take_kw(rest, "width")
+        h, rest = _dg_take_kw(rest, "height")
+        lv, rest = _dg_take_kw(rest, "level", "depth", "fill")
+        at, rest = _dg_take_pair(rest)
+        if None in (w, h, lv) or not 0 < lv <= h:
+            raise WorksheetError(_DG_SYNTAX["tank"] + " (level between 0 and the height)")
+        x0, y0 = at or (0.0, 0.0)
+        sf = {"kind": "tank", "name": name, "x0": x0, "y0": y0, "w": w, "h": h, "level": y0 + lv,
+              "opts": opts}
+        dg.surfs[name] = sf
+        dg.last["tank"] = name
+        dg.draws.append(sf)
+        return
+    if kind == "pipe":
+        m = re.search(rf"\bwidth\s*{_DG_NUM}\s*to\s*(?:width\s*)?{_DG_NUM}", rest)
+        if not m:
+            raise WorksheetError(_DG_SYNTAX["pipe"])
+        w1, w2 = const_value(m.group(1)), const_value(m.group(2))
+        r2 = rest[:m.start()] + " " + rest[m.end():]
+        L, r2 = _dg_take_kw(r2, "length")
+        rise, r2 = _dg_take_kw(r2, "rise")
+        at, r2 = _dg_take_pair(r2)
+        L = L or 4 * max(w1, w2)
+        flow = bool(opts.get("flow") or re.search(r"\bflow\b", rest))
+        dg.draws.append({"kind": "pipe", "w1": w1, "w2": w2, "L": L, "rise": rise or 0.0,
+                         "at": at or (0.0, 0.0), "flow": flow, "opts": opts})
+        return
+    if kind == "axes":
+        om = re.search(r"\bon\s+([A-Za-z][A-Za-z0-9]*)", rest)
+        o = dg.obj(om.group(1)) if om else None
+        L, rest = _dg_take_kw(rest, "length")
+        tilt = bool(re.search(r"\balong\s+(?:the\s+)?(?:incline|slope|ramp)\b", rest))
+        dg.draws.append({"kind": "axes", "obj": o["name"] if o else None, "L": L, "tilt": tilt,
+                         "opts": opts})
+        return
+    if kind == "force":
+        default_color = {"force": "wsnavy", "velocity": "wsgreen", "acceleration": "wspurple"}[raw_kind]
+        label, rest = _dg_take_label(rest)
+        label = opts.get("label") or label
+        L, rest = _dg_take_kw(rest, "length", "size", "magnitude")
+        om = re.match(r"^on\s+(\([^)]*\)|[A-Za-z][A-Za-z0-9]*'*)\s*(.*)$", rest)
+        if not om:
+            raise WorksheetError(_DG_SYNTAX["force"])
+        ref, phrase = om.group(1), om.group(2).strip()
+        if ref.startswith("("):
+            p, _ = _dg_take_pair(ref)
+            o = dg.add_obj({"name": dg.anon("pt"), "type": "point", "c": p, "ang": 0.0, "opts": {},
+                            "label": None})
+        else:
+            o = dg.obj(ref)
+        at = None
+        if o["type"] == "bar":
+            am = re.search(rf"\bat\s*{_DG_NUM}", phrase)
+            if not am:
+                raise WorksheetError("say where on the bar: force on bar at 5 down length 1.5")
+            at = const_value(am.group(1))
+            if not -1e-9 <= at <= o["len"] + 1e-9:
+                raise WorksheetError(f"at {_num(at)} is off the bar (length {_fmt_len(o['len'])})")
+            phrase = (phrase[:am.start()] + " " + phrase[am.end():]).strip()
+            app = (o["p0"][0] + o["u"][0] * at, o["p0"][1] + o["u"][1] * at)
+        else:
+            app = o["c"]
+        if not phrase:
+            if "path" in o and raw_kind == "velocity":
+                phrase = "tangent"
+            else:
+                raise WorksheetError("give a direction (dir 90, up, down, along incline up, toward B, ...)")
+        d = _dg_dir(dg, o, phrase, app)
+        f = {"obj": o["name"], "dir": d, "L": L if L is not None else 1.5, "label": label, "opts": opts,
+             "at": at, "color": opts.get("color", default_color), "kind": raw_kind, "app": app}
+        if L is not None and L <= 0:
+            raise WorksheetError("length must be positive")
+        dg.forces.append(f)
+        return
+    raise WorksheetError(f"'{kind}' isn't supported here")
+
+
+# ---- rendering ---------------------------------------------------------
+
+def _pulley_tangent(c, r, q, under=False):
+    """Tangent point on circle (c, r) for a rope coming from q (over the top by default)."""
+    dx, dy = q[0] - c[0], q[1] - c[1]
+    d = math.hypot(dx, dy)
+    if d <= r * (1 + 1e-9):
+        raise WorksheetError("a rope end is inside the pulley")
+    phi, alpha = math.atan2(dy, dx), math.acos(r / d)
+    cands = [(c[0] + r * math.cos(phi + s * alpha), c[1] + r * math.sin(phi + s * alpha)) for s in (1, -1)]
+    return (min if under else max)(cands, key=lambda p: p[1])
+
+
+def _rect_corners(o):
+    ex, ey = _obj_frame(o)
+    cx, cy = o["c"]
+    w, h = o["w"] / 2, o["h"] / 2
+    return [(cx + sx * w * ex[0] + sy * h * ey[0], cy + sx * w * ex[1] + sy * h * ey[1])
+            for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+
+
+def _seg_hits_box(q0, q1, cx, cy, hw, hh) -> bool:
+    """Does segment q0-q1 cross the box |x - cx| <= hw, |y - cy| <= hh? (Liang-Barsky)"""
+    t0, t1 = 0.0, 1.0
+    dx, dy = q1[0] - q0[0], q1[1] - q0[1]
+    for p_, q_ in ((-dx, q0[0] - (cx - hw)), (dx, (cx + hw) - q0[0]),
+                   (-dy, q0[1] - (cy - hh)), (dy, (cy + hh) - q0[1])):
+        if abs(p_) < 1e-12:
+            if q_ < 0:
+                return False
+            continue
+        r = q_ / p_
+        if p_ < 0:
+            t0 = max(t0, r)
+        else:
+            t1 = min(t1, r)
+        if t0 > t1:
+            return False
+    return True
+
+
+def _fmt_num(v: float) -> str:
+    if abs(v - round(v)) < 1e-9:
+        return str(int(round(v)))
+    return f"{v:.3g}" if abs(v) < 100 else f"{v:.1f}"
+
+
+def render_diagram(lines: list) -> str:
+    dg = parse_diagram(lines)
+    objs, surfs = dg.objs, dg.surfs
+
+    # ---- resolve ropes (pulley tangents) and springs, in figure units -----
+    def surface_ref(ref, other):
+        """'wall' / 'wall2' / 'ceiling' / 'ground' -> that surface (a bare 'wall' = the nearest one)."""
+        low = ref.lower()
+        base = re.sub(r"\d+$", "", low)
+        if low != base:
+            if low not in surfs:
+                raise WorksheetError(f"there is no {ref}")
+            return surfs[low]
+        cands = [sf for sf in surfs.values() if sf["kind"] == base]
+        if not cands:
+            raise WorksheetError(f"put {'an' if base[0] in 'aeiou' else 'a'} '{base}' line above this one")
+        if other is None or base == "ground":
+            return cands[0]
+        return min(cands, key=lambda sf: abs(sf["at"] - (other[0] if base == "wall" else other[1])))
+
+    def end_kind(ref):
+        low = ref.lower()
+        if ref.startswith("("):
+            return "point"
+        if re.sub(r"\d+$", "", low) in ("ceiling", "wall", "ground"):
+            return "surface"
+        o = dg.obj(ref)
+        return "pulley" if o["type"] == "pulley" else "object"
+
+    def end_update(ref, kind, other, under=False):
+        """Attachment point of one end of a rope/spring, given the other end's point."""
+        if kind == "point":
+            return _dg_take_pair(ref)[0]
+        if kind == "surface":
+            if other is None:
+                raise WorksheetError(f"a rope/spring can't run from {ref} to another surface")
+            sf = surface_ref(ref, other)
+            return {"ceiling": (other[0], sf.get("at", 0)), "wall": (sf.get("at", 0), other[1]),
+                    "ground": (other[0], sf.get("y", 0))}[sf["kind"]]
+        o = dg.obj(ref)
+        if other is None:
+            return o["c"]
+        if kind == "pulley":
+            return _pulley_tangent(o["c"], o["r"], other, under)
+        if math.dist(other, o["c"]) < 1e-12:
+            return o["c"]
+        return _obj_boundary(o, _unit(other[0] - o["c"][0], other[1] - o["c"][1]))
+
+    def resolve(a, b, under=False):
+        ka, kb = end_kind(a), end_kind(b)
+        if ka == kb == "surface":
+            raise WorksheetError(f"[diagram] {a} to {b}: one end must be an object or a point")
+        init = lambda ref, k: (_dg_take_pair(ref)[0] if k == "point" else  # noqa: E731
+                               None if k == "surface" else dg.obj(ref)["c"])
+        pa, pb = init(a, ka), init(b, kb)
+        for _ in range(4):
+            pa = end_update(a, ka, pb, under)
+            pb = end_update(b, kb, pa, under)
+        return pa, pb, ka, kb
+
+    wraps = {}  # pulley name -> [(tangent point, under)]
+    rope_segs = []
+    for rp in dg.ropes:
+        under = bool(rp["opts"].get("under"))
+        try:
+            pa, pb, ka, kb = resolve(rp["a"], rp["b"], under)
+        except WorksheetError as e:
+            raise WorksheetError(f"[diagram] rope {rp['a']} to {rp['b']}: {e}") from None
+        for ref, k, pt in ((rp["a"], ka, pa), (rp["b"], kb, pb)):
+            if k == "pulley":
+                wraps.setdefault(ref, []).append((pt, under))
+        rp["pts"] = (pa, pb)
+        rope_segs.append((pa, pb, rp["opts"]))
+
+    spring_segs = []
+    for sp in dg.springs:
+        if "pulley" in (end_kind(sp["a"]), end_kind(sp["b"])):
+            raise WorksheetError(f"[diagram] spring {sp['a']} to {sp['b']}: a spring can't attach to a pulley")
+        try:
+            pa, pb, _, _ = resolve(sp["a"], sp["b"])
+        except WorksheetError as e:
+            raise WorksheetError(f"[diagram] spring {sp['a']} to {sp['b']}: {e}") from None
+        if math.dist(pa, pb) < 1e-9:
+            raise WorksheetError(f"[diagram] spring {sp['a']} to {sp['b']} has zero length")
+        spring_segs.append((pa, pb, sp))
+
+    # ---- bounding box ---------------------------------------------------
+    bb = []
+    for o in objs.values():
+        t = o["type"]
+        if t in ("block", "cart"):
+            bb += _rect_corners(o)
+            if t == "cart":
+                bb.append(_obj_contact(o))
+        elif t in ("ball", "pulley"):
+            bb += [(o["c"][0] - o["r"], o["c"][1] - o["r"]), (o["c"][0] + o["r"], o["c"][1] + o["r"])]
+        elif t == "bar":
+            bb += [o["p0"], o["p1"]]
+        else:
+            bb.append(o["c"])
+    for it in dg.draws:
+        k = it["kind"]
+        if k == "incline":
+            bb += list(it["tri"])
+        elif k == "table":
+            bb += [it["p0"], it["p1"], (it["p0"][0], min(0.0, it["y"])), (it["p1"][0], min(0.0, it["y"]))]
+        elif k == "ground" and it["p0"]:
+            bb += [it["p0"], it["p1"]]
+        elif k == "path":
+            bb += [(it["c"][0] - it["R"], it["c"][1] - it["R"]), (it["c"][0] + it["R"], it["c"][1] + it["R"])]
+        elif k == "tank":
+            bb += [(it["x0"], it["y0"]), (it["x0"] + it["w"], it["y0"] + it["h"])]
+        elif k == "pipe":
+            (x, y), wmax = it["at"], max(it["w1"], it["w2"])
+            bb += [(x, y - wmax / 2), (x + it["L"], y + it["rise"] + wmax / 2)]
+        elif k == "pendulum":
+            px, py = it["pivot"]
+            bb += [(px, py), (px, py - it["L"])]
+        elif k == "projectile":
+            T = it["T"]
+            for j in range(41):
+                tv = T * j / 40
+                bb.append((it["x0"] + it["vx"] * tv, it["y0"] + it["vy"] * tv - it["g"] * tv * tv / 2))
+        elif k in ("wall", "ceiling") and it["range"]:
+            a0, a1 = it["range"]
+            bb += [(it["at"], a0), (it["at"], a1)] if k == "wall" else [(a0, it["at"]), (a1, it["at"])]
+    for pa, pb, _ in rope_segs + spring_segs:
+        bb += [pa, pb]
+    for f in dg.forces:
+        app = f["app"]
+        sgn = -1 if f["opts"].get("push") else 1
+        bb += [app] if f["dir"][0] == "rope" else \
+            [app, (app[0] + sgn * f["dir"][0] * f["L"], app[1] + sgn * f["dir"][1] * f["L"])]
+    bb += _figure_bb(dg.fig) if dg.fig.items or dg.fig.shown else []
+    # projectile velocity arrows are part of the picture too
+    proj_scale = {}
+    for it in dg.draws:
+        if it["kind"] == "projectile":
+            R = it["vx"] * it["T"]
+            Hm = max(it["y0"] + (it["vy"] ** 2 / (2 * it["g"]) if it["vy"] > 0 else 0) - it["yl"], 1e-9)
+            vs = const_value(it["opts"]["vscale"]) if isinstance(it["opts"].get("vscale"), str) else \
+                0.2 * max(abs(R), 2 * Hm) / it["v0"]
+            proj_scale[id(it)] = vs
+            for tv in it["times"]:
+                x = it["x0"] + it["vx"] * tv
+                y = it["y0"] + it["vy"] * tv - it["g"] * tv * tv / 2
+                bb.append((x + it["vx"] * vs, y + (it["vy"] - it["g"] * tv) * vs))
+    # walls / ceilings / auto ground take the scene's extent
+    for it in dg.draws:
+        if it["kind"] in ("wall", "ceiling") and not it["range"]:
+            bb.append((it["at"], bb[0][1] if bb else 0) if it["kind"] == "wall" else (bb[0][0] if bb else 0, it["at"]))
+    if not bb:
+        raise WorksheetError("[diagram] block has nothing to draw")
+    xs, ys = [p[0] for p in bb], [p[1] for p in bb]
+    X0, X1, Y0, Y1 = min(xs), max(xs), min(ys), max(ys)
+    span = max(X1 - X0, Y1 - Y0, 1e-6)
+    for it in dg.draws:
+        if it["kind"] == "ground" and not it["p0"]:
+            m_ = 0.12 * span
+            it["p0"], it["p1"] = (X0 - m_, it["y"]), (X1 + m_, it["y"])
+            Y0, Y1 = min(Y0, it["y"]), max(Y1, it["y"])
+            X0, X1 = X0 - m_, X1 + m_
+        if it["kind"] == "wall" and not it["range"]:
+            g_ = surfs.get("ground")
+            lo = g_["y"] if g_ else Y0
+            it["range"] = (min(lo, Y0), Y1 + 0.1 * span)
+        if it["kind"] == "ceiling" and not it["range"]:
+            it["range"] = (X0 - 0.1 * span, X1 + 0.1 * span)
+    for it in dg.draws:
+        if it["kind"] == "wall":
+            Y0, Y1 = min(Y0, it["range"][0]), max(Y1, it["range"][1])
+            X0, X1 = min(X0, it["at"]), max(X1, it["at"])
+        if it["kind"] == "ceiling":
+            X0, X1 = min(X0, it["range"][0]), max(X1, it["range"][1])
+            Y0, Y1 = min(Y0, it["at"]), max(Y1, it["at"])
+    bw, bh = max(X1 - X0, 1e-9), max(Y1 - Y0, 1e-9)
+    if bw < 1e-6 and bh < 1e-6:
+        bw = bh = 1.0
+    W = dg.size
+    s = min(W / bw if bw > 1e-6 else 1e9, W / bh if bh > 1e-6 else 1e9)
+    scx, scy = (X0 + X1) / 2, (Y0 + Y1) / 2
+
+    def u(pt):
+        return pt * _PT_IN / s
+
+    def xy(p):
+        return f"({_num(p[0])},{_num(p[1])})"
+
+    def P(p):  # figure units -> paper pt (for label collision tests)
+        return p[0] * s * 72.27, p[1] * s * 72.27
+
+    layer = {k: [] for k in ("back", "fill", "rope", "obj", "wrap", "water", "path", "fig", "force", "label")}
+    obstacles = []   # paper-pt segments that labels should avoid
+    boxes = []       # paper-pt label boxes already placed (cx, cy, hw, hh)
+    stroke = "line width=0.9pt, line cap=round, line join=round"
+    fbd = dg.fbd
+
+    def hatch(p0, p1, side, color="black"):
+        """A surface line p0-p1 with short hatch strokes on the given side (unit normal)."""
+        L = math.dist(p0, p1)
+        if L < 1e-12:
+            return
+        t = _unit(p1[0] - p0[0], p1[1] - p0[1])
+        layer["back"].append(rf"\draw[draw={color}, line width=1pt] {xy(p0)} -- {xy(p1)};")
+        n = max(1, int(L / u(5.5)))
+        segs = []
+        for k in range(n + 1):
+            q = (p0[0] + t[0] * L * k / n, p0[1] + t[1] * L * k / n)
+            e = (q[0] + side[0] * u(4.5) - t[0] * u(3.2), q[1] + side[1] * u(4.5) - t[1] * u(3.2))
+            segs.append(f"{xy(q)} -- {xy(e)}")
+        layer["back"].append(rf"\draw[draw={color}!70, line width=0.45pt] " + " ".join(segs) + ";")
+        obstacles.append((P(p0), P(p1)))
+        off = (side[0] * u(4), side[1] * u(4))  # the hatched strip repels labels too
+        obstacles.append((P((p0[0] + off[0], p0[1] + off[1])), P((p1[0] + off[0], p1[1] + off[1]))))
+
+    block_labels, arrow_segs, late_labels = [], [], []
+
+    def arrow(a, b, color, width="1.2pt", head=(7, 5.5), extra=""):
+        arrow_segs.append((P(a), P(b)))
+        layer["force"].append(rf"\draw[draw={color}, line width={width}, line cap=round, "
+                              rf"-{{Stealth[length={head[0]}pt, width={head[1]}pt]}}{extra}] {xy(a)} -- {xy(b)};")
+        obstacles.append((P(a), P(b)))
+
+    def place_label(text, cands, color="black"):
+        """cands: [(anchor point, unit direction to push the label away)] in figure units."""
+        hw, hh = _est_label_pt(text)
+        best, best_c = None, None
+        for k, (pt, d) in enumerate(cands):
+            px, py = P(pt)
+            ext = abs(d[0]) * hw + abs(d[1]) * hh + 2.0
+            cx, cy = px + d[0] * ext, py + d[1] * ext
+            score = k * 0.01
+            for (bx, by, bhw, bhh) in boxes:
+                ox = min(cx + hw, bx + bhw) - max(cx - hw, bx - bhw)
+                oy = min(cy + hh, by + bhh) - max(cy - hh, by - bhh)
+                if ox > 0 and oy > 0:
+                    score += 10 + ox * oy / 10
+            for (q0, q1) in obstacles:
+                if _seg_hits_box(q0, q1, cx, cy, hw + 0.5, hh + 0.5):
+                    score += 1
+            if best is None or score < best:
+                best, best_c = score, (cx, cy)
+        boxes.append((best_c[0], best_c[1], hw, hh))
+        layer["label"].append(rf"\node[font=\small, text={color}, inner sep=0.8pt, {_LBL_BG}] at "
+                              f"({_num(best_c[0] / 72.27 / s)},{_num(best_c[1] / 72.27 / s)}) "
+                              f"{{{inline_format(text)}}};")
+
+    # ---- structures ------------------------------------------------------
+    for it in dg.draws:
+        k = it["kind"]
+        o_ = it.get("opts", {})
+        col = o_.get("color", "black")
+        if fbd and k not in ("object", "axes"):
+            continue
+        if k == "ground":
+            p0, p1 = it["p0"], it["p1"]
+            t = _unit(p1[0] - p0[0], p1[1] - p0[1])
+            side = (t[1], -t[0])
+            if o_.get("flip"):
+                side = (-side[0], -side[1])
+            hatch(p0, p1, side, col)
+        elif k in ("wall", "ceiling"):
+            a0, a1 = it["range"]
+            if k == "wall":
+                p0, p1 = (it["at"], a0), (it["at"], a1)
+                side = (-1.0, 0.0) if scx >= it["at"] else (1.0, 0.0)
+            else:
+                p0, p1 = (a0, it["at"]), (a1, it["at"])
+                side = (0.0, 1.0) if scy <= it["at"] else (0.0, -1.0)
+            if o_.get("flip"):
+                side = (-side[0], -side[1])
+            hatch(p0, p1, side, col)
+        elif k == "table":
+            (x0, y), (x1, _) = it["p0"], it["p1"]
+            th = min(u(5), 0.25 * abs(y) if y > 0 else u(5))
+            layer["back"].append(rf"\filldraw[fill=black!12, draw={col}, line width=0.8pt] "
+                                 f"({_num(x0)},{_num(y - th)}) rectangle ({_num(x1)},{_num(y)});")
+            if y > 3 * th:
+                inset = min(0.12 * (x1 - x0), u(10))
+                layer["back"].append(rf"\draw[draw={col}, line width=1.6pt] ({_num(x0 + inset)},{_num(y - th)}) -- "
+                                     f"({_num(x0 + inset)},0) ({_num(x1 - inset)},{_num(y - th)}) -- ({_num(x1 - inset)},0);")
+            obstacles.append((P((x0, y)), P((x1, y))))
+        elif k == "incline":
+            A, B, C = it["tri"]
+            layer["back"].append(rf"\filldraw[fill=black!7, draw={col}, {stroke}] {xy(A)} -- {xy(B)} -- {xy(C)} -- cycle;")
+            obstacles += [(P(A), P(C)), (P(A), P(B)), (P(B), P(C))]
+            a = it["angle"]
+            start = 0.0 if not o_.get("flip") else 180.0 - a
+            r = min(u(16), 0.3 * math.dist(A, B))
+            sp = (A[0] + r * math.cos(math.radians(start)), A[1] + r * math.sin(math.radians(start)))
+            layer["back"].append(rf"\draw[draw={col}, line width=0.65pt] {xy(sp)} arc[start angle={_num(start)}, "
+                                 f"end angle={_num(start + a)}, radius={_num(r)}];")
+            txt = o_.get("label") or _fmt_deg(a)
+            bis = math.radians(start + a / 2)
+            hw, hh = _est_label_pt(txt)
+            need = u(max(hw, hh) + 1) / max(math.tan(math.radians(a / 2)), 0.05)
+            dd = max(r + u(3), min(need, u(40)))
+            lp = (A[0] + dd * math.cos(bis), A[1] + dd * math.sin(bis))
+            layer["label"].append(rf"\node[font=\small, anchor={_num(math.degrees(bis) + 180)}, inner sep=1pt] "
+                                  f"at {xy(lp)} {{{inline_format(txt)}}};")
+            boxes.append((*P(lp), hw, hh))
+        elif k == "path":
+            c, R = it["c"], it["R"]
+            layer["back"].append(rf"\draw[draw={o_.get('color', 'black!55')}, line width=0.7pt, dash pattern=on 4pt off 2.5pt] "
+                                 f"{xy(c)} circle[radius={_num(R)}];")
+            if it["named"]:
+                layer["back"].append(rf"\fill {xy(c)} circle[radius={_num(u(1.7))}];")
+                layer["label"].append(rf"\node[font=\small, anchor=north east, inner sep=1.4pt] at {xy(c)} "
+                                      f"{{{_dg_name_tex(it['name'])}}};")
+        elif k == "tank":
+            x0, y0, w, h, lv = it["x0"], it["y0"], it["w"], it["h"], it["level"]
+            layer["water"].append(rf"\fill[wsblue, fill opacity=0.22] ({_num(x0)},{_num(y0)}) rectangle "
+                                  f"({_num(x0 + w)},{_num(lv)});")
+            layer["water"].append(rf"\draw[draw=wsblue, line width=0.8pt] ({_num(x0)},{_num(lv)}) -- ({_num(x0 + w)},{_num(lv)});")
+            tx = x0 + 0.8 * w
+            layer["water"].append(rf"\draw[draw=wsblue, line width=0.6pt] ({_num(tx - u(3.5))},{_num(lv + u(5))}) -- "
+                                  f"({_num(tx + u(3.5))},{_num(lv + u(5))}) -- ({_num(tx)},{_num(lv)}) -- cycle;")
+            layer["back"].append(rf"\draw[draw={col}, line width=1.4pt, line join=round] ({_num(x0)},{_num(y0 + h)}) -- "
+                                 f"({_num(x0)},{_num(y0)}) -- ({_num(x0 + w)},{_num(y0)}) -- ({_num(x0 + w)},{_num(y0 + h)});")
+            obstacles += [(P((x0, y0)), P((x0, y0 + h))), (P((x0 + w, y0)), P((x0 + w, y0 + h)))]
+        elif k == "pipe":
+            (x, y), L, w1, w2, rise = it["at"], it["L"], it["w1"], it["w2"], it["rise"]
+            a1, a2 = x + 0.4 * L, x + 0.6 * L
+            top = [(x, y + w1 / 2), (a1, y + w1 / 2), (a2, y + rise + w2 / 2), (x + L, y + rise + w2 / 2)]
+            bot = [(x, y - w1 / 2), (a1, y - w1 / 2), (a2, y + rise - w2 / 2), (x + L, y + rise - w2 / 2)]
+            layer["fill"].append(rf"\fill[wsblue, fill opacity=0.18] " + " -- ".join(xy(p) for p in top + bot[::-1]) + " -- cycle;")
+            for line_ in (top, bot):
+                layer["back"].append(rf"\draw[draw={col}, line width=1.3pt, line join=round] " + " -- ".join(xy(p) for p in line_) + ";")
+                obstacles += [(P(a_), P(b_)) for a_, b_ in zip(line_, line_[1:])]
+            layer["back"].append(rf"\draw[draw={col}!55, line width=0.5pt, dash pattern=on 2pt off 2pt] "
+                                 f"{xy(top[0])} -- {xy(bot[0])} {xy(top[-1])} -- {xy(bot[-1])};")
+            labs = [t_.strip() for t_ in str(o_.get("labels", "")).split("|")] if isinstance(o_.get("labels"), str) else []
+            if it["flow"]:
+                v1, v2 = 1 / w1 ** 2, 1 / w2 ** 2
+                k_ = 0.3 * L / max(v1, v2)
+                for (cx_, cy_), v, ln in (((x + 0.2 * L, y), v1, 0), ((x + 0.8 * L, y + rise), v2, 1)):
+                    ln_ = v * k_
+                    a_, b_ = (cx_ - ln_ / 2, cy_), (cx_ + ln_ / 2, cy_)
+                    arrow(a_, b_, "wsnavy")
+                    if ln < len(labs) and labs[ln]:
+                        place_label(labs[ln], [(((a_[0] + b_[0]) / 2, cy_ + u(3)), (0.0, 1.0)),
+                                               (((a_[0] + b_[0]) / 2, cy_ - u(3)), (0.0, -1.0))], "wsnavy")
+            elif labs:
+                for (cx_, cy_), ln in (((x + 0.2 * L, y), 0), ((x + 0.8 * L, y + rise), 1)):
+                    if ln < len(labs) and labs[ln]:
+                        place_label(labs[ln], [((cx_, cy_), (0.0, 0.0))])
+        elif k == "pendulum":
+            (px, py), L, a = it["pivot"], it["L"], it["a"]
+            bob = objs[it["bob"]]
+            hw_ = u(13)
+            hatch((px - hw_, py), (px + hw_, py), (0.0, 1.0))
+            layer["rope"].append(rf"\draw[draw=black!55, line width=0.6pt, dash pattern=on 3pt off 2pt] "
+                                 f"{xy((px, py))} -- {xy((px, py - L))};")
+            d = _unit(bob["c"][0] - px, bob["c"][1] - py)
+            end = (bob["c"][0] - d[0] * bob["r"], bob["c"][1] - d[1] * bob["r"])
+            layer["rope"].append(rf"\draw[draw=black, line width=0.8pt] {xy((px, py))} -- {xy(end)};")
+            obstacles += [(P((px, py)), P(end)), (P((px, py)), P((px, py - L)))]
+            if o_.get("swing"):
+                layer["rope"].append(rf"\draw[draw=black!45, line width=0.6pt, dash pattern=on 0.9pt off 2.2pt] "
+                                     f"{xy((px + L * math.sin(math.radians(-abs(a))), py - L * math.cos(math.radians(a))))} "
+                                     f"arc[start angle={_num(270 - abs(a))}, end angle={_num(270 + abs(a))}, radius={_num(L)}];")
+            if abs(a) > 0.5:
+                r = min(u(18), 0.35 * L)
+                st = 270.0 if a > 0 else 270.0 + a
+                sp = (px + r * math.cos(math.radians(st)), py + r * math.sin(math.radians(st)))
+                layer["rope"].append(rf"\draw[draw=black, line width=0.65pt] {xy(sp)} arc[start angle={_num(st)}, "
+                                     f"end angle={_num(st + abs(a))}, radius={_num(r)}];")
+                txt = o_.get("label") or _fmt_deg(abs(a))
+                bis = math.radians(st + abs(a) / 2)
+                hw, hh = _est_label_pt(txt)
+                need = u(max(hw, hh) + 1) / max(math.tan(math.radians(abs(a) / 2)), 0.05)
+                dd = max(r + u(3), min(need, u(40)))
+                lp = (px + dd * math.cos(bis), py + dd * math.sin(bis))
+                layer["label"].append(rf"\node[font=\small, anchor={_num(math.degrees(bis) + 180)}, inner sep=1pt] "
+                                      f"at {xy(lp)} {{{inline_format(txt)}}};")
+                boxes.append((*P(lp), hw, hh))
+        elif k == "projectile":
+            x0, y0, vx, vy, g, T = it["x0"], it["y0"], it["vx"], it["vy"], it["g"], it["T"]
+            pos = lambda tv: (x0 + vx * tv, y0 + vy * tv - g * tv * tv / 2)  # noqa: E731
+            pts = [pos(T * j / 120) for j in range(121)]
+            layer["path"].append(rf"\draw[draw={o_.get('color', 'black')}, line width=0.9pt"
+                                 + (", dash pattern=on 4pt off 2.5pt" if o_.get("style") == "dashed" else "")
+                                 + "] " + " -- ".join(xy(p) for p in pts) + ";")
+            obstacles += [(P(a_), P(b_)) for a_, b_ in zip(pts[::10], pts[10::10])]
+            if it["steps"]:
+                for j in range(it["steps"] + 1):
+                    layer["path"].append(rf"\fill[black] {xy(pos(T * j / it['steps']))} circle[radius={_num(u(2.1))}];")
+            vs = proj_scale[id(it)]
+            vlabels = [t_.strip() for t_ in it["opts"]["vlabels"].split("|")] if isinstance(it["opts"].get("vlabels"), str) else []
+            for j, tv in enumerate(it["times"]):
+                p = pos(tv)
+                v = (vx, vy - g * tv)
+                tip = (p[0] + v[0] * vs, p[1] + v[1] * vs)
+                layer["path"].append(rf"\fill[black] {xy(p)} circle[radius={_num(u(2.1))}];")
+                if it["comps"]:
+                    for cv in ((v[0], 0.0), (0.0, v[1])):
+                        if math.hypot(*cv) * vs > u(4):
+                            arrow(p, (p[0] + cv[0] * vs, p[1] + cv[1] * vs), "wsgreen!80!black", "0.8pt", (5, 4),
+                                  ", dash pattern=on 3pt off 2pt")
+                arrow(p, tip, "wsgreen")
+                if j < len(vlabels) and vlabels[j]:
+                    d = _unit(*v)
+                    place_label(vlabels[j], [(tip, d), (tip, (-d[1], d[0])), (tip, (d[1], -d[0]))], "wsgreen!70!black")
+                if abs(tv) < 1e-12 and abs(it["a"]) > 0.5:
+                    r = u(18)
+                    st = 0.0 if it["a"] > 0 else it["a"]
+                    sp = (p[0] + r * math.cos(math.radians(st)), p[1] + r * math.sin(math.radians(st)))
+                    layer["path"].append(rf"\draw[draw=black!60, line width=0.5pt, dash pattern=on 2pt off 1.5pt] "
+                                         f"{xy(p)} -- {xy((p[0] + u(28), p[1]))};")
+                    layer["path"].append(rf"\draw[draw=black, line width=0.6pt] {xy(sp)} arc[start angle={_num(st)}, "
+                                         f"end angle={_num(st + abs(it['a']))}, radius={_num(r)}];")
+                    bis = math.radians(st + abs(it["a"]) / 2)
+                    lp = (p[0] + (r + u(4)) * math.cos(bis), p[1] + (r + u(4)) * math.sin(bis))
+                    txt = _fmt_deg(it["a"])
+                    layer["label"].append(rf"\node[font=\small, anchor={_num(math.degrees(bis) + 180)}, inner sep=1pt] "
+                                          f"at {xy(lp)} {{{inline_format(txt)}}};")
+                    boxes.append((*P(lp), *_est_label_pt(txt)))
+            unit = " m" if abs(g - 9.8) < 0.06 or abs(g - 10) < 1e-9 else (" ft" if abs(g - 32) < 0.3 else "")
+            R = vx * T
+            if o_.get("range"):
+                yd = it["yl"] - u(16)
+                txt = o_["range"] if isinstance(o_["range"], str) else f"$R = {_fmt_num(R)}${unit}"
+                layer["path"].append(rf"\draw[draw=black, line width=0.6pt, <->, >={{Stealth[length=4.5pt, width=3.6pt]}}] "
+                                     f"{xy((x0, yd))} -- {xy((x0 + R, yd))};")
+                layer["path"].append(rf"\draw[draw=black!60, line width=0.4pt] {xy((x0, it['yl']))} -- {xy((x0, yd - u(3)))} "
+                                     f"{xy((x0 + R, it['yl']))} -- {xy((x0 + R, yd - u(3)))};")
+                layer["label"].append(rf"\node[font=\small, fill=white, inner sep=1.2pt] at {xy((x0 + R / 2, yd))} "
+                                      f"{{{inline_format(txt)}}};")
+            if o_.get("height") and vy > 0:
+                ta = vy / g
+                xa, ya = pos(ta)
+                Hm = ya - it["yl"]
+                txt = o_["height"] if isinstance(o_["height"], str) else f"$H = {_fmt_num(Hm)}${unit}"
+                layer["path"].append(rf"\draw[draw=black, line width=0.6pt, dash pattern=on 3pt off 2pt] "
+                                     f"{xy((xa, it['yl']))} -- {xy((xa, ya))};")
+                lp = (xa + u(3), it["yl"] + Hm / 2)
+                layer["label"].append(rf"\node[font=\small, anchor=west, {_LBL_BG}, inner sep=1.2pt] at {xy(lp)} "
+                                      f"{{{inline_format(txt)}}};")
+                boxes.append((*P(lp), *_est_label_pt(txt)))
+        elif k == "axes":
+            o = objs[it["obj"]] if it["obj"] else None
+            c = o["c"] if o else (0.0, 0.0)
+            ex = (1.0, 0.0)
+            if it["tilt"]:
+                sname = o.get("surf") if o and o.get("surf") in surfs and surfs[o["surf"]]["kind"] == "incline" \
+                    else dg.last.get("incline")
+                if not sname:
+                    raise WorksheetError("[diagram] axes along incline: there is no incline")
+                ex = surfs[sname]["tan"]
+            ey = (-ex[1], ex[0])
+            L = it["L"] or (1.0 if not o else max(o.get("w", 0.6), o.get("h", 0.6), 2 * o.get("r", 0.3)) * 1.4)
+            labs = [t_.strip() for t_ in it["opts"]["labels"].split("|")] if isinstance(it["opts"].get("labels"), str) \
+                else ["$x$", "$y$"]
+            for e, lab in ((ex, labs[0] if labs else "$x$"), (ey, labs[1] if len(labs) > 1 else "$y$")):
+                a_, b_ = (c[0] - e[0] * L, c[1] - e[1] * L), (c[0] + e[0] * L, c[1] + e[1] * L)
+                layer["fill"].append(rf"\draw[draw=black!55, line width=0.6pt, dash pattern=on 3pt off 2pt, "
+                                     rf"-{{Stealth[length=5pt, width=4pt]}}] {xy(a_)} -- {xy(b_)};")
+                obstacles.append((P(a_), P(b_)))
+                layer["label"].append(rf"\node[font=\small, text=black!70, anchor={_num(math.degrees(math.atan2(e[1], e[0])) + 180)}, "
+                                      f"inner sep=1.5pt] at {xy(b_)} {{{inline_format(lab)}}};")
+                boxes.append((*P((b_[0] + e[0] * u(5), b_[1] + e[1] * u(5))), *_est_label_pt(lab)))
+
+    # ---- ropes, springs, pulleys, objects --------------------------------
+    if not fbd:
+        for pa, pb, ro in rope_segs:
+            layer["rope"].append(rf"\draw[draw={ro.get('color', 'black!80')}, line width=0.9pt] {xy(pa)} -- {xy(pb)};")
+            obstacles.append((P(pa), P(pb)))
+        for pname, tps in wraps.items():
+            pl = objs[pname]
+            if len(tps) >= 2:
+                c, r = pl["c"], pl["r"]
+                (t1, und), (t2, _) = tps[0], tps[1]
+                a1 = math.degrees(math.atan2(t1[1] - c[1], t1[0] - c[0])) % 360
+                a2 = math.degrees(math.atan2(t2[1] - c[1], t2[0] - c[0])) % 360
+                mid = 270.0 if und else 90.0
+                lo_, hi_ = sorted((a1, a2))
+                if lo_ <= mid <= hi_:
+                    st, en = lo_, hi_
+                else:
+                    st, en = hi_, lo_ + 360
+                sp = (c[0] + r * math.cos(math.radians(st)), c[1] + r * math.sin(math.radians(st)))
+                layer["wrap"].append(rf"\draw[draw=black!80, line width=0.9pt] {xy(sp)} arc[start angle={_num(st)}, "
+                                     f"end angle={_num(en)}, radius={_num(r)}];")
+        for pa, pb, sp in spring_segs:
+            L = math.dist(pa, pb)
+            t = _unit(pb[0] - pa[0], pb[1] - pa[1])
+            n = (-t[1], t[0])
+            o_ = sp["opts"]
+            amp, lead = u(4.5), 0.14
+            if o_.get("compressed"):
+                amp, lead = u(5.5), 0.06
+            elif o_.get("stretched"):
+                amp, lead = u(3.4), 0.1
+            lead = min(lead * L, max(u(4), lead * L))
+            coil = L - 2 * lead
+            N = sp["coils"]
+            pts = [pa, (pa[0] + t[0] * lead, pa[1] + t[1] * lead)]
+            for j in range(N):
+                for frac, sg in ((0.25, 1), (0.75, -1)):
+                    d = lead + coil * (j + frac) / N
+                    pts.append((pa[0] + t[0] * d + n[0] * amp * sg, pa[1] + t[1] * d + n[1] * amp * sg))
+            pts += [(pb[0] - t[0] * lead, pb[1] - t[1] * lead), pb]
+            layer["rope"].append(rf"\draw[draw={o_.get('color', 'black')}, line width=0.8pt, line join=round] "
+                                 + " -- ".join(xy(p) for p in pts) + ";")
+            obstacles.append((P(pa), P(pb)))
+            if o_.get("label"):
+                mid = ((pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2)
+                nn = n if n[1] > 1e-9 or (abs(n[1]) <= 1e-9 and n[0] < 0) else (-n[0], -n[1])
+                place_label(o_["label"], [((mid[0] + nn[0] * amp, mid[1] + nn[1] * amp), nn),
+                                          ((mid[0] - nn[0] * amp, mid[1] - nn[1] * amp), (-nn[0], -nn[1]))])
+    for it in dg.draws:
+        if it["kind"] != "object":
+            continue
+        o = objs[it["name"]]
+        t = o["type"]
+        o_ = o["opts"]
+        col = o_.get("color", "black")
+        if fbd and t in ("block", "cart", "ball", "dot"):
+            layer["obj"].append(rf"\fill[black] {xy(o['c'])} circle[radius={_num(u(2.6))}];")
+            if o["label"] or not o["name"].startswith("#"):
+                txt = o["label"] or _dg_name_tex(o["name"])
+                if not o_.get("nolabel"):
+                    late_labels.append((txt, [(o["c"], (-0.7071, -0.7071)), (o["c"], (0.7071, -0.7071)),
+                                              (o["c"], (-0.7071, 0.7071)), (o["c"], (0.7071, 0.7071)),
+                                              (o["c"], (-1.0, 0.0)), (o["c"], (1.0, 0.0))], "black"))
+            continue
+        if fbd:
+            continue
+        fill = "wsnavy!13" if not o_.get("color") else f"{col}!15"
+        if t in ("block", "cart"):
+            cs = _rect_corners(o)
+            layer["obj"].append(rf"\filldraw[fill={fill}, draw={col}, {stroke}] " + " -- ".join(xy(p) for p in cs) + " -- cycle;")
+            obstacles += [(P(a_), P(b_)) for a_, b_ in zip(cs, cs[1:] + cs[:1])]
+            if t == "cart" and not o_.get("nowheels"):
+                ex, ey = _obj_frame(o)
+                for sx in (-0.3, 0.3):
+                    wc = (o["c"][0] + ex[0] * sx * o["w"] - ey[0] * (o["h"] / 2 + o["wr"]),
+                          o["c"][1] + ex[1] * sx * o["w"] - ey[1] * (o["h"] / 2 + o["wr"]))
+                    layer["obj"].append(rf"\filldraw[fill=white, draw={col}, line width=0.8pt] {xy(wc)} "
+                                        f"circle[radius={_num(o['wr'])}];")
+            if not o_.get("nolabel") and (o["label"] or not o["name"].startswith("#")):
+                block_labels.append((o, o["label"] or _dg_name_tex(o["name"])))
+        elif t == "ball":
+            layer["obj"].append(rf"\filldraw[fill={fill if o_.get('color') else 'wsnavy!22'}, draw={col}, {stroke}] "
+                                f"{xy(o['c'])} circle[radius={_num(o['r'])}];")
+            if not o_.get("nolabel") and (o["label"] or not o["name"].startswith("#")):
+                txt = o["label"] or _dg_name_tex(o["name"])
+                hw, hh = _est_label_pt(txt)
+                centred = any(f["obj"] == o["name"] and not (f["opts"].get("from_edge") or f["opts"].get("push")
+                                                             or f["opts"].get("from_surface")) for f in dg.forces)
+                if centred and o["r"] * s * 72.27 >= 2.2 * max(hw, hh):
+                    block_labels.append((o, txt))  # inside, but off the arrows
+                elif o["r"] * s * 72.27 > max(hw, hh) + 1.5 and not centred:
+                    layer["label"].append(rf"\node[font=\small] at {xy(o['c'])} {{{inline_format(txt)}}};")
+                    boxes.append((*P(o["c"]), hw, hh))
+                else:  # a small ball (or one with arrows from its centre): name outside it
+                    cands = [((o["c"][0] + dx * o["r"], o["c"][1] + dy * o["r"]), (dx, dy))
+                             for dx, dy in ((0.7071, 0.7071), (-0.7071, 0.7071), (0.7071, -0.7071),
+                                            (-0.7071, -0.7071), (1.0, 0.0), (-1.0, 0.0))]
+                    late_labels.append((txt, cands, "black"))
+        elif t == "dot":
+            layer["obj"].append(rf"\fill[{col}] {xy(o['c'])} circle[radius={_num(u(2.4))}];")
+            if not o_.get("nolabel") and (o["label"] or not o["name"].startswith("#")):
+                txt = o["label"] or _dg_name_tex(o["name"])
+                place_label(txt, [(o["c"], (-0.7071, 0.7071)), (o["c"], (0.7071, 0.7071)),
+                                  (o["c"], (-0.7071, -0.7071))])
+        elif t == "pulley":
+            c, r = o["c"], o["r"]
+            if o.get("mount"):
+                layer["fill"].append(rf"\draw[draw=black, line width=1.4pt, line cap=round] {xy(c)} -- {xy(o['mount'])};")
+            else:
+                ce = next((sf for sf in surfs.values() if sf["kind"] == "ceiling" and sf["at"] > c[1]), None)
+                if ce:
+                    layer["fill"].append(rf"\draw[draw=black, line width=1.4pt] {xy(c)} -- {xy((c[0], ce['at']))};")
+            layer["obj"].append(rf"\filldraw[fill=black!10, draw={col}, line width=0.9pt] {xy(c)} circle[radius={_num(r)}];")
+            layer["obj"].append(rf"\filldraw[fill=white, draw={col}, line width=0.6pt] {xy(c)} circle[radius={_num(min(u(2.2), 0.25 * r))}];")
+            if o["label"]:
+                place_label(o["label"], [((c[0] + r * 0.7071, c[1] + r * 0.7071), (0.7071, 0.7071)),
+                                         ((c[0] - r * 0.7071, c[1] + r * 0.7071), (-0.7071, 0.7071))])
+        elif t == "bar":
+            th = o["thick"] if o["thick"] else u(6)
+            p0, p1, uu = o["p0"], o["p1"], o["u"]
+            nn = (-uu[1], uu[0])
+            cs = [(p0[0] - nn[0] * th / 2, p0[1] - nn[1] * th / 2), (p1[0] - nn[0] * th / 2, p1[1] - nn[1] * th / 2),
+                  (p1[0] + nn[0] * th / 2, p1[1] + nn[1] * th / 2), (p0[0] + nn[0] * th / 2, p0[1] + nn[1] * th / 2)]
+            layer["obj"].append(rf"\filldraw[fill=wsgold!35, draw={col}, line width=0.8pt] " + " -- ".join(xy(p) for p in cs) + " -- cycle;")
+            obstacles += [(P(cs[0]), P(cs[1])), (P(cs[2]), P(cs[3]))]
+            o["th"] = th
+            if o["pivot"] is not None:
+                q = (p0[0] + uu[0] * o["pivot"], p0[1] + uu[1] * o["pivot"])
+                bot = q[1] - th / 2 * abs(nn[1]) - th / 2 * abs(uu[1]) * 0
+                apex = (q[0], q[1] - th / 2 / max(abs(nn[1]), 0.3))
+                hgt, half = u(14), u(8)
+                tri = [apex, (apex[0] - half, apex[1] - hgt), (apex[0] + half, apex[1] - hgt)]
+                layer["obj"].append(rf"\filldraw[fill=black!25, draw=black, line width=0.8pt, line join=round] "
+                                    + " -- ".join(xy(p) for p in tri) + " -- cycle;")
+                hatch((apex[0] - 1.6 * half, apex[1] - hgt), (apex[0] + 1.6 * half, apex[1] - hgt), (0.0, -1.0))
+                o["pivot_pt"] = q
+            if o["label"]:
+                place_label(o["label"], [(((p0[0] + p1[0]) / 2 + nn[0] * th, (p0[1] + p1[1]) / 2 + nn[1] * th), nn)])
+    # fluid drawn over objects in a tank (they look submerged)
+    # ---- figure items at the diagram's scale -----------------------------
+    if dg.fig.items or [n for n in dg.fig.shown if n not in dg.fig.hidden]:
+        layer["fig"] += _figure_body(dg.fig, s, (X0, Y0, X1, Y1))
+
+    # ---- forces ------------------------------------------------------------
+    pending = []
+    for f in dg.forces:
+        o = objs[f["obj"]]
+        o_ = f["opts"]
+        col = f["color"]
+        d = f["dir"]
+        if d[0] == "rope":
+            rp = d[1]
+            pa, pb = rp["pts"]
+            mine, other = (pa, pb) if rp["a"] == o["name"] else (pb, pa)
+            d = _unit(other[0] - mine[0], other[1] - mine[1])
+        L = f["L"]
+        if o["type"] == "bar":
+            th = o.get("th", u(6))
+            app = f["app"]
+            nn = (-o["u"][1], o["u"][0])
+            side = 1 if d[0] * nn[0] + d[1] * nn[1] >= 0 else -1
+            surf_off = th / 2
+            if o_.get("push"):
+                tip = (app[0] - nn[0] * side * surf_off, app[1] - nn[1] * side * surf_off)
+                tail = (tip[0] - d[0] * L, tip[1] - d[1] * L)
+            else:
+                tail = (app[0] + nn[0] * side * surf_off, app[1] + nn[1] * side * surf_off)
+                tip = (tail[0] + d[0] * L, tail[1] + d[1] * L)
+        else:
+            if fbd:
+                tail = o["c"]
+                if o_.get("push"):
+                    tip = _obj_boundary(o, (-d[0], -d[1]), u)
+                    tail = (tip[0] - d[0] * L, tip[1] - d[1] * L)
+            elif o_.get("push"):
+                tip = _obj_boundary(o, (-d[0], -d[1]), u)
+                tail = (tip[0] - d[0] * L, tip[1] - d[1] * L)
+            elif o_.get("from_surface"):
+                tail = _obj_contact(o)
+            elif o_.get("from_edge"):
+                tail = _obj_boundary(o, d, u)
+            else:
+                tail = o["c"]
+            if not o_.get("push"):
+                tip = (tail[0] + d[0] * L, tail[1] + d[1] * L)
+        width = {"thick": "1.6pt", "thin": "0.8pt"}.get(o_.get("weight"), "1.2pt")
+        dash = {"dashed": ", dash pattern=on 4pt off 2.5pt", "dotted": ", dash pattern=on 0.9pt off 2.2pt"}.get(o_.get("style"), "")
+        arrow(tail, tip, col, width, extra=dash)
+        if f["label"]:
+            nrm = (-d[1], d[0])
+            q3 = (tail[0] + 0.72 * (tip[0] - tail[0]), tail[1] + 0.72 * (tip[1] - tail[1]))
+            mid = ((tail[0] + tip[0]) / 2, (tail[1] + tip[1]) / 2)
+            far = (tip[0] + d[0] * u(7), tip[1] + d[1] * u(7))
+            if o_.get("push"):  # the arrow points at the object: label by the tail, outside it
+                q1 = (tail[0] + 0.28 * (tip[0] - tail[0]), tail[1] + 0.28 * (tip[1] - tail[1]))
+                cands = [(tail, (-d[0], -d[1])), (q1, nrm), (q1, (-nrm[0], -nrm[1])), (mid, nrm),
+                         (mid, (-nrm[0], -nrm[1]))]
+            else:
+                cands = [(tip, d), (tip, nrm), (tip, (-nrm[0], -nrm[1])), (q3, nrm), (q3, (-nrm[0], -nrm[1])),
+                         (mid, nrm), (mid, (-nrm[0], -nrm[1])), (far, d)]
+            pending.append((f["label"], cands, col))
+        if o_.get("components"):
+            cm = o_["components"]
+            mode_xy = isinstance(cm, str) and cm.strip().lower() in ("xy", "x y", "axes", "x/y")
+            clabels = [] if not isinstance(cm, str) or mode_xy else [c_.strip() for c_ in cm.split("|")]
+            sname = o.get("surf") if o.get("surf") in surfs and surfs[o["surf"]]["kind"] == "incline" else None
+            if sname and not mode_xy:
+                e1 = surfs[sname]["tan"]
+            else:
+                e1 = (1.0, 0.0)
+            e2 = (-e1[1], e1[0])
+            F = (d[0] * L, d[1] * L)
+            comps = []
+            for e in (e1, e2):
+                k_ = F[0] * e[0] + F[1] * e[1]
+                comps.append((e[0] * k_, e[1] * k_))
+            ctips = []
+            for j, cv in enumerate(comps):
+                if math.hypot(*cv) < u(3):
+                    ctips.append(None)
+                    continue
+                ct = (tail[0] + cv[0], tail[1] + cv[1])
+                arrow(tail, ct, col, "0.8pt", (5, 4), ", dash pattern=on 3pt off 2pt")
+                layer["force"].append(rf"\draw[draw={col}!60, line width=0.4pt, dash pattern=on 0.9pt off 1.6pt] "
+                                      f"{xy(ct)} -- {xy(tip)};")
+                ctips.append(ct)
+                if j < len(clabels) and clabels[j]:
+                    dd = _unit(*cv)
+                    pending.append((clabels[j], [(ct, dd), (ct, (-dd[1], dd[0])), (ct, (dd[1], -dd[0]))], col))
+            if o_.get("angle"):
+                # the angle between the force and its nearer component
+                best = None
+                for cv in comps:
+                    if math.hypot(*cv) < u(3):
+                        continue
+                    a_ = abs((math.degrees(math.atan2(cv[1], cv[0]) - math.atan2(d[1], d[0])) + 180) % 360 - 180)
+                    if best is None or a_ < best[0]:
+                        best = (a_, cv)
+                if best and best[0] > 0.5:
+                    a_f = math.degrees(math.atan2(d[1], d[0]))
+                    a_c = math.degrees(math.atan2(best[1][1], best[1][0]))
+                    st = a_f if (a_c - a_f) % 360 < 180 else a_c
+                    r = min(u(17), 0.45 * L)
+                    sp = (tail[0] + r * math.cos(math.radians(st)), tail[1] + r * math.sin(math.radians(st)))
+                    layer["force"].append(rf"\draw[draw={col}, line width=0.6pt] {xy(sp)} arc[start angle={_num(st)}, "
+                                          f"end angle={_num(st + best[0])}, radius={_num(r)}];")
+                    txt = o_["angle"] if isinstance(o_["angle"], str) else _fmt_deg(best[0])
+                    bis = math.radians(st + best[0] / 2)
+                    hw, hh = _est_label_pt(txt)
+                    need = u(max(hw, hh) + 1) / max(math.tan(math.radians(best[0] / 2)), 0.05)
+                    dd = max(r + u(3), min(need, u(36)))
+                    lp = (tail[0] + dd * math.cos(bis), tail[1] + dd * math.sin(bis))
+                    layer["label"].append(rf"\node[font=\small, text={col}, anchor={_num(math.degrees(bis) + 180)}, "
+                                          f"inner sep=1pt] at {xy(lp)} {{{inline_format(txt)}}};")
+                    boxes.append((*P(lp), hw, hh))
+        if o_.get("lever"):
+            if o["type"] != "bar" or o.get("pivot_pt") is None:
+                raise WorksheetError("[diagram] 'lever arm' needs a force on a bar with a pivot")
+            Q, A = o["pivot_pt"], f["app"]
+            Fp = (A[0] + d[0] * ((Q[0] - A[0]) * d[0] + (Q[1] - A[1]) * d[1]),
+                  A[1] + d[1] * ((Q[0] - A[0]) * d[0] + (Q[1] - A[1]) * d[1]))
+            arm = math.dist(Q, Fp)
+            txt = o_["lever"] if isinstance(o_["lever"], str) else _fmt_len(arm)
+            uu = o["u"]
+            nn = (-uu[1], uu[0])
+            if arm > 1e-9 and abs(d[0] * uu[0] + d[1] * uu[1]) < 1e-6:
+                side = -1 if d[0] * nn[0] + d[1] * nn[1] > 0 else 1
+                off = o.get("th", u(6)) / 2 + u(10)
+                a_ = (Q[0] + nn[0] * side * off, Q[1] + nn[1] * side * off)
+                b_ = (Fp[0] + nn[0] * side * off, Fp[1] + nn[1] * side * off)
+                layer["force"].append(rf"\draw[draw=black, line width=0.55pt, <->, >={{Stealth[length=4.5pt, width=3.6pt]}}] "
+                                      f"{xy(a_)} -- {xy(b_)};")
+                for e_ in (Q, Fp):
+                    layer["force"].append(rf"\draw[draw=black!55, line width=0.4pt] "
+                                          f"{xy((e_[0] + nn[0] * side * (off - u(4)), e_[1] + nn[1] * side * (off - u(4))))} -- "
+                                          f"{xy((e_[0] + nn[0] * side * (off + u(3)), e_[1] + nn[1] * side * (off + u(3))))};")
+                mid = ((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2)
+                pending.append((txt, [(mid, (nn[0] * side, nn[1] * side))], "black"))
+            elif arm > 1e-9:
+                ahead = (Fp[0] - A[0]) * d[0] + (Fp[1] - A[1]) * d[1] > 0
+                far = (Fp[0] + d[0] * u(10) * (1 if ahead else -1), Fp[1] + d[1] * u(10) * (1 if ahead else -1))
+                layer["force"].append(rf"\draw[draw={col}!70, line width=0.5pt, dash pattern=on 3pt off 2pt] {xy(A)} -- {xy(far)};")
+                layer["force"].append(rf"\draw[draw=black, line width=0.6pt] {xy(Q)} -- {xy(Fp)};")
+                obstacles += [(P(A), P(far)), (P(Q), P(Fp))]
+                e1 = _unit(Q[0] - Fp[0], Q[1] - Fp[1])
+                e2 = _unit(A[0] - Fp[0], A[1] - Fp[1]) if math.dist(A, Fp) > 1e-9 else (-d[0], -d[1])
+                sq = u(5)
+                layer["force"].append(rf"\draw[draw=black, line width=0.5pt] {xy((Fp[0] + e1[0] * sq, Fp[1] + e1[1] * sq))} -- "
+                                      f"{xy((Fp[0] + (e1[0] + e2[0]) * sq, Fp[1] + (e1[1] + e2[1]) * sq))} -- "
+                                      f"{xy((Fp[0] + e2[0] * sq, Fp[1] + e2[1] * sq))};")
+                mid = ((Q[0] + Fp[0]) / 2, (Q[1] + Fp[1]) / 2)
+                nq = (-e1[1], e1[0])
+                pending.append((txt, [(mid, nq), (mid, (-nq[0], -nq[1]))], "black"))
+    for o, txt in block_labels:  # inside the block, in the spot farthest from any arrow
+        ex, ey = _obj_frame(o)
+        cx, cy = o["c"]
+        spots = [(0, 0), (-0.25, 0.22), (0.25, 0.22), (-0.25, -0.22), (0.25, -0.22)]
+        hw, hh = _est_label_pt(txt)
+
+        def clearance(pt):
+            px, py = P(pt)
+            best_ = 1e9
+            for (q0, q1) in arrow_segs:
+                for j in range(21):
+                    qx = q0[0] + (q1[0] - q0[0]) * j / 20
+                    qy = q0[1] + (q1[1] - q0[1]) * j / 20
+                    best_ = min(best_, max(abs(qx - px) - hw, abs(qy - py) - hh))
+            return best_
+        ow, oh = (o["w"], o["h"]) if o["type"] in ("block", "cart") else (1.6 * o["r"], 1.6 * o["r"])
+        pts = [(cx + ex[0] * a * ow + ey[0] * b * oh, cy + ex[1] * a * ow + ey[1] * b * oh)
+               for a, b in spots]
+        cl = [clearance(pt) for pt in pts]
+        pick = 0 if cl[0] > 1.5 else max(range(len(pts)), key=lambda k: cl[k])
+        layer["label"].append(rf"\node[font=\small, inner sep=0.5pt] at {xy(pts[pick])} {{{inline_format(txt)}}};")
+        boxes.append((*P(pts[pick]), hw, hh))
+    for text, cands, col in pending + late_labels:
+        place_label(text, cands, col)
+
+    body = (layer["back"] + layer["fill"] + layer["rope"] + layer["obj"] + layer["wrap"] + layer["water"] + layer["path"]
+            + layer["fig"] + layer["force"] + layer["label"])
+    if dg.title:
         body.append(rf"\node[anchor=south, font=\small\bfseries, text=wsnavy, inner sep=0pt] "
-                    rf"at ([yshift=7pt]current bounding box.north) {{{inline_format(fig.title)}}};")
-    return (
-        f"\\begin{{tikzpicture}}[x={s:.4f}in, y={s:.4f}in, baseline=(current bounding box.north)]\n"
-        + "\n".join(body)
-        + "\n\\end{tikzpicture}"
-    )
+                    rf"at ([yshift=7pt]current bounding box.north) {{{inline_format(dg.title)}}};")
+    return (f"\\begin{{tikzpicture}}[x={s:.4f}in, y={s:.4f}in, baseline=(current bounding box.north)]\n"
+            + "\n".join(body) + "\n\\end{tikzpicture}")
+
+
+# ---------------------------------------------------------------------
+# 3-D solids: [solid] ... [/solid]
+#
+# One solid per block, built from its real dimensions in a frame with x to
+# the right, y going back (depth) and z up, then drawn in a parallel
+# projection: `oblique` (cabinet: depth at 40 degrees, half length),
+# `isometric`, or an orthographic `azimuth, elevation`. Polyhedra get exact
+# hidden-edge detection (a face is visible when its outward normal faces the
+# viewer; an edge is hidden only when both of its faces are). Round solids
+# use their analytic silhouette (where the surface normal is perpendicular to
+# the viewing direction), so the visible and hidden halves of every rim are
+# exact. `net` draws the flattened net instead.
+# ---------------------------------------------------------------------
+
+SOLID_OPEN_RE = re.compile(r"^\s*\[solid\]\s*$", re.IGNORECASE)
+SOLID_CLOSE_RE = re.compile(r"^\s*\[/solid\]\s*$", re.IGNORECASE)
+
+_SOLID_SIZE_IN = {"small": 1.6, "medium": 2.2, "large": 3.2}
+_SOLID_SETTING_RE = re.compile(r"^(size|title|view|labels)\s*:\s*(.*)$", re.IGNORECASE)
+_SOLID_KIND_RE = re.compile(
+    r"^(rectangular\s+prism|cuboid|box|cube|prism|pyramid|cylinder|cone|sphere|hemisphere|frustum)\b\s*(.*)$",
+    re.IGNORECASE)
+_SOLID_SYNTAX = {
+    "box": "box length 4 width 3 height 2",
+    "cube": "cube side 3",
+    "prism": "prism base triangle 3 4 5 height 6  |  prism base regular 6 side 2 height 5  |  "
+             "prism base square 3 height 5  |  prism base rectangle 4 3 height 5",
+    "pyramid": "pyramid base square 4 height 5  |  base rectangle 4 3  |  base regular 6 side 2  |  base triangle 3 4 5",
+    "cylinder": "cylinder radius 2 height 5",
+    "cone": "cone radius 2 height 4",
+    "sphere": "sphere radius 3",
+    "hemisphere": "hemisphere radius 3",
+    "frustum": "frustum radius 3 top 1.5 height 4",
+    "label": "label height $h$ | label radius 2 cm | label slant $\\ell$ | label edge AB 5 | label length 4 | "
+             "label width 3 | label side 3 | label diameter 6 | label top 1.5",
+}
+_SOLID_COLORS = {"top": "wsnavy!7", "side": "wsnavy!15", "front": "wsnavy!11"}
+
+
+def _vsub(a, b):
+    return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
+
+
+def _vdot(a, b):
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
+def _vcross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def _vnorm(a):
+    L = math.sqrt(_vdot(a, a))
+    return (a[0] / L, a[1] / L, a[2] / L) if L > 1e-15 else (0.0, 0.0, 0.0)
+
+
+def _view_proj(view):
+    """view -> (project(p3) -> (x, y), unit vector toward the viewer).
+    ('oblique',) | ('ortho', az, el); az/el in degrees (pgfplots convention:
+    az 0, el 0 looks at the x-z plane from the front, x to the right)."""
+    if view[0] == "oblique":
+        a, k = math.radians(40), 0.5
+        v = _vnorm((k * math.cos(a), -1.0, k * math.sin(a)))
+        return (lambda p: (p[0] + k * p[1] * math.cos(a), p[2] + k * p[1] * math.sin(a))), v
+    az, el = math.radians(view[1]), math.radians(view[2])
+    r = (math.cos(az), math.sin(az), 0.0)
+    up = (-math.sin(az) * math.sin(el), math.cos(az) * math.sin(el), math.cos(el))
+    v = (math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el))
+    return (lambda p: (_vdot(p, r), _vdot(p, up))), v
+
+
+def _parse_view(val: str):
+    low = val.strip().lower()
+    if low in ("oblique", "cabinet"):
+        return ("oblique",)
+    if low in ("isometric", "iso"):
+        return ("ortho", 45.0, math.degrees(math.asin(1 / math.sqrt(3))))
+    if low in ("front", "auto"):
+        return ("ortho", 0.0, 20.0) if low == "front" else None
+    m = re.match(r"^\s*(-?[\d.]+)\s*[, ]\s*(-?[\d.]+)\s*$", low)
+    if not m:
+        raise WorksheetError("view: oblique | isometric | front | 30, 20 (azimuth, elevation in degrees)")
+    el = float(m.group(2))
+    if not -90 <= el <= 90:
+        raise WorksheetError("view: the elevation must be between -90 and 90")
+    return ("ortho", float(m.group(1)), el)
+
+
+def _base_polygon(rest):
+    """'base triangle 3 4 5' / 'base regular 6 side 2' / 'base square 4' / 'base rectangle 4 3'
+    -> (2-D points counterclockwise, first edge along +x; rest of the line)."""
+    m = re.search(rf"\bbase\s+(triangle|regular|square|rectangle|rectangular|hexagon|pentagon|octagon)\b\s*(.*)$",
+                  rest, re.IGNORECASE)
+    if not m:
+        raise WorksheetError("give the base: base square 4 | base rectangle 4 3 | base triangle 3 4 5 | "
+                             "base regular 6 side 2")
+    kind, tail = m.group(1).lower(), m.group(2)
+    nums = re.findall(rf"(?<![A-Za-z]){_NUMTOK}", tail)
+    hm = re.search(rf"\bheight\s*[:=]?\s*({_NUMTOK})", tail)
+    if hm:
+        tail_wo_h = tail[:hm.start()] + tail[hm.end():]
+    else:
+        tail_wo_h = tail
+    vals = [const_value(x) for x in re.findall(rf"(?<![A-Za-z])(-?[\d.]+(?:/[\d.]+)?|pi)", tail_wo_h)]
+    if kind == "triangle":
+        if len(vals) < 3:
+            raise WorksheetError("base triangle a b c  (its three sides, e.g. base triangle 3 4 5)")
+        pts = _solve_triangle(["A", "B", "C"], f"sides {vals[0]} {vals[1]} {vals[2]}")
+    elif kind == "square":
+        if not vals:
+            raise WorksheetError("base square 4  (its side)")
+        a = vals[0]
+        pts = [(0, 0), (a, 0), (a, a), (0, a)]
+    elif kind in ("rectangle", "rectangular"):
+        if len(vals) < 2:
+            raise WorksheetError("base rectangle 4 3  (length, then width)")
+        pts = [(0, 0), (vals[0], 0), (vals[0], vals[1]), (0, vals[1])]
+    else:
+        n = {"hexagon": 6, "pentagon": 5, "octagon": 8}.get(kind)
+        sm = re.search(rf"\bside\s*[:=]?\s*({_NUMTOK})", tail_wo_h)
+        if n is None:
+            nm = re.match(r"^\s*(\d+)", tail_wo_h)
+            if not nm:
+                raise WorksheetError("base regular 6 side 2  (number of sides, then the side length)")
+            n = int(nm.group(1))
+        if not 3 <= n <= 12 or not sm:
+            raise WorksheetError("base regular 6 side 2  (3 to 12 sides, and the side length)")
+        pts = _shape_local("regular", list("ABCDEFGHIJKL"[:n]), f"side {sm.group(1)}")
+    if any(v <= 0 for v in vals[:3]):
+        raise WorksheetError("base sizes must be positive")
+    return [(float(x), float(y)) for x, y in pts], tail
+
+
+def _solid_model(kind, rest):
+    """Geometry of one solid."""
+    kind = {"cuboid": "box", "rectangular prism": "box"}.get(kind, kind)
+    kw = lambda *keys: _kw(rest, *keys)  # noqa: E731
+    if kind in ("box", "cube"):
+        if kind == "cube":
+            a = kw("side", "edge", "length")
+            if a is None:
+                raise WorksheetError("give the side length")
+            L = W = H = a
+        else:
+            L, W, H = kw("length", "l"), kw("width", "w"), kw("height", "h")
+            if None in (L, W, H):
+                raise WorksheetError("give all three: length, width and height")
+        base = [(0, 0), (L, 0), (L, W), (0, W)]
+        m = _prism_model(base, H)
+        m.update(kind=kind, L=L, Wd=W, H=H)
+        return m
+    if kind == "prism":
+        base, tail = _base_polygon(rest)
+        h = _kw(tail, "height", "h")
+        if h is None:
+            raise WorksheetError("give the prism's height: ... height 6")
+        m = _prism_model(base, h)
+        m.update(kind="prism", H=h)
+        return m
+    if kind == "pyramid":
+        base, tail = _base_polygon(rest)
+        h = _kw(tail, "height", "h")
+        if h is None:
+            raise WorksheetError("give the pyramid's height: ... height 5")
+        cx = sum(p[0] for p in base) / len(base)
+        cy = sum(p[1] for p in base) / len(base)
+        verts = [(x, y, 0.0) for x, y in base] + [(cx, cy, h)]
+        n = len(base)
+        faces = [list(range(n))[::-1]] + [[i, (i + 1) % n, n] for i in range(n)]
+        return {"type": "poly", "kind": "pyramid", "verts": verts, "faces": faces, "n": n, "H": h,
+                "base": list(range(n)), "apex": n, "bc": (cx, cy, 0.0), "base2d": base}
+    r = kw("radius", "r")
+    d = kw("diameter", "d")
+    if r is None and d is not None:
+        r = d / 2
+    if r is None or r <= 0:
+        raise WorksheetError("give a positive radius (or diameter)")
+    if kind in ("sphere", "hemisphere"):
+        return {"type": "round", "kind": kind, "r": r, "r2": r, "H": r}
+    h = kw("height", "h")
+    if h is None or h <= 0:
+        raise WorksheetError("give a positive height")
+    if kind == "frustum":
+        r2 = kw("top", "top radius", "r2")
+        if r2 is None or r2 < 0:
+            raise WorksheetError("give the top radius: top 1.5")
+        return {"type": "round", "kind": "frustum", "r": r, "r2": r2, "H": h}
+    return {"type": "round", "kind": kind, "r": r, "r2": r if kind == "cylinder" else 0.0, "H": h}
+
+
+def _prism_model(base, h):
+    n = len(base)
+    verts = [(x, y, 0.0) for x, y in base] + [(x, y, float(h)) for x, y in base]
+    faces = [list(range(n))[::-1], list(range(n, 2 * n))]
+    faces += [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)]
+    cx = sum(p[0] for p in base) / n
+    cy = sum(p[1] for p in base) / n
+    return {"type": "poly", "verts": verts, "faces": faces, "n": n, "base": list(range(n)),
+            "top": list(range(n, 2 * n)), "bc": (cx, cy, 0.0), "base2d": base}
+
+
+def _vertex_names(m):
+    n = len(m["verts"])
+    if n > 26:
+        raise WorksheetError("too many vertices to name")
+    return [chr(ord("A") + i) for i in range(n)]
+
+
+def parse_solid(lines):
+    sd = {"size": _SOLID_SIZE_IN["medium"], "title": None, "view": None, "labels": False,
+          "model": None, "notes": [], "net": False, "src": None}
+    for raw in lines:
+        line = raw.strip()
+        if not line:
+            continue
+        try:
+            sm = _SOLID_SETTING_RE.match(line)
+            if sm:
+                key, val = sm.group(1).lower(), sm.group(2).strip()
+                if key == "size":
+                    low = val.lower()
+                    if low in _SOLID_SIZE_IN:
+                        sd["size"] = _SOLID_SIZE_IN[low]
+                    else:
+                        mm = re.match(r"^([\d.]+)\s*(in|cm)?$", low)
+                        if not mm:
+                            raise WorksheetError("size: use small, medium, large, or e.g. 3in")
+                        sd["size"] = float(mm.group(1)) / (2.54 if mm.group(2) == "cm" else 1)
+                elif key == "title":
+                    sd["title"] = val
+                elif key == "view":
+                    sd["view"] = _parse_view(val)
+                else:
+                    sd["labels"] = _on_off(val, "labels")
+                continue
+            body, opts = _split_opts(_merge_brackets(line), figure=True)
+            km = _SOLID_KIND_RE.match(body)
+            if km:
+                if sd["model"] is not None:
+                    raise WorksheetError("one solid per [solid] block — put the next one in its own block "
+                                         "(blocks separated by a blank line sit side by side)")
+                kind = re.sub(r"\s+", " ", km.group(1).lower())
+                sd["model"] = _solid_model(kind, km.group(2))
+                sd["model"]["opts"] = opts
+                continue
+            low = body.lower().strip()
+            if low == "net" or low == "show net" or low == "draw net":
+                sd["net"] = True
+                continue
+            lm = re.match(r"^label\s+(edge\s+([A-Z])([A-Z])|height|radius|diameter|slant(?:\s+height)?|length|"
+                          r"width|side|top(?:\s+radius)?|base|edge)\b\s*(.*)$", body, re.IGNORECASE)
+            if lm:
+                what = lm.group(1).lower()
+                if what.startswith("edge") and not lm.group(2):
+                    raise WorksheetError("label edge AB 5  (two vertex names; 'labels: on' shows them)")
+                what = "edge" if what.startswith("edge") else what.split()[0]
+                text = lm.group(4).strip().strip("\"'") or opts.get("label") or ""
+                sd["notes"].append({"kind": "label", "what": what, "edge": (lm.group(2), lm.group(3)) if lm.group(2) else None,
+                                    "text": text, "opts": opts})
+                continue
+            if re.match(r"^right\s+angle(?:\s+at\s+(?:the\s+)?(?:base|center|centre|foot))?$", low):
+                sd["notes"].append({"kind": "right", "opts": opts})
+                continue
+            if re.match(r"^(?:dashed|show|draw)\s+(?:height|altitude|axis)$|^(?:height|altitude)\s+dashed$", low):
+                sd["notes"].append({"kind": "altitude", "opts": opts})
+                continue
+            cm = re.match(rf"^cross[\s-]*section\s+at\s+(?:height\s*|z\s*=\s*)?({_NUMTOK})\s*$", body, re.IGNORECASE)
+            if cm:
+                sd["notes"].append({"kind": "section", "z": const_value(cm.group(1)), "opts": opts})
+                continue
+            raise WorksheetError(
+                "expected a setting (view, size, title, labels) or a solid (box, cube, prism, pyramid, cylinder, "
+                "cone, sphere, hemisphere, frustum), label ..., right angle at base, dashed height, "
+                "cross section at height 2, or net")
+        except WorksheetError as e:
+            hint = ""
+            km = _SOLID_KIND_RE.match(line)
+            if km:
+                k = {"cuboid": "box", "rectangular prism": "box"}.get(re.sub(r"\s+", " ", km.group(1).lower()),
+                                                                      km.group(1).lower())
+                hint = f" — syntax: {_SOLID_SYNTAX.get(k, '')}" if "syntax" not in str(e) and k in _SOLID_SYNTAX else ""
+            elif line.lower().startswith("label"):
+                hint = f" — syntax: {_SOLID_SYNTAX['label']}"
+            raise WorksheetError(f"[solid] line '{line}': {e}{hint}") from None
+    if sd["model"] is None:
+        raise WorksheetError("[solid] block needs a solid: box, cube, prism, pyramid, cylinder, cone, sphere, "
+                             "hemisphere or frustum")
+    return sd
+
+
+def _arc_pts(c, r, z, t0, t1, n=96):
+    return [(c[0] + r * math.cos(t0 + (t1 - t0) * k / n), c[1] + r * math.sin(t0 + (t1 - t0) * k / n), z)
+            for k in range(n + 1)]
+
+
+def render_solid(lines):
+    sd = parse_solid(lines)
+    m = sd["model"]
+    if sd["net"]:
+        return _render_net(sd)
+    view = sd["view"] or (("oblique",) if m["type"] == "poly" else ("ortho", 0.0, 20.0))
+    proj, v = _view_proj(view)
+    o_ = m.get("opts", {})
+    col = o_.get("color", "black")
+    fills, hidden, visible, marks, labels = [], [], [], [], []   # 3-D point lists, styled at the end
+    geo = []           # every 3-D point of the drawing (for the bounding box)
+    seg_vis = []       # (p, q, visible) edges for label avoidance
+    names = []
+    centre3 = None
+
+    def tone(n):
+        """Face fill: lighter for faces turned up, darker for faces turned sideways."""
+        return "wsnavy!7" if n[2] > 0.7 else ("wsnavy!13" if n[2] > -0.2 else "wsnavy!18")
+
+    if m["type"] == "poly":
+        V = m["verts"]
+        names = _vertex_names(m)
+        c3 = tuple(sum(p[k] for p in V) / len(V) for k in range(3))
+        centre3 = c3
+        normals = []
+        for f in m["faces"]:
+            n = _vnorm(_vcross(_vsub(V[f[1]], V[f[0]]), _vsub(V[f[2]], V[f[0]])))
+            fc = tuple(sum(V[i][k] for i in f) / len(f) for k in range(3))
+            if _vdot(n, _vsub(fc, c3)) < 0:
+                n = (-n[0], -n[1], -n[2])
+            normals.append(n)
+        vis_face = [_vdot(n, v) > 1e-9 for n in normals]
+        edge_faces = {}
+        for fi, f in enumerate(m["faces"]):
+            for a, b in zip(f, f[1:] + f[:1]):
+                edge_faces.setdefault(frozenset((a, b)), []).append(fi)
+        for fi, f in enumerate(m["faces"]):
+            if vis_face[fi]:
+                fills.append(([V[i] for i in f], tone(normals[fi])))
+        for e, fs in edge_faces.items():
+            a, b = sorted(e)
+            seen = any(vis_face[fi] for fi in fs)
+            (visible if seen else hidden).append([V[a], V[b]])
+            seg_vis.append((V[a], V[b], seen))
+        geo += V
+    else:
+        kind, r, r2, H = m["kind"], m["r"], m["r2"], m["H"]
+        c0 = (0.0, 0.0, 0.0)
+        centre3 = (0.0, 0.0, H / 2 if kind not in ("sphere",) else 0.0)
+        if kind in ("cylinder", "cone", "frustum"):
+            # outward normal of the side at angle t: (H cos t, H sin t, r - r2)
+            def side_vis(t):
+                return _vdot((H * math.cos(t), H * math.sin(t), r - r2), v) > 1e-12
+            ts = [2 * math.pi * k / 240 for k in range(241)]
+            # silhouette angles: H (vx cos t + vy sin t) + (r - r2) vz = 0
+            A_, B_ = H * v[0], H * v[1]
+            C_ = (r - r2) * v[2]
+            R_ = math.hypot(A_, B_)
+            sil = []
+            if R_ > 1e-12 and abs(C_) <= R_:
+                phi = math.atan2(B_, A_)
+                dlt = math.acos(-C_ / R_)
+                sil = [phi + dlt, phi - dlt]
+            bottom_up = v[2] < 0   # looking from below: the bottom disc faces the viewer
+            top_vis = v[2] > 0
+            # rims: visible where the side or the disc on that rim faces the viewer
+            for z, rr, disc_vis in ((0.0, r, bottom_up), (H, r2, top_vis)):
+                if rr <= 1e-12:
+                    continue
+                for k in range(240):
+                    t0, t1 = ts[k], ts[k + 1]
+                    seen = disc_vis or side_vis((t0 + t1) / 2)
+                    seg = [(rr * math.cos(t0), rr * math.sin(t0), z), (rr * math.cos(t1), rr * math.sin(t1), z)]
+                    (visible if seen else hidden).append(seg)
+                    seg_vis.append((seg[0], seg[1], seen))
+            for t in sil:
+                p, q = (r * math.cos(t), r * math.sin(t), 0.0), (r2 * math.cos(t), r2 * math.sin(t), H)
+                visible.append([p, q])
+                seg_vis.append((p, q, True))
+            # fills: the front of the side, then the visible disc
+            if sil:
+                a0, a1 = sorted(sil)
+                mid = (a0 + a1) / 2
+                if not side_vis(mid):
+                    a0, a1 = a1, a0 + 2 * math.pi
+                front_b = _arc_pts(c0, r, 0.0, a0, a1)
+                front_t = _arc_pts(c0, r2, H, a0, a1) if r2 > 1e-12 else [(0.0, 0.0, H)]
+                fills.append((front_b + front_t[::-1], "wsnavy!13"))
+            elif any(side_vis(t) for t in ts[:-1]):
+                fills.append((_arc_pts(c0, r, 0.0, 0, 2 * math.pi), "wsnavy!13"))
+            if top_vis and r2 > 1e-12:
+                fills.append((_arc_pts(c0, r2, H, 0, 2 * math.pi), "wsnavy!6"))
+            if bottom_up:
+                fills.append((_arc_pts(c0, r, 0.0, 0, 2 * math.pi), "wsnavy!6"))
+            geo += _arc_pts(c0, r, 0.0, 0, 2 * math.pi, 48) + (
+                _arc_pts(c0, r2, H, 0, 2 * math.pi, 48) if r2 > 1e-12 else [(0.0, 0.0, H)])
+        else:  # sphere / hemisphere
+            # silhouette: the great circle perpendicular to v
+            e1 = _vnorm(_vcross(v, (0.0, 0.0, 1.0))) if abs(v[2]) < 0.999 else (1.0, 0.0, 0.0)
+            e2 = _vcross(v, e1)
+            sil = [(r * (math.cos(t) * e1[0] + math.sin(t) * e2[0]),
+                    r * (math.cos(t) * e1[1] + math.sin(t) * e2[1]),
+                    r * (math.cos(t) * e1[2] + math.sin(t) * e2[2])) for t in
+                   [2 * math.pi * k / 240 for k in range(241)]]
+            if kind == "sphere":
+                fills.append((sil, "ball"))
+                for a_, b_ in zip(sil, sil[1:]):
+                    visible.append([a_, b_])
+                    seg_vis.append((a_, b_, True))
+                geo += sil
+            else:
+                dome = [p for p in sil if p[2] >= -1e-12]
+                # order the dome outline: keep the silhouette arc above the base
+                arc = []
+                for a_, b_ in zip(sil, sil[1:]):
+                    if a_[2] >= -1e-12 and b_[2] >= -1e-12:
+                        visible.append([a_, b_])
+                        seg_vis.append((a_, b_, True))
+                start = next((k for k in range(240) if sil[k][2] < 0 <= sil[k + 1][2]), 0)
+                arc = [sil[(start + k) % 240] for k in range(241) if sil[(start + k) % 240][2] >= -1e-9]
+                for k in range(240):
+                    t0, t1 = 2 * math.pi * k / 240, 2 * math.pi * (k + 1) / 240
+                    p, q = (r * math.cos(t0), r * math.sin(t0), 0.0), (r * math.cos(t1), r * math.sin(t1), 0.0)
+                    seen = v[2] < 0 or _vdot((math.cos((t0 + t1) / 2), math.sin((t0 + t1) / 2), 0.0), v) > 0
+                    (visible if seen else hidden).append([p, q])
+                    seg_vis.append((p, q, seen))
+                tf = math.atan2(v[1], v[0]) if math.hypot(v[0], v[1]) > 1e-9 else -math.pi / 2
+                front = _arc_pts((0.0, 0.0), r, 0.0, tf - math.pi / 2, tf + math.pi / 2, 120)
+                if arc and math.dist(arc[-1], front[0]) > math.dist(arc[-1], front[-1]):
+                    front = front[::-1]
+                fills.append((arc + front, "ball"))
+                geo += dome + [(r * math.cos(2 * math.pi * k / 48), r * math.sin(2 * math.pi * k / 48), 0.0)
+                               for k in range(48)]
+            if kind == "sphere":
+                # dashed equator: front half solid, back half dashed
+                for k in range(240):
+                    t0, t1 = 2 * math.pi * k / 240, 2 * math.pi * (k + 1) / 240
+                    p, q = (r * math.cos(t0), r * math.sin(t0), 0.0), (r * math.cos(t1), r * math.sin(t1), 0.0)
+                    seen = _vdot((math.cos((t0 + t1) / 2), math.sin((t0 + t1) / 2), 0.0), v) > 0
+                    (marks if seen else hidden).append([p, q])
+                    seg_vis.append((p, q, seen))
+
+    # ---- annotations (3-D geometry; label text placed in paper space) ----
+    ann_lines = []     # (points, style) style: solid | dashed
+    ann_labels = []    # (3-D anchor point, text, 3-D direction hint or None)
+    rights = []
+    kind = m["kind"]
+    H = m["H"]
+
+    def apex_and_centre():
+        if m["type"] == "poly":
+            if kind == "pyramid":
+                return m["verts"][m["apex"]], m["bc"]
+            return (m["bc"][0], m["bc"][1], H), m["bc"]
+        if kind in ("sphere", "hemisphere"):
+            return (0.0, 0.0, m["r"]), (0.0, 0.0, 0.0)
+        return (0.0, 0.0, H), (0.0, 0.0, 0.0)
+
+    def front_angle():
+        """Angle of a rim point facing the viewer, turned 40 degrees toward the right of the page."""
+        tf = math.atan2(v[1], v[0]) if math.hypot(v[0], v[1]) > 1e-9 else -math.pi / 2
+        return max((tf + math.radians(40), tf - math.radians(40)),
+                   key=lambda t: proj((math.cos(t), math.sin(t), 0.0))[0])
+
+    def rightmost_visible_edge(cands):
+        best = None
+        for p, q in cands:
+            x = (proj(p)[0] + proj(q)[0]) / 2
+            if best is None or x > best[0]:
+                best = (x, p, q)
+        return best[1], best[2]
+
+    def label_seg(p, q, text):
+        ann_labels.append(((tuple((p[k] + q[k]) / 2 for k in range(3))), text, (p, q)))
+
+    drawn_alt = drawn_rad = False
+    for nt in sd["notes"]:
+        k = nt["kind"]
+        if k == "altitude" or (k == "label" and nt["what"] == "height" and (kind in ("cone", "pyramid", "frustum"))) \
+                or (k == "right" and kind in ("cone", "pyramid", "frustum", "cylinder", "hemisphere")):
+            if not drawn_alt:
+                if kind in ("box", "cube", "prism") and k == "altitude":
+                    raise WorksheetError("[solid] dashed height: a prism's height is already an edge — "
+                                         "use 'label height $h$'")
+                if kind == "sphere" and k == "altitude":
+                    raise WorksheetError("[solid] dashed height: a sphere has no height — use 'label radius'")
+                ap, bc = apex_and_centre()
+                if m["type"] == "round" and kind not in ("sphere",):
+                    ap = (0.0, 0.0, H if kind != "hemisphere" else m["r"])
+                ann_lines.append(([bc, ap], "dashed"))
+                marks.append([bc, bc])  # keeps the centre in the picture
+                ann_labels.append((bc, "__dot__", None))
+                drawn_alt = True
+    for nt in sd["notes"]:
+        k = nt["kind"]
+        if k == "label":
+            what, text = nt["what"], nt["text"]
+            if what == "edge":
+                a, b = nt["edge"]
+                if m["type"] != "poly":
+                    raise WorksheetError("[solid] label edge: only polyhedra have named edges")
+                if a not in names or b not in names:
+                    raise WorksheetError(f"[solid] label edge {a}{b}: vertices are {', '.join(names)} "
+                                         "('labels: on' shows them)")
+                ia, ib = names.index(a), names.index(b)
+                if not any(frozenset((ia, ib)) == frozenset((f[j], f[(j + 1) % len(f)]))
+                           for f in m["faces"] for j in range(len(f))):
+                    raise WorksheetError(f"[solid] label edge {a}{b}: {a}{b} isn't an edge of this solid")
+                p, q = m["verts"][ia], m["verts"][ib]
+                label_seg(p, q, text or _fmt_len(math.dist(p, q)))
+            elif what == "height":
+                if kind in ("cone", "pyramid", "frustum"):
+                    ap, bc = apex_and_centre()
+                    if m["type"] == "round":
+                        ap = (0.0, 0.0, H)
+                    label_seg(bc, ap, text or _fmt_len(H))
+                elif kind in ("box", "cube", "prism"):
+                    n = m["n"]
+                    cands = [(m["verts"][i], m["verts"][n + i]) for i in range(n)
+                             if any(s_[2] and {s_[0], s_[1]} == {m["verts"][i], m["verts"][n + i]} for s_ in seg_vis)]
+                    p, q = rightmost_visible_edge(cands or [(m["verts"][0], m["verts"][n])])
+                    label_seg(p, q, text or _fmt_len(H))
+                elif kind == "cylinder":
+                    cands = [(p, q) for p, q, s_ in seg_vis if s_ and abs(p[2] - q[2]) > 1e-9]
+                    p, q = rightmost_visible_edge(cands) if cands else ((m["r"], 0, 0), (m["r"], 0, H))
+                    label_seg(p, q, text or _fmt_len(H))
+                else:
+                    raise WorksheetError(f"[solid] label height: a {kind} has no height — use 'label radius'")
+            elif what in ("radius", "diameter", "top"):
+                if m["type"] == "poly":
+                    raise WorksheetError(f"[solid] label {what}: use label edge / height / length / width / side "
+                                         "for a polyhedron")
+                rr = m["r2"] if what == "top" else m["r"]
+                if what == "top" and kind != "frustum":
+                    raise WorksheetError("[solid] label top: only a frustum has a top radius")
+                z = H if (what == "top" or kind == "cylinder") else 0.0
+                t = front_angle()
+                c = (0.0, 0.0, z)
+                p = (rr * math.cos(t), rr * math.sin(t), z)
+                on_hidden = (z == 0.0 and v[2] > 0 and kind in ("cone", "frustum", "hemisphere"))
+                if what == "diameter":
+                    q = (-p[0], -p[1], z)
+                    ann_lines.append(([q, p], "dashed" if on_hidden else "solid"))
+                    label_seg(q, p, text or _fmt_len(2 * rr))
+                else:
+                    ann_lines.append(([c, p], "dashed" if on_hidden else "solid"))
+                    ann_labels.append((c, "__dot__", None))
+                    label_seg(c, p, text or _fmt_len(rr))
+                drawn_rad = True
+            elif what == "slant":
+                if kind in ("cone", "frustum"):
+                    cands = [(p, q) for p, q, s_ in seg_vis if s_ and abs(p[2] - q[2]) > 1e-9]
+                    if not cands:
+                        raise WorksheetError("[solid] label slant: no slant edge is visible in this view")
+                    p, q = rightmost_visible_edge(cands)
+                    label_seg(p, q, text or _fmt_len(math.dist(p, q)))
+                elif kind == "pyramid":
+                    V = m["verts"]
+                    n = m["n"]
+                    ap = V[m["apex"]]
+                    best = None
+                    for i in range(n):
+                        a_, b_ = V[i], V[(i + 1) % n]
+                        mid = tuple((a_[j] + b_[j]) / 2 for j in range(3))
+                        fn = _vcross(_vsub(b_, a_), _vsub(ap, a_))
+                        score = _vdot(_vnorm(fn), v) if _vdot(fn, _vsub(mid, m["bc"])) >= 0 else -_vdot(_vnorm(fn), v)
+                        if best is None or score > best[0]:
+                            best = (score, mid)
+                    ann_lines.append(([best[1], ap], "solid" if best[0] > 0 else "dashed"))
+                    label_seg(best[1], ap, text or _fmt_len(math.dist(best[1], ap)))
+                    sd["_slant_foot"] = best[1]
+                else:
+                    raise WorksheetError("[solid] label slant: only cones, frustums and pyramids have a slant height")
+            elif what in ("length", "width", "side", "base"):
+                if m["type"] != "poly":
+                    raise WorksheetError(f"[solid] label {what}: use label radius / height for a round solid")
+                V = m["verts"]
+                idx = {"length": (0, 1), "side": (0, 1), "base": (0, 1), "width": (1, 2)}[what]
+                p, q = V[idx[0]], V[idx[1]]
+                label_seg(p, q, text or _fmt_len(math.dist(p, q)))
+        elif k == "right":
+            if kind in ("box", "cube", "prism"):
+                raise WorksheetError("[solid] right angle at base: for cones, cylinders, pyramids and frustums")
+            ap, bc = apex_and_centre()
+            if m["type"] == "round":
+                if not drawn_rad:
+                    t = front_angle()
+                    z = H if kind == "cylinder" else 0.0
+                    p = (m["r"] * math.cos(t), m["r"] * math.sin(t), z)
+                    ann_lines.append(([(0.0, 0.0, z), p], "dashed" if (z == 0.0 and v[2] > 0) else "solid"))
+                    drawn_rad = True
+                t = front_angle()
+                z = H if kind == "cylinder" else 0.0
+                e1 = (math.cos(t), math.sin(t), 0.0)
+                e2 = (0.0, 0.0, -1.0 if kind == "cylinder" else 1.0)
+                rights.append(((0.0, 0.0, z), e1, e2))
+            else:
+                foot = sd.get("_slant_foot")
+                if foot is None:
+                    V = m["verts"]
+                    foot = tuple((V[0][j] + V[1][j]) / 2 for j in range(3))
+                    ann_lines.append(([bc, foot], "dashed"))
+                else:
+                    ann_lines.append(([bc, foot], "dashed"))
+                rights.append((bc, _vnorm(_vsub(foot, bc)), (0.0, 0.0, 1.0)))
+        elif k == "section":
+            z = nt["z"]
+            lo, hi = (-m["r"], m["r"]) if kind == "sphere" else (0.0, H)
+            if not lo < z < hi:
+                raise WorksheetError(f"[solid] cross section at height {_num(z)}: use a height between "
+                                     f"{_num(lo)} and {_num(hi)}")
+            if m["type"] == "poly":
+                base = m["base2d"]
+                if kind == "pyramid":
+                    ax, ay = m["bc"][0], m["bc"][1]
+                    f_ = 1 - z / H
+                    ring = [(ax + (x - ax) * f_, ay + (y - ay) * f_, z) for x, y in base]
+                else:
+                    ring = [(x, y, z) for x, y in base]
+            else:
+                if kind in ("sphere", "hemisphere"):
+                    rr = math.sqrt(max(m["r"] ** 2 - z * z, 0.0))
+                else:
+                    rr = m["r"] + (m["r2"] - m["r"]) * z / H
+                ring = _arc_pts((0.0, 0.0), rr, z, 0, 2 * math.pi, 120)
+            fills.append((ring, "wsgold!30"))
+            ann_lines.append((ring + [ring[0]], "section"))
+            if nt["opts"].get("label"):
+                ann_labels.append((ring[len(ring) // 8], nt["opts"]["label"], None))
+
+    # ---- 2-D layout: scale to size ----------------------------------------
+    pts2 = [proj(p) for p in geo] + [proj(p) for pl, _ in ann_lines for p in pl]
+    xs, ys = [p[0] for p in pts2], [p[1] for p in pts2]
+    X0, X1, Y0, Y1 = min(xs), max(xs), min(ys), max(ys)
+    s = sd["size"] / max(X1 - X0, Y1 - Y0, 1e-9)
+    cx2, cy2 = (X0 + X1) / 2, (Y0 + Y1) / 2
+
+    def xy3(p):
+        q = proj(p)
+        return f"({_num(q[0])},{_num(q[1])})"
+
+    def u(pt):
+        return pt * _PT_IN / s
+
+    out = []
+    for poly, color in fills:
+        path = " -- ".join(xy3(p) for p in poly) + " -- cycle"
+        if color == "ball":
+            out.append(rf"\shade[inner color=white, outer color=wsnavy!30] {path};")
+        else:
+            out.append(rf"\fill[{color}] {path};")
+    def runs(segs):
+        return " ".join(" -- ".join(xy3(p) for p in run) for run in _merge_runs(segs)
+                        if math.dist(proj(run[0]), proj(run[-1])) > 1e-12 or len(run) > 2)
+    if hidden:
+        out.append(rf"\draw[draw={col}!75, line width=0.6pt, dash pattern=on 3pt off 2pt] " + runs(hidden) + ";")
+    for pl, style in ann_lines:
+        st = {"dashed": "draw=black, line width=0.6pt, dash pattern=on 3pt off 2pt",
+              "solid": "draw=black, line width=0.7pt",
+              "section": "draw=wsgold!80!black, line width=0.8pt, dash pattern=on 3.5pt off 2pt"}[style]
+        out.append(rf"\draw[{st}] " + " -- ".join(xy3(p) for p in pl) + ";")
+    marks = [mk for mk in marks if mk[0] != mk[1]]
+    if marks:
+        out.append(rf"\draw[draw={col}, line width=0.7pt] " + runs(marks) + ";")
+    out.append(rf"\draw[draw={col}, line width=1pt, line join=round, line cap=round] " + runs(visible) + ";")
+    for c, e1, e2 in rights:
+        q = u(6.5)
+        out.append(rf"\draw[draw=black, line width=0.55pt] "
+                   f"{xy3(tuple(c[j] + e1[j] * q for j in range(3)))} -- "
+                   f"{xy3(tuple(c[j] + (e1[j] + e2[j]) * q for j in range(3)))} -- "
+                   f"{xy3(tuple(c[j] + e2[j] * q for j in range(3)))};")
+    # labels: dimension text beside its segment, pushed away from the solid's centre
+    cc = proj(centre3) if centre3 else (cx2, cy2)
+    for anchor, text, seg in ann_labels:
+        if text == "__dot__":
+            out.append(rf"\fill {xy3(anchor)} circle[radius={_num(u(1.6))}];")
+            continue
+        a2 = proj(anchor)
+        if seg:
+            p2, q2 = proj(seg[0]), proj(seg[1])
+            dx, dy = q2[0] - p2[0], q2[1] - p2[1]
+            L = math.hypot(dx, dy) or 1.0
+            nx, ny = -dy / L, dx / L
+            if (a2[0] - cc[0]) * nx + (a2[1] - cc[1]) * ny < 0:
+                nx, ny = -nx, -ny
+            if seg and abs(seg[0][2] - seg[1][2]) > 1e-9 and m["type"] == "round" and kind != "cylinder" \
+                    and abs(seg[0][0]) + abs(seg[0][1]) < 1e-9 and abs(seg[1][0]) + abs(seg[1][1]) < 1e-9:
+                nx, ny = (1.0, 0.0)  # the altitude of a cone: label to its right
+            if kind == "pyramid" and seg and abs(seg[0][2] - seg[1][2]) > 1e-9 and \
+                    math.dist(seg[0][:2], m["bc"][:2]) < 1e-9 and math.dist(seg[1][:2], m["bc"][:2]) < 1e-9:
+                nx, ny = (1.0, 0.0)
+        else:
+            nx, ny = _unit(a2[0] - cc[0], a2[1] - cc[1]) if math.dist(a2, cc) > 1e-9 else (1.0, 0.0)
+        hw, hh = _est_label_pt(text)
+        ext = abs(nx) * hw + abs(ny) * hh + 3
+        out.append(rf"\node[font=\small, inner sep=0.8pt, {_LBL_BG}] at "
+                   f"({_num(a2[0] + nx * u(ext))},{_num(a2[1] + ny * u(ext))}) {{{inline_format(text)}}};")
+    if sd["labels"]:
+        if m["type"] != "poly":
+            raise WorksheetError("[solid] labels: on — only polyhedra have named vertices")
+        V = m["verts"]
+        for i, (nm, p) in enumerate(zip(names, V)):
+            q = proj(p)
+            # the middle of the widest empty wedge between the edges drawn at this vertex
+            dirs = sorted({round(math.degrees(math.atan2(proj(V[j])[1] - q[1], proj(V[j])[0] - q[0])) % 360, 4)
+                           for f in m["faces"] for a_, b_ in zip(f, f[1:] + f[:1]) if i in (a_, b_)
+                           for j in (a_, b_) if j != i})
+            if dirs:
+                gaps = [((dirs[(k + 1) % len(dirs)] - dirs[k]) % 360 or 360, dirs[k]) for k in range(len(dirs))]
+                gap, a0 = max(gaps)
+                best = math.radians(a0 + gap / 2)
+            else:
+                best = math.atan2(q[1] - cc[1], q[0] - cc[0])
+            d = (math.cos(best), math.sin(best))
+            out.append(rf"\node[font=\small, anchor={_num(math.degrees(best) + 180)}, "
+                       f"inner sep=1.5pt] at ({_num(q[0] + d[0] * u(2))},{_num(q[1] + d[1] * u(2))}) {{${nm}$}};")
+    if sd["title"]:
+        out.append(rf"\node[anchor=south, font=\small\bfseries, text=wsnavy, inner sep=0pt] "
+                   rf"at ([yshift=7pt]current bounding box.north) {{{inline_format(sd['title'])}}};")
+    return (f"\\begin{{tikzpicture}}[x={s:.4f}in, y={s:.4f}in, baseline=(current bounding box.north)]\n"
+            + "\n".join(out) + "\n\\end{tikzpicture}")
+
+
+def _merge_runs(segs):
+    """Chain consecutive segments that share an endpoint into polylines (so a dash
+    pattern runs along a whole rim instead of restarting on every tiny piece)."""
+    runs = []
+    for a, b in segs:
+        if runs and max(abs(runs[-1][-1][k] - a[k]) for k in range(len(a))) < 1e-9:
+            runs[-1].append(b)
+        else:
+            runs.append([a, b])
+    return runs
+
+
+def _render_net(sd):
+    """The flattened net of a box / cube / prism / pyramid / cylinder / cone."""
+    m = sd["model"]
+    kind = m["kind"]
+    faces = []      # 2-D polygons
+    circles = []    # (centre, r)
+    sectors = []    # (centre, R, a0, a1)
+    dims = []       # (p, q, text)
+    want = {nt["what"]: nt["text"] for nt in sd["notes"] if nt["kind"] == "label"}
+    if kind in ("box", "cube"):
+        L, W, H = m["L"], m["Wd"], m["H"]
+        x = 0.0
+        for w in (W, L, W, L):
+            faces.append([(x, 0), (x + w, 0), (x + w, H), (x, H)])
+            x += w
+        faces.append([(W, H), (W + L, H), (W + L, H + W), (W, H + W)])
+        faces.append([(W, 0), (W + L, 0), (W + L, -W), (W, -W)])
+        lab = {"length": ((W, -W), (W + L, -W), L), "side": ((W, -W), (W + L, -W), L),
+               "width": ((W + L, -W), (W + L, 0), W), "height": ((2 * W + 2 * L, 0), (2 * W + 2 * L, H), H)}
+        for k, (p, q, val) in lab.items():
+            if k in want:
+                dims.append((p, q, want[k] or _fmt_len(val)))
+    elif kind == "prism":
+        base, H = m["base2d"], m["H"]
+        n = len(base)
+        sides = [math.dist(base[i], base[(i + 1) % n]) for i in range(n)]
+        x = 0.0
+        for i, sl in enumerate(sides):
+            faces.append([(x, 0), (x + sl, 0), (x + sl, H), (x, H)])
+            x += sl
+        # bases on the first side: top reflected up, bottom down
+        a, b = base[0], base[1]
+        ang = math.atan2(b[1] - a[1], b[0] - a[0])
+        local = [((p[0] - a[0]) * math.cos(-ang) - (p[1] - a[1]) * math.sin(-ang),
+                  (p[0] - a[0]) * math.sin(-ang) + (p[1] - a[1]) * math.cos(-ang)) for p in base]
+        faces.append([(px, H + py) for px, py in local])
+        faces.append([(px, -py) for px, py in local])
+        if "height" in want:
+            dims.append(((x, 0), (x, H), want["height"] or _fmt_len(H)))
+        if "edge" in want or "side" in want or "length" in want:
+            dims.append(((0, 0), (sides[0], 0), (want.get("side") or want.get("length") or _fmt_len(sides[0]))))
+    elif kind == "cylinder":
+        r, H = m["r"], m["H"]
+        C = 2 * math.pi * r
+        faces.append([(0, 0), (C, 0), (C, H), (0, H)])
+        circles += [((C / 2, H + r), r), ((C / 2, -r), r)]
+        if "height" in want:
+            dims.append(((C, 0), (C, H), want["height"] or _fmt_len(H)))
+        if "radius" in want:
+            dims.append(((C / 2, H + r), (C / 2 + r, H + r), want["radius"] or _fmt_len(r)))
+        if "circumference" in want or "length" in want:
+            dims.append(((0, 0), (C, 0), want.get("length") or f"$2\\pi r$"))
+    elif kind == "cone":
+        r, H = m["r"], m["H"]
+        ell = math.hypot(r, H)
+        sweep = 360 * r / ell
+        a0, a1 = 270 - sweep / 2, 270 + sweep / 2
+        sectors.append(((0.0, 0.0), ell, a0, a1))
+        circles.append(((0.0, -ell - r), r))
+        if "slant" in want:
+            p = (ell * math.cos(math.radians(a1)), ell * math.sin(math.radians(a1)))
+            dims.append(((0.0, 0.0), p, want["slant"] or _fmt_len(ell)))
+        if "radius" in want:
+            dims.append(((0.0, -ell - r), (r, -ell - r), want["radius"] or _fmt_len(r)))
+    elif kind == "pyramid":
+        V, n = m["verts"], m["n"]
+        base = m["base2d"]
+        faces.append(list(base))
+        ap = V[m["apex"]]
+        cx = sum(p[0] for p in base) / n
+        cy = sum(p[1] for p in base) / n
+        for i in range(n):
+            a, b = base[i], base[(i + 1) % n]
+            la, lb = math.dist(V[i], ap), math.dist(V[(i + 1) % n], ap)
+            c_ = math.dist(a, b)
+            # apex position from SSS, on the side of edge ab away from the base centre
+            xx = (la * la - lb * lb + c_ * c_) / (2 * c_)
+            yy = math.sqrt(max(la * la - xx * xx, 0.0))
+            ex = ((b[0] - a[0]) / c_, (b[1] - a[1]) / c_)
+            nx_ = (-ex[1], ex[0])
+            if (cx - a[0]) * nx_[0] + (cy - a[1]) * nx_[1] > 0:
+                nx_ = (-nx_[0], -nx_[1])
+            apex2 = (a[0] + ex[0] * xx + nx_[0] * yy, a[1] + ex[1] * xx + nx_[1] * yy)
+            faces.append([a, b, apex2])
+            if i == 0 and "slant" in want:
+                mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+                dims.append((mid, apex2, want["slant"] or _fmt_len(math.dist(mid, apex2))))
+        if "side" in want or "length" in want or "base" in want:
+            dims.append((base[0], base[1], want.get("side") or want.get("length") or want.get("base")
+                         or _fmt_len(math.dist(base[0], base[1]))))
+    else:
+        raise WorksheetError(f"[solid] net: nets are drawn for boxes, cubes, prisms, pyramids, cylinders and "
+                             f"cones, not a {kind}")
+    pts = [p for f in faces for p in f] + [(c[0] + dx * r, c[1] + dy * r) for c, r in circles
+                                           for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+    for c, R, a0, a1 in sectors:
+        pts.append(c)
+        pts += [(c[0] + R * math.cos(math.radians(a0 + (a1 - a0) * k / 24)),
+                 c[1] + R * math.sin(math.radians(a0 + (a1 - a0) * k / 24))) for k in range(25)]
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    s = sd["size"] / max(max(xs) - min(xs), max(ys) - min(ys), 1e-9)
+    cxn, cyn = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+
+    def xy(p):
+        return f"({_num(p[0])},{_num(p[1])})"
+
+    def u(pt):
+        return pt * _PT_IN / s
+    out = []
+    for f in faces:
+        out.append(rf"\filldraw[fill=wsnavy!10, draw=black, line width=0.9pt, line join=round] "
+                   + " -- ".join(xy(p) for p in f) + " -- cycle;")
+    for c, r in circles:
+        out.append(rf"\filldraw[fill=wsnavy!10, draw=black, line width=0.9pt] {xy(c)} circle[radius={_num(r)}];")
+    for c, R, a0, a1 in sectors:
+        sp = (c[0] + R * math.cos(math.radians(a0)), c[1] + R * math.sin(math.radians(a0)))
+        out.append(rf"\filldraw[fill=wsnavy!10, draw=black, line width=0.9pt] {xy(c)} -- {xy(sp)} "
+                   f"arc[start angle={_num(a0)}, end angle={_num(a1)}, radius={_num(R)}] -- cycle;")
+    def owner_centre(p, q):
+        """Centre of the net face that has p-q as an edge (labels go outside that face)."""
+        for f in faces:
+            for a, b in zip(f, f[1:] + f[:1]):
+                if {(round(a[0], 9), round(a[1], 9)), (round(b[0], 9), round(b[1], 9))} == \
+                        {(round(p[0], 9), round(p[1], 9)), (round(q[0], 9), round(q[1], 9))}:
+                    return sum(v[0] for v in f) / len(f), sum(v[1] for v in f) / len(f)
+        return cxn, cyn
+    for p, q, text in dims:
+        mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
+        dx, dy = q[0] - p[0], q[1] - p[1]
+        L = math.hypot(dx, dy) or 1.0
+        nx, ny = -dy / L, dx / L
+        ox, oy = owner_centre(p, q)
+        if (mx - ox) * nx + (my - oy) * ny < 0:
+            nx, ny = -nx, -ny
+        if any(abs(math.dist(p, c) - r) < 1e-9 or math.dist(p, c) < 1e-9 for c, r in circles):
+            out.append(rf"\draw[line width=0.6pt] {xy(p)} -- {xy(q)};")
+            out.append(rf"\fill {xy(p)} circle[radius={_num(u(1.5))}];")
+            nx, ny = 0.0, 1.0
+        hw, hh = _est_label_pt(text)
+        ext = abs(nx) * hw + abs(ny) * hh + 3
+        out.append(rf"\node[font=\small, inner sep=0.8pt, {_LBL_BG}] at ({_num(mx + nx * u(ext))},"
+                   f"{_num(my + ny * u(ext))}) {{{inline_format(text)}}};")
+    if sd["title"]:
+        out.append(rf"\node[anchor=south, font=\small\bfseries, text=wsnavy, inner sep=0pt] "
+                   rf"at ([yshift=7pt]current bounding box.north) {{{inline_format(sd['title'])}}};")
+    return (f"\\begin{{tikzpicture}}[x={s:.4f}in, y={s:.4f}in, baseline=(current bounding box.north)]\n"
+            + "\n".join(out) + "\n\\end{tikzpicture}")
+
+
+GRAPH3D_OPEN_RE = re.compile(r"^\s*\[\s*(?:graph\s*)?3d\s*\]\s*$", re.IGNORECASE)
+GRAPH3D_CLOSE_RE = re.compile(r"^\s*\[/\s*(?:graph\s*)?3d\s*\]\s*$", re.IGNORECASE)
+
+
+# ---------------------------------------------------------------------
+# 3-D graphs: [graph3d] ... [/graph3d]
+#
+# Everything is computed here and drawn as plain TikZ: points are scaled
+# (equal units unless the window's spans differ a lot), projected with the
+# pgfplots view convention (azimuth, elevation), and every face / segment is
+# depth-sorted back to front (painter's algorithm), so surfaces, planes,
+# curves, axes and solids of revolution hide each other correctly enough for
+# textbook pictures. Revolve / washer blocks use a "page" frame: x to the
+# right, y up, z toward the reader, so the region sits in the plane of the
+# page and the solid sweeps out of it (the way calculus books draw them).
+# ---------------------------------------------------------------------
+
+_G3_SIZE_IN = {"small": 2.0, "medium": 3.0, "large": 4.2}
+_G3_SETTING_RE = re.compile(r"^(x|y|z|view|size|grid|box|samples|title|xlabel|ylabel|zlabel|numbers|aspect)\s*:\s*(.*)$",
+                            re.IGNORECASE)
+_G3_KIND_RE = re.compile(r"^(surface|plane|point|vector|line|curve|sphere|revolve|washer|cross[\s-]*sections?|"
+                         r"text)\b\s*(.*)$", re.IGNORECASE)
+_G3_OPTS = {"drop": "drop", "mesh": "mesh", "wireframe": "mesh", "opacity": "opacity", "samples": "samples",
+            "arrows": "arrows", "arrow": "arrows", "noslice": "noslice", "radii": "radii", "hypotenuse": "hypotenuse",
+            "n": "n", "solid": "solid", "noaxis": "noaxis", "nofill": "nofill", "nolabel": "nolabel"}
+_G3_SYNTAX = {
+    "surface": "surface z = x^2 + y^2  [samples: 25, mesh, opacity: 0.8, red]",
+    "plane": "plane 2x + y - z = 4",
+    "point": "point A (1, 2, 3) [drop]",
+    "vector": "vector (0, 0, 0) to (2, 1, 3) [label: $\\vec v$]",
+    "line": "line through (1, 0, 2) dir (1, 2, -1)",
+    "curve": "curve x = cos(t), y = sin(t), z = t/4 for 0 <= t <= 4pi",
+    "sphere": "sphere center (0, 0, 0) radius 2",
+    "revolve": "revolve y = sqrt(x) from 0 to 4 about x-axis [slice at x = 2.5]  (about y = -1, about x = 5, "
+               "about y-axis; revolve between y = x and y = x^2 from 0 to 1 about x-axis)",
+    "washer": "washer between y = x and y = x^2 from 0 to 1 about x-axis",
+    "cross sections": "cross sections square on region between y = sqrt(x) and y = 0 from 0 to 4 [n: 5]  "
+                      "(square, semicircle, equilateral, isosceles-right, rectangle height 2)",
+    "text": "text (1, 2, 3) $P$",
+}
+
+
+def _g3_triple(s: str):
+    """'(1, 2, 3)' -> (1.0, 2.0, 3.0); returns (triple, rest)."""
+    i = s.find("(")
+    if i < 0:
+        return None, s
+    j = _match_paren(s, i)
+    parts = _split_top(s[i + 1:j], ",")
+    if len(parts) != 3:
+        raise WorksheetError(f"expected a 3-D point like (1, 2, 3), got '{s[i:j + 1]}'")
+    return tuple(const_value(p) for p in parts), (s[:i] + " " + s[j + 1:]).strip()
+
+
+def _clip_poly_axis(poly, axis, lo, hi):
+    """Sutherland-Hodgman: keep the part of a 3-D polygon with lo <= p[axis] <= hi."""
+    for bound, keep in ((lo, lambda q: q[axis] >= lo - 1e-12), (hi, lambda q: q[axis] <= hi + 1e-12)):
+        if not poly:
+            return []
+        out = []
+        for k in range(len(poly)):
+            a, b = poly[k - 1], poly[k]
+            ia, ib = keep(a), keep(b)
+            if ib:
+                if not ia:
+                    t = (bound - a[axis]) / (b[axis] - a[axis])
+                    out.append(tuple(a[j] + t * (b[j] - a[j]) for j in range(3)))
+                out.append(b)
+            elif ia:
+                t = (bound - a[axis]) / (b[axis] - a[axis])
+                out.append(tuple(a[j] + t * (b[j] - a[j]) for j in range(3)))
+        poly = out
+    return poly
+
+
+def _g3_color(t):
+    """Light colormap for surfaces: blue -> teal -> gold, blended with white."""
+    stops = [(0.0, (66, 110, 190)), (0.5, (64, 168, 150)), (1.0, (236, 190, 76))]
+    t = min(max(t, 0.0), 1.0)
+    for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
+        if t <= t1:
+            f = (t - t0) / (t1 - t0)
+            return tuple(c0[k] + f * (c1[k] - c0[k]) for k in range(3))
+    return stops[-1][1]
+
+
+def _rgb(c, shade=1.0, white=0.35):
+    r, g, b = (min(255, max(0, int(round((v * (1 - white) + 255 * white) * shade)))) for v in c)
+    return f"{{rgb,255:red,{r};green,{g};blue,{b}}}"
+
+
+def parse_graph3d(lines):
+    G = {"x": None, "y": None, "z": None, "view": None, "size": _G3_SIZE_IN["medium"], "grid": False,
+         "box": False, "samples": 25, "title": None, "labels": {}, "numbers": True, "aspect": "auto", "items": []}
+    for raw in lines:
+        line = raw.strip()
+        if not line:
+            continue
+        try:
+            sm = _G3_SETTING_RE.match(line)
+            if sm:
+                key, val = sm.group(1).lower(), sm.group(2).strip()
+                if key in ("x", "y", "z"):
+                    G[key] = _parse_range(val, key)
+                elif key == "view":
+                    m = re.match(r"^\s*(-?[\d.]+)\s*[, ]\s*(-?[\d.]+)\s*$", val)
+                    if not m or not -90 <= float(m.group(2)) <= 90:
+                        raise WorksheetError("view: 30, 25  (azimuth, elevation in degrees; elevation -90 to 90)")
+                    G["view"] = (float(m.group(1)), float(m.group(2)))
+                elif key == "size":
+                    low = val.lower()
+                    if low in _G3_SIZE_IN:
+                        G["size"] = _G3_SIZE_IN[low]
+                    else:
+                        m = re.match(r"^([\d.]+)\s*(in|cm)?$", low)
+                        if not m:
+                            raise WorksheetError("size: use small, medium, large, or e.g. 3.5in")
+                        G["size"] = float(m.group(1)) / (2.54 if m.group(2) == "cm" else 1)
+                elif key in ("grid", "box", "numbers"):
+                    G[key] = _on_off(val, key)
+                elif key == "samples":
+                    G["samples"] = int(const_value(val))
+                    if not 4 <= G["samples"] <= 60:
+                        raise WorksheetError("samples: use 4 to 60")
+                elif key == "aspect":
+                    if val.lower() not in ("equal", "auto", "cube", "box"):
+                        raise WorksheetError("aspect: equal | cube | auto")
+                    G["aspect"] = val.lower()
+                elif key == "title":
+                    G["title"] = val
+                else:
+                    G["labels"][key[0]] = None if val.lower() in ("none", "off", "") else val
+                continue
+            body, opts = _split_opts(_merge_brackets(line), extra=_G3_OPTS)
+            km = _G3_KIND_RE.match(body)
+            if not km:
+                raise WorksheetError("expected a setting (x, y, z, view, size, grid, box, samples) or one of: "
+                                     "surface, plane, point, vector, line, curve, sphere, revolve, washer, "
+                                     "cross sections, text")
+            kind = re.sub(r"[\s-]+", " ", km.group(1).lower())
+            kind = "cross sections" if kind.startswith("cross") else kind
+            rest = km.group(2).strip()
+            try:
+                G["items"].append(_parse_g3_item(kind, rest, opts))
+            except WorksheetError as e:
+                raise WorksheetError(f"{e} — syntax: {_G3_SYNTAX[kind]}") from None
+        except WorksheetError as e:
+            raise WorksheetError(f"[graph3d] line '{line}': {e}") from None
+    kinds = {it["kind"] for it in G["items"]}
+    if kinds & {"revolve"} and kinds & {"surface", "plane", "cross sections", "sphere"}:
+        raise WorksheetError("[graph3d]: a revolve / washer picture uses its own frame (x right, y up, z out of "
+                             "the page) — put surfaces, planes and cross sections in a separate [graph3d] block")
+    G["page"] = "revolve" in kinds
+    return G
+
+
+def _parse_g3_item(kind, rest, opts):
+    it = {"kind": kind, "opts": opts}
+    if kind == "surface":
+        m = re.match(r"^(?:z\s*=\s*|f\s*\(\s*x\s*,\s*y\s*\)\s*=\s*)(.+)$", rest)
+        if not m:
+            raise WorksheetError("write it as z = (expression in x and y)")
+        it["f"] = compile_expr(m.group(1), variables=("x", "y"))
+    elif kind == "plane":
+        parts = re.split(r"(?<![<>!=])=(?!=)", rest)
+        if len(parts) != 2:
+            raise WorksheetError("write a linear equation in x, y and z with one '=' sign")
+        fl = compile_expr(parts[0], variables=("x", "y", "z"))
+        fr = compile_expr(parts[1], variables=("x", "y", "z"))
+        F = lambda x, y, z: fl(x, y, z) - fr(x, y, z)  # noqa: E731
+        d0 = F(0, 0, 0)
+        a, b, c = F(1, 0, 0) - d0, F(0, 1, 0) - d0, F(0, 0, 1) - d0
+        if abs(F(0.37, -1.3, 2.1) - (a * 0.37 - b * 1.3 + c * 2.1 + d0)) > 1e-9 * (1 + abs(d0)):
+            raise WorksheetError("that equation isn't linear — a plane is ax + by + cz = d")
+        if abs(a) + abs(b) + abs(c) < 1e-12:
+            raise WorksheetError("that equation has no x, y or z")
+        it.update(abc=(a, b, c), d=-d0)
+    elif kind in ("point", "text"):
+        nm = re.match(r"^([A-Z][A-Za-z0-9]*'*)\s*(?=\()", rest)
+        name = nm.group(1) if nm else None
+        p, tail = _g3_triple(rest[nm.end():] if nm else rest)
+        if p is None:
+            raise WorksheetError("give coordinates: (1, 2, 3)")
+        it.update(p=p, name=name, text=tail.strip().strip("\"'") if kind == "text" else None)
+        if kind == "text" and not it["text"]:
+            raise WorksheetError("text needs something to write: text (1, 2, 3) $P$")
+    elif kind == "vector":
+        p, tail = _g3_triple(rest)
+        q, tail = _g3_triple(tail)
+        if p is None:
+            raise WorksheetError("vector (0, 0, 0) to (2, 1, 3)  (or vector (2, 1, 3) from the origin)")
+        if q is None:
+            p, q = (0.0, 0.0, 0.0), p
+        it.update(p=p, q=q)
+    elif kind == "line":
+        m = re.match(r"^through\s+(.+?)\s+(?:dir|direction)\s+(.+)$", rest)
+        m2 = re.match(r"^(?:through\s+)?(\(.+?\))\s*(?:and|to)\s*(\(.+\))$", rest)
+        if m:
+            p, _ = _g3_triple(m.group(1))
+            d, _ = _g3_triple(m.group(2))
+        elif m2:
+            p, _ = _g3_triple(m2.group(1))
+            q, _ = _g3_triple(m2.group(2))
+            d = tuple(q[k] - p[k] for k in range(3))
+        else:
+            raise WorksheetError("line through (1, 0, 2) dir (1, 2, -1)")
+        if max(abs(c) for c in d) < 1e-12:
+            raise WorksheetError("the direction can't be (0, 0, 0)")
+        it.update(p=p, d=d)
+    elif kind == "curve":
+        fm = re.split(r"\s+for\s+", rest, maxsplit=1)
+        ex = {}
+        for part in _split_top(fm[0], ","):
+            pm = re.match(r"^\s*([xyz])\s*(?:\(\s*t\s*\))?\s*=\s*(.+)$", part)
+            if not pm:
+                raise WorksheetError("write all three coordinates: x = cos(t), y = sin(t), z = t/4")
+            ex[pm.group(1)] = compile_expr(pm.group(2), variables=("t",))
+        if set(ex) != {"x", "y", "z"}:
+            raise WorksheetError("write all three coordinates: x = cos(t), y = sin(t), z = t/4")
+        lo, hi = _param_domain(fm[1], "t") if len(fm) == 2 else (0.0, 2 * math.pi)
+        it.update(fx=ex["x"], fy=ex["y"], fz=ex["z"], lo=lo, hi=hi)
+    elif kind == "sphere":
+        c, tail = _g3_triple(rest)
+        R = _kw(tail, "radius", "r")
+        if R is None or R <= 0:
+            raise WorksheetError("sphere center (0, 0, 0) radius 2")
+        it.update(c=c or (0.0, 0.0, 0.0), R=R)
+    elif kind in ("revolve", "washer"):
+        it["kind"] = "revolve"
+        am = re.search(r"\babout\s+(?:the\s+)?(x-axis|x\s+axis|y-axis|y\s+axis|[xy]\s*=\s*\S+)\s*", rest, re.I)
+        if not am:
+            raise WorksheetError("say which axis: about x-axis, about y-axis, about y = -1, about x = 5")
+        ax = am.group(1).lower().replace(" ", "")
+        if ax in ("x-axis", "xaxis"):
+            axis = ("h", 0.0)
+        elif ax in ("y-axis", "yaxis"):
+            axis = ("v", 0.0)
+        else:
+            axis = ("h" if ax.startswith("y") else "v", const_value(ax.split("=", 1)[1]))
+        tail = rest[am.end():]
+        rest = rest[:am.start()]
+        sm = re.search(rf"\b(slice|disc|disk|washer|shell)\s+at\s+([xy])\s*=\s*({_NUMTOK})", tail, re.I)
+        rest, a, b = _take_from_to(rest)
+        if a is None:
+            raise WorksheetError("give the interval: ... from 0 to 4")
+        bm = re.match(r"^\s*between\s+(.+?)\s+and\s+(.+?)\s*$", rest, re.I)
+        if bm:
+            f1, f2 = compile_expr(_strip_fn(bm.group(1))), compile_expr(_strip_fn(bm.group(2)))
+        elif kind == "washer":
+            raise WorksheetError("washer between y = x and y = x^2 from 0 to 1 about x-axis")
+        else:
+            src = rest.strip()
+            if not src:
+                raise WorksheetError("which curve? revolve y = sqrt(x) from 0 to 4 about x-axis")
+            f1, f2 = compile_expr(_strip_fn(src)), (lambda x: 0.0)
+        it.update(f=f1, g=f2, a=a, b=b, axis=axis, slice=None)
+        if sm:
+            what, var, val = sm.group(1).lower(), sm.group(2).lower(), const_value(sm.group(3))
+            if what == "shell":
+                if axis[0] != "v" or var != "x":
+                    raise WorksheetError("a shell (shell at x = ...) goes with a vertical axis (about y-axis / x = c)")
+                it["slice"] = ("shell", val)
+            else:
+                want = "x" if axis[0] == "h" else "y"
+                if var != want:
+                    raise WorksheetError(f"slices perpendicular to this axis are at {want} = ... "
+                                         f"(slice at {want} = ...)")
+                it["slice"] = ("disc", val)
+            if what != "shell" and axis[0] == "h" and not a <= val <= b:
+                raise WorksheetError(f"slice at x = {_num(val)} is outside [{_num(a)}, {_num(b)}]")
+            if what == "shell" and not a <= val <= b:
+                raise WorksheetError(f"shell at x = {_num(val)} is outside [{_num(a)}, {_num(b)}]")
+    elif kind == "cross sections":
+        sm = re.match(r"^(squares?|semicircles?|semi-circles?|equilateral(?:\s+triangles?)?|"
+                      r"isosceles[\s-]*right(?:\s+triangles?)?|rectangles?)\b\s*(.*)$", rest, re.I)
+        if not sm:
+            raise WorksheetError("name the shape: square, semicircle, equilateral, isosceles-right or "
+                                 "rectangle height 2")
+        shape = sm.group(1).lower()
+        shape = ("square" if shape.startswith("square") else "semicircle" if shape.startswith("semi") else
+                 "equilateral" if shape.startswith("equi") else "isosceles" if shape.startswith("iso") else "rectangle")
+        tail = sm.group(2)
+        hk = None
+        if shape == "rectangle":
+            hk, tail = _dg_take_kw(tail, "height")
+            if hk is None:
+                raise WorksheetError("rectangle cross sections need a height: rectangle height 2")
+        tail, a, b = _take_from_to(tail)
+        if a is None:
+            raise WorksheetError("give the interval: ... from 0 to 4")
+        rm = re.match(r"^\s*(?:on\s+)?(?:the\s+)?(?:region\s+)?between\s+(.+?)\s+and\s+(.+?)\s*$", tail, re.I)
+        if not rm:
+            raise WorksheetError("give the base region: on region between y = sqrt(x) and y = 0")
+        n = int(const_value(opts["n"])) if isinstance(opts.get("n"), str) else 5
+        if not 1 <= n <= 12:
+            raise WorksheetError("n: use 1 to 12 slices")
+        it.update(f=compile_expr(_strip_fn(rm.group(1))), g=compile_expr(_strip_fn(rm.group(2))), a=a, b=b,
+                  shape=shape, n=n, height=hk)
+    return it
+
+
+def render_graph3d(lines):
+    G = parse_graph3d(lines)
+    items, page = G["items"], G["page"]
+    samples = G["samples"]
+
+    # ---- window -----------------------------------------------------------
+    def rev_extent(it):
+        ys, xs = [], []
+        for k in range(81):
+            xv = it["a"] + (it["b"] - it["a"]) * k / 80
+            for fn in (it["f"], it["g"]):
+                yv = fn(xv)
+                if yv is not None:
+                    xs.append(xv)
+                    ys.append(yv)
+        if not ys:
+            raise WorksheetError("[graph3d] revolve: the curves are undefined on that interval")
+        t, c = it["axis"]
+        if t == "h":
+            R = max(abs(yv - c) for yv in ys)
+            return (min(xs), max(xs)), (c - R, c + R), (-R, R)
+        R = max(abs(xv - c) for xv in xs)
+        return (c - R, c + R), (min(ys + [0.0]), max(ys)), (-R, R)
+
+    auto = {"x": [], "y": [], "z": []}
+    for it in items:
+        k = it["kind"]
+        if k == "revolve":
+            ex = rev_extent(it)
+            for key, rng in zip("xyz", ex):
+                auto[key] += list(rng)
+        elif k in ("point", "text"):
+            for key, v in zip("xyz", it["p"]):
+                auto[key].append(v)
+        elif k == "vector":
+            for key, v1, v2 in zip("xyz", it["p"], it["q"]):
+                auto[key] += [v1, v2]
+        elif k == "sphere":
+            for key, c in zip("xyz", it["c"]):
+                auto[key] += [c - it["R"], c + it["R"]]
+        elif k == "cross sections":
+            for j in range(41):
+                xv = it["a"] + (it["b"] - it["a"]) * j / 40
+                f, g = it["f"](xv), it["g"](xv)
+                if f is not None and g is not None:
+                    auto["x"].append(xv)
+                    auto["y"] += [f, g]
+                    s_ = abs(f - g)
+                    auto["z"] += [0.0, {"square": s_, "semicircle": s_ / 2, "equilateral": s_ * 0.8660254,
+                                        "isosceles": s_ / 2 if it["opts"].get("hypotenuse") else s_,
+                                        "rectangle": it["height"] or 0}[it["shape"]]]
+    win = {}
+    for key in "xyz":
+        if G[key]:
+            win[key] = G[key]
+        elif auto[key]:
+            lo, hi = min(auto[key] + [0.0]), max(auto[key] + [0.0])
+            pad = 0.12 * max(hi - lo, 1e-9)
+            win[key] = (lo - (pad if lo < 0 else 0.0) if lo < 0 else lo, hi + pad)
+            if win[key][1] - win[key][0] < 1e-9:
+                win[key] = (win[key][0] - 1, win[key][1] + 1)
+        else:
+            win[key] = (-3.0, 3.0)
+    # surfaces with no z window: their own range
+    if not G["z"] and any(it["kind"] == "surface" for it in items) and not auto["z"]:
+        zs = []
+        (x0, x1), (y0, y1) = win["x"], win["y"]
+        for it in items:
+            if it["kind"] == "surface":
+                for i in range(samples + 1):
+                    for j in range(samples + 1):
+                        zv = it["f"](x0 + (x1 - x0) * i / samples, y0 + (y1 - y0) * j / samples)
+                        if zv is not None:
+                            zs.append(zv)
+        if zs:
+            win["z"] = (min(zs + [0.0]) if min(zs) < 0 else min(zs + [0.0]), max(zs + [0.0]))
+            if win["z"][1] - win["z"][0] < 1e-9:
+                win["z"] = (win["z"][0] - 1, win["z"][1] + 1)
+    (x0, x1), (y0, y1), (z0, z1) = win["x"], win["y"], win["z"]
+    spans = [x1 - x0, y1 - y0, z1 - z0]
+    has_surface = any(it["kind"] == "surface" for it in items)
+    if G["aspect"] in ("cube", "box") or (G["aspect"] == "auto" and (has_surface or max(spans) / min(spans) > 3)):
+        k_ = [max(spans) / sp for sp in spans]
+    else:
+        k_ = [1.0, 1.0, 1.0]
+
+    def M(p):  # data -> model (scaled)
+        return (p[0] * k_[0], p[1] * k_[1], p[2] * k_[2])
+
+    az, el = G["view"] or ((25.0, 15.0) if page else (125.0, 25.0))
+    A, E = math.radians(az), math.radians(el)
+    r_ = (math.cos(A), math.sin(A), 0.0)
+    up_ = (-math.sin(A) * math.sin(E), math.cos(A) * math.sin(E), math.cos(E))
+    vw = (math.sin(A) * math.cos(E), -math.cos(A) * math.cos(E), math.sin(E))
+    if page:  # data (x, y, z) = (right, up, toward the reader) -> world (X, Y, Z) = (x, -z, y)
+        def W_(p):
+            return (p[0], -p[2], p[1])
+        V = (vw[0], vw[2], -vw[1])
+    else:
+        def W_(p):
+            return p
+        V = vw
+
+    def proj(p):  # data -> page units
+        q = W_(M(p))
+        return (_vdot(q, r_), _vdot(q, up_))
+
+    def depth(p):
+        return _vdot(M(p), (V[0], V[1], V[2]))
+
+    prims = []   # (depth, tikz)
+    over = []    # labels, drawn last
+    allpts = []
+
+    def xy(p):
+        q = proj(p)
+        return f"({_num(q[0])},{_num(q[1])})"
+
+    def add_poly(poly, fill, draw=None, opacity=None, lw="0.2pt", dz=0.0):
+        if len(poly) < 3:
+            return
+        dep = sum(depth(p) for p in poly) / len(poly) + dz
+        st = [f"fill={fill}"]
+        if opacity is not None:
+            st.append(f"fill opacity={opacity}")
+        st.append(f"draw={draw}, line width={lw}, line join=round" if draw else "draw=none")
+        prims.append((dep, rf"\filldraw[{', '.join(st)}] " + " -- ".join(xy(p) for p in poly) + " -- cycle;"))
+        allpts.extend(poly)
+
+    def add_line(pts, style, dz=0.0, pieces=True, keep_pts=True):
+        """A polyline, cut into short pieces so each piece sorts by its own depth."""
+        if len(pts) < 2:
+            return
+        if keep_pts:
+            allpts.extend(pts)
+        if not pieces:
+            prims.append((sum(depth(p) for p in pts) / len(pts) + dz,
+                          rf"\draw[{style}] " + " -- ".join(xy(p) for p in pts) + ";"))
+            return
+        for a, b in zip(pts, pts[1:]):
+            prims.append(((depth(a) + depth(b)) / 2 + dz, rf"\draw[{style}] {xy(a)} -- {xy(b)};"))
+
+    def seg_split(a, b, n):
+        return [tuple(a[j] + (b[j] - a[j]) * k / n for j in range(3)) for k in range(n + 1)]
+
+    box3 = [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+    p2 = [proj(p) for p in box3]
+    span2 = max(max(q[0] for q in p2) - min(q[0] for q in p2), max(q[1] for q in p2) - min(q[1] for q in p2))
+    s = G["size"] / max(span2, 1e-9)  # inches per model unit (frame width ~ size)
+
+    def u(pt):
+        return pt * _PT_IN / s
+
+    # ---- axes / box / grid -------------------------------------------------
+    lab = {"x": "$x$", "y": "$y$", "z": "$z$"}
+    lab.update({k: v for k, v in G["labels"].items()})
+    axis_style = "draw=black!80, line width=0.6pt"
+
+    def ticks_for(lo, hi):
+        """A 1-2-5 step giving at most five intervals (3-D axes stay uncluttered)."""
+        raw = (hi - lo) / 5
+        k10 = 10 ** math.floor(math.log10(raw))
+        st = next(m * k10 for m in (1, 2, 5, 10) if m * k10 >= raw * (1 - 1e-9))
+        return st, [k * st for k in range(math.ceil(lo / st - 1e-9), math.floor(hi / st + 1e-9) + 1)]
+
+    def tick_label(val, at, perp_dir, step, sort=True):
+        txt = _tick_label(val, step, False)
+        q = proj(at)
+        bg = "" if sort else f", {_LBL_BG}"
+        tex = (rf"\node[font=\scriptsize, inner sep=0.6pt{bg}] at "
+               f"({_num(q[0] + perp_dir[0] * u(7))},{_num(q[1] + perp_dir[1] * u(7))}) {{{txt}}};")
+        if sort:  # depth-sorted, so a surface in front hides it
+            prims.append((depth(at) + 2e-6, tex))
+        else:
+            over.append(tex)
+
+    def screen_perp(a, b, away):
+        """Unit screen normal of segment a-b pointing away from screen point 'away'."""
+        pa, pb = proj(a), proj(b)
+        dx, dy = pb[0] - pa[0], pb[1] - pa[1]
+        L = math.hypot(dx, dy) or 1.0
+        nx, ny = -dy / L, dx / L
+        mx, my = (pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2
+        if (mx - away[0]) * nx + (my - away[1]) * ny < 0:
+            nx, ny = -nx, -ny
+        return nx, ny
+
+    cen = proj(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2))
+    o3 = (min(max(0.0, x0), x1), min(max(0.0, y0), y1), min(max(0.0, z0), z1))
+    if G["box"]:
+        edges = []
+        for i, j in ((0, 1), (2, 3), (4, 5), (6, 7), (0, 2), (1, 3), (4, 6), (5, 7), (0, 4), (1, 5), (2, 6), (3, 7)):
+            edges.append((box3[i], box3[j]))
+        for a, b in edges:
+            add_line(seg_split(a, b, 12), "draw=black!45, line width=0.45pt", keep_pts=True)
+        xf = x1 if V[0] > 0 else x0
+        yf = y0 if V[1] < 0 else y1
+        yb, xb = (y1 if yf == y0 else y0), (x1 if xf == x0 else x0)
+        zb = z0 if V[2] > 0 else z1
+        if G["grid"]:
+            for key, (lo, hi) in (("x", (x0, x1)), ("y", (y0, y1)), ("z", (z0, z1))):
+                st, tv = ticks_for(lo, hi)
+                for t in tv:
+                    if key == "x":
+                        segs = [((t, yb, z0), (t, yb, z1)), ((t, y0, zb), (t, y1, zb))]
+                    elif key == "y":
+                        segs = [((xb, t, z0), (xb, t, z1)), ((x0, t, zb), (x1, t, zb))]
+                    else:
+                        segs = [((xb, y0, t), (xb, y1, t)), ((x0, yb, t), (x1, yb, t))]
+                    for a, b in segs:
+                        add_line([a, b], "draw=black!14, line width=0.35pt", dz=-1e6, pieces=False)
+        tick_edges = {"x": ((x0, yf, z0), (x1, yf, z0)), "y": ((xf, y0, z0), (xf, y1, z0))}
+        verts = [((xx, yy, z0), (xx, yy, z1)) for xx in (x0, x1) for yy in (y0, y1)]
+        tick_edges["z"] = min(verts, key=lambda e: proj(e[0])[0])
+        for key, (a, b) in tick_edges.items():
+            idx = "xyz".index(key)
+            st, tv = ticks_for(a[idx], b[idx])
+            nrm = screen_perp(a, b, cen)
+            if G["numbers"]:
+                for t in tv:
+                    p = list(a)
+                    p[idx] = t
+                    q = proj(tuple(p))
+                    over.append(rf"\draw[black!70, line width=0.4pt] ({_num(q[0])},{_num(q[1])}) -- "
+                                f"({_num(q[0] + nrm[0] * u(3))},{_num(q[1] + nrm[1] * u(3))});")
+                    tick_label(t, tuple(p), (nrm[0] * 1.6, nrm[1] * 1.6), st, sort=False)
+            if lab[key]:
+                mid = tuple((a[j] + b[j]) / 2 for j in range(3))
+                q = proj(mid)
+                over.append(rf"\node[font=\small] at ({_num(q[0] + nrm[0] * u(24))},{_num(q[1] + nrm[1] * u(24))}) "
+                            f"{{{inline_format(lab[key])}}};")
+    else:
+        names = ("x", "y", "z")
+        for idx, key in enumerate(names):
+            lo, hi = win[key]
+            a, b = list(o3), list(o3)
+            a[idx], b[idx] = lo, hi + 0.1 * (hi - lo)
+            a, b = tuple(a), tuple(b)
+            pts = seg_split(a, b, 24)
+            add_line(pts[:-1], axis_style, dz=1e-6)
+            prims.append(((depth(pts[-2]) + depth(pts[-1])) / 2,
+                          rf"\draw[{axis_style}, -{{Stealth[length=5pt, width=4pt]}}] {xy(pts[-2])} -- {xy(pts[-1])};"))
+            allpts.append(b)
+            if lab[key]:
+                q, qa = proj(b), proj(a)
+                d = _unit(q[0] - qa[0], q[1] - qa[1]) if math.dist(q, qa) > 1e-12 else (1.0, 0.0)
+                over.append(rf"\node[font=\small, anchor={_num(math.degrees(math.atan2(d[1], d[0])) + 180)}, "
+                            f"inner sep=1.5pt] at {xy(b)} {{{inline_format(lab[key])}}};")
+            if G["numbers"] and not (page and key == "z"):  # the page frame's depth axis carries no numbers
+                st, tv = ticks_for(lo, hi)
+                pa, pb = proj(a), proj(b)
+                spacing = math.dist(pa, pb) / max((hi + 0.1 * (hi - lo) - lo) / st, 1e-9) * s * 72.27
+                every = 1 if spacing >= 13 else (2 if spacing * 2 >= 13 else 5)
+                nrm = screen_perp(a, b, cen)
+                if abs(nrm[1]) > 0.2 and nrm[1] > 0:
+                    nrm = (-nrm[0], -nrm[1])  # tick numbers below or beside an axis
+                for kk, t in enumerate(tv):
+                    if abs(t - o3[idx]) < 1e-9 or (round(t / st) % every):
+                        continue
+                    p = list(o3)
+                    p[idx] = t
+                    q = proj(tuple(p))
+                    prims.append((depth(tuple(p)) + 2e-6, rf"\draw[black!80, line width=0.45pt] "
+                                  f"({_num(q[0] - nrm[0] * u(2))},{_num(q[1] - nrm[1] * u(2))}) -- "
+                                  f"({_num(q[0] + nrm[0] * u(2))},{_num(q[1] + nrm[1] * u(2))});"))
+                    tick_label(t, tuple(p), nrm, st)
+        if G["grid"]:
+            zf = o3[2] if not page else None
+            for key, (lo, hi) in (("x", (x0, x1)), ("y", (y0, y1))):
+                st, tv = ticks_for(lo, hi)
+                for t in tv:
+                    if page:
+                        a, b = ((t, y0, 0.0), (t, y1, 0.0)) if key == "x" else ((x0, t, 0.0), (x1, t, 0.0))
+                    else:
+                        a, b = ((t, y0, zf), (t, y1, zf)) if key == "x" else ((x0, t, zf), (x1, t, zf))
+                    add_line([a, b], "draw=black!14, line width=0.35pt", dz=-1e6, pieces=False)
+
+    # ---- items -------------------------------------------------------------
+    cyc = iter(_COLOR_CYCLE * 20)
+    for it in items:
+        k, o = it["kind"], it["opts"]
+        color = o.get("color")
+        if k == "surface":
+            n = int(const_value(o["samples"])) if isinstance(o.get("samples"), str) else samples
+            f = it["f"]
+            grid = [[None] * (n + 1) for _ in range(n + 1)]
+            for i in range(n + 1):
+                for j in range(n + 1):
+                    xv, yv = x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * j / n
+                    zv = f(xv, yv)
+                    grid[i][j] = None if zv is None else (xv, yv, zv)
+            lt = _vnorm((V[0] - 0.3, V[1] + 0.2, V[2] + 0.8))
+            op = const_value(o["opacity"]) if isinstance(o.get("opacity"), str) else None
+            mesh_only = bool(o.get("mesh"))
+            base_rgb = None
+            if color:
+                base_rgb = {"wsnavy": (25, 70, 140), "wsred": (192, 57, 43), "wsgreen": (30, 132, 73),
+                            "wsorange": (211, 84, 0), "wspurple": (125, 60, 152), "wsgold": (184, 137, 43),
+                            "wsblue": (46, 134, 222), "wsgray": (127, 140, 141), "black": (60, 60, 60)}[color]
+            for i in range(n):
+                for j in range(n):
+                    q = [grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]]
+                    if None in q:
+                        continue
+                    poly = _clip_poly_axis(q, 2, z0, z1)
+                    if len(poly) < 3:
+                        continue
+                    mq = [M(p) for p in q]
+                    nn = _vnorm(_vcross(_vsub(mq[1], mq[0]), _vsub(mq[3], mq[0])))
+                    if mesh_only:
+                        add_poly(poly, "white", draw=color or "wsnavy", opacity=0.0, lw="0.35pt")
+                        continue
+                    zc = sum(p[2] for p in poly) / len(poly)
+                    tz = (zc - z0) / (z1 - z0) if z1 > z0 else 0.5
+                    shade = 0.78 + 0.22 * abs(_vdot(nn, lt))
+                    rgb = base_rgb or _g3_color(tz)
+                    add_poly(poly, _rgb(rgb, shade, 0.45 if base_rgb else 0.3), draw="black!45", opacity=op,
+                             lw="0.18pt")
+        elif k == "plane":
+            (a, b, c), d = it["abc"], it["d"]
+            pts = []
+            cs = box3
+            for i, j in ((0, 1), (2, 3), (4, 5), (6, 7), (0, 2), (1, 3), (4, 6), (5, 7), (0, 4), (1, 5), (2, 6), (3, 7)):
+                pa, pb = cs[i], cs[j]
+                fa = a * pa[0] + b * pa[1] + c * pa[2] - d
+                fb = a * pb[0] + b * pb[1] + c * pb[2] - d
+                if abs(fa) < 1e-12:
+                    pts.append(pa)
+                if fa * fb < 0:
+                    t = fa / (fa - fb)
+                    pts.append(tuple(pa[m_] + t * (pb[m_] - pa[m_]) for m_ in range(3)))
+            uniq = []
+            for p in pts:
+                if all(math.dist(p, q) > 1e-9 for q in uniq):
+                    uniq.append(p)
+            if len(uniq) < 3:
+                raise WorksheetError(f"[graph3d] plane: it doesn't pass through the window x {x0}..{x1}, "
+                                     f"y {y0}..{y1}, z {z0}..{z1}")
+            nrm = _vnorm((a, b, c))
+            e1 = _vnorm(_vcross(nrm, (0, 0, 1) if abs(nrm[2]) < 0.9 else (1, 0, 0)))
+            e2 = _vcross(nrm, e1)
+            cx_ = tuple(sum(p[m_] for p in uniq) / len(uniq) for m_ in range(3))
+            uniq.sort(key=lambda p: math.atan2(_vdot(_vsub(p, cx_), e2), _vdot(_vsub(p, cx_), e1)))
+            col = color or next(cyc)
+            add_poly(uniq, f"{col}!55", draw=col, opacity=0.35, lw="0.6pt")
+            if o.get("label"):
+                q = proj(uniq[0])
+                over.append(rf"\node[font=\small, text={col}, anchor=south west] at ({_num(q[0])},{_num(q[1])}) "
+                            f"{{{inline_format(o['label'])}}};")
+        elif k == "sphere":
+            c, R = it["c"], it["R"]
+            col = color or "wsnavy"
+            for latd in (-60, -30, 0, 30, 60):
+                lat = math.radians(latd)
+                ring = [(c[0] + R * math.cos(lat) * math.cos(2 * math.pi * t / 96),
+                         c[1] + R * math.cos(lat) * math.sin(2 * math.pi * t / 96), c[2] + R * math.sin(lat))
+                        for t in range(97)]
+                _g3_wire(ring, c, col, add_line, depth, M, V)
+            for lond in range(0, 180, 30):
+                lon = math.radians(lond)
+                ring = [(c[0] + R * math.cos(2 * math.pi * t / 96) * math.cos(lon),
+                         c[1] + R * math.cos(2 * math.pi * t / 96) * math.sin(lon), c[2] + R * math.sin(2 * math.pi * t / 96))
+                        for t in range(97)]
+                _g3_wire(ring, c, col, add_line, depth, M, V)
+            if k_[0] == k_[1] == k_[2]:
+                vv = _vnorm(V)
+                e1 = _vnorm(_vcross(vv, (0.0, 0.0, 1.0))) if abs(vv[2]) < 0.999 else (1.0, 0.0, 0.0)
+                e2 = _vcross(vv, e1)
+                sil = [tuple(c[m_] + R * (math.cos(2 * math.pi * t / 120) * e1[m_] + math.sin(2 * math.pi * t / 120) * e2[m_])
+                             for m_ in range(3)) for t in range(121)]
+                prims.append((depth(c) - R * 2, rf"\fill[{col}!8] " + " -- ".join(xy(p) for p in sil) + " -- cycle;"))
+                add_line(sil, f"draw={col}, line width=0.9pt", dz=R * 3, pieces=False)
+        elif k in ("point", "text"):
+            p = it["p"]
+            col = color or "black"
+            q = proj(p)
+            if k == "point":
+                prims.append((depth(p) + 1e-3, rf"\fill[{col}] {xy(p)} circle[radius={_num(u(2))}];"))
+                if o.get("drop"):
+                    zf = 0.0 if z0 <= 0 <= z1 else z0
+                    foot = (p[0], p[1], zf)
+                    st = "draw=black!60, line width=0.5pt, dash pattern=on 2.5pt off 1.8pt"
+                    add_line([p, foot], st, pieces=False)
+                    if not page:
+                        add_line([foot, (p[0], 0.0, zf)], st, pieces=False)
+                        add_line([foot, (0.0, p[1], zf)], st, pieces=False)
+                txt = o.get("label") or (_fig_name_tex(it["name"]) if it["name"] else None)
+                if txt and not o.get("nolabel"):
+                    over.append(rf"\node[font=\small, text={col}, anchor=south west, inner sep=1.5pt] at "
+                                f"({_num(q[0])},{_num(q[1])}) {{{inline_format(txt)}}};")
+            else:
+                over.append(rf"\node[font=\small, text={col}] at ({_num(q[0])},{_num(q[1])}) {{{inline_format(it['text'])}}};")
+            allpts.append(p)
+        elif k == "vector":
+            p, q = it["p"], it["q"]
+            col = color or next(cyc)
+            prims.append(((depth(p) + depth(q)) / 2 + 1e-3,
+                          rf"\draw[draw={col}, line width=1.2pt, -{{Stealth[length=7pt, width=5.5pt]}}] {xy(p)} -- {xy(q)};"))
+            allpts += [p, q]
+            if o.get("label"):
+                a2, b2 = proj(p), proj(q)
+                d = _unit(b2[0] - a2[0], b2[1] - a2[1])
+                over.append(rf"\node[font=\small, text={col}, anchor={_num(math.degrees(math.atan2(d[1], d[0])) + 180)}, "
+                            f"inner sep=2pt] at ({_num(b2[0])},{_num(b2[1])}) {{{inline_format(o['label'])}}};")
+        elif k == "line":
+            p, d = it["p"], it["d"]
+            tlo, thi = -1e18, 1e18
+            for m_, (lo, hi) in enumerate(((x0, x1), (y0, y1), (z0, z1))):
+                if abs(d[m_]) < 1e-12:
+                    if not lo <= p[m_] <= hi:
+                        tlo, thi = 1, 0
+                    continue
+                ta, tb = (lo - p[m_]) / d[m_], (hi - p[m_]) / d[m_]
+                tlo, thi = max(tlo, min(ta, tb)), min(thi, max(ta, tb))
+            if tlo >= thi:
+                raise WorksheetError("[graph3d] line: it doesn't pass through the window")
+            a = tuple(p[m_] + tlo * d[m_] for m_ in range(3))
+            b = tuple(p[m_] + thi * d[m_] for m_ in range(3))
+            col = color or next(cyc)
+            st = f"draw={col}, line width=1pt" + (", dash pattern=on 4pt off 2.5pt" if o.get("style") == "dashed" else "")
+            pts = seg_split(a, b, 30)
+            add_line(pts, st)
+            if o.get("arrows"):
+                for e0, e1 in ((pts[1], pts[0]), (pts[-2], pts[-1])):
+                    prims.append((depth(e1), rf"\draw[draw={col}, line width=1pt, -{{Stealth[length=6pt, width=5pt]}}] "
+                                             f"{xy(e0)} -- {xy(e1)};"))
+            if o.get("label"):
+                q = proj(b)
+                over.append(rf"\node[font=\small, text={col}, anchor=south west] at ({_num(q[0])},{_num(q[1])}) "
+                            f"{{{inline_format(o['label'])}}};")
+        elif k == "curve":
+            col = color or next(cyc)
+            n = 400
+            run, runs = [], []
+            for j in range(n + 1):
+                tv = it["lo"] + (it["hi"] - it["lo"]) * j / n
+                p = (it["fx"](tv), it["fy"](tv), it["fz"](tv))
+                if None in p or not (x0 - 1e-9 <= p[0] <= x1 + 1e-9 and y0 - 1e-9 <= p[1] <= y1 + 1e-9
+                                     and z0 - 1e-9 <= p[2] <= z1 + 1e-9):
+                    if len(run) >= 2:
+                        runs.append(run)
+                    run = []
+                    continue
+                run.append(p)
+            if len(run) >= 2:
+                runs.append(run)
+            if not runs:
+                raise WorksheetError("[graph3d] curve: nothing of it is inside the window")
+            for rn in runs:
+                for j in range(0, len(rn) - 1, 4):
+                    add_line(rn[j:j + 5], f"draw={col}, line width=1.1pt, line join=round", pieces=False)
+            if o.get("arrows"):
+                rn = max(runs, key=len)
+                j = len(rn) // 2
+                prims.append((depth(rn[j]) + 1e-3, rf"\draw[draw={col}, line width=1.1pt, -{{Stealth[length=7pt, width=5.5pt]}}] "
+                                                   f"{xy(rn[j - 2])} -- {xy(rn[j])};"))
+            if o.get("label"):
+                q = proj(runs[-1][-1])
+                over.append(rf"\node[font=\small, text={col}, anchor=west] at ({_num(q[0])},{_num(q[1])}) "
+                            f"{{{inline_format(o['label'])}}};")
+        elif k == "revolve":
+            _g3_revolve(it, add_poly, add_line, prims, over, xy, proj, depth, u)
+        elif k == "cross sections":
+            _g3_sections(it, add_poly, add_line, over, proj)
+
+    prims.sort(key=lambda t: t[0])
+    pts2 = [proj(p) for p in allpts] or [(0.0, 0.0)]
+    body = [tz for _, tz in prims] + over
+    if G["title"]:
+        body.append(rf"\node[anchor=south, font=\small\bfseries, text=wsnavy, inner sep=0pt] "
+                    rf"at ([yshift=7pt]current bounding box.north) {{{inline_format(G['title'])}}};")
+    return (f"\\begin{{tikzpicture}}[x={s:.4f}in, y={s:.4f}in, baseline=(current bounding box.north)]\n"
+            + "\n".join(body) + "\n\\end{tikzpicture}")
+
+
+def _g3_wire(ring, c, col, add_line, depth, M, V):
+    """A circle on a sphere: front arcs solid, back arcs dotted."""
+    vis_run, cur, cur_vis = [], [], None
+    for a, b in zip(ring, ring[1:]):
+        mid = tuple((a[k] + b[k]) / 2 - c[k] for k in range(3))
+        vis = _vdot(M(mid), V) >= 0
+        if cur and vis != cur_vis:
+            vis_run.append((cur, cur_vis))
+            cur = [a]
+        if not cur:
+            cur = [a]
+        cur.append(b)
+        cur_vis = vis
+    if cur:
+        vis_run.append((cur, cur_vis))
+    for pts, vis in vis_run:
+        st = (f"draw={col}, line width=0.55pt" if vis else f"draw={col}!45, line width=0.45pt, dash pattern=on 0.9pt off 1.8pt")
+        add_line(pts, st, pieces=True)
+
+
+def _g3_revolve(it, add_poly, add_line, prims, over, xy, proj, depth, u):
+    """Solid of revolution (page frame: x right, y up, z toward the reader)."""
+    f, g, a, b = it["f"], it["g"], it["a"], it["b"]
+    t_ax, c = it["axis"]
+    o = it["opts"]
+    N = 40
+    top, bot = [], []
+    for k in range(N + 1):
+        xv = a + (b - a) * k / N
+        fv, gv = f(xv), g(xv)
+        if fv is None or gv is None:
+            raise WorksheetError(f"[graph3d] revolve: a curve is undefined at x = {_num(xv)} — shrink the interval")
+        top.append((xv, max(fv, gv)))
+        bot.append((xv, min(fv, gv)))
+    boundary = top + [bot[-1]] + bot[::-1] + [top[0]]
+    # revolve each piece of the region's boundary (top curve, right edge, bottom curve,
+    # left edge) into translucent strips, one polygon per strip
+    M_ = 36
+
+    def rev(p, th):
+        x, y = p
+        if t_ax == "h":
+            rho = y - c
+            return (x, c + rho * math.cos(th), rho * math.sin(th))
+        rho = x - c
+        return (c + rho * math.cos(th), y, rho * math.sin(th))
+    thetas = [2 * math.pi * j / M_ for j in range(M_ + 1)]
+    on_axis = (lambda p: abs(p[1] - c) < 1e-12) if t_ax == "h" else (lambda p: abs(p[0] - c) < 1e-12)
+    for piece in (top, [top[-1], bot[-1]], bot[::-1], [bot[0], top[0]]):
+        if all(on_axis(p) for p in piece) or max(math.dist(piece[0], p) for p in piece) < 1e-12:
+            continue
+        for j in range(M_):
+            strip = [rev(p, thetas[j]) for p in piece] + [rev(p, thetas[j + 1]) for p in piece[::-1]]
+            add_poly(strip, "wsnavy!35", opacity=0.1)
+    # the region in the page plane, its mirror image, and the rims at the ends
+    region = [(x, y, 0.0) for x, y in boundary]
+    add_poly(region, "wsnavy!40", draw="wsnavy", opacity=0.45, lw="0.9pt", dz=0.0)
+    add_line([rev(p, math.pi) for p in boundary], "draw=wsnavy!70, line width=0.6pt", pieces=True)
+    for p in (top[0], top[-1], bot[0], bot[-1]):
+        rim = [rev(p, th) for th in thetas]
+        add_line(rim, "draw=wsnavy!80, line width=0.6pt", pieces=True)
+    # the axis of revolution (dash-dot), a little past the solid, with a turning arrow
+    if t_ax == "h":
+        e0, e1 = (a - 0.12 * (b - a), c, 0.0), (b + 0.12 * (b - a), c, 0.0)
+    else:
+        ys = [y for _, y in boundary]
+        lo, hi = min(ys), max(ys)
+        e0, e1 = (c, lo - 0.12 * (hi - lo), 0.0), (c, hi + 0.15 * (hi - lo), 0.0)
+    if not o.get("noaxis"):
+        prims.append((1e5, rf"\draw[draw=black, line width=0.6pt, dash pattern=on 5pt off 1.5pt on 1pt off 1.5pt] "
+                           f"{xy(e0)} -- {xy(e1)};"))
+        rr = 0.06 * math.dist(e0, e1)
+        cen = tuple(e1[k] - (e1[k] - e0[k]) * 0.045 for k in range(3))
+        if t_ax == "h":
+            arc = [(cen[0], cen[1] + rr * math.cos(th), rr * math.sin(th)) for th in
+                   [math.radians(30 + 300 * j / 30) for j in range(31)]]
+        else:
+            arc = [(cen[0] + rr * math.cos(th), cen[1], rr * math.sin(th)) for th in
+                   [math.radians(30 + 300 * j / 30) for j in range(31)]]
+        prims.append((1e5, rf"\draw[draw=black, line width=0.6pt, -{{Stealth[length=4.5pt, width=4pt]}}] "
+                           + " -- ".join(xy(p) for p in arc) + ";"))
+    # the representative slice
+    sl = it["slice"]
+    if not o.get("noslice"):
+        if sl is None:
+            sl = ("disc", a + 0.62 * (b - a)) if t_ax == "h" else ("disc", None)
+        kind, val = sl
+        if kind == "shell":
+            x_ = val
+            fv, gv = f(x_), g(x_)
+            r_ = abs(x_ - c)
+            ylo, yhi = min(fv, gv), max(fv, gv)
+            for j in range(M_):
+                th0, th1 = thetas[j], thetas[j + 1]
+                quad = [(c + r_ * math.cos(th0), ylo, r_ * math.sin(th0)), (c + r_ * math.cos(th1), ylo, r_ * math.sin(th1)),
+                        (c + r_ * math.cos(th1), yhi, r_ * math.sin(th1)), (c + r_ * math.cos(th0), yhi, r_ * math.sin(th0))]
+                add_poly(quad, "wsgold", opacity=0.35)
+            for yv in (ylo, yhi):
+                add_line([(c + r_ * math.cos(th), yv, r_ * math.sin(th)) for th in thetas],
+                         "draw=wsgold!70!black, line width=0.7pt", pieces=True)
+        else:
+            if t_ax == "h":
+                x_ = val
+                fv, gv = f(x_), g(x_)
+                d1, d2 = abs(fv - c), abs(gv - c)
+                Ro = max(d1, d2)
+                Ri = 0.0 if min(fv, gv) <= c <= max(fv, gv) else min(d1, d2)
+
+                def ring(r_):
+                    return [(x_, c + r_ * math.cos(th), r_ * math.sin(th)) for th in thetas]
+                anchor = (x_, c, 0.0)
+            else:
+                ys = [y for _, y in top + bot]
+                y_ = val if val is not None else (min(ys) + max(ys)) / 2
+                xs_in = [a + (b - a) * k / 400 for k in range(401)
+                         if min(f(a + (b - a) * k / 400), g(a + (b - a) * k / 400)) <= y_ <=
+                         max(f(a + (b - a) * k / 400), g(a + (b - a) * k / 400))]
+                if not xs_in:
+                    raise WorksheetError(f"[graph3d] revolve: the slice at y = {_num(y_)} misses the region")
+                xl, xh = min(xs_in), max(xs_in)
+                ds = [abs(xl - c), abs(xh - c)]
+                Ro = max(ds)
+                Ri = 0.0 if xl <= c <= xh else min(ds)
+
+                def ring(r_):
+                    return [(c + r_ * math.cos(th), y_, r_ * math.sin(th)) for th in thetas]
+                anchor = (c, y_, 0.0)
+            outer = ring(Ro)
+            if Ri > 1e-9:
+                inner = ring(Ri)
+                path = " -- ".join(xy(p) for p in outer) + " -- cycle " + " -- ".join(xy(p) for p in inner[::-1]) + " -- cycle"
+                prims.append((2e5, rf"\filldraw[fill=wsgold, fill opacity=0.55, draw=wsgold!60!black, line width=0.7pt, "
+                                   rf"even odd rule] {path};"))
+            else:
+                prims.append((2e5, rf"\filldraw[fill=wsgold, fill opacity=0.55, draw=wsgold!60!black, line width=0.7pt] "
+                                   + " -- ".join(xy(p) for p in outer) + " -- cycle;"))
+            if o.get("radii") or isinstance(o.get("radii"), str):
+                labs = [t.strip() for t in o["radii"].split("|")] if isinstance(o["radii"], str) else ["$R$", "$r$"]
+                tip_o = outer[0]
+                prims.append((3e5, rf"\draw[draw=black, line width=0.6pt] {xy(anchor)} -- {xy(tip_o)};"))
+                qa, qo = proj(anchor), proj(tip_o)
+                over.append(rf"\node[font=\small, anchor=east, inner sep=1.5pt] at "
+                            f"({_num((qa[0] + qo[0]) / 2 - u(1))},{_num(qa[1] + 0.75 * (qo[1] - qa[1]))}) "
+                            f"{{{inline_format(labs[0] if labs else '$R$')}}};")
+                if Ri > 1e-9 and len(labs) > 1:
+                    tip_i = ring(Ri)[0]
+                    qi = proj(tip_i)
+                    over.append(rf"\node[font=\small, anchor=west, inner sep=1.5pt] at "
+                                f"({_num(qa[0] + u(1))},{_num((qa[1] + qi[1]) / 2)}) {{{inline_format(labs[1])}}};")
+    if o.get("label"):
+        q = proj((a + 0.35 * (b - a), (top[N // 3][1] + bot[N // 3][1]) / 2, 0.0))
+        over.append(rf"\node[font=\small] at ({_num(q[0])},{_num(q[1])}) {{{inline_format(o['label'])}}};")
+
+
+def _g3_sections(it, add_poly, add_line, over, proj):
+    """Known cross sections standing on a region of the xy-plane (slices perpendicular to x)."""
+    f, g, a, b, n, shape = it["f"], it["g"], it["a"], it["b"], it["n"], it["shape"]
+    o = it["opts"]
+    N = 60
+    top, bot = [], []
+    for k in range(N + 1):
+        xv = a + (b - a) * k / N
+        fv, gv = f(xv), g(xv)
+        if fv is None or gv is None:
+            raise WorksheetError(f"[graph3d] cross sections: a curve is undefined at x = {_num(xv)}")
+        top.append((xv, max(fv, gv), 0.0))
+        bot.append((xv, min(fv, gv), 0.0))
+    add_poly(top + bot[::-1], "wsnavy!35", draw="wsnavy", opacity=0.5, lw="0.8pt", dz=-1e-3)
+
+    def section(xv):
+        fv, gv = f(xv), g(xv)
+        lo, hi = min(fv, gv), max(fv, gv)
+        s_ = hi - lo
+        if shape == "square":
+            return [(xv, lo, 0.0), (xv, hi, 0.0), (xv, hi, s_), (xv, lo, s_)]
+        if shape == "rectangle":
+            return [(xv, lo, 0.0), (xv, hi, 0.0), (xv, hi, it["height"]), (xv, lo, it["height"])]
+        if shape == "semicircle":
+            cc = (lo + hi) / 2
+            return [(xv, cc + s_ / 2 * math.cos(math.pi * j / 24), s_ / 2 * math.sin(math.pi * j / 24)) for j in range(25)]
+        if shape == "equilateral":
+            return [(xv, lo, 0.0), (xv, hi, 0.0), (xv, (lo + hi) / 2, s_ * math.sqrt(3) / 2)]
+        if o.get("hypotenuse"):
+            return [(xv, lo, 0.0), (xv, hi, 0.0), (xv, (lo + hi) / 2, s_ / 2)]
+        return [(xv, lo, 0.0), (xv, hi, 0.0), (xv, lo, s_)]
+    for j in range(n):
+        xv = a + (b - a) * (j + 0.5) / n
+        add_poly(section(xv), "wsgold", draw="wsgold!55!black", opacity=0.55, lw="0.7pt", dz=1e-3)
+    # faint outline of the solid the slices build
+    env = [section(a + (b - a) * k / N) for k in range(N + 1)]
+    if shape in ("square", "rectangle"):
+        for idx in (2, 3):
+            add_line([e[idx] for e in env], "draw=wsgold!60!black, line width=0.4pt, dash pattern=on 2pt off 1.5pt")
+    elif shape == "semicircle":
+        add_line([e[12] for e in env], "draw=wsgold!60!black, line width=0.4pt, dash pattern=on 2pt off 1.5pt")
+    else:
+        add_line([e[2] for e in env], "draw=wsgold!60!black, line width=0.4pt, dash pattern=on 2pt off 1.5pt")
+    if o.get("label"):
+        q = proj((a + 0.5 * (b - a), (top[N // 2][1] + bot[N // 2][1]) / 2, 0.0))
+        over.append(rf"\node[font=\small] at ({_num(q[0])},{_num(q[1])}) {{{inline_format(o['label'])}}};")
+
+
+# open / close tags of every picture block (a new block type registers here)
+_PIC_BLOCKS = {
+    "graph": (GRAPH_OPEN_RE, GRAPH_CLOSE_RE),
+    "figure": (FIGURE_OPEN_RE, FIGURE_CLOSE_RE),
+    "diagram": (DIAGRAM_OPEN_RE, DIAGRAM_CLOSE_RE),
+    "solid": (SOLID_OPEN_RE, SOLID_CLOSE_RE),
+    "graph3d": (GRAPH3D_OPEN_RE, GRAPH3D_CLOSE_RE),
+}
+
+
+def _pic_block(line: str):
+    """(kind, close_re) if line opens a picture block ([graph], [figure], [diagram],
+    [solid], [graph3d]), else None."""
+    for kind, (op, cl) in _PIC_BLOCKS.items():
+        if op.match(line):
+            return kind, cl
+    return None
+
+
+def _pic_close(line: str):
+    """kind if line closes a picture block, else None."""
+    for kind, (_, cl) in _PIC_BLOCKS.items():
+        if cl.match(line):
+            return kind
+    return None
+
+
+def render_picture(kind: str, lines: list) -> str:
+    return {"graph": render_graph, "figure": render_figure, "diagram": render_diagram,
+            "solid": render_solid, "graph3d": render_graph3d}[kind](lines)
 
 
 def render_graph_row(graphs: list) -> str:
-    """Consecutive [graph] / [figure] blocks sit side by side, wrapping to new
-    rows as needed. Each picture is shrunk (never enlarged) to the current
-    line width, so a large graph still fits inside a narrow column or cell."""
-    pics = [r"\wsfit{" + (render_figure(b) if kind == "figure" else render_graph(b) if kind == "graph"
-                          else _x3d().render_block(kind, b)) + "}"
-            for kind, b in graphs]
+    """Consecutive [graph] / [figure] / [diagram] / [solid] / [graph3d] blocks sit side
+    by side, wrapping to new rows as needed. Each picture is shrunk (never enlarged)
+    to the current line width, so a large graph still fits inside a narrow column or cell."""
+    pics = [r"\wsfit{" + (_x3d().render_block(kind, b)
+                           if kind in ("solid", "graph3d") and _x3d().claims(kind, b)
+                           else r"\wsform{" + render_picture(kind, b) + "}" if kind == "graph3d"
+                           else render_picture(kind, b)) + "}" for kind, b in graphs]
     return (
         "\\begin{center}\\setlength{\\lineskip}{14pt}\n"
         + "\\hspace{1em}\n".join(pics)
@@ -2722,8 +7324,10 @@ def render_box(spec: str, inner: list) -> str:
     body = render_body(inner, inner_mode=True)
     head = (f"{{\\bfseries\\color{{{title_color}}}{inline_format(title)}}}\\par\\nopagebreak\n"
             if title else "")
+    # keep: off (lesson/book documents) lets a tall box continue on the next page
+    brk = "breakable, " if not KEEP_TOGETHER else ""
     return (
-        f"\\begin{{tcolorbox}}[{opts}, left=9pt, right=8pt, top=5pt, bottom=6pt, "
+        f"\\begin{{tcolorbox}}[{brk}{opts}, left=9pt, right=8pt, top=5pt, bottom=6pt, "
         "before skip=\\wsboxskip, after skip=\\wsboxskip, "
         "before upper={\\setlength{\\parskip}{\\wsparskip}}]\n"
         + head + (body or "\\mbox{}") + "\n\\end{tcolorbox}"
@@ -2832,13 +7436,9 @@ def render_body(lines: list, part_space: str = "0in", info: dict | None = None,
     n = len(lines)
     while i < n:
         ln = lines[i]
-        if GRAPH_OPEN_RE.match(ln) or FIGURE_OPEN_RE.match(ln) or X3D_OPEN_RE.match(ln):
-            if X3D_OPEN_RE.match(ln):
-                kind = "solid" if X3D_OPEN_RE.match(ln).group(1).lower() == "solid" else "graph3d"
-                close_re = X3D_CLOSE_RE
-            else:
-                kind = "graph" if GRAPH_OPEN_RE.match(ln) else "figure"
-                close_re = GRAPH_CLOSE_RE if kind == "graph" else FIGURE_CLOSE_RE
+        pic = _pic_block(ln)
+        if pic:
+            kind, close_re = pic
             flush_list()
             flush_para()
             j = i + 1
@@ -2849,10 +7449,8 @@ def render_body(lines: list, part_space: str = "0in", info: dict | None = None,
             graphs.append((kind, lines[i + 1 : j]))
             i = j + 1
             continue
-        if X3D_CLOSE_RE.match(ln):
-            raise WorksheetError(f"found {ln.strip()} without a matching opening tag above it")
-        if GRAPH_CLOSE_RE.match(ln) or FIGURE_CLOSE_RE.match(ln):
-            kind = "graph" if GRAPH_CLOSE_RE.match(ln) else "figure"
+        if _pic_close(ln):
+            kind = _pic_close(ln)
             raise WorksheetError(f"found [/{kind}] without a matching [{kind}] above it")
         bm = BOX_OPEN_RE.match(ln)
         if bm:
@@ -2967,13 +7565,27 @@ def render_body(lines: list, part_space: str = "0in", info: dict | None = None,
     return "\n\n".join(tex for _, tex in blocks)
 
 
+PROBLEM_WORD = None   # set from [settings marker: ...] / --marker by build_latex_document
+KEEP_TOGETHER = True  # set from [settings keep: off] by build_latex_document
+
+
+def _marker(p) -> str:
+    """The header label: the [settings marker] word if set ("" = bare number), else the
+    word the source used (Section/Part/Lesson), else Problem."""
+    num = p["num"] if isinstance(p, dict) else p
+    if PROBLEM_WORD is not None:
+        return f"{PROBLEM_WORD} {num}." if PROBLEM_WORD else f"{num}."
+    word = (p.get("word") if isinstance(p, dict) else "") or "Problem"
+    return f"{word} {num}."
+
+
 def _problem_header(p: dict, title: str | None) -> str:
     star = r" {\color{wsgold}$\bigstar$}" if p["star"] else ""
     if title:
-        return (rf"\noindent{{\large\bfseries\color{{wsnavy}}Problem {p['num']}.\enspace "
+        return (rf"\noindent{{\large\bfseries\color{{wsnavy}}{_marker(p)}\enspace "
                 rf"{inline_format(title)}}}{star}\par\nopagebreak\vspace{{3pt}}"
                 r"{\color{wsnavy!30}\hrule height 0.6pt}\nopagebreak\vspace{2pt}")
-    return rf"\noindent\textbf{{\color{{wsnavy}}Problem {p['num']}.}}{star}\par\nopagebreak"
+    return rf"\noindent\textbf{{\color{{wsnavy}}{_marker(p)}}}{star}\par\nopagebreak"
 
 
 def build_problem_block(p: dict, spacing_in: str, part_space: str = "0in") -> str:
@@ -3009,6 +7621,11 @@ def build_problem_block(p: dict, spacing_in: str, part_space: str = "0in") -> st
     parts = [header]
     if body:
         parts.append(body)
+    if not KEEP_TOGETHER:
+        # [settings keep: off]: flow like running text; only the header is kept with
+        # the lines after it
+        need = "\\needspace{6\\baselineskip}\n" if title else "\\needspace{3\\baselineskip}\n"
+        return need + "\n\n".join(parts) + workspace + tail
     if _has_block(lines):
         # samepage can't stop a break between paragraphs, and a tall graph
         # makes that break likely; an unbreakable minipage keeps the whole
@@ -3030,15 +7647,13 @@ def build_problem_block(p: dict, spacing_in: str, part_space: str = "0in") -> st
 
 
 def _has_block(lines: list) -> bool:
-    return any(GRAPH_OPEN_RE.match(ln) or FIGURE_OPEN_RE.match(ln) or TABLE_ROW_RE.match(ln)
-               or X3D_OPEN_RE.match(ln)
-               for ln in lines)
+    return any(_pic_block(ln) or TABLE_ROW_RE.match(ln) for ln in lines)
 
 
 def build_answer_item(a: dict) -> str:
     body = render_body(a["lines"], inner_mode=False)
     label = rf"\textbf{{\color{{wsnavy}}{a['num']}.}}"
-    if _has_block(a["lines"]):
+    if _has_block(a["lines"]) and KEEP_TOGETHER:
         # [t] aligns the minipage's first line with the label; if the answer
         # opens with a graph/table, an empty first line keeps the label on top.
         lead = "\\mbox{}\n\n" if body.startswith("\\begin{center}") else ""
@@ -3164,6 +7779,7 @@ DOC_TEMPLATE = r"""\documentclass[11pt]{article}
 \usepackage[letterpaper, top=0.46in, bottom=0.55in, left=0.75in, right=0.75in, headheight=14pt, headsep=14pt]{geometry}
 \usepackage{mathpazo}
 \usepackage{amsmath,amssymb}
+\usepackage{textcomp}
 \usepackage[protrusion=true,expansion=false]{microtype}
 \usepackage{enumitem}
 \usepackage[most]{tcolorbox}
@@ -3193,6 +7809,11 @@ DOC_TEMPLATE = r"""\documentclass[11pt]{article}
 % shrink a picture/table to the line width only if it's wider (never enlarge)
 \newsavebox{\wsfitbox}
 \newcommand{\wsfit}[1]{\sbox{\wsfitbox}{#1}\ifdim\wd\wsfitbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\wsfitbox}}\else\usebox{\wsfitbox}\fi}
+
+% a large picture is written straight into the PDF as a form XObject, so TeX's memory
+% only ever holds one of them (3-D graphs have thousands of faces)
+\newsavebox{\wsformbox}
+\newcommand{\wsform}[1]{\sbox{\wsformbox}{#1}\immediate\pdfxform\wsformbox\pdfrefxform\pdflastxform}
 
 % spacing (set by --density / [settings density: ...])
 \newlength{\wsparskip}
@@ -3229,16 +7850,7 @@ __SUBTITLE_LINE__
 \vspace{6pt}
 \end{center}
 
-\noindent
-\begin{minipage}[t]{0.5\linewidth}
-Name: \rule{2.4in}{0.5pt}
-\end{minipage}%
-\begin{minipage}[t]{0.5\linewidth}\raggedleft
-Date: \rule{1.6in}{0.5pt}
-\end{minipage}
-
-\vspace{14pt}
-
+__NAME_LINE__
 __PROBLEMS__
 
 __ANSWER_KEY__
@@ -3258,9 +7870,13 @@ def _density_tex(density: str) -> str:
 
 
 def build_latex_document(data: dict, spacing: str = "standard", density: str = "normal",
-                         part_spacing: str = "none") -> str:
+                         part_spacing: str = "none", marker: str | None = None) -> str:
     """spacing / part_spacing: a preset name (none, compact, standard, large,
-    xlarge) or a length ("1.2in"); density: compact | normal | relaxed | spacious."""
+    xlarge) or a length ("1.2in"); density: compact | normal | relaxed | spacious;
+    marker: the word before each problem number (default Problem; "" for none)."""
+    global PROBLEM_WORD, KEEP_TOGETHER
+    PROBLEM_WORD = marker
+    KEEP_TOGETHER = data.get("settings", {}).get("keep", True)
     spacing_in = _parse_space(spacing, "--spacing")
     part_in = _parse_space(part_spacing, "--part-spacing", default="none")
     density = _norm_density(density, "--density")
@@ -3278,8 +7894,8 @@ def build_latex_document(data: dict, spacing: str = "standard", density: str = "
     if data["answers"]:
         key_body = build_answer_key(data["answers"], data["problems"])
         answer_key_tex = (
-            "\\clearpage\n"
-            "\\begin{center}\n"
+            ("\\clearpage\n" if KEEP_TOGETHER else "\\par\\vspace{18pt}\\needspace{14\\baselineskip}\n")
+            + "\\begin{center}\n"
             "{\\Large\\bfseries\\color{wsnavy} Answer Key}\n"
             "\\end{center}\n"
             "\\vspace{6pt}\n"
@@ -3294,6 +7910,11 @@ def build_latex_document(data: dict, spacing: str = "standard", density: str = "
     doc = doc.replace("__HEADER_TITLE__", title_tex)
     doc = doc.replace("__DOC_TITLE__", title_tex)
     doc = doc.replace("__SUBTITLE_LINE__", subtitle_line)
+    name_line = ("\\noindent\n\\begin{minipage}[t]{0.5\\linewidth}\nName: \\rule{2.4in}{0.5pt}\n"
+                 "\\end{minipage}%\n\\begin{minipage}[t]{0.5\\linewidth}\\raggedleft\n"
+                 "Date: \\rule{1.6in}{0.5pt}\n\\end{minipage}\n\n\\vspace{14pt}\n"
+                 if data.get("settings", {}).get("nameline", True) else "\\vspace{2pt}\n")
+    doc = doc.replace("__NAME_LINE__", name_line)
     doc = doc.replace("__PROBLEMS__", problems_tex)
     doc = doc.replace("__ANSWER_KEY__", answer_key_tex)
     return doc
@@ -3316,6 +7937,8 @@ def compile_pdf(tex_path: Path, workdir: Path) -> Path:
             cwd=workdir,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",   # pdflatex echoes input bytes (e.g. · in kg·m²) in its log
         )
         if result.returncode != 0:
             log_path = tex_path.with_suffix(".log")
@@ -3356,6 +7979,12 @@ def main():
              "gap between problems (default: normal)",
     )
     ap.add_argument(
+        "--marker",
+        default=None,
+        help='Word printed before each problem number: Problem (default), Section, Part, '
+             'Lesson, Question, or "none" for a bare number',
+    )
+    ap.add_argument(
         "--outdir",
         default=".",
         help="Directory to write the .tex/.pdf into (default: current directory)",
@@ -3386,8 +8015,9 @@ def main():
     spacing = args.spacing or st.get("spacing") or "standard"
     part_spacing = args.part_spacing or st.get("part_spacing") or "none"
     density = args.density or st.get("density") or "normal"
+    marker = args.marker if args.marker is not None else st.get("marker")
     try:
-        tex_content = build_latex_document(data, spacing, density, part_spacing)
+        tex_content = build_latex_document(data, spacing, density, part_spacing, marker)
     except WorksheetError as e:
         print(f"Input error: {e}", file=sys.stderr)
         sys.exit(1)

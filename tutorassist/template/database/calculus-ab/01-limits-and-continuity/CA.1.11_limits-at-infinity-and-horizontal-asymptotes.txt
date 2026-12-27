@@ -1,0 +1,114 @@
+CA.1.11 — Limits at Infinity and Horizontal Asymptotes
+Calculus AB · Unit 1: Limits and Continuity · Demana-Calc §2.2 · Stewart-ET §2.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.1.11, map: calculus-ab, unit: 1, title: Limits at Infinity and Horizontal Asymptotes, sources: Demana-Calc §2.2 (pp. 70–75); Stewart-ET §2.6 (pp. 127–133), standards: CED 1.15, prereqs: CA.1.3, next: CA.1.12, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **limit at infinity** $\lim\limits_{x \to \infty} f(x) = L$ means the values $f(x)$ can be made as close to $L$ as we like by taking $x$ large enough (moving far to the right). $\lim\limits_{x \to -\infty} f(x) = L$ is the same far to the left.
+The line $y = b$ is a **horizontal asymptote** of $y = f(x)$ if $\lim\limits_{x \to \infty} f(x) = b$ or $\lim\limits_{x \to -\infty} f(x) = b$ (Demana's definition). A graph may have two, one or none.
+$\lim\limits_{x \to \infty} f(x) = \infty$ (an **infinite limit at infinity**) means the values grow without bound as $x$ grows.
+The **leading term** of a polynomial is its term of highest degree. Demana calls $g$ a **right end behavior model** for $f$ if $\lim\limits_{x \to \infty} \dfrac{f(x)}{g(x)} = 1$, a **left end behavior model** if the same holds as $x \to -\infty$, and simply an **end behavior model** if both hold.
+[/box]
+
+[box: Key idea]
+Far from the origin, small terms stop mattering. The basic fact (Stewart's Theorem 5): for any rational $r > 0$,
+$$\lim_{x \to \infty} \frac{1}{x^r} = 0$$
+(and also as $x \to -\infty$ when $x^r$ is defined). The limit laws (Demana's Theorem 5) still hold as $x \to \pm\infty$ for limits that are real numbers.
+**Rational functions** — divide the numerator and denominator by the highest power of $x$ in the denominator, then let every $\dfrac{c}{x^r} \to 0$. The result depends only on the leading terms, so the **end behavior model** $\dfrac{a_n x^n}{b_m x^m}$ gives it at once:
+(1) degree of top $<$ degree of bottom: the limit is $0$ (asymptote $y = 0$);
+(2) degrees equal: the limit is $\dfrac{a_n}{b_m}$, the ratio of leading coefficients;
+(3) degree of top $>$ degree of bottom: $\pm\infty$, no horizontal asymptote; the model's sign tells which.
+**Radicals** — $\sqrt{x^2} = |x|$. For $x > 0$ that is $x$, but for $x < 0$ it is $-x$, so dividing a root by $x$ flips a sign as $x \to -\infty$.
+**Exponentials** — $\lim\limits_{x \to -\infty} e^x = 0$, $\lim\limits_{x \to \infty} e^x = \infty$, and so $e^{-x} \to 0$ as $x \to \infty$.
+[/box]
+
+[box gold: $\sqrt{x^2} = -x$ when $x$ is negative]
+To bring $x$ inside a square root as $x \to -\infty$, write $x = -\sqrt{x^2}$. Forgetting this sign is the classic way to miss a second horizontal asymptote.
+[/box]
+
+[box gray: Connections]
+Builds on CA.1.3 Limit Laws and Direct Substitution.
+Leads to CA.1.12 The Intermediate Value Theorem, CA.5.8 Sketching Graphs of Functions and Their Derivatives and CA.7.6 Exponential Growth and Decay Models, where limits at infinity give long-run values.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the three degree cases).** Find (i) $\lim\limits_{x \to \infty} \dfrac{4x^2 - x + 3}{2x^2 + 5}$, (ii) $\lim\limits_{x \to -\infty} \dfrac{3x + 1}{x^2 - 4}$, (iii) $\lim\limits_{x \to \infty} \dfrac{x^3 - 2}{5x + 1}$.
+- **(i) Divide by $x^2$:**
+  $$\lim_{x \to \infty} \frac{4 - \frac{1}{x} + \frac{3}{x^2}}{2 + \frac{5}{x^2}} = \frac{4 - 0 + 0}{2 + 0} = 2$$
+  Equal degrees, ratio of leading coefficients $\tfrac{4}{2}$: horizontal asymptote $y = 2$.
+- **(ii) Divide by $x^2$:** $\dfrac{\frac{3}{x} + \frac{1}{x^2}}{1 - \frac{4}{x^2}} \to \dfrac{0}{1} = 0$. Bottom degree is larger: asymptote $y = 0$.
+- **(iii) End behavior model:** $\dfrac{x^3}{5x} = \dfrac{x^2}{5}$, which $\to \infty$. So the limit is $\infty$; no horizontal asymptote.
+- **Check (Demana's test for (iii)):** $\dfrac{(x^3 - 2)/(5x + 1)}{x^2/5} = \dfrac{5x^3 - 10}{5x^3 + x^2} \to 1$, so $\dfrac{x^2}{5}$ really is an end behavior model ✓
+
+**Example B (a radical — two different asymptotes).** Find the horizontal asymptotes of $f(x) = \dfrac{\sqrt{9x^2 + 4}}{2x - 1}$.
+
+[graph]
+size: medium
+x: -10 to 10
+y: -5 to 5
+y = sqrt(9x^2 + 4)/(2x - 1)
+y = 1.5 [dashed, gray]
+y = -1.5 [dashed, gray]
+x = 0.5 [dashed, gray]
+[/graph]
+
+- **As $x \to \infty$** ($x > 0$, so $x = \sqrt{x^2}$): divide top and bottom by $x$:
+  $$\frac{\sqrt{9 + \frac{4}{x^2}}}{2 - \frac{1}{x}} \to \frac{\sqrt9}{2} = \frac{3}{2}$$
+- **As $x \to -\infty$** ($x < 0$, so $x = -\sqrt{x^2}$): dividing the root by $x$ brings in a minus sign:
+  $$\frac{-\sqrt{9 + \frac{4}{x^2}}}{2 - \frac{1}{x}} \to -\frac{3}{2}$$
+- **Conclusion:** horizontal asymptotes $y = \dfrac{3}{2}$ (on the right) and $y = -\dfrac{3}{2}$ (on the left). The dashed line $x = \tfrac{1}{2}$ is a vertical asymptote (CA.1.10).
+- **Check:** $f(10) \approx 1.582$ and $f(-10) \approx -1.432$, heading toward $1.5$ and $-1.5$ ✓
+
+**Example C (an exponential model).** A lake's fish population is modeled by $P(t) = \dfrac{800}{1 + 7e^{-0.5t}}$, $t$ in years. Find $\lim\limits_{t \to \infty} P(t)$ and $\lim\limits_{t \to -\infty} P(t)$.
+
+[graph]
+size: medium
+x: -6 to 16
+y: 0 to 900
+ystep: 100
+xlabel: $t$
+ylabel: $P$
+y = 800/(1 + 7e^(-0.5x))
+y = 800 [dashed, gray]
+[/graph]
+
+- **As $t \to \infty$:** $-0.5t \to -\infty$, so $e^{-0.5t} \to 0$ and $P(t) \to \dfrac{800}{1 + 0} = 800$.
+- **As $t \to -\infty$:** $e^{-0.5t} \to \infty$, so the denominator grows without bound and $P(t) \to 0$.
+- **Meaning:** $y = 800$ and $y = 0$ are horizontal asymptotes; in the long run the population levels off near $800$ fish.
+- **Check:** $P(0) = \dfrac{800}{8} = 100$ and $P(10) \approx 764$, rising toward $800$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **"A graph never crosses its horizontal asymptote."** False: the asymptote only describes the far left or far right. Stewart's Figure 2 shows graphs that cross $y = L$ again and again while approaching it.
+- **Subtracting infinities.** $\lim\limits_{x \to \infty} (x^2 - x)$ is not "$\infty - \infty = 0$." Stewart factors: $x(x - 1) \to \infty$. The limit laws need real-number limits.
+- **Mixing up the degree rules.** A bigger top degree means *no* horizontal asymptote, not $y = 0$. Write the end behavior model $\dfrac{a_n x^n}{b_m x^m}$ and simplify it instead of memorizing.
+- **Dropping the sign under a root as $x \to -\infty$** (Example B). Treat $x \to \infty$ and $x \to -\infty$ separately whenever a root or $|x|$ appears.
+- **Assuming every function settles down.** $\lim\limits_{x \to \infty} \sin x$ does not exist; the values oscillate forever (Stewart, Example 8).
+[/box]
+
+Section 4. **Practice**
+
+Find each limit (a number, $\infty$ or $-\infty$, or "does not exist") and name any horizontal asymptote it shows.
+(a) $\lim\limits_{x \to \infty} \dfrac{5x^3 - 2x}{2x^3 + x^2 + 7}$
+(b) $\lim\limits_{x \to -\infty} \dfrac{4x - 9}{x^2 + 1}$
+(c) $\lim\limits_{x \to \infty} \dfrac{x^2 + 3x}{4 - x}$
+(d) $\lim\limits_{x \to \infty} \dfrac{\sqrt{4x^2 + x}}{x + 2}$ and $\lim\limits_{x \to -\infty} \dfrac{\sqrt{4x^2 + x}}{x + 2}$
+(e) $\lim\limits_{x \to \infty} \dfrac{2e^x}{e^x + 3}$ and $\lim\limits_{x \to -\infty} \dfrac{2e^x}{e^x + 3}$
+(f) $\lim\limits_{x \to \infty} \dfrac{\cos 3x}{x + 1}$
+(g) Find an end behavior model for $f(x) = \dfrac{6x^5 - x + 4}{3x^2 + 2x}$, and use it to find $\lim\limits_{x \to -\infty} f(x)$.
+(h) A cup of coffee's temperature after $t$ minutes is $T(t) = 68 + 132e^{-0.05t}$ degrees Fahrenheit. Find $\lim\limits_{t \to \infty} T(t)$ and explain what it means.
+
+Answer Key
+
+4. (a) Equal degrees: divide by $x^3$: $\dfrac{5 - \frac{2}{x^2}}{2 + \frac{1}{x} + \frac{7}{x^3}} \to \dfrac{5}{2}$. **Answer:** $\dfrac{5}{2}$; asymptote $y = \dfrac{5}{2}$.
+  (b) Bottom degree larger: divide by $x^2$: $\dfrac{\frac{4}{x} - \frac{9}{x^2}}{1 + \frac{1}{x^2}} \to 0$. **Answer:** $0$; asymptote $y = 0$.
+  (c) Model $\dfrac{x^2}{-x} = -x \to -\infty$ (Stewart's method: divide by $x$ to get $\dfrac{x + 3}{\frac{4}{x} - 1}$, a large positive over a number near $-1$). **Answer:** $-\infty$; no horizontal asymptote on the right.
+  (d) For $x > 0$: $\dfrac{\sqrt{4 + \frac{1}{x}}}{1 + \frac{2}{x}} \to 2$. For $x < 0$, $x = -\sqrt{x^2}$: $\dfrac{-\sqrt{4 + \frac{1}{x}}}{1 + \frac{2}{x}} \to -2$. **Answer:** $2$ and $-2$; asymptotes $y = 2$ and $y = -2$.
+  (e) As $x \to \infty$ divide by $e^x$: $\dfrac{2}{1 + 3e^{-x}} \to \dfrac{2}{1} = 2$. As $x \to -\infty$, $e^x \to 0$: $\dfrac{0}{0 + 3} = 0$. **Answer:** $2$ and $0$; asymptotes $y = 2$ and $y = 0$.
+  (f) $-\dfrac{1}{x + 1} \le \dfrac{\cos 3x}{x + 1} \le \dfrac{1}{x + 1}$ for $x > -1$, and both bounds $\to 0$ (the Sandwich Theorem at infinity, as in Demana's Example 2). **Answer:** $0$; asymptote $y = 0$.
+  (g) The model is $\dfrac{6x^5}{3x^2} = 2x^3$. As $x \to -\infty$, $2x^3 \to -\infty$. **Answer:** end behavior model $2x^3$; $\lim\limits_{x \to -\infty} f(x) = -\infty$.
+  (h) $e^{-0.05t} \to 0$ as $t \to \infty$, so $T(t) \to 68 + 0$. **Answer:** $68$°F — the coffee cools toward the room's temperature of $68$°F (the horizontal asymptote $T = 68$).

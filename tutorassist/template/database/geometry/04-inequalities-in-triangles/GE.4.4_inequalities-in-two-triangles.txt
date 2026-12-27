@@ -1,0 +1,167 @@
+GE.4.4 — Inequalities in Two Triangles
+Geometry · Unit 4: Inequalities in Triangles · no textbook section uploaded
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.4.4, map: geometry, unit: 4, title: Inequalities in Two Triangles, sources: none uploaded; Kiselev-II §47 (p. 24: the converse used in a proof), standards: —, prereqs: GE.4.2; GE.3.5, next: GE.5.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **included angle** of two sides of a triangle is the angle they form: $AB$ and $AC$ include $\angle A$. The third side, $BC$, is **opposite** that angle.
+Two sides of fixed length joined at a vertex act like a **hinge**: opening the angle between them pushes their free ends apart.
+The **Hinge Theorem** is also called the **SAS Inequality Theorem**; its converse is sometimes called the **SSS Inequality Theorem**.
+The **"Three Possibilities" Property**: for two numbers, either $a > b$, $a = b$, or $a < b$ (GE.4.1).
+[/box]
+
+[box: Key idea]
+SAS says two sides and the included angle fix the third side. If the two sides stay the same but the included angle changes, the third side changes *in the same direction*: \\
+**The Hinge Theorem (SAS Inequality).** If two sides of one triangle are equal to two sides of another triangle, and the included angle of the first is larger than the included angle of the second, then the third side of the first is longer than the third side of the second. \\
+**Its converse (SSS Inequality).** If two sides of one triangle are equal to two sides of another triangle, and the third side of the first is longer than the third side of the second, then the included angle of the first is larger.
+
+**Why the Hinge Theorem is true** (Euclid, *Elements* I.24). Let $AB = DE$, $AC = DF$ and $\angle A > \angle D$.
+(1) Inside $\angle BAC$ draw $AK$ with $\angle BAK = \angle D$ and $AK = DF$. Then $\triangle ABK \cong \triangle DEF$ (SAS), so $BK = EF$.
+(2) Bisect $\angle KAC$; let the bisector meet $BC$ at $M$. Since $AK = AC$ and $AM = AM$, $\triangle AKM \cong \triangle ACM$ (SAS), so $KM = CM$.
+(3) In $\triangle BKM$, $BK < BM + MK = BM + MC = BC$ (Triangle Inequality). So $EF < BC$.
+**The converse** is proved indirectly: if $\angle A = \angle D$, SAS would make $BC = EF$; if $\angle A < \angle D$, the Hinge Theorem would make $BC < EF$. Both contradict $BC > EF$, so $\angle A > \angle D$.
+
+**To use either theorem:**
+(1) Find **two pairs of equal sides** (given, shared, or from a midpoint).
+(2) Compare the **included angles** to get the third sides — or compare the **third sides** to get the angles.
+[/box]
+
+Left: the Hinge Theorem — $AB = DE = 5$, $AC = DF = 4$, $\angle A = 70° > \angle D = 40°$, so $BC > EF$. Right: Euclid's proof inside $\triangle ABC$ ($\triangle ABK$ is a copy of $\triangle DEF$).
+
+[figure]
+size: 2.6in
+triangle ABC AB=5 AC=4 angle A=70
+triangle DEF DE=5 DF=4 angle D=40 at (7.5, 0)
+side AB [ticks: 1]
+side DE [ticks: 1]
+side AC [ticks: 2]
+side DF [ticks: 2]
+angle A 70°
+angle D 40°
+[/figure]
+
+[figure]
+size: 2.3in
+point A (0, 0)
+point B (5, 0)
+point C (1.3681, 3.7588)
+point K (3.0642, 2.5712)
+point M (2.1009, 3.0004)
+polygon ABC
+segment A K [red]
+segment B K [red]
+segment K M [dashed]
+segment A M [dashed]
+side AC [ticks: 2]
+side AK [ticks: 2, red]
+[/figure]
+
+[box gray: Connections]
+Builds on GE.4.2 Side and Angle Inequalities in a Triangle (one triangle) and GE.3.5 SSS Congruence (the equal case). Leads to GE.5.1 The Perpendicular Bisector Theorem and, later, to GE.11.1 Circles, Radii, and Chords (a larger central angle has a longer chord) and GE.10.8 The Law of Cosines, which turns this order into an exact length.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (Hinge Theorem: compare third sides).** In $\triangle PQR$ and $\triangle STU$, $PQ = ST = 7$, $PR = SU = 5$, $\angle P = 82°$ and $\angle S = 58°$. Which is longer, $QR$ or $TU$?
+
+[figure]
+size: 2.6in
+triangle PQR PQ=7 PR=5 angle P=82
+triangle STU ST=7 SU=5 angle S=58 at (10, 0)
+side PQ 7
+side ST 7
+side PR 5
+side SU 5
+angle P 82°
+angle S 58°
+[/figure]
+
+- **Two pairs of equal sides:** $PQ = ST$ and $PR = SU$.
+- **Included angles:** $PQ$ and $PR$ include $\angle P$; $ST$ and $SU$ include $\angle S$. Since $82° > 58°$:
+- **Answer:** $QR > TU$ by the Hinge Theorem.
+- **Check:** the Law of Cosines (GE.10.8) gives $QR \approx 8.0$ and $TU \approx 6.1$ ✓.
+
+**Example B (converse: compare angles).** In $\triangle ABC$ and $\triangle DEF$, $AB = DE = 9$, $BC = EF = 6$, $AC = 11$ and $DF = 8$. Which is larger, $\angle B$ or $\angle E$?
+- **Two pairs of equal sides:** $AB = DE$, $BC = EF$. They include $\angle B$ and $\angle E$.
+- **Third sides:** $AC = 11 > DF = 8$.
+- **Answer:** $\angle B > \angle E$ by the converse of the Hinge Theorem.
+- **Check:** by the Law of Cosines, $\angle B \approx 92.1°$ and $\angle E \approx 60.6°$ ✓.
+
+**Example C (algebra with the converse).** Two triangles have two pairs of equal sides. The third side of the first is longer than the third side of the second; the included angles are $(3x + 15)°$ in the first and $(5x - 9)°$ in the second. Find the possible values of $x$.
+- **Converse:** the first included angle is larger: $3x + 15 > 5x - 9$, so $24 > 2x$ and $x < 12$.
+- **The second angle is positive:** $5x - 9 > 0$, so $x > 1.8$. (The first angle is then less than $180°$ automatically.)
+- **Answer:** $1.8 < x < 12$.
+- **Check:** $x = 10$: angles $45° > 41°$ ✓; $x = 12$: $51° = 51°$, which would make the third sides equal (SAS), not unequal ✓.
+
+**Example D (a proof with a shared side).** Given: in $\triangle ABC$, $M$ is the midpoint of $BC$ and $\angle AMB > \angle AMC$. Prove: $AB > AC$.
+
+[figure]
+size: 2.4in
+point B (0, 0)
+point C (8, 0)
+point M (4, 0)
+point A (5.4, 3.4)
+polygon ABC
+segment A M
+side BM [ticks: 1]
+side MC [ticks: 1]
+angle AMB [arcs: 1]
+angle AMC [arcs: 2]
+[/figure]
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $BM = CM$. | The midpoint of a line segment divides it into two equal segments. |
+| 2. $AM = AM$. | Reflexive. |
+| 3. $\angle AMB > \angle AMC$. | Given. |
+| 4. $AB > AC$. | Hinge Theorem ($\triangle AMB$ and $\triangle AMC$; $AB$ and $AC$ are opposite the included angles at $M$). |
+
+- **Check:** in the figure $\angle AMB \approx 112°$ and $\angle AMC \approx 68°$, and $AB \approx 6.4 > AC \approx 4.3$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using non-included angles.** The theorem compares the angles *between* the two equal pairs of sides. An angle at another vertex tells you nothing.
+- **Only one pair of equal sides.** With just one equal pair, a larger angle does not force a longer third side; both pairs must be equal.
+- **Mixing up which angle goes with which side.** The larger included angle sits across from the longer third side — in the *same* order, as in Theorem 13 for one triangle.
+- **Forgetting the angle limits.** In algebra problems the angles must also be positive (and less than $180°$); include those inequalities.
+[/box]
+
+Section 4. **Practice**
+
+Name the theorem you use in each part.
+(a) In $\triangle ABC$ and $\triangle DEF$, $AB = DE$, $BC = EF$, $\angle B = 65°$ and $\angle E = 72°$. Compare $AC$ and $DF$.
+(b) In $\triangle JKL$ and $\triangle MNO$, $JK = MN = 10$, $JL = MO = 8$, $KL = 12$ and $NO = 10$. Compare $\angle J$ and $\angle M$.
+(c) In the figure, $AB = AD$. Compare $BC$ and $DC$.
+[space 0.05in]
+[figure]
+size: 2.2in
+point A (0, 0)
+point C (7, 0)
+point B from A 5 at 40
+point D from A 5 at -52
+polygon ABCD
+segment A C
+side AB [ticks: 1]
+side AD [ticks: 1]
+angle BAC 40°
+angle DAC 52°
+[/figure]
+(d) Two triangles each have sides $8$ and $10$. Their included angles are $98°$ and $57°$, and the side opposite the $98°$ angle is $2x + 3$ while the side opposite the $57°$ angle is $15$. Find the possible values of $x$.
+(e) Two triangles have two pairs of equal sides. Their third sides are $14$ and $11$, and the included angles opposite them are $(4x - 10)°$ and $(2x + 20)°$. Find the possible values of $x$.
+(f) Given: $D$ is the midpoint of side $AC$ of $\triangle ABC$, and $AB > BC$. Prove: $\angle ADB > \angle CDB$.
+(g) Two hiking groups leave camp. Group 1 walks $5$ km east, turns $40°$ to the left and walks $3$ km. Group 2 walks $5$ km west, turns $65°$ to the right and walks $3$ km. Which group ends farther from camp? Explain with the included angles.
+(h) A student writes: "In $\triangle ABC$ and $\triangle DEF$, $AB = DE$ and $\angle A > \angle D$, so $BC > EF$ by the Hinge Theorem." What is missing?
+
+Answer Key
+
+4. (a) $AB$ and $BC$ include $\angle B$; $DE$ and $EF$ include $\angle E$; $65° < 72°$. **Answer:** $AC < DF$ (Hinge Theorem).
+  (b) $JK$, $JL$ include $\angle J$, opposite $KL = 12$; $MN$, $MO$ include $\angle M$, opposite $NO = 10$. **Answer:** $\angle J > \angle M$ (converse of the Hinge Theorem).
+  (c) $\triangle ABC$ and $\triangle ADC$ have $AB = AD$ and $AC = AC$; the included angles are $\angle BAC = 40°$ and $\angle DAC = 52°$. **Answer:** $BC < DC$ (Hinge Theorem).
+  (d) The Hinge Theorem gives $2x + 3 > 15$, so $x > 6$. The Triangle Inequality gives $2x + 3 < 8 + 10 = 18$, so $x < 7.5$. **Answer:** $6 < x < 7.5$.
+  (e) Converse: $4x - 10 > 2x + 20$, so $x > 15$. The angle is less than $180°$: $4x - 10 < 180$, so $x < 47.5$. **Answer:** $15 < x < 47.5$.
+  (f) 1. $AD = CD$ (The midpoint of a line segment divides it into two equal segments). 2. $BD = BD$ (Reflexive). 3. $AB > BC$ (Given). 4. $\angle ADB > \angle CDB$ (converse of the Hinge Theorem: in $\triangle ADB$ and $\triangle CDB$ the included angles at $D$ are opposite $AB$ and $CB$).
+  (g) Each path is two sides, $5$ and $3$, of a triangle with camp; the included angle is at the turning point. Group 1 turns $40°$, so its included angle is $180° - 40° = 140°$; Group 2's is $180° - 65° = 115°$. **Answer:** Group 1 ends farther from camp ($140° > 115°$; by the Law of Cosines about $7.5$ km against $6.8$ km).
+  (h) The Hinge Theorem needs **two** pairs of equal sides: also $AC = DF$, so that $\angle A$ and $\angle D$ are the included angles of equal sides.

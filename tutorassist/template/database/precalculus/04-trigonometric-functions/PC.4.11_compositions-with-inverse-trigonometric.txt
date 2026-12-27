@@ -1,0 +1,111 @@
+PC.4.11 — Compositions with Inverse Trigonometric Functions
+Precalculus · Unit 4: Trigonometric Functions · Blitzer-PC §4.7 · Stewart-PC §6.4 · Larson-PWL §4.7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.4.11, map: precalculus, unit: 4, title: Compositions with Inverse Trigonometric Functions, sources: Blitzer-PC §4.7 (pp. 621–625: inverse properties; composite expressions; algebraic expressions); Stewart-PC §6.4 (pp. 516–521); Larson-PWL §4.7, standards: AP Precalculus 3.9 Inverse Trigonometric Functions, prereqs: PC.4.10, next: PC.5.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **composition** $f(g(x))$ applies $g$ first, then $f$. Here one of the two is an inverse trigonometric function from PC.4.10, whose output is an angle in its range: $\sin^{-1}$ and $\tan^{-1}$ give angles in the right half of the circle, $\cos^{-1}$ in the upper half.
+
+The **inverse properties** say when a function and its inverse undo each other. An **algebraic expression** in $x$ uses only arithmetic and roots — no trigonometric functions — such as $\sqrt{1 - x^2}$.
+
+For an angle $\theta$ in standard position, a point $(x, y)$ on its terminal side at distance $r = \sqrt{x^2 + y^2}$ from the origin gives $\sin\theta = \frac{y}{r}$, $\cos\theta = \frac{x}{r}$, $\tan\theta = \frac{y}{x}$ (A2.12.3). For a Quadrant I angle this is the **reference right triangle** with legs $x$, $y$ and hypotenuse $r$.
+[/box]
+
+[box: Key idea]
+**Case 1 — a function of its own inverse.** Blitzer's *Inverse Properties*:
+$$\begin{array}{l@{\qquad\qquad}l} \sin(\sin^{-1}x) = x \text{ for } -1 \le x \le 1 & \sin^{-1}(\sin x) = x \text{ for } -\tfrac{\pi}{2} \le x \le \tfrac{\pi}{2} \\[4pt] \cos(\cos^{-1}x) = x \text{ for } -1 \le x \le 1 & \cos^{-1}(\cos x) = x \text{ for } 0 \le x \le \pi \\[4pt] \tan(\tan^{-1}x) = x \text{ for every } x & \tan^{-1}(\tan x) = x \text{ for } -\tfrac{\pi}{2} < x < \tfrac{\pi}{2} \end{array}$$
+
+With the trig function **outside**, $f(f^{-1}(x)) = x$ whenever $f^{-1}(x)$ exists. With the inverse **outside**, $f^{-1}(f(x)) = x$ only when $x$ is already in the inverse's range; otherwise work from the inside out — evaluate $f(x)$, then find the angle in the range with that value.
+[/box]
+
+[box: Key idea (continued)]
+**Case 2 — a function of a different inverse**, such as $\cos\left(\tan^{-1}\frac{5}{12}\right)$:
+(1) **Name the inner angle:** $\theta = \tan^{-1}\frac{5}{12}$, so $\tan\theta = \frac{5}{12}$.
+(2) **Place it:** the range of $\tan^{-1}$ and the sign of the input fix the quadrant — positive input: Quadrant I; negative input: Quadrant IV for $\sin^{-1}$ and $\tan^{-1}$, Quadrant II for $\cos^{-1}$.
+(3) **Sketch a point on the terminal side** that matches the given ratio (with signs), and find the missing coordinate or $r$ from $x^2 + y^2 = r^2$.
+(4) **Read off** the outer function: $\cos\theta = \frac{x}{r} = \frac{12}{13}$.
+
+**Case 3 — algebraic expressions** (Blitzer's Example 9 method). The same steps with a variable: for $\sin(\cos^{-1}x)$, let $\theta = \cos^{-1}x$, so $\cos\theta = \frac{x}{1}$; the triangle has adjacent side $x$, hypotenuse $1$, opposite side $\sqrt{1 - x^2}$, and
+$$\sin(\cos^{-1}x) = \sqrt{1 - x^2} \qquad (-1 \le x \le 1)$$
+
+The root is never negative here because $\theta = \cos^{-1}x$ lies in $[0, \pi]$, where sine is $\ge 0$. Always check the sign this way.
+[/box]
+
+[box gold: The inverse outside does not always cancel]
+$\sin^{-1}\left(\sin\frac{5\pi}{6}\right) = \sin^{-1}\frac{1}{2} = \frac{\pi}{6}$, not $\frac{5\pi}{6}$ — because $\frac{5\pi}{6}$ is not in $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, the range of $\sin^{-1}$.
+[/box]
+
+[box gray: Connections]
+Builds on PC.4.10 Inverse Trigonometric Functions (domains and ranges) and A2.12.3 (ratios from a point on the terminal side). Leads to PC.5.1 Fundamental Trigonometric Identities — $\sin(\cos^{-1}x) = \sqrt{1 - x^2}$ is the Pythagorean identity in disguise — and to calculus, where expressions like $\sec(\tan^{-1}x)$ appear in derivatives and integrals.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the inverse properties).** Find the exact value, if possible: (i) $\sin(\sin^{-1}0.4)$; (ii) $\cos(\cos^{-1}2)$; (iii) $\sin^{-1}\left(\sin\frac{5\pi}{6}\right)$; (iv) $\tan^{-1}\left(\tan\frac{3\pi}{4}\right)$.
+- **(i)** $0.4$ is in $[-1, 1]$, so $\sin(\sin^{-1}0.4) = 0.4$.
+- **(ii)** $2$ is not in $[-1, 1]$: $\cos^{-1}2$ does not exist, so neither does the composition.
+- **(iii)** $\frac{5\pi}{6}$ is not in $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$; work inside out: $\sin\frac{5\pi}{6} = \frac{1}{2}$ and $\sin^{-1}\frac{1}{2} = \frac{\pi}{6}$.
+- **(iv)** $\tan\frac{3\pi}{4} = -1$ and $\tan^{-1}(-1) = -\frac{\pi}{4}$.
+- **Check (iv):** $-\frac{\pi}{4}$ is in $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ and differs from $\frac{3\pi}{4}$ by $\pi$, tangent's period ✓
+
+**Example B (a different inverse, positive input).** Find (i) $\tan\left(\cos^{-1}\frac{8}{17}\right)$ and (ii) $\csc\left(\tan^{-1}\frac{7}{24}\right)$.
+- **(i) Name and place:** $\theta = \cos^{-1}\frac{8}{17}$, $\cos\theta = \frac{8}{17}$, a Quadrant I angle. In its reference triangle the adjacent side is $8$ and the hypotenuse $17$.
+- **Missing side:** $y = \sqrt{17^2 - 8^2} = \sqrt{225} = 15$, so $\tan\theta = \frac{y}{x} = \frac{15}{8}$.
+- **(ii)** $\theta = \tan^{-1}\frac{7}{24}$: Quadrant I, opposite $7$, adjacent $24$, $r = \sqrt{49 + 576} = 25$, so $\csc\theta = \frac{r}{y} = \frac{25}{7}$.
+- **Check:** for (i), $\cos^{-1}\frac{8}{17} \approx 1.0808$ and $\tan 1.0808 \approx 1.875 = \frac{15}{8}$ ✓
+
+[figure]
+size: 1.3in
+right triangle ABC legs 8 15
+side AB 8
+side BC 15
+side CA 17
+angle A $\theta$
+right angle ABC
+[/figure]
+
+**Example C (negative inputs — the quadrant matters).** Find (i) $\cos\left(\sin^{-1}\left(-\frac{5}{13}\right)\right)$ and (ii) $\tan\left(\cos^{-1}\left(-\frac{2}{3}\right)\right)$.
+- **(i)** $\theta = \sin^{-1}\left(-\frac{5}{13}\right)$ is in $\left[-\frac{\pi}{2}, 0\right)$: Quadrant IV, with $y = -5$, $r = 13$. Then $x = +\sqrt{169 - 25} = 12$ (positive in QIV), so $\cos\theta = \frac{12}{13}$.
+- **(ii)** $\theta = \cos^{-1}\left(-\frac{2}{3}\right)$ is in $\left(\frac{\pi}{2}, \pi\right]$: Quadrant II, with $x = -2$, $r = 3$. Then $y = +\sqrt{9 - 4} = \sqrt{5}$ (positive in QII), so $\tan\theta = \frac{\sqrt{5}}{-2} = -\frac{\sqrt{5}}{2}$.
+- **Check (ii):** $\cos^{-1}\left(-\frac{2}{3}\right) \approx 2.3005$ and $\tan 2.3005 \approx -1.118 \approx -\frac{\sqrt{5}}{2}$ ✓
+
+**Example D (an algebraic expression).** Write $\tan(\sin^{-1}x)$ as an algebraic expression in $x$ for $-1 < x < 1$.
+- **Name the angle:** $\theta = \sin^{-1}x$, so $\sin\theta = \frac{x}{1}$: opposite side $x$, hypotenuse $1$.
+- **Missing side:** adjacent $= \sqrt{1 - x^2}$, positive because $\theta$ is in $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, where cosine is positive.
+- **Answer:** $\tan(\sin^{-1}x) = \dfrac{x}{\sqrt{1 - x^2}}$; at $x = \pm 1$ it is undefined, since $\tan\left(\pm\frac{\pi}{2}\right)$ is.
+- **Check:** $x = \frac{3}{5}$: $\frac{3/5}{\sqrt{1 - 9/25}} = \frac{3/5}{4/5} = \frac{3}{4}$, and the $3$-$4$-$5$ triangle gives $\tan\theta = \frac{3}{4}$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Canceling an outside inverse every time.** $\cos^{-1}\left(\cos\frac{7\pi}{4}\right) = \cos^{-1}\frac{\sqrt{2}}{2} = \frac{\pi}{4}$, not $\frac{7\pi}{4}$.
+- **Ignoring the domain.** $\sin(\sin^{-1}1.5)$ is not $1.5$; $\sin^{-1}1.5$ does not exist.
+- **Drawing a negative input in the wrong quadrant.** $\cos^{-1}$ of a negative number is a Quadrant II angle (not QIII or QIV): its $y$-coordinate is positive.
+- **Using a leg as the hypotenuse.** For $\tan\theta = \frac{7}{24}$, the legs are $7$ and $24$; the hypotenuse is $\sqrt{7^2 + 24^2} = 25$.
+- **The wrong sign on the root.** Decide the sign from the quadrant (Case 3), not by habit.
+[/box]
+
+Section 4. **Practice**
+
+Give exact values; write "undefined" if the expression has no value.
+(a) $\cos(\cos^{-1}(-0.3))$; $\tan(\tan^{-1}25)$; $\sin(\sin^{-1}(-2.5))$; $\cos^{-1}\left(\cos\frac{2\pi}{3}\right)$.
+(b) $\sin^{-1}\left(\sin\frac{2\pi}{3}\right)$; $\cos^{-1}\left(\cos\left(-\frac{\pi}{3}\right)\right)$; $\tan^{-1}\left(\tan\frac{5\pi}{6}\right)$; $\sin^{-1}\left(\sin\frac{7\pi}{4}\right)$.
+(c) $\sin\left(\tan^{-1}\frac{3}{4}\right)$; $\cos\left(\sin^{-1}\frac{20}{29}\right)$; $\tan\left(\sin^{-1}\frac{20}{29}\right)$.
+(d) $\sin\left(\cos^{-1}\left(-\frac{7}{25}\right)\right)$; $\tan\left(\sin^{-1}\left(-\frac{1}{4}\right)\right)$; $\cos\left(\tan^{-1}\left(-\sqrt{3}\right)\right)$.
+(e) Write as an algebraic expression in $x$: $\cos(\tan^{-1}x)$; $\sec(\sin^{-1}x)$ for $-1 < x < 1$; $\tan(\cos^{-1}x)$ for $-1 \le x \le 1$, $x \ne 0$.
+(f) Write $\sin\left(\cos^{-1}\frac{x}{3}\right)$ as an algebraic expression for $-3 \le x \le 3$.
+(g) True or false? Give a reason or a counterexample. (i) $\sin^{-1}(\sin x) = x$ for every real $x$. (ii) $\cos(\cos^{-1}x) = x$ for every $x$ in $[-1, 1]$. (iii) $\cos^{-1}(\cos x) = x$ for every $x$ in $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$.
+(h) A $10$-ft ladder leans against a wall with its foot $x$ ft from the wall, so the angle with the ground is $\theta = \cos^{-1}\frac{x}{10}$. Write the height it reaches, $h = 10\sin\theta$, as an algebraic function of $x$, and find $h$ when $x = 6$.
+
+Answer Key
+
+4. (a) $-0.3$ (it is in $[-1, 1]$); $25$; undefined ($-2.5 < -1$, so $\sin^{-1}(-2.5)$ does not exist); $\frac{2\pi}{3}$ (it is in $[0, \pi]$).
+  (b) $\sin\frac{2\pi}{3} = \frac{\sqrt{3}}{2}$, so $\frac{\pi}{3}$. $\cos\left(-\frac{\pi}{3}\right) = \frac{1}{2}$, so $\frac{\pi}{3}$. $\tan\frac{5\pi}{6} = -\frac{\sqrt{3}}{3}$, so $-\frac{\pi}{6}$. $\sin\frac{7\pi}{4} = -\frac{\sqrt{2}}{2}$, so $-\frac{\pi}{4}$.
+  (c) $\tan\theta = \frac{3}{4}$, QI, $r = 5$: $\sin = \frac{3}{5}$. $\sin\theta = \frac{20}{29}$, QI, $x = \sqrt{841 - 400} = 21$: $\cos = \frac{21}{29}$ and $\tan = \frac{20}{21}$.
+  (d) $\cos\theta = -\frac{7}{25}$, QII, $y = \sqrt{625 - 49} = 24$: $\sin = \frac{24}{25}$. $\sin\theta = -\frac{1}{4}$, QIV, $x = \sqrt{16 - 1} = \sqrt{15}$: $\tan = \frac{-1}{\sqrt{15}} = -\frac{\sqrt{15}}{15}$. $\tan^{-1}\left(-\sqrt{3}\right) = -\frac{\pi}{3}$, so $\cos\left(-\frac{\pi}{3}\right) = \frac{1}{2}$.
+  (e) $\theta = \tan^{-1}x$: legs $x$ and $1$, $r = \sqrt{1 + x^2}$, cosine positive on $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$: $\cos(\tan^{-1}x) = \frac{1}{\sqrt{1 + x^2}}$. $\sec(\sin^{-1}x) = \frac{1}{\cos(\sin^{-1}x)} = \frac{1}{\sqrt{1 - x^2}}$. $\theta = \cos^{-1}x$: $\sin\theta = \sqrt{1 - x^2} \ge 0$, so $\tan(\cos^{-1}x) = \frac{\sqrt{1 - x^2}}{x}$ (negative when $x < 0$, as it should be in QII).
+  (f) $\cos\theta = \frac{x}{3}$: adjacent $x$, hypotenuse $3$, opposite $\sqrt{9 - x^2}$ (nonnegative on $[0, \pi]$). **Answer:** $\sin\left(\cos^{-1}\frac{x}{3}\right) = \frac{\sqrt{9 - x^2}}{3}$.
+  (g) (i) False: $\sin^{-1}(\sin\pi) = \sin^{-1}0 = 0 \ne \pi$. (ii) True: $\cos^{-1}x$ exists for every such $x$, and its cosine is $x$ by definition. (iii) False: $\cos^{-1}\left(\cos\left(-\frac{\pi}{4}\right)\right) = \frac{\pi}{4} \ne -\frac{\pi}{4}$; it holds only on $[0, \pi]$.
+  (h) $\cos\theta = \frac{x}{10}$, so the opposite side is $\sqrt{100 - x^2}$ and $h = 10 \cdot \frac{\sqrt{100 - x^2}}{10} = \sqrt{100 - x^2}$. **Answer:** at $x = 6$, $h = \sqrt{64} = 8$ ft.

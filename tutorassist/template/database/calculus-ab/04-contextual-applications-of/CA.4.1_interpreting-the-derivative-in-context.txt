@@ -1,0 +1,107 @@
+CA.4.1 — Interpreting the Derivative in Context
+Calculus AB · Unit 4: Contextual Applications of Differentiation · Demana-Calc §3.4 · Stewart-ET §2.7 · Stewart-ET §3.7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.4.1, map: calculus-ab, unit: 4, title: Interpreting the Derivative in Context, sources: Demana-Calc §3.4 (pp. 127–140); Stewart-ET §2.7 (pp. 146–148); Stewart-ET §3.7 (pp. 225–238), standards: AP Calculus AB CED 4.1 Interpreting the Meaning of the Derivative in Context; CED 4.3 Rates of Change in Applied Contexts Other Than Motion, prereqs: CA.2.3, next: CA.4.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **average rate of change** of $f$ from $a$ to $b$ is $\dfrac{f(b) - f(a)}{b - a}$. The **(instantaneous) rate of change** of $f$ at $a$ is the derivative $f'(a)$ — Demana: "It is conventional to use the word *instantaneous* even when $x$ does not represent time."
+The **units** of $f'(x)$ are the units of $f$ divided by the units of $x$ (dollars per yard, degrees per minute, liters per atmosphere).
+Economists call derivatives **marginals**: if $c(x)$ is the cost of producing $x$ units, the **marginal cost** is $c'(x)$; if $r(x)$ is the revenue from selling $x$ units, the **marginal revenue** is $r'(x)$.
+A function is **sensitive** to changes in $x$ where a small change in $x$ produces a large change in $f(x)$, that is, where $|f'(x)|$ is large.
+[/box]
+
+[box: Key idea]
+$f'(a)$ answers one question: *at the instant the input equals $a$, how fast is the output changing, per unit of input?* Because
+  $$f'(a) = \lim_{\Delta x \to 0} \frac{\Delta f}{\Delta x},$$
+its units are those of $\dfrac{\Delta f}{\Delta x}$ (Stewart). A complete interpretation has four parts:
+(1) **When:** the input value, with its units ("at $t = 10$ minutes").
+(2) **What:** the quantity that is changing ("the temperature of the tea").
+(3) **Direction:** increasing if $f'(a) > 0$, decreasing if $f'(a) < 0$.
+(4) **How fast:** $|f'(a)|$ with units *output per input* ("at $3.5$ °F per minute").
+For a small change $\Delta x$ the derivative also estimates the change in output, $\Delta f \approx f'(a)\,\Delta x$. With $\Delta x = 1$ this is the marginal idea: $c'(x) \approx c(x + 1) - c(x)$, the cost of producing one more unit (Demana: the approximation works best when the slope of $c$ does not change quickly near $x$).
+From a **table**, estimate $f'(a)$ by the average rate of change over the smallest interval of table values around $a$.
+[/box]
+
+[box gold: A rate at an instant, not an amount or a total]
+$W'(5) = 3$ (gallons, minutes) does *not* say the tank holds 3 gallons or gains 3 gallons over 5 minutes. It says that *at* $t = 5$ minutes the amount of water is increasing at $3$ gallons per minute.
+[/box]
+
+[box gray: Connections]
+Builds on CA.2.3 The Derivative as a Function (and CA.2.1 Average and Instantaneous Rates of Change).
+Leads to CA.4.2 Straight-Line Motion, CA.4.3 Introduction to Related Rates, CA.4.5 Local Linearity and Linearization ($\Delta f \approx f'(a)\Delta x$ made precise) and CA.8.3 Accumulation in Applied Contexts.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a population, from a formula).** A pond is stocked with fish, and $t$ months later it holds $P(t) = 2400 + 150t - 3t^2$ fish, for $0 \le t \le 20$. Find and interpret $P'(10)$.
+- **Differentiate:** $P'(t) = 150 - 6t$, so $P'(10) = 90$.
+- **Units:** fish divided by months: fish per month.
+- **Interpret:** at $t = 10$ months, the fish population is increasing at a rate of $90$ fish per month.
+- **Check:** the actual change over the next month is $P(11) - P(10) = 3687 - 3600 = 87$ fish, close to $90$ as $\Delta P \approx P'(10) \cdot 1$ predicts ✓
+
+**Example B (marginal cost and marginal revenue).** A workshop's cost to make $x$ chairs a week is $c(x) = 0.02x^2 + 15x + 400$ dollars, and its revenue from selling them is $r(x) = 40x - 0.05x^2$ dollars. It now makes $100$ chairs a week. Find and interpret the marginal cost and the marginal revenue.
+- **Marginal cost:** $c'(x) = 0.04x + 15$, so $c'(100) = 19$ dollars per chair.
+- **Marginal revenue:** $r'(x) = 40 - 0.1x$, so $r'(100) = 30$ dollars per chair.
+- **Interpret:** at a production level of $100$ chairs a week, making one more chair adds about \$19 to cost and about \$30 to revenue, so increasing production would raise profit.
+- **Check:** $c(101) - c(100) = 0.02(10{,}201 - 10{,}000) + 15 = 19.02$ dollars, as $c'(100)$ predicts ✓
+
+**Example C (estimating from a table).** An oven is switched on at $t = 0$. Its temperature $T(t)$ in °F is recorded every $4$ minutes. Estimate $T'(10)$ and interpret it.
+
+| $t$ (minutes) | $0$ | $4$ | $8$ | $12$ | $16$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $T(t)$ (°F) | $70$ | $180$ | $260$ | $310$ | $335$ |
+
+- **Smallest interval around $t = 10$:** from $t = 8$ to $t = 12$.
+  $$T'(10) \approx \frac{T(12) - T(8)}{12 - 8} = \frac{310 - 260}{4} = 12.5$$
+- **Interpret:** at $10$ minutes, the oven's temperature is increasing at about $12.5$ °F per minute.
+- **Check:** the rates on the intervals before and after are $\tfrac{80}{4} = 20$ and $\tfrac{25}{4} = 6.25$ °F/min, so the oven is heating more and more slowly, and $12.5$ fits between them ✓
+
+**Example D (an input that is not time).** The volume of a sample of gas is $V(p)$ liters when the pressure is $p$ atmospheres, and $V'(2) = -1.5$. Interpret $V'(2)$, and estimate the change in volume if the pressure rises from $2$ to $2.1$ atmospheres.
+- **Units:** liters per atmosphere.
+- **Interpret:** at a pressure of $2$ atmospheres, the volume is decreasing at a rate of $1.5$ liters per atmosphere of pressure.
+- **Estimate:** $\Delta V \approx V'(2)\,\Delta p = (-1.5)(0.1) = -0.15$, a loss of about $0.15$ liter.
+- **Check (units):** (liters per atmosphere) $\times$ atmospheres $=$ liters ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Upside-down units.** The units of $f'(x)$ are output per input. For $P(t)$ in fish and $t$ in months, $P'(t)$ is in fish per month, not months per fish.
+- **Rate versus amount.** $f'(a)$ is not $f(a)$ and not a total change; it is how fast $f$ is changing at the single input $a$.
+- **"For the next …".** $W'(5) = 3$ does not promise 3 gallons per minute for the next several minutes; the rate itself can change right away.
+- **Losing the sign.** A negative derivative means *decreasing*: write "decreasing at 12 mg per hour", not "increasing at $-12$" or just "12".
+- **Averaging table values instead of rates.** Estimate $T'(10)$ with $\dfrac{T(12) - T(8)}{12 - 8}$, not with $\dfrac{T(8) + T(12)}{2}$, which is a temperature, not a rate.
+[/box]
+
+Section 4. **Practice**
+
+Respond to each part, and give units with every rate.
+(a) $V(t)$ is the volume of air, in cubic centimeters, in a balloon $t$ seconds after it starts to leak. What are the units of $V'(t)$, and what does $V'(6) = -25$ mean?
+(b) A tree is $h(t) = 2 + 6\ln(t + 1)$ feet tall $t$ years after it is planted. Find and interpret $h'(4)$.
+(c) The cost of producing $x$ bicycles is $C(x) = 1500 + 12x + 0.004x^2$ dollars. Find the marginal cost at $x = 500$ and compare it with $C(501) - C(500)$.
+(d) The revenue from selling $x$ tickets is $R(x) = 60x - 0.1x^2$ dollars. Find and interpret $R'(200)$.
+(e) Snow depth $D(t)$, in inches, was measured $t$ hours after a storm began. Estimate $D'(7)$ and interpret it.
+
+| $t$ (hours) | $0$ | $2$ | $5$ | $9$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $D(t)$ (inches) | $4$ | $7$ | $12$ | $15$ |
+
+(f) A store sells $q(p)$ phone cases a week when the price is $p$ dollars, and $q'(25) = -40$. Interpret $q'(25)$, and estimate the change in weekly sales if the price rises from \$25.00 to \$25.50.
+(g) $N(t)$ is the number of people in a stadium $t$ minutes after the gates open, and $N'(20) = 150$. Which statement is correct?
+  **A.** 20 minutes after the gates open, 150 people are in the stadium.
+  **B.** During the first 20 minutes, 150 people enter the stadium.
+  **C.** For the next 20 minutes, 150 people enter every minute.
+  **D.** At 20 minutes, the number of people in the stadium is increasing at 150 people per minute.
+(h) The brightness of a lamp at a distance of $d$ meters is $I(d) = \dfrac{900}{d^2}$ lux. Find and interpret $I'(3)$. Is $I$ more sensitive to a change in distance at $d = 1$ or at $d = 3$? Explain.
+
+Answer Key
+
+4. (a) Units: cubic centimeters per second. **Answer:** $6$ seconds after the balloon starts to leak, the volume of air in it is decreasing at a rate of $25$ cm³ per second.
+  (b) $h'(t) = \dfrac{6}{t + 1}$, so $h'(4) = \dfrac{6}{5} = 1.2$. **Answer:** 4 years after planting, the tree's height is increasing at $1.2$ feet per year.
+  (c) $C'(x) = 12 + 0.008x$, so $C'(500) = 12 + 4 = 16$ dollars per bicycle. $C(501) - C(500) = 12 + 0.004(501^2 - 500^2) = 12 + 0.004(1001) = 16.004$ dollars. **Answer:** marginal cost \$16 per bicycle; the 501st bicycle actually costs about \$16.00 more.
+  (d) $R'(x) = 60 - 0.2x$, so $R'(200) = 20$. **Answer:** when 200 tickets have been sold, revenue is increasing at about \$20 per additional ticket.
+  (e) Use the interval $[5, 9]$, which contains $t = 7$: $D'(7) \approx \dfrac{15 - 12}{9 - 5} = 0.75$. **Answer:** $7$ hours into the storm, the snow depth is increasing at about $0.75$ inch per hour.
+  (f) At a price of \$25, weekly sales are decreasing at a rate of $40$ cases per dollar of price increase. $\Delta q \approx q'(25)\,\Delta p = (-40)(0.50) = -20$. **Answer:** sales drop by about $20$ cases a week.
+  (g) A gives an amount, B a total over an interval, and C assumes the rate stays constant; only D reads $N'(20)$ as a rate at the instant $t = 20$, in people per minute. **Answer:** D
+  (h) $I'(d) = -\dfrac{1800}{d^3}$, so $I'(3) = -\dfrac{1800}{27} = -\dfrac{200}{3} \approx -66.7$ lux per meter: 3 meters from the lamp, brightness is decreasing at about $66.7$ lux per meter of extra distance. $|I'(1)| = 1800$ is much larger than $|I'(3)| \approx 66.7$. **Answer:** $I'(3) \approx -66.7$ lux/m; $I$ is more sensitive at $d = 1$.

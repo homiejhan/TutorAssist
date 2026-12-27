@@ -1,0 +1,132 @@
+A1.5.4 — The Slope Formula
+Algebra I · Unit 5: Linear Functions · Holt-A1 §4-4 · Jacobs-EA Ch. 6 L. 5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.5.4, map: algebra-1, unit: 5, title: The Slope Formula, sources: Holt-A1 §4-4 (pp. 254–258); Jacobs-EA Ch. 6 L. 5, standards: SAT S2 Linear functions; TEKS A.3A; TEKS A.3B, prereqs: A1.5.3, next: A1.5.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **slope** of a line (A1.5.3) is its constant rate of change, rise over run; it is usually represented by the letter $m$. The **slope formula** computes $m$ from the coordinates of any two different points on the line. In $(x_1, y_1)$ the small numbers are **subscripts** — read $x_1$ as "$x$ sub one" — and they just label which point a coordinate came from. The **$x$-intercept** and **$y$-intercept** (A1.5.2) are the two solutions of an equation that are easiest to find, so they are handy points for the formula.
+[/box]
+
+[box: Key idea]
+Rise is a difference of $y$-values and run is a difference of $x$-values, so slope can be computed without a picture. If $(x_1, y_1)$ and $(x_2, y_2)$ are any two different points on a line, the slope of the line is
+$$m = \frac{y_2 - y_1}{x_2 - x_1}$$
+(1) Label one point $(x_1, y_1)$ and the other $(x_2, y_2)$ — either way round.
+(2) Substitute: $y$-values on top, $x$-values on the bottom, **subtracted in the same order**.
+(3) Simplify the fraction. A $0$ on top means slope $0$ (horizontal); a $0$ on the bottom means the slope is undefined (vertical).
+Where the two points come from:
+- **A graph:** read any two points whose coordinates are clear.
+- **A table:** any two rows are two points.
+- **An equation:** find two solutions — the intercepts are usually easiest (set $y = 0$, then $x = 0$) — and use them.
+In context, $m$ is a rate: $\dfrac{\text{change in } y}{\text{change in } x}$ in $y$-units per $x$-unit. Say what it means in a sentence ("the water level falls $25$ thousand cubic feet each hour").
+[/box]
+
+[box gold: Same order, top and bottom]
+If you write $y_2 - y_1$ on top, you must write $x_2 - x_1$ on the bottom. Swapping the order in only one place flips the sign of the slope. Writing the two points one above the other before subtracting keeps the order straight.
+[/box]
+
+[box gray: Connections]
+Builds on A1.5.3 Rate of Change and Slope (rise over run) and A1.5.2 Using Intercepts. Leads to A1.5.5 Direct Variation (slope as the constant of variation), A1.5.6 Slope-Intercept Form and A1.5.7 Point-Slope Form, which both start from a known slope.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (two points).** Find the slope of the line that contains $(3, -5)$ and $(-2, 1)$.
+- **Label:** let $(x_1, y_1) = (3, -5)$ and $(x_2, y_2) = (-2, 1)$.
+- **Substitute into the formula:**
+  $$m = \frac{y_2 - y_1}{x_2 - x_1} = \frac{1 - (-5)}{-2 - 3} = \frac{6}{-5} = -\frac{6}{5}$$
+- **Check** by labeling the points the other way: $m = \dfrac{-5 - 1}{3 - (-2)} = \dfrac{-6}{5} = -\dfrac{6}{5}$ ✓ — same slope, as it must be.
+
+**Example B (from a graph and from a table).** Each graph or table shows a linear relationship. Find the slope.
+
+[graph]
+size: 1.4in
+x: -4 to 4
+y: -1 to 6
+y = (2/3)x + 3
+point (-3, 1)
+point (3, 5)
+[/graph]
+
+- **Graph:** two clear points are $(-3, 1)$ and $(3, 5)$. $m = \dfrac{5 - 1}{3 - (-3)} = \dfrac{4}{6} = \dfrac{2}{3}$.
+- **Table:**
+
+| $x$ | $1$ | $3$ | $5$ | $7$ |
+| $y$ | $11$ | $5$ | $-1$ | $-7$ |
+
+- **Choose any two rows,** say $(1, 11)$ and $(3, 5)$: $m = \dfrac{5 - 11}{3 - 1} = \dfrac{-6}{2} = -3$.
+- **Check:** any other pair of rows gives the same value, as a line must: $(5, -1)$ and $(7, -7)$ give $\dfrac{-7 - (-1)}{7 - 5} = \dfrac{-6}{2} = -3$ ✓. For the graph, $\tfrac{2}{3}$ is positive and the line rises left to right ✓.
+
+**Example C (slope as a rate in context).** The graph shows the fuel in a tractor's tank during a day of plowing. Find the slope of the line and tell what it represents.
+
+[graph]
+size: 1.4in
+x: 0 to 8
+y: 0 to 60
+ystep: 10
+xlabel: Time (h)
+ylabel: Fuel (gal)
+y = 54 - 6x for 0 <= x <= 8
+point (2, 42)
+point (6, 18)
+[/graph]
+
+- **Two points on the line:** $(2, 42)$ and $(6, 18)$.
+- **Slope:** $m = \dfrac{18 - 42}{6 - 2} = \dfrac{-24}{4} = -6$.
+- **What it represents:** $y$ is gallons and $x$ is hours, so $m$ is $\dfrac{\text{change in gallons}}{\text{change in hours}}$. A slope of $-6$ means the tank is losing $6$ gallons of fuel each hour.
+- **Check:** from hour $2$ to hour $6$ is $4$ hours; $4 \times 6 = 24$ gallons used, and $42 - 24 = 18$ ✓.
+
+**Example D (from an equation).** Find the slope of the line described by $4x - 3y = 24$.
+- **Step 1 — $x$-intercept:** let $y = 0$: $4x = 24$, so $x = 6$. The point is $(6, 0)$.
+- **Step 2 — $y$-intercept:** let $x = 0$: $-3y = 24$, so $y = -8$. The point is $(0, -8)$.
+- **Step 3 — slope formula:**
+  $$m = \frac{-8 - 0}{0 - 6} = \frac{-8}{-6} = \frac{4}{3}$$
+- **Check** with a third solution: $x = 3$ gives $12 - 3y = 24$, $y = -4$; the slope from $(6, 0)$ to $(3, -4)$ is $\dfrac{-4 - 0}{3 - 6} = \dfrac{-4}{-3} = \dfrac{4}{3}$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Mixing the order.** $\dfrac{y_2 - y_1}{x_1 - x_2}$ gives the slope with the wrong sign. Subtract the same point's coordinates second in both the numerator and the denominator.
+- **$x$ on top.** The formula is a difference of $y$'s over a difference of $x$'s — rise over run — never the reverse. $\dfrac{x_2 - x_1}{y_2 - y_1}$ is the reciprocal, not the slope.
+- **Losing a negative when subtracting a negative.** $1 - (-5) = 6$, not $-4$. Write the subtraction with parentheses before simplifying.
+- **Reading $\tfrac{0}{5}$ and $\tfrac{5}{0}$ as the same thing.** $\tfrac{0}{5} = 0$ is a horizontal line; $\tfrac{5}{0}$ is undefined — a vertical line. A zero denominator means the two points have the same $x$-coordinate.
+- **A number without a meaning.** In context, give the units and a sentence: "$-6$ gallons per hour: the tank loses $6$ gallons each hour", not just "$m = -6$".
+[/box]
+
+Section 4. **Practice**
+
+Use the slope formula for every part, and write the substitution before you simplify.
+(a) Find the slope of the line that contains $(2, 7)$ and $(5, 1)$.
+(b) Find the slope of the line that contains $(-4, -3)$ and $(2, 6)$.
+(c) Find the slope of the line that contains $(-6, 2)$ and $(5, 2)$, and the slope of the line that contains $(3, 8)$ and $(3, -1)$.
+(d) The table shows a linear relationship. Find the slope.
+
+| $x$ | $0$ | $4$ | $8$ | $12$ |
+| $y$ | $30$ | $50$ | $70$ | $90$ |
+
+(e) Find the slope of the line shown.
+
+[graph]
+size: 1.4in
+x: -4 to 5
+y: -6 to 5
+y = -1.5x + 1
+point (-2, 4)
+point (4, -5)
+[/graph]
+
+(f) Find the slope of the line described by $3x + 5y = 30$.
+(g) Find the slope of the line described by $7y = 2x - 28$.
+(h) A hiker's elevation was $2400$ ft at 1:00 p.m. and $3150$ ft at 3:30 p.m. Using hours after noon as $x$ and elevation in feet as $y$, find the slope of the line through the two data points and tell what it represents.
+
+Answer Key
+
+4. (a) $m = \dfrac{1 - 7}{5 - 2} = \dfrac{-6}{3} = -2$. Check the other order: $\dfrac{7 - 1}{2 - 5} = \dfrac{6}{-3} = -2$ ✓.
+  (b) $m = \dfrac{6 - (-3)}{2 - (-4)} = \dfrac{9}{6} = \dfrac{3}{2}$.
+  (c) $(-6, 2)$ and $(5, 2)$: $m = \dfrac{2 - 2}{5 - (-6)} = \dfrac{0}{11} = 0$ (horizontal). $(3, 8)$ and $(3, -1)$: $m = \dfrac{-1 - 8}{3 - 3} = \dfrac{-9}{0}$, undefined (vertical).
+  (d) Using $(0, 30)$ and $(4, 50)$: $m = \dfrac{50 - 30}{4 - 0} = \dfrac{20}{4} = 5$. Check with $(8, 70)$ and $(12, 90)$: $\dfrac{90 - 70}{12 - 8} = \dfrac{20}{4} = 5$ ✓.
+  (e) Two points on the line are $(-2, 4)$ and $(4, -5)$: $m = \dfrac{-5 - 4}{4 - (-2)} = \dfrac{-9}{6} = -\dfrac{3}{2}$. The line falls left to right, so negative ✓.
+  (f) $x$-intercept: $3x = 30$, $x = 10$, point $(10, 0)$. $y$-intercept: $5y = 30$, $y = 6$, point $(0, 6)$. $m = \dfrac{6 - 0}{0 - 10} = \dfrac{6}{-10} = -\dfrac{3}{5}$. Check with a third solution, $(5, 3)$: $3(5) + 5(3) = 30$ ✓ and $\dfrac{3 - 0}{5 - 10} = -\dfrac{3}{5}$ ✓.
+  (g) $y = 0$: $0 = 2x - 28$, $x = 14$, point $(14, 0)$. $x = 0$: $7y = -28$, $y = -4$, point $(0, -4)$. $m = \dfrac{-4 - 0}{0 - 14} = \dfrac{-4}{-14} = \dfrac{2}{7}$.
+  (h) 1:00 p.m. is $x = 1$ and 3:30 p.m. is $x = 3.5$, so the points are $(1, 2400)$ and $(3.5, 3150)$. $m = \dfrac{3150 - 2400}{3.5 - 1} = \dfrac{750}{2.5} = 300$. **Answer:** the slope is $300$ feet per hour — the hiker gains $300$ ft of elevation each hour. Check: $2.5$ hours $\times 300$ ft/h $= 750$ ft, and $2400 + 750 = 3150$ ✓.

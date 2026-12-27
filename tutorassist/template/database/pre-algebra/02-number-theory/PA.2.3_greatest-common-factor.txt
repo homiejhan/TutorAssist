@@ -1,0 +1,87 @@
+PA.2.3 — Greatest Common Factor
+Pre-Algebra · Unit 2: Number Theory · Jacobs-EA Ch. 10 L. 1 · Holt-A1 §7-1 · Dolciani-AT2 §4-4 (no text layer)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.2.3, map: pre-algebra, unit: 2, title: Greatest Common Factor, sources: Jacobs-EA Ch. 10 L. 1 (pp. 446–447); Holt-A1 §7-1 (pp. 457–458); Dolciani-AT2 §4-4 linked but unreadable (no text layer), standards: CCSS 6.NS.B.4, prereqs: PA.2.2, next: PA.2.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+"Factors that are shared by two or more whole numbers are called **common factors**. The greatest of these common factors is called the **greatest common factor**, or **GCF**" (Holt). Jacobs: the GCF of a set of numbers "is, as its name indicates, the largest integer that is a factor of all of the numbers." Some books call it the **greatest common divisor (GCD)** — same thing. "Two numbers whose greatest common factor is $1$ are said to be **relatively prime**" (Jacobs): they share no factor except $1$, even if neither is prime, like $8$ and $15$.
+[/box]
+
+[box: Key idea]
+Every pair of numbers has at least one common factor, $1$, and the common factors can be no larger than the smaller number. Two ways to find the greatest one (Holt's Method 1 and Method 2):
+(1) **List the factors** of each number (use factor pairs so none are missed), mark the ones that appear in every list, and take the largest.
+(2) **Use prime factorizations.** Factor each number into primes (PA.2.2). A prime belongs to the GCF only if it appears in *every* factorization, and it goes in with the **smallest** exponent it has anywhere. Multiply those — "multiplying the common prime factors" (Jacobs). If no prime is shared, the GCF is $1$.
+Listing is quickest for small numbers; prime factorizations are safer for large ones and for three numbers at once.
+**Check:** divide each number by the GCF. The quotients must be whole numbers that are relatively prime — if they still share a factor, the GCF was too small.
+**Grouping problems.** When two kinds of things must be split into equal groups with nothing left over and no mixing, the group size must be a common factor of both counts; the *greatest* possible group size is the GCF (Holt's Example 4). The number of groups of each kind is that count divided by the GCF.
+[/box]
+
+[box gold: Smallest exponent — and only shared primes]
+For $84 = 2^2 \cdot 3 \cdot 7$ and $126 = 2 \cdot 3^2 \cdot 7$, the GCF takes $2^1$ (the smaller power of $2$), $3^1$ (the smaller power of $3$) and $7$: $42$. Taking the larger powers, $2^2 \cdot 3^2 \cdot 7 = 252$, gives a *multiple* of both numbers, not a factor — that is the LCM of the next lesson.
+[/box]
+
+[box gray: Connections]
+Builds on PA.2.2 Prime Factorization and PA.2.1 Factors, Multiples, and Divisibility Rules. Leads to PA.2.4 Least Common Multiple (its mirror image: largest exponents, every prime) and to PA.3.1 Equivalent Fractions and Simplest Form, where dividing numerator and denominator by their GCF reduces a fraction in one step.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (listing factors).** Find the GCF of $36$ and $54$.
+- **Factors of 36:** pairs $1 \cdot 36$, $2 \cdot 18$, $3 \cdot 12$, $4 \cdot 9$, $6 \cdot 6$ → $1, 2, 3, 4, 6, 9, 12, 18, 36$.
+- **Factors of 54:** pairs $1 \cdot 54$, $2 \cdot 27$, $3 \cdot 18$, $6 \cdot 9$ → $1, 2, 3, 6, 9, 18, 27, 54$.
+- **Common factors:** $1, 2, 3, 6, 9, 18$. The greatest is $18$.
+- **Check:** $36 \div 18 = 2$ and $54 \div 18 = 3$, and $2$ and $3$ are relatively prime ✓
+
+**Example B (prime factorizations).** Find the GCF of $84$ and $126$.
+- **Factor each:** $84 = 2 \cdot 42 = 2 \cdot 2 \cdot 21 = 2^2 \cdot 3 \cdot 7$ and $126 = 2 \cdot 63 = 2 \cdot 3 \cdot 21 = 2 \cdot 3^2 \cdot 7$.
+- **Shared primes with the smallest exponents:** $2$ appears as $2^2$ and $2^1$ — take $2^1$; $3$ appears as $3^1$ and $3^2$ — take $3^1$; $7$ appears in both — take $7$.
+- **Multiply:** GCF $= 2 \cdot 3 \cdot 7 = 42$.
+- **Check:** $84 \div 42 = 2$ and $126 \div 42 = 3$; the quotients are relatively prime ✓
+
+**Example C (three numbers, and a relatively prime pair).** Find the GCF of $40$, $60$ and $100$; then the GCF of $35$ and $48$.
+- **Factor:** $40 = 2^3 \cdot 5$, $\;60 = 2^2 \cdot 3 \cdot 5$, $\;100 = 2^2 \cdot 5^2$.
+- **Primes in all three:** $2$ (smallest exponent $2$) and $5$ (smallest exponent $1$); the $3$ is only in $60$, so it is out. GCF $= 2^2 \cdot 5 = 20$.
+- **Now 35 and 48:** $35 = 5 \cdot 7$ and $48 = 2^4 \cdot 3$. No prime is shared, so the GCF is $1$: they are relatively prime, even though $35$ and $48$ are both composite.
+- **Check:** $40 \div 20 = 2$, $60 \div 20 = 3$, $100 \div 20 = 5$ — no factor common to all three quotients ✓; the only common factor in the lists for $35$ ($1, 5, 7, 35$) and $48$ is $1$ ✓
+
+**Example D (a grouping problem).** A florist has $48$ roses and $72$ tulips. She wants to make identical bouquets, using every flower, with roses and tulips in each. What is the greatest number of bouquets she can make, and what goes in each one?
+- **Translate:** the number of bouquets must divide $48$ and $72$ evenly — a common factor — and the greatest number of bouquets is the GCF.
+- **GCF:** $48 = 2^4 \cdot 3$ and $72 = 2^3 \cdot 3^2$; shared primes with smallest exponents: $2^3 \cdot 3 = 24$.
+- **Each bouquet:** $48 \div 24 = 2$ roses and $72 \div 24 = 3$ tulips.
+- **Answer:** $24$ bouquets, each with $2$ roses and $3$ tulips.
+- **Check:** $24 \cdot 2 = 48$ roses and $24 \cdot 3 = 72$ tulips, all used ✓; $2$ and $3$ share no factor, so the bouquets cannot be split further ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Taking the larger exponents.** For $84$ and $126$ that gives $252$, which is bigger than both numbers — it cannot be a factor of either. The GCF uses the smaller power of each shared prime.
+- **Keeping a prime that is missing from one number.** In $40, 60, 100$ the $3$ belongs to $60$ alone, so it is not in the GCF. A prime must appear in every factorization.
+- **Skipping factors in a list.** Writing the factors of $36$ as $1, 2, 3, 6, 12, 36$ misses $4, 9, 18$ and can hide the GCF. Work through factor pairs in order.
+- **Reporting "no GCF."** $27$ and $64$ have GCF $1$ — they are relatively prime. Every pair of numbers has a GCF.
+- **Answering the wrong question in a grouping problem.** The GCF is the number of groups (or the group size); the question may then ask how many of each item go in a group, which is each count divided by the GCF.
+[/box]
+
+Section 4. **Practice**
+
+Find each GCF by the method named (or either method), and check.
+(a) By listing factors: the GCF of $24$ and $40$.
+(b) By prime factorization: the GCF of $45$ and $72$.
+(c) The GCF of $56$ and $98$.
+(d) The GCF of $27$ and $64$. What word describes this pair?
+(e) The GCF of $36$, $60$ and $84$.
+(f) The GCF of $150$, $225$ and $375$.
+(g) A teacher has $64$ pencils and $96$ erasers to pack into identical supply kits with nothing left over. What is the greatest number of kits she can make, and how many pencils and erasers go in each kit?
+(h) A rectangular floor $180$ cm by $300$ cm is to be covered with identical square tiles, as large as possible, using whole tiles only. How long is the side of each tile, and how many tiles are needed?
+
+Answer Key
+
+4. (a) Factors of $24$: $1, 2, 3, 4, 6, 8, 12, 24$. Factors of $40$: $1, 2, 4, 5, 8, 10, 20, 40$. Common: $1, 2, 4, 8$. **Answer:** $8$. Check: $24 \div 8 = 3$, $40 \div 8 = 5$, relatively prime ✓
+  (b) $45 = 3^2 \cdot 5$ and $72 = 2^3 \cdot 3^2$. Shared: $3^2$ only. **Answer:** $9$. Check: $45 \div 9 = 5$, $72 \div 9 = 8$ ✓
+  (c) $56 = 2^3 \cdot 7$ and $98 = 2 \cdot 7^2$. Shared with smallest exponents: $2 \cdot 7$. **Answer:** $14$. Check: $56 \div 14 = 4$, $98 \div 14 = 7$ ✓
+  (d) $27 = 3^3$ and $64 = 2^6$ share no prime. **Answer:** $1$; the numbers are relatively prime.
+  (e) $36 = 2^2 \cdot 3^2$, $60 = 2^2 \cdot 3 \cdot 5$, $84 = 2^2 \cdot 3 \cdot 7$. In all three: $2^2$ and $3^1$. **Answer:** $12$. Check: quotients $3, 5, 7$ share nothing ✓
+  (f) $150 = 2 \cdot 3 \cdot 5^2$, $225 = 3^2 \cdot 5^2$, $375 = 3 \cdot 5^3$. In all three: $3^1$ and $5^2$. **Answer:** $75$. Check: quotients $2, 3, 5$ ✓
+  (g) $64 = 2^6$ and $96 = 2^5 \cdot 3$; GCF $= 2^5 = 32$. Each kit: $64 \div 32 = 2$ pencils and $96 \div 32 = 3$ erasers. **Answer:** $32$ kits with $2$ pencils and $3$ erasers each. Check: $32 \cdot 2 = 64$, $32 \cdot 3 = 96$ ✓
+  (h) The tile side must divide both $180$ and $300$; the largest is the GCF. $180 = 2^2 \cdot 3^2 \cdot 5$ and $300 = 2^2 \cdot 3 \cdot 5^2$; GCF $= 2^2 \cdot 3 \cdot 5 = 60$. Tiles: $180 \div 60 = 3$ along the short side and $300 \div 60 = 5$ along the long side, $3 \cdot 5 = 15$ tiles. **Answer:** $60$ cm tiles; $15$ of them. Check: $15 \cdot 60^2 = 15 \cdot 3{,}600 = 54{,}000 = 180 \cdot 300$ ✓

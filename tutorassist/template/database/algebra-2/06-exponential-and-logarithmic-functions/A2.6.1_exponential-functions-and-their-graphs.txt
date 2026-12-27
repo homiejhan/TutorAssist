@@ -1,0 +1,140 @@
+A2.6.1 — Exponential Functions and Their Graphs
+Algebra II · Unit 6: Exponential and Logarithmic Functions · Foerster-AT §6-1 · Blakely-ACA §11.1 · Larson-PWL §3.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.6.1, map: algebra-2, unit: 6, title: Exponential Functions and Their Graphs, sources: Foerster-AT §6-1 (pp. 229–230); Foerster-AT §6-4 (Problem 47); Blakely-ACA §11.1; Larson-PWL §3.1 (pp. 41–42), standards: AP Precalculus 2.3; SAT S8 Nonlinear functions; TEKS 2A.2A; TEKS 2A.5A, prereqs: A2.1.5; A2.5.1; A1.13.2, next: A2.6.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **exponential function** is a function whose general equation is $y = a \cdot b^x$, where $a$ and $b$ are constants and $b$ is positive (Foerster's definition; Blakely and Larson write the parent as $f(x) = b^x$ with $b > 0$, $b \ne 1$). The constant $b$ is the **base**; the variable is the *exponent* — that is what makes the function exponential rather than a power function like $y = x^2$. When $b > 1$ the function models **exponential growth**; when $0 < b < 1$, **exponential decay**. A line that the graph approaches but never reaches is an **asymptote**; every exponential graph has a **horizontal asymptote**. The **$y$-intercept** is the output at $x = 0$. The **transformation form** $f(x) = a \cdot b^{\,x - h} + k$ applies the shifts, stretches and reflections of A2.1.5 to the parent $b^x$.
+[/box]
+
+[box: Key idea]
+Foerster's pointwise plot of $f(x) = 2^x$ shows the pattern: $f(4) = 16$, $f(3) = 8$, $f(2) = 4$, $f(1) = 2$ — *each value is half the one before*. Continuing the pattern gives $f(0) = 1$, $f(-1) = \frac{1}{2}$, $f(-2) = \frac{1}{4}$, …: the outputs stay positive but shrink toward $0$, so the negative $x$-axis is an asymptote. In general, **moving $1$ unit right multiplies the output by $b$**; moving left divides by $b$.
+**The parent $y = b^x$** (Blakely's summary): domain $(-\infty, \infty)$, range $(0, \infty)$, $y$-intercept $(0, 1)$, horizontal asymptote $y = 0$, and the point $(1, b)$. For $b > 1$ the graph is increasing (growth); for $0 < b < 1$ it is decreasing (decay) — and $\left(\frac{1}{b}\right)^x = b^{-x}$ is the growth graph reflected across the $y$-axis. (The base must be positive so that $b^x$ is real for every $x$ — $(-2)^{1/2}$ is not — and $b \ne 1$ because $1^x$ is constant.)
+**To graph $f(x) = a \cdot b^{\,x - h} + k$** ("all the same rules for shifting and reflecting are still valid," Blakely):
+(1) **Draw the asymptote** $y = k$ as a dashed line: the vertical shift moves it from $y = 0$.
+(2) **Plot the anchor point** where the exponent is $0$: $x = h$ gives $f(h) = a + k$. The parent's $(0, 1)$ has moved to $(h, a + k)$.
+(3) **Plot one more point** one unit to the right: $f(h + 1) = ab + k$. (One to the left gives $\frac{a}{b} + k$.)
+(4) **Sketch** the curve through the points, hugging the asymptote on the side where the parent hugs the $x$-axis — the left for growth, the right for decay. A negative $a$ flips the curve below the asymptote.
+(5) **Read off** the features: domain always $(-\infty, \infty)$; range $(k, \infty)$ if $a > 0$ and $(-\infty, k)$ if $a < 0$; $y$-intercept $f(0) = a \cdot b^{-h} + k$.
+[/box]
+
+[box gold: Growth or decay? Look at the base, not the sign of $a$]
+$y = -3 \cdot 2^x$ is still a *growth* base ($b = 2$) — it just grows downward. And $y = 5 \cdot \left(\frac{1}{2}\right)^x$ decays even though it starts high. Decide growth/decay from $b$ alone; $a$ only stretches and flips.
+[/box]
+
+[box gray: Connections]
+Builds on A1.13.2 Exponential Functions (the basic $y = ab^x$ graph and tables), A2.5.1 (so $2^{1/2}$, $2^{-3}$ have meaning and the curve is smooth) and A2.1.5 Combining Transformations. Leads to A2.6.2 The Natural Base $e$, A2.6.4 Logarithmic Functions and Their Graphs (the inverse of $b^x$), and A2.6.8 Exponential and Logarithmic Models.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the two parents).** Make a table for $f(x) = 2^x$ and $g(x) = \left(\frac{1}{2}\right)^x$ for $x = -2, -1, 0, 1, 2, 3$, graph both, and compare.
+- **Table — multiply by $2$ going right for $f$, by $\frac{1}{2}$ for $g$:**
+
+| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $f(x) = 2^x$ | $\frac{1}{4}$ | $\frac{1}{2}$ | $1$ | $2$ | $4$ | $8$ |
+| $g(x) = (\frac{1}{2})^x$ | $4$ | $2$ | $1$ | $\frac{1}{2}$ | $\frac{1}{4}$ | $\frac{1}{8}$ |
+
+[graph]
+x: -3 to 3
+y: -1 to 5
+size: small
+y = 2^x [navy, label: $f$]
+y = (1/2)^x [red, label: $g$]
+point (0, 1)
+[/graph]
+
+- **Compare:** both pass through $(0, 1)$, both have domain $(-\infty, \infty)$ and range $(0, \infty)$, and both have the $x$-axis as horizontal asymptote. $f$ rises (growth, $b = 2 > 1$); $g$ falls (decay, $b = \frac{1}{2}$). Since $\left(\frac{1}{2}\right)^x = 2^{-x}$, $g$ is $f$ reflected across the $y$-axis — the table reads the same backwards.
+- **Check:** $f(3) = 8$ is twice $f(2) = 4 \checkmark$; $g(-2) = \left(\frac{1}{2}\right)^{-2} = 2^2 = 4 \checkmark$
+
+**Example B (growth, shifted and stretched).** Graph $f(x) = 3 \cdot 2^{\,x - 1} - 4$. State the asymptote, domain, range and $y$-intercept.
+- **Asymptote:** $k = -4$, so $y = -4$.
+- **Anchor point** ($x = h = 1$): $f(1) = 3 \cdot 2^0 - 4 = -1$: the point $(1, -1)$.
+- **One step right:** $f(2) = 3 \cdot 2 - 4 = 2$: the point $(2, 2)$. One step left: $f(0) = 3 \cdot \frac{1}{2} - 4 = -2.5$.
+- **Features:** growth base ($b = 2$), $a = 3 > 0$, so the curve rises to the right and hugs $y = -4$ on the left. Domain $(-\infty, \infty)$; range $(-4, \infty)$; $y$-intercept $(0, -2.5)$.
+
+[graph]
+x: -3 to 4
+y: -5 to 5
+size: small
+y = -4 [gray, dashed]
+y = 3*2^(x - 1) - 4 [navy]
+point (1, -1)
+point (2, 2)
+point (0, -2.5)
+[/graph]
+
+- **Check:** the outputs $-2.5, -1, 2$ at $x = 0, 1, 2$ each sit $1.5, 3, 6$ above the asymptote — doubling each step, as a base of $2$ requires $\checkmark$
+
+**Example C (decay, reflected).** Graph $f(x) = -2 \cdot \left(\frac{1}{3}\right)^x + 5$. State the asymptote, range and $y$-intercept.
+- **Asymptote:** $y = 5$. With $a = -2 < 0$ the curve lies **below** it: range $(-\infty, 5)$.
+- **Anchor** ($h = 0$): $f(0) = -2 + 5 = 3$ — also the $y$-intercept, $(0, 3)$.
+- **Step right and left:** $f(1) = -\frac{2}{3} + 5 = \frac{13}{3} \approx 4.33$; $f(-1) = -2 \cdot 3 + 5 = -1$.
+- **Shape:** decay base, so the distance from the asymptote shrinks to the right: the curve climbs *toward* $y = 5$ as $x$ increases and plunges on the left — Example C's picture is Example B's turned upside down and run backwards.
+
+[graph]
+x: -1.5 to 4
+y: -3 to 6
+size: small
+y = 5 [gray, dashed]
+y = -2*(1/3)^x + 5 [navy]
+point (-1, -1)
+point (0, 3)
+point (1, 13/3)
+[/graph]
+
+- **Check:** distances below the asymptote at $x = -1, 0, 1$ are $6, 2, \frac{2}{3}$ — each a third of the last $\checkmark$
+
+**Example D (writing the rule from a graph).** A rising exponential graph has horizontal asymptote $y = 1$ and passes through $(0, 3)$ and $(1, 7)$. Write its equation in the form $y = a \cdot b^x + k$.
+
+[graph]
+x: -3 to 1.5
+y: -1 to 9
+size: small
+y = 1 [gray, dashed]
+y = 2*3^x + 1 [navy]
+point (0, 3)
+point (1, 7)
+[/graph]
+
+- **Read $k$ from the asymptote:** $k = 1$, so $y = a \cdot b^x + 1$.
+- **Use $(0, 3)$:** $3 = a \cdot b^0 + 1 = a + 1$, so $a = 2$.
+- **Use $(1, 7)$:** $7 = 2b + 1$, so $b = 3$.
+- **Answer:** $y = 2 \cdot 3^x + 1$.
+- **Check:** at $x = -1$ the rule gives $\frac{2}{3} + 1 \approx 1.67$, just above the asymptote, matching the picture $\checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Treating $b^x$ like $x^b$.** $2^x$ doubles with every unit step; $x^2$ does not. Check a table: $2^3 = 8$ but $3^2 = 9$; $2^{10} = 1024$ but $10^2 = 100$.
+- **Putting the asymptote at $y = 0$ after a vertical shift.** For $f(x) = 3 \cdot 2^{x-1} - 4$ the asymptote is $y = -4$, and the range starts there — not at $0$.
+- **Reading the $y$-intercept as $a$.** The intercept is $f(0) = a \cdot b^{-h} + k$, which equals $a$ only when $h = 0$ and $k = 0$. In Example B it is $-2.5$, not $3$.
+- **Calling $y = 5 \cdot (0.4)^x$ "growth" because $5$ is big.** Growth or decay depends on whether $b$ is above or below $1$. $(0.4)^x$ decays.
+- **Letting the curve touch or cross the asymptote.** $a \cdot b^{x-h}$ is never $0$, so $f(x)$ never equals $k$. Draw the curve flattening toward the dashed line, not onto it.
+[/box]
+
+Section 4. **Practice**
+
+For (b)–(d), graph each function (asymptote, anchor point, one more point) and state the asymptote, range and $y$-intercept. Say whether it shows growth or decay.
+(a) Complete the table for $y = 4^x$ and $y = \left(\frac{1}{4}\right)^x$ at $x = -2, -1, 0, 1, 2$, and describe how the two graphs are related.
+(b) $y = 2^{\,x + 3} - 1$
+(c) $y = -3 \cdot \left(\frac{1}{2}\right)^x$
+(d) $y = 2 \cdot (0.2)^{\,x - 2} + 3$
+(e) Without graphing, sort into growth and decay: $y = 0.5 \cdot 3^x$; $y = 4 \cdot (0.8)^x$; $y = 2 \cdot \left(\frac{5}{4}\right)^x$; $y = \left(\frac{1}{3}\right)^{-x}$.
+(f) A rising exponential graph has asymptote $y = -2$ and passes through $(0, -1)$ and $(1, 1)$. Write its rule $y = a \cdot b^x + k$.
+(g) For $y = -4 \cdot 2^{\,x - 3} + 6$, find the asymptote, the range and the $y$-intercept without graphing.
+(h) A car bought for \$24,000 loses 15% of its value every year, so its value after $t$ years is $V(t) = 24000(0.85)^t$. Find $V(3)$ to the nearest dollar, state the horizontal asymptote, and explain what the asymptote means for the car.
+
+Answer Key
+
+4. (a) **Answer:** $4^x$: $\frac{1}{16}, \frac{1}{4}, 1, 4, 16$; $\left(\frac{1}{4}\right)^x$: $16, 4, 1, \frac{1}{4}, \frac{1}{16}$. The second row is the first read backwards: $\left(\frac{1}{4}\right)^x = 4^{-x}$, so the decay graph is the growth graph reflected across the $y$-axis; both pass through $(0, 1)$ with asymptote $y = 0$.
+  (b) $h = -3$, $k = -1$: asymptote $y = -1$; anchor $(-3, 2^0 - 1) = (-3, 0)$; one right: $(-2, 1)$. $y$-intercept $2^3 - 1 = 7$. Growth. Check: $2^{-2 + 3} - 1 = 1 \checkmark$ **Answer:** asymptote $y = -1$; range $(-1, \infty)$; $y$-intercept $(0, 7)$; growth
+  (c) Asymptote $y = 0$; anchor $(0, -3)$ (also the intercept); one right: $(1, -1.5)$; one left: $(-1, -6)$. Decay base with $a < 0$: the curve rises toward the $x$-axis from below. **Answer:** asymptote $y = 0$; range $(-\infty, 0)$; $y$-intercept $(0, -3)$; decay
+  (d) Asymptote $y = 3$; anchor $(2, 2 + 3) = (2, 5)$; one right: $(3, 2(0.2) + 3) = (3, 3.4)$. $y$-intercept: $2(0.2)^{-2} + 3 = 2(25) + 3 = 53$. Base $0.2 < 1$: decay, and $a = 2 > 0$ keeps the curve above the asymptote. Check: $(0.2)^{-2} = 5^2 = 25 \checkmark$ **Answer:** asymptote $y = 3$; range $(3, \infty)$; $y$-intercept $(0, 53)$; decay
+  (e) Bases: $3 > 1$ growth; $0.8 < 1$ decay; $\frac{5}{4} > 1$ growth; $\left(\frac{1}{3}\right)^{-x} = 3^x$ growth. **Answer:** growth: $0.5 \cdot 3^x$, $2 \cdot \left(\frac{5}{4}\right)^x$, $\left(\frac{1}{3}\right)^{-x}$; decay: $4 \cdot (0.8)^x$
+  (f) $k = -2$. From $(0, -1)$: $a + (-2) = -1$, so $a = 1$. From $(1, 1)$: $b - 2 = 1$, so $b = 3$. Check: $3^{-1} - 2 \approx -1.67$ sits just above the asymptote $\checkmark$ **Answer:** $y = 3^x - 2$
+  (g) Asymptote $y = 6$; $a = -4 < 0$, so range $(-\infty, 6)$; $y$-intercept $-4 \cdot 2^{-3} + 6 = -\frac{4}{8} + 6 = 5.5$. **Answer:** $y = 6$; $(-\infty, 6)$; $(0, 5.5)$
+  (h) $V(3) = 24000(0.85)^3 = 24000(0.614125) = 14739$. The asymptote is $V = 0$: the value keeps shrinking by 15% a year and approaches \$0 but, by this model, never reaches it. Check: $0.85^3 = 0.614125$ and $24000 \times 0.614125 = 14739.0 \checkmark$ **Answer:** $V(3) \approx \$14{,}739$; asymptote $V = 0$

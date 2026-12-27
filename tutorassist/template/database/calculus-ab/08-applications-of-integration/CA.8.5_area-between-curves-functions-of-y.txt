@@ -1,0 +1,125 @@
+CA.8.5 — Area Between Curves (Functions of $y$)
+Calculus AB · Unit 8: Applications of Integration · Demana-Calc §8.2 · Stewart-ET §6.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.8.5, map: calculus-ab, unit: 8, title: Area Between Curves (Functions of y), sources: Demana-Calc §8.2 (pp. 397–398); Stewart-ET §6.1 (pp. 439–440), standards: AP Calculus AB CED 8.5 Finding the Area Between Curves Expressed as Functions of y, prereqs: CA.8.4, next: CA.8.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A curve is written as a **function of $y$** when $x$ is given in terms of $y$, such as $x = y^2$ or $x = e^y$. Each height $y$ then gives exactly one $x$.
+For a region described by $y$, the **right curve** $x_R$ and the **left curve** $x_L$ play the roles that top and bottom played before.
+A **horizontal representative rectangle** has height $\Delta y$ and length $x_R - x_L$ (Stewart).
+**Integrating with respect to $y$** means the variable of integration is $y$: the limits are $y$-values (heights), and the integrand is written in $y$.
+[/box]
+
+[box: Key idea]
+Some regions are cut more simply by horizontal strips than by vertical ones. A horizontal strip at height $y$ has area about $(x_R - x_L)\,\Delta y$ — right minus left, times height — so the same Riemann-sum argument as in CA.8.4 gives the area. If $f$ and $g$ are continuous with $f(y) \ge g(y)$ for $c \le y \le d$, the region between $x = f(y)$ and $x = g(y)$ has area
+$$A = \int_c^d [f(y) - g(y)]\,dy = \int_c^d (x_R - x_L)\,dy$$
+Demana: "We must still be careful to subtract the lower number from the higher number" — here the higher numbers are the larger $x$-values, on the curve to the *right*.
+To find an area with horizontal strips:
+(1) Sketch the region and draw one horizontal rectangle.
+(2) Solve each boundary curve for $x$ in terms of $y$.
+(3) Find the $y$-limits: the heights of the intersection points, or the given lines $y = c$ and $y = d$.
+(4) Integrate (right − left) with respect to $y$; split where the right or left curve changes.
+**Choosing the variable.** Look at the boundaries. If the top or bottom is made of two curves, vertical strips need two integrals; if the left and right each stay one curve, horizontal strips need only one (Demana, *Making the Choice*). Pick the variable with fewer pieces and easier antiderivatives.
+[/box]
+
+[box gold: In $y$, it is right minus left — and the limits are $y$-values]
+Rewrite every curve as $x = \ldots$ and use heights for the limits. Writing $\int (\text{top} - \text{bottom})\,dy$ or using $x$-limits with $dy$ is the usual error.
+[/box]
+
+[box gray: Connections]
+Builds on CA.8.4 Area Between Curves (Functions of x) and inverse functions (solving $y = f(x)$ for $x$).
+Leads to CA.8.6 Volumes with Square and Rectangle Cross Sections and to the disc and washer lessons CA.8.8–CA.8.11, where slices perpendicular to the $y$-axis are integrated in $y$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (one integral in $y$, two in $x$).** Find the area of the region enclosed by the parabola $x = y^2$ and the line $x = y + 2$.
+- **Intersections:** $y^2 = y + 2$ gives $(y - 2)(y + 1) = 0$, so $y = -1$ and $y = 2$, at the points $(1, -1)$ and $(4, 2)$.
+- **Right and left:** at $y = 0$ the line gives $x = 2$ and the parabola $x = 0$, so the line is on the right.
+- **Integrate right − left:**
+  $$A = \int_{-1}^{2} [(y + 2) - y^2]\,dy = \left[\frac{y^2}{2} + 2y - \frac{y^3}{3}\right]_{-1}^{2} = \frac{10}{3} - \left(-\frac{7}{6}\right) = \frac{9}{2}$$
+- **Check (in $x$):** the bottom changes at $x = 1$ (from $y = -\sqrt{x}$ to $y = x - 2$), so vertical strips need two integrals:
+  $$\int_0^1 2\sqrt{x}\,dx + \int_1^4 \left(\sqrt{x} - x + 2\right)dx = \frac43 + \frac{19}{6} = \frac92 \checkmark$$
+
+The picture shows the region and one horizontal rectangle (gold) from $x_L = y^2$ to $x_R = y + 2$.
+
+[graph]
+x: -1 to 5
+y: -2 to 3
+size: 2.8in
+parametric x = t^2, y = t for -1.6 <= t <= 2.3 [red, label: $x = y^2$]
+y = x - 2 [navy, label: $x = y + 2$]
+polygon (1, -1) (4, 2) (3.0625, 1.75) (2.25, 1.5) (1.5625, 1.25) (1, 1) (0.5625, 0.75) (0.25, 0.5) (0.0625, 0.25) (0, 0) (0.0625, -0.25) (0.25, -0.5) (0.5625, -0.75) [navy]
+polygon (0.25, 0.42) (2.5, 0.42) (2.5, 0.58) (0.25, 0.58) [gold]
+[/graph]
+
+**Example B (boundaries given as horizontal lines).** Find the area of the region bounded by the curve $y = \ln x$, the $y$-axis, and the lines $y = 0$ and $y = 2$.
+- **Solve for $x$:** $y = \ln x$ becomes $x = e^y$. For $0 \le y \le 2$ the left boundary is the $y$-axis, $x = 0$, and the right boundary is $x = e^y$.
+- **Integrate in $y$:**
+  $$A = \int_0^2 (e^y - 0)\,dy = \left[e^y\right]_0^2 = e^2 - 1 \approx 6.39$$
+- **Check:** in $x$ the region is a $1 \times 2$ rectangle on $[0, 1]$ plus the part under $y = 2$ above $y = \ln x$ on $[1, e^2]$, which needs $\int \ln x\,dx$ — an antiderivative not in this course. The $y$-integral avoids it. Numerically, $2 + \int_1^{e^2} (2 - \ln x)\,dx \approx 2 + 4.389 = 6.389$ ✓
+
+[graph]
+x: -1 to 8
+y: -1 to 3
+size: 3.2in
+y = ln(x) [navy, label: $x = e^y$]
+y = 2 [gray, dashed]
+polygon (0, 0) (1, 0) (1.221, 0.2) (1.492, 0.4) (1.822, 0.6) (2.226, 0.8) (2.718, 1) (3.32, 1.2) (4.055, 1.4) (4.953, 1.6) (6.05, 1.8) (7.389, 2) (0, 2) [navy]
+polygon (0, 1.15) (3.32, 1.15) (3.32, 1.25) (0, 1.25) [gold]
+[/graph]
+
+**Example C (making the choice).** The region $R$ in CA.8.4, Example C, is bounded by $y = x^2$, $y = 6 - x$ and the $x$-axis in the first quadrant. In $x$ it took two integrals. Find its area with one integral in $y$.
+- **Solve for $x$:** $y = x^2$ (with $x \ge 0$) becomes $x = \sqrt{y}$, the left curve; $y = 6 - x$ becomes $x = 6 - y$, the right curve.
+- **Limits:** from the $x$-axis, $y = 0$, up to the intersection point $(2, 4)$, $y = 4$. Every horizontal strip runs from the parabola to the line, so no split is needed.
+  $$A = \int_0^4 \left(6 - y - \sqrt{y}\right)dy = \left[6y - \frac{y^2}{2} - \frac23 y^{3/2}\right]_0^4 = 24 - 8 - \frac{16}{3} = \frac{32}{3}$$
+- **Check:** CA.8.4 found $\tfrac83 + 8 = \tfrac{32}{3}$ with two integrals in $x$ ✓
+
+[graph]
+x: -1 to 7
+y: -1 to 5
+size: 2.8in
+y = x^2 [red, label: $x = \sqrt{y}$]
+y = 6 - x [navy, label: $x = 6 - y$]
+polygon (6, 0) (2, 4) (1.936, 3.75) (1.871, 3.5) (1.803, 3.25) (1.732, 3) (1.658, 2.75) (1.581, 2.5) (1.5, 2.25) (1.414, 2) (1.323, 1.75) (1.225, 1.5) (1.118, 1.25) (1, 1) (0.866, 0.75) (0.707, 0.5) (0.5, 0.25) (0.25, 0.0625) (0, 0) [navy]
+polygon (1.414, 1.9) (4, 1.9) (4, 2.1) (1.414, 2.1) [gold]
+[/graph]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using $x$-limits with $dy$.** In Example A the limits are $y = -1$ and $y = 2$, not $x = 1$ and $x = 4$.
+- **Subtracting in the wrong order.** In $y$ it is right − left. Test one height: the larger $x$ belongs to the right curve.
+- **Not solving for $x$.** $\int (6 - x - x^2)\,dy$ mixes variables. Rewrite each boundary as $x = $ (an expression in $y$) first.
+- **Losing half of a sideways parabola.** $x = y^2$ is the whole sideways parabola; in $x$ it is two curves, $y = \pm\sqrt{x}$. In $y$ it is one, so horizontal strips are usually simpler for it.
+- **Forcing $dx$ when $dy$ is one integral.** Look at the region first: if a vertical strip would hit different curves in different places, try horizontal strips.
+[/box]
+
+Section 4. **Practice**
+
+Integrate with respect to $y$ unless told otherwise. Give exact areas.
+(a) Find the area of the region bounded by $x = 9 - y^2$ and the $y$-axis.
+(b) Find the area of the region enclosed by $x = y^2$ and $x = 2y + 3$.
+(c) Find the area of the region enclosed by $x = y^2 - 4y$ and $x = 2y - y^2$.
+(d) Find the area of the region bounded by $y = x^3$, the line $y = 8$ and the $y$-axis by integrating in $y$; then check by integrating in $x$.
+(e) Find the area of the region enclosed by $x = y$ and $x = 4y - y^2$.
+(f) The region is bounded by $y = \sqrt{x}$, the line $y = x - 6$ and the $x$-axis. Which variable gives a single integral? Find the area.
+(g) Find the total area of the regions enclosed by $x = y^3$ and $x = 4y$.
+(h) A pond is $400$ m long from south to north. Its east–west width $w(y)$, $y$ meters north of its south end, is given in the table. Use a trapezoidal sum with four subintervals to estimate the area of the pond, and explain why this is a sum of horizontal strips.
+
+| $y$ (m) | $0$ | $100$ | $200$ | $300$ | $400$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $w(y)$ (m) | $0$ | $150$ | $210$ | $180$ | $0$ |
+
+Answer Key
+
+4. (a) $9 - y^2 = 0$ at $y = \pm 3$. $\int_{-3}^{3} (9 - y^2)\,dy = 54 - 18$. **Answer:** $36$
+  (b) $y^2 = 2y + 3$ gives $y = -1, 3$; at $y = 0$ the line ($x = 3$) is on the right. $\int_{-1}^{3} (2y + 3 - y^2)\,dy = \left[y^2 + 3y - \tfrac{y^3}{3}\right]_{-1}^{3} = 9 + \tfrac53$. **Answer:** $\tfrac{32}{3}$
+  (c) $y^2 - 4y = 2y - y^2$ gives $2y^2 - 6y = 0$, $y = 0, 3$; at $y = 1$, $2y - y^2 = 1$ is right of $y^2 - 4y = -3$. $\int_0^3 (6y - 2y^2)\,dy = 27 - 18$. **Answer:** $9$
+  (d) $x = y^{1/3}$ on the right, $x = 0$ on the left: $\int_0^8 y^{1/3}\,dy = \left[\tfrac34 y^{4/3}\right]_0^8 = 12$. In $x$: $\int_0^2 (8 - x^3)\,dx = 16 - 4 = 12$ ✓ **Answer:** $12$
+  (e) $y = 4y - y^2$ gives $y = 0, 3$; at $y = 1$, $4y - y^2 = 3 > 1$. $\int_0^3 (3y - y^2)\,dy = \tfrac{27}{2} - 9$. **Answer:** $\tfrac92$
+  (f) In $x$ the bottom changes at $x = 6$ (axis, then line), so $y$ gives one integral: left $x = y^2$, right $x = y + 6$, meeting at $y^2 = y + 6$, $y = 3$ (and $y = -2$, below the axis). $\int_0^3 (y + 6 - y^2)\,dy = \tfrac92 + 18 - 9$. **Answer:** $y$; area $\tfrac{27}{2}$
+  (g) $y^3 = 4y$ at $y = -2, 0, 2$. On $[0, 2]$, $4y$ is on the right; on $[-2, 0]$, $y^3$ is (at $y = -1$: $-1 > -4$). $\int_0^2 (4y - y^3)\,dy = 4$ and $\int_{-2}^{0} (y^3 - 4y)\,dy = 4$. **Answer:** $8$
+  (h) Area $= \int_0^{400} w(y)\,dy \approx 100\left(\tfrac{0 + 150}{2} + \tfrac{150 + 210}{2} + \tfrac{210 + 180}{2} + \tfrac{180 + 0}{2}\right) = 100(540) = 54{,}000$. Each term is a horizontal strip of length $w(y)$ (right edge − left edge) and thickness $\Delta y = 100$. **Answer:** about $54{,}000$ m²

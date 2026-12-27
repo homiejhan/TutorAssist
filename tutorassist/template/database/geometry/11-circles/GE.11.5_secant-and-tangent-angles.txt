@@ -1,0 +1,183 @@
+GE.11.5 — Secant and Tangent Angles
+Geometry · Unit 11: Circles · Jacobs-Geo Ch. 12 L. 5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.11.5, map: geometry, unit: 11, title: Secant and Tangent Angles, sources: Jacobs-Geo Ch. 12 L. 5 (pp. 510–512: definitions and Theorems 64–65); angles with tangent sides: none uploaded (extension of the proof of Theorem 65 using the tangent–chord angle of Jacobs Ch. 12 L. 4), standards: TEKS G.12A; CCSS G-C.2, prereqs: GE.11.4; GE.11.2, next: GE.11.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Definition.** A **secant** is a line that intersects a circle in two points.
+
+**Definition.** A **secant angle** is an angle whose sides are contained in two secants of a circle so that each side intersects the circle in at least one point other than the angle's vertex.
+
+When two chords cross **inside** a circle they make two pairs of **vertical angles** (opposite angles at the crossing, which are equal). Each angle intercepts one arc, and its vertical angle intercepts the arc across from it.
+
+When the vertex is **outside** the circle, the two sides cut off two arcs between them: the **far arc** (larger) and the **near arc** (smaller, closer to the vertex). A side may also be a tangent; then both arcs end at its point of contact.
+[/box]
+
+[box: Key idea]
+Where the vertex sits decides how the angle compares with its arcs. Moving the vertex from the circle toward the center makes the angle bigger than half its arc; moving it outside makes it smaller.
+
+**Theorem 64.** A secant angle whose vertex is inside a circle is equal in measure to half the sum of the arcs intercepted by it and its vertical angle.
+$$\angle APB = \tfrac{1}{2}\left(m\overset{\frown}{AB} + m\overset{\frown}{CD}\right)$$
+*Why:* chords $\overline{AC}$ and $\overline{BD}$ cross at $P$. Draw $\overline{DA}$. $\angle APB$ is an exterior angle of $\triangle APD$, so it equals $\angle ADB + \angle DAC$. Both are inscribed angles: $\angle ADB = \frac{1}{2} m\overset{\frown}{AB}$ and $\angle DAC = \frac{1}{2} m\overset{\frown}{CD}$.
+
+**Theorem 65.** A secant angle whose vertex is outside a circle is equal in measure to half the difference of its larger and smaller intercepted arcs.
+$$\angle APB = \tfrac{1}{2}\left(m\overset{\frown}{AB} - m\overset{\frown}{CD}\right) \quad (\text{far arc} - \text{near arc})$$
+*Why:* the secants are $\overleftrightarrow{PCA}$ and $\overleftrightarrow{PDB}$ with $C$ and $D$ the near points. Draw $\overline{DA}$. In $\triangle APD$ the exterior angle at $D$ is $\angle ADB = \angle APB + \angle DAC$, so $\angle APB = \angle ADB - \angle DAC = \frac{1}{2} m\overset{\frown}{AB} - \frac{1}{2} m\overset{\frown}{CD}$.
+
+**Tangent sides** (the same proof with a tangent–chord angle in place of an inscribed angle): if one or both sides from an outside vertex are tangents, the angle is still half the difference of the far and near arcs. For two tangents with points of contact $A$ and $B$, the arcs are the major and minor arcs $\overset{\frown}{AB}$, and
+$$\angle P = \tfrac{1}{2}\left((360° - x) - x\right) = 180° - x, \quad x = \text{minor arc}$$
+— the same answer as the quadrilateral $PAOB$ of GE.11.2.
+
+All the angle–arc rules in one place:
+
+| Vertex of the angle | The angle equals | Lesson |
+|:--------------------|:-----------------|:------:|
+| at the center (central angle) | its arc | GE.11.3 |
+| on the circle (inscribed or tangent–chord) | half its arc | GE.11.4 |
+| inside the circle (two chords) | half the **sum** of the two arcs | Theorem 64 |
+| outside the circle (secants or tangents) | half the **difference**, far $-$ near | Theorem 65 |
+
+To find an angle or an arc:
+(1) Locate the vertex: center, on, inside or outside.
+(2) Identify the arcs that the rule uses: for inside, the arc of the angle and the arc of its vertical angle; for outside, the far and near arcs between the sides.
+(3) Apply the rule; to find an arc, write the rule as an equation and solve.
+[/box]
+
+[figure]
+size: 1.5in
+circle O radius 3 [nocenter]
+point A (-1.5, 2.5981)
+point B (2.2981, 1.9284)
+point C (2.5981, -1.5)
+point D (-2.8191, -1.0261)
+point P intersect A C B D
+segment A C
+segment B D
+segment D A [dashed]
+angle APB 105°
+[/figure]
+
+[figure]
+size: 1.9in
+circle O radius 3 [nocenter]
+point A (-1.0261, 2.8191)
+point C (2.5981, 1.5)
+point B (-1.0261, -2.8191)
+point D (2.5981, -1.5)
+point P (6.7193, 0)
+segment P A
+segment P B
+segment D A [dashed]
+angle APB 40°
+[/figure]
+
+[figure]
+size: 1.7in
+circle O radius 3 [nocenter]
+point A (-1.9284, 2.2981)
+point C (2.5981, -1.5)
+point T (0, -3)
+point P (4.3857, -3)
+point U (-2, -3) [hidden]
+segment U P
+segment P A
+angle APT [arcs: 1]
+[/figure]
+
+[figure]
+size: 1.7in
+circle O radius 3
+point P (6, 0)
+point A (1.5, 2.5981)
+point B (1.5, -2.5981)
+segment P A
+segment P B
+segment O A [dashed]
+segment O B [dashed]
+right angle OAP
+right angle OBP
+angle APB 60°
+[/figure]
+
+From left: chords crossing inside ($\overset{\frown}{AB} = 80°$, $\overset{\frown}{CD} = 130°$, so $105°$); two secants ($140° - 60°$, halved: $40°$); a tangent and a secant (far arc $\overset{\frown}{TA} = 140°$, near arc $\overset{\frown}{TC} = 60°$: $40°$); two tangents (minor arc $120°$: $180° - 120° = 60°$).
+
+[box gold: Inside adds, outside subtracts]
+The vertex inside: half the **sum**. The vertex outside: half the **difference**, always far arc minus near arc, so the answer is positive.
+[/box]
+
+[box gray: Connections]
+Builds on GE.11.4 Inscribed Angles and GE.11.2 Tangents.
+
+Leads to GE.11.6 Segment Lengths in Circles, which uses the same secants and chords to find lengths instead of angles.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (two chords).** Chords $\overline{AC}$ and $\overline{BD}$ meet at $P$ inside a circle. $m\overset{\frown}{AB} = 54°$ and $m\overset{\frown}{CD} = 86°$. Find $\angle APB$ and $\angle BPC$.
+
+[figure]
+size: small
+circle O radius 3 [nocenter]
+point A from O 3 at 117
+point B from O 3 at 63
+point C from O 3 at 323
+point D from O 3 at 237
+point P intersect A C B D
+segment A C
+segment B D
+angle APB $x$
+angle BPC $y$
+[/figure]
+
+- **Theorem 64:** $\angle APB = \frac{1}{2}(54° + 86°) = \frac{1}{2}(140°) = 70°$.
+- **Linear pair:** $\angle BPC = 180° - 70° = 110°$.
+- **Check:** $\angle BPC$ by Theorem 64 too: it and its vertical angle intercept $\overset{\frown}{BC}$ and $\overset{\frown}{DA}$, which together are $360° - 54° - 86° = 220°$; half is $110°$ ✓.
+
+**Example B (two secants from outside).** Two secants from $P$ cut off a far arc of $150°$ and a near arc of $46°$. Find $\angle P$.
+- **Theorem 65:** $\angle P = \frac{1}{2}(150° - 46°) = \frac{1}{2}(104°) = 52°$.
+- **Check:** the angle is smaller than half the far arc ($75°$), as it must be with the vertex outside ✓.
+
+**Example C (two tangents: find the arcs).** Two tangents from $P$ touch a circle at $A$ and $B$, and $\angle APB = 48°$. Find the minor and major arcs $\overset{\frown}{AB}$.
+- **Set up:** let the minor arc be $x$; the major arc is $360° - x$.
+- **Half the difference:** $48 = \frac{1}{2}\left((360 - x) - x\right) = 180 - x$, so $x = 132°$.
+- **Arcs:** minor arc $132°$, major arc $228°$.
+- **Check:** $\frac{1}{2}(228° - 132°) = 48°$ ✓, and in quadrilateral $PAOB$, $\angle AOB = 132°$ and $48° + 132° = 180°$ ✓.
+
+**Example D (find an arc, vertex inside).** Chords cross at $P$; $\angle APB = 63°$ and $m\overset{\frown}{AB} = 80°$. Find the arc $\overset{\frown}{CD}$ intercepted by the vertical angle.
+- **Theorem 64 as an equation:** $63 = \frac{1}{2}(80 + m\overset{\frown}{CD})$, so $126 = 80 + m\overset{\frown}{CD}$.
+- **Answer:** $m\overset{\frown}{CD} = 46°$.
+- **Check:** $\frac{1}{2}(80° + 46°) = 63°$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the inscribed-angle rule for every angle.** Half of one arc is right only when the vertex is *on* the circle. Locate the vertex first.
+- **Subtracting for an inside vertex (or adding outside).** Inside: sum. Outside: difference.
+- **Using the wrong pair of arcs inside.** The two arcs are the one between the angle's sides and the one between the sides of its *vertical* angle — not the two arcs beside it.
+- **Near minus far.** Outside, subtract the near arc from the far arc; a negative angle means the arcs are swapped.
+- **Forgetting the major arc for two tangents.** The far arc is the major arc $360° - x$, not $x$.
+[/box]
+
+Section 4. **Practice**
+
+(a) Two chords cross inside a circle. The angle and its vertical angle intercept arcs of $100°$ and $40°$. Find the angle.
+(b) Two chords cross inside a circle, making an angle of $75°$. The arc it intercepts is $110°$. Find the arc intercepted by its vertical angle.
+(c) Two secants from an outside point cut off arcs of $130°$ and $50°$. Find the angle.
+(d) A tangent and a secant from an outside point $P$ cut off a far arc of $200°$ and a near arc of $70°$. Find $\angle P$.
+(e) Two tangents from $P$ touch a circle, and the minor arc between the points of contact is $110°$. Find $\angle P$.
+(f) Two tangents from $P$ form a $35°$ angle. Find the minor and major arcs between the points of contact.
+(g) Chords $\overline{AB}$ and $\overline{CD}$ cross at $E$. $\angle AEC = 50°$ intercepts $\overset{\frown}{AC} = (3x)°$, and its vertical angle intercepts $\overset{\frown}{BD} = (x + 20)°$. Find $x$ and both arcs.
+(h) From a satellite, the two lines of sight that just graze the Earth (tangents) meet at a $30°$ angle. What arc of the Earth's circle, in degrees, can the satellite see? What fraction of the full circle is that?
+
+Answer Key
+
+4. (a) Theorem 64: $\frac{1}{2}(100° + 40°) = 70°$.
+  (b) $75 = \frac{1}{2}(110 + x)$, so $x = 40°$.
+  (c) Theorem 65: $\frac{1}{2}(130° - 50°) = 40°$.
+  (d) Half the difference: $\frac{1}{2}(200° - 70°) = 65°$.
+  (e) $\frac{1}{2}\left((360° - 110°) - 110°\right) = \frac{1}{2}(140°) = 70°$ (or $180° - 110°$).
+  (f) $35 = 180 - x$, so the minor arc is $x = 145°$ and the major arc is $215°$. Check: $\frac{1}{2}(215° - 145°) = 35°$ ✓.
+  (g) $50 = \frac{1}{2}(3x + x + 20)$, so $100 = 4x + 20$ and $x = 20$. **Answer:** $m\overset{\frown}{AC} = 60°$, $m\overset{\frown}{BD} = 40°$.
+  (h) Two tangents: $30 = 180 - x$, so the visible (near, minor) arc is $x = 150°$, which is $\frac{150}{360} = \frac{5}{12}$ of the circle.

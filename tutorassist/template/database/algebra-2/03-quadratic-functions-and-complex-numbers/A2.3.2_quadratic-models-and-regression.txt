@@ -1,0 +1,86 @@
+A2.3.2 — Quadratic Models and Regression
+Algebra II · Unit 3: Quadratic Functions and Complex Numbers · Foerster-AT §5-7 · Stewart-PC §3.1 · Larson-PWL §2.8
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.3.2, map: algebra-2, unit: 3, title: Quadratic Models and Regression, sources: Foerster-AT §5-7 (pp. 204–213); Foerster-AT p. 452 Problem 14 (second differences); Stewart-PC §3.1 (pp. 255–257); Larson-PWL §2.8, standards: SAT S8 Nonlinear functions; TEKS 2A.4E; TEKS 2A.8A; TEKS 2A.8B, prereqs: A2.3.1; A1.13.4, next: A2.3.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **mathematical model** (Foerster) is an equation that fits a real-world relationship closely enough to make predictions; a quadratic is reasonable when the data curve, especially through a high or low point, and its **particular equation** is the one quadratic that fits the given facts. The **domain** of a model is the set of inputs that make sense (no negative times); a solution outside it is **out of domain** and discarded. The **maximum or minimum value** of $y = ax^2 + bx + c$ is the $y$-coordinate of the vertex, at $x = -\frac{b}{2a}$: a maximum when $a < 0$, a minimum when $a > 0$. A **projectile** is anything thrown or launched; its height is $h = -16t^2 + v_0 t + h_0$ in feet and seconds (or $-4.9t^2$ in meters), with $v_0$ the starting upward speed and $h_0$ the starting height. **Revenue** is price times the number sold. For equally spaced $x$-values, the **first differences** are the changes in $y$ from row to row and the **second differences** are the changes in the first differences. **Quadratic regression** is a calculator's best-fit quadratic through data no quadratic fits exactly; its $R^2$ (from $0$ to $1$) says how closely the curve follows the points.
+[/box]
+
+[box: Key idea]
+Foerster's route from a situation to an answer:
+(1) **Define the variables with units**: "Let $t$ = number of seconds since launch; let $h$ = number of feet above the ground."
+(2) **Write the particular equation.** From the situation: area $=$ length $\times$ width, revenue $=$ price $\times$ quantity, height $= -16t^2 + v_0 t + h_0$. From data: three points into $y = ax^2 + bx + c$, solve the $3 \times 3$ system (or vertex form if the vertex is given).
+(3) **Work in the mathematical world**: evaluate the function for a given $x$; solve a quadratic for a given $y$; find the vertex at $x = -\frac{b}{2a}$ for the maximum or minimum; use the discriminant to decide whether a $y$-value is ever reached.
+(4) **Interpret back in the real world**: attach units, round to what the situation supports, and reject out-of-domain answers.
+**Is the data quadratic?** With equally spaced $x$-values, a quadratic's second differences are constant and equal $2a(\Delta x)^2$ (constant first differences: linear; constant ratios: exponential). **Regression:** when the points don't fit a quadratic exactly, enter them in the calculator's lists, run QuadReg, predict with the fitted $y = ax^2 + bx + c$, and report $R^2$.
+[/box]
+
+[box gold: The vertex answers "greatest" and "least"]
+"Maximum height", "least cost", "price that maximizes revenue" — every one is the vertex. The *value* asked for is the $y$-coordinate; *when* or *at what price* is the $x$-coordinate. Say which you are giving.
+[/box]
+
+[box gray: Connections]
+Builds on A2.3.1 Standard, Vertex, and Intercept Forms (the three-point and vertex-and-point methods) and A1.13.4 Linear, Quadratic, and Exponential Models. Leads to A2.3.5 Solving Quadratic Equations with Complex Solutions (what a non-real answer means in a model) and A2.4.10 Modeling with Polynomial Functions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (projectile: maximum, landing time, a height never reached).** A ball is thrown upward from a platform. Its height is $h = -16t^2 + 48t + 6$, with $h$ in feet and $t$ in seconds since the throw.
+- **Maximum height:** the vertex is at $t = -\frac{b}{2a} = -\frac{48}{2(-16)} = 1.5$ s, and $h(1.5) = -16(2.25) + 72 + 6 = 42$. The ball peaks at $42$ ft, $1.5$ s after the throw.
+- **When it lands:** set $h = 0$: $-16t^2 + 48t + 6 = 0$, so $8t^2 - 24t - 3 = 0$ and $t = \frac{24 \pm \sqrt{576 + 96}}{16} = \frac{24 \pm \sqrt{672}}{16} \approx 3.12$ or $-0.12$. The negative time is out of domain: the ball lands about $3.12$ s after the throw.
+- **Does it reach $50$ ft?** Set $h = 50$: $-16t^2 + 48t - 44 = 0$. The discriminant is $48^2 - 4(-16)(-44) = 2304 - 2816 = -512 < 0$, so there is no real $t$: the ball never reaches $50$ ft (consistent with a $42$-ft peak).
+- **Check:** $h(0) = 6$ ft, the platform height ✓; $h(3) = 6$ ft mirrors it across $t = 1.5$ ✓.
+
+**Example B (revenue).** A theater sells $300$ tickets a night at \$20 each. A survey says each \$1 cut in the price would sell $25$ more tickets. What price maximizes revenue, and what is that revenue?
+- **Define the variable:** let $p$ = price in dollars. The price has been cut by $20 - p$ dollars, so attendance is $300 + 25(20 - p) = 800 - 25p$.
+- **Write the model:** revenue $=$ price $\times$ attendance: $R = p(800 - 25p) = -25p^2 + 800p$.
+- **Vertex:** $p = -\frac{800}{2(-25)} = 16$; $R(16) = 16(800 - 400) = 6400$.
+- **Interpret:** a \$16 ticket maximizes revenue at \$6,400 per night ($400$ tickets). Check: at \$20, $R = 6000$; at \$15, $R = 15 \cdot 425 = 6375$ — both less ✓.
+
+**Example C (fitting data: second differences, then the equation).** A car's stopping distance $d$ (feet) was measured at several speeds $s$ (mph). Is a quadratic model reasonable? If so, find it and predict $d$ at $70$ mph.
+
+| $s$ (mph) | 20 | 30 | 40 | 50 |
+| $d$ (ft) | 40 | 75 | 120 | 175 |
+
+- **Differences:** first differences $35, 45, 55$; second differences $10, 10$ — constant, so a quadratic fits exactly.
+- **Read $a$ from the second difference:** $2a(\Delta s)^2 = 10$ with $\Delta s = 10$, so $a = 0.05$.
+- **Find $b$ and $c$ from two points:** $d = 0.05s^2 + bs + c$. At $(20, 40)$: $20 + 20b + c = 40$. At $(30, 75)$: $45 + 30b + c = 75$. Subtracting: $25 + 10b = 35$, so $b = 1$, then $c = 0$. The model is $d = 0.05s^2 + s$.
+- **Predict:** $d(70) = 0.05(4900) + 70 = 315$ ft.
+- **Check the unused points:** $d(40) = 80 + 40 = 120$ ✓; $d(50) = 125 + 50 = 175$ ✓.
+
+**Example D (regression).** A ball's height $h$ (m) was recorded every half second after it was tossed: $(0, 1.5)$, $(0.5, 10.1)$, $(1, 16.8)$, $(1.5, 20.3)$, $(2, 22.0)$.
+- **Why regression:** the second differences $-1.9, -3.2, -1.8$ are negative (a downward parabola) but not constant: no quadratic fits exactly.
+- **Calculator (QuadReg):** $h \approx -4.86t^2 + 19.95t + 1.47$, $R^2 \approx 0.9996$. Interpret: $1.47$ m is the starting height, $19.95$ m/s the starting upward speed, $-4.86 \approx -4.9$ is half of gravity's $9.8$ m/s$^2$.
+- **Predict the peak:** $t = -\frac{19.95}{2(-4.86)} \approx 2.05$ s and $h(2.05) \approx 21.9$ m.
+- **Check:** $R^2$ is near $1$, and $h(1) = -4.86 + 19.95 + 1.47 = 16.56$ against the measured $16.8$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Answering the wrong coordinate.** "What is the maximum height?" wants $h$ at the vertex, not the time. Reread the question after you find the vertex.
+- **Keeping an out-of-domain root.** A quadratic solved for a time or a length gives two roots; the negative one (or the one past the field's edge) is not an answer — Foerster marks it "out of domain" and drops it.
+- **Revenue is not price alone.** Revenue $=$ price $\times$ quantity, and the quantity changes with the price. Write attendance (or units sold) in terms of your variable *before* multiplying.
+- **Using the wrong difference, or trusting a fit too far.** Constant *first* differences mean linear; a quadratic needs constant *second* differences (with equally spaced $x$). And a fitted curve predicts well only inside the range of the data.
+[/box]
+
+Section 4. **Practice**
+
+Define variables, write the model, solve, and interpret with units.
+(a) A rocket is launched from a $5$-ft stand at $64$ ft/s, so $h = -16t^2 + 64t + 5$. Find its maximum height and when it occurs.
+(b) For the rocket in (a), when does it hit the ground? Round to the nearest hundredth of a second.
+(c) A rectangular garden is built against a wall, so fencing is needed on only three sides. With $60$ m of fencing, what dimensions give the largest area, and what is that area?
+(d) A food truck sells $500$ tacos a day at \$2 each. Each \$0.25 increase in price loses $25$ sales a day. Write revenue as a function of the price $p$ and find the price that maximizes it.
+(e) Show that the data $(1, 3)$, $(2, 8)$, $(3, 17)$, $(4, 30)$, $(5, 47)$ are quadratic and find the equation of the model.
+(f) A car's fuel economy $M$ (mi/gal) at speeds $s$ (mi/h) was $(30, 24.1)$, $(40, 28.3)$, $(50, 30.2)$, $(60, 29.8)$, $(70, 27.4)$; QuadReg gives $M \approx -0.0111s^2 + 1.188s - 1.55$, $R^2 \approx 0.9996$. Predict $M$ at $45$ mi/h and find the speed with the best economy.
+
+Answer Key
+
+4. (a) Let $t$ = seconds since launch, $h$ = feet above the ground. Vertex at $t = -\frac{64}{2(-16)} = 2$ s; $h(2) = -64 + 128 + 5 = 69$. **Answer:** maximum height $69$ ft, $2$ s after launch.
+  (b) $-16t^2 + 64t + 5 = 0$: $t = \frac{-64 \pm \sqrt{4096 + 320}}{-32} = \frac{64 \pm \sqrt{4416}}{32}$; $\sqrt{4416} \approx 66.45$, so $t \approx 4.08$ or $t \approx -0.08$ (out of domain). **Answer:** about $4.08$ s. Check: $h(4.08) = -266.3 + 261.1 + 5 \approx -0.2 \approx 0$ ✓
+  (c) Let $x$ = the length (m) of each side perpendicular to the wall; the side parallel to the wall is $60 - 2x$. $A = x(60 - 2x) = -2x^2 + 60x$. Vertex at $x = -\frac{60}{2(-2)} = 15$; $A(15) = 15 \cdot 30 = 450$. **Answer:** $15$ m by $30$ m (the $30$-m side along the wall), area $450$ m$^2$. Check: $x = 10$ gives $10 \cdot 40 = 400 < 450$ ✓
+  (d) Let $p$ = price in dollars. The number of \$0.25 increases is $\frac{p - 2}{0.25} = 4(p - 2)$, so sales are $500 - 25 \cdot 4(p - 2) = 700 - 100p$. $R = p(700 - 100p) = -100p^2 + 700p$. Vertex at $p = -\frac{700}{2(-100)} = 3.5$. **Answer:** \$3.50 per taco, selling $350$ tacos for \$1,225 a day. Check: at \$2, $R = 1000$; at \$3, $R = 3 \cdot 400 = 1200 < 1225$ ✓
+  (e) First differences $5, 9, 13, 17$; second differences $4, 4, 4$ — constant, so the data are quadratic with $2a(1)^2 = 4$, $a = 2$. Then $y = 2x^2 + bx + c$: at $(1, 3)$, $2 + b + c = 3$; at $(2, 8)$, $8 + 2b + c = 8$. Subtracting: $6 + b = 5$, so $b = -1$ and $c = 2$. **Answer:** $y = 2x^2 - x + 2$. Check: $x = 5$: $50 - 5 + 2 = 47$ ✓
+  (f) $M(45) = -0.0111(2025) + 1.188(45) - 1.55 = -22.48 + 53.46 - 1.55 \approx 29.4$ mi/gal. Best economy at the vertex: $s = -\frac{1.188}{2(-0.0111)} \approx 53.5$ mi/h, where $M \approx -0.0111(2862) + 63.56 - 1.55 \approx 30.2$ mi/gal. **Answer:** about $29.4$ mi/gal at $45$ mi/h; best economy of about $30.2$ mi/gal near $54$ mi/h. Check: the data peak between $50$ and $60$ mi/h at about $30$ mi/gal ✓

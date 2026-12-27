@@ -1,0 +1,94 @@
+A2.6.3 — Logarithms and Their Definition
+Algebra II · Unit 6: Exponential and Logarithmic Functions · Foerster-AT §6-8 · Foerster-AT §6-9 · Blakely-ACA §11.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.6.3, map: algebra-2, unit: 6, title: Logarithms and Their Definition, sources: Foerster-AT §6-8 (pp. 263–266); Foerster-AT §6-9 (pp. 269–273); Blakely-ACA §11.2; Larson-PWL §3.2 (p. 43), standards: AP Precalculus 2.9; TEKS 2A.5C; TEKS 2A.5D, prereqs: A2.6.1; A2.6.2, next: A2.6.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Foerster's one-line summary: **a logarithm is an exponent.** In $2^5 = 32$, the exponent $5$ is called the *base-2 logarithm of 32*, written $5 = \log_2 32$ and read "5 is log to the base 2 of 32." In $y = \log_b x$, $y$ is the **logarithm**, $b$ is the **base**, and $x$ is the **argument** (Foerster's names). The equation $\log_b x = y$ is the **logarithmic form**; the same fact written $b^y = x$ is the **exponential form**. Two bases get special names and keys on the calculator: the **common logarithm** is base $10$, written $\log x$ with no subscript ($\log x$ and $\log_{10} x$ mean the same thing), and the **natural logarithm** is base $e$, written $\ln x$ — "we never write $\log_e$" (Blakely).
+[/box]
+
+[box: Key idea]
+Every exponential function $y = b^x$ passes the horizontal line test, so it has an inverse — but solving $x = b^y$ for $y$ is impossible with the operations we have (Blakely). So the inverse is *defined* by a new word. Foerster's definition of the base-$b$ logarithm:
+$$y = \log_b x \quad\text{if and only if}\quad b^y = x, \qquad\text{where } x > 0,\; b > 0,\; b \ne 1.$$
+The restrictions come from the exponential side: $b^y$ is positive for every $y$, so only a positive $x$ can have a logarithm ($\log_2 0$ and $\log_3(-9)$ are not real numbers); a negative base would make $b^{1/2}$ imaginary; and $1^y$ is always $1$, so $\log_1 5$ has no meaning.
+**Converting between forms** — Foerster's thought process for $r = \log_s t$: (1) it reads "log to the base $s$," so $s$ is the base; (2) "$r$ is a logarithm," and a logarithm is an exponent, so $r$ is the exponent; (3) the only number left, $t$, must be the answer: $s^r = t$. Blakely's shorthand: **log base answer = exponent.**
+**Three jobs, one definition** (Foerster's objective: find the logarithm, base, or argument when the other two are given). Rewrite in exponential form, then:
+(1) **Find the logarithm** ($\log_2 8 = x$): $2^x = 8$. Write the right side as a power of the base, $2^x = 2^3$, so $x = 3$.
+(2) **Find the argument** ($\log_3 x = -4$): $3^{-4} = x$, so $x = \frac{1}{81}$.
+(3) **Find the base** ($\log_x 4 = \frac{2}{3}$): $x^{2/3} = 4$. Raise each member to the reciprocal power: $x = 4^{3/2} = 8$.
+**Immediate consequences** (Blakely's Basic Properties): $\log_b 1 = 0$ because $b^0 = 1$; $\log_b b = 1$ because $b^1 = b$; $\log_b b^x = x$ because $b^x = b^x$ — Foerster: the log "cancels out" the base, leaving the exponent, e.g. $\log 10^x = x$ and $\ln e^x = x$.
+**On the calculator**, $\log 457 \approx 2.6599$ means $10^{2.6599} \approx 457$ (Foerster §6-8 Example 1); to go backwards from $\log x = 1.6$, compute $x = 10^{1.6}$ (Blakely's "2nd, log"). Likewise $\ln x = 1.4$ gives $x = e^{1.4}$.
+[/box]
+
+[box gold: Say it in words]
+Stuck on $\log_b x$? Ask "**$b$ to what power gives $x$?**" $\log_4 64$: "4 to what power is 64?" — the third, so $3$. $\log_{25} 5$: "25 to what power is 5?" — the one-half, since $\sqrt{25} = 5$. If the question has no answer ("2 to what power is $0$?"), the logarithm is undefined.
+[/box]
+
+[box gray: Connections]
+Builds on A2.6.1 Exponential Functions and A2.6.2 The Natural Base $e$ (the two functions being inverted) and A2.5.1 (negative and fractional exponents, needed for $\log_3 \frac{1}{81}$ and $\log_{25} 5$). Leads to A2.6.4 Logarithmic Functions and Their Graphs, A2.6.5 Properties of Logarithms (including change of base, which lets a calculator find $\log_5 7$), and A2.6.6 Solving Exponential Equations — the problem that made Foerster introduce logarithms in the first place.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (converting between forms).** Rewrite each equation in the other form.
+- **$2^5 = 32$:** base $2$, exponent $5$, answer $32$: $\log_2 32 = 5$.
+- **$10^{-2} = 0.01$:** base $10$ — a common log: $\log 0.01 = -2$.
+- **$\log_{1/2} 8 = -3$:** base $\frac{1}{2}$, the logarithm $-3$ is the exponent: $\left(\frac{1}{2}\right)^{-3} = 8$.
+- **$\ln 4.055 \approx 1.4$:** base $e$: $e^{1.4} \approx 4.055$.
+- **$\log_7 1 = 0$:** $7^0 = 1$.
+- **Check:** each exponential statement is true: $2^5 = 32 \checkmark$, $\left(\frac{1}{2}\right)^{-3} = 2^3 = 8 \checkmark$, $7^0 = 1 \checkmark$
+
+**Example B (finding the logarithm).** Evaluate without a calculator: $\log_4 64$, $\log_3 \frac{1}{81}$, $\log_{25} 5$, $\log 1000$, $\ln e^2$, and $\log_6 0$.
+- **$\log_4 64 = x$:** $4^x = 64 = 4^3$, so $x = 3$.
+- **$\log_3 \frac{1}{81} = x$:** $3^x = \frac{1}{81} = 3^{-4}$, so $x = -4$.
+- **$\log_{25} 5 = x$:** $25^x = 5 = 25^{1/2}$, so $x = \frac{1}{2}$.
+- **$\log 1000$:** $10^x = 1000 = 10^3$, so $3$.
+- **$\ln e^2$:** $e^x = e^2$, so $2$ — the log cancels the base.
+- **$\log_6 0$:** $6^x = 0$ has no solution ($6^x$ is always positive). **Not a real number.**
+- **Check:** $4^3 = 64 \checkmark$; $3^{-4} = \frac{1}{81} \checkmark$; $25^{1/2} = \sqrt{25} = 5 \checkmark$
+
+**Example C (finding the argument and the base).** Find $x$: (i) $\log_5 x = -2$; (ii) $\log_x 8 = \frac{3}{4}$; (iii) $\log_x 16 = -4$.
+- **(i) Argument:** $5^{-2} = x$, so $x = \dfrac{1}{25}$.
+- **(ii) Base:** $x^{3/4} = 8$. Raise each member to the reciprocal power $\frac{4}{3}$: $x = 8^{4/3} = \left(\sqrt[3]{8}\right)^4 = 2^4 = 16$.
+- **(iii) Base:** $x^{-4} = 16$. Raise to the $-\frac{1}{4}$: $x = 16^{-1/4} = \dfrac{1}{\sqrt[4]{16}} = \dfrac{1}{2}$. (A base must be positive, so only the positive root counts.)
+- **Check:** (i) $\log_5 \frac{1}{25} = -2$ since $5^{-2} = \frac{1}{25} \checkmark$; (ii) $16^{3/4} = (\sqrt[4]{16})^3 = 2^3 = 8 \checkmark$; (iii) $\left(\frac{1}{2}\right)^{-4} = 2^4 = 16 \checkmark$
+
+**Example D (common and natural logs by calculator).** (i) Evaluate $\log 275$ and $\ln 20$ to three decimal places and say what each means. (ii) Solve $\log x = 1.6$ and $\ln x = -0.5$.
+- **(i)** $\log 275 \approx 2.439$: the power of $10$ that gives $275$ — reasonable, since $10^2 = 100 < 275 < 1000 = 10^3$. $\ln 20 \approx 2.996$: $e^{2.996} \approx 20$, reasonable since $e^3 \approx 20.09$.
+- **(ii)** $\log x = 1.6$ means $x = 10^{1.6} \approx 39.81$. $\ln x = -0.5$ means $x = e^{-0.5} \approx 0.607$.
+- **Check:** $10^{2.439} = 274.8 \approx 275 \checkmark$; $\log 39.81 = 1.600 \checkmark$; $\ln 0.607 = -0.499 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Mixing up which number is the exponent.** In $\log_3 x = -4$ the *logarithm* $-4$ is the exponent: $3^{-4} = x$, not $x^{-4} = 3$ and not $3^x = -4$. Say it: "log base answer = exponent."
+- **Reading $\log_b x$ as division or as $\log$ times $x$.** $\log_2 32$ is not $32 \div 2 = 16$; it is the exponent $5$. And $\log$ is a function name like $f$ — $\log 3$ is "$\log$ of 3," never "$\log$ times 3."
+- **Taking the logarithm of zero or a negative number.** $\log_2 0$ and $\log(-5)$ are not real numbers — the calculator reports an error (Foerster Problem 43d). Only positive arguments have logarithms.
+- **Assuming $\log$ with no base is base $e$ (or that $\ln$ is base 10).** $\log x$ means base $10$; $\ln x$ means base $e$. $\log 100 = 2$ but $\ln 100 \approx 4.605$.
+- **Forgetting $\log_b 1 = 0$ and $\log_b b = 1$.** $\log_7 1$ is $0$ (since $7^0 = 1$), not $1$ and not "undefined."
+[/box]
+
+Section 4. **Practice**
+
+Work without a calculator except in (f) and (h).
+(a) Write in logarithmic form: $3^4 = 81$; $10^{-3} = 0.001$; $e^0 = 1$; $\left(\frac{1}{4}\right)^{-2} = 16$.
+(b) Write in exponential form: $\log_2 \frac{1}{8} = -3$; $\log 100{,}000 = 5$; $\ln 7 \approx 1.946$; $\log_9 3 = \frac{1}{2}$.
+(c) Evaluate: $\log_5 125$; $\log_2 \frac{1}{32}$; $\log_{16} 2$; $\log 0.1$; $\ln e^5$; $\log_7 7$.
+(d) Find the argument $x$: $\log_3 x = 4$; $\log_2 x = -5$; $\log x = -2$; $\ln x = 1$.
+(e) Find the base $b$: $\log_b 125 = 3$; $\log_b 4 = -2$; $\log_b 32 = \frac{5}{2}$; $\log_b 9 = \frac{2}{3}$.
+(f) With a calculator, find $\ln 0.3$ and $\log 8500$ to three decimal places; then solve $\log x = 3.2$ and $\ln x = 2.5$ (two decimal places).
+(g) Explain, using the definition, why $\log_5 0$ and $\log_2(-16)$ are not real numbers and why $\log_1 7$ is not defined.
+(h) The magnitude of an earthquake is $M = \log\dfrac{I}{I_0}$, where $I$ is its intensity and $I_0$ a fixed reference intensity. (i) Find $M$ for a quake with $I = 10^{6.3} I_0$. (ii) Write the intensity of a magnitude-8 quake as a multiple of $I_0$. (iii) How many times as intense is the magnitude-8 quake as the first one?
+
+Answer Key
+
+4. (a) $\log_3 81 = 4$; $\log 0.001 = -3$; $\ln 1 = 0$; $\log_{1/4} 16 = -2$. **Answer:** as listed
+  (b) $2^{-3} = \frac{1}{8}$; $10^5 = 100{,}000$; $e^{1.946} \approx 7$; $9^{1/2} = 3$. **Answer:** as listed
+  (c) $5^3 = 125$: $3$. $2^{-5} = \frac{1}{32}$: $-5$. $16^{1/4} = 2$: $\frac{1}{4}$. $10^{-1} = 0.1$: $-1$. $\ln e^5 = 5$. $\log_7 7 = 1$. **Answer:** $3$; $-5$; $\frac{1}{4}$; $-1$; $5$; $1$
+  (d) $x = 3^4 = 81$; $x = 2^{-5} = \frac{1}{32}$; $x = 10^{-2} = 0.01$; $x = e^1 = e$. **Answer:** $81$; $\frac{1}{32}$; $0.01$; $e$
+  (e) $b^3 = 125 \Rightarrow b = 5$. $b^{-2} = 4 \Rightarrow b = 4^{-1/2} = \frac{1}{2}$. $b^{5/2} = 32 \Rightarrow b = 32^{2/5} = (\sqrt[5]{32})^2 = 4$. $b^{2/3} = 9 \Rightarrow b = 9^{3/2} = 27$. Check: $4^{5/2} = (\sqrt{4})^5 = 32 \checkmark$; $27^{2/3} = (\sqrt[3]{27})^2 = 9 \checkmark$ **Answer:** $5$; $\frac{1}{2}$; $4$; $27$
+  (f) $\ln 0.3 \approx -1.204$ (negative, since $0.3 < 1$); $\log 8500 \approx 3.929$ (between $3$ and $4$, since $10^3 < 8500 < 10^4$). $\log x = 3.2 \Rightarrow x = 10^{3.2} \approx 1584.89$; $\ln x = 2.5 \Rightarrow x = e^{2.5} \approx 12.18$. **Answer:** $-1.204$; $3.929$; $1584.89$; $12.18$
+  (g) $\log_5 0 = y$ would mean $5^y = 0$, but every power of $5$ is positive, so no such $y$ exists. $\log_2(-16) = y$ would mean $2^y = -16$, impossible for the same reason. $\log_1 7 = y$ would mean $1^y = 7$, but $1^y = 1$ for every $y$ — the base $1$ is excluded by the definition. **Answer:** the exponential form has no solution in each case
+  (h) (i) $M = \log 10^{6.3} = 6.3$ (the log cancels the base $10$). (ii) $8 = \log\frac{I}{I_0}$ means $\frac{I}{I_0} = 10^8$, so $I = 10^8 I_0$. (iii) $\dfrac{10^8 I_0}{10^{6.3} I_0} = 10^{1.7} \approx 50.1$ times as intense. Check: $\log 50.1 \approx 1.70 = 8 - 6.3 \checkmark$ **Answer:** $6.3$; $10^8 I_0$; about $50$ times

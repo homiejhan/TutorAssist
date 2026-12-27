@@ -1,0 +1,134 @@
+A1.6.7 — Solving Systems of Linear Inequalities
+Algebra I · Unit 6: Systems of Equations and Inequalities · Holt-A1 §5-6 · Blakely-ACA §7.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.6.7, map: algebra-1, unit: 6, title: Solving Systems of Linear Inequalities, sources: Holt-A1 §5-6 (pp. 367–371); Blakely-ACA §7.5, standards: SAT S5 Linear inequalities in one or two variables; TEKS A.2H; A.3H, prereqs: A1.6.6; A1.6.1, next: A1.7.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **system of linear inequalities** is a set of two or more linear inequalities containing two or more variables. The **solutions of a system of linear inequalities** are all the ordered pairs that satisfy *all* the inequalities in the system. Each inequality's solutions form a **half-plane** bounded by a **boundary line** (A1.6.6); the system's solutions are where the half-planes **overlap** — the region shaded by every inequality at once (also called the *feasible region*). In an application, each inequality is a **constraint**: a condition the answer must meet.
+[/box]
+
+[box: Key idea]
+A point solves a system of inequalities only if it solves every inequality in it. On a graph, that means the point must lie in every shaded half-plane — in the region where the shadings overlap. So:
+(1) Solve each inequality for $y$ (reversing the symbol if you divide by a negative).
+(2) On one grid, graph each boundary line — solid for $\le$ or $\ge$, dashed for $<$ or $>$ — and shade each half-plane.
+(3) The overlapping region is the solution set of the system. A point on a *solid* edge of that region is a solution; a point on a *dashed* edge is not.
+(4) Check by testing a point inside the overlap in **all** the inequalities, and a point outside in at least one.
+**Parallel boundary lines** do not mean "no solution" the way they did for equations. Three things can happen: the half-planes face away from each other (no solution); they face each other (the solutions are the strip between the lines); or one half-plane lies inside the other (the solutions are the smaller half-plane).
+In a **word problem**, write one inequality per constraint ("at least 10" is $x \ge 10$; "at most \$20" is $\text{cost} \le 20$), add $x \ge 0$ and $y \ge 0$ when the quantities can't be negative, and remember that many answers must be whole numbers.
+[/box]
+
+[box gold: All, not some]
+Holt's reminder: an ordered pair must be a solution of **all** the inequalities to be a solution of the system. Satisfying one of two is not enough — and it is the usual way a wrong answer slips through.
+[/box]
+
+[box gray: Connections]
+Builds on A1.6.6 Graphing Linear Inequalities (one half-plane at a time) and A1.6.1 Solving Systems by Graphing (two graphs on one grid). Leads to the linear programming of Algebra II, where the corners of the feasible region give the maximum profit or minimum cost, and to SAT questions that ask which point lies in the solution set of a system.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (is the ordered pair a solution?).** Tell whether each ordered pair is a solution of the system.
+- **$(1, 2)$; $\begin{cases} y > x - 2 \\ y \le -x + 4 \end{cases}$:** first, $2 > 1 - 2 = -1$ ✓; second, $2 \le -1 + 4 = 3$ ✓. Both hold, so $(1, 2)$ **is** a solution.
+- **$(3, 0)$; $\begin{cases} y \ge 2x - 5 \\ y < x - 3 \end{cases}$:** first, $0 \ge 2(3) - 5 = 1$ ✗. One inequality fails, so $(3, 0)$ is **not** a solution — no need to test the second.
+- **Check:** the second inequality happens to fail as well ($0 < 3 - 3 = 0$ is false), but one failure is already enough to reject the pair; a point that passes one inequality and fails the other is still not a solution.
+
+**Example B (solve a system by graphing).** Graph the system $\begin{cases} 2x + y \le 4 \\ y > x - 3 \end{cases}$. Give two ordered pairs that are solutions and two that are not.
+- **Step 1 — solve for $y$:** the first becomes $y \le -2x + 4$; the second is ready.
+- **Step 2 — graph:** $y = -2x + 4$ solid, shade below; $y = x - 3$ dashed, shade above.
+[graph]
+size: small
+x: -4 to 6
+y: -6 to 6
+y <= -2x + 4
+y > x - 3 [red]
+[/graph]
+- **Step 3 — the overlap** is the wedge opening to the upper left, between the solid line and the dashed line; they cross at $(\tfrac{7}{3}, -\tfrac{2}{3})$.
+- **Solutions:** $(0, 0)$ and $(-2, 2)$ lie in the overlap. **Not solutions:** $(2, 2)$ (above the solid line) and $(0, -5)$ (below the dashed line).
+- **Check:** $(0, 0)$: $0 \le 4$ ✓ and $0 > -3$ ✓. $(-2, 2)$: $2 \le 8$ ✓ and $2 > -5$ ✓. $(2, 2)$: $2 \le 0$ ✗ (though $2 > -1$ ✓ — one failure is enough). $(0, -5)$: $-5 > -3$ ✗.
+
+**Example C (parallel boundary lines).** Graph each system and describe its solutions.
+- **(i) $y < 2x - 1$ and $y > 2x + 3$:** the first is shaded below the lower line and the second above the upper line. The shadings never overlap: **no solution**.
+- **(ii) $y \ge x - 2$ and $y < x + 2$:** above the lower (solid) line and below the upper (dashed) line. The solutions are **all points between the parallel lines, including the solid line** $y = x - 2$ but not the dashed one.
+- **(iii) $y \le -x + 1$ and $y \le -x + 4$:** both shade below. Everything below $y = -x + 1$ is also below $y = -x + 4$, so the solutions are **the same as the solutions of $y \le -x + 1$**.
+- **Check:** in (ii), $(0, 0)$ gives $0 \ge -2$ ✓ and $0 < 2$ ✓; in (i) the same point gives $0 < -1$ ✗ — and no point can be both below $2x - 1$ and above $2x + 3$, since $2x - 1 < 2x + 3$ for every $x$.
+[graph]
+title: (i)
+size: small
+x: -4 to 4
+y: -4 to 6
+y < 2x - 1
+y > 2x + 3 [red]
+[/graph]
+
+[graph]
+title: (ii)
+size: small
+x: -4 to 4
+y: -4 to 4
+y >= x - 2
+y < x + 2 [red]
+[/graph]
+
+[graph]
+title: (iii)
+size: small
+x: -4 to 4
+y: -4 to 6
+y <= -x + 1
+y <= -x + 4 [red]
+[/graph]
+
+**Example D (business application).** A craft booth makes a \$2 profit on each bracelet and \$3 on each keychain. The owner wants to sell at least 10 bracelets and at least 5 keychains, and to make at least \$60 in profit. Show all the combinations that meet the goals and list two of them.
+- **Step 1 — write a system:** let $x$ = bracelets and $y$ = keychains.
+  $$x \ge 10, \qquad y \ge 5, \qquad 2x + 3y \ge 60$$
+- **Step 2 — graph** in the first quadrant only (sales are not negative). The profit boundary $2x + 3y = 60$ passes through $(0, 20)$ and $(30, 0)$; solve for $y$: $y \ge -\tfrac{2}{3}x + 20$, shade above.
+[graph]
+size: small
+x: 0 to 40
+y: 0 to 30
+xstep: 10
+ystep: 10
+xlabel: Bracelets
+ylabel: Keychains
+x >= 10
+y >= 5 [red]
+y >= -2/3 x + 20 [green]
+[/graph]
+- **Step 3 — describe:** every whole-number point in the triple overlap (to the right of $x = 10$, above $y = 5$, and on or above the profit line) meets the goals. Answers must be whole numbers because the booth can't sell part of a bracelet.
+- **Step 4 — two combinations:** 15 bracelets and 10 keychains, or 20 bracelets and 12 keychains.
+- **Check:** $(15, 10)$: $15 \ge 10$ ✓, $10 \ge 5$ ✓, $2(15) + 3(10) = 60 \ge 60$ ✓. $(20, 12)$: $40 + 36 = 76 \ge 60$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Accepting a point that works in one inequality.** $(3, 0)$ satisfies $y < x + 1$ but not $y \ge 2x - 5$; it is not a solution of that system. Test every inequality.
+- **Shading the union instead of the overlap.** Everything shaded by *either* inequality is not the answer; only the region shaded by *both* is.
+- **Assuming parallel lines mean no solution.** That was true for systems of *equations*. For inequalities, parallel boundaries can give no solution, a strip, or one whole half-plane — look at which sides are shaded.
+- **Counting a point on a dashed edge.** A dashed boundary is not part of the region, even where it borders the overlap.
+- **Forgetting the hidden constraints.** In a word problem the quantities are usually $\ge 0$ and often whole numbers; $(12.5, 7)$ bracelets is not a real combination.
+[/box]
+
+Section 4. **Practice**
+
+Parts (a)–(b): tell whether the ordered pair is a solution of the system. Parts (c)–(d): graph the system; give two solutions and two non-solutions. Parts (e)–(g): graph and describe the solutions. Part (h): model the situation.
+(a) $(0, 0)$; $\begin{cases} y < -x + 3 \\ y > x - 2 \end{cases}$
+(b) $(2, 3)$; $\begin{cases} y \ge 3x - 4 \\ y < -x + 3 \end{cases}$
+(c) $\begin{cases} y \le x + 1 \\ y > -2x + 1 \end{cases}$
+(d) $\begin{cases} 3x + 2y \ge 6 \\ y < 4 \end{cases}$
+(e) $\begin{cases} y > 3x + 2 \\ y < 3x - 1 \end{cases}$
+(f) $\begin{cases} y \le -x + 5 \\ y \ge -x - 1 \end{cases}$
+(g) $\begin{cases} y < 2x + 3 \\ y < 2x - 2 \end{cases}$
+(h) Lena earns \$15 per hour tutoring and \$12 per hour lifeguarding. She can work at most 20 hours a week and wants to earn at least \$210. Write a system of inequalities for the tutoring hours $x$ and lifeguarding hours $y$, describe the solution region, and give two combinations of hours that work.
+
+Answer Key
+
+4. (a) $0 < 3$ ✓ and $0 > -2$ ✓. **Answer:** yes, a solution.
+  (b) First: $3 \ge 3(2) - 4 = 2$ ✓. Second: $3 < -2 + 3 = 1$ ✗. **Answer:** no — it satisfies only one of the two inequalities, and a solution must satisfy all of them.
+  (c) Boundaries $y = x + 1$ (solid, shade below) and $y = -2x + 1$ (dashed, shade above); they cross at $(0, 1)$. The overlap is the wedge to the right of $(0, 1)$ below the solid line and above the dashed one. Solutions: $(2, 0)$ ($0 \le 3$ ✓, $0 > -3$ ✓) and $(3, 2)$ ($2 \le 4$ ✓, $2 > -5$ ✓). Not solutions: $(0, 0)$ ($0 > 1$ ✗) and $(-3, 0)$ ($0 \le -2$ ✗).
+  (d) First: $y \ge -\tfrac{3}{2}x + 3$ (solid, shade above; boundary through $(0, 3)$ and $(2, 0)$). Second: $y = 4$ dashed horizontal line, shade below. The overlap is the band above the slanted line and below $y = 4$. Solutions: $(2, 2)$ ($6 + 4 = 10 \ge 6$ ✓, $2 < 4$ ✓) and $(4, 0)$ ($12 \ge 6$ ✓, $0 < 4$ ✓). Not solutions: $(0, 0)$ ($0 \ge 6$ ✗) and $(0, 5)$ ($5 < 4$ ✗).
+  (e) Parallel boundaries (slope $3$); shaded above the upper line and below the lower line. **Answer:** no solution.
+  (f) Parallel boundaries (slope $-1$), both solid; shaded below $y = -x + 5$ and above $y = -x - 1$. **Answer:** all points between the two lines, including both lines.
+  (g) Parallel boundaries (slope $2$), both dashed, both shaded below; everything below $y = 2x - 2$ is also below $y = 2x + 3$. **Answer:** the solutions are the same as those of $y < 2x - 2$.
+  (h) $x + y \le 20$, $15x + 12y \ge 210$, $x \ge 0$, $y \ge 0$. The region is the first-quadrant part on or below the line $x + y = 20$ (through $(0, 20)$ and $(20, 0)$) and on or above $15x + 12y = 210$ (through $(0, 17.5)$ and $(14, 0)$). Two combinations: $(10, 10)$ — $20 \le 20$ ✓ and $150 + 120 = 270 \ge 210$ ✓; $(14, 2)$ — $16 \le 20$ ✓ and $210 + 24 = 234 \ge 210$ ✓. **Answer:** e.g. 10 h tutoring and 10 h lifeguarding, or 14 h tutoring and 2 h lifeguarding.

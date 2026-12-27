@@ -1,0 +1,91 @@
+A2.5.7 — Solving Equations with $n$th Roots and Rational Exponents
+Algebra II · Unit 5: Rational Exponents, Inverses, and Radical Functions · Foerster-AT §8-4 · Blakely-ACA §8.7 · Stewart-PC §1.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.5.7, map: algebra-2, unit: 5, title: Solving Equations with nth Roots and Rational Exponents, sources: Foerster-AT §8-4 (pp. 425–431); Foerster-AT §8-2 (p. 415); Blakely-ACA §8.7; Stewart-PC §1.5, standards: SAT S7 Nonlinear equations in one variable; TEKS 2A.4F; TEKS 2A.4G; TEKS 2A.6B; TEKS 2A.7H, prereqs: A2.5.1; A2.4.2; A1.10.4, next: A2.6.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **radical equation** is an equation in which a variable appears under a radical sign (Foerster's definition); $x + \sqrt{2} = 13$ has a radical but is *not* one. An equation with a variable raised to a fractional power, such as $(x - 3)^{3/2} = 8$, is the same thing written with a **rational exponent**. To **isolate** a radical is to get it alone on one side. Blakely's **$n$th Power Property**: if $a = b$, then $a^n = b^n$. Raising both sides to a power is an **irreversible step** (Foerster): "if $a = b$ then $a^2 = b^2$" is true, but "if $a^2 = b^2$ then $a = b$" is not, since $a$ might equal $-b$. A value produced by the algebra that does not satisfy the original equation is an **extraneous solution**; the **solution set** lists only the values that check.
+[/box]
+
+[box: Key idea]
+A root is undone by a power: $(\sqrt{x - 1})^2 = x - 1$ and $(\sqrt[3]{3x - 4})^3 = 3x - 4$. So the plan is to turn the radical equation into a polynomial equation you already know how to solve — Foerster's flow chart:
+(1) **Isolate a radical** on one side. (If the radical is multiplied by a number, divide that off too.)
+(2) **Raise each member to the index** — square for a square root, cube for a cube root, and so on. Square the *whole* side: $(x + 2)^2 = x^2 + 4x + 4$, never $x^2 + 4$.
+(3) **Still a radical?** Isolate it and raise to the power again. (Two square roots take two squarings.)
+(4) **Solve the polynomial equation** — by factoring, the quadratic formula, or the methods of A2.4.2.
+(5) **Check every answer in the original equation** and discard any that is extraneous. This step is part of the solution, not a courtesy: an even power can turn the false statement $-2 = \sqrt{x - 1}$ into a true one, so the polynomial equation can have *more* solutions than the radical equation (Foerster §8-2; Stewart). An odd power is reversible, so cubing never creates extraneous solutions — but checking still catches arithmetic slips.
+**Rational exponents.** For $(\text{expression})^{m/n} = k$, raise both sides to the reciprocal power $\dfrac{n}{m}$: $\left((x - 3)^{3/2}\right)^{2/3} = x - 3$. When the **numerator $m$ is even**, the left side is the same for the expression and its negative, so there are **two** candidates: $x^{2/3} = 4$ gives $x = \pm 4^{3/2} = \pm 8$. When $m$ is odd there is one.
+[/box]
+
+[box gold: Why "no solution" can be the answer]
+An even root is never negative. If isolating gives $\sqrt{x + 6} = -2$ or $\sqrt[4]{x + 6} = -2$, stop: **no real solution**. Squaring would manufacture a candidate ($x = -2$) that cannot check — the extraneous solution in its purest form.
+[/box]
+
+[box gray: Connections]
+Builds on A2.5.1 $n$th Roots and Properties of Rational Exponents (powers undo roots, odd versus even index), A1.10.4 Solving Square-Root Equations, and A2.4.2 Solving Higher-Degree Equations by Factoring (for the polynomial step). Leads to A2.6.6 Solving Exponential Equations and A2.6.7 Solving Logarithmic Equations, where the same "undo, then check the domain" discipline returns, and to A2.5.6's graphs, which show *why* an equation like $3 = x + \sqrt{x - 1}$ has only one solution.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a square root; one answer is extraneous).** Solve $\sqrt{2x + 7} = x + 2$.
+- **Isolate:** the radical is already alone on the left.
+- **Square each member:** $2x + 7 = (x + 2)^2 = x^2 + 4x + 4$.
+- **Solve the polynomial equation:** $x^2 + 2x - 3 = 0 \;\to\; (x + 3)(x - 1) = 0 \;\to\; x = -3$ or $x = 1$.
+- **Check $x = 1$:** $\sqrt{9} = 3$ and $1 + 2 = 3 \checkmark$
+- **Check $x = -3$:** $\sqrt{1} = 1$ but $-3 + 2 = -1$. $1 \ne -1$: **extraneous** — it solves the squared equation $\sqrt{2x + 7} = -(x + 2)$ instead.
+- **Solution set:** $\{1\}$.
+
+**Example B (a cube root — no extraneous solutions from cubing).** Solve $\sqrt[3]{3x - 4} + 5 = 3$.
+- **Isolate:** $\sqrt[3]{3x - 4} = -2$. A cube root *can* be negative, so keep going.
+- **Cube each member:** $3x - 4 = (-2)^3 = -8$.
+- **Solve:** $3x = -4$, so $x = -\dfrac{4}{3}$.
+- **Check:** $3\left(-\tfrac{4}{3}\right) - 4 = -8$, $\sqrt[3]{-8} = -2$, and $-2 + 5 = 3 \checkmark$ Solution set $\left\{-\tfrac{4}{3}\right\}$.
+
+**Example C (two radicals — isolate, square, isolate, square).** Solve $\sqrt{x + 7} - \sqrt{x - 1} = 2$.
+- **Isolate one radical:** $\sqrt{x + 7} = 2 + \sqrt{x - 1}$.
+- **Square each member — the right side is a binomial:**
+  $$x + 7 = 4 + 4\sqrt{x - 1} + (x - 1)$$
+- **Isolate the remaining radical:** $x + 7 - x - 3 = 4\sqrt{x - 1}$, so $4 = 4\sqrt{x - 1}$ and $\sqrt{x - 1} = 1$.
+- **Square again and solve:** $x - 1 = 1$, so $x = 2$.
+- **Check:** $\sqrt{9} - \sqrt{1} = 3 - 1 = 2 \checkmark$ Solution set $\{2\}$.
+
+**Example D (rational exponents, odd and even numerators).** Solve (i) $(x - 3)^{3/2} = 8$ and (ii) $2x^{2/3} - 8 = 0$.
+- **(i) Raise both sides to the reciprocal power $\frac{2}{3}$:** $x - 3 = 8^{2/3} = (\sqrt[3]{8})^2 = 4$, so $x = 7$. The numerator $3$ is odd: one candidate.
+- **Check:** $(7 - 3)^{3/2} = 4^{3/2} = (\sqrt{4})^3 = 8 \checkmark$
+- **(ii) Isolate the power:** $x^{2/3} = 4$. The numerator $2$ is even, so $x$ and $-x$ give the same left side: $x = \pm 4^{3/2} = \pm 8$.
+- **Check both:** $8^{2/3} = (\sqrt[3]{8})^2 = 4 \checkmark$ and $(-8)^{2/3} = (\sqrt[3]{-8})^2 = (-2)^2 = 4 \checkmark$ Solution set $\{-8, 8\}$.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Squaring term by term.** $(x + 2)^2$ is $x^2 + 4x + 4$, and $(2 + \sqrt{x - 1})^2 = 4 + 4\sqrt{x - 1} + (x - 1)$. Blakely's warning: raise the *entire side* to the power, not each term.
+- **Squaring before isolating.** In $\sqrt{x - 1} + 3 = x$, squaring at once gives $(\sqrt{x - 1} + 3)^2$, which still contains a radical. Subtract $3$ first, then square.
+- **Skipping the check.** Example A's algebra was flawless and still produced $x = -3$. After any even power, every candidate must be substituted into the *original* equation.
+- **Throwing out a negative that is fine.** $x = -\frac{4}{3}$ in Example B and $x = -8$ in Example D(ii) are legitimate: a cube root of a negative number is real. Reject a value only because it fails the check, never because of its sign.
+- **Forgetting the $\pm$ for an even numerator — or adding one where it doesn't belong.** $x^{2/3} = 4$ has two solutions, $\pm 8$; $(x - 3)^{3/2} = 8$ has one, because $(\;\;)^{3/2}$ requires a non-negative base and its odd numerator keeps the sign.
+[/box]
+
+Section 4. **Practice**
+
+Find the solution set of each equation. Show the check, and mark any extraneous value.
+(a) $\sqrt{3x + 1} - 4 = 0$
+(b) $\sqrt[3]{2x - 1} = -3$
+(c) $\sqrt[4]{x + 6} + 3 = 1$
+(d) $x + 1 = \sqrt{x + 7}$
+(e) $\sqrt{x + 4} + \sqrt{x - 1} = 5$
+(f) $(2x + 1)^{3/2} = 27$
+(g) $3x^{2/3} - 12 = 0$
+(h) The period of a pendulum of length $L$ meters is $T = 2\pi\sqrt{\dfrac{L}{9.8}}$ seconds. How long is a pendulum whose period is exactly $3$ seconds? Give the exact length and a decimal to the nearest hundredth of a meter.
+
+Answer Key
+
+4. (a) Isolate: $\sqrt{3x + 1} = 4$. Square: $3x + 1 = 16$, $x = 5$. Check: $\sqrt{16} - 4 = 0 \checkmark$ **Answer:** $\{5\}$
+  (b) Cube: $2x - 1 = -27$, $x = -13$. Check: $\sqrt[3]{-27} = -3 \checkmark$ **Answer:** $\{-13\}$
+  (c) Isolate: $\sqrt[4]{x + 6} = -2$. A fourth root is never negative, so there is no solution. (Raising to the 4th power would give $x = 10$, which fails: $\sqrt[4]{16} + 3 = 5 \ne 1$ — extraneous.) **Answer:** no solution, $\varnothing$
+  (d) Square: $x^2 + 2x + 1 = x + 7 \to x^2 + x - 6 = 0 \to (x + 3)(x - 2) = 0 \to x = -3$ or $x = 2$. Check $2$: $3 = \sqrt{9} \checkmark$. Check $-3$: $-2 \ne \sqrt{4} = 2$, extraneous. **Answer:** $\{2\}$
+  (e) Isolate: $\sqrt{x + 4} = 5 - \sqrt{x - 1}$. Square: $x + 4 = 25 - 10\sqrt{x - 1} + x - 1 \to 10\sqrt{x - 1} = 20 \to \sqrt{x - 1} = 2 \to x = 5$. Check: $\sqrt{9} + \sqrt{4} = 3 + 2 = 5 \checkmark$ **Answer:** $\{5\}$
+  (f) Raise to the $\frac{2}{3}$: $2x + 1 = 27^{2/3} = (\sqrt[3]{27})^2 = 9$, so $x = 4$. Check: $9^{3/2} = 27 \checkmark$ **Answer:** $\{4\}$
+  (g) Isolate: $x^{2/3} = 4$. Even numerator: $x = \pm 4^{3/2} = \pm 8$. Check: $3(8)^{2/3} - 12 = 12 - 12 = 0 \checkmark$ and $3(-8)^{2/3} - 12 = 3(4) - 12 = 0 \checkmark$ **Answer:** $\{-8, 8\}$
+  (h) $3 = 2\pi\sqrt{\dfrac{L}{9.8}} \to \sqrt{\dfrac{L}{9.8}} = \dfrac{3}{2\pi} \to \dfrac{L}{9.8} = \dfrac{9}{4\pi^2} \to L = \dfrac{9(9.8)}{4\pi^2} = \dfrac{88.2}{4\pi^2} \approx 2.23$ m. Check: $2\pi\sqrt{2.234/9.8} = 2\pi(0.4775) = 3.00 \checkmark$ **Answer:** $L = \dfrac{88.2}{4\pi^2} \approx 2.23$ meters

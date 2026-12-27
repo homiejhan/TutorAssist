@@ -1,0 +1,97 @@
+CA.10.13 — The Lagrange Error Bound
+Calculus BC · Unit 10: Infinite Sequences and Series · Demana-Calc §10.3 · Stewart-ET §11.10 · §11.11
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.10.13, map: calculus-bc, unit: 10, title: The Lagrange Error Bound, sources: Demana-Calc §10.3 Theorems 3–4 (pp. 499–503); Stewart-ET §11.10 Taylor's Inequality (p. 798); Stewart-ET §11.11 (pp. 812–814), standards: AP Calculus AB and BC 10.12 Lagrange Error Bound, prereqs: CA.10.12; CA.10.11, next: CA.10.14, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+When a Taylor polynomial $P_n$ (CA.10.12) stands in for $f$, the difference $R_n(x) = f(x) - P_n(x)$ is the **remainder of order $n$** (Demana also says the **error term**; the error comes from cutting the series off, so it is a **truncation error**).
+**Taylor's Theorem** writes this remainder in the **Lagrange form** below. A number that the size $|R_n(x)|$ cannot exceed, found from that form, is a **Lagrange error bound**.
+$M$ stands for an **upper bound** on the size of the next derivative: a number with $|f^{(n+1)}(t)| \le M$ for every $t$ between $a$ and $x$. Any such number works; a smaller valid $M$ gives a sharper bound.
+[/box]
+
+[box: Key idea]
+The first term that $P_n$ leaves out is $\dfrac{f^{(n+1)}(a)}{(n+1)!}(x - a)^{n+1}$. Taylor's Theorem says the whole error has exactly that shape — except that the derivative is evaluated at some unknown point $c$, not at $a$.
+**Theorem 3, Taylor's Theorem with Remainder** (Demana): *If $f$ has derivatives of all orders in an open interval $I$ containing $a$, then for each positive integer $n$ and for each $x$ in $I$, $f(x) = P_n(x) + R_n(x)$, where*
+  $$R_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x - a)^{n+1} \quad \text{for some } c \text{ between } a \text{ and } x.$$
+We never learn $c$, so replace $|f^{(n+1)}(c)|$ by its largest possible size $M$. That gives the **Lagrange error bound** (Stewart: **Taylor's Inequality**):
+  $$|R_n(x)| = |f(x) - P_n(x)| \le \frac{M}{(n+1)!}\,|x - a|^{n+1}, \quad \text{where } |f^{(n+1)}(t)| \le M \text{ for all } t \text{ between } a \text{ and } x.$$
+To use it:
+(1) **Identify** the center $a$, the degree $n$ of the polynomial, and the $x$ (or interval) where it is used.
+(2) **Find $f^{(n+1)}(t)$** and a number $M$ that bounds its size for every $t$ between $a$ and $x$. For $\sin$ and $\cos$, $M = 1$. If $|f^{(n+1)}|$ is increasing or decreasing there, its largest size is at an endpoint.
+(3) **Compute** $\dfrac{M}{(n+1)!}|x - a|^{n+1}$. Round a bound *up*, never down.
+(4) **To meet an accuracy goal $\varepsilon$,** increase $n$ until the bound is less than $\varepsilon$.
+[/box]
+
+[box gold: Bound the $(n+1)$st derivative over the whole interval]
+$M$ comes from $f^{(n+1)}$ — one derivative past the polynomial — and it must bound that derivative at *every* $t$ between $a$ and $x$, not just at the center.
+[/box]
+
+[box gray: Connections]
+Builds on CA.10.12 Taylor Polynomials and CA.10.11 The Alternating Series Error Bound (which is simpler and often sharper when the series is alternating; Stewart, §11.11 Example 2, gets the same estimate both ways).
+Leads to CA.10.15 Taylor and Maclaurin Series: if $R_n(x) \to 0$, the Taylor series converges to $f(x)$ (Demana's Example 3 proves this for $\sin x$).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A ($M = 1$ for cosine).** The fourth-degree Maclaurin polynomial for $\cos x$ is $P_4(x) = 1 - \dfrac{x^2}{2} + \dfrac{x^4}{24}$. Use the Lagrange error bound to bound the error in $\cos 0.5 \approx P_4(0.5)$.
+- **Identify:** $a = 0$, $n = 4$, $x = 0.5$.
+- **Next derivative:** $f^{(5)}(t) = -\sin t$, and $|-\sin t| \le 1$ for every $t$, so $M = 1$.
+- **Bound:**
+  $$|R_4(0.5)| \le \frac{1}{5!}(0.5)^5 = \frac{0.03125}{120} \approx 0.0002604$$
+- **Approximation:** $P_4(0.5) = 1 - 0.125 + 0.0026042 \approx 0.877604$, within $0.0002604$ of $\cos 0.5$.
+- **Check:** $\cos 0.5 \approx 0.877583$, so the true error is about $0.000022$ — well under the bound ✓
+
+**Example B (an $M$ you can actually use).** Use the third-degree Maclaurin polynomial for $e^x$ to approximate $\sqrt{e} = e^{0.5}$, and bound the error.
+- **Polynomial:** $P_3(x) = 1 + x + \dfrac{x^2}{2} + \dfrac{x^3}{6}$, so $P_3(0.5) = 1 + 0.5 + 0.125 + 0.0208333 \approx 1.645833$.
+- **Next derivative:** $f^{(4)}(t) = e^t$, which increases, so on $0 \le t \le 0.5$ its largest value is $e^{0.5}$ — the number we are trying to find. Use a safe round number instead: $e^{0.5} < e^1 < 3$, or better $e^{0.5} < 2$ (since $4 > e$). Take $M = 2$.
+- **Bound:**
+  $$|R_3(0.5)| \le \frac{2}{4!}(0.5)^4 = \frac{2 \cdot 0.0625}{24} \approx 0.00521$$
+- **Check:** $e^{0.5} \approx 1.648721$; the true error $\approx 0.002888 < 0.00521$ ✓
+
+**Example C (a center $a \ne 0$, maximum at an endpoint).** For $f(x) = \ln x$, the second-degree Taylor polynomial about $x = 1$ is $P_2(x) = (x - 1) - \dfrac{(x - 1)^2}{2}$. Bound the error in $\ln 1.2 \approx P_2(1.2)$.
+- **Identify:** $a = 1$, $n = 2$, $x = 1.2$, so $t$ runs over $1 \le t \le 1.2$.
+- **Next derivative:** $f'''(t) = \dfrac{2}{t^3}$, which decreases as $t$ grows, so its largest value on $[1, 1.2]$ is at $t = 1$: $M = 2$.
+- **Bound:**
+  $$|R_2(1.2)| \le \frac{2}{3!}(0.2)^3 = \frac{2 \cdot 0.008}{6} \approx 0.00267$$
+- **Approximation:** $P_2(1.2) = 0.2 - 0.02 = 0.18$.
+- **Check:** $\ln 1.2 \approx 0.182322$; the true error $\approx 0.00232 < 0.00267$ ✓
+
+**Example D (how many terms for a given accuracy?).** What degree $n$ of Maclaurin polynomial for $e^x$ guarantees that $P_n(1)$ is within $0.001$ of $e$?
+- **Next derivative:** $f^{(n+1)}(t) = e^t \le e^1 < 3$ on $[0, 1]$, so $M = 3$ for every $n$.
+- **Need:** $\dfrac{3}{(n+1)!}(1)^{n+1} < 0.001$, that is, $(n+1)! > 3000$.
+- **Test factorials:** $6! = 720$ (too small), $7! = 5040$ ✓. So $n + 1 = 7$.
+- **Answer:** degree $n = 6$: $P_6(1) = 1 + 1 + \tfrac{1}{2} + \tfrac{1}{6} + \tfrac{1}{24} + \tfrac{1}{120} + \tfrac{1}{720} \approx 2.718056$.
+- **Check:** $e \approx 2.718282$; the error $\approx 0.000226 < 0.001$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the wrong derivative.** For $P_n$ the bound uses $f^{(n+1)}$, and the denominator is $(n+1)!$ with power $|x - a|^{n+1}$ — all one step past the polynomial.
+- **Evaluating $M$ at the center.** $M$ must cover every $t$ between $a$ and $x$. In Example C, $f'''(1) = 2$ happens to be the largest value; for $\ln x$ on $[0.8, 1]$ the largest value is $f'''(0.8) \approx 3.91$, not $2$.
+- **Using a number that is not an upper bound.** $M = e^{0.5}$ cannot be computed without the answer, and $M = 1.6$ is too small ($e^{0.5} \approx 1.649$). Round $M$ *up* to a number you are sure of.
+- **Reporting the bound as the error.** $|R_n(x)| \le$ bound; the actual error is usually smaller (every Check above).
+- **Mixing up the two error bounds.** The alternating series bound needs an alternating series with decreasing terms; the Lagrange bound needs only a bound $M$ on $f^{(n+1)}$, and works for any $f$ with enough derivatives.
+[/box]
+
+Section 4. **Practice**
+
+Use the Lagrange error bound. Show your $M$ and why it is valid.
+(a) Bound the error when the third-degree Maclaurin polynomial for $e^x$ is used to approximate $e^{0.2}$.
+(b) Bound the error when $P_3(x) = x - \dfrac{x^3}{6}$ approximates $\sin x$ for $|x| \le 0.4$.
+(c) The first-degree Taylor polynomial for $f(x) = \sqrt{1 + x}$ about $x = 0$ is $1 + \dfrac{x}{2}$. Bound the error in $\sqrt{1.1} \approx 1.05$.
+(d) A function $f$ has derivatives of all orders, its third-degree Taylor polynomial about $x = 2$ is $P_3(x)$, and $|f^{(4)}(x)| \le 6$ for $2 \le x \le 3$. Show that $P_3(2.5)$ approximates $f(2.5)$ with an error less than $0.02$.
+(e) Find the smallest degree $n$ for which the Lagrange error bound guarantees that the Maclaurin polynomial $P_n$ for $\sin x$ approximates $\sin 1$ with error less than $0.0001$.
+(f) For $f(x) = \dfrac{1}{x}$, find the second-degree Taylor polynomial about $x = 2$, use it to approximate $\dfrac{1}{2.2}$, and bound the error.
+(g) Use the Lagrange error bound to explain why the Maclaurin polynomials of $\cos x$, evaluated at $x = 2$, get as close to $\cos 2$ as we like as $n$ grows. How small is the bound when $n = 10$?
+
+Answer Key
+
+4. (a) $a = 0$, $n = 3$, $x = 0.2$. $f^{(4)}(t) = e^t \le e^{0.2}$ on $[0, 0.2]$, and $e^{0.2} < 1.25$ (any larger safe number, such as $3$, also works and gives a larger bound). $|R_3(0.2)| \le \dfrac{1.25}{4!}(0.2)^4 = \dfrac{1.25 \cdot 0.0016}{24} \approx 8.3 \times 10^{-5}$. **Answer:** error less than about $0.000083$ (the true error is about $0.000069$).
+  (b) $f^{(4)}(t) = \sin t$, so $M = 1$; $|x - 0| \le 0.4$. $|R_3(x)| \le \dfrac{1}{4!}(0.4)^4 = \dfrac{0.0256}{24} \approx 1.067 \times 10^{-3}$. **Answer:** error at most about $0.00107$ on $|x| \le 0.4$.
+  (c) $f''(t) = -\tfrac{1}{4}(1 + t)^{-3/2}$; its size decreases as $t$ grows, so on $[0, 0.1]$ the largest size is at $t = 0$: $M = \tfrac{1}{4}$. $|R_1(0.1)| \le \dfrac{1/4}{2!}(0.1)^2 = 0.00125$. **Answer:** error at most $0.00125$ (true value $\sqrt{1.1} \approx 1.048809$, error $\approx 0.00119$).
+  (d) $n = 3$, $M = 6$, $|x - a| = 0.5$: $|R_3(2.5)| \le \dfrac{6}{4!}(0.5)^4 = \dfrac{6 \cdot 0.0625}{24} = 0.015625 < 0.02$. **Answer:** the error is at most $0.015625$, which is less than $0.02$.
+  (e) Every derivative of $\sin$ is $\pm\sin$ or $\pm\cos$, so $M = 1$, and $|R_n(1)| \le \dfrac{1}{(n+1)!}$. Need $(n+1)! > 10000$: $7! = 5040$ is too small, $8! = 40320$ works, so $n + 1 = 8$. **Answer:** $n = 7$, $P_7(x) = x - \dfrac{x^3}{6} + \dfrac{x^5}{120} - \dfrac{x^7}{5040}$.
+  (f) $f(2) = \tfrac{1}{2}$, $f'(x) = -x^{-2}$ so $f'(2) = -\tfrac{1}{4}$, $f''(x) = 2x^{-3}$ so $f''(2) = \tfrac{1}{4}$: $P_2(x) = \dfrac{1}{2} - \dfrac{1}{4}(x - 2) + \dfrac{1}{8}(x - 2)^2$, and $P_2(2.2) = 0.5 - 0.05 + 0.005 = 0.455$. Next derivative $f'''(t) = -6t^{-4}$; its size decreases, so on $[2, 2.2]$ the largest is $\tfrac{6}{16} = \tfrac{3}{8}$. $|R_2(2.2)| \le \dfrac{3/8}{3!}(0.2)^3 = 0.0005$. **Answer:** $\dfrac{1}{2.2} \approx 0.455$ with error at most $0.0005$ (true value $0.454545$).
+  (g) Every derivative of $\cos$ has size at most $1$, so $M = 1$ for every $n$ and $|R_n(2)| \le \dfrac{2^{n+1}}{(n+1)!}$. The numerator multiplies by $2$ at each step while the denominator multiplies by $n + 2$, which keeps growing, so the bound $\to 0$ as $n \to \infty$ (factorial growth outstrips exponential growth, as in Demana's Example 3). **Answer:** the bound tends to $0$; at $n = 10$ it is $\dfrac{2^{11}}{11!} = \dfrac{2048}{39{,}916{,}800} \approx 5.1 \times 10^{-5}$.

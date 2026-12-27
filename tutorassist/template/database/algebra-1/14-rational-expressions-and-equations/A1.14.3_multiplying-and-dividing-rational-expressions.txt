@@ -1,0 +1,88 @@
+A1.14.3 — Multiplying and Dividing Rational Expressions
+Algebra I · Unit 14: Rational Expressions and Equations · Jacobs-EA Ch. 11 L. 5 and L. 7 · Blakely-ACA §5.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.14.3, map: algebra-1, unit: 14, title: Multiplying and Dividing Rational Expressions, sources: Jacobs-EA Ch. 11 L. 5 (pp. 526–528); Jacobs-EA Ch. 11 L. 7 (pp. 538–539); Blakely-ACA §5.2 (pp. 169–172), standards: TEKS 2A.7F, prereqs: A1.14.2; PA.3.7, next: A1.14.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **rational expression** (Jacobs: *algebraic fraction*) is a fraction whose numerator and denominator are polynomials (A1.14.2). The **product** of two fractions is found by multiplying the numerators and multiplying the denominators: $\dfrac{a}{b} \cdot \dfrac{c}{d} = \dfrac{ac}{bd}$ (Blakely's *Multiplication Property*). Two fractions are **reciprocals** of each other when their product is $1$: $\dfrac{c}{d}$ and $\dfrac{d}{c}$. Dividing by a fraction is the same as multiplying by its reciprocal: $\dfrac{a}{b} \div \dfrac{c}{d} = \dfrac{a}{b} \cdot \dfrac{d}{c}$ (Blakely's *Division Property*; Jacobs proves it in Lesson 7). A polynomial by itself is a fraction with denominator $1$, so its reciprocal is $1$ over it: the reciprocal of $10x^2$ is $\dfrac{1}{10x^2}$.
+[/box]
+
+[box: Key idea]
+Multiplying algebraic fractions is *easier* than adding them — there is no common denominator to find. Multiply straight across; but since the answer should be in lowest terms, it is simpler to **indicate** the multiplications and divide out common factors *before* multiplying out (Jacobs). Blakely's summary: **Factor and Cancel**.
+(1) **Factor** every numerator and every denominator completely (GCF, trinomials, differences of squares). If a binomial is the opposite of another, factor out $-1$ to make them match.
+(2) **Divide out** every factor that appears in a numerator *and* a denominator — a factor on top with a factor on the bottom, never two on the top or two on the bottom.
+(3) **Multiply** the remaining factors in the numerators and in the denominators. If everything divides out, the answer is $1$.
+To **divide**: **Flip, Factor, Cancel** —
+(4) Rewrite the division as multiplication by the **reciprocal** of the fraction *after* the division sign (put a polynomial over $1$ first, then flip it). Then do steps (1)–(3).
+The result equals the original expression for every value of the variable that makes no denominator zero — including the numerator of the divisor, which becomes a denominator when you flip.
+[/box]
+
+[box gold: Flip the second fraction only]
+$\dfrac{a}{b} \div \dfrac{c}{d} = \dfrac{a}{b} \cdot \dfrac{d}{c}$. Never flip the first fraction, and never flip *before* factoring the one you are keeping — flipping just moves factors between top and bottom; it does not change them.
+[/box]
+
+[box gray: Connections]
+Builds on A1.14.2 Simplifying Rational Expressions (factor, then divide out common factors) and PA.3.7 Multiplying and Dividing Fractions (multiply across; divide by multiplying by the reciprocal). Leads to A1.14.5 Complex Fractions, which are divisions written as one big fraction, and to A1.14.6 Solving Rational Equations.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (multiplying with monomials).** Multiply $\dfrac{4x^2}{9y} \cdot \dfrac{3y^3}{8x}$.
+- **Indicate the product and factor:** $\dfrac{4x^2 \cdot 3y^3}{9y \cdot 8x} = \dfrac{4 \cdot 3 \cdot x \cdot x \cdot y \cdot y^2}{3 \cdot 3 \cdot 4 \cdot 2 \cdot x \cdot y}$.
+- **Divide out $4$, $3$, $x$ and $y$:** $\dfrac{x \cdot y^2}{3 \cdot 2} = \dfrac{xy^2}{6}$.
+- **Check:** at $x = 1$, $y = 1$ the original is $\dfrac{4}{9} \cdot \dfrac{3}{8} = \dfrac{12}{72} = \dfrac{1}{6}$ and $\dfrac{1 \cdot 1}{6} = \dfrac{1}{6}$ ✓.
+
+**Example B (multiplying with polynomial factors).** Multiply. (i) $\dfrac{x^2 - 4}{x^2 + 5x} \cdot \dfrac{3x}{x + 2}$ $\;$ (ii) $\dfrac{x^2 - 1}{2x} \cdot \dfrac{6x^2}{3 - 3x}$
+- **(i) Factor everything:** $\dfrac{(x - 2)(x + 2)}{x(x + 5)} \cdot \dfrac{3x}{x + 2}$.
+- **Divide out $x + 2$ and $x$:** $\dfrac{(x - 2) \cdot 3}{x + 5} = \dfrac{3(x - 2)}{x + 5}$.
+- **(ii) Factor:** $\dfrac{(x - 1)(x + 1)}{2x} \cdot \dfrac{6x^2}{3(1 - x)}$. The factors $x - 1$ and $1 - x$ are opposites, so write $1 - x = -1(x - 1)$: $\dfrac{(x - 1)(x + 1)}{2x} \cdot \dfrac{6x^2}{-3(x - 1)}$.
+- **Divide out $x - 1$, one $x$, and $3$ into $6$:** $\dfrac{(x + 1) \cdot 2x}{2 \cdot (-1)}$, then divide out $2$: $\dfrac{x(x + 1)}{-1} = -x(x + 1)$.
+- **Check:** (i) at $x = 1$: original $\dfrac{-3}{6} \cdot \dfrac{3}{3} = -\dfrac{1}{2}$, result $\dfrac{3(-1)}{6} = -\dfrac{1}{2}$ ✓. (ii) at $x = 2$: original $\dfrac{3}{4} \cdot \dfrac{24}{-3} = -6$, result $-2(3) = -6$ ✓.
+
+**Example C (dividing by a rational expression).** Divide $\dfrac{x^2 + 6x + 9}{x^2 - 4} \div \dfrac{x + 3}{x - 2}$.
+- **Flip the second fraction and multiply:** $\dfrac{x^2 + 6x + 9}{x^2 - 4} \cdot \dfrac{x - 2}{x + 3}$.
+- **Factor:** $\dfrac{(x + 3)(x + 3)}{(x - 2)(x + 2)} \cdot \dfrac{x - 2}{x + 3}$.
+- **Divide out one $x + 3$ and $x - 2$:** $\dfrac{x + 3}{x + 2}$.
+- **Check:** at $x = 0$: original $\dfrac{9}{-4} \div \dfrac{3}{-2} = \dfrac{9}{-4} \cdot \dfrac{-2}{3} = \dfrac{3}{2}$, result $\dfrac{3}{2}$ ✓.
+
+**Example D (a polynomial as a fraction over $1$).** (i) Multiply $(2x + 6) \cdot \dfrac{x}{x^2 - 9}$. (ii) Divide $\dfrac{5x}{x + 1} \div 10x^2$.
+- **(i) Write the polynomial over $1$ and factor:** $\dfrac{2(x + 3)}{1} \cdot \dfrac{x}{(x - 3)(x + 3)}$.
+- **Divide out $x + 3$:** $\dfrac{2x}{x - 3}$.
+- **(ii) Put $10x^2$ over $1$, then flip it:** $\dfrac{5x}{x + 1} \cdot \dfrac{1}{10x^2}$.
+- **Factor and divide out $5x$:** $\dfrac{5x}{x + 1} \cdot \dfrac{1}{2x \cdot 5x} = \dfrac{1}{2x(x + 1)}$.
+- **Check:** (i) at $x = 1$: $8 \cdot \dfrac{1}{-8} = -1$ and $\dfrac{2}{-2} = -1$ ✓. (ii) at $x = 1$: $\dfrac{5}{2} \div 10 = \dfrac{1}{4}$ and $\dfrac{1}{2 \cdot 2} = \dfrac{1}{4}$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Canceling before factoring.** In $\dfrac{x^2 - 4}{x^2 + 5x}$ nothing cancels until it is $\dfrac{(x - 2)(x + 2)}{x(x + 5)}$; the $x^2$'s are terms, not factors.
+- **Canceling two factors on the same side.** A factor in one numerator cancels only with a factor in a denominator (Blakely). $\dfrac{x}{3} \cdot \dfrac{x}{5}$ is $\dfrac{x^2}{15}$ — the $x$'s do not cancel each other.
+- **Flipping the wrong fraction, or flipping first.** Only the fraction after $\div$ is inverted, and the whole fraction is inverted — $\dfrac{x + 3}{x - 2}$ becomes $\dfrac{x - 2}{x + 3}$, not $\dfrac{x - 3}{x + 2}$.
+- **Losing the $-1$ from opposite binomials.** $\dfrac{x - 1}{1 - x} = -1$, not $1$. Keep the sign in front of the answer.
+- **Forgetting the invisible denominator.** $10x^2$ is $\dfrac{10x^2}{1}$; its reciprocal is $\dfrac{1}{10x^2}$. Dividing by $10x^2$ is not the same as multiplying by $10x^2$.
+[/box]
+
+Section 4. **Practice**
+
+Multiply or divide. Write each answer in simplest form.
+(a) $\dfrac{3a^2}{10b} \cdot \dfrac{5b^2}{9a}$
+(b) $\dfrac{x^2 - 9}{4x} \cdot \dfrac{8x^2}{x + 3}$
+(c) $\dfrac{x^2 + 7x + 10}{x^2 - 1} \cdot \dfrac{x - 1}{x + 5}$
+(d) $\dfrac{2x - 8}{x^2} \cdot \dfrac{x^3}{16 - 4x}$
+(e) $\dfrac{x^2 - 4x}{x + 3} \div \dfrac{x}{x^2 + 3x}$
+(f) $\dfrac{x^2 - 2x - 15}{x^2 - 25} \div \dfrac{x + 3}{x^2 + 5x}$
+(g) $\dfrac{6x^2}{x^2 - 1} \div 3x$
+(h) A rectangle's area is $\dfrac{x^2 + 3x}{x - 2}$ square units and its length is $\dfrac{x + 3}{x^2 - 4}$ units. Find its width in simplest form.
+
+Answer Key
+
+4. (a) $\dfrac{3 \cdot a \cdot a \cdot 5 \cdot b \cdot b}{5 \cdot 2 \cdot b \cdot 3 \cdot 3 \cdot a} = \dfrac{ab}{6}$. Check at $a = b = 1$: $\dfrac{3}{10} \cdot \dfrac{5}{9} = \dfrac{15}{90} = \dfrac{1}{6}$ ✓.
+  (b) $\dfrac{(x - 3)(x + 3)}{4x} \cdot \dfrac{8x^2}{x + 3} = \dfrac{(x - 3) \cdot 2x}{1} = 2x(x - 3)$. Check at $x = 1$: $\dfrac{-8}{4} \cdot \dfrac{8}{4} = -4$ and $2(1)(-2) = -4$ ✓.
+  (c) $\dfrac{(x + 2)(x + 5)}{(x - 1)(x + 1)} \cdot \dfrac{x - 1}{x + 5} = \dfrac{x + 2}{x + 1}$. Check at $x = 0$: $\dfrac{10}{-1} \cdot \dfrac{-1}{5} = 2$ and $\dfrac{2}{1} = 2$ ✓.
+  (d) $\dfrac{2(x - 4)}{x^2} \cdot \dfrac{x^3}{4(4 - x)}$; since $4 - x = -1(x - 4)$ this is $\dfrac{2(x - 4) \cdot x^3}{x^2 \cdot (-4)(x - 4)} = \dfrac{2x}{-4} = -\dfrac{x}{2}$. Check at $x = 1$: $\dfrac{-6}{1} \cdot \dfrac{1}{12} = -\dfrac{1}{2}$ ✓.
+  (e) $\dfrac{x^2 - 4x}{x + 3} \cdot \dfrac{x^2 + 3x}{x} = \dfrac{x(x - 4)}{x + 3} \cdot \dfrac{x(x + 3)}{x} = x(x - 4)$. Check at $x = 1$: $\dfrac{-3}{4} \div \dfrac{1}{4} = -3$ and $1(-3) = -3$ ✓.
+  (f) $\dfrac{x^2 - 2x - 15}{x^2 - 25} \cdot \dfrac{x^2 + 5x}{x + 3} = \dfrac{(x - 5)(x + 3)}{(x - 5)(x + 5)} \cdot \dfrac{x(x + 5)}{x + 3} = x$. Check at $x = 1$: $\dfrac{-16}{-24} \div \dfrac{4}{6} = \dfrac{2}{3} \cdot \dfrac{6}{4} = 1$ ✓.
+  (g) $\dfrac{6x^2}{x^2 - 1} \cdot \dfrac{1}{3x} = \dfrac{6x^2}{(x - 1)(x + 1) \cdot 3x} = \dfrac{2x}{(x - 1)(x + 1)} = \dfrac{2x}{x^2 - 1}$. Check at $x = 2$: $\dfrac{24}{3} \div 6 = \dfrac{4}{3}$ and $\dfrac{4}{3}$ ✓.
+  (h) Width $=$ area $\div$ length $= \dfrac{x^2 + 3x}{x - 2} \div \dfrac{x + 3}{x^2 - 4} = \dfrac{x(x + 3)}{x - 2} \cdot \dfrac{(x - 2)(x + 2)}{x + 3} = x(x + 2)$. **Answer:** $x(x + 2)$, or $x^2 + 2x$, units. Check: length $\times$ width $= \dfrac{x + 3}{(x - 2)(x + 2)} \cdot x(x + 2) = \dfrac{x(x + 3)}{x - 2}$, the area ✓.

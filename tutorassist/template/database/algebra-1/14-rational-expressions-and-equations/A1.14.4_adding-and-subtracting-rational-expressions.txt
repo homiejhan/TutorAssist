@@ -1,0 +1,90 @@
+A1.14.4 — Adding and Subtracting Rational Expressions
+Algebra I · Unit 14: Rational Expressions and Equations · Jacobs-EA Ch. 11 L. 3 and L. 4 · Blakely-ACA §5.3 and §5.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.14.4, map: algebra-1, unit: 14, title: Adding and Subtracting Rational Expressions, sources: Jacobs-EA Ch. 11 L. 3 (pp. 513–515); Jacobs-EA Ch. 11 L. 4 (pp. 520–522); Blakely-ACA §5.3 (pp. 174–176); Blakely-ACA §5.4 (pp. 179–183), standards: SAT S6 Equivalent expressions; TEKS 2A.7F, prereqs: A1.14.2; PA.3.4, next: A1.14.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Two fractions have **like denominators** when their denominators are the same expression, and **unlike denominators** otherwise. Fractions that represent the same value, such as $\dfrac{3x}{x + 1}$ and $\dfrac{6x}{2x + 2}$, are **equivalent fractions**; you get one from the other by multiplying (or dividing) numerator and denominator by the same nonzero expression (Blakely's *Fundamental Principle*, A1.14.2). The **least common denominator (LCD)** of two or more fractions is the least common multiple of their denominators — the simplest expression that every denominator divides into. A **mixed expression** such as $x + 3 + \dfrac{2}{x - 1}$ is the sum of a polynomial and a fraction (Jacobs likens it to a mixed number like $1\tfrac{1}{6}$).
+[/box]
+
+[box: Key idea]
+Fractions can only be added or subtracted when they are counted in the same units — the same denominator. Two-fifths plus one-fifth is three-fifths; one-half plus one-third must first become three-sixths plus two-sixths. Algebraic fractions follow the same rules (Blakely's *Addition and Subtraction Property*):
+$$\frac{a}{c} + \frac{b}{c} = \frac{a + b}{c} \qquad \frac{a}{c} - \frac{b}{c} = \frac{a - b}{c}$$
+(1) **Like denominators:** add or subtract the numerators over the common denominator. When subtracting, put parentheses around the *entire* second numerator and distribute the minus sign. Then factor and reduce.
+(2) **Unlike denominators — find the LCD:** factor each denominator completely; take each different factor to the greatest power it has in any one denominator; multiply those together (for the numbers, the ordinary LCM).
+(3) **Rewrite each fraction with the LCD:** multiply its numerator *and* denominator by whatever factors of the LCD it is missing.
+(4) **Add or subtract the numerators** over the LCD, combine like terms, then **factor and reduce** to lowest terms.
+A polynomial is a fraction with denominator $1$; to add it to a fraction, multiply it by the fraction's denominator over itself (Jacobs L. 4: $x + 2 = \dfrac{(x + 2)(x + 1)}{x + 1}$). If two denominators are opposites ($x - 5$ and $5 - x$), factor $-1$ out of one, move the sign in front of that fraction, and the denominators match.
+[/box]
+
+[box gold: Subtract the whole numerator]
+$\dfrac{x^2 + 5}{x - 2} - \dfrac{4x + 1}{x - 2}$ is $\dfrac{x^2 + 5 - (4x + 1)}{x - 2} = \dfrac{x^2 - 4x + 4}{x - 2}$. Forgetting the parentheses gives $x^2 + 5 - 4x + 1$ — wrong sign on the $1$. Blakely: "we must make sure that we subtract the ENTIRE numerator."
+[/box]
+
+[box gray: Connections]
+Builds on A1.14.2 Simplifying Rational Expressions (factoring denominators, reducing the answer) and PA.3.4 Adding and Subtracting Fractions (the LCD). Leads to A1.14.5 Complex Fractions, whose numerators and denominators are often sums like these, and to A1.14.6 Solving Rational Equations, where the LCD clears every fraction at once.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (like denominators).** Simplify. (i) $\dfrac{3x}{x + 4} + \dfrac{12}{x + 4}$ $\;$ (ii) $\dfrac{x^2 + 5}{x - 2} - \dfrac{4x + 1}{x - 2}$
+- **(i) Add the numerators over the common denominator:** $\dfrac{3x + 12}{x + 4}$.
+- **Factor and reduce:** $\dfrac{3(x + 4)}{x + 4} = 3$ (for $x \ne -4$).
+- **(ii) Subtract the entire second numerator:** $\dfrac{x^2 + 5 - (4x + 1)}{x - 2} = \dfrac{x^2 + 5 - 4x - 1}{x - 2} = \dfrac{x^2 - 4x + 4}{x - 2}$.
+- **Factor and reduce:** $\dfrac{(x - 2)(x - 2)}{x - 2} = x - 2$ (for $x \ne 2$).
+- **Check:** (i) at $x = 1$: $\dfrac{3}{5} + \dfrac{12}{5} = 3$ ✓. (ii) at $x = 3$: $\dfrac{14}{1} - \dfrac{13}{1} = 1 = 3 - 2$ ✓.
+
+**Example B (finding the LCD).** Find the LCD of each pair of denominators.
+- **$6x^2y$ and $9xy^3$:** LCM of $6$ and $9$ is $18$; greatest powers are $x^2$ and $y^3$. LCD $= 18x^2y^3$.
+- **$x^2 - 9$ and $x^2 + 6x + 9$:** factor: $(x - 3)(x + 3)$ and $(x + 3)^2$. The different factors are $x - 3$ (greatest power $1$) and $x + 3$ (greatest power $2$). LCD $= (x - 3)(x + 3)^2$.
+- **$x$ and $x - 3$:** no common factor, so the LCD is the product, $x(x - 3)$.
+- **Check:** each denominator divides its LCD: $\dfrac{18x^2y^3}{9xy^3} = 2x$ ✓ and $\dfrac{(x - 3)(x + 3)^2}{x^2 - 9} = x + 3$ ✓.
+
+**Example C (unlike denominators).** Simplify. (i) $\dfrac{5}{2x} + \dfrac{3}{x^2}$ $\;$ (ii) $\dfrac{2}{x - 3} - \dfrac{x}{x^2 - 9}$
+- **(i) LCD:** $2x$ and $x^2$ give $2x^2$. The first fraction is missing $x$, the second is missing $2$.
+- **Rewrite and add:** $\dfrac{5 \cdot x}{2x \cdot x} + \dfrac{3 \cdot 2}{x^2 \cdot 2} = \dfrac{5x}{2x^2} + \dfrac{6}{2x^2} = \dfrac{5x + 6}{2x^2}$. Nothing factors, so this is the answer.
+- **(ii) LCD:** $x - 3$ and $(x - 3)(x + 3)$ give $(x - 3)(x + 3)$. The first fraction is missing $x + 3$.
+- **Rewrite and subtract:** $\dfrac{2(x + 3)}{(x - 3)(x + 3)} - \dfrac{x}{(x - 3)(x + 3)} = \dfrac{2x + 6 - x}{(x - 3)(x + 3)} = \dfrac{x + 6}{(x - 3)(x + 3)}$.
+- **Check:** (i) at $x = 1$: $\dfrac{5}{2} + 3 = \dfrac{11}{2}$ and $\dfrac{11}{2}$ ✓. (ii) at $x = 1$: $\dfrac{2}{-2} - \dfrac{1}{-8} = -1 + \dfrac{1}{8} = -\dfrac{7}{8}$, and $\dfrac{7}{(-2)(4)} = -\dfrac{7}{8}$ ✓.
+
+**Example D (a polynomial plus a fraction; opposite denominators).** Simplify. (i) $x + 3 + \dfrac{2}{x - 1}$ $\;$ (ii) $\dfrac{x}{x - 5} + \dfrac{10}{5 - x}$
+- **(i) Write $x + 3$ over the denominator $x - 1$:** $\dfrac{(x + 3)(x - 1)}{x - 1} + \dfrac{2}{x - 1}$.
+- **Multiply out and add:** $\dfrac{x^2 + 2x - 3 + 2}{x - 1} = \dfrac{x^2 + 2x - 1}{x - 1}$. The numerator does not factor, so this is the answer.
+- **(ii) Make the denominators match:** $5 - x = -1(x - 5)$, so $\dfrac{10}{5 - x} = -\dfrac{10}{x - 5}$.
+- **Combine:** $\dfrac{x}{x - 5} - \dfrac{10}{x - 5} = \dfrac{x - 10}{x - 5}$.
+- **Check:** (i) at $x = 2$: $5 + 2 = 7$ and $\dfrac{4 + 4 - 1}{1} = 7$ ✓. (ii) at $x = 6$: $6 + \dfrac{10}{-1} = -4$ and $\dfrac{-4}{1} = -4$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding denominators.** $\dfrac{1}{x} + \dfrac{1}{x}$ is $\dfrac{2}{x}$, not $\dfrac{2}{2x}$. The common denominator stays; only numerators are added.
+- **Dropping the parentheses when subtracting.** $\dfrac{x^2 + 5 - (4x + 1)}{x - 2}$ needs $-4x - 1$, not $-4x + 1$. Distribute the minus sign to every term of the second numerator.
+- **Multiplying only the denominator by the missing factor.** To rewrite $\dfrac{5}{2x}$ with denominator $2x^2$, the numerator must be multiplied by $x$ too: $\dfrac{5x}{2x^2}$. Otherwise the fraction changes value.
+- **Using the product instead of the LCD.** $\dfrac{2}{x - 3} - \dfrac{x}{x^2 - 9}$ needs the LCD $(x - 3)(x + 3)$, not $(x - 3)(x^2 - 9)$; the product works but leaves a bigger reduction at the end.
+- **Canceling across a plus sign at the end.** $\dfrac{5x + 6}{2x^2}$ is finished: $x$ is a factor of the denominator but not of the whole numerator. Factor the numerator first; cancel only common *factors*.
+[/box]
+
+Section 4. **Practice**
+
+Add or subtract. Write each answer in simplest form.
+(a) $\dfrac{7x}{x + 2} + \dfrac{14}{x + 2}$
+(b) $\dfrac{x^2 + 1}{x - 4} - \dfrac{8x - 15}{x - 4}$
+(c) Find only the LCD of each pair of denominators: (i) $4a^2b$ and $10ab^2$ $\;$ (ii) $x^2 - 4$ and $x^2 - 4x + 4$ $\;$ (iii) $3x$ and $x + 3$
+(d) $\dfrac{3}{4x} + \dfrac{5}{6x^2}$
+(e) $\dfrac{4}{x + 1} - \dfrac{2}{x}$
+(f) $\dfrac{x}{x^2 - 16} + \dfrac{3}{x + 4}$
+(g) $\dfrac{x}{x - 2} - \dfrac{6}{2 - x}$
+(h) A boat goes $12$ miles upstream at $x - 3$ miles per hour and then $12$ miles back downstream at $x + 3$ miles per hour. Write a single rational expression, in simplest form, for the total time of the trip.
+
+Answer Key
+
+4. (a) $\dfrac{7x + 14}{x + 2} = \dfrac{7(x + 2)}{x + 2} = 7$. Check at $x = 1$: $\dfrac{7}{3} + \dfrac{14}{3} = 7$ ✓.
+  (b) $\dfrac{x^2 + 1 - (8x - 15)}{x - 4} = \dfrac{x^2 - 8x + 16}{x - 4} = \dfrac{(x - 4)^2}{x - 4} = x - 4$. Check at $x = 5$: $\dfrac{26}{1} - \dfrac{25}{1} = 1 = 5 - 4$ ✓.
+  (c) (i) LCM of $4$ and $10$ is $20$; greatest powers $a^2$, $b^2$: $20a^2b^2$. (ii) $(x - 2)(x + 2)$ and $(x - 2)^2$: LCD $(x - 2)^2(x + 2)$. (iii) No common factor: $3x(x + 3)$.
+  (d) LCD $12x^2$: $\dfrac{3 \cdot 3x}{12x^2} + \dfrac{5 \cdot 2}{12x^2} = \dfrac{9x + 10}{12x^2}$. Check at $x = 1$: $\dfrac{3}{4} + \dfrac{5}{6} = \dfrac{19}{12}$ ✓.
+  (e) LCD $x(x + 1)$: $\dfrac{4x}{x(x + 1)} - \dfrac{2(x + 1)}{x(x + 1)} = \dfrac{4x - 2x - 2}{x(x + 1)} = \dfrac{2x - 2}{x(x + 1)} = \dfrac{2(x - 1)}{x(x + 1)}$. Check at $x = 1$: $2 - 2 = 0$ and $\dfrac{0}{2} = 0$ ✓.
+  (f) LCD $(x - 4)(x + 4)$: $\dfrac{x}{(x - 4)(x + 4)} + \dfrac{3(x - 4)}{(x - 4)(x + 4)} = \dfrac{x + 3x - 12}{(x - 4)(x + 4)} = \dfrac{4x - 12}{(x - 4)(x + 4)} = \dfrac{4(x - 3)}{(x - 4)(x + 4)}$. Check at $x = 0$: $0 + \dfrac{3}{4}$ and $\dfrac{-12}{-16} = \dfrac{3}{4}$ ✓.
+  (g) $2 - x = -1(x - 2)$, so $-\dfrac{6}{2 - x} = +\dfrac{6}{x - 2}$: $\dfrac{x + 6}{x - 2}$. Check at $x = 3$: $3 - \dfrac{6}{-1} = 9$ and $\dfrac{9}{1} = 9$ ✓.
+  (h) Time $= \dfrac{\text{distance}}{\text{rate}}$ for each leg: $\dfrac{12}{x - 3} + \dfrac{12}{x + 3}$. LCD $(x - 3)(x + 3)$: $\dfrac{12(x + 3) + 12(x - 3)}{(x - 3)(x + 3)} = \dfrac{12x + 36 + 12x - 36}{(x - 3)(x + 3)} = \dfrac{24x}{(x - 3)(x + 3)}$. **Answer:** $\dfrac{24x}{x^2 - 9}$ hours. Check at $x = 5$: $\dfrac{12}{2} + \dfrac{12}{8} = 7.5$ and $\dfrac{120}{16} = 7.5$ ✓.

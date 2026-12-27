@@ -1,0 +1,99 @@
+A2.4.10 — Modeling with Polynomial Functions
+Algebra II · Unit 4: Polynomial Functions · Foerster-AT §10-6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.4.10, map: algebra-2, unit: 4, title: Modeling with Polynomial Functions, sources: Foerster-AT §10-6 (pp. 549–554), standards: —, prereqs: A2.4.8, next: A2.5.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **mathematical model** is a function chosen to describe how one real quantity depends on another. Foerster separates a **theoretical model**, whose form comes from the situation itself (volume is length × width × height, so a box's volume is a cubic in the cut size), from an **empirical model**, where you *assume* a polynomial of some degree and fit it to measured data. The **general equation** of a cubic is $y = ax^3 + bx^2 + cx + d$; the **particular equation** (Foerster) is the one with the constants $a, b, c, d$ found from the data. For data with equally spaced $x$-values, the **first differences** are the gaps between consecutive $y$-values, the **second differences** the gaps between those, and so on. **Cubic regression** is a calculator's best-fit cubic for a data set that is not exactly cubic. The **domain** of a model is the set of inputs that make sense in the situation; **interpolation** predicts inside the data's range, **extrapolation** outside it (Foerster).
+[/box]
+
+[box: Key idea]
+**A geometry model (theoretical).** Write the quantity directly from its formula, then simplify to a polynomial. An open box made by cutting $x$-by-$x$ squares from the corners of an $L$ by $W$ sheet and folding has volume
+$$V(x) = x\,(L - 2x)(W - 2x),$$
+a cubic. State the domain from the picture ($0 < x < \tfrac{W}{2}$ for $W \le L$: cuts must be positive and leave something to fold). The zeros of $V$ are the cut sizes that leave *no* box (zero height or zero width); the turning point inside the domain is the cut that gives the **maximum volume**. Without calculus, locate it with a table of values (synthetic substitution, A2.4.3) and then a finer table, or a graph, around the largest value.
+**A data model (empirical).** For $y$-values at equally spaced $x$-values, take differences: if the first differences are constant the data are linear; if the **second** differences are constant, quadratic; if the **third** differences are constant, **cubic**; a degree-$n$ polynomial has constant $n$th differences. Then find the particular equation (Foerster §10-6, as for quadratics in Chapter 5):
+(1) Substitute four of the data points into $y = ax^3 + bx^2 + cx + d$ — four equations in $a, b, c, d$ (a point with $x = 0$ gives $d$ at once).
+(2) Solve the linear system by elimination (A2.2.1) or matrices (A2.2.5).
+(3) Check the equation against a data point you did not use.
+**Cubic regression.** When the data are real measurements and only *roughly* cubic, use the calculator's cubic regression (CubicReg) to get the best-fit $a, b, c, d$; it also reports $R^2$, how closely the curve follows the data ($1$ is perfect).
+**Interpret, don't just compute.** A zero is an input where the quantity is $0$ — a break-even point, an empty box, the ground; a turning point is a maximum or minimum — the best cut, the hottest hour. Say what each means in the problem's units, and trust the model only on the domain and the range of the data.
+[/box]
+
+[box gold: Read the domain off the situation]
+A polynomial lives on all real numbers; a box, a beam or a month does not. Before interpreting any zero or turning point, ask whether the $x$-value is possible: a cut of $10$ cm from a $16$ cm side is not, a negative year is not. And a model fitted to data from $t = 0$ to $t = 20$ says nothing reliable at $t = 24$ — a cubic's ends run off to $\pm\infty$ no matter what the real quantity does.
+[/box]
+
+[box gray: Connections]
+Builds on A2.4.8 Graphing Polynomial Functions (end behavior, zeros and turning points), A2.4.9 Locating and Approximating Real Zeros (solving $V(x) = k$ by tables) and A2.2.1 Systems of Linear Equations in Three Variables (fitting the particular equation). Leads to A2.5.1 $n$th Roots and Properties of Rational Exponents, and later to optimization with derivatives in calculus, where the turning points found here by tables are found exactly.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (an open box — a theoretical model).** Squares of side $x$ cm are cut from the corners of a $20$ cm by $16$ cm sheet of cardboard, and the sides are folded up to make an open box. Write $V(x)$, state its domain, interpret its zeros, and find the cut that gives the largest box.
+> **Figure (to add):** the $20 \times 16$ sheet with an $x \times x$ square shaded at each corner and dashed fold lines, next to the folded open box labeled $20 - 2x$ by $16 - 2x$ by $x$.
+
+- **Write the model:** the base is $(20 - 2x)$ by $(16 - 2x)$ and the height is $x$, so $V(x) = x(20 - 2x)(16 - 2x) = 4x^3 - 72x^2 + 320x$.
+- **Domain:** each cut must be positive and leave width to fold: $0 < x < 8$.
+- **Zeros:** $V(x) = 4x(x - 10)(x - 8)$, so $V = 0$ at $x = 0$, $8$, $10$. At $x = 0$ there is no height; at $x = 8$ the $16$ cm side is used up (zero width); $x = 10$ is outside the domain. All three mean "no box".
+- **Table** (synthetic substitution): $V(1) = 252$, $V(2) = 384$, $V(3) = 420$, $V(4) = 384$, $V(5) = 300$, $V(6) = 192$, $V(7) = 84$. The largest value is near $x = 3$.
+- **Refine:** $V(2.9) = 2.9 \cdot 14.2 \cdot 10.2 = 420.0$ and $V(3.1) = 3.1 \cdot 13.8 \cdot 9.8 = 419.2$, so the maximum is at about $x = 2.9$–$3.0$ cm.
+- **Answer:** $V(x) = 4x^3 - 72x^2 + 320x$ on $0 < x < 8$; a cut of about $3$ cm gives the maximum volume, about $420$ cm³ (a $14 \times 10 \times 3$ box).
+- **Check:** $4x(x - 10)(x - 8) = 4x(x^2 - 18x + 80) = 4x^3 - 72x^2 + 320x \checkmark$; and $V(3) = 3 \cdot 14 \cdot 10 = 420 \checkmark$
+
+**Example B (what degree fits the data?).** A company's cash on hand, $C$ thousand dollars, at the end of year $t$ was:
+
+| $t$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+| $C$ | $5$ | $4$ | $9$ | $26$ | $61$ |
+
+Decide what degree of polynomial fits the data exactly.
+- **First differences:** $4 - 5 = -1$, $9 - 4 = 5$, $26 - 9 = 17$, $61 - 26 = 35$.
+- **Second differences:** $5 - (-1) = 6$, $17 - 5 = 12$, $35 - 17 = 18$.
+- **Third differences:** $12 - 6 = 6$, $18 - 12 = 6$ — constant.
+- **Answer:** the third differences are constant (and the second are not), so a **cubic** fits the data exactly.
+- **Check:** the $t$-values are equally spaced ($1$ apart), which the difference test requires $\checkmark$
+
+**Example C (the particular equation).** Find the cubic $C(t) = at^3 + bt^2 + ct + d$ through the data of Example B, and interpret $C(0)$.
+- **Use $t = 0$:** $C(0) = d = 5$.
+- **Three more points:** $t = 1$: $a + b + c + 5 = 4$, so $a + b + c = -1$. $t = 2$: $8a + 4b + 2c + 5 = 9$, so $4a + 2b + c = 2$. $t = 3$: $27a + 9b + 3c + 5 = 26$, so $9a + 3b + c = 7$.
+- **Eliminate $c$:** subtracting the first equation from the second and the second from the third gives $3a + b = 3$ and $5a + b = 5$; subtracting these, $2a = 2$, so $a = 1$, then $b = 0$ and $c = -1 - 1 - 0 = -2$.
+- **Answer:** $C(t) = t^3 - 2t + 5$. $C(0) = 5$ is the starting cash, \$5{,}000; the model dips in year $1$ and then grows.
+- **Check** with the unused point $t = 4$: $64 - 8 + 5 = 61 \checkmark$
+
+**Example D (cubic regression and interpretation).** Air temperature $T$ (°F) was recorded every four hours from midnight ($t = 0$) to 8 p.m. ($t = 20$): $50, 46, 55, 70, 68, 58$. A calculator's cubic regression gives $T(t) \approx -0.0252t^3 + 0.673t^2 - 3.00t + 49.6$ with $R^2 \approx 0.96$. Interpret the model's turning points, predict the temperature at 10 a.m., and say whether it can predict midnight the next day.
+- **Turning points** (from a graph or the calculator's minimum/maximum): a minimum near $t \approx 2.6$, $T \approx 46$°F — the coldest time, about 2:40 a.m. — and a maximum near $t \approx 15.2$, $T \approx 71$°F — the warmest, about 3:10 p.m.
+- **Interpolate:** $T(10) \approx -25.2 + 67.3 - 30.0 + 49.6 \approx 61.7$°F at 10 a.m. — inside the data range, so reasonable.
+- **Extrapolate?** $T(24) \approx -348 + 388 - 72 + 49.6 \approx 17$°F. The data ran only to $t = 20$; the cubic's right end plunges, but the real night does not. Not a trustworthy prediction.
+- **Answer:** coldest $\approx$ 2:40 a.m. at $46$°F, warmest $\approx$ 3:10 p.m. at $71$°F; $T(10) \approx 62$°F; the model should not be used at $t = 24$.
+- **Check:** the model's values at the data times, $49.6, 46.8, 55.8, 67.0, 70.7, 57.2$, are each within a few degrees of the measurements $\checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Forgetting the domain.** $V(x) = 4x(x - 10)(x - 8)$ has a zero at $10$, but a $10$ cm cut from a $16$ cm side is impossible. Interpret only inputs the situation allows.
+- **Taking the table's best integer as the exact maximum.** $V(3) = 420$ is the largest *integer* value; the true maximum sits near $2.95$. Refine with a finer table or a graph, and say "about".
+- **Testing differences on unevenly spaced data.** Constant third differences prove a cubic only when the $x$-values are equally spaced. Re-space or use regression otherwise.
+- **Trusting a model outside its data.** A regression cubic can predict $17$°F at midnight after a $58$°F evening. Extrapolation with a polynomial is unreliable; its ends always run to $\pm\infty$.
+[/box]
+
+Section 4. **Practice**
+
+Write each model, state its domain, and interpret every zero or turning point you use in the problem's units.
+(a) Squares of side $x$ cm are cut from the corners of a $30$ cm by $20$ cm sheet and the sides folded up. Write the volume $V(x)$ as a polynomial, state the domain, and explain what each zero of $V$ means.
+(b) For the box in (a), use a table of integer values to find the cut (to the nearest centimeter) that gives the greatest volume, and that volume.
+(c) The values $y = 3, 1, 7, 27, 67$ were measured at $x = 0, 1, 2, 3, 4$. Use differences to decide the degree of the polynomial that fits exactly.
+(d) Find the particular equation for the data in (c), and check it with a point you did not use.
+(e) The values $y = 2, 5, 14, 29, 50$ were measured at $x = 0, 1, 2, 3, 4$. Is a cubic the right model? Use differences to decide, and say which degree is.
+(f) For the temperature model $T(t) \approx -0.0252t^3 + 0.673t^2 - 3.00t + 49.6$ of Example D, predict the temperature at 6 p.m. ($t = 18$), and explain why predicting 6 a.m. *tomorrow* ($t = 30$) with it would be a mistake.
+(g) A box with a square base of side $x$ inches has height $(12 - 2x)$ inches. Write $V(x)$, state the domain, and use a table to find the dimensions that give the greatest volume.
+
+Answer Key
+
+4. (a) $V(x) = x(30 - 2x)(20 - 2x) = 4x^3 - 100x^2 + 600x$; domain $0 < x < 10$ (the $20$ cm side must keep positive width). Zeros: $V = 4x(x - 15)(x - 10)$, so $x = 0, 10, 15$. **Answer:** $x = 0$ means no height, $x = 10$ means the $20$ cm side is used up (no width) — both give no box; $x = 15$ lies outside the domain. Check: $4x(x^2 - 25x + 150) = 4x^3 - 100x^2 + 600x \checkmark$
+  (b) $V(1) = 504$, $V(2) = 832$, $V(3) = 1008$, $V(4) = 1056$, $V(5) = 1000$, $V(6) = 864$, $V(7) = 672$. **Answer:** about $4$ cm, giving about $1056$ cm³ (a $22 \times 12 \times 4$ box). Check: $4 \cdot 22 \cdot 12 = 1056 \checkmark$
+  (c) First differences $-2, 6, 20, 40$; second $8, 14, 20$; third $6, 6$ — constant. **Answer:** degree $3$ (a cubic).
+  (d) $d = y(0) = 3$. From $x = 1, 2, 3$: $a + b + c = -2$, $4a + 2b + c = 2$ (from $8a + 4b + 2c = 4$), $9a + 3b + c = 8$ (from $27a + 9b + 3c = 24$). Subtracting: $3a + b = 4$ and $5a + b = 6$, so $a = 1$, $b = 1$, $c = -4$. **Answer:** $y = x^3 + x^2 - 4x + 3$. Check with $x = 4$: $64 + 16 - 16 + 3 = 67 \checkmark$
+  (e) First differences $3, 9, 15, 21$; second differences $6, 6, 6$ — already constant. **Answer:** no — the data are quadratic (degree $2$); the third differences would be $0$. (Indeed $y = 3x^2 + 2$ fits: $3(16) + 2 = 50 \checkmark$.)
+  (f) $T(18) \approx -0.0252(5832) + 0.673(324) - 3.00(18) + 49.6 \approx -147.0 + 218.1 - 54.0 + 49.6 \approx 66.7$°F. **Answer:** about $67$°F at 6 p.m. — inside the data range ($0 \le t \le 20$). At $t = 30$ the model gives $T \approx -680.4 + 605.7 - 90.0 + 49.6 \approx -115$°F: the data stop at $t = 20$, and a cubic's right end falls without limit, so this is extrapolation far outside the data and meaningless.
+  (g) $V(x) = x^2(12 - 2x) = 12x^2 - 2x^3$; domain $0 < x < 6$ (height positive). Table: $V(1) = 10$, $V(2) = 32$, $V(3) = 54$, $V(4) = 64$, $V(5) = 50$. Refining: $V(3.9) = 63.9$ and $V(4.1) = 63.9$, both below $V(4) = 64$. **Answer:** $x = 4$: a $4 \times 4 \times 4$ inch cube, volume $64$ in³. Check: $12(16) - 2(64) = 192 - 128 = 64 \checkmark$

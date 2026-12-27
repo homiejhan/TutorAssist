@@ -1,0 +1,102 @@
+CA.6.9 — Evaluating Definite Integrals with the Fundamental Theorem
+Calculus AB · Unit 6: Integration and Accumulation of Change · Demana-Calc §6.4 · Stewart-ET §5.3 · Stewart-ET §5.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.6.9, map: calculus-ab, unit: 6, title: Evaluating Definite Integrals with the Fundamental Theorem, sources: Demana-Calc §6.4 (pp. 303–305 Theorem 4 Part 2; Example 5; Area Connection; Example 6; How to Find Total Area Analytically); Stewart-ET §5.3 (pp. 403–405 FTC2); Stewart-ET §5.4 (pp. 412–413 Net Change Theorem), standards: AP Calculus AB 6.7, prereqs: CA.6.8; CA.6.5, next: CA.6.10, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Evaluation notation:** $F(x)\Big|_a^b$ (or $\big[F(x)\big]_a^b$ when $F$ has several terms) means $F(b) - F(a)$, "evaluate at the top, minus evaluate at the bottom".
+The **net change** of a quantity $Q$ from $a$ to $b$ is $Q(b) - Q(a)$; it can be negative.
+**Net area** counts area below the $x$-axis as negative; **total area** (Demana: the unmodified word *area*) counts every part as positive.
+[/box]
+
+[box: Key idea]
+Part 1 (CA.6.6) says $G(x) = \int_a^x f(t)\,dt$ is an antiderivative of $f$. Any other antiderivative is $F = G + C$, so $F(b) - F(a) = G(b) - G(a) = \int_a^b f(t)\,dt - 0$. The constant cancels — *any* antiderivative works.
+
+**Theorem 4 (continued) — The Fundamental Theorem of Calculus, Part 2** (Demana). If $f$ is continuous at every point of $[a, b]$, and if $F$ is any antiderivative of $f$ on $[a, b]$, then
+$$\int_a^b f(x)\,dx = F(b) - F(a).$$
+Demana also calls this the **Integral Evaluation Theorem**. No limits and no Riemann sums are needed — only an antiderivative from CA.6.8.
+(1) Rewrite the integrand into basic forms (powers, trig, $e^x$, $\frac{1}{x}$, inverse trig).
+(2) Find an antiderivative $F$ (no $+ C$ needed).
+(3) Compute $F(b) - F(a)$, with brackets around $F(a)$.
+(4) Check: the sign should match the picture, and a calculator's numerical integral (Demana's NINT) should agree.
+
+**Net Change Theorem** (Stewart). The integral of a rate of change is the net change:
+$$\int_a^b F'(x)\,dx = F(b) - F(a), \quad\text{so}\quad F(b) = F(a) + \int_a^b F'(x)\,dx.$$
+**How to find total area analytically** (Demana): (i) partition $[a, b]$ with the zeros of $f$; (ii) integrate $f$ over each subinterval; (iii) add the absolute values of the integrals.
+[/box]
+
+[box gold: Top minus bottom, in brackets]
+$\big[x^3 - 2x^2\big]_{-1}^{2} = (8 - 8) - \big((-1) - 2\big) = 0 - (-3) = 3$. Write $F(a)$ in its own parentheses before subtracting; dropped brackets cause most sign errors.
+[/box]
+
+[box gray: Connections]
+Builds on CA.6.8 Antiderivatives and Indefinite Integrals and CA.6.5 Properties of Definite Integrals. Leads to CA.6.10 Integration by Substitution (more antiderivatives), CA.8.1 Average Value of a Function, CA.8.2 Motion Problems with Integrals and CA.8.4 Area Between Curves.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (powers).** Evaluate $\displaystyle\int_1^4 \left(3\sqrt{x} - \frac{2}{x^2}\right) dx$.
+- **Rewrite and antidifferentiate:** $3x^{1/2} - 2x^{-2}$ has antiderivative $F(x) = 2x^{3/2} + 2x^{-1}$.
+- **Evaluate:**
+  $$\Big[2x^{3/2} + \frac{2}{x}\Big]_1^4 = \Big(2(8) + \frac{2}{4}\Big) - \Big(2(1) + 2\Big) = 16.5 - 4 = 12.5$$
+- **Check:** $F'(x) = 3x^{1/2} - 2x^{-2}$ ✓; a numerical integral gives $12.5$ ✓
+
+**Example B (trig and inverse trig).** Evaluate (i) $\displaystyle\int_0^{\pi/3} (\sec^2 x + \sin x)\,dx$ and (ii) $\displaystyle\int_0^1 \frac{4}{1 + x^2}\,dx$.
+- **(i)** $\big[\tan x - \cos x\big]_0^{\pi/3} = \left(\sqrt{3} - \tfrac{1}{2}\right) - (0 - 1) = \sqrt{3} + \tfrac{1}{2} \approx 2.232$.
+- **(ii)** $\big[4\tan^{-1} x\big]_0^1 = 4\cdot\frac{\pi}{4} - 0 = \pi$.
+- **Check:** both integrands are positive on their intervals, so both answers should be positive ✓. (ii) is Demana's NINT value $3.14$ in Example 4(b) of §6.2 — now exact.
+
+**Example C (Net Change Theorem).** Water flows into a tank at the rate $V'(t) = 20 + 6\sqrt{t}$ gallons per minute. The tank holds $100$ gallons at $t = 0$. How much water is in it at $t = 9$ minutes?
+- **Net change:** $\displaystyle\int_0^9 (20 + 6t^{1/2})\,dt = \big[20t + 4t^{3/2}\big]_0^9 = (180 + 4 \cdot 27) - 0 = 288$ gallons.
+- **Amount:** $V(9) = V(0) + 288 = 388$ gallons.
+- **Check:** the rate runs from $20$ to $38$ gal/min, so $9$ minutes adds between $180$ and $342$ gallons; $288$ is in range ✓
+
+**Example D (net area versus total area).** For $f(x) = x^2 - 4x + 3$ on $[0, 4]$, find $\int_0^4 f(x)\,dx$ and the total area between the graph and the $x$-axis.
+
+[graph]
+x: -0.5 to 4.5
+y: -2 to 4
+size: small
+shade y = x^2 - 4x + 3 from 0 to 4 [signed]
+[/graph]
+
+- **Zeros:** $x^2 - 4x + 3 = (x - 1)(x - 3) = 0$ at $x = 1$ and $x = 3$. Let $F(x) = \frac{x^3}{3} - 2x^2 + 3x$.
+- **Each piece:** $F(0) = 0$, $F(1) = \frac{4}{3}$, $F(3) = 0$, $F(4) = \frac{4}{3}$, so $\int_0^1 f = \frac{4}{3}$, $\int_1^3 f = -\frac{4}{3}$ and $\int_3^4 f = \frac{4}{3}$.
+- **Net:** $\int_0^4 f(x)\,dx = F(4) - F(0) = \frac{4}{3}$.
+- **Total area:** $\left|\frac{4}{3}\right| + \left|-\frac{4}{3}\right| + \left|\frac{4}{3}\right| = 4$.
+- **Check:** the red region below the axis cancels one of the blue ones in the net value, but adds to the total ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Bottom minus top.** The theorem is $F(b) - F(a)$: upper limit first.
+- **Dropping brackets on $F(a)$.** Subtract *all* of $F(a)$; see the gold box.
+- **Plugging the limits into $f$ instead of $F$.** $f(b) - f(a)$ is not the integral; antidifferentiate first.
+- **Using the net value when "area" is asked.** If $f$ changes sign, split at its zeros and add absolute values (Example D).
+- **Trig values at $0$.** $\cos 0 = 1$, so $\int_0^{\pi} \sin x\,dx = \big[-\cos x\big]_0^{\pi} = 1 - (-1) = 2$, not $0$.
+[/box]
+
+Section 4. **Practice**
+
+Evaluate each integral in (a)–(f) with the Fundamental Theorem, Part 2.
+(a) $\displaystyle\int_{-1}^{2} (3x^2 - 4x + 1)\,dx$
+(b) $\displaystyle\int_1^8 \sqrt[3]{x}\,dx$
+(c) $\displaystyle\int_0^{\pi/2} (\cos x + 2\sin x)\,dx$
+(d) $\displaystyle\int_1^{e^2} \frac{3}{x}\,dx$
+(e) $\displaystyle\int_0^{1/2} \frac{1}{\sqrt{1 - x^2}}\,dx$
+(f) $\displaystyle\int_1^2 \frac{x^2 + 1}{x^2}\,dx$
+(g) A town's population grows at the rate $P'(t) = 600 + 90\sqrt{t}$ people per year, $t$ years after 2020. The population in 2020 was $48{,}000$. Find the population in 2024.
+(h) For $f(x) = x^3 - x$ on $[-1, 2]$, find $\int_{-1}^{2} f(x)\,dx$ and the total area between the graph of $f$ and the $x$-axis.
+
+Answer Key
+
+4. (a) $\big[x^3 - 2x^2 + x\big]_{-1}^{2} = (8 - 8 + 2) - (-1 - 2 - 1) = 2 - (-4)$. **Answer:** $6$.
+  (b) $\big[\tfrac{3}{4}x^{4/3}\big]_1^8 = \tfrac{3}{4}(16) - \tfrac{3}{4}(1)$. **Answer:** $\frac{45}{4} = 11.25$.
+  (c) $\big[\sin x - 2\cos x\big]_0^{\pi/2} = (1 - 0) - (0 - 2)$. **Answer:** $3$.
+  (d) $\big[3\ln|x|\big]_1^{e^2} = 3(2) - 3(0)$. **Answer:** $6$.
+  (e) $\big[\sin^{-1} x\big]_0^{1/2} = \frac{\pi}{6} - 0$. **Answer:** $\frac{\pi}{6} \approx 0.524$.
+  (f) Rewrite $1 + x^{-2}$: $\big[x - \tfrac{1}{x}\big]_1^2 = \left(2 - \tfrac{1}{2}\right) - (1 - 1)$. **Answer:** $\frac{3}{2}$.
+  (g) $\int_0^4 (600 + 90t^{1/2})\,dt = \big[600t + 60t^{3/2}\big]_0^4 = 2400 + 60(8) = 2880$. **Answer:** $48{,}000 + 2880 = 50{,}880$ people.
+  (h) Zeros at $-1, 0, 1$. With $F(x) = \frac{x^4}{4} - \frac{x^2}{2}$: $F(-1) = -\frac{1}{4}$, $F(0) = 0$, $F(1) = -\frac{1}{4}$, $F(2) = 2$. Pieces: $\int_{-1}^0 f = \frac{1}{4}$, $\int_0^1 f = -\frac{1}{4}$, $\int_1^2 f = \frac{9}{4}$. **Answer:** net $\int_{-1}^2 f = \frac{9}{4}$; total area $\frac{1}{4} + \frac{1}{4} + \frac{9}{4} = \frac{11}{4}$.

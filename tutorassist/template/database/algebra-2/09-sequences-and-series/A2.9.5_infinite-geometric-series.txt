@@ -1,0 +1,96 @@
+A2.9.5 — Infinite Geometric Series
+Algebra II · Unit 9: Sequences and Series · Foerster-AT §11-6 · Stewart-PC §11.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.9.5, map: algebra-2, unit: 9, title: Infinite Geometric Series, sources: Foerster-AT §11-6 (pp. 589–593); Foerster-AT §11-7 (p. 598); Blakely-ACA §15.3, standards: TEKS P.5E; AP Precalculus 2.1; SAT S8, prereqs: A2.9.4, next: A2.9.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **infinite geometric series** is the sum of *all* the terms of a geometric sequence, $a_1 + a_1 r + a_1 r^2 + \cdots$, written $\displaystyle\sum_{k=1}^{\infty} a_1 r^{\,k-1}$. Its partial sums $S_n$ are the finite sums of A2.9.4. Foerster's definition: *a series **converges** to a number $S$ if the partial sums $S_n$ stay arbitrarily close to $S$ as $n$ gets very large.* That number is the **limit** of the series — the **sum** of the infinite series — written $S = \lim_{n \to \infty} S_n$. A series that does not converge **diverges** (Foerster): its partial sums grow without bound, or keep jumping around. A **repeating decimal** such as $0.324324324\ldots = 0.\overline{324}$ is a convergent geometric series in disguise.
+[/box]
+
+[box: Key idea]
+Look at $S_n = a_1 \dfrac{1 - r^{\,n}}{1 - r}$ for large $n$. Everything is fixed except $r^{\,n}$. If $|r| < 1$ — $r$ is a proper fraction between $-1$ and $1$ — then $r^{\,n}$ shrinks toward $0$ as $n$ grows ($0.5^{20} \approx 0.000001$), so $S_n$ settles down to the value you get by replacing $r^{\,n}$ with $0$ (Foerster's **Convergent Geometric Series**):
+$$\text{If } |r| < 1 \text{ the series converges, and } S = \lim_{n \to \infty} S_n = \frac{a_1}{1 - r}.$$
+If $|r| \ge 1$, $r^{\,n}$ does not shrink: for $r > 1$ the partial sums grow without bound, for $r = 1$ they are $na_1$, for $r = -1$ they alternate between $a_1$ and $0$, and for $r < -1$ they swing ever wider. The series **diverges** and has no sum.
+(1) **Decide:** find $r$ by dividing a term by the one before it. $|r| < 1$ converges; $|r| \ge 1$ diverges.
+(2) **Sum:** $S = \dfrac{a_1}{1 - r}$. Note the sign: for $r = -0.3$ the denominator is $1 - (-0.3) = 1.3$.
+(3) **Repeating decimals** (Foerster's Examples 3–4): write the repeating block as a geometric series — $0.\overline{324} = 0.324 + 0.000324 + \cdots$ with $a_1 = 0.324$ and $r = 0.001$ — and sum: $\dfrac{0.324}{0.999} = \dfrac{324}{999} = \dfrac{12}{37}$. If the repeating part starts later, split off the non-repeating digits first: $0.26\overline{71} = 0.26 + \dfrac{0.0071}{1 - 0.01}$.
+(4) **How close is a partial sum?** The gap between $S$ and $S_n$ is $S - S_n = a_1 \dfrac{r^{\,n}}{1 - r} = S r^{\,n}$ (for $0 < r < 1$). That tells you how many terms you need for a given accuracy.
+This is a *definition* of the sum of infinitely many terms, chosen because it is the one number the partial sums home in on (Foerster): any finite number of terms of $5 + \tfrac52 + \tfrac54 + \cdots$ adds to less than $10$, but the sum of all of them is defined to be $10$.
+[/box]
+
+[box gold: Check $|r| < 1$ *before* using $\frac{a_1}{1 - r}$]
+The formula happily produces a number for any $r \ne 1$ — for $150 + 300 + 600 + \cdots$ it gives $\dfrac{150}{1 - 2} = -150$, which is nonsense (Foerster's "Miss Take"). The partial sums of that series are $150, 450, 1050, \ldots$, growing without bound; it diverges, and the formula does not apply.
+[/box]
+
+[box gray: Connections]
+Builds on A2.9.4 Finite Geometric Series (the formula for $S_n$) and A2.6.1 Exponential Functions (why $r^{\,n} \to 0$ when $|r| < 1$). Leads to the limit idea of Precalculus and Calculus (series, Zeno's paradox) and to repeating-decimal questions on the SAT.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a convergent series and its partial sums).** Does $12 + 4 + \tfrac43 + \tfrac49 + \cdots$ converge? If so, find the sum, and watch the partial sums approach it.
+- **Ratio:** $r = \dfrac{4}{12} = \dfrac13$; $|r| < 1$, so the series converges.
+- **Sum:** $S = \dfrac{a_1}{1 - r} = \dfrac{12}{1 - 1/3} = \dfrac{12}{2/3} = 18$.
+- **Partial sums:** $S_1 = 12$, $S_2 = 16$, $S_3 = 17.33$, $S_4 = 17.78$, $S_5 = 17.93$, $S_6 = 17.98$, … — climbing toward $18$ but never reaching it. The graph of $S_n$ has the horizontal line $S = 18$ as an asymptote (Foerster's Figure 11-6a).
+- **Check** with the finite formula: $S_{10} = 12 \cdot \dfrac{1 - (1/3)^{10}}{2/3} = 18\bigl(1 - (1/3)^{10}\bigr) \approx 18(0.999983) \approx 17.9997 \checkmark$
+
+[graph]
+x: 0 to 8
+y: 0 to 20
+ystep: 5
+size: small
+xlabel: $n$
+ylabel: $S_n$
+y = 18 [gray, dashed]
+points (1, 12) (2, 16) (3, 17.33) (4, 17.78) (5, 17.93) (6, 17.98) (7, 17.99)
+[/graph]
+
+**Example B (negative ratio; a divergent series).** Decide whether each series converges, and find the sum if it does: $8 - 6 + 4.5 - 3.375 + \cdots$ and $3 + 4.5 + 6.75 + \cdots$.
+- **First:** $r = \dfrac{-6}{8} = -0.75$; $|r| = 0.75 < 1$: converges. $S = \dfrac{8}{1 - (-0.75)} = \dfrac{8}{1.75} = \dfrac{32}{7} \approx 4.57$.
+- **Second:** $r = \dfrac{4.5}{3} = 1.5 > 1$: diverges. Its partial sums $3, 7.5, 14.25, 24.375, \ldots$ grow without bound.
+- **Check:** the first series' partial sums $8, 2, 6.5, 3.125, 5.66, \ldots$ close in on $4.57$ from both sides, as an alternating convergent series does $\checkmark$
+
+**Example C (repeating decimals as fractions).** Write $0.\overline{45}$ and $0.5\overline{27}$ as fractions in lowest terms.
+- **$0.\overline{45}$:** $0.45 + 0.0045 + 0.000045 + \cdots$, with $a_1 = 0.45$ and $r = 0.01$. $S = \dfrac{0.45}{0.99} = \dfrac{45}{99} = \dfrac{5}{11}$.
+- **$0.5\overline{27}$:** split off the $0.5$: $0.5 + (0.027 + 0.00027 + \cdots)$; the series has $a_1 = 0.027$, $r = 0.01$: $\dfrac{0.027}{0.99} = \dfrac{27}{990} = \dfrac{3}{110}$. Total $\dfrac12 + \dfrac{3}{110} = \dfrac{55 + 3}{110} = \dfrac{58}{110} = \dfrac{29}{55}$.
+- **Check:** $5 \div 11 = 0.4545\ldots \checkmark$; $29 \div 55 = 0.52727\ldots \checkmark$
+
+**Example D (sigma notation; an application).** Find $\displaystyle\sum_{k=1}^{\infty} 6\left(\tfrac25\right)^{k-1}$ and $\displaystyle\sum_{k=0}^{\infty} \left(-\tfrac14\right)^{k}$.
+- **First:** $a_1 = 6$, $r = \tfrac25$: $S = \dfrac{6}{1 - 2/5} = \dfrac{6}{3/5} = 10$.
+- **Second:** starts at $k = 0$, so $a_1 = 1$ and $r = -\tfrac14$: $S = \dfrac{1}{1 + 1/4} = \dfrac45$.
+- **Check:** $6 + 2.4 + 0.96 + 0.384 + 0.1536 = 9.90$, already close to $10$ with the remaining terms adding $10 \cdot 0.4^5 \approx 0.10 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Summing a divergent series.** Check $|r| < 1$ first. If $|r| \ge 1$ the answer is "diverges", whatever $\dfrac{a_1}{1 - r}$ computes.
+- **Mishandling a negative ratio.** $1 - r$ with $r = -0.75$ is $1.75$. Subtracting a negative adds.
+- **Taking $r$ from the wrong pair.** $r = \dfrac{a_2}{a_1}$, the later term over the earlier one; $\dfrac{a_1}{a_2}$ gives its reciprocal and the wrong verdict.
+- **Reading $a_1$ as $1$ when the sum starts at $k = 1$ with a coefficient.** In $\displaystyle\sum_{k=1}^{\infty} 6(2/5)^{k-1}$ the first term is $6$; in $\displaystyle\sum_{k=0}^{\infty} (-1/4)^k$ it is $1$.
+- **Forgetting the non-repeating digits.** $0.5\overline{27}$ is not $\dfrac{527}{999}$; only the repeating block becomes a series, and the $0.5$ is added separately.
+[/box]
+
+Section 4. **Practice**
+
+Decide whether each series converges; give exact sums (fractions in lowest terms).
+(a) $24 + 18 + 13.5 + \cdots$
+(b) $2 + 3 + 4.5 + \cdots$ and $7 - 7 + 7 - 7 + \cdots$
+(c) $\displaystyle\sum_{k=1}^{\infty} 10\left(\tfrac14\right)^{k-1}$ and $\displaystyle\sum_{k=0}^{\infty} 3\left(-\tfrac23\right)^{k}$
+(d) Write $0.\overline{7}$ and $0.\overline{36}$ as fractions.
+(e) Write $0.8\overline{3}$ and $2.\overline{15}$ as fractions.
+(f) An infinite geometric series with $r = \tfrac23$ has sum $27$; find $a_1$. Another has $a_1 = 20$ and sum $16$; find $r$.
+(g) A ball is dropped from $10$ m and rebounds to $60\%$ of its previous height after every bounce. Find the total distance it travels before coming to rest.
+(h) For the series of Example A, $12 + 4 + \tfrac43 + \cdots$, find the smallest $n$ for which $S_n$ is within $0.01$ of the sum $18$.
+
+Answer Key
+
+4. (a) $r = \dfrac{18}{24} = \dfrac34$, converges. $S = \dfrac{24}{1 - 3/4} = \dfrac{24}{1/4}$. **Answer:** $96$
+  (b) $r = 1.5$: diverges (partial sums grow without bound). $r = -1$: diverges (partial sums alternate $7, 0, 7, 0, \ldots$ and never settle). **Answer:** both diverge
+  (c) First: $a_1 = 10$, $r = \tfrac14$: $\dfrac{10}{3/4} = \dfrac{40}{3}$. Second: $a_1 = 3$, $r = -\tfrac23$: $\dfrac{3}{1 + 2/3} = \dfrac{3}{5/3} = \dfrac95$. **Answer:** $\dfrac{40}{3}$; $\dfrac95$
+  (d) $0.\overline{7} = \dfrac{0.7}{1 - 0.1} = \dfrac{7}{9}$. $0.\overline{36} = \dfrac{0.36}{0.99} = \dfrac{36}{99} = \dfrac{4}{11}$. **Answer:** $\dfrac79$; $\dfrac{4}{11}$
+  (e) $0.8\overline{3} = 0.8 + \dfrac{0.03}{0.9} = \dfrac45 + \dfrac{1}{30} = \dfrac{24 + 1}{30} = \dfrac{25}{30} = \dfrac56$. $2.\overline{15} = 2 + \dfrac{0.15}{0.99} = 2 + \dfrac{15}{99} = 2 + \dfrac{5}{33} = \dfrac{71}{33}$. **Answer:** $\dfrac56$; $\dfrac{71}{33}$
+  (f) $\dfrac{a_1}{1 - 2/3} = 3a_1 = 27$, so $a_1 = 9$. $\dfrac{20}{1 - r} = 16$ gives $1 - r = \dfrac{20}{16} = \dfrac54$, $r = -\dfrac14$ (and $|r| < 1$, so the series does converge). **Answer:** $a_1 = 9$; $r = -\dfrac14$
+  (g) Down $10$ m, then each bounce rises and falls: $2(6 + 3.6 + 2.16 + \cdots) = 2 \cdot \dfrac{6}{1 - 0.6} = 2(15) = 30$. **Answer:** $10 + 30 = 40$ m
+  (h) $S - S_n = 18\left(\tfrac13\right)^n < 0.01$ means $3^n > 1800$. $3^6 = 729$ is too small; $3^7 = 2187$ works. **Answer:** $n = 7$ (check: $S_7 = 18 - 18/2187 \approx 17.9918$, within $0.01$; $S_6 \approx 17.975$ is not)

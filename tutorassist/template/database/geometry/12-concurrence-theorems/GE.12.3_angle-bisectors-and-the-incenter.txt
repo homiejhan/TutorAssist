@@ -1,0 +1,175 @@
+GE.12.3 — Angle Bisectors and the Incenter
+Geometry · Unit 12: Concurrence Theorems · Jacobs-Geo Ch. 13 L. 3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.12.3, map: geometry, unit: 12, title: Angle Bisectors and the Incenter, sources: Jacobs-Geo Ch. 13 L. 3 (pp. 542–547), standards: TEKS G.5C; TEKS G.5A, prereqs: GE.5.5; GE.11.2, next: GE.12.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **bisector** of an angle is the ray that divides it into two equal angles. The **distance from a point to a line** is the length of the perpendicular segment from the point to the line; a point is **equidistant** from two lines if those distances are equal. A line is **tangent** to a circle if it meets the circle in exactly one point, the **point of contact**. A circle is **inscribed in** a polygon iff each side of the polygon is tangent to the circle; the polygon is then **circumscribed about** the circle. The inscribed circle is the polygon's **incircle**, and its center is the **incenter**. We write $r$ for the incircle's radius (the **inradius**).
+[/box]
+
+To scale: the three angle bisectors of $\triangle ABC$ (blue, equal half-angles marked) meet at the incenter $I$; the perpendiculars $ID = IE = IF = r$ reach the points of contact.
+
+[figure]
+size: 2.4in
+triangle ABC A(0,0) B(8,0) C(2.5,5)
+point I (3.0786, 1.9027)
+point A1 (4.7624, 2.9433) [hidden]
+point B1 (1.2959, 2.5918) [hidden]
+point C1 (3.434, 0) [hidden]
+segment A A1 [blue, nodots]
+segment B B1 [blue, nodots]
+segment C C1 [blue, nodots]
+point D (3.0786, 0)
+point E (4.3584, 3.3105)
+point F (1.3768, 2.7536)
+segment I D [red]
+segment I E [red]
+segment I F [red]
+right angle IDB
+right angle IEC
+right angle IFA
+circle I through D [dashed]
+angle BAI [arcs: 1]
+angle IAC [arcs: 1]
+angle CBI [arcs: 2]
+angle IBA [arcs: 2]
+angle ACI [arcs: 3]
+angle ICB [arcs: 3]
+[/figure]
+
+[box: Key idea]
+A point on the bisector of an angle is the same distance from both sides of the angle. Drop perpendiculars from the point to the two sides: the two right triangles share the hypotenuse along the bisector and have equal angles at the vertex, so they are congruent by AAS (Theorem 22) and the perpendiculars are equal. Conversely, a point inside an angle that is equidistant from its sides lies on the bisector (the right triangles are congruent by HL, Theorem 23). Other books call these facts the **Angle Bisector Theorem** and its converse.
+
+So where the bisectors of two angles of a triangle cross, the point is equidistant from all three sides — and a circle with that center touches all three.
+
+**Theorem 70.** Every triangle has an incircle.
+
+**Corollary to Theorem 70.** The angle bisectors of a triangle are concurrent.
+
+**Why (Jacobs's proof).** Let the bisectors of $\angle A$ and $\angle B$ meet at $P$, and draw perpendiculars $\overline{PD}$, $\overline{PE}$, $\overline{PF}$ to the three sides. By AAS, $PD = PE$ and $PE = PF$, so the circle with center $P$ and radius $PD$ passes through $D$, $E$ and $F$. Each side is perpendicular to a radius at its outer endpoint, so it is tangent to the circle (Theorem 60). For the third angle, the right triangles at $C$ are congruent by HL, so ray $CP$ bisects $\angle C$ as well.
+
+**Construction 10. To inscribe a circle in a triangle.**
+(1) Bisect two of the angles (Construction 2). Label the point where the bisectors meet $I$; it is the incenter.
+(2) Construct the perpendicular from $I$ to one side; label its foot $D$.
+(3) Draw the circle with center $I$ and radius $ID$. It is tangent to all three sides.
+[/box]
+
+
+[box gold: Incenter or circumcenter?]
+The **incenter** comes from the *angle bisectors*, is equidistant from the three **sides**, and is always **inside** the triangle. The **circumcenter** (GE.12.1) comes from the *perpendicular bisectors of the sides*, is equidistant from the three **vertices**, and can be outside. The inradius is measured along a **perpendicular** to a side, never along a bisector.
+[/box]
+
+Two tools find $r$. **Tangent segments:** the two tangent segments from a vertex to the incircle are equal (Theorem 66), so with sides $a$, $b$, $c$ and **semiperimeter** $s = \frac{a + b + c}{2}$, the tangent segments from $A$, $B$, $C$ are $s - a$, $s - b$, $s - c$. **Area:** the incenter splits the triangle into three triangles whose altitudes are all $r$ (Theorem 39), so
+$$\text{Area} = \tfrac{1}{2}ra + \tfrac{1}{2}rb + \tfrac{1}{2}rc = rs, \qquad r = \frac{\text{Area}}{s}.$$
+
+[box gray: Connections]
+Builds on GE.5.5 AAS and HL Congruence and GE.11.2 Tangents (Theorems 60 and 66). Leads to GE.12.4 Medians, Altitudes, Centroid, and Orthocenter, GE.12.5 Ceva's Theorem (the angle bisectors are cevians) and GE.13.1 Regular Polygons, whose apothem is the radius of the incircle.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a point on an angle bisector).** $\overrightarrow{BP}$ bisects $\angle ABC$. $\overline{PD} \perp \overrightarrow{BA}$ and $\overline{PE} \perp \overrightarrow{BC}$, with $PD = 3x - 1$ and $PE = x + 7$. Find $x$ and the distance from $P$ to each side.
+- **Equidistant:** $P$ is on the bisector, so $PD = PE$: $3x - 1 = x + 7$, so $2x = 8$ and $x = 4$.
+- **Distance:** $PD = 3(4) - 1 = 11$ and $PE = 4 + 7 = 11$.
+- **Check:** both distances are $11$ ✓.
+
+[figure]
+size: 1.8in
+point B (0, 0)
+point A (7, 0)
+point C (3.9144, 5.8033)
+ray B A
+ray B C
+point P (4.4147, 2.3474)
+ray B P [blue]
+point D (4.4147, 0)
+point E (2.4687, 3.66)
+side PD $3x - 1$
+side PE $x + 7$ [flip]
+right angle PDA
+right angle PEB
+angle ABP [arcs: 1]
+angle PBC [arcs: 1]
+[/figure]
+
+**Example B (the inradius of a right triangle).** A right triangle has legs $8$ and $15$. Find the radius of its incircle.
+- **Hypotenuse:** $\sqrt{8^2 + 15^2} = \sqrt{289} = 17$.
+- **Tangent segments:** at the right angle, the two radii to the legs and the two tangent segments form a square, so both tangent segments from the right-angle vertex are $r$. The other tangent segments are $8 - r$ and $15 - r$, and together they make the hypotenuse:
+  $$(8 - r) + (15 - r) = 17 \quad\Rightarrow\quad r = 3$$
+- **Check with area:** Area $= \frac{1}{2}(8)(15) = 60$ and $s = \frac{8 + 15 + 17}{2} = 20$, so $r = \frac{60}{20} = 3$ ✓.
+
+[figure]
+size: 1.7in
+triangle ABC A(0,0) B(8,0) C(8,15)
+right angle ABC
+side AB 8
+side BC 15
+side CA 17
+point I (5, 3)
+point D (5, 0) [nolabel]
+point E (8, 3) [nolabel]
+segment I D [red]
+segment I E [red]
+circle I through D [dashed]
+[/figure]
+
+**Example C (angles at the incenter).** $I$ is the incenter of $\triangle ABC$, with $\angle ABC = 70^\circ$ and $\angle ACB = 50^\circ$. Find $\angle IAB$ and $\angle BIC$.
+- **Third angle:** $\angle BAC = 180^\circ - 70^\circ - 50^\circ = 60^\circ$ (Theorem 20).
+- **Halve each angle:** $\overline{AI}$, $\overline{BI}$, $\overline{CI}$ are bisectors, so $\angle IAB = 30^\circ$, $\angle IBC = 35^\circ$, $\angle ICB = 25^\circ$.
+- **Triangle $BIC$:** $\angle BIC = 180^\circ - 35^\circ - 25^\circ = 120^\circ$.
+- **Check:** $\angle BIC = 90^\circ + \frac{1}{2}\angle A = 90^\circ + 30^\circ = 120^\circ$ ✓ (the same computation in general: $180 - \frac{1}{2}(180 - A)$).
+
+[figure]
+size: 2.1in
+triangle ABC AB=6 angle A=60 angle B=70
+point I (3.2885, 1.8986)
+segment A I [blue]
+segment B I [blue]
+segment C I [blue]
+angle B 70°
+angle C 50°
+angle BIC [arcs: 2]
+[/figure]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Measuring to the vertex instead of the side.** $IA$ is not the inradius. The inradius is $ID$, the perpendicular from $I$ to a side.
+- **Using perpendicular bisectors.** Those give the circumcenter. The incenter comes from the bisectors of the *angles*.
+- **Forgetting to halve.** In Example C, $\angle IBC$ is half of $\angle ABC$, not all of it.
+- **Assuming the bisector of an angle passes through the midpoint of the opposite side.** It does only when the two sides of that angle are equal.
+[/box]
+
+Section 4. **Practice**
+
+Figures are drawn to scale. Give exact answers.
+(a) $Q$ lies on the bisector of $\angle XYZ$. Its distance to $\overrightarrow{YX}$ is $2x + 5$ and its distance to $\overrightarrow{YZ}$ is $4x - 9$. Find $x$ and the distance.
+(b) $I$ is the incenter of $\triangle ABC$, and the incircle touches $\overline{AB}$ at $D$. If $ID = 6$ and $IA = 10$, find the distance from $I$ to $\overline{BC}$, and find $AD$.
+(c) $I$ is the incenter of $\triangle ABC$, with $\angle BAC = 64^\circ$ and $\angle ABC = 72^\circ$. Find $\angle IAB$, $\angle IBC$, $\angle ICA$ and $\angle BIC$.
+(d) Find the inradius of a right triangle with legs $20$ and $21$.
+(e) A triangle has sides $13$, $14$ and $15$; its area is $84$. Find the lengths of the tangent segments from each vertex and the inradius.
+[figure]
+size: 1.6in
+triangle ABC sides 14 15 13
+side AB 14
+side BC 15
+side CA 13
+point I (6, 4) [hidden]
+circle I radius 4 [dashed, nocenter]
+[/figure]
+(f) The triangle with vertices $A(0, 0)$, $B(6, 0)$ and $C(0, 8)$ has its incircle drawn. Find the incenter and the radius, and write an equation of the incircle.
+(g) A circular fountain is to be as large as possible inside a triangular plaza whose sides are $10$ m, $10$ m and $12$ m. Find its radius and say where its center goes.
+(h) Can the incenter of a triangle ever lie outside the triangle? Explain, and compare with the circumcenter.
+
+Answer Key
+
+4. (a) $Q$ is on the bisector, so the distances are equal: $2x + 5 = 4x - 9$, so $x = 7$. Distance $= 2(7) + 5 = 19$. **Answer:** $x = 7$, distance $19$.
+  (b) $I$ is equidistant from all three sides, so its distance to $\overline{BC}$ is $6$. $\overline{ID} \perp \overline{AB}$, so in right $\triangle ADI$: $AD = \sqrt{10^2 - 6^2} = 8$. **Answer:** $6$ and $AD = 8$.
+  (c) $\angle ACB = 180 - 64 - 72 = 44^\circ$. Halves: $\angle IAB = 32^\circ$, $\angle IBC = 36^\circ$, $\angle ICA = 22^\circ$. $\angle BIC = 180 - 36 - 22 = 122^\circ$. Check: $90 + \frac{64}{2} = 122$ ✓.
+  (d) Hypotenuse $\sqrt{400 + 441} = 29$. $(20 - r) + (21 - r) = 29$, so $r = 6$. Check: area $210$, $s = 35$, $\frac{210}{35} = 6$ ✓. **Answer:** $r = 6$.
+  (e) $s = \frac{13 + 14 + 15}{2} = 21$. With $AB = 14$, $BC = 15$, $CA = 13$: tangent segments from $A$: $s - BC = 6$; from $B$: $s - CA = 8$; from $C$: $s - AB = 7$. Check: $6 + 8 = 14$, $8 + 7 = 15$, $7 + 6 = 13$ ✓. $r = \frac{84}{21} = 4$. **Answer:** $6$, $8$, $7$; $r = 4$.
+  (f) The legs are on the axes and the hypotenuse is $\sqrt{36 + 64} = 10$, so $r = \frac{6 + 8 - 10}{2} = 2$ (Example B's method). The incenter is $2$ from both axes: $I(2, 2)$. Check: area $24$, $s = 12$, $\frac{24}{12} = 2$ ✓. **Answer:** $I(2, 2)$, $r = 2$, $(x - 2)^2 + (y - 2)^2 = 4$.
+  (g) $s = 16$. The altitude to the $12$ m side is $\sqrt{10^2 - 6^2} = 8$, so the area is $\frac{1}{2}(12)(8) = 48$ and $r = \frac{48}{16} = 3$ m. **Answer:** radius $3$ m, centered at the plaza's incenter (where its angle bisectors meet), $3$ m from each side.
+  (h) No. Each angle bisector runs from a vertex into the interior of the triangle, so two of them cross inside it, and that crossing is the incenter. The circumcenter, by contrast, lies outside every obtuse triangle (GE.12.1).

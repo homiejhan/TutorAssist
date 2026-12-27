@@ -1,0 +1,101 @@
+CA.10.2 — Infinite Series and the $n$th-Term Test
+Calculus BC · Unit 10: Infinite Sequences and Series · Demana-Calc §10.1 · Demana-Calc §10.4 · Stewart-ET §11.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.10.2, map: calculus-bc, unit: 10, title: Infinite Series and the nth-Term Test, sources: Demana-Calc §10.1 (pp. 477–479); Demana-Calc §10.4 (p. 508 Theorem 6); Stewart-ET §11.2 (pp. 739–747), standards: AP Calculus BC 10.1; AP Calculus BC 10.3, prereqs: CA.10.1, next: CA.10.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **infinite series** (or just **series**) is an expression $a_1 + a_2 + a_3 + \cdots + a_n + \cdots$, written $\sum\limits_{k=1}^{\infty} a_k$. The numbers $a_1, a_2, \dots$ are its **terms** and $a_n$ is its **$n$th term**. A series may start at $k = 0$ or at any other integer.
+
+The **$n$th partial sum** $s_n = a_1 + a_2 + \cdots + a_n$ is the ordinary, finite sum of the first $n$ terms. The partial sums $s_1, s_2, s_3, \dots$ form a new sequence, the **sequence of partial sums**.
+
+If the sequence of partial sums has a limit $S$, the series **converges** to the **sum** $S$, and we write $\sum a_k = S$. Otherwise the series **diverges**: it has no sum.
+
+Every series carries two different sequences: the sequence of **terms** $\{a_n\}$ and the sequence of **partial sums** $\{s_n\}$.
+
+The **harmonic series** is $\sum\limits_{n=1}^{\infty} \dfrac{1}{n} = 1 + \dfrac{1}{2} + \dfrac{1}{3} + \cdots$.
+[/box]
+
+[box: Key idea]
+Adding infinitely many numbers is not ordinary addition: addition combines numbers two at a time, and no finite number of steps reaches the end of an infinite list. So the sum of a series is *defined* as a limit of finite sums (Demana's Definition, Infinite Series):
+$$\sum_{k=1}^{\infty} a_k = \lim_{n \to \infty} s_n = \lim_{n \to \infty} \sum_{k=1}^{n} a_k$$
+(1) Write the partial sums $s_n$ — a table of values, or a formula in $n$.
+(2) Find $\lim\limits_{n \to \infty} s_n$. A finite limit $S$ means the series converges to $S$. No limit (or a limit of $\pm\infty$) means the series diverges.
+If the partial sums settle at $S$, consecutive partial sums get close to each other, so the terms shrink to zero: $a_n = s_n - s_{n-1} \to S - S = 0$. Turned around, this gives a quick test for divergence.
+
+**Theorem 6 (The $n$th-Term Test for Divergence).** $\sum\limits_{n=1}^{\infty} a_n$ diverges if $\lim\limits_{n \to \infty} a_n$ fails to exist or is different from zero. (Stewart calls this the **Test for Divergence**.)
+
+Two facts used everywhere (Stewart Theorem 8 and the note after it):
+(3) If $\sum a_n$ and $\sum b_n$ converge, then $\sum c\,a_n = c \sum a_n$ and $\sum (a_n \pm b_n) = \sum a_n \pm \sum b_n$.
+(4) Adding or deleting a finite number of terms never changes *whether* a series converges (it can change the sum).
+[/box]
+
+[box gold: The test only proves divergence]
+If $\lim a_n \ne 0$ (or the limit does not exist), the series diverges. If $\lim a_n = 0$, the $n$th-Term Test tells you **nothing** — the series may converge or diverge, and you need another test. The harmonic series has $\dfrac{1}{n} \to 0$ and still diverges.
+[/box]
+
+[box gray: Connections]
+Builds on CA.10.1 Sequences (the sum is the limit of the sequence $\{s_n\}$).
+Leads to CA.10.3 Geometric Series, the first family whose partial sums have a formula, and to every later convergence test (CA.10.4 The Integral Test through CA.10.8 The Ratio Test), which decide convergence when $s_n$ has no simple formula. CA.10.5 Harmonic Series and $p$-Series proves the harmonic series diverges a second way.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a sum from a partial-sum formula).** The $n$th partial sum of a series $\sum\limits_{n=1}^{\infty} a_n$ is $s_n = \dfrac{5n}{2n + 1}$. Find $a_1$, a formula for $a_n$, and the sum of the series.
+- **First term:** $a_1 = s_1 = \dfrac{5}{3}$.
+- **Each term is the difference of consecutive partial sums:**
+  $$a_n = s_n - s_{n-1} = \frac{5n}{2n + 1} - \frac{5(n - 1)}{2n - 1} = \frac{5n(2n - 1) - 5(n - 1)(2n + 1)}{(2n + 1)(2n - 1)} = \frac{5}{4n^2 - 1}$$
+- **Sum:** $\lim\limits_{n \to \infty} \dfrac{5n}{2n + 1} = \dfrac{5}{2}$, so the series converges and $\sum\limits_{n=1}^{\infty} \dfrac{5}{4n^2 - 1} = \dfrac{5}{2}$.
+- **Check:** $a_1 + a_2 = \dfrac{5}{3} + \dfrac{5}{15} = 2$ and $s_2 = \dfrac{10}{5} = 2$ ✓. Also $a_n \to 0$, as it must for a convergent series.
+
+**Example B (partial sums that never settle).** Does $\sum\limits_{n=1}^{\infty} 3(-1)^{n+1} = 3 - 3 + 3 - 3 + \cdots$ converge?
+- **Partial sums:** $s_1 = 3$, $s_2 = 0$, $s_3 = 3$, $s_4 = 0$, … — $s_n = 3$ for odd $n$ and $0$ for even $n$.
+- **Limit:** $\{s_n\}$ jumps between $3$ and $0$ forever, so it has no limit. The series diverges.
+- **Check with Theorem 6:** $a_n = \pm 3$, so $\lim a_n$ does not exist, and the series diverges ✓. Pairing the terms as $(3 - 3) + (3 - 3) + \cdots = 0$ is not allowed: that regrouping needs infinitely many steps, and the partial sums show there is no sum to find.
+
+**Example C (the $n$th-Term Test proves divergence).** Show that each series diverges: (i) $\sum\limits_{n=1}^{\infty} \dfrac{2n^2 + 1}{5n^2 - n}$ (ii) $\sum\limits_{n=1}^{\infty} e^{1/n}$.
+- **(i) Limit of the terms:** divide by $n^2$: $\dfrac{2 + 1/n^2}{5 - 1/n} \to \dfrac{2}{5} \ne 0$. By the $n$th-Term Test, the series diverges.
+- **(ii) Limit of the terms:** $\dfrac{1}{n} \to 0$ and $e^x$ is continuous, so $e^{1/n} \to e^0 = 1 \ne 0$. The series diverges.
+- **Check:** in (i) each term is close to $0.4$, so the partial sums grow by about $0.4$ per term: $s_{100} \approx 40.8$, $s_{1000} \approx 401.0$ — no finite limit ✓
+
+**Example D (terms going to 0 are not enough: the harmonic series).** Does $\sum\limits_{n=1}^{\infty} \dfrac{1}{n}$ converge?
+- **Theorem 6 first:** $\dfrac{1}{n} \to 0$, so the test gives **no conclusion**.
+- **Group the terms** (Oresme's method, Stewart Example 8): each group in parentheses is at least $\tfrac{1}{2}$.
+  $$s_8 = 1 + \tfrac{1}{2} + \left(\tfrac{1}{3} + \tfrac{1}{4}\right) + \left(\tfrac{1}{5} + \tfrac{1}{6} + \tfrac{1}{7} + \tfrac{1}{8}\right) > 1 + \tfrac{1}{2} + \tfrac{2}{4} + \tfrac{4}{8} = 1 + \tfrac{3}{2}$$
+- **Generalize:** in the same way $s_{16} > 1 + \tfrac{4}{2}$ and $s_{2^k} > 1 + \tfrac{k}{2}$, which grows without bound. The harmonic series diverges.
+- **Check:** $s_8 = \dfrac{761}{280} \approx 2.72 > 2.5$ and $s_{16} \approx 3.38 > 3$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the $n$th-Term Test to prove convergence.** $\lim a_n = 0$ is necessary for convergence, not enough for it. Say "the test is inconclusive" and move to another test.
+- **Confusing the terms with the partial sums.** In Example A the *terms* go to $0$ but the *sum* is $\tfrac{5}{2}$. The sum is $\lim s_n$, never $\lim a_n$.
+- **Regrouping an infinite series.** Inserting parentheses into $3 - 3 + 3 - \cdots$ manufactures a "sum" of $0$ (or $3$) for a series that has none. Work with the partial sums.
+- **Giving a verdict without the reason.** Name the test and the limit: "$\lim a_n = \tfrac{2}{5} \ne 0$, so the series diverges by the $n$th-Term Test."
+[/box]
+
+Section 4. **Practice**
+
+Show your reasoning: name the limit you used and the conclusion it supports.
+(a) For $\sum\limits_{n=1}^{\infty} \dfrac{2}{(2n - 1)(2n + 1)}$, compute $s_1$, $s_2$, $s_3$ and $s_4$ as fractions, guess a formula for $s_n$, and use it to find the sum.
+(b) The $n$th partial sum of $\sum\limits_{n=1}^{\infty} a_n$ is $s_n = \dfrac{3n - 1}{n + 4}$. Find $a_1$, $a_2$, and the sum of the series.
+(c) Does $\sum\limits_{n=1}^{\infty} \dfrac{4n - 3}{7n + 2}$ converge or diverge?
+(d) Does $\sum\limits_{n=1}^{\infty} \ln\!\left(\dfrac{3n + 1}{n}\right)$ converge or diverge?
+(e) Does $\sum\limits_{n=1}^{\infty} (-1)^n \dfrac{n}{2n + 5}$ converge or diverge?
+(f) What does the $n$th-Term Test say about $\sum\limits_{n=1}^{\infty} \dfrac{n^2}{n^3 + 1}$?
+(g) Suppose $\sum\limits_{n=1}^{\infty} a_n = 6$, $\sum\limits_{n=1}^{\infty} b_n = -4$ and $a_1 = 1.5$. Find $\sum\limits_{n=1}^{\infty} (5a_n + 2b_n)$ and $\sum\limits_{n=2}^{\infty} a_n$.
+(h) A student writes: "$\lim\limits_{n \to \infty} \dfrac{1}{\sqrt{n}} = 0$, so $\sum\limits_{n=1}^{\infty} \dfrac{1}{\sqrt{n}}$ converges." Explain the error. Then show that $s_n \ge \sqrt{n}$ (each of the $n$ terms is at least $\dfrac{1}{\sqrt{n}}$) and decide whether the series converges.
+
+Answer Key
+
+4. (a) $s_1 = \dfrac{2}{3}$, $s_2 = \dfrac{2}{3} + \dfrac{2}{15} = \dfrac{4}{5}$, $s_3 = \dfrac{4}{5} + \dfrac{2}{35} = \dfrac{6}{7}$, $s_4 = \dfrac{6}{7} + \dfrac{2}{63} = \dfrac{8}{9}$. The pattern is $s_n = \dfrac{2n}{2n + 1}$, and $\lim s_n = 1$. **Answer:** the series converges to $1$.
+  (b) $a_1 = s_1 = \dfrac{2}{5}$; $a_2 = s_2 - s_1 = \dfrac{5}{6} - \dfrac{2}{5} = \dfrac{13}{30}$. Dividing by $n$, $\lim s_n = \lim \dfrac{3 - 1/n}{1 + 4/n} = 3$. **Answer:** the series converges to $3$.
+  (c) $\lim \dfrac{4n - 3}{7n + 2} = \dfrac{4}{7} \ne 0$. **Answer:** diverges by the $n$th-Term Test.
+  (d) $\dfrac{3n + 1}{n} \to 3$ and $\ln$ is continuous, so $a_n \to \ln 3 \approx 1.10 \ne 0$. **Answer:** diverges by the $n$th-Term Test.
+  (e) $\dfrac{n}{2n + 5} \to \dfrac{1}{2}$, so the even terms approach $\dfrac{1}{2}$ and the odd terms approach $-\dfrac{1}{2}$; $\lim a_n$ does not exist. **Answer:** diverges by the $n$th-Term Test.
+  (f) $\lim \dfrac{n^2}{n^3 + 1} = \lim \dfrac{1/n}{1 + 1/n^3} = 0$. **Answer:** the test is inconclusive; it gives no information about this series.
+  (g) $\sum (5a_n + 2b_n) = 5(6) + 2(-4) = 22$. Deleting the first term: $\sum\limits_{n=2}^{\infty} a_n = 6 - 1.5 = 4.5$.
+  (h) The student used the $n$th-Term Test backward: $a_n \to 0$ gives no conclusion. For $1 \le k \le n$, $\sqrt{k} \le \sqrt{n}$, so $\dfrac{1}{\sqrt{k}} \ge \dfrac{1}{\sqrt{n}}$ and
+  $$s_n = \sum_{k=1}^{n} \frac{1}{\sqrt{k}} \ge n \cdot \frac{1}{\sqrt{n}} = \sqrt{n} \to \infty$$
+  **Answer:** the partial sums grow without bound, so the series diverges.

@@ -1,0 +1,112 @@
+CA.11.7 — Relative Rates of Growth
+Calculus BC · Unit 11: Beyond AP · Demana-Calc §9.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.11.7, map: calculus-bc, unit: 11, title: Relative Rates of Growth, sources: Demana-Calc §9.3 (pp. 457–460), standards: — beyond AP (no CED topic), prereqs: CA.4.6, next: CA.11.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Throughout, $f$ and $g$ are functions whose values are **positive for $x$ sufficiently large** (eventually positive), and we compare them only **as $x \to \infty$**.
+**Faster, Slower, Same-Rate Growth as $x \to \infty$** (Demana's definitions):
+- $f$ **grows faster than** $g$ (and $g$ **grows slower than** $f$) if $\displaystyle\lim_{x \to \infty} \frac{f(x)}{g(x)} = \infty$, or, equivalently, if $\displaystyle\lim_{x \to \infty} \frac{g(x)}{f(x)} = 0$.
+- $f$ and $g$ **grow at the same rate** if $\displaystyle\lim_{x \to \infty} \frac{f(x)}{g(x)} = L$, where $L$ is finite and not zero.
+If $L = 1$, then $f$ and $g$ are **right end behavior models** for each other (Demana §2.2): for large $x$ each is a good stand-in for the other.
+[/box]
+
+[box: Key idea]
+"Faster" does not mean "bigger." It means that, far enough out, $g$ is **negligible** compared with $f$: their ratio grows without bound. That is why $2x$ does *not* grow faster than $x$ — the ratio is always $2$, a finite nonzero number, so they grow at the same rate.
+To compare two functions:
+(1) Form the ratio $\dfrac{f(x)}{g(x)}$.
+(2) Find its limit as $x \to \infty$ — by algebra, by known limits, or by L'Hôpital's Rule (the ratio is usually type $\dfrac{\infty}{\infty}$).
+(3) Read the answer: limit $\infty$ means $f$ grows faster; limit $0$ means $f$ grows slower; a finite nonzero limit means the same rate.
+**The standard ladder** (Demana), slowest to fastest:
+  $$\log_a x \;\ll\; x^p \;\ll\; a^x \qquad (a > 1,\ p > 0)$$
+- Every $\log_a x$ with $a > 1$ grows slower than every positive power of $x$, "even $x^{1/1{,}000{,}000}$." All logarithms grow at the same rate as one another.
+- Every $a^x$ with $a > 1$ grows faster than every power of $x$, "even $x^{1{,}000{,}000}$," and hence faster than any polynomial. If $a > b > 1$, then $a^x$ grows faster than $b^x$.
+- $x^p$ grows faster than $x^q$ when $p > q$. A polynomial grows at the same rate as its leading term.
+**Transitivity of Growing Rates** (Demana): if $f$ grows at the same rate as $g$ and $g$ grows at the same rate as $h$, then $f$ grows at the same rate as $h$ (because $\dfrac{f}{h} = \dfrac{f}{g} \cdot \dfrac{g}{h} \to LM$, which is finite and nonzero).
+[/box]
+
+[box gold: The ratio decides, not the early values]
+A faster-growing function can start out smaller. $2^x < x^3$ for $1.37 < x < 9.94$, yet $2^x$ grows faster. Always take the limit of the ratio; never compare a few table values.
+[/box]
+
+[box gray: Connections]
+Builds on CA.4.6 L'Hôpital's Rule (and CA.1.11 Limits at Infinity and Horizontal Asymptotes).
+Leads to CA.11.8 Volumes by Cylindrical Shells (next on the map); in Unit 10 the same comparisons decide the Limit Comparison Test (CA.10.6) and the Ratio Test (CA.10.8); in computer science they measure how efficient an algorithm is.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (exponential vs. power).** Show that $2^x$ grows faster than $x^3$ as $x \to \infty$.
+- **Ratio:** $\displaystyle\lim_{x \to \infty} \frac{2^x}{x^3}$ is type $\dfrac{\infty}{\infty}$.
+- **L'Hôpital's Rule three times** ($\tfrac{d}{dx}2^x = 2^x\ln 2$):
+  $$\lim_{x \to \infty} \frac{2^x}{x^3} = \lim_{x \to \infty} \frac{2^x\ln 2}{3x^2} = \lim_{x \to \infty} \frac{2^x(\ln 2)^2}{6x} = \lim_{x \to \infty} \frac{2^x(\ln 2)^3}{6} = \infty$$
+- **Conclusion:** the ratio grows without bound, so $2^x$ grows faster.
+- **Check (graph):** the curves cross at $x \approx 1.37$ and $x \approx 9.94$; past $9.94$, $2^x$ pulls away for good ($2^{12} = 4096$ vs. $12^3 = 1728$) ✓
+
+[graph]
+x: 0 to 12
+y: 0 to 2500
+size: small
+ystep: 500
+y = 2^x
+y = x^3 [red]
+point (9.94, 982)
+text (9.4, 2000) $y = 2^x$ [navy]
+text (11.1, 380) $y = x^3$ [red]
+[/graph]
+
+**Example B (logarithm vs. root).** Show that $\ln x$ grows slower than $\sqrt[4]{x}$.
+- **Ratio:** $\displaystyle\lim_{x \to \infty} \frac{\ln x}{x^{1/4}}$, type $\dfrac{\infty}{\infty}$.
+- **L'Hôpital's Rule:**
+  $$\lim_{x \to \infty} \frac{1/x}{\tfrac{1}{4}x^{-3/4}} = \lim_{x \to \infty} \frac{4}{x^{1/4}} = 0$$
+- **Conclusion:** the ratio $\to 0$, so $\ln x$ grows slower than $\sqrt[4]{x}$ — even though $\ln x > \sqrt[4]{x}$ for a long stretch (for $4.2 < x < 5504$ approximately; at $x = 1000$, $\ln x \approx 6.91$ but $\sqrt[4]{x} \approx 5.62$).
+- **Check:** at $x = 10^{8}$, $\dfrac{\ln x}{x^{1/4}} = \dfrac{18.4}{100} = 0.184$, and at $x = 10^{16}$ it is $\dfrac{36.8}{10^4} \approx 0.0037$ — shrinking toward $0$ ✓
+
+**Example C (the same rate, by transitivity).** Show that $f(x) = \sqrt{9x^2 + 4x}$ and $g(x) = 2x + 5$ grow at the same rate.
+- **Compare each with $h(x) = x$:**
+  $$\lim_{x \to \infty} \frac{f(x)}{x} = \lim_{x \to \infty} \sqrt{9 + \frac{4}{x}} = 3 \qquad \lim_{x \to \infty} \frac{g(x)}{x} = \lim_{x \to \infty} \left(2 + \frac{5}{x}\right) = 2$$
+- **Transitivity:** both grow at the same rate as $x$, so they grow at the same rate as each other, and $\dfrac{f}{g} = \dfrac{f}{h} \cdot \dfrac{h}{g} \to 3 \cdot \dfrac{1}{2} = \dfrac{3}{2}$.
+- **Check:** at $x = 10^6$, $\dfrac{f}{g} = \dfrac{3{,}000{,}000.67}{2{,}000{,}005} \approx 1.499997$ ✓ (finite and nonzero)
+
+**Example D (ranking several functions).** Order from slowest-growing to fastest-growing: $x^2$, $3^x$, $\ln(x^5)$, $x^x$, $\sqrt{x}$, $e^x$, $x\ln x$.
+- **Logarithm first:** $\ln(x^5) = 5\ln x$, which grows slower than every positive power, including $\sqrt{x}$.
+- **Powers next:** $\dfrac{x\ln x}{\sqrt{x}} = \sqrt{x}\ln x \to \infty$ and $\dfrac{x^2}{x\ln x} = \dfrac{x}{\ln x} \to \infty$, so $\sqrt{x} \ll x\ln x \ll x^2$.
+- **Exponentials:** $x^2 \ll e^x$ (exponential beats power), and $\dfrac{e^x}{3^x} = \left(\dfrac{e}{3}\right)^x \to 0$ since $\dfrac{e}{3} < 1$, so $e^x \ll 3^x$.
+- **Last:** $\dfrac{3^x}{x^x} = \left(\dfrac{3}{x}\right)^x \to 0$ (once $x > 6$ the base is below $\tfrac{1}{2}$), so $3^x \ll x^x$.
+- **Answer:** $\ln(x^5),\ \sqrt{x},\ x\ln x,\ x^2,\ e^x,\ 3^x,\ x^x$
+- **Check:** each neighboring ratio (slower over faster) has limit $0$, and by the definition that fixes the order ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Calling a constant multiple "faster."** $5x^2$ and $x^2$ grow at the same rate (ratio $5$). Only a ratio that tends to $\infty$ means faster.
+- **Judging from a table.** Early values mislead (Examples A and B). The limit of the ratio is the test.
+- **Thinking $e^{x/2}$ keeps up with $e^x$.** $\dfrac{e^{x/2}}{e^x} = e^{-x/2} \to 0$: halving the exponent gives a slower function. Likewise $2^x \ll 3^x$.
+- **Thinking different log bases grow at different rates.** $\dfrac{\log_a x}{\log_b x} = \dfrac{\ln b}{\ln a}$, a nonzero constant: all logarithms grow at the same rate (Demana, Example 4).
+- **Stopping L'Hôpital's Rule too soon.** For $\dfrac{x^5}{e^x}$ apply it until the power of $x$ is gone; a ratio still of type $\dfrac{\infty}{\infty}$ has not been decided.
+[/box]
+
+Section 4. **Practice**
+
+Justify each answer with the limit of a ratio.
+(a) Which grows faster as $x \to \infty$, $x^{100}$ or $1.01^x$?
+(b) Show that $\ln x$ grows slower than $\sqrt[3]{x}$.
+(c) Show that $x^2 + 5x$ and $(x - 3)^2$ grow at the same rate.
+(d) Show that $\log_3 x$ and $\log_{10} x$ grow at the same rate, and find the limit of $\dfrac{\log_3 x}{\log_{10} x}$ to three decimal places.
+(e) Does $\sqrt{x^4 + x}$ grow faster than, slower than, or at the same rate as $x^2$?
+(f) Does $e^{x/2}$ grow faster than, slower than, or at the same rate as $e^x$?
+(g) Order from slowest-growing to fastest-growing: $x^3$, $2^x$, $\log_2 x$, $\sqrt[3]{x}$, $e^x$, $x^x$, $(\ln x)^2$.
+(h) Sorting $n$ items takes Algorithm A about $n^2$ steps and Algorithm B about $50n\log_2 n$ steps. Which step count grows slower as $n \to \infty$? Compare the two counts for $n = 100$ and for $n = 1000$ (nearest whole step).
+
+Answer Key
+
+4. (a) $\dfrac{x^{100}}{1.01^x}$ is type $\dfrac{\infty}{\infty}$. Each application of L'Hôpital's Rule lowers the power by one and multiplies the denominator by $\ln 1.01$; after $100$ applications the ratio is $\dfrac{100!}{(\ln 1.01)^{100}\,1.01^x} \to 0$. **Answer:** $1.01^x$ grows faster (exponential beats power).
+  (b) $\displaystyle\lim_{x \to \infty} \frac{\ln x}{x^{1/3}} = \lim_{x \to \infty} \frac{1/x}{\tfrac{1}{3}x^{-2/3}} = \lim_{x \to \infty} \frac{3}{x^{1/3}} = 0$. **Answer:** $\ln x$ grows slower.
+  (c) $\displaystyle\lim_{x \to \infty} \frac{x^2 + 5x}{(x - 3)^2} = \lim_{x \to \infty} \frac{1 + 5/x}{(1 - 3/x)^2} = 1$, finite and nonzero. **Answer:** same rate (each is a right end behavior model for the other).
+  (d) $\dfrac{\log_3 x}{\log_{10} x} = \dfrac{\ln x/\ln 3}{\ln x/\ln 10} = \dfrac{\ln 10}{\ln 3}$ for every $x > 1$, a nonzero constant. **Answer:** same rate; the limit is $\dfrac{\ln 10}{\ln 3} \approx 2.096$.
+  (e) $\displaystyle\lim_{x \to \infty} \frac{\sqrt{x^4 + x}}{x^2} = \lim_{x \to \infty} \sqrt{1 + \frac{1}{x^3}} = 1$. **Answer:** the same rate.
+  (f) $\dfrac{e^{x/2}}{e^x} = e^{-x/2} \to 0$. **Answer:** $e^{x/2}$ grows slower than $e^x$.
+  (g) $\log_2 x = \dfrac{\ln x}{\ln 2}$ and $\dfrac{\ln x}{(\ln x)^2} = \dfrac{1}{\ln x} \to 0$, so $\log_2 x \ll (\ln x)^2$. $\dfrac{(\ln x)^2}{x^{1/3}} \to 0$ (L'Hôpital's Rule twice gives $\dfrac{18}{x^{1/3}} \to 0$), so $(\ln x)^2 \ll \sqrt[3]{x}$. Powers: $\sqrt[3]{x} \ll x^3$. Then $\dfrac{x^3}{2^x} \to 0$, $\dfrac{2^x}{e^x} = \left(\tfrac{2}{e}\right)^x \to 0$, and $\dfrac{e^x}{x^x} = \left(\tfrac{e}{x}\right)^x \to 0$. **Answer:** $\log_2 x,\ (\ln x)^2,\ \sqrt[3]{x},\ x^3,\ 2^x,\ e^x,\ x^x$
+  (h) $\dfrac{50n\log_2 n}{n^2} = \dfrac{50\log_2 n}{n} \to 0$ (a logarithm grows slower than $n$), so B's count grows slower. For $n = 100$: A takes $10{,}000$ steps, B about $50(100)(6.644) \approx 33{,}219$ — A is better. For $n = 1000$: A takes $1{,}000{,}000$, B about $50(1000)(9.966) \approx 498{,}289$ — B is better, and its advantage keeps growing. **Answer:** B grows slower; A wins for small lists, B for large ones.

@@ -1,0 +1,149 @@
+A2.1.4 — Reflections, Stretches, and Compressions
+Algebra II · Unit 1: Functions and Transformations · Blakely-ACA §9.4 · Larson-PWL §1.4 · Stewart-PC §2.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.1.4, map: algebra-2, unit: 1, title: Reflections Stretches and Compressions, sources: Blakely-ACA §9.4 (Reflections; Dilation); Larson-PWL §1.4 (p. 13); Stewart-PC §2.6 (pp. 205–206), standards: AP Precalculus 1.12; TEKS 2A.6C, prereqs: A2.1.3, next: A2.1.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **reflection** flips a graph over a line so that the graph and its image are mirror images: a **reflection across the $x$-axis** turns the graph upside down, and a **reflection across the $y$-axis** flips it left-to-right. Translations and reflections are **rigid transformations** — they move the graph without changing its shape. A **nonrigid transformation** (Larson's word; Blakely calls the vertical kind a **dilation**) does change the shape: a **vertical stretch** pulls the graph away from the $x$-axis, a **vertical shrink** (also called a **compression**) squashes it toward the $x$-axis, and a **horizontal stretch** or **horizontal shrink** does the same relative to the $y$-axis. The number that multiplies is the **factor** of the stretch or shrink.
+[/box]
+
+[box: Key idea]
+Multiplying by $-1$ flips a graph; multiplying by another number stretches or shrinks it. As with translations, a change **outside** $f$ acts on the $y$-coordinates and a change **inside** acts on the $x$-coordinates — and the inside change again works "backwards."
+**Reflections** (Blakely). The graph of $y = -f(x)$ is the graph of $y = f(x)$ reflected across the $x$-axis: each point $(x, y)$ goes to $(x, -y)$. The graph of $y = f(-x)$ is the graph of $y = f(x)$ reflected across the $y$-axis: each $(x, y)$ goes to $(-x, y)$.
+**Vertical stretching and shrinking** (Blakely, Stewart). The graph of $y = a f(x)$ is formed by multiplying every $y$-coordinate by $a$: if $a > 1$ the graph is stretched vertically by a factor of $a$; if $0 < a < 1$ it is shrunk vertically by a factor of $a$. Each $(x, y)$ goes to $(x, ay)$.
+**Horizontal stretching and shrinking** (Stewart). The graph of $y = f(bx)$ is formed by multiplying every $x$-coordinate by $\frac{1}{b}$: if $b > 1$ the graph is shrunk horizontally by a factor of $\frac{1}{b}$; if $0 < b < 1$ it is stretched horizontally by a factor of $\frac{1}{b}$. Each $(x, y)$ goes to $(\frac{x}{b}, y)$.
+A negative $a$ or $b$ means a reflection combined with the stretch or shrink given by $|a|$ or $|b|$: $y = -3f(x)$ is a vertical stretch by $3$ and a reflection across the $x$-axis.
+To graph $y = a f(x)$ or $y = f(bx)$:
+(1) Name the parent and read $a$ (outside) or $b$ (inside), including its sign.
+(2) Take the parent's key points and multiply each $y$-coordinate by $a$, or each $x$-coordinate by $\frac{1}{b}$. Points on the $x$-axis stay put under a vertical change; points on the $y$-axis stay put under a horizontal one.
+(3) Redraw the shape through the new points. A vertical change keeps the domain; a horizontal change keeps the range.
+[/box]
+
+[box gold: Inside shrinks when you expect a stretch]
+$y = f(2x)$ is a horizontal **shrink** by $\frac{1}{2}$: the output the parent gave at $x = 4$ now appears at $x = 2$. $y = f(\frac{1}{2}x)$ is a horizontal **stretch** by $2$. For some parents the two kinds coincide — $(2x)^2 = 4x^2$ and $\sqrt{4x} = 2\sqrt{x}$ — so one graph can be described either way.
+[/box]
+
+[box gray: Connections]
+Builds on A2.1.3 Translations of Functions (reading $h$ and $k$ inside and outside). Leads to A2.1.5 Combining Transformations, where $a$, $b$, $h$ and $k$ act together, and to the $a$ in vertex form $y = a(x - h)^2 + k$ (A2.3.1) and the amplitude and period of sine and cosine (Unit 12).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the two reflections).** Starting from $y = \sqrt{x}$, graph $y = -\sqrt{x}$ and $y = \sqrt{-x}$, and give the domain and range of each.
+- **$y = -\sqrt{x}$:** the minus sign is outside, so reflect across the $x$-axis: $(1, 1) \to (1, -1)$, $(4, 2) \to (4, -2)$. Domain stays $[0, \infty)$; range flips to $(-\infty, 0]$.
+- **$y = \sqrt{-x}$:** the minus sign is inside, so reflect across the $y$-axis: $(1, 1) \to (-1, 1)$, $(4, 2) \to (-4, 2)$. Domain flips to $(-\infty, 0]$ (we need $-x \ge 0$); range stays $[0, \infty)$.
+
+[graph]
+x: -5 to 5
+y: -3 to 3
+size: small
+y = sqrt(x) [gray, dashed]
+y = -sqrt(x) [navy]
+y = sqrt(-x) [red]
+[/graph]
+
+- **Check:** $-\sqrt{4} = -2$ ✓; $\sqrt{-(-4)} = \sqrt{4} = 2$ ✓; the dashed curve is the parent, navy is $-\sqrt{x}$, red is $\sqrt{-x}$.
+
+**Example B (vertical stretch and shrink).** Graph $y = 3|x|$ and $y = \frac{1}{3}|x|$ from $y = |x|$.
+- **Read $a$:** $3$ and $\frac{1}{3}$ are outside, so multiply every $y$-coordinate.
+
+| $x$ | $-3$ | $-1$ | $0$ | $1$ | $3$ |
+| $\lvert x \rvert$ | $3$ | $1$ | $0$ | $1$ | $3$ |
+| $3\lvert x \rvert$ | $9$ | $3$ | $0$ | $3$ | $9$ |
+| $\frac{1}{3}\lvert x \rvert$ | $1$ | $\frac{1}{3}$ | $0$ | $\frac{1}{3}$ | $1$ |
+
+[graph]
+x: -4 to 4
+y: -1 to 9
+size: small
+y = abs(x) [gray, dashed]
+y = 3*abs(x) [navy]
+y = abs(x)/3 [red]
+[/graph]
+
+- **Describe:** $y = 3|x|$ is a vertical stretch by a factor of $3$ — the V is narrower, arms of slope $\pm 3$. $y = \frac{1}{3}|x|$ is a vertical shrink by a factor of $\frac{1}{3}$ — the V is wider, arms of slope $\pm\frac{1}{3}$. The vertex $(0, 0)$ is on the $x$-axis, so it does not move.
+- **Check:** $3|{-3}| = 9$ ✓ and $\frac{1}{3}|3| = 1$ ✓; the range of both is still $[0, \infty)$. In the graph the dashed V is the parent, navy is $3|x|$ and red is $\frac{1}{3}|x|$.
+
+**Example C (horizontal stretch and shrink of a graph).** The function $f$ has the graph shown: a segment from $(-2, 0)$ up to $(0, 4)$, then down to $(4, 0)$. Graph $g(x) = f(2x)$ and $h(x) = f(\frac{1}{2}x)$, and give their domains.
+- **$g(x) = f(2x)$:** $b = 2 > 1$, a horizontal shrink by $\frac{1}{2}$: every $x$-coordinate is halved. $(-2, 0) \to (-1, 0)$, $(0, 4) \to (0, 4)$, $(4, 0) \to (2, 0)$. Domain of $g$: $[-1, 2]$.
+- **$h(x) = f(\frac{1}{2}x)$:** $b = \frac{1}{2}$, a horizontal stretch by $2$: every $x$-coordinate is doubled. $(-2, 0) \to (-4, 0)$, $(0, 4) \to (0, 4)$, $(4, 0) \to (8, 0)$. Domain of $h$: $[-4, 8]$.
+
+[graph]
+x: -5 to 9
+y: -1 to 5
+size: small
+y = 2x + 4 for -2 <= x <= 0 [navy]
+y = 4 - x for 0 <= x <= 4 [navy]
+y = 4x + 4 for -1 <= x <= 0 [red, dashed]
+y = 4 - 2x for 0 <= x <= 2 [red, dashed]
+y = x + 4 for -4 <= x <= 0 [green, dotted]
+y = 4 - x/2 for 0 <= x <= 8 [green, dotted]
+[/graph]
+
+- **Check:** $g(2) = f(4) = 0$ ✓ and $h(8) = f(4) = 0$ ✓; the peak $(0, 4)$ is on the $y$-axis and stays fixed. Navy is $f$, dashed red is $g$ (narrow), dotted green is $h$ (wide).
+
+**Example D (a negative factor).** Describe how the graph of $y = -\frac{1}{2}x^3$ is obtained from $y = x^3$, and find the image of $(2, 8)$.
+- **Read $a$:** $a = -\frac{1}{2}$ is outside: a vertical shrink by $\frac{1}{2}$ *and* a reflection across the $x$-axis (either order gives the same graph).
+- **Image of a point:** $(2, 8) \to (2, -\frac{1}{2} \cdot 8) = (2, -4)$.
+- **Check:** $-\frac{1}{2}(2)^3 = -4$ ✓; the graph now falls from left to right, since $x^3$ rose.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Mixing up the two reflections.** $-f(x)$ (minus outside) flips over the $x$-axis; $f(-x)$ (minus inside) flips over the $y$-axis. For $\sqrt{x}$ they give different curves with different domains.
+- **Reading $f(3x)$ as a stretch.** A factor inside works backwards: $f(3x)$ shrinks horizontally by $\frac{1}{3}$, and $f(\frac{1}{3}x)$ stretches by $3$.
+- **Saying "wider" when you mean "shrunk vertically."** $\frac{1}{3}|x|$ *looks* wider, but the transformation is a vertical shrink by $\frac{1}{3}$ — the $y$-values were divided by $3$. Name the factor and the direction, not just the look.
+- **Moving points that should stay.** A vertical stretch leaves every point on the $x$-axis where it is; a horizontal stretch leaves every point on the $y$-axis where it is. If the vertex of $y = 3x^2$ moved, something is wrong.
+[/box]
+
+Section 4. **Practice**
+
+Describe each transformation of the parent (name the kind, the axis or the factor), and answer any extra question.
+(a) $y = -x^3$. Also give the image of the parent's point $(2, 8)$.
+(b) $y = \sqrt{-4x}$. Also give its domain.
+(c) $y = 4\sqrt{x}$. Also give the image of the parent's point $(9, 3)$.
+(d) Compare $y = \frac{1}{4}|x|$ and $y = |\frac{1}{4}x|$: describe each transformation, then decide whether the two graphs are the same.
+(e) The table defines $f$. Make tables for $g(x) = -f(x)$ and $h(x) = f(-x)$.
+
+| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |
+| $f(x)$ | $3$ | $5$ | $-1$ | $0$ | $4$ |
+
+(f) Using the same table, make tables for $p(x) = 2f(x)$ and $q(x) = f(2x)$ (list only the $x$-values at which $q$ can be computed from the table).
+(g) The graph shows $y = a x^2$ for some constant $a$. Find $a$ and describe the transformation of $y = x^2$.
+
+[graph]
+x: -4 to 4
+y: -5 to 2
+size: small
+y = -x^2/2 [navy]
+point (2, -2)
+[/graph]
+
+(h) A store's weekly sales are $S(t)$ dollars, $t$ weeks after opening. (i) A second store always sells exactly $1.5$ times as much as the first in the same week: write its sales function in terms of $S$ and describe its graph. (ii) A third store's sales in week $t$ equal the first store's sales in week $2t$: write its function and describe its graph.
+
+Answer Key
+
+4. (a) Minus outside: reflection across the $x$-axis. $(2, 8) \to (2, -8)$. Check: $-(2)^3 = -8$ ✓
+  (b) Inside factor $b = -4$: a reflection across the $y$-axis combined with a horizontal shrink by a factor of $\frac{1}{4}$ (each $x$-coordinate is multiplied by $-\frac{1}{4}$). Need $-4x \ge 0$, so the domain is $(-\infty, 0]$. Check: the parent's $(4, 2)$ goes to $(-1, 2)$, and $\sqrt{-4(-1)} = 2$ ✓
+  (c) Factor $4$ outside: vertical stretch by a factor of $4$. $(9, 3) \to (9, 12)$. Check: $4\sqrt{9} = 12$ ✓
+  (d) $\frac{1}{4}|x|$: vertical shrink by a factor of $\frac{1}{4}$ (each $y$ divided by $4$). $|\frac{1}{4}x|$: horizontal stretch by a factor of $4$ (each $x$ multiplied by $4$). They are the **same graph**, because $|\frac{1}{4}x| = \frac{1}{4}|x|$ for every $x$: e.g. the parent's $(4, 4)$ goes to $(4, 1)$ under the first and $(16, 4)$ under the second, and both points lie on $y = \frac{1}{4}|x|$.
+  (e) $g(x) = -f(x)$ negates each output; $h(x) = f(-x)$ reverses the order of the inputs.
+
+| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |
+| $g(x)$ | $-3$ | $-5$ | $1$ | $0$ | $-4$ |
+| $h(x)$ | $4$ | $0$ | $-1$ | $5$ | $3$ |
+
+  Check: $h(-2) = f(2) = 4$ ✓ and $h(1) = f(-1) = 5$ ✓
+  (f) $p$ doubles each output. $q(x) = f(2x)$ needs $2x$ in the table, so $x = -1, -\frac{1}{2}, 0, \frac{1}{2}, 1$.
+
+| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |
+| $p(x)$ | $6$ | $10$ | $-2$ | $0$ | $8$ |
+
+| $x$ | $-1$ | $-\frac{1}{2}$ | $0$ | $\frac{1}{2}$ | $1$ |
+| $q(x)$ | $3$ | $5$ | $-1$ | $0$ | $4$ |
+
+  Check: $q(\frac{1}{2}) = f(1) = 0$ ✓ — the graph of $q$ is $f$ shrunk horizontally by $\frac{1}{2}$.
+  (g) The point $(2, -2)$ is on the graph: $a(2)^2 = -2$, so $4a = -2$ and $a = -\frac{1}{2}$. The graph is $y = x^2$ reflected across the $x$-axis and shrunk vertically by a factor of $\frac{1}{2}$ (the parent's $(2, 4)$ became $(2, -2)$). Check: $-\frac{1}{2}(2)^2 = -2$ ✓
+  (h) (i) $S_2(t) = 1.5\,S(t)$: a vertical stretch by a factor of $1.5$ — every point of the graph is $1.5$ times as high. (ii) $S_3(t) = S(2t)$: a horizontal shrink by a factor of $\frac{1}{2}$ — whatever the first store did in week $2t$, the third does in week $t$, so the graph is squeezed toward the $S$-axis. Check: $S_3(5) = S(10)$ ✓

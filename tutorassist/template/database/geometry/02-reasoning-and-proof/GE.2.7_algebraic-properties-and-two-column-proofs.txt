@@ -1,0 +1,215 @@
+GE.2.7 — Algebraic Properties and Two-Column Proofs
+Geometry · Unit 2: Reasoning and Proof · Jacobs-Geo Ch. 3 L. 1 · Ch. 3 L. 2 · Ch. 3 L. 3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.2.7, map: geometry, unit: 2, title: Algebraic Properties and Two-Column Proofs, sources: Jacobs-Geo Ch. 3 L. 1 (pp. 78–80); Ch. 3 L. 2 (p. 86: proof of Theorem 1); Ch. 3 L. 3 (p. 93: proof of Theorem 2), standards: —, prereqs: GE.2.6; GE.1.5; A1.2.1, next: GE.2.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Lengths such as $AB$ and angle measures such as $\angle AOB$ are real numbers, so the rules of algebra apply to them. In algebra these rules are postulates (axioms); in a geometry proof we cite them by name.
+A **two-column proof** lists numbered **statements** on the left and a **reason** for each one on the right. The hypothesis of the theorem is written as **Given** and the conclusion as **Prove**.
+A **reason** must be the given, a definition, a postulate, a property of equality, or a theorem already proved.
+[/box]
+
+[box: Key idea]
+**The properties of equality** (letters stand for real numbers). Jacobs lists the first six; the last three are in most books and are just as useful.
+
+| Property | In symbols |
+|:---------|:-----------|
+| Reflexive | $a = a$. (Any number is equal to itself.) |
+| Substitution | If $a = b$, then $a$ can be substituted for $b$ in any expression. |
+| Addition | If $a = b$, then $a + c = b + c$. |
+| Subtraction | If $a = b$, then $a - c = b - c$. |
+| Multiplication | If $a = b$, then $ac = bc$. |
+| Division | If $a = b$ and $c \ne 0$, then $\dfrac{a}{c} = \dfrac{b}{c}$. |
+| Symmetric | If $a = b$, then $b = a$. |
+| Transitive | If $a = b$ and $b = c$, then $a = c$. (Jacobs calls this step Substitution.) |
+| Distributive | $a(b + c) = ab + ac$. |
+
+**Writing a two-column proof:**
+(1) Draw and label a figure from the Given. Write **Given** and **Prove**.
+(2) Statement 1 is the given; its reason is "Given."
+(3) Each later statement follows from earlier ones by one named reason. Mention the step numbers it uses.
+(4) The last statement is exactly the Prove statement.
+Two theorems from Unit 1 are the workhorses for segments and angles: **Theorem 1. The Betweenness of Points Theorem.** If A-B-C, then $AB + BC = AC$. **Theorem 2. The Betweenness of Rays Theorem.** If OA-OB-OC, then $\angle AOB + \angle BOC = \angle AOC$.
+[/box]
+
+[figure]
+size: 2.4in
+title: Theorem 1
+point A (0, 0)
+point B (3, 0)
+point C (8, 0)
+segment A C
+side AB $AB$
+side BC $BC$
+[/figure]
+
+[figure]
+size: 1.8in
+title: Theorem 2
+point O (0, 0)
+point A from O 4 at 0
+point B from O 4 at 40
+point C from O 4 at 100
+ray O A
+ray O B
+ray O C
+angle AOB
+angle BOC [arcs: 2]
+[/figure]
+
+In each picture the two parts add to the whole: $AB + BC = AC$ and $\angle AOB + \angle BOC = \angle AOC$.
+
+[box gold: One reason per step]
+"Algebra" is not a reason. Name the property — Subtraction, Division, Substitution — and do one move per line, so a reader can check each step.
+[/box]
+
+[box gray: Connections]
+Builds on GE.2.6 Postulates, Theorems, and Deductive Systems, GE.1.5 (Theorem 2) and A1.2.1 Solving Multi-Step Equations.
+Leads to GE.2.8 Proving Theorems About Angles and to every congruence proof in GE.3.3.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (an algebraic proof).** Solve $3(x - 4) = 2x + 5$, giving a reason for each step.
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $3(x - 4) = 2x + 5$ | Given |
+| 2. $3x - 12 = 2x + 5$ | Distributive |
+| 3. $x - 12 = 5$ | Subtraction (subtract $2x$) |
+| 4. $x = 17$ | Addition (add $12$) |
+
+- **Check:** $3(17 - 4) = 39$ and $2(17) + 5 = 39$ ✓.
+
+**Example B (a segment proof).** Given: $A$, $B$, $C$, $D$ are on a line in that order, and $AB = CD$. Prove: $AC = BD$.
+
+[figure]
+size: 3in
+point A (0, 0)
+point B (3, 0)
+point C (7, 0)
+point D (10, 0)
+segment A D
+side AB [ticks: 1]
+side CD [ticks: 1]
+[/figure]
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. A-B-C-D on a line; $AB = CD$ | Given |
+| 2. $AB + BC = AC$ and $BC + CD = BD$ | Betweenness of Points Theorem (A-B-C, B-C-D) |
+| 3. $AB + BC = CD + BC$ | Addition (add $BC$ to both sides of $AB = CD$) |
+| 4. $CD + BC = BC + CD$ | Commutative property of addition |
+| 5. $AC = BD$ | Substitution (steps 2, 3, 4) |
+
+- **Check (with the figure's numbers):** $AC = 7$ and $BD = 10 - 3 = 7$ ✓.
+
+**Example C (the same idea with angles).** Given: OA-OB-OC-OD (rays in that order) and $\angle AOB = \angle COD$. Prove: $\angle AOC = \angle BOD$.
+
+[figure]
+size: 2in
+point O (0, 0)
+point A from O 4 at 0
+point B from O 4 at 30
+point C from O 4 at 80
+point D from O 4 at 110
+ray O A
+ray O B
+ray O C
+ray O D
+angle AOB
+angle COD
+[/figure]
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. OA-OB-OC-OD; $\angle AOB = \angle COD$ | Given |
+| 2. $\angle AOB + \angle BOC = \angle AOC$ and $\angle BOC + \angle COD = \angle BOD$ | Betweenness of Rays Theorem |
+| 3. $\angle AOB + \angle BOC = \angle COD + \angle BOC$ | Addition (add $\angle BOC$) |
+| 4. $\angle AOC = \angle BOD$ | Substitution (steps 2 and 3; addition is commutative) |
+
+- **Check (figure):** $\angle AOC = 80°$ and $\angle BOD = 110° - 30° = 80°$ ✓.
+
+**Example D (naming the property).**
+- **"If $\angle A = 40°$, then $40° = \angle A$":** Symmetric.
+- **"$PQ = PQ$":** Reflexive.
+- **"If $2x = 14$, then $x = 7$":** Division (by $2$).
+- **"If $\angle 1 + \angle 2 = 90°$ and $\angle 2 = 30°$, then $\angle 1 + 30° = 90°$":** Substitution.
+- **Check:** each statement uses exactly one property ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **"Because it's obvious" or "see the figure."** A figure suggests what to prove; it is never a reason.
+- **Dividing by zero.** The Division Property requires $c \ne 0$. "If $0 \cdot x = 0 \cdot 5$, then $x = 5$" is false reasoning.
+- **Ending at the wrong statement.** The last line must be the Prove statement exactly, not something that "basically" says it.
+- **Using Theorem 1 without betweenness.** $AB + BC = AC$ needs A-B-C; say which betweenness you are using.
+- **Lumping several moves together.** Subtracting and dividing in one line hides which property you used.
+[/box]
+
+Section 4. **Practice**
+
+Name properties, or complete the proofs with a reason for every statement.
+(a) Name the property: "If $AB = 9$, then $9 = AB$."
+(b) Name the property: "If $\angle P + 25° = 90°$, then $\angle P = 65°$."
+(c) Name the property: "If $\dfrac{x}{4} = 3$, then $x = 12$." Then name the property: "If $\angle 1 = \angle 2$ and $\angle 2 = \angle 3$, then $\angle 1 = \angle 3$."
+(d) Write a two-column algebraic proof that if $5(x + 2) - 3 = 22$, then $x = 3$.
+(e) Given: $P$, $Q$, $R$, $S$ are on a line in that order, and $PR = QS$. Prove: $PQ = RS$.
+
+[figure]
+size: 3in
+point P (0, 0)
+point Q (2, 0)
+point R (6, 0)
+point S (8, 0)
+segment P S
+[/figure]
+
+(f) Given: OA-OB-OC-OD and $\angle AOC = \angle BOD$. Prove: $\angle AOB = \angle COD$. (Use the figure of Example C.)
+(g) Given: $\angle 1 = \angle 2$ and $\angle 1 + \angle 2 = 90°$. Prove: $\angle 1 = 45°$.
+(h) The morning show costs the same as the afternoon show, and the afternoon show costs the same as the evening show. Which property says the morning show costs the same as the evening show? Then find the error: "If $x(x - 2) = 3(x - 2)$, then $x = 3$ (Division)."
+
+Answer Key
+
+4. (a) Symmetric.
+  (b) Subtraction (subtract $25°$ from both sides).
+  (c) Multiplication (multiply both sides by $4$). The second is the Transitive Property (Jacobs: Substitution).
+  (d) The proof:
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $5(x + 2) - 3 = 22$ | Given |
+| 2. $5x + 10 - 3 = 22$ | Distributive |
+| 3. $5x + 7 = 22$ | Substitution ($10 - 3 = 7$) |
+| 4. $5x = 15$ | Subtraction (subtract $7$) |
+| 5. $x = 3$ | Division (divide by $5$) |
+
+  (e) The proof:
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. P-Q-R-S on a line; $PR = QS$ | Given |
+| 2. $PQ + QR = PR$ and $QR + RS = QS$ | Betweenness of Points Theorem |
+| 3. $PQ + QR = QR + RS$ | Substitution (steps 1 and 2) |
+| 4. $PQ = RS$ | Subtraction (subtract $QR$) |
+
+  (f) The proof:
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. OA-OB-OC-OD; $\angle AOC = \angle BOD$ | Given |
+| 2. $\angle AOB + \angle BOC = \angle AOC$ and $\angle BOC + \angle COD = \angle BOD$ | Betweenness of Rays Theorem |
+| 3. $\angle AOB + \angle BOC = \angle BOC + \angle COD$ | Substitution (steps 1 and 2) |
+| 4. $\angle AOB = \angle COD$ | Subtraction (subtract $\angle BOC$) |
+
+  (g) The proof:
+
+| Statements | Reasons |
+|:-----------|:--------|
+| 1. $\angle 1 = \angle 2$; $\angle 1 + \angle 2 = 90°$ | Given |
+| 2. $\angle 1 + \angle 1 = 90°$, so $2\angle 1 = 90°$ | Substitution (step 1) |
+| 3. $\angle 1 = 45°$ | Division (divide by $2$) |
+
+  (h) The Transitive Property (Jacobs would cite Substitution). The error: both sides were divided by $x - 2$, but the Division Property needs $c \ne 0$, and $x - 2 = 0$ when $x = 2$. In fact $x = 2$ makes the equation true ($2 \cdot 0 = 3 \cdot 0$), so the conclusion $x = 3$ does not follow: $x$ can be $2$ or $3$.

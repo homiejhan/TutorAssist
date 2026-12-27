@@ -1,0 +1,118 @@
+P1.4.4 — Elastic and Inelastic Collisions
+AP Physics 1 · Unit 5: Linear Momentum · no uploaded textbook (AP CED 4.4)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.4.4, map: physics-1, unit: 5, title: Elastic and Inelastic Collisions, sources: none uploaded; CED 4.4, standards: AP Physics 1 CED 4.4 Elastic and Inelastic Collisions, prereqs: P1.4.3; P1.3.1, next: P1.4.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+- A **collision** is a brief interaction in which two objects exert large forces on each other for a short time.
+- In an **elastic collision** the total kinetic energy of the system is the same after the collision as before.
+- In an **inelastic collision** the total kinetic energy changes; usually some of it becomes internal (thermal) energy, sound and permanent deformation.
+- In a **perfectly inelastic collision** the objects stick together and move off with one common velocity. This loses the most kinetic energy that momentum conservation allows.
+- The **relative velocity** of object 1 with respect to object 2 is $v_1 - v_2$: how fast they approach (or separate from) each other.
+[/box]
+
+[box: Key idea]
+During a collision the forces between the objects are internal and huge compared with any outside force, and they act for only a moment. So **momentum is conserved in every collision** (P1.4.3):
+$$m_1v_{1i} + m_2v_{2i} = m_1v_{1f} + m_2v_{2f}$$
+Kinetic energy is a separate question. To analyze a collision:
+(1) Write momentum conservation, with signs.
+(2) If the objects stick, there is one final velocity:
+  $$v_f = \frac{m_1v_{1i} + m_2v_{2i}}{m_1 + m_2}$$
+(3) To classify a collision, compute $K_{\text{sys}}$ before and after. Equal means elastic; less means inelastic; the energy that disappeared from $K$ went into internal energy.
+(4) If you are told the collision is elastic, you may also set $K_i = K_f$. Combining that with momentum conservation for a head-on collision gives a simpler equivalent fact: the relative velocity reverses,
+  $$v_{1i} - v_{2i} = -(v_{1f} - v_{2f})$$
+  (the objects separate exactly as fast as they approached). Use it with the momentum equation to find both final velocities. For equal masses with one at rest, the moving object stops and the other moves off with its velocity.
+[/box]
+
+[box gold: Momentum always; kinetic energy only if elastic]
+Never set kinetic energies equal unless the problem says the collision is elastic (or the data show it). Inelastic does not mean momentum is lost: it never is.
+[/box]
+
+[box gray: Connections]
+Builds on P1.4.3 Conservation of Linear Momentum and P1.3.1 Translational Kinetic Energy. \\
+Leads to P1.4.5 Collisions in Two Dimensions and P1.6.4 Conservation of Angular Momentum; combined with P1.3.5 Conservation of Mechanical Energy it solves the ballistic pendulum.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (perfectly inelastic).** A $2.0$ kg cart moving right at $3.0$ m/s hits a $1.0$ kg cart at rest, and they lock together. Find their common velocity and the kinetic energy lost.
+
+[diagram]
+size: 2.6in
+title: Before
+ground from (-0.5, 0) to (6.5, 0)
+cart A [width 1.4 height 0.7] at (1.2, 0) [label: $2.0$ kg]
+cart B [width 1.3 height 0.6] at (4.6, 0) [label: $1.0$ kg]
+vector (0.6, 1.4) to (2.1, 1.4) [green, label: $3.0$ m/s]
+text (4.6, 1.4) at rest
+[/diagram]
+
+[diagram]
+size: 2.6in
+title: After
+ground from (-0.5, 0) to (6.5, 0)
+cart A [width 1.4 height 0.7] at (3.0, 0) [label: $2.0$ kg]
+cart B [width 1.3 height 0.6] at (4.35, 0) [label: $1.0$ kg]
+vector (3.0, 1.4) to (4.0, 1.4) [green, label: $v_f$]
+[/diagram]
+
+- **Momentum:** $(2.0)(3.0) + 0 = (3.0)v_f$, so $v_f = 2.0$ m/s to the right.
+- **Kinetic energy:** before, $\tfrac{1}{2}(2.0)(3.0)^2 = 9.0$ J; after, $\tfrac{1}{2}(3.0)(2.0)^2 = 6.0$ J.
+- **Answer:** $v_f = 2.0$ m/s; $3.0$ J of kinetic energy (one-third) became internal energy.
+- **Check:** momentum after is $(3.0)(2.0) = 6.0\ \text{kg}\cdot\text{m/s}$, the same as before ✓
+
+**Example B (classifying a collision from data).** A $0.50$ kg puck moving at $4.0$ m/s strikes a $0.30$ kg puck at rest head-on. Afterward the $0.50$ kg puck moves at $1.5$ m/s in its original direction. Find the velocity of the $0.30$ kg puck, and decide whether the collision is elastic.
+- **Momentum:** $(0.50)(4.0) = (0.50)(1.5) + (0.30)v_2$, so $v_2 = \dfrac{2.0 - 0.75}{0.30} = 4.17$ m/s.
+- **Kinetic energy:** before, $\tfrac{1}{2}(0.50)(4.0)^2 = 4.0$ J. After, $\tfrac{1}{2}(0.50)(1.5)^2 + \tfrac{1}{2}(0.30)(4.17)^2 = 0.56 + 2.60 = 3.17$ J.
+- **Answer:** $v_2 = 4.17$ m/s forward; the collision is inelastic ($0.83$ J went into internal energy).
+- **Check:** $K$ decreased but did not drop to the stick-together value, $\tfrac{1}{2}(0.80)(2.5)^2 = 2.5$ J, which is the least $K$ momentum allows ✓
+
+**Example C (an elastic collision).** Repeat Example B, but now the collision is elastic. Find both final velocities.
+- **Relative velocity reverses:** $4.0 - 0 = -(v_1 - v_2)$, so $v_2 = v_1 + 4.0$.
+- **Momentum:** $0.50v_1 + 0.30(v_1 + 4.0) = 2.0$, so $0.80v_1 = 0.80$.
+- **Answer:** $v_1 = 1.0$ m/s and $v_2 = 5.0$ m/s, both forward.
+- **Check:** $K_f = \tfrac{1}{2}(0.50)(1.0)^2 + \tfrac{1}{2}(0.30)(5.0)^2 = 0.25 + 3.75 = 4.0$ J $= K_i$ ✓; momentum $0.50 + 1.50 = 2.0\ \text{kg}\cdot\text{m/s}$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Conserving kinetic energy in an inelastic collision.** Use $K_i = K_f$ only for elastic collisions. Momentum is the law you can always use.
+- **Signs in a head-on collision.** Objects moving toward each other have velocities of opposite sign; a "backward" final velocity is negative.
+- **The wrong mass after sticking.** After a perfectly inelastic collision the moving mass is $m_1 + m_2$.
+- **"Inelastic means momentum is lost."** Momentum is conserved in every collision of an isolated system; only kinetic energy is lost.
+- **"Stuck together means stopped."** The combined object stops only if the total momentum was zero to begin with.
+[/box]
+
+Section 4. **Practice**
+
+Take right (or east) as positive; use $g = 9.8$ m/s². Give answers to three significant figures.
+(a) A $1500$ kg car moving at $18$ m/s rear-ends a $1000$ kg car at rest, and the bumpers lock. Find the velocity of the wreck just after the collision.
+(b) How much kinetic energy was lost in the collision in (a)? What fraction of the original kinetic energy is that?
+(c) An $80$ kg football player running east at $5.0$ m/s tackles a $100$ kg player running west at $3.0$ m/s, and they move together. Find their velocity just after the tackle.
+(d) A $2.0$ kg cart moving at $4.0$ m/s hits a $3.0$ kg cart at rest head-on. Afterward the $2.0$ kg cart moves backward at $0.80$ m/s. Find the velocity of the $3.0$ kg cart and decide whether the collision is elastic.
+(e) A $0.17$ kg billiard ball moving at $2.0$ m/s hits an identical ball at rest head-on, elastically. Use the relative-velocity rule and momentum conservation to find both final velocities.
+(f) A cart of mass $m$ moving at speed $v$ hits a cart at rest and they stick together. What fraction of the original kinetic energy remains if the second cart's mass is (i) $m$, (ii) $3m$?
+(g) A $0.010$ kg bullet moving horizontally at $300$ m/s embeds itself in a $2.0$ kg wooden block hanging from strings, as shown. Find the block's speed just after the impact and the height it then swings up to.
+
+[diagram]
+size: small
+ceiling at y = 3 from x = 1.2 to x = 3.2
+hanging B from (2.2, 3) length 1.6 [label: $M$]
+dot A at (0, 1.0) [label: $m$]
+velocity on A right length 0.9 label $v_0$
+[/diagram]
+
+(h) A student says that in a perfectly inelastic collision momentum is lost, "because the objects slow down." Use your results from (a) and (b) to evaluate the claim, and justify your answer.
+
+Answer Key
+
+4. (a) $(1500)(18) + 0 = (2500)v_f$, so $v_f = 27{,}000/2500 = 10.8$ m/s.
+  (b) $K_i = \tfrac{1}{2}(1500)(18)^2 = 243{,}000$ J; $K_f = \tfrac{1}{2}(2500)(10.8)^2 = 145{,}800$ J. Lost: $97{,}200$ J $\approx 9.72 \times 10^4$ J, which is $40.0\%$ of $K_i$.
+  (c) $(80)(5.0) + (100)(-3.0) = (180)v_f$, so $v_f = 100/180 = 0.556$ m/s east.
+  (d) $(2.0)(4.0) = (2.0)(-0.80) + (3.0)v_2$, so $v_2 = (8.0 + 1.6)/3.0 = 3.20$ m/s. $K_i = \tfrac{1}{2}(2.0)(4.0)^2 = 16.0$ J; $K_f = \tfrac{1}{2}(2.0)(0.80)^2 + \tfrac{1}{2}(3.0)(3.20)^2 = 0.64 + 15.36 = 16.0$ J. **Answer:** $v_2 = 3.20$ m/s forward; $K$ is unchanged, so the collision is elastic.
+  (e) Relative velocity: $2.0 - 0 = -(v_1 - v_2)$, so $v_2 = v_1 + 2.0$. Momentum (the masses cancel): $v_1 + v_2 = 2.0$, so $2v_1 + 2.0 = 2.0$. **Answer:** $v_1 = 0$, $v_2 = 2.0$ m/s: the balls exchange velocities.
+  (f) $v_f = \dfrac{mv}{m + M}$, so $\dfrac{K_f}{K_i} = \dfrac{\tfrac{1}{2}(m + M)v_f^2}{\tfrac{1}{2}mv^2} = \dfrac{m}{m + M}$. (i) $\tfrac{1}{2}$ (ii) $\tfrac{1}{4}$.
+  (g) Collision (momentum only): $(0.010)(300) = (2.010)v$, so $v = 1.49$ m/s. Swing (mechanical energy of block + bullet + Earth): $\tfrac{1}{2}v^2 = gh$, so $h = \dfrac{(1.49)^2}{2(9.8)} = 0.114$ m. Energy is not conserved in the collision itself; it is conserved during the swing.
+  (h) **Claim:** the claim is wrong; momentum is conserved. **Evidence:** in (a) the momentum is $(1500)(18) = 27{,}000\ \text{kg}\cdot\text{m/s}$ before and $(2500)(10.8) = 27{,}000\ \text{kg}\cdot\text{m/s}$ after, while the kinetic energy drops by $40\%$. **Reasoning:** the front car speeds up from rest as the rear car slows, and the extra mass moving afterward makes up for the lower speed. What is lost is kinetic energy, which becomes internal energy in the crumpled bumpers.

@@ -1,0 +1,121 @@
+A1.6.4 — Solving Special Systems
+Algebra I · Unit 6: Systems of Equations and Inequalities · Holt-A1 §5-4 · Jacobs-EA Ch. 7 L. 5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.6.4, map: algebra-1, unit: 6, title: Solving Special Systems, sources: Holt-A1 §5-4 (pp. 352–357); Jacobs-EA Ch. 7 L. 5 (pp. 311–318), standards: SAT S4 Systems of two linear equations in two variables; TEKS A.3F; A.5C, prereqs: A1.6.3; A1.2.2, next: A1.6.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **consistent system** is a system with at least one solution. An **inconsistent system** has no solution. A consistent system is **independent** if it has exactly one solution and **dependent** if it has infinitely many. Two lines that never meet are **parallel lines**; two equations with the same graph are **coincident lines** — the same line drawn twice. An **identity** is an equation that is true for every value of the variable, such as $0 = 0$. (Jacobs calls an inconsistent pair *inconsistent equations* and a dependent pair *equivalent equations*.)
+[/box]
+
+[box: Key idea]
+Two lines in a plane can do only three things: cross at one point, run parallel, or lie on top of each other. So a system of two linear equations has exactly one solution, no solution, or infinitely many — nothing else is possible. You can tell which case you have in three ways:
+(1) **Compare slopes and $y$-intercepts.** Write both equations as $y = mx + b$. Different slopes: one solution. Same slope and different intercepts: parallel, no solution. Same slope and same intercept: the same line, infinitely many solutions.
+(2) **Graph** both equations and look.
+(3) **Solve algebraically** by substitution or elimination. If both variables disappear and a *false* statement is left ($-2 = 4$), there is no solution. If both disappear and a *true* statement is left ($0 = 0$), there are infinitely many.
+
+| | Consistent and independent | Consistent and dependent | Inconsistent |
+|:--|:--:|:--:|:--:|
+| Number of solutions | exactly one | infinitely many | none |
+| Slopes and intercepts | different slopes | same slope and same $y$-intercept | same slope and different $y$-intercepts |
+| Graph | intersecting lines | coincident lines | parallel lines |
+| Algebra ends in | a value of $x$ (or $y$) | a true statement ($0 = 0$) | a false statement ($0 = 6$) |
+
+[/box]
+
+[graph]
+title: One solution
+size: small
+x: -4 to 4
+y: -4 to 4
+y = x + 1
+y = -x + 3 [red]
+[/graph]
+
+[graph]
+title: No solution
+size: small
+x: -4 to 4
+y: -4 to 4
+y = x + 2
+y = x - 2 [red]
+[/graph]
+
+[graph]
+title: Infinitely many
+size: small
+x: -4 to 4
+y: -4 to 4
+y = x - 1 [thick]
+y = x - 1 [red, dashed]
+[/graph]
+
+[box gold: What 0 = 0 means]
+Holt's caution: $0 = 0$ is a *true* statement. It does **not** mean the system has zero solutions. It means every point on the line satisfies both equations — infinitely many solutions. A *false* statement like $0 = 6$ is the one that means no solution.
+[/box]
+
+[box gray: Connections]
+Builds on A1.6.3 Solving Systems by Elimination and A1.6.2 Solving Systems by Substitution (the algebra that ends in a true or false statement), A1.2.2 Solving Equations with Variables on Both Sides (identities and contradictions in one variable) and A1.5.9 Slopes of Parallel and Perpendicular Lines. Leads to A1.6.5 Applications of Linear Systems ("will they ever be equal?") and to the SAT's "for what value of $k$ does the system have no solution" questions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a system with no solution).** Show that $\begin{cases} y = 3x - 2 \\ -3x + y = 4 \end{cases}$ has no solution.
+- **Method 1 — compare slopes and intercepts:** the second equation becomes $y = 3x + 4$. Both lines have slope $3$, but the $y$-intercepts are $-2$ and $4$. Same slope, different intercepts: the lines are parallel.
+- **Method 2 — graph:** both lines rise 3 for every 1 to the right, one through $(0, -2)$ and the other through $(0, 4)$; they never meet (like the "No solution" picture above).
+- **Method 3 — substitute** $3x - 2$ for $y$ in the second equation: $-3x + (3x - 2) = 4$, which simplifies to $-2 = 4$. False.
+- **Conclusion:** no ordered pair satisfies both equations. The system is inconsistent.
+- **Check:** pick any point on the first line, say $(1, 1)$: in the second equation $-3(1) + 1 = -2 \ne 4$ ✓ — it is not on the second line, as expected for parallel lines.
+
+**Example B (a system with infinitely many solutions).** Show that $\begin{cases} y = -x + 3 \\ 2x + 2y = 6 \end{cases}$ has infinitely many solutions.
+- **Method 1:** divide the second equation by $2$: $x + y = 3$, so $y = -x + 3$ — the same slope $-1$ and the same intercept $3$ as the first. The graphs are coincident lines.
+- **Method 2 — elimination:** write the first equation as $x + y = 3$ and multiply by $-2$: $-2x - 2y = -6$. Add it to the second equation:
+  $$(-2x - 2y) + (2x + 2y) = -6 + 6 \quad\Rightarrow\quad 0 = 0$$
+- **Conclusion:** the equation $0 = 0$ is an identity, so every solution of one equation is a solution of the other. The system is consistent and dependent.
+- **Check:** $(0, 3)$ and $(5, -2)$ are on $y = -x + 3$; in the second equation, $2(0) + 2(3) = 6$ ✓ and $2(5) + 2(-2) = 6$ ✓.
+
+**Example C (classifying systems).** Classify each system and give the number of solutions.
+- **(i)** $\begin{cases} 3y = 2x - 6 \\ -2x + 3y = 6 \end{cases}$ — slope-intercept forms: $y = \tfrac{2}{3}x - 2$ and $y = \tfrac{2}{3}x + 2$. Same slope, different intercepts. **Inconsistent; no solution.**
+- **(ii)** $\begin{cases} y = 4(x - 1) \\ 4x - y = 4 \end{cases}$ — the first is $y = 4x - 4$; the second gives $y = 4x - 4$. Same line. **Consistent and dependent; infinitely many solutions.**
+- **(iii)** $\begin{cases} y = 2x + 1 \\ y = -x + 1 \end{cases}$ — slopes $2$ and $-1$ differ, so the lines intersect. **Consistent and independent; exactly one solution.**
+- **Check (iii):** solving gives $2x + 1 = -x + 1$, $x = 0$, $y = 1$: the single solution is $(0, 1)$, and $1 = 2(0) + 1$ ✓, $1 = -0 + 1$ ✓.
+
+**Example D (business application).** Ana has \$150 in an account and deposits \$25 each month. Ben has \$90 in an account and also deposits \$25 each month. If this continues, will the two balances ever be equal?
+- **Write a system:** let $x$ be months and $y$ the balance. Ana: $y = 25x + 150$. Ben: $y = 25x + 90$.
+- **Compare:** both slopes are $25$ (the same monthly deposit); the intercepts $150$ and $90$ differ. The lines are parallel.
+- **Answer:** no — the system has no solution, so the balances are never equal. Ana stays exactly \$60 ahead.
+- **Check:** subtracting the equations gives $0 = 60$, a false statement, which confirms no solution.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading $0 = 0$ as "no solution".** A true statement means infinitely many solutions; a false one ($-2 = 4$) means none. Ask "is what's left true or false?", not "did the variables vanish?"
+- **Comparing slopes only.** Same slope is not enough to decide: the lines could be parallel *or* identical. Compare the $y$-intercepts as well.
+- **Comparing before rewriting.** $2y = x + 2$ has slope $\tfrac{1}{2}$, not $1$, and $-x + y = 2$ has intercept $2$, not $-2$. Put every equation in $y = mx + b$ form first.
+- **"Infinitely many" taken to mean "any pair works".** Only the points *on the shared line* are solutions; $(1, 1)$ is not a solution of Example B.
+- **Forcing an answer.** After $-2 = 4$ there is no $x$ to find. Write "no solution" and stop.
+[/box]
+
+Section 4. **Practice**
+
+Parts (a)–(b): show the statement is true using two methods. Parts (c)–(e): classify each system (consistent/inconsistent, independent/dependent) and give the number of solutions. Parts (f)–(h): answer in words with a reason.
+(a) Show that $\begin{cases} y = 2x + 3 \\ y = 2x - 5 \end{cases}$ has no solution.
+(b) Show that $\begin{cases} x - y = 4 \\ 2x - 2y = 8 \end{cases}$ has infinitely many solutions.
+(c) $\begin{cases} y = -3x + 1 \\ 3x + y = 7 \end{cases}$
+(d) $\begin{cases} 2x + y = 6 \\ y = -2(x - 3) \end{cases}$
+(e) $\begin{cases} y = \tfrac{1}{2}x - 1 \\ x - 3y = 3 \end{cases}$
+(f) While solving a system by elimination, a student adds the equations and is left with $0 = 7$. What does this tell her about the system, and what would its graph look like?
+(g) For what value of $k$ does the system $\begin{cases} y = kx + 2 \\ 4x - 2y = 10 \end{cases}$ have no solution? Explain.
+(h) Maya has \$120 saved and adds \$15 each week; Leo has \$45 saved and adds \$15 each week. Will their savings ever be equal? Then suppose Leo adds \$20 each week instead — will they be equal now, and if so, when?
+
+Answer Key
+
+4. (a) Slopes: both $2$; intercepts $3$ and $-5$ differ, so the lines are parallel. Algebra: $2x + 3 = 2x - 5$ gives $3 = -5$, false. **Answer:** no solution (inconsistent).
+  (b) Both equations give $y = x - 4$ (divide the second by $2$): same slope, same intercept, coincident lines. Algebra: multiply the first by $-2$ and add: $0 = 0$, an identity. **Answer:** infinitely many solutions (consistent and dependent).
+  (c) Second equation: $y = -3x + 7$. Same slope $-3$, intercepts $1$ and $7$. **Answer:** inconsistent; no solution.
+  (d) First: $y = -2x + 6$. Second: $y = -2x + 6$. The same line. **Answer:** consistent and dependent; infinitely many solutions.
+  (e) Second: $-3y = -x + 3$, so $y = \tfrac{1}{3}x - 1$. Slopes $\tfrac{1}{2}$ and $\tfrac{1}{3}$ differ. **Answer:** consistent and independent; exactly one solution (it is $(0, -1)$, where both intercepts coincide).
+  (f) $0 = 7$ is false, so no ordered pair satisfies both equations: the system is inconsistent with no solution. Its graph is two parallel lines.
+  (g) Write the second equation as $y = 2x - 5$. The system has no solution when the lines are parallel: same slope, different intercepts. The intercepts $2$ and $-5$ already differ, so we need $k = 2$. (For any other $k$ the slopes differ and there is one solution.) **Answer:** $k = 2$
+  (h) Maya: $y = 15x + 120$; Leo: $y = 15x + 45$. Same slope $15$, different intercepts — parallel lines, so never equal. With \$20 per week Leo's line is $y = 20x + 45$; the slopes now differ, so there is one solution: $15x + 120 = 20x + 45 \Rightarrow 75 = 5x \Rightarrow x = 15$, and $y = 15(15) + 120 = 345$. Check: $20(15) + 45 = 345$ ✓. **Answer:** never at \$15 per week; at \$20 per week they are equal after 15 weeks, at \$345 each.

@@ -1,0 +1,95 @@
+A1.7.1 — Integer Exponents
+Algebra I · Unit 7: Exponents · Holt-A1 §6-1 · Jacobs-EA Ch. 8 L. 4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.7.1, map: algebra-1, unit: 7, title: Integer Exponents, sources: Holt-A1 §6-1 (pp. 392–396); Jacobs-EA Ch. 8 L. 4 (pp. 359–365), standards: SAT S6 Equivalent expressions; TEKS A.11B, prereqs: PA.1.4; PA.10.3; A1.1.4, next: A1.7.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In a **power** such as $5^3$, the **base** $5$ is the number used as a factor and the **exponent** $3$ tells how many times: $5^3 = 5 \cdot 5 \cdot 5 = 125$. An **integer exponent** may be positive, zero, or negative. $2^{-4}$ is read "2 to the negative fourth power". A **simplified** expression has only positive exponents — an expression that still contains a negative or zero exponent is not considered simplified. A value is **undefined** when the rules give no number for it (division by zero).
+[/box]
+
+[box: Key idea]
+Positive exponents count factors, so "$5$ used as a factor $0$ times" or "$-2$ times" needs a new meaning. Holt finds it with a pattern. Each time the exponent drops by one, the power is divided by the base:
+
+| Power | $5^4$ | $5^3$ | $5^2$ | $5^1$ | $5^0$ | $5^{-1}$ | $5^{-2}$ |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Value | $625$ | $125$ | $25$ | $5$ | $1$ | $\tfrac{1}{5}$ | $\tfrac{1}{25}$ |
+
+Continuing the pattern past $5^1 = 5$ gives $5^0 = 5 \div 5 = 1$, then $5^{-1} = 1 \div 5 = \tfrac{1}{5}$, then $5^{-2} = \tfrac{1}{25}$. Holt states the two definitions this way:
+(1) **Zero exponent.** If $x \ne 0$, then $x^0 = 1$. Any nonzero number raised to the zero power is $1$.
+(2) **Negative exponent.** If $x \ne 0$ and $n$ is an integer, then
+$$x^{-n} = \frac{1}{x^n}$$
+— a nonzero number raised to a negative exponent equals $1$ divided by that number raised to the opposite (positive) exponent.
+(3) A negative exponent in a **denominator** moves up: $\dfrac{1}{x^{-n}} = x^n$. So a factor with a negative exponent changes floors — numerator to denominator or denominator to numerator — and its exponent becomes positive. Only that factor moves; coefficients and other factors stay where they are.
+The phrase *nonzero* matters: $0^0$ and $0$ to a negative power are **undefined**, because the pattern would require dividing by $0$.
+[/box]
+
+[box gold: Where is the negative sign?]
+In $(-3)^{-4}$ the base is $-3$ (the sign is inside the parentheses): $(-3)^{-4} = \dfrac{1}{(-3)^4} = \dfrac{1}{81}$. In $-3^{-4}$ the base is $3$ and the negative sign waits outside: $-3^{-4} = -\dfrac{1}{3^4} = -\dfrac{1}{81}$. A negative exponent never makes a power negative; the sign of the result comes from the base only.
+[/box]
+
+[box gray: Connections]
+Builds on PA.1.4 Exponents and Order of Operations (positive-integer powers), PA.10.3 Scientific Notation (powers of $10$) and A1.1.4 Simplifying Algebraic Expressions. Leads to A1.7.2 Multiplication Properties of Exponents and A1.7.3 Division Properties of Exponents, where $x^0 = 1$ and $x^{-n} = 1/x^n$ are what make the properties work for every integer, and to A1.7.4 Rational Exponents.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (zero and negative exponents).** Simplify each power.
+- **$2^{-3}$:** $2^{-3} = \dfrac{1}{2^3} = \dfrac{1}{2 \cdot 2 \cdot 2} = \dfrac{1}{8}$.
+- **$7^0$:** any nonzero base to the zero power is $1$, so $7^0 = 1$. (Also $(-12)^0 = 1$ and $(0.4)^0 = 1$.)
+- **$(-2)^{-3}$:** the base is $-2$: $(-2)^{-3} = \dfrac{1}{(-2)^3} = \dfrac{1}{(-2)(-2)(-2)} = \dfrac{1}{-8} = -\dfrac{1}{8}$.
+- **$-2^{-4}$:** the base is $2$: $-2^{-4} = -\dfrac{1}{2^4} = -\dfrac{1}{16}$.
+- **Check:** by the pattern, $2^1 = 2$, $2^0 = 1$, $2^{-1} = \tfrac{1}{2}$, $2^{-2} = \tfrac{1}{4}$, $2^{-3} = \tfrac{1}{8}$ ✓ — each step divides by $2$.
+
+**Example B (evaluating for given values).** Evaluate each expression for the given values.
+- **$x^{-2}$ for $x = 5$:** substitute: $5^{-2} = \dfrac{1}{5^2} = \dfrac{1}{25}$.
+- **$a^0 b^{-3}$ for $a = 4$ and $b = -2$:** $4^0 \cdot (-2)^{-3} = 1 \cdot \dfrac{1}{(-2)^3} = \dfrac{1}{-8} = -\dfrac{1}{8}$.
+- **$3m^{-1}n^0$ for $m = 6$ and $n = -9$:** $3 \cdot 6^{-1} \cdot (-9)^0 = 3 \cdot \dfrac{1}{6} \cdot 1 = \dfrac{1}{2}$.
+- **Check:** $5^{-2} \cdot 5^2$ should be $1$: $\tfrac{1}{25} \cdot 25 = 1$ ✓.
+
+**Example C (simplifying expressions with variables).** Simplify. Write each answer with positive exponents only.
+- **$4y^{-3}$:** only $y^{-3}$ moves; the coefficient $4$ stays on top: $4y^{-3} = 4 \cdot \dfrac{1}{y^3} = \dfrac{4}{y^3}$.
+- **$\dfrac{2}{k^{-5}}$:** a negative exponent in the denominator moves up: $\dfrac{2}{k^{-5}} = 2k^5$.
+- **$x^0 y^{-2}$:** $x^0 = 1$, so $x^0 y^{-2} = \dfrac{1}{y^2}$.
+- **$\dfrac{a^{-3}b^2}{c^{-1}}$:** $a^{-3}$ moves down and $c^{-1}$ moves up; $b^2$ stays:
+  $$\frac{a^{-3}b^2}{c^{-1}} = \frac{b^2 c}{a^3}$$
+- **Check:** test $\dfrac{2}{k^{-5}}$ with $k = 2$: the original is $\dfrac{2}{2^{-5}} = \dfrac{2}{1/32} = 64$ and $2k^5 = 2 \cdot 32 = 64$ ✓.
+
+**Example D (manufacturing application).** A machine part is measured to the nearest $10^{-4}$ inch. Write $10^{-4}$ as a fraction and as a decimal.
+- **Apply the definition:** $10^{-4} = \dfrac{1}{10^4} = \dfrac{1}{10{,}000}$.
+- **As a decimal:** $\dfrac{1}{10{,}000} = 0.0001$ inch.
+- **Check:** $10^{-4} \cdot 10^4 = 0.0001 \times 10{,}000 = 1$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Thinking a negative exponent makes a negative number.** $2^{-3} = \tfrac{1}{8}$, not $-8$ and not $-\tfrac{1}{8}$. The exponent says "reciprocal"; the sign of the answer comes from the base.
+- **Reading $-3^{-4}$ as $(-3)^{-4}$.** Without parentheses the base is $3$: $-3^{-4} = -\tfrac{1}{81}$, while $(-3)^{-4} = \tfrac{1}{81}$.
+- **Moving the coefficient too.** Holt's error-analysis item: $5x^{-3} = \dfrac{5}{x^3}$, not $\dfrac{1}{5x^3}$. Only the factor with the negative exponent changes floors.
+- **Writing $x^0 = 0$.** Any nonzero base to the zero power is $1$. But $0^0$ and $0^{-2}$ are undefined, because they would mean dividing by zero.
+- **Leaving a negative exponent in the answer.** $\dfrac{a^{-3}b^2}{c^{-1}}$ is not simplified until it reads $\dfrac{b^2c}{a^3}$.
+[/box]
+
+Section 4. **Practice**
+
+Parts (a)–(d): simplify. Parts (e)–(f): evaluate for the given values. Part (g): simplify with positive exponents only. Part (h): apply the definition.
+(a) $4^{-2}$
+(b) $(-5)^0$
+(c) $(-2)^{-5}$
+(d) $-6^{-2}$
+(e) $p^{-3}$ for $p = 3$
+(f) $5a^0b^{-2}$ for $a = 7$ and $b = -4$
+(g) Simplify each: $3x^{-4}$, $\dfrac{7}{y^{-2}}$, and $\dfrac{m^0 n^{-5}}{k^{-2}}$.
+(h) A certain virus is about $10^{-7}$ meter long. Write this length as a fraction and as a decimal.
+
+Answer Key
+
+4. (a) $4^{-2} = \dfrac{1}{4^2} = \dfrac{1}{16}$
+  (b) The base $-5$ is nonzero, so $(-5)^0 = 1$.
+  (c) $(-2)^{-5} = \dfrac{1}{(-2)^5} = \dfrac{1}{-32} = -\dfrac{1}{32}$
+  (d) The base is $6$: $-6^{-2} = -\dfrac{1}{6^2} = -\dfrac{1}{36}$
+  (e) $3^{-3} = \dfrac{1}{3^3} = \dfrac{1}{27}$
+  (f) $5 \cdot 7^0 \cdot (-4)^{-2} = 5 \cdot 1 \cdot \dfrac{1}{(-4)^2} = \dfrac{5}{16}$
+  (g) $3x^{-4} = \dfrac{3}{x^4}$; $\dfrac{7}{y^{-2}} = 7y^2$; $\dfrac{m^0 n^{-5}}{k^{-2}} = \dfrac{1 \cdot k^2}{n^5} = \dfrac{k^2}{n^5}$
+  (h) $10^{-7} = \dfrac{1}{10^7} = \dfrac{1}{10{,}000{,}000} = 0.0000001$ meter. Check: $0.0000001 \times 10{,}000{,}000 = 1$ ✓.

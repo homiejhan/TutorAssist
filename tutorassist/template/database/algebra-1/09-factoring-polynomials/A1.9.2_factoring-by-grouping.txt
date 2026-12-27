@@ -1,0 +1,89 @@
+A1.9.2 — Factoring by Grouping
+Algebra I · Unit 9: Factoring Polynomials · Holt-A1 §7-2 · Blakely-ACA §4.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.9.2, map: algebra-1, unit: 9, title: Factoring by Grouping, sources: Holt-A1 §7-2 (pp. 465–466); Blakely-ACA §4.2, standards: TEKS A.10D; CCSS A-SSE.2, prereqs: A1.9.1, next: A1.9.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+To **factor** a polynomial is to write it as a product. The **GCF** (greatest common factor) of some terms is the largest monomial that divides all of them. A **common binomial factor** is a binomial that every term of an expression contains, like $(4a - 3)$ in $3a^2(4a - 3) + 5(4a - 3)$. **Factoring by grouping** means splitting a four-term polynomial into two pairs, factoring the GCF out of each pair, and then factoring out the common binomial factor that appears. Two binomials are **opposites** when each is $-1$ times the other: $(5 - x)$ and $(x - 5)$, since $-1(x - 5) = -x + 5 = 5 - x$.
+[/box]
+
+[box: Key idea]
+A four-term polynomial rarely has one GCF for all four terms — but its two halves often have GCFs of their own, and when factoring those out leaves the *same* binomial in both halves, that binomial is a common factor of the whole thing. Blakely's steps:
+(1) **Factor out any GCF of all four terms first.**
+(2) **Arrange the terms** so the first two have a common factor and the last two have a common factor; group them: $(12a^3 - 9a^2) + (20a - 15)$.
+(3) **Factor the GCF out of each pair:** $3a^2(4a - 3) + 5(4a - 3)$. If the first term of the second pair is negative, factor the negative out with that pair's GCF so the binomials match.
+(4) **Factor out the common binomial factor:** $(4a - 3)(3a^2 + 5)$.
+(5) If the binomials are opposites, rewrite one with $-1$: $3x^2(x - 5) + 2(5 - x) = 3x^2(x - 5) - 2(x - 5) = (x - 5)(3x^2 - 2)$. If they do not match at all, rearrange the terms and try again; if no arrangement works, the polynomial does not factor by grouping.
+(6) **Check** by multiplying the two factors back out.
+[/box]
+
+[box gold: The binomials must match exactly]
+$3y^2(2y - 3) + 2(-2y + 3)$ is stuck — $(2y - 3)$ and $(-2y + 3)$ are opposites, not equal. Factor $-2$ out of the second pair instead: $3y^2(2y - 3) - 2(2y - 3)$. Now $(2y - 3)$ comes out.
+[/box]
+
+[box gray: Connections]
+Builds on A1.9.1 Factoring by GCF (each pair, then the common binomial factor). Leads to A1.9.4 Factoring $ax^2 + bx + c$, where the $ac$ method splits the middle term and finishes by grouping, and A1.9.6 Choosing a Factoring Method, where "four terms — try grouping" is one line of the strategy.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (grouping with a GCF of 1 in one pair).** Factor $8x^3 + 12x^2 + 2x + 3$ by grouping.
+- **Group:** $(8x^3 + 12x^2) + (2x + 3)$. No factor is common to all four terms.
+- **Factor the GCF out of each pair:** the first pair's GCF is $4x^2$; the second pair's is $1$:
+  $$4x^2(2x + 3) + 1(2x + 3)$$
+- **Factor out the common binomial:** $(2x + 3)(4x^2 + 1)$
+- **Check:** $(2x + 3)(4x^2 + 1) = 8x^3 + 2x + 12x^2 + 3 = 8x^3 + 12x^2 + 2x + 3$ ✓
+
+**Example B (a negative second pair).** Factor $6y^3 - 9y^2 - 4y + 6$.
+- **Group:** $(6y^3 - 9y^2) + (-4y + 6)$
+- **Factor each pair.** The second pair starts with a negative term, so take out $-2$: $3y^2(2y - 3) - 2(2y - 3)$. Both binomials are $(2y - 3)$ ✓.
+- **Factor out the common binomial:** $(2y - 3)(3y^2 - 2)$
+- **Check:** $(2y - 3)(3y^2 - 2) = 6y^3 - 4y - 9y^2 + 6 = 6y^3 - 9y^2 - 4y + 6$ ✓
+
+**Example C (opposite binomials).** Factor $2a^3 - 10a^2 + 15 - 3a$.
+- **Group and factor each pair:** $(2a^3 - 10a^2) + (15 - 3a) = 2a^2(a - 5) + 3(5 - a)$
+- **The binomials are opposites.** Write $(5 - a)$ as $-1(a - 5)$: $2a^2(a - 5) + 3(-1)(a - 5) = 2a^2(a - 5) - 3(a - 5)$
+- **Factor out $(a - 5)$:** $(a - 5)(2a^2 - 3)$
+- **Check:** $(a - 5)(2a^2 - 3) = 2a^3 - 3a - 10a^2 + 15 = 2a^3 - 10a^2 + 15 - 3a$ ✓
+
+**Example D (rearranging the terms).** Factor $3x^2 + 4y + 6x + 2xy$.
+- **As written, grouping fails:** $(3x^2 + 4y)$ has no common factor.
+- **Rearrange** so that each pair shares something — put $3x^2$ with $6x$, and $2xy$ with $4y$: $3x^2 + 6x + 2xy + 4y$.
+- **Factor each pair:** $3x(x + 2) + 2y(x + 2)$
+- **Factor out $(x + 2)$:** $(x + 2)(3x + 2y)$
+- **Check:** $(x + 2)(3x + 2y) = 3x^2 + 2xy + 6x + 4y$ — the same four terms as the original ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Stopping at $4x^2(2x + 3) + 1(2x + 3)$.** That is still a *sum* of two products. Factored form is a single product: $(2x + 3)(4x^2 + 1)$.
+- **Factoring a positive number out of a negative pair.** $-4y + 6 = -2(2y - 3)$, not $2(-2y + 3)$; the second form leaves binomials that do not match.
+- **Dropping the 1.** When a pair's GCF is $1$, the factor $1$ must still appear: $(2x + 3)(4x^2 + 1)$, not $(2x + 3)(4x^2)$.
+- **Treating opposites as unrelated.** $(5 - a)$ is $-1(a - 5)$; pull the $-1$ out and the binomials match.
+- **Giving up after one grouping, or skipping the GCF.** If the first grouping fails, rearrange the terms (Example D); and always look for a GCF of all four terms before you group.
+[/box]
+
+Section 4. **Practice**
+
+Factor each polynomial completely by grouping. Check by multiplying.
+(a) $x^3 + 5x^2 + 2x + 10$
+(b) $10n^3 + 15n^2 + 4n + 6$
+(c) $y^3 - 7y^2 - 3y + 21$
+(d) $12t^3 - 8t^2 - 15t + 10$
+(e) $x^3 - 4x^2 + 8 - 2x$
+(f) $2p^2 + 3q + 6p + pq$
+(g) $6m^3 + 4m^2 - 18m - 12$
+(h) A rectangular box has volume $x^3 + 3x^2 + 4x + 12$ cubic inches and height $x + 3$ inches. Factor the volume by grouping to find a polynomial for the area of the box's base.
+
+Answer Key
+
+4. (a) $(x^3 + 5x^2) + (2x + 10) = x^2(x + 5) + 2(x + 5)$. **Answer:** $(x + 5)(x^2 + 2)$. Check: $x^3 + 2x + 5x^2 + 10$ ✓
+  (b) $5n^2(2n + 3) + 2(2n + 3)$. **Answer:** $(2n + 3)(5n^2 + 2)$. Check: $10n^3 + 4n + 15n^2 + 6$ ✓
+  (c) $y^2(y - 7) - 3(y - 7)$ — factor $-3$ out of the second pair. **Answer:** $(y - 7)(y^2 - 3)$. Check: $y^3 - 3y - 7y^2 + 21$ ✓
+  (d) $4t^2(3t - 2) - 5(3t - 2)$. **Answer:** $(3t - 2)(4t^2 - 5)$. Check: $12t^3 - 15t - 8t^2 + 10$ ✓
+  (e) $x^2(x - 4) + 2(4 - x) = x^2(x - 4) - 2(x - 4)$. **Answer:** $(x - 4)(x^2 - 2)$. Check: $x^3 - 2x - 4x^2 + 8$ ✓
+  (f) Rearrange: $2p^2 + 6p + pq + 3q = 2p(p + 3) + q(p + 3)$. **Answer:** $(p + 3)(2p + q)$. Check: $2p^2 + pq + 6p + 3q$ ✓
+  (g) GCF $2$ first: $2(3m^3 + 2m^2 - 9m - 6) = 2[m^2(3m + 2) - 3(3m + 2)]$. **Answer:** $2(3m + 2)(m^2 - 3)$. Check: $2(3m^3 - 9m + 2m^2 - 6) = 6m^3 + 4m^2 - 18m - 12$ ✓
+  (h) $x^2(x + 3) + 4(x + 3) = (x + 3)(x^2 + 4)$. Volume $=$ base area $\times$ height, and the height is $x + 3$, so the base area is $x^2 + 4$ square inches. Check: $(x + 3)(x^2 + 4) = x^3 + 4x + 3x^2 + 12$ ✓

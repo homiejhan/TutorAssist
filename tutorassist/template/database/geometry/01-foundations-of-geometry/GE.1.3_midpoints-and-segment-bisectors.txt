@@ -1,0 +1,148 @@
+GE.1.3 — Midpoints and Segment Bisectors
+Geometry · Unit 1: Foundations of Geometry · Jacobs-Geo Ch. 3 L. 4 · Blakely-ACA §12.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.1.3, map: geometry, unit: 1, title: Midpoints and Segment Bisectors, sources: Jacobs-Geo Ch. 3 L. 4 (pp. 98–99); Blakely-ACA §12.1 (The Midpoint Formula), standards: TEKS G.2A; TEKS G.2B, prereqs: GE.1.2; PA.7.7, next: GE.1.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+To **bisect** a figure is to divide it into two equal (congruent) parts. Fold a segment drawn on tracing paper so one endpoint lands on the other: the crease bisects it.
+**Definition (Jacobs).** A point is the **midpoint** of a line segment iff it divides the line segment into two equal segments. If $M$ is the midpoint of $\overline{AB}$, then $AM = MB$ and $AB = 2 \cdot AM$.
+A **segment bisector** is a line, ray, segment or plane that intersects a segment at its midpoint.
+A **corollary** is a theorem that can be easily proved as a consequence of a postulate or another theorem.
+In the **coordinate plane** each point has an ordered pair $(x, y)$: the $x$-coordinate gives its left–right position and the $y$-coordinate its up–down position.
+[/box]
+
+[box: Key idea]
+Halfway between two numbers is their average. Because the Ruler Postulate gives each point exactly one coordinate, there is exactly one point at that average:
+**Corollary to the Ruler Postulate.** A line segment has exactly one midpoint.
+**On a number line**, the midpoint of the points with coordinates $a$ and $b$ has coordinate
+$$\frac{a + b}{2}$$
+**In the coordinate plane**, go halfway across *and* halfway up. **The Midpoint Formula:** the midpoint of $(x_1, y_1)$ and $(x_2, y_2)$ is
+$$M = \left( \frac{x_1 + x_2}{2}, \; \frac{y_1 + y_2}{2} \right)$$
+**To find an endpoint** when you know the midpoint $M(x_M, y_M)$ and one endpoint $(x_1, y_1)$:
+(1) The trip from the known endpoint to $M$ is half of the segment, so make the same trip again from $M$.
+(2) In symbols: $x_2 = 2x_M - x_1$ and $y_2 = 2y_M - y_1$.
+(3) Check by averaging the two endpoints; you should get $M$ back.
+[/box]
+
+[figure]
+size: 2.6in
+title: Corollary: exactly one midpoint
+point A (0, 0)
+point B (8, 0)
+point M midpoint A B
+side AM [ticks: 1]
+side MB [ticks: 1]
+[/figure]
+
+[graph]
+x: -1 to 9
+y: -1 to 7
+size: small
+title: The Midpoint Formula
+segment P(1, 1) to Q(7, 5)
+point M (4, 3)
+segment (1, 1) to (7, 1) [dashed, gray]
+segment (7, 1) to (7, 5) [dashed, gray]
+point (4, 1)
+point (7, 3)
+[/graph]
+
+$AM = MB$. On the right, $M(4, 3)$ sits halfway across ($x = 4$, halfway from $1$ to $7$) and halfway up ($y = 3$, halfway from $1$ to $5$).
+
+[box gold: Add, then halve — for each coordinate separately]
+The midpoint averages the $x$'s with each other and the $y$'s with each other. Subtracting the coordinates instead gives half the *change*, not the midpoint.
+[/box]
+
+[box gray: Connections]
+Builds on GE.1.2 Measuring Segments (coordinates on a line, equal segments) and PA.7.7 The Coordinate Plane.
+Leads to GE.1.4 The Distance Formula, GE.3.6 Basic Constructions (bisecting a segment with compass and straightedge), GE.5.1 The Perpendicular Bisector Theorem, and GE.6.7 Coordinate Proofs.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (midpoint on a number line).** $A$ has coordinate $-7$ and $B$ has coordinate $5$. Find the coordinate of the midpoint $M$ of $\overline{AB}$.
+
+[figure]
+numberline from -8 to 6
+point -7 [label: $A$]
+point -1 [label: $M$]
+point 5 [label: $B$]
+[/figure]
+
+- **Average the coordinates:** $\dfrac{-7 + 5}{2} = \dfrac{-2}{2} = -1$.
+- **Check:** $AM = |{-7} - (-1)| = 6$ and $MB = |{-1} - 5| = 6$, so $AM = MB$ ✓.
+
+**Example B (the Midpoint Formula).** Find the midpoint of $\overline{PQ}$ for $P(-3, 4)$ and $Q(5, -2)$.
+
+[graph]
+x: -4 to 6
+y: -3 to 5
+size: small
+segment P(-3, 4) to Q(5, -2)
+point M (1, 1)
+[/graph]
+
+- **Average the $x$'s:** $\dfrac{-3 + 5}{2} = 1$.
+- **Average the $y$'s:** $\dfrac{4 + (-2)}{2} = 1$.
+- **Answer:** $M(1, 1)$.
+- **Check:** from $P$ to $M$ is right $4$, down $3$; from $M$ to $Q$ is also right $4$, down $3$. Equal trips, so $M$ is halfway ✓.
+
+**Example C (finding an endpoint).** $M(2, -1)$ is the midpoint of $\overline{AB}$, and $A$ is $(-4, 3)$. Find $B$.
+- **The trip from $A$ to $M$:** $x$ changes by $2 - (-4) = 6$; $y$ changes by $-1 - 3 = -4$.
+- **Repeat it from $M$:** $B = (2 + 6, \; -1 + (-4)) = (8, -5)$. (Same as $2x_M - x_1 = 4 + 4$ and $2y_M - y_1 = -2 - 3$.)
+- **Check:** $\left( \dfrac{-4 + 8}{2}, \dfrac{3 + (-5)}{2} \right) = (2, -1) = M$ ✓.
+
+**Example D (a segment bisector with algebra).** Line $\ell$ bisects $\overline{RT}$ at $S$. If $RS = 4x - 3$ and $ST = 2x + 9$, find $x$, $RS$ and $RT$.
+
+[figure]
+size: medium
+point R (0, 0)
+point T (42, 0)
+point S midpoint R T
+point U from S 11 at 65 [hidden]
+point V from S 9 at 245 [hidden]
+line V U
+text (21, 13) $\ell$
+side RS $4x - 3$ [ticks: 1]
+side ST $2x + 9$ [ticks: 1]
+[/figure]
+
+- **Definition of midpoint:** $\ell$ meets $\overline{RT}$ at its midpoint $S$, so $RS = ST$: $\;4x - 3 = 2x + 9$.
+- **Solve:** $2x = 12$, so $x = 6$.
+- **Lengths:** $RS = 4(6) - 3 = 21$, $ST = 2(6) + 9 = 21$, and $RT = RS + ST = 42$.
+- **Check:** $RS = ST$ ✓ and $RT = 2 \cdot RS$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Subtracting in the formula.** For $(-3, 4)$ and $(5, -2)$, $\frac{5 - (-3)}{2} = 4$ is half the horizontal change, not the midpoint's $x$-coordinate. Add, then halve.
+- **Mixing coordinates.** Average $x_1$ with $x_2$, never $x_1$ with $y_1$. Writing both points one above the other helps.
+- **Averaging again to find an endpoint.** In Example C, averaging $A(-4, 3)$ and $M(2, -1)$ gives $(-1, 1)$, a point *between* them. To get $B$, go past $M$ by the same amount.
+- **Answering with half when the whole is asked.** In Example D, $RT = 42$, not $21$.
+- **A crossing line is not automatically a bisector.** A line bisects $\overline{RT}$ only if it passes through the midpoint. A segment has exactly one midpoint but infinitely many bisectors.
+[/box]
+
+Section 4. **Practice**
+
+Find each midpoint or endpoint, or solve for the unknowns. Give exact answers.
+(a) On a number line, $C$ is at $-9$ and $D$ is at $4$. Find the coordinate of the midpoint of $\overline{CD}$.
+(b) Find the midpoint of the segment joining $(2, 7)$ and $(8, -3)$.
+(c) Find the midpoint of the segment joining $(-6, -1)$ and $(3, 4)$.
+(d) $M(-1, 4)$ is the midpoint of $\overline{JK}$, and $J$ is $(3, 9)$. Find $K$.
+(e) On a number line, the midpoint of $\overline{AB}$ is at $6$ and $A$ is at $15$. Find the coordinate of $B$.
+(f) $E$ is the midpoint of $\overline{DF}$, with $DE = 3x + 5$ and $EF = 7x - 11$. Find $x$, $DE$ and $DF$.
+(g) Line $m$ bisects $\overline{GH}$ at $N$. If $GH = 6y + 2$ and $GN = 2y + 7$, find $y$, $GN$ and $GH$.
+(h) On a map grid measured in kilometers, two towns are at $(-4, 10)$ and $(12, 2)$. A relay tower is built halfway between them. Where is the tower? A second tower goes halfway between the first town and the relay tower. Where is it?
+
+Answer Key
+
+4. (a) $\dfrac{-9 + 4}{2} = \dfrac{-5}{2} = -2.5$. Check: $|{-9} - (-2.5)| = 6.5 = |4 - (-2.5)|$ ✓
+  (b) $\left( \dfrac{2 + 8}{2}, \dfrac{7 + (-3)}{2} \right) = (5, 2)$
+  (c) $\left( \dfrac{-6 + 3}{2}, \dfrac{-1 + 4}{2} \right) = \left( -\dfrac{3}{2}, \dfrac{3}{2} \right) = (-1.5, 1.5)$
+  (d) $K = (2(-1) - 3, \; 2(4) - 9) = (-5, -1)$. Check: $\left( \dfrac{3 + (-5)}{2}, \dfrac{9 + (-1)}{2} \right) = (-1, 4)$ ✓
+  (e) $b = 2(6) - 15 = -3$. Check: $\dfrac{15 + (-3)}{2} = 6$ ✓
+  (f) $DE = EF$: $3x + 5 = 7x - 11$, so $16 = 4x$ and $x = 4$. $DE = 3(4) + 5 = 17$ and $DF = 2(17) = 34$. Check: $EF = 7(4) - 11 = 17$ ✓
+  (g) $N$ is the midpoint, so $GH = 2 \cdot GN$: $6y + 2 = 2(2y + 7) = 4y + 14$, so $2y = 12$ and $y = 6$. $GN = 2(6) + 7 = 19$ and $GH = 6(6) + 2 = 38$. Check: $38 = 2 \cdot 19$ ✓
+  (h) Relay tower: $\left( \dfrac{-4 + 12}{2}, \dfrac{10 + 2}{2} \right) = (4, 6)$. Second tower, halfway between $(-4, 10)$ and $(4, 6)$: $\left( \dfrac{-4 + 4}{2}, \dfrac{10 + 6}{2} \right) = (0, 8)$. **Answer:** $(4, 6)$ and $(0, 8)$.

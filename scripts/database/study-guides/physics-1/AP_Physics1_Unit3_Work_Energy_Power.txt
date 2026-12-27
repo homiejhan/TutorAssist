@@ -1,0 +1,364 @@
+AP Physics 1 — Unit 3: Work, Energy, and Power
+A complete topic-by-topic study guide · kinetic energy · work · potential energy · conservation of energy · power · Unit 3 of 8 · 18–23% of the exam · worked examples, try-it-yourself problems, and an answer key
+[settings density: normal, spacing: none, part-spacing: none, nameline: off, keep: off]
+[meta course: AP Physics 1, ced unit: 3, map unit: 4, topics: 3.1; 3.2; 3.3; 3.4; 3.5, lessons: P1.3.1–P1.3.7, version: 1]
+
+Section 1. **3.1 Translational Kinetic Energy**
+
+[box: Core idea]
+An object that moves from place to place has **translational kinetic energy** $K$: the energy of its motion. A moving bowling ball can knock pins over; a resting one cannot, and a faster or heavier ball can do more. Three facts carry most of the topic:
+(1) $K$ is a **scalar** (a size with no direction) and is never negative, because the speed is squared. A cart moving left at $3$ m/s has the same $K$ as one moving right at $3$ m/s.
+(2) $K$ is proportional to the mass and to the **square** of the speed: twice the mass gives twice the $K$, but twice the speed gives four times the $K$.
+(3) The kinetic energy of a **system** (the group of objects you choose to study) is the sum of its objects' kinetic energies. Opposite motions never cancel.
+Speed is measured from a **reference frame** (a viewpoint, usually the ground), so $K$ depends on the frame: a passenger has $K = 0$ relative to her bus.
+[/box]
+
+[box gold: Key equations]
+$$K = \tfrac{1}{2}mv^2 \qquad v = \sqrt{\frac{2K}{m}} \qquad \frac{K_2}{K_1} = \frac{m_2}{m_1}\left(\frac{v_2}{v_1}\right)^2$$
+$K_{\text{sys}} = K_1 + K_2 + \dots$, each from that object's own speed. Unit: the **joule**, $1\ \text{J} = 1\ \text{kg}\cdot\text{m}^2/\text{s}^2$.
+[/box]
+
+The graph shows $K$ against speed for two carts. Each curve is a parabola, not a line: speeding the $2.0$ kg cart up from $1$ m/s to $2$ m/s adds $3$ J, but from $2$ m/s to $3$ m/s adds $5$ J. At every speed the $4.0$ kg cart has twice the $K$.
+
+[graph]
+x: 0 to 4
+y: 0 to 18
+size: 2.4in
+xlabel: v in m/s
+ylabel: K in J
+ystep: 4
+y = x^2 [label: $m = 2.0$ kg]
+y = 2x^2 [red, label: $m = 4.0$ kg]
+[/graph]
+
+[box red: Watch out]
+- Square the speed and only the speed: $\tfrac{1}{2}(2.0)(3.0)^2 = 9.0$ J, not $3.0$ J.
+- A negative kinetic energy is always an error; a negative velocity squared is positive.
+- Convert first: $60$ g $= 0.060$ kg and $90$ km/h $= 25$ m/s.
+[/box]
+
+**Worked Example.** Car 1 has mass $1500$ kg and speed $12$ m/s. Car 2 has mass $1000$ kg and speed $18$ m/s. (a) Which car has more kinetic energy, and by what factor? (b) How fast would car 1 have to go to match car 2's kinetic energy?
+- **Ratio:**
+  $$\frac{K_2}{K_1} = \frac{m_2}{m_1}\left(\frac{v_2}{v_1}\right)^2 = \frac{1000}{1500}\left(\frac{18}{12}\right)^2 = \frac{2}{3}(2.25) = 1.5$$
+- **(a) Answer:** the lighter car 2 has $1.5$ times the kinetic energy, because its speed advantage is squared.
+- **(b) Energy to match:** $K_2 = \tfrac{1}{2}(1000)(18)^2 = 162{,}000$ J, so car 1 needs
+  $$v = \sqrt{\frac{2K_2}{m_1}} = \sqrt{\frac{2(162{,}000)}{1500}} = \sqrt{216} = 14.7\ \text{m/s}$$
+- **Check:** $K_1 = \tfrac{1}{2}(1500)(12)^2 = 108{,}000$ J and $162{,}000/108{,}000 = 1.5$ ✓. Also $14.7/12 = 1.22 \approx \sqrt{1.5}$, as $K \propto v^2$ requires ✓
+
+**Try It Yourself.**
+(a) A $0.40$ kg soccer ball has $45$ J of kinetic energy. How fast is it moving?
+(b) A $900$ kg car moves at $20$ m/s. At what speed does a $2700$ kg truck have the same kinetic energy?
+
+Section 2. **3.2 Work**
+
+[box: Core idea]
+A force does **work** on an object when the object moves while the force acts on it. Work is energy moved into or out of the object, so it is a scalar measured in joules. Only the part of the force along the **displacement** $\vec d$ (the straight-line change in position) counts:
+- A force with a part along the motion does **positive work** (adds energy); one with a part against the motion, like kinetic friction, does **negative work** (takes energy out).
+- A force **perpendicular** to the motion does zero work: the normal force on a level floor, or the inward force on an object moving in a circle.
+- Holding a box still, or pushing on a wall that does not move, does no work on it: $d = 0$.
+- If the force changes with position, the work is the **area between the $F$–$x$ graph and the $x$-axis**; area below the axis counts as negative.
+The **work–energy theorem** adds up the work of every force on the object (the **net work**) and sets it equal to the change in kinetic energy. It never needs the time or the acceleration, so it is the fast route when a problem gives forces and distances.
+[/box]
+
+[box gold: Key equations]
+$$W = F_\parallel d = Fd\cos\theta \qquad \Delta K = \sum W_i = \sum F_{\parallel,i}\,d_i$$
+$\theta$ is the angle between the force and the displacement, placed tail to tail: $0^\circ \le \theta < 90^\circ$ gives $W > 0$, $\theta = 90^\circ$ gives $W = 0$, and $\theta > 90^\circ$ gives $W < 0$. Unit: $1\ \text{J} = 1\ \text{N}\cdot\text{m}$.
+[/box]
+
+[box red: Watch out]
+- $\Delta K$ is the **net** work, not one force's work: in the example below the pull does $260$ J but the box gains only $158$ J.
+- A pull with an upward part reduces the normal force, so $F_N \ne mg$ and the friction changes too.
+- On a ramp tilted at $\theta$, the angle between gravity and the motion is $90^\circ - \theta$, not $\theta$.
+[/box]
+
+**Worked Example.** A $10$ kg box starts at rest on a floor. A rope pulls it $5.0$ m with a $60$ N force at $30^\circ$ above the horizontal; the coefficient of kinetic friction is $0.30$. Find the work done by each force and the box's final speed.
+
+[diagram]
+size: medium
+ground from (-0.5, 0) to (5.5, 0)
+block A [width 1.4 height 0.8] at (1.2, 0) [label: box]
+force on A dir 30 length 2.4 label $F = 60$ N [components: $F\cos\theta$ | $F\sin\theta$, angle: $30^\circ$]
+vector (0.5, -0.55) to (4.5, -0.55) [label: $d = 5.0$ m]
+[/diagram]
+
+[diagram]
+fbd: on
+size: small
+ground
+block A on ground at x = 0 [label: box]
+force on A dir 30 length 2.0 label $F = 60$ N
+force on A down length 3.27 label $F_g = 98$ N
+force on A up length 2.27 label $F_N$
+force on A left length 0.68 label $f_k$
+[/diagram]
+
+- **Normal force:** vertically, $F_N + F\sin 30^\circ = mg$, so $F_N = 98 - 30 = 68$ N.
+- **Friction:** $f_k = \mu_k F_N = (0.30)(68) = 20.4$ N, opposite the motion.
+- **Work by each force:** $W_F = (60)(5.0)\cos 30^\circ = 259.8$ J; $W_f = (20.4)(5.0)\cos 180^\circ = -102$ J; $W_N = W_g = 0$ (both perpendicular to $\vec d$).
+- **Work–energy theorem:** $W_{\text{net}} = 259.8 - 102 = 157.8$ J $= \tfrac{1}{2}(10)v_f^2 - 0$, so
+  $$v_f = \sqrt{\frac{2(157.8)}{10}} = \sqrt{31.56} = 5.62\ \text{m/s}$$
+- **Check (Newton's second law):** $a = \dfrac{60\cos 30^\circ - 20.4}{10} = 3.156$ m/s², and $v_f^2 = 2(3.156)(5.0) = 31.56$ ✓
+
+**Try It Yourself.** A $2.0$ kg cart rolls along a level, frictionless track at $3.0$ m/s in the $+x$ direction when it passes $x = 0$. From there on, the only horizontal force on it is the force $F$ shown in the graph.
+
+[graph]
+x: 0 to 7.5
+y: -6 to 12
+size: 2.6in
+xlabel: x in m
+ylabel: F in N
+xstep: 1
+ystep: 2
+y = 5x for 0 <= x <= 2 [navy]
+y = 10 for 2 <= x <= 4 [navy]
+y = 10 - 5(x - 4) for 4 <= x <= 7 [navy]
+[/graph]
+
+(a) Find the work done by $F$ from $x = 0$ to $x = 7$ m.
+(b) Find the cart's speed at $x = 7$ m.
+
+Section 3. **3.3 Potential Energy**
+
+[box: Core idea]
+Lift a book and gravity does negative work on it, yet the energy is not gone: let go, and gravity gives it back as kinetic energy. **Potential energy** $U$ is energy stored in the **configuration** (the arrangement) of a system of objects that pull or push on each other with **conservative forces**: forces whose work depends only on the start and end positions, not on the path. Gravity and spring forces are conservative; friction is not.
+- Potential energy belongs to the **system** (the book–Earth system), never to one object. For a system of three or more objects, add the potential energy of every interacting pair.
+- When a conservative force inside the system does work $W_c$, the potential energy changes by $\Delta U = -W_c$.
+- You choose the **zero level**, the configuration where $U = 0$. Different zeros give different values of $U$ but the same $\Delta U$, and only changes affect the motion.
+[/box]
+
+[box gold: Key equations]
+$$\Delta U_g = mg\,\Delta y \qquad U_s = \tfrac{1}{2}k(\Delta x)^2 \qquad U_G = -\frac{Gm_1m_2}{r}$$
+- $mg\,\Delta y$ holds near Earth's surface ($g$ constant); with the zero at $y = 0$, $U_g = mgy$.
+- $\Delta x$ is the stretch or compression from the spring's natural length; $U_s \ge 0$ either way.
+- $r$ is the distance between centers; $U_G$ is zero at infinite separation, so it is always negative. $G = 6.67 \times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$.
+[/box]
+
+The spring's $U_s$ is a parabola in $\Delta x$, the same for a stretch as for a compression. The general gravitational $U_G$ rises toward zero as the objects move apart, so moving apart increases the potential energy.
+
+[graph]
+x: -2 to 2
+y: 0 to 4.5
+size: small
+numbers: off
+grid: off
+xlabel: $\Delta x$
+ylabel: $U_s$
+title: Spring
+y = x^2 [label: $U_s$]
+[/graph]
+
+[graph]
+x: 0 to 8
+y: -5 to 1
+size: small
+numbers: off
+grid: off
+xlabel: $r$
+ylabel: $U_G$
+title: Gravity at any distance
+y = -4/x [red, label: $U_G$]
+[/graph]
+
+[box red: Watch out]
+- AP answers must name the system: "the book–Earth system has $U_g$", not "the book has $U_g$".
+- $\Delta x$ is measured from the natural length: a $0.20$ m spring stretched to $0.26$ m has $\Delta x = 0.06$ m.
+- A negative $U$ is not an error. Keep one zero level for the whole problem.
+[/box]
+
+**Worked Example.** A $2.0$ kg book sits on a shelf $1.8$ m above the floor; a desk top is $0.80$ m above the floor. Find $U_g$ of the book–Earth system with the zero level (i) at the floor and (ii) at the desk top. Then find $\Delta U_g$ when the book falls to the floor.
+
+[diagram]
+size: small
+ground from (-0.5, 0) to (4.5, 0)
+segment (2.0, 1.8) to (4.2, 1.8) [thick]
+block A [width 0.9 height 0.35] at (3.1, 1.8) [label: book]
+segment (-0.3, 0.8) to (4.4, 0.8) [dashed, gray]
+text (0.7, 2.1) shelf, $1.8$ m
+text (0.7, 1.1) desk top, $0.80$ m
+text (0.7, 0.3) floor
+[/diagram]
+
+- **Zero at the floor:** $y = 1.8$ m, so $U_g = (2.0)(9.8)(1.8) = 35.3$ J.
+- **Zero at the desk top:** $y = 1.8 - 0.80 = 1.0$ m, so $U_g = (2.0)(9.8)(1.0) = 19.6$ J.
+- **Change as it falls:** $\Delta U_g = mg\,\Delta y = (2.0)(9.8)(-1.8) = -35.3$ J with either zero.
+- **Check:** with the desk zero, the floor is at $y = -0.80$ m, where $U_g = -15.7$ J, and $-15.7 - 19.6 = -35.3$ J ✓. Also $\Delta U = -W_c$: gravity does $+35.3$ J on the falling book ✓
+
+**Try It Yourself.** Use $G = 6.67 \times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$, $M_E = 5.97 \times 10^{24}$ kg and $R_E = 6.37 \times 10^6$ m.
+(a) A spring with $k = 320$ N/m has a natural length of $0.25$ m. It is stretched to a length of $0.40$ m. Find its elastic potential energy.
+(b) A $2000$ kg satellite moves from $r = 3R_E$ to $r = 2R_E$, measured from Earth's center. Find the change in the satellite–Earth system's gravitational potential energy. Does it increase or decrease?
+
+Section 4. **3.4 Conservation of Energy**
+
+[box: Core idea]
+Energy is never created or destroyed; it only moves between objects or changes form. The bookkeeping depends on the system you choose:
+- A **closed system** exchanges no energy with its surroundings, so its total energy stays the same. An **open system** has energy moved in or out by the work of an **external force** (a force from something outside the system), $W_{\text{ext}}$.
+- The **mechanical energy** $K + U$ stays constant when only conservative forces inside the system (gravity, springs) do work. Then the shape of the path does not matter, only the heights, and the mass often cancels.
+- **Kinetic friction** between surfaces in the system turns mechanical energy into **thermal (internal) energy**, the random jiggling of particles: $\Delta E_{\text{th}} = f_k d$, with $d$ the distance slid along the surface.
+- An **energy bar chart** draws each kind of energy in a state as a bar, so the energy before plus any work in must equal the energy after.
+Count each interaction once: with the Earth in the system use $U_g$; with the Earth outside use the work of gravity, $W_g$, never both.
+[/box]
+
+[box gold: Key equations]
+$$K_i + U_i + W_{\text{ext}} = K_f + U_f + \Delta E_{\text{th}} \qquad \Delta E_{\text{th}} = f_k d$$
+- Closed, no friction: $K_i + U_i = K_f + U_f$. From rest through a drop $h$: $v = \sqrt{2gh}$, whatever the mass.
+- Pendulum: the bob drops $h = L(1 - \cos\theta)$ from angle $\theta$ to the bottom.
+[/box]
+
+[box red: Watch out]
+- Friction uses the path length: a block sliding $4.0$ m down a ramp that drops $2.0$ m dissipates $f_k(4.0\ \text{m})$.
+- On a ramp $F_N = mg\cos\theta$, so $f_k = \mu_k mg\cos\theta$, not $\mu_k mg$.
+- Energy gives the speed, not the direction. Add energies, not speeds: $v_f = \sqrt{v_i^2 + 2gh}$.
+[/box]
+
+**Worked Example.** A $2.0$ kg block starts from rest and slides $4.0$ m down a ramp inclined at $30^\circ$; $\mu_k = 0.20$. Find its speed at the bottom, and draw energy bar charts for the block–Earth–ramp system.
+
+[diagram]
+size: 2.4in
+incline angle 30 base 4
+block A on incline at 0.55 [label: $m$]
+force on A down length 1.4 label $mg$
+force on A normal to incline length 1.2 label $F_N$ [from surface]
+force on A along incline up length 0.6 label $f_k$ [from surface, red]
+[/diagram]
+
+[diagram]
+fbd: on
+size: small
+incline angle 30 base 4
+block A on incline at 0.55 [label: block]
+force on A down length 1.96 label $mg$
+force on A normal to incline length 1.70 label $F_N$
+force on A along incline up length 0.34 label $f_k$
+axes on A along incline length 1.4
+[/diagram]
+
+- **Height lost:** $h = d\sin 30^\circ = (4.0)(0.50) = 2.0$ m, so $U_g$ falls by $mgh = (2.0)(9.8)(2.0) = 39.2$ J (zero level at the bottom).
+- **Friction:** $F_N = mg\cos 30^\circ = 16.97$ N, so $f_k = (0.20)(16.97) = 3.39$ N and $\Delta E_{\text{th}} = (3.39)(4.0) = 13.6$ J.
+- **Energy equation** (closed system, $W_{\text{ext}} = 0$): $0 + 39.2 = K_f + 0 + 13.6$, so $K_f = 25.6$ J.
+- **Solve:** $v = \sqrt{2K_f/m} = \sqrt{25.6} = 5.06$ m/s
+
+[graph]
+x: 0 to 11
+y: 0 to 45
+size: 2.6in
+numbers: off
+grid: off
+xlabel: none
+ylabel: J
+x = 4 [gray, dashed]
+polygon (0.5, 0) (1.5, 0) (1.5, 0.3) (0.5, 0.3) [red]
+polygon (2, 0) (3, 0) (3, 39.2) (2, 39.2) [blue]
+polygon (5, 0) (6, 0) (6, 25.6) (5, 25.6) [red]
+polygon (7, 0) (8, 0) (8, 0.3) (7, 0.3) [blue]
+polygon (9, 0) (10, 0) (10, 13.6) (9, 13.6) [orange]
+text (2.5, 42) $39.2$
+text (5.5, 28.5) $25.6$
+text (9.5, 16.5) $13.6$
+text (1, -3.5) $K_i$
+text (2.5, -3.5) $U_{g,i}$
+text (5.5, -3.5) $K_f$
+text (7.5, -3.5) $U_{g,f}$
+text (9.5, -3.5) $\Delta E_{th}$
+[/graph]
+
+- **Check (Newton's second law):** $a = g(\sin 30^\circ - 0.20\cos 30^\circ) = 3.20$ m/s², and $v = \sqrt{2(3.20)(4.0)} = 5.06$ m/s ✓. The bar chart balances: $39.2 = 25.6 + 13.6$ J ✓
+
+**Try It Yourself.** A $0.50$ kg block is pushed against a spring ($k = 200$ N/m), compressing it $0.20$ m, and released on a level floor. The floor under the spring and the ramp are frictionless.
+
+[diagram]
+size: medium
+wall at x = 0
+ground from (0, 0) to (5.2, 0)
+block A [width 0.7 height 0.5] on ground at x = 1.35 [label: $m$]
+spring A to wall [compressed, label: $k$]
+segment (2.3, 0) to (3.9, 0) [red, thick]
+text (3.1, -0.35) rough patch
+incline angle 30 base 2.4 at (5.2, 0) [label: $\theta$]
+[/diagram]
+
+(a) If the whole floor is frictionless, how high up the ramp (vertically) does the block rise?
+(b) Now the block crosses a $0.80$ m rough patch with $\mu_k = 0.25$ after it leaves the spring and before it reaches the ramp. How high does it rise now?
+(c) For (b), describe the energy bar charts of the block–spring–Earth–floor system at the release point and at the highest point.
+
+Section 5. **3.5 Power**
+
+[box: Core idea]
+Two students of the same mass climb the same stairs: they do the same work against gravity, but the one who runs does it in less time. **Power** $P$ is the rate at which energy is transferred: the work done, or the energy changed, per second. Its unit is the **watt**, $1\ \text{W} = 1\ \text{J/s}$.
+- **Average power** divides an energy by the time it took. **Instantaneous power** is the power at one moment: a force acting on an object moving at speed $v$ does work $F_\parallel v$ each second.
+- The **efficiency** $\eta$ of a machine is the fraction of the energy put in that comes out as useful work; the rest usually becomes thermal energy.
+- A kilowatt-hour is a unit of **energy**: $1\ \text{kWh} = 3.6 \times 10^6$ J.
+[/box]
+
+[box gold: Key equations]
+$$P_{\text{avg}} = \frac{W}{\Delta t} = \frac{\Delta E}{\Delta t} \qquad P_{\text{inst}} = F_\parallel v = Fv\cos\theta \qquad \eta = \frac{P_{\text{out}}}{P_{\text{in}}}$$
+$\theta$ is the angle between the force and the velocity. Units: $\text{J/s} = \text{N}\cdot\text{m/s} = \text{W}$.
+[/box]
+
+[box red: Watch out]
+- Power is a rate, not an amount: the same energy in half the time is twice the power.
+- Convert times to seconds before dividing: $3.0$ min $= 180$ s.
+- An efficiency above $100\%$ means input and output were swapped.
+[/box]
+
+**Worked Example.** An electric motor draws $1500$ W of electrical power and lifts a $120$ kg load at a constant $0.90$ m/s. Find the motor's useful power output, its efficiency, and the rate at which it produces thermal energy.
+
+[diagram]
+fbd: on
+size: 1.5in
+ground
+block A on ground at x = 0 [label: load]
+force on A up length 1.0 label $T$
+force on A down length 1.0 label $mg = 1176$ N
+[/diagram]
+
+- **Force:** the load moves at constant velocity, so the net force is zero and the cable's pull is $T = mg = (120)(9.8) = 1176$ N.
+- **Useful power:** $T$ points along the velocity ($\theta = 0^\circ$): $P_{\text{out}} = Tv = (1176)(0.90) = 1058$ W.
+- **Efficiency:** $\eta = \dfrac{1058}{1500} = 0.706 = 70.6\%$
+- **Thermal energy:** $1500 - 1058 = 442$ W becomes thermal energy in the motor.
+- **Check:** lifting the load $12$ m takes $12/0.90 = 13.3$ s; $\Delta U_g = (120)(9.8)(12) = 14{,}100$ J while the motor draws $(1500)(13.3) = 20{,}000$ J, and $14{,}100/20{,}000 = 70.6\%$ ✓
+
+**Try It Yourself.** Use $g = 9.8$ m/s² and ignore friction.
+(a) A motor lifts a $600$ kg elevator car at a constant $2.5$ m/s. Find the motor's power output.
+(b) A cyclist and bike ($70$ kg in all) speed up from $4.0$ m/s to $10$ m/s in $12$ s on level ground. Find the average power the cyclist supplies.
+
+Section 6. **Unit summary**
+
+| Quantity | Symbol | Equation | Units |
+|:--|:--:|:--|:--:|
+| Translational kinetic energy | $K$ | $K = \tfrac{1}{2}mv^2$ | J |
+| Work by a constant force | $W$ | $W = F_\parallel d = Fd\cos\theta$ | J |
+| Work–energy theorem | $\Delta K$ | $\Delta K = \sum W_i = \sum F_{\parallel,i}d_i$ | J |
+| Gravitational potential energy (near Earth) | $\Delta U_g$ | $\Delta U_g = mg\,\Delta y$ | J |
+| Gravitational potential energy (any $r$) | $U_G$ | $U_G = -\dfrac{Gm_1m_2}{r}$ | J |
+| Elastic (spring) potential energy | $U_s$ | $U_s = \tfrac{1}{2}k(\Delta x)^2$ | J |
+| Energy of a system | $E$ | $K_i + U_i + W_{\text{ext}} = K_f + U_f + \Delta E_{\text{th}}$ | J |
+| Thermal energy from friction | $\Delta E_{\text{th}}$ | $\Delta E_{\text{th}} = f_k d$ | J |
+| Average power | $P_{\text{avg}}$ | $P_{\text{avg}} = \dfrac{W}{\Delta t} = \dfrac{\Delta E}{\Delta t}$ | W |
+| Instantaneous power | $P_{\text{inst}}$ | $P_{\text{inst}} = F_\parallel v = Fv\cos\theta$ | W |
+
+[box: Exam tips]
+- **Name the system first** and say whether it is open or closed; the same problem uses $U_g$ with the Earth inside and $W_g$ with it outside.
+- **Energy bar charts** are a common free-response task: draw a bar for every energy that is nonzero, keep the scale the same in both states, and show any $W_{\text{ext}}$ or $\Delta E_{\text{th}}$.
+- **Derive before you substitute.** Many answers are symbolic ($v = \sqrt{2gh}$, $d = v^2/2\mu_k g$); then explain what happens when one quantity doubles.
+- **Pick energy over kinematics** when a problem gives heights, forces and distances but no time; it handles curved paths that kinematics cannot.
+- **Justify with physics, not formulas alone:** state the principle (energy conservation, the work–energy theorem), the evidence (the numbers), and the reasoning that connects them.
+[/box]
+
+Answer Key
+
+1. (a) $v = \sqrt{\dfrac{2K}{m}} = \sqrt{\dfrac{2(45)}{0.40}} = \sqrt{225} = 15$ m/s. Check: $\tfrac{1}{2}(0.40)(15)^2 = 45$ J ✓
+  (b) The car's energy: $K = \tfrac{1}{2}(900)(20)^2 = 180{,}000$ J. The truck needs $v = \sqrt{\dfrac{2(180{,}000)}{2700}} = \sqrt{133.3} = 11.5$ m/s.
+  Check with the ratio: equal $K$ means $v_t/v_c = \sqrt{m_c/m_t} = \sqrt{1/3} = 0.577$, and $0.577 \times 20 = 11.5$ m/s ✓
+2. (a) Work is the area under the $F$–$x$ graph. Triangle $0$–$2$ m: $\tfrac{1}{2}(2)(10) = 10$ J. Rectangle $2$–$4$ m: $(2)(10) = 20$ J. The sloped line $F = 10 - 5(x - 4)$ crosses zero at $x = 6$ m: triangle $4$–$6$ m above the axis, $\tfrac{1}{2}(2)(10) = 10$ J; triangle $6$–$7$ m below the axis ($F = -5$ N at $x = 7$), $-\tfrac{1}{2}(1)(5) = -2.5$ J.
+  $$W = 10 + 20 + 10 - 2.5 = 37.5\ \text{J}$$
+  (b) $F$ is the only force doing work, so $W_{\text{net}} = 37.5$ J. $K_i = \tfrac{1}{2}(2.0)(3.0)^2 = 9.0$ J, so $K_f = 9.0 + 37.5 = 46.5$ J and
+  $$v_f = \sqrt{\frac{2(46.5)}{2.0}} = \sqrt{46.5} = 6.82\ \text{m/s}$$
+3. (a) $\Delta x = 0.40 - 0.25 = 0.15$ m, so $U_s = \tfrac{1}{2}(320)(0.15)^2 = 3.6$ J.
+  (b) $\Delta U_G = U_f - U_i = -\dfrac{GM_Em}{2R_E} + \dfrac{GM_Em}{3R_E} = -\dfrac{GM_Em}{6R_E}$
+  $$\Delta U_G = -\frac{(6.67 \times 10^{-11})(5.97 \times 10^{24})(2000)}{6(6.37 \times 10^6)} = -2.08 \times 10^{10}\ \text{J}$$
+  **Answer:** it decreases by $2.08 \times 10^{10}$ J; moving closer makes $U_G$ more negative.
+4. (a) Spring energy: $U_s = \tfrac{1}{2}(200)(0.20)^2 = 4.0$ J. With no friction it all becomes $U_g$ at the top (zero level at the floor): $4.0 = (0.50)(9.8)h$, so $h = 0.816$ m. The ramp's angle does not matter, only the height.
+  (b) Thermal energy on the patch: $\Delta E_{\text{th}} = \mu_k mg\,d = (0.25)(0.50)(9.8)(0.80) = 0.98$ J. Then $4.0 = (0.50)(9.8)h + 0.98$, so $h = \dfrac{3.02}{4.9} = 0.616$ m.
+  (c) At release: only $U_s$ is nonzero ($4.0$ J); $K = 0$, $U_g = 0$ and no thermal energy yet. At the highest point: $K = 0$ and $U_s = 0$; $U_g = 3.02$ J and $\Delta E_{\text{th}} = 0.98$ J, which together equal the starting $4.0$ J. No external work is done, so no energy crosses the system boundary.
+5. (a) At constant speed the motor's force is $mg = (600)(9.8) = 5880$ N, so $P = Fv = (5880)(2.5) = 14{,}700$ W $= 14.7$ kW.
+  (b) $\Delta K = \tfrac{1}{2}(70)(10^2 - 4.0^2) = \tfrac{1}{2}(70)(84) = 2940$ J, so $P_{\text{avg}} = \dfrac{2940}{12} = 245$ W.

@@ -1,0 +1,103 @@
+CA.4.5 — Local Linearity and Linearization
+Calculus AB · Unit 4: Contextual Applications of Differentiation · Demana-Calc §5.5 · Stewart-ET §3.10
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.4.5, map: calculus-ab, unit: 4, title: Local Linearity and Linearization, sources: Demana-Calc §5.5 (pp. 237–239); Stewart-ET §3.10 (pp. 254–255), standards: AP Calculus AB CED 4.6 Approximating Values of a Function Using Local Linearity and Linearization, prereqs: CA.2.2; CA.3.7, next: CA.4.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A differentiable curve is **locally linear**: zoom in far enough at a point and the graph looks like its tangent line there.
+The **linearization** of $f$ at $a$ is the tangent-line function $L(x) = f(a) + f'(a)(x - a)$. Using $f(x) \approx L(x)$ is the **standard linear approximation** (Stewart: the *tangent line approximation*), and $x = a$ is its **center**.
+An estimate is an **overestimate** if it is larger than the true value and an **underestimate** if it is smaller.
+A graph is **concave up** where $f'' > 0$ (its slopes increase, so it bends upward like a cup) and **concave down** where $f'' < 0$ (it bends downward like a cap). Concavity is studied fully in CA.5.6.
+[/box]
+
+[box: Key idea]
+Near the point of tangency the tangent line and the curve almost coincide, so the easy line can stand in for the hard function. Demana's definition:
+*If $f$ is differentiable at $x = a$, then the equation of the tangent line,*
+  $$L(x) = f(a) + f'(a)(x - a),$$
+*defines the linearization of $f$ at $a$.*
+To estimate $f(x)$ for an $x$ near a convenient number $a$:
+(1) Choose the center $a$ close to $x$, where $f(a)$ and $f'(a)$ are easy (a perfect square, $\ln 1$, $\sin\frac{\pi}{6}$, or a value you are given).
+(2) Compute $f(a)$ and $f'(a)$, and write $L(x)$.
+(3) Evaluate $L$ at the $x$ you want: $f(x) \approx L(x)$.
+(4) Decide over or under from the concavity between $a$ and $x$: if $f'' > 0$ the curve bends up, away from the tangent line, so the line lies *below* the curve and $L$ **underestimates**; if $f'' < 0$ the line lies *above* the curve and $L$ **overestimates**.
+The farther $x$ is from the center, the less accurate the estimate (Demana: "As we move away from zero (the center of the approximation), we lose accuracy").
+[/box]
+
+[box gold: Concave up → under; concave down → over]
+The tangent line sits on the outside of the bend. A cup ($f'' > 0$) holds its tangent lines underneath it; a cap ($f'' < 0$) has them on top.
+[/box]
+
+[box gray: Connections]
+Builds on CA.2.2 The Derivative at a Point (the tangent line) and CA.3.7 Higher-Order Derivatives (the sign of $f''$).
+Leads to CA.4.6 L'Hôpital's Rule (which rests on the same idea that $f(x) \approx f'(a)(x - a)$ near a zero), CA.5.6 Concavity and Points of Inflection, and (in BC) Taylor polynomials, of which $L(x)$ is the first-degree case.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (estimating a root).** Use a linearization to estimate $\sqrt{65}$, and find the error.
+- **Center:** $65$ is near the perfect square $64$, so let $f(x) = \sqrt{x}$ and $a = 64$.
+- **Values:** $f(64) = 8$; $f'(x) = \dfrac{1}{2\sqrt{x}}$, so $f'(64) = \dfrac{1}{16}$.
+- **Linearization:** $L(x) = 8 + \tfrac{1}{16}(x - 64)$, so $\sqrt{65} \approx L(65) = 8 + \tfrac{1}{16} = 8.0625$.
+- **Check:** a calculator gives $\sqrt{65} \approx 8.0622577$, so the error is about $0.00024$; the estimate is a little high, as expected, since $f''(x) = -\tfrac{1}{4}x^{-3/2} < 0$ ✓
+
+**Example B (over or under, from $f''$).** Linearize $f(x) = \ln x$ at $a = 1$, estimate $\ln 1.2$, and decide whether the estimate is too big or too small.
+- **Values:** $f(1) = 0$ and $f'(x) = \tfrac{1}{x}$, so $f'(1) = 1$ and $L(x) = 0 + 1(x - 1) = x - 1$.
+- **Estimate:** $\ln 1.2 \approx L(1.2) = 0.2$
+- **Concavity:** $f''(x) = -\dfrac{1}{x^2} < 0$ for all $x > 0$: the graph is concave down, so the tangent line lies above it and $0.2$ is an **overestimate**.
+- **Check:** $\ln 1.2 \approx 0.1823 < 0.2$ ✓ The graph shows $y = \ln x$ (navy) under its tangent line $y = x - 1$ (red).
+
+[graph]
+x: 0.2 to 3
+y: -1.5 to 2
+size: small
+y = ln(x) [navy, label: $\ln x$]
+y = x - 1 [red, label: $L$]
+point (1, 0)
+[/graph]
+
+**Example C (from given values only).** A function $f$ has $f(3) = 5$, $f'(3) = -2$ and $f''(x) = x^2 + 1$. Estimate $f(2.9)$, and say whether the estimate is an over- or underestimate.
+- **Linearization at $3$:** $L(x) = 5 - 2(x - 3)$
+- **Estimate:** $f(2.9) \approx L(2.9) = 5 - 2(-0.1) = 5.2$
+- **Concavity:** $f''(x) = x^2 + 1 > 0$ everywhere, so the curve is concave up, the tangent line lies below it, and $5.2$ is an **underestimate**.
+- **Check:** going left from $x = 3$ on a decreasing function, $f$ should increase: $5.2 > 5$ ✓
+
+**Example D (in context).** A pie is taken out of the oven. At $t = 10$ minutes its temperature is $T(10) = 160$ °F and it is cooling at $T'(10) = -4$ °F per minute. The cooling slows down over time, so $T''(t) > 0$. Estimate $T(12)$.
+- **Linearization:** $T(t) \approx 160 - 4(t - 10)$
+- **Estimate:** $T(12) \approx 160 - 4(2) = 152$ °F
+- **Over or under:** $T'' > 0$ (concave up), so $152$ °F is an **underestimate**: the pie cools by less than 8 °F because its cooling rate is shrinking.
+- **Check (units):** °F $+$ (°F per minute)(minutes) $=$ °F ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the slope at the wrong point.** $L(x) = f(a) + f'(a)(x - a)$ uses $f'$ at the *center* $a$, not at the $x$ being estimated.
+- **Forgetting the $(x - a)$.** $L(65) = 8 + \tfrac{1}{16}(65 - 64)$, not $8 + \tfrac{1}{16} \cdot 65$.
+- **Reversing over and under.** Concave up ($f'' > 0$) gives an *under*estimate; concave down gives an *over*estimate. Picture the cup or the cap.
+- **Judging from the sign of $f'$.** Whether $f$ is increasing says nothing about over or under; only the concavity ($f''$) does.
+- **A far-away center.** Estimating $\sqrt{80}$ from the center $64$ is poor; choose the nearest convenient value ($81$).
+[/box]
+
+Section 4. **Practice**
+
+Use a linearization in each part. When asked, decide over or under and justify with $f''$.
+(a) Find the linearization of $f(x) = x^3 - 2x + 1$ at $a = 2$.
+(b) Estimate $\sqrt{99}$. Is your estimate too large or too small?
+(c) Estimate $\sqrt[3]{26}$. Over- or underestimate?
+(d) Estimate $e^{-0.2}$ using the linearization of $e^x$ at $0$. Over- or underestimate?
+(e) Estimate $\sin(0.5)$ using the linearization of $\sin x$ at $a = \tfrac{\pi}{6}$. Over- or underestimate?
+(f) A function $g$ has $g(4) = 7$, $g'(4) = 1.5$ and $g''(x) < 0$ for all $x$. Estimate $g(4.4)$ and say whether it is an over- or underestimate.
+(g) A circle's radius is $10$ cm. Use the linearization of $A(r) = \pi r^2$ at $r = 10$ to estimate the area when $r = 10.2$ cm, and compare it with the exact area.
+(h) For $f(x) = x^4 - 4x$, the tangent line at $x = 1$ is horizontal. Estimate $f(1.1)$ with the linearization at $1$, and explain why the estimate is too small.
+
+Answer Key
+
+4. (a) $f(2) = 8 - 4 + 1 = 5$; $f'(x) = 3x^2 - 2$, $f'(2) = 10$. $L(x) = 5 + 10(x - 2)$. **Answer:** $L(x) = 10x - 15$
+  (b) $f(x) = \sqrt{x}$, $a = 100$: $f(100) = 10$, $f'(100) = \tfrac{1}{20}$, so $\sqrt{99} \approx 10 + \tfrac{1}{20}(-1) = 9.95$. $f''(x) = -\tfrac{1}{4}x^{-3/2} < 0$. **Answer:** $9.95$, too large (overestimate; actual $\approx 9.94987$)
+  (c) $f(x) = x^{1/3}$, $a = 27$: $f(27) = 3$, $f'(x) = \tfrac{1}{3}x^{-2/3}$, $f'(27) = \tfrac{1}{27}$. $\sqrt[3]{26} \approx 3 - \tfrac{1}{27} \approx 2.963$. $f''(x) = -\tfrac{2}{9}x^{-5/3} < 0$ for $x > 0$. **Answer:** $\approx 2.963$, an overestimate (actual $\approx 2.9625$)
+  (d) $L(x) = 1 + x$, so $e^{-0.2} \approx 0.8$. $f''(x) = e^x > 0$. **Answer:** $0.8$, an underestimate (actual $\approx 0.8187$)
+  (e) $f(\tfrac{\pi}{6}) = \tfrac{1}{2}$, $f'(\tfrac{\pi}{6}) = \cos\tfrac{\pi}{6} = \tfrac{\sqrt{3}}{2}$. $L(0.5) = \tfrac{1}{2} + \tfrac{\sqrt{3}}{2}\left(0.5 - \tfrac{\pi}{6}\right) \approx 0.5 + 0.8660(-0.02360) \approx 0.47956$. $f''(x) = -\sin x < 0$ near $\tfrac{\pi}{6}$. **Answer:** $\approx 0.4796$, an overestimate (actual $\approx 0.4794$)
+  (f) $L(x) = 7 + 1.5(x - 4)$, so $g(4.4) \approx 7 + 1.5(0.4) = 7.6$. **Answer:** $7.6$, an overestimate because $g'' < 0$ (concave down)
+  (g) $A(10) = 100\pi$, $A'(r) = 2\pi r$, $A'(10) = 20\pi$. $A(10.2) \approx 100\pi + 20\pi(0.2) = 104\pi \approx 326.7$ cm². Exact: $\pi(10.2)^2 = 104.04\pi \approx 326.9$ cm². **Answer:** $104\pi \approx 326.7$ cm², an underestimate by $0.04\pi \approx 0.13$ cm² ($A'' = 2\pi > 0$)
+  (h) $f(1) = -3$; $f'(x) = 4x^3 - 4$, $f'(1) = 0$, so $L(x) = -3$ and $f(1.1) \approx -3$. $f''(x) = 12x^2 > 0$: concave up, so the horizontal tangent lies below the curve. **Answer:** $-3$, too small (actual $f(1.1) = -2.9359$)

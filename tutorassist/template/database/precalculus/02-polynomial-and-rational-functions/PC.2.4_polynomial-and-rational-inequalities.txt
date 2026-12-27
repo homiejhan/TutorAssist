@@ -1,0 +1,94 @@
+PC.2.4 — Polynomial and Rational Inequalities
+Precalculus · Unit 2: Polynomial and Rational Functions · Larson-PWL §C.4 · Blitzer-PC §2.7 · Stewart-PC §3.7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.2.4, map: precalculus, unit: 2, title: Polynomial and Rational Inequalities, sources: Larson-PWL §C.4 (pp. 197–198); Blitzer-PC §2.7 (pp. 404–411); Stewart-PC §3.7 (pp. 318–319), standards: —, prereqs: A2.3.7; A2.7.4; A2.4.8, next: PC.2.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **polynomial inequality** can be written as $f(x) < 0$, $f(x) > 0$, $f(x) \le 0$ or $f(x) \ge 0$ with $f$ a polynomial; a **rational inequality** has the same form with $f$ a rational function (Blitzer). The **critical numbers** of the inequality are the real zeros of $f$ together with, for a rational $f$, the values where $f$ is undefined (Larson calls them **key numbers**, Blitzer **boundary points**). They cut the number line into open **test intervals** (Larson). A **test value** is one number chosen inside a test interval (Blitzer). A **sign chart** (Stewart: a *table or diagram of signs*) lists the sign of each factor, and of $f$, on each test interval. **Interval notation:** $(a, b)$ leaves out both ends, $[a, b]$ includes both, $\cup$ ("union") joins separate pieces.
+[/box]
+
+[box: Key idea]
+A polynomial can change sign only at its zeros (Stewart: by the Intermediate Value Theorem, its values do not change sign between successive zeros). A rational function can change sign only at the zeros of its numerator and of its denominator (Larson). So one test value tells you the sign on a whole test interval.
+(1) **Move every term to one side**, leaving $0$ on the other. For a rational inequality, combine into a **single fraction** over a common denominator. Never multiply both sides by an expression containing $x$ — you do not know whether it is positive or negative (Blitzer).
+(2) **Factor** the numerator (and denominator) completely.
+(3) **Find the critical numbers** and mark them on a number line.
+(4) **Test each interval**: substitute a test value, or read the signs of the factors (Stewart's table).
+(5) **Write the solution** in interval notation. For $\le$ or $\ge$ include the zeros of the numerator; **never** include a value that makes the denominator $0$.
+**Shortcut from multiplicity:** the sign changes at a zero of **odd** multiplicity and does **not** change at a zero of **even** multiplicity (A2.4.8: the graph crosses or touches there).
+[/box]
+
+[box gold: Equal-to means zeros in, undefined values out]
+With $\le$ or $\ge$, a zero of the numerator gets a bracket. A zero of the denominator always gets a parenthesis — the fraction does not exist there.
+[/box]
+
+[box gray: Connections]
+Builds on A2.3.7 Quadratic Inequalities, A2.4.8 Graphing Polynomial Functions (crossing and touching at zeros) and A2.7.4 Graphing Rational Functions (sign charts). Leads to PC.2.5 Equivalent Forms of Polynomial and Rational Expressions, and to PC.3.7 Exponential and Logarithmic Inequalities; in Calculus, sign charts of derivatives give increasing and decreasing intervals.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a cubic, with a sign table).** Solve $x^3 - 3x^2 \ge 4x - 12$.
+- **One side zero:** $x^3 - 3x^2 - 4x + 12 \ge 0$.
+- **Factor by grouping:** $x^2(x - 3) - 4(x - 3) = (x - 3)(x^2 - 4) = (x - 3)(x - 2)(x + 2)$.
+- **Critical numbers:** $-2$, $2$, $3$.
+- **Sign table:**
+
+| Interval | $(-\infty, -2)$ | $(-2, 2)$ | $(2, 3)$ | $(3, \infty)$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $x + 2$ | $-$ | $+$ | $+$ | $+$ |
+| $x - 2$ | $-$ | $-$ | $+$ | $+$ |
+| $x - 3$ | $-$ | $-$ | $-$ | $+$ |
+| product | $-$ | $+$ | $-$ | $+$ |
+
+- **Solution:** where the product is positive, plus the zeros (because of $\ge$): $[-2, 2] \cup [3, \infty)$.
+- **Check:** test values $f(-3) = -30$, $f(0) = 12$, $f(2.5) = -1.125$, $f(4) = 12$ have the signs in the last row $\checkmark$
+
+**Example B (a repeated factor).** Solve $(x - 1)^2(x + 4)(x - 5) < 0$.
+- **Critical numbers:** $-4$, $1$, $5$.
+- **Multiplicities:** $-4$ and $5$ are simple zeros (the sign changes there); $1$ has multiplicity $2$ (the sign does **not** change there, since $(x - 1)^2 \ge 0$).
+- **Test values:** $f(-5) = 360 > 0$, $f(0) = -20 < 0$, $f(2) = -18 < 0$, $f(6) = 250 > 0$.
+- **Solution:** negative on $(-4, 1)$ and $(1, 5)$; $x = 1$ gives $0$, which is not $< 0$, so it is left out: $(-4, 1) \cup (1, 5)$.
+- **Check:** the signs $+, -, -, +$ change only at the odd-multiplicity zeros $-4$ and $5$ $\checkmark$. (With $\le$ instead the answer would be the single interval $[-4, 5]$.)
+
+**Example C (a rational inequality — do not multiply).** Solve $\dfrac{2x - 1}{x + 2} \le 1$.
+- **One side zero, one fraction:**
+  $$\frac{2x - 1}{x + 2} - \frac{x + 2}{x + 2} \le 0 \quad\Longrightarrow\quad \frac{x - 3}{x + 2} \le 0$$
+- **Critical numbers:** $3$ (numerator) and $-2$ (denominator).
+- **Test values:** at $x = -3$: $\dfrac{-6}{-1} = 6 > 0$; at $x = 0$: $-\tfrac32 < 0$; at $x = 4$: $\tfrac16 > 0$.
+- **Solution:** negative on $(-2, 3)$; include $3$ (the fraction is $0$ there), exclude $-2$ (undefined): $(-2, 3]$.
+- **Check:** multiplying both sides by $x + 2$ would have given $x \le 3$, which wrongly includes $x = -3$, where $\dfrac{2(-3) - 1}{-3 + 2} = 7 > 1$ $\checkmark$ — this is why we never multiply by a variable expression.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Not moving everything to one side first.** $x^3 - 3x^2 \ge 4x - 12$ cannot be read off factors until the right side is $0$.
+- **Multiplying a rational inequality by the denominator.** Its sign is unknown, so the direction of the inequality is unknown. Subtract and combine instead.
+- **Including a zero of the denominator.** In Example C, $x = -2$ is excluded even though the inequality has $\le$.
+- **Assuming the signs alternate.** At a zero of even multiplicity the sign stays the same (Example B); test every interval or count multiplicities.
+- **Forgetting isolated points.** For $x^2(x - 3)^3 \ge 0$ the single number $x = 0$ is a solution, because the left side equals $0$ there.
+[/box]
+
+Section 4. **Practice**
+
+Solve each inequality. Write the answer in interval notation.
+(a) $(x + 3)(x - 1)(x - 4) > 0$
+(b) $x^3 \le 9x$
+(c) $x^4 - 5x^2 + 4 < 0$
+(d) $(x + 1)^2(x - 4)^3 \ge 0$
+(e) $\dfrac{x + 5}{x - 2} > 0$
+(f) $\dfrac{x + 1}{x - 3} \ge 2$
+(g) $\dfrac{x^2 - 9}{x^2 - 4x} \le 0$
+(h) After a dose, the concentration of a medicine in the blood is $C(t) = \dfrac{20t}{t^2 + 16}$ mg/L, $t$ hours later. The medicine works while $C(t) \ge 2$. For which times does it work, and for how long?
+
+Answer Key
+
+4. (a) Critical numbers $-3, 1, 4$, all simple. Test values: $x = -4$ gives $(-1)(-5)(-8) < 0$; $x = 0$ gives $(3)(-1)(-4) > 0$; $x = 2$ gives $(5)(1)(-2) < 0$; $x = 5$ gives $> 0$. **Answer:** $(-3, 1) \cup (4, \infty)$
+  (b) $x^3 - 9x \le 0$, so $x(x - 3)(x + 3) \le 0$. Signs on $(-\infty, -3), (-3, 0), (0, 3), (3, \infty)$: $-, +, -, +$. Include the zeros. **Answer:** $(-\infty, -3] \cup [0, 3]$
+  (c) $(x^2 - 1)(x^2 - 4) = (x + 2)(x + 1)(x - 1)(x - 2) < 0$. Signs on the five intervals from left to right: $+, -, +, -, +$. **Answer:** $(-2, -1) \cup (1, 2)$
+  (d) $(x + 1)^2 \ge 0$ always, so the sign is that of $(x - 4)^3$, i.e. of $x - 4$: negative for $x < 4$ (except $0$ at $x = -1$), $\ge 0$ for $x \ge 4$. **Answer:** $\{-1\} \cup [4, \infty)$
+  (e) Critical numbers $-5$ and $2$. Signs: $+$ on $(-\infty, -5)$, $-$ on $(-5, 2)$, $+$ on $(2, \infty)$. **Answer:** $(-\infty, -5) \cup (2, \infty)$
+  (f) $\dfrac{x + 1 - 2(x - 3)}{x - 3} = \dfrac{7 - x}{x - 3} \ge 0$. Critical numbers $3$ (excluded) and $7$ (included). Test values: $x = 0$ gives $\tfrac{7}{-3} < 0$; $x = 5$ gives $\tfrac22 > 0$; $x = 8$ gives $-\tfrac15 < 0$. **Answer:** $(3, 7]$
+  (g) $\dfrac{(x - 3)(x + 3)}{x(x - 4)} \le 0$. Critical numbers $-3, 0, 3, 4$. Test values $-4, -1, 1, 3.5, 5$ give signs $+, -, +, -, +$. Include $\pm 3$; exclude $0$ and $4$. **Answer:** $[-3, 0) \cup [3, 4)$
+  (h) $t^2 + 16 > 0$ for every $t$, so here multiplying by it is safe: $20t \ge 2t^2 + 32$, i.e. $t^2 - 10t + 16 \le 0$, $(t - 2)(t - 8) \le 0$, so $2 \le t \le 8$. Check: $C(2) = \dfrac{40}{20} = 2$, $C(8) = \dfrac{160}{80} = 2$, $C(4) = 2.5 \ge 2$ ✓. **Answer:** from $t = 2$ to $t = 8$ hours after the dose — for $6$ hours.

@@ -1,0 +1,89 @@
+A1.9.3 — Factoring $x^2 + bx + c$
+Algebra I · Unit 9: Factoring Polynomials · Holt-A1 §7-3 · Jacobs-EA Ch. 10 L. 4 · Blakely-ACA §4.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.9.3, map: algebra-1, unit: 9, title: Factoring x² + bx + c, sources: Holt-A1 §7-3 (pp. 472–475); Jacobs-EA Ch. 10 L. 4 (pp. 461–465); Blakely-ACA §4.3, standards: SAT S6 Equivalent expressions; TEKS A.10E; CCSS A-SSE.2, prereqs: A1.8.4; A1.9.1, next: A1.9.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **quadratic trinomial** is a three-term polynomial of degree 2. In the form $x^2 + bx + c$ the **leading coefficient** (the coefficient of $x^2$) is $1$, $b$ is the coefficient of the $x$-term, and $c$ is the **constant term**. To **factor** the trinomial is to write it as a product of two **binomials**, $(x + p)(x + q)$, that multiplies back to it. A trinomial that cannot be written this way with integers is **not factorable** (Holt's word; later lessons say **prime**). **Guess and check** means trying binomial pairs and multiplying until one works. A polynomial and its factored form are **equivalent expressions**: they have the same value for every value of the variable.
+[/box]
+
+[box: Key idea]
+Multiply $(x + 3)(x + 4)$ with FOIL and watch where the numbers go: $x^2 + 4x + 3x + 12 = x^2 + 7x + 12$. The constant $12$ is the *product* $3 \cdot 4$, and the middle coefficient $7$ is the *sum* $3 + 4$. Factoring runs this backward.
+(1) **To factor $x^2 + bx + c$, find two integers whose product is $c$ and whose sum is $b$.** List the factor pairs of $c$ in a table with their sums until one sum equals $b$.
+(2) **Write the binomials** $(x + p)(x + q)$ using those two numbers.
+(3) **Check** by multiplying with FOIL; the product must be the original trinomial.
+(4) If no pair of factors of $c$ adds to $b$, the trinomial is not factorable.
+$$x^2 + 9x + 18 = (x + 3)(x + 6) \quad\text{because } 3 \cdot 6 = 18 \text{ and } 3 + 6 = 9$$
+[/box]
+
+[box gold: Let the signs narrow the search]
+When $c$ is **positive**, its two factors have the **same sign** — the sign of $b$ (both positive if $b > 0$, both negative if $b < 0$). When $c$ is **negative**, the factors have **opposite signs**, and the one with the greater absolute value takes the sign of $b$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.8.4 Multiplying Binomials and Polynomials (FOIL, run in reverse) and A1.9.1 Factoring by GCF (take out any GCF before you look for the pair). Leads to A1.9.4 Factoring $ax^2 + bx + c$ (leading coefficient other than 1), A1.9.5 Factoring Special Products and A1.12.2 Solving Quadratic Equations by Factoring.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A ($c$ positive, $b$ positive).** Factor $x^2 + 11x + 28$. Check your answer.
+- **Set up:** $b = 11$, $c = 28$. Both factors will be positive. Look for factors of $28$ whose sum is $11$:
+
+| Factors of 28 | Sum | |
+|:---:|:---:|:---:|
+| $1$ and $28$ | $29$ | ✗ |
+| $2$ and $14$ | $16$ | ✗ |
+| $4$ and $7$ | $11$ | ✓ |
+
+- **Write the binomials:** $(x + 4)(x + 7)$
+- **Check:** $(x + 4)(x + 7) = x^2 + 7x + 4x + 28 = x^2 + 11x + 28$ ✓
+
+**Example B ($c$ positive, $b$ negative).** Factor $x^2 - 9x + 20$.
+- **Set up:** $b = -9$, $c = 20$. Since $c > 0$ and $b < 0$, both factors are negative. Factors of $20$ with sum $-9$: $-1, -20$ (sum $-21$); $-2, -10$ (sum $-12$); $-4, -5$ (sum $-9$) ✓.
+- **Write the binomials:** $(x - 4)(x - 5)$
+- **Check:** $(x - 4)(x - 5) = x^2 - 5x - 4x + 20 = x^2 - 9x + 20$ ✓
+
+**Example C ($c$ negative).** Factor $x^2 + 3x - 28$ and $x^2 - 2x - 35$.
+- **$x^2 + 3x - 28$:** $c < 0$, so the factors have opposite signs; $b = 3 > 0$, so the one with the greater absolute value is positive. Pairs with product $-28$: $-1, 28$ (sum $27$); $-2, 14$ (sum $12$); $-4, 7$ (sum $3$) ✓. So $(x - 4)(x + 7)$.
+- **$x^2 - 2x - 35$:** opposite signs; $b = -2 < 0$, so the larger one is negative. Pairs with product $-35$: $1, -35$ (sum $-34$); $5, -7$ (sum $-2$) ✓. So $(x + 5)(x - 7)$.
+- **Check:** $(x - 4)(x + 7) = x^2 + 7x - 4x - 28 = x^2 + 3x - 28$ ✓ and $(x + 5)(x - 7) = x^2 - 7x + 5x - 35 = x^2 - 2x - 35$ ✓
+
+**Example D (a trinomial that will not factor).** Factor $x^2 + 6x + 10$ if possible.
+- **Set up:** $b = 6$, $c = 10$; both factors positive. Every factor pair of $10$: $1$ and $10$ (sum $11$), $2$ and $5$ (sum $7$).
+- **Conclusion:** no pair has sum $6$, so $x^2 + 6x + 10$ is not factorable over the integers.
+- **Check:** the pairs listed are *all* the ways to write $10$ as a product of two positive integers, so nothing was skipped ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Matching only one condition.** For $x^2 + 11x + 28$, the pair $2$ and $14$ has the right product but the wrong sum. Both the product ($c$) and the sum ($b$) must match — write both down before you choose.
+- **Wrong signs when $b$ is negative and $c$ is positive.** $x^2 - 10x + 16 = (x - 2)(x - 8)$, not $(x + 2)(x + 8)$; both factors are negative.
+- **Putting the sign on the wrong factor when $c$ is negative.** In $x^2 - 5x - 24$ the pair is $3$ and $-8$ (the bigger one is negative, like $b$); $(x - 3)(x + 8)$ gives $+5x$ instead.
+- **Declaring "not factorable" too soon.** List every factor pair of $c$ systematically before giving up (Example D).
+- **Skipping the check.** FOIL the answer; if the middle term is wrong, the signs are usually the reason.
+[/box]
+
+Section 4. **Practice**
+
+Factor each trinomial, or say that it is not factorable. Check by multiplying.
+(a) $x^2 + 10x + 21$
+(b) $y^2 + 13y + 36$
+(c) $m^2 - 12m + 32$
+(d) $t^2 - 11t + 30$
+(e) $x^2 + 4x - 32$
+(f) $p^2 - 6p - 27$
+(g) $x^2 + 7x + 15$
+(h) A rectangular garden has area $x^2 + 15x + 54$ square feet. Find expressions for its length and width, then give the actual dimensions when $x = 4$.
+
+Answer Key
+
+4. (a) Factors of $21$ with sum $10$: $3$ and $7$. **Answer:** $(x + 3)(x + 7)$. Check: $x^2 + 7x + 3x + 21$ ✓
+  (b) Factors of $36$ with sum $13$: $4$ and $9$. **Answer:** $(y + 4)(y + 9)$. Check: $y^2 + 9y + 4y + 36$ ✓
+  (c) $c > 0$, $b < 0$: both negative. $-4$ and $-8$ (product $32$, sum $-12$). **Answer:** $(m - 4)(m - 8)$. Check: $m^2 - 8m - 4m + 32$ ✓
+  (d) Both negative: $-5$ and $-6$ (product $30$, sum $-11$). **Answer:** $(t - 5)(t - 6)$. Check: $t^2 - 6t - 5t + 30$ ✓
+  (e) $c < 0$: opposite signs, larger one positive. $-4$ and $8$ (product $-32$, sum $4$). **Answer:** $(x - 4)(x + 8)$. Check: $x^2 + 8x - 4x - 32$ ✓
+  (f) Opposite signs, larger one negative: $3$ and $-9$ (product $-27$, sum $-6$). **Answer:** $(p + 3)(p - 9)$. Check: $p^2 - 9p + 3p - 27$ ✓
+  (g) Factor pairs of $15$: $1, 15$ (sum $16$) and $3, 5$ (sum $8$). Neither sums to $7$. **Answer:** not factorable.
+  (h) Factors of $54$ with sum $15$: $6$ and $9$, so $x^2 + 15x + 54 = (x + 6)(x + 9)$; the sides are $x + 6$ and $x + 9$ feet. At $x = 4$: $10$ feet by $13$ feet. **Answer:** $(x + 6)$ ft by $(x + 9)$ ft; $10$ ft by $13$ ft. Check: $10 \cdot 13 = 130$ and $16 + 60 + 54 = 130$ ✓

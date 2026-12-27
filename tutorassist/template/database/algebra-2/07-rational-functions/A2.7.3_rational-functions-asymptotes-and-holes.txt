@@ -1,0 +1,104 @@
+A2.7.3 — Rational Functions: Asymptotes and Holes
+Algebra II · Unit 7: Rational Functions · Foerster-AT §7-2 · Stewart-PC §3.6 · Blakely-ACA §14.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.7.3, map: algebra-2, unit: 7, title: Rational Functions: Asymptotes and Holes, sources: Foerster-AT §7-1 (p. 323); Foerster-AT §7-2 (pp. 324–326); Stewart-PC §3.6 (pp. 305–306 and 311); Blakely-ACA §14.4 (pp. 714–716), standards: AP Precalculus 1.7; TEKS 2A.6K; SAT S8 Nonlinear functions, prereqs: A2.7.2; A1.14.2, next: A2.7.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **rational function** is $f(x) = \dfrac{P(x)}{Q(x)}$ with $P$ and $Q$ polynomials (Foerster: *rational algebraic function*). Its **domain** is every real number except the values that make the denominator $Q(x)$ zero (Stewart). A **discontinuity** is a place where the graph of a function stops and starts over again (Foerster). There are two kinds. If the graph "shoots off to infinity" there, the discontinuity is a **vertical asymptote**: the line $x = a$ such that $y \to \infty$ or $y \to -\infty$ as $x \to a$ from the left or the right. If the graph just stops and starts over again at the same point — one point is missing — the discontinuity is a **removable discontinuity** (Foerster), usually called a **hole** (Stewart). A **horizontal asymptote** is a line $y = b$ that $y$ approaches as $x \to \infty$ or $x \to -\infty$; it describes the function's **end behavior**. The **degree** of a polynomial is its highest power of $x$, and its **leading coefficient** is the coefficient of that power; together they form the **leading term** (Blakely compares leading terms).
+[/box]
+
+[box: Key idea]
+Everything about where a rational function breaks comes from factoring, and everything about where it heads comes from comparing degrees.
+(1) **Domain first.** Set $Q(x) = 0$ and solve; those $x$-values are excluded — *before* you cancel anything. Foerster's point: $\dfrac{x + 2}{(x + 2)(x - 3)}$ may be reduced to $\dfrac{1}{x - 3}$ only "provided $x \ne -2$", because canceling means dividing by $x + 2$, which is zero there.
+(2) **Factor numerator and denominator completely and cancel common factors.** Each excluded value is now one of two things. If its factor **canceled out of the denominator entirely**, the discontinuity is removable: a **hole** at $x = a$, whose $y$-coordinate you get by substituting $a$ into the *simplified* equation (Foerster: the value you "would get" there). If its factor is **still in the denominator** after canceling, the line $x = a$ is a **vertical asymptote** (Blakely's *Property for Vertical Asymptotes*: a rational function with no common factors has vertical asymptotes at all points where the denominator is zero).
+(3) **Horizontal asymptote by degrees** (Stewart's *Finding Asymptotes of Rational Functions*; Blakely's *Property for Horizontal Asymptotes*). Let $n$ be the degree of the numerator with leading coefficient $a_n$, and $m$ the degree of the denominator with leading coefficient $b_m$:
+$$n < m:\ y = 0 \qquad n = m:\ y = \frac{a_n}{b_m} \qquad n > m:\ \text{no horizontal asymptote}$$
+The reason (Stewart): divide top and bottom by $x^m$, the highest power in the denominator; every term except the leading ones becomes a fraction like $\dfrac{4}{x}$ or $\dfrac{5}{x^2}$ that approaches $0$ as $x \to \pm\infty$, so for large $|x|$ the function behaves like $\dfrac{a_n x^n}{b_m x^m}$. (When $n > m$ the graph follows a slanted or curved path instead — a Precalculus topic.)
+[/box]
+
+[box gold: Cancel, then look at what is left]
+A value excluded from the domain is a hole only if canceling removes *every* copy of its factor from the denominator. In $\dfrac{x - 1}{(x - 1)^2}$ one copy survives: the reduced form is $\dfrac{1}{x - 1}$ and $x = 1$ is a vertical asymptote, not a hole. And a horizontal asymptote says only what happens far out: the graph may cross $y = b$ in the middle, but never crosses a vertical asymptote.
+[/box]
+
+[box gray: Connections]
+Builds on A2.7.2 Graphing Reciprocal Functions (asymptotes of $\tfrac{a}{x - h} + k$) and A1.14.2 Simplifying Rational Expressions (factoring and canceling, with the excluded values). Leads to A2.7.4 Graphing Rational Functions, where these features plus intercepts and a sign check produce the sketch, and to limits and continuity in Calculus.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (no common factors).** Find the domain and all asymptotes of $r(x) = \dfrac{x + 4}{x^2 - 2x - 15}$.
+- **Domain:** $x^2 - 2x - 15 = (x - 5)(x + 3) = 0$ at $x = 5$ and $x = -3$. Domain: $\{x \mid x \ne 5,\ x \ne -3\}$.
+- **Factor and cancel:** $r(x) = \dfrac{x + 4}{(x - 5)(x + 3)}$ — nothing cancels, so there are no holes.
+- **Vertical asymptotes:** both excluded values stay in the denominator: $x = 5$ and $x = -3$.
+- **Horizontal asymptote:** $n = 1 < m = 2$, so $y = 0$.
+- **Check:** $r(100) = \dfrac{104}{9785} \approx 0.0106$, already close to $0 \checkmark$; and $r(4.9) \approx -11.3$ while $r(5.1) \approx +11.2$ — the graph flies off in opposite directions beside $x = 5$, as a vertical asymptote requires $\checkmark$
+
+**Example B (a hole and an asymptote).** Find the domain, holes and asymptotes of $f(x) = \dfrac{2x^2 - 8}{x^2 - x - 6}$.
+- **Domain:** $x^2 - x - 6 = (x - 3)(x + 2) = 0$ at $x = 3$ and $x = -2$, so the domain is $\{x \mid x \ne 3,\ x \ne -2\}$.
+- **Factor and cancel:**
+  $$f(x) = \frac{2(x - 2)(x + 2)}{(x - 3)(x + 2)} = \frac{2(x - 2)}{x - 3}, \quad x \ne -2$$
+- **Hole:** the factor $x + 2$ canceled completely, so $x = -2$ is a removable discontinuity. Its $y$-value comes from the simplified form: $\dfrac{2(-4)}{-5} = \dfrac85$. Hole at $\left(-2, \tfrac85\right)$.
+- **Vertical asymptote:** $x - 3$ remains: $x = 3$.
+- **Horizontal asymptote:** $n = m = 2$, leading coefficients $2$ and $1$: $y = \dfrac21 = 2$.
+
+[graph]
+x: -6 to 8
+y: -4 to 8
+step: 2
+size: 1.5in
+x = 3 [gray, dashed]
+y = 2 [gray, dashed]
+y = (2x^2-8)/(x^2-x-6) [label: $f$]
+open point (-2, 1.6)
+[/graph]
+
+- **Check:** $f(-1.99) \approx 1.599$ and $f(-2.01) \approx 1.601$ close in on $1.6 = \tfrac85$ from both sides, so the graph is only missing that one point $\checkmark$; $f(1000) \approx 2.002 \to 2 \checkmark$
+
+**Example C (degree of the numerator larger).** Find the domain, holes and asymptotes of $g(x) = \dfrac{x^3 - 1}{x^2 + 2x - 3}$.
+- **Domain:** $x^2 + 2x - 3 = (x + 3)(x - 1) = 0$ at $x = -3$ and $x = 1$: domain $\{x \mid x \ne -3,\ x \ne 1\}$.
+- **Factor and cancel:** $x^3 - 1 = (x - 1)(x^2 + x + 1)$ (difference of cubes), so
+  $$g(x) = \frac{(x - 1)(x^2 + x + 1)}{(x + 3)(x - 1)} = \frac{x^2 + x + 1}{x + 3}, \quad x \ne 1$$
+- **Hole:** at $x = 1$, $y = \dfrac{1 + 1 + 1}{4} = \dfrac34$: hole at $\left(1, \tfrac34\right)$.
+- **Vertical asymptote:** $x = -3$.
+- **Horizontal asymptote:** $n = 3 > m = 2$: **none** (for large $|x|$ the function behaves like $\dfrac{x^3}{x^2} = x$ and never levels off).
+- **Check:** $(x - 1)(x^2 + x + 1) = x^3 + x^2 + x - x^2 - x - 1 = x^3 - 1 \checkmark$; $g(1.001) \approx 0.7506 \approx \tfrac34 \checkmark$
+
+**Example D (build a function from its features).** Write a rational function with vertical asymptote $x = 2$, a hole at $x = 3$, and horizontal asymptote $y = 4$.
+- **Vertical asymptote:** put $(x - 2)$ in the denominator only.
+- **Hole:** put $(x - 3)$ in *both* numerator and denominator.
+- **Horizontal asymptote $y = 4$:** make the degrees equal and the leading coefficients ratio $4$: multiply the numerator by $4x$.
+- **Answer:** $f(x) = \dfrac{4x(x - 3)}{(x - 2)(x - 3)} = \dfrac{4x^2 - 12x}{x^2 - 5x + 6}$ (one of many correct answers).
+- **Check:** degrees $2$ and $2$, leading coefficients $4$ and $1$: $y = 4 \checkmark$; after canceling, $\dfrac{4x}{x - 2}$ has asymptote $x = 2$ and a hole at $x = 3$ with $y = 12 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Canceling before finding the domain.** The reduced form $\dfrac{2(x - 2)}{x - 3}$ hides that $x = -2$ was never allowed. List the excluded values from the original denominator first.
+- **Calling every denominator zero an asymptote.** A zero whose factor cancels completely is a hole — factor the numerator too, and get the hole's $y$-value from the *simplified* form (the original gives $\tfrac00$).
+- **Reading the horizontal asymptote off the constants.** Only the leading terms matter: for $\dfrac{3x + 1}{x - 4}$ it is $y = 3$, not $y = -\tfrac14$. If the numerator's degree is larger there is no horizontal asymptote — do not write $y = 0$.
+[/box]
+
+Section 4. **Practice**
+
+For each function give the domain, any holes (as points), the vertical asymptotes, and the horizontal asymptote (or "none").
+(a) $f(x) = \dfrac{x - 1}{x^2 - 9}$ (domain only)
+(b) $f(x) = \dfrac{3x + 1}{x - 4}$
+(c) $g(x) = \dfrac{5x - 2}{x^2 + 2x - 8}$
+(d) $h(x) = \dfrac{x^2 - 4x}{x^2 - 16}$
+(e) $k(x) = \dfrac{2x^2 + 6x}{x + 3}$
+(f) $m(x) = \dfrac{4x^2 - 1}{2x^2 + 5x - 3}$
+(g) Write a rational function whose graph has vertical asymptotes $x = -2$ and $x = 5$, a hole at $x = 1$, and horizontal asymptote $y = 0$.
+(h) A lake's fish population after $t$ months is modeled by $N(t) = \dfrac{1200t + 300}{t + 3}$, $t \ge 0$. Find the starting population, explain why there is no vertical asymptote for $t \ge 0$, and use the horizontal asymptote to describe the long-run population.
+
+Answer Key
+
+4. (a) $x^2 - 9 = (x - 3)(x + 3) = 0$ at $x = \pm 3$. **Answer:** $\{x \mid x \ne 3,\ x \ne -3\}$
+  (b) No common factors. Domain $\{x \mid x \ne 4\}$; no holes; vertical asymptote $x = 4$; degrees equal, so $y = \tfrac31 = 3$. **Answer:** $x = 4$; $y = 3$
+  (c) $x^2 + 2x - 8 = (x + 4)(x - 2)$; nothing cancels. Domain $\{x \mid x \ne -4,\ x \ne 2\}$; no holes; vertical asymptotes $x = -4$ and $x = 2$; $n = 1 < m = 2$ so $y = 0$. **Answer:** $x = -4$, $x = 2$; $y = 0$
+  (d) $\dfrac{x(x - 4)}{(x - 4)(x + 4)} = \dfrac{x}{x + 4}$ for $x \ne 4$. Domain $\{x \mid x \ne 4,\ x \ne -4\}$; hole at $x = 4$ with $y = \tfrac48 = \tfrac12$; vertical asymptote $x = -4$; degrees equal, $y = \tfrac11 = 1$. **Answer:** hole $\left(4, \tfrac12\right)$; $x = -4$; $y = 1$
+  (e) $\dfrac{2x(x + 3)}{x + 3} = 2x$ for $x \ne -3$. Domain $\{x \mid x \ne -3\}$; hole at $(-3, -6)$; the denominator canceled away, so no vertical asymptote; $n = 2 > m = 1$, no horizontal asymptote (the graph is the line $y = 2x$ with one point missing). **Answer:** hole $(-3, -6)$; no asymptotes
+  (f) $\dfrac{(2x - 1)(2x + 1)}{(2x - 1)(x + 3)} = \dfrac{2x + 1}{x + 3}$ for $x \ne \tfrac12$. Domain $\{x \mid x \ne \tfrac12,\ x \ne -3\}$; hole at $x = \tfrac12$ with $y = \dfrac{2}{7/2} = \tfrac47$; vertical asymptote $x = -3$; leading coefficients $4$ and $2$: $y = 2$. **Answer:** hole $\left(\tfrac12, \tfrac47\right)$; $x = -3$; $y = 2$
+  (g) Denominator $(x + 2)(x - 5)(x - 1)$ for the two asymptotes and the hole; the factor $x - 1$ must also be on top; keep the numerator's degree below $3$ for $y = 0$. **Answer:** $f(x) = \dfrac{x - 1}{(x + 2)(x - 5)(x - 1)}$ (any nonzero constant multiple also works)
+  (h) $N(0) = \dfrac{300}{3} = 100$ fish. The denominator is zero only at $t = -3$, which is not in $t \ge 0$, so there is no vertical asymptote in the model's domain. Degrees equal, leading coefficients $1200$ and $1$: horizontal asymptote $N = 1200$. **Answer:** $100$ fish at the start; the population rises toward, but never quite reaches, $1200$ fish in the long run

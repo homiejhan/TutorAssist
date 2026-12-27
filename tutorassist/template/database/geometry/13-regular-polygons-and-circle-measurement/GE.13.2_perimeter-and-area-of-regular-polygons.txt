@@ -1,0 +1,124 @@
+GE.13.2 — Perimeter and Area of Regular Polygons
+Geometry · Unit 13: Regular Polygons and Circle Measurement · Jacobs-Geo Ch. 14 L. 2 · Jacobs-Geo Ch. 14 L. 3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.13.2, map: geometry, unit: 13, title: Perimeter and Area of Regular Polygons, sources: Jacobs-Geo Ch. 14 L. 2 (pp. 579–584); Jacobs-Geo Ch. 14 L. 3 (pp. 585–590), standards: TEKS G.11A; TEKS G.9A; TEKS G.9B, prereqs: GE.13.1; GE.10.5; GE.8.2, next: GE.13.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+For a regular polygon with $n$ sides: $s$ is the length of one **side**, $p$ the **perimeter** (the sum of the sides), $r$ the **radius** (center to a vertex) and $a$ the **apothem** (the perpendicular from the center to a side). The radii cut the polygon into $n$ congruent isosceles triangles; the apothem cuts each of those into two congruent right triangles, like $\triangle AOM$ below. In $\triangle AOM$ the hypotenuse is $r$, the legs are $a$ and $\frac{s}{2}$, and the angle at the center is half a central angle, $\frac{180^\circ}{n}$. The **area** of a polygon is the area of the region it encloses (Postulate 8).
+[/box]
+
+Left: a regular pentagon cut by its radii into five congruent triangles, each with base $s$ and altitude $a$. Right: the right triangle $AOM$ that holds all the measurements (to scale for the pentagon, where $\frac{180^\circ}{5} = 36^\circ$).
+
+[figure]
+size: 2.1in
+point O (0, 0)
+point A from O 3 at 234
+point B from O 3 at 306
+point C from O 3 at 18
+point D from O 3 at 90 [nolabel]
+point E from O 3 at 162 [nolabel]
+polygon ABCDE
+polygon O A B [fill, blue]
+segment O C [dashed]
+segment O D [dashed]
+segment O E [dashed]
+point M midpoint A B
+segment O M [red]
+right angle OMB
+side BC $s$
+[/figure]
+
+[figure]
+size: 2.1in
+right triangle OMA legs 2.42705 1.76336
+right angle OMA
+side OM $a$
+side MA $\frac{s}{2}$
+side OA $r$
+angle O $\frac{180^\circ}{n}$
+[/figure]
+
+[box: Key idea]
+**Perimeter.** With $n$ equal sides, $p = ns$. In right $\triangle AOM$, $\sin\frac{180^\circ}{n} = \frac{s/2}{r}$, so $s = 2r\sin\frac{180^\circ}{n}$ and
+$$p = n\left(2r\sin\frac{180^\circ}{n}\right).$$
+**Theorem 75.** The perimeter of a regular polygon having $n$ sides is $2Nr$, in which $N = n\sin\frac{180^\circ}{n}$ and $r$ is its radius.
+
+**Area.** Each of the $n$ triangles has base $s$ and altitude $a$, so its area is $\frac{1}{2}sa$ (Theorem 39). All $n$ of them: $A = n \cdot \frac{1}{2}sa = \frac{1}{2}a(ns)$, and $ns = p$:
+$$A = \tfrac{1}{2}ap \qquad \text{(half the apothem times the perimeter)}.$$
+Since $\cos\frac{180^\circ}{n} = \frac{a}{r}$, also $a = r\cos\frac{180^\circ}{n}$, which leads to
+
+**Theorem 76.** The area of a regular polygon having $n$ sides is $Mr^2$, in which $M = n\sin\frac{180^\circ}{n}\cos\frac{180^\circ}{n}$ and $r$ is its radius.
+
+**Method** (given any one of $s$, $a$, $r$):
+(1) Draw $\triangle AOM$ and find its center angle $\frac{180^\circ}{n}$.
+(2) Find the other two of $s$, $a$, $r$ — with a special right triangle when the angle is $30^\circ$, $45^\circ$ or $60^\circ$ (triangle, square, hexagon), otherwise with $\sin$, $\cos$ or $\tan$.
+(3) $p = ns$, then $A = \frac{1}{2}ap$.
+[/box]
+
+[box gold: Half the central angle]
+The angle in $\triangle AOM$ is $\frac{180^\circ}{n}$, *half* the central angle $\frac{360^\circ}{n}$, and the leg opposite it is $\frac{s}{2}$, *half* a side. Using the full central angle or the full side is the most common error.
+[/box]
+
+[box gray: Connections]
+Builds on GE.13.1 Regular Polygons, GE.10.5 The Sine and Cosine Ratios (and GE.10.3's special right triangles) and GE.8.2 Area of Triangles. Leads to GE.13.3 Circumference and Arc Length and GE.13.4 Areas of Circles and Sectors: as $n$ grows, $N$ and $M$ both approach $\pi$, so $p \to 2\pi r$ and $A \to \pi r^2$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a hexagon, special right triangle).** Find the apothem, perimeter and area of a regular hexagon with side $10$ cm.
+- **Triangle $AOM$:** angle $\frac{180^\circ}{6} = 30^\circ$ at $O$, so $\triangle AOM$ is a $30^\circ$-$60^\circ$ right triangle with shorter leg $\frac{s}{2} = 5$.
+- **Apothem:** the longer leg is $\sqrt{3}$ times the shorter (Theorem 51): $a = 5\sqrt{3}$ cm. (The radius is $10$, the hypotenuse.)
+- **Perimeter and area:** $p = 6(10) = 60$ cm, and
+  $$A = \tfrac{1}{2}(5\sqrt{3})(60) = 150\sqrt{3} \approx 259.8 \text{ cm}^2$$
+- **Check:** the hexagon is six equilateral triangles of side $10$: $6 \cdot \frac{\sqrt{3}}{4}(10)^2 = 150\sqrt{3}$ ✓.
+
+**Example B (an equilateral triangle from its apothem).** A regular triangle has apothem $4$. Find its radius, side, perimeter and area.
+- **Triangle $AOM$:** angle $\frac{180^\circ}{3} = 60^\circ$ at $O$, so the apothem $4$ is the *shorter* leg (opposite the $30^\circ$ angle at $A$).
+- **Radius and side:** $r = 2(4) = 8$ and $\frac{s}{2} = 4\sqrt{3}$, so $s = 8\sqrt{3}$.
+- **Perimeter and area:** $p = 3(8\sqrt{3}) = 24\sqrt{3}$ and $A = \frac{1}{2}(4)(24\sqrt{3}) = 48\sqrt{3} \approx 83.1$.
+- **Check:** $\frac{\sqrt{3}}{4}s^2 = \frac{\sqrt{3}}{4}(192) = 48\sqrt{3}$ ✓.
+
+**Example C (a pentagon, trigonometry).** A regular pentagon has radius $10$ in. Find its side, apothem, perimeter and area to the nearest hundredth.
+- **Triangle $AOM$:** angle $\frac{180^\circ}{5} = 36^\circ$, hypotenuse $10$.
+- **Side and apothem:** $s = 2(10)\sin 36^\circ \approx 11.76$ in and $a = 10\cos 36^\circ \approx 8.09$ in.
+- **Perimeter and area:** $p = 5s \approx 58.78$ in and $A = \frac{1}{2}ap \approx \frac{1}{2}(8.090)(58.779) \approx 237.76$ in$^2$.
+- **Check with Theorem 76:** $M = 5\sin 36^\circ\cos 36^\circ \approx 2.3776$, so $A = Mr^2 \approx 237.76$ ✓.
+
+**Example D (an octagon from its side).** A regular octagon has sides of $6$ cm. Find its area.
+- **Triangle $AOM$:** angle $\frac{180^\circ}{8} = 22.5^\circ$; the leg opposite it is $\frac{s}{2} = 3$ and the apothem is the adjacent leg, so use the tangent:
+  $$a = \frac{3}{\tan 22.5^\circ} \approx 7.243 \text{ cm}$$
+- **Area:** $p = 8(6) = 48$ cm, so $A = \frac{1}{2}(7.243)(48) \approx 173.8$ cm$^2$.
+- **Check:** an exact value is $a = 3(1 + \sqrt{2})$ (since $\tan 22.5^\circ = \sqrt{2} - 1$), giving $A = 72(1 + \sqrt{2}) \approx 173.82$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using $\frac{360^\circ}{n}$ in the right triangle.** The angle at the center of $\triangle AOM$ is $\frac{180^\circ}{n}$.
+- **Using $s$ instead of $\frac{s}{2}$.** The leg of $\triangle AOM$ is half a side.
+- **Using the radius as the height.** In $A = \frac{1}{2}ap$ the height of each triangle is the apothem, not the radius (the radius, a hypotenuse, is always longer).
+- **Mixing up which leg is shorter.** In the equilateral triangle the apothem is opposite the $30^\circ$ angle (shorter leg); in the hexagon it is opposite the $60^\circ$ angle (longer leg).
+- **Calculator in radian mode.** Every angle here is in degrees.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers where special right triangles apply; otherwise round to the nearest hundredth.
+(a) A regular hexagon has apothem $6\sqrt{3}$. Find its side, perimeter and area.
+(b) A square has apothem $5$. Find its side, radius and area, and check the area with $A = \frac{1}{2}ap$.
+(c) An equilateral triangle has radius $12$. Find its apothem, side, perimeter and area.
+(d) A regular decagon has radius $8$. Find its side, apothem, perimeter and area.
+(e) Find the area of a regular pentagon with sides of $8$.
+(f) Use Theorems 75 and 76 to find the perimeter and the area of a regular dodecagon (12 sides) with radius $5$. Compare them with $2\pi r$ and $\pi r^2$ for a circle of radius $5$.
+(g) A gazebo floor is a regular octagon with sides of $2.5$ m. Flooring costs \$45 per square meter. What will the flooring cost, to the nearest dollar?
+
+Answer Key
+
+4. (a) $\triangle AOM$ is $30^\circ$-$60^\circ$ with longer leg $a = 6\sqrt{3}$, so the shorter leg is $\frac{s}{2} = 6$ and $s = 12$. $p = 72$, $A = \frac{1}{2}(6\sqrt{3})(72) = 216\sqrt{3} \approx 374.12$.
+  (b) Center angle $45^\circ$: $\frac{s}{2} = a = 5$, so $s = 10$ and $r = 5\sqrt{2}$. $A = 10^2 = 100$; check: $\frac{1}{2}(5)(40) = 100$ ✓.
+  (c) Center angle $60^\circ$, hypotenuse $12$: $a = 6$ and $\frac{s}{2} = 6\sqrt{3}$, so $s = 12\sqrt{3}$ and $p = 36\sqrt{3}$. $A = \frac{1}{2}(6)(36\sqrt{3}) = 108\sqrt{3} \approx 187.06$.
+  (d) Center angle $18^\circ$: $s = 16\sin 18^\circ \approx 4.94$, $a = 8\cos 18^\circ \approx 7.61$, $p = 10s \approx 49.44$, $A = \frac{1}{2}ap \approx 188.09$. Check: $M = 10\sin 18^\circ\cos 18^\circ \approx 2.9389$ and $64M \approx 188.09$ ✓.
+  (e) Center angle $36^\circ$, $\frac{s}{2} = 4$: $a = \frac{4}{\tan 36^\circ} \approx 5.506$; $p = 40$; $A = \frac{1}{2}(5.506)(40) \approx 110.11$.
+  (f) $N = 12\sin 15^\circ \approx 3.1058$, so $p = 2Nr \approx 31.06$. $M = 12\sin 15^\circ\cos 15^\circ = 6\sin 30^\circ = 3$, so $A = 3(25) = 75$. The circle has $2\pi(5) \approx 31.42$ and $\pi(25) \approx 78.54$ — the dodecagon is a little smaller in both, as it must be since it fits inside the circle.
+  (g) Center angle $22.5^\circ$, $\frac{s}{2} = 1.25$: $a = \frac{1.25}{\tan 22.5^\circ} \approx 3.018$ m; $p = 20$ m; $A \approx \frac{1}{2}(3.018)(20) \approx 30.18$ m$^2$. Cost $\approx 30.18 \times 45 \approx 1358$. **Answer:** about \$1358.

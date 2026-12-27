@@ -1,0 +1,102 @@
+CA.8.8 — The Disc Method About the $x$- or $y$-Axis
+Calculus AB · Unit 8: Applications of Integration · Demana-Calc §8.3 · Stewart-ET §6.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.8.8, map: calculus-ab, unit: 8, title: The Disc Method About the x- or y-Axis, sources: Demana-Calc §8.3 (pp. 404–405 and 407–408); Stewart-ET §6.2 (pp. 449–451), standards: AP Calculus AB CED 8.9 Volume with Disc Method: Revolving Around the x- or y-Axis, prereqs: CA.8.6, next: CA.8.9, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Revolving (spinning) a flat region all the way around a line makes a **solid of revolution**; the line is the **axis of revolution**.
+When the region touches the axis along its whole length, every slice perpendicular to the axis is a filled circle — a **disc** (Stewart spells it *disk*; Demana calls these *circular cross sections*).
+The **radius** $R$ of a disc is the distance from the axis to the edge of the region, measured along the slice.
+A **representative disc** is one typical thin slice of thickness $\Delta x$ (or $\Delta y$), drawn to set up the integral.
+[/box]
+
+[box: Key idea]
+This is CA.8.6 with circles. Spin a thin rectangle that stands on the axis, and it sweeps out a thin disc — a flat cylinder of radius $R$ and thickness $\Delta x$, with volume $\pi R^2\,\Delta x$. The cross-sectional area is $A(x) = \pi[R(x)]^2$, and the volume is $\int A(x)\,dx$.
+**About the $x$-axis** (region between $y = f(x)$ and the $x$-axis, $a \le x \le b$): the radius at $x$ is $R(x) = f(x)$, and
+$$V = \pi\int_a^b [R(x)]^2\,dx = \pi\int_a^b [f(x)]^2\,dx$$
+**About the $y$-axis** (region between $x = g(y)$ and the $y$-axis, $c \le y \le d$): the slices perpendicular to the $y$-axis are horizontal, the radius at height $y$ is $R(y) = g(y)$, and
+$$V = \pi\int_c^d [R(y)]^2\,dy$$
+To find a volume by discs:
+(1) Sketch the region and the axis; draw one rectangle perpendicular to the axis, from the axis to the curve.
+(2) Write the radius $R$ as a function of the variable along the axis ($x$ for the $x$-axis, $y$ for the $y$-axis) — solve the curve for $x$ if needed.
+(3) Find the limits along the axis.
+(4) Integrate $\pi R^2$.
+[/box]
+
+[box gold: Slice perpendicular to the axis]
+Revolving about the $y$-axis means horizontal discs, so everything is in $y$: the radius is the curve's $x$-value written in terms of $y$, the limits are heights, and the variable is $dy$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.8.6 Volumes with Square and Rectangle Cross Sections ($V = \int A$) and CA.8.5 Area Between Curves (Functions of y).
+Leads to CA.8.9 The Disc Method About Other Axes and CA.8.10 The Washer Method About the x- or y-Axis, for regions that do not touch the axis.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (about the $x$-axis).** The region under $y = x^2$ from $x = 0$ to $x = 2$ is revolved about the $x$-axis. Find the volume of the solid.
+- **Sketch and radius:** a vertical rectangle at $x$ runs from the axis up to the curve, so it spins into a disc of radius $R(x) = x^2$ (gold in the picture).
+- **Integrate $\pi R^2$:**
+  $$V = \pi\int_0^2 (x^2)^2\,dx = \pi\int_0^2 x^4\,dx = \pi\left[\frac{x^5}{5}\right]_0^2 = \frac{32\pi}{5} \approx 20.1$$
+- **Check:** the solid fits inside a cylinder of radius $4$ and length $2$, volume $32\pi$; the solid is thin near $x = 0$, so a fifth of that is reasonable ✓
+
+[graph3d]
+size: large
+revolve y = x^2 from 0 to 2 about x-axis [slice at x = 1.5, radii: $R$]
+[/graph3d]
+
+**Example B (about the $y$-axis).** The region in the first quadrant bounded by $y = x^2$, the line $y = 4$ and the $y$-axis is revolved about the $y$-axis. Find the volume.
+- **Slice horizontally:** the slice at height $y$ runs from the $y$-axis to the curve. Solving $y = x^2$ for $x \ge 0$ gives $x = \sqrt{y}$, so $R(y) = \sqrt{y}$, for $0 \le y \le 4$.
+- **Integrate $\pi R^2$ in $y$:**
+  $$V = \pi\int_0^4 \left(\sqrt{y}\right)^2 dy = \pi\int_0^4 y\,dy = \pi\left[\frac{y^2}{2}\right]_0^4 = 8\pi \approx 25.1$$
+- **Check:** this bowl-shaped solid is half of the cylinder with radius $2$ and height $4$ ($16\pi$) — a known fact about a paraboloid, and here $\tfrac12 \cdot 16\pi = 8\pi$ ✓
+
+[graph3d]
+size: large
+revolve between y = 4 and y = x^2 from 0 to 2 about y-axis [slice at y = 2.5, radii: $R$]
+[/graph3d]
+
+**Example C (a cone, with a geometry check).** The triangle under $y = \dfrac{x}{2}$ from $x = 0$ to $x = 6$ is revolved about the $x$-axis. Find the volume.
+- **Radius:** $R(x) = \dfrac{x}{2}$.
+  $$V = \pi\int_0^6 \frac{x^2}{4}\,dx = \frac{\pi}{4}\left[\frac{x^3}{3}\right]_0^6 = \frac{\pi}{4} \cdot 72 = 18\pi$$
+- **Check:** the solid is a cone of radius $3$ (at $x = 6$) and height $6$, and $\tfrac13\pi r^2 h = \tfrac13\pi(9)(6) = 18\pi$ ✓
+
+[graph3d]
+size: large
+revolve y = x/2 from 0 to 6 about x-axis [slice at x = 4, radii: $R$]
+[/graph3d]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Forgetting $\pi$ or the square.** The area of a disc is $\pi R^2$; $\int R\,dx$ or $\int R^2\,dx$ alone is not a volume of revolution.
+- **Integrating in $x$ about the $y$-axis.** Discs about the $y$-axis are horizontal, so the radius must be written in $y$ and the limits are $y$-values (Example B).
+- **Squaring the wrong thing.** $V = \pi\int (x^2)^2\,dx$, not $\pi\int x^2\,dx$ — the radius $x^2$ is what gets squared.
+- **Using the diameter.** The radius runs from the axis to the curve; the full width of the solid is twice it.
+- **Using the disc method when the region does not touch the axis.** If there is a gap between the region and the axis, the slices are washers (CA.8.10).
+[/box]
+
+Section 4. **Practice**
+
+Revolve each region about the given axis and find the volume. Give exact answers.
+(a) The region under $y = \sqrt{x}$ from $x = 0$ to $x = 9$, about the $x$-axis.
+(b) The region under $y = x^3$ from $x = 0$ to $x = 1$, about the $x$-axis.
+(c) The region under $y = \sec x$ from $x = 0$ to $x = \dfrac{\pi}{4}$, about the $x$-axis.
+(d) The region under $y = e^{-x}$ from $x = 0$ to $x = 1$, about the $x$-axis.
+(e) The region in the first quadrant bounded by $y = 2x^2$, the line $y = 8$ and the $y$-axis, about the $y$-axis.
+(f) The region bounded by $x = 4 - y^2$ and the $y$-axis, about the $y$-axis.
+(g) The region under $y = \sqrt{25 - x^2}$ from $x = 0$ to $x = 5$, about the $x$-axis. What solid is this? Check your answer with its geometry formula.
+(h) A bowl is made by revolving the curve $y = \dfrac{x^2}{4}$, $0 \le y \le 4$ (in inches), about the $y$-axis. How many cubic inches of water does the bowl hold when full? Round to the nearest tenth.
+
+Answer Key
+
+4. (a) $R = \sqrt{x}$: $V = \pi\int_0^9 x\,dx = \pi \cdot \tfrac{81}{2}$. **Answer:** $\tfrac{81\pi}{2}$
+  (b) $R = x^3$: $V = \pi\int_0^1 x^6\,dx = \pi \cdot \tfrac17$. **Answer:** $\tfrac{\pi}{7}$
+  (c) $R = \sec x$: $V = \pi\int_0^{\pi/4} \sec^2 x\,dx = \pi\left[\tan x\right]_0^{\pi/4} = \pi(1 - 0)$. **Answer:** $\pi$
+  (d) $R = e^{-x}$: $V = \pi\int_0^1 e^{-2x}\,dx = \pi\left[-\tfrac12 e^{-2x}\right]_0^1$. **Answer:** $\tfrac{\pi}{2}\left(1 - e^{-2}\right) \approx 1.358$
+  (e) Horizontal discs: $y = 2x^2$ gives $x = \sqrt{y/2}$, so $R^2 = \tfrac{y}{2}$ for $0 \le y \le 8$. $V = \pi\int_0^8 \tfrac{y}{2}\,dy = \pi \cdot 16$. **Answer:** $16\pi$
+  (f) $4 - y^2 = 0$ at $y = \pm 2$; $R = 4 - y^2$. $V = \pi\int_{-2}^{2} (16 - 8y^2 + y^4)\,dy = \pi\left(64 - \tfrac{128}{3} + \tfrac{64}{5}\right)$. **Answer:** $\tfrac{512\pi}{15}$
+  (g) $R^2 = 25 - x^2$: $V = \pi\int_0^5 (25 - x^2)\,dx = \pi\left(125 - \tfrac{125}{3}\right) = \tfrac{250\pi}{3}$. The solid is a hemisphere of radius $5$: $\tfrac23\pi(5)^3 = \tfrac{250\pi}{3}$ ✓ **Answer:** $\tfrac{250\pi}{3}$, a hemisphere
+  (h) Horizontal discs: $x^2 = 4y$, so $R^2 = 4y$ for $0 \le y \le 4$. $V = \pi\int_0^4 4y\,dy = \pi\left[2y^2\right]_0^4 = 32\pi$. **Answer:** $32\pi \approx 100.5$ in³

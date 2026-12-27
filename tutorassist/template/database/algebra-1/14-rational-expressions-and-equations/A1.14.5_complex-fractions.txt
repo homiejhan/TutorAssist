@@ -1,0 +1,91 @@
+A1.14.5 — Complex Fractions
+Algebra I · Unit 14: Rational Expressions and Equations · Jacobs-EA Ch. 11 L. 8 · Blakely-ACA §5.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.14.5, map: algebra-1, unit: 14, title: Complex Fractions, sources: Jacobs-EA Ch. 11 L. 8 (pp. 544–546); Blakely-ACA §5.5 (pp. 186–189), standards: TEKS 2A.7F, prereqs: A1.14.4; A1.14.3, next: A1.14.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **complex fraction** is a fraction that has one or more fractions in its numerator or denominator (Jacobs), such as $\dfrac{1 + \frac{2}{x}}{1 - \frac{4}{x^2}}$. A **simple fraction** is one with no fractions in its numerator or denominator. The **main fraction bar** is the long bar that separates the complex fraction's "big" numerator from its "big" denominator; it means *divide*. The **LCD** of a complex fraction is the least common denominator of *all* the small fractions in it, top and bottom together (Blakely). A complex fraction is **simplified** when it is a simple fraction reduced to lowest terms.
+[/box]
+
+[box: Key idea]
+A complex fraction is just a division problem written vertically — the main bar says "numerator divided by denominator." Every complex fraction can be transformed into a simple fraction, and there are two ways to do it.
+**Method 1 — combine, then divide** (Jacobs):
+(1) Write the big numerator as a single fraction and the big denominator as a single fraction (add or subtract with the LCD of each part).
+(2) Divide: multiply the top fraction by the reciprocal of the bottom fraction (A1.14.3), then factor and reduce.
+**Method 2 — multiply through by the LCD** (Blakely):
+(3) Find the LCD of *all* the small fractions in the expression.
+(4) Multiply the big numerator and the big denominator by that LCD, term by term — "Top-Top: Bottom-Top." Every small denominator divides out, leaving polynomials top and bottom.
+(5) Reduce to lowest terms.
+Both methods give the same answer. Method 2 is usually shorter when the small fractions have simple denominators; Method 1 is natural when each part is already a single fraction.
+[/box]
+
+[box gold: Multiply every term by the LCD]
+In $\dfrac{2 - \frac{11}{2x - 1}}{3 - \frac{17}{2x - 1}}$ the LCD $2x - 1$ multiplies the $2$ and the $3$ as well as the small fractions: $\dfrac{2(2x - 1) - 11}{3(2x - 1) - 17}$. And the $2x - 1$ that is now multiplied by $2$ does *not* cancel with anything — it is part of a difference, not a factor of the whole numerator (Blakely).
+[/box]
+
+[box gray: Connections]
+Builds on A1.14.4 Adding and Subtracting Rational Expressions (combining the top and bottom; finding an LCD) and A1.14.3 Multiplying and Dividing Rational Expressions (dividing by multiplying by the reciprocal). Leads to A1.14.6 Solving Rational Equations, where multiplying every term of an equation by the LCD clears the fractions in exactly the same way, and to average-rate problems.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (numbers, both methods).** Simplify $\dfrac{\frac{3}{4} + \frac{1}{2}}{\frac{5}{8}}$.
+- **Method 1 — combine the numerator:** $\dfrac{3}{4} + \dfrac{1}{2} = \dfrac{3}{4} + \dfrac{2}{4} = \dfrac{5}{4}$. The fraction is $\dfrac{5}{4} \div \dfrac{5}{8}$.
+- **Divide by multiplying by the reciprocal:** $\dfrac{5}{4} \cdot \dfrac{8}{5} = \dfrac{40}{20} = 2$.
+- **Method 2 — multiply top and bottom by the LCD, $8$:** $\dfrac{8 \cdot \frac{3}{4} + 8 \cdot \frac{1}{2}}{8 \cdot \frac{5}{8}} = \dfrac{6 + 4}{5} = \dfrac{10}{5} = 2$.
+- **Check:** the numerator is $0.75 + 0.5 = 1.25$ and $1.25 \div 0.625 = 2$ ✓.
+
+**Example B (Method 1: combine, then divide).** Simplify $\dfrac{1 + \frac{2}{x}}{1 - \frac{4}{x^2}}$.
+- **Combine the numerator:** $1 + \dfrac{2}{x} = \dfrac{x}{x} + \dfrac{2}{x} = \dfrac{x + 2}{x}$.
+- **Combine the denominator:** $1 - \dfrac{4}{x^2} = \dfrac{x^2}{x^2} - \dfrac{4}{x^2} = \dfrac{x^2 - 4}{x^2}$.
+- **Divide:** $\dfrac{x + 2}{x} \div \dfrac{x^2 - 4}{x^2} = \dfrac{x + 2}{x} \cdot \dfrac{x^2}{(x - 2)(x + 2)}$.
+- **Reduce:** divide out $x + 2$ and one $x$: $\dfrac{x}{x - 2}$, for $x \ne 0, \pm 2$ (the values excluded by the original fraction stay excluded, as in A1.14.2).
+- **Check:** at $x = 4$ the original is $\dfrac{1.5}{0.75} = 2$ and $\dfrac{4}{2} = 2$ ✓.
+
+**Example C (Method 2: multiply by the LCD).** Simplify $\dfrac{\frac{2}{x} - \frac{1}{y}}{\frac{1}{xy} + \frac{3}{x}}$.
+- **Find the LCD of all four small fractions:** the denominators are $x$, $y$, $xy$, $x$, so the LCD is $xy$.
+- **Multiply every term of the numerator and the denominator by $xy$ (Top-Top: Bottom-Top):**
+  $$\frac{xy \cdot \frac{2}{x} - xy \cdot \frac{1}{y}}{xy \cdot \frac{1}{xy} + xy \cdot \frac{3}{x}} = \frac{2y - x}{1 + 3y}$$
+- **Reduce:** nothing factors, so $\dfrac{2y - x}{1 + 3y}$ is the answer.
+- **Check:** at $x = 1$, $y = 1$: the original is $\dfrac{2 - 1}{1 + 3} = \dfrac{1}{4}$ and $\dfrac{2 - 1}{1 + 3} = \dfrac{1}{4}$ ✓.
+
+**Example D (binomial small denominators; (i) simplifies to a polynomial).** Simplify. (i) $\dfrac{x - \frac{4}{x}}{1 + \frac{2}{x}}$ $\;$ (ii) $\dfrac{\frac{x}{x + 1} - 1}{1 + \frac{2}{x + 1}}$
+- **(i) LCD is $x$; multiply through:** $\dfrac{x \cdot x - x \cdot \frac{4}{x}}{x \cdot 1 + x \cdot \frac{2}{x}} = \dfrac{x^2 - 4}{x + 2}$.
+- **Factor and reduce:** $\dfrac{(x - 2)(x + 2)}{x + 2} = x - 2$ — a polynomial, as in Jacobs's Example 2.
+- **(ii) LCD is $x + 1$; multiply through:** $\dfrac{(x + 1) \cdot \frac{x}{x + 1} - (x + 1) \cdot 1}{(x + 1) \cdot 1 + (x + 1) \cdot \frac{2}{x + 1}} = \dfrac{x - (x + 1)}{(x + 1) + 2} = \dfrac{-1}{x + 3}$.
+- **Check:** (i) at $x = 4$: $\dfrac{4 - 1}{1 + 0.5} = 2 = 4 - 2$ ✓. (ii) at $x = 1$: $\dfrac{0.5 - 1}{1 + 1} = -\dfrac{1}{4}$ and $\dfrac{-1}{4}$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Multiplying only the small fractions by the LCD.** The whole numbers and polynomials in the big numerator and denominator get multiplied too: $x \cdot 1 = x$ in Example D, not $1$.
+- **Multiplying only the top by the LCD.** The LCD must multiply both the big numerator and the big denominator — that is multiplying by $\dfrac{\text{LCD}}{\text{LCD}} = 1$. Multiplying the top alone changes the value.
+- **Canceling a term.** After clearing, $\dfrac{2(2x - 1) - 11}{3(2x - 1) - 17}$ has no common factor; the $2x - 1$'s are inside differences. Factor the finished numerator and denominator before canceling anything.
+- **Flipping the wrong fraction in Method 1.** $\dfrac{x + 2}{x} \div \dfrac{x^2 - 4}{x^2}$ becomes $\dfrac{x + 2}{x} \cdot \dfrac{x^2}{x^2 - 4}$ — flip the *denominator's* fraction only.
+- **Treating the main bar as a small bar.** $\dfrac{a}{\frac{b}{c}} = a \cdot \dfrac{c}{b}$, but $\dfrac{\frac{a}{b}}{c} = \dfrac{a}{bc}$. Write the main bar longer, and read which fraction is the divisor.
+[/box]
+
+Section 4. **Practice**
+
+Simplify each complex fraction. Use either method, and show the LCD you used.
+(a) $\dfrac{\frac{2}{3} + \frac{1}{6}}{\frac{5}{9}}$
+(b) $\dfrac{\frac{1}{x} + \frac{1}{2}}{\frac{1}{4}}$
+(c) $\dfrac{\frac{3}{a} - \frac{1}{b}}{\frac{1}{ab}}$
+(d) $\dfrac{1 + \frac{1}{x}}{1 - \frac{1}{x^2}}$
+(e) $\dfrac{\frac{x}{5} - \frac{5}{x}}{\frac{1}{5} + \frac{1}{x}}$
+(f) $\dfrac{\frac{2}{x + 3} + 1}{1 - \frac{4}{x + 3}}$
+(g) $\dfrac{\frac{1}{x} - \frac{1}{y}}{x - y}$
+(h) A cyclist rides $d$ miles to town at $12$ miles per hour and the same $d$ miles back at $18$ miles per hour. Her average speed for the whole trip is $\dfrac{\text{total distance}}{\text{total time}} = \dfrac{2d}{\frac{d}{12} + \frac{d}{18}}$. Simplify this complex fraction to find her average speed.
+
+Answer Key
+
+4. (a) LCD $18$: $\dfrac{18 \cdot \frac{2}{3} + 18 \cdot \frac{1}{6}}{18 \cdot \frac{5}{9}} = \dfrac{12 + 3}{10} = \dfrac{15}{10} = \dfrac{3}{2}$. (Method 1: $\dfrac{5}{6} \div \dfrac{5}{9} = \dfrac{5}{6} \cdot \dfrac{9}{5} = \dfrac{3}{2}$ ✓.)
+  (b) LCD $4x$: $\dfrac{4x \cdot \frac{1}{x} + 4x \cdot \frac{1}{2}}{4x \cdot \frac{1}{4}} = \dfrac{4 + 2x}{x} = \dfrac{2(x + 2)}{x}$. Check at $x = 2$: $\dfrac{1}{\frac{1}{4}} = 4$ and $\dfrac{2 \cdot 4}{2} = 4$ ✓.
+  (c) LCD $ab$: $\dfrac{ab \cdot \frac{3}{a} - ab \cdot \frac{1}{b}}{ab \cdot \frac{1}{ab}} = \dfrac{3b - a}{1} = 3b - a$. Check at $a = 1$, $b = 1$: $\dfrac{2}{1} = 2 = 3 - 1$ ✓.
+  (d) LCD $x^2$: $\dfrac{x^2 + x}{x^2 - 1} = \dfrac{x(x + 1)}{(x - 1)(x + 1)} = \dfrac{x}{x - 1}$. Check at $x = 2$: $\dfrac{1.5}{0.75} = 2 = \dfrac{2}{1}$ ✓.
+  (e) LCD $5x$: $\dfrac{5x \cdot \frac{x}{5} - 5x \cdot \frac{5}{x}}{5x \cdot \frac{1}{5} + 5x \cdot \frac{1}{x}} = \dfrac{x^2 - 25}{x + 5} = \dfrac{(x - 5)(x + 5)}{x + 5} = x - 5$. Check at $x = 10$: $\dfrac{2 - 0.5}{0.2 + 0.1} = 5 = 10 - 5$ ✓.
+  (f) LCD $x + 3$: $\dfrac{2 + (x + 3)}{(x + 3) - 4} = \dfrac{x + 5}{x - 1}$. Check at $x = 2$: $\dfrac{0.4 + 1}{1 - 0.8} = 7$ and $\dfrac{7}{1} = 7$ ✓.
+  (g) LCD $xy$: $\dfrac{y - x}{xy(x - y)}$; since $y - x = -1(x - y)$, this is $\dfrac{-1}{xy} = -\dfrac{1}{xy}$. Check at $x = 1$, $y = 2$: $\dfrac{1 - 0.5}{-1} = -\dfrac{1}{2}$ and $-\dfrac{1}{2}$ ✓.
+  (h) LCD $36$: $\dfrac{36 \cdot 2d}{36 \cdot \frac{d}{12} + 36 \cdot \frac{d}{18}} = \dfrac{72d}{3d + 2d} = \dfrac{72d}{5d} = \dfrac{72}{5} = 14.4$. **Answer:** $14.4$ miles per hour, whatever the distance $d$. Check with $d = 36$: time $3 + 2 = 5$ h for $72$ mi, and $\dfrac{72}{5} = 14.4$ ✓ (less than the $15$ you might guess, because more time is spent at the slower speed).

@@ -1,0 +1,130 @@
+PA.11.2 — Triangles and the Triangle Angle Sum
+Pre-Algebra · Unit 11: Angles, Triangles, and Polygons · no linked textbook section · Jacobs-Geo Ch. 4 L. 5, Ch. 5 L. 2, Ch. 6 L. 5 (definitions and theorems)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.11.2, map: pre-algebra, unit: 11, title: Triangles and the Triangle Angle Sum, sources: none linked; Jacobs-Geo Ch. 4 L. 5 (pp. 157–158) classifying triangles; Jacobs-Geo Ch. 5 L. 2 (p. 191) exterior angle; Jacobs-Geo Ch. 6 L. 5 (pp. 236–238) Angle Sum Theorem and corollaries, standards: TEKS 7.11C; TEKS 8.8D; CCSS 8.G.A.5, prereqs: PA.11.1; PA.9.3, next: PA.11.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **triangle** has three sides and three angles; the angles inside it are its **interior angles**. Triangles are classified two ways (Jacobs). **By sides:** a triangle is **scalene** iff it has no equal sides; **isosceles** iff it has at least two equal sides; **equilateral** iff all of its sides are equal (so every equilateral triangle is also isosceles). **By angles:** a triangle is **obtuse** iff it has an obtuse angle; **right** iff it has a right angle; **acute** iff all of its angles are acute; **equiangular** iff all of its angles are equal. A full description uses one word from each list: "isosceles right," "scalene obtuse."
+Equal sides are marked with matching **tick marks**; a right angle with a small square.
+An **exterior angle** of a triangle is an angle that forms a linear pair with an angle of the triangle (Jacobs) — extend one side past a vertex, and the angle between the extension and the other side is exterior. The two angles of the triangle *not* at that vertex are its **remote interior angles**.
+[/box]
+
+[box: Key idea]
+**The Angle Sum Theorem (Jacobs, Theorem 20):** *The sum of the angles of a triangle is $180°$.* Tear the three corners off a paper triangle and fit them together: they make a straight angle. So if two angles are known, the third is $180°$ minus their sum.
+Two corollaries follow at once: *the acute angles of a right triangle are complementary* (the right angle uses $90°$, leaving $90°$ for the other two), and *each angle of an equilateral triangle is $60°$* ($180° \div 3$).
+**The exterior angle (Jacobs, Theorem 21):** *An exterior angle of a triangle is equal to the sum of the remote interior angles.* Why: the exterior angle and the interior angle next to it add to $180°$ (linear pair), and so do that interior angle and the two remote ones (angle sum) — so the exterior angle equals the two remote ones together.
+**To find a missing angle:**
+(1) Write the equation: the three interior angles add to $180$, or an exterior angle equals the sum of its two remote interior angles.
+(2) Solve it (PA.9.1–PA.9.3): $47 + 85 + x = 180$, or $x + 2x + 3x = 180$.
+(3) **Check** that the three interior angles add to $180°$, and that each angle's size fits its classification.
+[/box]
+
+[box gold: An exterior angle is outside — it is not one of the three]
+At a vertex, the interior angle and the exterior angle are a linear pair: they add to $180°$. Do not add an exterior angle into the $180°$ sum of the triangle; use it with its two *remote* interior angles.
+[/box]
+
+[box gray: Connections]
+Builds on PA.11.1 Angles and Angle Relationships (linear pairs, complementary angles) and PA.9.3 Solving Two-Step Equations (angles written with a variable). Leads to PA.11.3 Polygons and Quadrilaterals (angle sums of polygons from triangles), PA.14.1 The Pythagorean Theorem (right triangles), and GE.5.4 The Angles of a Triangle, where the theorem is proved.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (classify by sides and by angles).** Classify each triangle.
+[figure]
+size: 1.5in
+title: (i)
+triangle ABC CA=5 CB=5 angle C=106
+side CA 5 [ticks: 1]
+side CB 5 [ticks: 1]
+angle C 106°
+[/figure]
+
+[figure]
+size: 1.3in
+title: (ii)
+right triangle ABC legs 4 3
+side AB 4
+side BC 3
+side CA 5
+right angle ABC
+[/figure]
+- **Triangle (i):** two sides are equal ($5$ and $5$), so it is **isosceles**; the $106°$ angle is obtuse, so it is **obtuse**. An isosceles obtuse triangle.
+- **Triangle (ii):** sides $3$, $4$, $5$ are all different, so it is **scalene**; the square mark shows a right angle, so it is **right**. A scalene right triangle.
+- **Check:** a triangle cannot have two obtuse or two right angles (two of them already exceed or equal $180°$), so one such angle settles the angle classification ✓.
+
+**Example B (the angle sum).** Find $x$.
+[figure]
+size: 1.6in
+triangle ABC AB=6 angle A=47 angle B=85
+angle A 47°
+angle B 85°
+angle C $x°$
+[/figure]
+- **Equation:** $47 + 85 + x = 180$.
+- **Solve:** $132 + x = 180$, so $x = 48$.
+- **Answer:** $\angle C = 48°$; the triangle is acute (all three angles are under $90°$) and scalene (three different angles go with three different sides).
+- **Check:** $47 + 85 + 48 = 180$ ✓.
+
+**Example C (angles given with a variable).** The angles of a triangle measure $x°$, $2x°$ and $3x°$. Find the three angles and classify the triangle.
+- **Equation:** $x + 2x + 3x = 180$, so $6x = 180$.
+- **Solve:** $x = 30$. The angles are $30°$, $60°$ and $90°$.
+- **Classify:** one right angle — a **right** triangle; three different angles — **scalene**.
+- **Check:** $30 + 60 + 90 = 180$ ✓, and the two acute angles $30°$ and $60°$ are complementary, as the corollary says ✓.
+
+**Example D (an exterior angle).** In triangle $ABC$, $\angle A = 42°$ and $\angle B = 65°$. Side $BC$ is extended to $D$. Find the exterior angle $\angle ACD$ and the interior angle $\angle ACB$.
+[figure]
+size: 2.0in
+triangle ABC AB=6 angle A=42 angle B=65
+point D from C 2 at 115 [label: $D$]
+segment C D
+angle A 42°
+angle B 65°
+angle ACD $x°$
+[/figure]
+- **Exterior angle theorem:** $\angle ACD$ equals the sum of the remote interior angles $\angle A$ and $\angle B$: $x = 42 + 65 = 107$.
+- **Interior angle:** $\angle ACB$ and $\angle ACD$ are a linear pair: $\angle ACB = 180 - 107 = 73°$.
+- **Answer:** $\angle ACD = 107°$, $\angle ACB = 73°$.
+- **Check:** the interior angles $42 + 65 + 73 = 180$ ✓, and $73 + 107 = 180$ along line $BD$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding an exterior angle into the $180°$.** The triangle's three *interior* angles add to $180°$. An exterior angle pairs with its remote interior angles, or with its neighbor as a linear pair.
+- **Subtracting only one angle.** With angles $47°$ and $85°$, the third is $180 - 47 - 85 = 48°$, not $180 - 85 = 95°$.
+- **Thinking "isosceles" rules out "equilateral."** Jacobs's definition says *at least* two equal sides, so an equilateral triangle is isosceles too. Classify by the most specific word.
+- **Calling a triangle "acute" because it has an acute angle.** Every triangle has at least two acute angles. *Acute* means all three are acute; one obtuse or one right angle names the triangle.
+[/box]
+
+Section 4. **Practice**
+
+Classify, or find the angles, as directed. Figures are not to scale.
+(a) A triangle has three sides of length $7$. Classify it by sides and by angles, and give its angle measures.
+(b) A triangle has angles $90°$, $35°$ and $55°$ and no two equal sides. Classify it by sides and by angles.
+(c) Two angles of a triangle measure $112°$ and $29°$. Find the third angle and classify the triangle by angles.
+(d) One acute angle of a right triangle measures $58°$. Find the other acute angle.
+(e) The angles of a triangle measure $x°$, $x°$ and $4x°$. Find the three angles and classify the triangle by sides and by angles.
+(f) Find $y$.
+[figure]
+size: 2.0in
+triangle ABC AB=6 angle A=55 angle B=70
+point D from C 2 at 110 [label: $D$]
+segment C D
+angle A 55°
+angle B 70°
+angle ACD $y°$
+[/figure]
+(g) An exterior angle of a triangle measures $130°$, and one of its remote interior angles measures $48°$. Find the other remote interior angle and the interior angle adjacent to the exterior angle.
+(h) Can a triangle have two obtuse angles? Two right angles? Explain using the angle sum.
+
+Answer Key
+
+4. (a) All sides equal: **equilateral** (and therefore isosceles). Each angle is $180° \div 3 = 60°$, so it is **equiangular** and **acute**.
+  (b) No equal sides: **scalene**. It has a $90°$ angle: **right**. A scalene right triangle. Check: $90 + 35 + 55 = 180$ ✓.
+  (c) $180 - 112 - 29 = 39$. **Answer:** $39°$; the $112°$ angle makes it **obtuse**. Check: $112 + 29 + 39 = 180$ ✓.
+  (d) The acute angles of a right triangle are complementary: $90 - 58 = 32°$. Check: $90 + 58 + 32 = 180$ ✓.
+  (e) $x + x + 4x = 180$, so $6x = 180$ and $x = 30$. The angles are $30°$, $30°$ and $120°$. Two equal angles go with two equal sides: **isosceles**; the $120°$ angle makes it **obtuse**. Check: $30 + 30 + 120 = 180$ ✓.
+  (f) Exterior angle $= $ sum of the remote interior angles: $y = 55 + 70 = 125$. **Answer:** $y = 125$. Check: the interior angle at $C$ is $180 - 125 = 55$, and $55 + 70 + 55 = 180$ ✓.
+  (g) Other remote interior angle: $130 - 48 = 82°$. Adjacent interior angle: $180 - 130 = 50°$. Check: $48 + 82 + 50 = 180$ ✓.
+  (h) No to both. Two obtuse angles are each more than $90°$, so together they exceed $180°$ — nothing is left for the third angle. Two right angles use exactly $180°$, leaving $0°$ for the third angle, which is impossible. The three angles must add to $180°$ with each one positive.

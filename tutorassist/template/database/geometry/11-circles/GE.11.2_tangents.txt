@@ -1,0 +1,192 @@
+GE.11.2 — Tangents
+Geometry · Unit 11: Circles · Jacobs-Geo Ch. 12 L. 2 · Jacobs-Geo Ch. 12 L. 6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.11.2, map: geometry, unit: 11, title: Tangents, sources: Jacobs-Geo Ch. 12 L. 2 (pp. 491–493: definition of tangent and Theorems 59–60); Jacobs-Geo Ch. 12 L. 6 (pp. 516–517: tangent segments and Theorem 66); common tangents: none uploaded (standard practice; Jacobs' band-saw exercise p. 493 only), standards: SAT S19 Circles; TEKS G.12A; CCSS G-C.2; CCSS G-C.4, prereqs: GE.11.1; GE.8.4, next: GE.11.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Definition.** A **tangent** to a circle is a line in the plane of the circle that intersects the circle in exactly one point. That point is the **point of contact** (also called the **point of tangency**).
+
+**Definition.** If a line is tangent to a circle, then any segment of the line having the point of tangency as one of its endpoints is a **tangent segment** to the circle. A point outside the circle is an **external point**.
+
+A **common tangent** is a line tangent to each of two circles. It is a **common external tangent** if it does not cross the segment joining the centers, and a **common internal tangent** if it does.
+
+Recall: a **secant** meets the circle in two points; a tangent meets it in one.
+[/box]
+
+[box: Key idea]
+A hammer thrower lets go and the hammer flies off along a tangent — at right angles to the wire, which is a radius. That is the first theorem.
+
+**Theorem 59.** If a line is tangent to a circle, it is perpendicular to the radius drawn to the point of contact.
+
+*Why (indirect):* if $\ell$ were not perpendicular to $OA$, the foot $B$ of the perpendicular from $O$ would be a different point of $\ell$; the point $C$ on $\ell$ with $BC = BA$ would give $OC = OA$ (SAS), putting a second point of $\ell$ on the circle — impossible for a tangent.
+
+**Theorem 60.** If a line is perpendicular to a radius at its outer endpoint, it is tangent to the circle.
+
+*Why:* any other point $B$ of the line is the end of the hypotenuse $OB$ of right $\triangle OAB$, so $OB > OA = r$ and $B$ is outside the circle.
+
+**Theorem 66 (The Tangent Segments Theorem).** The tangent segments to a circle from an external point are equal.
+
+*Why:* draw $OA$, $OB$ and $OP$. By Theorem 59, $\angle PAO$ and $\angle PBO$ are right angles; $OA = OB$ (radii) and $OP = OP$, so $\triangle PAO \cong \triangle PBO$ by HL, and $PA = PB$.
+
+**The tangent right triangle.** The radius to the point of contact, the tangent segment and the segment to the center form a right triangle with the right angle at the point of contact:
+$$OP^2 = r^2 + PA^2$$
+
+**Common tangents.** Both radii to the points of contact are perpendicular to the common tangent, so they are parallel. A segment from the smaller center parallel to the tangent makes a rectangle and a right triangle. For centers $d$ apart and radii $R$ and $r$, the tangent segment $AB$ between the points of contact has
+$$AB^2 = d^2 - (R - r)^2 \;\;\text{(external)} \qquad AB^2 = d^2 - (R + r)^2 \;\;\text{(internal)}$$
+
+To work a tangent problem:
+(1) Draw the radius to every point of contact and mark the right angle (Theorem 59).
+(2) Mark equal tangent segments from the same external point (Theorem 66).
+(3) Use the right triangle: the Pythagorean Theorem for lengths, or its converse (with Theorem 60) to show a line *is* tangent.
+[/box]
+
+[figure]
+size: small
+circle O radius 3
+point A from O 3 at 300
+point T (4.0981, -1.0981) [hidden]
+point U (-1.0981, -4.0981) [hidden]
+line U T
+text (4.3, -0.55) $\ell$
+segment O A
+right angle OAT
+side OA $r$
+[/figure]
+
+[figure]
+size: 2.2in
+circle O radius 3
+point P (7, 0)
+point A (1.2857, 2.7105)
+point B (1.2857, -2.7105)
+segment O A
+segment O B
+segment O P [dashed]
+side PA [ticks: 1]
+side PB [ticks: 1]
+right angle OAP
+right angle OBP
+[/figure]
+
+[figure]
+size: 2.4in
+point Q (7, 0)
+circle O radius 3
+circle Q radius 1.5
+point A (0.6429, 2.9303)
+point B (7.3214, 1.4652)
+point C (0.3214, 1.4652)
+line A B
+segment O A
+segment Q B
+segment O Q [dashed]
+segment Q C [dashed]
+right angle OAB
+right angle QBA
+right angle OCQ
+[/figure]
+
+Left: Theorem 59, tangent $\ell \perp OA$. Middle: Theorem 66, $PA = PB$. Right: a common external tangent $AB$; $QC \parallel AB$ makes rectangle $ABQC$ and right $\triangle OCQ$ with $OC = R - r$.
+
+[box gold: The right angle is at the point of contact]
+In $\triangle OAP$ the hypotenuse is $OP$ — the segment to the external point — not the radius and not the tangent segment.
+[/box]
+
+[box gray: Connections]
+Builds on GE.11.1 Circles, Radii, and Chords and GE.8.4 The Pythagorean Theorem: Proof and Applications.
+
+Leads to GE.11.4 Inscribed Angles (the tangent–chord angle), GE.11.5 Secant and Tangent Angles, GE.11.6 Segment Lengths in Circles (the secant–tangent product) and GE.12.3 Angle Bisectors and the Incenter, whose incircle is tangent to all three sides.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a tangent segment).** Circle $O$ has radius $5$, and point $P$ is $13$ units from $O$. Find the length of a tangent segment from $P$.
+
+[figure]
+size: small
+circle O radius 5
+point P (13, 0)
+point A (1.9231, 4.6154)
+segment O A
+segment O P
+segment P A
+right angle OAP
+side OA 5
+side OP 13
+side PA $x$
+[/figure]
+
+- **Right angle:** $\angle OAP = 90°$ by Theorem 59, so $OP = 13$ is the hypotenuse.
+- **Pythagorean Theorem:** $x^2 = 13^2 - 5^2 = 169 - 25 = 144$, so $x = 12$.
+- **Check:** $5^2 + 12^2 = 169 = 13^2$ ✓, and by Theorem 66 the other tangent segment from $P$ is also $12$.
+
+**Example B (is the line tangent?).** In circle $O$ with radius $8$, point $A$ is on the circle, $AP = 15$ and $OP = 17$. Is $\overleftrightarrow{AP}$ tangent to the circle?
+- **Test for a right angle:** $OA^2 + AP^2 = 64 + 225 = 289 = 17^2 = OP^2$.
+- **Converse of the Pythagorean Theorem:** $\angle OAP$ is a right angle, so $\overleftrightarrow{AP} \perp OA$ at its outer endpoint.
+- **Conclude (Theorem 60):** yes, $\overleftrightarrow{AP}$ is tangent at $A$.
+- **Check:** if $OP$ had been $18$, then $289 \ne 324$ and the angle would not be right — the line would cut the circle again ✓.
+
+**Example C (equal tangent segments).** From external point $P$, tangent segments touch circle $O$ at $A$ and $B$. $PA = 3x - 4$ and $PB = x + 10$, and $\angle APB = 54°$. Find $PA$ and $\angle AOB$.
+- **Theorem 66:** $3x - 4 = x + 10$, so $2x = 14$, $x = 7$ and $PA = PB = 17$.
+- **Angles of quadrilateral $PAOB$:** $\angle PAO = \angle PBO = 90°$ (Theorem 59), and the angles add to $360°$: $\angle AOB = 360° - 90° - 90° - 54° = 126°$.
+- **Check:** $PB = 7 + 10 = 17$ ✓; and $\angle AOB + \angle APB = 180°$, as it must be when two angles of the quadrilateral are right ✓.
+
+**Example D (a common external tangent).** A belt runs straight between two pulleys with radii $9$ cm and $4$ cm whose centers are $13$ cm apart. How long is the straight stretch of belt between its points of contact?
+
+[figure]
+size: 2.6in
+point Q (13, 0)
+circle O radius 9
+circle Q radius 4
+point A (3.4615, 8.3077)
+point B (14.5385, 3.6923)
+point C (1.9231, 4.6154)
+segment A B
+segment O A
+segment Q B
+segment O Q [dashed]
+segment Q C [dashed]
+right angle OAB
+right angle QBA
+right angle OCQ
+side OQ 13
+side AB $x$
+[/figure]
+
+- **Rectangle:** radii $OA$ and $QB$ are both perpendicular to $AB$. Draw $QC \parallel AB$ to $OA$: $ABQC$ is a rectangle, so $QC = x$ and $AC = 4$, $OC = 9 - 4 = 5$.
+- **Right triangle $OCQ$:** $x^2 = 13^2 - 5^2 = 144$, so $x = 12$ cm.
+- **Check:** with the formula, $\sqrt{d^2 - (R - r)^2} = \sqrt{169 - 25} = 12$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Making the radius the hypotenuse.** The right angle is at the point of contact, so $OP$ is the hypotenuse: $PA^2 = OP^2 - r^2$, not $r^2 - OP^2$ and not $OP^2 + r^2$.
+- **Calling a line tangent because it "looks" tangent.** Prove it: show the angle with the radius is $90°$ (converse of the Pythagorean Theorem, then Theorem 60).
+- **Using Theorem 66 on segments from different points.** Only the two tangent segments from the *same* external point are equal.
+- **Using $R + r$ for an external tangent.** External: $d^2 - (R - r)^2$. Internal (crossing between the circles): $d^2 - (R + r)^2$.
+- **Forgetting the right angles in quadrilateral $PAOB$.** $\angle P$ and $\angle O$ are supplementary only because the angles at $A$ and $B$ are $90°$.
+[/box]
+
+Section 4. **Practice**
+
+(a) $\overline{PA}$ is tangent to circle $O$ at $A$. The radius is $7$ and $PA = 24$. Find $OP$.
+(b) Circle $O$ has radius $6$ and point $P$ is $10$ units from $O$. Find the length of a tangent segment from $P$.
+(c) In circle $O$ with radius $9$, point $A$ is on the circle, $AP = 12$ and $OP = 16$. Is $\overleftrightarrow{AP}$ tangent to the circle? Explain.
+(d) Tangent segments from $P$ touch circle $O$ at $A$ and $B$. $PA = 2x + 5$ and $PB = 4x - 3$. Find $PA$.
+(e) A circle is inscribed in $\triangle ABC$: it touches $AB$ at $D$, $BC$ at $E$ and $CA$ at $F$. $AD = 4$, $BE = 6$ and $CF = 5$. Find the three sides and the perimeter of the triangle.
+(f) Tangent segments $PA$ and $PB$ touch circle $O$, and $\angle APB = 50°$. Find $\angle AOB$.
+(g) Two circles with radii $3$ and $5$ have centers $17$ units apart. Find the length of a common internal tangent segment between the points of contact.
+(h) The top of a lighthouse is $200$ ft above the sea. Taking Earth as a sphere of radius $3960$ mi, the line of sight from the top to the horizon is tangent to Earth. How far is the horizon from the top of the lighthouse, to the nearest tenth of a mile? (1 mi $= 5280$ ft.)
+
+Answer Key
+
+4. (a) $\angle OAP = 90°$: $OP = \sqrt{7^2 + 24^2} = \sqrt{625} = 25$.
+  (b) $PA = \sqrt{10^2 - 6^2} = \sqrt{64} = 8$.
+  (c) $9^2 + 12^2 = 81 + 144 = 225$, but $16^2 = 256$. Since $225 \ne 256$, $\angle OAP$ is not a right angle, so by Theorem 59 the line is **not** tangent.
+  (d) Theorem 66: $2x + 5 = 4x - 3$, so $x = 4$ and $PA = 13$.
+  (e) Tangent segments from each vertex are equal: $AF = AD = 4$, $BD = BE = 6$, $CE = CF = 5$. So $AB = 4 + 6 = 10$, $BC = 6 + 5 = 11$, $CA = 5 + 4 = 9$. **Answer:** sides $10$, $11$, $9$; perimeter $30$.
+  (f) In quadrilateral $PAOB$ the angles at $A$ and $B$ are $90°$: $\angle AOB = 360° - 180° - 50° = 130°$.
+  (g) Internal tangent: $AB = \sqrt{17^2 - (3 + 5)^2} = \sqrt{289 - 64} = \sqrt{225} = 15$.
+  (h) $200$ ft $= \frac{200}{5280} \approx 0.03788$ mi. The radius to the point of contact is perpendicular to the line of sight, so $(\text{distance})^2 = (3960 + 0.03788)^2 - 3960^2 \approx 300.0$. **Answer:** about $17.3$ mi.

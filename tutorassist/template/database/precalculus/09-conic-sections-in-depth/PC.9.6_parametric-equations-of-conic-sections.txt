@@ -1,0 +1,126 @@
+PC.9.6 — Parametric Equations of Conic Sections
+Precalculus · Unit 9: Conic Sections in Depth · Demana-Calc §1.4 · Blitzer-PC §9.5 · AP Precalculus 4.7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.9.6, map: precalculus, unit: 9, title: Parametric Equations of Conic Sections, sources: Demana-Calc §1.4 (pp. 29–31: parametric curve; circles; ellipses); Blitzer-PC §9.5 (pp. 1015–1017: eliminating the parameter with trigonometric identities; the shifted ellipse x = 2 + 3 cos t); hyperbola and parabola parametrizations from CED 4.7 and standard practice, standards: AP Precalculus 4.7 Parametrization of Implicitly Defined Functions, prereqs: PC.8.4; PC.9.3, next: PC.9.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+If $x$ and $y$ are both functions of a third variable $t$, the **parameter**, then the points $(x(t), y(t))$ form a **parametric curve**, and $x = f(t)$, $y = g(t)$ are **parametric equations** for it (Demana). The set of $t$-values used is the **parameter interval**; for $a \le t \le b$, $(f(a), g(a))$ is the **initial point** and $(f(b), g(b))$ the **terminal point**. Giving such equations and an interval is called **parametrizing** the curve.
+
+An implicitly defined curve (PC.9.1) is **parametrized** when every point $(x(t), y(t))$ satisfies its equation and the points fill the part of the curve you want.
+
+**Eliminating the parameter** means combining the parametric equations into one rectangular equation in $x$ and $y$ (Blitzer). For conics the tools are the **Pythagorean identities** $\cos^2 t + \sin^2 t = 1$ and $1 + \tan^2 t = \sec^2 t$, that is, $\sec^2 t - \tan^2 t = 1$.
+
+The **orientation** of the curve is the direction it is traced as $t$ increases.
+[/box]
+
+[box: Key idea]
+Each conic's standard form already looks like a Pythagorean identity. Make each fraction equal to a trig function, and the identity does the rest.
+(1) **Ellipse** $\dfrac{(x - h)^2}{a^2} + \dfrac{(y - k)^2}{b^2} = 1$ (also a circle when $a = b$):
+  $$x = h + a\cos t, \quad y = k + b\sin t, \quad 0 \le t \le 2\pi$$
+  This starts at $(h + a, k)$ and goes once around counterclockwise. Here $a$ goes with $x$ whichever axis is longer.
+(2) **Hyperbola** $\dfrac{(x - h)^2}{a^2} - \dfrac{(y - k)^2}{b^2} = 1$:
+  $$x = h + a\sec t, \quad y = k + b\tan t$$
+  For $-\frac{\pi}{2} < t < \frac{\pi}{2}$, $\sec t \ge 1$: the **right** branch. For $\frac{\pi}{2} < t < \frac{3\pi}{2}$, $\sec t \le -1$: the **left** branch. For $\dfrac{(y - k)^2}{a^2} - \dfrac{(x - h)^2}{b^2} = 1$, put $\sec t$ in $y$ instead: $y = k + a\sec t$, $x = h + b\tan t$.
+(3) **Parabola** $y = a(x - h)^2 + k$, or any $y = f(x)$: $x = t$, $y = f(t)$. A sideways parabola $(y - k)^2 = 4p(x - h)$: $y = k + t$, $x = h + \dfrac{t^2}{4p}$.
+(4) **Converting back:** solve each equation for its trig function, square, and use the identity. Then use the parameter interval to say which **portion** of the conic is traced, and in which direction: plug in the starting value, an inside value, and the ending value of $t$.
+[/box]
+
+[box gold: Changing the direction or the start]
+Swapping $\cos t$ and $\sin t$ ($x = h + a\sin t$, $y = k + b\cos t$) starts at the top, $(h, k + b)$, and traces **clockwise**. Replacing $t$ with $-t$ also reverses the direction.
+[/box]
+
+[box gray: Connections]
+Builds on PC.8.4 Parametrizing Lines, Circles, and Curves and PC.9.3 Hyperbolas with Center $(h, k)$ (with PC.9.2 for ellipses). Leads to PC.9.7 Polar Equations of Conics, another way to describe a conic with one variable, and to parametric derivatives in calculus.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (parametrizing a shifted ellipse, both directions).** Parametrize $\dfrac{(x - 3)^2}{16} + \dfrac{(y + 1)^2}{9} = 1$ (i) counterclockwise from the right vertex, (ii) clockwise from the top.
+
+[graph]
+x: -2 to 8
+y: -5 to 3
+size: small
+parametric x = 3 + 4cos(t), y = -1 + 3sin(t) for 0 <= t <= 2pi [arrows]
+point (7, -1)
+point (3, 2)
+[/graph]
+- **Match the identity:** let $\frac{x - 3}{4} = \cos t$ and $\frac{y + 1}{3} = \sin t$.
+- **(i):** $x = 3 + 4\cos t$, $y = -1 + 3\sin t$, $0 \le t \le 2\pi$. At $t = 0$: $(7, -1)$, the right vertex; at $t = \frac{\pi}{2}$: $(3, 2)$, the top — counterclockwise (graphed).
+- **(ii):** $x = 3 + 4\sin t$, $y = -1 + 3\cos t$, $0 \le t \le 2\pi$. At $t = 0$: $(3, 2)$; at $t = \frac{\pi}{2}$: $(7, -1)$ — moving right from the top, so clockwise.
+- **Check:** $\left(\frac{4\cos t}{4}\right)^2 + \left(\frac{3\sin t}{3}\right)^2 = \cos^2 t + \sin^2 t = 1$ ✓, and the same for (ii).
+
+**Example B (eliminating the parameter; a portion of the curve).** Sketch the curve $x = -2 + 5\cos t$, $y = 1 + 2\sin t$, $0 \le t \le \pi$, by eliminating the parameter.
+
+[graph]
+x: -8 to 4
+y: -2 to 4
+size: small
+parametric x = -2 + 5cos(t), y = 1 + 2sin(t) for 0 <= t <= pi [arrows, dots]
+parametric x = -2 + 5cos(t), y = 1 + 2sin(t) for pi <= t <= 2pi [gray, dotted]
+point C (-2, 1)
+[/graph]
+- **Solve for the trig functions:** $\cos t = \frac{x + 2}{5}$ and $\sin t = \frac{y - 1}{2}$.
+- **Square and add:**
+  $$\frac{(x + 2)^2}{25} + \frac{(y - 1)^2}{4} = \cos^2 t + \sin^2 t = 1$$
+  an ellipse with center $(-2, 1)$, $a = 5$, $b = 2$.
+- **Which portion:** $t = 0$ gives $(3, 1)$; $t = \frac{\pi}{2}$ gives $(-2, 3)$; $t = \pi$ gives $(-7, 1)$. Since $\sin t \ge 0$ on $[0, \pi]$, $y \ge 1$.
+- **Answer:** the **top half** of the ellipse, traced counterclockwise from $(3, 1)$ to $(-7, 1)$.
+- **Check:** $t = \frac{\pi}{2}$: $\frac{0}{25} + \frac{4}{4} = 1$ ✓.
+
+**Example C (a hyperbola with $\sec t$ and $\tan t$).** Parametrize $\dfrac{(x - 1)^2}{4} - \dfrac{(y + 2)^2}{9} = 1$ and say which branch each $t$-interval traces.
+
+[graph]
+x: -6 to 8
+y: -9 to 5
+size: small
+parametric x = 1 + 2sec(t), y = -2 + 3tan(t) for -1.3 <= t <= 1.3 [arrows]
+parametric x = 1 + 2sec(t), y = -2 + 3tan(t) for 1.85 <= t <= 4.43 [red, arrows]
+point (3, -2)
+point (-1, -2)
+[/graph]
+- **Match the identity:** $\sec^2 t - \tan^2 t = 1$, so let $\frac{x - 1}{2} = \sec t$ and $\frac{y + 2}{3} = \tan t$:
+  $$x = 1 + 2\sec t, \qquad y = -2 + 3\tan t$$
+- **Right branch:** for $-\frac{\pi}{2} < t < \frac{\pi}{2}$, $\sec t \ge 1$, so $x \ge 3$; $t = 0$ gives the vertex $(3, -2)$, and $y$ increases with $t$ (traced upward, navy).
+- **Left branch:** for $\frac{\pi}{2} < t < \frac{3\pi}{2}$, $\sec t \le -1$, so $x \le -1$; $t = \pi$ gives the vertex $(-1, -2)$ (red).
+- **Check:** $\left(\frac{2\sec t}{2}\right)^2 - \left(\frac{3\tan t}{3}\right)^2 = \sec^2 t - \tan^2 t = 1$ ✓. At $t = \frac{\pi}{4}$: $(1 + 2\sqrt{2}, 1)$, and $\frac{8}{4} - \frac{9}{9} = 1$ ✓.
+
+**Example D (parabolas).** Parametrize (i) $y = 2(x + 1)^2 - 3$ and (ii) $(y - 1)^2 = 8(x + 2)$.
+- **(i) A function of $x$:** $x = t$, $y = 2(t + 1)^2 - 3$ for all real $t$; it is traced left to right.
+- **(ii) Sideways:** let $y = 1 + t$; then $t^2 = 8(x + 2)$, so $x = -2 + \frac{t^2}{8}$. The curve is traced from bottom to top, passing the vertex $(-2, 1)$ at $t = 0$.
+- **Check (ii):** $(y - 1)^2 = t^2$ and $8(x + 2) = 8 \cdot \frac{t^2}{8} = t^2$ ✓. At $t = 4$: $(0, 5)$, and $16 = 8(2)$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Putting $a$ with the wrong variable.** In $x = h + a\cos t$, $a$ is the denominator's root *under $x$*, even when $b > a$. Match each variable to its own denominator.
+- **Using $\cos^2 t + \sin^2 t$ for a hyperbola.** A difference of squares needs $\sec^2 t - \tan^2 t = 1$.
+- **Forgetting the parameter interval.** $x = -2 + 5\cos t$, $y = 1 + 2\sin t$ for $0 \le t \le \pi$ is only the top half. Always test the start, middle and end values of $t$.
+- **Expecting one interval to give both branches.** $\sec t$ is undefined at $t = \frac{\pi}{2}$; one branch comes from $(-\frac{\pi}{2}, \frac{\pi}{2})$, the other from $(\frac{\pi}{2}, \frac{3\pi}{2})$.
+- **Using the wrong sign for the shift.** For $(x - 3)^2$ and $(y + 1)^2$ the center is $(3, -1)$, so the equations start $x = 3 + \dots$ and $y = -1 + \dots$.
+[/box]
+
+Section 4. **Practice**
+
+Give a parameter interval with every parametrization.
+(a) Parametrize $\dfrac{(x + 1)^2}{9} + \dfrac{(y - 4)^2}{25} = 1$, traced once counterclockwise starting at $(2, 4)$.
+(b) Eliminate the parameter and describe the curve: $x = 4 + 2\cos t$, $y = -3 + 6\sin t$, $\pi \le t \le 2\pi$. Give the initial and terminal points and the direction.
+(c) Parametrize the circle $(x - 2)^2 + (y + 5)^2 = 49$, traced once clockwise starting at its top point.
+(d) Eliminate the parameter: $x = 3\sec t$, $y = -1 + 4\tan t$, $-\frac{\pi}{2} < t < \frac{\pi}{2}$. Which part of the conic is traced?
+(e) Parametrize $\dfrac{(y + 2)^2}{16} - \dfrac{(x - 5)^2}{4} = 1$. Which $t$-interval gives the upper branch?
+(f) Parametrize the parabola $(x - 3)^2 = -12(y - 1)$.
+(g) Eliminate the parameter: $x = 1 + t^2$, $y = 2t - 3$, $t$ any real number. Identify the conic and its vertex.
+(h) A go-kart drives counterclockwise around the track $\dfrac{x^2}{400} + \dfrac{y^2}{100} = 1$ (meters), starting at $(20, 0)$ and finishing each lap in $60$ seconds at a steady angular rate. Write parametric equations with $t$ in seconds, and find its position at $t = 10$ s.
+
+Answer Key
+
+4. (a) $\frac{x + 1}{3} = \cos t$ and $\frac{y - 4}{5} = \sin t$. **Answer:** $x = -1 + 3\cos t$, $y = 4 + 5\sin t$, $0 \le t \le 2\pi$. At $t = 0$: $(2, 4)$ ✓; at $t = \frac{\pi}{2}$: $(-1, 9)$, the top — counterclockwise ✓.
+  (b) $\cos t = \frac{x - 4}{2}$, $\sin t = \frac{y + 3}{6}$, so $\dfrac{(x - 4)^2}{4} + \dfrac{(y + 3)^2}{36} = 1$. $t = \pi$: $(2, -3)$; $t = \frac{3\pi}{2}$: $(4, -9)$; $t = 2\pi$: $(6, -3)$. **Answer:** the bottom half of the ellipse ($y \le -3$), from $(2, -3)$ to $(6, -3)$, counterclockwise.
+  (c) Center $(2, -5)$, radius $7$, top point $(2, 2)$. **Answer:** $x = 2 + 7\sin t$, $y = -5 + 7\cos t$, $0 \le t \le 2\pi$. At $t = 0$: $(2, 2)$; at $t = \frac{\pi}{2}$: $(9, -5)$ — moving right from the top, so clockwise ✓.
+  (d) $\sec t = \frac{x}{3}$, $\tan t = \frac{y + 1}{4}$, so $\dfrac{x^2}{9} - \dfrac{(y + 1)^2}{16} = 1$. **Answer:** a hyperbola; since $\sec t \ge 1$ here, $x \ge 3$: only the **right branch**, traced upward (vertex $(3, -1)$ at $t = 0$).
+  (e) $\frac{y + 2}{4} = \sec t$ and $\frac{x - 5}{2} = \tan t$. **Answer:** $x = 5 + 2\tan t$, $y = -2 + 4\sec t$; $-\frac{\pi}{2} < t < \frac{\pi}{2}$ gives $\sec t \ge 1$, $y \ge 2$: the upper branch. ($\frac{\pi}{2} < t < \frac{3\pi}{2}$ gives the lower branch, $y \le -6$.)
+  (f) Let $x = 3 + t$; then $t^2 = -12(y - 1)$, so $y = 1 - \frac{t^2}{12}$. **Answer:** $x = 3 + t$, $y = 1 - \frac{t^2}{12}$, $t$ any real number. Check: $(x - 3)^2 = t^2 = -12\left(-\frac{t^2}{12}\right)$ ✓.
+  (g) $t = \frac{y + 3}{2}$, so $x = 1 + \frac{(y + 3)^2}{4}$, that is $(y + 3)^2 = 4(x - 1)$. **Answer:** a parabola opening right with vertex $(1, -3)$ (at $t = 0$).
+  (h) One lap ($2\pi$ radians) per $60$ s means the angle is $\frac{2\pi}{60}t = \frac{\pi t}{30}$. **Answer:** $x = 20\cos\frac{\pi t}{30}$, $y = 10\sin\frac{\pi t}{30}$, $0 \le t \le 60$; at $t = 10$ the angle is $\frac{\pi}{3}$, so the go-kart is at $(20 \cdot \frac{1}{2}, 10 \cdot \frac{\sqrt{3}}{2}) = (10, 5\sqrt{3}) \approx (10, 8.66)$.

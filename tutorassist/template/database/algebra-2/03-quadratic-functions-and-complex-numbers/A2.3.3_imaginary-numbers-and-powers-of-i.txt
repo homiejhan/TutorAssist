@@ -1,0 +1,90 @@
+A2.3.3 — Imaginary Numbers and Powers of $i$
+Algebra II · Unit 3: Quadratic Functions and Complex Numbers · Foerster-AT §5-4 · Blakely-ACA §8.6 · Stewart-PC §1.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.3.3, map: algebra-2, unit: 3, title: Imaginary Numbers and Powers of i, sources: Foerster-AT §5-4 (pp. 188–195); Blakely-ACA §8.6; Stewart-PC §1.6, standards: TEKS 2A.7A; TEKS 2A.4F, prereqs: A1.10.1, next: A2.3.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The square of every real number is zero or positive, so $\sqrt{-36}$ — "a number which, when squared, gives $-36$" — is not a real number. Rather than give up, mathematicians invented a new number. The **unit imaginary number** $i$ (Foerster; Blakely and Stewart say the **imaginary unit**) is a number whose square is $-1$: $i^2 = -1$, and we write $i = \sqrt{-1}$. An **imaginary number** is a square root of a negative number; every one is a real number times $i$, such as $6i$ or $-2i\sqrt{3}$. A number $bi$ with $b \ne 0$ is also called **pure imaginary**. A **complex number** is a number of the form $a + bi$ with $a$ and $b$ real: $a$ is its **real part** and $b$ its **imaginary part** (the next lesson works with these). The **powers of $i$** are $i^1, i^2, i^3, \ldots$; they repeat in a cycle of four.
+[/box]
+
+[box: Key idea]
+Everything in this lesson follows from one fact, $i^2 = -1$, and the properties of radicals you already know.
+**Square roots of negative numbers** (Foerster's definition): if $x$ is a non-negative real number, then
+$$\sqrt{-x} = i\sqrt{x}$$
+(1) Pull the $i$ out first: $\sqrt{-75} = i\sqrt{75}$.
+(2) Then simplify the radical as usual: $i\sqrt{25 \cdot 3} = 5i\sqrt{3}$. Write the $i$ *before* a radical (Blakely), so nobody reads it as being under the root.
+**Powers of $i$:** $i^1 = i$, $i^2 = -1$, $i^3 = i^2 \cdot i = -i$, $i^4 = (i^2)^2 = 1$, and then the cycle $i, -1, -i, 1$ repeats. Since $i^4 = 1$:
+(3) Divide the exponent by $4$ and keep the remainder $r$: $i^n = (i^4)^q \cdot i^r = i^r$.
+(4) Read off $i^0 = 1$, $i^1 = i$, $i^2 = -1$, $i^3 = -i$.
+**Equations $x^2 = -k$** (with $k > 0$): take square roots of both sides, $x = \pm\sqrt{-k} = \pm i\sqrt{k}$. For $(x - h)^2 = -k$, $x = h \pm i\sqrt{k}$. Check a solution by substituting and using $i^2 = -1$.
+[/box]
+
+[box gold: Convert to $i$ before you multiply]
+$\sqrt{a}\sqrt{b} = \sqrt{ab}$ holds only when $a$ and $b$ are not both negative. So $\sqrt{-4}\cdot\sqrt{-9}$ is $(2i)(3i) = 6i^2 = -6$, **not** $\sqrt{36} = 6$. Always write each root as $i\sqrt{\;}$ first, then multiply.
+[/box]
+
+[box gray: Connections]
+Builds on A1.10.1 Simplifying Radical Expressions (perfect-square factors) and the quadratic formula (A1.12.5), where $\sqrt{b^2 - 4ac}$ first turned up negative. Leads to A2.3.4 Operations with Complex Numbers and A2.3.5 Solving Quadratic Equations with Complex Solutions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (simplifying square roots of negatives).** Write each in terms of $i$ and simplify.
+- **$\sqrt{-49}$:** $i\sqrt{49} = 7i$.
+- **$\sqrt{-12}$:** $i\sqrt{12} = i\sqrt{4 \cdot 3} = 2i\sqrt{3}$.
+- **$-\sqrt{-200}$:** $-i\sqrt{200} = -i\sqrt{100 \cdot 2} = -10i\sqrt{2}$.
+- **$\frac{4 + \sqrt{-36}}{2}$** (the shape the quadratic formula produces): $\frac{4 + 6i}{2} = 2 + 3i$.
+- **Check:** $(7i)^2 = 49i^2 = -49$ ✓; $(2i\sqrt{3})^2 = 4i^2 \cdot 3 = -12$ ✓.
+
+**Example B (powers of $i$).** Simplify $i^{27}$, $i^{50}$, $i^{101}$ and $(2i)^4$.
+- **$i^{27}$:** $27 = 4 \cdot 6 + 3$, so $i^{27} = (i^4)^6 \cdot i^3 = 1 \cdot i^3 = -i$.
+- **$i^{50}$:** $50 = 4 \cdot 12 + 2$, so $i^{50} = i^2 = -1$.
+- **$i^{101}$:** $101 = 4 \cdot 25 + 1$, so $i^{101} = i$.
+- **$(2i)^4$:** $2^4 \cdot i^4 = 16 \cdot 1 = 16$.
+- **Check:** $i^{27} = i^{25} \cdot i^2 = i \cdot (-1) = -i$ ✓ (since $25 = 4 \cdot 6 + 1$ gives $i^{25} = i$).
+
+**Example C (multiplying square roots of negatives).** Simplify $\sqrt{-3}\cdot\sqrt{-12}$ and $\sqrt{-8}\cdot\sqrt{2}$.
+- **Convert first:** $\sqrt{-3}\cdot\sqrt{-12} = (i\sqrt{3})(i\sqrt{12}) = i^2\sqrt{36} = -6$.
+- **Only one negative:** $\sqrt{-8}\cdot\sqrt{2} = i\sqrt{8}\cdot\sqrt{2} = i\sqrt{16} = 4i$.
+- **Check:** the wrong route $\sqrt{(-3)(-12)} = \sqrt{36} = 6$ has the wrong sign — the gold box in action. And $(4i)^2 = 16i^2 = -16 = (-8)(2)$ ✓.
+
+**Example D (equations of the form $x^2 = -k$).** Solve $3x^2 + 48 = 0$ and $(x - 2)^2 = -12$. Check one solution of each.
+- **Isolate the square:** $3x^2 = -48$, so $x^2 = -16$.
+- **Take square roots:** $x = \pm\sqrt{-16} = \pm 4i$. Solution set $\{4i, -4i\}$.
+- **Check $4i$:** $3(4i)^2 + 48 = 3(16i^2) + 48 = -48 + 48 = 0$ ✓.
+- **Second equation:** $x - 2 = \pm\sqrt{-12} = \pm 2i\sqrt{3}$, so $x = 2 \pm 2i\sqrt{3}$.
+- **Check $2 + 2i\sqrt{3}$:** $(2 + 2i\sqrt{3} - 2)^2 = (2i\sqrt{3})^2 = 4 \cdot i^2 \cdot 3 = -12$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Multiplying before converting.** $\sqrt{-5}\cdot\sqrt{-5} = (i\sqrt{5})^2 = -5$, not $\sqrt{25} = 5$. Convert every $\sqrt{-x}$ to $i\sqrt{x}$ before doing anything else.
+- **Losing the $i$ when simplifying the radical.** $\sqrt{-18} = i\sqrt{18} = 3i\sqrt{2}$; students often write $3\sqrt{2}$ or $3\sqrt{-2}$. The $i$ comes out once and stays.
+- **Treating $i^2$ as $1$ or as $i$.** $i^2 = -1$ every time. In a power of $i$, reduce the exponent modulo $4$, never modulo $2$: $i^6 = i^2 = -1$, not $1$.
+- **Dropping the $\pm$.** $x^2 = -9$ has *two* solutions, $3i$ and $-3i$. Taking a square root of both sides always gives $\pm$.
+[/box]
+
+Section 4. **Practice**
+
+Simplify each expression, or solve each equation and check one solution.
+(a) $\sqrt{-64}$
+(b) $\sqrt{-45}$
+(c) $-2\sqrt{-98}$
+(d) $i^{35}$
+(e) $i^{122} + i^{8}$
+(f) $\sqrt{-6}\cdot\sqrt{-24}$
+(g) $2x^2 + 72 = 0$
+(h) $(x + 5)^2 = -20$
+
+Answer Key
+
+4. (a) $i\sqrt{64} = 8i$. Check: $(8i)^2 = 64i^2 = -64$ ✓
+  (b) $i\sqrt{45} = i\sqrt{9 \cdot 5} = 3i\sqrt{5}$. Check: $(3i\sqrt{5})^2 = 9 \cdot (-1) \cdot 5 = -45$ ✓
+  (c) $-2 \cdot i\sqrt{98} = -2i\sqrt{49 \cdot 2} = -2 \cdot 7i\sqrt{2} = -14i\sqrt{2}$
+  (d) $35 = 4 \cdot 8 + 3$, so $i^{35} = i^3 = -i$
+  (e) $122 = 4 \cdot 30 + 2$, so $i^{122} = i^2 = -1$; $i^8 = (i^4)^2 = 1$. **Answer:** $-1 + 1 = 0$
+  (f) $(i\sqrt{6})(i\sqrt{24}) = i^2\sqrt{144} = -12$
+  (g) $2x^2 = -72$, $x^2 = -36$, $x = \pm\sqrt{-36} = \pm 6i$. **Answer:** $\{6i, -6i\}$. Check $6i$: $2(6i)^2 + 72 = 2(-36) + 72 = 0$ ✓
+  (h) $x + 5 = \pm\sqrt{-20} = \pm 2i\sqrt{5}$, so $x = -5 \pm 2i\sqrt{5}$. **Answer:** $\{-5 + 2i\sqrt{5}, -5 - 2i\sqrt{5}\}$. Check $-5 + 2i\sqrt{5}$: $(2i\sqrt{5})^2 = 4 \cdot (-1) \cdot 5 = -20$ ✓

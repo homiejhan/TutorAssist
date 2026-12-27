@@ -1,0 +1,96 @@
+CA.4.3 — Introduction to Related Rates
+Calculus AB · Unit 4: Contextual Applications of Differentiation · Demana-Calc §5.6 · Stewart-ET §3.9
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.4.3, map: calculus-ab, unit: 4, title: Introduction to Related Rates, sources: Demana-Calc §5.6 (pp. 250–251); Stewart-ET §3.9 (pp. 247–248), standards: AP Calculus AB CED 4.4 Introduction to Related Rates, prereqs: CA.3.3; CA.4.1, next: CA.4.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+When several quantities change over time, each is a function of time $t$: a radius $r(t)$, an area $A(t)$, a coordinate $x(t)$. Their **rates of change** are the derivatives $\dfrac{dr}{dt}$, $\dfrac{dA}{dt}$, $\dfrac{dx}{dt}$, measured in units per unit of time.
+Quantities that do not change during the problem are **constants**; only they can be given numbers at the start.
+Two rates are **related rates** when an equation connects their quantities, so that knowing one rate tells you the other. Demana calls the equation you get by differentiating a **related rate equation**.
+A rate is negative when its quantity is decreasing: "the width shrinks at 1 cm/s" means $\dfrac{dw}{dt} = -1$ cm/s.
+[/box]
+
+[box: Key idea]
+Demana: "Simply differentiate the formula implicitly with respect to $t$." This is implicit differentiation (CA.3.3) with $t$ in the place of $x$. Every variable is a function of $t$, so every variable term picks up its own rate by the Chain Rule:
+  $$\frac{d}{dt}\left(r^2\right) = 2r\,\frac{dr}{dt}, \qquad \frac{d}{dt}(lw) = l\,\frac{dw}{dt} + w\,\frac{dl}{dt}, \qquad \frac{d}{dt}\left(x^2 + y^2\right) = 2x\,\frac{dx}{dt} + 2y\,\frac{dy}{dt}$$
+To use a related rate equation:
+(1) Write the equation that connects the quantities.
+(2) Differentiate both sides with respect to $t$.
+(3) Substitute the values at the instant in question — *only now*.
+(4) Solve for the unknown rate and state it with units and a direction (increasing or decreasing).
+[/box]
+
+[box gold: Differentiate first, then substitute]
+Demana: substituting too soon "freezes the picture" and makes changeable variables behave like constants, with zero derivatives. If you put $r = 10$ into $A = \pi r^2$ first, you get $A = 100\pi$ and $\dfrac{dA}{dt} = 0$ — wrong.
+[/box]
+
+[box gray: Connections]
+Builds on CA.3.3 Implicit Differentiation and CA.4.1 Interpreting the Derivative in Context.
+Leads to CA.4.4 Solving Related Rates Problems, where you must first build the equation from a picture (Pythagorean Theorem, similar triangles, volume formulas, trigonometry).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (one changing quantity).** A stone dropped in a pond makes a circular ripple whose radius grows at $3$ cm/s. How fast is the area inside the ripple growing when the radius is $10$ cm?
+- **Equation:** $A = \pi r^2$
+- **Differentiate with respect to $t$:** $\dfrac{dA}{dt} = 2\pi r\,\dfrac{dr}{dt}$
+- **Substitute $r = 10$ and $\dfrac{dr}{dt} = 3$:** $\dfrac{dA}{dt} = 2\pi(10)(3) = 60\pi \approx 188.5$
+- **Interpret:** the area is increasing at $60\pi \approx 188.5$ cm² per second at that instant.
+- **Check (units):** (cm)(cm/s) $=$ cm²/s ✓ Over the next $0.001$ s the radius grows by $0.003$ cm, and $\pi(10.003^2 - 10^2) \approx 0.0600\pi$ cm², a rate of about $60\pi$ cm²/s ✓
+
+**Example B (two changing quantities).** A rectangle's length $l$ is increasing at $2$ cm/s while its width $w$ is decreasing at $1$ cm/s. Is the area increasing or decreasing when $l = 12$ cm and $w = 5$ cm, and how fast?
+
+[figure]
+size: small
+labels: off
+rectangle ABCD width 12 height 5
+side AB $l$
+side BC $w$
+[/figure]
+
+- **Equation:** $A = lw$, with $\dfrac{dl}{dt} = 2$ and $\dfrac{dw}{dt} = -1$ (negative: shrinking).
+- **Differentiate (Product Rule):** $\dfrac{dA}{dt} = l\,\dfrac{dw}{dt} + w\,\dfrac{dl}{dt}$
+- **Substitute:** $\dfrac{dA}{dt} = 12(-1) + 5(2) = -2$
+- **Interpret:** at that instant the area is decreasing at $2$ cm² per second — the shrinking width wins.
+- **Check:** $0.01$ s later the sides are about $12.02$ and $4.99$, with area $59.9798$; the change $-0.0202$ in $0.01$ s is a rate of about $-2$ cm²/s ✓
+
+**Example C (a point moving on a curve).** A point moves along the ellipse $x^2 + 4y^2 = 20$. When it is at $(4, 1)$, its $x$-coordinate is decreasing at $2$ units per second. How fast is its $y$-coordinate changing?
+- **Differentiate with respect to $t$:** $2x\,\dfrac{dx}{dt} + 8y\,\dfrac{dy}{dt} = 0$
+- **Substitute $x = 4$, $y = 1$, $\dfrac{dx}{dt} = -2$:** $2(4)(-2) + 8(1)\dfrac{dy}{dt} = 0$, so $\dfrac{dy}{dt} = 2$.
+- **Interpret:** $y$ is increasing at $2$ units per second.
+- **Check (Chain Rule another way):** the slope of the ellipse is $\dfrac{dy}{dx} = -\dfrac{x}{4y} = -1$ at $(4, 1)$, and $\dfrac{dy}{dt} = \dfrac{dy}{dx} \cdot \dfrac{dx}{dt} = (-1)(-2) = 2$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Substituting before differentiating.** Plug in the instant's values only after the derivative is taken; otherwise the variables act like constants (Demana's "frozen picture").
+- **Dropping a rate.** $\dfrac{d}{dt}\left(r^2\right) = 2r\,\dfrac{dr}{dt}$, not $2r$. Every variable gets its own $\dfrac{d}{dt}$ factor.
+- **Treating a product as if one factor were constant.** If both $l$ and $w$ change, $\dfrac{dA}{dt} = l\,\dfrac{dw}{dt} + w\,\dfrac{dl}{dt}$ — both terms.
+- **Sign of a decreasing quantity.** "Decreasing at 1 cm/s" is $\dfrac{dw}{dt} = -1$; leaving it as $+1$ flips the answer.
+- **Answer without units or meaning.** State the rate with units per unit time and say whether the quantity is increasing or decreasing.
+[/box]
+
+Section 4. **Practice**
+
+Write the related rate equation, then find the requested rate with units.
+(a) The edge $s$ of a cube is changing. Write an equation relating $\dfrac{dV}{dt}$ and $\dfrac{ds}{dt}$, and find $\dfrac{dV}{dt}$ when $s = 4$ cm and $\dfrac{ds}{dt} = 0.5$ cm/s.
+(b) The radius of a sphere grows at $0.2$ cm/s. How fast is its surface area $S = 4\pi r^2$ growing when $r = 5$ cm?
+(c) $x$ and $y$ are functions of $t$ with $xy = 20$. Find $\dfrac{dy}{dt}$ when $x = 4$ and $\dfrac{dx}{dt} = -3$.
+(d) A point moves along the curve $y = x^2 + 3x$ with $\dfrac{dx}{dt} = 2$ units per second. Find $\dfrac{dy}{dt}$ when $x = 1$.
+(e) A point moves in the plane with $\dfrac{dx}{dt} = 3$ and $\dfrac{dy}{dt} = -4$ (units per second). How fast is its distance $D = \sqrt{x^2 + y^2}$ from the origin changing when it is at $(6, 8)$?
+(f) A cylinder has radius $r$ and height $h$, and $V = \pi r^2 h$. At the moment when $r = 3$ cm and $h = 10$ cm, the radius is growing at $0.5$ cm/s and the height is shrinking at $1$ cm/s. Is the volume increasing or decreasing, and how fast?
+(g) For a gas kept at constant temperature, pressure $P$ (kilopascals) and volume $V$ (liters) satisfy $PV = 400$. The gas is compressed so that $V$ decreases at $2$ liters per minute. How fast is the pressure changing when $V = 50$ liters?
+(h) A spherical balloon's radius grows at a constant $0.1$ cm/s. Find $\dfrac{dV}{dt}$ when $r = 5$ cm and when $r = 10$ cm, and explain why the volume does not grow at a constant rate.
+
+Answer Key
+
+4. (a) $V = s^3$, so $\dfrac{dV}{dt} = 3s^2\,\dfrac{ds}{dt}$. With $s = 4$: $3(16)(0.5) = 24$. **Answer:** $24$ cm³/s (increasing)
+  (b) $\dfrac{dS}{dt} = 8\pi r\,\dfrac{dr}{dt} = 8\pi(5)(0.2) = 8\pi$. **Answer:** $8\pi \approx 25.1$ cm²/s
+  (c) When $x = 4$, $y = 5$. Product Rule: $x\,\dfrac{dy}{dt} + y\,\dfrac{dx}{dt} = 0$, so $4\,\dfrac{dy}{dt} + 5(-3) = 0$. **Answer:** $\dfrac{dy}{dt} = \dfrac{15}{4}$ units per unit time
+  (d) $\dfrac{dy}{dt} = (2x + 3)\,\dfrac{dx}{dt} = (5)(2)$. **Answer:** $10$ units per second
+  (e) $D^2 = x^2 + y^2$ gives $2D\,\dfrac{dD}{dt} = 2x\,\dfrac{dx}{dt} + 2y\,\dfrac{dy}{dt}$. At $(6, 8)$, $D = 10$: $10\,\dfrac{dD}{dt} = 6(3) + 8(-4) = -14$. **Answer:** $\dfrac{dD}{dt} = -1.4$: the distance is decreasing at $1.4$ units per second.
+  (f) $\dfrac{dV}{dt} = \pi\left(2rh\,\dfrac{dr}{dt} + r^2\,\dfrac{dh}{dt}\right) = \pi\left(2(3)(10)(0.5) + 9(-1)\right) = \pi(30 - 9) = 21\pi$. **Answer:** increasing at $21\pi \approx 66.0$ cm³/s
+  (g) When $V = 50$, $P = 8$. Product Rule: $P\,\dfrac{dV}{dt} + V\,\dfrac{dP}{dt} = 0$, so $8(-2) + 50\,\dfrac{dP}{dt} = 0$ and $\dfrac{dP}{dt} = 0.32$. **Answer:** the pressure is increasing at $0.32$ kPa per minute.
+  (h) $\dfrac{dV}{dt} = 4\pi r^2\,\dfrac{dr}{dt}$. At $r = 5$: $4\pi(25)(0.1) = 10\pi$; at $r = 10$: $4\pi(100)(0.1) = 40\pi$. The rate depends on $r^2$: the same thin layer of growth covers a bigger surface on a bigger balloon. **Answer:** $10\pi \approx 31.4$ cm³/s and $40\pi \approx 125.7$ cm³/s

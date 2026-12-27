@@ -1,0 +1,96 @@
+A2.4.1 — Factoring Sums and Differences of Cubes
+Algebra II · Unit 4: Polynomial Functions · Foerster-AT §7-4 · Blakely-ACA §4.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.4.1, map: algebra-2, unit: 4, title: Factoring Sums and Differences of Cubes, sources: Foerster-AT §7-4 (pp. 336–342); Blakely-ACA §4.5, standards: SAT S6 Equivalent expressions; TEKS 2A.7E, prereqs: A1.9.5, next: A2.4.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **perfect cube** is a number or expression that equals some quantity cubed: $8 = 2^3$, $x^6 = (x^2)^3$, $27a^3 = (3a)^3$. A **sum of two cubes** is a binomial of the form $x^3 + y^3$; a **difference of two cubes** has the form $x^3 - y^3$. To **factor** a polynomial is to write it as a product. Foerster's agreement: a polynomial is **completely factored** when it is written as a product of two or more polynomials with integer coefficients, and no factor can be factored again. A polynomial that cannot be factored over the integers is **prime**. The **GCF** (greatest common factor) is the largest monomial that divides every term.
+[/box]
+
+[box: Key idea]
+Multiply $(x + 5)(x^2 - 5x + 25)$ and watch what happens: $x^3 - 5x^2 + 25x + 5x^2 - 25x + 125 = x^3 + 125$. The middle terms **drop out**, leaving a sum of two cubes, $x^3 + 5^3$. Reading that product backwards gives the factoring pattern, and the same pattern with the signs switched handles a difference:
+$$x^3 + y^3 = (x + y)(x^2 - xy + y^2)$$
+$$x^3 - y^3 = (x - y)(x^2 + xy + y^2)$$
+To use the pattern:
+(1) Write each term as a cube, $(\;\;)^3 \pm (\;\;)^3$, so you can see what plays the role of $x$ and of $y$.
+(2) The first factor is "the binomial without the cubes": $x \pm y$, with the **same sign** as the original.
+(3) The second factor is built from the first: square the first term, square the last term, and put between them the product of the two terms with the **opposite sign** to the binomial's.
+(4) Check by multiplying back out. The trinomial factor never factors further (its discriminant $y^2 - 4y^2$ is negative).
+To **factor completely**, Foerster's order of attack is: GCF first; then count the terms. Two terms: difference of squares, or a sum or difference of cubes. Three terms: a trinomial. Four terms: grouping. Then look at every factor again and keep going until each one is prime.
+[/box]
+
+[box gold: Signs — same, opposite, always plus]
+In both patterns the binomial keeps the sign of the original, the middle term of the trinomial takes the opposite sign, and the last term of the trinomial is always $+y^2$. And when a binomial is both a difference of squares and a difference of cubes ($x^6 - 64$), factor it as a **difference of squares first** — that route produces more factors (Foerster §7-4 Problems 15–16; Blakely §4.5).
+[/box]
+
+[box gray: Connections]
+Builds on A1.9.5 Factoring Special Products (difference of squares, perfect-square trinomials) and A1.9.2 Factoring by Grouping. Leads to A2.4.2 Solving Higher-Degree Equations by Factoring and Substitution, where $x^3 - 8 = 0$ is solved from its factors, and to A2.4.4 The Remainder and Factor Theorems and A2.7.3 Rational Functions: Asymptotes and Holes, where a cubed numerator or denominator must be factored before anything cancels.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (sum of two cubes).** Factor $8x^3 + 27$ completely.
+- **Write each term as a cube:** $8x^3 = (2x)^3$ and $27 = 3^3$, so this is $(2x)^3 + 3^3$ with $x \to 2x$ and $y \to 3$.
+- **First factor — the binomial without the cubes:** $(2x + 3)$, same sign as the original.
+- **Second factor — square, opposite-sign product, square:** $(2x)^2 - (2x)(3) + 3^2 = 4x^2 - 6x + 9$.
+- **Answer:** $8x^3 + 27 = (2x + 3)(4x^2 - 6x + 9)$
+- **Check:**
+  $$(2x + 3)(4x^2 - 6x + 9) = 8x^3 - 12x^2 + 18x + 12x^2 - 18x + 27 = 8x^3 + 27 \checkmark$$
+
+**Example B (GCF first, then a difference of cubes).** Factor $5y^4 - 40y$ completely.
+- **GCF first:** every term is divisible by $5y$: $5y(y^3 - 8)$.
+- **Two terms left — which pattern?** $y^3 - 8 = y^3 - 2^3$ is a difference of two cubes.
+- **Apply the pattern:** $y^3 - 2^3 = (y - 2)(y^2 + 2y + 4)$.
+- **Look again:** $y - 2$ is prime, and $y^2 + 2y + 4$ is the trinomial from a cubes pattern, so it is prime too.
+- **Answer:** $5y^4 - 40y = 5y(y - 2)(y^2 + 2y + 4)$
+- **Check:** $(y - 2)(y^2 + 2y + 4) = y^3 + 2y^2 + 4y - 2y^2 - 4y - 8 = y^3 - 8$, and $5y(y^3 - 8) = 5y^4 - 40y \checkmark$
+
+**Example C (both a difference of squares and a difference of cubes).** Factor $x^6 - 64$ completely.
+- **Spot both patterns:** $x^6 - 64 = (x^3)^2 - 8^2$ and also $(x^2)^3 - 4^3$.
+- **Squares first:** $(x^3 - 8)(x^3 + 8)$.
+- **Now each factor is a cube pattern:** $x^3 - 8 = (x - 2)(x^2 + 2x + 4)$ and $x^3 + 8 = (x + 2)(x^2 - 2x + 4)$.
+- **Answer:** $x^6 - 64 = (x - 2)(x + 2)(x^2 + 2x + 4)(x^2 - 2x + 4)$
+- **Why not cubes first?** Cubes first gives $(x^2 - 4)(x^4 + 4x^2 + 16) = (x - 2)(x + 2)(x^4 + 4x^2 + 16)$, and the quartic hides the two trinomials — it is not completely factored, but it is hard to see that from here. Squares first avoids the trap.
+- **Check:** $(x - 2)(x + 2) = x^2 - 4$ and $(x^2 + 2x + 4)(x^2 - 2x + 4) = x^4 + 4x^2 + 16$ (the $\pm 2x^3$ and $\pm 8x$ terms cancel); then $(x^2 - 4)(x^4 + 4x^2 + 16) = x^6 - 64 \checkmark$
+
+**Example D (grouping uncovers a cube).** Factor $x^4 - 2x^3 - 27x + 54$ completely.
+- **Four terms — group in pairs:** $(x^4 - 2x^3) + (-27x + 54) = x^3(x - 2) - 27(x - 2)$.
+- **Factor out the common binomial:** $(x - 2)(x^3 - 27)$.
+- **Keep going:** $x^3 - 27 = x^3 - 3^3 = (x - 3)(x^2 + 3x + 9)$.
+- **Answer:** $x^4 - 2x^3 - 27x + 54 = (x - 2)(x - 3)(x^2 + 3x + 9)$
+- **Check:** $(x - 3)(x^2 + 3x + 9) = x^3 - 27$, and $(x - 2)(x^3 - 27) = x^4 - 2x^3 - 27x + 54 \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Doubling the middle term.** $x^3 + 125$ is $(x + 5)(x^2 - 5x + 25)$, not $(x + 5)(x^2 - 10x + 25)$. The trinomial in a cubes pattern is *not* a perfect-square trinomial; its middle coefficient is $xy$, not $2xy$. Multiply back to see the middle terms cancel.
+- **Mixing up the signs.** The binomial matches the original sign, the middle term is the opposite, and the last term is always positive: $x^3 - y^3 = (x - y)(x^2 + xy + y^2)$. Writing $(x - y)(x^2 - xy + y^2)$ multiplies out to $x^3 - 2x^2y + 2xy^2 - y^3$, not $x^3 - y^3$.
+- **Trying to factor the trinomial.** $x^2 + 2x + 4$ has discriminant $4 - 16 = -12$, so it has no real zeros and is prime (Blakely: the trinomial part of a cubes formula "does not factor any further"). Don't waste time hunting for factors.
+- **Factoring a sum of squares.** $x^2 + 9$ is prime over the real numbers — there is no sum-of-squares pattern. A sum of **cubes** does factor; a sum of **squares** does not.
+- **Skipping the GCF or stopping early.** $2x^3 + 16 = 2(x^3 + 8) = 2(x + 2)(x^2 - 2x + 4)$. And after one pattern, re-examine every factor: in Example C a first step of cubes leaves a quartic that still factors.
+[/box]
+
+Section 4. **Practice**
+
+Factor each polynomial completely.
+(a) $x^3 + 64$
+(b) $27m^3 - 1$
+(c) $125a^3 + 8b^3$
+(d) $3t^4 - 81t$
+(e) $64x^6 + y^3$
+(f) $64 - x^6$
+(g) $2x^4 + 2x^3 - 54x - 54$
+(h) A cube of edge length $s$ centimeters has a smaller cube of edge 2 cm cut out of one corner. Write the remaining volume as a polynomial in $s$, then factor it completely.
+
+Answer Key
+
+4. (a) $x^3 + 4^3$: binomial $(x + 4)$; trinomial $x^2 - 4x + 16$. **Answer:** $(x + 4)(x^2 - 4x + 16)$. Check: $x^3 - 4x^2 + 16x + 4x^2 - 16x + 64 = x^3 + 64 \checkmark$
+  (b) $(3m)^3 - 1^3$: $(3m - 1)\big((3m)^2 + (3m)(1) + 1^2\big)$. **Answer:** $(3m - 1)(9m^2 + 3m + 1)$. Check: $27m^3 + 9m^2 + 3m - 9m^2 - 3m - 1 = 27m^3 - 1 \checkmark$
+  (c) $(5a)^3 + (2b)^3$: $(5a + 2b)\big((5a)^2 - (5a)(2b) + (2b)^2\big)$. **Answer:** $(5a + 2b)(25a^2 - 10ab + 4b^2)$. Check: $125a^3 - 50a^2b + 20ab^2 + 50a^2b - 20ab^2 + 8b^3 = 125a^3 + 8b^3 \checkmark$
+  (d) GCF $3t$: $3t(t^3 - 27) = 3t(t^3 - 3^3)$. **Answer:** $3t(t - 3)(t^2 + 3t + 9)$. Check: $(t - 3)(t^2 + 3t + 9) = t^3 - 27$; $3t(t^3 - 27) = 3t^4 - 81t \checkmark$
+  (e) $(4x^2)^3 + y^3$: $(4x^2 + y)\big((4x^2)^2 - (4x^2)(y) + y^2\big)$. **Answer:** $(4x^2 + y)(16x^4 - 4x^2y + y^2)$. Check: $64x^6 - 16x^4y + 4x^2y^2 + 16x^4y - 4x^2y^2 + y^3 = 64x^6 + y^3 \checkmark$
+  (f) Both patterns apply; squares first: $64 - x^6 = 8^2 - (x^3)^2 = (8 - x^3)(8 + x^3)$. Then $8 - x^3 = (2 - x)(4 + 2x + x^2)$ and $8 + x^3 = (2 + x)(4 - 2x + x^2)$. **Answer:** $(2 - x)(2 + x)(x^2 + 2x + 4)(x^2 - 2x + 4)$. Check: $(2 - x)(2 + x) = 4 - x^2$ and $(x^2 + 2x + 4)(x^2 - 2x + 4) = x^4 + 4x^2 + 16$; $(4 - x^2)(x^4 + 4x^2 + 16) = 64 - x^6 \checkmark$
+  (g) GCF $2$: $2(x^4 + x^3 - 27x - 27)$. Group: $x^3(x + 1) - 27(x + 1) = (x + 1)(x^3 - 27)$. Then $x^3 - 27 = (x - 3)(x^2 + 3x + 9)$. **Answer:** $2(x + 1)(x - 3)(x^2 + 3x + 9)$. Check: $(x + 1)(x^3 - 27) = x^4 + x^3 - 27x - 27$; times $2$ gives $2x^4 + 2x^3 - 54x - 54 \checkmark$
+  (h) Volume of the big cube minus the small one: $V = s^3 - 2^3 = s^3 - 8$ cubic centimeters. Difference of cubes: $V = (s - 2)(s^2 + 2s + 4)$. **Answer:** $V = s^3 - 8 = (s - 2)(s^2 + 2s + 4)$ cm³ (for $s > 2$, so the small cube fits). Check: $(s - 2)(s^2 + 2s + 4) = s^3 + 2s^2 + 4s - 2s^2 - 4s - 8 = s^3 - 8 \checkmark$

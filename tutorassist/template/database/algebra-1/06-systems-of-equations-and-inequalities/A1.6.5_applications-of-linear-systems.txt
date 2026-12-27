@@ -1,0 +1,122 @@
+A1.6.5 — Applications of Linear Systems
+Algebra I · Unit 6: Systems of Equations and Inequalities · Holt-A1 §5-3 · Blakely-ACA §7.4 · Jacobs-EA Ch. 7 L. 7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.6.5, map: algebra-1, unit: 6, title: Applications of Linear Systems, sources: Holt-A1 §5-3 (p. 346); Blakely-ACA §7.4; Jacobs-EA Ch. 7 L. 7 (pp. 328–332); interest problems: standard practice (no linked section), standards: SAT S4 Systems of two linear equations in two variables; TEKS A.2I; A.5C, prereqs: A1.6.3; A1.2.3, next: A1.6.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **mixture problem** combines two things — two kinds of tickets, two solutions, two investments — into one total. In Blakely's charts, **amount** is how much of each thing there is (a count, grams, liters, dollars), **rate** (or **cost**) is the value of one unit of it (price each, percent pure, interest rate), and **total value** (or **quantity**) is amount × rate. **Simple interest** is the money an investment earns: $I = Prt$, where $P$ is the principal (amount invested), $r$ the yearly rate as a decimal, and $t$ the time in years. The **break-even point** is where total cost equals total income. In a **rate problem**, distance $=$ rate $\times$ time ($d = rt$); a boat's **speed in still water** or a plane's **speed in calm air** is its own speed, which the **current** or **wind** adds to when moving *with* it and subtracts from when moving *against* it.
+[/box]
+
+[box: Key idea]
+Jacobs' observation about Archimedes' crown is the whole method: a problem about a mixture of two things gives *two* equations, one about the **amounts** (the weights of gold and silver add to 2 kg) and one about the **values** (their volumes add to 140 cm³). Every problem in this lesson has that shape.
+(1) Choose two variables and say what each one stands for, with units.
+(2) Make a chart: one row per thing being mixed, with columns Amount · Rate · Total. Multiply across to fill the last column. If the final mixture has a known rate, add a row for it.
+(3) Write the **amount equation** (the amounts add to the total amount) and the **value equation** (the total values add to the total value). For a rate problem, each row of the chart Rate · Time · Distance gives $d = rt$.
+(4) Solve the system by substitution or elimination (A1.6.2–A1.6.3).
+(5) Answer the question that was asked, with units, and check the numbers against the story.
+Two special shapes: at the **break-even point**, cost $=$ income, where cost is a fixed amount plus a per-item amount and income is price × items. **With wind or current** the rate is $p + w$; **against** it the rate is $p - w$; distance $= $ rate × time for each trip.
+[/box]
+
+[box gold: Rates do not add; amounts and totals do]
+Mixing 20% and 45% solutions never gives "65%". The percents are *rates*; only the amounts of liquid and the amounts of pure substance add. Always convert a percent to a decimal ($45\% = 0.45$) and keep money in one unit (all dollars or all cents) before writing the value equation.
+[/box]
+
+[box gray: Connections]
+Builds on A1.6.3 Solving Systems by Elimination and A1.6.2 Solving Systems by Substitution (the solving), A1.2.3 Applications of Linear Equations (the chart method with one variable) and A1.2.6 Rates, Ratios, and Proportions. Leads to A1.6.6 Graphing Linear Inequalities and A1.6.7 Solving Systems of Linear Inequalities (constraints instead of totals), and to the SAT's "which system represents the situation" questions.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (cost and break-even).** A robotics club orders custom T-shirts: the printer charges a \$150 setup fee plus \$6 per shirt. The club sells each shirt for \$11. How many shirts must it sell to break even, and how much money changes hands at that point?
+- **Variables:** $x$ = number of shirts, $y$ = dollars.
+- **Cost equation:** $y = 150 + 6x$. **Income equation:** $y = 11x$.
+- **Solve by substitution:** $11x = 150 + 6x \Rightarrow 5x = 150 \Rightarrow x = 30$; then $y = 11(30) = 330$.
+- **Answer:** the club breaks even at 30 shirts, when cost and income are both \$330.
+- **Check:** cost $150 + 6(30) = 330$ ✓ and income $11(30) = 330$ ✓. Selling fewer than 30 loses money; more than 30 makes a profit.
+
+**Example B (mixtures with a chart).** (i) A theater sold 180 tickets to a play: student tickets at \$4 and adult tickets at \$7, for a total of \$930. How many of each were sold? (ii) A lab needs 50 mL of a 30% saline solution and has 20% and 45% solutions. How much of each should be mixed?
+- **(i) Chart** (amount × cost = total value), with $s$ student and $a$ adult tickets:
+
+| | Amount | Cost (\$) | Total value (\$) |
+|:--|:--:|:--:|:--:|
+| Student | $s$ | $4$ | $4s$ |
+| Adult | $a$ | $7$ | $7a$ |
+
+- **Amount equation:** $s + a = 180$. **Value equation:** $4s + 7a = 930$.
+- **Eliminate $s$:** multiply the first equation by $-4$ and add: $-4s - 4a + 4s + 7a = -720 + 930$, so $3a = 210$ and $a = 70$; then $s = 110$.
+- **Answer (i):** 110 student tickets and 70 adult tickets.
+- **Check:** $4(110) + 7(70) = 440 + 490 = 930$ ✓ and $110 + 70 = 180$ ✓.
+- **(ii) Chart** (amount × rate = quantity of pure salt), with a row for the final mixture:
+
+| | Amount (mL) | Rate | Salt (mL) |
+|:--|:--:|:--:|:--:|
+| 20% solution | $x$ | $0.20$ | $0.20x$ |
+| 45% solution | $y$ | $0.45$ | $0.45y$ |
+| Final: 30% solution | $50$ | $0.30$ | $15$ |
+
+- **Amount equation:** $x + y = 50$. **Value equation:** $0.20x + 0.45y = 15$.
+- **Eliminate $x$:** multiply the first equation by $-0.20$ and add: $0.25y = 15 - 10 = 5$, so $y = 20$; then $x = 30$.
+- **Answer (ii):** 30 mL of the 20% solution and 20 mL of the 45% solution.
+- **Check:** $0.20(30) + 0.45(20) = 6 + 9 = 15$ mL of salt, and $15/50 = 30\%$ ✓.
+
+**Example C (interest).** Priya invests \$6000, part in a savings account paying 3% simple interest per year and the rest in a bond paying 5%. After one year the two investments earned \$260 altogether. How much did she put in each?
+- **Chart** (principal × rate = interest, with $t = 1$ year):
+
+| | Principal (\$) | Rate | Interest (\$) |
+|:--|:--:|:--:|:--:|
+| Savings (3%) | $x$ | $0.03$ | $0.03x$ |
+| Bond (5%) | $y$ | $0.05$ | $0.05y$ |
+
+- **Amount equation:** $x + y = 6000$. **Value equation:** $0.03x + 0.05y = 260$.
+- **Eliminate $x$:** multiply the first equation by $-0.03$ and add: $0.02y = 260 - 180 = 80$, so $y = 4000$; then $x = 2000$.
+- **Answer:** \$2000 in savings and \$4000 in the bond.
+- **Check:** $0.03(2000) + 0.05(4000) = 60 + 200 = 260$ ✓.
+
+**Example D (wind or current).** A plane flies 1200 miles with the wind in 4 hours; the return flight against the same wind takes 5 hours. Find the plane's speed in calm air and the speed of the wind.
+- **Variables:** $p$ = speed in calm air (mi/h), $w$ = wind speed (mi/h).
+- **Chart** (rate × time = distance):
+
+| | Rate | Time (h) | Distance (mi) |
+|:--|:--:|:--:|:--:|
+| With the wind | $p + w$ | $4$ | $1200$ |
+| Against the wind | $p - w$ | $5$ | $1200$ |
+
+- **Equations:** $4(p + w) = 1200$ and $5(p - w) = 1200$, so $p + w = 300$ and $p - w = 240$.
+- **Add to eliminate $w$:** $2p = 540$, so $p = 270$; then $w = 300 - 270 = 30$.
+- **Answer:** the plane's speed in calm air is 270 mi/h and the wind speed is 30 mi/h.
+- **Check:** with the wind $300 \times 4 = 1200$ ✓; against it $240 \times 5 = 1200$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding the rates.** $0.20 + 0.45$ is not an equation about the mixture. The value equation multiplies each amount by its rate and *then* adds: $0.20x + 0.45y = 0.30(50)$.
+- **Mixed units.** Writing $25x + 10y = 3.15$ for quarters and dimes worth \$3.15 mixes cents with dollars. Use $0.25x + 0.10y = 3.15$, or $25x + 10y = 315$.
+- **Wind on the wrong side.** Against the wind the plane is slowed, so the rate is $p - w$, not $p + w$. Decide which trip is faster before writing the chart.
+- **Answering the wrong question.** The system in Example C gives both $x$ and $y$; if the question asks only for the bond, report \$4000 — and always give units.
+- **Comparing per-item cost at break-even.** Break-even is where *total* cost equals *total* income; the fixed fee must be in the cost equation.
+[/box]
+
+Section 4. **Practice**
+
+Write a system of two equations for each problem, solve it, and check your answer against the story.
+(a) A jar holds 28 coins, all nickels and dimes, worth \$2.05 in all. How many of each coin are there?
+(b) At a game, 3 pretzels and 2 lemonades cost \$13.50, and 1 pretzel and 4 lemonades cost \$14.50. Find the price of a pretzel and of a lemonade.
+(c) A bakery rents a market stall for \$84 a day, and each cupcake costs \$1.50 to make. The cupcakes sell for \$3.50 each. How many must be sold in a day to break even, and what is the income at that point?
+(d) A mechanic needs 40 liters of a 25% antifreeze solution and has 10% and 50% solutions. How many liters of each should be mixed?
+(e) A café blends coffee beans costing \$9 per pound with beans costing \$14 per pound to make 20 pounds of a blend worth \$11 per pound. How many pounds of each are used?
+(f) Marcus invests \$9000, part at 2% simple interest and the rest at 6%. In one year the investments earn \$380 in interest. How much is invested at each rate?
+(g) A boat goes 36 miles downstream in 2 hours and returns the same 36 miles upstream in 3 hours. Find the boat's speed in still water and the speed of the current.
+(h) A chemist mixes $x$ mL of a 15% acid solution with $y$ mL of a 40% acid solution to make 200 mL of a 25% solution. Write the system (do not solve it), and say in words what each equation keeps track of.
+
+Answer Key
+
+4. (a) Let $n$ = nickels, $d$ = dimes: $n + d = 28$ and $0.05n + 0.10d = 2.05$. Multiply the second by $100$: $5n + 10d = 205$. Multiply the first by $-5$ and add: $5d = 65$, so $d = 13$ and $n = 15$. Check: $0.05(15) + 0.10(13) = 0.75 + 1.30 = 2.05$ ✓. **Answer:** 15 nickels and 13 dimes.
+  (b) Let $p$ = pretzel price, $L$ = lemonade price: $3p + 2L = 13.5$ and $p + 4L = 14.5$. From the second, $p = 14.5 - 4L$; substitute: $3(14.5 - 4L) + 2L = 13.5 \Rightarrow 43.5 - 10L = 13.5 \Rightarrow L = 3$, so $p = 2.5$. Check: $3(2.5) + 2(3) = 13.5$ ✓. **Answer:** a pretzel costs \$2.50 and a lemonade \$3.00.
+  (c) Cost $y = 84 + 1.5x$; income $y = 3.5x$. Then $3.5x = 84 + 1.5x \Rightarrow 2x = 84 \Rightarrow x = 42$, and $y = 3.5(42) = 147$. Check: $84 + 1.5(42) = 147$ ✓. **Answer:** 42 cupcakes; \$147.
+  (d) $x + y = 40$ and $0.10x + 0.50y = 0.25(40) = 10$. Multiply the first by $-0.10$ and add: $0.40y = 6$, so $y = 15$ and $x = 25$. Check: $0.10(25) + 0.50(15) = 2.5 + 7.5 = 10$ ✓. **Answer:** 25 L of the 10% solution and 15 L of the 50% solution.
+  (e) $x + y = 20$ and $9x + 14y = 11(20) = 220$. Multiply the first by $-9$ and add: $5y = 40$, so $y = 8$ and $x = 12$. Check: $9(12) + 14(8) = 108 + 112 = 220$ ✓. **Answer:** 12 lb of the \$9 beans and 8 lb of the \$14 beans.
+  (f) $x + y = 9000$ and $0.02x + 0.06y = 380$. Multiply the first by $-0.02$ and add: $0.04y = 380 - 180 = 200$, so $y = 5000$ and $x = 4000$. Check: $0.02(4000) + 0.06(5000) = 80 + 300 = 380$ ✓. **Answer:** \$4000 at 2% and \$5000 at 6%.
+  (g) Let $b$ = boat speed, $c$ = current: $2(b + c) = 36$ and $3(b - c) = 36$, so $b + c = 18$ and $b - c = 12$. Add: $2b = 30$, $b = 15$; then $c = 3$. Check: $(15 + 3)(2) = 36$ ✓ and $(15 - 3)(3) = 36$ ✓. **Answer:** 15 mi/h in still water; the current is 3 mi/h.
+  (h) $x + y = 200$ and $0.15x + 0.40y = 0.25(200) = 50$. The first equation keeps track of the amount of liquid (the two volumes add to 200 mL); the second keeps track of the amount of pure acid ($0.15x$ mL from the first solution and $0.40y$ mL from the second add to the 50 mL of acid in the final mixture).

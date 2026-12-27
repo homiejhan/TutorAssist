@@ -1,0 +1,131 @@
+PC.12.1 — The Three-Dimensional Coordinate System
+Precalculus · Unit 12: Three-Dimensional Analytic Geometry · Larson-PWL §10.1 · Stewart-ET §12.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.12.1, map: precalculus, unit: 12, title: The Three-Dimensional Coordinate System, sources: Larson-PWL §10.1 (pp. 161–162: coordinate planes and octants; Distance and Midpoint Formulas in Space; standard equation of a sphere; traces); Stewart-ET §12.1 (pp. 830–834: projections; planes x = k; Equation of a Sphere; completing the square), standards: —, prereqs: GE.1.4, next: PC.12.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A point in a plane needs two numbers; a point in space needs three. A **three-dimensional coordinate system** is built by passing a **$z$-axis** through the origin, perpendicular to both the $x$-axis and the $y$-axis. We draw the $x$-axis toward the reader, the $y$-axis to the right and the $z$-axis up — a **right-handed system** (curl the fingers of your right hand from the positive $x$-axis toward the positive $y$-axis, and your thumb points along the positive $z$-axis).
+Taken in pairs, the axes determine three **coordinate planes**: the **$xy$-plane** (the floor, where $z = 0$), the **$xz$-plane** (where $y = 0$) and the **$yz$-plane** (where $x = 0$). They split space into eight **octants**; the **first octant** is the one where all three coordinates are positive.
+A point $P$ is named by an **ordered triple** $(x, y, z)$: $x$ is the directed distance from the $yz$-plane to $P$, $y$ the directed distance from the $xz$-plane, and $z$ the directed distance from the $xy$-plane. Dropping straight down from $P(a, b, c)$ to the floor lands on $(a, b, 0)$, the **projection** of $P$ onto the $xy$-plane (Stewart's word).
+**Solid analytic geometry** (Larson) is the study of figures in space with these coordinates. The graph of an equation in $x$, $y$ and $z$ is a **surface in space**; for instance $z = 3$ is the horizontal plane 3 units above the floor.
+A **sphere** is the set of all points in space at a fixed distance $r$ (the **radius**) from a fixed point (the **center**).
+A **trace** of a surface is its intersection with one of the coordinate planes (or with a plane parallel to one).
+[/box]
+
+[box: Key idea]
+To **plot** $(x, y, z)$: start at the origin, move $x$ units along the $x$-axis, then $y$ units parallel to the $y$-axis, then $z$ units straight up (down if $z < 0$). Dashed "drop lines" to the floor make the picture readable.
+Distance and midpoint work exactly as in the plane, with a third term. Two uses of the Pythagorean Theorem — once across the floor of a box, once up its height — give the **Distance Formula in Space** for $(x_1, y_1, z_1)$ and $(x_2, y_2, z_2)$:
+$$d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}$$
+The **Midpoint Formula in Space** averages each coordinate:
+$$\left(\frac{x_1 + x_2}{2},\ \frac{y_1 + y_2}{2},\ \frac{z_1 + z_2}{2}\right)$$
+A point $(x, y, z)$ is on the sphere with center $(h, k, j)$ and radius $r$ exactly when its distance to the center is $r$. Squaring the Distance Formula gives the **standard equation of a sphere** (Larson writes the center $(h, k, j)$; Stewart writes $(h, k, l)$):
+$$(x - h)^2 + (y - k)^2 + (z - j)^2 = r^2$$
+To find the center and radius from an expanded equation:
+(1) Group the $x$-terms, the $y$-terms and the $z$-terms, and move the constant to the right side.
+(2) **Complete the square** for each variable: add $\left(\tfrac{b}{2}\right)^2$ to **both** sides.
+(3) Read the center $(h, k, j)$ and $r = \sqrt{\text{right side}}$.
+To find a trace, substitute $0$ for the variable that is *not* in the plane's name, then identify the curve that is left.
+[/box]
+
+[box gold: A trace sets the missing letter to zero]
+The $xy$-trace lives in the $xy$-plane, where $z = 0$; the $yz$-trace sets $x = 0$; the $xz$-trace sets $y = 0$. A sphere's trace is a circle, a single point (the sphere just touches the plane), or nothing (the sphere misses the plane).
+[/box]
+
+[box gray: Connections]
+Builds on GE.1.4 The Distance Formula (the plane version, with two terms) and on completing the square for circles. Leads to PC.12.2 Vectors in Space, where the vector from one point to another has the coordinate differences as components and the distance as its magnitude, and to PC.12.4 Equations of Lines and Planes in Space.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (plotting a point; its projections).** Plot $P(3, 4, 2)$. Give its projection onto each coordinate plane and its distance from each plane.
+
+[graph3d]
+size: 2.4in
+view: 110, 20
+x: 0 to 4
+y: 0 to 5
+z: 0 to 3
+point P (3, 4, 2) [drop]
+point Q (3, 4, 0) [nolabel]
+text (3.3, 4.3, 0) $(3, 4, 0)$
+[/graph3d]
+- **Plot:** from the origin go $3$ along the $x$-axis (toward you), $4$ parallel to the $y$-axis (right), then $2$ up. The dashed lines show the path on the floor and the drop from $P$ to $(3, 4, 0)$.
+- **Projections:** onto the $xy$-plane set $z = 0$: $(3, 4, 0)$. Onto the $yz$-plane set $x = 0$: $(0, 4, 2)$. Onto the $xz$-plane set $y = 0$: $(3, 0, 2)$.
+- **Distances:** each coordinate is a directed distance — $2$ from the $xy$-plane, $3$ from the $yz$-plane, $4$ from the $xz$-plane. $P$ is closest to the $xy$-plane.
+- **Check:** the distance from $P$ to its projection $(3, 4, 0)$ is $\sqrt{0 + 0 + 2^2} = 2$ ✓
+
+**Example B (distance and midpoint).** Find the distance between $A(1, -2, 5)$ and $B(7, 1, 3)$ and the midpoint of $\overline{AB}$.
+- **Distance:**
+  $$d = \sqrt{(7 - 1)^2 + (1 - (-2))^2 + (3 - 5)^2} = \sqrt{36 + 9 + 4} = \sqrt{49} = 7$$
+- **Midpoint:**
+  $$M = \left(\frac{1 + 7}{2},\ \frac{-2 + 1}{2},\ \frac{5 + 3}{2}\right) = \left(4,\ -\tfrac{1}{2},\ 4\right)$$
+- **Check:** $AM = \sqrt{3^2 + (1.5)^2 + 1^2} = \sqrt{12.25} = 3.5$, exactly half of $AB = 7$ ✓
+
+**Example C (a sphere from its center and one point).** Find an equation of the sphere with center $(-1, 4, 2)$ that passes through $(1, 3, 4)$.
+- **Radius squared:** the radius is the distance from the center to the point, so
+  $$r^2 = (1 - (-1))^2 + (3 - 4)^2 + (4 - 2)^2 = 4 + 1 + 4 = 9$$
+- **Standard equation:** $h = -1$, $k = 4$, $j = 2$:
+  $$(x + 1)^2 + (y - 4)^2 + (z - 2)^2 = 9$$
+- **Check:** substitute $(1, 3, 4)$: $2^2 + (-1)^2 + 2^2 = 9$ ✓
+
+**Example D (completing the square, then the traces).** Show that $x^2 + y^2 + z^2 - 4x - 6y - 2z + 5 = 0$ is a sphere, find its center and radius, and find its traces in the three coordinate planes.
+- **Group and move the constant:** $(x^2 - 4x) + (y^2 - 6y) + (z^2 - 2z) = -5$
+- **Complete each square** (add $4$, $9$ and $1$ to both sides):
+  $$(x^2 - 4x + 4) + (y^2 - 6y + 9) + (z^2 - 2z + 1) = -5 + 4 + 9 + 1$$
+  $$(x - 2)^2 + (y - 3)^2 + (z - 1)^2 = 9$$
+- **Center and radius:** $(2, 3, 1)$ and $r = 3$.
+- **$xy$-trace ($z = 0$):** $(x - 2)^2 + (y - 3)^2 + 1 = 9$, so $(x - 2)^2 + (y - 3)^2 = 8$ — a circle with center $(2, 3, 0)$ and radius $2\sqrt{2}$ (red below).
+- **$yz$-trace ($x = 0$):** $4 + (y - 3)^2 + (z - 1)^2 = 9$, so $(y - 3)^2 + (z - 1)^2 = 5$ — a circle with center $(0, 3, 1)$ and radius $\sqrt{5}$.
+- **$xz$-trace ($y = 0$):** $(x - 2)^2 + 9 + (z - 1)^2 = 9$, so $(x - 2)^2 + (z - 1)^2 = 0$ — only the point $(2, 0, 1)$. The sphere just touches the $xz$-plane at $T$.
+
+[graph3d]
+size: 2.6in
+x: 0 to 5
+y: 0 to 6
+z: -2 to 4
+box: on
+sphere center (2, 3, 1) radius 3
+curve x = 2 + 2.828427*cos(t), y = 3 + 2.828427*sin(t), z = 0 for 0 <= t <= 2pi [red, label: $xy$-trace]
+point C (2, 3, 1)
+point T (2, 0, 1)
+[/graph3d]
+- **Check:** the center is $|y| = 3$ units from the $xz$-plane, equal to $r$, so the sphere touches that plane at one point ✓; it is $|z| = 1 < 3$ from the $xy$-plane, so it cuts that plane in a circle of radius $\sqrt{3^2 - 1^2} = \sqrt{8}$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading the center with the wrong signs.** $(x + 1)^2 + (y - 4)^2 + (z - 2)^2 = 9$ has center $(-1, 4, 2)$: the equation subtracts the center, so $x + 1 = x - (-1)$.
+- **Completing the square on one side only.** The $4$, $9$ and $1$ added on the left must be added on the right too; otherwise the radius comes out wrong.
+- **Confusing $r$ with $r^2$.** The right side of the standard equation is $r^2$: "$= 9$" means $r = 3$. In Example C the distance formula already gives $r^2$ before the square root — use it directly.
+- **Setting the wrong variable to zero for a trace.** The $xy$-trace sets $z = 0$, not $x$ or $y$. If you set $x = 0$ you found the $yz$-trace instead.
+- **Assuming every such equation is a sphere.** After completing the square, a right side of $0$ is a single point and a negative right side has no points at all.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers; round decimals to the nearest hundredth.
+(a) From the origin, move $3$ units in the negative $x$-direction, $4$ units parallel to the positive $y$-axis, then $2$ units down. Give the coordinates of the point $P$ you reach, its projection onto the $xy$-plane, and its distance from the $xz$-plane.
+(b) Find the distance between $(-2, 3, 1)$ and $(4, -1, 7)$, and the midpoint of the segment joining them.
+(c) Show that the triangle with vertices $P(2, 1, 0)$, $Q(4, 3, 1)$ and $R(4, -1, 0)$ is a right triangle, and name the vertex of the right angle.
+(d) Find an equation of the sphere with center $(-1, 2, 4)$ that touches the $xy$-plane at exactly one point. Name that point.
+(e) Find an equation of the sphere that has the segment from $(3, -2, 5)$ to $(-1, 4, 1)$ as a diameter.
+(f) Find the center and radius of the sphere $x^2 + y^2 + z^2 + 8x - 2y + 6z + 10 = 0$.
+(g) Find the traces of the sphere $(x - 1)^2 + (y + 2)^2 + (z - 3)^2 = 25$ in the $xy$-, $yz$- and $xz$-planes.
+(h) A wireless router sits at $(2, 3, 1)$ in a room, with coordinates in meters measured from one floor corner. Its signal reaches every point within $6$ m. Write an inequality for the region that gets a signal, and decide whether a laptop at $(6, 7, 0.8)$ is inside it.
+
+Answer Key
+
+4. (a) $P = (-3, 4, -2)$. Its projection onto the $xy$-plane is $(-3, 4, 0)$. Its distance from the $xz$-plane is $|y| = 4$.
+  (b) $d = \sqrt{6^2 + (-4)^2 + 6^2} = \sqrt{36 + 16 + 36} = \sqrt{88} = 2\sqrt{22} \approx 9.38$. Midpoint $\left(\frac{-2 + 4}{2}, \frac{3 - 1}{2}, \frac{1 + 7}{2}\right) = (1, 1, 4)$.
+  (c) $PQ^2 = 2^2 + 2^2 + 1^2 = 9$, $PR^2 = 2^2 + (-2)^2 + 0^2 = 8$, $QR^2 = 0^2 + (-4)^2 + (-1)^2 = 17$. Since $9 + 8 = 17$, $PQ^2 + PR^2 = QR^2$ and the converse of the Pythagorean Theorem gives a right angle at $P$ (the vertex opposite the longest side $\overline{QR}$).
+  (d) The center is $|z| = 4$ units above the $xy$-plane, so $r = 4$: **Answer:** $(x + 1)^2 + (y - 2)^2 + (z - 4)^2 = 16$, touching the plane at $(-1, 2, 0)$. Check: $(-1, 2, 0)$ gives $0 + 0 + 16 = 16$ ✓
+  (e) Center = midpoint $= \left(\frac{3 - 1}{2}, \frac{-2 + 4}{2}, \frac{5 + 1}{2}\right) = (1, 1, 3)$. $r^2 = (3 - 1)^2 + (-2 - 1)^2 + (5 - 3)^2 = 4 + 9 + 4 = 17$.
+    $$(x - 1)^2 + (y - 1)^2 + (z - 3)^2 = 17$$
+    Check: $(-1, 4, 1)$ gives $4 + 9 + 4 = 17$ ✓
+  (f) $(x^2 + 8x + 16) + (y^2 - 2y + 1) + (z^2 + 6z + 9) = -10 + 16 + 1 + 9$, so $(x + 4)^2 + (y - 1)^2 + (z + 3)^2 = 16$. **Answer:** center $(-4, 1, -3)$, radius $4$.
+  (g) $xy$-trace ($z = 0$): $(x - 1)^2 + (y + 2)^2 + 9 = 25$, so $(x - 1)^2 + (y + 2)^2 = 16$ — a circle with center $(1, -2, 0)$ and radius $4$.
+    $yz$-trace ($x = 0$): $1 + (y + 2)^2 + (z - 3)^2 = 25$, so $(y + 2)^2 + (z - 3)^2 = 24$ — a circle with center $(0, -2, 3)$ and radius $2\sqrt{6} \approx 4.90$.
+    $xz$-trace ($y = 0$): $(x - 1)^2 + 4 + (z - 3)^2 = 25$, so $(x - 1)^2 + (z - 3)^2 = 21$ — a circle with center $(1, 0, 3)$ and radius $\sqrt{21} \approx 4.58$.
+  (h) The covered region is the solid ball $(x - 2)^2 + (y - 3)^2 + (z - 1)^2 \le 36$. For the laptop: $4^2 + 4^2 + (-0.2)^2 = 32.04 \le 36$. **Answer:** yes — the laptop is $\sqrt{32.04} \approx 5.66$ m from the router, inside the $6$ m range.

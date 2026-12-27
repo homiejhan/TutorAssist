@@ -1,0 +1,119 @@
+P1.2.5 — Newton's Second Law
+AP Physics 1 · Unit 3: Force and Translational Dynamics · no textbook section (AP CED 2.5 and 2.6)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.2.5, map: physics-1, unit: 3, title: Newton's Second Law, sources: none uploaded; CED 2.5; CED 2.6 (apparent weight), standards: AP Physics 1 CED 2.5 Newton's Second Law; CED 2.6 apparent weight, prereqs: P1.2.4; P1.1.5, next: P1.2.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Newton's second law:** the acceleration of an object (or system) points in the direction of the net force on it, is proportional to the net force, and is inversely proportional to the mass. \\
+One **newton** is the net force that gives a $1$ kg mass an acceleration of $1$ m/s². \\
+**Inertial mass** is the $m$ in the second law — how strongly an object resists a change in its velocity. \\
+**Apparent weight** is the magnitude of the normal force on an object (what a scale under it reads) — how heavy it feels. It equals $mg$ only when the vertical acceleration is zero. \\
+An object is **apparently weightless** when its apparent weight is zero, which happens when gravity is the only force on it (free fall).
+[/box]
+
+[box: Key idea]
+The first law handled $\Sigma \vec F = 0$. When the net force is not zero the object accelerates, and the second law says how much:
+$$\vec a = \frac{\Sigma \vec F}{m} = \frac{\vec F_{net}}{m} \qquad \text{in components:} \qquad \sum F_x = m a_x, \quad \sum F_y = m a_y$$
+(1) Draw the free-body diagram.
+(2) Choose one axis along the acceleration, positive in its direction. (If you don't know the direction, pick one — a negative answer means the other way.)
+(3) Write $\sum F = ma$ along that axis and $\sum F = 0$ along the perpendicular axis.
+(4) Solve for the unknown — a force or the acceleration.
+(5) If the question asks about the motion (distance, time, speed), carry $a$ into the constant-acceleration equations of P1.1.5.
+**Apparent weight in an elevator.** For a person on a scale, with up positive: $F_N - mg = ma$, so
+$$F_N = m(g + a)$$
+An upward acceleration ($a > 0$) makes you feel heavier, a downward one lighter, and free fall ($a = -g$) gives $F_N = 0$.
+[/box]
+
+[box gold: Acceleration, not velocity, sets the apparent weight]
+An elevator moving up but slowing down has a *downward* acceleration: you feel lighter. An elevator moving down and slowing to a stop has an *upward* acceleration: you feel heavier. Find the direction of $\vec a$ first.
+[/box]
+
+[box gray: Connections]
+Builds on P1.2.4 Newton's First Law and Equilibrium (the special case $a = 0$) and P1.1.5 Constant-Acceleration Equations.
+Leads to P1.2.6 Connected Objects and Systems, P1.2.7 Inclined Planes, P1.2.10 Kinetic and Static Friction, P1.2.12 Uniform Circular Motion (where $a$ points to the center) and P1.4.2 Impulse and Change in Momentum.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (horizontal force, then the motion).** A rope pulls an $8.0$ kg box across a floor with a horizontal $40$ N force; the friction force on the box is $16$ N. The box starts from rest. Find its acceleration and how far it moves in $2.0$ s.
+
+[diagram]
+fbd: on
+size: 1.5in
+dot A at (0, 0) [nolabel]
+force on A up length 1.4 label $F_N$
+force on A down length 1.4 label $F_g$
+force on A right length 0.71 label $F_T$
+force on A left length 0.29 label $F_f$
+[/diagram]
+
+- **Vertical:** $a_y = 0$, so $F_N = mg = (8.0)(9.8) = 78.4$ N.
+- **Horizontal (+ in the direction of the pull):** $40 - 16 = (8.0)a$, so $a = \dfrac{24\ \text{N}}{8.0\ \text{kg}} = 3.0$ m/s².
+- **Motion:** $\Delta x = v_0 t + \tfrac{1}{2}at^2 = 0 + \tfrac{1}{2}(3.0)(2.0)^2 = 6.0$ m.
+- **Check:** N/kg = (kg·m/s²)/kg = m/s² ✓, and $\vec a$ points along the net force, toward the pull ✓.
+
+**Example B (apparent weight).** A $60$ kg passenger stands on a scale in an elevator. Find the scale reading when the elevator (i) accelerates upward at $1.5$ m/s², (ii) accelerates downward at $1.5$ m/s², (iii) moves at constant velocity.
+
+[diagram]
+fbd: on
+size: 1.2in
+title: $\vec a$ up
+dot A at (0, 0) [nolabel]
+force on A up length 1.2 label $F_N$
+force on A down length 1.04 label $F_g$
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.03in
+title: $\vec a$ down
+dot A at (0, 0) [nolabel]
+force on A up length 0.88 label $F_N$
+force on A down length 1.04 label $F_g$
+[/diagram]
+
+- **Set up (up positive):** $F_N - mg = ma$, so $F_N = m(g + a)$.
+- **(i)** $a = +1.5$: $F_N = 60(9.8 + 1.5) = 678$ N.
+- **(ii)** $a = -1.5$: $F_N = 60(9.8 - 1.5) = 498$ N.
+- **(iii)** $a = 0$: $F_N = 60(9.8) = 588$ N, the true weight.
+- **Check:** (i) and (ii) sit equally far above and below $mg = 588$ N ✓, and the scale reads high exactly when $\vec a$ points up (the longer $F_N$ arrow) ✓.
+
+**Example C (finding a force from the motion).** A $1500$ kg car brakes from $25$ m/s to rest in a distance of $50$ m. Find the braking force, assuming it is constant.
+- **Kinematics first:** $v^2 = v_0^2 + 2a\Delta x$ gives $0 = 25^2 + 2a(50)$, so $a = -6.25$ m/s² (opposite the velocity).
+- **Second law:** $F_{net} = ma = (1500)(-6.25) = -9.38 \times 10^3$ N. **Answer:** $9.38 \times 10^3$ N, directed backward.
+- **Check:** $a/g = 6.25/9.8 = 0.64$ — a hard but realistic stop; the force opposes the velocity, so the car slows ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using one force instead of the net force.** $a = F_{net}/m$. In Example A, $40/8.0 = 5.0$ m/s² ignores friction.
+- **Drawing $ma$ as a force.** $ma$ is the result of the forces, not one of them; it never appears on the free-body diagram.
+- **Reading apparent weight from the velocity.** Find the direction of the acceleration; "moving down" can mean heavier (slowing) or lighter (speeding up).
+- **Sign slips.** Pick a positive direction once, then give every force and the acceleration a sign from it.
+- **Forgetting the perpendicular direction.** $\sum F = 0$ across the motion is what fixes $F_N$, and you will need $F_N$ for friction (P1.2.10).
+[/box]
+
+Section 4. **Practice**
+
+Draw a free-body diagram for each part. Use $g = 9.8$ m/s².
+(a) A net force of $18$ N acts on a $4.5$ kg cart. Find its acceleration.
+(b) A $2.0$ kg book is pushed across a table with a horizontal $15$ N force; the friction force is $9.0$ N. Find the book's acceleration.
+(c) A $0.15$ kg baseball moving at $40$ m/s is stopped by a catcher's mitt in $0.20$ m. Find the average force of the mitt on the ball.
+(d) A $50$ kg student stands on a scale in an elevator. Find the reading when the elevator (i) rises at a constant $3.0$ m/s, (ii) accelerates downward at $2.0$ m/s², (iii) moves upward while slowing down at $2.0$ m/s².
+(e) A $12$ kg sled on frictionless snow is pulled by a rope at $25^\circ$ above the horizontal with tension $60$ N. Find its acceleration and the normal force on it.
+(f) A net force $F$ gives a cart an acceleration $a$. What acceleration results if the net force is tripled and the mass is doubled?
+(g) An elevator is moving downward, and the scale under a passenger reads more than her weight. Is the elevator speeding up or slowing down? Justify your answer.
+(h) A $2.0$ kg bucket is lifted from rest by a rope with constant acceleration and rises $3.0$ m in $2.0$ s. Find the tension in the rope.
+
+Answer Key
+
+4. (a) $a = \dfrac{F_{net}}{m} = \dfrac{18}{4.5} = 4.00$ m/s², in the direction of the net force.
+  (b) $F_{net} = 15 - 9.0 = 6.0$ N, so $a = \dfrac{6.0}{2.0} = 3.00$ m/s².
+  (c) $v^2 = v_0^2 + 2a\Delta x$: $0 = 40^2 + 2a(0.20)$, so $a = -4.00 \times 10^3$ m/s². $F = ma = (0.15)(4.00 \times 10^3) = 600$ N, opposite the ball's velocity.
+  (d) $F_N = m(g + a)$ with up positive. (i) $a = 0$: $F_N = (50)(9.8) = 490$ N. (ii) $a = -2.0$: $F_N = 50(7.8) = 390$ N. (iii) Slowing while moving up means $\vec a$ is down, $a = -2.0$: $F_N = 390$ N again.
+  (e) $x$: $a = \dfrac{60\cos 25^\circ}{12} = \dfrac{54.4}{12} = 4.53$ m/s². $y$: $F_N = (12)(9.8) - 60\sin 25^\circ = 117.6 - 25.4 = 92.2$ N.
+  (f) $a = F_{net}/m$, so $a' = \dfrac{3F}{2m} = \tfrac{3}{2}a$. **Answer:** $1.5a$.
+  (g) **Claim:** slowing down. **Evidence:** the scale reads more than her weight, so $F_N > mg$. **Reasoning:** then the net force on her, $F_N - mg$, points up, so her acceleration points up. Her velocity points down, so an upward acceleration means her speed is decreasing.
+  (h) $\Delta y = \tfrac{1}{2}at^2$: $3.0 = \tfrac{1}{2}a(2.0)^2$, so $a = 1.5$ m/s² up. Then $F_T - mg = ma$ gives $F_T = (2.0)(9.8 + 1.5) = 22.6$ N.

@@ -1,0 +1,100 @@
+P1.6.4 — Conservation of Angular Momentum
+AP Physics 1 · Unit 7: Energy and Momentum of Rotating Systems · no textbook uploaded · AP CED 6.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.6.4, map: physics-1, unit: 7, title: Conservation of Angular Momentum, sources: none uploaded; CED 6.4, standards: CED 6.4, prereqs: P1.6.3, next: P1.6.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **system** is the set of objects you choose to study (P1.2.1). Torques between objects inside the system are **internal**; torques from outside it are **external**.
+**Angular momentum** is $L = I\omega$ for a rotating object and $L = mvr_\perp$ for a moving point object (P1.6.3). The system's total $L$ is the sum, with signs.
+**Conservation of angular momentum:** when the net **external** torque on a system is zero, the system's total angular momentum does not change.
+A **rotational collision** is one where an object hits, grabs or sticks to a rotating object, or two spinning objects lock together.
+**Kinetic energy** $K = \tfrac{1}{2}I\omega^2$ (P1.6.1) is a different quantity; it does not have to stay the same when $L$ does.
+[/box]
+
+[box: Key idea]
+From P1.6.3, $\Delta L = \tau_{net}\Delta t$. If no net external torque acts on the system, $\Delta L = 0$:
+$$L_i = L_f \qquad \text{for one rotating object: } I_i\omega_i = I_f\omega_f$$
+Internal torques can move angular momentum from one part of the system to another (a skater's arms, a person on a turntable), but cannot change the total.
+(1) Choose a system and an axis so that no net external torque acts about it. (A frictionless axle or pivot pushes at the axis: no torque.)
+(2) Write the total angular momentum just before, with signs: $I\omega$ for spinning parts, $mvr_\perp$ for moving points.
+(3) Write the total just after; if objects stick together, add their rotational inertias about the axis.
+(4) Set $L_i = L_f$ and solve.
+(5) If asked about energy, compute $K$ before and after separately — it can go up (the skater does work) or down (sticky collisions).
+[/box]
+
+[box gold: Angular momentum is conserved; kinetic energy usually is not]
+When clay sticks to a turntable, $L$ is the same before and after but some kinetic energy turns into thermal energy. When a skater pulls in her arms, $L$ is the same but $K$ *increases*, because her muscles do work. Never set $K_i = K_f$ unless the problem says the collision is elastic.
+[/box]
+
+[box gray: Connections]
+Builds on P1.6.3 Angular Momentum and Angular Impulse (and parallels P1.4.3 Conservation of Linear Momentum).
+Leads to P1.6.5 Rolling and P1.6.6 Motion of Orbiting Satellites, where gravity exerts no torque about the planet and a satellite's angular momentum stays constant.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a spinning skater).** A skater spins at $2.0$ rad/s with her arms out, $I = 3.6$ kg·m². She pulls her arms in, reducing her rotational inertia to $1.2$ kg·m². Find her new angular velocity and compare her kinetic energies.
+- **System and torque:** the skater on frictionless ice; the ice and gravity exert no torque about her vertical axis, so $L$ is conserved.
+- **Conservation:** $I_i\omega_i = I_f\omega_f$: $(3.6)(2.0) = (1.2)\omega_f$, so $\omega_f = 6.0$ rad/s
+- **Energies:** $K_i = \tfrac{1}{2}(3.6)(2.0)^2 = 7.2$ J and $K_f = \tfrac{1}{2}(1.2)(6.0)^2 = 21.6$ J — three times as much, supplied by the work her arms did pulling inward.
+- **Check:** $I$ fell by a factor of $3$, so $\omega$ rose by a factor of $3$ ✓; $L_f = (1.2)(6.0) = 7.2$ kg·m²/s $= L_i$ ✓
+
+**Example B (clay sticks to a rotating rod).** A uniform rod ($0.30$ kg, $0.60$ m long) lies at rest on a frictionless table, free to turn about a pin through its center O. A $0.050$ kg lump of clay slides at $4.0$ m/s perpendicular to the rod, hits one end and sticks. Find the angular velocity afterward and the fraction of kinetic energy lost.
+
+[diagram]
+size: medium
+title: top view
+bar from (-3, 0) to (3, 0)
+point O (0, 0) [nolabel]
+text (0, 0.45) $O$
+ball C radius 0.3 at (3, -2.2)
+velocity on C up length 1.2 label $\vec v$
+[/diagram]
+
+- **System:** rod + clay. The pin pushes on the rod, so linear momentum is *not* conserved — but the pin acts at the axis and exerts no torque, so angular momentum about O is.
+- **Before:** only the clay moves: $L_i = mvr_\perp = (0.050)(4.0)(0.30) = 0.060$ kg·m²/s
+- **After:** $I_f = \tfrac{1}{12}(0.30)(0.60)^2 + (0.050)(0.30)^2 = 0.0090 + 0.0045 = 0.0135$ kg·m², so $\omega_f = \dfrac{0.060}{0.0135} \approx 4.44$ rad/s
+- **Energy:** $K_i = \tfrac{1}{2}(0.050)(4.0)^2 = 0.40$ J; $K_f = \tfrac{1}{2}(0.0135)(4.44)^2 \approx 0.133$ J. About $67\%$ is lost to deformation and heat.
+- **Check:** $I_f\omega_f = (0.0135)(4.444) = 0.060$ ✓, and $K_f < K_i$ as a sticky collision must give ✓
+
+**Example C (a child jumps on a merry-go-round: signs).** A merry-go-round with $I = 300$ kg·m² turns counterclockwise at $1.2$ rad/s. A $40$ kg child runs at $3.0$ m/s along the rim's tangent and jumps on at $R = 2.0$ m. Find the new angular velocity if she runs (i) in the same sense as the rim moves, (ii) in the opposite sense.
+- **Merry-go-round:** $L = (300)(1.2) = +360$ kg·m²/s. **Child:** $mvR = (40)(3.0)(2.0) = 240$ kg·m²/s.
+- **After:** $I_f = 300 + (40)(2.0)^2 = 460$ kg·m²
+- **(i) Same sense:** $\omega_f = \dfrac{360 + 240}{460} \approx 1.30$ rad/s, counterclockwise
+- **(ii) Opposite sense:** $\omega_f = \dfrac{360 - 240}{460} \approx 0.261$ rad/s, still counterclockwise, but slower
+- **Check:** in (ii) the child's angular momentum is smaller than the merry-go-round's, so the platform keeps its sense of rotation ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Conserving kinetic energy in a sticky collision.** Only $L$ is conserved; compute $K$ separately if asked.
+- **Forgetting the added mass's $mr^2$.** After the clay or the child lands, $I_f$ includes their $mr^2$ about the axis.
+- **Dropping signs.** Rotation in opposite senses subtracts.
+- **Applying conservation with an external torque.** Axle friction or a push from outside changes $L$ (use $\Delta L = \tau\Delta t$ instead). A frictionless axle's force is fine: it acts at the axis.
+- **Using linear momentum when a pivot is present.** The pivot's force changes the system's linear momentum; use angular momentum about the pivot.
+[/box]
+
+Section 4. **Practice**
+
+Counterclockwise is positive. Give answers to 3 significant figures.
+(a) A skater spinning at $1.5$ rad/s with $I = 4.0$ kg·m² pulls in her arms to $I = 1.6$ kg·m². Find her new angular velocity.
+(b) A disk with $I = 0.040$ kg·m² spins at $50$ rad/s on a frictionless axle. A second disk with $I = 0.060$ kg·m², not spinning, is dropped onto it on the same axle, and they turn together. Find the final angular velocity and the fraction of the kinetic energy lost.
+(c) A merry-go-round with $I = 200$ kg·m² is at rest. A $30$ kg child runs at $4.0$ m/s along the tangent to its rim and jumps on at $1.5$ m from the axis. Find the angular velocity afterward.
+(d) A uniform rod ($1.2$ kg, $0.90$ m) lies on a frictionless table, pinned at one end. A $0.10$ kg ball of putty moving at $6.0$ m/s perpendicular to the rod hits the free end and sticks. Find the angular velocity afterward.
+(e) Two disks on one axle spin in opposite senses: disk A ($I = 0.30$ kg·m²) at $+8.0$ rad/s and disk B ($I = 0.10$ kg·m²) at $-12$ rad/s. They are pressed together until they turn as one. Find the final angular velocity and its sense.
+(f) A spinning star, modeled as a uniform sphere, collapses to half its radius with no loss of mass. By what factor do its rotational inertia, angular velocity and rotation period change? Explain.
+(g) A student sits on a frictionless rotating stool holding dumbbells at arm's length and pulls them in to her chest. Explain why her angular momentum stays the same while her kinetic energy increases. Justify your answer.
+(h) A $60$ kg person stands on the rim of a turntable ($I = 500$ kg·m², radius $2.5$ m) on a frictionless axle; both are at rest. The person starts to walk counterclockwise along the rim at $1.2$ m/s relative to the ground. Find the turntable's angular velocity.
+
+Answer Key
+
+4. (a) $(4.0)(1.5) = (1.6)\omega_f$, so $\omega_f = 3.75$ rad/s.
+  (b) $L_i = (0.040)(50) = 2.0$ kg·m²/s $= (0.040 + 0.060)\omega_f$, so $\omega_f = 20.0$ rad/s. $K_i = \tfrac{1}{2}(0.040)(50)^2 = 50$ J; $K_f = \tfrac{1}{2}(0.100)(20.0)^2 = 20$ J. **Answer:** $20.0$ rad/s, and $\dfrac{50 - 20}{50} = 60.0\%$ of the kinetic energy is lost.
+  (c) $L_i = mvr = (30)(4.0)(1.5) = 180$ kg·m²/s. $I_f = 200 + (30)(1.5)^2 = 267.5$ kg·m². **Answer:** $\omega_f = \dfrac{180}{267.5} \approx 0.673$ rad/s.
+  (d) $L_i = (0.10)(6.0)(0.90) = 0.540$ kg·m²/s. $I_f = \tfrac{1}{3}(1.2)(0.90)^2 + (0.10)(0.90)^2 = 0.324 + 0.081 = 0.405$ kg·m². **Answer:** $\omega_f = \dfrac{0.540}{0.405} \approx 1.33$ rad/s.
+  (e) $L = (0.30)(8.0) + (0.10)(-12) = 2.4 - 1.2 = 1.2$ kg·m²/s; $I = 0.40$ kg·m². $\omega_f = \dfrac{1.2}{0.40} = +3.00$ rad/s, in disk A's sense (counterclockwise).
+  (f) $I = \tfrac{2}{5}MR^2 \propto R^2$: half the radius gives $\tfrac{1}{4}$ the rotational inertia. With $L$ conserved, $\omega \propto 1/I$: $\omega$ becomes **4 times** larger, and the period $T = 2\pi/\omega$ becomes $\tfrac{1}{4}$ as long.
+  (g) **Claim:** $L$ stays constant and $K$ increases. **Evidence:** the stool is frictionless and the forces between her hands and the dumbbells are internal to the student-dumbbell system, so no net external torque acts about the axis; pulling in the dumbbells makes $I$ smaller. **Reasoning:** with no external torque, $I\omega$ is constant, so a smaller $I$ means a proportionally larger $\omega$. Then $K = \tfrac{1}{2}I\omega^2 = \tfrac{1}{2}L\omega$ grows with $\omega$. The extra energy comes from the positive work her arms do pulling the dumbbells inward.
+  (h) Everything starts at rest, so $L_{total} = 0$ and stays $0$. Person: $mvr = (60)(1.2)(2.5) = +180$ kg·m²/s. Turntable: $500\,\omega = -180$, so **Answer:** $\omega = -0.360$ rad/s — the turntable turns clockwise at $0.360$ rad/s.

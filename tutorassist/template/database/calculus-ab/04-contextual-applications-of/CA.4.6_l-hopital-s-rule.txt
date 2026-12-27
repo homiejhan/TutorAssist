@@ -1,0 +1,91 @@
+CA.4.6 — L'Hôpital's Rule
+Calculus AB · Unit 4: Contextual Applications of Differentiation · Demana-Calc §9.2 · Stewart-ET §4.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.4.6, map: calculus-ab, unit: 4, title: L'Hôpital's Rule, sources: Demana-Calc §9.2 (pp. 448–451); Stewart-ET §4.4 (pp. 309–312), standards: AP Calculus AB CED 4.7 Using L'Hospital's Rule for Determining Limits of Indeterminate Forms, prereqs: CA.3.6; CA.1.11, next: CA.5.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+If substituting $x = a$ into $\dfrac{f(x)}{g(x)}$ gives $\dfrac{0}{0}$, or if $f$ and $g$ both grow without bound so the quotient looks like $\dfrac{\infty}{\infty}$, the limit is an **indeterminate form**: the form alone does not tell you the limit. Demana: "These forms are not numbers but descriptions of function behavior."
+**L'Hôpital's Rule** (Stewart spells it *l'Hospital*; so does the AP course) finds such limits from derivatives. Here $a$ may be a number or $\pm\infty$, and the limit may be one-sided.
+[/box]
+
+[box: Key idea]
+**Why it works.** If $f(a) = g(a) = 0$, zoom in at $x = a$: both graphs look like lines through $(a, 0)$, with slopes $f'(a)$ and $g'(a)$. So near $a$,
+  $$\frac{f(x)}{g(x)} \approx \frac{f'(a)(x - a)}{g'(a)(x - a)} = \frac{f'(a)}{g'(a)}.$$
+**Theorem 5, L'Hôpital's Rule (Stronger Form)**, Demana: *Suppose that $f(a) = g(a) = 0$, that $f$ and $g$ are differentiable on an open interval $I$ containing $a$, and that $g'(x) \ne 0$ on $I$ if $x \ne a$. Then*
+  $$\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)},$$
+*if the latter limit exists.* The same conclusion holds when $f(x)$ and $g(x)$ both approach $\pm\infty$, and when $a$ is itself $\pm\infty$. (If $f'(a)$ and $g'(a)$ exist with $g'(a) \ne 0$, Demana's Theorem 4 gives the limit at once as $\dfrac{f'(a)}{g'(a)}$.)
+To use it:
+(1) **Check the form** by substituting (or by taking the limits of top and bottom). Only $\dfrac{0}{0}$ or $\dfrac{\pm\infty}{\pm\infty}$ qualifies — say so in writing.
+(2) **Differentiate the numerator and the denominator separately.**
+(3) **Take the new limit.** If it is again $\dfrac{0}{0}$ or $\dfrac{\infty}{\infty}$, check and apply the rule again; Demana: "look for a change from 0/0 into something else. This is where the limit is revealed."
+[/box]
+
+[box gold: $f'/g'$, not $(f/g)'$ — and only for $0/0$ or $\infty/\infty$]
+The rule never uses the Quotient Rule: it differentiates top and bottom on their own. And it applies only after you have *shown* an indeterminate form (Stewart: "It is especially important to verify the conditions … before using l'Hospital's Rule").
+[/box]
+
+[box gray: Connections]
+Builds on CA.3.6 Choosing a Differentiation Strategy (every derivative it needs) and CA.1.11 Limits at Infinity and Horizontal Asymptotes.
+Leads to CA.5.1 The Mean Value Theorem (Cauchy's version of it proves this rule), comparisons of growth rates in Unit 5 graph sketching, and, beyond AP, CA.11.6 Other Indeterminate Forms ($0 \cdot \infty$, $\infty - \infty$, $1^\infty$, $0^0$, $\infty^0$).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the form $0/0$).** Evaluate $\displaystyle\lim_{x \to 0} \frac{e^{3x} - 1}{\sin 2x}$.
+- **Check the form:** at $x = 0$ the top is $e^0 - 1 = 0$ and the bottom is $\sin 0 = 0$: the form is $\dfrac{0}{0}$.
+- **Differentiate top and bottom:** $\displaystyle\lim_{x \to 0} \frac{3e^{3x}}{2\cos 2x}$
+- **New limit:** $\dfrac{3 \cdot 1}{2 \cdot 1} = \dfrac{3}{2}$
+- **Check (numerically):** at $x = 0.001$ the quotient is $\dfrac{0.0030045}{0.0020000} \approx 1.502$ ✓
+
+**Example B (apply the rule twice).** Evaluate $\displaystyle\lim_{x \to 0} \frac{1 - \cos 3x}{x^2}$.
+- **Check the form:** $\dfrac{1 - 1}{0} = \dfrac{0}{0}$
+- **First application:** $\displaystyle\lim_{x \to 0} \frac{3\sin 3x}{2x}$ — still $\dfrac{0}{0}$, so check again and apply again.
+- **Second application:** $\displaystyle\lim_{x \to 0} \frac{9\cos 3x}{2} = \frac{9}{2}$
+- **Check (algebra and a known limit):** $1 - \cos 3x = 2\sin^2\tfrac{3x}{2}$, so the quotient is $2\left(\dfrac{\sin(3x/2)}{x}\right)^2 \to 2\left(\tfrac{3}{2}\right)^2 = \tfrac{9}{2}$ ✓
+
+**Example C (the form $\infty/\infty$ at infinity).** Evaluate $\displaystyle\lim_{x \to \infty} \frac{x^3}{e^{2x}}$.
+- **Check the form:** both $x^3$ and $e^{2x}$ grow without bound: $\dfrac{\infty}{\infty}$.
+- **Apply three times, checking each time:**
+  $$\lim_{x \to \infty} \frac{3x^2}{2e^{2x}} \;\left(\tfrac{\infty}{\infty}\right) = \lim_{x \to \infty} \frac{6x}{4e^{2x}} \;\left(\tfrac{\infty}{\infty}\right) = \lim_{x \to \infty} \frac{6}{8e^{2x}} = 0$$
+- **Meaning:** the exponential grows much faster than the power, so the quotient goes to $0$.
+- **Check:** at $x = 10$ the quotient is $\dfrac{1000}{e^{20}} \approx 2.1 \times 10^{-6}$, already tiny ✓
+
+**Example D (a trap: not indeterminate).** Evaluate $\displaystyle\lim_{x \to 2} \frac{x^2 + 1}{x - 3}$.
+- **Check the form:** substituting gives $\dfrac{5}{-1}$ — not indeterminate. The limit is simply $-5$.
+- **What goes wrong otherwise:** "applying" the rule anyway gives $\displaystyle\lim_{x \to 2} \frac{2x}{1} = 4$, which is false.
+- **Check:** the function is continuous at $x = 2$ (the denominator is $-1 \ne 0$), so direct substitution gives the limit, $-5$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Skipping the check.** The rule applies only to $\dfrac{0}{0}$ or $\dfrac{\pm\infty}{\pm\infty}$. On any other form it gives wrong answers (Example D). On the AP exam, write the form you found.
+- **Using the Quotient Rule.** Differentiate the numerator and the denominator *separately*: $\dfrac{f'}{g'}$, never $\left(\dfrac{f}{g}\right)'$.
+- **Treating $\dfrac{0}{0}$ as a number.** $\dfrac{0}{0}$ is not $0$, $1$ or "undefined, so no limit" — it means *more work is needed*.
+- **Applying it again without re-checking.** After each step, substitute again; stop as soon as the form is no longer indeterminate.
+- **Expecting it always to work.** The rule says nothing when $\lim \dfrac{f'}{g'}$ does not exist: for $\dfrac{x + \sin x}{x}$ as $x \to \infty$, $\dfrac{f'}{g'} = 1 + \cos x$ has no limit, yet the original limit is $1$ (divide through by $x$).
+[/box]
+
+Section 4. **Practice**
+
+Identify the form, then evaluate the limit. Use L'Hôpital's Rule only where it applies.
+(a) $\displaystyle\lim_{x \to 2} \frac{x^3 - 8}{x^2 - 4}$
+(b) $\displaystyle\lim_{x \to 0} \frac{\tan 4x}{3x}$
+(c) $\displaystyle\lim_{x \to 0} \frac{e^x - 1 - x}{x^2}$
+(d) $\displaystyle\lim_{x \to \infty} \frac{(\ln x)^2}{x}$
+(e) $\displaystyle\lim_{x \to \infty} \frac{e^x}{x^2}$
+(f) $\displaystyle\lim_{x \to 0} \frac{x + \cos x}{x + 2}$
+(g) The functions $f$ and $g$ are differentiable, with $f(4) = g(4) = 0$, $f'(4) = 6$ and $g'(4) = -3$. Find $\displaystyle\lim_{x \to 4} \frac{f(x)}{g(x)}$.
+(h) Which grows faster as $x \to \infty$, $x^5$ or $e^{0.1x}$? Decide by evaluating $\displaystyle\lim_{x \to \infty} \frac{x^5}{e^{0.1x}}$.
+
+Answer Key
+
+4. (a) Form $\dfrac{0}{0}$ ($8 - 8$ over $4 - 4$). $\displaystyle\lim_{x \to 2} \frac{3x^2}{2x} = \frac{12}{4} = 3$. **Answer:** $3$
+  (b) Form $\dfrac{0}{0}$. $\displaystyle\lim_{x \to 0} \frac{4\sec^2 4x}{3} = \frac{4}{3}$. **Answer:** $\dfrac{4}{3}$
+  (c) Form $\dfrac{0}{0}$. $\displaystyle\lim_{x \to 0} \frac{e^x - 1}{2x}$ is again $\dfrac{0}{0}$, so apply again: $\displaystyle\lim_{x \to 0} \frac{e^x}{2} = \frac{1}{2}$. **Answer:** $\dfrac{1}{2}$
+  (d) Form $\dfrac{\infty}{\infty}$. $\displaystyle\lim_{x \to \infty} \frac{2\ln x \cdot \tfrac{1}{x}}{1} = \lim_{x \to \infty} \frac{2\ln x}{x}$, again $\dfrac{\infty}{\infty}$; then $\displaystyle\lim_{x \to \infty} \frac{2/x}{1} = 0$. **Answer:** $0$
+  (e) Form $\dfrac{\infty}{\infty}$. $\displaystyle\lim_{x \to \infty} \frac{e^x}{2x}$ is again $\dfrac{\infty}{\infty}$; then $\displaystyle\lim_{x \to \infty} \frac{e^x}{2} = \infty$. **Answer:** the quotient grows without bound (the limit is $\infty$)
+  (f) Substituting gives $\dfrac{0 + 1}{0 + 2} = \dfrac{1}{2}$: not indeterminate, so the rule does not apply (it would give the wrong value $1$). **Answer:** $\dfrac{1}{2}$
+  (g) Form $\dfrac{0}{0}$, with $f'(4)$ and $g'(4) \ne 0$ known, so by Demana's Theorem 4 the limit is $\dfrac{f'(4)}{g'(4)} = \dfrac{6}{-3}$. **Answer:** $-2$
+  (h) Form $\dfrac{\infty}{\infty}$. Each application lowers the power of $x$ by one and multiplies the bottom by $0.1$; after five applications the limit is $\displaystyle\lim_{x \to \infty} \frac{5!}{(0.1)^5 e^{0.1x}} = \lim_{x \to \infty} \frac{12{,}000{,}000}{e^{0.1x}} = 0$. **Answer:** the limit is $0$, so $e^{0.1x}$ grows faster (eventually far faster) than $x^5$.

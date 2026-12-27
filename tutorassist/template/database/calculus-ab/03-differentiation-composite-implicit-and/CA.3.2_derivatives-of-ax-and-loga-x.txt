@@ -1,0 +1,92 @@
+CA.3.2 — Derivatives of $a^x$ and $\log_a x$
+Calculus AB · Unit 3: Differentiation: Composite, Implicit and Inverse Functions · Demana-Calc §4.4 · Stewart-ET §3.4 · Stewart-ET §3.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.3.2, map: calculus-ab, unit: 3, title: Derivatives of aˣ and logₐ x, sources: Demana-Calc §4.4 (pp. 177–189); Stewart-ET §3.4 (pp. 199–208); Stewart-ET §3.6 (pp. 217–224), standards: AP Calculus AB CED 3.1 The Chain Rule, prereqs: CA.3.1; A2.6.5, next: CA.3.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+An **exponential function** $y = a^x$ has the variable in the exponent; its **base** $a$ is a constant with $a > 0$ and $a \ne 1$. The **natural exponential function** is $y = e^x$, where $e \approx 2.71828$.
+A **logarithm** undoes an exponential: $\log_a x = y$ means $a^y = x$. The **natural logarithm** is $\ln x = \log_e x$.
+The **change-of-base formula** writes any logarithm with natural logs: $\log_a x = \dfrac{\ln x}{\ln a}$. Because $e^{\ln a} = a$, any exponential can be rewritten with base $e$: $a^x = e^{x \ln a}$.
+Here $u$ always means a differentiable function of $x$ (the "inside" from CA.3.1).
+[/box]
+
+[box: Key idea]
+From CA.2.7, $e^x$ is its own derivative and $\dfrac{d}{dx}\ln x = \dfrac{1}{x}$. Every other base reduces to base $e$, and the Chain Rule does the rest.
+(1) **Base $e$, any inside:** $\dfrac{d}{dx}\,e^u = e^u \dfrac{du}{dx}$.
+(2) **Any base:** since $a^x = e^{x \ln a}$, the derivative is $e^{x \ln a} \cdot \ln a = a^x \ln a$. With an inside $u$ (Demana: for $a > 0$ and $a \ne 1$):
+  $$\frac{d}{dx}\left(a^u\right) = a^u \ln a \,\frac{du}{dx}$$
+(3) **Natural log:** if $u > 0$,
+  $$\frac{d}{dx}\ln u = \frac{1}{u}\,\frac{du}{dx}$$
+(4) **Any base log:** since $\log_a u = \dfrac{\ln u}{\ln a}$ and $\ln a$ is a constant,
+  $$\frac{d}{dx}\log_a u = \frac{1}{u \ln a}\,\frac{du}{dx}$$
+(5) **Simplify first.** Use the properties of logarithms to turn a log of a product, quotient or power into a sum of simpler logs *before* differentiating — Demana: "It is always a good idea to simplify functions before differentiating, wherever possible."
+[/box]
+
+[box gold: Variable in the exponent, or in the base?]
+$\tfrac{d}{dx}\,x^5 = 5x^4$ (Power Rule: the base varies). $\tfrac{d}{dx}\,5^x = 5^x \ln 5$ (exponential rule: the exponent varies). The factor $\ln a$ appears with every base except $e$, because $\ln e = 1$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.3.1 The Chain Rule, CA.2.7 Derivatives of $\sin x$, $\cos x$, $e^x$ and $\ln x$, and A2.6.5 Properties of Logarithms.
+Leads to CA.3.3 Implicit Differentiation, CA.7.6 Exponential Growth and Decay Models, and (beyond AP) CA.11.2 Logarithmic Differentiation.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A ($e^u$ and $a^u$).** Differentiate (i) $y = e^{x^2 - 3x}$ and (ii) $y = 3^{2x + 1}$.
+- **(i) Inside $u = x^2 - 3x$:** $\dfrac{dy}{dx} = e^{x^2 - 3x} \cdot (2x - 3)$
+- **(ii) Base $3$, inside $u = 2x + 1$:** $\dfrac{dy}{dx} = 3^{2x + 1} \ln 3 \cdot 2 = 2 \ln 3 \cdot 3^{2x + 1}$
+- **Check (ii) the long way:** $3^{2x + 1} = e^{(2x + 1)\ln 3}$, whose derivative is $e^{(2x + 1)\ln 3} \cdot 2\ln 3 = 2\ln 3 \cdot 3^{2x + 1}$ ✓
+
+**Example B (simplify, then differentiate $\ln u$).** Find $\dfrac{dy}{dx}$ for $y = \ln \dfrac{(x^2 + 1)^3}{\sqrt{2x - 1}}$, $x > \tfrac{1}{2}$.
+- **Expand with log properties:** $y = 3\ln(x^2 + 1) - \tfrac{1}{2}\ln(2x - 1)$
+- **Differentiate each $\ln u$:**
+  $$\frac{dy}{dx} = 3 \cdot \frac{2x}{x^2 + 1} - \frac{1}{2} \cdot \frac{2}{2x - 1} = \frac{6x}{x^2 + 1} - \frac{1}{2x - 1}$$
+- **Check at $x = 1$:** the formula gives $\tfrac{6}{2} - 1 = 2$; a numerical derivative of the original $y$ at $x = 1$, $\dfrac{y(1.001) - y(0.999)}{0.002}$, is $2.000$ ✓
+
+**Example C (a logarithm with base $a$).** Find the slope of $y = \log_2(x^3 + 5x)$ at $x = 1$.
+- **Rule (4) with $u = x^3 + 5x$:** $\dfrac{dy}{dx} = \dfrac{3x^2 + 5}{(x^3 + 5x)\ln 2}$
+- **At $x = 1$:** $\dfrac{8}{6 \ln 2} = \dfrac{4}{3\ln 2} \approx 1.924$
+- **Check (change of base):** $y = \dfrac{\ln(x^3 + 5x)}{\ln 2}$, so $y' = \dfrac{1}{\ln 2} \cdot \dfrac{3x^2 + 5}{x^3 + 5x}$ — the same formula ✓
+
+**Example D (rate in context).** A cup of tea cools so that its temperature after $t$ minutes is $T(t) = 70 + 130e^{-0.04t}$ degrees Fahrenheit. Find $T'(10)$ and interpret it.
+- **Differentiate:** the constant $70$ has derivative $0$, and $e^{-0.04t}$ has inside $-0.04t$:
+  $$T'(t) = 130 e^{-0.04t} \cdot (-0.04) = -5.2\,e^{-0.04t}$$
+- **Evaluate:** $T'(10) = -5.2\,e^{-0.4} \approx -3.49$ °F per minute.
+- **Interpret:** 10 minutes after it is poured, the tea's temperature is falling at about $3.49$ °F per minute.
+- **Check (units and sign):** °F divided by minutes gives °F/min, and the negative sign matches a cooling drink; the average rate from $t = 9.5$ to $t = 10.5$ is also about $-3.49$ °F/min ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the Power Rule on an exponential.** $\dfrac{d}{dx}\,5^x$ is $5^x \ln 5$, not $x \cdot 5^{x - 1}$. The Power Rule needs a constant exponent.
+- **Losing or misplacing $\ln a$.** $\dfrac{d}{dx}\,a^x = a^x \ln a$ (the $\ln a$ multiplies), but $\dfrac{d}{dx}\log_a x = \dfrac{1}{x \ln a}$ (the $\ln a$ divides).
+- **Forgetting the inside.** $\dfrac{d}{dx}\ln(x^2 + 1) = \dfrac{2x}{x^2 + 1}$, not $\dfrac{1}{x^2 + 1}$; and $\dfrac{d}{dx}\,e^{3x} = 3e^{3x}$, not $e^{3x}$.
+- **Inventing log properties.** $\ln(x^2 + 1)$ does not split into $\ln x^2 + \ln 1$: logs turn *products* into sums, not sums into sums.
+- **Ignoring the domain.** $\dfrac{d}{dx}\ln(x - 3) = \dfrac{1}{x - 3}$ holds only for $x > 3$: $f'$ cannot exist where $f$ is not defined (Demana §4.4).
+[/box]
+
+Section 4. **Practice**
+
+Differentiate, or answer the question.
+(a) $y = e^{4x - x^3}$
+(b) $y = 7^{x^2}$
+(c) $y = \ln(5x^2 + 2)$
+(d) $y = \log_5(x^4 + 1)$
+(e) $y = \ln \dfrac{(2x + 1)^4}{x^2 + 1}$, for $x > -\tfrac{1}{2}$
+(f) $f(x) = x^2 e^{-3x}$
+(g) Find the point on the graph of $y = e^{2x}$ where the tangent line is parallel to the line $y = 6x + 1$.
+(h) A car's value $t$ years after purchase is $V(t) = 28{,}000(0.85)^t$ dollars. Find $V'(3)$, with units, and explain what it means.
+
+Answer Key
+
+4. (a) Inside $u = 4x - x^3$: $y' = e^{4x - x^3}(4 - 3x^2)$. **Answer:** $(4 - 3x^2)e^{4x - x^3}$
+  (b) Base $7$, inside $u = x^2$: $y' = 7^{x^2} \ln 7 \cdot 2x$. **Answer:** $2x \ln 7 \cdot 7^{x^2}$
+  (c) $y' = \dfrac{1}{5x^2 + 2} \cdot 10x$. **Answer:** $\dfrac{10x}{5x^2 + 2}$
+  (d) $y' = \dfrac{1}{(x^4 + 1)\ln 5} \cdot 4x^3$. **Answer:** $\dfrac{4x^3}{(x^4 + 1)\ln 5}$
+  (e) Simplify first: $y = 4\ln(2x + 1) - \ln(x^2 + 1)$. Then $y' = 4 \cdot \dfrac{2}{2x + 1} - \dfrac{2x}{x^2 + 1}$. **Answer:** $\dfrac{8}{2x + 1} - \dfrac{2x}{x^2 + 1}$
+  (f) Product Rule with the Chain Rule on $e^{-3x}$: $f'(x) = 2x e^{-3x} + x^2 \cdot e^{-3x}(-3)$. **Answer:** $f'(x) = x e^{-3x}(2 - 3x)$
+  (g) Parallel means equal slopes, so set $y' = 2e^{2x}$ equal to $6$: $e^{2x} = 3$, $2x = \ln 3$, $x = \tfrac{1}{2}\ln 3 \approx 0.549$. Then $y = e^{\ln 3} = 3$. **Answer:** $\left(\tfrac{1}{2}\ln 3,\ 3\right) \approx (0.549, 3)$
+  (h) $V'(t) = 28{,}000(0.85)^t \ln 0.85$. At $t = 3$: $28{,}000(0.614125)(-0.16252) \approx -2794.6$. **Answer:** $V'(3) \approx -2795$ dollars per year: three years after purchase the car is losing value at about \$2,795 per year.

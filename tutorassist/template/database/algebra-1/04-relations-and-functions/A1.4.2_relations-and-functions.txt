@@ -1,0 +1,205 @@
+A1.4.2 — Relations and Functions
+Algebra I · Unit 4: Relations and Functions · Holt-A1 §3-2 · Blakely-ACA §9.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.4.2, map: algebra-1, unit: 4, title: Relations and Functions, sources: Holt-A1 §3-2 (pp. 170–174) and its Algebra Lab (p. 177); Blakely-ACA §9.2 (pdf pp. 412–425), standards: SAT S2 Linear functions; TEKS A.12A; TEKS A.2A, prereqs: A1.4.1, next: A1.4.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **relation** is a set of ordered pairs, such as $\{(1, 12), (2, 9), (3, 9), (4, 6)\}$. It can also be shown as a **table** ($x$-values in one row or column, $y$-values in the other), a **graph** (each pair plotted as a point), or a **mapping diagram** ($x$-values in one box, $y$-values in another, and an arrow from each $x$-value to its $y$-value). The **domain** of a relation is the set of first coordinates (the $x$-values); the **range** is the set of second coordinates (the $y$-values). A **function** is a special type of relation that pairs each domain value with *exactly one* range value. The **vertical-line test** (Holt's Algebra Lab; Blakely) decides this from a graph: the graph shows a function if no vertical line touches it at more than one point.
+[/box]
+
+[box: Key idea]
+To find the **domain and range**, collect the $x$-values and the $y$-values; list each value once inside braces when there are finitely many, and use inequalities when the graph is a connected line or curve ($D$: $-2 \le x \le 2$). To decide whether a relation is a **function**, look only at how the $x$-values are used:
+(1) Ordered pairs or a table: if every $x$-value is different, it is a function. If an $x$-value appears twice with two different $y$-values, it is not.
+(2) Mapping diagram: it is a function if exactly one arrow leaves each domain value. Two arrows from one $x$-value means not a function.
+(3) Graph: apply the vertical-line test. Two points on the same vertical line have the same $x$ with different $y$'s, which is exactly what a function forbids.
+A $y$-value may be paired with several $x$-values and the relation is still a function: the rule is one $y$ *for each* $x$, not the other way around.
+[/box]
+
+[box gold: Repeated $x$ — no; repeated $y$ — fine]
+$\{(3, 6), (5, 6), (8, 1)\}$ is a function: 6 appears twice, but each $x$ has one partner. $\{(4, 9), (4, -9)\}$ is not: the single $x$-value 4 is sent to two places.
+[/box]
+
+[box gray: Connections]
+Builds on A1.4.1 Graphing Relationships (reading graphs of two quantities). Leads to A1.4.3 Writing Functions, where a function becomes a rule $f(x)$, and A1.4.4 Graphing Functions, where the domain and range are chosen to fit a situation.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (four representations, domain and range).** A theater's ticket prices by seating section are the relation $\{(1, 12), (2, 9), (3, 9), (4, 6)\}$ (section, price in dollars). Show the relation as a table, a graph and a mapping diagram, then give its domain and range.
+- **Table:** $x$-values under "Section," $y$-values under "Price."
+
+| Section ($x$) | $1$ | $2$ | $3$ | $4$ |
+| Price ($y$) | $12$ | $9$ | $9$ | $6$ |
+
+- **Graph and mapping diagram:** plot each pair as a point; draw one arrow from each section to its price.
+
+[graph]
+x: 0 to 5
+y: 0 to 14
+ystep: 2
+xlabel: Section
+ylabel: Price (\$)
+size: 1.25in
+title: Graph
+points (1, 12) (2, 9) (3, 9) (4, 6)
+[/graph]
+
+[figure]
+size: 1.15in
+labels: off
+title: Mapping diagram
+rectangle L1L2L3L4 width 1.3 height 4.3 at (-0.65, -0.15)
+rectangle R1R2R3R4 width 1.3 height 4.3 at (2.35, -0.15)
+text (0, 3.5) $1$
+text (0, 2.5) $2$
+text (0, 1.5) $3$
+text (0, 0.5) $4$
+text (3, 3.5) $12$
+text (3, 2.5) $9$
+text (3, 1.5) $6$
+vector (0.55, 3.5) to (2.45, 3.5) [navy]
+vector (0.55, 2.5) to (2.45, 2.5) [navy]
+vector (0.55, 1.5) to (2.45, 2.5) [navy]
+vector (0.55, 0.5) to (2.45, 1.5) [navy]
+text (0, 4.65) Section
+text (3, 4.65) Price
+[/figure]
+
+- **Domain and range:** $D = \{1, 2, 3, 4\}$, $R = \{12, 9, 6\}$ — the 9 appears twice in the pairs but is listed once.
+
+**Example B (graphs and the vertical-line test).** Give the domain and range of each graph, and tell whether it is a function.
+
+[graph]
+x: -6 to 6
+y: -3 to 3
+size: 2.1in
+title: (i)
+y = x^2 - 2 for -2 <= x <= 2 [thick]
+x = 1 [red, dashed]
+[/graph]
+
+[graph]
+x: -8 to 8
+y: -4 to 4
+size: 2.1in
+title: (ii)
+circle (0, 0) radius 3 [navy, thick]
+x = 0 [red, dashed]
+point (0, 3)
+point (0, -3)
+[/graph]
+
+- **(i) Read the extent:** the curve runs from $x = -2$ to $x = 2$, and from its lowest point $y = -2$ up to $y = 2$. $D$: $-2 \le x \le 2$; $R$: $-2 \le y \le 2$.
+- **(i) Vertical-line test:** the dashed line $x = 1$, like every vertical line, meets the curve once. **Function.**
+- **(ii) Read the extent:** the circle reaches from $x = -3$ to $3$ and from $y = -3$ to $3$. $D$: $-3 \le x \le 3$; $R$: $-3 \le y \le 3$.
+- **(ii) Vertical-line test:** the line $x = 0$ meets the circle at $(0, 3)$ and $(0, -3)$ — one $x$-value with two $y$-values. **Not a function.**
+- **Check:** $(0, 3)$ and $(0, -3)$ are both 3 units from the center ✓; in (i), $x = 1$ gives only $y = 1^2 - 2 = -1$ ✓.
+
+**Example C (a mapping diagram).** Give the domain and range of the relation shown, and tell whether it is a function.
+[figure]
+size: 1.2in
+labels: off
+rectangle L1L2L3L4 width 1.3 height 3.3 at (-0.65, -0.15)
+rectangle R1R2R3R4 width 1.3 height 3.3 at (2.35, -0.15)
+text (0, 2.5) $7$
+text (0, 1.5) $9$
+text (0, 0.5) $12$
+text (3, 2.5) $-1$
+text (3, 1.5) $0$
+text (3, 0.5) $5$
+vector (0.55, 2.5) to (2.45, 2.5) [navy]
+vector (0.55, 2.5) to (2.45, 1.5) [navy]
+vector (0.55, 1.5) to (2.45, 0.5) [navy]
+vector (0.55, 0.5) to (2.45, 0.5) [navy]
+text (0, 3.65) $x$
+text (3, 3.65) $y$
+[/figure]
+- **Read the boxes:** $D = \{7, 9, 12\}$, $R = \{-1, 0, 5\}$.
+- **Count the arrows leaving each $x$-value:** one leaves 9, one leaves 12, but *two* leave 7 (to $-1$ and to $0$), so 7 is paired with two range values: **not a function**.
+- **Check:** as ordered pairs the relation contains $(7, -1)$ and $(7, 0)$ — same $x$, different $y$'s ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Listing a range value twice.** $\{(1, 12), (2, 9), (3, 9)\}$ has range $\{12, 9\}$, not $\{12, 9, 9\}$: a set lists each value once.
+- **Calling a relation "not a function" because a $y$-value repeats.** Only a repeated $x$-value with different $y$'s breaks a function; $(3, 6)$ and $(5, 6)$ together are fine.
+- **Testing with a horizontal line.** Only a *vertical* line picks out one $x$-value, so only vertical lines test for a function.
+- **Giving a list for a connected graph.** A line or curve has infinitely many points: its domain and range are inequalities such as $-3 \le x \le 3$, not a short list.
+[/box]
+
+Section 4. **Practice**
+
+Give every domain and range as a set in braces or as an inequality, whichever fits.
+(a) Show the relation $\{(-2, 3), (0, 1), (3, 1), (5, -4)\}$ as a mapping diagram, and give its domain and range.
+(b) Give the domain and range of each relation, and tell whether it is a function: (i) $\{(4, 9), (-1, 0), (4, -9), (2, 0)\}$; (ii) the table below.
+
+| $x$ | $3$ | $5$ | $8$ | $10$ |
+| $y$ | $6$ | $6$ | $1$ | $6$ |
+
+(c) Give the domain and range of the relation in the mapping diagram. Is it a function? Explain.
+[figure]
+size: 1.2in
+labels: off
+rectangle L1L2L3L4 width 1.3 height 3.3 at (-0.65, -0.15)
+rectangle R1R2R3R4 width 1.3 height 3.3 at (2.35, -0.15)
+text (0, 2.5) $1$
+text (0, 1.5) $2$
+text (0, 0.5) $3$
+text (3, 2.5) $5$
+text (3, 1.5) $8$
+vector (0.55, 2.5) to (2.45, 2.5) [navy]
+vector (0.55, 1.5) to (2.45, 2.5) [navy]
+vector (0.55, 1.5) to (2.45, 1.5) [navy]
+vector (0.55, 0.5) to (2.45, 1.5) [navy]
+text (0, 3.65) $x$
+text (3, 3.65) $y$
+[/figure]
+(d) Give the domain and range of each graph, and tell whether it is a function.
+[graph]
+x: -8 to 8
+y: -4 to 4
+size: 1.9in
+title: (i)
+segment P(-4, 1) to Q(3, -3) [navy, thick]
+[/graph]
+
+[graph]
+x: -6 to 6
+y: -3 to 3
+size: 1.9in
+title: (ii)
+y = sqrt(x + 2) for -2 <= x <= 2 [navy, thick]
+y = -sqrt(x + 2) for -2 <= x <= 2 [navy, thick]
+[/graph]
+(e) A café charges \$4 for the first hour of Wi-Fi and \$2 for each additional hour. Write the relation (hours, cost) for 1, 2, 3 and 4 hours as a set of ordered pairs. Is it a function? Explain.
+(f) One relation has domain $\{1, 2, 3\}$ and range $\{4\}$; another has domain $\{4\}$ and range $\{1, 2, 3\}$. Which of them could be a function? Explain.
+
+Answer Key
+
+4. (a) Arrows $-2 \to 3$, $0 \to 1$, $3 \to 1$, $5 \to -4$. $D = \{-2, 0, 3, 5\}$; $R = \{3, 1, -4\}$ (the 1 is listed once).
+[figure]
+size: 1.25in
+labels: off
+rectangle L1L2L3L4 width 1.3 height 4.3 at (-0.65, -0.15)
+rectangle R1R2R3R4 width 1.3 height 4.3 at (2.35, -0.15)
+text (0, 3.5) $-2$
+text (0, 2.5) $0$
+text (0, 1.5) $3$
+text (0, 0.5) $5$
+text (3, 3.5) $3$
+text (3, 2.5) $1$
+text (3, 1.5) $-4$
+vector (0.55, 3.5) to (2.45, 3.5) [navy]
+vector (0.55, 2.5) to (2.45, 2.5) [navy]
+vector (0.55, 1.5) to (2.45, 2.5) [navy]
+vector (0.55, 0.5) to (2.45, 1.5) [navy]
+text (0, 4.65) $x$
+text (3, 4.65) $y$
+[/figure]
+  (b) (i) $D = \{4, -1, 2\}$ (4 listed once); $R = \{9, 0, -9\}$ (0 listed once). **Not a function:** the $x$-value 4 is paired with both 9 and $-9$. (ii) $D = \{3, 5, 8, 10\}$; $R = \{6, 1\}$. **Function:** every $x$-value is different, so each has exactly one $y$-value; the repeated 6 does not matter.
+  (c) $D = \{1, 2, 3\}$; $R = \{5, 8\}$. **Not a function:** two arrows leave 2 (to 5 and to 8).
+  (d) (i) The segment runs from $(-4, 1)$ to $(3, -3)$: $D$: $-4 \le x \le 3$; $R$: $-3 \le y \le 1$. Every vertical line meets it at most once: **function**. (ii) The curve runs from $x = -2$ to $x = 2$ and from $y = -2$ to $y = 2$: $D$: $-2 \le x \le 2$; $R$: $-2 \le y \le 2$. The vertical line $x = 0$ meets it twice (at about $y = \pm 1.4$): **not a function**.
+  (e) 1 hour costs \$4, and each hour after adds \$2: $\{(1, 4), (2, 6), (3, 8), (4, 10)\}$. **Function:** each number of hours has exactly one cost. Check: $4 + 2(4 - 1) = 10$ ✓.
+  (f) The first could be a function: $\{(1, 4), (2, 4), (3, 4)\}$ sends each $x$ to exactly one $y$ (a repeated $y$ is allowed). The second cannot: its only domain value, 4, would have to be paired with all of 1, 2 and 3, and a function allows just one partner. **Answer:** only the first.

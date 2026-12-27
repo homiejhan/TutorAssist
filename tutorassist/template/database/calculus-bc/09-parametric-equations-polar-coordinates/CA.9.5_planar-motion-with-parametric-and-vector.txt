@@ -1,0 +1,103 @@
+CA.9.5 — Planar Motion with Parametric and Vector Functions
+Calculus BC · Unit 9: Parametric Equations, Polar Coordinates and Vector-Valued Functions · Demana-Calc §11.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.9.5, map: calculus-bc, unit: 9, title: Planar Motion with Parametric and Vector Functions, sources: Demana-Calc §11.2 Velocity Acceleration and Speed; Displacement and Distance Traveled (pp. 548–551), standards: AP Calculus BC CED 9.6 Solving Motion Problems Using Parametric and Vector-Valued Functions, prereqs: CA.9.4; CA.9.2, next: CA.9.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A particle moving in the plane has position $\mathbf{r}(t) = \langle x(t), y(t)\rangle$, velocity $\mathbf{v}(t) = \langle x'(t), y'(t)\rangle$ and speed $|\mathbf{v}(t)|$ (CA.9.3).
+Its **direction of motion** is the unit vector $\dfrac{\mathbf{v}}{|\mathbf{v}|}$ (Demana); in words, it is **moving right** when $x'(t) > 0$, **left** when $x'(t) < 0$, **up** when $y'(t) > 0$ and **down** when $y'(t) < 0$. It is **at rest** at an instant when $\mathbf{v}(t) = \langle 0, 0\rangle$ — *both* components zero.
+The **displacement** from $t = a$ to $t = b$ is the vector from the starting position to the ending position. The **distance traveled** is the length of the path actually covered, a nonnegative number.
+[/box]
+
+[box: Key idea]
+**Displacement and Distance Traveled** (Demana): *Suppose a particle moves along a path in the plane so that its velocity at any time $t$ is $\mathbf{v}(t) = \langle v_1(t), v_2(t)\rangle$. The displacement from $t = a$ to $t = b$ is the vector*
+  $$\left\langle \int_a^b v_1(t)\,dt,\ \int_a^b v_2(t)\,dt\right\rangle,$$
+*which is added to the position at time $t = a$ to get the position at time $t = b$. The distance traveled from $t = a$ to $t = b$ is*
+  $$\int_a^b |\mathbf{v}(t)|\,dt = \int_a^b \sqrt{(v_1(t))^2 + (v_2(t))^2}\,dt.$$
+Distance is speed accumulated over time; it is the parametric arc length of the path (CA.9.2).
+
+**Which tool answers which question:**
+
+| Question | Tool |
+|:---|:---|
+| Where is it at $t = b$? | $\mathbf{r}(b) = \mathbf{r}(a) + \int_a^b \mathbf{v}(t)\,dt$ |
+| How fast is it going? | speed $\lvert\mathbf{v}(t)\rvert = \sqrt{(x')^2 + (y')^2}$ |
+| Which way is it moving? | signs of $x'(t)$ and $y'(t)$, or the unit vector $\mathbf{v}/\lvert\mathbf{v}\rvert$ |
+| Is it ever at rest? | solve $x'(t) = 0$ *and* $y'(t) = 0$ for the same $t$ |
+| How far did it go? | $\int_a^b \lvert\mathbf{v}(t)\rvert\,dt$ |
+| How far is it from where it started? | $\lvert\mathbf{r}(b) - \mathbf{r}(a)\rvert$, the length of the displacement |
+
+[/box]
+
+[box gold: Displacement is a vector; distance traveled is a number, and never smaller]
+$\int_a^b \mathbf{v}\,dt$ (componentwise) gives the displacement *vector*. $\int_a^b |\mathbf{v}|\,dt$ gives the distance *traveled*. A particle that goes once around a circle has displacement $\langle 0, 0\rangle$ but has traveled the whole circumference. Always: distance traveled $\ge$ $|$displacement$|$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.9.4 Integrating Vector-Valued Functions and CA.9.2 Arc Length of Parametric Curves (the distance integral), and on straight-line motion in CA.8.2 Motion Problems with Integrals.
+Leads to CA.9.6 Derivatives of Polar Curves and the polar area topics, and to motion problems throughout physics (projectiles, circular motion).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (reading the motion from $\mathbf{r}(t)$).** A particle has position $\mathbf{r}(t) = \left\langle t^2 - 4t,\ \tfrac{1}{3}t^3 - t\right\rangle$ for $0 \le t \le 3$. (i) Describe its motion at $t = 1$. (ii) When is it moving left and up? (iii) Is it ever at rest? (iv) Find its displacement and distance traveled from $t = 0$ to $t = 3$.
+- **Velocity:** $\mathbf{v}(t) = \langle 2t - 4,\ t^2 - 1\rangle$
+- **(i) At $t = 1$:** $\mathbf{v}(1) = \langle -2, 0\rangle$: moving straight left (horizontally) at speed $2$.
+- **(ii) Left and up:** $x' = 2t - 4 < 0$ for $t < 2$, and $y' = t^2 - 1 > 0$ for $t > 1$. Both hold for $1 < t < 2$.
+- **(iii) At rest?** $x' = 0$ only at $t = 2$, but $y'(2) = 3 \ne 0$. Never at rest.
+- **(iv) Displacement:** $\mathbf{r}(3) - \mathbf{r}(0) = \langle -3, 6\rangle - \langle 0, 0\rangle = \langle -3, 6\rangle$.
+- **(iv) Distance traveled:** $\displaystyle\int_0^3 \sqrt{(2t - 4)^2 + (t^2 - 1)^2}\,dt \approx 10.440$ (calculator).
+- **Check:** distance $10.440 \ge |\langle -3, 6\rangle| = \sqrt{45} \approx 6.708$ ✓; the graph shows the path turning left, then back right, as the signs say.
+
+[graph]
+x: -5 to 2
+y: -1 to 7
+size: small
+parametric x = t^2 - 4t, y = t^3/3 - t for 0 <= t <= 3 [navy, arrows: 3, dots]
+text (1.1, -0.5) $t = 0$
+text (-2.3, 6.3) $t = 3$
+[/graph]
+
+**Example B (position, speed and direction with a calculator).** A particle is at $(1, 3)$ at $t = 0$ and has velocity $\mathbf{v}(t) = \langle e^{0.5t} - 2,\ \sin(t^2)\rangle$. Find (i) its position at $t = 2$, (ii) its speed and direction of motion at $t = 2$, and (iii) the distance traveled for $0 \le t \le 2$.
+- **(i) Position:** $x(2) = 1 + \int_0^2 (e^{0.5t} - 2)\,dt = 1 + \left[2e^{0.5t} - 2t\right]_0^2 = 2e - 5 \approx 0.437$; $y(2) = 3 + \int_0^2 \sin(t^2)\,dt \approx 3.805$ (calculator). So $\mathbf{r}(2) \approx \langle 0.437, 3.805\rangle$.
+- **(ii) At $t = 2$:** $\mathbf{v}(2) = \langle e - 2,\ \sin 4\rangle \approx \langle 0.718, -0.757\rangle$. Speed $\approx \sqrt{0.516 + 0.573} \approx 1.043$. Since $x' > 0$ and $y' < 0$, it is moving **right and down**.
+- **(iii) Distance:** $\displaystyle\int_0^2 \sqrt{(e^{0.5t} - 2)^2 + \sin^2(t^2)}\,dt \approx 1.617$.
+- **Check:** the displacement is $\langle 0.437 - 1,\ 3.805 - 3\rangle = \langle -0.563, 0.805\rangle$, of length $\approx 0.982 \le 1.617$ ✓
+
+**Example C (displacement zero, distance not).** For $\mathbf{r}(t) = \langle 2\cos(\pi t),\ 2\sin(\pi t)\rangle$, $0 \le t \le 2$, compare the displacement with the distance traveled.
+- **Displacement:** $\mathbf{r}(2) - \mathbf{r}(0) = \langle 2, 0\rangle - \langle 2, 0\rangle = \langle 0, 0\rangle$.
+- **Speed:** $\mathbf{v}(t) = \langle -2\pi\sin(\pi t),\ 2\pi\cos(\pi t)\rangle$, so $|\mathbf{v}| = 2\pi$.
+- **Distance:** $\int_0^2 2\pi\,dt = 4\pi \approx 12.566$.
+- **Check:** one full trip around a circle of radius $2$ is its circumference, $4\pi$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Displacement for distance.** "How far did it travel" is $\int |\mathbf{v}|\,dt$, not $|\mathbf{r}(b) - \mathbf{r}(a)|$.
+- **Forgetting the starting point.** $\int_a^b \mathbf{v}\,dt$ is a change; add $\mathbf{r}(a)$ to get the position.
+- **"At rest" from one component.** $x'(t) = 0$ alone means the motion is vertical (if $y' \ne 0$), not stopped. Both components must be $0$ at the same $t$.
+- **Calling a component the speed.** Speed uses both components: $\sqrt{(x')^2 + (y')^2}$.
+- **Mixing up position and velocity signs.** "Moving left" depends on the sign of $x'(t)$, not of $x(t)$; a particle at $x = -3$ can be moving right.
+[/box]
+
+Section 4. **Practice**
+
+(a) A particle has $\mathbf{r}(t) = \langle t^3 - 3t^2,\ 2t + 1\rangle$. Find its speed at $t = 1$ and say which way it is moving then.
+(b) For the particle in (a), on what interval with $t > 0$ is it moving left?
+(c) A particle has $\mathbf{v}(t) = \langle 6t^2,\ 4 - 2t\rangle$ and $\mathbf{r}(1) = \langle 2, 3\rangle$. Find its displacement from $t = 1$ to $t = 3$ and its position at $t = 3$.
+(d) A particle has $\mathbf{v}(t) = \langle 2t,\ t^2 - 1\rangle$. Show that its speed is $t^2 + 1$, and find the exact distance traveled for $0 \le t \le 3$. Compare it with the length of the displacement.
+(e) A particle has $\mathbf{r}(t) = \langle t^2 - 6t,\ t^3 - 27t\rangle$ for $t \ge 0$. Is it ever at rest? When is its motion vertical?
+(f) A particle starts at the origin with $\mathbf{v}(t) = \langle 1 + 2\cos t,\ \sqrt{t}\rangle$. Find its position at $t = 4$ and the distance traveled for $0 \le t \le 4$.
+(g) A boat's velocity at $t = 2$ hours is $\mathbf{v}(2) = \langle 4, 3\rangle$ km/h. Find its speed, its direction of motion as a unit vector, and the angle that direction makes with the positive $x$-axis (east).
+
+Answer Key
+
+4. (a) $\mathbf{v}(t) = \langle 3t^2 - 6t,\ 2\rangle$, $\mathbf{v}(1) = \langle -3, 2\rangle$. **Answer:** speed $\sqrt{13} \approx 3.606$; moving left and up
+  (b) $x'(t) = 3t(t - 2) < 0$ for $0 < t < 2$. **Answer:** $0 < t < 2$
+  (c) Displacement $\left\langle \int_1^3 6t^2\,dt,\ \int_1^3 (4 - 2t)\,dt\right\rangle = \left\langle 2(27 - 1),\ (12 - 9) - (4 - 1)\right\rangle = \langle 52, 0\rangle$. **Answer:** displacement $\langle 52, 0\rangle$; $\mathbf{r}(3) = \langle 54, 3\rangle$
+  (d) $|\mathbf{v}|^2 = 4t^2 + t^4 - 2t^2 + 1 = t^4 + 2t^2 + 1 = (t^2 + 1)^2$, so $|\mathbf{v}| = t^2 + 1$. Distance $\int_0^3 (t^2 + 1)\,dt = 9 + 3 = 12$. Displacement $\left\langle 9,\ 9 - 3\right\rangle = \langle 9, 6\rangle$, length $\sqrt{117} \approx 10.817$. **Answer:** distance $12$, more than $10.817$ ✓
+  (e) $\mathbf{v}(t) = \langle 2t - 6,\ 3t^2 - 27\rangle$. Both are $0$ at $t = 3$. Vertical motion needs $x' = 0$ with $y' \ne 0$; $x' = 0$ only at $t = 3$, where $y' = 0$ too. **Answer:** at rest at $t = 3$; its motion is never vertical
+  (f) $x(4) = \int_0^4 (1 + 2\cos t)\,dt = 4 + 2\sin 4 \approx 2.486$; $y(4) = \int_0^4 t^{1/2}\,dt = \tfrac{16}{3}$. Distance $\int_0^4 \sqrt{(1 + 2\cos t)^2 + t}\,dt$. **Answer:** $\mathbf{r}(4) \approx \langle 2.486, 5.333\rangle$; distance $\approx 8.258$
+  (g) Speed $\sqrt{16 + 9} = 5$ km/h; unit vector $\left\langle \tfrac{4}{5}, \tfrac{3}{5}\right\rangle$; angle $\tan^{-1}\tfrac{3}{4}$. **Answer:** $5$ km/h; $\langle 0.8, 0.6\rangle$; about $36.87°$ north of east

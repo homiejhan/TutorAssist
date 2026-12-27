@@ -1,0 +1,113 @@
+CA.6.3 — The Trapezoidal Rule
+Calculus AB · Unit 6: Integration and Accumulation of Change · Demana-Calc §6.5 · Stewart-ET §7.7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.6.3, map: calculus-ab, unit: 6, title: The Trapezoidal Rule, sources: Demana-Calc §6.5 (pp. 310–312 Trapezoidal Approximations; Example 1; concavity and over/underestimates); Stewart-ET §7.7 (pp. 529–531 Midpoint and Trapezoidal Rules), standards: AP Calculus AB 6.2, prereqs: CA.6.2, next: CA.6.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **trapezoid** is a four-sided figure with two parallel sides; its area is $\frac{1}{2}(b_1 + b_2)h$, the average of the parallel sides times the distance between them. In a strip under a curve the two parallel sides are the *vertical* heights $f(x_{k-1})$ and $f(x_k)$, and the distance between them is the *width* of the subinterval.
+A **trapezoidal sum** adds the areas of these trapezoids. With equal widths it is the **Trapezoidal Rule**, written $T$ (Demana) or $T_n$ (Stewart).
+Demana writes the common width as $h = \frac{b - a}{n}$ and the heights as $y_0 = f(a), y_1 = f(x_1), \dots, y_n = f(b)$.
+A graph is **concave up** where it bends upward (like $y = x^2$; $f'' > 0$) and **concave down** where it bends downward ($f'' < 0$).
+[/box]
+
+[box: Key idea]
+A rectangle uses only one height per strip. A trapezoid joins the two endpoint heights with a straight segment, so it follows a sloping curve much more closely. One trapezoid on $[x_{k-1}, x_k]$ has area $\frac{1}{2}(y_{k-1} + y_k)\,\Delta x_k$.
+
+Adding them with equal widths $h$, every *interior* height belongs to two trapezoids, so it is counted twice:
+$$T = \frac{h}{2}\left(y_0 + 2y_1 + 2y_2 + \dots + 2y_{n-1} + y_n\right)$$
+**The same as averaging** (Demana): the rule is algebraically equivalent to the average of the left and right sums,
+$$T = \frac{\text{LRAM}_n + \text{RRAM}_n}{2}.$$
+(1) Find $h = \frac{b - a}{n}$ and the heights $y_0, y_1, \dots, y_n$.
+(2) Double every height except the first and the last.
+(3) Add, then multiply by $\frac{h}{2}$.
+**Unequal widths** (a table): add the trapezoids one at a time, $\frac{1}{2}(y_0 + y_1)\Delta x_1 + \frac{1}{2}(y_1 + y_2)\Delta x_2 + \dots$
+
+**Over or under?** (Demana). Where the graph is **concave up**, each straight top lies *above* the curve, so $T$ **overestimates**. Where it is **concave down**, each top lies below the curve, so $T$ **underestimates**. For a straight line $T$ is exact.
+[/box]
+
+[box gold: Increasing decides left/right; concavity decides trapezoids]
+For LRAM and RRAM ask "increasing or decreasing?" (CA.6.2). For the Trapezoidal Rule ask "concave up or concave down?" — the trapezoid's top is a chord, and a chord lies above a concave-up curve.
+[/box]
+
+[box gray: Connections]
+Builds on CA.6.2 Riemann Sums: Left, Right and Midpoint. Leads to CA.6.4 Riemann Sums, Summation Notation and the Definite Integral, and to table problems in CA.8.3 Accumulation in Applied Contexts, where trapezoidal sums estimate accumulated change from data.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (the rule with equal widths; concave down).** Use the Trapezoidal Rule with $n = 4$ to estimate the area under $f(x) = \sqrt{x}$ from $x = 0$ to $x = 4$. Is the estimate too big or too small?
+
+[graph]
+x: 0 to 4.4
+y: 0 to 2.5
+size: small
+y = sqrt(x) [black]
+riemann trapezoid y = sqrt(x) n 4 from 0 to 4 [dots]
+[/graph]
+
+- **Heights:** $h = 1$; $y_0 = 0$, $y_1 = 1$, $y_2 = \sqrt{2}$, $y_3 = \sqrt{3}$, $y_4 = 2$.
+- **Apply the rule:**
+  $$T = \frac{1}{2}\left(0 + 2(1) + 2\sqrt{2} + 2\sqrt{3} + 2\right) = 2 + \sqrt{2} + \sqrt{3} \approx 5.146$$
+- **Over or under:** $f''(x) = -\frac{1}{4}x^{-3/2} < 0$, so the graph is concave down and the trapezoids sit under it — an **underestimate**.
+- **Check:** LRAM$_4 = 0 + 1 + 1.414 + 1.732 = 4.146$ and RRAM$_4 = 1 + 1.414 + 1.732 + 2 = 6.146$; their average is $5.146$ ✓. The exact area (CA.6.9) is $\frac{16}{3} \approx 5.333 > 5.146$ ✓
+
+**Example B (a table with unequal widths).** Water flows into a reservoir at a rate $R(t)$, in thousands of gallons per hour. Use a trapezoidal sum with the four subintervals in the table to estimate how much water flows in from $t = 0$ to $t = 12$ hours.
+
+| $t$ (hr) | $0$ | $3$ | $5$ | $10$ | $12$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $R(t)$ (thousand gal/hr) | $18$ | $24$ | $22$ | $15$ | $11$ |
+
+- **One trapezoid at a time** (widths $3, 2, 5, 2$):
+  $$\tfrac{1}{2}(18 + 24)(3) + \tfrac{1}{2}(24 + 22)(2) + \tfrac{1}{2}(22 + 15)(5) + \tfrac{1}{2}(15 + 11)(2)$$
+  $$= 63 + 46 + 92.5 + 26 = 227.5$$
+- **Interpret:** about $227.5$ thousand gallons ($227{,}500$ gallons) flow in.
+- **Check:** units (thousand gal/hr)(hr) = thousand gal ✓. The widths add to $12$ ✓.
+
+**Example C (ranking the estimates; concave up).** For $f(x) = 2^x$ on $[0, 3]$ with $n = 3$, find LRAM, RRAM and $T$, and put them in order with the true area $A$.
+- **Heights:** $h = 1$; $y = 1, 2, 4, 8$.
+- **Sums:** LRAM$_3 = 1 + 2 + 4 = 7$; RRAM$_3 = 2 + 4 + 8 = 14$; $T = \frac{1}{2}(1 + 2 \cdot 2 + 2 \cdot 4 + 8) = \frac{21}{2} = 10.5$.
+- **Reason:** $f$ is increasing, so LRAM $< A <$ RRAM. $f''(x) = (\ln 2)^2\,2^x > 0$, so $f$ is concave up and $T > A$.
+- **Order:** LRAM$_3 = 7 < A < T = 10.5 <$ RRAM$_3 = 14$.
+- **Check:** $T = \frac{7 + 14}{2} = 10.5$ ✓; the exact area is $\frac{7}{\ln 2} \approx 10.10$, which fits the order ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Doubling the end heights.** Only the interior heights $y_1, \dots, y_{n-1}$ are doubled; $y_0$ and $y_n$ belong to one trapezoid each.
+- **Forgetting the $\frac{1}{2}$.** The rule is $\frac{h}{2}(\dots)$, not $h(\dots)$; leaving it out doubles the answer.
+- **One width for a table with unequal spacing.** Use $\frac{1}{2}(y_{k-1} + y_k)\Delta x_k$ for each piece, with its own $\Delta x_k$.
+- **Reversing the concavity rule.** Concave **up** means the chords lie **above** the curve, so $T$ is too **big**. Sketch a parabola and one chord if in doubt.
+- **Using increasing/decreasing to judge $T$.** An increasing function can make $T$ too big (concave up) or too small (concave down); only concavity decides.
+[/box]
+
+Section 4. **Practice**
+
+(a) Use the Trapezoidal Rule with $n = 4$ to estimate the area under $f(x) = x^3$ from $x = 0$ to $x = 2$.
+(b) Is your estimate in (a) an overestimate or an underestimate? Justify with concavity.
+(c) For $g(x) = \frac{6}{x}$ on $[1, 4]$ with $n = 3$, find LRAM$_3$, RRAM$_3$ and $T$, and show that $T$ is their average.
+(d) Snow falls at a rate of $S(t)$ inches per hour. Use a trapezoidal sum with the four subintervals in the table to estimate the snowfall from $t = 0$ to $t = 8$ hours.
+
+| $t$ (hr) | $0$ | $1$ | $3$ | $6$ | $8$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $S(t)$ (in/hr) | $0.4$ | $0.8$ | $1.0$ | $0.6$ | $0.2$ |
+
+(e) A truck uses fuel at a rate of $r(t)$ gallons per hour, recorded every $2$ hours. Use the Trapezoidal Rule with the five equal subintervals to estimate the fuel used from $t = 0$ to $t = 10$.
+
+| $t$ (hr) | $0$ | $2$ | $4$ | $6$ | $8$ | $10$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $r(t)$ (gal/hr) | $3.0$ | $3.4$ | $4.1$ | $4.5$ | $4.4$ | $3.8$ |
+
+(f) A function $k$ is positive, increasing and concave down on $[0, 4]$. Let $A$ be the area under $k$ from $0$ to $4$. Put $A$, LRAM$_4$, RRAM$_4$ and $T_4$ in order from least to greatest.
+(g) Find the trapezoidal estimate with $n = 2$ for the area under $y = 3x + 1$ from $x = 0$ to $x = 4$, and compare it with the area found by geometry. Explain the result.
+
+Answer Key
+
+4. (a) $h = 0.5$; heights $0, 0.125, 1, 3.375, 8$. $T = \frac{0.5}{2}(0 + 2(0.125) + 2(1) + 2(3.375) + 8) = 0.25(0.25 + 2 + 6.75 + 8) = 0.25(17)$. **Answer:** $T = 4.25$.
+  (b) $f''(x) = 6x > 0$ on $(0, 2)$, so $f$ is concave up; the chords lie above the curve. **Answer:** an overestimate (the exact area is $4$).
+  (c) Heights $6, 3, 2, 1.5$ with $h = 1$. LRAM$_3 = 6 + 3 + 2 = 11$; RRAM$_3 = 3 + 2 + 1.5 = 6.5$; $T = \frac{1}{2}(6 + 2(3) + 2(2) + 1.5) = \frac{1}{2}(17.5) = 8.75$. **Answer:** $11$, $6.5$ and $8.75 = \frac{11 + 6.5}{2}$ ✓
+  (d) $\frac{1}{2}(0.4 + 0.8)(1) + \frac{1}{2}(0.8 + 1.0)(2) + \frac{1}{2}(1.0 + 0.6)(3) + \frac{1}{2}(0.6 + 0.2)(2) = 0.6 + 1.8 + 2.4 + 0.8$. **Answer:** about $5.6$ inches.
+  (e) $h = 2$: $T = \frac{2}{2}\left(3.0 + 2(3.4 + 4.1 + 4.5 + 4.4) + 3.8\right) = 3.0 + 32.8 + 3.8$. **Answer:** about $39.6$ gallons.
+  (f) Increasing: LRAM $< A <$ RRAM. Concave down: $T < A$. And $T$ is the average of LRAM and RRAM, so it lies between them. **Answer:** LRAM$_4 < T_4 < A <$ RRAM$_4$.
+  (g) $h = 2$, heights $1, 7, 13$: $T = \frac{2}{2}(1 + 2(7) + 13) = 28$. The region is a trapezoid with parallel sides $1$ and $13$ and width $4$: $\frac{1}{2}(1 + 13)(4) = 28$. **Answer:** both are $28$; the graph is a straight line, so each trapezoid's top lies exactly on it and $T$ has no error.

@@ -1,0 +1,126 @@
+CA.5.1 — The Mean Value Theorem
+Calculus AB · Unit 5: Analytical Applications of Differentiation · Demana-Calc §5.2 · Stewart-ET §4.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.5.1, map: calculus-ab, unit: 5, title: The Mean Value Theorem, sources: Demana-Calc §5.2 (pp. 200–204); Stewart-ET §4.2 (pp. 290–294), standards: AP Calculus AB 5.1, prereqs: CA.2.5; CA.1.12, next: CA.5.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **secant line** through $A(a, f(a))$ and $B(b, f(b))$ is the line joining two points of a graph; Demana calls the segment $AB$ a **chord**. Its slope $\dfrac{f(b) - f(a)}{b - a}$ is the **average rate of change** of $f$ over $[a, b]$.
+The slope of the **tangent line** at $x = c$ is $f'(c)$, the **instantaneous rate of change** at $c$.
+The **closed interval** $[a, b]$ includes its endpoints; its **interior** is the **open interval** $(a, b)$, which leaves them out.
+In an "if … then" theorem the **hypotheses** are the conditions after *if*; the **conclusion** is what follows *then*.
+An **existence theorem** says a number exists without telling you how to find it (Demana and Stewart both call the Mean Value Theorem one).
+[/box]
+
+[box: Key idea]
+A smooth curve that runs from $A$ to $B$ must, somewhere in between, point in exactly the direction of the chord $AB$: at that point the tangent is **parallel** to the chord, so the instantaneous rate equals the average rate.
+**Theorem 3 — Mean Value Theorem for Derivatives** (Demana). If $y = f(x)$ is continuous at every point of the closed interval $[a, b]$ and differentiable at every point of its interior $(a, b)$, then there is at least one point $c$ in $(a, b)$ at which
+$$f'(c) = \frac{f(b) - f(a)}{b - a}.$$
+**Rolle's Theorem** (Stewart) is the special case with equal end heights. If $f$ is continuous on $[a, b]$, differentiable on $(a, b)$, and $f(a) = f(b)$, then there is a number $c$ in $(a, b)$ such that $f'(c) = 0$ — a horizontal tangent.
+To apply either theorem:
+(1) **Check the hypotheses** and name the reason: polynomials, $e^x$, $\sin x$ and $\cos x$ are continuous and differentiable everywhere; a root, a quotient or a piecewise rule must be checked where it could break.
+(2) **Compute the secant slope** $\dfrac{f(b) - f(a)}{b - a}$ (for Rolle's Theorem it is $0$).
+(3) **Solve** $f'(c) = $ that slope.
+(4) **Keep only** the solutions that lie strictly inside $(a, b)$.
+**In motion terms** the average velocity over a trip equals the instantaneous velocity at some moment: a car that covers $150$ miles in $2$ hours reads exactly $75$ mph at least once.
+**Consequences** (Demana's corollaries, proved with the MVT). *Corollary 2:* If $f'(x) = 0$ at each point of an interval $I$, then there is a constant $C$ for which $f(x) = C$ for all $x$ in $I$. *Corollary 3:* If $f'(x) = g'(x)$ at each point of an interval $I$, then $f(x) = g(x) + C$ for all $x$ in $I$. For example, $F(x) = (\sin x + \cos x)^2 - \sin 2x$ has $F'(x) = 2(\sin x + \cos x)(\cos x - \sin x) - 2\cos 2x = 2(\cos^2 x - \sin^2 x) - 2\cos 2x = 0$ for every $x$, so $F$ is constant; $F(0) = 1 - 0 = 1$, so $F(x) = 1$ for all $x$.
+[/box]
+
+[box gold: Hypotheses first, and $c$ is strictly inside]
+The theorem promises $c$ *only* when both hypotheses hold, and it never promises an endpoint. On the AP exam, "by the Mean Value Theorem" earns credit only together with "$f$ is continuous on $[a, b]$ and differentiable on $(a, b)$" (a differentiable function is continuous, so "differentiable on $[a, b]$" covers both).
+[/box]
+
+[box gray: Connections]
+Builds on CA.2.5 Differentiability and Continuity (which hypotheses can fail, and where) and CA.1.12 The Intermediate Value Theorem (the other existence theorem). Leads to CA.5.2 Extreme Values and Critical Points and CA.5.3 Increasing and Decreasing Functions, whose sign test is proved with the MVT, and to antiderivatives (CA.6.8), where Corollary 3 explains the $+ C$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (finding $c$, rejecting a root).** Show that $f(x) = x^3 - 6x$ satisfies the hypotheses of the Mean Value Theorem on $[-1, 3]$, and find every $c$ that the theorem promises.
+- **Hypotheses:** $f$ is a polynomial, so it is continuous on $[-1, 3]$ and differentiable on $(-1, 3)$.
+- **Secant slope:** $f(-1) = -1 + 6 = 5$ and $f(3) = 27 - 18 = 9$, so
+  $$\frac{f(3) - f(-1)}{3 - (-1)} = \frac{9 - 5}{4} = 1.$$
+- **Solve $f'(c) = 1$:** $3c^2 - 6 = 1$, so $c^2 = \frac{7}{3}$ and $c = \pm\sqrt{7/3} \approx \pm 1.528$.
+- **Keep the interior root:** $-1.528$ is not in $(-1, 3)$; $c = \sqrt{7/3} \approx 1.528$ is.
+- The graph shows the chord (navy, slope $1$) and the tangent at $c$ (red), which is parallel to it.
+
+[graph]
+x: -2 to 4
+y: -8 to 10
+size: small
+y = x^3 - 6x [black]
+segment A(-1, 5) to B(3, 9)
+y = x - 7.128 [red, dashed]
+[/graph]
+
+- **Check:** $f'(\sqrt{7/3}) = 3 \cdot \frac{7}{3} - 6 = 1$ ✓ and $-1 < 1.528 < 3$ ✓
+
+**Example B (Rolle's Theorem, more than one $c$).** Verify that $g(x) = x^4 - 2x^2$ satisfies the hypotheses of Rolle's Theorem on $[-2, 2]$, and find every $c$ with $g'(c) = 0$.
+- **Hypotheses:** $g$ is a polynomial (continuous and differentiable everywhere), and $g(-2) = 16 - 8 = 8 = g(2)$.
+- **Solve $g'(c) = 0$:** $4c^3 - 4c = 4c(c - 1)(c + 1) = 0$, so $c = -1$, $0$ or $1$.
+- **Keep the interior roots:** all three lie in $(-2, 2)$. Rolle's Theorem promised *at least* one; here there are three.
+- **Check:** $g'(1) = 4 - 4 = 0$ ✓, $g'(-1) = -4 + 4 = 0$ ✓, $g'(0) = 0$ ✓
+
+**Example C (a hypothesis fails).** Does the Mean Value Theorem apply to $f(x) = x^{2/3}$ on $[-1, 8]$? Is there a $c$ anyway?
+- **Continuity:** $f$ is continuous on $[-1, 8]$ (a cube root, squared).
+- **Differentiability:** $f'(x) = \frac{2}{3}x^{-1/3} = \dfrac{2}{3\sqrt[3]{x}}$ is undefined at $x = 0$, which is *inside* $(-1, 8)$ — the graph has a cusp there. The MVT does **not** apply.
+- **Look for $c$ anyway:** the secant slope is $\dfrac{f(8) - f(-1)}{8 - (-1)} = \dfrac{4 - 1}{9} = \dfrac{1}{3}$. Setting $\dfrac{2}{3\sqrt[3]{c}} = \dfrac{1}{3}$ gives $\sqrt[3]{c} = 2$, so $c = 8$ — an endpoint, not in $(-1, 8)$. No tangent is parallel to the chord.
+
+[graph]
+x: -2 to 9
+y: -1 to 5
+size: small
+y = cbrt(x^2) [black]
+segment A(-1, 1) to B(8, 4)
+[/graph]
+
+- **Check:** $f(8) = (\sqrt[3]{8})^2 = 4$ ✓ and $f(-1) = (\sqrt[3]{-1})^2 = 1$ ✓. (When a hypothesis fails, a $c$ *may* still happen to exist — Demana's Example 2(b) — but the theorem no longer guarantees one.)
+
+**Example D (a table, AP justification).** The depth $D(t)$ of water in a tank, in feet, is a differentiable function of time $t$ in minutes. Must there be a time $t$, $4 < t < 9$, at which $D'(t) = 0.3$? Justify.
+
+| $t$ (min) | $0$ | $4$ | $9$ | $15$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $D(t)$ (ft) | $2.0$ | $5.2$ | $6.7$ | $3.7$ |
+
+- **Average rate on $[4, 9]$:** $\dfrac{D(9) - D(4)}{9 - 4} = \dfrac{6.7 - 5.2}{5} = 0.3$ ft/min.
+- **Justify:** $D$ is differentiable on $(4, 9)$, and therefore continuous on $[4, 9]$. By the Mean Value Theorem there is a time $t$ in $(4, 9)$ with $D'(t) = 0.3$. **Yes.**
+- **Check:** the table gives only values of $D$, never of $D'$ — which is exactly why the theorem is needed. Units: ft per min ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Skipping the hypotheses.** Writing $f'(c) = $ slope and solving is not a justification; first state that $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, with a reason.
+- **Keeping an endpoint or an outside root.** The theorem's $c$ lies strictly between $a$ and $b$; discard every solution outside $(a, b)$ (Example A) or at an endpoint (Example C).
+- **Confusing the MVT with the IVT.** The Intermediate Value Theorem (continuity only) guarantees a *function value*; the Mean Value Theorem (continuity *and* differentiability) guarantees a *derivative value* — a slope.
+- **Using Rolle's Theorem when $f(a) \ne f(b)$.** Rolle's Theorem needs equal end heights; otherwise use the MVT, whose $c$ makes $f'(c)$ the secant slope, not $0$.
+- **Applying Corollary 2 off an interval.** $f(x) = \frac{|x|}{x}$ has $f'(x) = 0$ at every point of its domain but is not constant: its domain $x \ne 0$ is not an interval (Stewart's note).
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(e), check the hypotheses first, then answer.
+(a) Show that $f(x) = x^2 - 4x + 1$ satisfies the hypotheses of the MVT on $[0, 3]$, and find the value of $c$.
+(b) Show that $f(x) = \sin 2x$ satisfies the hypotheses of Rolle's Theorem on $[0, \pi]$, and find every value of $c$.
+(c) Find the value of $c$ guaranteed by the MVT for $f(x) = \sqrt{x + 1}$ on $[-1, 8]$.
+(d) Let $f(x) = x^2$ for $x \le 1$ and $f(x) = 2x - 1$ for $x > 1$. Does the MVT apply to $f$ on $[0, 3]$? If so, find $c$.
+(e) Explain why the MVT does not apply to $g(x) = \dfrac{1}{x^2}$ on $[-1, 2]$. Is there a $c$ in $(-1, 2)$ with $g'(c)$ equal to the secant slope anyway?
+(f) The height $H(t)$ of a weather balloon, in meters, is a differentiable function of time $t$ in seconds. Using the table, decide whether each must be true, and justify: (i) $H'(t) = 3.6$ for some $t$ in $(0, 5)$; (ii) $H'(t) = 0$ for some $t$ in $(5, 20)$.
+
+| $t$ (s) | $0$ | $5$ | $10$ | $20$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $H(t)$ (m) | $12$ | $30$ | $45$ | $30$ |
+
+(g) A function $f$ is differentiable for all $x$, with $f(2) = 7$ and $f'(x) \ge -3$ for every $x$. What is the smallest possible value of $f(6)$?
+(h) Show that $h(x) = \ln(5x) - \ln x$ is constant on $(0, \infty)$, and find the constant.
+
+Answer Key
+
+4. (a) Polynomial, so continuous on $[0, 3]$ and differentiable on $(0, 3)$. $f(0) = 1$, $f(3) = -2$, slope $\frac{-2 - 1}{3} = -1$. $f'(c) = 2c - 4 = -1$ gives $c = \frac{3}{2}$, which is in $(0, 3)$. **Answer:** $c = 1.5$
+  (b) $\sin 2x$ is continuous and differentiable everywhere, and $f(0) = 0 = \sin 2\pi = f(\pi)$. $f'(c) = 2\cos 2c = 0$ gives $2c = \frac{\pi}{2}$ or $\frac{3\pi}{2}$ (for $0 < 2c < 2\pi$). **Answer:** $c = \frac{\pi}{4}$ and $c = \frac{3\pi}{4}$. Check: $2\cos\frac{\pi}{2} = 0$ ✓
+  (c) $\sqrt{x + 1}$ is continuous on $[-1, 8]$ and differentiable on $(-1, 8)$ (only $x = -1$, an endpoint, has no derivative). Slope $\frac{3 - 0}{9} = \frac{1}{3}$. $\frac{1}{2\sqrt{c + 1}} = \frac{1}{3}$ gives $\sqrt{c + 1} = \frac{3}{2}$, $c + 1 = \frac{9}{4}$. **Answer:** $c = \frac{5}{4}$, in $(-1, 8)$ ✓
+  (d) At $x = 1$ both pieces give $1$, so $f$ is continuous. The slopes of the pieces are $2x \to 2$ and $2$, equal at $x = 1$, so $f$ is differentiable there too; the MVT applies. Slope $\frac{f(3) - f(0)}{3} = \frac{5 - 0}{3} = \frac{5}{3}$. On $(0, 1)$: $2c = \frac{5}{3}$ gives $c = \frac{5}{6}$ ✓. On $(1, 3)$: $f' = 2 \ne \frac{5}{3}$. **Answer:** yes; $c = \frac{5}{6}$
+  (e) $g$ is not defined (so not continuous) at $x = 0$, which lies in $[-1, 2]$. Secant slope $\frac{\frac{1}{4} - 1}{3} = -\frac{1}{4}$. $g'(c) = -\frac{2}{c^3} = -\frac{1}{4}$ gives $c^3 = 8$, $c = 2$ — an endpoint. **Answer:** no such $c$ in $(-1, 2)$.
+  (f) $H$ is differentiable, hence continuous, on every interval. (i) $\frac{H(5) - H(0)}{5 - 0} = \frac{30 - 12}{5} = 3.6$, so by the MVT, **yes**. (ii) $H(5) = 30 = H(20)$, so by Rolle's Theorem (or the MVT with slope $0$) on $[5, 20]$, **yes**.
+  (g) By the MVT on $[2, 6]$, $f(6) - f(2) = f'(c)(6 - 2)$ for some $c$, so $f(6) = 7 + 4f'(c) \ge 7 + 4(-3) = -5$. **Answer:** $-5$ (reached when $f'(x) = -3$ throughout, e.g. $f(x) = 13 - 3x$).
+  (h) $h'(x) = \frac{5}{5x} - \frac{1}{x} = \frac{1}{x} - \frac{1}{x} = 0$ on the interval $(0, \infty)$, so by Corollary 2, $h$ is constant there. $h(1) = \ln 5 - \ln 1 = \ln 5$. **Answer:** $h(x) = \ln 5$ for all $x > 0$.

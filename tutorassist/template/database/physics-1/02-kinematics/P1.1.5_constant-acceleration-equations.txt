@@ -1,0 +1,113 @@
+P1.1.5 — Constant-Acceleration Equations
+AP Physics 1 · Unit 2: Kinematics · no uploaded textbook (AP CED 1.2, 1.3)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.1.5, map: physics-1, unit: 2, title: Constant-Acceleration Equations, sources: none uploaded; CED 1.2; CED 1.3, standards: AP Physics 1 CED 1.2 Displacement Velocity and Acceleration; AP Physics 1 CED 1.3 Representing Motion, prereqs: P1.1.4; P1.0.2; A1.12.5, next: P1.1.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+When an object's acceleration keeps one value for a whole interval, it has **constant acceleration** (uniform acceleration). Its $v$–$t$ graph is then a straight line.
+
+For such an interval, five quantities describe the motion: the displacement $\Delta x = x - x_0$, the **initial velocity** $v_0$ (at the start of the interval, often written $v_{x0}$), the **final velocity** $v$ (at the end, $v_x$), the acceleration $a$ ($a_x$), and the elapsed time $t$.
+
+The **kinematic equations** connect these five. Each one leaves out one of the five quantities.
+
+A **phase** of a motion is one stretch with a single constant acceleration; a motion with several phases is a **multi-step** problem.
+[/box]
+
+[box: Key idea]
+All four equations come from the straight $v$–$t$ line. Its slope is $a$, so $v = v_0 + at$. The area under it is a trapezoid, so $\Delta x = \tfrac12 (v_0 + v)t$. Combining these two — eliminating $v$, or eliminating $t$ — gives the other two. The first three are on the AP equation sheet (with $x$ subscripts):
+$$v_x = v_{x0} + a_x t \qquad x = x_0 + v_{x0}t + \tfrac12 a_x t^2 \qquad v_x^2 = v_{x0}^2 + 2a_x(x - x_0)$$
+$$x - x_0 = \tfrac12 (v_{x0} + v_x)\, t \quad \text{(not on the sheet; it is the average-velocity form)}$$
+**Choosing and using one:**
+(1) Sketch the motion, choose the positive direction, and write each known with its sign.
+(2) List the five quantities: three are known, one is wanted, one is neither.
+(3) Pick the equation that *leaves out* the quantity you neither know nor want (table below).
+(4) Solve for the wanted quantity in symbols, then substitute with units. If the equation is quadratic in $t$, use the quadratic formula and keep the root that makes sense.
+(5) For a multi-step problem, solve one phase at a time: the final velocity of one phase is the initial velocity of the next.
+[/box]
+
+| Equation | Leaves out | Use it when the problem has no… |
+|:--------:|:----------:|:-------------------------------|
+| $v = v_0 + at$ | $\Delta x$ | distance |
+| $\Delta x = v_0 t + \tfrac12 a t^2$ | $v$ | final velocity |
+| $v^2 = v_0^2 + 2a\Delta x$ | $t$ | time |
+| $\Delta x = \tfrac12 (v_0 + v)t$ | $a$ | acceleration |
+
+[box gold: Only while the acceleration is constant]
+These equations hold within one phase of constant acceleration. If the acceleration changes (speeding up, then cruising, then braking), split the motion at each change.
+[/box]
+
+[box gray: Connections]
+Builds on P1.1.4 Motion Graphs: Position, Velocity, and Acceleration, P1.0.2 Rearranging Equations and Proportional Reasoning, and A1.12.5 The Quadratic Formula.
+Leads to P1.1.6 Free Fall (the same equations with $a = -g$), P1.1.9 Projectile Motion: Horizontal Launch, and P1.2.5 Newton's Second Law, which supplies $a$ from the forces.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (no time given).** A car moving at $25$ m/s brakes with a constant acceleration of $-5.0\ \text{m/s}^2$ until it stops. How far does it travel while braking?
+- **Knowns:** $v_0 = +25$ m/s, $v = 0$, $a = -5.0\ \text{m/s}^2$. Wanted: $\Delta x$. Not known or wanted: $t$.
+- **Equation without $t$:** $v^2 = v_0^2 + 2a\Delta x$, so
+  $$\Delta x = \frac{v^2 - v_0^2}{2a} = \frac{0 - (25)^2}{2(-5.0)} = \frac{-625}{-10} = 62.5\ \text{m}$$
+- **Answer:** about $63$ m (to 2 sig figs).
+- **Check with another route:** $t = (0 - 25)/(-5.0) = 5.0$ s, and the area under the $v$–$t$ graph below is $\tfrac12(25)(5.0) = 62.5$ m ✓.
+
+[graph]
+x: 0 to 6
+y: 0 to 30
+ystep: 5
+xlabel: Time t in s
+ylabel: Velocity in m/s
+size: 1.7in
+y = 25 - 5x for 0 <= x <= 5
+shade y = 25 - 5x from 0 to 5 [label: $\Delta x$]
+[/graph]
+
+**Example B (a quadratic in time).** A cyclist moving at $4.0$ m/s speeds up at $0.50\ \text{m/s}^2$. How long does she take to cover the next $48$ m?
+- **Knowns:** $v_0 = 4.0$ m/s, $a = 0.50\ \text{m/s}^2$, $\Delta x = 48$ m. Wanted: $t$. Not needed: $v$.
+- **Equation without $v$:** $48 = 4.0t + 0.25t^2$, so $0.25t^2 + 4.0t - 48 = 0$, or $t^2 + 16t - 192 = 0$.
+- **Quadratic formula:**
+  $$t = \frac{-16 \pm \sqrt{16^2 + 4(192)}}{2} = \frac{-16 \pm 32}{2} = 8.0\ \text{s or } -24\ \text{s}$$
+- **Answer:** $t = 8.0$ s; the negative root describes a time before she started speeding up, so it is rejected.
+- **Check:** $v = 4.0 + 0.50(8.0) = 8.0$ m/s, and $\tfrac12(4.0 + 8.0)(8.0) = 48$ m ✓.
+
+**Example C (two phases).** A rocket sled starts from rest, accelerates at $6.0\ \text{m/s}^2$ for $4.0$ s, then brakes at $-8.0\ \text{m/s}^2$ until it stops. Find the total distance and the total time.
+- **Phase 1:** $v = 0 + 6.0(4.0) = 24$ m/s; $\Delta x_1 = \tfrac12(6.0)(4.0)^2 = 48$ m.
+- **Phase 2** (starts at $24$ m/s): $\Delta x_2 = \dfrac{0 - 24^2}{2(-8.0)} = 36$ m; $t_2 = \dfrac{0 - 24}{-8.0} = 3.0$ s.
+- **Answer:** $48 + 36 = 84$ m in $4.0 + 3.0 = 7.0$ s.
+- **Check:** the $v$–$t$ graph is one triangle of base $7.0$ s and height $24$ m/s: area $\tfrac12(7.0)(24) = 84$ m ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Dropping signs.** A car slowing while moving in $+x$ has $a < 0$. Write every known with its sign before choosing an equation.
+- **Using one equation across phases.** $\Delta x = \tfrac12 at^2$ for "speeds up, then cruises" is wrong; the acceleration changed. Split at each change.
+- **Assuming $v_0 = 0$.** "Starts from rest" means $v_0 = 0$; "is moving at 4 m/s and speeds up" does not.
+- **Keeping the wrong root.** A negative time, or a time after the object would already have stopped, is not the answer.
+- **Using $v^2 = v_0^2 + 2a\Delta x$ and forgetting the square root** (or its sign): $v^2 = 64$ gives $v = \pm 8$ m/s; the direction decides the sign.
+[/box]
+
+Section 4. **Practice**
+
+Take the direction of motion as positive unless told otherwise. List the knowns before you choose an equation.
+(a) A jet starts from rest and needs $80$ m/s to take off. Its acceleration is $4.0\ \text{m/s}^2$. Find the minimum runway length and the time to take off.
+(b) A ball rolls up a ramp at $3.0$ m/s and slows at $1.5\ \text{m/s}^2$. How far up the ramp does it go before stopping, and how long does that take?
+(c) A car moving at $12$ m/s speeds up uniformly to $30$ m/s while covering $84$ m. Find its acceleration and the time this takes.
+(d) A skier moving at $2.0$ m/s at the top of a $60$ m slope accelerates at $1.2\ \text{m/s}^2$. How long does she take to reach the bottom, and how fast is she going there?
+(e) A car starts from rest, speeds up at $2.0\ \text{m/s}^2$ for $5.0$ s, then brakes at $2.0\ \text{m/s}^2$ for $5.0$ s until it stops. A student says its average acceleration over the $10$ s is $0$, so $\Delta x = v_0 t + \tfrac12 a t^2$ with $v_0 = 0$ and $a = 0$ gives a distance of $0$ m. Is she correct? Justify your answer.
+(f) A car braking from $15$ m/s stops in $18$ m. With the same braking acceleration, what is its stopping distance from $30$ m/s? Answer without finding the acceleration.
+(g) A train starts from rest, accelerates at $0.80\ \text{m/s}^2$ for $15$ s, cruises at constant speed for $60$ s, then slows at $1.2\ \text{m/s}^2$ to a stop. Find the total distance.
+(h) A speeder moving at a constant $24$ m/s passes a parked police car. At that instant the police car starts after it with a constant acceleration of $3.0\ \text{m/s}^2$. When and how far down the road does the police car catch up, and how fast is it moving then?
+
+Answer Key
+
+4. (a) No $t$ in the first question: $\Delta x = (v^2 - v_0^2)/(2a) = 80^2 / (2 \cdot 4.0) = 800$ m. Then $t = (80 - 0)/4.0 = 20$ s. **Answer:** $800$ m; $20$ s.
+  (b) $v = 0$, $a = -1.5\ \text{m/s}^2$: $\Delta x = (0 - 3.0^2)/(2(-1.5)) = 3.0$ m; $t = (0 - 3.0)/(-1.5) = 2.0$ s. **Answer:** $3.0$ m; $2.0$ s. Check: $\tfrac12(3.0 + 0)(2.0) = 3.0$ m ✓.
+  (c) No $t$: $a = (30^2 - 12^2)/(2 \cdot 84) = 756/168 = 4.5\ \text{m/s}^2$. Then $t = (30 - 12)/4.5 = 4.0$ s. **Answer:** $4.5\ \text{m/s}^2$; $4.0$ s. Check: $\tfrac12(12 + 30)(4.0) = 84$ m ✓.
+  (d) $60 = 2.0t + 0.60t^2$, so $0.60t^2 + 2.0t - 60 = 0$:
+  $$t = \frac{-2.0 + \sqrt{2.0^2 + 4(0.60)(60)}}{2(0.60)} = \frac{-2.0 + \sqrt{148}}{1.2} = 8.47\ \text{s}$$
+  $v = 2.0 + 1.2(8.47) = 12.2$ m/s. Check: $v^2 = 2.0^2 + 2(1.2)(60) = 148$, $\sqrt{148} = 12.2$ ✓. **Answer:** $8.5$ s; $12$ m/s.
+  (e) **Claim:** no; the distance is $50$ m. **Evidence:** phase 1: $\Delta x_1 = \tfrac12(2.0)(5.0)^2 = 25$ m, reaching $v = 10$ m/s; phase 2 ($a = -2.0\ \text{m/s}^2$): $\Delta x_2 = (10)(5.0) + \tfrac12(-2.0)(5.0)^2 = 50 - 25 = 25$ m, ending at $v = 10 - 2.0(5.0) = 0$. **Reasoning:** the equations hold only while the acceleration is constant, and here it changes at $t = 5.0$ s; an average acceleration of $0$ does not make the distance $0$ (the car moves forward the whole time). The phases must be solved separately: $25 + 25 = 50$ m.
+  (f) Stopping means $v = 0$, so $\Delta x = v_0^2/(2|a|)$, so $\Delta x \propto v_0^2$. Doubling $v_0$ multiplies $\Delta x$ by $4$. **Answer:** $4(18) = 72$ m.
+  (g) Phase 1: $v = 0.80(15) = 12$ m/s, $\Delta x_1 = \tfrac12(0.80)(15)^2 = 90$ m. Phase 2: $(12)(60) = 720$ m. Phase 3: $(0 - 12^2)/(2(-1.2)) = 60$ m. **Answer:** $90 + 720 + 60 = 870$ m.
+  (h) Both start at $x = 0$ at $t = 0$. Speeder: $x = 24t$. Police: $x = \tfrac12(3.0)t^2 = 1.5t^2$. Equal when $1.5t^2 = 24t$, so $t = 0$ or $t = 16$ s. Then $x = 24(16) = 384$ m and $v_\text{police} = 3.0(16) = 48$ m/s. **Answer:** after $16$ s, $384$ m down the road, at $48$ m/s (twice the speeder's speed, since both had the same average velocity).

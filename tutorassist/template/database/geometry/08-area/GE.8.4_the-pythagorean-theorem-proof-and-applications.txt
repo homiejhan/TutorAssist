@@ -1,0 +1,176 @@
+GE.8.4 — The Pythagorean Theorem: Proof and Applications
+Geometry · Unit 8: Area · Jacobs-Geo Ch. 9 L. 5 · Gelfand-Trig Ch. 0 §3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.8.4, map: geometry, unit: 8, title: The Pythagorean Theorem: Proof and Applications, sources: Jacobs-Geo Ch. 9 L. 5 (pp. 365–372: Theorem 42 and its area proof); Gelfand-Trig Ch. 0 §3 (pp. 7–8: Statement I and the lawn example), standards: TEKS G.6D; TEKS G.9B, prereqs: GE.8.3; PA.14.1; A1.10.1, next: GE.9.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In a right triangle the **legs** ($a$ and $b$) are the sides that form the right angle, and the **hypotenuse** ($c$) is the side opposite the right angle. The hypotenuse is always the longest side.
+"The square of the hypotenuse" means the number $c^2$ — which is also the area of a square drawn on the hypotenuse.
+Two angles are **complementary** if their measures add up to $90°$; the acute angles of a right triangle are complementary.
+A square root is in **simplest radical form** when no perfect-square factor other than $1$ is left under the radical sign: $\sqrt{72} = \sqrt{36 \cdot 2} = 6\sqrt{2}$ (A1.10.1).
+A **converse** of an "if … then" statement swaps the hypothesis and the conclusion. The converse of a true theorem need not be true, so it needs its own proof.
+[/box]
+
+[box: Key idea]
+Draw a square on each side of a right triangle. The two squares on the legs together have exactly the same area as the square on the hypotenuse. That is the most famous theorem in geometry:
+
+**Theorem 42 (The Pythagorean Theorem).** The square of the hypotenuse of a right triangle is equal to the sum of the squares of its legs.
+$$c^2 = a^2 + b^2$$
+
+**Jacobs's proof uses the Area Postulate.** Given right $\triangle ABC$ with legs $a$ and $b$ and hypotenuse $c$:
+(1) Draw a square with sides $a + b$ and cut it into four right triangles with legs $a$ and $b$ and a quadrilateral in the middle. The four triangles are congruent to $\triangle ABC$ (SAS), so each side of the quadrilateral is $c$.
+(2) At each corner of the quadrilateral, an angle $x$ of one triangle, the quadrilateral's angle $\angle 1$ and an angle $y$ of the next triangle form a straight angle: $x + \angle 1 + y = 180°$. The acute angles of a right triangle are complementary, so $x + y = 90°$ and $\angle 1 = 90°$. Equilateral and equiangular, the quadrilateral is a square with area $c^2$.
+(3) The Area Postulate: the big square is the sum of its parts:
+$$(a + b)^2 = 4\left(\tfrac{1}{2}ab\right) + c^2$$
+(4) Doing the algebra: $a^2 + 2ab + b^2 = 2ab + c^2$, so $c^2 = a^2 + b^2$.
+
+**Using it** (Gelfand's "Statement I"): if you know two sides of a right triangle, the theorem gives the third.
+(1) Hypotenuse: $c = \sqrt{a^2 + b^2}$.
+(2) A leg: $b = \sqrt{c^2 - a^2}$.
+(3) Write the answer in simplest radical form; round only if a decimal is asked for.
+[/box]
+
+The first figure shows the theorem as areas ($a^2 + b^2 = c^2$ for squares on the sides of a $3$-$4$-$5$ right triangle); the second is the figure of Jacobs's proof.
+
+[figure]
+size: 2.2in
+title: Theorem 42
+labels: off
+right triangle ABC legs 3 4
+square BAED [fill]
+square CBFG [fill]
+square ACHI [fill]
+right angle ABC
+side AB $a$
+side BC $b$
+side CA $c$
+text (1.5, -1.5) $a^2$
+text (5, 2) $b^2$
+text (-0.5, 3.5) $c^2$
+[/figure]
+
+[figure]
+size: 2in
+title: The proof
+polygon D(0,0) E(8,0) F(8,8) G(0,8)
+polygon H(3,0) I(8,3) J(5,8) K(0,5) [fill]
+side DH $a$
+side HE $b$
+side EI $a$
+side IF $b$
+side FJ $a$
+side JG $b$
+side GK $a$
+side KD $b$
+side HI $c$ [flip]
+side KH $c$ [flip]
+angle DHK $y$
+angle IHE $x$
+angle KHI $1$ [noarc]
+text (4, 4.2) $c^2$
+[/figure]
+
+[box gold: Which side is $c$?]
+$c$ is the hypotenuse — the side across from the right angle — not "the last side you were given." To find a leg, *subtract*: $b^2 = c^2 - a^2$.
+[/box]
+
+[box gray: Connections]
+Builds on GE.8.3 Areas of Parallelograms, Trapezoids, and Kites (areas of pieces add), PA.14.1 The Pythagorean Theorem (using $a^2 + b^2 = c^2$) and A1.10.1 Simplifying Radical Expressions.
+Leads to GE.9.1 Ratios, Proportions, and Similar Polygons and the similarity unit, then GE.10.1 Similarity in Right Triangles (a second proof), GE.10.2 The Converse of the Pythagorean Theorem (Jacobs's Theorem 43) and GE.10.3 Special Right Triangles.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (find the hypotenuse; simplest radical form).** A right triangle has legs $6$ and $9$. Find the hypotenuse exactly and to the nearest hundredth.
+
+[figure]
+size: 1.5in
+right triangle ABC legs 9 6
+right angle ABC
+side AB 9
+side BC 6
+side CA $c$
+[/figure]
+- **Theorem 42:** $c^2 = 6^2 + 9^2 = 36 + 81 = 117$.
+- **Simplify:** $c = \sqrt{117} = \sqrt{9 \cdot 13} = 3\sqrt{13} \approx 10.82$.
+- **Check:** $(3\sqrt{13})^2 = 9 \cdot 13 = 117 = 36 + 81$ ✓, and $10.82$ is longer than either leg but shorter than $6 + 9 = 15$.
+
+**Example B (find a leg).** The hypotenuse of a right triangle is $14$ and one leg is $6$. Find the other leg.
+
+[figure]
+size: 1.5in
+right triangle PQR legs 6 12.649111
+right angle PQR
+side PQ 6
+side QR $x$
+side RP 14
+[/figure]
+- **Subtract:** $x^2 = 14^2 - 6^2 = 196 - 36 = 160$.
+- **Simplify:** $x = \sqrt{160} = \sqrt{16 \cdot 10} = 4\sqrt{10} \approx 12.65$.
+- **Check:** $6^2 + (4\sqrt{10})^2 = 36 + 160 = 196 = 14^2$ ✓.
+
+**Example C (an application — the shortcut).** A rectangular park is $72$ m long and $30$ m wide. How much shorter is the walk straight across the diagonal than the walk along two sides?
+
+[figure]
+size: 2.2in
+rectangle ABCD width 72 height 30
+segment A C [dashed]
+side AB 72 m
+side BC 30 m
+side AC $d$ [flip]
+[/figure]
+- **The diagonal is a hypotenuse:** $d^2 = 72^2 + 30^2 = 5184 + 900 = 6084$, so $d = 78$ m.
+- **Compare:** around two sides is $72 + 30 = 102$ m, so the diagonal saves $102 - 78 = 24$ m.
+- **Check:** $72 = 6 \cdot 12$, $30 = 6 \cdot 5$ and $78 = 6 \cdot 13$, and $5^2 + 12^2 = 13^2$ ✓.
+
+**Example D (the theorem inside an area problem).** Find the altitude and the area of an equilateral triangle with sides $8$.
+
+[figure]
+size: 1.5in
+triangle ABC sides 8 8 8
+point D midpoint A B
+segment C D [dashed]
+right angle CDB
+side AD 4
+side BC 8
+side CD $h$
+[/figure]
+- **The altitude bisects the base** (in an isosceles triangle the altitude to the base is also a median), so $\triangle ADC$ is a right triangle with hypotenuse $8$ and leg $4$.
+- **Leg:** $h^2 = 8^2 - 4^2 = 48$, so $h = \sqrt{48} = 4\sqrt{3}$.
+- **Area (Theorem 39):** $\frac{1}{2}(8)(4\sqrt{3}) = 16\sqrt{3} \approx 27.71$.
+- **Check (Heron's Theorem):** $s = 12$, so the area is $\sqrt{12 \cdot 4 \cdot 4 \cdot 4} = \sqrt{768} = \sqrt{256 \cdot 3} = 16\sqrt{3}$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Adding the sides instead of their squares.** In Example A, $c \ne 6 + 9 = 15$. Square, add, then take the square root.
+- **Adding when you should subtract.** For a missing leg, $x^2 = c^2 - a^2$. In Example B, $\sqrt{14^2 + 6^2} \approx 15.2$ is longer than the hypotenuse — impossible.
+- **Stopping before simplest radical form.** $\sqrt{160} = 2\sqrt{40}$ is not finished, because $40 = 4 \cdot 10$. Take out the *largest* perfect-square factor: $\sqrt{160} = 4\sqrt{10}$.
+- **Using Theorem 42 to prove an angle is right.** The theorem starts from a right triangle. Concluding "the triangle is right because $c^2 = a^2 + b^2$" uses its converse, Theorem 43, which needs its own proof (GE.10.2).
+- **Rounding too early.** Keep $\sqrt{48}$ (or $4\sqrt{3}$) through the area calculation in Example D; rounding $h$ first can change the last digit.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers in simplest radical form, and a decimal to the nearest hundredth where asked.
+(a) A right triangle has legs $12$ and $35$. Find the hypotenuse.
+(b) A right triangle has legs $5$ and $7$. Find the hypotenuse, exactly and as a decimal.
+(c) The hypotenuse of a right triangle is $11$ and one leg is $5$. Find the other leg.
+(d) Find the length of a diagonal of a square with sides $9$.
+(e) Find the length of a diagonal of a rectangle $10$ cm by $4$ cm.
+(f) Find the altitude and the area of an equilateral triangle with sides $12$.
+(g) In the figure of Jacobs's proof take $a = 8$ and $b = 15$. Find (i) the area of the big square, (ii) the total area of the four right triangles and (iii) the area of the middle square. Then find $c$.
+(h) A $20$-ft ladder leans against a wall and reaches a window $18$ ft above the ground. How far from the wall is the foot of the ladder?
+
+Answer Key
+
+4. (a) $c^2 = 12^2 + 35^2 = 144 + 1225 = 1369$, so $c = 37$. Check: $37^2 = 1369$ ✓
+  (b) $c^2 = 25 + 49 = 74$, so $c = \sqrt{74} \approx 8.60$ ($74 = 2 \cdot 37$ has no square factor).
+  (c) $x^2 = 11^2 - 5^2 = 121 - 25 = 96$, so $x = \sqrt{96} = \sqrt{16 \cdot 6} = 4\sqrt{6} \approx 9.80$. Check: $25 + 96 = 121$ ✓
+  (d) The diagonal is the hypotenuse of a right triangle with legs $9$ and $9$: $d^2 = 81 + 81 = 162$, so $d = \sqrt{81 \cdot 2} = 9\sqrt{2} \approx 12.73$.
+  (e) $d^2 = 10^2 + 4^2 = 116$, so $d = \sqrt{4 \cdot 29} = 2\sqrt{29} \approx 10.77$ cm.
+  (f) The altitude bisects the base: $h^2 = 12^2 - 6^2 = 108$, so $h = \sqrt{36 \cdot 3} = 6\sqrt{3} \approx 10.39$. Area $= \frac{1}{2}(12)(6\sqrt{3}) = 36\sqrt{3} \approx 62.35$. Check (Heron): $s = 18$, $\sqrt{18 \cdot 6 \cdot 6 \cdot 6} = \sqrt{3888} = 36\sqrt{3}$ ✓
+  (g) (i) $(8 + 15)^2 = 23^2 = 529$. (ii) $4 \cdot \frac{1}{2}(8)(15) = 240$. (iii) $529 - 240 = 289$. The middle square has side $c$, so $c^2 = 289$ and $c = 17$. Check: $8^2 + 15^2 = 64 + 225 = 289$ ✓
+  (h) The ladder is the hypotenuse: $x^2 = 20^2 - 18^2 = 400 - 324 = 76$, so $x = \sqrt{4 \cdot 19} = 2\sqrt{19} \approx 8.72$ ft. **Answer:** about $8.72$ ft from the wall.

@@ -1,0 +1,89 @@
+A2.3.6 — Writing Quadratic Equations from Their Roots
+Algebra II · Unit 3: Quadratic Functions and Complex Numbers · Foerster-AT §10-3 · Gelfand-Alg §52
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.3.6, map: algebra-2, unit: 3, title: Writing Quadratic Equations from Their Roots, sources: Foerster-AT §10-3 (pp. 523–526); Gelfand-Alg §52 (no text layer), standards: SAT S7 Nonlinear equations in one variable; TEKS 2A.4F, prereqs: A2.3.5, next: A2.3.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **root** of an equation is a solution of that equation (Foerster's definition) — the name fits because, in this lesson, an equation "grows up out of its roots." Write the two roots of a quadratic as $s_1$ and $s_2$. Their **sum** is $s_1 + s_2$ and their **product** is $s_1 s_2$. The relations between the roots and the coefficients $a$, $b$, $c$ below are called **Vieta's theorem** (Gelfand), after the sixteenth-century algebraist François Viète. Two numbers of the form $p + qi$ and $p - qi$ are **complex conjugates**; $p + \sqrt{q}$ and $p - \sqrt{q}$ are **irrational conjugates**. An equation has **real coefficients** when $a$, $b$ and $c$ are all real numbers.
+[/box]
+
+[box: Key idea]
+Solving by factoring runs $(x - 3)(x - 2) = 0$, so $x = 3$ or $x = 2$. Run it backward: a quadratic equation with roots $s_1$ and $s_2$ is
+$$(x - s_1)(x - s_2) = 0$$
+Multiplying out gives $x^2 - (s_1 + s_2)x + s_1 s_2 = 0$. Dividing $ax^2 + bx + c = 0$ by $a$ gives $x^2 + \frac{b}{a}x + \frac{c}{a} = 0$. Comparing the two (Foerster):
+$$s_1 + s_2 = -\frac{b}{a} \qquad\text{and}\qquad s_1 s_2 = \frac{c}{a}$$
+This is the shortcut that avoids tedious multiplying when the roots are fractions, radicals or complex numbers.
+(1) **To write the equation:** find the sum $S$ and product $P$ of the roots, then write $x^2 - Sx + P = 0$. Multiply through by a common denominator if integer coefficients are wanted.
+(2) **If one non-real root is given** and the coefficients are real, the other root is its complex conjugate (Foerster's conclusion: a real-coefficient quadratic with negative discriminant has conjugate solutions). The same goes for irrational roots $p \pm \sqrt{q}$ when the coefficients are rational.
+(3) **To check proposed roots without solving:** compute their sum and product and compare with $-\frac{b}{a}$ and $\frac{c}{a}$; both must match.
+(4) **To find a missing coefficient or the other root:** use whichever of the two relations involves what you know.
+[/box]
+
+[box gold: Watch the sign of the sum]
+The $x$-coefficient is the *opposite* of the sum: roots $4$ and $-7$ give $x^2 - (4 - 7)x + (4)(-7) = x^2 + 3x - 28$. A conjugate pair always has a real sum ($2p$) and a real product ($p^2 + q^2$), which is why the equation comes out with real coefficients.
+[/box]
+
+[box gray: Connections]
+Builds on A2.3.5 Solving Quadratic Equations with Complex Solutions (conjugate pairs) and A2.3.4 Operations with Complex Numbers (multiplying conjugates). Leads to A2.4.6 The Fundamental Theorem of Algebra, where the same idea factors any quadratic into linear factors over the complex numbers and builds polynomials of higher degree from their zeros.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (fraction roots).** Find a quadratic equation with integer coefficients whose roots are $\frac{5}{2}$ and $-4$.
+- **Sum and product:** $S = \frac{5}{2} + (-4) = -\frac{3}{2}$; $P = \frac{5}{2}(-4) = -10$.
+- **Write $x^2 - Sx + P = 0$:** $x^2 + \frac{3}{2}x - 10 = 0$.
+- **Clear the fraction:** multiply by $2$: $2x^2 + 3x - 20 = 0$.
+- **Check:** factor it: $(2x - 5)(x + 4) = 2x^2 + 8x - 5x - 20 = 2x^2 + 3x - 20$ ✓, and the factors give $x = \frac{5}{2}$ or $x = -4$ ✓.
+
+**Example B (irrational conjugate roots).** Find a quadratic equation whose solutions are $3 + \sqrt{7}$ and $3 - \sqrt{7}$.
+- **Sum:** $(3 + \sqrt{7}) + (3 - \sqrt{7}) = 6$; the radicals cancel.
+- **Product:** $(3 + \sqrt{7})(3 - \sqrt{7}) = 9 - 7 = 2$.
+- **Equation:** $x^2 - 6x + 2 = 0$.
+- **Check by solving:** $x = \dfrac{6 \pm \sqrt{36 - 8}}{2} = \dfrac{6 \pm 2\sqrt{7}}{2} = 3 \pm \sqrt{7}$ ✓.
+
+**Example C (one complex root given).** Find a quadratic equation with real coefficients if one solution is $1 - 4i$.
+- **The other root:** with real coefficients, non-real roots come in conjugate pairs, so $s_2 = 1 + 4i$.
+- **Sum and product:** $S = (1 - 4i) + (1 + 4i) = 2$; $P = (1 - 4i)(1 + 4i) = 1 - 16i^2 = 17$.
+- **Equation:** $x^2 - 2x + 17 = 0$.
+- **Check by substituting $1 - 4i$:** $(1 - 4i)^2 - 2(1 - 4i) + 17 = (1 - 8i - 16) - 2 + 8i + 17 = 0$ ✓.
+
+**Example D (checking roots and finding a coefficient).** (i) Without solving, decide whether $-\frac{3}{2}$ and $\frac{1}{3}$ are the solutions of $6x^2 + 7x - 3 = 0$. (ii) One solution of $x^2 - 6x + k = 0$ is $3 + 2i$; find $k$ and the other solution.
+- **(i) Sum:** $-\frac{3}{2} + \frac{1}{3} = -\frac{7}{6}$, and $-\frac{b}{a} = -\frac{7}{6}$ ✓. **Product:** $-\frac{3}{2} \cdot \frac{1}{3} = -\frac{1}{2}$, and $\frac{c}{a} = -\frac{3}{6} = -\frac{1}{2}$ ✓. Both match, so yes.
+- **(ii) Other solution:** the coefficients $1$, $-6$, $k$ are real, so the other root is $3 - 2i$. Sum check: $6 = -\frac{b}{a} = 6$ ✓.
+- **Find $k$:** $k = \frac{c}{a} = s_1 s_2 = (3 + 2i)(3 - 2i) = 9 + 4 = 13$.
+- **Check:** $x^2 - 6x + 13 = 0$ has discriminant $36 - 52 = -16$, and $x = \frac{6 \pm 4i}{2} = 3 \pm 2i$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using $+S$ instead of $-S$.** The equation is $x^2 - (\text{sum})x + (\text{product}) = 0$. Roots $2$ and $5$ give $x^2 - 7x + 10$, not $x^2 + 7x + 10$.
+- **Forgetting $a$.** The relations are $-\frac{b}{a}$ and $\frac{c}{a}$, not $-b$ and $c$. In $6x^2 + 7x - 3 = 0$ the product of the roots is $-\frac{1}{2}$, not $-3$.
+- **Pairing a non-real root with the wrong partner.** The partner of $1 - 4i$ is $1 + 4i$ (same real part), not $-1 + 4i$. This holds only when the coefficients are real — the problem will say so.
+- **Checking only the sum.** Many pairs share a sum; the product must match too. Roots $1$ and $6$ and roots $2$ and $5$ both sum to $7$.
+- **Multiplying out when you don't have to.** $(x - 3 - \sqrt{7})(x - 3 + \sqrt{7})$ works but invites errors; the sum and product get there in two lines.
+[/box]
+
+Section 4. **Practice**
+
+Write a quadratic equation with the given roots (integer coefficients, real coefficients where a non-real root is given), or answer as directed.
+(a) $3$ and $-8$
+(b) $-\frac{2}{3}$ and $5$
+(c) $2 + \sqrt{5}$ and $2 - \sqrt{5}$
+(d) $6i$ and $-6i$
+(e) $-1 + 3i$ and $-1 - 3i$
+(f) One solution is $4 - i$.
+(g) Without solving, decide whether $\frac{5}{2}$ and $-\frac{1}{2}$ are the solutions of $4x^2 - 8x - 5 = 0$.
+(h) If $4 + 3i$ is a solution of $x^2 + bx + 25 = 0$ with $b$ real, find $b$ and the other solution.
+
+Answer Key
+
+4. (a) $S = -5$, $P = -24$: $x^2 + 5x - 24 = 0$. Check: $(x - 3)(x + 8) = x^2 + 5x - 24$ ✓
+  (b) $S = -\frac{2}{3} + 5 = \frac{13}{3}$, $P = -\frac{10}{3}$: $x^2 - \frac{13}{3}x - \frac{10}{3} = 0$; times $3$: $3x^2 - 13x - 10 = 0$. Check: $(3x + 2)(x - 5) = 3x^2 - 15x + 2x - 10 = 3x^2 - 13x - 10$ ✓
+  (c) $S = 4$, $P = 4 - 5 = -1$: $x^2 - 4x - 1 = 0$. Check: $x = \frac{4 \pm \sqrt{16 + 4}}{2} = \frac{4 \pm 2\sqrt{5}}{2} = 2 \pm \sqrt{5}$ ✓
+  (d) $S = 0$, $P = (6i)(-6i) = -36i^2 = 36$: $x^2 + 36 = 0$. Check: $x^2 = -36$, $x = \pm 6i$ ✓
+  (e) $S = -2$, $P = (-1)^2 + 3^2 = 10$: $x^2 + 2x + 10 = 0$. Check: discriminant $4 - 40 = -36$, $x = \frac{-2 \pm 6i}{2} = -1 \pm 3i$ ✓
+  (f) Other root $4 + i$. $S = 8$, $P = 16 + 1 = 17$: $x^2 - 8x + 17 = 0$. Check $4 - i$: $(4 - i)^2 - 8(4 - i) + 17 = (16 - 8i - 1) - 32 + 8i + 17 = 0$ ✓
+  (g) Sum: $\frac{5}{2} - \frac{1}{2} = 2$ and $-\frac{b}{a} = \frac{8}{4} = 2$ ✓. Product: $\frac{5}{2}\cdot\left(-\frac{1}{2}\right) = -\frac{5}{4}$ and $\frac{c}{a} = -\frac{5}{4}$ ✓. **Answer:** yes, they are the solutions.
+  (h) Other solution $4 - 3i$ (conjugate). Product check: $(4 + 3i)(4 - 3i) = 16 + 9 = 25 = \frac{c}{a}$ ✓. Sum: $8 = -\frac{b}{1}$, so $b = -8$. **Answer:** $b = -8$; other solution $4 - 3i$. Check: $x^2 - 8x + 25 = 0$ gives $x = \frac{8 \pm \sqrt{64 - 100}}{2} = \frac{8 \pm 6i}{2} = 4 \pm 3i$ ✓

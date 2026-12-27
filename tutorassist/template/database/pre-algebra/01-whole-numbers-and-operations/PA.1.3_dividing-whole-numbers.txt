@@ -1,0 +1,93 @@
+PA.1.3 — Dividing Whole Numbers
+Pre-Algebra · Unit 1: Whole Numbers and Operations · Jacobs-EA Ch. 1 L. 4 · Gelfand-Alg §6 (no text layer)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.1.3, map: pre-algebra, unit: 1, title: Dividing Whole Numbers, sources: Jacobs-EA Ch. 1 L. 4 (pp. 23–27); Gelfand-Alg §6 linked but unreadable (no text layer) — long-division steps taught from scope, standards: TEKS 4.4H; TEKS 5.3C; CCSS 4.OA.A.3; CCSS 5.NBT.B.6, prereqs: PA.1.2, next: PA.1.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Division splits a number into equal groups. In $4{,}235 \div 7$ the number being divided, $4{,}235$, is the **dividend**; the number you divide by, $7$, is the **divisor**; and the result is the **quotient** — Jacobs: "the result of dividing one number by another is called their quotient," and it depends on the order: "the quotient of $x$ and $y$" means $x$ divided by $y$, written $\frac{x}{y}$. When the divisor does not go in evenly, what is left over is the **remainder**; it is always smaller than the divisor. The written method that divides one place at a time is **long division**.
+[/box]
+
+[box: Key idea]
+Jacobs gives two ways to see $12 \div 2$. One is **repeated subtraction**: take $2$ away from $12$ again and again until nothing is left, and count the subtractions — six. The other is **the inverse of multiplication**: "the quotient $\frac{x}{y}$ is the number that must be multiplied by $y$ to give $x$," so $12 \div 2 = 6$ because $6 \cdot 2 = 12$. The second view is how every division is checked:
+$$\text{divisor} \times \text{quotient} + \text{remainder} = \text{dividend}$$
+**Long division** is repeated subtraction made efficient: instead of subtracting the divisor one copy at a time, subtract hundreds of copies, then tens, then ones ($221 \div 13$: ten thirteens, then seven more — $17$). That is why it works place by place, from the left:
+(1) **Divide:** how many times does the divisor go into the digits used so far? Write that digit in the quotient above the last digit used — write $0$ if it does not go at all.
+(2) **Multiply** that digit by the divisor and write the product underneath.
+(3) **Subtract.** The result must be smaller than the divisor — if not, the quotient digit was too small.
+(4) **Bring down** the next digit of the dividend and repeat. When no digits are left, what remains is the remainder.
+With a two-digit divisor, estimate each quotient digit by rounding the divisor: for $165 \div 26$ think $165 \div 30 \approx 5$, then adjust.
+**What a remainder means** depends on the question. $250$ students in buses that hold $36$: $250 \div 36 = 6$ R $34$, so you need $7$ buses (round **up**), only $6$ buses are full (**drop** the remainder), and $34$ students ride the partly filled bus (the **remainder itself**).
+[/box]
+
+[box gold: Zeros in the quotient]
+When a brought-down digit is smaller than the divisor, the divisor goes in $0$ times — and that $0$ must be written in the quotient. $4{,}235 \div 7$ is $605$, not $65$: skipping the $0$ shifts every later digit into the wrong place. A quick check by multiplying ($7 \times 65 = 455$) catches it.
+[/box]
+
+[box gray: Connections]
+Builds on PA.1.2 Adding, Subtracting, and Multiplying Whole Numbers (every step multiplies and subtracts). Leads to PA.1.5 Order of Operations, PA.2.1 Factors, Multiples, and Divisibility Rules (a factor is a divisor with remainder $0$), and PA.4.4 Dividing Decimals.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (one-digit divisor, a zero in the quotient).** Divide $4{,}235 \div 7$.
+- **Thousands:** $7$ does not go into $4$, so use the first two digits. $7$ into $42$ goes $6$ times. Write $6$ above the $2$; $6 \times 7 = 42$; subtract: $0$.
+- **Tens:** bring down the $3$. $7$ into $3$ goes $0$ times — write $0$ in the quotient; $0 \times 7 = 0$; subtract: $3$.
+- **Ones:** bring down the $5$ to make $35$. $7$ into $35$ goes $5$ times; $5 \times 7 = 35$; subtract: $0$. No digits are left, so the remainder is $0$.
+  $$\begin{array}{r@{\;}c@{\;}c@{\;}c@{\;}c} & & 6 & 0 & 5 \\ \cline{2-5} 7\,\big) & 4 & 2 & 3 & 5 \\ - & 4 & 2 & & \\ \cline{2-3} & & 0 & 3 & \\ - & & & 0 & \\ \cline{4-4} & & & 3 & 5 \\ - & & & 3 & 5 \\ \cline{4-5} & & & & 0 \end{array}$$
+- **Check:** $4{,}235 \div 7 = 605$ because $7 \times 605 = 4{,}235$ ✓
+
+**Example B (two-digit divisor with a remainder).** Divide $9{,}458 \div 26$.
+- **First digit:** $26$ does not go into $9$; into $94$ it goes about $94 \div 30 \approx 3$ times. $3 \times 26 = 78$; $94 - 78 = 16$, which is less than $26$ ✓.
+- **Second digit:** bring down the $5$ to make $165$. Estimate $165 \div 30 \approx 5$; but $165 - 5 \times 26 = 165 - 130 = 35$, which is **not** less than $26$, so $5$ is too small. Use $6$: $6 \times 26 = 156$; $165 - 156 = 9$ ✓.
+- **Third digit:** bring down the $8$ to make $98$. $98 \div 26$: try $3$; $3 \times 26 = 78$; $98 - 78 = 20$, and $20 < 26$ ✓. No digits are left.
+  $$\begin{array}{r@{\;}c@{\;}c@{\;}c@{\;}c} & & 3 & 6 & 3 \\ \cline{2-5} 26\,\big) & 9 & 4 & 5 & 8 \\ - & 7 & 8 & & \\ \cline{2-3} & 1 & 6 & 5 & \\ - & 1 & 5 & 6 & \\ \cline{2-4} & & & 9 & 8 \\ - & & & 7 & 8 \\ \cline{4-5} & & & 2 & 0 \end{array}$$
+- **Check:** $9{,}458 \div 26 = 363$ R $20$ because $26 \times 363 + 20 = 9{,}438 + 20 = 9{,}458$ ✓
+
+**Example C (division undoes multiplication).** A rectangular garden has area $1{,}062$ square meters and one side $18$ meters long. How long is the other side?
+
+[figure]
+size: small
+labels: off
+rectangle ABCD width 59 height 18
+side AB $x$ m
+side BC 18 m
+text (29.5, 9) Area $1{,}062$ m$^2$
+[/figure]
+
+- **Set up:** area is length times width (Jacobs pictures every product as a rectangle), so $18 \times x = 1{,}062$ and $x$ is the quotient $1{,}062 \div 18$.
+- **Divide:** $18$ into $106$ goes $5$ times ($90$), leaving $16$; bring down the $2$ to make $162$; $18$ into $162$ goes $9$ times ($162$), leaving $0$.
+- **Check:** the other side is $59$ meters, and $18 \times 59 = 1{,}062$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Leaving out a zero in the quotient.** $4{,}235 \div 7$ is $605$, not $65$. Every digit brought down produces a quotient digit, even when that digit is $0$.
+- **A leftover that is bigger than the divisor.** If a subtraction leaves $35$ when the divisor is $26$, the quotient digit was too small — raise it by $1$ and redo the step. A remainder must always be less than the divisor.
+- **Checking with the wrong formula.** Multiply the quotient by the divisor and then **add** the remainder: $26 \times 363 + 20$. Forgetting the remainder, or adding it before multiplying, gives a false "check."
+- **Reporting the quotient when the question asks for something else.** $250$ students in buses of $36$ need $7$ buses, not "$6$ R $34$." Reread the question to see whether to round up, drop the remainder, or report the remainder itself.
+[/box]
+
+Section 4. **Practice**
+
+Divide. Give the quotient and remainder, and check by multiplying.
+(a) $2{,}793 \div 7$
+(b) $5{,}628 \div 8$
+(c) $1{,}512 \div 24$
+(d) $8{,}347 \div 35$
+(e) $40{,}125 \div 53$
+(f) A number divided by $19$ gives a quotient of $46$ and a remainder of $11$. What is the number?
+(g) A bakery packs $1{,}000$ cookies into boxes of $12$. How many full boxes are there, and how many cookies are left over?
+(h) A camp has $410$ campers and cabins that sleep $16$ each. How many cabins are needed?
+
+Answer Key
+
+4. (a) $7$ into $27$: $3$ ($21$), left $6$; bring down $9$ → $69$: $9$ ($63$), left $6$; bring down $3$ → $63$: $9$ ($63$), left $0$. **Answer:** $399$ R $0$. Check: $7 \times 399 = 2{,}793$ ✓
+  (b) $8$ into $56$: $7$ ($56$), left $0$; bring down $2$ → $2$: $0$ — write the $0$; bring down $8$ → $28$: $3$ ($24$), left $4$. **Answer:** $703$ R $4$. Check: $8 \times 703 + 4 = 5{,}624 + 4 = 5{,}628$ ✓
+  (c) $24$ into $151$: about $150 \div 20 \approx 7$, but $7 \times 24 = 168 > 151$, so $6$ ($144$), left $7$; bring down $2$ → $72$: $3$ ($72$), left $0$. **Answer:** $63$ R $0$. Check: $24 \times 63 = 1{,}512$ ✓
+  (d) $35$ into $83$: $2$ ($70$), left $13$; bring down $4$ → $134$: $3$ ($105$), left $29$; bring down $7$ → $297$: $8$ ($280$), left $17$. **Answer:** $238$ R $17$. Check: $35 \times 238 + 17 = 8{,}330 + 17 = 8{,}347$ ✓
+  (e) $53$ into $401$: $7$ ($371$), left $30$; bring down $2$ → $302$: $5$ ($265$), left $37$; bring down $5$ → $375$: $7$ ($371$), left $4$. **Answer:** $757$ R $4$. Check: $53 \times 757 + 4 = 40{,}121 + 4 = 40{,}125$ ✓
+  (f) Dividend $=$ divisor $\times$ quotient $+$ remainder $= 19 \times 46 + 11 = 874 + 11$. **Answer:** $885$. Check: $885 \div 19 = 46$ R $11$ since $19 \times 46 = 874$ and $885 - 874 = 11 < 19$ ✓
+  (g) $1{,}000 \div 12$: $12$ into $100$: $8$ ($96$), left $4$; bring down $0$ → $40$: $3$ ($36$), left $4$. So $1{,}000 \div 12 = 83$ R $4$. **Answer:** $83$ full boxes with $4$ cookies left over. Check: $12 \times 83 + 4 = 996 + 4 = 1{,}000$ ✓
+  (h) $410 \div 16$: $16$ into $41$: $2$ ($32$), left $9$; bring down $0$ → $90$: $5$ ($80$), left $10$. So $410 \div 16 = 25$ R $10$: $25$ full cabins and $10$ campers still need a place, so round up. **Answer:** $26$ cabins. Check: $16 \times 25 = 400 < 410 \le 416 = 16 \times 26$ ✓

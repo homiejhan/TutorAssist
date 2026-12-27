@@ -1,0 +1,84 @@
+A1.9.1 — Factoring by GCF
+Algebra I · Unit 9: Factoring Polynomials · Holt-A1 §7-1 · Holt-A1 §7-2 · Jacobs-EA Ch. 10 L. 2–3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.9.1, map: algebra-1, unit: 9, title: Factoring by GCF, sources: Holt-A1 §7-1 (pp. 456–458); Holt-A1 §7-2 (pp. 463–465); Jacobs-EA Ch. 10 L. 2 (pp. 450–452); Jacobs-EA Ch. 10 L. 3 (pp. 455–457), standards: SAT S6 Equivalent expressions; TEKS A.10D; CCSS A-SSE.2, prereqs: PA.2.3; A1.8.3, next: A1.9.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The numbers that are multiplied to make a product are its **factors**; a number is **divisible** by its factors. The **prime factorization** of a number writes it as a product of primes ($60 = 2 \cdot 2 \cdot 3 \cdot 5$). Factors shared by two or more numbers are **common factors**, and the greatest of them is the **greatest common factor**, or **GCF**. The GCF of monomials is found the same way, with each variable power written out as a product ($x^3 = x \cdot x \cdot x$). To **factor** a polynomial is to write it as a product; it is in **factored form** when it is a product of monomials and polynomials that cannot be factored further. When the shared factor is itself a binomial, like $(x - 3)$ in $7(x - 3) - 2x(x - 3)$, it is a **common binomial factor**.
+[/box]
+
+[box: Key idea]
+The Distributive Property says $ab + ac = a(b + c)$. Read left to right it multiplies out; read right to left it *factors*: the common factor $a$ comes out in front, and what each term had left stays inside. Factoring by GCF is the Distributive Property run backward with the biggest possible $a$.
+(1) **Find the GCF of the terms.** Write the prime factorization of each coefficient and each variable power as a product; align the common factors; the GCF is their product. The GCF contains each shared variable to the *lower* power ($3x^3$ and $6x^2$ share $3x^2$).
+(2) **Write each term as a product** with the GCF as one factor: $10y^3 + 20y^2 - 5y = 2y^2(5y) + 4y(5y) - 1(5y)$.
+(3) **Factor out the GCF** with the Distributive Property: $5y(2y^2 + 4y - 1)$.
+(4) **Check by multiplying** — the product must be the original polynomial.
+If every coefficient is negative (or the leading one is), factor out $-1$ first and carry it through every step: $-12x - 8x^2 = -1(12x + 8x^2) = -4x(3 + 2x)$. If the terms share no factor but $1$, the polynomial cannot be factored this way ($5x^2 + 7$). A common binomial factor comes out exactly like a monomial: $7(x - 3) - 2x(x - 3) = (x - 3)(7 - 2x)$.
+[/box]
+
+[box gold: Factor completely]
+$2(3x^2 - 4x)$ is not finished — the terms inside still share $x$. The factored form is $2x(3x - 4)$. A polynomial is factored only when nothing inside the parentheses has a common factor left.
+[/box]
+
+[box gray: Connections]
+Builds on PA.2.3 Greatest Common Factor (the GCF of numbers) and A1.8.3 Multiplying a Polynomial by a Monomial (the step this lesson reverses). Leads to A1.9.2 Factoring by Grouping (a GCF from each pair of terms, then a common binomial factor) and A1.9.6 Choosing a Factoring Method, where "factor out the GCF first" is always step one.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (GCF of monomials).** Find the GCF of $12x^4$ and $30x^2$; of $8a^3b$ and $20a^2b^2$; of $9m^2$ and $4n^3$.
+- **$12x^4$ and $30x^2$:** $12x^4 = 2 \cdot 2 \cdot 3 \cdot x \cdot x \cdot x \cdot x$ and $30x^2 = 2 \cdot 3 \cdot 5 \cdot x \cdot x$. Common: $2 \cdot 3 \cdot x \cdot x$. **GCF $= 6x^2$.**
+- **$8a^3b$ and $20a^2b^2$:** coefficients share $2 \cdot 2 = 4$; $a^3$ and $a^2$ share $a^2$; $b$ and $b^2$ share $b$. **GCF $= 4a^2b$.**
+- **$9m^2$ and $4n^3$:** $9 = 3 \cdot 3$ and $4 = 2 \cdot 2$ share nothing, and the variables differ. **GCF $= 1$.**
+- **Check:** $12x^4 \div 6x^2 = 2x^2$ and $30x^2 \div 6x^2 = 5$, and $2x^2$ and $5$ have no common factor — so $6x^2$ is the *greatest* ✓.
+
+**Example B (factoring out the GCF).** Factor $14y^4 + 21y^2$ and $6x^3 - 15x^2 + 9x$. Check each answer.
+- **GCF of $14y^4$ and $21y^2$:** $7y^2$. Write each term as a product: $2y^2(7y^2) + 3(7y^2)$. Factor out: $7y^2(2y^2 + 3)$.
+- **GCF of $6x^3$, $15x^2$, $9x$:** coefficients share $3$, variables share $x$: GCF $= 3x$. Each term as a product: $2x^2(3x) - 5x(3x) + 3(3x)$. Factor out: $3x(2x^2 - 5x + 3)$.
+- **Check:** $7y^2(2y^2 + 3) = 14y^4 + 21y^2$ ✓ and $3x(2x^2 - 5x + 3) = 6x^3 - 15x^2 + 9x$ ✓. Nothing inside either parenthesis has a common factor, so both are factored completely.
+
+**Example C (a negative leading coefficient).** Factor $-8x^3 - 12x$.
+- **Both coefficients are negative, so factor out $-1$ first:** $-1(8x^3 + 12x)$.
+- **GCF of $8x^3$ and $12x$:** $4x$. Inside the bracket: $2x^2(4x) + 3(4x) = 4x(2x^2 + 3)$.
+- **Carry the $-1$ through:** $-1 \cdot 4x(2x^2 + 3) = -4x(2x^2 + 3)$.
+- **Check:** $-4x(2x^2 + 3) = -8x^3 - 12x$ ✓.
+
+**Example D (a common binomial factor).** Factor $5y(y - 6) + 3(y - 6)$ and $4x(x + 2) - (2 + x)$.
+- **First expression:** both terms contain $(y - 6)$. Factor it out as you would a monomial: $(y - 6)(5y + 3)$.
+- **Second expression:** $(2 + x) = (x + 2)$ by the Commutative Property, so $(x + 2)$ is common. The lone $(x + 2)$ is $1(x + 2)$: $4x(x + 2) - 1(x + 2) = (x + 2)(4x - 1)$.
+- **Check:** $(y - 6)(5y + 3) = 5y^2 + 3y - 30y - 18 = 5y^2 - 27y - 18$, and $5y(y - 6) + 3(y - 6) = 5y^2 - 30y + 3y - 18 = 5y^2 - 27y - 18$ ✓. At $x = 1$: $4(3) - 3 = 9$ and $(3)(3) = 9$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Stopping before the GCF is all the way out.** $2(3x^2 - 4x)$ still has $x$ inside; the complete factoring is $2x(3x - 4)$.
+- **Leaving a term empty instead of $1$.** In $10y^3 + 20y^2 - 5y = 5y(2y^2 + 4y - 1)$ the last term is $-1$, not $0$: a term equal to the GCF becomes $1$.
+- **Dropping the $-1$ along the way.** When you factor $-1$ out first, it stays in every later line: $-12x - 8x^2 = -4x(3 + 2x)$, not $4x(3 + 2x)$.
+- **Taking the higher power.** The GCF of $3x^3$ and $6x^2$ is $3x^2$: a variable goes into the GCF with the *lower* of its exponents.
+- **Factoring what is not common.** $5x^2 + 7$ has no common factor but $1$, and $-3x^2(x + 2) + 4(x - 7)$ has no common binomial — neither can be factored this way.
+[/box]
+
+Section 4. **Practice**
+
+Find each GCF, or factor each polynomial completely and check by multiplying.
+(a) Find the GCF of $16x^3$ and $24x^5$.
+(b) Find the GCF of $15a^2b^3$, $25ab^2$ and $35a^3b$.
+(c) Factor, or say the polynomial cannot be factored: $9t^2 - 6t$; $\;4k^2 + 9$.
+(d) Factor $8y^4 + 12y^3 - 20y^2$.
+(e) Factor $-15m^3 - 10m^2$.
+(f) Factor $7x(x - 4) + 3(x - 4)$.
+(g) Factor $6n(n + 5) - (5 + n)$.
+(h) The area of a rectangular solar panel is $12x^2 + 8x$ square centimeters. Factor the polynomial to find possible expressions for the panel's length and width.
+
+Answer Key
+
+4. (a) $16 = 2 \cdot 2 \cdot 2 \cdot 2$, $24 = 2 \cdot 2 \cdot 2 \cdot 3$, shared $8$; $x^3$ and $x^5$ share $x^3$. **Answer:** $8x^3$
+  (b) Coefficients $15, 25, 35$ share $5$; $a^2, a, a^3$ share $a$; $b^3, b^2, b$ share $b$. **Answer:** $5ab$
+  (c) $9t^2 - 6t$: GCF $3t$, so $3t(3t) - 2(3t) = 3t(3t - 2)$. Check: $3t(3t - 2) = 9t^2 - 6t$ ✓. $4k^2 + 9$: $4 = 2 \cdot 2$ and $9 = 3 \cdot 3$ share nothing and only one term has $k$, so the GCF is $1$ — it **cannot be factored**.
+  (d) GCF of $8y^4$, $12y^3$, $20y^2$ is $4y^2$: $2y^2(4y^2) + 3y(4y^2) - 5(4y^2)$. **Answer:** $4y^2(2y^2 + 3y - 5)$. Check: $8y^4 + 12y^3 - 20y^2$ ✓
+  (e) Factor out $-1$: $-1(15m^3 + 10m^2)$; GCF $5m^2$: $-1 \cdot 5m^2(3m + 2)$. **Answer:** $-5m^2(3m + 2)$. Check: $-15m^3 - 10m^2$ ✓
+  (f) $(x - 4)$ is a common binomial factor. **Answer:** $(x - 4)(7x + 3)$. Check: $7x^2 + 3x - 28x - 12 = 7x^2 - 25x - 12$, and $7x(x - 4) + 3(x - 4) = 7x^2 - 28x + 3x - 12$ ✓
+  (g) $(5 + n) = (n + 5)$, and the lone $(n + 5)$ is $1(n + 5)$: $6n(n + 5) - 1(n + 5)$. **Answer:** $(n + 5)(6n - 1)$. Check at $n = 1$: $6(6) - 6 = 30$ and $(6)(5) = 30$ ✓
+  (h) GCF of $12x^2$ and $8x$ is $4x$: $12x^2 + 8x = 3x(4x) + 2(4x) = 4x(3x + 2)$. **Answer:** possible dimensions are $4x$ cm and $(3x + 2)$ cm. Check: $4x(3x + 2) = 12x^2 + 8x$ ✓

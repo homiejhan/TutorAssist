@@ -1,0 +1,101 @@
+PA.2.1 — Factors, Multiples, and Divisibility Rules
+Pre-Algebra · Unit 2: Number Theory · no linked textbook section · Jacobs-EA Ch. 10 L. 1 · Holt-A1 §7-1 (definitions only)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.2.1, map: pre-algebra, unit: 2, title: Factors Multiples and Divisibility Rules, sources: none uploaded for the divisibility rules (taught from scope); Jacobs-EA Ch. 10 L. 1 (pp. 445–446) and Holt-A1 §7-1 (p. 456) for the definitions of factor and divisible, standards: CCSS 4.OA.B.4; TEKS 5.4A, prereqs: PA.1.3, next: PA.2.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+When a whole number is written as a product, $15 = 3 \cdot 5$, "the numbers in the product are called **factors**" of it (Jacobs); Holt says the same thing from the other side: "the numbers that are multiplied to find a product are called factors of that product." Two factors that multiply to the number, like $3$ and $5$, are a **factor pair**. A number is **divisible** by each of its factors (Holt) — the division comes out with remainder $0$. A **multiple** of a number is what you get by multiplying it by a whole number: $7, 14, 21, 28, \ldots$ are multiples of $7$ (so is $0$, though lists of multiples usually start at the number itself). A **divisibility rule** is a shortcut that tells, without dividing, whether a number is divisible by a given factor. A number is **even** if it is divisible by $2$ and **odd** if not; its **digit sum** is the sum of its digits.
+[/box]
+
+[box: Key idea]
+Factors and division are the same fact seen two ways — Jacobs: "an integer is a factor of a number if and only if it can be divided into the number leaving zero as the remainder." So $4$ is a factor of $36$ because $36 \div 4 = 9$ R $0$, and $5$ is not because $36 \div 5 = 7$ R $1$.
+**To list every factor** of a number, find its factor pairs:
+(1) Start with $1 \times$ the number, then test $2, 3, 4, \ldots$ as divisors; each one that divides evenly gives a pair.
+(2) Stop when the next divisor to test is bigger than its partner — the pairs have met in the middle. (For $36$: $1 \cdot 36$, $2 \cdot 18$, $3 \cdot 12$, $4 \cdot 9$, $6 \cdot 6$; the next candidate, $7$, is past $6$.)
+(3) Write the factors in order, each once: $1, 2, 3, 4, 6, 9, 12, 18, 36$.
+Every number has finitely many factors, all between $1$ and itself — but **infinitely many multiples**, found by multiplying by $1, 2, 3, \ldots$ and never ending.
+**Divisibility rules** replace a long division by a glance at the digits:
+
+| Divisible by | Rule | Example |
+|:---:|:---|:---|
+| $2$ | last digit is $0, 2, 4, 6$ or $8$ | $3{,}516$ ✓ (ends in $6$) |
+| $3$ | digit sum is divisible by $3$ | $3{,}516$ ✓ ($3+5+1+6 = 15$) |
+| $4$ | the number formed by the last two digits is divisible by $4$ | $3{,}516$ ✓ ($16 = 4 \cdot 4$) |
+| $5$ | last digit is $0$ or $5$ | $3{,}515$ ✓ |
+| $6$ | divisible by both $2$ and $3$ | $3{,}516$ ✓ |
+| $9$ | digit sum is divisible by $9$ | $3{,}519$ ✓ ($3+5+1+9 = 18$) |
+| $10$ | last digit is $0$ | $3{,}510$ ✓ |
+
+The rules for $2$, $5$ and $10$ look only at the ones digit, because every ten is divisible by $2$, $5$ and $10$; the rule for $4$ looks at the last two digits because every hundred is divisible by $4$. The rules for $3$ and $9$ use the digit sum because $10$, $100$, $1{,}000$, … are each one more than a multiple of $9$.
+[/box]
+
+[box gold: The rule for 4 is not "ends in a multiple of 4"]
+$14$ ends in $4$ but $14 \div 4 = 3$ R $2$; $112$ ends in $2$ but $112 \div 4 = 28$. Look at the last **two** digits: $12$ is divisible by $4$, so $112$ is. Likewise $6$ needs **both** $2$ and $3$ — $15$ passes the test for $3$ alone and is not divisible by $6$.
+[/box]
+
+[box gray: Connections]
+Builds on PA.1.3 Dividing Whole Numbers (a factor is a divisor that leaves remainder $0$). Leads to PA.2.2 Prime Factorization (a prime has exactly two factors; the rules find the small prime factors fast), PA.2.3 Greatest Common Factor and PA.2.4 Least Common Multiple, and later to PA.3.1 Simplest Form.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (listing all the factors).** List all the factors of $48$.
+- **Factor pairs, testing divisors in order:** $1 \cdot 48$; $2 \cdot 24$; $3 \cdot 16$; $4 \cdot 12$; $5$ — no ($48 \div 5 = 9$ R $3$); $6 \cdot 8$; $7$ — no ($48 \div 7 = 6$ R $6$).
+- **Stop:** the next candidate, $8$, already appears as the partner of $6$, so the pairs have met.
+- **Answer:** $1, 2, 3, 4, 6, 8, 12, 16, 24, 48$ — ten factors.
+- **Check:** each pair multiplies to $48$: $2 \cdot 24 = 48$, $3 \cdot 16 = 48$, $4 \cdot 12 = 48$, $6 \cdot 8 = 48$ ✓
+
+**Example B (multiples).** List the first six multiples of $9$. Then decide whether $117$ and $100$ are multiples of $9$, and find every multiple of $9$ between $50$ and $80$.
+- **Multiply by $1, 2, 3, \ldots$:** $9, 18, 27, 36, 45, 54$.
+- **Is $117$ a multiple?** $117 \div 9 = 13$ R $0$, so yes: $117 = 9 \cdot 13$. (The digit-sum rule agrees: $1 + 1 + 7 = 9$.)
+- **Is $100$?** $100 \div 9 = 11$ R $1$ — no. Its digit sum is $1$.
+- **Between $50$ and $80$:** keep counting by nines past $45$: $54, 63, 72$ (the next, $81$, is too big).
+- **Check:** $9 \cdot 6 = 54$, $9 \cdot 7 = 63$, $9 \cdot 8 = 72$ ✓
+
+**Example C (the whole set of rules on one number).** Which of $2, 3, 4, 5, 6, 9, 10$ are factors of $3{,}516$?
+- **Last digit $6$:** even, so $2$ ✓; not $0$ or $5$, so $5$ ✗ and $10$ ✗.
+- **Last two digits $16$:** $16 = 4 \cdot 4$, so $4$ ✓.
+- **Digit sum $3 + 5 + 1 + 6 = 15$:** divisible by $3$, so $3$ ✓; not by $9$, so $9$ ✗.
+- **Both $2$ and $3$:** so $6$ ✓.
+- **Answer:** $2, 3, 4, 6$ are factors; $5, 9, 10$ are not.
+- **Check** by dividing: $3{,}516 \div 4 = 879$, $3{,}516 \div 6 = 586$, but $3{,}516 \div 9 = 390$ R $6$ ✓
+
+**Example D (a missing digit).** What digit fills the blank so that $52\square4$ is divisible by $9$?
+- **Use the rule:** the digit sum must be a multiple of $9$. The known digits sum to $5 + 2 + 4 = 11$, so $11 + \square$ must be $18$ (the only multiple of $9$ that $11$ plus one digit can reach).
+- **Solve:** $\square = 18 - 11 = 7$. The number is $5{,}274$.
+- **Check:** $5{,}274 \div 9 = 586$ R $0$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Leaving out $1$ and the number itself.** They are factors of every number: the factors of $23$ are $1$ and $23$, not "none."
+- **Mixing up factors and multiples.** Factors of $12$ are at most $12$ and there are six of them; multiples of $12$ are at least $12$ and never end. Factors divide *into* the number; multiples are the number times something.
+- **Using a last-digit rule for $3$ or $4$.** $13$ ends in $3$ but is not divisible by $3$; $14$ ends in $4$ but is not divisible by $4$. For $3$ and $9$ add the digits; for $4$ read the last two digits.
+- **Passing $6$ on one test.** $15$ is divisible by $3$ and $16$ by $2$, but neither is divisible by $6$. The number must pass both tests.
+- **Listing a square-root factor twice.** $36 = 6 \cdot 6$ contributes one factor, $6$, not two.
+[/box]
+
+Section 4. **Practice**
+
+List, test, or decide as directed; use the divisibility rules wherever they apply.
+(a) List all the factors of $60$.
+(b) List all the factors of $49$ and all the factors of $23$.
+(c) List the first five multiples of $12$. Then decide whether $150$ is a multiple of $12$.
+(d) Which of $2, 3, 4, 5, 6, 9, 10$ are factors of $8{,}235$?
+(e) Which of $2, 3, 4, 5, 6, 9, 10$ are factors of $41{,}712$?
+(f) From the list $84, 90, 126, 215, 300$: which numbers are divisible by $6$? Which are divisible by $9$?
+(g) What digit fills the blank so that $7{,}3\square2$ is divisible by $9$? Is that number also divisible by $6$?
+(h) A teacher has $258$ stickers. Can she give every one of $6$ students the same number of stickers with none left over? Can she do it with $9$ students? Where she can, say how many stickers each student gets.
+
+Answer Key
+
+4. (a) Pairs: $1 \cdot 60$, $2 \cdot 30$, $3 \cdot 20$, $4 \cdot 15$, $5 \cdot 12$, $6 \cdot 10$; $7$ fails ($60 \div 7 = 8$ R $4$), and $8$ is already bigger than its would-be partner ($60 \div 8 = 7$ R $4$), so the pairs have met. **Answer:** $1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60$
+  (b) $49$: $1 \cdot 49$, $7 \cdot 7$; $2, 3, 4, 5, 6$ all leave remainders. **Answer:** $1, 7, 49$. $\;23$: only $1 \cdot 23$ ($2, 3, 4$ leave remainders and $5 > 23 \div 5$). **Answer:** $1, 23$
+  (c) $12 \cdot 1, \ldots, 12 \cdot 5$: $12, 24, 36, 48, 60$. $150 \div 12 = 12$ R $6$, so **$150$ is not a multiple of $12$** (the multiples near it are $144$ and $156$).
+  (d) Last digit $5$: odd, so $2$ ✗, $4$ ✗, $6$ ✗, $10$ ✗; $5$ ✓. Digit sum $8 + 2 + 3 + 5 = 18$: $3$ ✓ and $9$ ✓. **Answer:** $3, 5, 9$. Check: $8{,}235 \div 9 = 915$ ✓
+  (e) Last digit $2$: $2$ ✓, $5$ ✗, $10$ ✗. Last two digits $12$: $4$ ✓. Digit sum $4 + 1 + 7 + 1 + 2 = 15$: $3$ ✓, $9$ ✗. Both $2$ and $3$: $6$ ✓. **Answer:** $2, 3, 4, 6$. Check: $41{,}712 \div 6 = 6{,}952$ ✓
+  (f) Digit sums: $84 \to 12$, $90 \to 9$, $126 \to 9$, $215 \to 8$, $300 \to 3$. Even and digit sum divisible by $3$: $84, 90, 126, 300$ are **divisible by $6$** ($215$ is odd). Digit sum divisible by $9$: $90$ and $126$ are **divisible by $9$**.
+  (g) Known digits sum to $7 + 3 + 2 = 12$, so $12 + \square = 18$ and $\square = 6$: the number is $7{,}362$. It is even and its digit sum $18$ is divisible by $3$, so it **is divisible by $6$** as well. Check: $7{,}362 \div 9 = 818$ and $7{,}362 \div 6 = 1{,}227$ ✓
+  (h) $258$ is even and $2 + 5 + 8 = 15$ is divisible by $3$, so $258$ is divisible by $6$: **yes**, $258 \div 6 = 43$ stickers each. The digit sum $15$ is not divisible by $9$, so with $9$ students there are leftovers: **no** ($258 \div 9 = 28$ R $6$).

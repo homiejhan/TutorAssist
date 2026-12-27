@@ -1,0 +1,121 @@
+A2.1.5 — Combining Transformations
+Algebra II · Unit 1: Functions and Transformations · Blakely-ACA §9.4 · Stewart-PC §2.6 · Larson-PWL §1.4
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.1.5, map: algebra-2, unit: 1, title: Combining Transformations, sources: Blakely-ACA §9.4 (Example 3); Stewart-PC §2.6 (p. 206 Example 6); Larson-PWL §1.4 (p. 13); Foerster-AT §8-2 (pp. 414–415), standards: AP Precalculus 1.12; TEKS 2A.6C; TEKS 2A.4B, prereqs: A2.1.4, next: A2.1.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A function built from a parent $f$ by shifts, reflections, stretches and shrinks can always be written in the **general transformation form**
+$$y = a \cdot f\big(b(x - h)\big) + k,$$
+where $a$ is the **vertical factor** (a stretch or shrink by $|a|$, and a reflection across the $x$-axis if $a < 0$), $b$ is the **horizontal factor** (a stretch or shrink by $\frac{1}{|b|}$, and a reflection across the $y$-axis if $b < 0$), $h$ is the **horizontal shift** and $k$ is the **vertical shift**. Writing the inside as $b(x - h)$, with the factor pulled out, is called **factoring the inside**. A point that pins down the parent's position — the vertex of $x^2$ or $|x|$, the endpoint of $\sqrt{x}$, the center of $x^3$ or $\sqrt[3]{x}$ — is its **key point**.
+[/box]
+
+[box: Key idea]
+Each point $(x, y)$ of the parent's graph lands at
+$$\left(\frac{x}{b} + h,\ \ a\,y + k\right).$$
+The $x$-coordinate is divided by $b$ *then* shifted by $h$; the $y$-coordinate is multiplied by $a$ *then* shifted by $k$. That is the order of operations in the rule, and it is the order to draw in (Blakely: "take care of the stretching or shrinking and reflections first"; Stewart: "the upward shift must be performed last"):
+(1) **Factor the inside** so it reads $b(x - h)$: $\sqrt{2x - 6} = \sqrt{2(x - 3)}$, so $b = 2$ and $h = 3$ — *not* $h = 6$.
+(2) **Horizontal changes:** divide the key points' $x$-coordinates by $b$ (a negative $b$ also flips left-right), then add $h$.
+(3) **Vertical changes:** multiply the $y$-coordinates by $a$ (a negative $a$ also flips top-bottom), then add $k$.
+(4) **Redraw** the parent's shape through the new points; shift the domain and range the same way.
+**Writing the rule from a graph.** Name the parent and find its moved key point: that gives $(h, k)$. Then substitute one more point of the graph into $y = a\,f(x - h) + k$ and solve for $a$. (For the seven parents a horizontal factor can always be rewritten as a vertical one — $(2x)^2 = 4x^2$, $\sqrt{4x} = 2\sqrt{x}$ — so taking $b = 1$ loses nothing. For a function given only by its graph, $b$ must be read from how far points moved horizontally.)
+[/box]
+
+[box gold: Shift last]
+Stretching after shifting moves the shift too: starting from $\sqrt{x}$, "shift up $1$, then reflect across the $x$-axis" gives $y = -(\sqrt{x} + 1) = -\sqrt{x} - 1$, not $-\sqrt{x} + 1$ (Stewart). Read the rule from the inside out: factor, stretch/reflect, then shift.
+[/box]
+
+[box gray: Connections]
+Builds on A2.1.3 Translations of Functions and A2.1.4 Reflections, Stretches, and Compressions. Leads to A2.1.6 Absolute Value Functions and Their Graphs, where $y = a|b(x - h)| + k$ is studied on its own, to vertex form $y = a(x - h)^2 + k$ (A2.3.1), to radical graphs (A2.5.6) and to $y = a\sin b(x - h) + k$ in Unit 12.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (graph from the rule).** Graph $y = -2(x + 1)^2 + 3$ from $y = x^2$, and give its range.
+- **Read the constants:** parent $x^2$; $a = -2$, $b = 1$, $h = -1$, $k = 3$.
+- **Vertical first:** multiply $y$ by $-2$ — a reflection across the $x$-axis and a vertical stretch by $2$: $(0, 0) \to (0, 0)$, $(1, 1) \to (1, -2)$, $(2, 4) \to (2, -8)$.
+- **Then shift** left $1$ and up $3$: $(0, 0) \to (-1, 3)$, $(1, -2) \to (0, 1)$, $(2, -8) \to (1, -5)$; by symmetry $(-2, 1)$ and $(-3, -5)$ are also on the graph.
+
+[graph]
+x: -5 to 3
+y: -6 to 4
+size: small
+y = x^2 [gray, dashed]
+y = -2(x + 1)^2 + 3 [navy]
+point (-1, 3)
+[/graph]
+
+- **Range:** the parabola opens down from its vertex $(-1, 3)$: $(-\infty, 3]$. Domain: $(-\infty, \infty)$.
+- **Check:** $x = 0$ gives $-2(1) + 3 = 1$ ✓; $x = 1$ gives $-2(4) + 3 = -5$ ✓
+
+**Example B (factoring the inside).** Describe the transformations that produce $y = \sqrt{2x - 6} + 1$ from $y = \sqrt{x}$, and give the domain.
+- **Factor the inside:** $\sqrt{2x - 6} + 1 = \sqrt{2(x - 3)} + 1$, so $b = 2$, $h = 3$, $a = 1$, $k = 1$.
+- **In order:** horizontal shrink by $\frac{1}{2}$, shift right $3$, shift up $1$. The endpoint $(0, 0) \to (0, 0) \to (3, 0) \to (3, 1)$; the point $(4, 2) \to (2, 2) \to (5, 2) \to (5, 3)$.
+- **Domain:** $[0, \infty)$ becomes $[3, \infty)$ — only the shift $h$ moves it (dividing $0$ by $2$ changes nothing). Directly: $2x - 6 \ge 0$ gives $x \ge 3$ ✓
+- **Check:** $\sqrt{2(5) - 6} + 1 = \sqrt{4} + 1 = 3$ ✓. (Since $\sqrt{2(x - 3)} = \sqrt{2}\,\sqrt{x - 3}$, the same graph is also "a vertical stretch by $\sqrt{2}$, right $3$, up $1$.")
+
+**Example C (rule from a graph).** A V-shaped graph has its vertex at $(2, -1)$ and passes through $(4, 5)$. Write its rule.
+- **Parent and key point:** the parent is $|x|$; the vertex moved to $(h, k) = (2, -1)$, so $y = a|x - 2| - 1$.
+- **Find $a$ from the second point:** $5 = a|4 - 2| - 1$, so $2a = 6$ and $a = 3$.
+- **Rule:** $y = 3|x - 2| - 1$ — a vertical stretch by $3$, then right $2$ and down $1$.
+- **Check with the mirror point:** $x = 0$ should also give $5$: $3|0 - 2| - 1 = 5$ ✓
+
+**Example D (a graph-defined function with $b \ne 1$).** The function $f$ has the graph shown: segments from $(-2, 0)$ to $(0, 2)$ to $(2, 0)$. Graph $g(x) = -f\big(2(x - 1)\big) + 3$.
+- **Read:** $a = -1$, $b = 2$, $h = 1$, $k = 3$, so $(x, y) \to \big(\tfrac{x}{2} + 1,\ -y + 3\big)$.
+- **Move the three corner points:** $(-2, 0) \to (0, 3)$; $(0, 2) \to (1, 1)$; $(2, 0) \to (2, 3)$.
+- **Draw:** connect the images with segments — the tent is now half as wide, upside down, and sits with its "floor" at $y = 3$.
+
+[graph]
+x: -3 to 4
+y: -1 to 4
+size: small
+y = x + 2 for -2 <= x <= 0 [gray, dashed]
+y = 2 - x for 0 <= x <= 2 [gray, dashed]
+y = 3 - 2x for 0 <= x <= 1 [navy]
+y = 2x - 1 for 1 <= x <= 2 [navy]
+[/graph]
+
+- **Check:** $g(1) = -f(0) + 3 = -2 + 3 = 1$ ✓ and $g(2) = -f(2) + 3 = 0 + 3 = 3$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading $h$ before factoring.** In $y = (3x + 6)^2$ the shift is left $2$, not left $6$: $3x + 6 = 3(x + 2)$.
+- **Shifting before stretching.** In $y = 2|x| - 4$ the $-4$ is applied *after* doubling: the vertex $(0, 0)$ goes to $(0, -4)$, and $(1, 1)$ goes to $(1, -2)$, not to $(1, -6)$.
+- **Letting $a$ move the vertex.** The key point of the parent is on an axis, so a stretch or reflection leaves it at the origin; only $h$ and $k$ move it. Vertex $= (h, k)$, always.
+- **Solving for $a$ with the key point.** Substituting the vertex into $y = a|x - h| + k$ gives $k = k$ and tells you nothing; use a *different* point of the graph.
+[/box]
+
+Section 4. **Practice**
+
+Describe each set of transformations in the order they are applied, or write the rule asked for.
+(a) $y = \frac{1}{2}(x - 4)^3 + 2$ from $y = x^3$. Also find the image of the parent's point $(2, 8)$.
+(b) $y = -|x + 3| - 5$ from $y = |x|$. Also give the vertex and the range.
+(c) $y = (2x + 10)^2$ from $y = x^2$. Also give the vertex.
+(d) Write the rule of the parabola with vertex $(-3, 4)$ that passes through $(-1, -4)$.
+(e) Write the rule of the cube root function whose center is at $(1, -2)$ and whose graph passes through $(9, 2)$.
+(f) The graph is a transformation of $y = \sqrt{x}$. Write its rule.
+
+[graph]
+x: -3 to 9
+y: -3 to 4
+size: small
+y = -sqrt(x + 1) + 2 [navy]
+point (-1, 2)
+point (3, 0)
+[/graph]
+
+(g) The function $f$ has the graph with segments from $(0, 0)$ to $(2, 4)$ to $(4, 0)$. Find the images of these three points under $g(x) = -\frac{1}{2} f(x + 2) + 1$, and give the domain and range of $g$.
+(h) A bakery's weekly profit from a cake priced at $x$ dollars is $P(x) = -0.5(x - 40)^2 + 200$. Describe the graph of $P$ as transformations of $y = x^2$, then read off the price that gives the greatest profit and that profit.
+
+Answer Key
+
+4. (a) $a = \frac{1}{2}$, $h = 4$, $k = 2$: vertical shrink by $\frac{1}{2}$, then shift right $4$ and up $2$. $(2, 8) \to (2, 4) \to (6, 6)$. Check: $\frac{1}{2}(6 - 4)^3 + 2 = 4 + 2 = 6$ ✓
+  (b) $a = -1$, $h = -3$, $k = -5$: reflect across the $x$-axis, then shift left $3$ and down $5$. Vertex $(-3, -5)$; the V opens downward, so the range is $(-\infty, -5]$.
+  (c) Factor: $(2x + 10)^2 = \big(2(x + 5)\big)^2$, so $b = 2$, $h = -5$: horizontal shrink by $\frac{1}{2}$, then shift left $5$. Vertex $(-5, 0)$. (Equivalently $4(x + 5)^2$: a vertical stretch by $4$ and a shift left $5$.)
+  (d) $y = a(x + 3)^2 + 4$. Substitute $(-1, -4)$: $-4 = a(2)^2 + 4$, so $4a = -8$ and $a = -2$. **Answer:** $y = -2(x + 3)^2 + 4$. Check: $-2(4) + 4 = -4$ ✓
+  (e) $y = a\sqrt[3]{x - 1} - 2$. Substitute $(9, 2)$: $2 = a\sqrt[3]{8} - 2 = 2a - 2$, so $a = 2$. **Answer:** $y = 2\sqrt[3]{x - 1} - 2$. Check: $2(2) - 2 = 2$ ✓
+  (f) The endpoint is at $(-1, 2)$, so $y = a\sqrt{x + 1} + 2$. The curve goes *down* to the right, through $(3, 0)$: $0 = a\sqrt{4} + 2 = 2a + 2$, so $a = -1$. **Answer:** $y = -\sqrt{x + 1} + 2$: reflect across the $x$-axis, then left $1$ and up $2$. Check: $-\sqrt{8 + 1} + 2 = -1$ at $x = 8$, which is where the graph is ✓
+  (g) $(x, y) \to (x - 2,\ -\frac{1}{2}y + 1)$: $(0, 0) \to (-2, 1)$; $(2, 4) \to (0, -1)$; $(4, 0) \to (2, 1)$. The domain $[0, 4]$ shifts to $[-2, 2]$; the range $[0, 4]$ becomes $[-\frac{1}{2}(4) + 1, 1] = [-1, 1]$. Check: $g(0) = -\frac{1}{2}f(2) + 1 = -2 + 1 = -1$ ✓
+  (h) $a = -0.5$, $h = 40$, $k = 200$: reflect $y = x^2$ across the $x$-axis and shrink it vertically by $0.5$, then shift right $40$ and up $200$. The vertex $(40, 200)$ is the highest point, so a price of $\$40$ gives the greatest profit, $\$200$. Check: $P(40) = 200$ and $P(30) = -0.5(100) + 200 = 150 < 200$ ✓

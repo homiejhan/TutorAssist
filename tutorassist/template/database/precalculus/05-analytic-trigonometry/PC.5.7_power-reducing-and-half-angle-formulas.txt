@@ -1,0 +1,108 @@
+PC.5.7 — Power-Reducing and Half-Angle Formulas
+Precalculus · Unit 5: Analytic Trigonometry · Larson-PWL §5.5 · Blitzer-PC §5.3 · Stewart-PC §7.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PC.5.7, map: precalculus, unit: 5, title: Power-Reducing and Half-Angle Formulas, sources: Larson-PWL §5.5 (pp. 89–90); Blitzer-PC §5.3 (pp. 675–678); Stewart-PC §7.3 (pp. 572–573); Foerster-AT §14-5 (p. 831), standards: —, prereqs: PC.5.6, next: PC.5.8, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **power-reducing formulas** (Stewart: *formulas for lowering powers*) rewrite $\sin^2\theta$, $\cos^2\theta$ and $\tan^2\theta$ using only the **first power** of a cosine — no squares. \\
+A **half angle** is $\tfrac{\alpha}{2}$, half of a given angle $\alpha$. The **half-angle formulas** (Foerster: *half-argument properties*) give $\sin\tfrac{\alpha}{2}$, $\cos\tfrac{\alpha}{2}$ and $\tan\tfrac{\alpha}{2}$ from $\cos\alpha$ (and $\sin\alpha$). \\
+The symbol $\pm$ in a half-angle formula does not mean two answers: it means **you choose one sign**, the sign of the function in the quadrant where $\tfrac{\alpha}{2}$ lies (Blitzer).
+[/box]
+
+[box: Key idea]
+**Power-reducing.** Two forms of the double-angle formula (PC.5.6) each contain only one squared function. Solve them for that square (Blitzer):
+$$\cos 2\theta = 1 - 2\sin^2\theta \ \Longrightarrow\ \sin^2\theta = \frac{1 - \cos 2\theta}{2} \qquad \cos 2\theta = 2\cos^2\theta - 1 \ \Longrightarrow\ \cos^2\theta = \frac{1 + \cos 2\theta}{2}$$
+$$\tan^2\theta = \frac{\sin^2\theta}{\cos^2\theta} = \frac{1 - \cos 2\theta}{1 + \cos 2\theta}$$
+The price of removing the square is a doubled angle. For a fourth power, apply a formula twice: the second use turns $\cos^2 2x$ into $\tfrac{1 + \cos 4x}{2}$.
+**Half-angle.** Replace $\theta$ by $\tfrac{\alpha}{2}$ (so $2\theta = \alpha$) and take square roots:
+$$\sin\frac{\alpha}{2} = \pm\sqrt{\frac{1 - \cos\alpha}{2}} \qquad \cos\frac{\alpha}{2} = \pm\sqrt{\frac{1 + \cos\alpha}{2}}$$
+For tangent there are two forms with no $\pm$ at all (Blitzer, Stewart):
+$$\tan\frac{\alpha}{2} = \frac{1 - \cos\alpha}{\sin\alpha} = \frac{\sin\alpha}{1 + \cos\alpha}$$
+**To use a half-angle formula:**
+(1) Write the angle as $\tfrac{\alpha}{2}$ with $\cos\alpha$ known (for $112.5°$, $\alpha = 225°$).
+(2) Find the quadrant of $\tfrac{\alpha}{2}$ — from the angle itself, or by halving the inequality that locates $\alpha$ — and choose the sign.
+(3) Substitute $\cos\alpha$ and simplify; for tangent, use a no-$\pm$ form with $\sin\alpha$.
+[/box]
+
+[box gold: The sign belongs to the half angle]
+Inside the root, the sign of $\cos\alpha$ comes from the quadrant of $\alpha$. Outside the root, the sign comes from the quadrant of $\tfrac{\alpha}{2}$ (Blitzer).
+[/box]
+
+[box gray: Connections]
+Builds on PC.5.6 Double-Angle Formulas (the three forms of $\cos 2\theta$).
+Leads to PC.5.8 Product-to-Sum Formulas (another way to trade products for sums), to graphing $\sin^2 x$ as a sinusoid (PC.4.6), and to calculus, where power-reducing is the standard way to integrate $\sin^2 x$ and $\cos^2 x$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a square as a sinusoid).** Rewrite $f(x) = 4\sin^2 x$ with no powers. Give the midline, amplitude and period of its graph.
+- **Power-reducing:** $4\sin^2 x = 4 \cdot \dfrac{1 - \cos 2x}{2} = 2 - 2\cos 2x$
+- **Read the sinusoid** (PC.4.6): midline $y = 2$, amplitude $2$, period $\tfrac{2\pi}{2} = \pi$. The $-$ sign means it starts at its minimum: $f(0) = 0$.
+- **Check:** at $x = \tfrac{\pi}{2}$, $4\sin^2\tfrac{\pi}{2} = 4$ and $2 - 2\cos\pi = 4$ ✓ The graph (navy) oscillates between $0$ and $4$ about the dashed midline:
+
+[graph]
+x: 0 to 2pi
+y: -0.5 to 4.5
+xstep: pi/2
+ystep: 1
+size: 2.2in
+y = 4sin(x)^2
+y = 2 [gray, dashed]
+[/graph]
+
+**Example B (reduce twice).** Write $\sin^2 x\cos^2 x$ with no powers of trigonometric functions greater than $1$.
+- **Power-reduce each square:**
+  $$\sin^2 x\cos^2 x = \frac{1 - \cos 2x}{2} \cdot \frac{1 + \cos 2x}{2} = \frac{1 - \cos^2 2x}{4}$$
+- **Reduce again**, with $\theta = 2x$: $\cos^2 2x = \dfrac{1 + \cos 4x}{2}$, so
+  $$\frac{1}{4}\left(1 - \frac{1 + \cos 4x}{2}\right) = \frac{1}{4} \cdot \frac{1 - \cos 4x}{2} = \frac{1}{8} - \frac{1}{8}\cos 4x$$
+- **Check** at $x = \tfrac{\pi}{4}$: $\sin^2 \cos^2 = \tfrac{1}{2} \cdot \tfrac{1}{2} = \tfrac{1}{4}$ and $\tfrac{1}{8} - \tfrac{1}{8}\cos\pi = \tfrac{1}{4}$ ✓
+
+**Example C (exact half-angle values).** Find the exact value of (i) $\cos\dfrac{7\pi}{8}$; (ii) $\tan\dfrac{\pi}{8}$.
+- **(i) Set up:** $\tfrac{7\pi}{8} = \tfrac{1}{2} \cdot \tfrac{7\pi}{4}$ and $\cos\tfrac{7\pi}{4} = \tfrac{\sqrt{2}}{2}$. Since $\tfrac{7\pi}{8}$ is in Quadrant II, the cosine is **negative**:
+  $$\cos\frac{7\pi}{8} = -\sqrt{\frac{1 + \frac{\sqrt{2}}{2}}{2}} = -\sqrt{\frac{2 + \sqrt{2}}{4}} = -\frac{\sqrt{2 + \sqrt{2}}}{2}$$
+- **(ii) No-sign form** with $\alpha = \tfrac{\pi}{4}$: $\tan\dfrac{\pi}{8} = \dfrac{1 - \cos\frac{\pi}{4}}{\sin\frac{\pi}{4}} = \dfrac{1 - \frac{\sqrt{2}}{2}}{\frac{\sqrt{2}}{2}} = \dfrac{2 - \sqrt{2}}{\sqrt{2}} = \sqrt{2} - 1$
+- **Check:** $-\tfrac{\sqrt{2 + 1.4142}}{2} \approx -0.9239 \approx \cos 157.5°$ ✓; $\sqrt{2} - 1 \approx 0.4142 \approx \tan 22.5°$ ✓
+
+**Example D (half-angle values from a given value).** $\cos\alpha = -\tfrac{7}{25}$ and $\pi < \alpha < \tfrac{3\pi}{2}$. Find $\sin\tfrac{\alpha}{2}$, $\cos\tfrac{\alpha}{2}$ and $\tan\tfrac{\alpha}{2}$.
+- **Quadrant of the half angle:** halve the inequality: $\tfrac{\pi}{2} < \tfrac{\alpha}{2} < \tfrac{3\pi}{4}$, Quadrant II — sine $+$, cosine $-$.
+- **Sine:** $\sin\dfrac{\alpha}{2} = +\sqrt{\dfrac{1 - (-\frac{7}{25})}{2}} = \sqrt{\dfrac{32/25}{2}} = \sqrt{\dfrac{16}{25}} = \dfrac{4}{5}$
+- **Cosine:** $\cos\dfrac{\alpha}{2} = -\sqrt{\dfrac{1 + (-\frac{7}{25})}{2}} = -\sqrt{\dfrac{9}{25}} = -\dfrac{3}{5}$
+- **Tangent:** $\tan\dfrac{\alpha}{2} = \dfrac{4/5}{-3/5} = -\dfrac{4}{3}$.
+- **Check** with the no-sign form: $\alpha$ is in Quadrant III, so $\sin\alpha = -\tfrac{24}{25}$ and $\dfrac{1 - \cos\alpha}{\sin\alpha} = \dfrac{32/25}{-24/25} = -\dfrac{4}{3}$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Pulling the $\tfrac{1}{2}$ out.** $\sin\tfrac{\alpha}{2} \ne \tfrac{1}{2}\sin\alpha$ (Blitzer); use the formula.
+- **Taking the sign from $\alpha$.** In Example D, $\alpha$ is in Quadrant III but $\tfrac{\alpha}{2}$ is in Quadrant II, so $\sin\tfrac{\alpha}{2} > 0$.
+- **Mixing up the formulas.** $\sin^2$ goes with $1 - \cos 2\theta$ and $\cos^2$ with $1 + \cos 2\theta$. Test at $\theta = 0$: $\sin^2 0 = 0 = \tfrac{1 - 1}{2}$ ✓
+- **Forgetting to double the angle.** $\cos^2 3x = \tfrac{1 + \cos 6x}{2}$, not $\tfrac{1 + \cos 3x}{2}$.
+- **Squaring the denominator but not the numerator.** $\left(\tfrac{1 + \cos 2x}{2}\right)^2 = \tfrac{1 + 2\cos 2x + \cos^2 2x}{4}$.
+[/box]
+
+Section 4. **Practice**
+
+Give exact values in simplest radical form.
+(a) Rewrite $10\sin^2 x$ with no powers, and give the midline, amplitude and period of its graph.
+(b) Write $\cos^4 \dfrac{x}{2}$ with no powers of trigonometric functions greater than $1$.
+(c) Use a half-angle formula to find the exact value of $\sin 165°$.
+(d) Use a half-angle formula for tangent to find the exact value of $\tan 105°$.
+(e) $\sin\alpha = -\tfrac{3}{5}$ and $\tfrac{3\pi}{2} < \alpha < 2\pi$. Find $\sin\tfrac{\alpha}{2}$, $\cos\tfrac{\alpha}{2}$ and $\tan\tfrac{\alpha}{2}$.
+(f) Verify the identity $\tan\dfrac{x}{2} = \csc x - \cot x$.
+(g) $\cos\theta = -\tfrac{1}{3}$. Find $\sin\tfrac{\theta}{2}$ when (i) $\pi < \theta < \tfrac{3\pi}{2}$ and when (ii) $3\pi < \theta < \tfrac{7\pi}{2}$. Explain why the answers differ.
+(h) The power used by a heater on an alternating current is $P = 120\sin^2(120\pi t)$ watts at time $t$ seconds. Rewrite $P$ with a power-reducing formula, then give its maximum, minimum, average (midline) value and period.
+
+Answer Key
+
+4. (a) $10 \cdot \dfrac{1 - \cos 2x}{2} = 5 - 5\cos 2x$. **Answer:** $10\sin^2 x = 5 - 5\cos 2x$; midline $y = 5$, amplitude $5$, period $\pi$.
+  (b) $\cos^2\tfrac{x}{2} = \tfrac{1 + \cos x}{2}$, so
+  $$\cos^4\frac{x}{2} = \frac{1 + 2\cos x + \cos^2 x}{4} = \frac{1}{4} + \frac{1}{2}\cos x + \frac{1}{4} \cdot \frac{1 + \cos 2x}{2}$$
+  **Answer:** $\dfrac{3}{8} + \dfrac{1}{2}\cos x + \dfrac{1}{8}\cos 2x$
+  (c) $165° = \tfrac{330°}{2}$, Quadrant II, so sine is positive; $\cos 330° = \tfrac{\sqrt{3}}{2}$. $\sin 165° = \sqrt{\dfrac{1 - \frac{\sqrt{3}}{2}}{2}} = \sqrt{\dfrac{2 - \sqrt{3}}{4}}$. **Answer:** $\dfrac{\sqrt{2 - \sqrt{3}}}{2} \approx 0.2588$
+  (d) $105° = \tfrac{210°}{2}$, with $\cos 210° = -\tfrac{\sqrt{3}}{2}$ and $\sin 210° = -\tfrac{1}{2}$. $\tan 105° = \dfrac{1 - \cos 210°}{\sin 210°} = \dfrac{1 + \frac{\sqrt{3}}{2}}{-\frac{1}{2}}$. **Answer:** $-2 - \sqrt{3} \approx -3.7321$
+  (e) $\cos\alpha = \tfrac{4}{5}$ (Quadrant IV). $\tfrac{3\pi}{4} < \tfrac{\alpha}{2} < \pi$: Quadrant II. $\sin\tfrac{\alpha}{2} = \sqrt{\tfrac{1 - 4/5}{2}} = \sqrt{\tfrac{1}{10}} = \tfrac{\sqrt{10}}{10}$; $\cos\tfrac{\alpha}{2} = -\sqrt{\tfrac{1 + 4/5}{2}} = -\sqrt{\tfrac{9}{10}} = -\tfrac{3\sqrt{10}}{10}$; $\tan\tfrac{\alpha}{2} = \tfrac{1 - 4/5}{-3/5} = -\tfrac{1}{3}$. **Answer:** $\dfrac{\sqrt{10}}{10}$, $-\dfrac{3\sqrt{10}}{10}$, $-\dfrac{1}{3}$.
+  (f) RHS $= \dfrac{1}{\sin x} - \dfrac{\cos x}{\sin x} = \dfrac{1 - \cos x}{\sin x} = \tan\dfrac{x}{2}$ (the no-sign half-angle form) $=$ LHS ✓
+  (g) $\sqrt{\tfrac{1 - (-1/3)}{2}} = \sqrt{\tfrac{2}{3}} = \tfrac{\sqrt{6}}{3}$ in size. (i) $\tfrac{\pi}{2} < \tfrac{\theta}{2} < \tfrac{3\pi}{4}$: Quadrant II, $\sin\tfrac{\theta}{2} = \dfrac{\sqrt{6}}{3}$. (ii) $\tfrac{3\pi}{2} < \tfrac{\theta}{2} < \tfrac{7\pi}{4}$: Quadrant IV, $\sin\tfrac{\theta}{2} = -\dfrac{\sqrt{6}}{3}$. Both $\theta$'s have the same cosine (they are coterminal), but their halves differ by $\pi$ and land in different quadrants.
+  (h) $P = 120 \cdot \dfrac{1 - \cos(240\pi t)}{2} = 60 - 60\cos(240\pi t)$. **Answer:** maximum $120$ W, minimum $0$ W, average $60$ W, period $\dfrac{2\pi}{240\pi} = \dfrac{1}{120}$ s.

@@ -1,0 +1,95 @@
+CA.1.9 — Removing Discontinuities
+Calculus AB · Unit 1: Limits and Continuity · Demana-Calc §2.3 · Stewart-ET §2.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.1.9, map: calculus-ab, unit: 1, title: Removing Discontinuities, sources: Demana-Calc §2.3 (pp. 80–81 Exploration 1; Exercises p. 85); Stewart-ET §2.5 (pp. 116–117), standards: CED 1.13, prereqs: CA.1.8; CA.1.4, next: CA.1.10, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **removable discontinuity** at $c$ is a hole: $\lim\limits_{x \to c} f(x) = L$ exists, but $f(c)$ is undefined or $f(c) \ne L$.
+The **continuous extension** of $f$ to $x = c$ (Demana's term) is the new function $g$ that agrees with $f$ for $x \ne c$ and has $g(c) = L$; it is continuous at $c$. Stewart describes the same move as *redefining* $f$ at the single number $c$.
+A **parameter** is a letter such as $a$ or $k$ that stands for a fixed but unknown constant in a formula.
+[/box]
+
+[box: Key idea]
+A discontinuity is removable exactly when the limit exists — the graph is heading for a single point, and only that point is missing or misplaced. Fill the hole with the limit:
+(1) Find $L = \lim\limits_{x \to c} f(x)$ (factor and cancel, rationalize, or a special trig limit — CA.1.4–CA.1.5).
+(2) Define the continuous extension:
+$$g(x) = \begin{cases} f(x), & x \ne c \\ L, & x = c \end{cases}$$
+A **jump** discontinuity (both one-sided limits exist but differ) or an **infinite** discontinuity (the values grow without bound near $c$, at a vertical asymptote) cannot be removed: there is no limit to fill in.
+The same idea **builds** continuous piecewise functions. At a break point $c$, continuity needs
+$$\lim_{x \to c^-} f(x) = \lim_{x \to c^+} f(x) = f(c).$$
+(1) When each piece is a polynomial (or another function continuous on its domain), each one-sided limit is that piece's formula evaluated at $c$.
+(2) Set the two values equal and solve for the parameter. With two parameters and two break points, write one equation per break point and solve the system.
+(3) Check by substituting the parameter back: both formulas must give the same number at each break point.
+[/box]
+
+[box gold: Equal at the break point, not equal everywhere]
+To make $f$ continuous at $x = c$, substitute $x = c$ into both pieces and set the *numbers* equal. Do not set the two formulas equal and solve for $x$ — $x$ is already known; the unknown is the parameter.
+[/box]
+
+[box gray: Connections]
+Builds on CA.1.8 Continuity at a Point and over an Interval and CA.1.4 Limits by Algebraic Manipulation.
+Leads to CA.1.12 The Intermediate Value Theorem and CA.2.5 Differentiability and Continuity, where a piecewise function must first be continuous before it can be differentiable.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a continuous extension of a rational function).** Let $f(x) = \dfrac{x^3 - 8}{x^2 - 4}$. Remove every discontinuity that can be removed.
+- **Where to look:** $x^2 - 4 = 0$ at $x = 2$ and $x = -2$.
+- **Factor and cancel:** $\dfrac{(x - 2)(x^2 + 2x + 4)}{(x - 2)(x + 2)} = \dfrac{x^2 + 2x + 4}{x + 2}$ for $x \ne 2$.
+- **At $x = 2$:** $\lim\limits_{x \to 2} f(x) = \dfrac{4 + 4 + 4}{4} = 3$. Removable.
+- **At $x = -2$:** the reduced numerator is $4 \ne 0$ while the denominator $\to 0$: infinite, so it cannot be removed.
+- **Extended function:** $g(x) = \begin{cases} \dfrac{x^3 - 8}{x^2 - 4}, & x \ne 2 \\ 3, & x = 2 \end{cases}$ is continuous at $x = 2$ (still undefined at $x = -2$).
+- **Check:** $f(1.99) \approx 2.9925$ and $f(2.01) \approx 3.0075$ close in on $3$ ✓
+
+**Example B (a trigonometric extension).** Give the continuous extension of $f(x) = \dfrac{1 - \cos 2x}{x^2}$ to $x = 0$.
+- **Identity:** $1 - \cos 2x = 2\sin^2 x$, so $f(x) = 2\left(\dfrac{\sin x}{x}\right)^2$.
+- **Limit:** $\lim\limits_{x \to 0} f(x) = 2 \cdot 1^2 = 2$ (CA.1.5).
+- **A constant inside the sine:** the same limit handles $\sin ax$: $\dfrac{\sin 3x}{x} = 3 \cdot \dfrac{\sin 3x}{3x} \to 3 \cdot 1 = 3$, and in general $\lim\limits_{x \to 0} \dfrac{\sin ax}{x} = a$ for $a \ne 0$.
+- **Extension:** $g(x) = \dfrac{1 - \cos 2x}{x^2}$ for $x \ne 0$, and $g(0) = 2$.
+- **Check:** $f(0.01) = \dfrac{1 - \cos 0.02}{0.0001} \approx 1.99993$ ✓
+
+**Example C (solve for one constant).** Find $a$ so that $f(x) = \begin{cases} ax^2 + 1, & x < 2 \\ 3x - a, & x \ge 2 \end{cases}$ is continuous everywhere.
+- **Only the break point matters:** each piece is a polynomial, so $f$ is continuous except possibly at $x = 2$.
+- **Left value:** $\lim\limits_{x \to 2^-} f(x) = a(2)^2 + 1 = 4a + 1$.
+- **Right value (and $f(2)$):** $\lim\limits_{x \to 2^+} f(x) = 3(2) - a = 6 - a = f(2)$.
+- **Set equal:** $4a + 1 = 6 - a$, so $5a = 5$ and $a = 1$.
+- **Check:** with $a = 1$: $4(1) + 1 = 5$ and $6 - 1 = 5$ ✓
+
+**Example D (two constants, two break points).** Find $a$ and $b$ so that $f(x) = \begin{cases} x + a, & x < 1 \\ bx^2, & 1 \le x \le 2 \\ 2x + 4, & x > 2 \end{cases}$ is continuous everywhere.
+- **At $x = 2$:** $b(2)^2 = 2(2) + 4$, so $4b = 8$ and $b = 2$.
+- **At $x = 1$:** $1 + a = b(1)^2 = 2$, so $a = 1$.
+- **Check:** at $x = 1$ both pieces give $2$; at $x = 2$, $2(4) = 8$ and $2(2) + 4 = 8$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **"Removing" a jump or an infinite discontinuity.** In Example A, no value at $x = -2$ makes $f$ continuous. Only a hole (a limit that exists) can be filled.
+- **Filling the hole with the wrong number.** The new value must be the *limit*, $L$ — not $0$, not the value of a nearby point, and not the undefined original formula.
+- **Solving for $x$ instead of the parameter.** In Example C, setting $ax^2 + 1 = 3x - a$ and solving for $x$ is meaningless. Substitute $x = 2$ first, then solve for $a$.
+- **Skipping the check.** Put the constant back in: both pieces must give the *same* value at every break point. One arithmetic slip leaves a jump.
+[/box]
+
+Section 4. **Practice**
+
+For (a)–(c), find the value $g(c)$ of the continuous extension at the given point. For (d)–(h), answer as asked and check your constants.
+(a) $f(x) = \dfrac{x^2 - 7x + 10}{x - 5}$ at $c = 5$
+(b) $f(x) = \dfrac{\sqrt{x + 9} - 3}{x}$ at $c = 0$
+(c) $f(x) = \dfrac{1 - \cos x}{x \sin x}$ at $c = 0$
+(d) $f(x) = \dfrac{x + 1}{x^2 - 1}$ is discontinuous at $x = 1$ and at $x = -1$. Which of these discontinuities can be removed, and with what value?
+(e) Find $k$ so that $f(x) = \begin{cases} kx + 5, & x \le 2 \\ x^2 - k, & x > 2 \end{cases}$ is continuous at $x = 2$.
+(f) Find $a$ so that $f(x) = \begin{cases} \dfrac{\sin ax}{x}, & x \ne 0 \\ 6, & x = 0 \end{cases}$ is continuous at $x = 0$.
+(g) Find $a$ and $b$ so that $f(x) = \begin{cases} 4x - 1, & x < 1 \\ ax^2 + b, & 1 \le x \le 2 \\ 2x + 11, & x > 2 \end{cases}$ is continuous everywhere.
+(h) A road engineer joins a straight ramp $y = 0.2x$ (for $0 \le x \le 10$) to a curved section $y = c - 0.01(x - 20)^2$ (for $10 < x \le 20$), with $x$ and $y$ in meters. What value of $c$ makes the road's profile continuous at $x = 10$?
+
+Answer Key
+
+4. (a) $\dfrac{(x - 5)(x - 2)}{x - 5} = x - 2$ for $x \ne 5$, so the limit is $5 - 2 = 3$. **Answer:** $g(5) = 3$
+  (b) Conjugate: $\dfrac{(x + 9) - 9}{x(\sqrt{x + 9} + 3)} = \dfrac{1}{\sqrt{x + 9} + 3} \to \dfrac{1}{3 + 3}$. **Answer:** $g(0) = \dfrac{1}{6}$
+  (c) Multiply by $\dfrac{1 + \cos x}{1 + \cos x}$: $\dfrac{\sin^2 x}{x \sin x (1 + \cos x)} = \dfrac{\sin x}{x} \cdot \dfrac{1}{1 + \cos x} \to 1 \cdot \dfrac{1}{2}$. **Answer:** $g(0) = \dfrac{1}{2}$
+  (d) $\dfrac{x + 1}{(x - 1)(x + 1)} = \dfrac{1}{x - 1}$ for $x \ne -1$. At $-1$: limit $\dfrac{1}{-2}$, removable. At $1$: numerator $\to 1$, denominator $\to 0$, infinite. **Answer:** only $x = -1$ can be removed, with value $-\dfrac{1}{2}$.
+  (e) Left (and $f(2)$): $2k + 5$. Right: $4 - k$. $2k + 5 = 4 - k$ gives $3k = -1$. **Answer:** $k = -\dfrac{1}{3}$. Check: $2(-\tfrac{1}{3}) + 5 = \tfrac{13}{3}$ and $4 + \tfrac{1}{3} = \tfrac{13}{3}$ ✓
+  (f) $\dfrac{\sin ax}{x} = a \cdot \dfrac{\sin ax}{ax} \to a$ (for $a \ne 0$). Continuity needs $a = f(0) = 6$. **Answer:** $a = 6$
+  (g) At $x = 1$: $4(1) - 1 = a + b$, so $a + b = 3$. At $x = 2$: $4a + b = 2(2) + 11 = 15$. Subtract: $3a = 12$, $a = 4$, $b = -1$. **Answer:** $a = 4$, $b = -1$. Check: $4 - 1 = 3$ at $x = 1$; $16 - 1 = 15$ at $x = 2$ ✓
+  (h) Left: $0.2(10) = 2$. Right: $c - 0.01(10 - 20)^2 = c - 1$. Set $c - 1 = 2$. **Answer:** $c = 3$ meters (both pieces meet at height $2$ m).

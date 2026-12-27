@@ -10,6 +10,9 @@ Workspace layout::
     maps/default/*.json   maps that ship with the app (refreshed on every update)
     maps/books/*.json     textbook section lists, each section linked to map topics
     maps/custom/*.json    the tutor's own maps (e.g. built from a class syllabus)
+    database/<map id>/    optional lesson database: one Worksheet Studio lesson per topic,
+                          named by its ID (``database/algebra-1/09-…/A1.9.4_….txt``), with
+                          ``book.json`` as the table of contents
 
 A map file::
 
@@ -90,6 +93,7 @@ class Catalog:
     topics: dict[str, Topic] = field(default_factory=dict)
     books: dict[str, dict] = field(default_factory=dict)  # key -> book file (sections with "topics")
     problems: list[str] = field(default_factory=list)      # load-time errors
+    ws: Path | None = None                                 # the workspace it was loaded from
 
     # topic id -> [(book key, section dict)], the topic's preferred books first
     def sections_for(self, tid: str, prefer: list[str] | None = None) -> list[tuple[str, dict]]:
@@ -129,6 +133,7 @@ def _read(p: Path, problems: list[str]) -> dict | None:
 def load(ws: Path) -> Catalog:
     root = maps_dir(ws)
     cat = Catalog()
+    cat.ws = Path(ws)
     files = sorted((root / "default").glob("*.json")) + sorted((root / "custom").glob("*.json"))
     raw_maps = []
     for p in files:
@@ -476,9 +481,10 @@ def progress(cat: Catalog, student: dict, map_id: str | None = None) -> list[dic
         if not m:
             continue
         units = []
+        lessons = lesson_index(cat.ws) if cat.ws is not None else {}
         for u in m.units:
             ts = [{"id": t, "title": cat.topics[t].title if t in cat.topics else t,
-                   "covered": t in covered, "queued": t in queued} for t in u["topics"]]
+                   "covered": t in covered, "queued": t in queued, "lesson": t in lessons} for t in u["topics"]]
             units.append({"title": u["title"], "note": u["note"], "topics": ts,
                           "done": sum(x["covered"] for x in ts), "total": len(ts)})
         total = sum(u["total"] for u in units)
@@ -535,6 +541,60 @@ def entry_for(cat: Catalog, tid: str, book_key: str | None = None) -> str:
     return f"{tid}: {t.title}{cite}"
 
 
+# --------------------------------------------------------------------------- lesson database
+_LESSON_INDEX: dict[tuple[str, int, int], dict[str, Path]] = {}
+_LESSON_RE = re.compile(r"^([A-Z]{1,3}\d?\.\d+\.\d+|SAT\.\d+\.\d+)_")
+
+
+def lesson_index(ws: Path) -> dict[str, Path]:
+    """topic id -> lesson file in ``database/`` (empty when the workspace has no database).
+
+    Cached per workspace until ``database/`` is replaced (an app update installs a new one)."""
+    root = Path(ws) / "database"
+    try:
+        st = root.stat()
+        stamp = (st.st_ino, st.st_mtime_ns)
+    except OSError:
+        stamp = (0, 0)
+    key = (str(Path(ws).resolve()), *stamp)
+    if key not in _LESSON_INDEX:
+        idx: dict[str, Path] = {}
+        if root.is_dir():
+            for f in sorted(root.glob("*/[0-9][0-9]-*/*.txt")):
+                m = _LESSON_RE.match(f.name)
+                if m:
+                    idx.setdefault(m.group(1), f)
+        _LESSON_INDEX[key] = idx
+    return _LESSON_INDEX[key]
+
+
+def lesson_meta(path: Path) -> dict:
+    """The ``[meta …]`` line of a lesson as a dict (commas split keys; quoted values may hold commas)."""
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines()[:8]:
+        m = re.match(r"^\s*\[\s*meta\b\s*[:=]?\s*(.*)\]\s*$", line, re.I)
+        if not m:
+            continue
+        out, buf, quote = {}, "", False
+        for ch in m.group(1) + ",":
+            if ch == '"':
+                quote = not quote
+            elif ch == "," and not quote:
+                if ":" in buf:
+                    k, v = buf.split(":", 1)
+                    out[k.strip().lower().replace(" ", "_")] = v.strip()
+                buf = ""
+            else:
+                buf += ch
+        return out
+    return {}
+
+
+def lesson_for(ws: Path, tid: str) -> str | None:
+    """Workspace-relative path of a topic's lesson, or None."""
+    f = lesson_index(ws).get(tid)
+    return str(f.relative_to(ws)) if f else None
+
+
 def topic_info(cat: Catalog, tid: str) -> dict:
     t = cat.topics[tid]
     d = t.public()
@@ -542,6 +602,8 @@ def topic_info(cat: Catalog, tid: str) -> dict:
     d["leadsTo"] = cat.leads_to(tid)
     d["sections"] = [{"book": k, "cite": s["cite"], "title": s.get("title", ""), "pdfPage": s.get("pdfPage")}
                      for k, s in cat.sections_for(tid)]
+    if cat.ws is not None:
+        d["lesson"] = lesson_for(cat.ws, tid)
     return d
 
 
@@ -569,6 +631,7 @@ def map_view(cat: Catalog, map_id: str) -> dict:
             d = t.public()
             d["sections"] = [{"book": k, "cite": s["cite"], "title": s.get("title", ""), "pdfPage": s.get("pdfPage")}
                              for k, s in cat.sections_for(tid)]
+            d["lesson"] = lesson_for(cat.ws, tid) if cat.ws is not None else None
             ts.append(d)
         units.append({"title": u["title"], "note": u["note"], "topics": ts})
     return {"id": m.id, "name": m.name, "kind": m.kind, "description": m.description, "subjects": m.subjects,
@@ -625,6 +688,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("name"); p.add_argument("ids", nargs="*")
     p.add_argument("--keep", action="store_true", help="keep the maps they follow now (incl. ones from their subject) after these")
     p.add_argument("--subject", help="which subject's maps (required for a student with several subjects)")
+    p = sub.add_parser("lesson", help="a topic's lesson in database/ (path, title, sources)"); p.add_argument("ids", nargs="+")
+    p = sub.add_parser("book", help="a student's maps as a textbook: every lesson, ✓ covered or · not yet")
+    p.add_argument("name"); p.add_argument("--subject", help="only this subject's maps")
+    p.add_argument("--todo", action="store_true", help="only topics not covered yet")
     sub.add_parser("lint", help="check every map and book link")
     a = ap.parse_args(argv)
     ws = Path(a.ws).expanduser() if a.ws else _find_ws(Path.cwd())
@@ -656,6 +723,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  leads to: {', '.join(d['leadsTo']) or '—'}")
             for s in d["sections"]:
                 print(f"  book: {s['cite']}: {s['title']} (PDF p. {s['pdfPage']})")
+            les = lesson_for(ws, tid)
+            if les:
+                print(f"  lesson: {les}")
             print()
     elif a.cmd == "resolve":
         for text in a.text:
@@ -742,6 +812,54 @@ def main(argv: list[str] | None = None) -> int:
             target.pop("maps", None)
         _save_roster(ws, data)
         print(f"{label}: maps = {', '.join(maps_for_subject(cat, target)) or 'none'}")
+    elif a.cmd == "lesson":
+        idx = lesson_index(ws)
+        if not idx:
+            raise SystemExit("no lesson database in this workspace (expected database/<map>/<unit>/<ID>_*.txt)")
+        for tid in a.ids:
+            ids = [tid] if tid in cat.topics else resolve(cat, tid)
+            if not ids:
+                print(f"{tid}: no such topic"); continue
+            for i in ids:
+                f = idx.get(i)
+                if not f:
+                    print(f"{i}: {cat.topics[i].title} — no lesson in database/ yet"); continue
+                m = lesson_meta(f)
+                print(f"{i}: {cat.topics[i].title}")
+                print(f"  lesson: {f.relative_to(ws)}")
+                if m.get("sources"):
+                    print(f"  sources: {m['sources']}")
+                if m.get("standards") and m["standards"] != "—":
+                    print(f"  standards: {m['standards']}")
+    elif a.cmd == "book":
+        s = _student(_roster(ws), a.name)
+        idx = lesson_index(ws)
+        covered = set(s.get("covered", []) or [])
+        if a.subject:
+            try:
+                mids = maps_for_subject(cat, find_subject(cat, s, a.subject))
+            except KeyError as e:
+                raise SystemExit(str(e.args[0])) from None
+        else:
+            mids = maps_for_student(cat, s)
+        if not mids:
+            raise SystemExit(f"{s['name']}: no map — set `maps` in roster.json or use a subject a map lists")
+        for mid in mids:
+            m = cat.maps[mid]
+            ids = m.topic_ids()
+            done = sum(1 for t in ids if t in covered)
+            print(f"# {m.name} ({mid}): {done}/{len(ids)} lessons covered")
+            for i, u in enumerate(m.units, 1):
+                rows = [t for t in u["topics"] if not (a.todo and t in covered)]
+                if not rows:
+                    continue
+                print(f"\n## {i}. {u['title']}")
+                for tid in rows:
+                    f = idx.get(tid)
+                    mark = "✓" if tid in covered else "·"
+                    print(f"  {mark} {tid:<10} {cat.topics[tid].title:<52} {f.relative_to(ws) if f else '(no lesson)'}")
+            print()
+        print("(✓ covered, · not yet — the same topic IDs as `covered` in roster.json)")
     elif a.cmd == "lint":
         errors, warnings = lint(cat)
         for w in warnings:

@@ -1,0 +1,131 @@
+GE.7.4 — Isometries and Congruence
+Geometry · Unit 7: Transformations and Symmetry · Jacobs-Geo Ch. 8 L. 3 · Kiselev-II §147–149
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.7.4, map: geometry, unit: 7, title: Isometries and Congruence, sources: Jacobs-Geo Ch. 8 L. 3 (pp. 312–318); Jacobs-Geo Ch. 8 L. 2 (pp. 305–311); Jacobs-Geo Ch. 8 Summary (p. 325); Kiselev-II Ch. 4 Sec. 5 §147–149 (pp. 154–157), standards: TEKS G.3B; G.3C; G.6C, prereqs: GE.7.3, next: GE.7.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **composite** of two or more successive transformations is the single transformation that has the same effect (Kiselev: their *composition*). "Reflect in $l_1$, then in $l_2$" means: apply the first, then apply the second to the image.
+An **isometry** is a transformation that preserves distance and angle measure. Compositions and inverses of isometries are isometries too (Kiselev §147).
+A **glide reflection** is the composite of a translation and a reflection in a line parallel to the direction of the translation — the pattern of left and right footprints.
+Two figures are **mirror images** of each other when an odd number of reflections carries one onto the other; their **orientation** (clockwise or counterclockwise order of corresponding vertices) is reversed.
+[/box]
+
+[box: Key idea]
+Every isometry of the plane is built from reflections:
+(1) **Two reflections through parallel lines** make a **translation** (Jacobs's definition of a translation). Its magnitude is **twice the distance between the lines**, in the direction from the first line to the second.
+(2) **Two reflections through intersecting lines** make a **rotation** about their intersection point, through **twice the angle between the lines** (Jacobs's definition of a rotation; GE.7.3).
+(3) A translation followed by a reflection in a line parallel to the translation makes a **glide reflection** — three reflections in all.
+Jacobs's chapter summary: *every isometry of the plane can be identified as a single reflection (a mirror image), as two reflections (a translation or rotation), or as three reflections (a glide reflection).* An isometry that changes a figure into its mirror image is a reflection or a glide reflection; one that does not is a translation or a rotation.
+
+Because isometries keep every length and angle, they are exactly what "same size and shape" means:
+
+**Definition.** Two figures are congruent if there is an isometry such that one figure is the image of the other.
+
+To show two figures are congruent with transformations:
+(1) Match corresponding vertices; compare orientations to know whether you need an odd (reflection, glide) or even (translation, rotation) number of reflections.
+(2) Turn the figure (a rotation) until each side points the same way as its partner, then slide it (a translation) so one vertex lands on its partner. If the orientations differ, a reflection is needed as well.
+(3) **Check** every vertex of the final image. Order matters: "translate, then reflect" and "reflect, then translate" usually give different images.
+[/box]
+
+[figure]
+size: 3.2in
+title: Two reflections through parallel lines make a translation
+point L1 (2, -0.6) [hidden]
+point M1 (2, 3) [hidden]
+point L2 (4.5, -0.6) [hidden]
+point M2 (4.5, 3) [hidden]
+line L1 M1
+line L2 M2
+text (2.25, 3.1) $l_1$
+text (4.75, 3.1) $l_2$
+triangle A(0,1) B(1.2,1) C(0,2.4)
+triangle A'(4,1) B'(2.8,1) C'(4,2.4) [gray, dashed]
+triangle A''(5,1) B''(6.2,1) C''(5,2.4) [red]
+vector (0, 0.2) to (5, 0.2) [blue]
+text (1.0, 0.45) $2d$
+point D1 (2, -0.4) [hidden]
+point D2 (4.5, -0.4) [hidden]
+segment D1 D2 [label: $d$]
+[/figure]
+
+[box gold: Count the reflections]
+Same orientation → translation or rotation (two reflections). Reversed orientation → reflection or glide reflection (one or three). Check orientation first; it tells you which kind of isometry to look for.
+[/box]
+
+[box gray: Connections]
+Builds on GE.7.3 Rotations, GE.7.2 Reflections and GE.7.1 Transformations and Translations, and on GE.3.1 congruent polygons (Jacobs's congruence definition for triangles agrees with this one).
+Leads to GE.7.5 Symmetry (a figure carried onto itself by an isometry) and GE.9.5 Dilations (a transformation that is not an isometry).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (two reflections through parallel lines).** Reflect $A(-1, 2)$ in the line $x = 1$, then reflect the image in $x = 4$. Find the composite rule.
+- **First reflection** (GE.7.2, $(x, y) \to (2h - x, \; y)$ with $h = 1$): $A'(3, 2)$; in general $(x, y) \to (2 - x, \; y)$.
+- **Second reflection** ($h = 4$): $A''(8 - 3, \; 2) = (5, 2)$; in general $(2 - x, \; y) \to (8 - (2 - x), \; y) = (x + 6, \; y)$.
+- **Answer:** the translation $(x, y) \to (x + 6, \; y)$, 6 units right.
+- **Check:** the mirrors are 3 apart, and $2 \cdot 3 = 6$, in the direction from $x = 1$ toward $x = 4$ ✓; $AA'' = 5 - (-1) = 6$ ✓
+
+**Example B (a glide reflection).** Translate $\triangle PQR$ with $P(-4, 1)$, $Q(-2, 1)$, $R(-4, 3)$ by $\langle 5, 0 \rangle$, then reflect the image in the $x$-axis. Find the composite rule and show it is not a single reflection.
+- **Rule:** $(x, y) \to (x + 5, \; y) \to (x + 5, \; -y)$. The translation is horizontal and the mirror is horizontal, so this is a glide reflection.
+- **Images:** $P'(1, -1)$, $Q'(3, -1)$, $R'(1, -3)$.
+
+[graph]
+size: 2.6in
+x: -5 to 4
+y: -4 to 4
+polygon P(-4, 1) Q(-2, 1) R(-4, 3)
+polygon P'(1, -1) Q'(3, -1) R'(1, -3)
+segment (-4, 1) to (1, -1) [gray, dashed]
+segment (-4, 3) to (1, -3) [gray, dashed]
+[/graph]
+
+- **Orientation:** $P \to Q \to R$ is counterclockwise and $P' \to Q' \to R'$ is clockwise — a mirror image, so not a translation or rotation.
+- **Not one reflection:** a single mirror would be the perpendicular bisector of both $\overline{PP'}$ and $\overline{RR'}$. Both pass through $(-1.5, 0)$, but $\overline{PP'}$ has slope $-\frac{2}{5}$ and $\overline{RR'}$ has slope $-\frac{6}{5}$, so their perpendicular bisectors have slopes $\frac{5}{2}$ and $\frac{5}{6}$ — two different lines. No single mirror works.
+- **Check:** $PQ = 2 = P'Q'$ and $PR = 2 = P'R'$ — distances kept ✓
+
+**Example C (congruence by a sequence of isometries).** Show that $\triangle ABC$ with $A(1, 1)$, $B(4, 1)$, $C(1, 3)$ is congruent to $\triangle DEF$ with $D(1, -4)$, $E(1, -1)$, $F(-1, -4)$.
+- **Orientation:** both $A \to B \to C$ and $D \to E \to F$ are counterclockwise, so look for a rotation and a translation.
+- **Turn:** $\overline{AB}$ is horizontal (pointing right) and $\overline{DE}$ is vertical (pointing up), so rotate $90°$ counterclockwise about $O$: $(x, y) \to (-y, x)$ gives $(-1, 1)$, $(-1, 4)$, $(-3, 1)$.
+- **Slide:** move $(-1, 1)$ onto $D(1, -4)$ with $\langle 2, -5 \rangle$: the images are $(1, -4)$, $(1, -1)$, $(-1, -4)$ — exactly $D$, $E$, $F$.
+- **Answer:** the composite "rotate $90°$ about $O$, then translate by $\langle 2, -5 \rangle$" is an isometry mapping $\triangle ABC$ onto $\triangle DEF$, so the triangles are congruent.
+- **Check:** $AB = DE = 3$, $AC = DF = 2$, $BC = EF = \sqrt{13}$ ✓
+
+**Example D (order matters).** For $P(2, 1)$, compare "reflect in the $x$-axis, then translate by $\langle 0, 3 \rangle$" with "translate by $\langle 0, 3 \rangle$, then reflect in the $x$-axis."
+- **Reflect first:** $(2, 1) \to (2, -1) \to (2, 2)$.
+- **Translate first:** $(2, 1) \to (2, 4) \to (2, -4)$.
+- **Conclusion:** different images — composition is not commutative. (The translation here is perpendicular to the mirror, so neither composite is a glide reflection; each is a reflection in a horizontal line, $y = 1.5$ and $y = -1.5$.)
+- **Check:** $(2, 1)$ and $(2, 2)$ have midpoint $(2, 1.5)$; $(2, 1)$ and $(2, -4)$ have midpoint $(2, -1.5)$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the distance between the mirrors as the slide.** Two reflections in parallel lines $d$ apart translate by $2d$, not $d$.
+- **Ignoring order.** "First $F$, then $G$" is usually different from "first $G$, then $F$" (Example D). Apply the transformations in the order given.
+- **Calling any slide-and-flip a glide reflection.** The reflection's line must be **parallel** to the direction of the translation.
+- **Skipping the orientation test.** If the image is a mirror image, no sequence of translations and rotations alone can produce it.
+- **Checking one vertex only.** A sequence that moves $A$ to $D$ may still send $B$ and $C$ to the wrong places; check them all.
+[/box]
+
+Section 4. **Practice**
+
+(a) Reflect $P(3, 2)$ in the line $x = 1$, then reflect the image in $x = 5$. Give the final image and the single translation that does the same.
+(b) Do part (a) in the other order: first $x = 5$, then $x = 1$. What changes?
+(c) Write the composite rule for "reflect in the $x$-axis, then reflect in the line $y = -3$" and describe it in words.
+(d) A glide reflection translates by $\langle 0, 4 \rangle$ and then reflects in the $y$-axis. Write its rule and find the image of $\triangle ABC$ with $A(1, 1)$, $B(3, 1)$, $C(3, 2)$.
+(e) Name the isometry each rule describes (translation, rotation, reflection or glide reflection): (i) $(x, y) \to (x - 2, \; y + 7)$ (ii) $(x, y) \to (-y, \; x)$ (iii) $(x, y) \to (x + 3, \; -y)$ (iv) $(x, y) \to (y, \; x)$
+(f) Find a sequence of isometries that maps $\triangle JKL$ with $J(0, 0)$, $K(2, 0)$, $L(0, 3)$ onto $\triangle J'K'L'$ with $J'(5, 1)$, $K'(5, 3)$, $L'(2, 1)$.
+(g) Two congruent figures are mirror images of each other. Which kinds of isometry could carry one onto the other? Which could not? Explain.
+(h) Which of these are kept by **every** isometry: distance, angle measure, area, orientation, the slope of a segment? Give a reason or an example for each.
+
+Answer Key
+
+4. (a) $x = 1$: $(2 - 3, \; 2) = (-1, 2)$. Then $x = 5$: $(10 - (-1), \; 2) = (11, 2)$. **Answer:** $(11, 2)$; the translation $(x, y) \to (x + 8, \; y)$ — twice the distance 4 between the lines, toward $x = 5$.
+  (b) $x = 5$: $(7, 2)$; then $x = 1$: $(2 - 7, \; 2) = (-5, 2)$. The translation is now $(x, y) \to (x - 8, \; y)$: the same distance, the opposite direction.
+  (c) $(x, y) \to (x, -y) \to (x, \; 2(-3) - (-y)) = (x, \; y - 6)$. **Answer:** a translation 6 units down (the lines are 3 apart; $2 \cdot 3 = 6$, from $y = 0$ toward $y = -3$).
+  (d) $(x, y) \to (x, \; y + 4) \to (-x, \; y + 4)$. Images: $A'(-1, 5)$, $B'(-3, 5)$, $C'(-3, 6)$. (The translation is vertical and the $y$-axis is vertical, as a glide reflection requires.)
+  (e) (i) translation by $\langle -2, 7 \rangle$; (ii) rotation of $90°$ counterclockwise about $O$; (iii) glide reflection (slide 3 right along the $x$-axis and reflect in it); (iv) reflection in the line $y = x$.
+  (f) One answer: rotate $90°$ counterclockwise about $O$, $(x, y) \to (-y, x)$: $J_1(0, 0)$, $K_1(0, 2)$, $L_1(-3, 0)$. Then translate by $\langle 5, 1 \rangle$: $(5, 1)$, $(5, 3)$, $(2, 1)$ ✓ Check: $JK = J'K' = 2$, $JL = J'L' = 3$, $KL = K'L' = \sqrt{13}$.
+  (g) Mirror images need an odd number of reflections: a **reflection** or a **glide reflection** could do it. A **translation** or a **rotation** (two reflections) keeps orientation, so neither could.
+  (h) **Distance** and **angle measure** — kept by definition. **Area** — kept, because the image is congruent. **Orientation** — not kept by reflections and glide reflections. **Slope** — not kept by rotations: $(0, 0)$–$(1, 0)$ has slope $0$, and its $90°$ image $(0, 0)$–$(0, 1)$ is vertical.

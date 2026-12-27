@@ -1,0 +1,61 @@
+# Verification for PC.12.2 — every example and answer recomputed from the statements.
+import sympy as sp
+from math import degrees, acos, isclose
+M = sp.Matrix
+def vec(P, Q): return M(Q) - M(P)
+def norm(v): return sp.sqrt(v.dot(v))
+def ang(u, v): return degrees(acos(float(u.dot(v) / (norm(u) * norm(v)))))
+def parallel(u, v): return u.cross(v) == M([0, 0, 0])   # independent test (cross product)
+out = []
+# A
+v = vec((2, -1, 1), (4, 2, 7))
+out.append(("A comp", v == M([2, 3, 6])))
+out.append(("A norm", norm(v) == 7))
+uv = v / norm(v)
+out.append(("A unit", uv == M([sp.Rational(2, 7), sp.Rational(3, 7), sp.Rational(6, 7)]) and uv.dot(uv) == 1))
+# B
+u, w = M([1, 2, 2]), M([2, -1, 2])
+out.append(("B comb", 2*u - 3*w == M([-4, 7, -2])))
+out.append(("B dot", u.dot(w) == 4 and norm(u) == 3 and norm(w) == 3))
+out.append(("B angle", round(ang(u, w), 1) == 63.6))
+out.append(("B LoC", (u - w).dot(u - w) == 10 and 18 - 18 * sp.Rational(4, 9) == 10))
+# C
+a1, b1 = M([4, -6, 2]), M([-6, 9, -3])
+out.append(("C i", parallel(a1, b1) and b1 == sp.Rational(-3, 2) * a1 and a1.dot(b1) == -84 and norm(a1) * norm(b1) == 84))
+out.append(("C ii", M([2, 1, -3]).dot(M([1, 4, 2])) == 0))
+a3, b3 = M([3, 0, 1]), M([1, 2, 3])
+out.append(("C iii", a3.dot(b3) == 6 and not parallel(a3, b3)))
+# D
+PQ, PR, QR = vec((1, 2, -1), (3, 5, 1)), vec((1, 2, -1), (7, 11, 5)), vec((3, 5, 1), (7, 11, 5))
+out.append(("D", PR == 3 * PQ and parallel(PQ, PR) and norm(PQ) + norm(QR) == norm(PR) and norm(PQ) == sp.sqrt(17)))
+# gold box example
+out.append(("gold", not parallel(M([2, 4, 6]), M([1, 2, 5]))))
+# (a)
+ab = vec((4, -1, 2), (1, 3, 2))
+out.append(("a", ab == M([-3, 4, 0]) and norm(ab) == 5 and ab / 5 == M([sp.Rational(-3, 5), sp.Rational(4, 5), 0])))
+# (b)
+u, w = M([2, 0, -1]), M([-1, 3, 4])
+out.append(("b", 3*u + 2*w == M([4, 6, 5]) and norm(u - w) == sp.sqrt(43) and round(float(sp.sqrt(43)), 2) == 6.56))
+# (c)
+v = M([6, -2, 3])  # (c) changed: Example B already found ||<2, -1, 2>|| = 3
+c = 14 * v / norm(v)
+out.append(("c", norm(v) == 7 and c == M([12, -4, 6]) and norm(c) == 14))
+# (d)
+u, w = M([3, 0, 4]), M([2, 2, 1])
+out.append(("d", u.dot(w) == 10 and round(ang(u, w), 1) == 48.2))
+# (e)
+out.append(("e i", parallel(M([1, -2, 3]), M([-3, 6, -9])) and M([-3, 6, -9]) == -3 * M([1, -2, 3])))
+out.append(("e ii", M([4, 1, -2]).dot(M([1, 2, 3])) == 0))
+out.append(("e iii", M([2, 3, 1]).dot(M([1, -1, 2])) == 1 and not parallel(M([2, 3, 1]), M([1, -1, 2]))))
+# (f)
+cc = sp.symbols('c')
+out.append(("f", sp.solve(M([cc, 2, -1]).dot(M([3, cc, 4])), cc) == [sp.Rational(4, 5)]))
+# (g)
+AB, AC = vec((2, -1, 0), (5, 1, 4)), vec((2, -1, 0), (8, 3, 9))
+out.append(("g", AB == M([3, 2, 4]) and AC == M([6, 4, 9]) and not parallel(AB, AC)))
+# (h)
+s = M([6, 4, 3])
+out.append(("h len", norm(s) == sp.sqrt(61) and round(float(norm(s)), 2) == 7.81))
+out.append(("h i", round(ang(s, M([1, 0, 0])), 1) == 39.8 and round(6 / float(norm(s)), 4) == 0.7682))
+out.append(("h ii", round(ang(s, M([0, 0, 1])), 1) == 67.4 and round(3 / float(norm(s)), 4) == 0.3841))
+for n, ok in out: print(n, ok)

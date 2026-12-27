@@ -1,0 +1,107 @@
+P1.3.7 — Power
+AP Physics 1 · Unit 4: Work, Energy, and Power · no uploaded textbook (AP CED 3.5)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.3.7, map: physics-1, unit: 4, title: Power, sources: none uploaded; CED 3.5, standards: AP Physics 1 CED 3.5 Power, prereqs: P1.3.2, next: P1.4.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+- **Power** $P$ is the rate at which energy is transferred: how much work is done, or how much energy changes form, per second.
+- **Average power** is the energy transferred divided by the time it took. **Instantaneous power** is the power at one moment.
+- The SI unit of power is the **watt** (W): $1\ \text{W} = 1\ \text{J/s}$. A **kilowatt** is $1\ \text{kW} = 1000$ W; one **horsepower** is about $746$ W.
+- A **kilowatt-hour** (kWh) is a unit of **energy**, not power: the energy transferred in one hour at $1$ kW, $1\ \text{kWh} = 3.6 \times 10^6$ J.
+- The **efficiency** $\eta$ of a device is the fraction of the energy put in that comes out as useful energy (or useful work). It is a number from $0$ to $1$, often written as a percent.
+[/box]
+
+[box: Key idea]
+Two students of the same mass climb the same stairs. They do the same work against gravity, but the one who runs does it in less time. Power measures how fast energy moves:
+$$P_{\text{avg}} = \frac{W}{\Delta t} = \frac{\Delta E}{\Delta t}$$
+When a force keeps pushing on an object that is moving, each second it does work $F_\parallel \times (\text{distance per second})$, so the instantaneous power is
+$$P = F_\parallel v = Fv\cos\theta$$
+where $\theta$ is the angle between the force and the velocity. For a machine:
+$$\eta = \frac{\text{useful energy out}}{\text{energy in}} = \frac{P_{\text{out}}}{P_{\text{in}}}$$
+The energy that is not useful output is usually turned into thermal energy.
+To solve a power problem:
+(1) Decide which energy transfer you mean (work by one force, a change in $K$ or $U$, electrical energy in).
+(2) Use $P = \Delta E/\Delta t$ when you know an energy and a time, or $P = Fv\cos\theta$ when you know a force and a speed.
+(3) Check the units: J/s $=$ W, and $\text{N}\cdot\text{m/s} = \text{W}$.
+[/box]
+
+[box gold: Power is a rate, not an amount]
+The same energy delivered in half the time is twice the power. Watts measure how fast; joules (and kilowatt-hours) measure how much.
+[/box]
+
+[box gray: Connections]
+Builds on P1.3.2 Work, with energy changes from P1.3.4 Potential Energy and P1.3.6 Energy with Friction and External Work. \\
+Leads to P1.4.1 Linear Momentum (next on the map) and P1.6.2 Torque and Work (power delivered by a torque).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (power from work and time).** A $70$ kg student runs up a flight of stairs that rises $4.5$ m in $6.0$ s. What average power does she develop against gravity? Compare with walking up in $15$ s.
+- **Work against gravity:** $W = mgh = (70)(9.8)(4.5) = 3087$ J
+- **Power:** $P = \dfrac{W}{\Delta t} = \dfrac{3087\ \text{J}}{6.0\ \text{s}} = 515$ W (about $0.69$ hp).
+- **Walking:** the same $3087$ J in $15$ s is $206$ W.
+- **Check:** $515/206 = 2.5 = 15/6.0$: the same work in $\tfrac{1}{2.5}$ of the time takes $2.5$ times the power ✓
+
+**Example B (power from force and speed).** A car cruises at a constant $25$ m/s on a level highway. Air drag and rolling friction together push back on it with $600$ N. What power must the engine deliver to the wheels?
+
+[diagram]
+fbd: on
+size: small
+ground
+block A on ground at x = 0
+force on A right length 1.0 label $F_{\text{drive}}$
+force on A left length 1.0 label $F_{\text{resist}} = 600$ N
+force on A up length 1.6 label $F_N$
+force on A down length 1.6 label $F_g$
+[/diagram]
+
+- **Forces:** the velocity is constant, so the net force is zero (Newton's first law): the forward force from the road equals $600$ N. (Vertical arrows are not to scale.)
+- **Power:** the forward force points along the velocity, $\theta = 0^\circ$:
+  $$P = Fv = (600\ \text{N})(25\ \text{m/s}) = 15{,}000\ \text{W} = 15\ \text{kW}$$
+- **Check:** in $1.0$ s the car moves $25$ m and the force does $(600)(25) = 15{,}000$ J of work: $15{,}000$ J per second ✓
+
+**Example C (efficiency).** An electric motor draws $1500$ W of electrical power and lifts a $120$ kg load at a constant $0.90$ m/s. Find the motor's efficiency and the rate at which it produces thermal energy.
+- **Useful output:** the motor's upward force equals $mg$ (constant speed), so $P_{\text{out}} = mgv = (120)(9.8)(0.90) = 1058$ W.
+- **Efficiency:** $\eta = \dfrac{1058}{1500} = 0.706 = 70.6\%$
+- **Thermal energy:** $1500 - 1058 = 442$ W becomes thermal energy in the motor.
+- **Check:** lifting the load $12$ m takes $12/0.90 = 13.3$ s and gives $U_g$ a gain of $(120)(9.8)(12) = 14{,}100$ J, while the motor draws $(1500)(13.3) = 20{,}000$ J; $14{,}100/20{,}000 = 70.6\%$ ✓
+
+**Example D (power from a change in kinetic energy).** A $1200$ kg car speeds up from rest to $20$ m/s in $8.0$ s on a level road. Ignoring friction, what average power does the engine supply?
+- **Energy change:** $\Delta K = \tfrac{1}{2}(1200)(20)^2 - 0 = 240{,}000$ J
+- **Average power:** $P_{\text{avg}} = \dfrac{\Delta K}{\Delta t} = \dfrac{240{,}000}{8.0} = 30{,}000$ W $= 30$ kW
+- **Check (force times average speed):** $a = 2.5$ m/s², $F = ma = 3000$ N, and the average speed is $10$ m/s, so $P_{\text{avg}} = (3000)(10) = 30$ kW ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Confusing power and energy.** A $60$ W bulb uses $60$ J every second; a bill in kilowatt-hours charges for energy, not power.
+- **Forgetting $\cos\theta$ in $P = Fv\cos\theta$.** Only the force component along the velocity delivers power; a rope at $30^\circ$ delivers $Fv\cos 30^\circ$.
+- **Minutes or hours in the denominator.** Convert time to seconds before dividing: $3.0$ min $= 180$ s.
+- **An efficiency over $100\%$.** If $\eta > 1$, you divided input by output. Useful output always goes on top.
+- **Thinking more work always means more power.** Power depends on time too: a slow crane can do more work than a sprinter and still develop less power.
+[/box]
+
+Section 4. **Practice**
+
+Use $g = 9.8$ m/s². Give answers to three significant figures.
+(a) A crane lifts a $500$ kg steel beam $20$ m at constant speed in $25$ s. Find the crane's power output.
+(b) A $900$ W microwave oven runs for $5.0$ minutes. How much energy does it use, in joules and in kilowatt-hours?
+(c) A cyclist rides at a constant $8.0$ m/s on level ground against a total resistive force of $25$ N. What power does she supply?
+(d) A rope pulls a sled at a constant $2.0$ m/s with a $120$ N force directed $40^\circ$ above the horizontal. What power does the rope deliver to the sled?
+(e) A $1000$ kg car speeds up from $10$ m/s to $25$ m/s in $6.0$ s on a level road. Ignoring friction, find the average power the engine supplies.
+(f) A pump motor draws $2.0$ kW of electrical power and raises $8.0$ kg of water each second through a height of $15$ m. Find its efficiency.
+(g) Motor A lifts a load to a certain height in time $t$. Motor B lifts a load of twice the mass to the same height in half the time. Find the ratio $P_B/P_A$ of their power outputs.
+(h) Two students climb the same staircase: a $60$ kg student takes $6.0$ s and a $90$ kg student takes $12$ s. Which student did more work against gravity, and which developed more power? Justify your answer.
+
+Answer Key
+
+4. (a) $W = mgh = (500)(9.8)(20) = 98{,}000$ J; $P = 98{,}000/25 = 3920$ W $= 3.92$ kW.
+  (b) $E = P\,\Delta t = (900)(300) = 2.70 \times 10^5$ J. In kWh: $(0.900\ \text{kW})(0.0833\ \text{h}) = 0.0750$ kWh.
+  (c) At constant speed the forward force equals $25$ N: $P = Fv = (25)(8.0) = 200$ W.
+  (d) $P = Fv\cos\theta = (120)(2.0)\cos 40^\circ = 184$ W.
+  (e) $\Delta K = \tfrac{1}{2}(1000)(25^2 - 10^2) = 262{,}500$ J; $P_{\text{avg}} = 262{,}500/6.0 = 4.38 \times 10^4$ W ($43.8$ kW).
+  (f) Useful power: $P_{\text{out}} = \dfrac{mgh}{\Delta t} = (8.0)(9.8)(15)/1.0 = 1176$ W. $\eta = 1176/2000 = 0.588 = 58.8\%$.
+  (g) $P = \dfrac{mgh}{t}$, so $\dfrac{P_B}{P_A} = \dfrac{(2m)gh/(t/2)}{mgh/t} = 4$. **Answer:** $P_B = 4P_A$
+  (h) **Claim:** the $90$ kg student did more work, but the $60$ kg student developed more power. **Evidence:** each does $W = mgh$ against gravity with the same $h$, so $W_{90}/W_{60} = 90/60 = 1.5$. With $P = mgh/\Delta t$: $\dfrac{P_{60}}{P_{90}} = \dfrac{60/6.0}{90/12} = \dfrac{10}{7.5} = 1.33$. **Reasoning:** work depends only on the force and the displacement (here, the weight and the rise), not on how fast it happens. Power is work per unit time: the $90$ kg student does $1.5$ times the work but takes twice as long, so the $60$ kg student delivers energy at the higher rate.

@@ -563,6 +563,19 @@ def create_app(ws: Path) -> FastAPI:
                         sec["pdf"] = pdfs[sec["book"]]
         return view
 
+    @app.get("/api/lessons/{tid}/pdf")
+    async def lesson_pdf(tid: str):
+        """A topic's lesson from database/ as a PDF (built on first use, then cached)."""
+        f = maps.lesson_index(ws).get(tid)
+        if not f:
+            raise HTTPException(404, f"No lesson for {tid} in database/.")
+        try:
+            pdf = await asyncio.to_thread(studio.lesson_pdf, ws, f)
+        except (studio.worksheet_gen.WorksheetError, RuntimeError, OSError) as e:
+            raise HTTPException(500, f"Couldn't build the lesson PDF: {str(e).splitlines()[0][:300]}") from e
+        return FileResponse(pdf, media_type="application/pdf", filename=f"{f.stem}.pdf",
+                            content_disposition_type="inline", headers={"Cache-Control": "no-cache"})
+
     @app.get("/api/students/{name}/maps")
     async def student_maps(name: str):
         cat = catalog()

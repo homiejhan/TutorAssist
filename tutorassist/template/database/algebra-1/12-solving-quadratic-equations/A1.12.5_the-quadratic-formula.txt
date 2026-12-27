@@ -1,0 +1,93 @@
+A1.12.5 — The Quadratic Formula
+Algebra I · Unit 12: Solving Quadratic Equations · Holt-A1 §8-9 · Jacobs-EA Ch. 13 L. 7
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.12.5, map: algebra-1, unit: 12, title: The Quadratic Formula, sources: Holt-A1 §8-9 (pp. 582–588); Jacobs-EA Ch. 13 L. 7; Blakely-ACA §10.3, standards: SAT S7 Nonlinear equations in one variable; TEKS A.8A, prereqs: A1.12.4, next: A1.12.6, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **quadratic equation** in **standard form** is $ax^2 + bx + c = 0$ with $a \ne 0$; $a$, $b$ and $c$ are its **coefficients** ($c$ is the constant term, and a missing term has coefficient $0$). The **Quadratic Formula** is a formula that gives the solutions of *any* quadratic equation from $a$, $b$ and $c$. The expression under its radical sign, $b^2 - 4ac$, is the **discriminant** (studied in A1.12.6). An **exact** solution keeps the radical in simple radical form; an **approximate** solution is a rounded decimal from a calculator.
+[/box]
+
+[box: Key idea]
+Completing the square (A1.12.4) works on every quadratic equation, so do it once on the general equation $ax^2 + bx + c = 0$: divide by $a$, move $\tfrac{c}{a}$ across, add $\left(\tfrac{b}{2a}\right)^2$ to both sides, factor, take square roots, and solve for $x$. The result is **the Quadratic Formula** — the solutions of $ax^2 + bx + c = 0$, where $a \ne 0$, are
+$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+(1) **Write the equation in standard form** and identify $a$, $b$, $c$ with their signs.
+(2) **Substitute** into the formula, with parentheses around negative values.
+(3) **Simplify** under the radical first, then the radical (simple radical form, A1.10.1), then the fraction — divide out a common factor of *all* terms.
+(4) **Write two equations** with $+$ and $-$ and simplify each; give decimals only if asked.
+(5) **Check** by substituting, or by graphing the related function to see that the zeros are near your answers.
+**Choosing a method** (Holt's table): *square roots* are quickest when there is no $x$-term; *factoring* is the method to try first when the trinomial factors easily; *graphing* shows how many solutions there are but gives approximations; *completing the square* and *the Quadratic Formula* always work — and the formula always gives exact solutions, so use it when nothing simpler is obvious.
+[/box]
+
+[box gold: The fraction bar is under everything]
+$x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$ divides the *whole* numerator by $2a$, including $-b$. And $-b$ means the opposite of $b$: for $b = -7$, $-b = 7$ and $b^2 = 49$.
+[/box]
+
+[box gray: Connections]
+Builds on A1.12.4 Completing the Square (the formula is that method done in general). Leads to A1.12.6 The Discriminant, A1.12.7 Nonlinear Systems and, in Algebra II, to complex solutions when $b^2 - 4ac < 0$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (rational solutions).** Solve $3x^2 + 5x - 2 = 0$ using the Quadratic Formula.
+- **Identify:** $a = 3$, $b = 5$, $c = -2$.
+- **Substitute:**
+  $$x = \frac{-5 \pm \sqrt{5^2 - 4(3)(-2)}}{2(3)} = \frac{-5 \pm \sqrt{25 + 24}}{6} = \frac{-5 \pm \sqrt{49}}{6} = \frac{-5 \pm 7}{6}$$
+- **Two equations:** $x = \dfrac{-5 + 7}{6} = \dfrac{1}{3}$ or $x = \dfrac{-5 - 7}{6} = -2$.
+- **Check:** $3 \cdot \dfrac{1}{9} + \dfrac{5}{3} - 2 = \dfrac{1}{3} + \dfrac{5}{3} - 2 = 0$ ✓; $12 - 10 - 2 = 0$ ✓. (A perfect-square discriminant means the trinomial factors: $(3x - 1)(x + 2)$.)
+
+**Example B (standard form first, irrational answers).** Solve $x^2 = 4x + 1$. Give exact solutions and decimals to the nearest hundredth.
+- **Standard form:** $x^2 - 4x - 1 = 0$, so $a = 1$, $b = -4$, $c = -1$.
+- **Substitute:**
+  $$x = \frac{-(-4) \pm \sqrt{(-4)^2 - 4(1)(-1)}}{2(1)} = \frac{4 \pm \sqrt{16 + 4}}{2} = \frac{4 \pm \sqrt{20}}{2}$$
+- **Simplify the radical, then the fraction:** $\sqrt{20} = 2\sqrt{5}$, so $x = \dfrac{4 \pm 2\sqrt{5}}{2} = 2 \pm \sqrt{5}$.
+- **Approximate:** $\sqrt{5} \approx 2.236$: $x \approx 4.24$ or $x \approx -0.24$.
+- **Check:** $(2 + \sqrt{5})^2 = 9 + 4\sqrt{5}$ and $4(2 + \sqrt{5}) + 1 = 9 + 4\sqrt{5}$ ✓.
+
+**Example C ($a \ne 1$, reducing the fraction).** Solve $2x^2 - 6x + 3 = 0$ exactly.
+- **Identify:** $a = 2$, $b = -6$, $c = 3$.
+- **Substitute and simplify:**
+  $$x = \frac{6 \pm \sqrt{36 - 24}}{4} = \frac{6 \pm \sqrt{12}}{4} = \frac{6 \pm 2\sqrt{3}}{4} = \frac{3 \pm \sqrt{3}}{2}$$
+- **Note:** $2$ divides *every* term of $6 \pm 2\sqrt{3}$ and $4$, so the fraction reduces; it would not reduce if the numerator were $6 \pm \sqrt{3}$.
+- **Check:** $x \approx 2.37$: $2(5.62) - 14.22 + 3 \approx 0.02 \approx 0$ ✓ (rounding); exactly, $2 \cdot \dfrac{12 + 6\sqrt{3}}{4} - 3(3 + \sqrt{3}) + 3 = 6 + 3\sqrt{3} - 9 - 3\sqrt{3} + 3 = 0$ ✓.
+
+**Example D (choosing a method, and an application).** (i) Choose an efficient method and solve: $x^2 - 49 = 0$; $x^2 + 3x - 28 = 0$; $3x^2 + 2x - 4 = 0$. (ii) A ball is thrown upward from a height of $6$ ft at $40$ ft/s, so its height after $t$ seconds is $h = -16t^2 + 40t + 6$. When does it land?
+- **(i) No $x$-term → square roots:** $x^2 = 49$, $x = \pm 7$.
+- **(i) Factors easily → factoring:** $(x + 7)(x - 4) = 0$, $x = -7$ or $x = 4$.
+- **(i) Neither → the formula:** $x = \dfrac{-2 \pm \sqrt{4 + 48}}{6} = \dfrac{-2 \pm \sqrt{52}}{6} = \dfrac{-2 \pm 2\sqrt{13}}{6} = \dfrac{-1 \pm \sqrt{13}}{3}$.
+- **(ii) Set $h = 0$:** $-16t^2 + 40t + 6 = 0$; divide by $-2$ to simplify: $8t^2 - 20t - 3 = 0$, so $a = 8$, $b = -20$, $c = -3$.
+  $$t = \frac{20 \pm \sqrt{400 + 96}}{16} = \frac{20 \pm \sqrt{496}}{16} = \frac{20 \pm 4\sqrt{31}}{16} = \frac{5 \pm \sqrt{31}}{4}$$
+- **(ii) Interpret:** $\sqrt{31} \approx 5.568$, so $t \approx 2.64$ or $t \approx -0.14$; time is positive, so the ball lands after about $2.64$ seconds.
+- **Check:** $-16(2.64)^2 + 40(2.64) + 6 \approx -111.5 + 105.6 + 6 \approx 0$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Reading $a$, $b$, $c$ before standard form.** In $x^2 = 4x + 1$ the coefficients are $1$, $-4$, $-1$ — not $1$, $4$, $1$. Move every term to one side first.
+- **Losing a sign.** $-b$ with $b = -4$ is $+4$; $-4ac$ with $c = -1$ is $+4$. Put negative values in parentheses when you substitute.
+- **Dividing only part of the numerator by $2a$.** $\dfrac{4 \pm 2\sqrt{5}}{2}$ is $2 \pm \sqrt{5}$, not $4 \pm \sqrt{5}$ and not $2 \pm 2\sqrt{5}$.
+- **Stopping at $\sqrt{20}$.** Simplify the radical ($2\sqrt{5}$) — only then can the fraction be reduced, and only then is the answer exact and in simplest form.
+- **Reaching for the formula every time.** $x^2 - 49 = 0$ takes two seconds with square roots; $x^2 + 3x - 28 = 0$ factors. Look before you compute.
+[/box]
+
+Section 4. **Practice**
+
+Solve (a)–(e) using the Quadratic Formula; give exact answers in simplest form and, for irrational answers, decimals to the nearest hundredth.
+(a) $x^2 + 5x + 4 = 0$
+(b) $2x^2 - 7x + 3 = 0$
+(c) $x^2 - 6x + 7 = 0$
+(d) $3x^2 = 2x + 2$
+(e) $4x^2 + 4x + 1 = 0$
+(f) Choose the most efficient method for each equation, say why, and solve: (i) $x^2 - 81 = 0$; (ii) $x^2 - 2x - 15 = 0$; (iii) $x^2 + 4x - 2 = 0$.
+(g) A rock is thrown upward from a $20$-ft ledge at $24$ ft/s, so its height after $t$ seconds is $h = -16t^2 + 24t + 20$. When does it hit the ground? Round to the nearest hundredth of a second.
+
+Answer Key
+
+4. (a) $a = 1$, $b = 5$, $c = 4$: $x = \dfrac{-5 \pm \sqrt{25 - 16}}{2} = \dfrac{-5 \pm 3}{2}$, so $x = -1$ or $x = -4$. Check: $1 - 5 + 4 = 0$ ✓, $16 - 20 + 4 = 0$ ✓. **Solutions:** $-1$, $-4$
+  (b) $a = 2$, $b = -7$, $c = 3$: $x = \dfrac{7 \pm \sqrt{49 - 24}}{4} = \dfrac{7 \pm 5}{4}$, so $x = 3$ or $x = \dfrac{1}{2}$. Check: $18 - 21 + 3 = 0$ ✓. **Solutions:** $3$, $\dfrac{1}{2}$
+  (c) $a = 1$, $b = -6$, $c = 7$: $x = \dfrac{6 \pm \sqrt{36 - 28}}{2} = \dfrac{6 \pm \sqrt{8}}{2} = \dfrac{6 \pm 2\sqrt{2}}{2} = 3 \pm \sqrt{2}$; about $4.41$ and $1.59$. Check: $(3 + \sqrt{2})^2 - 6(3 + \sqrt{2}) + 7 = 11 + 6\sqrt{2} - 18 - 6\sqrt{2} + 7 = 0$ ✓. **Solutions:** $3 \pm \sqrt{2}$
+  (d) Standard form $3x^2 - 2x - 2 = 0$: $x = \dfrac{2 \pm \sqrt{4 + 24}}{6} = \dfrac{2 \pm \sqrt{28}}{6} = \dfrac{2 \pm 2\sqrt{7}}{6} = \dfrac{1 \pm \sqrt{7}}{3}$; about $1.22$ and $-0.55$. Check: $x \approx 1.22$: $3(1.488) \approx 4.46$ and $2(1.22) + 2 = 4.44$ ✓. **Solutions:** $\dfrac{1 \pm \sqrt{7}}{3}$
+  (e) $a = 4$, $b = 4$, $c = 1$: $x = \dfrac{-4 \pm \sqrt{16 - 16}}{8} = \dfrac{-4 \pm 0}{8} = -\dfrac{1}{2}$. One solution. Check: $1 - 2 + 1 = 0$ ✓. **Solution:** $-\dfrac{1}{2}$
+  (f) (i) No $x$-term, so square roots: $x^2 = 81$, $x = \pm 9$. (ii) Factors easily: $(x - 5)(x + 3) = 0$, $x = 5$ or $x = -3$. (iii) Does not factor over the integers, so complete the square or use the formula: $x = \dfrac{-4 \pm \sqrt{16 + 8}}{2} = \dfrac{-4 \pm 2\sqrt{6}}{2} = -2 \pm \sqrt{6}$ (about $0.45$ and $-4.45$).
+  (g) $0 = -16t^2 + 24t + 20$; divide by $-4$: $4t^2 - 6t - 5 = 0$. $t = \dfrac{6 \pm \sqrt{36 + 80}}{8} = \dfrac{6 \pm \sqrt{116}}{8} = \dfrac{6 \pm 2\sqrt{29}}{8} = \dfrac{3 \pm \sqrt{29}}{4}$. With $\sqrt{29} \approx 5.385$, $t \approx 2.10$ or $t \approx -0.60$; keep the positive time. **Answer:** about $2.10$ seconds. Check: $-16(2.10)^2 + 24(2.10) + 20 \approx -70.6 + 50.4 + 20 \approx 0$ ✓

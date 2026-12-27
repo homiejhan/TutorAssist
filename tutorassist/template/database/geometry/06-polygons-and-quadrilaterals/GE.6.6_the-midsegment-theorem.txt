@@ -1,0 +1,181 @@
+GE.6.6 — The Midsegment Theorem
+Geometry · Unit 6: Polygons and Quadrilaterals · Jacobs-Geo Ch. 7 L. 6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.6.6, map: geometry, unit: 6, title: The Midsegment Theorem, sources: Jacobs-Geo Ch. 7 L. 6 (pp. 286–291), standards: TEKS G.6D; G.5A, prereqs: GE.6.3; GE.6.5, next: GE.6.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **midpoint** of a segment divides it into two equal segments.
+A **midsegment of a triangle** is a line segment that connects the midpoints of two of its sides. Every triangle has three midsegments; the side a midsegment does not touch is the **third side**.
+The **midsegment of a trapezoid** is the segment that connects the midpoints of its two legs (many books call it the **median** of the trapezoid; Jacobs treats it in the exercises without a name).
+[/box]
+
+[box: Key idea]
+Join the midpoints of two sides of a triangle and the segment you get always runs parallel to the third side and is exactly half as long — whatever the shape of the triangle.
+
+**Theorem 37. The Midsegment Theorem.** A midsegment of a triangle is parallel to the third side and half as long.
+
+*Why (Jacobs's proof), for midsegment $\overline{MN}$ of $\triangle ABC$:*
+(1) Extend $\overline{MN}$ to $P$ so that $NP = MN$, and draw $\overline{CP}$. Then $\triangle AMN \cong \triangle CPN$ by SAS ($MN = NP$, vertical angles at $N$, $AN = NC$).
+(2) So $CP = MA = BM$, and the equal alternate interior angles at $A$ and $C$ give $\overline{BA} \parallel \overline{CP}$. Two opposite sides of $BCPM$ are both parallel and equal, so $BCPM$ is a parallelogram (Theorem 29).
+(3) Opposite sides of a parallelogram are parallel and equal: $\overline{MP} \parallel \overline{BC}$ and $MP = BC$. Since $MP = 2MN$, $MN = \frac{1}{2}BC$.
+
+**The trapezoid midsegment.** If $M$ and $N$ are the midpoints of the legs of trapezoid $ABCD$ (bases $\overline{AB}$ and $\overline{DC}$), then $\overline{MN}$ is parallel to both bases and its length is the **average of the bases**:
+  $$MN = \frac{1}{2}(AB + DC)$$
+*Why:* extend $\overline{DN}$ to meet line $AB$ at $P$. $\triangle DCN \cong \triangle PBN$ (ASA), so $DN = NP$ and $BP = DC$. Now $\overline{MN}$ is a midsegment of $\triangle DAP$, so $MN = \frac{1}{2}AP = \frac{1}{2}(AB + DC)$.
+[/box]
+
+[figure]
+size: 1.8in
+title: Theorem 37
+triangle A(2,4) B(0,0) C(6,0)
+point M midpoint A B
+point N midpoint A C
+side AM [ticks: 1]
+side MB [ticks: 1]
+side AN [ticks: 2]
+side NC [ticks: 2]
+segment M N [parallel: 1]
+side BC [parallel: 1]
+[/figure]
+
+[figure]
+size: 2.2in
+title: Jacobs's proof
+triangle A(2,4) B(0,0) C(6,0)
+point M midpoint A B
+point N midpoint A C
+point P (7, 2)
+segment M N
+segment N P [dashed]
+segment C P [dashed]
+side AN [ticks: 2]
+side NC [ticks: 2]
+side MN [ticks: 1]
+side NP [ticks: 1]
+[/figure]
+
+[figure]
+size: 1.9in
+title: Trapezoid midsegment
+trapezoid ABCD bottom 7 top 3 height 3
+point M midpoint A D
+point N midpoint B C
+segment M N [parallel: 1]
+side AB [parallel: 1]
+side DC [parallel: 1]
+side AM [ticks: 1]
+side MD [ticks: 1]
+side BN [ticks: 2]
+side NC [ticks: 2]
+[/figure]
+
+[box gold: Half, not double]
+The midsegment is the **short** one: $MN = \frac{1}{2}BC$, so $BC = 2 \cdot MN$. Write the equation with the 2 on the side of the midsegment: $2 \cdot MN = BC$.
+[/box]
+
+[box gray: Connections]
+Builds on GE.6.3 Proving a Quadrilateral Is a Parallelogram (Theorem 29 drives the proof) and GE.6.5 Trapezoids and Kites.
+Leads to GE.6.7 Coordinate Proofs (the theorem proved again with coordinates), GE.9.2 The Side-Splitter Theorem (the midsegment is the case of halves) and GE.8.3 (a trapezoid's area is its midsegment times its height).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (length of a midsegment).** In $\triangle ABC$, $M$ and $N$ are the midpoints of $\overline{AB}$ and $\overline{AC}$, $MN = 2x + 1$ and $BC = 5x - 4$. Find $MN$ and $BC$.
+
+[figure]
+size: 2.1in
+triangle A(2,4) B(0,0) C(6.5,0)
+point M midpoint A B
+point N midpoint A C
+segment M N
+side AM [ticks: 1]
+side MB [ticks: 1]
+side AN [ticks: 2]
+side NC [ticks: 2]
+side MN $2x+1$ [flip]
+side BC $5x-4$
+[/figure]
+
+- **Theorem 37:** the third side is twice the midsegment: $2(2x + 1) = 5x - 4$.
+- **Solve:** $4x + 2 = 5x - 4$, so $x = 6$.
+- **Answer:** $MN = 13$ and $BC = 26$.
+- **Check:** $5(6) - 4 = 26 = 2 \cdot 13$ ✓
+
+**Example B (angles from the parallel).** In $\triangle ABC$, $\overline{MN}$ joins the midpoints of $\overline{AB}$ and $\overline{AC}$, $\angle B = 52°$ and $\angle ANM = 71°$. Find $\angle AMN$, $\angle C$ and $\angle A$.
+
+[figure]
+size: small
+triangle BCA BC=6 angle B=52 angle C=71
+point M midpoint A B
+point N midpoint A C
+segment M N
+side AM [ticks: 1]
+side MB [ticks: 1]
+side AN [ticks: 2]
+side NC [ticks: 2]
+angle B 52°
+angle ANM 71°
+[/figure]
+
+- **Parallel lines:** $\overline{MN} \parallel \overline{BC}$, with $\overline{AB}$ and $\overline{AC}$ as transversals.
+- **Corresponding angles are equal:** $\angle AMN = \angle B = 52°$ and $\angle C = \angle ANM = 71°$.
+- **Angle Sum Theorem:** $\angle A = 180° - 52° - 71° = 57°$.
+- **Check:** in $\triangle AMN$: $57° + 52° + 71° = 180°$ ✓
+
+**Example C (trapezoid midsegment).** Trapezoid $ABCD$ has bases $AB = 3x + 2$ and $DC = x + 6$, and its midsegment is $14$. Find both bases.
+- **Average of the bases:** $\frac{1}{2}\big((3x + 2) + (x + 6)\big) = 14$.
+- **Solve:** $4x + 8 = 28$, so $x = 5$.
+- **Answer:** $AB = 17$ and $DC = 11$.
+- **Check:** $\frac{17 + 11}{2} = 14$ ✓, and the midsegment lies between the bases in length ($11 < 14 < 17$) ✓
+
+**Example D (the midpoint quadrilateral).** $E$, $F$, $G$, $H$ are the midpoints of the sides of quadrilateral $ABCD$, and its diagonals are $AC = 10$ and $BD = 7$. Find the perimeter of $EFGH$.
+
+[figure]
+size: small
+polygon A(0,0) B(6,-0.5) C(7,4) D(1.5,5)
+point E midpoint A B
+point F midpoint B C
+point G midpoint C D
+point H midpoint D A
+polygon EFGH [blue]
+segment A C [dashed]
+segment B D [dashed]
+[/figure]
+
+- **Diagonal $\overline{AC}$ is a third side twice:** in $\triangle ABC$, $EF = \frac{1}{2}AC$; in $\triangle ADC$, $HG = \frac{1}{2}AC$.
+- **Same for $\overline{BD}$:** $FG = \frac{1}{2}BD$ and $EH = \frac{1}{2}BD$.
+- **Perimeter:** $\frac{1}{2}(10) + \frac{1}{2}(7) + \frac{1}{2}(10) + \frac{1}{2}(7) = AC + BD = 17$.
+- **Check:** $\overline{EF}$ and $\overline{HG}$ are both parallel to $\overline{AC}$ and equal, so $EFGH$ is a parallelogram (Theorem 29) — for *any* quadrilateral ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Doubling the wrong segment.** The midsegment is half the third side. From $BC = 26$, $MN = 13$ — not $52$.
+- **Using a segment that does not join midpoints.** The theorem needs *both* endpoints to be midpoints; look for the tick marks or the word "midpoint."
+- **Pairing the midsegment with the wrong side.** $\overline{MN}$ joining the midpoints of $\overline{AB}$ and $\overline{AC}$ is parallel to $\overline{BC}$, the side it does not touch.
+- **Averaging a base with a leg.** A trapezoid's midsegment averages the two **parallel** sides only.
+[/box]
+
+Section 4. **Practice**
+
+(a) In $\triangle PQR$, $S$ and $T$ are the midpoints of $\overline{PQ}$ and $\overline{PR}$, and $QR = 23$. Find $ST$.
+(b) In $\triangle ABC$, $M$ and $N$ are the midpoints of $\overline{AB}$ and $\overline{AC}$, $MN = x + 7$ and $BC = 3x + 4$. Find $MN$ and $BC$.
+(c) In $\triangle ABC$, $D$ and $E$ are the midpoints of $\overline{AB}$ and $\overline{AC}$, $\angle ADE = (4y + 8)°$ and $\angle B = (6y - 22)°$. Find $y$ and $\angle B$.
+(d) The sides of a triangle are 10, 14 and 18. Find the perimeter of the triangle formed by its three midsegments.
+(e) The bases of a trapezoid are 9 and 25. Find the length of its midsegment.
+(f) The midsegment of a trapezoid is 21 and one base is 30. Find the other base.
+(g) Triangle $ABC$ has vertices $A(0, 0)$, $B(8, 2)$ and $C(4, 10)$. $M$ and $N$ are the midpoints of $\overline{AC}$ and $\overline{BC}$. Use slopes and the distance formula to verify both parts of the Midsegment Theorem for $\overline{MN}$.
+(h) A gardener marks the midpoints of the four sides of a quadrilateral plot whose diagonals measure 12 m and 16 m, and lays a path joining them in order. How long is the path, and what shape does it enclose?
+
+Answer Key
+
+4. (a) $ST = \frac{1}{2}QR = \frac{23}{2} = 11.5$.
+  (b) $2(x + 7) = 3x + 4$, so $2x + 14 = 3x + 4$ and $x = 10$. **Answer:** $MN = 17$, $BC = 34$. Check: $2 \cdot 17 = 34$ ✓
+  (c) $\overline{DE} \parallel \overline{BC}$, so corresponding angles are equal: $4y + 8 = 6y - 22$, $2y = 30$, $y = 15$. **Answer:** $\angle B = 6(15) - 22 = 68°$ $(= \angle ADE = 4(15) + 8)$.
+  (d) Each midsegment is half the side it does not touch: $5 + 7 + 9 = 21$ (half of the perimeter $42$).
+  (e) $\frac{1}{2}(9 + 25) = 17$.
+  (f) $\frac{1}{2}(30 + b) = 21$, so $30 + b = 42$ and $b = 12$.
+  (g) $M = \left(\frac{0 + 4}{2}, \frac{0 + 10}{2}\right) = (2, 5)$ and $N = \left(\frac{8 + 4}{2}, \frac{2 + 10}{2}\right) = (6, 6)$. Slopes: $\overline{MN}$: $\frac{6 - 5}{6 - 2} = \frac{1}{4}$; $\overline{AB}$: $\frac{2}{8} = \frac{1}{4}$ — equal, so $\overline{MN} \parallel \overline{AB}$. Lengths: $MN = \sqrt{4^2 + 1^2} = \sqrt{17}$ and $AB = \sqrt{8^2 + 2^2} = \sqrt{68} = 2\sqrt{17}$, so $MN = \frac{1}{2}AB$ ✓
+  (h) Each side of the path is half of a diagonal, two sides for each diagonal: path $= 12 + 16 = 28$ m. Opposite sides of the path are parallel to the same diagonal and equal, so it encloses a **parallelogram**.

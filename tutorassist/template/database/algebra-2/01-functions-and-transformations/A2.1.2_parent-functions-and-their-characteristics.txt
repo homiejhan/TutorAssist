@@ -1,0 +1,184 @@
+A2.1.2 — Parent Functions and Their Characteristics
+Algebra II · Unit 1: Functions and Transformations · Foerster-AT §2-4 · Blakely-ACA §9.3 · Larson-PWL §1.4 · Stewart-PC §2.2–2.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.1.2, map: algebra-2, unit: 1, title: Parent Functions and Their Characteristics, sources: Foerster-AT §2-4 (pp. 64–66); Blakely-ACA §9.3; Larson-PWL §1.4 (p. 13); Stewart-PC §2.2 (p. 168); Stewart-PC §2.3 (pp. 175–176), standards: TEKS 2A.2A; SAT Advanced Math (nonlinear functions), prereqs: A1.4.2; A1.3.1, next: A2.1.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **relation** is a set of ordered pairs; a **function** is a relation for which there is exactly one value of the dependent variable for each value of the independent variable (Foerster). The **domain** is the set of values of the independent variable $x$; the **range** is the set of values of the dependent variable $y$. **Vertical line test:** if any vertical line crosses a graph more than once, the relation is not a function. A **family of functions** is a set of functions whose graphs share one basic shape; its simplest member is the **parent function** (Larson). **Intercepts** are the points where a graph meets the axes: an $x$-intercept has $y = 0$, the $y$-intercept has $x = 0$. A function is **increasing** on an interval if its graph rises from left to right there — $f(x_1) < f(x_2)$ whenever $x_1 < x_2$ in the interval — and **decreasing** if it falls, $f(x_1) > f(x_2)$ whenever $x_1 < x_2$ (Stewart). An **asymptote** is a line a graph gets arbitrarily close to but never touches (Foerster).
+**Interval notation** writes a set of real numbers by its endpoints: a square bracket $[\,$ or $\,]$ means the endpoint is included, a parenthesis $($ or $)$ means it is not, and $\infty$ or $-\infty$ (always with a parenthesis) means the set continues forever. $[3, \infty)$ is "all $x \ge 3$"; $(-\infty, 0) \cup (0, \infty)$ is "all reals except $0$" ($\cup$ joins two pieces).
+[/box]
+
+[box: Key idea]
+Seven parent functions appear again and again in Algebra II. Learn each graph's shape (below) and its four **characteristics**: domain, range, intercepts, and where it increases or decreases. Everything in the next three lessons (shifting, reflecting, stretching) starts from these pictures.
+To read the characteristics of **any** function from its graph:
+(1) **Domain:** squash the graph onto the $x$-axis; the shadow is the domain. A solid dot includes its endpoint, an open dot excludes it, an arrow means "continues forever."
+(2) **Range:** squash the graph onto the $y$-axis.
+(3) **Intercepts:** where the graph crosses the $y$-axis ($x = 0$) and the $x$-axis ($y = 0$).
+(4) **Increasing / decreasing:** walk the graph from left to right; report the $x$-intervals where it rises and where it falls, as open intervals (Stewart's convention).
+To find the domain from a **rule** without a graph (Blakely): throw out every $x$ that makes a negative under an even root or a zero in a denominator; everything else is in the domain.
+[/box]
+
+[graph]
+x: -3 to 3
+y: -3 to 3
+size: 1.3in
+title: Linear $f(x) = x$
+y = x
+[/graph]
+
+[graph]
+x: -3 to 3
+y: -3 to 3
+size: 1.3in
+title: Quadratic $f(x) = x^2$
+y = x^2
+[/graph]
+
+[graph]
+x: -3 to 3
+y: -3 to 3
+size: 1.3in
+title: Cubic $f(x) = x^3$
+y = x^3
+[/graph]
+
+[graph]
+x: -3 to 3
+y: -3 to 3
+size: 1.3in
+title: Absolute value $f(x) = |x|$
+y = |x|
+[/graph]
+
+[graph]
+x: -3 to 3
+y: -3 to 3
+size: 1.3in
+title: Square root $f(x) = \sqrt{x}$
+y = sqrt(x)
+[/graph]
+
+[graph]
+x: -3 to 3
+y: -3 to 3
+size: 1.3in
+title: Cube root $f(x) = \sqrt[3]{x}$
+y = cbrt(x)
+[/graph]
+
+The reciprocal is the odd one out. Its graph has two **asymptotes**, the $x$-axis ($y = 0$) and the $y$-axis ($x = 0$): the curve approaches them but never reaches them, so it has no intercepts, and $x = 0$ is missing from its domain.
+
+[graph]
+x: -3 to 3
+y: -3 to 3
+size: 1.3in
+title: Reciprocal $f(x) = \frac{1}{x}$
+y = 1/x
+[/graph]
+
+| Parent | Domain | Range | Intercepts | Increasing / decreasing |
+|:--|:--|:--|:--|:--|
+| $f(x) = x$ | $(-\infty, \infty)$ | $(-\infty, \infty)$ | $(0, 0)$ | increasing on $(-\infty, \infty)$ |
+| $f(x) = x^2$ | $(-\infty, \infty)$ | $[0, \infty)$ | $(0, 0)$ | decreasing on $(-\infty, 0)$; increasing on $(0, \infty)$ |
+| $f(x) = x^3$ | $(-\infty, \infty)$ | $(-\infty, \infty)$ | $(0, 0)$ | increasing on $(-\infty, \infty)$ |
+| $f(x) = \lvert x \rvert$ | $(-\infty, \infty)$ | $[0, \infty)$ | $(0, 0)$ | decreasing on $(-\infty, 0)$; increasing on $(0, \infty)$ |
+| $f(x) = \sqrt{x}$ | $[0, \infty)$ | $[0, \infty)$ | $(0, 0)$ | increasing on $(0, \infty)$ |
+| $f(x) = \sqrt[3]{x}$ | $(-\infty, \infty)$ | $(-\infty, \infty)$ | $(0, 0)$ | increasing on $(-\infty, \infty)$ |
+| $f(x) = \frac{1}{x}$ | $(-\infty, 0) \cup (0, \infty)$ | $(-\infty, 0) \cup (0, \infty)$ | none | decreasing on $(-\infty, 0)$ and on $(0, \infty)$ |
+
+[box gold: Intervals of increase are $x$-intervals]
+"$f(x) = x^2$ is increasing on $(0, \infty)$" names the $x$-values, not the heights. And a function can be decreasing on two separate intervals without being decreasing on their union: $\frac{1}{x}$ falls on $(-\infty, 0)$ and on $(0, \infty)$, but $f(-1) = -1 < 1 = f(1)$, so it is not decreasing on its whole domain.
+[/box]
+
+[box gray: Connections]
+Builds on A1.4.2 Domain and Range (relations and functions) and A1.3.1 Graphing Linear Functions. Leads to A2.1.3 Translations of Functions, A2.1.4 Reflections, Stretches, and Compressions, and A2.1.5 Combining Transformations, where every parent above is moved, flipped and stretched; the square root and cube root return in A2.5.6 and the reciprocal in A2.7.1.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (characteristics from a graph).** The graph shows a function $g$. State its domain, range, intercepts, and the intervals on which it is increasing, decreasing, or constant.
+
+[graph]
+x: -5 to 6
+y: -3 to 4
+size: small
+y = -x - 2 for -4 <= x <= -1
+y = -1 + (4/3)(x + 1) for -1 <= x <= 2
+y = 3 for 2 <= x <= 5
+[/graph]
+
+- **Domain:** the graph runs from the solid dot at $x = -4$ to the solid dot at $x = 5$: $[-4, 5]$.
+- **Range:** the lowest point is $(-1, -1)$ and the highest points have $y = 3$: $[-1, 3]$.
+- **Intercepts:** the first piece is $y = -x - 2$, which is $0$ at $x = -2$; the second piece is $y = -1 + \frac{4}{3}(x + 1)$, which is $0$ when $x + 1 = \frac{3}{4}$, i.e. $x = -\frac{1}{4}$. So the $x$-intercepts are $(-2, 0)$ and $(-\frac{1}{4}, 0)$. At $x = 0$ the second piece gives $y = -1 + \frac{4}{3} = \frac{1}{3}$: the $y$-intercept is $(0, \frac{1}{3})$.
+- **Increasing / decreasing:** reading left to right, the graph falls on $(-4, -1)$, rises on $(-1, 2)$, and is constant on $(2, 5)$.
+- **Check:** $g(-4) = 2 > -1 = g(-1)$ (falls) and $g(-1) = -1 < 3 = g(2)$ (rises) ✓; the vertical line test passes, so $g$ is a function ✓
+
+**Example B (domain from a rule).** Find the domain of each function in interval notation.
+- **$p(x) = \sqrt{2x - 6}$:** the quantity under the square root may not be negative, so $2x - 6 \ge 0$, giving $x \ge 3$. Domain: $[3, \infty)$.
+- **$q(x) = \dfrac{5}{x^2 - 9}$:** the denominator may not be $0$: $x^2 - 9 = (x - 3)(x + 3) = 0$ at $x = 3$ and $x = -3$. Domain: $(-\infty, -3) \cup (-3, 3) \cup (3, \infty)$.
+- **$r(x) = \dfrac{\sqrt{x + 1}}{x - 2}$:** both rules at once: $x + 1 \ge 0$ gives $x \ge -1$, and $x \ne 2$. Domain: $[-1, 2) \cup (2, \infty)$.
+- **Check:** $p(3) = \sqrt{0} = 0$ is fine but $p(2) = \sqrt{-2}$ is not real ✓; $q(3)$ would divide by $0$ ✓; $r(-1) = 0$ is fine and $r(2)$ divides by $0$ ✓
+
+**Example C (which parent fits the description?).** Name every parent function in the table that (i) has domain $[0, \infty)$; (ii) has range $(-\infty, \infty)$ and is increasing on its whole domain; (iii) is decreasing on $(-\infty, 0)$ and increasing on $(0, \infty)$; (iv) has no intercepts.
+- **(i):** only $\sqrt{x}$ — the even root forbids negative inputs. ($\sqrt[3]{x}$ accepts negatives: $\sqrt[3]{-8} = -2$.)
+- **(ii):** $x$, $x^3$ and $\sqrt[3]{x}$: all three climb forever in both directions and take every real value.
+- **(iii):** $x^2$ and $|x|$: both fall to their vertex at the origin and rise after it, never dipping below the $x$-axis.
+- **(iv):** $\frac{1}{x}$: it is undefined at $x = 0$ (no $y$-intercept) and $\frac{1}{x} = 0$ has no solution (no $x$-intercept); the axes are its asymptotes.
+- **Check:** $(-2)^3 = -8 < 1 = 1^3$ and $\sqrt[3]{-8} = -2 < 1 = \sqrt[3]{1}$ confirm (ii) ✓; $(-3)^2 = 9 > 1 = (-1)^2$ and $1^2 < 3^2$ confirm (iii) for $x^2$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Writing the range of $x^2$ or $|x|$ as $(-\infty, \infty)$.** The *inputs* are all reals; the *outputs* never go below $0$. Range: $[0, \infty)$ — with a square bracket, because $f(0) = 0$ is reached.
+- **Treating the cube root like the square root.** $\sqrt[3]{x}$ is defined for negative $x$ ($\sqrt[3]{-27} = -3$); its domain and range are all reals. Only *even* roots restrict the domain.
+- **Using brackets at $\infty$.** Infinity is not a number that can be "included": always $(-\infty, \ldots$ and $\ldots, \infty)$.
+- **Reporting $y$-intervals for increasing/decreasing.** $x^2$ is increasing on $(0, \infty)$ — the $x$-values to the right of the vertex — not on "$[0, \infty)$ of heights."
+- **Forgetting the hole in the reciprocal's domain.** $\frac{1}{x}$ exists for every real except $0$: $(-\infty, 0) \cup (0, \infty)$, never $(-\infty, \infty)$.
+[/box]
+
+Section 4. **Practice**
+
+Give every domain and range in interval notation.
+(a) The cubic $g(x) = x^3$ is used only for $-2 \le x \le 1$. State the domain, the range, the intercept(s), and the interval(s) on which $g$ is increasing.
+(b) For $h(x) = \dfrac{1}{x^2}$, state the domain and range, explain why the graph has no intercepts, and name its asymptotes.
+(c) Find the domain of $g(x) = \sqrt{5 - x}$.
+(d) Find the domain of $h(x) = \dfrac{x + 1}{x^2 - 4x}$.
+(e) The graph shows a function $k$. State its domain, range, $x$- and $y$-intercepts, and the intervals on which it is increasing and decreasing.
+[space 2pt]
+[graph]
+x: -4 to 5
+y: -1 to 7
+size: small
+y = 3 - x for -3 <= x <= 1
+y = 2 + (3/2)(x - 1) for 1 <= x <= 3
+y = 5 - 2(x - 3) for 3 <= x <= 4
+[/graph]
+
+(f) Which parent function(s) have a range equal to their domain? Which parent function(s) are decreasing on at least one interval?
+(g) Decide whether each relation is a function: (i) $\{(1, 4), (2, 4), (3, 4)\}$; (ii) $\{(5, 1), (5, 2), (6, 3)\}$; (iii) the relation $x = y^2$. Explain each answer.
+(h) The graph shows a hiker's elevation $E$ (in hundreds of feet) during a 6-hour hike, where $t$ is hours after the start. Give the domain and range, the intervals where the hiker is climbing, descending and resting, and the $E$-intercept with its meaning.
+[space 2pt]
+[graph]
+x: 0 to 7
+y: 0 to 7
+size: small
+xlabel: $t$ (hours)
+ylabel: $E$ (hundreds of ft)
+y = 2 + 2x for 0 <= x <= 2
+y = 6 for 2 <= x <= 3
+y = 6 - (3/2)(x - 3) for 3 <= x <= 5
+y = 3 + 2(x - 5) for 5 <= x <= 6
+[/graph]
+
+Answer Key
+
+4. (a) Domain $[-2, 1]$ (as given). The cube rises everywhere, so the lowest output is at the left end, $g(-2) = -8$, and the highest at the right end, $g(1) = 1$: range $[-8, 1]$. The only intercept is $(0, 0)$, both the $x$- and the $y$-intercept. Increasing on $(-2, 1)$.
+  (b) The denominator $x^2$ is $0$ only at $x = 0$: domain $(-\infty, 0) \cup (0, \infty)$. For every other $x$, $x^2 > 0$, so $h(x) > 0$; and every positive $c$ is reached ($x = \frac{1}{\sqrt{c}}$ gives $h(x) = c$): range $(0, \infty)$. No $y$-intercept because $x = 0$ is not in the domain; no $x$-intercept because a fraction with numerator $1$ is never $0$. Near $x = 0$ the outputs grow without bound, and for large $|x|$ they shrink toward $0$. **Answer:** asymptotes are the $y$-axis ($x = 0$) and the $x$-axis ($y = 0$).
+  (c) Need $5 - x \ge 0$, so $x \le 5$. **Domain:** $(-\infty, 5]$.
+  (d) Denominator $x^2 - 4x = x(x - 4) = 0$ at $x = 0$ and $x = 4$; no root to worry about. **Domain:** $(-\infty, 0) \cup (0, 4) \cup (4, \infty)$.
+  (e) Domain $[-3, 4]$ (solid dots at $x = -3$ and $x = 4$). Range: the lowest point is $(1, 2)$ and the highest is $(-3, 6)$, so $[2, 6]$. The first piece $y = 3 - x$ gives the $y$-intercept $(0, 3)$; no piece reaches $y = 0$ (the minimum is $2$), so there is no $x$-intercept. Decreasing on $(-3, 1)$ and on $(3, 4)$; increasing on $(1, 3)$.
+  (f) Range equal to domain: $f(x) = x$, $x^3$ and $\sqrt[3]{x}$ (all reals), $\sqrt{x}$ (both $[0, \infty)$) and $\frac{1}{x}$ (both all reals except $0$) — every parent except $x^2$ and $|x|$. Decreasing on at least one interval: $x^2$ and $|x|$ (on $(-\infty, 0)$) and $\frac{1}{x}$ (on $(-\infty, 0)$ and on $(0, \infty)$).
+  (g) (i) A function: each input ($1$, $2$, $3$) has exactly one output; several inputs sharing the output $4$ is allowed. (ii) Not a function: the input $5$ has two outputs, $1$ and $2$. (iii) Not a function: $x = 4$ gives $y = 2$ and $y = -2$ (the graph is a sideways parabola that fails the vertical line test).
+  (h) Domain $[0, 6]$; range $[2, 6]$. Climbing (increasing) on $(0, 2)$ and $(5, 6)$; resting (constant) on $(2, 3)$; descending (decreasing) on $(3, 5)$. The $E$-intercept is $(0, 2)$: the hike starts at an elevation of $200$ ft. Check: $E(2) = 2 + 4 = 6$, $E(5) = 6 - 3 = 3$, $E(6) = 3 + 2 = 5$ — the pieces meet ✓

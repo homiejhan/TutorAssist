@@ -1,0 +1,128 @@
+CA.8.6 — Volumes with Square and Rectangle Cross Sections
+Calculus AB · Unit 8: Applications of Integration · Demana-Calc §8.3 · Stewart-ET §6.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.8.6, map: calculus-ab, unit: 8, title: Volumes with Square and Rectangle Cross Sections, sources: Demana-Calc §8.3 (pp. 403–404); Stewart-ET §6.2 (pp. 446–448 and 454–455), standards: AP Calculus AB CED 8.7 Volumes with Cross Sections: Squares and Rectangles, prereqs: CA.8.4, next: CA.8.7, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **cross section** of a solid is the flat region you see when you slice the solid with a plane — like one slice of a loaf of bread (Stewart).
+A **solid with known cross sections** stands on a **base**, a region in the $xy$-plane; every slice **perpendicular** (at right angles) to the $x$-axis is a shape we know, such as a square or a rectangle, standing straight up from the base.
+$A(x)$ is the **cross-sectional area**: the area of the slice through the point $x$.
+A **slab** is the thin piece of the solid between two nearby slices; with thickness $\Delta x$ it is nearly a cylinder of volume $A(x)\,\Delta x$ (base area × height).
+[/box]
+
+[box: Key idea]
+Cut the solid into slabs of thickness $\Delta x$. Each slab is almost a flat cylinder, so its volume is about $A(x_k)\,\Delta x$. Adding the slabs gives a Riemann sum for $A$, and its limit is the volume.
+**Definition (Volume of a Solid, Demana).** The volume of a solid of known integrable cross-section area $A(x)$ from $x = a$ to $x = b$ is the integral of $A$ from $a$ to $b$:
+$$V = \int_a^b A(x)\,dx$$
+For a base between $y = f(x)$ on top and $y = g(x)$ below, the slice at $x$ crosses the base in a segment of length $s(x) = f(x) - g(x)$, and that segment is one side of the slice:
+$$\text{square: } A(x) = s^2 \qquad \text{rectangle of height } h\text{: } A(x) = s \cdot h$$
+**How to Find Volume by the Method of Slicing** (Demana):
+(1) Sketch the base and one typical cross section.
+(2) Find a formula for $A(x)$: first the side $s$ (top − bottom), then the area of the shape.
+(3) Find the limits of integration: where the base begins and ends.
+(4) Integrate $A(x)$ to find the volume.
+For slices **perpendicular to the $y$-axis**, everything turns sideways: the side is $s(y) = x_R - x_L$ (right − left), and $V = \int_c^d A(y)\,dy$ with $y$-limits.
+[/box]
+
+[box gold: Subtract first, then square]
+The side of the square is the *length* $f(x) - g(x)$, so $A(x) = [f(x) - g(x)]^2$ — not $f(x)^2 - g(x)^2$.
+[/box]
+
+[box gray: Connections]
+Builds on CA.8.4 Area Between Curves (Functions of x) and CA.8.5 (Functions of y): the side of each slice is a top − bottom (or right − left) length.
+Leads to CA.8.7 Volumes with Triangle and Semicircle Cross Sections and CA.8.8 The Disc Method, where the cross sections are circles.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (squares on a parabolic base).** The base of a solid is the region between $y = 4 - x^2$ and the $x$-axis. Cross sections perpendicular to the $x$-axis are squares. Find the volume.
+- **Sketch:** the base runs from $x = -2$ to $x = 2$. The picture shows five of the square slices standing on it.
+- **Side and area:** $s(x) = (4 - x^2) - 0 = 4 - x^2$, so $A(x) = (4 - x^2)^2 = 16 - 8x^2 + x^4$.
+- **Integrate:**
+  $$V = \int_{-2}^{2} (16 - 8x^2 + x^4)\,dx = \left[16x - \frac{8x^3}{3} + \frac{x^5}{5}\right]_{-2}^{2} = 2\left(32 - \frac{64}{3} + \frac{32}{5}\right) = \frac{512}{15}$$
+- **Check:** $\tfrac{512}{15} \approx 34.1$. The solid fits inside a box $4$ long with a square end of side $4$ (volume $64$), and its slices shrink to nothing at the ends, so a bit over half of $64$ is reasonable ✓
+
+[graph3d]
+size: large
+view: 30, 22
+aspect: equal
+cross sections square on region between y = 4 - x^2 and y = 0 from -2 to 2 [n: 5]
+[/graph3d]
+
+**Example B (squares between two curves).** The base of a solid is the region between the parabolas $y = 2 - x^2$ and $y = x^2$. Cross sections perpendicular to the $x$-axis are squares. Find the volume.
+- **Limits:** $2 - x^2 = x^2$ at $x = \pm 1$; on $(-1, 1)$ the parabola $y = 2 - x^2$ is on top.
+- **Side and area:** $s(x) = (2 - x^2) - x^2 = 2 - 2x^2$, so $A(x) = (2 - 2x^2)^2 = 4 - 8x^2 + 4x^4$.
+  $$V = \int_{-1}^{1} (4 - 8x^2 + 4x^4)\,dx = 2\left[4x - \frac{8x^3}{3} + \frac{4x^5}{5}\right]_0^{1} = 2\left(4 - \frac83 + \frac45\right) = \frac{64}{15}$$
+- **Check:** the widest slice is at $x = 0$ with side $2$; a $2$-long box with $2 \times 2$ ends has volume $8$, and $\tfrac{64}{15} \approx 4.27$ is about half of it ✓ Squaring each curve before subtracting would give $\int_{-1}^{1} \left[(2 - x^2)^2 - (x^2)^2\right]dx = \tfrac{16}{3}$ — a different (wrong) number.
+
+[graph3d]
+size: large
+view: 30, 22
+aspect: equal
+cross sections square on region between y = 2 - x^2 and y = x^2 from -1 to 1 [n: 5]
+[/graph3d]
+
+**Example C (rectangles of fixed height).** The base of a solid is the region enclosed by the parabola $x = y^2$ and the line $x = 4$. Cross sections perpendicular to the $x$-axis are rectangles of height $3$. Find the volume.
+- **Side:** the slice at $x$ runs from $y = -\sqrt{x}$ to $y = \sqrt{x}$, so $s(x) = 2\sqrt{x}$ for $0 \le x \le 4$.
+- **Area:** $A(x) = s \cdot h = 2\sqrt{x} \cdot 3 = 6\sqrt{x}$.
+  $$V = \int_0^4 6x^{1/2}\,dx = \left[4x^{3/2}\right]_0^4 = 32$$
+- **Check:** with constant height, $V = 3 \times (\text{area of the base})$, and the base area is $\int_0^4 2\sqrt{x}\,dx = \tfrac{32}{3}$, so $V = 32$ ✓
+
+[graph3d]
+size: large
+view: 30, 22
+aspect: equal
+cross sections rectangle height 3 on region between y = sqrt(x) and y = -sqrt(x) from 0 to 4 [n: 5]
+[/graph3d]
+
+**Example D (squares perpendicular to the $y$-axis).** The base of a solid is the region bounded by $x = y^2$, the $y$-axis and the line $y = 2$. Cross sections perpendicular to the $y$-axis are squares. Find the volume.
+- **Slice sideways:** at height $y$ the slice crosses the base from $x_L = 0$ to $x_R = y^2$, so $s(y) = y^2$ for $0 \le y \le 2$.
+- **Area and volume:**
+  $$A(y) = (y^2)^2 = y^4 \qquad V = \int_0^2 y^4\,dy = \left[\frac{y^5}{5}\right]_0^2 = \frac{32}{5}$$
+- **Check:** units are cubed and the largest slice, at $y = 2$, has area $16$; the volume $6.4$ is well under the $16 \times 2 = 32$ of a box with that end ✓
+
+The picture is drawn with the slicing axis — here the $y$-axis — toward the reader, so the squares stand on the horizontal segments from $x = 0$ to $x = y^2$.
+
+[graph3d]
+size: large
+view: 45, 20
+aspect: equal
+xlabel: $y$
+ylabel: $x$
+cross sections square on region between y = x^2 and y = 0 from 0 to 2 [n: 5]
+[/graph3d]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Squaring each curve instead of the side.** $A(x) = [f(x) - g(x)]^2$, not $f(x)^2 - g(x)^2$ (Example B).
+- **Using the curve's height when the base has two sides.** For a base symmetric about the $x$-axis (Example C) the side is $\sqrt{x} - (-\sqrt{x}) = 2\sqrt{x}$, not $\sqrt{x}$.
+- **Wrong variable for the slices.** Slices perpendicular to the $y$-axis need the side in terms of $y$, $y$-limits and $dy$.
+- **Forgetting the height of a rectangle.** $A = s \cdot h$; if the height depends on the base ("height twice the base"), write $h$ in terms of $s$ before integrating.
+- **Integrating the side instead of the area.** $\int s(x)\,dx$ is the area of the base, not the volume.
+[/box]
+
+Section 4. **Practice**
+
+In each part the solid stands on the given base, with cross sections perpendicular to the named axis. Give exact volumes.
+(a) Base: the triangle bounded by $y = 3 - x$ and the coordinate axes. Squares perpendicular to the $x$-axis.
+(b) Base: the region between $y = x$ and $y = x^2$. Squares perpendicular to the $x$-axis.
+(c) Base: the disk $x^2 + y^2 \le 9$. Squares perpendicular to the $x$-axis.
+(d) Base: the region between $y = \sqrt{x}$ and $y = \dfrac{x}{2}$. Squares perpendicular to the $x$-axis.
+(e) Base: the region under $y = \sqrt{x}$ for $0 \le x \le 9$. Rectangles perpendicular to the $x$-axis whose height is twice the length of the side in the base.
+(f) Base: the region under $y = 2\sin x$ for $0 \le x \le \pi$. Rectangles of height $5$ perpendicular to the $x$-axis.
+(g) Base: the region between $y = x^2$ and $y = 9$. Squares perpendicular to the $y$-axis.
+(h) A $10$-meter concrete tower has square horizontal cross sections. At height $h$ meters the side of the square is $4 - 0.3h$ meters. Find the volume of concrete in the tower.
+
+Answer Key
+
+4. (a) $s = 3 - x$ on $[0, 3]$: $V = \int_0^3 (3 - x)^2\,dx = \left[-\tfrac{(3 - x)^3}{3}\right]_0^3 = 9$. **Answer:** $9$
+  (b) $x = x^2$ at $x = 0, 1$, and $y = x$ is on top: $s = x - x^2$, $V = \int_0^1 (x^2 - 2x^3 + x^4)\,dx = \tfrac13 - \tfrac12 + \tfrac15$. **Answer:** $\tfrac{1}{30}$
+  (c) $s = 2\sqrt{9 - x^2}$, $A = 4(9 - x^2)$ on $[-3, 3]$: $V = 4\left[9x - \tfrac{x^3}{3}\right]_{-3}^{3} = 4(36)$. **Answer:** $144$
+  (d) $\sqrt{x} = \tfrac{x}{2}$ at $x = 0, 4$; $s = \sqrt{x} - \tfrac{x}{2}$, $A = x - x^{3/2} + \tfrac{x^2}{4}$. $V = \left[\tfrac{x^2}{2} - \tfrac25 x^{5/2} + \tfrac{x^3}{12}\right]_0^4 = 8 - \tfrac{64}{5} + \tfrac{16}{3}$. **Answer:** $\tfrac{8}{15}$
+  (e) $s = \sqrt{x}$ and $h = 2\sqrt{x}$, so $A = 2x$: $V = \int_0^9 2x\,dx = 81$. **Answer:** $81$
+  (f) $s = 2\sin x$, $A = 5(2\sin x) = 10\sin x$: $V = \left[-10\cos x\right]_0^{\pi} = 20$. **Answer:** $20$
+  (g) At height $y$ the base runs from $x = -\sqrt{y}$ to $\sqrt{y}$: $s = 2\sqrt{y}$, $A = 4y$ for $0 \le y \le 9$. $V = \int_0^9 4y\,dy = 2(81)$. **Answer:** $162$
+  (h) $A(h) = (4 - 0.3h)^2 = 16 - 2.4h + 0.09h^2$: $V = \int_0^{10} A(h)\,dh = \left[16h - 1.2h^2 + 0.03h^3\right]_0^{10} = 160 - 120 + 30$. **Answer:** $70$ m³

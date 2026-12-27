@@ -1,0 +1,178 @@
+GE.6.4 — Rectangles, Rhombuses, and Squares
+Geometry · Unit 6: Polygons and Quadrilaterals · Jacobs-Geo Ch. 7 L. 4 · Jacobs-Geo Ch. 7 L. 1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.6.4, map: geometry, unit: 6, title: Rectangles Rhombuses and Squares, sources: Jacobs-Geo Ch. 7 L. 4 (pp. 276–280); Jacobs-Geo Ch. 7 L. 1 (p. 259), standards: TEKS G.6E; G.5A, prereqs: GE.6.3, next: GE.6.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+Jacobs's definitions:
+- A **rectangle** is a quadrilateral each of whose angles is a right angle.
+- A **rhombus** (plural *rhombuses*) is a quadrilateral all of whose sides are equal.
+- A **square** is a quadrilateral all of whose sides and angles are equal. So every square is both a rectangle (equiangular) and a rhombus (equilateral).
+Two lines are **perpendicular** ($\perp$) when they meet at right angles. A segment **bisects an angle** when it divides it into two equal angles.
+[/box]
+
+[box: Key idea]
+Each special quadrilateral is a parallelogram first, so it has every parallelogram property (opposite sides and angles equal, diagonals bisecting each other). Then each adds something of its own.
+
+**Corollary to Theorem 24.** A quadrilateral is equiangular iff it is a rectangle.
+
+**Theorem 31.** All rectangles are parallelograms. *(Its opposite angles are equal — Theorem 28.)*
+
+**Theorem 32.** All rhombuses are parallelograms. *(Its opposite sides are equal — Theorem 27.)*
+
+**Theorem 33.** The diagonals of a rectangle are equal. *($\triangle BAD \cong \triangle CDA$ by SAS, so $BD = CA$.)*
+
+**Theorem 34.** The diagonals of a rhombus are perpendicular. *($B$ and $D$ are each equidistant from $A$ and $C$, and two such points determine the perpendicular bisector of $\overline{AC}$.)*
+
+Two consequences you will use constantly:
+(1) **Rectangle:** the diagonals are equal *and* bisect each other, so all four half-diagonals are equal: $AE = BE = CE = DE$. Each triangle the diagonals form is isosceles.
+(2) **Rhombus:** each diagonal **bisects a pair of opposite angles** ($\triangle ABC \cong \triangle ADC$ by SSS, so $\angle BAC = \angle DAC$ and $\angle BCA = \angle DCA$).
+A **square** has all of these: equal diagonals that are perpendicular and bisect its angles into 45° angles.
+**To prove a parallelogram is special,** show one extra fact:
+(3) **Rectangle:** one right angle, or equal diagonals.
+(4) **Rhombus:** two consecutive sides equal, or perpendicular diagonals, or a diagonal that bisects an angle.
+(5) **Square:** one test from (3) and one from (4).
+[/box]
+
+[figure]
+size: 1.5in
+title: Theorem 33
+rectangle ABCD width 4 height 2.6
+point E intersect A C B D
+segment A C
+segment B D
+side AE [ticks: 1]
+side BE [ticks: 1]
+side CE [ticks: 1]
+side DE [ticks: 1]
+[/figure]
+
+[figure]
+size: 1.5in
+title: Theorem 34
+rhombus ABCD side 3 angle 64
+point E intersect A C B D
+segment A C
+segment B D
+right angle BEC
+[/figure]
+
+[figure]
+size: 1.5in
+title: Square
+square ABCD side 3
+point E intersect A C B D
+segment A C
+segment B D
+right angle BEC
+side AE [ticks: 1]
+side DE [ticks: 1]
+[/figure]
+
+[figure]
+size: 2.8in
+title: Every square is both
+labels: off
+point O (0, 0) [hidden]
+point R (-1.4, -0.5) [hidden]
+point H (1.4, -0.5) [hidden]
+circle O radius 4.8 [nocenter]
+circle R radius 2.6 [nocenter, blue]
+circle H radius 2.6 [nocenter, red]
+text (0, 3.3) Parallelograms
+text (-2.55, -0.5) Rectangles
+text (2.55, -0.5) Rhombuses
+text (0, -0.5) Squares
+[/figure]
+
+*Why equal diagonals make a parallelogram a rectangle* (the carpenter's check in Jacobs's exercises): if $AC = BD$, then $\triangle DAB \cong \triangle CBA$ by SSS ($AD = BC$ by Theorem 25, $AB = BA$), so $\angle DAB = \angle CBA$. These consecutive angles are equal *and* supplementary, so each is 90°.
+
+[box gold: Parallelogram first]
+"Equal diagonals → rectangle" and "perpendicular diagonals → rhombus" work only for a **parallelogram**. An isosceles trapezoid has equal diagonals, and a kite has perpendicular diagonals.
+[/box]
+
+[box gray: Connections]
+Builds on GE.6.3 Proving a Quadrilateral Is a Parallelogram (Theorems 27 and 28 prove Theorems 31 and 32) and GE.5.1 The Perpendicular Bisector Theorem (used for Theorem 34).
+Leads to GE.6.5 Trapezoids and Kites, GE.6.7 Coordinate Proofs (classifying a quadrilateral from its vertices), GE.8.1 Area of Rectangles and Squares and GE.8.3 (the area of a rhombus from its diagonals).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (rectangle diagonals).** In rectangle $ABCD$ the diagonals meet at $E$, $AC = 3x + 4$, $BD = 5x - 10$ and $\angle EAB = 34°$. Find $x$, $AE$, $\angle EBA$ and $\angle AEB$.
+
+[figure]
+size: small
+rectangle ABCD width 20.726 height 13.98
+point E intersect A C B D
+segment A C
+segment B D
+angle EAB 34°
+[/figure]
+
+- **Theorem 33:** $3x + 4 = 5x - 10$, so $2x = 14$ and $x = 7$; $AC = BD = 25$.
+- **Half-diagonals:** the diagonals bisect each other, so $AE = 12.5$ — and $BE = 12.5$ too.
+- **Isosceles $\triangle AEB$:** $AE = BE$, so $\angle EBA = \angle EAB = 34°$ and $\angle AEB = 180° - 2(34°) = 112°$.
+- **Check:** $BD = 5(7) - 10 = 25$ ✓; $\angle EBA + \angle EBC = 34° + 56° = 90°$, a right angle of the rectangle ✓
+
+**Example B (rhombus angles).** In rhombus $ABCD$ the diagonals meet at $E$ and $\angle BAC = 32°$. Find $\angle BAD$, $\angle ABC$, $\angle AEB$ and $\angle ABD$.
+
+[figure]
+size: small
+rhombus ABCD side 5 angle 64
+point E intersect A C B D
+segment A C
+segment B D
+angle BAC 32°
+[/figure]
+
+- **Diagonal bisects the angle:** $\angle BAD = 2 \cdot 32° = 64°$.
+- **Consecutive angles:** $\angle ABC = 180° - 64° = 116°$.
+- **Theorem 34:** $\angle AEB = 90°$.
+- **Right $\triangle AEB$:** $\angle ABD = 180° - 90° - 32° = 58°$.
+- **Check:** $\overline{BD}$ bisects $\angle ABC$: $\frac{116°}{2} = 58°$ ✓
+
+**Example C (a rhombus from its diagonals).** The diagonals of a rhombus are 10 cm and 24 cm. Find its side and perimeter.
+- **Half-diagonals:** the diagonals bisect each other, so the halves are 5 cm and 12 cm.
+- **Right triangle:** they are perpendicular (Theorem 34), so each side is a hypotenuse: $s = \sqrt{5^2 + 12^2} = \sqrt{169} = 13$ cm.
+- **Perimeter:** all sides are equal: $4 \cdot 13 = 52$ cm.
+- **Check:** $5^2 + 12^2 = 25 + 144 = 169 = 13^2$ ✓
+
+**Example D (classifying).** Parallelogram $PQRS$ has $PR = QS$ and $\overline{PR} \perp \overline{QS}$. What is the most specific name for $PQRS$?
+- **Equal diagonals:** a parallelogram with equal diagonals is a rectangle.
+- **Perpendicular diagonals:** a parallelogram with perpendicular diagonals is a rhombus.
+- **Answer:** both, so $PQRS$ is a **square**.
+- **Check:** in a square the diagonals are equal (it is a rectangle) and perpendicular (it is a rhombus) ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Skipping "parallelogram first."** A quadrilateral with equal diagonals may be an isosceles trapezoid; one with perpendicular diagonals may be a kite. Prove it is a parallelogram before using a rectangle or rhombus test.
+- **Giving a rectangle rhombus properties.** A rectangle's diagonals are equal but *not* perpendicular, and they do *not* bisect its angles (unless it is a square).
+- **Giving a rhombus rectangle properties.** A rhombus's diagonals are perpendicular but *not* equal.
+- **Forgetting that a rectangle's half-diagonals are all equal.** $AE = BE$ makes $\triangle AEB$ isosceles — that is where the equal angles in Example A come from.
+- **Calling a square "not a rectangle."** By Jacobs's definitions a square is a rectangle *and* a rhombus.
+[/box]
+
+Section 4. **Practice**
+
+(a) In rectangle $ABCD$ the diagonals meet at $E$, $AE = 2x + 5$ and $BD = 6x - 2$. Find $x$ and $BD$.
+(b) In rectangle $ABCD$ the diagonals meet at $E$ and $\angle CAB = 40°$. Find $\angle ABE$, $\angle AEB$ and $\angle EBC$.
+(c) In rhombus $ABCD$ the diagonals meet at $E$ and $\angle ABC = 124°$. Find $\angle BAC$, $\angle ABD$ and $\angle AEB$.
+(d) The diagonals of a rhombus are 16 in. and 30 in. Find its perimeter.
+(e) In rhombus $ABCD$ the diagonals meet at $E$, $\angle AEB = (7x + 6)°$, $AB = 4y - 3$ and $BC = 2y + 9$. Find $x$, $y$ and the perimeter.
+(f) Give the most specific name (rectangle, rhombus, square, or just parallelogram) for a parallelogram with: (i) one right angle; (ii) perpendicular diagonals; (iii) equal diagonals that bisect its angles; (iv) two consecutive sides of 7 cm and 9 cm.
+(g) True or false? Explain or give a counterexample. (i) Every quadrilateral with perpendicular diagonals is a rhombus. (ii) Every parallelogram with perpendicular diagonals is a rhombus.
+(h) A carpenter builds a door frame whose opposite sides measure 80 in. and 36 in. Explain why the frame is a parallelogram, explain how equal diagonals would show it is a rectangle, and find the length each diagonal should have, to the nearest tenth of an inch.
+
+Answer Key
+
+4. (a) The diagonals are equal and bisect each other, so $BD = 2 \cdot AE$: $6x - 2 = 2(2x + 5) = 4x + 10$, so $2x = 12$ and $x = 6$. **Answer:** $x = 6$, $BD = 34$. Check: $AE = 17$, $2 \cdot 17 = 34$ ✓
+  (b) $AE = BE$ (half-diagonals of a rectangle), so $\angle ABE = \angle CAB = 40°$. $\angle AEB = 180° - 80° = 100°$. $\angle EBC = 90° - 40° = 50°$.
+  (c) $\angle BAD = 180° - 124° = 56°$, and $\overline{AC}$ bisects it: $\angle BAC = 28°$. $\overline{BD}$ bisects $\angle ABC$: $\angle ABD = 62°$. Theorem 34: $\angle AEB = 90°$. Check: $28 + 62 + 90 = 180$ ✓
+  (d) Half-diagonals 8 in. and 15 in. meet at a right angle, so the side is $\sqrt{8^2 + 15^2} = \sqrt{289} = 17$ in. **Answer:** perimeter $= 4 \cdot 17 = 68$ in.
+  (e) Theorem 34: $7x + 6 = 90$, so $x = 12$. All sides are equal: $4y - 3 = 2y + 9$, so $y = 6$ and the side is $21$. **Answer:** $x = 12$, $y = 6$, perimeter $84$.
+  (f) (i) rectangle; (ii) rhombus; (iii) square (equal diagonals → rectangle; a diagonal bisecting an angle → rhombus); (iv) just a parallelogram (consecutive sides unequal, so not a rhombus; nothing says it has a right angle).
+  (g) (i) **False** — a kite with unequal pairs of sides has perpendicular diagonals but is not a rhombus. (ii) **True** — the diagonals bisect each other, so each vertex on one diagonal lies on the perpendicular bisector of the other; that makes consecutive sides equal.
+  (h) Both pairs of opposite sides are equal, so it is a parallelogram (Theorem 27). A parallelogram with equal diagonals is a rectangle. In a rectangle each diagonal is the hypotenuse of a right triangle with legs 80 and 36: $\sqrt{80^2 + 36^2} = \sqrt{7696} \approx 87.7$ in. **Answer:** each diagonal $\approx 87.7$ in.

@@ -1,0 +1,62 @@
+from sympy import *
+import math
+n = symbols('n', positive=True, integer=True)
+X, b = symbols('X b', positive=True)
+def say(label, ok): print(label, bool(ok))
+
+# Example A
+a = (2*n**2+1)/(sqrt(n**7)+3*n)
+say('A LCT=2', limit(a/(1/n**Rational(3,2)), n, oo) == 2)
+say('A converges (sympy)', Sum(a,(n,1,oo)).is_convergent())
+say('A n=100 ratio ~2.000', abs((20001*1000)/(10**7+300) - 2.000) < 0.0005)
+say('A ratio test L=1', limit(a.subs(n,n+1)/a, n, oo) == 1)
+# Example B
+a = 2**n*factorial(n)/n**n
+r = simplify(a.subs(n,n+1)/a)
+say('B ratio simplifies', simplify(r - 2*n**n/(n+1)**n) == 0)
+say('B limit 2/e', limit(2/(1+1/n)**n, n, oo) == 2/E)
+say('B 2/e approx .736', abs(2/math.e - 0.736) < 0.0005)
+say('B n=100', abs(2/1.01**100 - 0.739) < 0.0005)
+# Example C
+a = 1/(n*log(n)**2)
+say('C ratio L=1', limit(a.subs(n,n+1)/a, n, oo) == 1)
+say('C antiderivative', simplify(diff(-1/log(X), X) - 1/(X*log(X)**2)) == 0)
+say('C integral = 1/ln2', simplify(integrate(1/(X*log(X)**2), (X, 2, oo)) - 1/log(2)) == 0)
+say('C decreasing', all(k*math.log(k)**2 < (k+1)*math.log(k+1)**2 for k in range(2,1000)))
+# Example D
+say('D sum 65/12', Sum((2**n+3)/5**n, (n,0,oo)).doit() == Rational(65,12))
+s30 = sum(Rational(2**k+3, 5**k) for k in range(30))
+say('D s30 ~ 5.41666', abs(float(s30) - 5.41666) < 1e-5)
+say('D 5/3 and 15/4', Rational(1,1)/(1-Rational(2,5)) == Rational(5,3) and 3/(1-Rational(1,5)) == Rational(15,4))
+# mistakes box claim 1/(2^n - 1) > 1/2^n
+say('box ineq', all(1/(2**k-1) > 1/2**k for k in range(1,50)))
+
+# (a)
+say('(a) lim 3/5', limit(3*n/(5*n+2), n, oo) == Rational(3,5))
+# (b)
+say('(b) p=5/4', simplify(5/(n*n**Rational(1,4)) - 5/n**Rational(5,4)) == 0)
+# (c)
+say('(c) sum -4/45', Sum((-4)**n/5**(n+1), (n,1,oo)).doit() == Rational(-4,45))
+# (d)
+a = (n**2+3)/sqrt(n**5+2*n)
+say('(d) LCT 1', limit(a/(1/sqrt(n)), n, oo) == 1)
+say('(d) diverges', Sum(a,(n,1,oo)).is_convergent() == False)
+# (e)
+a = factorial(n)**2/factorial(2*n)
+r = combsimp(a.subs(n,n+1)/a)
+say('(e) ratio form', simplify(r - (n+1)/(2*(2*n+1))) == 0)
+say('(e) L=1/4', limit((n+1)/(2*(2*n+1)), n, oo) == Rational(1,4))
+# (f)
+f = log(X)/X
+say('(f) fprime', simplify(diff(f,X) - (1-log(X))/X**2) == 0)
+say('(f) decreasing n>=3', all(math.log(k)/k > math.log(k+1)/(k+1) for k in range(3,1000)))
+say('(f) limit 0', limit(log(n)/n, n, oo) == 0)
+say('(f) ln n/n >= 1/n for n>=3', all(math.log(k) >= 1 for k in range(3,1000)))
+say('(f) converges (numeric alternating partial sums settle)', abs(sum((-1)**(k+1)*math.log(k)/k for k in range(1,200001)) - sum((-1)**(k+1)*math.log(k)/k for k in range(1,200002))) < 1e-4)
+# (g)
+u = symbols('u', positive=True)
+say('(g) antiderivative arctan(ln x)', simplify(diff(atan(log(X)),X) - 1/(X*(1+log(X)**2))) == 0)
+say('(g) integral pi/2 (u = ln x)', integrate(1/(1+u**2),(u,0,oo)) == pi/2 and limit(atan(log(b)), b, oo) - atan(log(1)) == pi/2)
+# (h)
+say('(h) ratio L=1', limit((1/((n+1)**2+1))/(1/(n**2+1)), n, oo) == 1)
+say('(h) converges', Sum(1/(n**2+1),(n,1,oo)).is_convergent())

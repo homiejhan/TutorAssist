@@ -1,0 +1,135 @@
+P1.2.2 — Forces and Free-Body Diagrams
+AP Physics 1 · Unit 3: Force and Translational Dynamics · no textbook section (AP CED 2.2)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.2.2, map: physics-1, unit: 3, title: Forces and Free-Body Diagrams, sources: none uploaded; CED 2.2, standards: AP Physics 1 CED 2.2 Forces and Free-Body Diagrams, prereqs: P1.2.1; P1.1.7, next: P1.2.3, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **force** is a push or pull exerted by one object on another — one side of an interaction between two objects. Force is a vector, with a magnitude and a direction. Its SI unit is the **newton**: $1\ \text{N} = 1\ \text{kg}\cdot\text{m/s}^2$. \\
+A **contact force** acts only while two objects touch; at the atomic level it is the electric force between the atoms of the two surfaces. A **field force** acts at a distance — in this course, gravity. \\
+The **gravitational force** (weight) $F_g = mg$ is exerted by Earth, straight down toward Earth's center; near the surface $g = 9.8$ m/s². \\
+The **normal force** $F_N$ is exerted by a surface, perpendicular to it and pushing away from it. It is as large as it must be to keep the object from moving into the surface — not automatically $mg$. \\
+**Tension** $F_T$ is the pull of a rope, string or cable, along the rope and away from the object. An **ideal string** has negligible mass and does not stretch, so its tension is the same all along it. \\
+**Friction** $F_f$ is exerted by a surface, parallel to it, opposing sliding or the tendency to slide (details in P1.2.10). \\
+A **spring force** $F_s$ is exerted by a stretched or compressed spring, along the spring, back toward its natural length (P1.2.11). \\
+A **free-body diagram** (FBD) shows one object or system as a dot, with every force exerted *on* it drawn as an arrow that starts at the dot, points in the force's direction, has a length showing its relative size, and is labeled. \\
+The **net force** $F_{net} = \Sigma \vec F$ is the vector sum of all the forces on the object.
+[/box]
+
+[box: Key idea]
+Every force is one half of an interaction: something pushes or pulls the object. So you find the forces by finding the agents — Earth (gravity, always) and everything that touches the object.
+(1) Pick the object (the system) and draw it as a dot.
+(2) Draw the gravitational force $F_g$ straight down.
+(3) Trace around the object's boundary. Each thing touching it exerts a contact force: a surface gives $F_N$ (perpendicular) and possibly friction (parallel); a rope gives $F_T$ along the rope; a spring gives $F_s$ along the spring.
+(4) Draw each force as a separate arrow starting on the dot and pointing away from it, labeled, with longer arrows for larger forces. Draw forces only — not components, not velocity, not "$ma$."
+(5) Choose axes (along the motion when you can), split slanted forces into components, and add each direction:
+$$F_{net,x} = \sum F_x \qquad F_{net,y} = \sum F_y \qquad F_{net} = \sqrt{F_{net,x}^2 + F_{net,y}^2}$$
+[/box]
+
+[box gold: Every force has an agent]
+For each arrow, finish the sentence "___ exerts this force on the object." If you cannot name the agent, it is not a force. There is no "force of motion," no "force of the throw" after the ball leaves the hand, and no "$ma$" arrow.
+[/box]
+
+[box gray: Connections]
+Builds on P1.2.1 Systems and Center of Mass (choosing the object or system) and P1.1.7 Vector Components and Vector Addition (splitting and adding slanted vectors).
+Leads to P1.2.3 Newton's Third Law, P1.2.4 Newton's First Law and Equilibrium and P1.2.5 Newton's Second Law, which turn the diagram into equations; P1.2.10 Kinetic and Static Friction and P1.2.11 Spring Forces and Hooke's Law treat two of the forces in detail.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (forces along the axes).** A $12$ kg crate is dragged to the right across a floor by a horizontal rope with tension $50$ N. The floor's friction force on the crate is $30$ N. Draw the free-body diagram and find the net force.
+
+[diagram]
+size: 2.6in
+ground
+block A on ground at x = 0 [label: crate]
+rope A to (2.6, 0.4)
+text (2.0, 0.75) rope
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.7in
+ground
+block A on ground at x = 0 [nolabel]
+force on A up length 1.6 label $F_N$
+force on A down length 1.6 label $F_g$
+force on A right length 0.68 label $F_T$
+force on A left length 0.41 label $F_f$
+[/diagram]
+
+- **Agents:** Earth (gravity), the floor (normal force and friction) and the rope (tension). Nothing else touches the crate.
+- **Gravity:** $F_g = mg = (12\ \text{kg})(9.8\ \text{m/s}^2) = 118$ N, down.
+- **Vertical:** the crate neither lifts off nor sinks into the floor, so the vertical forces balance: $F_N = F_g = 118$ N.
+- **Horizontal:** $F_{net,x} = F_T - F_f = 50 - 30 = 20$ N. **Answer:** $F_{net} = 20$ N to the right.
+- **Check:** every arrow has an agent, and the lengths agree with the sizes — $F_N = F_g$ longest, $F_T$ longer than $F_f$ ✓.
+
+**Example B (a force at an angle).** A $5.0$ kg sled on frictionless ice is pulled by a rope at $30^\circ$ above the horizontal with tension $40$ N. Find the normal force and the net force.
+
+[diagram]
+fbd: on
+size: 1.8in
+dot A at (0, 0) [nolabel]
+force on A dir 30 length 1.31 label $F_T$ [components: $F_T\cos 30^\circ$ | $F_T\sin 30^\circ$]
+force on A up length 0.95 label $F_N$
+force on A down length 1.6 label $F_g$
+[/diagram]
+
+- **Components of the tension:** $F_{T,x} = 40\cos 30^\circ = 34.6$ N and $F_{T,y} = 40\sin 30^\circ = 20.0$ N (dashed in the diagram).
+- **Vertical:** the sled stays on the ice, so $F_N + F_{T,y} - F_g = 0$ and $F_N = (5.0)(9.8) - 20.0 = 49.0 - 20.0 = 29.0$ N. The rope lifts part of the weight, so $F_N < mg$.
+- **Horizontal:** the only horizontal force is $F_{T,x}$. **Answer:** $F_N = 29.0$ N; $F_{net} = 34.6$ N horizontally, in the direction of the pull.
+- **Check:** $\sqrt{34.6^2 + 20.0^2} = 40.0$ N, the full tension ✓.
+
+**Example C (no "force of the throw").** A $0.20$ kg ball has been thrown straight up and is still rising. Ignoring air resistance, draw its free-body diagram and find the net force.
+
+[diagram]
+size: 1.3in
+ball A radius 0.3 at (0, 0)
+velocity on A up length 1.2 label $\vec v$ [from edge]
+force on A down length 0.9 label $F_g$ [from edge]
+[/diagram]
+
+[diagram]
+fbd: on
+size: 1.3in
+dot A at (0, 0) [nolabel]
+force on A down length 1.2 label $F_g$
+[/diagram]
+
+- **Agents:** once the ball leaves the hand nothing touches it, so the only agent is Earth.
+- **FBD:** one arrow, $F_g = (0.20)(9.8) = 1.96$ N, down. **Answer:** $F_{net} = 1.96$ N downward — even though the ball is moving up. The velocity arrow (left picture) is not a force and does not go on the free-body diagram (right).
+- **Check:** a downward net force on an upward-moving ball slows it, which is what a rising ball does ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **A force in the direction of motion.** Moving objects don't carry a "force of motion"; a puck slides across frictionless ice with no forward force at all.
+- **Writing $F_N = mg$ by habit.** The normal force is whatever the perpendicular balance needs — less than $mg$ when a rope pulls up, more when someone pushes down, different again on a slope.
+- **Drawing a force and its components as solid arrows.** That counts the force twice. Draw the force; show components dashed, or only in the equations.
+- **Including forces the object exerts.** The crate's push on the floor acts on the floor and belongs on the floor's diagram.
+- **Arrows that don't start at the dot.** On the AP exam each force is a separate arrow starting on, and pointing away from, the dot.
+[/box]
+
+Section 4. **Practice**
+
+Draw a free-body diagram for each part before you calculate. Use $g = 9.8$ m/s².
+(a) A lamp hangs at rest from a single vertical cord. Name each force on the lamp and its agent, and compare their sizes.
+(b) A $3.0$ kg book is pushed to the right across a table by a horizontal $8.0$ N force; the table's friction force on the book is $5.0$ N. Find $F_g$, $F_N$ and the net force.
+(c) A student pushes a $20$ kg box across the floor with a $60$ N force directed $30^\circ$ below the horizontal. Find the horizontal component of the push and the normal force on the box.
+(d) Two horizontal forces act on a puck on frictionless ice: $6.0$ N east and $8.0$ N north. Find the magnitude and direction of the net force.
+(e) A block on a frictionless table is attached to a spring that pulls it to the left with $12$ N and to a string that pulls it to the right with $20$ N. Find the net force.
+(f) A $15$ kg wagon is pulled along level ground by its handle with a $50$ N force at $40^\circ$ above the horizontal. Ignoring friction, find the normal force and the net force.
+(g) A $10$ kg crate rests on the floor while a person pushes straight down on it with $50$ N. Find $F_N$. If the crate's mass were doubled and the push stayed the same, would $F_N$ double? Find the new value.
+(h) A box is shoved to the right and let go; it slides across a rough floor, slowing down. A student draws its free-body diagram during the slide with $F_g$ down, $F_N$ up, friction to the left and a force to the right "from the shove." Is the diagram correct? Justify your answer.
+
+Answer Key
+
+4. (a) Earth's gravitational force $F_g$ (down) and the cord's tension $F_T$ (up). The lamp is at rest, so they balance: $F_T = F_g$, drawn as arrows of equal length.
+  (b) $F_g = (3.0)(9.8) = 29.4$ N down; $F_N = 29.4$ N up (the vertical forces balance); $F_{net} = 8.0 - 5.0 = 3.0$ N to the right.
+  (c) Horizontal component: $60\cos 30^\circ = 52.0$ N. The push also has a downward component $60\sin 30^\circ = 30.0$ N, so $F_N = F_g + 30.0 = (20)(9.8) + 30.0 = 196 + 30.0 = 226$ N.
+  (d) $F_{net} = \sqrt{6.0^2 + 8.0^2} = 10.0$ N at $\tan^{-1}(8.0/6.0) = 53.1^\circ$ north of east.
+  (e) Gravity and $F_N$ balance; horizontally $F_{net} = 20 - 12 = 8.0$ N to the right.
+  (f) $F_{T,x} = 50\cos 40^\circ = 38.3$ N and $F_{T,y} = 50\sin 40^\circ = 32.1$ N. Vertical balance: $F_N = (15)(9.8) - 32.1 = 147 - 32.1 = 115$ N. **Answer:** $F_N = 115$ N; $F_{net} = 38.3$ N forward.
+  (g) $F_N = mg + 50 = 98 + 50 = 148$ N. With $m = 20$ kg: $F_N = 196 + 50 = 246$ N. **Answer:** no — $F_g$ doubles but the push does not, so $F_N$ grows by the factor $246/148 = 1.66$, not 2.
+  (h) **Claim:** no — the force "from the shove" does not belong. **Evidence:** once the hands let go, the only thing touching the box is the floor, which exerts $F_N$ up and friction to the left (opposing the sliding); Earth exerts $F_g$. **Reasoning:** every force needs a present agent; the shove is over, so the correct diagram has $F_g$ and $F_N$, equal and opposite, and friction to the left. That leftward net force is what slows the box. It keeps moving right for a while because no force is needed to keep an object moving.

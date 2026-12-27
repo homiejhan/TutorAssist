@@ -1,0 +1,103 @@
+P1.4.3 — Conservation of Linear Momentum
+AP Physics 1 · Unit 5: Linear Momentum · no uploaded textbook (AP CED 4.3)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.4.3, map: physics-1, unit: 5, title: Conservation of Linear Momentum, sources: none uploaded; CED 4.3, standards: AP Physics 1 CED 4.3 Conservation of Linear Momentum, prereqs: P1.4.2; P1.2.3, next: P1.4.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+- An **internal force** is exerted by one object in the system on another object in the system. An **external force** is exerted on the system by something outside it.
+- An **isolated system** is one on which the net external force is zero (or so small during the event that its impulse can be ignored).
+- **Conservation of linear momentum**: the total momentum of an isolated system does not change.
+- **Recoil** is the backward motion of one object when it pushes another forward, like a gun when it fires.
+- An **explosion** is any event in which internal forces push the parts of a system apart: real explosions, springs released between carts, skaters pushing off each other.
+[/box]
+
+[box: Key idea]
+When two objects in a system push on each other, Newton's third law says the forces are equal in size and opposite in direction, and they act for the same time. Their impulses are therefore equal and opposite, so whatever momentum one object gains, the other loses. Internal forces cannot change the system's total momentum; only an external impulse can:
+$$\Delta\vec p_{\text{sys}} = \vec J_{\text{ext}}$$
+If the system is isolated, $\vec J_{\text{ext}} = 0$ and
+$$m_1\vec v_{1i} + m_2\vec v_{2i} + \dots = m_1\vec v_{1f} + m_2\vec v_{2f} + \dots$$
+Because $\vec p_{\text{sys}} = m_{\text{total}}\vec v_{\text{cm}}$ (P1.4.1), the center of mass of an isolated system keeps a constant velocity, whatever the parts do.
+To use it:
+(1) **Choose the system** so that the large forces between the objects are internal (bullet and gun, both skaters, all the fragments).
+(2) Check that the external forces cancel (gravity and a normal force) or are negligible during the brief event.
+(3) Choose a positive direction and write the total momentum before and after.
+(4) Set them equal, solve, and read the sign of the answer as a direction.
+[/box]
+
+[box gold: Momentum is conserved, kinetic energy is not]
+In an explosion or a push-off the system starts with little or no kinetic energy and ends with a lot. That energy comes from chemical or spring potential energy; momentum is conserved, kinetic energy is not.
+[/box]
+
+[box gray: Connections]
+Builds on P1.4.2 Impulse and Change in Momentum and P1.2.3 Newton's Third Law. \\
+Leads to P1.4.4 Elastic and Inelastic Collisions, P1.4.5 Collisions in Two Dimensions and P1.6.4 Conservation of Angular Momentum.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (recoil).** A $4.0$ kg rifle, held loosely so it can move freely, fires a $0.010$ kg bullet at $600$ m/s. Find the rifle's recoil velocity.
+- **System:** rifle + bullet, at rest before firing, so $p_{\text{sys}} = 0$. The gas forces are internal.
+- **Conservation** (bullet's direction positive): $0 = (0.010)(600) + (4.0)v_r$
+- **Solve:** $v_r = -\dfrac{6.0}{4.0} = -1.5$ m/s, that is, $1.5$ m/s backward.
+- **Check:** after firing, $p_{\text{sys}} = 6.0 + (4.0)(-1.5) = 0$ ✓
+
+**Example B (pushing apart).** Two skaters stand at rest on smooth ice: Ana ($60$ kg) and Ben ($40$ kg). They push off each other, and Ben glides east at $3.0$ m/s. Find Ana's velocity. Where did their kinetic energy come from?
+
+[diagram]
+size: medium
+ground from (-0.5, 0) to (6.5, 0)
+block A [width 1.2 height 1.0] at (2.2, 0) [label: Ana]
+block B [width 1.0 height 0.8] at (3.8, 0) [label: Ben]
+vector (2.6, 1.8) to (1.6, 1.8) [green, label: $v_A$]
+vector (3.4, 1.8) to (4.9, 1.8) [green, label: $3.0$ m/s]
+[/diagram]
+
+- **System:** both skaters; gravity and the normal forces cancel, and the ice exerts almost no friction.
+- **Conservation** (east positive): $0 = (40)(3.0) + (60)v_A$, so $v_A = -2.0$ m/s ($2.0$ m/s west).
+- **Kinetic energy:** before, $0$; after, $\tfrac{1}{2}(40)(3.0)^2 + \tfrac{1}{2}(60)(2.0)^2 = 180 + 120 = 300$ J, which came from chemical energy in their muscles.
+- **Check:** Ben has $\tfrac{2}{3}$ of Ana's mass and $\tfrac{3}{2}$ of her speed; $(40)(3.0) = (60)(2.0) = 120\ \text{kg}\cdot\text{m/s}$ in opposite directions ✓
+
+**Example C (an explosion of a moving system).** A $3.0$ kg cart rolls right at $2.0$ m/s on a frictionless track. A spring on the cart suddenly launches a $1.0$ kg block forward, leaving the $2.0$ kg cart behind; the block moves right at $5.0$ m/s. Find the cart's velocity afterward.
+- **Before:** $p_{\text{sys}} = (3.0)(2.0) = 6.0\ \text{kg}\cdot\text{m/s}$.
+- **After:** $(1.0)(5.0) + (2.0)v_c = 6.0$, so $v_c = +0.50$ m/s (still right, but slower).
+- **Check (center of mass):** after the launch, $v_{\text{cm}} = \dfrac{(1.0)(5.0) + (2.0)(0.50)}{3.0} = 2.0$ m/s, unchanged ✓
+
+**Example D (choosing the system).** A $0.50$ kg ball is dropped from rest and falls for $1.0$ s. Is its momentum conserved?
+- **Ball alone:** gravity is external. $\Delta p = F_g\,\Delta t = (0.50)(9.8)(1.0) = 4.9\ \text{kg}\cdot\text{m/s}$ downward: not conserved.
+- **Ball + Earth:** gravity is now internal. The ball pulls up on the Earth with an equal force for the same time, so the Earth gains $4.9\ \text{kg}\cdot\text{m/s}$ upward. The total stays $0$: conserved.
+- **Check:** the Earth's speed is $\dfrac{4.9}{5.97 \times 10^{24}} = 8.2 \times 10^{-25}$ m/s, far too small to notice, which is why we usually ignore it ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Leaving an object out of the system.** The rifle's momentum alone is not conserved; the rifle-and-bullet system's is. Include every object that pushes on another.
+- **Losing the signs.** In a push-off the pieces move in opposite directions, so one velocity must come out negative.
+- **Using the wrong mass after the split.** In Example C the cart that remains has $2.0$ kg, not $3.0$ kg.
+- **Expecting kinetic energy to be conserved too.** Explosions create kinetic energy; only momentum is conserved.
+- **Ignoring a big external force.** Friction acting over several seconds, or a person holding a gun firmly against a wall, adds an external impulse; then the system's momentum changes.
+[/box]
+
+Section 4. **Practice**
+
+Ignore friction unless it is mentioned; use $g = 9.8$ m/s². Give answers to three significant figures.
+(a) A $150$ kg cannon on frictionless wheels fires a $5.0$ kg cannonball horizontally at $90$ m/s. Find the cannon's recoil velocity.
+(b) An $80$ kg astronaut floating at rest throws a $2.0$ kg wrench at $6.0$ m/s. Find the astronaut's velocity afterward.
+(c) A compressed spring is held between a $0.50$ kg cart and a $1.5$ kg cart at rest. When it is released, the $0.50$ kg cart moves left at $1.2$ m/s. Find the velocity of the $1.5$ kg cart.
+(d) A $5.0$ kg object sliding east at $4.0$ m/s on frictionless ice explodes into two pieces. The $2.0$ kg piece moves east at $12$ m/s. Find the velocity of the $3.0$ kg piece, and the velocity of the center of mass after the explosion.
+(e) A $50$ kg student stands on a $150$ kg boat drifting forward at $2.0$ m/s. She dives off the back of the boat, moving backward at $3.0$ m/s relative to the water. Find the boat's velocity afterward (ignore the water's drag during the dive).
+(f) A $0.20$ kg ball is thrown straight up and is in the air for $1.5$ s. Is momentum conserved for (i) the ball as the system and (ii) the ball and the Earth as the system? Explain each.
+(g) A gun fires a bullet. By what factor does the gun's recoil speed change if (i) the bullet's mass is doubled at the same muzzle speed, or (ii) the gun's mass is doubled with the original bullet?
+(h) Two skaters push off each other from rest; skater A has twice the mass of skater B. A student claims that skater A pushes harder because she is bigger. Use Newton's third law and conservation of momentum to evaluate the claim, and find the ratio of their speeds and of their kinetic energies. Justify your answer.
+
+Answer Key
+
+4. (a) $0 = (5.0)(90) + (150)v$, so $v = -3.0$ m/s: $3.0$ m/s opposite the cannonball.
+  (b) $0 = (2.0)(6.0) + (80)v$, so $v = -0.15$ m/s: $0.15$ m/s opposite the wrench.
+  (c) Right positive: $0 = (0.50)(-1.2) + (1.5)v$, so $v = +0.40$ m/s ($0.40$ m/s to the right).
+  (d) East positive: $(5.0)(4.0) = (2.0)(12) + (3.0)v$, so $20 = 24 + 3.0v$ and $v = -1.33$ m/s ($1.33$ m/s west). $v_{\text{cm}} = \dfrac{(2.0)(12) + (3.0)(-1.33)}{5.0} = 4.0$ m/s east, the same as before the explosion.
+  (e) Forward positive: $(200)(2.0) = (50)(-3.0) + (150)v$, so $400 = -150 + 150v$ and $v = 3.67$ m/s forward.
+  (f) (i) No: gravity is an external force on the ball, giving it an impulse of $(0.20)(9.8)(1.5) = 2.94\ \text{N}\cdot\text{s}$ downward. (ii) Yes: gravity is internal, so the Earth's equal and opposite change in momentum cancels the ball's (air resistance ignored).
+  (g) From $0 = m_b v_b + M v_g$, the recoil speed is $v_g = \dfrac{m_b v_b}{M}$. (i) Doubling $m_b$ doubles the recoil speed. (ii) Doubling $M$ halves it.
+  (h) **Claim:** the claim is wrong: the skaters push on each other equally hard. **Evidence:** by Newton's third law the two forces are equal in size and opposite in direction for the same time, so the impulses are equal and opposite, and $m_A v_A = m_B v_B$ with $m_A = 2m_B$, giving $v_B = 2v_A$. **Reasoning:** equal momenta in opposite directions keep the total at zero, so the lighter skater moves twice as fast. Kinetic energy is $K = p^2/2m$; with equal $p$, the lighter skater has twice the kinetic energy: $K_B/K_A = 2$.

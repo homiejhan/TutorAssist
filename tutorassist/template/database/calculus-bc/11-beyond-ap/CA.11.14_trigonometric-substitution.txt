@@ -1,0 +1,139 @@
+CA.11.14 — Trigonometric Substitution
+Calculus BC · Unit 11: Beyond AP · Stewart-ET §7.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.11.14, map: calculus-bc, unit: 11, title: Trigonometric Substitution, sources: Stewart-ET §7.3 (pp. 500–505), standards: —, prereqs: CA.11.13, next: CA.11.15, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In an ordinary $u$-substitution the new variable is a function of the old one ($u = 9 - x^2$). In an **inverse substitution** the old variable is written as a function of a new one, $x = g(\theta)$, so $dx = g'(\theta)\,d\theta$ (Stewart: the Substitution Rule used in reverse).
+A **trigonometric substitution** is an inverse substitution $x = a\sin\theta$, $x = a\tan\theta$ or $x = a\sec\theta$ (with $a > 0$) chosen so that a Pythagorean identity removes a square root.
+The **restriction** on $\theta$ is the interval that makes the substitution one-to-one; it is the same interval used to define the inverse trigonometric function.
+A **reference triangle** is a right triangle with angle $\theta$ whose sides are labeled from the substitution; it converts a trigonometric answer back to $x$.
+[/box]
+
+[box: Key idea]
+The root $\sqrt{a^2 - x^2}$ looks like a leg of a right triangle with hypotenuse $a$. Put $x = a\sin\theta$: then $a^2 - x^2 = a^2(1 - \sin^2\theta) = a^2\cos^2\theta$, and the root becomes $a\cos\theta$. Stewart's **Table of Trigonometric Substitutions**:
+
+| Expression | Substitution | Identity |
+|:---:|:---:|:---:|
+| $\sqrt{a^2 - x^2}$ | $x = a\sin\theta$, $\ -\tfrac{\pi}{2} \le \theta \le \tfrac{\pi}{2}$ | $1 - \sin^2\theta = \cos^2\theta$ |
+| $\sqrt{a^2 + x^2}$ | $x = a\tan\theta$, $\ -\tfrac{\pi}{2} < \theta < \tfrac{\pi}{2}$ | $1 + \tan^2\theta = \sec^2\theta$ |
+| $\sqrt{x^2 - a^2}$ | $x = a\sec\theta$, $\ 0 \le \theta < \tfrac{\pi}{2}$ or $\pi \le \theta < \tfrac{3\pi}{2}$ | $\sec^2\theta - 1 = \tan^2\theta$ |
+
+On these intervals $\cos\theta$, $\sec\theta$ and $\tan\theta$ are not negative, so the roots simplify to $a\cos\theta$, $a\sec\theta$ and $a\tan\theta$ with no absolute value.
+(1) **Look for a simpler method first.** $\int \dfrac{x}{\sqrt{x^2 + 4}}\,dx$ needs only $u = x^2 + 4$ (Stewart Example 4).
+(2) **Match the form** to a row of the table. A quadratic $x^2 + bx + c$ under the root is first written as a square plus or minus a constant by completing the square (CA.6.12).
+(3) **Substitute** $x$ and $dx$, and simplify the root with the identity.
+(4) **Integrate** the trigonometric integral (CA.11.13).
+(5) **Return to $x$**: for an indefinite integral, label a reference triangle from the substitution and read off the other functions of $\theta$; for a definite integral, change the limits to $\theta$ instead.
+[/box]
+
+[box gold: Replace $dx$ too]
+$x = a\sin\theta$ means $dx = a\cos\theta\,d\theta$. Substituting for the root but forgetting $dx$ is the most common way to get a wrong trigonometric integral.
+[/box]
+
+[box gray: Connections]
+Builds on CA.11.13 Trigonometric Integrals (every integral this method produces) and CA.6.12 Integrating with Long Division and Completing the Square.
+Leads to CA.11.15 Partial Fractions with Repeated and Quadratic Factors, whose quadratic pieces are finished with $x = a\tan\theta$, and to exact arc lengths and surface areas (CA.8.12, CA.11.11).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A ($x = a\sin\theta$, indefinite).** Find $\displaystyle\int \frac{dx}{x^2\sqrt{25 - x^2}}$.
+- **Match:** $\sqrt{25 - x^2}$ has $a = 5$. Let $x = 5\sin\theta$, $-\tfrac{\pi}{2} \le \theta \le \tfrac{\pi}{2}$; then $dx = 5\cos\theta\,d\theta$ and $\sqrt{25 - 25\sin^2\theta} = 5\cos\theta$.
+- **Substitute:**
+  $$\int \frac{5\cos\theta\,d\theta}{25\sin^2\theta\cdot 5\cos\theta} = \frac{1}{25}\int \csc^2\theta\,d\theta = -\frac{1}{25}\cot\theta + C$$
+- **Reference triangle:** $\sin\theta = \dfrac{x}{5}$, so the opposite side is $x$, the hypotenuse $5$, and the adjacent side $\sqrt{25 - x^2}$. Then $\cot\theta = \dfrac{\sqrt{25 - x^2}}{x}$.
+
+[figure]
+size: small
+labels: off
+right triangle ABC legs 4 3
+right angle ABC
+side BC $x$
+side AB $\sqrt{25 - x^2}$
+side CA $5$
+angle A $\theta$
+[/figure]
+
+- **Answer:** $\displaystyle\int \frac{dx}{x^2\sqrt{25 - x^2}} = -\frac{\sqrt{25 - x^2}}{25x} + C$
+- **Check (differentiate):** by the Quotient Rule, $\dfrac{d}{dx}\left[-\dfrac{\sqrt{25 - x^2}}{25x}\right] = -\dfrac{1}{25}\cdot\dfrac{\frac{-x}{\sqrt{25 - x^2}}\cdot x - \sqrt{25 - x^2}}{x^2} = \dfrac{1}{25}\cdot\dfrac{x^2 + (25 - x^2)}{x^2\sqrt{25 - x^2}} = \dfrac{1}{x^2\sqrt{25 - x^2}} \checkmark$
+
+**Example B ($x = a\tan\theta$, definite: change the limits).** Evaluate $\displaystyle\int_0^2 \frac{dx}{(x^2 + 4)^{3/2}}$.
+- **Match:** $(x^2 + 4)^{3/2} = \left(\sqrt{x^2 + 4}\right)^3$ with $a = 2$. Let $x = 2\tan\theta$; $dx = 2\sec^2\theta\,d\theta$ and $\sqrt{4\tan^2\theta + 4} = 2\sec\theta$.
+- **Change the limits:** $x = 0 \Rightarrow \tan\theta = 0 \Rightarrow \theta = 0$; $x = 2 \Rightarrow \tan\theta = 1 \Rightarrow \theta = \tfrac{\pi}{4}$.
+- **Substitute and integrate:**
+  $$\int_0^{\pi/4} \frac{2\sec^2\theta}{8\sec^3\theta}\,d\theta = \frac{1}{4}\int_0^{\pi/4} \cos\theta\,d\theta = \frac{1}{4}\Big[\sin\theta\Big]_0^{\pi/4} = \frac{\sqrt{2}}{8}$$
+- **Check (do it the other way):** convert back instead of changing limits. From $\tan\theta = \tfrac{x}{2}$ the triangle gives $\sin\theta = \tfrac{x}{\sqrt{x^2 + 4}}$, so $F(x) = \dfrac{x}{4\sqrt{x^2 + 4}}$. Then $F(2) - F(0) = \dfrac{2}{4\sqrt{8}} = \dfrac{\sqrt{2}}{8}$ ✓, and $F'(x) = \dfrac{(x^2 + 4) - x^2}{4(x^2 + 4)^{3/2}} = \dfrac{1}{(x^2 + 4)^{3/2}}$ ✓.
+
+**Example C ($x = a\sec\theta$).** Find $\displaystyle\int \frac{\sqrt{x^2 - 9}}{x}\,dx$ for $x > 3$.
+- **Match:** $a = 3$. Let $x = 3\sec\theta$, $0 \le \theta < \tfrac{\pi}{2}$; $dx = 3\sec\theta\tan\theta\,d\theta$ and $\sqrt{9\sec^2\theta - 9} = 3\tan\theta$.
+- **Substitute:**
+  $$\int \frac{3\tan\theta}{3\sec\theta}\cdot 3\sec\theta\tan\theta\,d\theta = 3\int \tan^2\theta\,d\theta = 3\int(\sec^2\theta - 1)\,d\theta = 3\tan\theta - 3\theta + C$$
+- **Reference triangle:** $\sec\theta = \dfrac{x}{3}$: hypotenuse $x$, adjacent side $3$, opposite side $\sqrt{x^2 - 9}$. So $\tan\theta = \dfrac{\sqrt{x^2 - 9}}{3}$ and $\theta = \sec^{-1}\!\left(\dfrac{x}{3}\right)$.
+
+[figure]
+size: small
+labels: off
+right triangle ABC legs 3 4
+right angle ABC
+side BC $\sqrt{x^2 - 9}$
+side AB $3$
+side CA $x$
+angle A $\theta$
+[/figure]
+
+- **Answer:** $\sqrt{x^2 - 9} - 3\sec^{-1}\!\left(\dfrac{x}{3}\right) + C$
+- **Check:** $\dfrac{d}{dx}\sqrt{x^2 - 9} = \dfrac{x}{\sqrt{x^2 - 9}}$ and $\dfrac{d}{dx}\sec^{-1}\dfrac{x}{3} = \dfrac{3}{x\sqrt{x^2 - 9}}$ for $x > 3$, so the derivative is $\dfrac{x^2 - 9}{x\sqrt{x^2 - 9}} = \dfrac{\sqrt{x^2 - 9}}{x} \checkmark$
+
+**Example D (complete the square first).** Find $\displaystyle\int \frac{dx}{\sqrt{x^2 + 6x + 13}}$.
+- **Complete the square:** $x^2 + 6x + 13 = (x + 3)^2 + 4$. Let $u = x + 3$, $du = dx$: the integral is $\displaystyle\int \frac{du}{\sqrt{u^2 + 4}}$.
+- **Match:** $u = 2\tan\theta$, $du = 2\sec^2\theta\,d\theta$, $\sqrt{u^2 + 4} = 2\sec\theta$:
+  $$\int \frac{2\sec^2\theta}{2\sec\theta}\,d\theta = \int \sec\theta\,d\theta = \ln|\sec\theta + \tan\theta| + C$$
+- **Back to $x$:** from $\tan\theta = \dfrac{u}{2}$, the triangle gives $\sec\theta = \dfrac{\sqrt{u^2 + 4}}{2}$, so the result is $\ln\left|\dfrac{\sqrt{u^2 + 4} + u}{2}\right| + C = \ln\left(\sqrt{x^2 + 6x + 13} + x + 3\right) + C_1$, where $C_1 = C - \ln 2$ (Stewart absorbs the constant the same way).
+- **Check:** with $R = \sqrt{x^2 + 6x + 13}$, $\dfrac{d}{dx}\ln(R + x + 3) = \dfrac{\frac{x + 3}{R} + 1}{R + x + 3} = \dfrac{(x + 3) + R}{R(R + x + 3)} = \dfrac{1}{R} \checkmark$
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Forgetting $dx$.** With $x = 3\sec\theta$, $dx = 3\sec\theta\tan\theta\,d\theta$, not $d\theta$. Write the $dx$ line before you substitute.
+- **Picking the wrong row.** $\sqrt{x^2 + 9}$ needs $x = 3\tan\theta$; $x = 3\sin\theta$ gives $\sqrt{9\sin^2\theta + 9}$, which no identity simplifies. Match the *sign pattern*: minus $x^2$ → sine, plus → tangent, $x^2$ minus → secant.
+- **Ignoring a coefficient on $x^2$.** In $\sqrt{9 - 4x^2}$, write $4x^2 = (2x)^2$ and let $2x = 3\sin\theta$, so $x = \tfrac{3}{2}\sin\theta$ — not $x = 3\sin\theta$.
+- **Leaving the answer in $\theta$, or using $x$-limits with $\theta$.** An indefinite answer must be in $x$ (use the triangle). In a definite integral either change the limits to $\theta$ or convert back before substituting the $x$-limits — never mix the two.
+- **Using a trig substitution when $u$ works.** If the derivative of the inside is already a factor ($x\,dx$ next to $\sqrt{x^2 + 16}$), a plain $u$-substitution is faster.
+[/box]
+
+Section 4. **Practice**
+
+Evaluate each integral. State the substitution you use.
+(a) $\displaystyle\int_0^3 \sqrt{9 - x^2}\,dx$, and check the answer with geometry.
+(b) $\displaystyle\int \frac{x^2}{\sqrt{4 - x^2}}\,dx$
+(c) $\displaystyle\int \frac{dx}{x^2\sqrt{x^2 + 9}}$
+(d) $\displaystyle\int_{2\sqrt{2}}^{4} \frac{dx}{x^2\sqrt{x^2 - 4}}$
+(e) Decide which one needs a trigonometric substitution, then evaluate both: (i) $\displaystyle\int \frac{x}{\sqrt{x^2 + 16}}\,dx$ (ii) $\displaystyle\int \frac{dx}{\sqrt{x^2 + 16}}$
+(f) $\displaystyle\int \frac{dx}{(x^2 - 2x + 5)^{3/2}}$
+(g) Find the exact length of the parabola $y = \tfrac{1}{2}x^2$ from $x = 0$ to $x = 1$, then give a decimal.
+
+Answer Key
+
+4. (a) $x = 3\sin\theta$, $dx = 3\cos\theta\,d\theta$, $\theta$ from $0$ to $\tfrac{\pi}{2}$:
+  $$\int_0^{\pi/2} 9\cos^2\theta\,d\theta = \frac{9}{2}\left[\theta + \tfrac{1}{2}\sin 2\theta\right]_0^{\pi/2} = \frac{9\pi}{4}$$
+  Geometry: $y = \sqrt{9 - x^2}$ is a quarter of a circle of radius $3$, area $\tfrac{1}{4}\pi(3^2) = \tfrac{9\pi}{4}$ ✓. **Answer:** $\tfrac{9\pi}{4}$
+  (b) $x = 2\sin\theta$, $dx = 2\cos\theta\,d\theta$, $\sqrt{4 - x^2} = 2\cos\theta$:
+  $$\int \frac{4\sin^2\theta\cdot 2\cos\theta}{2\cos\theta}\,d\theta = 4\int \sin^2\theta\,d\theta = 2\theta - \sin 2\theta + C = 2\theta - 2\sin\theta\cos\theta + C$$
+  Triangle: $\sin\theta = \tfrac{x}{2}$, $\cos\theta = \tfrac{\sqrt{4 - x^2}}{2}$. **Answer:** $2\sin^{-1}\!\left(\dfrac{x}{2}\right) - \dfrac{x\sqrt{4 - x^2}}{2} + C$
+  (c) $x = 3\tan\theta$, $dx = 3\sec^2\theta\,d\theta$, $\sqrt{x^2 + 9} = 3\sec\theta$:
+  $$\int \frac{3\sec^2\theta}{9\tan^2\theta\cdot 3\sec\theta}\,d\theta = \frac{1}{9}\int \frac{\cos\theta}{\sin^2\theta}\,d\theta = -\frac{1}{9\sin\theta} + C$$
+  Triangle: $\tan\theta = \tfrac{x}{3}$, so $\sin\theta = \tfrac{x}{\sqrt{x^2 + 9}}$. **Answer:** $-\dfrac{\sqrt{x^2 + 9}}{9x} + C$
+  (d) $x = 2\sec\theta$, $dx = 2\sec\theta\tan\theta\,d\theta$, $\sqrt{x^2 - 4} = 2\tan\theta$. Limits: $x = 2\sqrt{2} \Rightarrow \sec\theta = \sqrt{2} \Rightarrow \theta = \tfrac{\pi}{4}$; $x = 4 \Rightarrow \theta = \tfrac{\pi}{3}$.
+  $$\int_{\pi/4}^{\pi/3} \frac{2\sec\theta\tan\theta}{4\sec^2\theta\cdot 2\tan\theta}\,d\theta = \frac{1}{4}\int_{\pi/4}^{\pi/3} \cos\theta\,d\theta = \frac{1}{4}\left(\frac{\sqrt{3}}{2} - \frac{\sqrt{2}}{2}\right)$$
+  **Answer:** $\dfrac{\sqrt{3} - \sqrt{2}}{8} \approx 0.0397$
+  (e) (i) No trig substitution: $u = x^2 + 16$, $du = 2x\,dx$, so $\tfrac{1}{2}\int u^{-1/2}\,du = \sqrt{x^2 + 16} + C$.
+  (ii) $x = 4\tan\theta$: $\int \sec\theta\,d\theta = \ln|\sec\theta + \tan\theta| + C = \ln\left|\dfrac{\sqrt{x^2 + 16} + x}{4}\right| + C$. **Answer:** $\ln\left(x + \sqrt{x^2 + 16}\right) + C_1$
+  (f) $x^2 - 2x + 5 = (x - 1)^2 + 4$; $u = x - 1 = 2\tan\theta$, $du = 2\sec^2\theta\,d\theta$, $(u^2 + 4)^{3/2} = 8\sec^3\theta$:
+  $$\int \frac{2\sec^2\theta}{8\sec^3\theta}\,d\theta = \frac{1}{4}\int \cos\theta\,d\theta = \frac{1}{4}\sin\theta + C, \qquad \sin\theta = \frac{u}{\sqrt{u^2 + 4}}$$
+  **Answer:** $\dfrac{x - 1}{4\sqrt{x^2 - 2x + 5}} + C$
+  (g) $L = \displaystyle\int_0^1 \sqrt{1 + x^2}\,dx$. Let $x = \tan\theta$, $dx = \sec^2\theta\,d\theta$, $\theta$ from $0$ to $\tfrac{\pi}{4}$: $L = \displaystyle\int_0^{\pi/4} \sec^3\theta\,d\theta$. By the $\sec^3$ formula (CA.11.13):
+  $$L = \tfrac{1}{2}\Big[\sec\theta\tan\theta + \ln|\sec\theta + \tan\theta|\Big]_0^{\pi/4} = \tfrac{1}{2}\left[\sqrt{2} + \ln\left(1 + \sqrt{2}\right)\right]$$
+  **Answer:** $L = \tfrac{1}{2}\left[\sqrt{2} + \ln(1 + \sqrt{2})\right] \approx 1.148$

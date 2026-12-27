@@ -1,0 +1,85 @@
+A2.2.4 — Matrix Multiplication
+Algebra II · Unit 2: Systems, Matrices, and Linear Programming · Stewart-PC §9.4 · Stewart-PC §9.5 · Larson-PWL §7.5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.2.4, map: algebra-2, unit: 2, title: Matrix Multiplication, sources: Stewart-PC §9.4 (pp. 700–705); Stewart-PC §9.5 (p. 708 identity matrix); Larson-PWL §7.5 (pp. 122–123); Dolciani-AT2 §16-3 and §16-4 linked but have no text layer, standards: AP Precalculus 4.10; TEKS 2A.3B, prereqs: A2.2.3, next: A2.2.5, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+The **inner product** of a row and a column with the same number of entries is the number you get by multiplying corresponding entries and adding: $[a_1\ a_2\ \cdots\ a_n]$ with $\begin{bmatrix} b_1 \\ \vdots \\ b_n \end{bmatrix}$ gives $a_1 b_1 + a_2 b_2 + \cdots + a_n b_n$ (Stewart). The **product** $AB$ of two matrices is built from inner products of the rows of $A$ with the columns of $B$ — a **row-by-column** multiplication (Larson). The entries $a_{11}, a_{22}, \ldots$ of a square matrix, running from top left to bottom right, form its **main diagonal**. The **identity matrix** $I_n$ is the $n \times n$ matrix with $1$ in every main-diagonal position and $0$ everywhere else (Stewart); it plays the role that the number $1$ plays for ordinary multiplication. An operation is **commutative** if the order of the two things never matters; matrix multiplication is **not** commutative.
+[/box]
+
+[box: Key idea]
+$AB$ is defined only when the number of **columns of $A$** equals the number of **rows of $B$**. Write the dimensions side by side: $(m \times n)(n \times k)$ — the inner numbers must match, and the outer numbers give the dimension of the product, $m \times k$. Then (Stewart's definition): the entry $c_{ij}$ in row $i$, column $j$ of $C = AB$ is the inner product of the $i$th row of $A$ and the $j$th column of $B$.
+(1) Check the dimensions; if the inner numbers differ, the product is undefined.
+(2) For each entry of the product, run a finger across row $i$ of $A$ and down column $j$ of $B$, multiplying pairs and adding.
+(3) Place the result in row $i$, column $j$. Fill the whole $m \times k$ grid.
+**Properties** (Stewart, for products that are defined): $A(BC) = (AB)C$; $A(B + C) = AB + AC$ and $(B + C)A = BA + CA$; and $I_m A = A I_n = A$ for an $m \times n$ matrix $A$. But in general $AB \ne BA$: one product may be undefined while the other exists, or both exist with different dimensions, or both are square and still differ.
+**Why this strange rule?** It makes a matrix product compute *totals*. If each row of $Q$ lists quantities and the column $P$ lists prices, then $QP$ lists the total cost of each row — price $\times$ quantity, summed. And a linear system is one matrix equation: $\begin{bmatrix} 2 & -1 \\ 1 & 3 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 5 \\ 10 \end{bmatrix}$ multiplies out to $2x - y = 5$ and $x + 3y = 10$.
+[/box]
+
+[box gold: Rows of the first, columns of the second]
+Never multiply entry by entry. $\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}\begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}$ has top-left entry $1 \cdot 5 + 2 \cdot 7 = 19$, not $5$. Each entry of a product is a *sum* of products.
+[/box]
+
+[box gray: Connections]
+Builds on A2.2.3 Matrices: Addition, Subtraction, and Scalar Multiplication (dimension, entries). Leads to A2.2.5 Solving Systems with Augmented Matrices and A2.2.8 Inverse Matrices and Matrix Equations, where $AX = B$ is solved by multiplying by $A^{-1}$.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a $2 \times 2$ times a $2 \times 3$).** Let $A = \begin{bmatrix} 2 & -1 \\ 3 & 0 \end{bmatrix}$ and $B = \begin{bmatrix} 1 & 4 & -2 \\ 0 & 5 & 3 \end{bmatrix}$. Find $AB$ and $BA$ if they are defined.
+- **Dimensions:** $(2 \times 2)(2 \times 3)$ — inner numbers match, so $AB$ is $2 \times 3$. For $BA$: $(2 \times 3)(2 \times 2)$ — $3 \ne 2$, so $BA$ is **undefined**.
+- **Row 1 of $A$ with each column of $B$:** $2(1) + (-1)(0) = 2$; $2(4) + (-1)(5) = 3$; $2(-2) + (-1)(3) = -7$.
+- **Row 2 of $A$ with each column:** $3(1) + 0 = 3$; $3(4) + 0 = 12$; $3(-2) + 0 = -6$.
+  $$AB = \begin{bmatrix} 2 & 3 & -7 \\ 3 & 12 & -6 \end{bmatrix}$$
+- **Check:** the product is $2 \times 3$ as predicted ✓; recompute $c_{12}$: row $1$ $[2\ \ {-1}]$ with column $2$ $[4\ \ 5]$ gives $8 - 5 = 3$ ✓
+
+**Example B (both products defined, but different).** Let $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 0 & 1 \\ 2 & -1 \end{bmatrix}$. Compute $AB$ and $BA$.
+- **$AB$:** $\begin{bmatrix} 1(0) + 2(2) & 1(1) + 2(-1) \\ 3(0) + 4(2) & 3(1) + 4(-1) \end{bmatrix} = \begin{bmatrix} 4 & -1 \\ 8 & -1 \end{bmatrix}$.
+- **$BA$:** $\begin{bmatrix} 0(1) + 1(3) & 0(2) + 1(4) \\ 2(1) + (-1)(3) & 2(2) + (-1)(4) \end{bmatrix} = \begin{bmatrix} 3 & 4 \\ -1 & 0 \end{bmatrix}$.
+- **Conclusion:** $AB \ne BA$ — they do not share a single entry. Matrix multiplication is not commutative.
+- **Check:** $AI_2 = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix} = A$ ✓, so the identity does commute with everything.
+
+**Example C (a system as a matrix equation).** Write the system $2x - y = 5$, $x + 3y = 10$ as $AX = B$, and use the product to decide whether $(x, y) = (5, 5)$ is a solution.
+- **Set up:** the **coefficient matrix** $A = \begin{bmatrix} 2 & -1 \\ 1 & 3 \end{bmatrix}$, the unknown column $X = \begin{bmatrix} x \\ y \end{bmatrix}$, the constant column $B = \begin{bmatrix} 5 \\ 10 \end{bmatrix}$. Multiplying, $AX = \begin{bmatrix} 2x - y \\ x + 3y \end{bmatrix}$, and setting it equal to $B$ gives back both equations.
+- **Test $(5, 5)$:** $A\begin{bmatrix} 5 \\ 5 \end{bmatrix} = \begin{bmatrix} 10 - 5 \\ 5 + 15 \end{bmatrix} = \begin{bmatrix} 5 \\ 20 \end{bmatrix} \ne B$. Not a solution.
+- **Check with the actual solution** $x = \frac{25}{7}$, $y = \frac{15}{7}$ (from $y = 2x - 5$ and $7x - 15 = 10$): $A\begin{bmatrix} 25/7 \\ 15/7 \end{bmatrix} = \begin{bmatrix} 50/7 - 15/7 \\ 25/7 + 45/7 \end{bmatrix} = \begin{bmatrix} 5 \\ 10 \end{bmatrix}$ ✓
+
+**Example D (price times quantity).** Two stores sell notebooks, pens and binders at $\$4$, $\$2.50$ and $\$6$. One week's sales are $Q = \begin{bmatrix} 30 & 50 & 20 \\ 25 & 40 & 35 \end{bmatrix}$ (rows: store 1, store 2; columns: notebooks, pens, binders). Find each store's revenue.
+- **Set up the price column** in the same item order: $P = \begin{bmatrix} 4 \\ 2.5 \\ 6 \end{bmatrix}$. Then $(2 \times 3)(3 \times 1)$ gives a $2 \times 1$ revenue column.
+- **Multiply:** $QP = \begin{bmatrix} 30(4) + 50(2.5) + 20(6) \\ 25(4) + 40(2.5) + 35(6) \end{bmatrix} = \begin{bmatrix} 120 + 125 + 120 \\ 100 + 100 + 210 \end{bmatrix} = \begin{bmatrix} 365 \\ 410 \end{bmatrix}$.
+- **Answer:** store 1 took in $\$365$, store 2 $\$410$.
+- **Check:** each entry is price $\times$ quantity summed over the three items — exactly a revenue total ✓; $PQ$ would be $(3 \times 1)(2 \times 3)$, undefined, so the order matters.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Multiplying corresponding entries.** That is not matrix multiplication; each entry of $AB$ is a row-times-column *sum*.
+- **Checking the wrong dimensions.** $AB$ needs columns of $A$ $=$ rows of $B$. A $2 \times 3$ times a $2 \times 3$ is undefined; a $2 \times 3$ times a $3 \times 2$ is a $2 \times 2$.
+- **Assuming $AB = BA$.** Reversing the order can make the product undefined, change its dimension, or just change its entries (Example B). Keep factors in the order given.
+- **Using the wrong size of identity.** For a $2 \times 3$ matrix $A$, $I_2 A = A$ and $A I_3 = A$; $I_3 A$ is undefined.
+[/box]
+
+Section 4. **Practice**
+
+Compute each product, or state that it is undefined and why.
+(a) $A$ is $3 \times 2$, $B$ is $2 \times 4$ and $C$ is $4 \times 3$. For each of $AB$, $BA$, $BC$, $CA$, $AC$, state whether it is defined and, if so, its dimension.
+(b) $\begin{bmatrix} 1 & -2 \\ 0 & 3 \end{bmatrix}\begin{bmatrix} 4 & 1 \\ -1 & 2 \end{bmatrix}$
+(c) $\begin{bmatrix} 1 & 2 & 3 \\ -1 & 0 & 4 \end{bmatrix}\begin{bmatrix} 2 \\ -1 \\ 1 \end{bmatrix}$
+(d) For $A = \begin{bmatrix} 2 & 0 \\ 1 & 1 \end{bmatrix}$ and $B = \begin{bmatrix} 1 & 1 \\ 0 & 2 \end{bmatrix}$, find $AB$ and $BA$. Are they equal?
+(e) For $A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$, find $A^2 = AA$ and $A^3$, and verify that $I_2 A = A$.
+(f) Write the system $3x + 2y = 7$, $x - 4y = -5$ as a matrix equation $AX = B$, and check whether $\begin{bmatrix} 1 \\ 2 \end{bmatrix}$ is the solution.
+(g) Ticket sales on Friday and Saturday (rows) of adult and child tickets (columns) were $N = \begin{bmatrix} 140 & 60 \\ 210 & 95 \end{bmatrix}$. Adult tickets cost $\$12$ and child tickets $\$8$. Use a matrix product to find each day's revenue.
+(h) Explain why $A^2$ is undefined when $A$ is $4 \times 2$, and state which matrices can be squared. If $A$ is $m \times n$ and both $AB$ and $BA$ are defined, what must the dimension of $B$ be?
+
+Answer Key
+
+4. (a) $AB$: $(3 \times 2)(2 \times 4)$, defined, $3 \times 4$. $BA$: $(2 \times 4)(3 \times 2)$, undefined ($4 \ne 3$). $BC$: $(2 \times 4)(4 \times 3)$, defined, $2 \times 3$. $CA$: $(4 \times 3)(3 \times 2)$, defined, $4 \times 2$. $AC$: $(3 \times 2)(4 \times 3)$, undefined ($2 \ne 4$).
+  (b) $\begin{bmatrix} 1(4) + (-2)(-1) & 1(1) + (-2)(2) \\ 0(4) + 3(-1) & 0(1) + 3(2) \end{bmatrix} = \begin{bmatrix} 6 & -3 \\ -3 & 6 \end{bmatrix}$
+  (c) $(2 \times 3)(3 \times 1)$ gives $2 \times 1$: $\begin{bmatrix} 2 - 2 + 3 \\ -2 + 0 + 4 \end{bmatrix} = \begin{bmatrix} 3 \\ 2 \end{bmatrix}$
+  (d) $AB = \begin{bmatrix} 2 & 2 \\ 1 & 3 \end{bmatrix}$ and $BA = \begin{bmatrix} 3 & 1 \\ 2 & 2 \end{bmatrix}$. Not equal.
+  (e) $A^2 = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}$; $A^3 = A^2 A = \begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix}$. $I_2 A = \begin{bmatrix} 1(1) + 0 & 1(1) + 0 \\ 0 + 0 & 0 + 1 \end{bmatrix} = A$ ✓
+  (f) $\begin{bmatrix} 3 & 2 \\ 1 & -4 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 7 \\ -5 \end{bmatrix}$. Test: $\begin{bmatrix} 3 & 2 \\ 1 & -4 \end{bmatrix}\begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 3 + 4 \\ 1 - 8 \end{bmatrix} = \begin{bmatrix} 7 \\ -7 \end{bmatrix} \ne \begin{bmatrix} 7 \\ -5 \end{bmatrix}$, so it is **not** the solution. (The solution is $x = \frac{9}{7}$, $y = \frac{11}{7}$: $\frac{27}{7} + \frac{22}{7} = 7$ ✓, $\frac{9}{7} - \frac{44}{7} = -5$ ✓)
+  (g) $N\begin{bmatrix} 12 \\ 8 \end{bmatrix} = \begin{bmatrix} 140(12) + 60(8) \\ 210(12) + 95(8) \end{bmatrix} = \begin{bmatrix} 1680 + 480 \\ 2520 + 760 \end{bmatrix} = \begin{bmatrix} 2160 \\ 3280 \end{bmatrix}$: Friday $\$2160$, Saturday $\$3280$.
+  (h) $A^2 = AA$ would be $(4 \times 2)(4 \times 2)$, and the inner numbers $2$ and $4$ differ, so it is undefined. Only **square** matrices can be squared. If $A$ is $m \times n$, then $AB$ defined needs $B$ to have $n$ rows and $BA$ defined needs $B$ to have $m$ columns: $B$ must be $n \times m$.

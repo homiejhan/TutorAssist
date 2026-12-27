@@ -1,0 +1,177 @@
+CA.2.3 — The Derivative as a Function
+Calculus AB · Unit 2: Differentiation: Definition and Basic Rules · Demana-Calc §3.1 · Stewart-ET §2.8
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.2.3, map: calculus-ab, unit: 2, title: The Derivative as a Function, sources: Demana-Calc §3.1 (pp. 99–102); Stewart-ET §2.8 (pp. 153–156), standards: AP Calculus AB 2.2 Defining the Derivative of a Function and Using Derivative Notation, prereqs: CA.2.2, next: CA.2.4, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+In CA.2.2 the **derivative at a point**, $f'(a)$, was one number: the slope of the curve at $x = a$. Letting the point vary gives a new function. The **derivative of $f$** (Demana: "the derivative of the function $f$ with respect to the variable $x$") is the function $f'$ whose value at $x$ is the slope of the graph of $f$ at $(x, f(x))$.
+
+To **differentiate** $f$ means to find $f'$; the process is **differentiation**. The **domain of $f'$** is the set of $x$ in the domain of $f$ where the defining limit exists; it may be smaller than the domain of $f$. A function that has a derivative at every point of its domain is a **differentiable function**.
+
+**Leibniz notation** writes the derivative of $y = f(x)$ as $\dfrac{dy}{dx}$, read "$dy$ $dx$" or "the derivative of $y$ with respect to $x$". It is one symbol, not a fraction (for now). The vertical bar in $\dfrac{dy}{dx}\Big|_{x = a}$ means "evaluate at $x = a$".
+[/box]
+
+[box: Key idea]
+**Definition (Derivative).** The derivative of the function $f$ with respect to $x$ is the function $f'$ whose value at $x$ is
+$$f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h},$$
+provided the limit exists. This is the CA.2.2 limit with $a$ replaced by $x$. During the limit, $h$ is the variable and $x$ is held fixed like a constant.
+
+**To differentiate from the definition:**
+(1) Write $f(x + h)$ by replacing every $x$ with $(x + h)$.
+(2) Simplify $f(x + h) - f(x)$ until every term has a factor $h$ (expand; combine fractions; or multiply by a conjugate).
+(3) Cancel the $h$ in the denominator, then let $h \to 0$. State the domain of $f'$.
+
+**Notation** (Demana §3.1). For $y = f(x)$ all of these name the same derivative:
+$$f'(x) \qquad y' \qquad \frac{dy}{dx} \qquad \frac{df}{dx} \qquad \frac{d}{dx} f(x)$$
+$y'$ ("$y$ prime") is brief; $\frac{dy}{dx}$ names both variables; $\frac{d}{dx}$ says "differentiate with respect to $x$", an operation done to $f$. The value at a point is $f'(a)$, or $\frac{dy}{dx}\Big|_{x = a}$.
+
+**Graphing $f'$ from the graph of $f$.** The value of $f'$ at $x$ is the slope of $f$ at $x$, so:
+(1) Where $f$ has a horizontal tangent, $f' = 0$: the graph of $f'$ meets the $x$-axis.
+(2) Where $f$ is increasing (tangents slope up), $f' > 0$; where $f$ is decreasing, $f' < 0$.
+(3) Where $f$ is steepest, $f'$ is farthest from $0$; where a piece of $f$ is a straight line, $f'$ is constant there.
+(4) Estimate a few slopes, plot each as the point $(x, \text{slope})$ on new axes (the vertical axis now measures slope), and join them smoothly.
+[/box]
+
+[box gold: Expand $f(x + h)$ completely]
+For $f(x) = 2x^2$, $f(x + h) = 2(x + h)^2 = 2x^2 + 4xh + 2h^2$, not $2x^2 + h$. Every copy of $x$ becomes $(x + h)$, and the parentheses stay until you expand.
+[/box]
+
+[box gray: Connections]
+Builds on CA.2.2 The Derivative at a Point (the limit at one number).
+Leads to CA.2.4 Estimating Derivatives from Tables and Graphs, CA.2.5 Differentiability and Continuity (where $f'$ fails to exist), CA.2.6 The Power Rule, which replaces these limits with shortcuts, and CA.5.8 Sketching Graphs of Functions and Their Derivatives.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a polynomial from the definition).** Differentiate $f(x) = 2x^2 - 3x$. Then find $\frac{dy}{dx}\Big|_{x = 2}$ for $y = f(x)$.
+- **Write $f(x + h)$:** $2(x + h)^2 - 3(x + h) = 2x^2 + 4xh + 2h^2 - 3x - 3h$.
+- **Subtract $f(x)$:** $f(x + h) - f(x) = 4xh + 2h^2 - 3h = h(4x + 2h - 3)$.
+- **Cancel and take the limit:**
+  $$f'(x) = \lim_{h \to 0} \frac{h(4x + 2h - 3)}{h} = \lim_{h \to 0} (4x + 2h - 3) = 4x - 3$$
+- **Evaluate:** $\frac{dy}{dx}\Big|_{x = 2} = f'(2) = 4(2) - 3 = 5$.
+- **Check:** a secant with a small step at $x = 2$: $\dfrac{f(2.001) - f(2)}{0.001} = 5.002$, close to $5$ ✓
+
+**Example B (a rational function: combine the fractions).** Find $f'(x)$ for $f(x) = \dfrac{3}{x + 1}$.
+- **Numerator over a common denominator:**
+  $$\frac{3}{x + h + 1} - \frac{3}{x + 1} = \frac{3(x + 1) - 3(x + h + 1)}{(x + h + 1)(x + 1)} = \frac{-3h}{(x + h + 1)(x + 1)}$$
+- **Divide by $h$ and take the limit:**
+  $$f'(x) = \lim_{h \to 0} \frac{-3}{(x + h + 1)(x + 1)} = -\frac{3}{(x + 1)^2}$$
+- **Domain:** $f'$ exists for every $x \ne -1$, the same domain as $f$.
+- **Check:** $f'(x) < 0$ everywhere, and the graph of $y = \frac{3}{x + 1}$ (a hyperbola shifted left $1$) falls on both branches ✓
+
+**Example C (a root: the domain of $f'$ shrinks).** Find $f'(x)$ for $f(x) = \sqrt{x - 3}$ and compare the domains of $f$ and $f'$.
+- **Multiply by the conjugate:**
+  $$\frac{\sqrt{x + h - 3} - \sqrt{x - 3}}{h} \cdot \frac{\sqrt{x + h - 3} + \sqrt{x - 3}}{\sqrt{x + h - 3} + \sqrt{x - 3}} = \frac{1}{\sqrt{x + h - 3} + \sqrt{x - 3}}$$
+- **Limit:** $f'(x) = \dfrac{1}{2\sqrt{x - 3}}$.
+- **Domains:** $f$ is defined on $[3, \infty)$, but $f'$ only on $(3, \infty)$: at $x = 3$ the formula divides by $0$, because the graph rises vertically from its endpoint $(3, 0)$.
+- **Check:** $x = 7$: $f'(7) = \frac{1}{2 \cdot 2} = \frac{1}{4}$, and $\dfrac{\sqrt{4.001} - 2}{0.001} \approx 0.24998$ ✓
+
+**Example D (graphing $f'$ from the graph of $f$).** The graph of $f$ is shown on the left. Sketch the graph of $f'$.
+
+[graph]
+x: -2.5 to 2.5
+y: -4 to 4
+size: small
+title: Graph of $f$
+y = x^3 - 3x [navy]
+point (-1, 2)
+point (1, -2)
+[/graph]
+
+[graph]
+x: -2.5 to 2.5
+y: -4 to 10
+size: small
+ylabel: $y'$
+title: Graph of $f'$
+y = 3x^2 - 3 [red]
+points (-2, 9) (-1, 0) (0, -3) (1, 0) (2, 9)
+[/graph]
+
+- **Horizontal tangents:** at $(-1, 2)$ and $(1, -2)$, so $f'(-1) = 0$ and $f'(1) = 0$.
+- **Signs:** $f$ rises for $x < -1$ and $x > 1$, so $f' > 0$ there; $f$ falls on $(-1, 1)$, so $f' < 0$ there.
+- **Estimate slopes:** at $x = 0$ the curve falls most steeply, about $3$ down per $1$ across, so $f'(0) \approx -3$; at $x = \pm 2$ the tangents are steep, slope about $9$.
+- **Plot and join:** the points $(-2, 9)$, $(-1, 0)$, $(0, -3)$, $(1, 0)$, $(2, 9)$ lie on a U-shaped curve, shown on the right.
+- **Check:** the graph shown is $f(x) = x^3 - 3x$; from the definition, $f(x + h) - f(x) = 3x^2 h + 3xh^2 + h^3 - 3h$, so $f'(x) = 3x^2 - 3$, which gives exactly the five plotted values ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Treating $x$ as the limit variable.** In $\lim_{h \to 0}$ only $h$ moves. Do not substitute a number for $x$ or cancel an $x$ against an $h$.
+- **Stopping before the limit.** $4x + 2h - 3$ is the simplified difference quotient, not $f'(x)$; let $h \to 0$ to get $4x - 3$.
+- **Assuming $f'$ has the same domain as $f$.** Check where the final formula is defined: $f(x) = \sqrt{x - 3}$ has domain $[3, \infty)$, its derivative only $(3, \infty)$.
+- **Graphing $f$ again instead of its slopes.** The height of $f'$ is the *slope* of $f$. A high point of $f$ is where $f'$ crosses zero, not where $f'$ is high.
+- **Reading $\frac{dy}{dx}$ as a fraction.** For now it is one symbol meaning $f'(x)$; you cannot cancel the $d$'s.
+[/box]
+
+Section 4. **Practice**
+
+Use the definition of the derivative in (a)–(e) and state the domain of $f'$ when it differs from the domain of $f$.
+(a) $f(x) = 5x - x^2$
+(b) $f(x) = x^3 + 2x$
+(c) $g(x) = \dfrac{x}{x + 3}$
+(d) $f(x) = \sqrt{4x + 1}$
+(e) For $y = x^2 + 5x$, find $\dfrac{dy}{dx}$, then evaluate $\dfrac{dy}{dx}\Big|_{x = -2}$ and say where the tangent line is horizontal.
+(f) The graph of $f$ is made of three line segments. Find $f'(-2)$, $f'(0)$ and $f'(3)$, name the $x$-values in $(-3, 4)$ where $f'$ does not exist, and sketch $f'$.
+
+[graph]
+x: -4 to 5
+y: -2 to 4
+size: small
+title: Graph of $f$
+y = 2x + 5 for -3 <= x <= -1 [navy]
+y = 3 for -1 <= x <= 2 [navy]
+y = -2x + 7 for 2 <= x <= 4 [navy]
+[/graph]
+
+(g) The graph of $f$ is shown first. Which of the graphs A, B and C is the graph of $f'$? Give two reasons.
+
+[graph]
+x: -1.5 to 3.5
+y: -4 to 4
+size: 1.2in
+title: Graph of $f$
+y = x^3 - 3x^2 + 2 [navy]
+[/graph]
+
+[graph]
+x: -1.5 to 3.5
+y: -4 to 6
+size: 1.2in
+title: A)
+y = -3x^2 + 6x [red]
+[/graph]
+
+[graph]
+x: -1.5 to 3.5
+y: -4 to 6
+size: 1.2in
+title: B)
+y = 3x^2 - 3 [red]
+[/graph]
+
+[graph]
+x: -1.5 to 3.5
+y: -4 to 6
+size: 1.2in
+title: C)
+y = 3x^2 - 6x [red]
+[/graph]
+
+Answer Key
+
+4. (a) $f(x + h) - f(x) = 5h - 2xh - h^2 = h(5 - 2x - h)$, so the quotient is $5 - 2x - h \to 5 - 2x$. **Answer:** $f'(x) = 5 - 2x$
+  (b) $(x + h)^3 + 2(x + h) - x^3 - 2x = 3x^2 h + 3xh^2 + h^3 + 2h$, so the quotient is $3x^2 + 3xh + h^2 + 2 \to 3x^2 + 2$. **Answer:** $f'(x) = 3x^2 + 2$
+  (c) Combine:
+  $$\frac{x + h}{x + h + 3} - \frac{x}{x + 3} = \frac{(x + h)(x + 3) - x(x + h + 3)}{(x + h + 3)(x + 3)} = \frac{3h}{(x + h + 3)(x + 3)}$$
+  Divide by $h$ and let $h \to 0$. **Answer:** $g'(x) = \dfrac{3}{(x + 3)^2}$, for $x \ne -3$ (same domain as $g$).
+  (d) Conjugate:
+  $$\frac{\sqrt{4x + 4h + 1} - \sqrt{4x + 1}}{h} = \frac{4h}{h\left(\sqrt{4x + 4h + 1} + \sqrt{4x + 1}\right)} \to \frac{4}{2\sqrt{4x + 1}}$$
+  **Answer:** $f'(x) = \dfrac{2}{\sqrt{4x + 1}}$; $f$ has domain $\left[-\frac{1}{4}, \infty\right)$ but $f'$ only $\left(-\frac{1}{4}, \infty\right)$.
+  (e) $(x + h)^2 + 5(x + h) - x^2 - 5x = 2xh + h^2 + 5h$, so $\frac{dy}{dx} = 2x + 5$. At $x = -2$: $2(-2) + 5 = 1$. Horizontal tangent where $2x + 5 = 0$.
+  **Answer:** $\frac{dy}{dx} = 2x + 5$; $\frac{dy}{dx}\Big|_{x = -2} = 1$ (the same as $f'(-2) = 1$); horizontal tangent at $x = -\frac{5}{2}$.
+  (f) Slopes of the segments: from $(-3, -1)$ to $(-1, 3)$ the slope is $\frac{4}{2} = 2$; from $(-1, 3)$ to $(2, 3)$ it is $0$; from $(2, 3)$ to $(4, -1)$ it is $\frac{-4}{2} = -2$. So $f'(-2) = 2$, $f'(0) = 0$, $f'(3) = -2$. At the corners $x = -1$ and $x = 2$ the slopes on the two sides differ, so $f'$ does not exist there (see CA.2.5). The graph of $f'$ is three horizontal pieces: $y = 2$ on $(-3, -1)$, $y = 0$ on $(-1, 2)$, $y = -2$ on $(2, 4)$, with open circles at the ends.
+
+  (g) $f$ has horizontal tangents at $x = 0$ (a high point) and $x = 2$ (a low point), so $f'$ must cross the $x$-axis at $0$ and $2$; that rules out B, whose zeros are $\pm 1$. $f$ falls between $0$ and $2$, so $f' < 0$ there; that rules out A, which is positive on $(0, 2)$. **Answer:** C. (The graph of $f$ is $x^3 - 3x^2 + 2$, whose derivative from the definition is $3x^2 - 6x$, graph C.)

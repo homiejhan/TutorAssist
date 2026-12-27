@@ -1,0 +1,138 @@
+CA.1.1 — Introduction to Limits
+Calculus AB · Unit 1: Limits and Continuity · Demana-Calc §2.1 · Stewart-ET §2.1 · Stewart-ET §2.2
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: CA.1.1, map: calculus-ab, unit: 1, title: Introduction to Limits, sources: Demana-Calc §2.1 (pp. 59–61); Stewart-ET §2.1 (pp. 78–81); Stewart-ET §2.2 (pp. 83–84), standards: CED 1.1; CED 1.2, prereqs: A2.1.2, next: CA.1.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **position function** $y = f(t)$ gives where a moving object is at time $t$.
+The **average speed** (Demana: *average rate of change*) over the time interval from $t$ to $t + h$ is the change in position divided by the elapsed time $h$: $\dfrac{\Delta y}{\Delta t} = \dfrac{f(t + h) - f(t)}{h}$. $\Delta y$ is read "delta $y$."
+The **instantaneous speed** is the speed at one instant of time — what a speedometer shows.
+The **limit** of $f(x)$ as $x$ **approaches** $c$ is the single number $L$ that the values $f(x)$ get as close to as we like when $x$ is close enough to $c$ (on either side) but **not equal** to $c$. We write $\lim\limits_{x \to c} f(x) = L$, read "the limit of $f$ of $x$ as $x$ approaches $c$ equals $L$." Another way to write it: $f(x) \to L$ as $x \to c$.
+[/box]
+
+[box: Key idea]
+Speed at an instant seems impossible to compute: over an instant no time passes, so the formula $\Delta y / \Delta t$ would need $h = 0$, and $0/0$ is undefined. Calculus gets around this by asking what the average speeds *approach* as the interval shrinks.
+(1) Write the average speed over $[t, t + h]$ as a formula in $h$.
+(2) **Solve numerically:** evaluate it for $h = 0.1,\ 0.01,\ 0.001, \dots$ and look for the number the values approach.
+(3) **Confirm algebraically:** expand and simplify for $h \ne 0$ until $h$ is out of the denominator; then let $h$ approach $0$.
+That number is the limit, and it *is* the instantaneous speed. The same idea — a limit — will give the slope of a curve, continuity, the derivative and the integral.
+The limit describes the values of $f$ **near** $c$, never **at** $c$. For instance $\lim\limits_{x \to 3} \dfrac{x^2 - 9}{x - 3} = 6$ even though the fraction is undefined at $x = 3$.
+Demana also states the precise ("$\varepsilon$–$\delta$") version: $\lim\limits_{x \to c} f(x) = L$ if for every $\varepsilon > 0$ there is a $\delta > 0$ with $0 < |x - c| < \delta \Rightarrow |f(x) - L| < \varepsilon$. The AP exam uses the informal meaning above.
+[/box]
+
+[box gold: Limit is not the same as value]
+$\lim\limits_{x \to c} f(x)$ and $f(c)$ answer different questions. The limit can exist when $f(c)$ is undefined, and it can differ from $f(c)$. Only for a function like a polynomial are the two always equal.
+[/box]
+
+[box gray: Connections]
+Builds on A2.1.2 Parent Functions and Their Characteristics (reading values and graphs of functions).
+Leads to CA.1.2 Estimating Limits from Graphs and Tables, CA.1.3 Limit Laws and Direct Substitution, and CA.2.1 Average and Instantaneous Rates of Change, where the same limit gives the slope of a tangent line.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (speed at an instant).** A stone dropped from a high bridge falls $s(t) = 4.9t^2$ meters in the first $t$ seconds. Find its average speed during the first $3$ seconds, then its speed at the instant $t = 3$.
+- **Average speed on $[0, 3]$:** $\dfrac{s(3) - s(0)}{3 - 0} = \dfrac{44.1 - 0}{3} = 14.7$ m/s.
+- **Average speed on $[3, 3 + h]$:**
+  $$\dfrac{\Delta s}{\Delta t} = \dfrac{4.9(3 + h)^2 - 4.9(3)^2}{h}$$
+- **Solve numerically:**
+
+| $h$ (s) | $1$ | $0.1$ | $0.01$ | $0.001$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $\Delta s / \Delta t$ (m/s) | $34.3$ | $29.89$ | $29.449$ | $29.4049$ |
+
+- **Confirm algebraically:** for $h \ne 0$,
+  $$\dfrac{4.9(9 + 6h + h^2) - 44.1}{h} = \dfrac{29.4h + 4.9h^2}{h} = 29.4 + 4.9h$$
+- **Let $h \to 0$:** $\lim\limits_{h \to 0} (29.4 + 4.9h) = 29.4$. At $t = 3$ the stone is falling at $29.4$ m/s.
+- **Check:** the table values $34.3, 29.89, 29.449, \dots$ are exactly $29.4 + 4.9h$ for each $h$, and they close in on $29.4$ ✓
+
+**Example B (the limit ignores the value at $c$).** Compare three functions near $x = 3$:
+$f(x) = \dfrac{x^2 - 9}{x - 3}$, $\quad g(x) = \begin{cases} \dfrac{x^2 - 9}{x - 3}, & x \ne 3 \\ 2, & x = 3 \end{cases}$, $\quad h(x) = x + 3$.
+
+[graph]
+title: f
+size: small
+x: 0 to 5
+y: 0 to 8
+y = x + 3 for 0 <= x < 3
+y = x + 3 for 3 < x <= 5
+[/graph]
+
+[graph]
+title: g
+size: small
+x: 0 to 5
+y: 0 to 8
+y = x + 3 for 0 <= x < 3
+y = x + 3 for 3 < x <= 5
+point (3, 2)
+[/graph]
+
+[graph]
+title: h
+size: small
+x: 0 to 5
+y: 0 to 8
+y = x + 3 for 0 <= x <= 5
+[/graph]
+
+- **Simplify for $x \ne 3$:** $\dfrac{x^2 - 9}{x - 3} = \dfrac{(x - 3)(x + 3)}{x - 3} = x + 3$, so all three graphs are the line $y = x + 3$ near $x = 3$; they differ only at the single point $x = 3$.
+- **Values at 3:** $f(3)$ is undefined (open circle), $g(3) = 2$ (the dot below the line), $h(3) = 6$.
+- **Limits at 3:** as $x \to 3$ from either side, all three sets of values approach $6$:
+  $$\lim_{x \to 3} f(x) = \lim_{x \to 3} g(x) = \lim_{x \to 3} h(x) = 6$$
+- **Check:** a table for $f$ gives $f(2.99) = 5.99$, $f(3.01) = 6.01$, $f(2.999) = 5.999$, $f(3.001) = 6.001$ — both sides close in on $6$ ✓
+
+**Example C (reading limit notation in context).** $W(t)$ is the depth of water, in feet, in a storage tank $t$ minutes after a valve opens. Explain $\lim\limits_{t \to 8} W(t) = 3.5$ in words.
+- **Read the symbols:** "the limit of $W$ of $t$ as $t$ approaches $8$ equals $3.5$."
+- **Meaning:** as the time gets closer and closer to $8$ minutes (just before or just after), the depth of the water gets closer and closer to $3.5$ feet.
+- **What it does not say:** it gives no information about $W(8)$ itself. The depth at exactly $8$ minutes is a separate fact.
+- **Check:** the units come from the function — inputs in minutes, outputs in feet — so the limit $3.5$ is a depth in feet ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Putting $h = 0$ into the average-speed formula.** That gives $0/0$, which is undefined, not "zero speed." Simplify for $h \ne 0$ first (or use a table), *then* let $h$ approach $0$.
+- **Treating the limit as the function value.** $\lim\limits_{x \to c} f(x)$ is about $x$ near $c$. In Example B, $g(3) = 2$ but the limit is $6$. Read the graph's curve, not the lone dot.
+- **Using only one side, or too few values.** Stewart warns that a table can mislead: test values on *both* sides of $c$, and closer and closer to $c$, before trusting a guess (a calculator's rounding can also give false values very near $c$).
+- **Sloppy notation.** "$\lim f(x) = 6$" with no "$x \to 3$" says nothing; and once you drop the word $\lim$ in a chain of equalities, the statement changes meaning. Write $\lim\limits_{x \to 3}$ on every line until you substitute.
+[/box]
+
+Section 4. **Practice**
+
+Work each part. Show the average-speed formula and its simplified form where a speed is asked for.
+(a) A cart on a track is $s(t) = 2t^2 + t$ feet from the start after $t$ seconds. Find its average speed over the interval $[1, 3]$.
+(b) For the same cart, simplify the average speed over $[1, 1 + h]$ and use it to find the cart's speed at the instant $t = 1$.
+(c) Write in limit notation: "As $x$ approaches $-2$, the values of $g(x)$ approach $9$."
+(d) Write $\lim\limits_{x \to 4} \sqrt{x} = 2$ in words.
+(e) The graph of $p$ is shown. Find $\lim\limits_{x \to 2} p(x)$ and $p(2)$.
+
+[graph]
+size: small
+x: -1 to 5
+y: -1 to 6
+y = x + 1 for -1 <= x < 2
+y = x + 1 for 2 < x <= 4.5
+point (2, 1)
+[/graph]
+
+(f) The table gives values of $k(x) = \dfrac{x^4 - 1}{x - 1}$ near $x = 1$. Estimate $\lim\limits_{x \to 1} k(x)$, and say whether $k(1)$ exists.
+
+| $x$ | $0.9$ | $0.99$ | $0.999$ | $1.001$ | $1.01$ | $1.1$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $k(x)$ | $3.439$ | $3.9404$ | $3.9940$ | $4.0060$ | $4.0604$ | $4.641$ |
+
+(g) True or false? Explain. "If $\lim\limits_{x \to 5} f(x) = 2$, then $f(5) = 2$."
+(h) A ball is thrown straight up; its height after $t$ seconds is $H(t) = 64t - 16t^2$ feet. Find its instantaneous velocity at $t = 1$, and say what the sign tells you.
+
+Answer Key
+
+4. (a) $s(3) = 2(9) + 3 = 21$ and $s(1) = 2 + 1 = 3$, so the average speed is $\dfrac{21 - 3}{3 - 1} = \dfrac{18}{2}$. **Answer:** $9$ ft/s.
+  (b) $\dfrac{s(1 + h) - s(1)}{h} = \dfrac{2(1 + 2h + h^2) + (1 + h) - 3}{h} = \dfrac{5h + 2h^2}{h} = 5 + 2h$ for $h \ne 0$. As $h \to 0$, $5 + 2h \to 5$. **Answer:** $5$ ft/s.
+  (c) $\lim\limits_{x \to -2} g(x) = 9$
+  (d) "The limit of the square root of $x$ as $x$ approaches $4$ equals $2$": as $x$ gets close to $4$ (on either side), $\sqrt{x}$ gets close to $2$.
+  (e) Near $x = 2$ the graph is the line $y = x + 1$ with an open circle at $(2, 3)$, so the values approach $3$; the solid dot shows the value. **Answer:** $\lim\limits_{x \to 2} p(x) = 3$ and $p(2) = 1$.
+  (f) From the left the values $3.439, 3.9404, 3.9940$ rise toward $4$; from the right $4.641, 4.0604, 4.0060$ fall toward $4$. **Answer:** $\lim\limits_{x \to 1} k(x) = 4$; $k(1)$ does not exist (the denominator is $0$). (Algebra agrees: $\dfrac{x^4 - 1}{x - 1} = x^3 + x^2 + x + 1$ for $x \ne 1$, which is $4$ at $x = 1$.)
+  (g) **False.** The limit says nothing about the value at $5$. Example: $f(x) = 2$ for $x \ne 5$ and $f(5) = 7$ has $\lim\limits_{x \to 5} f(x) = 2$ but $f(5) = 7$ (and $f(5)$ could even be undefined).
+  (h) $H(1) = 48$. $\dfrac{H(1 + h) - H(1)}{h} = \dfrac{64 + 64h - 16(1 + 2h + h^2) - 48}{h} = \dfrac{32h - 16h^2}{h} = 32 - 16h$ for $h \ne 0$, which approaches $32$ as $h \to 0$. **Answer:** $32$ ft/s; it is positive, so at $t = 1$ the ball is still rising.

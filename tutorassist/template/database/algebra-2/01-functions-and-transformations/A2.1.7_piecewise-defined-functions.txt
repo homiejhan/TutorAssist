@@ -1,0 +1,130 @@
+A2.1.7 — Piecewise-Defined Functions
+Algebra II · Unit 1: Functions and Transformations · Blakely-ACA §9.5 · Larson-PWL §1.3
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.1.7, map: algebra-2, unit: 1, title: Piecewise-Defined Functions, sources: Blakely-ACA §9.5; Larson-PWL §1.3 (pp. 9–11), standards: TEKS 2A.2A; TEKS 2A.6C; SAT Advanced Math, prereqs: A2.1.2, next: A2.2.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **piecewise-defined function** (Blakely) is a function whose domain is broken into different sections, with a different rule on each section. Each rule together with the section of the domain it applies to is a **piece**, and the $x$-values where one piece hands over to the next are the **breakpoints**. On a graph, a **closed dot** marks an endpoint that belongs to the piece and an **open dot** marks one that does not; a piece whose rule is a constant draws a horizontal segment, so a function made only of such pieces is a **step function**. The most famous step function is the **greatest integer function**, $\lfloor x \rfloor$ = the greatest integer less than or equal to $x$ (Blakely and Larson write it with double brackets, [[x]]). It rounds every number *down* to an integer.
+[/box]
+
+[box: Key idea]
+A piecewise function is written as a stack of rules, each with its condition:
+$$f(x) = \begin{cases} x^2 - 1 & \text{if } x < -1 \\ 2x + 3 & \text{if } -1 \le x < 2 \\ 5 & \text{if } x \ge 2 \end{cases}$$
+**To evaluate** $f(c)$: find the one condition that $c$ satisfies, and use only that rule. At a breakpoint, look at the inequality signs — exactly one piece should include it. If no condition holds, $c$ is not in the domain.
+**To graph:**
+(1) Graph each rule only over its own section of the domain.
+(2) Mark both ends of every piece, even the open ones: a closed dot for $\le$ or $\ge$, an open dot for $<$ or $>$. Where two pieces meet at the same point, the closed dot wins and the graph is simply connected.
+(3) Read the domain as the union of the sections and the range from the heights the pieces actually reach.
+**To write the rule** from a graph: for each piece, find its equation (for a segment, slope and a point) and its $x$-section, with inequality signs matching the dots. From a context: each different pricing rule, speed or stage is a piece, and the conditions say when it applies.
+**Absolute value is piecewise** (Blakely): $|x| = x$ for $x \ge 0$ and $|x| = -x$ for $x < 0$. For $|{\rm expression}|$, find where the expression is $0$; on the side where it is positive the bars do nothing, on the other side they attach a minus sign.
+**The greatest integer function** is a step function: $\lfloor x \rfloor = k$ for every $x$ with $k \le x < k + 1$, so each step is a segment closed on the left and open on the right, one unit long and one unit up from the last. Its domain is all reals and its range is the integers.
+[/box]
+
+[box gold: Round down, even for negatives]
+$\lfloor 2.9 \rfloor = 2$, but $\lfloor -2.9 \rfloor = -3$: the greatest integer *less than or equal to* $-2.9$ is $-3$, not $-2$. "Drop the decimal part" is wrong for negative numbers.
+[/box]
+
+[box gray: Connections]
+Builds on A2.1.2 Parent Functions and Their Characteristics and A2.1.6 Absolute Value Functions and Their Graphs. Leads to A2.2.1 Systems of Linear Equations in Three Variables (Unit 2); piecewise rules return in limits and continuity in Calculus AB.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (evaluating).** For the function $f$ in the Key idea box, find $f(-3)$, $f(-1)$, $f(1.5)$, $f(2)$ and $f(4)$.
+- **$f(-3)$:** $-3 < -1$, first piece: $(-3)^2 - 1 = 8$.
+- **$f(-1)$:** a breakpoint. The first piece needs $x < -1$ (not satisfied); the second needs $-1 \le x$ ✓: $2(-1) + 3 = 1$.
+- **$f(1.5)$:** $-1 \le 1.5 < 2$, second piece: $2(1.5) + 3 = 6$.
+- **$f(2)$ and $f(4)$:** both satisfy $x \ge 2$, third piece: $5$ and $5$. Every input matched exactly one condition ✓
+
+**Example B (graphing; domain and range).** Graph $g(x) = \begin{cases} 2x + 4 & \text{if } x < -1 \\ x^2 - 3 & \text{if } -1 \le x \le 2 \end{cases}$ and give its domain and range.
+- **First piece:** the line $y = 2x + 4$ for $x < -1$: it runs up to $(-1, 2)$, drawn as an open dot since $-1$ is excluded.
+- **Second piece:** the parabola $y = x^2 - 3$ on $[-1, 2]$: closed dots at $(-1, -2)$ and $(2, 1)$, vertex $(0, -3)$ between them.
+
+[graph]
+x: -5 to 4
+y: -5 to 4
+size: small
+y = 2x + 4 for x < -1
+y = x^2 - 3 for -1 <= x <= 2
+[/graph]
+
+- **Domain:** $(-\infty, -1) \cup [-1, 2] = (-\infty, 2]$.
+- **Range:** the line piece takes every value below $2$, i.e. $(-\infty, 2)$; the parabola piece takes $[-3, 1]$. Together: $(-\infty, 2)$ — the value $2$ itself is never reached (open dot).
+- **Check:** $g(-1) = (-1)^2 - 3 = -2$ from the second piece ✓; $g(-2) = 0$ and $g(2) = 1$ ✓
+
+**Example C (writing rules).** (i) Write $|2x - 6|$ as a piecewise function. (ii) Write the rule for the graph shown.
+
+[graph]
+x: -4 to 4
+y: -2 to 5
+size: small
+y = x + 4 for -3 <= x < 0
+y = x - 1 for 0 <= x <= 3
+[/graph]
+
+- **(i) Find the zero:** $2x - 6 = 0$ at $x = 3$. For $x \ge 3$ the inside is $\ge 0$, so the bars do nothing; for $x < 3$ they negate it:
+  $$|2x - 6| = \begin{cases} 2x - 6 & \text{if } x \ge 3 \\ -2x + 6 & \text{if } x < 3 \end{cases}$$
+- **(ii) Left piece:** from $(-3, 1)$ to $(0, 4)$ the slope is $\frac{4 - 1}{0 - (-3)} = 1$, so $y = x + 4$; the dots say $-3 \le x < 0$.
+- **Right piece:** from $(0, -1)$ to $(3, 2)$ the slope is $1$ again, $y = x - 1$, for $0 \le x \le 3$.
+  $$h(x) = \begin{cases} x + 4 & \text{if } -3 \le x < 0 \\ x - 1 & \text{if } 0 \le x \le 3 \end{cases}$$
+- **Check:** (i) at $x = 1$: $|2 - 6| = 4$ and $-2(1) + 6 = 4$ ✓. (ii) $h(0) = -1$ (closed dot), and the open dot at $(0, 4)$ is where $x + 4$ would be ✓
+
+**Example D (the greatest integer function).** Find $\lfloor 3.7 \rfloor$, $\lfloor -1.2 \rfloor$ and $\lfloor 5 \rfloor$, then graph $y = \lfloor x \rfloor$ for $-2 \le x < 3$.
+- **Evaluate:** $\lfloor 3.7 \rfloor = 3$ (the greatest integer $\le 3.7$); $\lfloor -1.2 \rfloor = -2$ (the integers $\le -1.2$ are $-2, -3, \ldots$); $\lfloor 5 \rfloor = 5$ (an integer is its own floor).
+- **Graph:** on $[-2, -1)$ the value is $-2$; on $[-1, 0)$ it is $-1$; and so on up to $[2, 3)$ where it is $2$. Each step is closed on the left, open on the right.
+
+[graph]
+x: -3 to 4
+y: -3 to 4
+size: small
+y = -2 for -2 <= x < -1
+y = -1 for -1 <= x < 0
+y = 0 for 0 <= x < 1
+y = 1 for 1 <= x < 2
+y = 2 for 2 <= x < 3
+[/graph]
+
+- **Check:** $\lfloor 3.7 \rfloor = 3 \le 3.7 < 4$ ✓; $-2 \le -1.2 < -1$ ✓; the vertical line test passes, since each $x$ sits on exactly one step ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Plugging a value into every piece.** $f(-3)$ in Example A is $8$, not "$8$, $-3$ and $5$." One input, one condition, one rule.
+- **Putting a breakpoint in two pieces (or none).** The conditions must hand each breakpoint to exactly one piece — compare $x < -1$ with $-1 \le x$. Two closed dots at the same $x$ would fail the vertical line test; and an open dot's height is *not* in the range.
+- **Flooring negatives toward zero.** $\lfloor -0.5 \rfloor = -1$, not $0$. And in $|5 - 2x|$ the minus sign goes on the side where the *inside* is negative, $x > 2.5$.
+[/box]
+
+Section 4. **Practice**
+
+Give domains and ranges in interval notation.
+(a) Let $f(x) = 3x + 1$ if $x < 1$; $f(x) = 4$ if $1 \le x < 3$; and $f(x) = x^2 - 5$ if $x \ge 3$. Find $f(-2)$, $f(1)$, $f(2.5)$, $f(3)$ and $f(5)$.
+(b) Graph $g(x) = x + 3$ if $x < -1$ and $g(x) = -2x$ if $-1 \le x \le 2$; then give its domain and range. Are the two pieces connected at $x = -1$?
+(c) Write $|7 - 2x|$ as a piecewise function.
+(d) Write the rule for the function graphed below.
+[space 2pt]
+[graph]
+x: -5 to 6
+y: -3 to 4
+size: small
+y = x + 2 for -4 <= x <= -1
+y = 3 for -1 < x < 2
+y = -x + 4 for 2 <= x <= 5
+[/graph]
+(e) Find $\lfloor 6.8 \rfloor$, $\lfloor -5.5 \rfloor$, $\lfloor -4 \rfloor$ and $\lfloor 3.02 \rfloor$. Then describe all $x$ with $\lfloor x \rfloor = 4$.
+(f) A phone plan costs $\$20$ a month for up to $2$ GB of data, plus $\$8$ per GB beyond $2$ (prorated). Write the monthly cost $C(g)$ as a piecewise function of the data used, $g$ GB, and find $C(1.5)$ and $C(5)$.
+(g) A fundraiser gives one raffle ticket per full $\$10$ donated. Write the number of tickets $T(d)$ for a donation of $d$ dollars with the greatest integer function, find $T(45)$, $T(120)$ and $T(9.99)$, and describe the graph of $T$ for $0 \le d < 40$.
+
+Answer Key
+
+4. (a) $f(-2) = 3(-2) + 1 = -5$; $f(1) = 4$ (the middle piece includes $1$); $f(2.5) = 4$; $f(3) = 3^2 - 5 = 4$ (the last piece includes $3$); $f(5) = 25 - 5 = 20$.
+  (b) First piece: the line $y = x + 3$ for $x < -1$, ending at an open dot at $(-1, 2)$. Second piece: $y = -2x$ from $(-1, 2)$ (closed) to $(2, -4)$ (closed). The closed dot fills the open one, so the pieces **are connected** at $(-1, 2)$. Domain $(-\infty, 2]$. Range: the line gives $(-\infty, 2)$, the segment gives $[-4, 2]$; together $(-\infty, 2]$.
+  (c) $7 - 2x = 0$ at $x = \frac{7}{2}$. For $x < \frac{7}{2}$ the inside is positive; for $x \ge \frac{7}{2}$ it is zero or negative, so the bars negate it.
+  $$|7 - 2x| = \begin{cases} 2x - 7 & \text{if } x \ge \frac{7}{2} \\ 7 - 2x & \text{if } x < \frac{7}{2} \end{cases}$$
+  Check: $x = 5$ gives $|7 - 10| = 3$ and $2(5) - 7 = 3$ ✓
+  (d) Left piece: through $(-4, -2)$ and $(-1, 1)$, slope $1$: $y = x + 2$, closed at both ends, $-4 \le x \le -1$. Middle: $y = 3$ with open dots at $x = -1$ and $x = 2$: $-1 < x < 2$. Right: through $(2, 2)$ and $(5, -1)$, slope $-1$: $y = -x + 4$ for $2 \le x \le 5$.
+  $$k(x) = \begin{cases} x + 2 & \text{if } -4 \le x \le -1 \\ 3 & \text{if } -1 < x < 2 \\ -x + 4 & \text{if } 2 \le x \le 5 \end{cases}$$
+  (e) $\lfloor 6.8 \rfloor = 6$; $\lfloor -5.5 \rfloor = -6$ (round down, past $-5$); $\lfloor -4 \rfloor = -4$; $\lfloor 3.02 \rfloor = 3$. $\lfloor x \rfloor = 4$ exactly when $4 \le x < 5$, the interval $[4, 5)$.
+  (f) $C(g) = \begin{cases} 20 & \text{if } 0 \le g \le 2 \\ 20 + 8(g - 2) & \text{if } g > 2 \end{cases}$. $C(1.5) = 20$; $C(5) = 20 + 8(3) = 44$ dollars. Check: at $g = 2$ both rules give $20$, so the pieces connect ✓
+  (g) $T(d) = \lfloor d/10 \rfloor$. $T(45) = \lfloor 4.5 \rfloor = 4$; $T(120) = \lfloor 12 \rfloor = 12$; $T(9.99) = \lfloor 0.999 \rfloor = 0$. For $0 \le d < 40$ the graph is four steps: height $0$ on $[0, 10)$, $1$ on $[10, 20)$, $2$ on $[20, 30)$, $3$ on $[30, 40)$ — each $\$10$ wide, closed at its left end and open at its right end.

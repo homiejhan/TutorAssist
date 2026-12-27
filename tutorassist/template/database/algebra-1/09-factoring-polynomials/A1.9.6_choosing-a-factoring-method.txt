@@ -1,0 +1,86 @@
+A1.9.6 — Choosing a Factoring Method
+Algebra I · Unit 9: Factoring Polynomials · Holt-A1 §7-6 · Jacobs-EA Ch. 10 L. 8 · Blakely-ACA §4.6
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A1.9.6, map: algebra-1, unit: 9, title: Choosing a Factoring Method, sources: Holt-A1 §7-6 (pp. 498–500); Jacobs-EA Ch. 10 L. 8 (pp. 487–489); Blakely-ACA §4.6, standards: TEKS A.10E; TEKS A.10F; CCSS A-SSE.2, prereqs: A1.9.4; A1.9.5, next: A1.10.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A polynomial is in **fully factored form** (Holt: *completely factored*) when it is written as a product that cannot be factored further — every factor is a number, a monomial, or a polynomial that will not factor over the integers. Jacobs sets the ground rule: a **factor** means an integer greater than $1$ or a polynomial with integer coefficients, so $x^2 + 4$ counts as unfactorable even though $2(0.5x^2 + 2)$ is technically a product. A polynomial that no method factors is **unfactorable** (also called *prime*). The methods this lesson combines are the **GCF** (A1.9.1), **grouping** (A1.9.2), the **$x^2 + bx + c$** and **$ax^2 + bx + c$** trinomial methods (A1.9.3–A1.9.4), and the **special products** — perfect-square trinomials and differences of two squares (A1.9.5).
+[/box]
+
+[box: Key idea]
+Each earlier lesson handled one shape of polynomial. Real polynomials often need two or three methods in a row, and the order matters: the GCF comes out first, because it makes every later factor smaller and simpler, and you keep going until nothing will factor. Holt's steps:
+(1) **Check for a greatest common factor** and factor it out (a negative GCF if the leading coefficient is negative).
+(2) **Check for a special pattern:** a difference of two squares $a^2 - b^2$, or a perfect-square trinomial $a^2 \pm 2ab + b^2$.
+(3) **Factor a trinomial** that is not a perfect square: for $x^2 + bx + c$, two numbers with sum $b$ and product $c$; for $ax^2 + bx + c$, factors of $a$ and of $c$ whose outer + inner products give $b$ (or the $ac$ method). **Four or more terms:** factor by grouping.
+(4) **Look at every factor again** for a common factor or a pattern you can still apply — a difference of two squares often hides inside a factor from step 2 or 3. Stop only when every factor is unfactorable.
+(5) **Check** by multiplying all the factors back together.
+Holt's summary by number of terms: *any polynomial* — look for the GCF; *binomials* — look for a difference of two squares; *trinomials* — perfect-square trinomials and other factorable trinomials; *four or more terms* — grouping.
+[/box]
+
+[box gold: Two things that are already finished]
+A **sum of two squares** like $x^2 + 4$ or $p^2 + 1$ does not factor — leave it. And a trinomial with no number pair for its $b$ and $ac$ (e.g. $2x^2 + 5x + 4$, where $ac = 8$ has no factor pair with sum $5$) is unfactorable — say so rather than forcing it.
+[/box]
+
+[box gray: Connections]
+Builds on A1.9.1 Factoring by GCF, A1.9.2 Factoring by Grouping, A1.9.3–A1.9.4 Factoring trinomials and A1.9.5 Factoring Special Products — this lesson is the strategy that strings them together. Leads to A1.12.2 Solving Quadratic Equations by Factoring (a fully factored polynomial set equal to zero gives the solutions) and A1.14.2 Simplifying Rational Expressions (factor numerator and denominator completely, then cancel).
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (is it completely factored?).** Tell whether each expression is completely factored. If not, finish factoring it: $3x(x^2 + 9)$; $\;(3x + 12)(x - 2)$; $\;(x^2 - 25)(x + 1)$.
+- **$3x(x^2 + 9)$:** $3x$ is a monomial and $x^2 + 9$ is a sum of two squares, which does not factor. Completely factored ✓.
+- **$(3x + 12)(x - 2)$:** the factor $3x + 12$ has a GCF of $3$. Finish: $3(x + 4)(x - 2)$.
+- **$(x^2 - 25)(x + 1)$:** $x^2 - 25$ is a difference of two squares. Finish: $(x + 5)(x - 5)(x + 1)$.
+- **Check:** $3(x + 4)(x - 2) = 3(x^2 + 2x - 8) = 3x^2 + 6x - 24$ and $(3x + 12)(x - 2) = 3x^2 - 6x + 12x - 24 = 3x^2 + 6x - 24$ ✓; $(x + 5)(x - 5) = x^2 - 25$ ✓.
+
+**Example B (GCF, then a pattern).** Factor $-3ab^2 + 30ab - 75a$ completely. Check your answer.
+- **Step 1, GCF:** every term has $3a$, and the leading coefficient is negative, so factor out $-3a$: $-3a(b^2 - 10b + 25)$.
+- **Step 2, pattern:** $b^2 - 10b + 25$ has $b^2 = (b)^2$, $25 = 5^2$ and $2(b)(5) = 10b$ — a perfect-square trinomial of the form $a^2 - 2ab + b^2$: $(b - 5)^2$.
+- **Answer:** $-3a(b - 5)^2$
+- **Check:** $(b - 5)^2 = b^2 - 10b + 25$, and $-3a(b^2 - 10b + 25) = -3ab^2 + 30ab - 75a$ ✓
+
+**Example C (GCF, then a trinomial — both kinds).** Factor $5n^4 - 20n^3 - 60n^2$ and $6x^3 + 21x^2 + 9x$ completely.
+- **$5n^4 - 20n^3 - 60n^2$:** GCF $5n^2$: $5n^2(n^2 - 4n - 12)$. No pattern ($12$ is not a square). Leading coefficient $1$: two numbers with product $-12$ and sum $-4$ are $-6$ and $2$. **Answer:** $5n^2(n - 6)(n + 2)$.
+- **$6x^3 + 21x^2 + 9x$:** GCF $3x$: $3x(2x^2 + 7x + 3)$. No pattern. $a = 2$, $c = 3$: try $(2x + 1)(x + 3)$ — outer $+$ inner $= 6x + x = 7x$ ✓. **Answer:** $3x(2x + 1)(x + 3)$.
+- **Step 4:** none of $n - 6$, $n + 2$, $2x + 1$, $x + 3$ factors further.
+- **Check:** $(n - 6)(n + 2) = n^2 - 4n - 12$, and $5n^2(n^2 - 4n - 12) = 5n^4 - 20n^3 - 60n^2$ ✓. $(2x + 1)(x + 3) = 2x^2 + 7x + 3$, and $3x(2x^2 + 7x + 3) = 6x^3 + 21x^2 + 9x$ ✓
+
+**Example D (higher degree — a pattern hiding inside a factor).** Factor $2y^5 - 32y$ and $x^3 - 3x^2 - 4x + 12$ completely.
+- **$2y^5 - 32y$:** GCF $2y$: $2y(y^4 - 16)$. Then $y^4 - 16 = (y^2)^2 - 4^2 = (y^2 + 4)(y^2 - 4)$. Look again: $y^2 - 4 = (y + 2)(y - 2)$, while $y^2 + 4$ is a sum of squares and stays. **Answer:** $2y(y^2 + 4)(y + 2)(y - 2)$.
+- **$x^3 - 3x^2 - 4x + 12$:** no GCF; four terms, so group: $x^2(x - 3) - 4(x - 3) = (x - 3)(x^2 - 4)$. Look again: $x^2 - 4 = (x + 2)(x - 2)$. **Answer:** $(x - 3)(x + 2)(x - 2)$.
+- **Check:** $(y + 2)(y - 2) = y^2 - 4$; $(y^2 + 4)(y^2 - 4) = y^4 - 16$; $2y(y^4 - 16) = 2y^5 - 32y$ ✓. $(x + 2)(x - 2) = x^2 - 4$ and $(x - 3)(x^2 - 4) = x^3 - 4x - 3x^2 + 12$ ✓
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Skipping the GCF.** $(2x + 6)(x + 5)$ is not finished — $2x + 6 = 2(x + 3)$. Take the GCF out first; it also makes the trinomial smaller and easier to factor.
+- **Stopping one step early.** $2y(y^2 + 4)(y^2 - 4)$ still contains the difference of two squares $y^2 - 4$. After every step, look at each factor again.
+- **Trying to factor a sum of squares.** $x^2 + 4$, $y^2 + 4$ and $p^2 + 1$ are unfactorable; do not write $(x + 2)^2$ — that is $x^2 + 4x + 4$.
+- **Calling a trinomial a perfect square without testing the middle term.** $n^2 - 4n - 12$ ends in $-12$ (not a square) and $x^2 + 10x + 16$ has middle term $10x \ne 2(x)(4)$; use the trinomial method instead.
+- **Losing the GCF in the final answer.** The $-3a$ in $-3a(b - 5)^2$, or the $3x$ in $3x(2x + 1)(x + 3)$, is part of the factored form — write it in every line.
+[/box]
+
+Section 4. **Practice**
+
+Factor each polynomial completely, naming the methods you used. If it is unfactorable, say so.
+(a) Tell whether each expression is completely factored; if not, finish it: $4x^2(x - 3)$; $\;(5x + 10)(x + 2)$.
+(b) $2x^2 + 20x + 50$
+(c) $3y^3 - 27y$
+(d) $4m^3 - 4m^2 - 24m$
+(e) $8t^3 + 14t^2 + 3t$
+(f) $x^4 - 81$
+(g) $a^3 + 2a^2 - 9a - 18$
+(h) A ball thrown upward has height $-16t^2 + 32t + 48$ feet after $t$ seconds. Factor the polynomial completely. Then explain why $x^2 + 2x + 5$ is unfactorable.
+
+Answer Key
+
+4. (a) $4x^2(x - 3)$: completely factored. $(5x + 10)(x + 2)$: not — $5x + 10 = 5(x + 2)$, giving $5(x + 2)(x + 2) = 5(x + 2)^2$. Check: $5(x^2 + 4x + 4) = 5x^2 + 20x + 20$ and $(5x + 10)(x + 2) = 5x^2 + 10x + 10x + 20$ ✓
+  (b) GCF $2$: $2(x^2 + 10x + 25)$; perfect-square trinomial, $2(x)(5) = 10x$ ✓. **Answer:** $2(x + 5)^2$. Check: $2(x^2 + 10x + 25) = 2x^2 + 20x + 50$ ✓
+  (c) GCF $3y$: $3y(y^2 - 9)$; difference of two squares. **Answer:** $3y(y + 3)(y - 3)$. Check: $3y(y^2 - 9) = 3y^3 - 27y$ ✓
+  (d) GCF $4m$: $4m(m^2 - m - 6)$; trinomial with $c = -6$, $b = -1$: pair $-3$ and $2$. **Answer:** $4m(m - 3)(m + 2)$. Check: $(m - 3)(m + 2) = m^2 - m - 6$; $4m(m^2 - m - 6) = 4m^3 - 4m^2 - 24m$ ✓
+  (e) GCF $t$: $t(8t^2 + 14t + 3)$; $ac = 24$, pair with sum $14$: $12$ and $2$, so $8t^2 + 12t + 2t + 3 = 4t(2t + 3) + 1(2t + 3) = (2t + 3)(4t + 1)$. **Answer:** $t(2t + 3)(4t + 1)$. Check: $(2t + 3)(4t + 1) = 8t^2 + 2t + 12t + 3 = 8t^2 + 14t + 3$ ✓
+  (f) Difference of two squares twice: $(x^2 + 9)(x^2 - 9) = (x^2 + 9)(x + 3)(x - 3)$; $x^2 + 9$ is a sum of squares and stays. **Answer:** $(x^2 + 9)(x + 3)(x - 3)$. Check: $(x + 3)(x - 3) = x^2 - 9$; $(x^2 + 9)(x^2 - 9) = x^4 - 81$ ✓
+  (g) Four terms — group: $a^2(a + 2) - 9(a + 2) = (a + 2)(a^2 - 9)$; then $a^2 - 9 = (a + 3)(a - 3)$. **Answer:** $(a + 2)(a + 3)(a - 3)$. Check: $(a + 2)(a^2 - 9) = a^3 - 9a + 2a^2 - 18$ ✓
+  (h) Negative leading coefficient: factor out $-16$: $-16(t^2 - 2t - 3)$; pair with product $-3$ and sum $-2$: $-3$ and $1$. **Answer:** $-16(t - 3)(t + 1)$. Check: $(t - 3)(t + 1) = t^2 - 2t - 3$; $-16(t^2 - 2t - 3) = -16t^2 + 32t + 48$ ✓. $x^2 + 2x + 5$: no GCF, not a special product ($5$ is not a perfect square), and the factor pairs of $5$ — $1 \cdot 5$ and $(-1)(-5)$ — have sums $6$ and $-6$, never $2$. It is unfactorable.

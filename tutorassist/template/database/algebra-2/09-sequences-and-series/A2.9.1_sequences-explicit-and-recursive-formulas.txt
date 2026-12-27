@@ -1,0 +1,110 @@
+A2.9.1 — Sequences: Explicit and Recursive Formulas
+Algebra II · Unit 9: Sequences and Series · Foerster-AT §11-1 · Stewart-PC §11.1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: A2.9.1, map: algebra-2, unit: 9, title: Sequences: Explicit and Recursive Formulas, sources: Foerster-AT §11-1 (pp. 560–563); Stewart-PC §11.1 (pp. 828–831); Blakely-ACA §15.1, standards: AP Precalculus 2.1; TEKS P.5B; TEKS P.5C, prereqs: A1.4.6, next: A2.9.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **sequence** is an ordered list of numbers; each number is a **term**. Each term has a **term number** (its position: 1st, 2nd, …, $n$th) and a **term value**. Foerster's definition: *a sequence is a function whose domain is the set of natural numbers (the term numbers) and whose range is the set of term values.* We write the $n$th term as $a_n$, read "$a$ sub $n$" (Foerster writes $t_n$); the usual function notation $a(n)$ means the same thing. An **explicit formula** gives $a_n$ directly from $n$, like $a_n = 2n + 1$ (Foerster: "a formula for $t_n$"). A **recursive formula** gives $a_n$ from the term or terms *before* it, like $a_n = a_{n - 1} + 5$, and must come with enough starting terms to begin (Stewart: a sequence whose $n$th term depends on preceding terms is defined **recursively**). The **Fibonacci sequence** $1, 1, 2, 3, 5, 8, \ldots$ is the classic recursive sequence: $F_n = F_{n - 1} + F_{n - 2}$ with $F_1 = F_2 = 1$. The three dots "$\ldots$" are an **ellipsis**, meaning the list continues.
+[/box]
+
+[box: Key idea]
+A formula is a machine for producing terms; the two kinds of formula are used differently.
+(1) **Explicit formula → terms.** Substitute $n = 1, 2, 3, \ldots$. Any term can be found at once: with $a_n = 2n + 1$, $a_{256} = 513$ with no need for the 255 terms before it (Foerster).
+(2) **Recursive formula → terms.** Start from the given first term(s) and apply the rule one step at a time: $a_2$ from $a_1$, $a_3$ from $a_2$, and so on. To reach $a_{20}$ you must compute all nineteen terms before it (Stewart).
+(4) **Terms → recursive formula.** Describe how to get each term from the previous one(s): "add 5", "double and add 1", "add the two before it". State the starting term(s).
+(5) **A sequence is a function.** Its graph is a set of isolated dots $(n, a_n)$ — never connected, since the domain is only the natural numbers (Foerster). A constant difference puts the dots on a line; a constant ratio puts them on an exponential curve.
+[/box]
+
+[box: Finding a formula from the terms]
+(3) **Terms → explicit formula** (Foerster's method): write the term numbers directly under the term values and look for the link between $n$ and $a_n$. Useful comparisons:
+
+| Term values | Compare with | Formula |
+|:---|:---|:---|
+| $3, 5, 7, 9, \ldots$ (constant difference $2$) | $2n = 2, 4, 6, 8$ | $a_n = 2n + 1$ |
+| $1, 4, 9, 16, \ldots$ | $n^2$ | $a_n = n^2$ |
+| $2, 4, 8, 16, \ldots$ (constant ratio $2$) | $2^n$ | $a_n = 2^n$ |
+| $1, -1, 1, -1, \ldots$ (alternating) | $(-1)^{n+1}$ | sign factor $(-1)^{n+1}$ or $(-1)^n$ |
+| $\tfrac12, \tfrac23, \tfrac34, \ldots$ | numerators $n$, denominators $n + 1$ | $a_n = \dfrac{n}{n + 1}$ |
+| $1, 3, 6, 10, \ldots$ (triangular) | differences $2, 3, 4$ | $a_n = \dfrac{n(n + 1)}{2}$ |
+
+A constant difference means a **linear** formula in $n$; a constant ratio means a **power** of that ratio; a pattern of squares or cubes means $n^2$ or $n^3$; an alternating sign means a factor $(-1)^n$ (negative first) or $(-1)^{n + 1}$ (positive first). Foerster's warning: you find *a* pattern, not *the* pattern — $3, 5, 7, \ldots$ could continue as the odd numbers or as the odd primes.
+[/box]
+
+[box gold: Explicit tells you *where*; recursive tells you *how to step*]
+Both formulas describe the same list. $a_n = 2^n + 1$ and "$a_1 = 3$, $a_n = 2a_{n-1} - 1$" produce $3, 5, 9, 17, 33, \ldots$ alike. Use the explicit one for a far-away term, the recursive one when the rule is naturally "do this to the last term". A recursive formula without its starting value is incomplete: $a_n = a_{n-1} + 5$ alone fits infinitely many sequences.
+[/box]
+
+[box gray: Connections]
+Builds on A1.4.6 Arithmetic Sequences (recursive rule $a_n = a_{n-1} + d$ and explicit rule $a_n = a_1 + (n - 1)d$) and A1.13.1 Geometric Sequences. Leads to A2.9.2 Series and Sigma Notation (adding the terms), A2.9.3 Arithmetic Series and A2.9.4 Finite Geometric Series.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (terms from explicit formulas).** Write the first five terms of each sequence and find the indicated term.
+- **$a_n = 3n - 2$:** $1, 4, 7, 10, 13$; $a_{50} = 3(50) - 2 = 148$. (Constant difference $3$: the dots lie on a line.)
+- **$b_n = \dfrac{n}{2n + 1}$:** $\dfrac13, \dfrac25, \dfrac37, \dfrac49, \dfrac{5}{11}$; $b_{100} = \dfrac{100}{201}$.
+- **$c_n = (-1)^{n+1}\, 2^n$:** $2, -4, 8, -16, 32$; $c_{10} = (-1)^{11} 2^{10} = -1024$. The factor $(-1)^{n+1}$ is $+1$ for odd $n$ and $-1$ for even $n$.
+- **Check:** $n = 5$ in $c_n$: $(-1)^6 \cdot 32 = 32 \checkmark$; and the differences in the first list are all $3$ $\checkmark$
+
+**Example B (terms from a recursive formula, then an explicit match).** A sequence has $a_1 = 3$ and $a_n = 2a_{n-1} - 1$ for $n \ge 2$. Find the first five terms and $a_{10}$.
+- **Step forward:** $a_2 = 2(3) - 1 = 5$; $a_3 = 2(5) - 1 = 9$; $a_4 = 2(9) - 1 = 17$; $a_5 = 2(17) - 1 = 33$.
+- **Look for an explicit formula:** $3, 5, 9, 17, 33$ are each one more than $2, 4, 8, 16, 32 = 2^n$. So $a_n = 2^n + 1$.
+- **Far term:** $a_{10} = 2^{10} + 1 = 1025$.
+- **Check:** the explicit formula obeys the recursion: $2(2^{n-1} + 1) - 1 = 2^n + 2 - 1 = 2^n + 1 \checkmark$; and $a_1 = 2 + 1 = 3 \checkmark$
+
+**Example C (explicit formulas from terms).** Find a formula for the $n$th term of each sequence.
+- **$2, 5, 10, 17, 26, \ldots$:** the differences $3, 5, 7, 9$ grow, so it is not linear. Compare with $n^2 = 1, 4, 9, 16, 25$: each term is one more. $a_n = n^2 + 1$.
+- **$3, -9, 27, -81, \ldots$:** powers of $3$ with alternating signs, positive first: $a_n = (-1)^{n+1} 3^n$.
+- **$\dfrac12, \dfrac34, \dfrac58, \dfrac{7}{16}, \ldots$:** numerators are the odd numbers $2n - 1$, denominators the powers $2^n$: $a_n = \dfrac{2n - 1}{2^n}$.
+- **Check:** $n = 4$: $16 + 1 = 17 \checkmark$; $(-1)^5 \cdot 81 = -81 \checkmark$; $\dfrac{7}{16} \checkmark$
+
+**Example D (a sequence as a function).** For $a_n = 20 - 3n$: graph the first six terms, state the domain, and find which term equals $-25$.
+- **Terms:** $17, 14, 11, 8, 5, 2$. The dots $(1, 17), (2, 14), \ldots, (6, 2)$ fall on the line $y = 20 - 3x$ but are *not* connected.
+- **Domain:** $\{1, 2, 3, \ldots\}$ — the natural numbers; the formula at $n = 2.5$ means nothing.
+- **Which term is $-25$?** Solve $20 - 3n = -25$: $3n = 45$, $n = 15$. So $a_{15} = -25$.
+- **Check:** $20 - 45 = -25 \checkmark$; a solution that is not a natural number would mean "no such term".
+
+[graph]
+x: 0 to 8
+y: -5 to 20
+ystep: 5
+size: small
+xlabel: $n$
+ylabel: $a_n$
+points (1, 17) (2, 14) (3, 11) (4, 8) (5, 5) (6, 2)
+[/graph]
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Starting the pattern at $n = 0$.** Term numbers start at $1$. For $a_n = 3n - 2$ the first term is $a_1 = 1$, not $a_0 = -2$.
+- **Giving a recursive rule with no starting term.** "$a_n = a_{n-1} + 5$" is not a sequence until you say what $a_1$ is.
+- **Using a recursive formula as if it were explicit.** $a_{10} = 2a_{9} - 1$ needs $a_9$ first; you cannot substitute $n = 10$ and get a number.
+- **Getting the sign factor off by one.** $(-1)^n$ makes the *first* term negative; $(-1)^{n+1}$ makes it positive. Test $n = 1$.
+- **Connecting the dots.** A sequence's graph is isolated points; a line through them suggests values for $n = 1.5$ that do not exist.
+[/box]
+
+Section 4. **Practice**
+
+Write terms as exact numbers (fractions, not decimals).
+(a) Write the first five terms of $a_n = n^2 - 2n$, and find $a_{20}$.
+(b) Write the first five terms of $b_n = (-1)^n \dfrac{3}{n + 1}$.
+(c) A sequence has $a_1 = 1$ and $a_n = 3a_{n-1} + 2$. Write its first five terms.
+(d) A sequence has $F_1 = 2$, $F_2 = 1$ and $F_n = F_{n-1} + F_{n-2}$ for $n \ge 3$. Write its first six terms.
+(e) Find an explicit formula for each: $5, 8, 11, 14, \ldots$; $\ 4, 9, 16, 25, \ldots$; $\ \dfrac23, \dfrac35, \dfrac47, \dfrac59, \ldots$
+(f) Find an explicit formula for each: $1, -8, 27, -64, \ldots$; $\ 10, 100, 1000, 10000, \ldots$
+(g) Write a recursive formula (with its starting term) for $7, 10, 13, 16, \ldots$ and for $1, 3, 7, 15, 31, \ldots$. Then find an explicit formula for the second sequence.
+(h) Cans are stacked so that the top row has $1$ can, the next row $2$, the next $3$, and so on. The total number of cans in the top $n$ rows is $T_n = \dfrac{n(n + 1)}{2}$. List $T_1$ through $T_5$, explain why $T_n = T_{n-1} + n$, and find how many rows a stack of $78$ cans has.
+
+Answer Key
+
+4. (a) $n = 1$ to $5$: $1 - 2 = -1$, $4 - 4 = 0$, $9 - 6 = 3$, $16 - 8 = 8$, $25 - 10 = 15$. **Answer:** $-1, 0, 3, 8, 15$; $a_{20} = 400 - 40 = 360$
+  (b) $(-1)^n$ makes odd terms negative: $-\dfrac32, \dfrac33, -\dfrac34, \dfrac35, -\dfrac36$. **Answer:** $-\dfrac32,\ 1,\ -\dfrac34,\ \dfrac35,\ -\dfrac12$
+  (c) $a_2 = 3(1) + 2 = 5$, $a_3 = 17$, $a_4 = 53$, $a_5 = 161$. **Answer:** $1, 5, 17, 53, 161$
+  (d) $F_3 = 1 + 2 = 3$, $F_4 = 3 + 1 = 4$, $F_5 = 4 + 3 = 7$, $F_6 = 7 + 4 = 11$. **Answer:** $2, 1, 3, 4, 7, 11$
+  (e) Constant difference $3$ with $a_1 = 5$: $a_n = 3n + 2$. Squares starting from $2^2$, so term $n$ is the square of $n + 1$: $a_n = (n + 1)^2$. Numerators $n + 1$, denominators $2n + 1$: $a_n = \dfrac{n + 1}{2n + 1}$. **Answer:** $3n + 2$; $(n + 1)^2$; $\dfrac{n + 1}{2n + 1}$
+  (f) Cubes with alternating sign, positive first: $a_n = (-1)^{n+1} n^3$. Powers of ten: $a_n = 10^n$. **Answer:** $(-1)^{n+1} n^3$; $10^n$
+  (g) First: $a_1 = 7$, $a_n = a_{n-1} + 3$. Second: each term is double the previous plus one: $a_1 = 1$, $a_n = 2a_{n-1} + 1$. The terms are one less than $2, 4, 8, 16, 32$. **Answer:** $a_1 = 7$, $a_n = a_{n-1} + 3$; $a_1 = 1$, $a_n = 2a_{n-1} + 1$; explicit $a_n = 2^n - 1$ (check: $2(2^{n-1} - 1) + 1 = 2^n - 1 \checkmark$)
+  (h) $T_1 = 1$, $T_2 = 3$, $T_3 = 6$, $T_4 = 10$, $T_5 = 15$. Adding row $n$ (which has $n$ cans) to the top $n - 1$ rows gives $T_n = T_{n-1} + n$. Solve $\dfrac{n(n + 1)}{2} = 78$: $n^2 + n - 156 = 0$, $(n - 12)(n + 13) = 0$, $n = 12$. **Answer:** $1, 3, 6, 10, 15$; $12$ rows. Check: $\dfrac{12 \cdot 13}{2} = 78 \checkmark$

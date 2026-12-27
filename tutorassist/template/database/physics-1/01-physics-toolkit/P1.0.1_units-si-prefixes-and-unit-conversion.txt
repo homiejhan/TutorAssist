@@ -1,0 +1,117 @@
+P1.0.1 — Units, SI Prefixes, and Unit Conversion
+AP Physics 1 · Unit 1: Physics Toolkit · no uploaded textbook (AP Science Practice 2)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: P1.0.1, map: physics-1, unit: 1, title: Units SI Prefixes and Unit Conversion, sources: none uploaded; CED Science Practice 2 Mathematical Routines, standards: AP Physics 1 Science Practice 2 Mathematical Routines, prereqs: PA.5.5; PA.10.3, next: P1.0.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **physical quantity** is anything we measure, written as a number times a **unit**: $12$ m means "twelve meters." The number means nothing without its unit.
+
+**SI** (the International System of Units) is the metric system science uses. Its **base units** are defined on their own; the three mechanics needs are the **meter** (m) for length, the **kilogram** (kg) for mass and the **second** (s) for time. (The other four — ampere, kelvin, mole, candela — appear in later courses.)
+
+A **derived unit** is built from base units: m/s for speed, the **newton** $1\ \text{N} = 1\ \text{kg·m/s}^2$ for force, the **joule** $1\ \text{J} = 1\ \text{N·m}$ for energy, the **watt** $1\ \text{W} = 1\ \text{J/s}$ for power, the **pascal** $1\ \text{Pa} = 1\ \text{N/m}^2$ for pressure.
+
+A **prefix** in front of a unit multiplies it by a power of ten: $1$ km $= 10^3$ m.
+A **conversion factor** (unit factor) is a fraction whose top and bottom are equal amounts, such as $\frac{1000\ \text{m}}{1\ \text{km}}$, so it equals $1$.
+
+**Dimensional analysis** is checking an equation by its units: both sides must come out in the same units.
+**Significant figures** (sig figs) are the digits of a measured value that carry meaning.
+[/box]
+
+| Prefix | Symbol | Multiplies by | Example |
+|:------:|:------:|:-------------:|:-------:|
+| nano | n | $10^{-9}$ | $1$ nm $= 10^{-9}$ m |
+| micro | $\mu$ | $10^{-6}$ | $1\ \mu$s $= 10^{-6}$ s |
+| milli | m | $10^{-3}$ | $1$ mg $= 10^{-3}$ g |
+| centi | c | $10^{-2}$ | $1$ cm $= 10^{-2}$ m |
+| kilo | k | $10^{3}$ | $1$ kg $= 10^{3}$ g |
+| mega | M | $10^{6}$ | $1$ MJ $= 10^{6}$ J |
+
+[box: Key idea]
+Multiplying by $1$ never changes an amount, so multiplying by a conversion factor changes only the *unit*. Choose each factor so the unit you want to remove sits in the denominator and cancels:
+(1) Write the given quantity with its unit.
+(2) Multiply by one factor per unit you want to change, with the old unit on the bottom.
+(3) For squared or cubed units, square or cube the factor: $1\ \text{m}^2 = (100\ \text{cm})^2 = 10^4\ \text{cm}^2$.
+(4) Cancel units, compute, and check that only the units you want are left.
+**Dimensional analysis.** Quantities can be added, subtracted or set equal only if they have the same units. Treat units like algebra: $\frac{\text{m}}{\text{s}^2} \cdot \text{s} = \frac{\text{m}}{\text{s}}$. An equation whose sides disagree in units is wrong; one that agrees *may* be right.
+**Significant figures.** Nonzero digits count; zeros between them count; leading zeros never count ($0.0045$ has 2); trailing zeros count after a decimal point ($2.50$ has 3). A number like $2500$ is ambiguous, so write $2.5 \times 10^3$ or $2.50 \times 10^3$.
+(1) Multiplying or dividing: keep as many sig figs as the factor with the fewest.
+(2) Adding or subtracting: keep the fewest decimal places of any term.
+(3) Exact numbers (defined factors like $1000$ m $= 1$ km, counted objects, the $2$ in $2a$) never limit the answer. AP answers are usually reported to 2 or 3 sig figs.
+[/box]
+
+[box gold: Square and cube the factor too]
+$1\ \text{m} = 100\ \text{cm}$, but $1\ \text{m}^2 = 10\,000\ \text{cm}^2$ and $1\ \text{m}^3 = 1\,000\,000\ \text{cm}^3$. Write the unit factor once, then raise the whole factor to the power on the unit.
+[/box]
+
+[box gray: Connections]
+Builds on PA.5.5 Converting Units of Measure and PA.10.3 Scientific Notation.
+Leads to P1.0.2 Rearranging Equations and Proportional Reasoning, and to every calculation in the course — km/h to m/s in P1.1.2 Velocity and Speed, g/cm³ to kg/m³ in P1.8.1 Density and the Ideal Fluid.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (prefixes and scientific notation).** Write each quantity in SI units with no prefix (kilograms for mass): (i) a laser wavelength of $632$ nm; (ii) a $325$ mg tablet; (iii) $3.6$ MJ of energy.
+- **(i) Replace the prefix by its power of ten:** $632\ \text{nm} = 632 \times 10^{-9}\ \text{m} = 6.32 \times 10^{-7}\ \text{m}$
+- **(ii) Milligrams to grams, then grams to kilograms:**
+  $$325\ \text{mg} \times \frac{10^{-3}\ \text{g}}{1\ \text{mg}} \times \frac{1\ \text{kg}}{10^{3}\ \text{g}} = 325 \times 10^{-6}\ \text{kg} = 3.25 \times 10^{-4}\ \text{kg}$$
+- **(iii)** $3.6\ \text{MJ} = 3.6 \times 10^{6}\ \text{J}$
+- **Check:** each answer keeps the sig figs it started with (3, 3, 2), and the base unit for mass is the kilogram, not the gram ✓.
+
+**Example B (a chain of unit factors).** A car drives at $108$ km/h. What is its speed in m/s?
+- **Set up the factors** so km and h cancel:
+  $$108\ \frac{\text{km}}{\text{h}} \times \frac{1000\ \text{m}}{1\ \text{km}} \times \frac{1\ \text{h}}{3600\ \text{s}} = \frac{108 \times 1000}{3600}\ \frac{\text{m}}{\text{s}} = 30.0\ \text{m/s}$$
+- **Sig figs:** $108$ has 3; the $1000$ and $3600$ are exact. Report $30.0$ m/s.
+- **Check:** km/h to m/s always divides by $3.6$, and $108 / 3.6 = 30.0$ ✓. Only m/s is left after canceling ✓.
+
+**Example C (a cubed unit).** Aluminum has a density of $2.70\ \text{g/cm}^3$. Write it in $\text{kg/m}^3$.
+- **Convert the mass and cube the length factor:**
+  $$2.70\ \frac{\text{g}}{\text{cm}^3} \times \frac{1\ \text{kg}}{1000\ \text{g}} \times \left(\frac{100\ \text{cm}}{1\ \text{m}}\right)^3 = 2.70 \times 10^{-3} \times 10^{6}\ \frac{\text{kg}}{\text{m}^3}$$
+- **Answer:** $2.70 \times 10^{3}\ \text{kg/m}^3$
+- **Check:** water is $1.00\ \text{g/cm}^3 = 1000\ \text{kg/m}^3$, and aluminum is $2.70$ times as dense as water in both units ✓.
+
+**Example D (dimensional analysis, then sig figs).** A car moving at $v = 30.0$ m/s brakes to a stop with an acceleration of magnitude $a = 7.5\ \text{m/s}^2$. One student says the stopping distance is $d = v^2/(2a)$; another says $d = v/(2a)$. Which formula can be right? Use it to find $d$.
+- **Units of the first:** $\dfrac{(\text{m/s})^2}{\text{m/s}^2} = \dfrac{\text{m}^2}{\text{s}^2} \cdot \dfrac{\text{s}^2}{\text{m}} = \text{m}$ — a length ✓.
+- **Units of the second:** $\dfrac{\text{m/s}}{\text{m/s}^2} = \dfrac{\text{m}}{\text{s}} \cdot \dfrac{\text{s}^2}{\text{m}} = \text{s}$ — a time, so it cannot be a distance ✗.
+- **Compute:** $d = \dfrac{(30.0)^2}{2(7.5)} = \dfrac{900}{15} = 60$ m. The $7.5$ has only 2 sig figs, so write $d = 6.0 \times 10^{1}$ m.
+- **Check:** the units came out in meters, and 60 m (about a dozen car lengths) is a sensible stopping distance from highway speed ✓. (P1.1.5 derives this formula.)
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Flipping a conversion factor.** If the units do not cancel, the factor is upside down. Write the units in every step and the error shows itself.
+- **Forgetting to square or cube the factor.** $1\ \text{m}^2$ is $10^4\ \text{cm}^2$, not $100\ \text{cm}^2$. Raise the whole factor to the unit's power.
+- **Mixing up prefix symbols.** Lowercase m (milli, $10^{-3}$) and capital M (mega, $10^{6}$) differ by a factor of a billion; $\mu$ is micro. Also, mass in SI is the *kilogram*: $45$ g is $0.045$ kg.
+- **Adding unlike units.** $3$ m $+ 20$ cm is not $23$ of anything; convert first: $3.20$ m.
+- **Copying every calculator digit.** $1.25$ m $/ 0.80$ s displays $1.5625$, but the data support only 2 sig figs: $1.6$ m/s.
+[/box]
+
+Section 4. **Practice**
+
+Show every conversion factor and cancel units. Report answers to the correct number of significant figures.
+(a) Write each in SI units with no prefix (kilograms for mass), in scientific notation: (i) $532$ nm; (ii) $2.2\ \mu$s; (iii) $1.5$ MW; (iv) $45$ mg.
+(b) A cheetah sprints at $29.0$ m/s. What is its speed in km/h?
+(c) A phone screen has an area of $95.0\ \text{cm}^2$. Write its area in $\text{m}^2$.
+(d) A bottle holds $2.0$ L of water ($1\ \text{L} = 1000\ \text{cm}^3$). Find the volume in $\text{m}^3$, then the water's mass if its density is $1000\ \text{kg/m}^3$.
+(e) A ball is dropped from height $h$ (in m); $g$ is in $\text{m/s}^2$ and $v$ is a speed in m/s. Which of these expressions can give a time? (i) $\sqrt{2h/g}$ (ii) $2h/g$ (iii) $h/v$
+(f) Hooke's law is $F = kx$, with the force $F$ in newtons and the stretch $x$ in meters. A student claims the unit of $k$ is the N·m. Is the student correct? Justify your answer using units.
+(g) A cart rolls $1.85$ m in $0.60$ s. (i) Find its average speed. (ii) The $2.38$ m track is extended by a $0.6$ m piece. What total length should be reported?
+(h) Rewriting a length from meters to millimeters multiplies its number by $1000$. (i) By what factor does the number for an area change? For a volume? (ii) Use your factor to write $0.25\ \text{m}^3$ in $\text{mm}^3$.
+
+Answer Key
+
+4. (a) (i) $532 \times 10^{-9}$ m $= 5.32 \times 10^{-7}$ m. (ii) $2.2 \times 10^{-6}$ s. (iii) $1.5 \times 10^{6}$ W. (iv) $45 \times 10^{-3}$ g $= 4.5 \times 10^{-2}$ g $= 4.5 \times 10^{-5}$ kg.
+  (b) Cancel m and s:
+  $$29.0\ \frac{\text{m}}{\text{s}} \times \frac{1\ \text{km}}{1000\ \text{m}} \times \frac{3600\ \text{s}}{1\ \text{h}} = 104.4\ \text{km/h}$$
+  Three sig figs: **Answer:** $104$ km/h. Check: $29.0 \times 3.6 = 104.4$ ✓.
+  (c) Square the length factor:
+  $$95.0\ \text{cm}^2 \times \left(\frac{1\ \text{m}}{100\ \text{cm}}\right)^2 = 95.0 \times 10^{-4}\ \text{m}^2$$
+  **Answer:** $9.50 \times 10^{-3}\ \text{m}^2$.
+  (d) Liters to cm³, then cube the length factor:
+  $$2.0\ \text{L} \times \frac{1000\ \text{cm}^3}{1\ \text{L}} \times \left(\frac{1\ \text{m}}{100\ \text{cm}}\right)^3 = 2000 \times 10^{-6}\ \text{m}^3 = 2.0 \times 10^{-3}\ \text{m}^3$$
+  Mass $= (1000\ \text{kg/m}^3)(2.0 \times 10^{-3}\ \text{m}^3)$. **Answer:** $2.0 \times 10^{-3}\ \text{m}^3$ and $2.0$ kg.
+  (e) (i) $\sqrt{\text{m} / (\text{m/s}^2)} = \sqrt{\text{s}^2} = \text{s}$ ✓. (ii) $\text{m} / (\text{m/s}^2) = \text{s}^2$ ✗. (iii) $\text{m} / (\text{m/s}) = \text{s}$ ✓. **Answer:** (i) and (iii) can give a time.
+  (f) **Claim:** the student is not correct. **Evidence:** solving $F = kx$ for $k$ gives $k = F/x$, with units N/m. **Reasoning:** if $k$ were in N·m, then $kx$ would be in N·m·m $=$ N·m², which is not a force, so the two sides of $F = kx$ would not match. **Answer:** $k$ is in N/m.
+  (g) (i) $1.85 / 0.60 = 3.0833\ldots$; $0.60$ has 2 sig figs. **Answer:** $3.1$ m/s. (ii) $2.38 + 0.6 = 2.98$; $0.6$ is known only to the tenths place. **Answer:** $3.0$ m.
+  (h) (i) Area: $(1000)^2 = 10^6$; volume: $(1000)^3 = 10^9$. (ii) $0.25 \times 10^9 = 2.5 \times 10^{8}\ \text{mm}^3$. **Answer:** areas grow by $10^6$, volumes by $10^9$; $0.25\ \text{m}^3 = 2.5 \times 10^8\ \text{mm}^3$.

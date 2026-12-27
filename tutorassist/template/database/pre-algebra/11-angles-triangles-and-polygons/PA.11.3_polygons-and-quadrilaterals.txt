@@ -1,0 +1,117 @@
+PA.11.3 — Polygons and Quadrilaterals
+Pre-Algebra · Unit 11: Angles, Triangles, and Polygons · no linked textbook section · Jacobs-Geo Ch. 4 L. 2, Ch. 7 L. 1–5, Ch. 14 L. 1 (definitions)
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: PA.11.3, map: pre-algebra, unit: 11, title: Polygons and Quadrilaterals, sources: none linked; Jacobs-Geo Ch. 4 L. 2 (p. 139) polygon; Jacobs-Geo Ch. 7 L. 1 (pp. 258–263) quadrilateral angle sum and rectangle; Jacobs-Geo Ch. 7 L. 2 (p. 265) parallelogram; Jacobs-Geo Ch. 7 L. 4 (p. 276) rhombus and square; Jacobs-Geo Ch. 7 L. 5 (p. 281) trapezoid; Jacobs-Geo Ch. 14 L. 1 (p. 571) regular polygon, standards: TEKS 5.5A; TEKS 7.11C; CCSS 5.G.B.4; CCSS 7.G.B.5, prereqs: PA.11.2, next: PA.12.1, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **polygon** is a closed figure made of three or more line segments in a plane, each meeting exactly two others, one at each endpoint (Jacobs). The segments are its **sides** and their endpoints its **vertices**; a polygon has as many angles as sides. Polygons are named by their number of sides: **triangle** ($3$), **quadrilateral** ($4$), **pentagon** ($5$), **hexagon** ($6$), **heptagon** ($7$), **octagon** ($8$), **nonagon** ($9$), **decagon** ($10$), **dodecagon** ($12$), and in general an **$n$-gon** ($n$ sides).
+A **diagonal** joins two vertices that are not next to each other. A polygon is **regular** if it is both equilateral (all sides equal) and equiangular (all angles equal) (Jacobs).
+Special quadrilaterals, in Jacobs's words: a **parallelogram** is a quadrilateral whose opposite sides are parallel; a **rectangle** is a quadrilateral each of whose angles is a right angle; a **rhombus** is a quadrilateral all of whose sides are equal; a **square** is a quadrilateral all of whose sides and angles are equal; a **trapezoid** is a quadrilateral that has exactly one pair of parallel sides — the parallel sides are its **bases**, the other two its **legs**. Parallel sides are marked with matching arrowheads, equal sides with tick marks.
+[/box]
+
+[box: Key idea]
+**One family tree.** Every rectangle and every rhombus is a parallelogram (opposite sides end up parallel), and a square is both a rectangle and a rhombus. So a square is also a parallelogram, a rectangle and a rhombus — name a shape by its *most specific* word. A trapezoid, with only one pair of parallel sides, is never a parallelogram.
+**The angle sum of a polygon.** Draw every diagonal from one vertex. A quadrilateral splits into $2$ triangles, a pentagon into $3$, a hexagon into $4$ — always $n - 2$ triangles for $n$ sides — and each triangle contributes $180°$ (PA.11.2). So the interior angles of an $n$-gon add to
+$$(n - 2) \cdot 180°$$
+For a quadrilateral this is $2 \cdot 180° = 360°$ (Jacobs, Theorem 24); for a pentagon $3 \cdot 180° = 540°$.
+[figure]
+size: 1.2in
+regular ABCDEF side 2
+segment A C [dashed]
+segment A D [dashed]
+segment A E [dashed]
+[/figure]
+**A regular polygon** has $n$ equal angles, so each one is $\dfrac{(n - 2) \cdot 180°}{n}$: a regular hexagon's angles are $\frac{720°}{6} = 120°$.
+**To find a missing angle:** write the sum formula, subtract the known angles (or solve the equation), and check that all the angles add to $(n - 2) \cdot 180°$.
+[/box]
+
+[box gold: Count sides, not triangles, in the formula]
+The $n$ in $(n - 2) \cdot 180°$ is the number of *sides*. The $-2$ is already the "two fewer triangles than sides." For a hexagon, $n = 6$, so the sum is $4 \cdot 180° = 720°$ — not $6 \cdot 180°$.
+[/box]
+
+[box gray: Connections]
+Builds on PA.11.2 Triangles and the Triangle Angle Sum (each triangle gives $180°$) and PA.11.1 Angles and Angle Relationships. Leads to PA.12.1 Perimeter and Area of Rectangles, PA.12.2 Area of Parallelograms and Triangles, and GE.6.1 Quadrilaterals.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (naming and counting).** Name a polygon with $8$ sides. How many angles does it have, how many diagonals can be drawn from one vertex, and how many triangles do they make?
+- **Name:** $8$ sides — an **octagon** — and as many angles as sides, $8$.
+- **Diagonals from one vertex:** a vertex cannot connect to itself or its two neighbors, so $8 - 3 = 5$ diagonals.
+- **Triangles:** $n - 2 = 6$ triangles.
+- **Check:** $5$ diagonals cut the octagon into $6$ pieces ✓, matching $n - 2$.
+
+**Example B (classifying quadrilaterals).** Give the most specific name for each quadrilateral.
+[figure]
+size: 1.4in
+title: (i)
+parallelogram ABCD base 4 side 2.5 angle 65
+side AB [parallel: 1]
+side CD [parallel: 1]
+side BC [parallel: 2]
+side DA [parallel: 2]
+[/figure]
+
+[figure]
+size: 1.3in
+title: (ii)
+rhombus ABCD side 2.5 angle 70
+side AB [ticks: 1]
+side BC [ticks: 1]
+side CD [ticks: 1]
+side DA [ticks: 1]
+[/figure]
+
+[figure]
+size: 1.4in
+title: (iii)
+trapezoid ABCD bottom 4.5 top 2.5 height 2
+side AB [parallel: 1]
+side CD [parallel: 1]
+[/figure]
+- **(i):** both pairs of opposite sides are parallel, no right angles, no marked equal sides — a **parallelogram**.
+- **(ii):** all four sides are equal — a **rhombus**. (It is also a parallelogram, but rhombus says more.) With no right angle it is not a square.
+- **(iii):** exactly one pair of parallel sides — a **trapezoid**, with bases $AB$ and $CD$.
+- **Check:** the marks shown satisfy each definition, and no more specific name applies ✓.
+
+**Example C (angle sums).** Find the sum of the interior angles of a hexagon and the measure of each angle of a regular hexagon. Then find the fifth angle of a pentagon whose other angles are $100°$, $110°$, $95°$ and $125°$.
+- **Hexagon:** $n = 6$, so the sum is $(6 - 2) \cdot 180° = 720°$; a regular hexagon's six equal angles are each $720° \div 6 = 120°$.
+- **Pentagon:** the sum is $(5 - 2) \cdot 180° = 540°$; the known angles total $430$, so the fifth is $540 - 430 = 110°$.
+- **Check:** $100 + 110 + 95 + 125 + 110 = 540$ ✓; and $120°$ is obtuse, as a hexagon's corners look ✓.
+
+**Example D (a quadrilateral with a variable).** The angles of a quadrilateral measure $x°$, $(x + 20)°$, $2x°$ and $100°$. Find $x$ and the four angles.
+- **Sum:** a quadrilateral's angles add to $360°$: $x + (x + 20) + 2x + 100 = 360$.
+- **Simplify and solve:** $4x + 120 = 360$, so $4x = 240$ and $x = 60$. The angles are $60°$, $80°$, $120°$ and $100°$.
+- **Check:** $60 + 80 + 120 + 100 = 360$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using $n \cdot 180°$.** Diagonals from one vertex make $n - 2$ triangles, not $n$. A hexagon's angles add to $720°$, not $1080°$.
+- **Stopping at a less specific name.** Four equal sides and four right angles make a square — not just "a rhombus" or "a rectangle."
+- **Calling a trapezoid a parallelogram.** A parallelogram needs *both* pairs of opposite sides parallel; a trapezoid has exactly one pair.
+- **Dividing the sum by the wrong number.** Each angle of a *regular* $n$-gon is the sum divided by $n$ — and only when the polygon is regular.
+[/box]
+
+Section 4. **Practice**
+
+Name, classify, or find the angles.
+(a) Name a polygon with $6$ sides, one with $9$ sides, and one with $10$ sides.
+(b) Give the most specific name: (i) four equal sides, no right angles; (ii) four right angles, sides $3$ cm and $5$ cm; (iii) exactly one pair of parallel sides.
+(c) True or false, with a reason: (i) every square is a rectangle; (ii) every rectangle is a square; (iii) every rhombus is a parallelogram.
+(d) Find the sum of the interior angles of an octagon, of a decagon, and of a $12$-gon.
+(e) Three angles of a quadrilateral measure $78°$, $112°$ and $95°$. Find the fourth.
+(f) A pentagon's angles measure $2x°$, $2x°$, $3x°$, $3x°$ and $110°$. Find $x$ and the five angles.
+(g) A stop sign is a regular octagon. Find the measure of each of its interior angles.
+
+Answer Key
+
+4. (a) $6$ sides: hexagon; $9$ sides: nonagon; $10$ sides: decagon.
+  (b) (i) Four equal sides, no right angles: **rhombus**. (ii) Four right angles with unequal sides: **rectangle**. (iii) Exactly one pair of parallel sides: **trapezoid**.
+  (c) (i) **True** — a square has four right angles, which is the definition of a rectangle. (ii) **False** — a $3$ by $5$ rectangle has right angles but unequal sides. (iii) **True** — a rhombus's opposite sides are parallel (Jacobs: all rhombuses are parallelograms).
+  (d) Octagon: $(8 - 2) \cdot 180° = 1080°$. Decagon: $(10 - 2) \cdot 180° = 1440°$. $12$-gon: $(12 - 2) \cdot 180° = 1800°$.
+  (e) $360 - 78 - 112 - 95 = 75$. **Answer:** $75°$. Check: $78 + 112 + 95 + 75 = 360$ ✓.
+  (f) Pentagon sum $540°$: $2x + 2x + 3x + 3x + 110 = 540$, so $10x = 430$ and $x = 43$. Angles: $86°$, $86°$, $129°$, $129°$, $110°$. Check: $86 + 86 + 129 + 129 + 110 = 540$ ✓.
+  (g) Sum $(8 - 2) \cdot 180° = 1080°$; regular, so each angle is $1080° \div 8 = 135°$. Check: $8 \cdot 135 = 1080$ ✓.

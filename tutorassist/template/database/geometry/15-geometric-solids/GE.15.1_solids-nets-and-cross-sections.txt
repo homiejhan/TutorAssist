@@ -1,0 +1,251 @@
+GE.15.1 — Solids, Nets, and Cross Sections
+Geometry · Unit 15: Geometric Solids · Jacobs-Geo Ch. 15 L. 2–3 · Kiselev-II Ch. 2 Sec. 1 · Kiselev-II Ch. 3 Sec. 1
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.15.1, map: geometry, unit: 15, title: Solids Nets and Cross Sections, sources: Jacobs-Geo Ch. 15 L. 2 (pp. 628–633); Jacobs-Geo Ch. 15 L. 3 (pp. 634–639) nets and the Euler characteristic; Jacobs-Geo Ch. 15 L. 4 (p. 641) cross section; Kiselev-II Ch. 2 Sec. 1 §51–54 (pp. 29–32); Kiselev-II Ch. 3 Sec. 1 §89–94 (pp. 75–78); Kiselev-II Ch. 3 Sec. 2 §104–105 (pp. 88–89), standards: TEKS G.10A; CCSS G-GMD.4, prereqs: GE.1.7; GE.14.1, next: GE.15.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+A **polyhedron** is a solid bounded by parts of intersecting planes (Jacobs-Geo; Kiselev-II: "a solid bounded by polygons"). Its polygons are its **faces**, their sides its **edges**, their corners its **vertices**. We study **convex** polyhedra, which lie on one side of the plane of every face.
+
+A **prism** has two congruent faces in parallel planes, its **bases**; its other faces, the **lateral faces**, are parallelograms, joined along **lateral edges**. It is **right** if the lateral edges are perpendicular to the bases, **oblique** if not, and it is named by its base (triangular prism, hexagonal prism).
+A **pyramid** has one polygonal **base**; its lateral faces are triangles that meet at one point, the **apex** (Kiselev-II says *vertex*). A triangular pyramid is a **tetrahedron**.
+
+A **cylinder** and a **cone** are the circular counterparts of the prism and the pyramid: circular bases and one curved **lateral surface**. The **axis** joins the centers of a cylinder's bases (a cone's apex to the center of its base).
+A **sphere** is the set of all points in space at a given distance (the **radius**) from a given point (the **center**). The sphere together with its interior is a **ball** (Kiselev-II).
+
+A **net** is a flat pattern of all the faces of a solid that folds up into its surface. A **cross section** is the intersection of a solid and a plane. A **solid of revolution** is swept out when a plane figure is rotated about a line in its plane, the **axis of revolution**.
+[/box]
+
+[box: Key idea]
+Two questions sort the basic solids (see the table below): are the surfaces flat or curved, and is there one base or two? The sphere is the odd one out — it has no base at all.
+(1) **Count the parts.** If a base has $n$ sides, a prism has $V = 2n$ vertices, $E = 3n$ edges and $F = n + 2$ faces; a pyramid has $V = n + 1$, $E = 2n$, $F = n + 1$.
+(2) **Euler's formula.** For every convex polyhedron the counts are tied together:
+$$V - E + F = 2$$
+Jacobs-Geo calls $V + F - E$ the **Euler characteristic** and has you find it for every prism: $2n + (n + 2) - 3n = 2$.
+(3) **Nets.** A net shows each face once, and edges that meet when it is folded have equal lengths. A right prism unfolds into two bases and a strip of rectangles; a pyramid into its base with a triangle on each side; a cylinder into two circles and a rectangle as long as the circumference $2\pi r$; a cone into a circle and a sector.
+(4) **Cross sections.** Each side of a cross section of a polyhedron is a segment, because two planes meet in a line. Parallel to the base, a prism or cylinder gives a copy of the base; a pyramid or cone gives a smaller figure similar to it. Every cross section of a ball is a disk (Kiselev-II §105), largest through the center. A plane through the axis cuts a cylinder in a rectangle, a cone in an isosceles triangle.
+(5) **Solids of revolution** (Kiselev-II §91, §93, §104). Rotating a rectangle about a side sweeps out a cylinder; a right triangle about a leg, a cone; a half-disk about its diameter, a ball. The side on the axis is the height; a side perpendicular to it is a radius.
+[/box]
+
+| Surfaces | Two congruent parallel bases | One base and an apex |
+|:---|:---:|:---:|
+| polygon bases, all faces flat | prism | pyramid |
+| circle bases, one curved surface | cylinder | cone |
+
+[solid]
+size: 1.15in
+prism base regular 5 side 2 height 3.5
+[/solid]
+
+[solid]
+size: 1.15in
+pyramid base square 3 height 3.5
+[/solid]
+
+[solid]
+size: 1.15in
+cylinder radius 1.5 height 3.5
+[/solid]
+
+[solid]
+size: 1.15in
+cone radius 1.5 height 3.5
+[/solid]
+
+[solid]
+size: 1.15in
+sphere radius 1.7
+[/solid]
+
+Left to right: a right pentagonal prism, a square pyramid, a cylinder, a cone and a sphere (hidden edges dashed).
+
+[box gold: How many sides can a cross section have?]
+Each side of a cross section of a polyhedron lies in a different face, so a cross section never has more sides than the solid has faces. A plane can cut a cube (6 faces) in a triangle, a quadrilateral, a pentagon or a hexagon — never in a heptagon.
+[/box]
+
+[box gray: Connections]
+Builds on GE.1.7 Polygons and Polyhedra (faces, edges, vertices) and GE.14.1 Lines and Planes in Space (Jacobs Postulate 12: two intersecting planes meet in a line).
+Leads to GE.15.2 Prisms and Their Surface Area, where a net becomes a surface-area calculation; GE.15.3 Cavalieri's Principle, which compares cross sections; and GE.15.10 Regular Polyhedra, where Euler's formula counts the Platonic solids.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (counting parts and Euler's formula).** Count the vertices, edges and faces of a hexagonal prism and of a pentagonal pyramid, and check Euler's formula for each.
+
+[solid]
+size: 1.25in
+prism base regular 6 side 2 height 4
+[/solid]
+
+[solid]
+size: 1.25in
+pyramid base regular 5 side 2.4 height 4
+[/solid]
+
+- **Hexagonal prism ($n = 6$):** $V = 2(6) = 12$, $E = 3(6) = 18$ (6 on each base and 6 lateral edges), $F = 6 + 2 = 8$ (6 lateral faces and 2 bases).
+- **Pentagonal pyramid ($n = 5$):** $V = 5 + 1 = 6$, $E = 2(5) = 10$ (5 around the base and 5 up to the apex), $F = 5 + 1 = 6$.
+- **Euler's formula:** $12 - 18 + 8 = 2$ and $6 - 10 + 6 = 2$.
+- **Check:** count the prism's edges a second way. Its faces have $2(6) + 6(4) = 36$ sides in all, and each edge is shared by two faces: $E = 36 \div 2 = 18$ ✓.
+
+**Example B (nets).** Name the solid that each net folds into. For the second net, the circles have radius 3: how long must the rectangle be?
+
+[solid]
+size: 1.35in
+pyramid base square 4 height 3
+net
+[/solid]
+
+[solid]
+size: 1.6in
+cylinder radius 3 height 5
+net
+label radius 3
+label height 5
+[/solid]
+
+- **First net:** one square and four congruent triangles, one on each side of the square. Folded up, the triangles meet at one point: a **square pyramid**.
+- **Second net:** two congruent circles and a rectangle: a **cylinder** with radius 3 and height 5.
+- **The rectangle's length:** it wraps once around each circle, so it equals the circumference, $2\pi r = 2\pi(3) = 6\pi \approx 18.85$.
+- **Check:** each net has exactly as many pieces as the solid has faces or surfaces — $1 + 4 = 5$ for the pyramid, $2 + 1 = 3$ for the cylinder ✓.
+
+**Example C (a cross section of a cube).** Cube $ABCDEFGH$ has edges of length 4. Describe the cross section made by the plane through $A$, $C$, $G$ and $E$, and find its area.
+
+[figure]
+size: 1.45in
+labels: off
+point P1 (0, 0) [hidden]
+point P2 (5.532, 1.286) [hidden]
+point P3 (5.532, 5.286) [hidden]
+point P4 (0, 4) [hidden]
+polygon P1 P2 P3 P4 [fill, orange, thin]
+point P5 (1.532, 1.286) [hidden]
+segment P1 P5 [nodots, dashed]
+segment P2 P5 [nodots, dashed]
+point P6 (4, 0) [hidden]
+segment P6 P2 [nodots]
+segment P1 P6 [nodots]
+point P7 (4, 4) [hidden]
+segment P4 P7 [nodots]
+segment P7 P3 [nodots]
+point P8 (1.532, 5.286) [hidden]
+segment P3 P8 [nodots]
+segment P4 P8 [nodots]
+segment P6 P7 [nodots]
+segment P1 P4 [nodots]
+segment P2 P3 [nodots]
+segment P5 P8 [nodots, dashed]
+text (-0.35, -0.25) $A$
+text (4.3, -0.3) $B$
+text (5.932, 1.286) $C$
+text (1.182, 1.486) $D$
+text (-0.35, 4.1) $E$
+text (4.3, 3.7) $F$
+text (5.832, 5.536) $G$
+text (1.232, 5.536) $H$
+[/figure]
+
+- **Its sides:** the plane cuts the bottom face along the diagonal $AC$, the top face along $EG$, and two faces along the edges $AE$ and $CG$.
+- **Its angles:** $AE$ is perpendicular to the plane of the base, so it is perpendicular to $AC$; the same holds at every corner. The cross section is a **rectangle**.
+- **Its sides' lengths:** $AE = 4$, and $AC$ is the diagonal of a $4$-by-$4$ square: $AC = \sqrt{4^2 + 4^2} = 4\sqrt{2}$.
+- **Area:** $4 \cdot 4\sqrt{2} = 16\sqrt{2} \approx 22.6$ square units.
+- **Check:** the diagonal $AG$ of this rectangle is also a diagonal of the cube, so it should equal $e\sqrt{3}$ (Jacobs, Corollary to Theorem 79): $\sqrt{4^2 + (4\sqrt{2})^2} = \sqrt{48} = 4\sqrt{3}$ ✓.
+
+**Example D (a solid of revolution).** A right triangle has legs 3 cm and 4 cm. Describe the solid swept out when it is rotated about the 3 cm leg, and the solid swept out when it is rotated about the 4 cm leg.
+
+[graph3d]
+size: 1.7in
+revolve y = 4x/3 from 0 to 3 about x-axis [noslice]
+[/graph3d]
+
+- **About the 3 cm leg:** that leg lies on the axis and becomes the height; the 4 cm leg is perpendicular to the axis and sweeps out the base. The solid is a **cone** with height 3 cm and radius 4 cm (pictured: the triangle has its 3 cm leg along the $x$-axis).
+- **About the 4 cm leg:** a narrower, taller cone, with height 4 cm and radius 3 cm. In both cones the hypotenuse, $\sqrt{3^2 + 4^2} = 5$ cm, sweeps out the lateral surface.
+- **Check:** the radius of a solid of revolution is the greatest distance from the axis. Rotated about the 3 cm leg, the farthest point is the end of the 4 cm leg, 4 cm from the axis ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Counting edges from a net.** A net has more edges than the solid, because the cut edges appear twice. Count edges on the folded solid, or count the sides of all faces and divide by 2.
+- **Calling any solid with a polygon base a prism.** A prism has *two* congruent bases in parallel planes; a pyramid has one base and an apex. A solid with one square on the bottom and triangles meeting at the top is a pyramid.
+- **Thinking every cross section copies the base.** Only cuts parallel to the base of a prism or cylinder do. Parallel to the base of a pyramid or cone the cross section is smaller (similar, not congruent), and a slanted cut can change the shape entirely.
+- **Rotating about the wrong side.** In a solid of revolution the side lying on the axis becomes the height, and the side perpendicular to it becomes the radius. A 2-by-5 rectangle rotated about its 5 side gives $r = 2$, $h = 5$ — not $r = 5$.
+[/box]
+
+Section 4. **Practice**
+
+Show your reasoning. Leave answers exact unless a decimal is asked for.
+(a) Find $V$, $E$ and $F$ for an octagonal prism, and verify Euler's formula.
+(b) A pyramid has 16 edges. What polygon is its base? How many vertices and faces does it have?
+(c) A convex polyhedron has 12 faces and 30 edges. How many vertices does it have?
+(d) Name the solid that each net folds into.
+
+[solid]
+size: 1.25in
+prism base regular 6 side 2 height 4
+net
+[/solid]
+
+[solid]
+size: 1.25in
+cone radius 2 height 4
+net
+[/solid]
+
+(e) A cylinder has radius 3 and height 8. Describe the cross section made by a plane parallel to its bases and the cross section made by a plane containing its axis, and find the area of each.
+(f) A square pyramid has a base 6 units on a side, and its apex lies 4 units directly above the center of the base. A plane through the apex and the midpoints of two opposite base edges cuts it. Describe the cross section and find its area and perimeter.
+(g) Cube $ABCDEFGH$ has edges of length 6. The plane through the midpoints $M$, $N$ and $P$ of the three edges that meet at $F$ cuts off a corner. What kind of triangle is $\triangle MNP$? Find its perimeter.
+
+[figure]
+size: 1.35in
+labels: off
+point P1 (3, 6) [hidden]
+point P2 (6, 3) [hidden]
+point P3 (7.149, 6.964) [hidden]
+polygon P1 P2 P3 [fill, orange, thin]
+point P4 (0, 0) [hidden]
+point P5 (2.298, 1.928) [hidden]
+segment P4 P5 [nodots, dashed]
+point P6 (8.298, 1.928) [hidden]
+segment P6 P5 [nodots, dashed]
+point P7 (6, 0) [hidden]
+segment P7 P6 [nodots]
+segment P4 P7 [nodots]
+point P8 (0, 6) [hidden]
+point P9 (6, 6) [hidden]
+segment P8 P9 [nodots]
+point P10 (8.298, 7.928) [hidden]
+segment P9 P10 [nodots]
+point P11 (2.298, 7.928) [hidden]
+segment P10 P11 [nodots]
+segment P8 P11 [nodots]
+segment P7 P9 [nodots]
+segment P4 P8 [nodots]
+segment P6 P10 [nodots]
+segment P5 P11 [nodots, dashed]
+text (-0.45, -0.3) $A$
+text (6.4, -0.3) $B$
+text (8.748, 1.928) $C$
+text (1.848, 2.178) $D$
+text (-0.45, 6.1) $E$
+text (6.55, 5.4) $F$
+text (8.698, 8.228) $G$
+text (1.898, 8.228) $H$
+text (3, 6.4) $M$
+text (6.5, 3) $N$
+text (7.049, 7.414) $P$
+[/figure]
+
+(h) A 2 cm by 5 cm rectangle is rotated (i) about its 5 cm side and (ii) about its 2 cm side. Name each solid and give its radius and height. Which one is wider?
+
+Answer Key
+
+4. (a) $n = 8$: $V = 2(8) = 16$, $E = 3(8) = 24$, $F = 8 + 2 = 10$. Euler: $16 - 24 + 10 = 2$ ✓.
+  (b) A pyramid with an $n$-gon base has $E = 2n$ edges, so $2n = 16$ and $n = 8$: the base is an **octagon**. $V = 8 + 1 = 9$ and $F = 8 + 1 = 9$. Check: $9 - 16 + 9 = 2$ ✓.
+  (c) From $V - E + F = 2$: $V = 2 + E - F = 2 + 30 - 12 = 20$ vertices. (This is the regular dodecahedron of GE.15.10.)
+  (d) Two regular hexagons and a strip of six rectangles: a **hexagonal prism**. A circle and a sector of a larger circle: a **cone** (the sector rolls up into the lateral surface, and its arc wraps around the base).
+  (e) Parallel to the bases: a **circle** (a disk) of radius 3, congruent to the base; area $\pi(3)^2 = 9\pi \approx 28.3$. Through the axis: a **rectangle** whose width is the diameter $2(3) = 6$ and whose height is 8; area $6 \cdot 8 = 48$.
+  (f) The plane meets the base along the segment joining the two midpoints, which passes through the center and has length 6, and meets the two lateral faces along their altitudes from the apex. The cross section is an **isosceles triangle** with base 6 and height 4.
+    $$\text{each equal side} = \sqrt{3^2 + 4^2} = 5$$
+    **Answer:** area $\tfrac{1}{2}(6)(4) = 12$ square units; perimeter $6 + 5 + 5 = 16$ units.
+  (g) $FM = FN = FP = 3$, and the three edges at $F$ are perpendicular to each other, so each side of $\triangle MNP$ is the hypotenuse of a right isosceles triangle with legs 3: $MN = NP = PM = \sqrt{3^2 + 3^2} = 3\sqrt{2}$. **Answer:** an **equilateral** triangle with perimeter $3 \cdot 3\sqrt{2} = 9\sqrt{2} \approx 12.7$ units.
+  (h) (i) About the 5 cm side: a **cylinder** with height 5 cm and radius 2 cm. (ii) About the 2 cm side: a **cylinder** with height 2 cm and radius 5 cm. The second is wider: its diameter is 10 cm, against 4 cm for the first.

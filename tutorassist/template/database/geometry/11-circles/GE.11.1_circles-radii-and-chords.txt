@@ -1,0 +1,227 @@
+GE.11.1 — Circles, Radii, and Chords
+Geometry · Unit 11: Circles · Jacobs-Geo Ch. 12 L. 1 · Jacobs-Geo Ch. 12 L. 5
+[settings density: normal, spacing: none, part-spacing: compact, nameline: off, keep: off]
+[meta id: GE.11.1, map: geometry, unit: 11, title: Circles Radii and Chords, sources: Jacobs-Geo Ch. 12 L. 1 (pp. 484–487: definitions and Theorems 56–58); Jacobs-Geo Ch. 12 L. 5 (p. 511: definition of a secant); equal chords equidistant from the center: none uploaded (standard practice), standards: SAT S19 Circles; TEKS G.12A; CCSS G-C.2, prereqs: GE.5.1; GE.5.5, next: GE.11.2, version: 1]
+
+Section 1. **Key ideas**
+
+[box: Vocabulary]
+**Definition.** A **circle** is the set of all points in a plane that are at a given distance from a given point in the plane. The given point is the **center** and the given distance is the **radius**. A circle is named by its center: "circle $O$".
+
+A **radius** is also a segment that connects the center of the circle to any point on it; *the* radius is the length of one of these segments (Jacobs uses both meanings). Circles are **concentric** if they lie in the same plane and have the same center.
+
+A **chord** is a segment that connects two points of the circle. A **diameter** is a chord that contains the center; *the* diameter is its length, twice the radius.
+
+A **secant** is a line that intersects a circle in two points (Jacobs Ch. 12 L. 5). A chord is the part of a secant inside the circle.
+
+The **distance from a point to a line** is the length of the perpendicular segment from the point to the line. So "the distance from the center to a chord" is measured along the perpendicular.
+[/box]
+
+[figure]
+size: 2.3in
+circle O radius 3
+point P from O 3 at 125
+point C from O 3 at 180
+point D from O 3 at 0
+point A from O 3 at 210
+point B from O 3 at 300
+point E from O 3 at 22
+point F from O 3 at 85
+segment O P [label: radius]
+segment C D
+segment A B [label: chord]
+line E F [label: secant]
+text (-1.6, 0.35) diameter
+[/figure]
+
+[box: Key idea]
+**Corollary to the Definition of a Circle.** All radii of a circle are equal.
+
+Equal radii make isosceles triangles: for a chord $AB$ of circle $O$, $OA = OB$. That is the whole reason for the next three theorems. A line through the center can do three things to a chord — contain the center, be perpendicular to it, bisect it — and any two of them force the third.
+
+**Theorem 56.** If a line through the center of a circle is perpendicular to a chord, it also bisects the chord.
+
+*Why:* with $OM \perp AB$, the right triangles $OMA$ and $OMB$ have equal hypotenuses ($OA = OB$, radii) and a common leg $OM$, so they are congruent by HL; hence $AM = MB$.
+
+**Theorem 57.** If a line through the center of a circle bisects a chord that is not a diameter, it is also perpendicular to the chord.
+
+**Theorem 58.** The perpendicular bisector of a chord of a circle contains the center of the circle. (So the perpendicular bisectors of two chords meet at the center — a way to find the center of any circle.)
+
+**The right triangle inside every chord.** The perpendicular from the center $O$ to chord $AB$ (length $c$) meets it at its midpoint $M$. Then $\triangle OMA$ is a right triangle with hypotenuse the radius $r$, legs the distance $d = OM$ and half the chord:
+$$r^2 = d^2 + \left(\frac{c}{2}\right)^2$$
+
+**Equal chords** (not stated in Jacobs; it follows from Theorem 56 and the Pythagorean Theorem): in a circle, equal chords are equidistant from the center, and chords equidistant from the center are equal. A chord closer to the center is longer; the longest chord is a diameter ($d = 0$).
+
+To find a length:
+(1) Draw the perpendicular from the center to the chord, and the radius to one endpoint of the chord.
+(2) Mark the half-chord: the perpendicular bisects the chord (Theorem 56).
+(3) Use $r^2 = d^2 + \left(\frac{c}{2}\right)^2$, and double the half-chord if the whole chord is asked for.
+[/box]
+
+[figure]
+size: 2.1in
+circle O radius 5
+point A (-4, -3)
+point B (4, -3)
+point M (0, -3)
+segment A B
+segment O M [dashed]
+segment O A
+right angle OMB
+side OA $r$
+side OM $d$
+side AM [ticks: 1]
+side MB [ticks: 1]
+[/figure]
+
+[figure]
+size: 2.1in
+circle O radius 5
+point A (-4, -3)
+point B (4, -3)
+point M (0, -3)
+point C (-1.9641, 4.5981)
+point D (4.9641, 0.5981)
+point N (1.5, 2.5981)
+segment A B
+segment C D
+segment O M [dashed]
+segment O N [dashed]
+right angle OMB
+right angle OND
+side AM [ticks: 1]
+side MB [ticks: 1]
+side CN [ticks: 1]
+side ND [ticks: 1]
+side OM [ticks: 2]
+side ON [ticks: 2]
+[/figure]
+
+Left: the perpendicular $OM$ bisects chord $AB$, making right $\triangle OMA$ with hypotenuse $r$. Right: equal chords $AB$ and $CD$ (all four halves marked equal) are the same distance from $O$ (two ticks).
+
+[box gold: Draw the radius to the end of the chord]
+The radius you need is the one to an *endpoint* of the chord — it is the hypotenuse of the right triangle. A radius drawn anywhere else does not form that triangle.
+[/box]
+
+[box gray: Connections]
+Builds on GE.5.1 The Perpendicular Bisector Theorem and GE.5.5 AAS and HL Congruence.
+
+Leads to GE.11.2 Tangents (the limit of a chord pushed out to distance $r$), GE.11.3 Central Angles and Arcs and GE.12.1 Perpendicular Bisectors and the Circumcenter, which uses Theorem 58.
+[/box]
+
+Section 2. **Worked examples**
+
+**Example A (a chord from the radius and the distance).** Circle $O$ has radius $13$. Chord $AB$ is $5$ units from $O$. Find $AB$.
+
+[figure]
+size: small
+circle O radius 13
+point A (-12, -5)
+point B (12, -5)
+point M (0, -5)
+segment A B
+segment O M [dashed]
+segment O A
+right angle OMB
+side OA 13
+side OM 5
+[/figure]
+
+- **Right triangle:** the perpendicular $OM = 5$ bisects $AB$ (Theorem 56), and $OA = 13$ is a radius to an endpoint.
+- **Half-chord:** $AM = \sqrt{13^2 - 5^2} = \sqrt{169 - 25} = \sqrt{144} = 12$.
+- **Whole chord:** $AB = 2 \cdot 12 = 24$.
+- **Check:** $5^2 + 12^2 = 25 + 144 = 169 = 13^2$ ✓, and $24 < 26$, the diameter ✓.
+
+**Example B (the distance from the chord and the radius).** A chord of length $30$ lies in a circle of radius $17$. How far is the chord from the center?
+- **Half-chord:** $\frac{30}{2} = 15$.
+- **Distance:** $d = \sqrt{17^2 - 15^2} = \sqrt{289 - 225} = \sqrt{64} = 8$.
+- **Check:** $8^2 + 15^2 = 64 + 225 = 289 = 17^2$ ✓ (an 8-15-17 triple).
+
+**Example C (equal chords).** In circle $O$, chords $AB$ and $CD$ are each $10$ cm, and $AB$ is $4$ cm from $O$. How far is $CD$ from $O$? What is the radius? Is a chord $EF$ that is $6$ cm from $O$ longer or shorter than $AB$, and how long is it?
+
+[figure]
+size: small
+circle O radius 6.4031
+point A (-5, -4)
+point B (5, -4)
+point M (0, -4)
+point C (-3.3304, 5.4689)
+point D (6.0665, 2.0487)
+point N (1.3681, 3.7588)
+segment A B
+segment C D
+segment O M [dashed]
+segment O N [dashed]
+right angle OMB
+right angle OND
+side AM [ticks: 1]
+side MB [ticks: 1]
+side CN [ticks: 1]
+side ND [ticks: 1]
+side OM 4
+side ON $x$
+[/figure]
+
+- **Equal chords are equidistant:** $CD$ is also $4$ cm from $O$.
+- **Radius:** $r = \sqrt{4^2 + 5^2} = \sqrt{41} \approx 6.4$ cm.
+- **Chord $EF$:** farther from the center, so shorter. Half of it is $\sqrt{41 - 6^2} = \sqrt{5}$, so $EF = 2\sqrt{5} \approx 4.5$ cm.
+- **Check:** $2\sqrt{5} < 10$ ✓, and $6^2 + (\sqrt{5})^2 = 41 = r^2$ ✓.
+
+**Example D (application: Theorem 58).** A stone arch is part of a circle. The straight span across its base is $24$ ft, and the top of the arch is $8$ ft above the midpoint of the span. Find the radius of the circle.
+
+[figure]
+size: 2.6in
+point O (0, -5)
+point A (-12, 0)
+point B (12, 0)
+point M (0, 0) [nolabel]
+point T (0, 8)
+arc O from B to A
+segment A B
+segment M T [dashed]
+segment O M [dashed]
+segment O A [dashed]
+right angle OMB
+side AM 12
+side MT 8
+side OA $r$
+side OM $r - 8$
+[/figure]
+
+- **Locate the center:** the vertical line through the span's midpoint is the perpendicular bisector of chord $AB$, so by Theorem 58 it contains the center $O$. Then $OT = r$ and $OM = r - 8$.
+- **Right triangle $OMA$:** $r^2 = 12^2 + (r - 8)^2 = 144 + r^2 - 16r + 64$.
+- **Solve:** $16r = 208$, so $r = 13$ ft.
+- **Check:** $OM = 5$ and $5^2 + 12^2 = 169 = 13^2$ ✓.
+
+Section 3. **Common mistakes**
+
+[box red: Watch out]
+- **Using the whole chord in the right triangle.** The leg is *half* the chord. In Example A, $\sqrt{13^2 - 5^2} = 12$ is $AM$; the chord is $24$.
+- **Measuring the distance along a slanted segment.** The distance from the center to a chord is along the perpendicular, which meets the chord at its midpoint.
+- **Assuming any line through the center bisects a chord.** Theorem 56 needs the line to be perpendicular to the chord (or, Theorem 57, to pass through its midpoint).
+- **Thinking a chord farther from the center is longer.** It is the other way round: the diameter, through the center, is the longest chord.
+- **Calling a secant a chord.** A secant is a whole line; the chord is only its piece inside the circle.
+[/box]
+
+Section 4. **Practice**
+
+Give exact answers unless told to round.
+(a) True or false: (i) every diameter is a chord; (ii) every chord is a diameter; (iii) a secant is a segment with both endpoints on the circle.
+(b) A chord of length $12$ lies in a circle of radius $10$. How far is it from the center?
+(c) A circle has radius $6.5$. A chord is $2.5$ units from the center. How long is the chord?
+(d) A chord of length $16$ is $6$ units from the center of a circle. Find the radius.
+(e) A circle has radius $25$. Chord $PQ$ is $7$ units from the center and chord $RS$ is $20$ units from the center. Find both lengths. Which is longer, and why does that make sense?
+(f) In circle $O$, $OM \perp AB$ at $M$, $AM = 3x + 1$ and $MB = 5x - 7$. Find $x$ and $AB$.
+(g) In circle $O$, chords $PQ$ and $RS$ are each $18$ long, and $PQ$ is $12$ units from $O$. How far is $RS$ from $O$, and what is the radius?
+(h) A pipe has an inside radius of $10$ in. It is less than half full of water, and the water's surface is $16$ in wide. How deep is the water?
+
+Answer Key
+
+4. (a) (i) True — a diameter is a chord through the center. (ii) False — most chords miss the center. (iii) False — a secant is a line; the segment is a chord.
+  (b) Half-chord $6$: $d = \sqrt{10^2 - 6^2} = \sqrt{64} = 8$.
+  (c) Half-chord $= \sqrt{6.5^2 - 2.5^2} = \sqrt{42.25 - 6.25} = \sqrt{36} = 6$, so the chord is $12$.
+  (d) $r = \sqrt{6^2 + 8^2} = \sqrt{100} = 10$.
+  (e) $PQ = 2\sqrt{25^2 - 7^2} = 2\sqrt{576} = 48$ and $RS = 2\sqrt{25^2 - 20^2} = 2\sqrt{225} = 30$. $PQ$ is longer because it is closer to the center.
+  (f) By Theorem 56, $OM$ bisects $AB$: $3x + 1 = 5x - 7$, so $x = 4$. Then $AM = MB = 13$ and $AB = 26$.
+  (g) Equal chords are equidistant: $RS$ is $12$ from $O$. $r = \sqrt{12^2 + 9^2} = \sqrt{225} = 15$.
+  (h) The surface is a chord of length $16$; its distance from the center is $\sqrt{10^2 - 8^2} = 6$ in. Less than half full means the surface is below the center, so the depth is $10 - 6 = 4$ in. **Answer:** $4$ in.
