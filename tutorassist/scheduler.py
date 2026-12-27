@@ -129,7 +129,8 @@ async def auto_prep_tick(ws: Path, runs: RunManager, cfg: WorkspaceConfig, now: 
         return "backoff"
 
     tz = now.tzinfo
-    if not await asyncio.to_thread(reachable):
+    local = cfg.engine == "offline"  # this computer only: a plan with lessons, no connection needed
+    if not local and not await asyncio.to_thread(reachable):
         # Only say it's waiting when the saved schedule has someone to prep.
         saved = calendar_ics.sessions_on(calendar_ics.load_schedule(ws), today, tz)
         hold(waiting="offline" if saved or not cfg.autoPrep.onlyWhenSessions else "")
@@ -156,7 +157,9 @@ async def auto_prep_tick(ws: Path, runs: RunManager, cfg: WorkspaceConfig, now: 
         if len(only) == len(names):
             only = None
     names = ", ".join(only or dict.fromkeys(e.get("student") or e["summary"] for e in todays)) or "no sessions found"
-    run = runs.start(kind="prep", prompt=prep_prompt(today, today, only), title=f"Daily prep: {names}", source="schedule")
+    run = runs.start(kind="prep", prompt=prep_prompt(today, today, only), title=f"{'Plan' if local else 'Daily prep'}: {names}",
+                     source="schedule", engine="offline" if local else "claude",
+                     context={"date": today.isoformat(), "only": only or []})
     hold(runId=run.id, tries=ap["tries"] + 1, waiting="", nextTry="")
     return "started"
 
@@ -180,6 +183,9 @@ async def loop(ws: Path, runs: RunManager, stop: asyncio.Event) -> None:
                 if not runs.busy():
                     await asyncio.to_thread(calendar_ics.refresh, ws, cfg, roster_names(ws))
                 last_cal = now
+
+            if runs.listeners:  # someone has the app open: keep its online / offline sign right
+                await runs.check_online()
 
             result = await auto_prep_tick(ws, runs, cfg, now)
             if result != last_result and result not in ("not-due", "busy"):

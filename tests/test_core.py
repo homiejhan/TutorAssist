@@ -402,7 +402,7 @@ class FakeRuns:
     def busy(self):
         return any(r.status in ("queued", "running") for r in self.runs.values())
 
-    def start(self, *, kind, prompt, title, source):
+    def start(self, *, kind, prompt, title, source, engine="", context=None):
         from tutorassist.runs import Run
         r = Run(id=f"r{len(self.runs)}", conversationId="c", kind=kind, prompt=prompt, title=title, status="running")
         self.runs[r.id] = r

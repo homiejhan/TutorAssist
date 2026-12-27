@@ -20,9 +20,10 @@ stays in a folder on your computer as plain files and PDFs.
   small see-through window over the sheet, and the sheet reloads when it changes.
 - **Fix a typo yourself:** open a document, switch to **Edit text**, and rebuild the PDF
   in a couple of seconds, without using any Claude usage.
-- **Survives a lost connection.** Your calendar is saved on your computer every time it
-  loads, so the schedule stays up offline. Prep that was due while you were offline starts
-  by itself once you're back, and only makes what's still missing.
+- **Works without internet.** Offline, your computer answers the chat itself: check off
+  topics, set the next session, find lessons, look at the schedule, add notes, and undo any of
+  it. Your calendar's last saved copy stays up. Worksheets wait for Claude: whatever needs it
+  can be sent on with one click, and a missed morning prep starts by itself once you're back.
 - **599 ready-made lessons**, one for every topic of every course: key ideas, worked
   examples, common mistakes and practice with an answer key. Worksheets are modeled on
   them, and you can open or print any of them from a student's map.
@@ -144,9 +145,28 @@ to ones from your own books.
 | Teach one student several subjects | **Students** → **Subjects**: add each one (say AP Calculus AB and AP Physics 1). Pick **Together**, or **On set days** and tick each subject's weekdays. Each subject gets its own map and its own Cover next session; a calendar title that names a subject ("Riley – Physics") picks it for that session |
 | See everything a course covers | **Maps**: one map per subject (Pre-Algebra, Algebra I, Geometry, Algebra II, Precalculus, Calculus AB, Calculus BC, SAT Math, AP Physics 1), in teaching order, with the textbook sections for each topic |
 | Read or print a topic's lesson | **Lesson** beside the topic, on the student's map or on **Maps**. It opens as a PDF (the first time takes a few seconds) |
-| Work without internet | Your schedule, students, maps, lessons, documents and **Edit text** all work offline. Prep and chat need Claude, so they need internet |
+| Work without internet | Keep typing in the chat (an **Offline** sign shows at the top). See [Working offline](#working-offline) |
 | Follow a class's own order | **Maps → From a syllabus**: attach the syllabus. The agent builds a map in the class's order from the subject map's topics, and puts anything the class skips in a last unit |
 | Answer the agent's questions | **Questions** (the tab appears when the agent has one) |
+
+### Working offline
+
+With no connection, TutorAssist reads your messages on your own computer. It uses fixed
+rules, not an AI model, so it answers at once and never guesses: if your words fit several
+topics it asks which one, and if it can't read part of a message it says so and leaves that
+part alone. For example:
+
+- "we only covered the first two", "check these off and cover what's next", "check off
+  everything before fluids"
+- "what's next?", "next session do partial fractions", "how far along is she?"
+- "show the lesson on the unit circle", "lessons for what's next"
+- "who do I have tomorrow?", "add a session with Riley Tuesday 4–5:30"
+- "add a weakness: drops negative signs", "what did we cover last session?", "undo"
+
+**Prep today** gives you each session's topics with their lessons to teach from. Writing or
+changing worksheets, evals and homework, and grading, still need Claude: those replies get a
+**Send to Claude** button once you're back online. To never use Claude at all, set
+**Settings → Claude → Use Claude** to *Never*.
 
 If something stops working (for example Claude Code gets signed out), a red banner at the
 top of the app shows the command that fixes it.

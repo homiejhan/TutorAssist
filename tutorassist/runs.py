@@ -23,9 +23,10 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from . import calendar_ics, documents, roster, studio
+from . import calendar_ics, documents, offline, roster, studio
 from .config import WorkspaceConfig, write_json_atomic
-from .engine import AgentProcess, RunSpec
+from .engine import AgentProcess, RunSpec, claude_reachable
+from .offline.actions import save_undo
 
 STOPPED_WITH_APP = "The app stopped before this run finished."
 LATEX_JUNK = {".aux", ".log", ".out", ".tex", ".fls", ".fdb_latexmk"}
@@ -50,6 +51,14 @@ class Run:
     rosterChanges: list[dict] = field(default_factory=list)
     source: str = "app"  # app | schedule | cli
     attachments: list[str] = field(default_factory=list)
+    engine: str = ""  # claude | offline (this computer), once the run has started
+    needsClaude: bool = False  # offline: some or all of it is left for Claude
+    choices: list[str] = field(default_factory=list)  # offline: answers to the question it asked
+    canUndo: bool = False
+    undone: bool = False
+    # What the message was about, apart from its words: student, date, document, only (prep),
+    # answers / notes (feedback), claudeOnly. Kept so it can be sent again.
+    context: dict = field(default_factory=dict)
 
     def public(self) -> dict:
         return asdict(self)
@@ -67,6 +76,7 @@ class RunManager:
         self.procs: dict[str, AgentProcess] = {}
         self.tasks: dict[str, asyncio.Task] = {}
         self.listeners: list[asyncio.Queue] = []  # app-wide notifications (run status changes)
+        self.online: bool | None = None  # could Claude be reached, last time anyone looked
         self._load()
 
     # ------------------------------------------------------------------ persistence
@@ -145,7 +155,10 @@ class RunManager:
 
     def start(self, *, kind: str, prompt: str, agent_prompt: str | None = None, title: str = "",
               conversation_id: str | None = None, source: str = "app",
-              attachments: list[str] | None = None, student: str | None = None) -> Run:
+              attachments: list[str] | None = None, student: str | None = None,
+              engine: str = "", context: dict | None = None) -> Run:
+        """`engine` forces who does it ("claude" / "offline"); by default the settings and
+        the connection decide when the run starts."""
         now = dt.datetime.now().astimezone().isoformat(timespec="seconds")
         if conversation_id and conversation_id in self.conversations:
             conv = self.conversations[conversation_id]
@@ -155,7 +168,7 @@ class RunManager:
             self.conversations[conv["id"]] = conv
         run = Run(id=uuid.uuid4().hex[:12], conversationId=conv["id"], kind=kind, prompt=prompt,
                   title=title or _title_from(prompt), createdAt=now, source=source,
-                  attachments=attachments or [])
+                  attachments=attachments or [], engine=engine, context=context or {})
         conv["runIds"].append(run.id)
         conv["updatedAt"] = now
         self.runs[run.id] = run
@@ -193,6 +206,114 @@ class RunManager:
                 "so here is what was said; any files it mentions are still in the workspace.]\n\n"
                 + "\n\n".join(lines) + "\n\n[The tutor's new message follows.]\n\n")
 
+    def _offline_recap(self, conv: dict, current_run_id: str) -> str:
+        """What the app itself did in this conversation since Claude last took part: Claude's
+        own session doesn't have it."""
+        since: list[Run] = []
+        for rid in conv.get("runIds", []):
+            r = self.runs.get(rid)
+            if r and rid != current_run_id:
+                since = [] if r.engine == "claude" and r.sessionId else since + ([r] if r.engine == "offline" else [])
+        if not since:
+            return ""
+        lines = []
+        for r in since[-8:]:
+            lines.append(f"Tutor: {_clip(r.prompt, 800)}\nApp: {_clip(r.summary, 1500)}" + ("\n(The tutor then undid this.)" if r.undone else ""))
+        return ("[Since your last turn here, TutorAssist answered these messages by itself, without you. What it says it "
+                "changed is already saved in roster.json, so don't repeat it: do only what is still left.]\n\n"
+                + "\n\n".join(lines) + "\n\n[The tutor's new message follows.]\n\n")
+
+    # ------------------------------------------------------------------ connection
+    async def check_online(self) -> bool:
+        """Look whether Claude can be reached now, and tell the open windows when that changed."""
+        now = await asyncio.to_thread(claude_reachable)
+        if now != self.online:
+            self.online = now
+            for q in list(self.listeners):
+                q.put_nowait({"t": "changed", "what": "online"})
+        return now
+
+    async def _choose_engine(self, run: Run, cfg: WorkspaceConfig) -> str:
+        if run.engine:
+            return run.engine
+        if cfg.engine == "offline":
+            return "offline"
+        return "claude" if await self.check_online() else "offline"
+
+    # ------------------------------------------------------------------ this computer
+    async def _run_offline(self, run: Run, conv: dict, cfg: WorkspaceConfig, tz: ZoneInfo) -> None:
+        self._emit(run, {"t": "status", "text": "Working on this computer…"})
+        c = run.context
+        try:
+            before = roster.load(self.ws)
+        except roster.RosterError:
+            before = {"students": []}
+        reply = None
+        pending = conv.pop("offlinePending", None)
+        try:
+            if c.get("claudeOnly"):
+                reply = offline.Reply(f"{c['claudeOnly']} needs Claude, so it has to wait until you're online.", needs_claude=True)
+            else:
+                text = c.get("text", run.prompt)
+                if run.kind == "feedback":
+                    text = c.get("notes") or ""
+                reply = await asyncio.to_thread(offline.handle, offline.Context(
+                    ws=self.ws, text=text, now=dt.datetime.now(tz), kind=run.kind, student=c.get("student"), date=c.get("date"),
+                    only=list(c.get("only") or []), pending=pending, attachments=bool(run.attachments),
+                    graded=bool(c.get("answers"))))
+        except Exception as e:  # noqa: BLE001 — a bad rule or file must end as a message, not a stuck run
+            self._emit(run, {"t": "error", "text": f"The app hit an error: {e}"})
+            run.status, run.summary = "error", f"The app hit an error: {e}"
+        if reply:
+            if reply.answered:  # "Send to Claude" then sends the message that was asked about, not "2"
+                run.context = {**run.context, "origin": pending.get("run", "")}
+            if reply.pending:
+                conv["offlinePending"] = {**reply.pending, "run": run.context.get("origin") or run.id}
+            if reply.undo:
+                save_undo(self.ws, run.id, reply.undo)
+                run.canUndo = True
+            if reply.undone:
+                self._mark_undone(reply.undone)
+            run.needsClaude, run.choices, run.files = reply.needs_claude, reply.choices, reply.files
+            try:
+                after = roster.load(self.ws)
+                run.rosterChanges = roster.diff_students(before, after)
+                if reply.schedule_changed:
+                    await asyncio.to_thread(calendar_ics.refresh, self.ws, cfg, list(after.get("students", [])))
+                elif run.rosterChanges:
+                    await asyncio.to_thread(calendar_ics.reannotate, self.ws, after.get("students", []), tz)
+            except Exception:  # noqa: BLE001 — the next calendar refresh redoes it anyway
+                pass
+            run.status, run.summary = "done", reply.text
+            self._emit(run, {"t": "text", "text": reply.text})
+            self._emit(run, {"t": "result", "ok": True, "text": reply.text})
+            if run.files:
+                self._emit(run, {"t": "files", "files": run.files, "extra": []})
+            if run.rosterChanges:
+                self._emit(run, {"t": "roster", "changes": run.rosterChanges})
+        run.endedAt = dt.datetime.now().astimezone().isoformat(timespec="seconds")
+        conv["updatedAt"] = run.endedAt
+        self._save()
+        self._emit(run, {"t": "done", "status": run.status})
+        self._notify(run)
+        self.events.pop(run.id, None)
+
+    def _mark_undone(self, run_id: str) -> None:
+        r = self.runs.get(run_id)
+        if r:
+            r.canUndo, r.undone = False, True
+            self._notify(r)
+
+    async def undo(self, run_id: str) -> str:
+        """Take back what an offline run changed (the Undo button)."""
+        async with self.lock:
+            text = await asyncio.to_thread(offline.undo, self.ws, run_id)
+            cfg = WorkspaceConfig.load(self.ws)
+            await asyncio.to_thread(calendar_ics.refresh, self.ws, cfg, list(roster.load(self.ws).get("students", [])))
+            self._mark_undone(run_id)
+            self._save()
+            return text
+
     # ------------------------------------------------------------------ execution
     async def _execute(self, run: Run, agent_prompt: str) -> None:
         try:
@@ -222,6 +343,12 @@ class RunManager:
         elif sched.get("savedAt"):
             self._emit(run, {"t": "status", "text": sched.get("warning", "")})
 
+        run.engine = await self._choose_engine(run, cfg)
+        if run.engine == "offline":
+            await self._run_offline(run, conv, cfg, tz)
+            return
+        conv.pop("offlinePending", None)
+
         # 2. Snapshots for the post-run report.
         try:
             roster_before = roster.load(self.ws)
@@ -234,7 +361,8 @@ class RunManager:
             (self.ws / ".work" / d).mkdir(parents=True, exist_ok=True)
 
         now = dt.datetime.now(tz)
-        stamped = f"[{now:%A %Y-%m-%d, %H:%M} {cfg.timezone} — sent from TutorAssist]\n\n{agent_prompt}"
+        stamped = (f"[{now:%A %Y-%m-%d, %H:%M} {cfg.timezone} — sent from TutorAssist]\n\n"
+                   + self._offline_recap(conv, run.id) + agent_prompt)
         resume = conv.get("sessionId") or None
         prompt_text = stamped
         self._emit(run, {"t": "status", "text": "Starting Claude…"})

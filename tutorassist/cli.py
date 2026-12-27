@@ -142,15 +142,15 @@ def cmd_prep(a) -> int:
 
     async def main() -> int:
         runs = RunManager(ws)
-        run = runs.start(kind="prep", prompt=prompt, source="cli")
+        run = runs.start(kind="prep", prompt=prompt, source="cli", context={"date": day.isoformat(), "only": only})
         q = runs.subscribe(run.id)
         while True:
             ev = await q.get()
             t = ev["t"]
             if t == "delta":
                 print(ev["text"], end="", flush=True)
-            elif t == "text":
-                print()
+            elif t == "text":  # Claude's text already came as deltas; this computer's comes whole
+                print("\n" + ev["text"] if runs.runs[run.id].engine == "offline" else "")
             elif t == "tool":
                 print(f"\n  · {ev['summary']}", flush=True)
             elif t in ("status", "error"):

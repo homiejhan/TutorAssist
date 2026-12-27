@@ -84,6 +84,9 @@ class WorkspaceConfig:
     autoPrep: AutoPrepConfig = field(default_factory=AutoPrepConfig)
     # Claude model alias or full name passed to `claude --model`; "" = Claude Code's default.
     model: str = ""
+    # Who does the work: "auto" = Claude when it can be reached, this computer when it can't;
+    # "offline" = always this computer (tutorassist/offline), never Claude.
+    engine: str = "auto"
     # "standard": the allow-list in .claude/settings.json. "full": any shell command.
     shellAccess: str = "standard"
     setupComplete: bool = False
@@ -99,7 +102,7 @@ class WorkspaceConfig:
     @classmethod
     def from_dict(cls, raw: dict) -> "WorkspaceConfig":
         cfg = cls()
-        for k in ("tutorName", "timezone", "model", "shellAccess", "setupComplete"):
+        for k in ("tutorName", "timezone", "model", "engine", "shellAccess", "setupComplete"):
             if k in raw:
                 setattr(cfg, k, raw[k])
         cal = raw.get("calendar") or {}
@@ -115,6 +118,8 @@ class WorkspaceConfig:
             days=[int(d) for d in ap.get("days", [0, 1, 2, 3, 4, 5, 6])],
             onlyWhenSessions=bool(ap.get("onlyWhenSessions", True)),
         )
+        if cfg.engine not in ("auto", "offline"):
+            cfg.engine = "auto"
         if cfg.shellAccess not in ("standard", "full"):
             cfg.shellAccess = "standard"
         return cfg

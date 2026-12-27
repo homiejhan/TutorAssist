@@ -148,6 +148,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .count { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--pen); color: #fff; font-size: 11px; line-height: 18px; text-align: center; margin-left: 3px; }
 .top-actions { display: flex; align-items: center; gap: 8px; }
 .busy { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; margin-right: 6px; animation: fadeIn .3s; }
+.offline-pill { font-size: 12.5px; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 11px; margin-right: 6px; white-space: nowrap; animation: fadeIn .3s; }
 .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: pulse 1.4s ease-in-out infinite; }
 
 .health { flex: 0 0 auto; padding: 12px 28px; background: var(--pen-soft); color: var(--text); font-size: 14px; border-bottom: 1px solid var(--line); animation: fadeIn .3s; }
@@ -466,6 +467,12 @@ body.doc-full { overflow: hidden; }
 .file-chip:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: var(--shadow); }
 .file-chip .kind { font-size: 11px; font-weight: 700; color: var(--pen); border: 1px solid currentColor; border-radius: 3px; padding: 0 3px; }
 .file-chip .kind.txt { color: var(--muted); }
+.offline-acts { margin-top: 12px; font-size: 13.5px; }
+.offline-acts .acts { display: flex; gap: 18px; align-items: center; }
+.offline-acts .picks { margin: 0 0 12px; gap: 7px; }
+.offline-acts .picks .chip { font-size: 13.5px; padding: 5px 13px; text-align: left; }
+.offline-acts .hint { align-self: center; }
+.md .cite.lesson { white-space: nowrap; }
 .roster-note { margin-top: 14px; font-size: 13.5px; padding: 9px 13px; border-radius: 9px; background: var(--ok-soft); }
 .roster-note strong { color: var(--ok); }
 .msg-error { color: var(--pen); white-space: pre-wrap; font-size: 14px; }

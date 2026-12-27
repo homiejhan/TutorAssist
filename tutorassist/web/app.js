@@ -138,6 +138,7 @@ function md(text, { breaks = true } = {}) {
     }
   };
   try { walk(marked.lexer(text)); } catch { /* numbering is cosmetic */ }
+  div.querySelectorAll('a[href^="/api/lessons/"]').forEach((a) => { a.target = "_blank"; a.rel = "noopener"; a.classList.add("cite", "lesson"); });
   div.querySelectorAll("ol").forEach((ol, i) => {
     const nums = numbers[i] || [];
     [...ol.children].forEach((li, j) => { if (Number.isFinite(nums[j])) li.value = nums[j]; });
@@ -224,6 +225,11 @@ async function loadState() {
   renderChrome();
   renderSchedule();
   renderConvs();
+  if (S.wasLocal !== undefined && S.wasLocal !== local()) {  // went offline or came back: what can be offered changed
+    if (!S.conv) renderThread();
+    for (const m of Object.values(S.models || {})) if (m.run.engine === "offline") paintAgent(m);
+  }
+  S.wasLocal = local();
   if (S.state.setupNeeded && !$("#overlay .setup")) openSetup();
 }
 
@@ -250,7 +256,7 @@ function connectEvents() {
       if (ev.what === "roster.json") {
         softRefresh();
         if (S.view === "students" && !S.dirty) setTimeout(renderStudents, 300);
-      } else if (ev.what === "schedule.json" || ev.what === "prep") softRefresh();
+      } else if (["schedule.json", "prep", "online"].includes(ev.what)) softRefresh();
       else if (ev.what === "open-questions.md") loadQuestions();
       else if (ev.what === "books.json" && S.view === "library") loadLibrary();
     }
@@ -260,6 +266,15 @@ function connectEvents() {
 function renderChrome() {
   const busy = S.state.busy;
   $("#busy").hidden = !busy;
+  const pill = $("#offline-pill"), always = S.state.config.engine === "offline";
+  pill.hidden = !local();
+  pill.textContent = always ? "This computer only" : "Offline";
+  pill.title = always ? "Claude is turned off in Settings" : "No connection to Claude. Check-offs, what's next, lessons and the schedule still work.";
+}
+
+/* Is this computer doing the work (offline, or set to never use Claude)? */
+function local() {
+  return S.state?.online === false || S.state?.config?.engine === "offline";
 }
 
 /* ------------------------------------------------------------------ views */
@@ -422,7 +437,7 @@ function renderConvs() {
           h("span", { class: "cw" }, ago(c.updatedAt))));
     }),
     convs.length ? null : h("li", { class: "side-empty" }, "Nothing yet"));
-  $("#composer-input").placeholder = S.focus ? `Ask about ${S.focus.student}…` : "Ask anything…";
+  $("#composer-input").placeholder = local() ? "Check off topics, ask what's next, find a lesson…" : S.focus ? `Ask about ${S.focus.student}…` : "Ask anything…";
 }
 
 async function openConversation(id, scroll = true) {
@@ -462,7 +477,8 @@ function newConversation(focusInput = true) {
 function renderThread() {
   const th = $("#thread");
   if (!S.conv && S.focus) {
-    const ask = ["Make the eval shorter", "Swap problem 3 for an easier one", "What should we cover next?"];
+    const ask = local() ? ["What's next?", "Check off today's topics", "Lessons for what's next", "Help"]
+      : ["Make the eval shorter", "Swap problem 3 for an easier one", "What should we cover next?"];
     fill(th, h("div", { class: "welcome" },
       h("h2", {}, `Ask about ${S.focus.student}`),
       h("p", {}, (() => {
@@ -556,12 +572,15 @@ function paintAgent(m) {
     prep: { running: "Prepping", done: "Prep done" },
     feedback: { running: "Logging feedback", done: "Feedback logged" },
   }[run.kind] || {};
-  const label = named[run.status] || (run.kind === "prep" && !running ? `Prep: ${stateText.toLowerCase()}` : stateText);
+  const here = run.engine === "offline";
+  const asking = here && !running && isLastRun(run) && run.choices?.length;
+  const label = here && run.status === "done" ? (asking ? "One question" : run.needsClaude && !run.canUndo && !run.undone && run.kind === "chat" ? "Needs Claude" : "Done on this computer")
+    : named[run.status] || (run.kind === "prep" && !running ? `Prep: ${stateText.toLowerCase()}` : stateText);
   const head = h("div", { class: "agent-head" },
     h("span", { class: "state " + run.status }, running ? h("span", { class: "pulse" }) : null, label),
     running
       ? h("button", { class: "link danger", onclick: () => api("POST", `/api/runs/${run.id}/cancel`).catch(fail) }, "Stop")
-      : h("span", { class: "cost" }, duration(run)));
+      : h("span", { class: "cost" }, here ? "" : duration(run)));
 
   // Narration (all text blocks but the last) and tools form the activity log.
   const finalText = agentText(m);
@@ -581,7 +600,7 @@ function paintAgent(m) {
     ? h("ul", { class: "todos" }, m.todos.map((t) => h("li", { class: t.status },
         h("span", { class: "box" }, t.status === "completed" ? "☑" : "☐"), t.text)))
     : null;
-  const body = finalText ? md(finalText) : null;
+  const body = finalText ? md(asking ? finalText.split("\n\n1. ")[0] : finalText) : null; // the choices are buttons below
   if (body && running && !m.result) body.classList.add("streaming");
 
   const pdfs = (m.files || []).filter((f) => f.endsWith(".pdf"));
@@ -593,8 +612,35 @@ function paintAgent(m) {
   const roster = m.roster?.length ? h("div", { class: "roster-note" }, h("strong", {}, "Updated "),
     m.roster.map((c) => `${c.name} (${c.change === "updated" ? c.fields.map((f) => FIELD_NAMES[f] || f).join(", ") : c.change})`).join("; ")) : null;
   const errs = m.errors.length && run.status !== "stopped" ? h("div", { class: "msg-error" }, m.errors.join("\n")) : null;
-  fill(m.el, head, todos, activity, body, files, roster, errs);
+  fill(m.el, head, todos, activity, body, files, here ? null : roster, errs, here && !running ? offlineActions(run) : null);
   if (S.peek?.runId === run.id) paintPeek();
+}
+
+/* Under a reply this computer gave: answers to pick, Undo, and sending the rest to Claude. */
+function offlineActions(run) {
+  const several = run.choices?.length > 1 && run.summary.includes("“all”");
+  const picks = isLastRun(run) && run.choices?.length ? h("div", { class: "chips picks" },
+    run.choices.map((c, i) => h("button", { class: "chip", onclick: () => sendText(c) }, several ? h("span", { class: "ct" }, i + 1) : null, c)),
+    several ? h("button", { class: "chip", onclick: () => sendText("All of them") }, "All of them") : null,
+    several ? h("span", { class: "muted hint" }, "or type “1 and 3”") : null) : null;
+  const act = async (path, then) => { try { await then(await api("POST", `/api/runs/${run.id}/${path}`)); } catch (e) { fail(e); } };
+  const btns = [
+    run.canUndo ? h("button", { class: "link", onclick: () => act("undo", async (r) => {
+      toast(r.text); await openConversation(run.conversationId, false); softRefresh(); if (S.focus) loadDocs(); }) }, "Undo") : null,
+    run.undone ? h("span", { class: "muted" }, "Undone") : null,
+    run.needsClaude ? (local() ? h("span", { class: "muted" }, S.state.config.engine === "offline" ? "Claude is off in Settings" : "Send it to Claude once you're online")
+      : h("button", { class: "link", onclick: () => act("claude", async (r) => { await openConversation(r.conversation.id); softRefresh(); }) }, "Send to Claude")) : null,
+  ].filter(Boolean);
+  return picks || btns.length ? h("div", { class: "offline-acts" }, picks, btns.length ? h("div", { class: "acts" }, btns) : null) : null;
+}
+
+function isLastRun(run) {
+  return S.conv?.runs?.[S.conv.runs.length - 1]?.run.id === run.id;
+}
+
+/* Send a short answer as if it were typed. */
+async function sendText(text) {
+  try { await sendChat(text); } catch (e) { fail(e); }
 }
 
 /* The reply so far: the final answer once there is one, else the latest text. */
@@ -661,7 +707,7 @@ function streamRun(runId) {
       requestAnimationFrame(() => {
         pending = false;
         paintAgent(model);
-        if (nearBottom) scrollThread();
+        if (nearBottom) scrollThread(true);
       });
     }
     if (ev.t === "done") {
@@ -672,6 +718,7 @@ function streamRun(runId) {
         model.files = r.run.files;
         model.roster = r.run.rosterChanges;
         paintAgent(model);
+        if (r.run.engine === "offline") scrollThread(true); // it answers at once: show all of it
         reloadIfChanged(r.run);
       }).catch(() => {});
       softRefresh();
@@ -1164,7 +1211,7 @@ function openFeedback(student, date) {
   } }, "Log feedback");
   openDialog([
     h("h2", {}, "Log feedback"),
-    h("p", { class: "sub" }, "Grades the eval, updates the student, and makes homework."),
+    h("p", { class: "sub" }, local() ? "Saves what your notes say. Grading and homework wait for Claude." : "Grades the eval, updates the student, and makes homework."),
     h("div", { class: "fields" },
       h("div", { class: "field" }, h("label", {}, "Student"), sel),
       h("div", { class: "field" }, h("label", {}, "Session"), dateIn),
@@ -1977,6 +2024,9 @@ async function renderSettings() {
     [["", "Default"], ["opus", "Opus (best quality)"], ["sonnet", "Sonnet (lighter on usage)"]]
       .map(([v, l]) => h("option", { value: v, selected: cfg.model === v ? true : undefined }, l)),
     cfg.model && !["opus", "sonnet"].includes(cfg.model) ? h("option", { value: cfg.model, selected: true }, cfg.model) : null);
+  const engine = h("select", {},
+    h("option", { value: "auto", selected: cfg.engine !== "offline" ? true : undefined }, "Whenever it can be reached"),
+    h("option", { value: "offline", selected: cfg.engine === "offline" ? true : undefined }, "Never (this computer only)"));
   const shell = h("select", {},
     h("option", { value: "standard", selected: cfg.shellAccess !== "full" ? true : undefined }, "Standard (Python and files)"),
     h("option", { value: "full", selected: cfg.shellAccess === "full" ? true : undefined }, "Full (any command)"));
@@ -1992,7 +2042,7 @@ async function renderSettings() {
       calendar: { ...cfg.calendar, icsUrl: cal.url.value.trim(), filter: cal.filter.value },
       autoPrep: { enabled: apOn.checked, time: apTime.value || "06:30", onlyWhenSessions: apOnly.checked,
         days: dayBoxes.map((l) => l.querySelector("input")).filter((i) => i.checked).map((i) => Number(i.value)) },
-      model: model.value, shellAccess: shell.value,
+      model: model.value, engine: engine.value, shellAccess: shell.value,
     };
     try { await api("PUT", "/api/config", body); await loadState(); toast("Saved"); } catch (e) { fail(e); }
   };
@@ -2018,8 +2068,9 @@ async function renderSettings() {
         h("div", { class: "field" }, h("span", { class: "lbl" }, "On"), h("div", { class: "days-pick" }, dayBoxes)),
         h("div", { class: "field full" }, h("label", { class: "toggle" }, apOnly, "Skip days with no sessions")))),
     h("div", { class: "card" }, h("h2", {}, "Claude"),
-      h("p", { class: "muted" }, "Runs on your own Claude account."),
+      h("p", { class: "muted" }, "Runs on your own Claude account. It writes the worksheets; the rest also works without it."),
       h("div", { class: "fields" },
+        h("div", { class: "field full" }, h("label", {}, "Use Claude"), engine),
         h("div", { class: "field" }, h("label", {}, "Model"), model),
         h("div", { class: "field" }, h("label", {}, "Shell access"), shell))),
     h("div", { class: "editor-actions", style: "position:static;background:none;padding:0 0 18px" }, h("button", { class: "btn primary", onclick: save }, "Save settings")),
@@ -2115,6 +2166,9 @@ function wire() {
     try { S.state.schedule = await api("POST", "/api/schedule/refresh"); renderSchedule(); if (!S.conv) renderThread(); } catch (err) { fail(err); }
   });
   window.addEventListener("resize", moveNavHl);
+  // The browser knows first when Wi-Fi drops or returns; have the server look again.
+  for (const ev of ["online", "offline"]) window.addEventListener(ev, () => setTimeout(() =>
+    api("GET", "/api/online").then(() => loadState()).catch(() => {}), 1200));
   document.fonts?.ready.then(moveNavHl);
   $("#btn-add-session").addEventListener("click", openAddSession);
   $("#btn-new-conv").addEventListener("click", () => newConversation());
@@ -2159,6 +2213,7 @@ function wire() {
   const f = restoreFocus();
   if (f) selectStudent(f.student, f.date); else renderThread();
   connectEvents();
+  api("GET", "/api/online").then((r) => { if (r.online !== S.state.online) loadState(); }).catch(() => {});
   loadQuestions();
   checkHealth();
   api("GET", "/api/library").then((r) => (S.library = r)).catch(() => {});

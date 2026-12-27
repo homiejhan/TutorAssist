@@ -19,7 +19,7 @@ from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import __version__, books, calendar_ics, doctor, documents, maps, roster, scheduler, studio, workspace
+from . import __version__, books, calendar_ics, doctor, documents, maps, offline, roster, scheduler, studio, workspace
 from .config import AppState, WorkspaceConfig
 from .runs import RunManager
 
@@ -189,6 +189,7 @@ def create_app(ws: Path) -> FastAPI:
             "runs": {r.id: r.public() for r in runs.runs.values()
                      if any(r.id in cv["runIds"] for cv in convs)},
             "busy": runs.busy(),
+            "online": runs.online is not False,
             "specUpdate": (ws / "CLAUDE.md.new").exists(),
             "suggestedName": _os_full_name(),
             "subjectNames": _subject_names(),
@@ -350,9 +351,8 @@ def create_app(ws: Path) -> FastAPI:
         attachments = [a for a in body.get("attachments", []) if isinstance(a, str) and a.startswith(".work/inbox/")]
         student = (body.get("student") or "").strip() or None
         agent_prompt = None
-        att_text = ""
-        if attachments:
-            att_text = "\n\nAttached files (read them):\n" + "\n".join(f"- {a}" for a in attachments)
+        context: dict = {}
+        att_text = attachment_text(attachments)
         if kind == "prep":
             day = dt.date.fromisoformat(body.get("date") or today().isoformat())
             only = [s for s in body.get("students", []) if s]
@@ -363,6 +363,7 @@ def create_app(ws: Path) -> FastAPI:
                 f": {', '.join(only)}" if only else "")
             conv = None  # prep always starts clean (no-chat-history rule)
             student = only[0] if len(only) == 1 else None
+            context = {"date": day.isoformat(), "only": only}
         elif kind == "feedback":
             if not student:
                 raise HTTPException(400, "Pick a student.")
@@ -376,27 +377,73 @@ def create_app(ws: Path) -> FastAPI:
                 parts.append("Notes:\n" + body["notes"].strip())
             prompt = "\n\n".join(parts)
             title = f"Feedback: {student}"
+            context = {"student": student, "date": date, "answers": (body.get("answers") or "").strip(),
+                       "notes": (body.get("notes") or "").strip()}
         else:
             prompt = (body.get("text") or "").strip()
             if not prompt and not attachments:
                 raise HTTPException(400, "Type a message.")
             title = f"{student}: {prompt[:50]}" if student else ""
+            context = {"text": prompt}
             if student:
                 # The tutor picked this student in the app; say so, so "make the eval shorter" is unambiguous.
-                date = body.get("date") or today().isoformat()
-                when = "today's session" if date == today().isoformat() else f"the {date} session"
-                seen = ""
-                doc = (body.get("document") or "").strip()
-                # The document open on screen, so "problem 3" means that sheet. Only real
-                # session files are named; anything else is dropped.
-                if OPEN_DOC_RE.match(doc) and ".." not in doc and (ws / doc).is_file():
-                    seen = f" They have {doc} open on screen, so \"this sheet\" or \"problem 3\" means that document."
-                agent_prompt = (f"[The tutor has {student} selected in the app; this message is about "
-                                f"{student} and {when} unless it says otherwise.{seen}{session_note(student, date)}]"
-                                f"\n\n{prompt}{att_text}")
+                context |= {"student": student, "date": body.get("date") or today().isoformat(), "document": (body.get("document") or "").strip()}
+                agent_prompt = chat_prompt(context, att_text)
         run = runs.start(kind=kind, prompt=prompt + att_text, agent_prompt=agent_prompt, title=title,
-                         conversation_id=conv, attachments=attachments, student=student)
+                         conversation_id=conv, attachments=attachments, student=student, context=context)
         return {"run": run.public(), "conversation": runs.conversations[run.conversationId]}
+
+    def attachment_text(files: list[str]) -> str:
+        return "\n\nAttached files (read them):\n" + "\n".join(f"- {a}" for a in files) if files else ""
+
+    def chat_prompt(c: dict, att_text: str) -> str:
+        """A chat message with the note that says who and what it's about."""
+        student, date, doc = c["student"], c["date"], c.get("document") or ""
+        when = "today's session" if date == today().isoformat() else f"the {date} session"
+        seen = ""
+        # The document open on screen, so "problem 3" means that sheet. Only real
+        # session files are named; anything else is dropped.
+        if OPEN_DOC_RE.match(doc) and ".." not in doc and (ws / doc).is_file():
+            seen = f" They have {doc} open on screen, so \"this sheet\" or \"problem 3\" means that document."
+        return (f"[The tutor has {student} selected in the app; this message is about "
+                f"{student} and {when} unless it says otherwise.{seen}{session_note(student, date)}]"
+                f"\n\n{c['text']}{att_text}")
+
+    @app.post("/api/runs/{run_id}/claude")
+    async def send_to_claude(run_id: str):
+        """Send a message the app handled by itself (all or part of it) on to Claude."""
+        r = runs.runs.get(run_id)
+        if not r:
+            raise HTTPException(404)
+        if r.engine != "offline" or r.status in ("queued", "running"):
+            raise HTTPException(409, "That message already went to Claude.")
+        if not await runs.check_online():
+            raise HTTPException(409, "You're still offline. Try again once you're connected.")
+        conv, r0 = r.conversationId, r
+        r = runs.runs.get(r.context.get("origin") or "") or r  # an answer ("2") stands for the message it was about
+        att = attachment_text(r.attachments)
+        run = runs.start(kind=r.kind, prompt=r.prompt, title=r.title, engine="claude", attachments=r.attachments,
+                         agent_prompt=chat_prompt(r.context, att) if r.kind == "chat" and r.context.get("student") else None,
+                         conversation_id=None if r.kind == "prep" else conv,
+                         student=(runs.conversations.get(conv) or {}).get("student"), context=r.context)
+        r0.needsClaude = False
+        return {"run": run.public(), "conversation": runs.conversations[run.conversationId]}
+
+    @app.post("/api/runs/{run_id}/undo")
+    async def undo_run(run_id: str):
+        if run_id not in runs.runs:
+            raise HTTPException(404)
+        _guard_busy()
+        try:
+            text = await runs.undo(run_id)
+        except (offline.actions.CantUndo, roster.RosterError) as e:
+            raise HTTPException(409, str(e)) from e
+        return {"text": text, "run": runs.runs[run_id].public()}
+
+    @app.get("/api/online")
+    async def online():
+        """A fresh look at the connection (the page asks when the browser says it changed)."""
+        return {"online": await runs.check_online()}
 
     @app.get("/api/runs/{run_id}")
     async def get_run(run_id: str):
@@ -667,6 +714,7 @@ def create_app(ws: Path) -> FastAPI:
             parts.append("Syllabus text from the tutor:\n" + text)
         prompt = "\n\n".join(parts)
         run = runs.start(kind="syllabus", prompt=prompt, title=f"Map: {name}", attachments=files,
+                         context={"claudeOnly": "Building a map from a syllabus"},
                          student=(body.get("student") or "").strip() or None)
         return {"run": run.public(), "conversation": runs.conversations[run.conversationId]}
 

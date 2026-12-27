@@ -84,6 +84,8 @@ def claude_reachable(timeout: float = 3.0) -> bool:
     if any(os.environ.get(k) for k in ("HTTPS_PROXY", "https_proxy", "ALL_PROXY", "all_proxy",
                                        "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY")):
         return True
+    if os.environ.get("TUTOR_CLAUDE_BIN") and not os.environ.get("ANTHROPIC_BASE_URL"):
+        return True  # a stand-in CLI (tests, the sandbox) needs no network
     url = urlsplit(os.environ.get("ANTHROPIC_BASE_URL") or "https://api.anthropic.com")
     try:
         with socket.create_connection((url.hostname or "api.anthropic.com",
