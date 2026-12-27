@@ -24,6 +24,11 @@ const S = {
   maps: { list: null, sel: null, view: null, q: "" },  // the Maps tab
   smap: null,             // /api/students/{name}/maps for the student open in Students
   smapFilter: "all",
+  smapOpen: {},           // which units are open, so a repaint leaves them alone
+  smapKept: new Set(),    // topics ticked under the current filter: they stay listed until it changes
+  smapEdits: 0,           // counts ticks, so an older answer from the server never undoes a newer one
+  smapWant: new Map(),    // student → covered ids still to be saved
+  smapSaving: false,
 };
 
 /* ------------------------------------------------------------------ utils */
@@ -255,7 +260,7 @@ function connectEvents() {
     } else if (ev.t === "changed") {
       if (ev.what === "roster.json") {
         softRefresh();
-        if (S.view === "students" && !S.dirty) setTimeout(renderStudents, 300);
+        if (S.view === "students" && !S.dirty) setTimeout(() => { if (!S.dirty) keepPlace(renderStudents); }, 300);
       } else if (["schedule.json", "prep", "online"].includes(ev.what)) softRefresh();
       else if (ev.what === "open-questions.md") loadQuestions();
       else if (ev.what === "books.json" && S.view === "library") loadLibrary();
@@ -1303,6 +1308,7 @@ function pickRosterStudent(name) {
   S.student = name;
   S.draft = null;
   S.dirty = false;
+  S.smapKept.clear();
   renderStudents();
 }
 
@@ -1654,25 +1660,81 @@ function openSyllabus(student) {
 async function loadStudentMap(name) {
   const box = $("#student-map");
   if (!box) return;
+  const edits = S.smapEdits;
   try {
     const r = await api("GET", `/api/students/${encodeURIComponent(name)}/maps`);
     if (S.student !== name || !$("#student-map")) return;
+    if (S.smapSaving || S.smapEdits !== edits) return; // ticked something meanwhile: that save repaints it
     S.smap = r;
     paintStudentMap();
   } catch (e) { fill(box, h("p", { class: "muted small" }, e.message)); }
 }
 
+/* Repaint without moving what the tutor is looking at: the row they just used (or else the
+   first one on screen) stays at the same height, and keeps the keyboard focus. */
+function keepPlace(paint) {
+  const box = $("#student-map");
+  const rows = () => [...($("#student-map")?.querySelectorAll("[data-row]") || [])].filter((x) => x.checkVisibility());
+  const used = box?.contains(document.activeElement) ? document.activeElement.closest("[data-row]") : null;
+  const row = used || rows().find((x) => x.getBoundingClientRect().top >= 80);
+  const key = row?.dataset.row, top = row?.getBoundingClientRect().top;
+  const tag = used && document.activeElement.matches("input") ? "input" : null;
+  paint();
+  const now = key && rows().find((x) => x.dataset.row === key);
+  if (!now) return;
+  if (tag) now.querySelector(tag)?.focus({ preventScroll: true });
+  const move = now.getBoundingClientRect().top - top;
+  if (!move) return;
+  let sc = now.parentElement;
+  while (sc !== document.body && !(sc.scrollHeight > sc.clientHeight && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+  (sc === document.body ? document.scrollingElement : sc).scrollTop += move; // on a phone the page itself scrolls
+}
+
+/* Tick or untick topics: shown at once, saved one after another so quick ticks can't undo each other. */
+async function saveCovered(ids) {
+  const student = S.smap.student;
+  const on = new Set(ids);
+  S.smapEdits += 1;
+  S.smap.covered = [...on];
+  for (const m of S.smap.subjects.flatMap((s) => s.maps)) {
+    for (const u of m.units) {
+      for (const t of u.topics) {
+        if (t.covered !== on.has(t.id)) S.smapKept.add(t.id);
+        t.covered = on.has(t.id);
+      }
+      u.done = u.topics.filter((t) => t.covered).length;
+    }
+    m.done = m.units.reduce((n, u) => n + u.done, 0);
+  }
+  paintStudentMap();
+  S.smapWant.set(student, S.smap.covered);
+  if (S.smapSaving) return;
+  S.smapSaving = true;
+  let failed = null;
+  while (S.smapWant.size) {
+    const [who, covered] = S.smapWant.entries().next().value;
+    S.smapWant.delete(who);
+    try {
+      const r = await api("PUT", `/api/students/${encodeURIComponent(who)}/covered`, { covered });
+      if (!S.smapWant.has(who) && S.smap?.student === who) { S.smap = r; paintStudentMap(); }
+    } catch (e) { failed = e; }
+  }
+  S.smapSaving = false;
+  if (failed) { fail(failed); if (S.student) loadStudentMap(S.student); } else toast("Saved");
+}
+
 function paintStudentMap() {
+  keepPlace(drawStudentMap);
+}
+
+function drawStudentMap() {
   const r = S.smap;
   const box = $("#student-map");
   if (!box || !r) return;
   const busy = S.state.busy;
   const enc = encodeURIComponent(r.student);
   const covered = new Set(r.covered);
-  const save = async (ids) => {
-    try { S.smap = await api("PUT", `/api/students/${enc}/covered`, { covered: [...ids] }); paintStudentMap(); toast("Saved"); }
-    catch (e) { fail(e); paintStudentMap(); }
-  };
+  const save = saveCovered;
   const setMaps = async (sub, ids) => {
     try { S.smap = await api("PUT", `/api/students/${enc}/maps`, { maps: ids, subject: r.multi ? sub.subject : null }); paintStudentMap(); toast("Saved"); }
     catch (e) { fail(e); }
@@ -1680,7 +1742,7 @@ function paintStudentMap() {
   const filter = S.smapFilter || "all";
   const seg = h("div", { class: "seg", role: "group", "aria-label": "Show" },
     [["all", "All"], ["todo", "Not yet"], ["done", "Covered"]].map(([k, label]) =>
-      h("button", { type: "button", "aria-pressed": filter === k ? "true" : "false", onclick: () => { S.smapFilter = k; paintStudentMap(); } }, label)));
+      h("button", { type: "button", "aria-pressed": filter === k ? "true" : "false", onclick: () => { S.smapFilter = k; S.smapKept.clear(); drawStudentMap(); } }, label)));
   const mapBlock = (sub, m) => {
     const mine = sub.maps.map((x) => x.id);
     const order = m.units.flatMap((u) => u.topics.map((t) => t.id));
@@ -1692,15 +1754,19 @@ function paintStudentMap() {
         h("span", { class: "bar", "aria-hidden": "true" }, h("span", { style: `width:${m.total ? (100 * m.done / m.total).toFixed(1) : 0}%` })),
         !sub.auto ? h("button", { class: "icon-btn", title: `Stop following ${m.name}`, "aria-label": `Remove ${m.name}`, disabled: busy ? true : undefined, onclick: () => setMaps(sub, mine.filter((x) => x !== m.id)) }, icon("x")) : null),
       m.units.map((u, ui) => {
-        const ts = u.topics.filter((t) => filter === "all" || (filter === "done" ? t.covered : !t.covered));
+        const ts = u.topics.filter((t) => filter === "all" || S.smapKept.has(t.id) || (filter === "done" ? t.covered : !t.covered));
         if (!ts.length) return null;
+        const at = [r.student, sub.subject, m.id, ui].join("|");
+        const key = `${at}|${filter}`;
+        S.smapOpen[key] ??= ui === firstOpen || filter !== "all"; // decided once; after that only the tutor opens or closes it
         const all = h("input", { type: "checkbox", "aria-label": `All of ${u.title}`, disabled: busy ? true : undefined, checked: u.done === u.total ? true : undefined,
           onclick: (e) => e.stopPropagation(),
           onchange: (e) => { const ids = u.topics.map((t) => t.id); const next = new Set(covered); ids.forEach((i) => (e.target.checked ? next.add(i) : next.delete(i))); save(next); } });
         if (u.done && u.done < u.total) all.indeterminate = true;
-        return h("details", { class: "smap-unit" + (u.done === u.total ? " done" : ""), open: ui === firstOpen || filter !== "all" ? true : undefined },
-          h("summary", {}, all, h("span", { class: "un" }, u.title), h("span", { class: "uc" }, `${u.done}/${u.total}`)),
-          h("ul", {}, ts.map((t) => h("li", { class: t.covered ? "on" : "" },
+        return h("details", { class: "smap-unit" + (u.done === u.total ? " done" : ""), open: S.smapOpen[key] ? true : undefined,
+          ontoggle: (e) => { if (e.target.isConnected) S.smapOpen[key] = e.target.open; } },
+          h("summary", { "data-row": at }, all, h("span", { class: "un" }, u.title), h("span", { class: "uc" }, `${u.done}/${u.total}`)),
+          h("ul", {}, ts.map((t) => h("li", { class: t.covered ? "on" : "", "data-row": `${at}|${t.id}` },
             h("label", {},
               h("input", { type: "checkbox", checked: t.covered ? true : undefined, disabled: busy ? true : undefined,
                 onchange: (e) => { const next = new Set(covered); e.target.checked ? next.add(t.id) : next.delete(t.id); save(next); } }),
