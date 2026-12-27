@@ -18,6 +18,10 @@ SYNONYMS = {
     "negative": "integer", "harmonic": "harmonic", "lram": "riemann", "rram": "riemann", "mram": "riemann",
     "washer": "washer", "ftc": "fundamental",
 }
+ABBREVIATIONS = {"rrt": "rational zeros", "rational root theorem": "rational zeros", "ivt": "intermediate value theorem", "evt": "extreme value theorem",
+                 "mvt": "mean value theorem", "shm": "simple harmonic motion", "sohcahtoa": "trigonometric ratios", "rref": "augmented matrices",
+                 "l'hopital": "l'hôpital", "lhopital": "l'hôpital", "riemann sum": "riemann sums", "fbd": "free-body diagrams", "fbds": "free-body diagrams"}
+_ABBR = re.compile(r"(?<![a-z])(?:" + "|".join(sorted(map(re.escape, ABBREVIATIONS), key=len, reverse=True)) + r")(?![a-z])", re.I)
 _FILL = {"question", "questions", "problem", "problems", "topic", "topics", "concept", "concepts", "stuff", "basics", "basic",
          "review", "some", "more", "thing", "things", "method", "methods", "content", "section", "sections", "lesson", "lessons",
          "unit", "chapter", "part", "whole", "entire", "little", "bit", "general", "intro", "introduction", "his", "her", "their",
@@ -72,6 +76,7 @@ def _tokens(text: str) -> list[str]:
     out = []
     text = re.sub(r"\|\s*x\s*\|", " absolute value ", text)
     text = re.sub(r"\bunit circle\b", "unitcircle", text, flags=re.I)  # not a unit about circles
+    text = _ABBR.sub(lambda m: ABBREVIATIONS[m.group(0).lower()], text)
     for w in _words(text):
         w = SYNONYMS.get(w, w)
         if w not in out:
@@ -115,6 +120,14 @@ class Finder:
             for u in cat.maps[m].units:
                 for t in u["topics"]:
                     self._unit_of.setdefault(t, u["title"])
+
+    def upcoming(self, n: int) -> list[str]:
+        """The next n topics on their maps that aren't covered."""
+        out: list[str] = []
+        for t in self.pool:
+            if len(out) < n and t not in self.covered:
+                out.append(t)
+        return out
 
     # ------------------------------------------------------------------ scoring
     def _doc(self, tid: str) -> tuple:

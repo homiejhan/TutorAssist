@@ -7,6 +7,7 @@
     tutor import OLD [PATH]   copy an existing Cowork/Claude Code tutoring folder into a workspace
     tutor serve               run the web app (opens your browser)
     tutor prep [--date D] [--only A,B]   run prep from the terminal
+    tutor model [use|get|test] [NAME]    the local model that helps without internet
     tutor doctor [--full]     check Claude Code, LaTeX, Python libraries, calendar
     tutor upgrade             refresh the bundled skills / CLAUDE.md in the workspace
     tutor service install|uninstall|status   start the app automatically at login
@@ -163,6 +164,66 @@ def cmd_prep(a) -> int:
 
     _ = calendar_ics, roster  # imported for side-effect-free availability in tracebacks
     return asyncio.run(main())
+
+
+def cmd_model(a) -> int:
+    """The local model: what's there, choose one, download one, test one."""
+    from .offline import model, selftest
+
+    ws = resolve_ws(a.workspace)
+    cfg = WorkspaceConfig.load(ws)
+    name = a.name or cfg.localModel
+    if a.action in ("use", "get", "test") and not name:
+        print("Which model? Try `tutor model`.")
+        return 1
+    if a.action == "get":
+        n = model.download_size(name)
+        print(f"{name}: {n / 1e9:.1f} GB to download" if n else f"{name}: I couldn't look up its size")
+        if input("Download it? [y/N] ").strip().lower() not in ("y", "yes"):
+            return 0
+        import time
+        model.download.begin(name, lambda got: None)
+        while model.download.state == "running":
+            d = model.download
+            print(f"\r  {d.done / 1e9:.1f} of {d.total / 1e9:.1f} GB ", end="", flush=True)
+            time.sleep(1)
+        print()
+        if model.download.state != "done":
+            print(model.download.error or "The download stopped.")
+            return 1
+    if a.action in ("use", "get"):
+        if name.lower() in ("none", "off"):
+            name = ""
+        elif not model.start() or name not in [m["name"] for m in model.models()]:
+            print(f"Ollama doesn't have {name}. Download it with `tutor model get {name}`.")
+            return 1
+        cfg.localModel = name
+        cfg.save(ws)
+        print(f"Using {name} when Claude can't be used." if name else "No local model from now on.")
+        return 0
+    if a.action == "test":
+        try:
+            r = selftest.run(name, lambda t: print(f"  {t}"))
+        except (model.ModelError, KeyboardInterrupt) as e:
+            print(e or "Stopped.")
+            return 1
+        out = ws / ".work" / "other" / "local-model-test.md"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(selftest.report(r), encoding="utf-8")
+        print(f"\n{selftest.verdict(r)}\nDetails: {out}")
+        return 0
+    st = model.status(cfg.localModel)
+    if not st["installed"]:
+        print("Ollama isn't installed. Get it from https://ollama.com/download, then run this again.")
+        return 0
+    if not st["running"] and model.start():
+        st = model.status(cfg.localModel)
+    print(f"Using: {cfg.localModel or 'none'}\nThis computer has {st['memoryGb']} GB of memory.\n\nDownloaded:")
+    print("\n".join(f"  {m['name']}  {m['gb']} GB" for m in st["models"]) or "  none")
+    print("\nWorth getting:")
+    for o in st["offers"]:
+        print(f"  {o['name']}  {o['about']}" + ("  (suggested)" if o["suggested"] else "") + ("  ✓ downloaded" if o["have"] else ""))
+    return 0
 
 
 def cmd_doctor(a) -> int:
@@ -359,6 +420,12 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--date")
     s.add_argument("--only", help="comma-separated student names")
     s.set_defaults(fn=cmd_prep)
+
+    s = sub.add_parser("model", help="the local model that helps without internet")
+    s.add_argument("action", nargs="?", choices=["list", "use", "get", "test"], default="list")
+    s.add_argument("name", nargs="?", help="an Ollama model, like gemma4:12b-it-qat (\"none\" to stop using one)")
+    s.add_argument("--workspace")
+    s.set_defaults(fn=cmd_model)
 
     s = sub.add_parser("doctor", help="check the setup")
     s.add_argument("--workspace")

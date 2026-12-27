@@ -15,7 +15,9 @@ from __future__ import annotations
 import asyncio
 import datetime as dt
 import json
+import re
 import shutil
+import threading
 import time
 import uuid
 from dataclasses import asdict, dataclass, field
@@ -26,6 +28,7 @@ from zoneinfo import ZoneInfo
 from . import calendar_ics, documents, offline, roster, studio
 from .config import WorkspaceConfig, write_json_atomic
 from .engine import AgentProcess, RunSpec, claude_reachable
+from .offline import local, model
 from .offline.actions import save_undo
 
 STOPPED_WITH_APP = "The app stopped before this run finished."
@@ -74,6 +77,7 @@ class RunManager:
         self.events: dict[str, list[dict]] = {}
         self.subscribers: dict[str, list[asyncio.Queue]] = {}
         self.procs: dict[str, AgentProcess] = {}
+        self.stops: dict[str, threading.Event] = {}  # offline runs in progress
         self.tasks: dict[str, asyncio.Task] = {}
         self.listeners: list[asyncio.Queue] = []  # app-wide notifications (run status changes)
         self.online: bool | None = None  # could Claude be reached, last time anyone looked
@@ -192,6 +196,8 @@ class RunManager:
             self._notify(run)
         elif run_id in self.procs:
             await self.procs[run_id].cancel()
+        elif run_id in self.stops:
+            self.stops[run_id].set()
 
     def _recap(self, conv: dict, current_run_id: str, limit: int = 8) -> str:
         prior = [self.runs[r] for r in conv.get("runIds", []) if r != current_run_id and r in self.runs]
@@ -250,6 +256,12 @@ class RunManager:
             before = {"students": []}
         reply = None
         pending = conv.pop("offlinePending", None)
+        loop, stop = asyncio.get_running_loop(), threading.Event()
+        self.stops[run.id] = stop
+
+        def say(text: str) -> None:  # called from the worker thread
+            loop.call_soon_threadsafe(self._emit, run, {"t": "status", "text": text})
+
         try:
             if c.get("claudeOnly"):
                 reply = offline.Reply(f"{c['claudeOnly']} needs Claude, so it has to wait until you're online.", needs_claude=True)
@@ -260,10 +272,15 @@ class RunManager:
                 reply = await asyncio.to_thread(offline.handle, offline.Context(
                     ws=self.ws, text=text, now=dt.datetime.now(tz), kind=run.kind, student=c.get("student"), date=c.get("date"),
                     only=list(c.get("only") or []), pending=pending, attachments=bool(run.attachments),
-                    graded=bool(c.get("answers"))))
+                    typed=c.get("answers") or "", document=c.get("document") or None, last_doc=self._last_doc(conv, run.id),
+                    pictures=[a for a in run.attachments if Path(a).suffix.lower() in local.PICTURES], history=self._said(conv, run.id),
+                    model=(lambda: model.connect(cfg.localModel, stopped=stop.is_set, say=say)) if cfg.localModel else None,
+                    say=say, stopped=stop.is_set))
         except Exception as e:  # noqa: BLE001 — a bad rule or file must end as a message, not a stuck run
             self._emit(run, {"t": "error", "text": f"The app hit an error: {e}"})
             run.status, run.summary = "error", f"The app hit an error: {e}"
+        finally:
+            self.stops.pop(run.id, None)
         if reply:
             if reply.answered:  # "Send to Claude" then sends the message that was asked about, not "2"
                 run.context = {**run.context, "origin": pending.get("run", "")}
@@ -284,7 +301,7 @@ class RunManager:
                     await asyncio.to_thread(calendar_ics.reannotate, self.ws, after.get("students", []), tz)
             except Exception:  # noqa: BLE001 — the next calendar refresh redoes it anyway
                 pass
-            run.status, run.summary = "done", reply.text
+            run.status, run.summary = "stopped" if reply.stopped else "done", reply.text
             self._emit(run, {"t": "text", "text": reply.text})
             self._emit(run, {"t": "result", "ok": True, "text": reply.text})
             if run.files:
@@ -297,6 +314,21 @@ class RunManager:
         self._emit(run, {"t": "done", "status": run.status})
         self._notify(run)
         self.events.pop(run.id, None)
+
+    def _said(self, conv: dict, current: str) -> str:
+        """The last few messages here, short: what "do that again" may point at."""
+        prior = [self.runs[r] for r in conv.get("runIds", []) if r != current and r in self.runs]
+        return "\n".join(f"Tutor: {_clip(r.prompt, 300)}\nApp: {_clip(r.summary, 400)}" for r in prior[-3:])
+
+    def _last_doc(self, conv: dict, current: str) -> str | None:
+        """The kind of document this conversation last made or changed: what "make it shorter" means."""
+        for rid in reversed(conv.get("runIds", [])):
+            r = self.runs.get(rid)
+            if r and rid != current and r.files and not r.undone:
+                kinds = [m.group(1) for f in r.files if (m := re.search(r"_(Guided|Eval|Homework)(?:_Answers)?\.pdf$", f))]
+                if kinds:
+                    return kinds[-1]
+        return None
 
     def _mark_undone(self, run_id: str) -> None:
         r = self.runs.get(run_id)

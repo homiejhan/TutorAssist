@@ -416,6 +416,15 @@ body.doc-full { overflow: hidden; }
 }
 .chip:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: var(--shadow); }
 .chip:active { transform: scale(.96); }
+.taps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.chip.tap { padding: 4px 11px; min-width: 36px; text-align: center; }
+.chip.tap[aria-pressed="true"] { background: var(--pen-soft); border-color: var(--pen); color: var(--pen); }
+.chip.tap.ok[aria-pressed="true"] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.fields + details { margin-top: 14px; }
+.model-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px; }
+.model-row > :first-child { flex: 1; min-width: 0; }
+.model-row progress { display: block; width: 100%; height: 6px; margin: 8px 0 4px; accent-color: var(--ink); }
+.model-row .tag { margin-left: 8px; font-size: 12px; font-weight: 500; padding: 1px 8px; border-radius: 999px; background: var(--ink-soft); color: var(--ink); }
 .chip .ct { font-family: var(--serif); color: var(--ink); margin-right: 6px; }
 
 .msg { margin: 0 0 28px; animation: fadeUp .26s var(--ease) both; }

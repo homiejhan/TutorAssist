@@ -139,34 +139,55 @@ to ones from your own books.
 | Fix a typo or a number yourself | Open the document → **Edit text** → **Save & rebuild PDF** |
 | Look at a worksheet full screen | Open it, then the expand button next to download. Type in the box at the bottom right to ask about it; **Exit full screen** or Esc to go back |
 | Make more room | The arrow at the top right hides the header; the panel button beside **Schedule** hides the sidebar. Small tabs on the edges bring them back |
-| Log how a session went | **Log feedback** (top right): the student's eval answers, notes, photos of their work |
+| Log how a session went | **Log feedback** (top right): the student's eval answers, notes, photos of their work. Or just tap the questions they missed |
 | Edit a student | **Students**, or **⋯ → Edit student** on the desk |
 | Start a new student where they are | **Students** → their map: tick what they already know (or **Covered up to here** on the last topic they know). Prep teaches the first unticked topic |
 | Teach one student several subjects | **Students** → **Subjects**: add each one (say AP Calculus AB and AP Physics 1). Pick **Together**, or **On set days** and tick each subject's weekdays. Each subject gets its own map and its own Cover next session; a calendar title that names a subject ("Riley – Physics") picks it for that session |
 | See everything a course covers | **Maps**: one map per subject (Pre-Algebra, Algebra I, Geometry, Algebra II, Precalculus, Calculus AB, Calculus BC, SAT Math, AP Physics 1), in teaching order, with the textbook sections for each topic |
 | Read or print a topic's lesson | **Lesson** beside the topic, on the student's map or on **Maps**. It opens as a PDF (the first time takes a few seconds) |
-| Work without internet | Keep typing in the chat (an **Offline** sign shows at the top). See [Working offline](#working-offline) |
+| Work without internet | Keep going: prep, chat and feedback all work (an **Offline** sign shows at the top). See [Working offline](#working-offline) |
 | Follow a class's own order | **Maps → From a syllabus**: attach the syllabus. The agent builds a map in the class's order from the subject map's topics, and puts anything the class skips in a last unit |
 | Answer the agent's questions | **Questions** (the tab appears when the agent has one) |
 
 ### Working offline
 
-With no connection, TutorAssist reads your messages on your own computer. It uses fixed
-rules, not an AI model, so it answers at once and never guesses: if your words fit several
-topics it asks which one, and if it can't read part of a message it says so and leaves that
-part alone. For example:
+With no connection, TutorAssist does the work on your own computer: it reads your messages,
+makes and changes worksheets, grades evals and keeps each student's record. For example:
 
-- "we only covered the first two", "check these off and cover what's next", "check off
-  everything before fluids"
-- "what's next?", "next session do partial fractions", "how far along is she?"
-- "show the lesson on the unit circle", "lessons for what's next"
-- "who do I have tomorrow?", "add a session with Riley Tuesday 4–5:30"
-- "add a weakness: drops negative signs", "what did we cover last session?", "undo"
+- **Worksheets:** "prep today", "make a 25-question homework: 5 on inverses, 5 on radicals, the
+  rest past topics", "replace question 3 with an easier one", "make the eval shorter", "add 2
+  more like problem 8", "put the equations first on the guided worksheet"
+- **Feedback:** type the eval answers under **Log feedback**, or tap the ones they missed. It
+  marks them, updates the student, and makes homework weighted to what was missed
+- **Students:** "we only covered the first two", "check off everything before fluids", "next
+  session do partial fractions", "how far along is she?", "add a weakness: drops negative signs"
+- **Schedule and lessons:** "who do I have tomorrow?", "show the lesson on the unit circle", "undo"
 
-**Prep today** gives you each session's topics with their lessons to teach from. Writing or
-changing worksheets, evals and homework, and grading, still need Claude: those replies get a
-**Send to Claude** button once you're back online. To never use Claude at all, set
+It uses fixed rules, not an AI model, so it answers at once and doesn't guess: if your words
+fit several topics it asks which one, and if it can't read part of a message it says so and
+leaves that part alone. Problems come from the lesson database (about 6,000, each with a
+checked answer) and from generators that work out exact answers. Answers it can't mark for
+certain are put to you before anything is saved, and every change has an **Undo**.
+
+The morning prep waits for a connection so that Claude can write it. If there's still none an
+hour before a session, your computer makes that session's worksheet and eval itself.
+
+Whatever still needs Claude (pictures, page layout, attached files, a map from a syllabus) gets
+a **Send to Claude** button once you're back online. To never use Claude at all, set
 **Settings → Claude → Use Claude** to *Never*.
+
+#### Adding a local model (optional)
+
+A language model running on your computer can fill the gaps while Claude is out of reach: it
+reads requests the rules can't, writes problems in a style the lessons don't have ("about
+baseball"), drafts a note to a parent, and can read answers from a photo. It runs through
+[Ollama](https://ollama.com), a free app. In **Settings → Local model**, pick one you already
+have or download one; the app suggests one for your computer's memory and shows the download's
+size before it starts. **Test it** tries the model on made-up requests and tells you how it did.
+
+Its work is checked. A change to a student's record waits for your yes. A problem it writes is
+kept only if exact math confirms the answer, or, for word problems, if it gets the same answer
+solving it a second time (the app tells you which ones those were, so you can read them over).
 
 If something stops working (for example Claude Code gets signed out), a red banner at the
 top of the app shows the command that fixes it.
@@ -230,6 +251,7 @@ has to render or look at pages, which keeps each prep's usage down.
 | `tutor setup` | Repair the installation (only fixes what's missing) |
 | `tutor doctor --full` | Check everything, including a test worksheet |
 | `tutor prep [--date YYYY-MM-DD] [--only "Name A,Name B"]` | Prep from Terminal |
+| `tutor model` | The [local model](#adding-a-local-model-optional): see, `use`, `get` or `test` one |
 | `tutor import FOLDER` | Bring in an older tutoring folder (`CLAUDE.md` + `roster.json`) |
 | `tutor service uninstall` | Stop the app from starting at login |
 

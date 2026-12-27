@@ -14,12 +14,18 @@ from pathlib import Path
 
 from .. import calendar_ics, documents, maps, roster
 from ..config import write_json_atomic
+from ..studio import build
+from . import grading
+from .makers import PaperWork
+from .model import ModelError
 from .topics import Finder, Unknown
 
 QUEUE_SIZE = 4  # how many topics a refilled Cover next session holds
 SHOW = 8        # topics listed before "and N more"
 
 HELP = """**What I can do on this computer, without Claude**
+- **Worksheets:** "prep today", "make a 20-question homework on slope", "replace question 3 with an easier one", "make the eval shorter"
+- **Grading:** "she missed 4 and 7 on the eval", or type the answers under **Log feedback**
 - **Progress:** "check off these", "we only covered the first two", "check off everything before fluids", "how far along is she?"
 - **Next session:** "what's next?", "next session do partial fractions", "save the rest for next session"
 - **Lessons:** "show the lesson on the unit circle", "lessons for what's next"
@@ -28,7 +34,7 @@ HELP = """**What I can do on this computer, without Claude**
 - **Look back:** "what did we cover last session?", "show last week's homework"
 - **Undo:** "undo"
 
-Writing or changing worksheets, evals and homework still needs Claude."""
+Worksheets, evals and homework come from the lesson database, so every answer has been checked."""
 
 
 @dataclass
@@ -42,6 +48,7 @@ class Reply:
     schedule_changed: bool = False
     undone: str | None = None       # the run whose changes this message took back
     answered: bool = False          # this message answered the question about an earlier one
+    stopped: bool = False           # the tutor pressed Stop
 
 
 # --------------------------------------------------------------------------- undo
@@ -75,6 +82,10 @@ def undo(ws: Path, run_id: str) -> str:
         raise CantUndo("There's nothing to undo.") from None
     data = roster.load(ws)
     now = {s.get("name"): i for i, s in enumerate(data["students"])}
+    for rel, text in (rec.get("filesAfter") or {}).items():
+        f = ws / rel
+        if not f.exists() or f.read_text(encoding="utf-8") != text:
+            raise CantUndo(f"{f.stem.replace('_', ' ')} has changed since then, so I left everything alone.")
     for name, after in (rec.get("after") or {}).items():
         if name not in now or data["students"][now[name]] != after:
             raise CantUndo(f"{name}'s record has changed since then, so I left it alone. You can fix it on the Students page.")
@@ -82,6 +93,15 @@ def undo(ws: Path, run_id: str) -> str:
         data["students"][now[name]] = before
     if rec.get("before"):
         roster.save(ws, data)
+    for rel, old in (rec.get("files") or {}).items():
+        f = ws / rel
+        if old is None:
+            for out in build.output_paths(ws, f):
+                out.unlink(missing_ok=True)
+            f.unlink(missing_ok=True)
+        else:
+            f.write_text(old, encoding="utf-8")
+            build.build_source(ws, f)
     items = calendar_ics.load_manual(ws)
     if rec.get("added"):
         items = [i for i in items if i.get("id") not in rec["added"]]
@@ -90,6 +110,8 @@ def undo(ws: Path, run_id: str) -> str:
         calendar_ics.save_manual(ws, items)
     p.unlink(missing_ok=True)
     who = ", ".join(rec.get("before") or {})
+    if not who and rec.get("files"):
+        return "Undone. The documents are back to how they were."
     return "Undone." + (f" {who} {'is' if ',' not in who else 'are'} back to how it was." if who else "")
 
 
@@ -130,11 +152,33 @@ class Doer:
         self.removed: list[dict] = []
         self.refill: dict[tuple, dict] = {}  # (student, subject) → topics not to refill with
         self.queue_said: set[tuple] = set()
+        self.papers = PaperWork(ctx, cat, self)
         self.needs_claude = False
         self.pending_undo: str | None = None
         self.undone: str | None = None
 
     # ------------------------------------------------------------------ helpers
+    def phrase(self, day: str) -> str:
+        return day_phrase(dt.date.fromisoformat(day), self.today)
+
+    def do_paper(self, a: dict) -> None:
+        self.papers.do(a)
+
+    def do_write(self, a: dict) -> None:
+        from . import local
+        m = self.ctx.model() if self.ctx.model else None
+        if not m:
+            self.left.append({"text": a["text"], "why": ""})
+            return
+        self.ctx.say("Writing…")
+        try:
+            self.out.append(local.write(self.ctx, self.cat, self.student(a["student"]), a["text"], m) + "\n\n*Written by the local model, so check it before you use it.*")
+        except ModelError as e:
+            self.out.append(str(e))
+
+    def do_grade(self, a: dict) -> None:
+        grading.log(self, a)
+
     def student(self, name: str) -> dict:
         return next(s for s in self.data["students"] if s.get("name", "").strip().lower() == name.strip().lower())
 
@@ -220,21 +264,31 @@ class Doer:
                 getattr(self, "do_" + op)(a)
             except Unknown as e:
                 self.out.append(f"I couldn't find {e}.")
+            if self.ctx.stopped():
+                break
         self._refills()
+        self.papers.flush()
+        if self.ctx.stopped():  # the roster stays as it was; documents finished by then are kept (and can be undone)
+            self.data = {**self.data, "students": [copy.deepcopy(self.before[s["name"]]) for s in self.data["students"]]}
+            self.left, self.needs_claude = [], False
+            self.out = ["Stopped." + (f" Finished before that: {plural(len(self.papers.files), 'PDF')}." if self.papers.files else " Nothing was changed.")]
+        self.files += [f for f in self.papers.files if f not in self.files]
         if self.pending_undo:
             return Reply(self.pending_undo, undone=self.undone, schedule_changed=bool(self.undone))
         changed = [s["name"] for s in self.data["students"] if s != self.before.get(s["name"])]
         rec = None
-        if changed or self.added or self.removed:
+        docs = self.papers.before
+        if changed or self.added or self.removed or docs:
             if changed:
                 roster.save(self.ctx.ws, self.data, self.today)
             saved = {s["name"]: s for s in roster.load(self.ctx.ws)["students"]}
             rec = {"before": {n: self.before[n] for n in changed}, "after": {n: saved[n] for n in changed},
-                   "added": self.added, "removed": self.removed}
+                   "added": self.added, "removed": self.removed, "files": docs,
+                   "filesAfter": {f: (self.ctx.ws / f).read_text(encoding="utf-8") for f in docs}}
         text = "\n\n".join(x for x in self.out if x)
         if self.left:
             text = (text + "\n\n" if text else "") + self._leftover()
-        return Reply(text or "Nothing to change.", needs_claude=bool(self.left) or self.needs_claude, undo=rec, files=self.files,
+        return Reply(text or "Nothing to change.", needs_claude=bool(self.left) or self.needs_claude, undo=rec, files=self.files, stopped=self.ctx.stopped(),
                      schedule_changed=bool(self.added or self.removed))
 
     def _leftover(self) -> str:
@@ -242,6 +296,8 @@ class Doer:
         whys = [a["why"] for a in self.left if a.get("why")]
         if self.out:
             return f"**Left for Claude:** {bits}" + (f" ({'; '.join(whys)})" if whys else "")
+        if len(self.left) > 1 and whys:
+            return f"I can't do these without Claude: {bits} ({'; '.join(whys)}). Type **help** to see what works offline."
         first = "I can't do that one without Claude." if not whys else f"I couldn't work that out: {'; '.join(whys)}."
         return first + " Type **help** to see what works offline."
 
@@ -597,42 +653,49 @@ class Doer:
         self.out.append(text)
 
     def do_plan(self, a: dict) -> None:
-        """Prep without Claude: who's coming, which topics fit, and their lessons."""
+        """Prep: each session's guided worksheet and eval, leaving alone what's already made."""
         tz = self.ctx.now.tzinfo
         d = dt.date.fromisoformat(a["date"])
         only = {n.lower() for n in a.get("only") or []}
-        evs = [e for e in calendar_ics.sessions_on(calendar_ics.load_schedule(self.ctx.ws), d, tz) if e.get("student") and (not only or e["student"].lower() in only)]
+        all_ = calendar_ics.sessions_on(calendar_ics.load_schedule(self.ctx.ws), d, tz)
+        evs = [e for e in all_ if e.get("student") and (not only or e["student"].lower() in only)]
         seen = {e["student"].lower() for e in evs}
         evs += [{"student": n, "start": None} for n in a.get("only") or [] if n.lower() not in seen]
+        notes = [f"“{e['summary']}” matches nobody on your roster, so I made nothing for it." for e in all_ if not e.get("student")] if not only else []
         if not evs:
-            self.out.append(f"No sessions {day_phrase(d, self.today)}.")
+            self.out += [f"No sessions {day_phrase(d, self.today)}.", *notes]
             return
-        unmade = False
+        done: set[str] = set()
+        ready = []
         for e in evs:
             try:
                 s = self.student(e["student"])
             except StopIteration:
                 continue
-            mins = calendar_ics.event_minutes(e) if e.get("start") else None
-            n = max(1, (mins or 60) // 20)
-            subs = [x for x in s.get("subjects") or [s] if not e.get("subjects") or not s.get("subjects") or x["subject"] in e["subjects"]]
-            ids: list[str] = []
-            pools = []
-            for x in subs:
-                view = {**x, "coverNextSession": list(x.get("coverNextSession") or [])}
-                self.fill(s, view, n, set())
-                pools.append([t for ln in view["coverNextSession"] for t in self.ids_of(ln)[:1]])
-            for i in range(n):  # alternate between subjects taught together
-                for p in pools:
-                    if i < len(p) and len(ids) < max(n, len(pools)) and p[i] not in ids:
-                        ids.append(p[i])
+            if s["name"] in done:
+                continue  # two sessions in one day share the day's documents
+            done.add(s["name"])
+            for t in ("Guided", "Eval"):  # written but never built: build it, don't write another
+                src, pdf = self.papers.src(s["name"], a["date"], t), f"material/{a['date']}/{s['name']}_{a['date']}_{t}.pdf"
+                if src.exists() and not (self.ctx.ws / pdf).exists() and build.build_source(self.ctx.ws, src).ok:
+                    self.files.append(pdf)
+            made = [t for t in ("Guided", "Eval") if (self.ctx.ws / "material" / a["date"] / f"{s['name']}_{a['date']}_{t}.pdf").exists()]
+            again = len(made) == 2 and len(evs) == 1 and bool(only)  # asked for this one student: make it again
+            if len(made) == 2 and not again:
+                ready.append(s["name"])
+                continue
             when = ""
             if e.get("start"):
-                st = calendar_ics.event_start(e, tz)
-                when = f", {clock(st.hour * 60 + st.minute)}" + (f", {mins} min" if mins else "")
-            made = [t for t in ("Guided", "Eval") if (self.ctx.ws / "material" / a["date"] / f"{s['name']}_{a['date']}_{t}.pdf").exists()]
-            unmade = unmade or len(made) < 2
-            self.out.append(f"**{s['name']}**{when}\n{self.listing(ids, numbered=True, lesson=True)}" + ("\n\nThe worksheet and eval are already made." if len(made) == 2 else ""))
-        if unmade:
-            self.needs_claude = True
-            self.out.append("These are the topics and lessons to teach from. Writing the worksheet and eval needs Claude.")
+                st, mins = calendar_ics.event_start(e, tz), calendar_ics.event_minutes(e)
+                when = f" ({clock(st.hour * 60 + st.minute)}" + (f", {mins} min" if mins else "") + ")"
+            if not s.get("covered") and not any(x.get("coverNextSession") for x in s.get("subjects") or [s]):
+                notes.append(f"Nothing is checked off for {s['name']} yet, so this starts at the top of the map. Tick what {s['name']} already knows on the **Students** page.")
+            if e.get("subjectsBy") == "no-day":
+                notes.append(f"{s['name']}'s subjects have weekdays, but none is this session's day, so it covers all of them.")
+            for doc in ("Guided", "Eval"):
+                if doc not in made or again:
+                    self.papers.do({"op": "paper", "do": "make", "doc": doc, "student": s["name"], "date": a["date"], "when_at": when, "parts": [], "redo": again})
+        self.papers.flush()
+        if ready:
+            self.out.append(f"Already made: {', '.join(ready)}." + (" To make one again, prep just that student." if len(ready) > 1 or len(evs) > 1 else ""))
+        self.out += notes

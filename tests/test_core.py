@@ -456,6 +456,23 @@ def test_daily_prep_waits_for_the_internet(ws, morning):
     assert tick(98) == "not-due" and len(runs.prompts) == 1
 
 
+def test_daily_prep_is_made_here_when_a_session_is_close(ws, morning):
+    """Still no internet an hour before a session (2 pm and 8 pm here): this computer makes it."""
+    tick, runs, state = morning
+    assert tick(0, online=False) == "offline" and tick(389, online=False) == "offline"
+    assert tick(391, online=False) == "local" and runs.prompts == ["prep today — only for: Ana Lee"]
+    assert state()["autoPrep"]["waiting"] == "offline"  # the evening one still waits for Claude
+    assert tick(392, online=False) == "busy"
+    runs.end("done", "Made.")
+    assert tick(393, online=False) == "offline" and len(runs.prompts) == 1  # not again, even if it failed
+    make_prepped(ws, "Ana Lee")
+    assert tick(595, online=False) == "local" and runs.prompts[-1] == "prep today — only for: Test Student 2"
+    runs.end("done", "Made.")
+    make_prepped(ws, "Test Student 2")
+    assert tick(596, online=False) == "offline" and not state()["autoPrep"]["waiting"]
+    assert tick(597) == "done" and len(runs.prompts) == 2
+
+
 def test_daily_prep_retries_a_lost_connection_for_whoever_is_left(ws, morning):
     tick, runs, state = morning
     assert tick(0) == "started"

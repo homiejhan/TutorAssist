@@ -87,6 +87,8 @@ class WorkspaceConfig:
     # Who does the work: "auto" = Claude when it can be reached, this computer when it can't;
     # "offline" = always this computer (tutorassist/offline), never Claude.
     engine: str = "auto"
+    # An Ollama model on this computer that helps when Claude can't be used ("" = none).
+    localModel: str = ""
     # "standard": the allow-list in .claude/settings.json. "full": any shell command.
     shellAccess: str = "standard"
     setupComplete: bool = False
@@ -102,7 +104,7 @@ class WorkspaceConfig:
     @classmethod
     def from_dict(cls, raw: dict) -> "WorkspaceConfig":
         cfg = cls()
-        for k in ("tutorName", "timezone", "model", "engine", "shellAccess", "setupComplete"):
+        for k in ("tutorName", "timezone", "model", "engine", "localModel", "shellAccess", "setupComplete"):
             if k in raw:
                 setattr(cfg, k, raw[k])
         cal = raw.get("calendar") or {}

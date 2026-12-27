@@ -325,7 +325,7 @@ function renderSchedule() {
     note.className = "cal-note warn";
     note.textContent = sch.warning;
   }
-  const waiting = { offline: "Today's prep will start when you're back online.",
+  const waiting = { offline: "Today's prep is waiting for internet. An hour before each session, this computer makes its worksheet without Claude.",
     retry: "Today's prep lost its connection. It'll try again soon." }[sch.prepWaiting];
   if (waiting) {
     if (note.hidden) { note.hidden = false; note.className = "cal-note warn"; note.textContent = ""; }
@@ -442,7 +442,7 @@ function renderConvs() {
           h("span", { class: "cw" }, ago(c.updatedAt))));
     }),
     convs.length ? null : h("li", { class: "side-empty" }, "Nothing yet"));
-  $("#composer-input").placeholder = local() ? "Check off topics, ask what's next, find a lesson…" : S.focus ? `Ask about ${S.focus.student}…` : "Ask anything…";
+  $("#composer-input").placeholder = S.focus ? `Ask about ${S.focus.student}…` : "Ask anything…";
 }
 
 async function openConversation(id, scroll = true) {
@@ -482,7 +482,7 @@ function newConversation(focusInput = true) {
 function renderThread() {
   const th = $("#thread");
   if (!S.conv && S.focus) {
-    const ask = local() ? ["What's next?", "Check off today's topics", "Lessons for what's next", "Help"]
+    const ask = local() ? ["What's next?", "Make homework on today's topics", "Check off today's topics", "Help"]
       : ["Make the eval shorter", "Swap problem 3 for an easier one", "What should we cover next?"];
     fill(th, h("div", { class: "welcome" },
       h("h2", {}, `Ask about ${S.focus.student}`),
@@ -624,10 +624,11 @@ function paintAgent(m) {
 /* Under a reply this computer gave: answers to pick, Undo, and sending the rest to Claude. */
 function offlineActions(run) {
   const several = run.choices?.length > 1 && run.summary.includes("“all”");
+  const numbers = several && /^\d+$/.test(run.choices[0]); // problem numbers to mark right
   const picks = isLastRun(run) && run.choices?.length ? h("div", { class: "chips picks" },
-    run.choices.map((c, i) => h("button", { class: "chip", onclick: () => sendText(c) }, several ? h("span", { class: "ct" }, i + 1) : null, c)),
+    run.choices.map((c, i) => h("button", { class: "chip", onclick: () => sendText(c) }, several && !numbers ? h("span", { class: "ct" }, i + 1) : null, /^\d+$/.test(c) ? `Number ${c}` : c)),
     several ? h("button", { class: "chip", onclick: () => sendText("All of them") }, "All of them") : null,
-    several ? h("span", { class: "muted hint" }, "or type “1 and 3”") : null) : null;
+    several ? h("span", { class: "muted hint" }, `or type “${numbers ? run.choices.slice(0, 2).join(" and ") : "1 and 3"}”`) : null) : null;
   const act = async (path, then) => { try { await then(await api("POST", `/api/runs/${run.id}/${path}`)); } catch (e) { fail(e); } };
   const btns = [
     run.canUndo ? h("button", { class: "link", onclick: () => act("undo", async (r) => {
@@ -1194,6 +1195,29 @@ function openFeedback(student, date) {
   const dateIn = h("input", { type: "date", value: date || todayISO() });
   const answers = h("textarea", { class: "plain", rows: 6, placeholder: "1. x = 4\n2. B\n3. (skipped)\n…" });
   const notes = h("textarea", { class: "plain", rows: 3, placeholder: "What clicked, what didn't…" });
+  // Or tap the ones they missed: the quickest way when the paper is in front of you.
+  const tapBox = h("div", { class: "taps" });
+  const paintTaps = async () => {
+    let n = 0;
+    try { n = sel.value ? (await api("GET", `/api/students/${encodeURIComponent(sel.value)}/eval?date=${dateIn.value}`)).questions : 0; } catch { /* no eval that day */ }
+    if (!n) { fill(tapBox); return; }
+    const off = new Set();
+    const chips = Array.from({ length: n }, (_, i) => h("button", { type: "button", class: "chip tap", "aria-pressed": "false", onclick: (e) => {
+      const on = !off.has(i + 1);
+      off[on ? "add" : "delete"](i + 1);
+      e.currentTarget.setAttribute("aria-pressed", on);
+      all.setAttribute("aria-pressed", "false");
+      answers.value = off.size ? `Missed ${[...off].sort((a, b) => a - b).join(", ")}` : "";
+    } }, i + 1));
+    const all = h("button", { type: "button", class: "chip tap ok", "aria-pressed": "false", onclick: () => {
+      const on = all.getAttribute("aria-pressed") !== "true";
+      off.clear();
+      chips.forEach((c) => c.setAttribute("aria-pressed", "false"));
+      all.setAttribute("aria-pressed", on);
+      answers.value = on ? "All correct" : "";
+    } }, "All correct");
+    fill(tapBox, h("span", { class: "muted small" }, "Or tap what they missed:"), chips, all);
+  };
   const files = [];
   const fileList = h("div", { class: "attachments", style: "margin-left:0;margin-top:8px" });
   const paint = () => fill(fileList, ...files.map((p, i) => h("span", { class: "att-chip" }, p.split("/").pop(),
@@ -1216,15 +1240,18 @@ function openFeedback(student, date) {
   } }, "Log feedback");
   openDialog([
     h("h2", {}, "Log feedback"),
-    h("p", { class: "sub" }, local() ? "Saves what your notes say. Grading and homework wait for Claude." : "Grades the eval, updates the student, and makes homework."),
+    h("p", { class: "sub" }, "Grades the eval, updates the student, and makes homework."),
     h("div", { class: "fields" },
       h("div", { class: "field" }, h("label", {}, "Student"), sel),
       h("div", { class: "field" }, h("label", {}, "Session"), dateIn),
-      h("div", { class: "field full" }, h("label", {}, "Eval answers"), answers),
+      h("div", { class: "field full" }, h("label", {}, "Eval answers"), answers, tapBox),
       h("div", { class: "field full" }, h("label", {}, "Notes"), notes),
       h("div", { class: "field full" }, dz, fileList)),
     h("div", { class: "dialog-actions" }, h("button", { class: "btn", onclick: closeDialog }, "Cancel"), send),
   ]);
+  sel.addEventListener("change", paintTaps);
+  dateIn.addEventListener("change", paintTaps);
+  paintTaps();
 }
 
 function openAddSession() {
@@ -2117,6 +2144,7 @@ async function renderSettings() {
   const shell = h("select", {},
     h("option", { value: "standard", selected: cfg.shellAccess !== "full" ? true : undefined }, "Standard (Python and files)"),
     h("option", { value: "full", selected: cfg.shellAccess === "full" ? true : undefined }, "Full (any command)"));
+  const modelBox = h("div", {}, h("p", { class: "muted small" }, "Looking…"));
   const checksBox = h("div", {}, h("p", { class: "muted small" }, "Checking…"));
   const runChecks = async (full) => {
     fill(checksBox, h("p", { class: "muted small" }, full ? "Compiling a test worksheet…" : "Checking…"));
@@ -2155,16 +2183,61 @@ async function renderSettings() {
         h("div", { class: "field" }, h("span", { class: "lbl" }, "On"), h("div", { class: "days-pick" }, dayBoxes)),
         h("div", { class: "field full" }, h("label", { class: "toggle" }, apOnly, "Skip days with no sessions")))),
     h("div", { class: "card" }, h("h2", {}, "Claude"),
-      h("p", { class: "muted" }, "Runs on your own Claude account. It writes the worksheets; the rest also works without it."),
+      h("p", { class: "muted" }, "Runs on your own Claude account. When it can't be reached, this computer does the work."),
       h("div", { class: "fields" },
         h("div", { class: "field full" }, h("label", {}, "Use Claude"), engine),
         h("div", { class: "field" }, h("label", {}, "Model"), model),
         h("div", { class: "field" }, h("label", {}, "Shell access"), shell))),
     h("div", { class: "editor-actions", style: "position:static;background:none;padding:0 0 18px" }, h("button", { class: "btn primary", onclick: save }, "Save settings")),
+    h("div", { class: "card" }, h("h2", {}, "Local model"),
+      h("p", { class: "muted" }, "Optional. Without Claude, it reads requests the app can't and writes new problems. It runs on this computer, so nothing leaves it."), modelBox),
     h("div", { class: "card" }, h("div", { class: "side-head" }, h("h2", {}, "Health check"),
       h("span", { style: "display:flex;gap:16px" }, h("button", { class: "link", onclick: () => runChecks(false) }, "Check again"),
         h("button", { class: "link", onclick: () => runChecks(true) }, "Test a worksheet"))), checksBox));
   runChecks(false);
+  paintModel(modelBox);
+}
+
+/* Settings → Local model: pick, download and test the Ollama model that helps without Claude. */
+const gb = (n) => `${(n / 1e9).toFixed(1)} GB`;
+async function paintModel(box) {
+  let st;
+  try { st = await api("GET", "/api/model"); } catch (e) { fill(box, h("p", { class: "msg-error" }, e.message)); return; }
+  const again = () => { if (box.isConnected) paintModel(box); };
+  const act = async (path, body) => { try { await api("POST", path, body || {}); } catch (e) { fail(e); } again(); };
+  if (!st.installed) {
+    fill(box, h("p", {}, "It needs Ollama, a free app that runs models. ", h("a", { href: "https://ollama.com/download", target: "_blank", rel: "noopener" }, "Get Ollama"), ", open it once, then ",
+      h("button", { class: "link", onclick: again }, "check again"), "."));
+    return;
+  }
+  if (!st.running) { fill(box, h("button", { class: "btn", onclick: () => act("/api/model/start") }, "Start Ollama")); return; }
+  const pick = h("select", { onchange: async () => {
+    try { S.state.config = await api("PUT", "/api/config", { localModel: pick.value }); toast(pick.value ? `Using ${pick.value}` : "No local model"); } catch (e) { fail(e); }
+    again();
+  } }, h("option", { value: "" }, "None"),
+    st.models.map((m) => h("option", { value: m.name, selected: m.name === st.chosen ? true : undefined }, `${m.name} (${m.gb} GB)`)),
+    st.chosen && !st.ready ? h("option", { value: st.chosen, selected: true }, `${st.chosen} (not downloaded)`) : null);
+  const d = st.download, busy = d.state === "running", testing = st.test.state === "running";
+  const offers = st.offers.filter((o) => !o.have);
+  const get = async (o) => {
+    try {
+      const r = await api("GET", `/api/model/size?name=${encodeURIComponent(o.name)}`);
+      if (!confirm(`Download ${o.name}?\n\n${r.bytes ? gb(r.bytes) : "I couldn't look up its size, but it's several gigabytes"}. This computer has ${gb(r.free)} free.`)) return;
+    } catch (e) { fail(e); return; }
+    act("/api/model/download", { name: o.name });
+  };
+  fill(box,
+    h("div", { class: "fields" }, h("div", { class: "field full" }, h("label", {}, "Use"), pick)),
+    busy ? h("div", { class: "model-row" }, h("div", {}, h("strong", {}, `Downloading ${d.name}`),
+        h("progress", { max: d.total || 1, value: d.done }), h("div", { class: "muted small" }, d.total ? `${gb(d.done)} of ${gb(d.total)}` : "Starting…")),
+      h("button", { class: "link danger", onclick: () => act("/api/model/download/stop") }, "Stop")) : null,
+    d.state === "error" ? h("p", { class: "msg-error" }, `The download didn't finish: ${d.error}`) : null,
+    !busy && offers.length ? h("details", { class: "small", open: st.models.length ? undefined : true }, h("summary", { class: "muted", style: "cursor:pointer" }, `Models worth getting (this computer has ${st.memoryGb} GB of memory)`),
+      offers.map((o) => h("div", { class: "model-row" }, h("div", {}, h("strong", {}, o.name), o.suggested ? h("span", { class: "tag" }, "suggested") : null, h("div", { class: "muted small" }, o.about)),
+        h("button", { class: "btn small", onclick: () => get(o) }, "Download")))) : null,
+    st.ready ? h("div", { class: "model-row" }, h("div", { class: "muted small" }, testing ? st.test.say : st.test.text || "Try it on made-up requests. It takes a few minutes."),
+      testing ? null : h("button", { class: "link", onclick: () => act("/api/model/test") }, st.test.text ? "Test again" : "Test it")) : null);
+  if (busy || testing) setTimeout(again, 1500);
 }
 
 /* ------------------------------------------------------------------ first-run setup (one screen) */

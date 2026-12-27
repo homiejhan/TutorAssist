@@ -21,6 +21,8 @@ from fastapi.staticfiles import StaticFiles
 
 from . import __version__, books, calendar_ics, doctor, documents, maps, offline, roster, scheduler, studio, workspace
 from .config import AppState, WorkspaceConfig
+from .offline import model as local_model
+from .offline import selftest
 from .runs import RunManager
 
 # A session document the tutor can have open in the viewer (sent with chat messages).
@@ -530,6 +532,14 @@ def create_app(ws: Path) -> FastAPI:
             saved.append(str(target.relative_to(ws)))
         return {"paths": saved}
 
+    @app.get("/api/students/{name}/eval")
+    async def student_eval(name: str, date: str):
+        """How many questions that session's eval has (Feedback's tap row)."""
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) or "/" in name or ".." in name:
+            raise HTTPException(404)
+        got = offline.grading.source(ws, name, "Eval", date)
+        return {"questions": len(got[1].qs) if got and got[0] == date else 0}
+
     @app.get("/api/students/{name}/documents")
     async def student_documents(name: str):
         z = tz()
@@ -799,6 +809,71 @@ def create_app(ws: Path) -> FastAPI:
         return {"ok": True}
 
     doctor_cache: dict = {}
+
+    # ------------------------------------------------------------------ the local model
+    tested: dict = {"state": "", "text": "", "say": ""}  # the last Settings → Test it
+
+    @app.get("/api/model")
+    async def model_status():
+        got = await asyncio.to_thread(local_model.status, cfg().localModel)
+        return {**got, "test": tested}
+
+    @app.post("/api/model/start")
+    async def model_start():
+        if not await asyncio.to_thread(local_model.start):
+            raise HTTPException(409, "Ollama didn't start. Open the Ollama app, then try again.")
+        return await model_status()
+
+    @app.get("/api/model/size")
+    async def model_size(name: str):
+        """The exact download, asked of Ollama's registry before anything is fetched."""
+        if name not in [n for n, _, _ in local_model.OFFERS]:
+            raise HTTPException(404)
+        n = await asyncio.to_thread(local_model.download_size, name)
+        return {"name": name, "bytes": n, "free": shutil.disk_usage(Path.home()).free}
+
+    @app.post("/api/model/download")
+    async def model_download(body: dict):
+        name = body.get("name") or ""
+        if name not in [n for n, _, _ in local_model.OFFERS]:
+            raise HTTPException(404)
+
+        def finished(got: str) -> None:  # use it from now on
+            c = cfg()
+            c.localModel = got
+            c.save(ws)
+
+        try:
+            local_model.download.begin(name, finished)
+        except local_model.ModelError as e:
+            raise HTTPException(409, str(e)) from e
+        return local_model.download.public()
+
+    @app.post("/api/model/download/stop")
+    async def model_download_stop():
+        local_model.download.stop()
+        return {"ok": True}
+
+    @app.post("/api/model/test")
+    async def model_test():
+        name = cfg().localModel
+        if not name:
+            raise HTTPException(409, "Choose a model first.")
+        if tested["state"] == "running":
+            raise HTTPException(409, "The test is running already.")
+        tested.update(state="running", text="", say="Starting…")
+
+        async def go():
+            try:
+                r = await asyncio.to_thread(selftest.run, name, lambda t: tested.update(say=t))
+                (ws / ".work" / "other").mkdir(parents=True, exist_ok=True)
+                (ws / ".work" / "other" / "local-model-test.md").write_text(selftest.report(r), encoding="utf-8")
+                tested.update(state="done", text=selftest.verdict(r))
+            except Exception as e:  # noqa: BLE001 — whatever went wrong belongs in the card
+                tested.update(state="error", text=str(e))
+
+        app.state.model_test = asyncio.create_task(go())
+        return tested
 
     @app.get("/api/doctor")
     async def get_doctor(full: bool = False, fresh: bool = False):

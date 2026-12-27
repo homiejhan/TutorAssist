@@ -122,8 +122,8 @@ def test_unknown_topic_is_left_alone(ws):
     assert r.needs_claude and roster.load(ws) == before
 
 
-@pytest.mark.parametrize("text", ["don't check off anything", "delete Ana", "asdf qwer", "make the eval shorter", "Swap problem 3 for an easier one",
-                                  "create a homework on slope", "grade this homework", "she did great today"])
+@pytest.mark.parametrize("text", ["don't check off anything", "delete Ana", "asdf qwer", "could you add visuals to the eval", "make the equations stick out",
+                                  "write a note to her parents", "grade this homework", "she did great today"])
 def test_what_it_cannot_do_changes_nothing(ws, text):
     before = roster.load(ws)
     r = say(ws, text, "Ana")
@@ -135,7 +135,7 @@ def test_what_it_cannot_do_changes_nothing(ws, text):
     "should I check off the slope formula?", "he said he covered the slope formula at school but I doubt it", "we'll cover the slope formula next time",
     "we covered half of the slope formula", "we almost finished the slope formula", "she hasn't mastered the slope formula",
     "we need to cover the slope formula", "we did not check off the slope formula", "check off the slope formula tomorrow",
-    "don't teach the slope formula next session", "make a homework on the slope formula and check it off", "check off SAT math",
+    "don't teach the slope formula next session", "check off SAT math",
     "check off the slope formula for Ana and midpoints for Ben", "she's not done with exponents", "we covered these last tuesday"])
 def test_what_has_not_happened_is_never_checked_off(ws, text):
     say(ws, text, "Ana")
@@ -150,9 +150,9 @@ def test_each_student_gets_their_own_topics(ws):
 
 
 def test_part_of_a_message_is_left_for_claude(ws):
-    r = say(ws, "Make the eval shorter and check off points, lines, and planes", "Ben")
+    r = say(ws, "Add visuals to the eval and check off points, lines, and planes", "Ben")
     assert "GE.1.1" in student(ws, "Ben")["covered"]
-    assert r.needs_claude and "make the eval shorter" in r.text.lower()
+    assert r.needs_claude and "add visuals to the eval" in r.text.lower()
 
 
 # ------------------------------------------------------------------ the next session
@@ -296,7 +296,7 @@ def chat(c, text, conv=None, **kw):
 
 
 def test_offline_run_undo_and_send_on(app, monkeypatch):
-    run = chat(app, "check off points, lines, and planes and make the eval shorter", student="Ben", date="2026-10-20")
+    run = chat(app, "check off points, lines, and planes and redraw the eval with colors", student="Ben", date="2026-10-20")
     assert (run["engine"], run["status"], run["canUndo"], run["needsClaude"]) == ("offline", "done", True, True)
     assert run["rosterChanges"] and app.get("/api/state").json()["online"] is False
     assert app.post(f"/api/runs/{run['id']}/claude").status_code == 409  # still offline
@@ -309,18 +309,18 @@ def test_offline_run_undo_and_send_on(app, monkeypatch):
     assert done["engine"] == "claude" and done["conversationId"] == run["conversationId"]
     prompt = json.loads((app.ws / ".fake_last_args.json").read_text())["prompt"]
     assert "don't repeat it" in prompt and "Checked off for Ben" in prompt  # what's done already
-    assert "The tutor has Ben selected" in prompt and prompt.rstrip().endswith("make the eval shorter")
+    assert "The tutor has Ben selected" in prompt and prompt.rstrip().endswith("redraw the eval with colors")
     assert not app.get(f"/api/runs/{run['id']}").json()["run"]["needsClaude"]
 
 
 def test_an_answer_sends_the_whole_message_on(app, monkeypatch):
-    run = chat(app, "check off inequalities and make the eval shorter", student="Ana")
+    run = chat(app, "check off inequalities and redraw the eval with colors", student="Ana")
     run = chat(app, "all", conv=run["conversationId"], student="Ana")
     assert run["needsClaude"] and run["canUndo"]
     monkeypatch.delenv("ANTHROPIC_BASE_URL")
     r = app.post(f"/api/runs/{run['id']}/claude").json()
     done = wait_done(app, r["run"]["id"])["run"]
-    assert done["prompt"] == "check off inequalities and make the eval shorter"
+    assert done["prompt"] == "check off inequalities and redraw the eval with colors"
     assert "Checked off for Ana" in json.loads((app.ws / ".fake_last_args.json").read_text())["prompt"]
 
 
@@ -344,11 +344,14 @@ def test_question_and_answer_in_one_conversation(app):
 def test_offline_prep_feedback_and_syllabus(app):
     r = app.post("/api/runs", json={"kind": "prep", "date": "2026-10-20", "students": ["Ana"]}).json()
     run = wait_done(app, r["run"]["id"])["run"]
-    assert run["needsClaude"] and "A1.2.1" in run["summary"] and run["engine"] == "offline"
-    r = app.post("/api/runs", json={"kind": "feedback", "student": "Ana", "date": "2026-10-20", "answers": "1. 4\n2. 7",
+    assert run["engine"] == "offline" and not run["needsClaude"] and run["canUndo"]
+    assert [f.split("_")[-1] for f in run["files"]] == ["Guided.pdf", "Eval.pdf", "Answers.pdf"] and "A1.2.1" in (app.ws / ".work/sources/2026-10-20/Ana_Guided.txt").read_text()
+    r = app.post("/api/runs", json={"kind": "feedback", "student": "Ana", "date": "2026-10-20", "answers": "missed 2",
                                     "notes": "We only covered the first two."}).json()
     run = wait_done(app, r["run"]["id"])["run"]
-    assert "A1.2.2" in student(app.ws, "Ana")["covered"] and "grade the eval answers" in run["summary"] and run["needsClaude"]
+    ana = student(app.ws, "Ana")
+    assert {"A1.2.1", "A1.2.2"} <= set(ana["covered"]) and "A1.2.6" not in ana["covered"] and "right**" in run["summary"] and not run["needsClaude"]
+    assert any("Shaky on" in x for x in ana["weaknesses"])
     r = app.post("/api/maps/syllabus", json={"name": "Class", "text": "Unit 1: Limits"})
     if r.status_code != 404:
         assert "needs Claude" in wait_done(app, r.json()["run"]["id"])["run"]["summary"]

@@ -11,6 +11,8 @@ import datetime as dt
 import re
 
 from .. import maps, roster
+from . import grading
+from .request import Reader
 from .topics import _NUM, _ORD, Ask, Finder, Sheet, Unclear, Unknown, number
 
 DOC = (r"\b(home\s?works?|hw|evals?|evaluations?|quiz(?:zes)?|work\s?sheets?|questions?|practice|problems?|sheets?|pages?|plots?|"
@@ -23,6 +25,7 @@ MAKE = (r"\b(create|make|generate|write|build|redo|remake|refresh|replace|change
 VERBS = (r"check|tick|mark|uncheck|untick|unmark|update|create|make|generate|give|build|write|cover|queue|plan|add|put|save|keep|"
          r"remove|drop|skip|clear|start|show|open|print|what|what's|whats|which|how|when|set|change|turn|pause|resume|cancel|"
          r"schedule|let's|lets|next session|next time|we|he|she|they|i|i'm|don't|do not|note|go|begin|redo|replace|undo|just|only|"
+         r"redraw|draw|fix|compress|reduce|shorten|swap|refresh|regenerate|rewrite|highlight|visualize|format|"
          r"didn't|did not|teach|review|leave|move on|tell|find|prep|include|continue")
 POINT = {"these", "those", "them", "this", "it", "that", "everything", "all", "worksheet", "original", "todays", "today's", "both"}
 POINT_FILL = POINT | {"of", "the", "topics", "topic", "concepts", "concept", "problems", "ones", "stuff", "material", "content",
@@ -48,7 +51,7 @@ QUESTION = re.compile(r"^(?:what(?:'s|s)?(?: (?:is|are|was|were|did|do|does|shou
                       r"|(?:have|has|had|did|do|does|is|are|was|were|should|can) (?:we|he|she|they|i|it|there|\{name\}|the|his|her|their|any|all|these|those|this|that)\b)", re.I)
 # Lead-ins that belong to what follows: "For progress, check off…", "Today, let's…".
 LEAD = re.compile(rf"^(?:(?:and |also |so |ok |for )?(?:the )?(?:feedback|progress)|today|tomorrow|then|now|also|actually|ok(?:ay)?|for now|first|second|lastly|finally|"
-                  rf"(?:for |in |during )?{NEXT}|\w+ (?:days?|weeks?) ago|last (?:session|time|week|class)|for (?:today|\{{name\}}|[A-Z]\w+))$", re.I)
+                  rf"(?:for |in |during )?{NEXT}|on (?:the |his |her |their )?(?:guided(?: worksheet)?|worksheet|eval(?:uation)?|quiz|homework)|\w+ (?:days?|weeks?) ago|last (?:session|time|week|class)|for (?:today|\{{name\}}|[A-Z]\w+))$", re.I)
 
 
 def tidy(text: str) -> str:
@@ -216,6 +219,9 @@ def find_times(text: str) -> tuple[int, int, bool, str] | None:
 
 
 # --------------------------------------------------------------------------- the parser
+MAKE_FIRST = r"^(?:make|create|generate|write|add|remove|replace|swap|change|redo|give|build|update|include|put|fix)\b"
+
+
 class Parser:
     def __init__(self, ctx, data: dict, cat):
         self.ctx, self.data, self.cat = ctx, data, cat
@@ -228,6 +234,7 @@ class Parser:
         self.finders: dict[tuple, Finder] = {}
         self.actions: list[dict] = []
         self.unmatched: list[tuple[str, str]] = []  # worksheet problems that match no topic
+        self.reader = Reader(self)  # requests about documents
         self.sheet_used = ""  # the date of the worksheet "these" or "the first two" came from
 
     # ------------------------------------------------------------------ students
@@ -460,7 +467,36 @@ class Parser:
                    {"label": f"No, stop before it ({len(before)} topics)", "ids": before}], key, multi=False)
 
     # ------------------------------------------------------------------ the message
+    def _graded(self, text: str) -> list[dict] | None:
+        """'Grade the eval:' and then the answers, one to a line."""
+        m = re.match(r"^\s*(?:please |can you |could you )*(?:grade|mark|score|check)\b([^\n:]{0,90})[:\n](.*)$", text, re.I | re.S)
+        if not m or not re.search(r"(?m)^\s*#?\d{1,2}\s*[.):]", m.group(2)) or self.ctx.attachments:
+            return None
+        named, head = self._names(m.group(1))
+        self.who = named or self.who
+        doc = next(iter(self.reader.docs(head.lower())), "Eval")
+        if doc == "Guided":
+            return None
+        try:
+            return [grading.action(self.ctx, self.cat, self.student(self._need_student()[0]), m.group(2), doc)]
+        except Unclear as e:
+            return [{"op": "claude", "text": m.group(0).split("\n")[0].strip(" :"), "why": str(e)}]
+
+    def _r_grade(self, c, low, q):
+        """'She missed 4 and 7 on the eval', 'his homework answers were perfect'"""
+        if q or self.ctx.attachments or not (self.ctx.kind == "feedback" or re.search(rf"\b(?:he|she|they|his|her|their|\{{name\}})\b|^(?:missed|got|aced|all|every|perfect)\b", low)):
+            return False
+        docs = [k for k in self.reader.docs(low) if k != "Guided"]
+        if re.search(r"\b(?:sessions?|class(?:es)?|weeks?|days?|lessons?|topics?|minutes?|tests?|exams?|quiz at school)\b", low) or not (docs or re.search(r"\b(?:questions?|problems?|numbers?)\b|#\d", low)) \
+                or re.match(MAKE_FIRST, low) or grading.missed(low) is None:
+            return False
+        self.actions.append(grading.action(self.ctx, self.cat, self.student(self._need_student()[0]), c, docs[0] if docs else "Eval"))
+        return True
+
     def parse(self, text: str) -> list[dict]:
+        got = self._graded(text)
+        if got is not None:
+            return got
         cl = clauses(text, [s["name"].strip() for s in self.students])
         # "Update progress. We only covered the first two": the bare request waits for the details.
         late = [c for c in cl if self._bare_advance(c)]
@@ -516,7 +552,7 @@ class Parser:
         if not low or low in ("{name}", "thanks", "thank you", "ok", "yes", "no", "great", "nothing", "perfect"):
             return
         self.day = None
-        for rule in (self._r_undo, self._r_prep, self._r_note, self._r_session, self._r_student, self._r_docs, self._r_question,
+        for rule in (self._r_undo, self._r_prep, self._r_grade, self._r_note, self._r_session, self._r_student, self._r_docs, self._r_question,
                      self._r_claude, self._r_advance, self._r_uncover, self._r_cover, self._r_queue, self._r_lesson):
             try:
                 if rule(c, low, q or bool(QUESTION.match(low))):
@@ -528,6 +564,8 @@ class Parser:
 
     # ------------------------------------------------------------------ rules: each returns True when it took the clause
     def _r_undo(self, c, low, q):
+        if re.match(r"^(?:please )?(?:don't|do not|dont) (?:change|touch|update|make (?:any )?changes|edit|mess with)\b", low) and len(low) < 90:
+            return True  # nothing is changed that isn't asked for
         if re.fullmatch(r"(?:undo|undo (?:that|this|it|the last (?:one|change))|revert(?: that| it)?|put (?:that|it) back|never ?mind,? undo(?: that)?)", low):
             self._do(op="undo")
             return True
@@ -768,7 +806,11 @@ class Parser:
 
     def _r_claude(self, c, low, q):
         """Anything that writes or changes a document."""
-        if re.search(DOC, low) and re.search(MAKE, low) and not re.search(rf"\b(?:to|for|in|on)\s+(?:the\s+)?(?:{NEXT}|queue)\b.*$", low):
+        if re.search(rf"\b(?:to|for|in|on)\s+(?:the\s+)?(?:{NEXT}|queue)\b.*$|\b(?:strengths?|weakness(?:es)?)\b", low):
+            return False
+        if self.reader.rule(c, low, q):
+            return True
+        if re.search(DOC, low) and re.search(MAKE, low):
             self._claude(c.replace("{name}", self.who[0] if self.who else ""))
             return True
         return False

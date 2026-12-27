@@ -22,6 +22,8 @@ CATCH_UP = dt.timedelta(hours=10)
 RETRY_AFTER = [dt.timedelta(minutes=m) for m in (2, 10, 30, 60)]
 MAX_TRIES = 5
 LATE = dt.timedelta(minutes=10)  # starting this long after the set time counts as late
+# Still no connection this close to a session: this computer makes its worksheet itself.
+LOCAL_BEFORE = dt.timedelta(minutes=60)
 
 
 def _state_path(ws: Path) -> Path:
@@ -84,11 +86,14 @@ async def auto_prep_tick(ws: Path, runs: RunManager, cfg: WorkspaceConfig, now: 
                          reachable=claude_reachable, refresh=calendar_ics.refresh) -> str:
     """One look at the daily prep. Returns what happened (for the log and the tests):
     ``not-due``, ``busy``, ``offline``, ``backoff``, ``calendar``, ``none``, ``started``,
-    ``done`` or ``gave-up``.
+    ``local``, ``done`` or ``gave-up``.
 
     ``state["autoPrep"]`` tracks today's attempts: ``{"date", "tries", "runId", "nextTry",
-    "waiting"}``. The day is settled (``lastAutoPrep``) when a run ends in anything other than
-    a connection problem, when there is nothing to prep, or after MAX_TRIES runs.
+    "waiting", "local"}``. The day is settled (``lastAutoPrep``) when a run ends in anything
+    other than a connection problem, when there is nothing to prep, or after MAX_TRIES runs.
+    With no connection the day waits for Claude, except that a session about to start
+    (LOCAL_BEFORE), or whatever is left when the catch-up window closes, is prepped on this
+    computer; ``local`` lists the students done that way.
     """
     state = load_state(ws)
     today = now.date()
@@ -129,11 +134,21 @@ async def auto_prep_tick(ws: Path, runs: RunManager, cfg: WorkspaceConfig, now: 
         return "backoff"
 
     tz = now.tzinfo
-    local = cfg.engine == "offline"  # this computer only: a plan with lessons, no connection needed
+    local = cfg.engine == "offline"  # this computer only: no connection needed
     if not local and not await asyncio.to_thread(reachable):
         # Only say it's waiting when the saved schedule has someone to prep.
         saved = calendar_ics.sessions_on(calendar_ics.load_schedule(ws), today, tz)
-        hold(waiting="offline" if saved or not cfg.autoPrep.onlyWhenSessions else "")
+        left = [e for e in saved if e.get("student") and not prepped(ws, e["student"], today)]
+        at = _scheduled_at(cfg, now)
+        closing = at is not None and now >= at + CATCH_UP - LATE  # the last look of the day: evening sessions too
+        soon = list(dict.fromkeys(e["student"] for e in left if e["student"] not in ap.get("local", [])
+                                  and (closing or now >= calendar_ics.event_start(e, tz) - LOCAL_BEFORE)))
+        if soon:
+            runs.start(kind="prep", prompt=prep_prompt(today, today, soon), title=f"Daily prep: {', '.join(soon)}",
+                       source="schedule", engine="offline", context={"date": today.isoformat(), "only": soon})
+            hold(local=[*ap.get("local", []), *soon], waiting="offline" if len({e["student"] for e in left}) > len(soon) else "")
+            return "local"
+        hold(waiting="offline" if left or not saved and not cfg.autoPrep.onlyWhenSessions else "")
         return "offline"
 
     sched = await asyncio.to_thread(refresh, ws, cfg, roster_names(ws))
@@ -149,7 +164,7 @@ async def auto_prep_tick(ws: Path, runs: RunManager, cfg: WorkspaceConfig, now: 
     # someone by hand meanwhile, or the last attempt may have finished some students.
     only = None
     at = _scheduled_at(cfg, now)
-    if todays and (ap["tries"] or (at and now - at > LATE)):
+    if todays and (ap["tries"] or ap.get("local") or (at and now - at > LATE)):
         names = list(dict.fromkeys(e["student"] for e in todays if e.get("student")))
         only = [n for n in names if not prepped(ws, n, today)]
         if names and not only:
@@ -157,7 +172,7 @@ async def auto_prep_tick(ws: Path, runs: RunManager, cfg: WorkspaceConfig, now: 
         if len(only) == len(names):
             only = None
     names = ", ".join(only or dict.fromkeys(e.get("student") or e["summary"] for e in todays)) or "no sessions found"
-    run = runs.start(kind="prep", prompt=prep_prompt(today, today, only), title=f"{'Plan' if local else 'Daily prep'}: {names}",
+    run = runs.start(kind="prep", prompt=prep_prompt(today, today, only), title=f"Daily prep: {names}",
                      source="schedule", engine="offline" if local else "claude",
                      context={"date": today.isoformat(), "only": only or []})
     hold(runId=run.id, tries=ap["tries"] + 1, waiting="", nextTry="")
