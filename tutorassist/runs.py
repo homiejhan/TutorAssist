@@ -27,6 +27,7 @@ from . import calendar_ics, documents, roster, studio
 from .config import WorkspaceConfig, write_json_atomic
 from .engine import AgentProcess, RunSpec
 
+STOPPED_WITH_APP = "The app stopped before this run finished."
 LATEX_JUNK = {".aux", ".log", ".out", ".tex", ".fls", ".fdb_latexmk"}
 
 
@@ -83,7 +84,7 @@ class RunManager:
                 r = Run(**{k: v for k, v in raw.items() if k in Run.__dataclass_fields__})
                 if r.status in ("queued", "running"):
                     r.status = "error"
-                    r.summary = r.summary or "The app stopped before this run finished."
+                    r.summary = r.summary or STOPPED_WITH_APP
                 self.runs[r.id] = r
         except (FileNotFoundError, json.JSONDecodeError):
             pass
@@ -218,6 +219,8 @@ class RunManager:
         sched = await asyncio.to_thread(calendar_ics.refresh, self.ws, cfg, names)
         if sched.get("error"):
             self._emit(run, {"t": "status", "text": f"Calendar problem: {sched['error']}"})
+        elif sched.get("savedAt"):
+            self._emit(run, {"t": "status", "text": sched.get("warning", "")})
 
         # 2. Snapshots for the post-run report.
         try:

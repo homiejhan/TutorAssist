@@ -250,7 +250,7 @@ function connectEvents() {
       if (ev.what === "roster.json") {
         softRefresh();
         if (S.view === "students" && !S.dirty) setTimeout(renderStudents, 300);
-      } else if (ev.what === "schedule.json") softRefresh();
+      } else if (ev.what === "schedule.json" || ev.what === "prep") softRefresh();
       else if (ev.what === "open-questions.md") loadQuestions();
       else if (ev.what === "books.json" && S.view === "library") loadLibrary();
     }
@@ -304,6 +304,12 @@ function renderSchedule() {
     note.hidden = false;
     note.className = "cal-note warn";
     note.textContent = sch.warning;
+  }
+  const waiting = { offline: "Today's prep will start when you're back online.",
+    retry: "Today's prep lost its connection. It'll try again soon." }[sch.prepWaiting];
+  if (waiting) {
+    if (note.hidden) { note.hidden = false; note.className = "cal-note warn"; note.textContent = ""; }
+    note.append(note.textContent ? " " : "", waiting);
   }
   const today = todayISO();
   const days = [...sch.days];

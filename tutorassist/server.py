@@ -109,9 +109,16 @@ def create_app(ws: Path) -> FastAPI:
             "refreshedAt": sched.get("refreshedAt"),
             "error": sched.get("error"),
             "warning": sched.get("warning"),
+            "savedAt": sched.get("savedAt"),  # set when this is the calendar's saved copy
+            "prepWaiting": prep_waiting(t),
             "days": [{"date": d, "events": evs} for d, evs in sorted(days.items())],
             "manual": calendar_ics.load_manual(ws),
         }
+
+    def prep_waiting(day: dt.date) -> str:
+        """Why this morning's prep hasn't started yet ("offline", "retry"), or ""."""
+        ap = scheduler.load_state(ws).get("autoPrep") or {}
+        return ap.get("waiting", "") if ap.get("date") == day.isoformat() else ""
 
     def _roster_or_empty() -> dict:
         try:
@@ -216,6 +223,7 @@ def create_app(ws: Path) -> FastAPI:
     async def app_events(request: Request):
         q = runs.listen()
         watched = {name: ws / name for name in ("roster.json", "schedule.json", "open-questions.md", "books.json")}
+        watched["prep"] = ws / ".tutor" / "state.json"
 
         def mtimes():
             return {k: (p.stat().st_mtime if p.exists() else 0) for k, p in watched.items()}

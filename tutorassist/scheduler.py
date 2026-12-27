@@ -10,12 +10,18 @@ from zoneinfo import ZoneInfo
 
 from . import calendar_ics, roster
 from .config import WorkspaceConfig, write_json_atomic
-from .runs import RunManager, clear_scratch
+from .engine import claude_reachable, is_connection_error
+from .runs import STOPPED_WITH_APP, RunManager, clear_scratch
 
 log = logging.getLogger("tutorassist.scheduler")
 CALENDAR_EVERY = dt.timedelta(minutes=15)
 # If the computer was asleep at prep time, still run when it wakes — up to this late.
 CATCH_UP = dt.timedelta(hours=10)
+# A run that lost its connection is tried again after these waits, at most MAX_TRIES runs a
+# day. (With no connection at all nothing starts, so waiting for internet costs no tries.)
+RETRY_AFTER = [dt.timedelta(minutes=m) for m in (2, 10, 30, 60)]
+MAX_TRIES = 5
+LATE = dt.timedelta(minutes=10)  # starting this long after the set time counts as late
 
 
 def _state_path(ws: Path) -> Path:
@@ -48,22 +54,116 @@ def prep_prompt(day: dt.date, today: dt.date, only: list[str] | None = None) -> 
     return p
 
 
+def _scheduled_at(cfg: WorkspaceConfig, now: dt.datetime) -> dt.datetime | None:
+    try:
+        hh, mm = (int(x) for x in cfg.autoPrep.time.split(":"))
+        return now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+    except ValueError:
+        return None
+
+
 def due_auto_prep(cfg: WorkspaceConfig, state: dict, now: dt.datetime) -> bool:
+    """Is today's prep still to do? ``lastAutoPrep`` is only set once the day is settled, so
+    a morning without internet stays due until it works (or the catch-up window ends)."""
     ap = cfg.autoPrep
     if not ap.enabled or now.weekday() not in ap.days:
         return False
     if state.get("lastAutoPrep") == now.date().isoformat():
         return False
-    try:
-        hh, mm = (int(x) for x in ap.time.split(":"))
-    except ValueError:
-        return False
-    at = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
-    return at <= now <= at + CATCH_UP
+    at = _scheduled_at(cfg, now)
+    return at is not None and at <= now <= at + CATCH_UP
+
+
+def prepped(ws: Path, student: str, day: dt.date) -> bool:
+    """Does this student's session already have its worksheet and eval?"""
+    d, folder = day.isoformat(), ws / "material" / day.isoformat()
+    return all((folder / f"{student}_{d}_{t}.pdf").exists() for t in ("Guided", "Eval"))
+
+
+async def auto_prep_tick(ws: Path, runs: RunManager, cfg: WorkspaceConfig, now: dt.datetime,
+                         reachable=claude_reachable, refresh=calendar_ics.refresh) -> str:
+    """One look at the daily prep. Returns what happened (for the log and the tests):
+    ``not-due``, ``busy``, ``offline``, ``backoff``, ``calendar``, ``none``, ``started``,
+    ``done`` or ``gave-up``.
+
+    ``state["autoPrep"]`` tracks today's attempts: ``{"date", "tries", "runId", "nextTry",
+    "waiting"}``. The day is settled (``lastAutoPrep``) when a run ends in anything other than
+    a connection problem, when there is nothing to prep, or after MAX_TRIES runs.
+    """
+    state = load_state(ws)
+    today = now.date()
+
+    def settle(result: str) -> str:
+        state["lastAutoPrep"] = today.isoformat()
+        state.pop("autoPrep", None)
+        save_state(ws, state)
+        return result
+
+    def hold(**changes) -> None:
+        new = {**ap, **changes}
+        if new != state.get("autoPrep"):
+            state["autoPrep"] = new
+            save_state(ws, state)
+
+    if not due_auto_prep(cfg, state, now):
+        if state.pop("autoPrep", None) is not None:  # the window ended while still waiting
+            save_state(ws, state)
+        return "not-due"
+    if runs.busy():
+        return "busy"
+    ap = state.get("autoPrep") or {}
+    if ap.get("date") != today.isoformat():
+        ap = {"date": today.isoformat(), "tries": 0}
+
+    if ap.get("runId"):  # how did the last attempt end?
+        run = runs.runs.get(ap["runId"])
+        if run is None or run.status != "error" or not (
+                is_connection_error(run.summary) or run.summary == STOPPED_WITH_APP):
+            return settle("done")
+        if ap["tries"] >= MAX_TRIES:
+            return settle("gave-up")
+        wait = RETRY_AFTER[min(ap["tries"], len(RETRY_AFTER)) - 1]
+        hold(runId="", nextTry=(now + wait).isoformat(timespec="seconds"), waiting="retry")
+        ap = state["autoPrep"]
+    if ap.get("nextTry") and now < dt.datetime.fromisoformat(ap["nextTry"]):
+        return "backoff"
+
+    tz = now.tzinfo
+    if not await asyncio.to_thread(reachable):
+        # Only say it's waiting when the saved schedule has someone to prep.
+        saved = calendar_ics.sessions_on(calendar_ics.load_schedule(ws), today, tz)
+        hold(waiting="offline" if saved or not cfg.autoPrep.onlyWhenSessions else "")
+        return "offline"
+
+    sched = await asyncio.to_thread(refresh, ws, cfg, roster_names(ws))
+    todays = calendar_ics.sessions_on(sched, today, tz)
+    if sched.get("error") and not todays:
+        # The calendar can't say whether there are sessions, so don't write the day off.
+        hold(waiting="", nextTry=(now + RETRY_AFTER[0]).isoformat(timespec="seconds"))
+        return "calendar"
+    if not todays and cfg.autoPrep.onlyWhenSessions:
+        return settle("none")
+
+    # A late or repeated start only makes what's still missing: the tutor may have prepped
+    # someone by hand meanwhile, or the last attempt may have finished some students.
+    only = None
+    at = _scheduled_at(cfg, now)
+    if todays and (ap["tries"] or (at and now - at > LATE)):
+        names = list(dict.fromkeys(e["student"] for e in todays if e.get("student")))
+        only = [n for n in names if not prepped(ws, n, today)]
+        if names and not only:
+            return settle("done")
+        if len(only) == len(names):
+            only = None
+    names = ", ".join(only or dict.fromkeys(e.get("student") or e["summary"] for e in todays)) or "no sessions found"
+    run = runs.start(kind="prep", prompt=prep_prompt(today, today, only), title=f"Daily prep: {names}", source="schedule")
+    hold(runId=run.id, tries=ap["tries"] + 1, waiting="", nextTry="")
+    return "started"
 
 
 async def loop(ws: Path, runs: RunManager, stop: asyncio.Event) -> None:
     last_cal: dt.datetime | None = None
+    last_result = ""
     while not stop.is_set():
         try:
             cfg = WorkspaceConfig.load(ws)
@@ -81,19 +181,10 @@ async def loop(ws: Path, runs: RunManager, stop: asyncio.Event) -> None:
                     await asyncio.to_thread(calendar_ics.refresh, ws, cfg, roster_names(ws))
                 last_cal = now
 
-            if due_auto_prep(cfg, state, now) and not runs.busy():
-                sched = await asyncio.to_thread(calendar_ics.refresh, ws, cfg, roster_names(ws))
-                last_cal = now
-                todays = calendar_ics.sessions_on(sched, now.date(), tz)
-                state["lastAutoPrep"] = now.date().isoformat()
-                save_state(ws, state)
-                if todays or not cfg.autoPrep.onlyWhenSessions:
-                    names = ", ".join(e.get("student") or e["summary"] for e in todays) or "no sessions found"
-                    runs.start(kind="prep", prompt="prep today", title=f"Daily prep: {names}",
-                               source="schedule")
-                    log.info("auto-prep started for %s", now.date())
-                else:
-                    log.info("auto-prep skipped: no sessions today")
+            result = await auto_prep_tick(ws, runs, cfg, now)
+            if result != last_result and result not in ("not-due", "busy"):
+                log.info("auto-prep for %s: %s", now.date(), result)
+            last_result = result
         except Exception:  # noqa: BLE001 — a bad config must never kill the loop
             log.exception("scheduler tick failed")
         try:

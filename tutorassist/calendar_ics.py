@@ -9,12 +9,21 @@ and writes ``schedule.json`` for the agent.
 The agent never talks to the calendar itself: this module is the only reader,
 which keeps runs deterministic and means no Google Cloud project or OAuth
 client is needed.
+
+Every feed that downloads and parses is also saved whole in ``.tutor/calendar.ics``.
+When the calendar can't be reached (no internet, or a server problem), the schedule is
+worked out from that saved copy, so recurring sessions keep showing up on any later day
+and nothing the tutor had is lost. ``schedule.json`` then says so: ``savedAt`` (when the
+copy was made) and a ``warning`` for the desk.
 """
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
+import os
 import re
+import urllib.error
 import urllib.request
 import uuid
 from pathlib import Path
@@ -30,12 +39,21 @@ class CalendarError(RuntimeError):
     pass
 
 
+class CalendarOffline(CalendarError):
+    """The calendar's server couldn't be reached at all: most likely no internet."""
+
+
 def schedule_path(ws: Path) -> Path:
     return ws / "schedule.json"
 
 
 def manual_path(ws: Path) -> Path:
     return ws / ".tutor" / "manual_sessions.json"
+
+
+def saved_path(ws: Path) -> Path:
+    """The last calendar feed that worked, exactly as downloaded (private: it stays here)."""
+    return ws / ".tutor" / "calendar.ics"
 
 
 # --------------------------------------------------------------------------- fetch + parse
@@ -54,6 +72,10 @@ def fetch_ics(url: str, timeout: float = 20.0) -> bytes:
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 — user-supplied feed URL is the point
             data = resp.read()
+    except urllib.error.HTTPError as e:  # the server answered: a wrong or reset link, or its own trouble
+        raise CalendarError(f"Couldn't download the calendar: {e}") from e
+    except OSError as e:  # no DNS, no route, refused, timed out
+        raise CalendarOffline("Couldn't reach your calendar. Check your internet connection.") from e
     except Exception as e:  # noqa: BLE001
         raise CalendarError(f"Couldn't download the calendar: {e}") from e
     if b"BEGIN:VCALENDAR" not in data[:2048]:
@@ -101,6 +123,64 @@ def parse_events(ics: bytes, tz: ZoneInfo, start: dt.datetime, end: dt.datetime)
         item["id"] = f"{uid}@{item['start'].get('dateTime') or item['start'].get('date')}"
         out.append(item)
     return out
+
+
+# --------------------------------------------------------------------------- saved copy
+def _feed_id(url: str) -> str:
+    return hashlib.sha256(normalize_url(url).encode()).hexdigest()[:16]
+
+
+def save_feed(ws: Path, url: str, ics: bytes, now: dt.datetime) -> None:
+    """Keep a feed that parsed, with when it was saved and which link it came from (as a
+    hash: the link itself is a secret)."""
+    p = saved_path(ws)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_name(f".{p.name}.tmp-{os.getpid()}")
+    with open(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "wb") as fh:
+        fh.write(ics)
+    os.replace(tmp, p)
+    write_json_atomic(p.with_suffix(".json"), {"savedAt": now.isoformat(timespec="seconds"), "feed": _feed_id(url)})
+
+
+def load_feed(ws: Path, url: str) -> tuple[bytes, dt.datetime] | None:
+    """The saved copy of this link's feed and when it was saved, if there is one."""
+    p = saved_path(ws)
+    try:
+        meta = json.loads(p.with_suffix(".json").read_text())
+        if meta.get("feed") != _feed_id(url):
+            return None  # the tutor connected a different calendar since
+        return p.read_bytes(), dt.datetime.fromisoformat(meta["savedAt"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def _events_from_saved(ws: Path, url: str, tz: ZoneInfo, start: dt.datetime, end: dt.datetime,
+                       previous: dict) -> tuple[list[dict], dt.datetime] | None:
+    """Calendar events for a window without the network: from the saved feed, or from the
+    last schedule.json when no feed was ever saved (the first run after an update)."""
+    saved = load_feed(ws, url)
+    if saved:
+        try:
+            return parse_events(saved[0], tz, start, end), saved[1]
+        except CalendarError:
+            pass
+    if saved_path(ws).with_suffix(".json").exists() or previous.get("source") != "ics" or previous.get("error"):
+        return None
+    try:
+        when = dt.datetime.fromisoformat(previous.get("savedAt") or previous["refreshedAt"])
+        kept = [{k: v for k, v in e.items() if k not in ("student", "minutes", "subjects", "subjectsBy")}
+                for e in previous.get("events", [])
+                if e.get("source") == "calendar" and start <= event_start(e, tz) < end]
+    except (KeyError, ValueError, TypeError):
+        return None
+    return kept, when
+
+
+def _when(t: dt.datetime, now: dt.datetime) -> str:
+    """'at 6:15 PM' today, otherwise 'Sat, Dec 26, at 6:15 PM'."""
+    t = t.astimezone(now.tzinfo)
+    clock = f"{t.hour % 12 or 12}:{t:%M %p}"
+    return f"at {clock}" if t.date() == now.date() else f"{t:%a, %b} {t.day}, at {clock}"
 
 
 # --------------------------------------------------------------------------- matching
@@ -269,19 +349,27 @@ def refresh(ws: Path, cfg: WorkspaceConfig, roster_names: list, now: dt.datetime
     }
 
     cal_events: list[dict] = []
-    if cfg.calendar.icsUrl:
+    url = cfg.calendar.icsUrl
+    if url:
         try:
-            cal_events = parse_events(fetcher(cfg.calendar.icsUrl), tz, win_start, win_end)
-            flt = cfg.calendar.filter.strip().lower()
-            if flt:
-                cal_events = [e for e in cal_events if flt in e["summary"].lower()]
+            ics = fetcher(url)
+            cal_events = parse_events(ics, tz, win_start, win_end)
+            try:
+                save_feed(ws, url, ics, now)
+            except OSError:
+                pass  # a full or read-only disk: today's schedule still works
         except CalendarError as e:
-            prev_ok = previous.get("fetchedAt") == today.isoformat() and not previous.get("error")
-            if prev_ok:
-                cal_events = [e for e in previous.get("events", []) if e.get("source") == "calendar"]
-                doc["warning"] = f"Calendar refresh failed ({e}); using today's earlier copy."
-            else:
+            kept = _events_from_saved(ws, url, tz, win_start, win_end, previous)
+            if kept is None:
                 doc["error"] = str(e)
+            else:
+                cal_events, saved_at = kept
+                doc["savedAt"] = saved_at.isoformat(timespec="seconds")
+                why = "Can't reach your calendar right now." if isinstance(e, CalendarOffline) else f"{str(e).rstrip('.')}."
+                doc["warning"] = f"{why} Showing the copy saved {_when(saved_at, now)}."
+        flt = cfg.calendar.filter.strip().lower()
+        if flt:
+            cal_events = [e for e in cal_events if flt in e["summary"].lower()]
 
     events = cal_events + manual_events(ws, tz, today, last)
     for ev in events:

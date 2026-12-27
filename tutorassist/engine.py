@@ -14,13 +14,16 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import re
 import shlex
 import shutil
 import signal
+import socket
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import AsyncIterator
+from urllib.parse import urlsplit
 
 # Tools the agent may use without a person approving them. Nobody is there to
 # approve anything during a headless run, so everything the workflows need must be
@@ -59,6 +62,35 @@ def find_claude() -> str | None:
         if cand.exists():
             return str(cand)
     return None
+
+
+# --------------------------------------------------------------------------- connection
+# How a run ends when Claude couldn't be reached (no internet) or was briefly unavailable.
+# Trying again later can fix these; a usage limit, a sign-in problem or a bad file it can't.
+_CONNECTION_RE = re.compile(
+    r"\b(ENOTFOUND|EAI_AGAIN|ECONNREFUSED|ECONNRESET|ECONNABORTED|ETIMEDOUT|ENETUNREACH|ENETDOWN|EHOSTUNREACH|EPIPE)\b"
+    r"|can't reach the API|connection error|network error|fetch failed|socket hang up|request timed out"
+    r"|API Error: (500|502|503|504|529)\b|\boverloaded\b", re.IGNORECASE)
+
+
+def is_connection_error(text: str) -> bool:
+    return bool(_CONNECTION_RE.search(text or ""))
+
+
+def claude_reachable(timeout: float = 3.0) -> bool:
+    """Can this computer open a connection to Claude's server right now? Only connects;
+    nothing is sent. Behind a proxy, or with Claude served by a cloud provider, the check
+    would mislead, so then it says yes and a run finds out for itself."""
+    if any(os.environ.get(k) for k in ("HTTPS_PROXY", "https_proxy", "ALL_PROXY", "all_proxy",
+                                       "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY")):
+        return True
+    url = urlsplit(os.environ.get("ANTHROPIC_BASE_URL") or "https://api.anthropic.com")
+    try:
+        with socket.create_connection((url.hostname or "api.anthropic.com",
+                                       url.port or (80 if url.scheme == "http" else 443)), timeout=timeout):
+            return True
+    except (OSError, ValueError):
+        return False
 
 
 @dataclass

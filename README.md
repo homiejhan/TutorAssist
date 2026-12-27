@@ -20,7 +20,14 @@ stays in a folder on your computer as plain files and PDFs.
   small see-through window over the sheet, and the sheet reloads when it changes.
 - **Fix a typo yourself:** open a document, switch to **Edit text**, and rebuild the PDF
   in a couple of seconds, without using any Claude usage.
+- **Survives a lost connection.** Your calendar is saved on your computer every time it
+  loads, so the schedule stays up offline. Prep that was due while you were offline starts
+  by itself once you're back, and only makes what's still missing.
+- **599 ready-made lessons**, one for every topic of every course: key ideas, worked
+  examples, common mistakes and practice with an answer key. Worksheets are modeled on
+  them, and you can open or print any of them from a student's map.
 - **Graphs, figures and 3-D pictures:** coordinate graphs, to-scale geometry figures,
+  physics diagrams (forces, inclines, pulleys, springs, projectiles), geometry solids and nets,
   the shaded region R for area problems, solids of revolution with a representative
   disk, washer or shell, solids with square or semicircle cross sections, and 3-D surfaces
   and shapes.
@@ -136,6 +143,8 @@ to ones from your own books.
 | Start a new student where they are | **Students** → their map: tick what they already know (or **Covered up to here** on the last topic they know). Prep teaches the first unticked topic |
 | Teach one student several subjects | **Students** → **Subjects**: add each one (say AP Calculus AB and AP Physics 1). Pick **Together**, or **On set days** and tick each subject's weekdays. Each subject gets its own map and its own Cover next session; a calendar title that names a subject ("Riley – Physics") picks it for that session |
 | See everything a course covers | **Maps**: one map per subject (Pre-Algebra, Algebra I, Geometry, Algebra II, Precalculus, Calculus AB, Calculus BC, SAT Math, AP Physics 1), in teaching order, with the textbook sections for each topic |
+| Read or print a topic's lesson | **Lesson** beside the topic, on the student's map or on **Maps**. It opens as a PDF (the first time takes a few seconds) |
+| Work without internet | Your schedule, students, maps, lessons, documents and **Edit text** all work offline. Prep and chat need Claude, so they need internet |
 | Follow a class's own order | **Maps → From a syllabus**: attach the syllabus. The agent builds a map in the class's order from the subject map's topics, and puts anything the class skips in a last unit |
 | Answer the agent's questions | **Questions** (the tab appears when the agent has one) |
 
@@ -164,6 +173,7 @@ Everything is in `~/TutorAssist`:
 | `roster.json` | Your students (edited from the **Students** page) |
 | `books.json` | Book keys and the default book per subject (the **Library** page) |
 | `maps/` | Subject maps: `default/` and `books/` ship with the app (replaced on update); `custom/` holds your own, e.g. from a syllabus |
+| `database/` | The lesson database, one text file per topic (ships with the app; replaced on update) |
 | `uploads/textbooks/` | Your textbook PDFs |
 | `material/YYYY-MM-DD/` | That day's PDFs: at most five per student (guided worksheet, eval, eval answers, homework, homework answers) |
 | `CLAUDE.md` | The agent's rules, in plain English. You can edit them |
@@ -182,7 +192,8 @@ has to render or look at pages, which keeps each prep's usage down.
 
 - **What leaves your computer:** what Claude Code sends to Anthropic while it works (your
   request, the student's roster entry, and the textbook passages it looks up), and the
-  request for your calendar feed when the app refreshes your schedule. The app has no
+  request for your calendar feed when the app refreshes your schedule. The last feed that
+  loaded is kept in `~/TutorAssist/.tutor/` and goes nowhere else. The app has no
   analytics and no server of its own.
 - **Your Claude sign-in** belongs to Claude Code. The app never reads or stores it. If
   `ANTHROPIC_API_KEY` is set, Claude Code uses that key instead.

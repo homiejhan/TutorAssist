@@ -542,7 +542,10 @@ If the tutor states a session directly in the prompt ("session with Jordan 3–4
 that statement **is** Step 1 for that student — use the name and times as given and skip
 `schedule.json` for that student. If `schedule.json` is missing, carries an `error`, or
 its `fetchedAt` is not today, say so in **Needs your input** and ask for the day's
-sessions rather than guessing or substituting another source.
+sessions rather than guessing or substituting another source. A `savedAt` is not an error: the
+calendar couldn't be reached, so the app worked the sessions out from its last saved copy.
+Prep from them as usual; if that copy wasn't saved today, add one line to **Needs your
+input** with the date it was saved, since a session may have moved since.
 
 **Step 2 — Match each student to their `roster.json` entry**
 - Match on exact student name (case-insensitive, whitespace-trimmed) against the `students` array in `roster.json`.

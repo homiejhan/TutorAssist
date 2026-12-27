@@ -101,11 +101,75 @@ def test_calendar_filter_and_failure(ws):
     assert [e["summary"] for e in doc["events"]] == ["Tutoring - Ana Lee"]
 
     def boom(url):
-        raise calendar_ics.CalendarError("offline")
+        raise calendar_ics.CalendarError("bad link")
     doc = calendar_ics.refresh(ws, cfg, ["Ana"], now=now, fetcher=boom)
-    assert "warning" in doc and doc["events"]  # same-day copy kept
-    doc = calendar_ics.refresh(ws, cfg, ["Ana"], now=now + dt.timedelta(days=1), fetcher=boom)
-    assert doc["error"] == "offline"
+    assert doc["warning"].startswith("bad link.") and doc["events"]  # the saved copy stands in
+    # never downloaded: nothing to fall back on, so it's an error
+    cfg.calendar.icsUrl = "https://x/another.ics"
+    doc = calendar_ics.refresh(ws, cfg, ["Ana"], now=now, fetcher=boom)
+    assert doc["error"] == "bad link" and not doc["events"] and "savedAt" not in doc
+
+
+def offline(url):
+    raise calendar_ics.CalendarOffline("Couldn't reach your calendar.")
+
+
+def test_calendar_keeps_its_last_saved_copy_offline(ws):
+    cfg = WorkspaceConfig.from_dict({"timezone": "America/Chicago", "calendar": {"icsUrl": "https://x/y.ics"}})
+    names, now = ["Test Student 2", "Ana Lee"], dt.datetime(2026, 10, 16, 18, 15, tzinfo=TZ)
+    online = calendar_ics.refresh(ws, cfg, names, now=now, fetcher=lambda url: ICS)
+    assert "savedAt" not in online and "warning" not in online
+    assert (ws / ".tutor" / "calendar.ics").read_bytes() == ICS
+    assert "x/y.ics" not in (ws / ".tutor" / "calendar.json").read_text()  # the link is a secret
+    # offline later that day, then for days: every refresh works from the same saved copy
+    doc = calendar_ics.refresh(ws, cfg, names, now=now + dt.timedelta(hours=1), fetcher=offline)
+    assert doc["events"] == online["events"] and "saved at 6:15 PM" in doc["warning"]
+    for day in (1, 2, 3, 7, 40):  # 40 days on is past anything schedule.json ever held
+        later = now + dt.timedelta(days=day)
+        doc = calendar_ics.refresh(ws, cfg, names, now=later, fetcher=offline)
+        assert "error" not in doc and doc["fetchedAt"] == later.date().isoformat()
+        assert doc["savedAt"] == "2026-10-16T18:15:00-05:00" and "Fri, Oct 16, at 6:15 PM" in doc["warning"]
+        assert [e["student"] for e in doc["events"]].count("Test Student 2") >= 1, day  # the weekly session
+    # back online: the notice goes away and the copy is replaced
+    doc = calendar_ics.refresh(ws, cfg, names, now=later, fetcher=lambda url: ICS.replace(b"FREQ=WEEKLY", b"FREQ=DAILY"))
+    assert "warning" not in doc and "savedAt" not in doc and b"DAILY" in (ws / ".tutor" / "calendar.ics").read_bytes()
+
+
+def test_calendar_offline_right_after_the_update(ws):
+    """schedule.json from a version that never saved the feed still helps, even on a later day."""
+    cfg = WorkspaceConfig.from_dict({"timezone": "America/Chicago", "calendar": {"icsUrl": "https://x/y.ics"}})
+    now = dt.datetime(2026, 10, 16, 8, 0, tzinfo=TZ)
+    calendar_ics.refresh(ws, cfg, ["Test Student 2"], now=now, fetcher=lambda url: ICS)
+    for name in ("calendar.ics", "calendar.json"):
+        (ws / ".tutor" / name).unlink()
+    for day in (1, 2):
+        doc = calendar_ics.refresh(ws, cfg, ["Test Student 2"], now=now + dt.timedelta(days=day), fetcher=offline)
+        assert [(e["student"], e["start"]["dateTime"][:10]) for e in doc["events"]] == [("Test Student 2", "2026-10-23")]
+        assert doc["savedAt"].startswith("2026-10-16T08:00")
+
+
+def test_a_broken_feed_does_not_replace_the_saved_copy(ws):
+    cfg = WorkspaceConfig.from_dict({"timezone": "America/Chicago", "calendar": {"icsUrl": "https://x/y.ics"}})
+    now = dt.datetime(2026, 10, 16, 8, 0, tzinfo=TZ)
+    calendar_ics.refresh(ws, cfg, ["Test Student 2"], now=now, fetcher=lambda url: ICS)
+    doc = calendar_ics.refresh(ws, cfg, ["Test Student 2"], now=now,
+                               fetcher=lambda url: b"BEGIN:VCALENDAR\nBEGIN:VEVENT\nEND:VCALENDAR")
+    assert doc["events"] and "savedAt" in doc
+    assert (ws / ".tutor" / "calendar.ics").read_bytes() == ICS
+
+
+def test_fetch_tells_offline_from_a_bad_link(monkeypatch):
+    import urllib.error
+    def fail(e):
+        def opener(*a, **k):
+            raise e
+        monkeypatch.setattr(calendar_ics.urllib.request, "urlopen", opener)
+        with pytest.raises(calendar_ics.CalendarError) as got:
+            calendar_ics.fetch_ics("https://x/y.ics")
+        return isinstance(got.value, calendar_ics.CalendarOffline)
+    assert fail(urllib.error.URLError(OSError(8, "nodename nor servname provided")))
+    assert fail(TimeoutError("timed out"))
+    assert not fail(urllib.error.HTTPError("https://x/y.ics", 404, "Not Found", {}, None))
 
 
 def test_manual_sessions(ws):
@@ -327,3 +391,123 @@ def test_migration_leaves_a_custom_workspace_alone(fake_home):
     migrate.run(stop_service=True)
     assert AppState.load().workspace == str(custom)
     assert (home / "TutoringAgent").exists() and not (home / "TutorAssist").exists()
+
+
+# ------------------------------------------------------------------ the daily prep, offline and back
+class FakeRuns:
+    """Just what the scheduler uses of RunManager."""
+    def __init__(self):
+        self.runs, self.prompts = {}, []
+
+    def busy(self):
+        return any(r.status in ("queued", "running") for r in self.runs.values())
+
+    def start(self, *, kind, prompt, title, source):
+        from tutorassist.runs import Run
+        r = Run(id=f"r{len(self.runs)}", conversationId="c", kind=kind, prompt=prompt, title=title, status="running")
+        self.runs[r.id] = r
+        self.prompts.append(prompt)
+        return r
+
+    def end(self, status, summary=""):
+        r = list(self.runs.values())[-1]
+        r.status, r.summary = status, summary
+
+
+NO_NET = "API Error: Can't reach the API server — check your internet or DNS (ENOTFOUND)"
+
+
+@pytest.fixture()
+def morning(ws):
+    """A Friday with two sessions; tick(minute, online) looks at the daily prep once."""
+    import asyncio
+    from tutorassist import scheduler
+    cfg = WorkspaceConfig.from_dict({"timezone": "America/Chicago", "autoPrep": {"enabled": True, "time": "06:30"},
+                                     "calendar": {"icsUrl": "https://x/y.ics"}})
+    runs, start = FakeRuns(), dt.datetime(2026, 10, 16, 6, 30, tzinfo=TZ)
+    names = ["Test Student 2", "Ana Lee"]
+    calendar_ics.refresh(ws, cfg, names, now=start - dt.timedelta(hours=9), fetcher=lambda url: ICS)
+
+    def tick(minute, online=True, fetcher=lambda url: ICS):
+        now = start + dt.timedelta(minutes=minute)
+        return asyncio.run(scheduler.auto_prep_tick(
+            ws, runs, cfg, now, reachable=lambda: online,
+            refresh=lambda w, c, _n: calendar_ics.refresh(w, c, names, now=now, fetcher=fetcher if online else offline)))
+    return tick, runs, lambda: scheduler.load_state(ws)
+
+
+def make_prepped(ws, name):
+    d = ws / "material" / "2026-10-16"
+    d.mkdir(parents=True, exist_ok=True)
+    for t in ("Guided", "Eval"):
+        (d / f"{name}_2026-10-16_{t}.pdf").write_bytes(b"%PDF")
+
+
+def test_daily_prep_waits_for_the_internet(ws, morning):
+    tick, runs, state = morning
+    assert [tick(m, online=False) for m in (0, 1, 30, 90)] == ["offline"] * 4
+    assert not runs.prompts and "lastAutoPrep" not in state()  # the day isn't written off
+    assert state()["autoPrep"]["waiting"] == "offline"
+    assert tick(95) == "started" and runs.prompts == ["prep today"]
+    assert not state()["autoPrep"]["waiting"] and "lastAutoPrep" not in state()
+    assert tick(96) == "busy"
+    runs.end("done", "All set.")
+    assert tick(97) == "done" and state()["lastAutoPrep"] == "2026-10-16" and "autoPrep" not in state()
+    assert tick(98) == "not-due" and len(runs.prompts) == 1
+
+
+def test_daily_prep_retries_a_lost_connection_for_whoever_is_left(ws, morning):
+    tick, runs, state = morning
+    assert tick(0) == "started"
+    make_prepped(ws, "Ana Lee")  # one student got done before the connection dropped
+    runs.end("error", NO_NET)
+    assert tick(1) == "backoff" and state()["autoPrep"]["waiting"] == "retry"
+    assert tick(2) == "backoff"
+    assert tick(4) == "started" and runs.prompts[-1] == "prep today — only for: Test Student 2"
+    make_prepped(ws, "Test Student 2")  # the tutor pressed Prep meanwhile
+    runs.end("error", NO_NET)
+    assert tick(5) == "backoff" and tick(16) == "done"
+    assert len(runs.prompts) == 2
+
+
+def test_daily_prep_gives_up_on_what_waiting_cannot_fix(ws, morning):
+    tick, runs, state = morning
+    assert tick(0) == "started"
+    runs.end("error", "Failed to authenticate: OAuth session expired and could not be refreshed")
+    assert tick(1) == "done" and tick(60) == "not-due" and len(runs.prompts) == 1
+
+
+def test_daily_prep_tries_a_limited_number_of_times(ws, morning):
+    from tutorassist.scheduler import MAX_TRIES
+    tick, runs, state = morning
+    results = []
+    for m in range(0, 590, 5):
+        results.append(tick(m))
+        if results[-1] == "started":
+            runs.end("error", NO_NET)
+    assert results.count("started") == MAX_TRIES and results[-1] == "not-due" and "gave-up" in results
+
+
+def test_daily_prep_with_an_unreadable_calendar_or_no_sessions(ws, morning):
+    tick, runs, state = morning
+    for name in ("calendar.ics", "calendar.json"):
+        (ws / ".tutor" / name).unlink()
+    (ws / "schedule.json").unlink()
+
+    def broken(url):
+        raise calendar_ics.CalendarError("server trouble")
+    assert tick(0, fetcher=broken) == "calendar" and "lastAutoPrep" not in state()  # don't know yet
+    empty = ICS[:ICS.index(b"BEGIN:VEVENT")] + b"END:VCALENDAR\n"
+    assert tick(1, fetcher=lambda url: empty) == "backoff"
+    assert tick(3, fetcher=lambda url: empty) == "none" and state()["lastAutoPrep"] == "2026-10-16"
+
+
+def test_which_failures_are_connection_problems():
+    from tutorassist.engine import is_connection_error
+    for text in (NO_NET, "API Error: 529 Overloaded. This is a server-side issue", "API Error: Connection error.",
+                 "TypeError: fetch failed", "read ECONNRESET"):
+        assert is_connection_error(text), text
+    for text in ("", "Failed to authenticate: OAuth session expired and could not be refreshed",
+                 "You've hit your usage limit", "I couldn't find Sam in the roster.",
+                 "API Error: 400 invalid request", "Made 503 problems"):
+        assert not is_connection_error(text), text
