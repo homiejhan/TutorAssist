@@ -8,6 +8,7 @@ tutor's yes.
 from __future__ import annotations
 
 import base64
+import json
 import re
 import subprocess
 import tempfile
@@ -105,8 +106,6 @@ def _steps(actions: list[dict]) -> list[dict]:
 
 def read_request(ctx, data: dict, cat, actions: list[dict], model: Model) -> tuple[list[dict], list[dict]]:
     """(actions to do now, record changes to confirm first)."""
-    import json
-
     left = [a for a in actions if a["op"] == "claude"]
     name = ctx.student or next((a["student"] for a in actions if a.get("student")), None)
     if not name:
@@ -271,6 +270,7 @@ WRITE = """You write practice problems for a private tutor's worksheet. Reply wi
 
 - Put all math in LaTeX between single dollar signs: $x^2 - 5x + 6 = 0$. Use \\frac, \\sqrt, \\cdot, \\le, \\pi. No other formatting, no numbering, no pictures.
 - Each problem stands alone, has one clear answer, and uses numbers that work out nicely.
+- "problem" is only what the student reads: never put the answer, a hint or the solution in it.
 - "work" is the solution in two to four short steps. "answer" is only the final answer.
 - "check" restates the problem's math so a computer can test your answer:
   kind "solve": given is the equation, result the solutions separated by commas.
@@ -351,7 +351,7 @@ def prove(text: str, ans: str) -> bool | None:
     named = re.match(r"\s*[a-z]\s*\(\s*([a-z])\s*\)\s*=(.*)$", m, re.S)
     if named:
         body, var = named.group(2), named.group(1)
-        if "inverse" in low:
+        if "inverse" in low or re.search(r"\^\s*\{?\s*-\s*1\s*\}?\s*\(", low):  # "find f^{-1}(x)"
             dom = next((x for x in more if re.match(rf"\s*{var}\s*(?:\\[gl]eq?|[<>])", x)), "")
             return mathcheck.verify("inverse", body, a, var, re.sub(rf"^\s*{var}\s*", "", dom))
         if re.search(r"\bderivative\b|\bdifferentiate\b", low) and not more:
@@ -370,9 +370,22 @@ def prove(text: str, ans: str) -> bool | None:
     return None if ok and grading._form(text, grading.show(a), a, grading.show(a)) else ok
 
 
+_TOLD = re.compile(r"(?:(?<=[.?!$)\]:;])|^|\n)[\s*(\[]*(?:the )?(?:final answers?|answers?|solutions?|ans|key)\s*\**\s*(?::|=|\bis\b)", re.I)  # a label that starts a sentence
+
+
+def question(text: str, ans: str) -> str | None:
+    """The problem without an answer the model wrote into it; None when the answer still shows."""
+    m = _TOLD.search(text)
+    text = text[: m.start()].rstrip(" *([-–—\n") if m else text
+    a = grading._squash(ans)
+    shows = len(a) >= 5 and a in grading._squash(text) or len(a) >= 3 and any(grading._squash(m) == a for m in mathcheck.math_in(text))
+    return text if len(text) >= 8 and text.replace(r"\$", "").count("$") % 2 == 0 and not shows else None
+
+
 def check(d: dict, ws: Path, model: Model) -> Q | None:
     """One written problem as a question: ``src`` is "model" when exact math confirmed it, "model?" when only a second solve did."""
     text, key, ans = clean(d.get("problem", ""), ws), clean(d.get("work", ""), ws), clean(_dollars(d.get("answer", "")), ws)
+    text = question(text, ans) if text and ans else None
     if not text or not ans or re.search(r"\b(?:figure|graph|diagram|picture|table) (?:shown|below|above)\b", text, re.I):
         return None
     q = Q(text, f"{key} **Answer:** {ans}" if key else f"**Answer:** {ans}", src="model")
@@ -449,7 +462,7 @@ class Writer:
             {1: "Make them easier than the examples.", 3: "Make them harder than the examples: more steps, or two ideas at once."}.get(part.level, ""),
             f"What the tutor asked for: {part.style}" if part.style else "",
             "What the lesson teaches:\n" + re.sub(r"\n{2,}", "\n", papers.BLOCK.sub("", le.idea))[:1400] if le else "",
-            "Examples of the kind of problem (don't copy them):\n" + "\n".join(f"- {re.sub(chr(10), ' ', i.text)[:260]}  ANSWER: {grading.final(i.key)[0][:120]}" for i in its[:3]) if its else "",
+            "Examples of the kind of problem (don't copy them):\n" + "\n".join(json.dumps({"problem": re.sub(r"\s+", " ", i.text)[:260], "answer": grading.final(i.key)[0][:120]}, ensure_ascii=False) for i in its[:3]) if its else "",
             "Already on the page, so write different ones:\n" + "\n".join(f"- {re.sub(chr(10), ' ', h)[:120]}" for h in have[-6:]) if have else "",
         ] if x)
 

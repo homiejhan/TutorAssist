@@ -246,3 +246,32 @@ def test_a_model_that_is_too_slow_is_cut_off(ws, fake):  # noqa: F811
     m.deadline = time.monotonic() - 1
     with pytest.raises(model.ModelError, match="too long"):
         m.chat("s", "u")
+
+
+@pytest.mark.parametrize("told, ans, right", [  # what a real model did with "ANSWER:" in its examples
+    (r"$f(x) = 2x + 3$. Find $f^{-1}(x)$ and verify that $f(f^{-1}(x)) = x$. ANSWER: $f^{-1}(x) = \frac{x - 3}{2}$", r"$f^{-1}(x) = \frac{x - 3}{2}$", True),
+    (r"$f(x) = e^x$. Find $f^{-1}(x)$ and verify that $f(f^{-1}(x)) = x$. ANSWER: $f^{-1}(x) = \ln(x)$", r"$f^{-1}(x) = \ln(x)$", True),
+    (r"$f(x) = \frac{2x + 1}{x - 1}$. Find $f^{-1}(x)$. ANSWER: $f^{-1}(x) = \frac{x + 1}{2 - x}$", r"$f^{-1}(x) = \frac{x + 1}{x - 2}$", True),
+    (r"$f(x) = x^2 + 4x + 1$. Find $f^{-1}(x)$. ANSWER: $f^{-1}(x) = -2 + \sqrt{x - 3}$", r"$f^{-1}(x) = -2 + \sqrt{x - 3}$", False),
+    (r"Solve $3x + 5 = 20$. **Answer:** $x = 5$", "$x = 5$", True), (r"Solve $3x + 5 = 20$ (answer: $5$)", "$5$", True)])
+def test_the_answer_never_shows_in_the_question(ws, fake, told, ans, right):  # noqa: F811
+    f = fake(lambda s, u, b: {})
+    q = local.check({"problem": told, "work": "", "answer": ans, "check": {"kind": "none", "given": "", "result": ""}}, ws, model.connect("test:1b"))
+    assert not f.asked and bool(q) is right
+    if q:
+        assert "nswer" not in q.text and "ANSWER" not in q.text and q.src == "model" and ans in q.key
+
+
+def test_an_answer_told_in_passing_is_refused():
+    assert local.question(r"Solve $3x + 5 = 20$ to get $x = 5$ exactly", "$x = 5$") is None
+    assert local.question(r"Factor $x^2 + 5x + 6 = (x + 2)(x + 3)$.", "$(x + 2)(x + 3)$") is None
+    for keep in (r"Solve $3x + 5 = 20$.", r"Tickets cost \$12 each. What do 3 tickets cost?", "Write each answer in simplest form. $\\frac{1}{2} + \\frac{1}{3}$", "How many solutions does $x^2 = 4$ have?",
+                 "Write a quadratic equation with the given root: One solution is $4 - i$.", "Row-reduce and describe the solutions: $x + y = 4$, $x - y = 2$."):
+        assert local.question(keep, "$41$") == keep
+
+
+def test_the_examples_do_not_teach_it_to_tell(ws):  # noqa: F811
+    from tutorassist import maps
+    w = local.Writer(offline.Context(ws=ws, text="", now=NOW), maps.load(ws), lambda: None)
+    p = w._ask(local.Part(["A1.2.1"]), "A1.2.1", 4, [])
+    assert "ANSWER:" not in p and '"answer":' in p
