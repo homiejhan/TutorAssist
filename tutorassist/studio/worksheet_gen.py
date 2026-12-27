@@ -308,6 +308,8 @@ def parse_worksheet(text: str) -> dict:
                 in_block = GRAPH_CLOSE_RE
             elif FIGURE_OPEN_RE.match(raw):
                 in_block = FIGURE_CLOSE_RE
+            elif X3D_OPEN_RE.match(raw):
+                in_block = X3D_CLOSE_RE
             elif BOX_OPEN_RE.match(raw):
                 box_depth = 1
 
@@ -444,6 +446,25 @@ class WorksheetError(ValueError):
 GRAPH_OPEN_RE = re.compile(r"^\s*\[graph\]\s*$", re.IGNORECASE)
 GRAPH_CLOSE_RE = re.compile(r"^\s*\[/graph\]\s*$", re.IGNORECASE)
 TABLE_ROW_RE = re.compile(r"^\s*\|")
+
+# TutorAssist: [graph3d] / [3d] (3-D graphs and shapes) and [solid] (Calculus volumes),
+# and the `region` / `slice` items of a [graph], are drawn by figures3d.py next to this file.
+X3D_OPEN_RE = re.compile(r"^\s*\[\s*(graph\s*3d|3d|solid)\s*\]\s*$", re.IGNORECASE)
+X3D_CLOSE_RE = re.compile(r"^\s*\[/\s*(graph\s*3d|3d|solid)\s*\]\s*$", re.IGNORECASE)
+_X3D_REGION_RE = re.compile(r"^\s*(region|slice|strip)\b", re.IGNORECASE)
+_X3D_MOD = None
+
+
+def _x3d():
+    global _X3D_MOD
+    if _X3D_MOD is None:
+        try:
+            from . import figures3d as mod
+        except ImportError:  # run as a plain script next to figures3d.py
+            import figures3d as mod
+        mod.bind(sys.modules[__name__])
+        _X3D_MOD = mod
+    return _X3D_MOD
 
 # ---------------------------------------------------------------------
 # Expression compiler: "2x^2 - 3x + 1", "|x - 2|", "\frac{1}{2}x", "sin x"
@@ -1055,6 +1076,9 @@ def parse_graph(lines: list) -> dict:
                     g["title"] = val
                 continue
 
+            if _X3D_REGION_RE.match(line):
+                g["items"].append(_x3d().parse_graph_item(line, g["items"]))
+                continue
             body, opts = _split_opts(line)
             item = {"opts": opts, "src": line}
 
@@ -1379,7 +1403,7 @@ def render_graph(lines: list) -> str:
     for it in g["items"]:
         o, kind = it["opts"], it["kind"]
         is_piece = kind == "curve" and it["domain"] is not None
-        if kind in ("point", "open point", "points", "text"):
+        if kind in ("point", "open point", "points", "text", "slice"):
             color = o.get("color", "black")
         elif is_piece and prev_piece and "color" not in o:
             # consecutive "y = ... for ..." lines are pieces of ONE piecewise
@@ -1389,7 +1413,9 @@ def render_graph(lines: list) -> str:
             color = o.get("color") or next(cycle)
         prev_piece = color if is_piece else None
 
-        if kind == "curve":
+        if kind in ("region", "slice"):
+            _x3d().render_graph_item(it, color, fills, draws, nodes, (xmin, xmax, ymin, ymax))
+        elif kind == "curve":
             add_curve(it["f"], it["rel"], it["domain"], o, color)
 
         elif kind == "vline" or (kind == "line" and abs(it["coords"][0][1] - it["coords"][1][1]) < 1e-12):
@@ -2517,7 +2543,8 @@ def render_graph_row(graphs: list) -> str:
     """Consecutive [graph] / [figure] blocks sit side by side, wrapping to new
     rows as needed. Each picture is shrunk (never enlarged) to the current
     line width, so a large graph still fits inside a narrow column or cell."""
-    pics = [r"\wsfit{" + (render_figure(b) if kind == "figure" else render_graph(b)) + "}"
+    pics = [r"\wsfit{" + (render_figure(b) if kind == "figure" else render_graph(b) if kind == "graph"
+                          else _x3d().render_block(kind, b)) + "}"
             for kind, b in graphs]
     return (
         "\\begin{center}\\setlength{\\lineskip}{14pt}\n"
@@ -2805,9 +2832,13 @@ def render_body(lines: list, part_space: str = "0in", info: dict | None = None,
     n = len(lines)
     while i < n:
         ln = lines[i]
-        if GRAPH_OPEN_RE.match(ln) or FIGURE_OPEN_RE.match(ln):
-            kind = "graph" if GRAPH_OPEN_RE.match(ln) else "figure"
-            close_re = GRAPH_CLOSE_RE if kind == "graph" else FIGURE_CLOSE_RE
+        if GRAPH_OPEN_RE.match(ln) or FIGURE_OPEN_RE.match(ln) or X3D_OPEN_RE.match(ln):
+            if X3D_OPEN_RE.match(ln):
+                kind = "solid" if X3D_OPEN_RE.match(ln).group(1).lower() == "solid" else "graph3d"
+                close_re = X3D_CLOSE_RE
+            else:
+                kind = "graph" if GRAPH_OPEN_RE.match(ln) else "figure"
+                close_re = GRAPH_CLOSE_RE if kind == "graph" else FIGURE_CLOSE_RE
             flush_list()
             flush_para()
             j = i + 1
@@ -2818,6 +2849,8 @@ def render_body(lines: list, part_space: str = "0in", info: dict | None = None,
             graphs.append((kind, lines[i + 1 : j]))
             i = j + 1
             continue
+        if X3D_CLOSE_RE.match(ln):
+            raise WorksheetError(f"found {ln.strip()} without a matching opening tag above it")
         if GRAPH_CLOSE_RE.match(ln) or FIGURE_CLOSE_RE.match(ln):
             kind = "graph" if GRAPH_CLOSE_RE.match(ln) else "figure"
             raise WorksheetError(f"found [/{kind}] without a matching [{kind}] above it")
@@ -2998,6 +3031,7 @@ def build_problem_block(p: dict, spacing_in: str, part_space: str = "0in") -> st
 
 def _has_block(lines: list) -> bool:
     return any(GRAPH_OPEN_RE.match(ln) or FIGURE_OPEN_RE.match(ln) or TABLE_ROW_RE.match(ln)
+               or X3D_OPEN_RE.match(ln)
                for ln in lines)
 
 

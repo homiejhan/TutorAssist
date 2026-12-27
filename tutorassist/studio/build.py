@@ -75,7 +75,8 @@ class BuildResult:
         if self.warnings:
             lines.append("Check: " + " ".join(self.warnings))
         if self.previews:
-            lines.append("This source has [figure] blocks; page previews to check labels and spacing: "
+            lines.append("This source has [figure] or 3-D blocks; page previews to check labels, spacing "
+                         "and what the 3-D pictures show: "
                          + ", ".join(self.previews))
         return "\n".join(lines)
 
@@ -174,10 +175,21 @@ def build_source(ws: Path, src: Path, *, previews: bool = False) -> BuildResult:
         pages, layout, warnings = _inspect(pdf_bytes, data, variant)
         res.outputs.append(Output(type=out_type, pdf=_rel(ws, dest), pages=pages, layout=layout))
         res.warnings += [f"{out_type}: {w}" for w in warnings]
-        if previews and variant != "key" and re.search(r"^\s*\[figure\]", text, re.M | re.I):
-            res.previews = _previews(ws, pdf_bytes, dest.stem)
+        if previews and _wants_previews(data, variant):
+            res.previews += _previews(ws, pdf_bytes, dest.stem)
     res.ok = not res.error
     return res
+
+
+_PREVIEW_BLOCK_RE = re.compile(r"^\s*\[\s*(figure|graph\s*3d|3d|solid)\s*\]\s*$", re.I)
+
+
+def _wants_previews(data: dict, variant: str) -> bool:
+    """Pages get preview images when this output has a [figure], [graph3d] / [3d] or [solid]
+    block: those are the pictures worth looking at (a key-only output counts its key)."""
+    parts = data["answers"] if variant == "key" else data["problems"] + (
+        data["answers"] if variant == "full" else [])
+    return any(_PREVIEW_BLOCK_RE.match(ln) for p in parts for ln in p["lines"])
 
 
 def build_text(ws: Path, rel_source: str, text: str) -> BuildResult:

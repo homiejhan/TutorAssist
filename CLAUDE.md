@@ -23,6 +23,7 @@ tests or experiments at it.
 | `tutorassist/calendar_ics.py` | Fetches the ICS feed, expands recurring events, and writes `schedule.json` (with the `student` match and `minutes`). Manual sessions are kept in `.tutor/manual_sessions.json`. |
 | `documents.py` | The five-PDF rule. `material/DATE/` holds only `{Name}_{DATE}_{Guided,Eval,Eval_Answers,Homework,Homework_Answers}.pdf`. `tidy()` runs after every run, on workspace sync and on import: it moves anything else into `.work/` (sources to `.work/sources/DATE/`, everything else to `.work/other/DATE/`) and deletes only LaTeX by-products that sit next to their PDF. `student_sessions()` feeds the per-student document tiles. |
 | `tutorassist/studio/` | Worksheet Studio, built in. `worksheet_gen.py` is vendored from the skill (never edit it here; patch it in `scripts/vendor_skills.py`). `build.py` turns `.work/sources/DATE/{Student}_{Guided|Eval|Homework}.txt` into the session PDFs (an Eval/Homework source makes the student copy without its key plus `_Answers` with only the key), compiles in a temp folder, and writes a build report: page counts, which problem is on which page, blank pages, missing problems, and LaTeX errors traced to a source line. `hook.py` is a Claude Code PostToolUse hook that `engine.py` registers with `--settings` on every run, so a source builds the moment the agent saves it and the report goes straight back to the agent. `runs.py` builds anything left stale at the end of a run, and `PUT /api/sources` backs the viewer's **Edit text** tab. |
+| `tutorassist/studio/figures3d.py` | The app's own addition to Worksheet Studio (not vendored): `[graph3d]` / `[3d]` blocks (surfaces, curves, points, vectors, planes, see-through shapes), `[solid]` blocks (a region R revolved about a line or built from cross sections, with representative disks, washers, shells or slabs), and `region` / `slice` items in a 2-D `[graph]`. It projects and depth-sorts in Python and writes plain TikZ: each see-through solid is one transparency group, and hidden edges are dashed by testing points against the solid's own faces (`_Occluder`). `worksheet_gen.py` reaches it through hooks that `vendor_skills.py` patches in (`X3D_HOOK` and the patches after it). The agent-facing docs are `scripts/skill_extras/worksheet-studio-pdf/graphs_3d.md` and `example_3d_calculus.txt`. |
 | `roster.py` / `books.py` | Roster schema v4 (exactly 8 student fields; don't add any). `books.json`, the library listing, and the parser for the legacy spec's tables. |
 | `scheduler.py` | Refreshes the calendar every 15 minutes and runs the daily auto-prep, catching up if the computer was asleep. |
 | `doctor.py` | Health checks. Their fix hints point at `tutor setup`; the UI shows failures in a red banner. |
@@ -61,6 +62,11 @@ user's Claude plan, so test with the fake CLI unless the change needs the real o
   unbreakable minipage, so one taller than a page lost its tail (a guided worksheet's
   practice part vanished). It's now measured first and flows when too tall; keep that
   patch when re-vendoring.
+- 3-D pictures cost TeX time per path, so `figures3d.py` keeps them small: fills come
+  from a thinned grid (`max_cells`), and a see-through solid's faces are depth-banded and
+  merged into one path per color, all wound the same way so overlapping faces never cancel.
+  Hidden-line tests still use the full grid. A page of six solids builds in about 2.5 s per
+  pdflatex pass; watch that number if you add detail.
 - The agent must never compile or look at pages; the build report is its only view. If
   you add a check that needs the pages, put it in `studio/build.py:_inspect` so the report
   carries it.

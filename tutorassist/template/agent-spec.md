@@ -44,13 +44,16 @@ browser, and shows your final message as the run's summary.
   replies at once with a **build report**: the PDFs, page counts, which problem sits on
   which page, and any error with the line to fix. Fix errors by editing the `.txt` (every
   save rebuilds). Never run a compiler, render pages to images, or open the PDFs — the
-  build report is your view of the pages. Only a source with `[figure]` blocks gets page
-  previews in its report; look at those to check the figures. Skipping the page work is
+  build report is your view of the pages. Only a source with `[figure]`, `[graph3d]` or
+  `[solid]` blocks gets page previews in its report; look at those to check the
+  pictures. Skipping the page work is
   the whole saving: the **Verification Standard still applies in full**, so finish both
   passes for every answer before you save the source (a short sympy script in
   `.work/scratch/` is the quickest independent second pass).
 - **Skills** live in `.claude/skills/` in this folder: `worksheet-studio-pdf` (the text
-  format, with `guided_template.txt`; it has no script to run), `textbook-interpreter`,
+  format, with `guided_template.txt`, and `graphs_3d.md` for the shaded region R,
+  solids of revolution and cross sections, and 3-D graphs; it has no script to run),
+  `textbook-interpreter`,
   `subject-maps` (the maps and their `maplib.py` script), and `sat-math-module`. Run their scripts with `python3` (the app puts a Python with the needed
   libraries first on `PATH`) and write every output into this folder — never to
   `/home/claude`, `/mnt/...`, or any path outside the workspace, whatever a skill's examples

@@ -20,6 +20,10 @@ stays in a folder on your computer as plain files and PDFs.
   small see-through window over the sheet, and the sheet reloads when it changes.
 - **Fix a typo yourself:** open a document, switch to **Edit text**, and rebuild the PDF
   in a couple of seconds, without using any Claude usage.
+- **Graphs, figures and 3-D pictures:** coordinate graphs, to-scale geometry figures,
+  the shaded region R for area problems, solids of revolution with a representative
+  disk, washer or shell, solids with square or semicircle cross sections, and 3-D surfaces
+  and shapes.
 - **Your textbooks are the source of truth.** Topics, wording and worked examples follow
   the book's own sections, and every answer is checked twice before it's written down.
 

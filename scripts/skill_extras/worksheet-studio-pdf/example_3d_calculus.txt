@@ -1,0 +1,82 @@
+Areas, Volumes and Surfaces — Example
+AP Calculus AB · Regions, solids and 3-D graphs
+
+Problem 1. Let $R$ be the region bounded by $y = \sqrt{x}$, the $x$-axis and the line $x = 4$.
+[graph]
+x: -1 to 5
+y: -1 to 3
+size: small
+y = sqrt(x) [label: $y=\sqrt{x}$]
+x = 4 [dashed, gray]
+region under y = sqrt(x) for 0 <= x <= 4 [label: $R$]
+slice at x = 2.5 [label: $\Delta x$]
+[/graph]
+
+[solid]
+region under y = sqrt(x) for 0 <= x <= 4 [label: $R$]
+revolve about the x-axis
+slice at x = 2.5
+size: small
+[/solid]
+(a) Find the area of $R$.
+(b) Find the volume of the solid formed when $R$ is revolved about the $x$-axis.
+
+Problem 2. The region between $y = x$ and $y = x^2$ is revolved about the line $y = -1$. Find the volume.
+[solid]
+region between y = x and y = x^2 for 0 <= x <= 1 [label: $R$]
+revolve about y = -1
+slice at x = 0.5
+size: small
+[/solid]
+
+Problem 3. The region under $y = 2x - x^2$, $0 \le x \le 2$, is revolved about the $y$-axis. Use cylindrical shells to find the volume.
+[solid]
+region under y = 2x - x^2 for 0 <= x <= 2 [label: $R$]
+revolve about the y-axis
+slice at x = 1.3
+size: small
+[/solid]
+
+Problem 4. Find the volume of each solid whose base is the shaded region.
+[solid]
+region between y = 4 - x^2 and the x-axis for -2 <= x <= 2 [label: $R$]
+cross sections: squares perpendicular to the x-axis
+slice at x = 0.7
+size: small
+title: (a) squares
+[/solid]
+
+[solid]
+region under y = sqrt(x) for 0 <= x <= 4 [label: $R$]
+cross sections: semicircles
+slices: 4
+solid: off
+size: small
+title: (b) semicircles
+[/solid]
+
+Problem 5. The surface $z = x^2 + y^2$, and a cone of radius 1 and height 2 with the point $P(1, 1, 2)$.
+[graph3d]
+size: small
+z = x^2 + y^2 for r <= 2
+[/graph3d]
+
+[3d]
+size: small
+x: -2 to 2
+y: -2 to 2
+z: 0 to 3
+cone (0, 0, 0) to (0, 0, 2) radius 1
+point P (1, 1, 2) [red, guides]
+[/3d]
+(a) Describe the trace of the surface in the plane $z = 4$.
+(b) Find the volume of the cone.
+
+Answer Key
+1. (a) $\displaystyle\int_0^4 \sqrt{x}\,dx = \frac{16}{3}$
+(b) $\displaystyle\pi\int_0^4 x\,dx = 8\pi$
+2. $\displaystyle\pi\int_0^1 \left[(x+1)^2 - (x^2+1)^2\right]dx = \frac{7\pi}{15}$
+3. $\displaystyle 2\pi\int_0^2 x\,(2x - x^2)\,dx = \frac{8\pi}{3}$
+4. (a) $\displaystyle\int_{-2}^{2} (4 - x^2)^2\,dx = \frac{512}{15}$
+(b) $\displaystyle\int_0^4 \frac{\pi}{8}\left(\sqrt{x}\right)^2 dx = \pi$
+5. (a) the circle $x^2 + y^2 = 4$ (b) $\frac{1}{3}\pi(1)^2(2) = \frac{2\pi}{3}$

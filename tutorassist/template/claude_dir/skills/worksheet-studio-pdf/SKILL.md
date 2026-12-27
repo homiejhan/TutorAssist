@@ -70,8 +70,9 @@ plain text:
    geometry (a side labeled 5 should be 5 long in the construction) — build
    shapes from the same measurements the problem states, or use `measure`
    to have the figure print the computed value.
-5. Only when a source has `[figure]` blocks, the build report also lists preview images
-   of the pages. Read those to check that labels are legible and nothing collides.
+5. Only when a source has `[figure]`, `[graph3d]` or `[solid]` blocks, the build report
+   also lists preview images of the pages. Read those to check that labels are legible,
+   nothing collides, and a 3-D picture shows what the problem describes.
 
 ## Format spec (exhaustive — matches the parser exactly)
 
@@ -422,6 +423,34 @@ every side / interior angle with its computed value — for answer keys);
   question; `measure` / `lengths` / `angles` belong in the answer key.
 - Inside `[columns]` or `[grid]` cells, use `size: small`.
 
+## Areas, volumes and 3-D graphs (TutorAssist)
+
+The app also draws Calculus regions and solids and 3-D graphs. **Read `graphs_3d.md`
+in this folder before writing any of them**; it has every option.
+
+- **Region R** (area problems): inside a `[graph]`, `region under y = sqrt(x) for
+  0 <= x <= 4 [label: $R$]` or `region between y = x and y = x^2 for 0 <= x <= 1`
+  (or `x = ...` curves `for c <= y <= d`), then `slice at x = 2.5` for a
+  representative rectangle.
+- **Volumes**: a `[solid] ... [/solid]` block with one `region ...` line, then
+  `revolve about the x-axis` (or `the y-axis`, `y = -1`, `x = 3`) or
+  `cross sections: squares` (semicircles, equilateral triangles, isosceles right
+  triangles, `rectangles height s/2`, ...), and `slice at x = 2` for a
+  representative disk, washer, shell or slab (chosen the way a student would choose
+  the method), or `slices: 4`.
+- **3-D graphs**: a `[graph3d] ... [/graph3d]` (or `[3d]`) block with `z = x^2 + y^2`,
+  `surface (...) for ...`, `curve (cos t, sin t, t) for 0 <= t <= 2pi`, `point A (1, 2, 3)`,
+  `vector (1, 2, 2)`, `plane z = 1`, and see-through `box`, `sphere`, `cylinder`,
+  `cone`, `frustum` and `washer` shapes (hidden edges dashed).
+
+```
+[solid]
+region between y = x and y = x^2 for 0 <= x <= 1 [label: $R$]
+revolve about y = -1
+slice at x = 0.5
+[/solid]
+```
+
 ## Compact layouts (`[grid N]` and `[columns N]`)
 
 For short problems (solve an equation, evaluate, simplify) that would waste
@@ -530,3 +559,9 @@ required; a blank line ends the table):
   section with tick-marked isosceles and right triangles, and a compact
   answer key. Read it before writing a worksheet with figures or compact
   layouts.
+- `graphs_3d.md` — the full reference for `region` / `slice` items, `[solid]`
+  and `[graph3d]`. Read it before writing any of them.
+- `example_3d_calculus.txt` — area of a region R with a representative
+  rectangle, disks about the x-axis, washers about y = -1, shells about the
+  y-axis, square and semicircle cross sections, a surface and a cone, with a
+  verified answer key.
