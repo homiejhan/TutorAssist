@@ -235,6 +235,7 @@ async function loadState() {
     for (const m of Object.values(S.models || {})) if (m.run.engine === "offline") paintAgent(m);
   }
   S.wasLocal = local();
+  if (S.view === "students") refreshStudents();
   if (S.state.setupNeeded && !$("#overlay .setup")) openSetup();
 }
 
@@ -260,7 +261,6 @@ function connectEvents() {
     } else if (ev.t === "changed") {
       if (ev.what === "roster.json") {
         softRefresh();
-        if (S.view === "students" && !S.dirty) setTimeout(() => { if (!S.dirty) keepPlace(renderStudents); }, 300);
       } else if (["schedule.json", "prep", "online"].includes(ev.what)) softRefresh();
       else if (ev.what === "open-questions.md") loadQuestions();
       else if (ev.what === "books.json" && S.view === "library") loadLibrary();
@@ -1286,6 +1286,21 @@ function toDraft(st) {
 }
 
 /* ------------------------------------------------------------------ students */
+/* Everything the Students page shows apart from the ticks, which the map keeps up to date itself. */
+function studentsKey() {
+  return JSON.stringify([S.state.busy, S.student, students().map(({ covered, ...rest }) => rest)]);
+}
+
+/* The roster may have changed: rebuild the page only if something on it did. Ticking a topic
+   comes back here too, and must not redraw the page under the tutor's cursor. */
+function refreshStudents() {
+  if (S.dirty || S.draft?.__new) return;
+  if (studentsKey() !== S.studentsShown) return keepPlace(renderStudents);
+  const cur = students().find((s) => s.name === S.student);
+  if (!cur || S.smap?.student !== cur.name || S.smapSaving) return;
+  if ([...(cur.covered || [])].sort().join() !== [...S.smap.covered].sort().join()) loadStudentMap(cur.name);
+}
+
 function renderStudents() {
   const list = [...students()].sort((a, b) => (a.status === "paused") - (b.status === "paused") || a.name.localeCompare(b.name));
   if (!S.student || !list.some((s) => s.name === S.student)) {
@@ -1300,6 +1315,7 @@ function renderStudents() {
   const cur = list.find((s) => s.name === S.student);
   S.draft = cur ? toDraft(cur) : null;
   S.dirty = false;
+  S.studentsShown = studentsKey();
   paintEditor();
 }
 
@@ -1330,7 +1346,8 @@ function listEditor(obj, key, { queue = false, placeholder = "", label = key } =
         ta.value = txt;
         const fit = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
         ta.addEventListener("input", () => { items[i] = ta.value; markDirty(); fit(); });
-        requestAnimationFrame(fit);
+        ta.fit = fit;
+        requestAnimationFrame(() => { if (!ta.style.height) fit(); }); // paintEditor may have done it already
         return h("li", {},
           h("span", { class: "n" }, queue ? i + 1 : "•"),
           ta,
@@ -1393,6 +1410,8 @@ function paintEditor() {
       busy ? h("span", { class: "muted small" }, "You can save once the agent finishes.") : null,
       h("span", { class: "spacer" }),
       d.__new ? null : h("button", { class: "btn ghost danger", onclick: deleteStudent }, "Delete student"))));
+  // Full height now, not a frame later: what's below them must not slide.
+  for (const ta of ed.querySelectorAll("textarea")) ta.fit?.();
   if (!d.__new) {
     if (S.smap?.student === d.name) paintStudentMap();
     loadStudentMap(d.name);
@@ -1665,6 +1684,7 @@ async function loadStudentMap(name) {
     const r = await api("GET", `/api/students/${encodeURIComponent(name)}/maps`);
     if (S.student !== name || !$("#student-map")) return;
     if (S.smapSaving || S.smapEdits !== edits) return; // ticked something meanwhile: that save repaints it
+    if (S.smapDrawn === `${S.state.busy}` && JSON.stringify(r) === JSON.stringify(S.smap)) return; // already on screen
     S.smap = r;
     paintStudentMap();
   } catch (e) { fill(box, h("p", { class: "muted small" }, e.message)); }
@@ -1732,6 +1752,7 @@ function drawStudentMap() {
   const box = $("#student-map");
   if (!box || !r) return;
   const busy = S.state.busy;
+  S.smapDrawn = `${busy}`;
   const enc = encodeURIComponent(r.student);
   const covered = new Set(r.covered);
   const save = saveCovered;
