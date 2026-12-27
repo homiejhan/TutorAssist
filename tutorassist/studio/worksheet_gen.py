@@ -3008,6 +3008,8 @@ def _numberline_line(fig, body, opts) -> bool:
         if re.match(r"^(closed|open)\s+point\b", low):
             raise WorksheetError("closed point 3 / open point -2  (a number on the number line above)")
         return False
+    if any("," in (g or "") for m in (pm, rm, sm) if m for g in m.groups()):
+        return False  # coordinates, so an ordinary figure item
     if pm and not pm.group(1) and re.match(rf"^{_PNAME}$", pm.group(2)):
         return False  # 'point A' — an ordinary figure point
     if not fig.numberlines:

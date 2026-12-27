@@ -198,6 +198,11 @@ GENERATOR_PATCHES: list[tuple[str, str]] = [
      '                g["items"].append(_x3d().parse_graph_item(line, g["items"]))\n'
      '                continue\n'
      '            nm = _GNEW_RE.match(line)\n            if nm:\n'),
+    # parse_figure: `point A(2,3)` (no space) is a figure point, not one on a number line
+    ('    if pm and not pm.group(1) and re.match(rf"^{_PNAME}$", pm.group(2)):\n',
+     '    if any("," in (g or "") for m in (pm, rm, sm) if m for g in m.groups()):\n'
+     '        return False  # coordinates, so an ordinary figure item\n'
+     '    if pm and not pm.group(1) and re.match(rf"^{_PNAME}$", pm.group(2)):\n'),
     # render_graph: a slice takes its region's color instead of the next one in the cycle
     ('        if kind in ("point", "open point", "points", "text"):\n            color = o.get("color", "black")\n',
      '        if kind in ("point", "open point", "points", "text", "slice"):\n            color = o.get("color", "black")\n'),

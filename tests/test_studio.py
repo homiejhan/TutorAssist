@@ -216,6 +216,14 @@ def test_who_draws_a_3d_block(kind, block, mine):
     assert wg._x3d().claims(kind, block.split("\n")) is mine
 
 
+def test_figure_points_need_no_space_before_their_coordinates():
+    from tutorassist.studio import worksheet_gen as wg
+    spaced = wg.render_figure(["circle O (0, 0) radius 6", "point A (-5.196, 3)", "segment O A"])
+    assert wg.render_figure(["circle O(0,0) radius 6", "point A(-5.196,3)", "segment O A"]) == spaced
+    # and a number line still takes plain values, fractions and roots
+    wg.render_figure(["numberline from -5 to 5", "closed point 3", "open point -2", "point sqrt(2)", "ray from 3 right"])
+
+
 def test_lessons_keep_the_notation_they_were_checked_in():
     import re
     from tutorassist.studio import worksheet_gen as wg
