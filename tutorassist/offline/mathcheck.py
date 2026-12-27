@@ -358,14 +358,25 @@ def verify(kind: str, given: str, result: str, var: str = "x", lo: str = "", hi:
             from .grading import _set, elements
             got = _set(elements(result))
             return None if got is None else bool(sp.simplify(got) == want)
-        if kind == "inverse":  # both ways round, at points of the domain
+        if kind == "inverse":  # f then g gives back what went in
             f, g = chain(given)[0][-1], chain(result)[0][-1]
             g = g.subs(next(iter(g.free_symbols)), x) if len(g.free_symbols) == 1 else g
-            if not agree(f.subs(x, g), x):
-                return False
+            real = lambda e: e.replace(lambda p: p.is_Pow and p.exp.is_Rational and p.exp.q > 1 and p.exp.q % 2,  # noqa: E731
+                                       lambda p: (sp.sign(p.base) * sp.Abs(p.base) ** sp.Rational(1, p.exp.q)) ** p.exp.p)  # ∛-8 is -2 here
+            f, g = real(f), real(g)
             m = re.match(r"\s*\\?(ge|le|geq|leq|<|>)\s*(-?\d+)", lo)
             a, way = (sp.Integer(m.group(2)), -1 if m.group(1) in ("le", "leq", "<") else 1) if m else (sp.Integer(1), 1)
-            return all(abs(sp.N(g.subs(x, f.subs(x, t)) - t)) < 1e-9 for t in (a + way * sp.Rational(3, 2), a + way * sp.Rational(7, 3)))
+            at = [a + way * sp.Rational(3, 2), a + way * sp.Rational(7, 3)]
+            if not m:  # no domain given, so it must hold everywhere: x² alone has no inverse
+                at += [sp.Rational(n, 7) for n in (-65, -31, -17, -4, 3, 40)]
+            seen = 0
+            for t in at:  # back from f(t) to t, wherever f has a value
+                y = sp.N(f.subs(x, t))
+                if y.is_real and y.is_finite:
+                    if not abs(sp.N(g.subs(x, f.subs(x, t)) - t)) < 1e-9:
+                        return False
+                    seen += 1
+            return True if seen >= 2 else None
         if kind == "simplify":
             return agree(expr(given), expr(result.split("=")[-1]))
         if kind == "derivative":

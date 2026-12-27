@@ -200,7 +200,10 @@ def test_download_and_status(fake, monkeypatch):
     (r"Subtract. $\frac{7}{10} - \frac{3}{10}$ Write it in simplest form.", r"$\frac{2}{5}$", True), (r"Subtract. $\frac{7}{10} - \frac{3}{10}$ Write it in simplest form.", r"$\frac{4}{10}$", None),
     (r"Solve the equation. $4x - 7 + 2x = 21$", r"$x = \frac{14}{3}$", True), (r"Solve $x^2 = 9$.", "$x = 3$", False), (r"Solve $2x + 1 < 7$.", "$x < 3$", True),
     (r"Find the inverse of $f(x) = x^2$ for $x \ge 0$.", r"$f^{-1}(x) = \sqrt{x}$", True), (r"Find the inverse of $f(x) = x^2$ for $x \ge 0$.", r"$f^{-1}(x) = -\sqrt{x}$", False),
-    (r"Find the inverse of $f(x) = e^{x - 1}$.", r"$f^{-1}(x) = \ln x + 1$", True), (r"Differentiate $f(x) = x^3 + 2x$.", r"$f'(x) = 3x^2 + 2$", True), (r"Tickets cost \$12 each. What do 3 cost?", r"\$36", None)])
+    (r"Find the inverse of $f(x) = e^{x - 1}$.", r"$f^{-1}(x) = \ln x + 1$", True),
+    (r"Let $f(x) = x^2 + 4x + 4$. Find $f^{-1}(x)$.", r"$f^{-1}(x) = \sqrt{x} - 2$", False), (r"Let $f(x) = x^2 + 4x + 4$ for $x \ge -2$. Find $f^{-1}(x)$.", r"$f^{-1}(x) = \sqrt{x} - 2$", True),
+    (r"Let $f(x) = \frac{x}{x - 2}$. Find $f^{-1}(x)$.", r"$f^{-1}(x) = \frac{2x}{x - 1}$", True), (r"Let $f(x) = x^3 + 1$. Find $f^{-1}(x)$.", r"$f^{-1}(x) = \sqrt[3]{x - 1}$", True),
+    (r"Let $f(x) = \sqrt{x + 4}$. Find $f^{-1}(x)$.", r"$f^{-1}(x) = x^2 - 4$", True), (r"Let $f(x) = \ln(x - 3)$. Find $f^{-1}(x)$.", r"$f^{-1}(x) = e^x + 3$", True), (r"Differentiate $f(x) = x^3 + 2x$.", r"$f'(x) = 3x^2 + 2$", True), (r"Tickets cost \$12 each. What do 3 cost?", r"\$36", None)])
 def test_answers_are_proved_from_the_page(text, ans, want):
     assert local.prove(text, ans) is want
 

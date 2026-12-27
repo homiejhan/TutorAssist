@@ -106,7 +106,7 @@ CASES: list[tuple[str, Callable[[list, list], bool]]] = [
     ("she rushes and drops the parentheses when she plugs in", _weak),
     ("no clue what got into her today but she was so quiet", _exactly()),
 ]
-READ_LIMIT, WRITE_LIMIT = 90, 240  # seconds: slower than this is no use in the app
+LOAD_LIMIT, READ_LIMIT, WRITE_LIMIT = 300, 90, 240  # seconds: slower than this is no use in the app
 WRITING = ["A1.2.1", "A1.9.3", "A2.5.5", "PA.3.4"]
 
 
@@ -126,6 +126,10 @@ def run(name: str, say: Callable[[str], None] = lambda t: None, stopped: Callabl
         data, cat = roster.load(ws), maps.load(ws)
         ctx = Context(ws=ws, text="", now=NOW, student="Ana", date=DAY)
         _page(ctx, cat)
+        say("Loading the model…")  # the first answer waits for it, which says nothing about reading
+        m.deadline = clock() + LOAD_LIMIT
+        m.chat("Reply with one word.", "Ready?", limit=5)
+        t0, m.tokens, m.seconds = clock(), 0, 0.0
         right = 0
         for i, (text, good) in enumerate(CASES, 1):
             say(f"Reading requests ({i} of {len(CASES)})…")

@@ -154,6 +154,8 @@ def test_self_test_scores_a_model(monkeypatch):
     step = {"do": "make", "document": "", "items": [], "problems": [], "total": 0, "text": ""}
 
     def reply(system, user, body):
+        if "one word" in system:
+            return "Yes"
         if "write practice problems" in system:
             return {"problems": [{"problem": "Solve $3x + 5 = 20$.", "work": "", "answer": "$x = 5$", "check": {"kind": "solve", "given": "3x + 5 = 20", "result": "5"}}] * 2}
         ask = user.split("THE TUTOR'S MESSAGE:")[1]
