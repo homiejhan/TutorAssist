@@ -224,6 +224,7 @@ class Model:
     def __init__(self, name: str, *, stopped: Callable[[], bool] = lambda: False, say: Callable[[str], None] = lambda t: None):
         self.name, self.stopped, self.say = name, stopped, say
         self.seconds = 0.0
+        self.deadline: float | None = None  # time.monotonic(), which stands still while a Mac sleeps
         self.tokens = 0
         self.can_think = True
 
@@ -241,6 +242,8 @@ class Model:
                 for ln in r:
                     if self.stopped():
                         raise Stopped("Stopped.")
+                    if self.deadline and time.monotonic() > self.deadline:
+                        raise ModelError("It took too long.")
                     if ln.strip():
                         yield json.loads(ln)
         except urllib.error.HTTPError as e:
@@ -255,12 +258,12 @@ class Model:
     def chat(self, system: str, user: str, *, schema: dict | None = None, temperature: float = 0, limit: int = 1500, images: list[str] | None = None) -> str:
         msg = {"role": "user", "content": user} | ({"images": images} if images else {})
         body = {"model": self.name, "messages": [{"role": "system", "content": system}, msg], "stream": True, "keep_alive": "15m",
-                "options": {"temperature": temperature, "num_ctx": 8192, "num_predict": limit}}
+                "options": {"temperature": temperature, "num_ctx": 6144, "num_predict": limit}}
         if schema:
             body["format"] = schema
         if self.can_think:
             body["think"] = False
-        t0, out = time.time(), []
+        out = []
         try:
             for ev in self._stream(body):
                 if ev.get("error"):
@@ -268,12 +271,12 @@ class Model:
                 out.append((ev.get("message") or {}).get("content") or "")
                 if ev.get("done"):
                     self.tokens += ev.get("eval_count") or 0
+                    self.seconds += (ev.get("eval_duration") or 0) / 1e9  # writing time only, as Ollama measures it
         except ModelError as e:
             if self.can_think and "think" in str(e).lower():  # a model without a thinking switch
                 self.can_think = False
                 return self.chat(system, user, schema=schema, temperature=temperature, limit=limit, images=images)
             raise
-        self.seconds += time.time() - t0
         return "".join(out).strip()
 
     def ask(self, system: str, user: str, schema: dict, **kw) -> dict:

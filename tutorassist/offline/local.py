@@ -42,28 +42,43 @@ Rules:
 - "topic" in an item must be an ID from the TOPICS list, copied exactly (like A2.5.4), or a skill from the SKILLS list.
 - "count" is how many problems on that topic. 0 means a fair share.
 - "level" is "", "easier" or "harder". "style" is "" unless the tutor asks for a special kind of problem ("word problems about money", "ask them to explain each step").
-- Do only what the message asks. Never add steps the tutor didn't ask for.
+- Leave out every field a step doesn't need.
+- Do only what the message asks. Most messages need one step. Never add steps the tutor didn't ask for: a remark about the day needs none.
+- Trouble, confusion or mistakes are a weakness. Something they can do now is a strength.
+- "Tonight" or "at home" means homework. "Quiz" means eval.
 - Put any part you can't turn into these steps in "left", in the tutor's words: pictures, page layout, attached files, anything unclear.
-- Thanks, reasons and background need no step."""
+- Thanks, reasons and background need no step.
+
+Examples (the IDs are made up):
+"he keeps mixing up slope and intercept" → {"steps":[{"do":"weakness","text":"mixes up slope and intercept"}],"left":[]}
+"cook up five on circles for tonight" → {"steps":[{"do":"make","document":"homework","items":[{"topic":"XX.4.1","count":5}]}],"left":[]}
+"number 7 on the quiz is too much for him" → {"steps":[{"do":"replace","document":"eval","problems":[7],"items":[{"level":"easier"}]}],"left":[]}
+"put two about a road trip on the homework" → {"steps":[{"do":"add","document":"homework","items":[{"count":2,"style":"about a road trip"}]}],"left":[]}
+"let's open with vectors next week" → {"steps":[{"do":"next","items":[{"topic":"XX.9.2"}]}],"left":[]}
+"make the title purple" → {"steps":[],"left":["make the title purple"]}
+"what a week" → {"steps":[],"left":[]}"""
 
 STEP = {"type": "object", "properties": {
     "do": {"type": "string", "enum": ["make", "add", "replace", "remove", "resize", "cover", "uncover", "next", "strength", "weakness", "homework_on", "homework_off", "write"]},
     "document": {"type": "string", "enum": ["", "guided", "eval", "homework"]},
     "items": {"type": "array", "items": {"type": "object", "properties": {
         "topic": {"type": "string"}, "count": {"type": "integer"}, "level": {"type": "string", "enum": ["", "easier", "harder"]}, "style": {"type": "string"}},
-        "required": ["topic", "count", "level", "style"]}},
+        "required": []}},
     "problems": {"type": "array", "items": {"type": "integer"}},
     "total": {"type": "integer"},
-    "text": {"type": "string"}}, "required": ["do", "document", "items", "problems", "total", "text"]}
+    "text": {"type": "string"}}, "required": ["do"]}
 READ_SCHEMA = {"type": "object", "properties": {"steps": {"type": "array", "items": STEP}, "left": {"type": "array", "items": {"type": "string"}}}, "required": ["steps", "left"]}
 
 
-def _topics(cat, f: Finder, extra: list[str]) -> str:
-    """The student's maps with what's covered marked: near where they are first, 170 at most."""
+def _topics(cat, f: Finder, extra: list[str], text: str) -> str:
+    """A short list to pick from: today's, what's queued, what the message sounds like, and their neighbors on the map.
+
+    Short on purpose. A small model reads 40 lines well and 170 badly, and slowly."""
     pool = list(f.pool) or list(cat.topics)
     at = next((i for i, t in enumerate(pool) if t not in f.covered), 0)
-    near = sorted(range(len(pool)), key=lambda i: abs(i - at))[:170]
-    ids = [t for t in dict.fromkeys([*[pool[i] for i in sorted(near)], *extra]) if t in cat.topics]
+    on = set(pool)
+    like = [t for _, t in maps.search(cat, text, limit=400) if t in on][:14]
+    ids = [t for t in dict.fromkeys([*extra, *f.queue, *like, *pool[max(0, at - 6): at + 8]]) if t in cat.topics]
     return "\n".join(f"{t} {cat.topics[t].title}" + (" (covered)" if t in f.covered else "") for t in ids)
 
 
@@ -72,7 +87,7 @@ def _page(ctx, cat, s: dict, day: str, doc: str) -> str:
         p = papers.Paper.load((ctx.ws / ".work" / "sources" / day / f"{s['name']}_{doc}.txt").read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, ValueError):
         return ""
-    rows = [f"{i}. " + re.sub(r"\s+", " ", papers.BLOCK.sub("[picture]", q.text))[:110] for i, q in enumerate(p.qs[:40], 1)]
+    rows = [f"{i}. " + re.sub(r"\s+", " ", papers.BLOCK.sub("[picture]", q.text))[:80] for i, q in enumerate(p.qs[:30], 1)]
     return f"{papers.NAME[doc]} ({len(p.qs)} problems):\n" + "\n".join(rows)
 
 
@@ -112,13 +127,14 @@ def read_request(ctx, data: dict, cat, actions: list[dict], model: Model) -> tup
         "DOCUMENTS FOR THIS SESSION:\n" + "\n\n".join(p for p in pages.values() if p) if any(pages.values()) else "DOCUMENTS FOR THIS SESSION: none yet",
         f"ON SCREEN: the {papers.NAME[seen]}" if seen else "",
         "EARLIER IN THIS CONVERSATION:\n" + ctx.history if ctx.history else "",
-        "TOPICS (ID and title):\n" + _topics(cat, f, sh.ids if sh else []),
+        "TOPICS (ID and title):\n" + _topics(cat, f, sh.ids if sh else [], ctx.text),
         "SKILLS (quick practice): " + ", ".join(d.id for d in drills.DRILLS),
         "ALREADY READ from this message (repeat these steps in your answer, changed only where the rest of the message changes them):\n" + json.dumps(already) if already else "",
         "THE TUTOR'S MESSAGE:\n" + ctx.text.strip(),
         "STILL TO TURN INTO STEPS (the app has read the rest):\n" + "\n".join(f"- {a['text']}" for a in left),
     ] if x)
     got = model.ask(READ, user, READ_SCHEMA, limit=1400)
+    got["steps"] = [st for st in got.get("steps") or [] if isinstance(st, dict) and (already or _asked(st, ctx.text, pages, s["name"]))]
     steps, bad = _checked(ctx, cat, s, f, got, pages)
     docs = [a for a in steps if a["op"] == "paper"]
     mine = [a for a in actions if a["op"] == "paper"]
@@ -138,6 +154,37 @@ def read_request(ctx, data: dict, cat, actions: list[dict], model: Model) -> tup
     if docs is not mine:
         now.append({"op": "say", "text": "The local model read part of this, so check it’s what you meant."})
     return now, record
+
+
+_DOC = r"\b(?:guided|work\s?sheets?|evals?|evaluations?|quiz(?:zes)?|homeworks?|hw|questions?|problems?|numbers?|ones|practice|review|exercises?|tonight)\b"
+_LOOKS = r"\b(?:draw|pictures?|images?|visuals?|drawings?|fonts?|colou?rs?|purple|bold|bigger|smaller|layout|margins?|(?:one|a single|1) page|title|logo)\b"
+_WHY = {  # a step is kept only when the message has words that could mean it
+    "cover": r"\b(?:cover|did|done|finish|taught|teach|check|went (?:over|through)|knows?|master|got|down|learn|crack|nail|click|understand)",
+    "uncover": r"\b(?:uncheck|didn'?t|did not|never|not|undo|take back|forgot|again)",
+    "next": r"\b(?:next|session|time|see (?:her|him|them)|before|start|open|begin|then|tomorrow|week|first|cover|move|go into)",
+    "homework_on": r"\b(?:homework|hw)\b", "homework_off": r"\b(?:homework|hw)\b",
+    "write": r"\b(?:write|jot|draft|note|text|e-?mail|message|explain|summar|sentences?|lines?|paragraph|describe|tell|ideas?|how|why|what|letter)",
+}
+
+
+_TROUBLE = r"\b(?:tripp|struggl|confus|mix(?:es|ed|ing)? up|drops?\b|forget|forgot|shaky|fuzzy|weak|mistake|trouble|stuck|rush|lost\b|careless|can'?t\b)"
+
+
+def _asked(st: dict, text: str, pages: dict[str, str], name: str = "") -> bool:
+    """Small models pad their answers with steps nobody asked for. Drop one the message has no words for."""
+    low, do = text.lower().replace("’", "'"), st.get("do")
+    if do in _WHY:
+        return bool(re.search(_WHY[do], low))
+    if do in ("strength", "weakness"):  # about the student, and in the message's own words
+        stems = lambda t: {w[:5] for w in re.findall(r"[a-z]{4,}", t.lower())}  # noqa: E731
+        return bool(re.search(r"\b(?:he|she|they|him|her|his|hers|their|them)\b", low) or stems(name) & stems(low)) and bool(stems(str(st.get("text") or "")) & (stems(low) - stems(name)))
+    if do in ("make", "add", "replace", "remove", "resize"):
+        if not re.search(_DOC, low) or re.search(_LOOKS, low) and not re.search(r"\b(?:questions?|problems?|ones|\d+)\b", low):
+            return False
+        page = pages.get({"guided": "Guided", "eval": "Eval", "homework": "Homework"}.get(str(st.get("document") or "").lower(), ""))
+        if do == "make" and page:  # it would replace what's there
+            return bool(re.search(r"\b(?:new|make|create|redo|another|fresh|generate|whip|build|write|remake|over|different|replace|cook|put together|do)\b", low))
+    return True
 
 
 def _checked(ctx, cat, s: dict, f: Finder, got: dict, pages: dict[str, str]) -> tuple[list[dict], list[tuple[str, str]]]:
@@ -183,6 +230,8 @@ def _checked(ctx, cat, s: dict, f: Finder, got: dict, pages: dict[str, str]) -> 
                     bad.append((f"{do} problems on the {papers.NAME[doc]}", "the local model didn't say which" if do != "resize" else "the local model didn't say how many"))
                     continue
                 a["do"] = {"replace": "swap", "resize": "count"}.get(do, do)
+                if do == "remove":  # what's left keeps its topics
+                    a["parts"], a["total"] = [], 0
                 if do == "make":
                     a["fresh"] = True
                 if do == "replace" and parts and not any(p["n"] for p in parts):
@@ -196,7 +245,7 @@ def _checked(ctx, cat, s: dict, f: Finder, got: dict, pages: dict[str, str]) -> 
                     raise Unknown("the topics")
                 out.append({"op": do, "student": s["name"], "ids": ts} if do != "next" else {"op": "queue", "student": s["name"], "ids": ts, "mode": "front"})
             elif do in ("strength", "weakness") and text:
-                out.append({"op": "note", "student": s["name"], "field": "strengths" if do == "strength" else "weaknesses", "text": text[:1].upper() + text[1:240]})
+                out.append({"op": "note", "student": s["name"], "field": "strengths" if do == "strength" and not re.search(_TROUBLE, text, re.I) else "weaknesses", "text": text[:1].upper() + text[1:240]})
             elif do in ("homework_on", "homework_off"):
                 out.append({"op": "hw", "student": s["name"], "value": do == "homework_on"})
             elif do == "write" and text:
@@ -279,17 +328,60 @@ def _linked(problem: str, given: str) -> bool:
     return len(g) >= 3 and any(g in sq(m) for m in mathcheck.math_in(problem))
 
 
+_DOES = r"\b(?:factor|expand|simplif|evaluat|add|subtract|multiply|divide|comput|calculat|reduce|combine|perform|find the (?:sum|difference|product|quotient|value))"
+
+
+def prove(text: str, ans: str) -> bool | None:
+    """Does the answer follow from the math in the problem's own words? None: this can't tell.
+
+    Only the page is used, not what the model says the problem is about."""
+    low = text.lower()
+    ms = [m for m in mathcheck.math_in(text) if len(re.sub(r"[\s{}\\]", "", m)) > 2]
+    a = ans.replace("$", "") if re.search(r"no (?:real )?solution", ans, re.I) else re.sub(rf"^\s*{grading._NAME}\s*=", "", grading._maths(ans))
+    if not ms or re.search(r"(?m)^\s*\(b\)|\bdomain\b|\brange\b|\bgraph|\bsecond derivative|\bat \$?x|\binterval \$|\bsystem\b", low):
+        return None
+    m, more = ms[0], ms[1:]
+    try:
+        sides, ops = mathcheck.chain(m) if re.search(r"[=<>]|\\(?:le|ge|leq|geq|lt|gt)(?![a-z])", m) else ([mathcheck.expr(m)], [])
+    except (mathcheck.NotMath, TypeError, ValueError):
+        named = re.match(r"\s*[a-z]\s*\(\s*([a-z])\s*\)\s*=", m)  # f(x) = …
+        if not named:
+            return None
+        sides, ops = [], ["="]
+    named = re.match(r"\s*[a-z]\s*\(\s*([a-z])\s*\)\s*=(.*)$", m, re.S)
+    if named:
+        body, var = named.group(2), named.group(1)
+        if "inverse" in low:
+            dom = next((x for x in more if re.match(rf"\s*{var}\s*(?:\\[gl]eq?|[<>])", x)), "")
+            return mathcheck.verify("inverse", body, a, var, re.sub(rf"^\s*{var}\s*", "", dom))
+        if re.search(r"\bderivative\b|\bdifferentiate\b", low) and not more:
+            return mathcheck.verify("derivative", body, a, var)
+        return None
+    if more:
+        return None
+    free = {str(v) for x in sides for v in x.free_symbols}
+    if ops and len(free) == 1:
+        return mathcheck.verify("solve" if ops == ["="] else "inequality", m, a, free.pop()) if re.search(r"\bsolve\b|\bfind\b|\bwhat\b", low) else None
+    if ops or not re.search(_DOES, low):
+        return None
+    if "factor" in low and "(" not in ans or grading._squash(m) == grading._squash(ans):
+        return None  # equal, but not what was asked
+    ok = mathcheck.verify("simplify", m, a)
+    return None if ok and grading._form(text, grading.show(a), a, grading.show(a)) else ok
+
+
 def check(d: dict, ws: Path, model: Model) -> Q | None:
     """One written problem as a question: ``src`` is "model" when exact math confirmed it, "model?" when only a second solve did."""
     text, key, ans = clean(d.get("problem", ""), ws), clean(d.get("work", ""), ws), clean(_dollars(d.get("answer", "")), ws)
     if not text or not ans or re.search(r"\b(?:figure|graph|diagram|picture|table) (?:shown|below|above)\b", text, re.I):
         return None
-    c = d.get("check") or {}
+    q = Q(text, f"{key} **Answer:** {ans}" if key else f"**Answer:** {ans}", src="model")
+    proved = prove(text, ans)
+    if proved is not None:
+        return q if proved else None
+    c = d.get("check") if isinstance(d.get("check"), dict) else {}
     kind, given, result = str(c.get("kind", "none")), str(c.get("given", "")).strip("$ "), str(c.get("result", "")).strip("$ ")
     ok = mathcheck.verify(kind, given, result, str(c.get("variable") or "x"), str(c.get("to" if kind == "limit" else "from") or ""), str(c.get("to") or ""))
-    if ok is False:
-        return None
-    q = Q(text, f"{key} **Answer:** {ans}" if key else f"**Answer:** {ans}", src="model")
     agrees = grading.mark(text, f"**Answer:** {ans}", result)[0]
     if ok and kind != "compute" and agrees == grading.RIGHT and _linked(text, given):
         return q

@@ -430,6 +430,8 @@ class Reader:
 
     def _make(self, c, low, q):
         docs = self.docs(low)
+        if re.match(rf"^give (?:the |his |her |this |that |their )?(?:{_ANY})\b", low):
+            return False  # "give the quiz some more…" adds to it: making a new one would replace it
         if not docs or q or not re.match(CREATE, low):
             return False
         if re.match(r"^(?:give|get|send|have|do|need|want|update)\b", low) and not re.match(rf"^\w+ (?:me |us |him |her |them |\{{name\}} )?(?:an? |another |the |some |new |more |short |quick |\d+[- ]question )*(?:{_ANY})(?!'s)", low):

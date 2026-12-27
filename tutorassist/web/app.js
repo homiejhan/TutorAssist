@@ -2235,7 +2235,7 @@ async function paintModel(box) {
     !busy && offers.length ? h("details", { class: "small", open: st.models.length ? undefined : true }, h("summary", { class: "muted", style: "cursor:pointer" }, `Models worth getting (this computer has ${st.memoryGb} GB of memory)`),
       offers.map((o) => h("div", { class: "model-row" }, h("div", {}, h("strong", {}, o.name), o.suggested ? h("span", { class: "tag" }, "suggested") : null, h("div", { class: "muted small" }, o.about)),
         h("button", { class: "btn small", onclick: () => get(o) }, "Download")))) : null,
-    st.ready ? h("div", { class: "model-row" }, h("div", { class: "muted small" }, testing ? st.test.say : st.test.text || "Try it on made-up requests. It takes a few minutes."),
+    st.ready ? h("div", { class: "model-row" }, h("div", { class: "muted small" }, testing ? st.test.say : st.test.text || "Try it on made-up requests. It takes 5 to 15 minutes; keep the computer open."),
       testing ? null : h("button", { class: "link", onclick: () => act("/api/model/test") }, st.test.text ? "Test again" : "Test it")) : null);
   if (busy || testing) setTimeout(again, 1500);
 }

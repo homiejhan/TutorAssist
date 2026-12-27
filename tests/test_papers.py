@@ -85,7 +85,7 @@ def test_reads_changes_to_numbered_problems(ws, quick):  # noqa: F811
 
 
 @pytest.mark.parametrize("text", ["give me an empty graph for 2b on the guided worksheet", "compress the homework onto one page", "make the equations stick out on the worksheet", "make the font larger on the eval", "create the graph for the homework",
-                                  "could you add visuals to the guided worksheet", "for questions 3-5, make it multiple parts", "question 4 on the eval is wrong", "why did you put this on the eval"])
+                                  "could you add visuals to the guided worksheet", "for questions 3-5, make it multiple parts", "question 4 on the eval is wrong", "give the quiz some more inverse stuff, like four", "why did you put this on the eval"])
 def test_what_it_must_not_guess(ws, quick, text):  # noqa: F811
     assert not [a for a in reads(ws, text) if a["op"] == "paper"]
 

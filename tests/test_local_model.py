@@ -76,7 +76,7 @@ def test_record_changes_wait_for_a_yes(ws, fake):
 def test_what_is_not_there_is_dropped(ws, fake):
     fake(lambda s, u, b: {"steps": [{**STEP, "document": "eval", "items": [{"topic": "ZZ.9.9", "count": 4, "level": "", "style": ""}]},
                                     {**STEP, "do": "remove", "document": "guided", "problems": [44]}, "junk"], "left": ["draw a dragon"]})
-    r = ask(ws, "zorp the frobnicator and draw a dragon")
+    r = ask(ws, "zorp the quiz questions and draw a dragon")
     assert r.needs_claude and not r.files and "ZZ.9.9" in r.text and "draw a dragon" in r.text
 
 
@@ -193,3 +193,56 @@ def test_download_and_status(fake, monkeypatch):
     st = model.status("new:1b")
     assert st["running"] and st["ready"] and sum(o["suggested"] for o in st["offers"]) == 1
     assert [model.suggested(g) for g in (8, 16, 24, 32, 64)] == [model.OFFERS[0][0], model.OFFERS[1][0], model.OFFERS[1][0], model.OFFERS[2][0], model.OFFERS[2][0]]
+
+
+@pytest.mark.parametrize("text, ans, want", [
+    (r"Factor the trinomial, or say that it is not factorable. $x^2 + 14x + 48$", "$(x + 6)(x + 8)$", True), (r"Factor $z^2 + 5z - 24$.", "$(z + 3)(z - 8)$", False), (r"Factor $z^2 + 5z - 24$.", "$z^2 + 5z - 24$", None),
+    (r"Subtract. $\frac{7}{10} - \frac{3}{10}$ Write it in simplest form.", r"$\frac{2}{5}$", True), (r"Subtract. $\frac{7}{10} - \frac{3}{10}$ Write it in simplest form.", r"$\frac{4}{10}$", None),
+    (r"Solve the equation. $4x - 7 + 2x = 21$", r"$x = \frac{14}{3}$", True), (r"Solve $x^2 = 9$.", "$x = 3$", False), (r"Solve $2x + 1 < 7$.", "$x < 3$", True),
+    (r"Find the inverse of $f(x) = x^2$ for $x \ge 0$.", r"$f^{-1}(x) = \sqrt{x}$", True), (r"Find the inverse of $f(x) = x^2$ for $x \ge 0$.", r"$f^{-1}(x) = -\sqrt{x}$", False),
+    (r"Find the inverse of $f(x) = e^{x - 1}$.", r"$f^{-1}(x) = \ln x + 1$", True), (r"Differentiate $f(x) = x^3 + 2x$.", r"$f'(x) = 3x^2 + 2$", True), (r"Tickets cost \$12 each. What do 3 cost?", r"\$36", None)])
+def test_answers_are_proved_from_the_page(text, ans, want):
+    assert local.prove(text, ans) is want
+
+
+def test_a_muddled_check_does_not_sink_a_right_answer(ws, fake):  # noqa: F811
+    """What a real model did: the factored form as "given", and a subtraction called "solve"."""
+    f = fake(lambda s, u, b: {})
+    m = model.connect("test:1b")
+    for p, a, c in ((r"Factor $x^2 + 14x + 48$.", "$(x + 6)(x + 8)$", {"kind": "simplify", "given": "(x + 6)(x + 8)", "result": "x^2 + 14x + 48"}),
+                    (r"Subtract $\frac{7}{10} - \frac{3}{10}$.", r"\frac{2}{5}", {"kind": "solve", "given": r"\frac{7}{10} - \frac{3}{10}", "result": r"\frac{2}{5}"})):
+        assert local.check({"problem": p, "work": "", "answer": a, "check": c}, ws, m).src == "model"
+    assert not f.asked  # proved here, with no second solve
+
+
+def test_steps_nobody_asked_for_are_dropped(ws, fake):  # noqa: F811
+    """Small models pad: a remark became two new documents, notes and a homework setting."""
+    every = [{"topic": "A1.2.1", "count": 1}]
+    fake(lambda s, u, b: {"steps": [{"do": "make", "document": "guided", "items": every}, {"do": "make", "document": "eval", "items": every, "total": 6}, {"do": "homework_on"},
+                                    {"do": "strength", "text": "progressing well with the current topics"}, {"do": "write", "text": "Long day."}], "left": []})
+    before = student(ws, "Ana")
+    r = ask(ws, "long day, glad that one went well")
+    assert not r.files and not r.choices and student(ws, "Ana") == before
+    r = ask(ws, "could you draw a picture of a dog at the top of the eval")
+    assert not r.files and not r.choices and r.needs_claude
+
+
+def test_trouble_is_never_filed_as_a_strength(ws, fake):  # noqa: F811
+    fake(lambda s, u, b: {"steps": [{"do": "strength", "text": "Negatives keep tripping her up."}], "left": []})
+    r = ask(ws, "negatives keep tripping her up")
+    assert r.pending["actions"][0]["field"] == "weaknesses"
+
+
+def test_the_prompt_stays_short(ws, fake):  # noqa: F811
+    f = fake(lambda s, u, b: {"steps": [], "left": ["x"]})
+    ask(ws, "zorp the frobnicator with slope")
+    assert sum(len(m["content"]) for m in f.asked[0]["messages"]) < 9000
+
+
+def test_a_model_that_is_too_slow_is_cut_off(ws, fake):  # noqa: F811
+    import time
+    fake(lambda s, u, b: "x" * 400)
+    m = model.connect("test:1b")
+    m.deadline = time.monotonic() - 1
+    with pytest.raises(model.ModelError, match="too long"):
+        m.chat("s", "u")

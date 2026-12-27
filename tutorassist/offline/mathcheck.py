@@ -346,7 +346,7 @@ def verify(kind: str, given: str, result: str, var: str = "x", lo: str = "", hi:
                 return sols == sp.S.EmptySet
             if not isinstance(sols, sp.FiniteSet):
                 return None
-            said = [sp.sympify(p[-1]) for s in re.split(r",|\bor\b|\band\b|\\text\{\s*(?:or|and)\s*\}|;", result.strip("$ ").strip("\\{} ")) if s.strip(" $") for p in [chain(s)[0]]]
+            said = [sp.sympify(p[-1]) for s in re.split(r",|\bor\b|\band\b|\\text\{\s*(?:or|and)\s*\}|;", re.sub(r"^\s*\\?\{(.*?)\\?\}\s*$", r"\1", result.strip("$ "))) if s.strip(" $") for p in [chain(s)[0]]]
             return len(said) == len(sols) and all(any(agree(a, b) for b in sols) for a in said)
         if kind == "inequality":
             sides, ops = chain(given)
@@ -358,6 +358,14 @@ def verify(kind: str, given: str, result: str, var: str = "x", lo: str = "", hi:
             from .grading import _set, elements
             got = _set(elements(result))
             return None if got is None else bool(sp.simplify(got) == want)
+        if kind == "inverse":  # both ways round, at points of the domain
+            f, g = chain(given)[0][-1], chain(result)[0][-1]
+            g = g.subs(next(iter(g.free_symbols)), x) if len(g.free_symbols) == 1 else g
+            if not agree(f.subs(x, g), x):
+                return False
+            m = re.match(r"\s*\\?(ge|le|geq|leq|<|>)\s*(-?\d+)", lo)
+            a, way = (sp.Integer(m.group(2)), -1 if m.group(1) in ("le", "leq", "<") else 1) if m else (sp.Integer(1), 1)
+            return all(abs(sp.N(g.subs(x, f.subs(x, t)) - t)) < 1e-9 for t in (a + way * sp.Rational(3, 2), a + way * sp.Rational(7, 3)))
         if kind == "simplify":
             return agree(expr(given), expr(result.split("=")[-1]))
         if kind == "derivative":
