@@ -154,6 +154,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .health { flex: 0 0 auto; padding: 12px 28px; background: var(--pen-soft); color: var(--text); font-size: 14px; border-bottom: 1px solid var(--line); animation: fadeIn .3s; }
 .health strong { color: var(--pen); }
 .health .issue { margin-right: 10px; }
+.health.notice .link { margin-left: 12px; }
 .health code { background: var(--surface); padding: 1px 6px; border-radius: 4px; user-select: all; }
 
 /* views ------------------------------------------------------------------ */
@@ -485,6 +486,7 @@ body.doc-full { overflow: hidden; }
 .roster-note { margin-top: 14px; font-size: 13.5px; padding: 9px 13px; border-radius: 9px; background: var(--ok-soft); }
 .roster-note strong { color: var(--ok); }
 .msg-error { color: var(--pen); white-space: pre-wrap; font-size: 14px; }
+.roster-note + .msg-error { margin-top: 10px; }
 .cost { font-size: 12px; color: var(--muted); }
 
 .composer { flex: 0 0 auto; padding: 16px max(32px, calc((100% - 780px) / 2)) 20px; border-top: 1px solid var(--line); background: var(--surface); }

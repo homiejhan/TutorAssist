@@ -1,10 +1,14 @@
-"""Claude Code PostToolUse hook: build a session source the moment the agent saves it.
+"""Claude Code PostToolUse hook: check and build what the agent saves, the moment it's saved.
 
 engine.py registers it for Write/Edit/MultiEdit on every run (via --settings). Claude
 Code passes the tool call as JSON on stdin; for anything that isn't a session source
 under .work/sources/ the hook exits silently. Otherwise it builds the PDFs and answers
 with the build report: as extra context when the build worked, or as a blocking
 message (which Claude Code shows the agent right away) when it didn't.
+
+A save to roster.json, books.json or one of the tutor's maps is checked too (``guard.py``):
+when it broke the file, the agent gets the exact spot as a blocking message and fixes it on
+its next step.
 """
 from __future__ import annotations
 
@@ -36,9 +40,17 @@ def main() -> int:
     except (json.JSONDecodeError, ValueError):
         return 0
     path = (event.get("tool_input") or {}).get("file_path") or ""
-    if not path.endswith(".txt"):
+    if not path.endswith((".txt", ".json")):
         return 0
     ws = Path(os.environ.get("TUTORASSIST_WORKSPACE") or event.get("cwd") or os.getcwd()).resolve()
+    if path.endswith(".json"):
+        from .. import guard
+
+        rel = guard.guarded(ws, path)
+        fault = guard.check(ws, rel) if rel else None
+        if fault:
+            print(json.dumps({"decision": "block", "reason": guard.explain([fault])}))
+        return 0
     src = Path(path)
     if not src.is_absolute():
         src = ws / src

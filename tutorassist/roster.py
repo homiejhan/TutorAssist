@@ -46,6 +46,10 @@ def load(ws: Path) -> dict:
         data = json.loads(p.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
         raise RosterError(f"roster.json is not valid JSON (line {e.lineno}): {e.msg}") from e
+    except (OSError, UnicodeDecodeError) as e:
+        raise RosterError(f"roster.json can't be read: {e}") from e
+    if not isinstance(data, dict):
+        raise RosterError("roster.json must hold one JSON object")
     data.setdefault("students", [])
     return data
 
@@ -137,6 +141,9 @@ def validate(data: dict) -> list[str]:
         return ["`students` must be a list"]
     seen: set[str] = set()
     for i, s in enumerate(students):
+        if not isinstance(s, dict):
+            errs.append(f"student #{i + 1} must be an object")
+            continue
         label = s.get("name") or f"student #{i + 1}"
         if not str(s.get("name", "")).strip():
             errs.append(f"{label}: name is required")

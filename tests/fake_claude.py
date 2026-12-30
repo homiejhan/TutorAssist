@@ -3,6 +3,7 @@
 import json
 import os
 import sys
+import time
 import uuid
 from pathlib import Path
 
@@ -27,6 +28,39 @@ def out(d):
     print(json.dumps(d), flush=True)
 
 out({"type": "system", "subtype": "init", "session_id": sid, "model": "fake", "skills": ["worksheet-studio-pdf"], "claude_code_version": "9.9.9"})
+
+def step(tid, name, **inp):
+    out({"type": "assistant", "message": {"content": [{"type": "tool_use", "id": tid, "name": name, "input": inp}]}, "parent_tool_use_id": None})
+    out({"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": tid, "content": "ok", "is_error": False}]}, "parent_tool_use_id": None})
+    time.sleep(.3)  # the real one thinks between steps, and the app looks at the files then
+
+def finish(text, ok=True):
+    out({"type": "result", "subtype": "success" if ok else "error_during_execution", "is_error": not ok, "result": text, "session_id": sid,
+         "total_cost_usd": 0.02, "duration_ms": 10, "num_turns": 2, "permission_denials": []})
+    sys.exit(0 if ok else 1)
+
+if prompt.startswith("[Automatic check from TutorAssist"):
+    # The app sent a damaged file back. FAKE_FIX: "yes" fixes it, "second" only on the second try.
+    n = Path(".fake_sent_back"); tries = int(n.read_text()) + 1 if n.exists() else 1
+    n.write_text(str(tries))
+    fix = os.environ.get("FAKE_FIX", "")
+    if fix == "down":
+        finish("API Error: Connection error.", ok=False)
+    if fix == "yes" or (fix == "second" and tries > 1):
+        p = Path("roster.json"); p.write_text(p.read_text().replace('a "shared / left over" table', 'a \\"shared / left over\\" table').replace('"mood": "good", ', ''))
+        step("f1", "Edit", file_path=str(Path.cwd() / "roster.json"))
+    finish("Fixed.")
+if "break the roster" in prompt.lower():
+    # What really happened once: a note with straight quotes, pasted into the JSON as it is.
+    p = Path("roster.json")
+    r = json.loads(p.read_text()); r["students"][0]["covered"] = ["A1.1.1"]
+    p.write_text(json.dumps(r, indent=2)); step("b1", "Bash", command="maplib.py cover", description="Check off a topic")
+    if "rules" in prompt.lower():
+        p.write_text(p.read_text().replace('"name": "Ana", ', '"name": "Ana", "mood": "good", ').replace('"name": "Ana",\n', '"name": "Ana", "mood": "good", \n'))
+    else:
+        p.write_text(p.read_text().replace('"weaknesses": []', '"weaknesses": ["wants a "shared / left over" table"]'))
+    step("b2", "Edit", file_path=str(p.resolve()))
+    finish("**Roster changes**\n- Ana: notes updated")
 out({"type": "stream_event", "event": {"type": "content_block_delta", "delta": {"type": "text_delta", "text": "Working"}}, "parent_tool_use_id": None})
 d = Path("material/2026-10-16"); d.mkdir(parents=True, exist_ok=True)
 (d / "Ana_2026-10-16_Guided.pdf").write_bytes(b"%PDF-1.4 fake")

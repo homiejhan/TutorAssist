@@ -109,8 +109,10 @@ def only_sample_students(ws: Path) -> bool:
     """True when the roster is empty or holds nothing but the example students."""
     try:
         names = [s.get("name") for s in json.loads((ws / "roster.json").read_text()).get("students", [])]
-    except (OSError, json.JSONDecodeError):
+    except OSError:
         return True
+    except (ValueError, AttributeError):  # damaged, not empty: importing over it would lose the students
+        return False
     return all(n in SAMPLE_STUDENTS for n in names)
 
 

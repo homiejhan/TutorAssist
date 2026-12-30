@@ -25,9 +25,9 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from . import calendar_ics, documents, offline, roster, studio
+from . import calendar_ics, documents, guard, offline, roster, studio
 from .config import WorkspaceConfig, write_json_atomic
-from .engine import AgentProcess, RunSpec, claude_reachable
+from .engine import AgentProcess, RunSpec, claude_reachable, is_connection_error
 from .offline import local, model
 from .offline.actions import save_undo
 
@@ -81,6 +81,7 @@ class RunManager:
         self.tasks: dict[str, asyncio.Task] = {}
         self.listeners: list[asyncio.Queue] = []  # app-wide notifications (run status changes)
         self.online: bool | None = None  # could Claude be reached, last time anyone looked
+        self.notice: dict | None = None  # {"id", "text"}: a file was put back between runs; the UI shows it once
         self._load()
 
     # ------------------------------------------------------------------ persistence
@@ -246,8 +247,77 @@ class RunManager:
             return "offline"
         return "claude" if await self.check_online() else "offline"
 
+    # ------------------------------------------------------------------ damaged files (guard.py)
+    async def heal(self) -> None:
+        """Between runs: put back a file that can't be read, and keep a copy of the ones that can."""
+        if self.lock.locked():  # a run is working: it looks after its own files
+            return
+        async with self.lock:
+            texts = await asyncio.to_thread(guard.heal, self.ws)
+            await asyncio.to_thread(guard.keep, self.ws)
+        if texts:
+            self.notice = {"id": uuid.uuid4().hex[:8], "text": "\n".join(texts)}
+            for q in list(self.listeners):
+                q.put_nowait({"t": "changed", "what": "roster.json"})
+
+    def _watch(self, run: Run, known: frozenset[str], caught: set[str]) -> None:
+        """After each of the agent's steps: note a file it just broke or fixed, and copy the good ones."""
+        bad = {f.rel for f in guard.faults(self.ws, known)}
+        for rel in sorted(bad - caught):
+            self._emit(run, {"t": "guard", "state": "caught", "text": f"Caught a mistake in {rel}: Claude has to fix it"})
+        for rel in sorted(caught - bad):
+            self._emit(run, {"t": "guard", "state": "fixed", "text": f"Claude fixed {rel}"})
+        caught.clear()
+        caught.update(bad)
+        guard.keep(self.ws, known)
+
+    async def _send_back(self, run: Run, conv: dict, cfg: WorkspaceConfig, known: frozenset[str], caught: set[str]) -> bool:
+        """The run ended with a damaged file: resume its session with the error until it's fixed.
+        Returns False when the tutor stopped it."""
+        for _ in range(guard.TRIES):
+            found = guard.faults(self.ws, known)
+            if not found:
+                break
+            self._watch(run, known, caught)
+            self._emit(run, {"t": "status", "text": f"Asking Claude to fix {', '.join(f.rel for f in found)}…"})
+            proc = AgentProcess(RunSpec(workspace=self.ws, prompt=guard.send_back(found), system_append=run_context(cfg, run.kind),
+                                        resume_session=run.sessionId, model=cfg.model, full_shell=cfg.shellAccess == "full"))
+            self.procs[run.id] = proc
+            ok = False
+            try:
+                async for ev in proc.events():
+                    if ev["t"] in ("init", "result") and ev.get("sessionId"):
+                        run.sessionId = conv["sessionId"] = ev["sessionId"]
+                    if ev["t"] == "result":
+                        ok = bool(ev.get("ok"))
+                        run.costUsd = ev.get("costUsd") or run.costUsd
+                    elif ev["t"] in ("tool", "tool_result", "status"):  # its words stay out: the report is the first run's
+                        self._emit(run, ev)
+                    if ev["t"] == "tool_result":
+                        self._watch(run, known, caught)
+            except Exception as e:  # noqa: BLE001 — the last good copy is next
+                self._emit(run, {"t": "status", "text": f"Claude couldn't be asked: {e}"})
+            finally:
+                self.procs.pop(run.id, None)
+            self._watch(run, known, caught)
+            if proc.cancelled:
+                return False
+            if not ok:  # no connection, a usage limit: asking again won't help
+                break
+        return True
+
+    def _put_back(self, run: Run, conv: dict, known: frozenset[str]) -> list[str]:
+        """The last step: whatever is still damaged goes back to its last good copy."""
+        notes = [t for f in guard.faults(self.ws, known) if (t := guard.restore(self.ws, f))]
+        for t in notes:
+            self._emit(run, {"t": "guard", "state": "restored", "text": t})
+        if notes:  # Claude's own session still believes its edit was saved
+            conv["guardNote"] = " ".join(notes)
+        guard.keep(self.ws, known)
+        return notes
+
     # ------------------------------------------------------------------ this computer
-    async def _run_offline(self, run: Run, conv: dict, cfg: WorkspaceConfig, tz: ZoneInfo) -> None:
+    async def _run_offline(self, run: Run, conv: dict, cfg: WorkspaceConfig, tz: ZoneInfo, known: frozenset[str] = frozenset()) -> None:
         self._emit(run, {"t": "status", "text": "Working on this computer…"})
         c = run.context
         try:
@@ -292,6 +362,7 @@ class RunManager:
             if reply.undone:
                 self._mark_undone(reply.undone)
             run.needsClaude, run.choices, run.files = reply.needs_claude, reply.choices, reply.files
+            put_back = self._put_back(run, conv, known)
             try:
                 after = roster.load(self.ws)
                 run.rosterChanges = roster.diff_students(before, after)
@@ -301,7 +372,7 @@ class RunManager:
                     await asyncio.to_thread(calendar_ics.reannotate, self.ws, after.get("students", []), tz)
             except Exception:  # noqa: BLE001 — the next calendar refresh redoes it anyway
                 pass
-            run.status, run.summary = "stopped" if reply.stopped else "done", reply.text
+            run.status, run.summary = "stopped" if reply.stopped else "done", "\n\n".join([reply.text, *put_back])
             self._emit(run, {"t": "text", "text": reply.text})
             self._emit(run, {"t": "result", "ok": True, "text": reply.text})
             if run.files:
@@ -341,7 +412,7 @@ class RunManager:
         async with self.lock:
             text = await asyncio.to_thread(offline.undo, self.ws, run_id)
             cfg = WorkspaceConfig.load(self.ws)
-            await asyncio.to_thread(calendar_ics.refresh, self.ws, cfg, list(roster.load(self.ws).get("students", [])))
+            await asyncio.to_thread(calendar_ics.refresh, self.ws, cfg, guard.students(self.ws))
             self._mark_undone(run_id)
             self._save()
             return text
@@ -364,12 +435,14 @@ class RunManager:
         self._notify(run)
         self._emit(run, {"t": "status", "text": "Refreshing the calendar…"})
 
+        # 0. Start from files that can be read, and keep a copy of them as they are now.
+        for text in await asyncio.to_thread(guard.heal, self.ws):
+            self._emit(run, {"t": "guard", "state": "restored", "text": text})
+        known = guard.rule_faults(self.ws)
+        guard.keep(self.ws, known, history=True)
+
         # 1. Fresh schedule.json for the agent.
-        try:
-            names = list(roster.load(self.ws).get("students", []))
-        except roster.RosterError:
-            names = []
-        sched = await asyncio.to_thread(calendar_ics.refresh, self.ws, cfg, names)
+        sched = await asyncio.to_thread(calendar_ics.refresh, self.ws, cfg, guard.students(self.ws))
         if sched.get("error"):
             self._emit(run, {"t": "status", "text": f"Calendar problem: {sched['error']}"})
         elif sched.get("savedAt"):
@@ -377,7 +450,7 @@ class RunManager:
 
         run.engine = await self._choose_engine(run, cfg)
         if run.engine == "offline":
-            await self._run_offline(run, conv, cfg, tz)
+            await self._run_offline(run, conv, cfg, tz, known)
             return
         conv.pop("offlinePending", None)
 
@@ -394,12 +467,13 @@ class RunManager:
 
         now = dt.datetime.now(tz)
         stamped = (f"[{now:%A %Y-%m-%d, %H:%M} {cfg.timezone} — sent from TutorAssist]\n\n"
-                   + self._offline_recap(conv, run.id) + agent_prompt)
+                   + self._offline_recap(conv, run.id) + _guard_recap(conv.pop("guardNote", "")) + agent_prompt)
         resume = conv.get("sessionId") or None
         prompt_text = stamped
         self._emit(run, {"t": "status", "text": "Starting Claude…"})
         final: dict[str, Any] | None = None
         error_text = ""
+        caught: set[str] = set()  # guarded files that are broken right now
         for _attempt in range(2):
             spec = RunSpec(
                 workspace=self.ws,
@@ -440,6 +514,8 @@ class RunManager:
                         report = _hook_report(self.ws, rel, since)
                         if report:
                             self._emit(run, {"t": "build", **report})
+                    if ev["t"] == "tool_result":
+                        self._watch(run, known, caught)
             except Exception as e:  # noqa: BLE001 — surface anything unexpected in the chat
                 error_text = f"The app hit an error while running Claude: {e}"
                 self._emit(run, {"t": "error", "text": error_text})
@@ -453,6 +529,14 @@ class RunManager:
             resume = None
             prompt_text = self._recap(conv, run.id) + stamped
             self._emit(run, {"t": "status", "text": "Picking this conversation back up in a new Claude session…"})
+
+        # 2b. A file this run left damaged goes back to Claude, and if that fails, back to its last good copy.
+        stopped = proc.cancelled
+        if final and final.get("costUsd") is not None:
+            run.costUsd = final["costUsd"]
+        if final and run.sessionId and not stopped and not is_connection_error(final.get("text") or ""):
+            stopped = not await self._send_back(run, conv, cfg, known, caught)
+        put_back = self._put_back(run, conv, known)
 
         # 3. Post-run: build any source the agent saved whose PDFs aren't current (the hook
         #    normally built them already). material/ keeps only the five session PDFs per
@@ -495,14 +579,13 @@ class RunManager:
         if run.rosterChanges:
             self._emit(run, {"t": "roster", "changes": run.rosterChanges})
 
-        if proc.cancelled:
+        if stopped:
             run.status = "stopped"
         elif final and final.get("ok"):
             run.status = "done"
         else:
             run.status = "error"
-        run.summary = (final or {}).get("text") or error_text
-        run.costUsd = (final or {}).get("costUsd")
+        run.summary = "\n\n".join(x for x in [(final or {}).get("text") or error_text, *put_back] if x)
         run.endedAt = dt.datetime.now().astimezone().isoformat(timespec="seconds")
         conv["updatedAt"] = run.endedAt
         self._emit(run, {"t": "done", "status": run.status})
@@ -521,6 +604,11 @@ def run_context(cfg: WorkspaceConfig, kind: str) -> str:
         f"- This conversation started as a **{kind}** run. Follow CLAUDE.md "
         "(\"Running inside TutorAssist\" covers headless runs and the final report).\n"
     )
+
+
+def _guard_recap(note: str) -> str:
+    return (f"[Since your last turn: {note} Your own notes of what you saved there are out of date, so read the file again "
+            "before you use or change it, and tell the tutor if something needs to be recorded again.]\n\n") if note else ""
 
 
 def _ws_rel(ws: Path, path: str) -> str:

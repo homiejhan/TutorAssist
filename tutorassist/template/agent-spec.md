@@ -61,6 +61,13 @@ browser, and shows your final message as the run's summary.
   libraries first on `PATH`) and write every output into this folder — never to
   `/home/claude`, `/mnt/...`, or any path outside the workspace, whatever a skill's examples
   say.
+- **Saves to `roster.json`, `books.json` and `maps/custom/` are checked.** One bad character
+  hides every student, so the app reads the file after each Write or Edit and answers with
+  the exact spot when it's broken: fix that spot on your very next step, before anything
+  else. The usual cause is a straight `"` inside a text value: write quotes there as curly
+  quotes (“shared / left over”) or `\"`, and double every backslash (`\\sqrt`). A run that ends
+  with a broken file is sent back to you; if it still can't be read, the app puts back the
+  last good copy and what you saved after it is lost.
 - **Scratch files** (verification scripts, drafts) go in `.work/scratch/`, never in
   `material/` — the app clears it between days.
 - **Shell commands are pre-approved by name, so keep them checkable.** Your working

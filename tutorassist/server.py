@@ -19,7 +19,7 @@ from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import __version__, books, calendar_ics, doctor, documents, maps, offline, roster, scheduler, studio, workspace
+from . import __version__, books, calendar_ics, doctor, documents, guard, maps, offline, roster, scheduler, studio, workspace
 from .config import AppState, WorkspaceConfig
 from .offline import model as local_model
 from .offline import selftest
@@ -57,7 +57,7 @@ def create_app(ws: Path) -> FastAPI:
 
     # ------------------------------------------------------------------ security
     @app.middleware("http")
-    async def guard(request: Request, call_next):
+    async def gatekeeper(request: Request, call_next):
         host = (request.headers.get("host") or "").rsplit(":", 1)[0].lower()
         if host not in LOOPBACK and host not in extra_hosts:
             return JSONResponse({"detail": "Host not allowed. Set TUTOR_ALLOWED_HOSTS to serve on this name."},
@@ -123,10 +123,8 @@ def create_app(ws: Path) -> FastAPI:
         return ap.get("waiting", "") if ap.get("date") == day.isoformat() else ""
 
     def _roster_or_empty() -> dict:
-        try:
-            return roster.load(ws)
-        except roster.RosterError as e:
-            return {"students": [], "error": str(e)}
+        """While the file is damaged (a run is fixing it) the students shown are the last good copy's."""
+        return guard.load_roster(ws)
 
     def materials() -> list[dict]:
         root = ws / "material"
@@ -191,6 +189,7 @@ def create_app(ws: Path) -> FastAPI:
             "runs": {r.id: r.public() for r in runs.runs.values()
                      if any(r.id in cv["runIds"] for cv in convs)},
             "busy": runs.busy(),
+            "notice": runs.notice,
             "online": runs.online is not False,
             "specUpdate": (ws / "CLAUDE.md.new").exists(),
             "suggestedName": _os_full_name(),
@@ -261,6 +260,7 @@ def create_app(ws: Path) -> FastAPI:
     async def put_student(body: dict):
         if runs.busy():
             raise HTTPException(409, "The agent is working right now — save again when the run finishes.")
+        await runs.heal()
         try:
             s = roster.upsert_student(ws, body.get("student", {}), body.get("originalName"))
         except roster.RosterError as e:
@@ -279,6 +279,7 @@ def create_app(ws: Path) -> FastAPI:
     async def del_student(name: str):
         if runs.busy():
             raise HTTPException(409, "The agent is working right now — try again when the run finishes.")
+        await runs.heal()
         try:
             roster.delete_student(ws, name)
         except roster.RosterError as e:
@@ -671,6 +672,7 @@ def create_app(ws: Path) -> FastAPI:
         bad = [i for i in ids if i not in cat.topics and i not in (find_student(name).get("covered") or [])]
         if bad:
             raise HTTPException(400, f"Unknown topic id(s): {', '.join(bad[:5])}")
+        await runs.heal()
         try:
             roster.set_ids(ws, name, "covered", ids)
         except roster.RosterError as e:
@@ -687,6 +689,7 @@ def create_app(ws: Path) -> FastAPI:
         bad = [i for i in ids if i not in cat.maps]
         if bad:
             raise HTTPException(400, f"Unknown map(s): {', '.join(bad)}")
+        await runs.heal()
         try:
             roster.set_subject_maps(ws, name, (body.get("subject") or "").strip() or None, ids)
         except roster.RosterError as e:
@@ -751,6 +754,7 @@ def create_app(ws: Path) -> FastAPI:
 
     @app.put("/api/books")
     async def put_books(body: dict):
+        await runs.heal()  # an unreadable books.json loads as empty, and saving that would lose the list
         try:
             books.save(ws, {**books.load(ws), **body})
         except ValueError as e:

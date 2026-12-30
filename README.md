@@ -205,6 +205,21 @@ Your students, documents and settings are never touched by an update. If you've 
 the agent's rules (`~/TutorAssist/CLAUDE.md`), the new version is saved beside yours as
 `CLAUDE.md.new` instead of replacing it.
 
+### If a file gets damaged
+
+Claude edits your student list (`roster.json`) as plain text, and one stray quotation mark in it
+would hide every student. So the app checks the file after each edit:
+
+1. A mistake goes straight back to Claude with the exact spot, and Claude fixes it.
+2. If a run still ends with a damaged file, the app sends it back up to two more times.
+3. If that fails too (no connection, a usage limit), the app puts back the last good copy, tells
+   you, and keeps the damaged version.
+
+Your students stay on screen the whole time. The copies are in `.tutor/backups/` in your
+TutorAssist folder, including your student list from before each of the last 30 runs that
+found it changed. Your book list and your own maps are protected the same way. A local model
+never edits these files: the app checks what it suggests and does the saving.
+
 ## Your files
 
 Everything is in `~/TutorAssist`:

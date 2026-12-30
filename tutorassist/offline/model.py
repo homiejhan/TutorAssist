@@ -210,14 +210,17 @@ def loads(raw: str) -> dict:
     fixed = re.sub(rf"(?<!\\)\\(?=(?:{_TEX})(?![a-z]))", r"\\\\", t)
     fixed = re.sub(r'(?<!\\)((?:\\\\)*)\\(?![\\"/bfnrtu])', r"\1\\\\", fixed)
     fixed = re.sub(r"(?<!\\)((?:\\\\)*)\\u(?![0-9a-fA-F]{4})", r"\1\\\\u", fixed)
+    why = "bad JSON"
     for s in (fixed, t, re.sub(r",\s*([}\]])", r"\1", fixed)):
         try:
             got = json.loads(s, strict=False)
-        except ValueError:
+        except json.JSONDecodeError as e:  # the model is told where, so its second try can fix it
+            if why == "bad JSON":
+                why = f"bad JSON: {e.msg} right after {s[max(0, e.pos - 40): e.pos]!r}"
             continue
         if isinstance(got, dict):
             return got
-    raise ValueError("bad JSON")
+    raise ValueError(why)
 
 
 class Model:

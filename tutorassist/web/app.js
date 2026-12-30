@@ -268,7 +268,21 @@ function connectEvents() {
   };
 }
 
+/* A file was put back while nothing was running: say so until it's been read. */
+function renderNotice() {
+  const n = S.state.notice, box = $("#notice");
+  let seen = "";
+  try { seen = localStorage.getItem("ta.notice") || ""; } catch { /* private window */ }
+  box.hidden = !n || n.id === seen;
+  if (box.hidden) return;
+  fill(box, h("span", {}, n.text), h("button", { class: "link", onclick: () => {
+    try { localStorage.setItem("ta.notice", n.id); } catch { /* private window */ }
+    box.hidden = true;
+  } }, "OK"));
+}
+
 function renderChrome() {
+  renderNotice();
   const busy = S.state.busy;
   $("#busy").hidden = !busy;
   const pill = $("#offline-pill"), always = S.state.config.engine === "offline";
@@ -530,7 +544,7 @@ function userMsg(run) {
 
 function buildModel(run, events) {
   const m = { run, texts: [], buffer: "", tools: [], todos: null, files: run.files || [], roster: run.rosterChanges || [],
-    result: null, errors: [], status: "", lastSeq: -1, el: null };
+    result: null, errors: [], notices: [], status: "", lastSeq: -1, el: null };
   for (const ev of events) applyEvent(m, ev);
   return m;
 }
@@ -564,6 +578,10 @@ function applyEvent(m, ev) {
     case "roster": m.roster = ev.changes; break;
     case "result": m.result = ev; break;
     case "error": m.errors.push(ev.text); break;
+    case "guard": // a damaged roster.json / books.json / map: caught, fixed, or put back
+      if (ev.state === "restored") m.notices.push(ev.text);
+      else m.tools.push({ id: "guard-" + (ev.seq ?? m.tools.length), summary: ev.text, ok: ev.state === "fixed" });
+      break;
     case "done": m.run = { ...m.run, status: ev.status }; break;
   }
 }
@@ -616,9 +634,15 @@ function paintAgent(m) {
       extra.map((f, i) => [i ? ", " : "", h("a", { href: fileUrl(f), onclick: (e) => { e.preventDefault(); openViewer({ title: f.split("/").pop(), file: f }); } }, f.split("/").pop())])) : null) : null;
   const roster = m.roster?.length ? h("div", { class: "roster-note" }, h("strong", {}, "Updated "),
     m.roster.map((c) => `${c.name} (${c.change === "updated" ? c.fields.map((f) => FIELD_NAMES[f] || f).join(", ") : c.change})`).join("; ")) : null;
-  const errs = m.errors.length && run.status !== "stopped" ? h("div", { class: "msg-error" }, m.errors.join("\n")) : null;
+  const errs = problems(m);
   fill(m.el, head, todos, activity, body, files, here ? null : roster, errs, here && !running ? offlineActions(run) : null);
   if (S.peek?.runId === run.id) paintPeek();
+}
+
+/* Errors under a reply. A file that was put back is said even when the run was stopped. */
+function problems(m) {
+  const lines = [...m.notices, ...(m.run.status === "stopped" ? [] : m.errors)];
+  return lines.length ? h("div", { class: "msg-error" }, lines.join("\n")) : null;
 }
 
 /* Under a reply this computer gave: answers to pick, Undo, and sending the rest to Claude. */
@@ -1056,7 +1080,7 @@ function paintPeek() {
     h("p", { class: "fs-q", title: p.prompt }, p.prompt),
     reply || (running ? h("p", { class: "fs-wait" }, step) : null),
     S.viewer?.changedBy === run.id ? h("p", { class: "fs-note" }, "Updated the sheet you're looking at.") : null,
-    m?.errors?.length && run.status !== "stopped" ? h("div", { class: "msg-error" }, m.errors.join("\n")) : null);
+    m ? problems(m) : null);
   fill(box,
     h("div", { class: "fs-reply-head" },
       h("span", { class: "state " + run.status }, running ? h("span", { class: "pulse" }) : null, label),

@@ -8,7 +8,7 @@ import logging
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import calendar_ics, roster
+from . import calendar_ics, guard
 from .config import WorkspaceConfig, write_json_atomic
 from .engine import claude_reachable, is_connection_error
 from .runs import STOPPED_WITH_APP, RunManager, clear_scratch
@@ -43,10 +43,7 @@ def save_state(ws: Path, st: dict) -> None:
 
 def roster_names(ws: Path) -> list[dict]:
     """The roster's students (calendar_ics.refresh takes them for names and subjects)."""
-    try:
-        return list(roster.load(ws).get("students", []))
-    except roster.RosterError:
-        return []
+    return guard.students(ws)
 
 
 def prep_prompt(day: dt.date, today: dt.date, only: list[str] | None = None) -> str:
@@ -188,6 +185,9 @@ async def loop(ws: Path, runs: RunManager, stop: asyncio.Event) -> None:
             tz = ZoneInfo(cfg.timezone or "UTC")
             now = dt.datetime.now(tz)
             state = load_state(ws)
+
+            if not runs.busy():  # a file that broke between runs is put back before anything uses it
+                await runs.heal()
 
             if state.get("scratchCleared") != now.date().isoformat() and not runs.busy():
                 clear_scratch(ws)
